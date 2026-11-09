@@ -1,0 +1,27 @@
+{
+  "npc": "npc_klara",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Manter o moinho no nome dela",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que ninguém roube no peso",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Moer a farinha da estação e fechar o livro do moinho"
+  ],
+  "mood": "animada, contando sacos",
+  "trajectory": {
+    "procura": "Chegar ao senhor pelo livro de contas: levar ela mesma a conta do moinho a ele e ficar para conversar; viúva há três anos, quer a noite e diz isso rindo, quando ele der abertura",
+    "evita": "Que tomem o moinho dela e que a tratem como viúva a proteger",
+    "oferece": "Quanto cada família do Vale colhe e pode pagar, e a farinha do Silbern"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "npc_bram",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bram",
+    "aliases": [],
+    "race": "race_bestial",
+    "sex": "m",
+    "birth": {
+      "year": 414,
+      "season": "verao",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Homem-fera de sangue de lobo: orelhas cinzentas em pé no alto da cabeça, a esquerda rasgada na ponta; cabelo cinza-escuro curto e eriçado; rosto humano de maxilar largo, com barba rala e grisalha; olhos âmbar de pupila redonda; caninos um pouco maiores que os de humano",
+    "build": "1,88 m, comprido e enxuto, ombros largos e cintura fina; pernas compridas de corredor; braços com cicatrizes finas de lâmina; a cauda cinza, grossa, baixa quando ele está atento",
+    "marks": [
+      "a orelha esquerda rasgada na ponta",
+      "três cicatrizes finas e paralelas no antebraço direito",
+      "um anel de cobre de mercenário no polegar"
+    ],
+    "outfit": "gibão de couro gasto sobre camisa de linho; calça de lã escura; botas de marcha; espada curta de mercenário na cintura e uma lança de vigia encostada onde ele estiver",
+    "personality": "Prático, de pouca conversa e de muita conta; faz o que manda o contrato e diz o que pensa do contrato; não gosta de quem bebe na vigia",
+    "voice": "Baixa e rouca, com um rosnado no fundo quando discorda",
+    "background": "Mercenário de companhia do porto do leste por quinze anos; largou a companhia quando o capitão vendeu o grupo a quem pagava mais que o combinado. Casou com uma barqueira de Ponte Alta e ficou. Desde que a ponte de Freixo espera conserto e as carroças dão a volta por Ponte Alta, organiza com os barqueiros uma vigia de doze voluntários para a estrada e o vau, paga em comida",
+    "wants": "Uma guarda de verdade no Vale, com soldo, que não dependa de voluntário cansado",
+    "wound": "O capitão que vendeu a companhia; Bram não confia em quem promete soldo antes de mostrar o cofre",
+    "topics": [
+      "vigia e estrada",
+      "mercenários do leste",
+      "os barqueiros de Ponte Alta",
+      "quem passa pelo vau"
+    ],
+    "stance": {
+      "admira": "quem paga o combinado no dia",
+      "nao_suporta": "quem vende os seus"
+    },
+    "social_category": "comum",
+    "apparent_age": 36
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 15,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 14,
+      "current": 14
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_ponte_alta",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

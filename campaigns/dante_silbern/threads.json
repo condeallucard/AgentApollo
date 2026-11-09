@@ -25,7 +25,7 @@
       "title": "O tributo do Barão",
       "nature": "economico",
       "status": "active",
-      "hook": "O Barão Walter aposta numa facção da sucessão para subir a visconde; se o herdeiro dele vencer, a estrada de Ars, com a taverna, paga mais tributo",
+      "hook": "O Barão Walter já escolheu o lado: apostou na princesa Hilda (relógio 'Escolher o lado' fechado no mapa político). Se Hilda herdar, ele sobe a visconde e a estrada de Ars, com a taverna de Hans e Marta, paga mais tributo",
       "related": [
         "loc_baronia_walter",
         "npc_hans",

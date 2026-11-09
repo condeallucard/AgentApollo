@@ -1,0 +1,22 @@
+{
+  "npc": "npc_dorn",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Obra grande para a guilda da Pedreira",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Dar de comer às famílias da Pedreira",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Cortar a pedra da estação e saber quem ergueu o palácio sem a guilda"
+  ],
+  "mood": "desconfiado"
+}

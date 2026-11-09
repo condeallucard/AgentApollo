@@ -1,0 +1,93 @@
+{
+  "id": "npc_klara",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Klara",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 416,
+      "season": "primavera",
+      "day": 40
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humana de cabelo castanho-escuro, cacheado e cheio, preso num lenço azul com cachos escapando na nuca; pele morena clara, corada nas maçãs; rosto redondo, de queixo pequeno e nariz arrebitado; olhos castanho-mel, rápidos; uma pinta escura acima do lábio, à direita",
+    "build": "1,60 m, cheia de corpo e de cintura marcada; seios grandes e pesados, presos alto no corpete; quadril largo; braços roliços e fortes de carregar saco de farinha; mãos pequenas, com manchas de tinta no dedo médio direito",
+    "marks": [
+      "uma pinta escura acima do lábio, à direita",
+      "manchas de tinta no dedo médio da mão direita",
+      "um anel de casamento de cobre pendurado num cordão no pescoço"
+    ],
+    "outfit": "vestido de lã verde-escura com corpete de couro marrom e avental branco empoado de farinha; lenço azul na cabeça; tamancos de madeira; um livro de contas costurado à mão no bolso do avental",
+    "personality": "Esperta, de língua rápida e riso alto; faz conta de cabeça mais depressa do que o freguês fala; não deixa ninguém ser roubado na moagem, nem ela mesma",
+    "voice": "Viva e cantada, alta, de quem fala por cima da roda do moinho",
+    "background": "Viúva do moleiro de Moinho há três anos; ficou com o moinho grande e com o livro dele, e o moinho rende mais com ela do que rendia com o marido. Sabe de cor quanto cada família do Vale mói por estação, logo quanto colhe e quanto pode pagar",
+    "wants": "Manter o moinho no nome dela, sem cunhado nem senhor que o tome por ela ser viúva",
+    "wound": "O cunhado tentou tomar o moinho pela lei do morto e só desistiu porque Liesel, de Salgueiro, julgou a favor dela",
+    "topics": [
+      "moagem e farinha",
+      "quanto cada família colhe",
+      "contas e pesos",
+      "o moinho de Moinho"
+    ],
+    "stance": {
+      "admira": "quem paga certo e cobra certo",
+      "nao_suporta": "quem rouba no peso"
+    },
+    "social_category": "comum",
+    "apparent_age": 34,
+    "body": "Pele morena clara e lisa, mais clara onde o vestido cobre; seios grandes e pesados, macios, de aréolas largas e redondas, castanho-escuras, e mamilos grossos castanho-escuros; marcas finas e prateadas de estria nos lados dos seios e no quadril; barriga macia e redonda abaixo do umbigo; quadril largo e coxas cheias; pelos castanho-escuros, fartos, entre as pernas; uma mancha de nascença cor de café do tamanho de uma moeda na nádega esquerda",
+    "desire_match": "NÃO",
+    "pc_interest": "quer"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 15,
+      "CON": 11,
+      "CAR": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_aldeia_moinho",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

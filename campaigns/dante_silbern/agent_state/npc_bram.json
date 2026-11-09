@@ -1,0 +1,22 @@
+{
+  "npc": "npc_bram",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Uma guarda de verdade no Vale, com soldo",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Manter a vigia do vau e da estrada",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Fazer a vigia de Ponte Alta com os doze voluntários"
+  ],
+  "mood": "cansado, de olho no vau"
+}

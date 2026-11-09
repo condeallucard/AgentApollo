@@ -1,0 +1,15 @@
+{
+  "from": "npc_klara",
+  "edges": [
+    {
+      "to": "npc_liesel",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que Liesel siga julgando o Vale, porque foi o julgamento dela que deixou o moinho no nome de Klara",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "npc": "npc_elin",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Um arco que alcance o que ela vê",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que ninguém mande nela",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Descer à feira de Freixo com as peles e ver de perto o palácio branco que subiu abaixo da cabana dela"
+  ],
+  "mood": "curiosa"
+}

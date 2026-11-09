@@ -1,0 +1,90 @@
+{
+  "id": "npc_lorenz",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lorenz",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 388,
+      "season": "inverno",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humano velho de cabelo branco ralo, cortado curto, com a coroa da cabeça calva; barba branca curta e bem aparada; rosto magro e comprido de pele fina, manchada de sol nas têmporas; olhos azul-desbotados, míopes, que ele aperta para enxergar longe; nariz comprido e fino",
+    "build": "1,70 m, magro e um pouco curvado; mãos finas de dedos compridos e juntas grossas de frio",
+    "marks": [
+      "um pingente de Milis de madeira escura, gasto pelo dedo",
+      "a ponta do nariz sempre vermelha de frio",
+      "juntas inchadas nos dedos das mãos"
+    ],
+    "outfit": "batina de lã cinza remendada nos cotovelos, com cordão branco na cintura; sandálias de couro com meias de lã; um manto escuro velho por cima",
+    "personality": "Manso, paciente e curioso; gosta de gente e de ouvir confissão mais que de pregar; tem medo de bispo, não de senhor",
+    "voice": "Baixa e trêmula, de quem reza mais do que fala; pausa no meio das frases para achar a palavra",
+    "background": "Padre da capela de Freixo há trinta anos, mandado pela diocese; batizou metade do Vale, enterrou a outra metade e escreve uma vez por estação ao bispo o que se passa na paróquia. Da porta da capela, ao lado da torre do sino, viu o palácio branco subir na manhã do dia 23",
+    "wants": "Que o rebanho dele fique em paz e coma, seja qual for o senhor",
+    "wound": "A carta de cada estação ao bispo: ele escreve o que vê, porque sempre escreveu, e não sabe o que o bispo faz com ela",
+    "topics": [
+      "a capela e a fé de Milis",
+      "batizados, casamentos e enterros do Vale",
+      "as famílias de Freixo",
+      "a diocese e o bispo"
+    ],
+    "stance": {
+      "admira": "quem dá de comer ao pobre sem pedir nada",
+      "teme": "o que a Igreja não conhece"
+    },
+    "social_category": "comum",
+    "apparent_age": 62
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 8,
+      "VIT": 9,
+      "INT": 14,
+      "CON": 12,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 8,
+      "current": 8
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

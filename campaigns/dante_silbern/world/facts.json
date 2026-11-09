@@ -1735,6 +1735,21 @@
         "day": 162022,
         "by": "world"
       }
+    },
+    {
+      "id": "F0112",
+      "statement": "Com a ponte de Freixo à espera de conserto, as carroças do Vale dão a volta pela ponte de Ponte Alta, e os barqueiros e carreteiros de lá ganham com a passagem",
+      "about": [
+        "loc_vila_ponte_alta"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000238",
+        "day": 162022,
+        "by": "world"
+      }
     }
   ]
 }

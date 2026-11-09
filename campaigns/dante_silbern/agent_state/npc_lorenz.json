@@ -1,0 +1,22 @@
+{
+  "npc": "npc_lorenz",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o rebanho fique em paz e coma, seja qual for o senhor",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Escrever ao bispo a carta da estação",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Entender o que é o palácio branco e a cruz de cinco pontas"
+  ],
+  "mood": "assustado e curioso"
+}

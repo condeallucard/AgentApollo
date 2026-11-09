@@ -1,0 +1,39 @@
+{
+  "id": "quest_silbern_dentro",
+  "title": "O Silbern por dentro",
+  "type": "domain",
+  "rank": "C",
+  "giver": null,
+  "status": "open",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Portas e vidros",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Água no palácio",
+      "done": false
+    },
+    {
+      "id": "o3",
+      "text": "Móveis e cozinha",
+      "done": false
+    },
+    {
+      "id": "o4",
+      "text": "Gente que more e trabalhe no Silbern",
+      "done": false
+    }
+  ],
+  "deadline_day": null,
+  "reward": {
+    "copper": 0,
+    "other": []
+  },
+  "on_ignore": "O Silbern fica de pé e vazio no ombro da serra, à vista do rio",
+  "on_fail": "O palácio segue só pedra",
+  "briefing": "O Silbern subiu inteiro de pedra branca na manhã do dia 23 da primavera: muralha, cinco torres, pátio de armas, salão de colunas, duas alas, torre de menagem. Por dentro, só pedra: faltam portas, vidros, móveis, água e gente. A guilda dos pedreiros da Pedreira, de mestre Dorn, é quem faz obra de pedra no Vale."
+}

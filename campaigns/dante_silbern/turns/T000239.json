@@ -1,0 +1,68 @@
+{
+  "turn": "T000239",
+  "session": "S0006",
+  "base_revision": 235,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "Mesa: o fio do tributo atualizado (o relógio do Barão Walter fechou)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Mesa: o gancho do fio do tributo segue o mapa político"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "World: Walter apoia Hilda; o tributo mais alto depende de Hilda herdar",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_tributo].hook",
+      "value": "O Barão Walter já escolheu o lado: apostou na princesa Hilda (relógio 'Escolher o lado' fechado no mapa político). Se Hilda herdar, ele sobe a visconde e a estrada de Ars, com a taverna de Hans e Marta, paga mais tributo",
+      "reason": "o gancho dizia que ele ainda apostava; o relógio dele fechou com o apoio a fac_partido_hilda"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 236,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T00:21:16+00:00",
+  "seal": "ab4f08b46cb1f62f4c9a8e55c30d4ac51664a3bd6e3936d17ea7c8b160ee644e"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "quest_vale_guarda",
+  "title": "A guarda do Vale",
+  "type": "domain",
+  "rank": "C",
+  "giver": null,
+  "status": "open",
+  "accepted_by": "pc_dante",
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Escolher quem comanda a guarda do Vale",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Reunir e pagar a guarda própria do Vale",
+      "done": false
+    },
+    {
+      "id": "o3",
+      "text": "A guarda do Vale de pé antes de os 40 da Coroa saírem",
+      "done": false
+    }
+  ],
+  "deadline_day": 162110,
+  "reward": {
+    "copper": 0,
+    "other": []
+  },
+  "on_ignore": "No dia 21 do verão os 40 guardas da Coroa saem (SCH0017) e o Vale fica com a vigia de voluntários de Ponte Alta",
+  "on_fail": "O Vale fica sem guarda: estrada, vau e povoados por conta de voluntários",
+  "briefing": "Pelo tratado de 21 da primavera, os 40 guardas da Coroa chegam com o arauto no dia 43 (SCH0026) e saem no máximo no dia 21 do verão (SCH0017). A ficha do Vale prevê 200.000 cobres por estação para guarda e abastecimento; hoje a guarda é 0. Rolf tem a defesa só até o fim da primavera. Em Ponte Alta, Bram, ex-mercenário, já faz uma vigia de doze voluntários pagos em comida."
+}

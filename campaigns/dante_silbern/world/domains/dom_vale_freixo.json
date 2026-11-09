@@ -47,7 +47,14 @@
     "leva": 0,
     "nota": "os 40 guardas no Vale são da Coroa e ficam no máximo uma estação pelo tratado (T000178)"
   },
-  "faccoes_internas": [],
+  "faccoes_internas": [
+    "Lavradores dos campos (Freixo e Salgueiro; regedora Liesel): dão 405.000 da renda; querem imposto baixo, divisas em paz e juiz que já conhecem; nunca viram o senhor novo",
+    "Pedreiros da Pedreira (mestre Dorn): vivem de obra; o Silbern subiu sem eles, e por dentro ainda é só pedra",
+    "Moleiros e oficinas de Moinho (Klara, do moinho grande): dão 33.750 da renda; cobram a moagem e sabem quanto cada família colhe",
+    "Barqueiros e carreteiros de Ponte Alta (vigia de Bram): dão a maior parte dos 67.500 da passagem; com a ponte de Freixo à espera de conserto, as carroças dão a volta por Ponte Alta e pagam a eles",
+    "A capela de Milis em Freixo (padre Lorenz): a fé do reino no Vale; o padre escreve ao bispo uma vez por estação o que vê na paróquia",
+    "As nove famílias em servidão por dívida: livres de direito desde o dia 21, ainda não sabem (arauto no dia 43)"
+  ],
   "vizinhos": {
     "coroa_asura": "amigavel"
   },
@@ -73,6 +80,14 @@
       "pasta": "defesa",
       "traco": "prático",
       "origem_da_confianca": "Rei do Norte vencido por Gerard e curado por Dante; anda com os Quincy até o fim da primavera; aceitou a pasta como trabalho temporário (T000180)",
+      "verba_estacao_copper": 0,
+      "delegacao": "verba"
+    },
+    {
+      "npc": "npc_hans",
+      "pasta": "fazenda",
+      "traco": "prático",
+      "origem_da_confianca": "pai de Dante; nomeado na fazenda por carta no dia 21 (E000362) e já cota mantimentos em nome da fazenda do Vale (E000401)",
       "verba_estacao_copper": 0,
       "delegacao": "verba"
     }
@@ -139,5 +154,6 @@
       "aprovacao": 50,
       "devocao": 0
     }
-  }
+  },
+  "regente": "npc_marta"
 }

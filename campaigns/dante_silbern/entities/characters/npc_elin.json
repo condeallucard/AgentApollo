@@ -1,0 +1,93 @@
+{
+  "id": "npc_elin",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Elin",
+    "aliases": [],
+    "race": "race_elfo",
+    "sex": "f",
+    "birth": {
+      "year": 330,
+      "season": "verao",
+      "day": 17
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Elfa de cabelo verde-claro, da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco; orelhas longas e pontudas, com três argolas de osso na esquerda; pele clara e bronzeada de serra; rosto anguloso de maçãs altas e queixo fino; olhos cinza-prata, muito parados, que piscam pouco; uma cicatriz curta e branca cortando a sobrancelha direita",
+    "build": "1,75 m, comprida, de cintura muito fina e costas fortes de puxar arco; seios extremamente grandes, pesados e altos, raros até entre as humanas e mais ainda entre as elfas, que forçam os cordões do gibão curto de couro e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braço esquerdo e ombro direito mais grossos que o resto; pernas compridas e secas de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+    "marks": [
+      "três argolas de osso na orelha esquerda",
+      "uma cicatriz curta e branca cortando a sobrancelha direita",
+      "calos duros nas pontas de três dedos da mão direita, da corda do arco"
+    ],
+    "outfit": "gibão curto de couro de cervo, verde-musgo, sem mangas, sobre camisa de linho cinza; calça de couro justa; botas moles de caçador até o joelho; protetor de couro no antebraço esquerdo; arco longo de teixo e aljava de penas cinzentas nas costas",
+    "personality": "Calada, orgulhosa da pontaria e impaciente com quem fala demais; curiosa de qualquer coisa que voe longe; ri de verdade só quando acerta um tiro difícil",
+    "voice": "Baixa e clara, com sotaque da floresta do sul; frases curtas, quase sempre sem sujeito",
+    "background": "Elfa caçadora que mora sozinha numa cabana no alto da serra ao norte de Freixo há quarenta anos; vende peles e carne de cabra-montesa na feira de Freixo. Saiu da aldeia dela na Grande Floresta por não aceitar o noivo que os anciãos escolheram. Atira com o arco mais longe do que qualquer caçador do Vale já viu, e às vezes sente a mana da flecha antes de soltar. Da serra, viu o palácio branco subir no ombro de pedra abaixo da cabana dela",
+    "wants": "Um arco que alcance o que ela vê, e ninguém mandando nela",
+    "wound": "Os anciãos da aldeia dela a deram como morta; ela não volta",
+    "topics": [
+      "arco e caça",
+      "a serra ao norte de Freixo",
+      "a Grande Floresta",
+      "bichos que voam"
+    ],
+    "stance": {
+      "admira": "quem acerta o que mira, de primeira",
+      "nao_suporta": "quem decide por ela"
+    },
+    "social_category": "comum",
+    "apparent_age": 27,
+    "body": "Pele clara, bronzeada só no rosto, nos braços e nas canelas; a faixa de linho deixa uma marca vermelha em volta do peito; seios extremamente grandes e pesados, de aréolas largas e redondas, cor de pêssego, e mamilos rosados e grossos; ventre liso e duro, com a linha dos músculos à vista; costas fortes, com o ombro direito mais grosso; uma cicatriz em meia-lua de dente de lobo no quadril esquerdo; pelos verde-claros, ralos e finos, entre as pernas",
+    "desire_match": "SIM (excepcional)",
+    "pc_interest": "nem_nota"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 16,
+      "VIT": 12,
+      "INT": 12,
+      "CON": 13,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 200,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 13,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vale_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

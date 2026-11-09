@@ -1,0 +1,27 @@
+{
+  "npc": "npc_liesel",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que as divisas do Vale fiquem onde estão",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que o senhor novo não mande juiz de fora",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Julgar as divisas de Salgueiro como sempre; ouvir o que se diz do senhor novo"
+  ],
+  "mood": "seca, à espera de ver o senhor novo",
+  "trajectory": {
+    "procura": "Ver o senhor novo julgar ou prometer diante de testemunha; se a palavra dele valer, ela, que nunca quis homem de passagem, quer ficar perto dele e não diz: aparece onde ele estiver com um assunto de divisa na mão",
+    "evita": "Pedir, e mostrar o que quer antes de ele provar a palavra",
+    "oferece": "O julgamento do Vale e a memória de cada divisa"
+  }
+}

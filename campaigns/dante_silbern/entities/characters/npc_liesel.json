@@ -1,0 +1,93 @@
+{
+  "id": "npc_liesel",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Liesel",
+    "aliases": [],
+    "race": "race_mestico",
+    "sex": "f",
+    "birth": {
+      "year": 330,
+      "season": "outono",
+      "day": 12
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Meia-elfa: cabelo cor de palha, liso e grosso, preso numa trança única que bate na cintura, com dois fios brancos nas têmporas; orelhas compridas e meio pontudas, que ela não esconde; pele clara cheia de sardas de sol no nariz e nos ombros; rosto comprido de queixo firme; olhos verde-musgo, fundos, com pés de galinha de quem aperta a vista no campo; boca larga que sorri pouco e de lado",
+    "build": "1,72 m, magra de cintura e de ombros largos de quem puxou arado; seios extremamente grandes, pesados e altos, que o corpete de couro amarrado na frente mal segura e que balançam no passo comprido dela pelo sulco; quadril estreito; braços compridos e secos, mãos grandes e calejadas, unhas curtas com terra na beira",
+    "marks": [
+      "sardas de sol nos ombros e no nariz",
+      "uma cicatriz branca e fina atravessando a palma da mão esquerda (uma foice, aos vinte anos)",
+      "dois fios brancos nas têmporas, numa trança cor de palha"
+    ],
+    "outfit": "vestido de lã cor de ferrugem, com corpete de couro gasto amarrado na frente e as mangas arregaçadas; avental de linho cru; botas de cano baixo; uma vara de marcar terreno, de freixo, sempre à mão",
+    "personality": "Paciente, teimosa e justa até a secura; ouve as duas partes até o fim e não muda o veredito por choro nem por dinheiro; tem pouca graça para nobres",
+    "voice": "Seca e lenta, de vogais compridas do campo; fala pouco e termina a frase antes de ouvir resposta",
+    "background": "Meia-elfa (mestiça de elfo e humano), regedora de Salgueiro há mais de sessenta anos, escolhida de novo a cada geração porque ninguém lembra de uma decisão dela que tenha sido desfeita. Resolve brigas de marco de campo, de água e de herança com a vara de freixo e a memória: sabe onde estava cada pedra de divisa antes de os pais dos lavradores de hoje nascerem. A Coroa nunca mandou juiz ao Vale; quem julgava era ela",
+    "wants": "Que as divisas fiquem onde estão e que o senhor novo não mande juiz de fora para desfazer o que ela decidiu",
+    "wound": "Viu três gerações de Salgueiro morrerem antes dela e ainda tem o rosto de quarenta e cinco anos; não gosta de falar de quanto tempo vai durar",
+    "topics": [
+      "divisas e marcos de campo",
+      "as famílias de Salgueiro",
+      "quem deve a quem no Vale",
+      "a água dos canais"
+    ],
+    "stance": {
+      "admira": "quem cumpre a palavra dada diante de testemunha",
+      "nao_suporta": "quem desfaz julgamento com ouro"
+    },
+    "social_category": "comum",
+    "apparent_age": 45,
+    "body": "Rosto, braços e colo queimados de sol até a linha do corpete; abaixo, pele muito clara, quase branca, com sardas que rareiam no vale entre os seios; seios extremamente grandes e pesados, de aréolas largas e redondas, rosa-claras, e mamilos rosados e salientes; marca vermelha do corpete embaixo dos seios e na cintura; ventre liso e seco; costas magras de ombros largos, com as escápulas aparecendo; pelos cor de palha, ralos, entre as pernas; uma cicatriz antiga e clara de queda no joelho direito",
+    "desire_match": "SIM",
+    "pc_interest": "quer"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_salgueiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

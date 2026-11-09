@@ -1,0 +1,90 @@
+{
+  "id": "npc_dorn",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Dorn",
+    "aliases": [],
+    "race": "race_anao",
+    "sex": "m",
+    "birth": {
+      "year": 360,
+      "season": "inverno",
+      "day": 28
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Anão de barba cinza-chumbo cortada rente em quadrado, sem tranças; cabeça raspada coberta de pó de pedra que nunca sai das rugas; sobrancelhas brancas de pó; olhos castanhos pequenos e duros; nariz chato; dois dentes da frente de ferro",
+    "build": "1,30 m, atarracado, pescoço grosso e ombros caídos de carregar bloco; braços curtos e enormes, mãos com dedos tortos de martelo e cinzel",
+    "marks": [
+      "dois dentes da frente de ferro",
+      "o dedo mínimo da mão esquerda faltando da segunda falange",
+      "pó de pedra branco entranhado nas rugas do rosto"
+    ],
+    "outfit": "camisa de lã sem mangas, cinzenta de pó; avental de couro com bolsos de cinzel; calça de lona; botas de bico de ferro; um prumo de chumbo pendurado no cinto",
+    "personality": "Calado, desconfiado de obra que não viu nascer, orgulhoso da guilda; mede tudo com o olho antes de falar e não elogia o que não pode pôr a mão",
+    "voice": "Grave e curta, de quem fala por cima de serra de pedra; responde com uma palavra quando dá",
+    "background": "Mestre da guilda dos pedreiros da Pedreira, a aldeia que corta a pedra do Vale: a capela de Freixo, a ponte de Freixo e os moinhos saíram da mão do pai dele. Vive de obra; o Vale nunca teve senhor que encomendasse obra grande",
+    "wants": "Obra grande para a guilda, que dê de comer às famílias da Pedreira por anos",
+    "wound": "Perdeu o dedo e o irmão no desabamento da frente norte da pedreira, há doze anos",
+    "topics": [
+      "pedra e corte",
+      "obras do Vale",
+      "a guilda da Pedreira",
+      "a ponte de Freixo"
+    ],
+    "stance": {
+      "admira": "obra bem assentada, de quem quer que seja",
+      "nao_suporta": "quem chama pedra de pedra sem olhar o veio"
+    },
+    "social_category": "comum",
+    "apparent_age": 50
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 16,
+      "AGI": 8,
+      "VIT": 16,
+      "INT": 12,
+      "CON": 13,
+      "CAR": 9
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 16,
+      "current": 16
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_aldeia_pedreira",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

@@ -1,0 +1,1065 @@
+{
+  "turn": "T000238",
+  "session": "S0006",
+  "base_revision": 234,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "Autor: NPCs do Vale que possam entrar no governo, o povo do Vale e o que falta na campanha",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Mesa (pedido do autor): gente do Vale que possa entrar no governo, o povo do Vale por interesse, missões dos problemas abertos e o estado velho corrigido"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "World: cinco pessoas do Vale com ficha (Liesel, Dorn, Bram, Klara, padre Lorenz), ainda não apresentadas a Dante; nomear é do jogador, depois de cada uma aparecer em cena (gm/domain.md, Ministros). Hans na fazenda e Marta regente, já nomeados em E000362, entram na ficha do Vale. Duas missões de domínio: a guarda (prazo SCH0017) e o Silbern por dentro",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_liesel.json",
+      "value": {
+        "id": "npc_liesel",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Liesel",
+          "aliases": [],
+          "race": "race_mestico",
+          "sex": "f",
+          "birth": {
+            "year": 330,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Meia-elfa: cabelo cor de palha, liso e grosso, preso numa trança única que bate na cintura, com dois fios brancos nas têmporas; orelhas compridas e meio pontudas, que ela não esconde; pele clara cheia de sardas de sol no nariz e nos ombros; rosto comprido de queixo firme; olhos verde-musgo, fundos, com pés de galinha de quem aperta a vista no campo; boca larga que sorri pouco e de lado",
+          "build": "1,72 m, magra e de ombros largos de quem puxou arado; seios médios e firmes sob o corpete; quadril estreito; braços compridos e secos, mãos grandes e calejadas, unhas curtas com terra na beira",
+          "marks": [
+            "sardas de sol nos ombros e no nariz",
+            "uma cicatriz branca e fina atravessando a palma da mão esquerda (uma foice, aos vinte anos)",
+            "dois fios brancos nas têmporas, numa trança cor de palha"
+          ],
+          "outfit": "vestido de lã cor de ferrugem, com corpete de couro gasto amarrado na frente e as mangas arregaçadas; avental de linho cru; botas de cano baixo; uma vara de marcar terreno, de freixo, sempre à mão",
+          "personality": "Paciente, teimosa e justa até a secura; ouve as duas partes até o fim e não muda o veredito por choro nem por dinheiro; tem pouca graça para nobres",
+          "voice": "Seca e lenta, de vogais compridas do campo; fala pouco e termina a frase antes de ouvir resposta",
+          "background": "Meia-elfa (mestiça de elfo e humano), regedora de Salgueiro há mais de sessenta anos, escolhida de novo a cada geração porque ninguém lembra de uma decisão dela que tenha sido desfeita. Resolve brigas de marco de campo, de água e de herança com a vara de freixo e a memória: sabe onde estava cada pedra de divisa antes de os pais dos lavradores de hoje nascerem. A Coroa nunca mandou juiz ao Vale; quem julgava era ela",
+          "wants": "Que as divisas fiquem onde estão e que o senhor novo não mande juiz de fora para desfazer o que ela decidiu",
+          "wound": "Viu três gerações de Salgueiro morrerem antes dela e ainda tem o rosto de quarenta e cinco anos; não gosta de falar de quanto tempo vai durar",
+          "topics": [
+            "divisas e marcos de campo",
+            "as famílias de Salgueiro",
+            "quem deve a quem no Vale",
+            "a água dos canais"
+          ],
+          "stance": {
+            "admira": "quem cumpre a palavra dada diante de testemunha",
+            "nao_suporta": "quem desfaz julgamento com ouro"
+          },
+          "social_category": "comum",
+          "apparent_age": 45,
+          "body": "Rosto, braços e colo queimados de sol até a linha do corpete; abaixo, pele muito clara, quase branca, com sardas que rareiam no peito; seios médios e firmes, de aréolas pequenas e redondas, rosa-claras, e mamilos pequenos; ventre liso e seco, com a marca rosada do corpete na cintura; costas magras de ombros largos, com as escápulas aparecendo; pelos cor de palha, ralos, entre as pernas; uma cicatriz antiga e clara de queda no joelho direito",
+          "desire_match": "SIM",
+          "pc_interest": "quer"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 80,
+            "max": 80,
+            "category": "media"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_salgueiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "candidata do Vale a pasta (justiça): regedora que já julga Salgueiro; pedido do autor de NPCs que possam entrar no governo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_dorn.json",
+      "value": {
+        "id": "npc_dorn",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Dorn",
+          "aliases": [],
+          "race": "race_anao",
+          "sex": "m",
+          "birth": {
+            "year": 360,
+            "season": "inverno",
+            "day": 28
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Anão de barba cinza-chumbo cortada rente em quadrado, sem tranças; cabeça raspada coberta de pó de pedra que nunca sai das rugas; sobrancelhas brancas de pó; olhos castanhos pequenos e duros; nariz chato; dois dentes da frente de ferro",
+          "build": "1,30 m, atarracado, pescoço grosso e ombros caídos de carregar bloco; braços curtos e enormes, mãos com dedos tortos de martelo e cinzel",
+          "marks": [
+            "dois dentes da frente de ferro",
+            "o dedo mínimo da mão esquerda faltando da segunda falange",
+            "pó de pedra branco entranhado nas rugas do rosto"
+          ],
+          "outfit": "camisa de lã sem mangas, cinzenta de pó; avental de couro com bolsos de cinzel; calça de lona; botas de bico de ferro; um prumo de chumbo pendurado no cinto",
+          "personality": "Calado, desconfiado de obra que não viu nascer, orgulhoso da guilda; mede tudo com o olho antes de falar e não elogia o que não pode pôr a mão",
+          "voice": "Grave e curta, de quem fala por cima de serra de pedra; responde com uma palavra quando dá",
+          "background": "Mestre da guilda dos pedreiros da Pedreira, a aldeia que corta a pedra do Vale: a capela de Freixo, a ponte de Freixo e os moinhos saíram da mão do pai dele. Vive de obra; o Vale nunca teve senhor que encomendasse obra grande",
+          "wants": "Obra grande para a guilda, que dê de comer às famílias da Pedreira por anos",
+          "wound": "Perdeu o dedo e o irmão no desabamento da frente norte da pedreira, há doze anos",
+          "topics": [
+            "pedra e corte",
+            "obras do Vale",
+            "a guilda da Pedreira",
+            "a ponte de Freixo"
+          ],
+          "stance": {
+            "admira": "obra bem assentada, de quem quer que seja",
+            "nao_suporta": "quem chama pedra de pedra sem olhar o veio"
+          },
+          "social_category": "comum",
+          "apparent_age": 50
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 16,
+            "AGI": 8,
+            "VIT": 16,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 9
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 16,
+            "current": 16
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_aldeia_pedreira",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "candidato do Vale a pasta (obras): mestre da guilda dos pedreiros da Pedreira"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bram.json",
+      "value": {
+        "id": "npc_bram",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bram",
+          "aliases": [],
+          "race": "race_bestial",
+          "sex": "m",
+          "birth": {
+            "year": 414,
+            "season": "verao",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Homem-fera de sangue de lobo: orelhas cinzentas em pé no alto da cabeça, a esquerda rasgada na ponta; cabelo cinza-escuro curto e eriçado; rosto humano de maxilar largo, com barba rala e grisalha; olhos âmbar de pupila redonda; caninos um pouco maiores que os de humano",
+          "build": "1,88 m, comprido e enxuto, ombros largos e cintura fina; pernas compridas de corredor; braços com cicatrizes finas de lâmina; a cauda cinza, grossa, baixa quando ele está atento",
+          "marks": [
+            "a orelha esquerda rasgada na ponta",
+            "três cicatrizes finas e paralelas no antebraço direito",
+            "um anel de cobre de mercenário no polegar"
+          ],
+          "outfit": "gibão de couro gasto sobre camisa de linho; calça de lã escura; botas de marcha; espada curta de mercenário na cintura e uma lança de vigia encostada onde ele estiver",
+          "personality": "Prático, de pouca conversa e de muita conta; faz o que manda o contrato e diz o que pensa do contrato; não gosta de quem bebe na vigia",
+          "voice": "Baixa e rouca, com um rosnado no fundo quando discorda",
+          "background": "Mercenário de companhia do porto do leste por quinze anos; largou a companhia quando o capitão vendeu o grupo a quem pagava mais que o combinado. Casou com uma barqueira de Ponte Alta e ficou. Desde que a ponte de Freixo espera conserto e as carroças dão a volta por Ponte Alta, organiza com os barqueiros uma vigia de doze voluntários para a estrada e o vau, paga em comida",
+          "wants": "Uma guarda de verdade no Vale, com soldo, que não dependa de voluntário cansado",
+          "wound": "O capitão que vendeu a companhia; Bram não confia em quem promete soldo antes de mostrar o cofre",
+          "topics": [
+            "vigia e estrada",
+            "mercenários do leste",
+            "os barqueiros de Ponte Alta",
+            "quem passa pelo vau"
+          ],
+          "stance": {
+            "admira": "quem paga o combinado no dia",
+            "nao_suporta": "quem vende os seus"
+          },
+          "social_category": "comum",
+          "apparent_age": 36
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 15,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 14,
+            "current": 14
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_ponte_alta",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "candidato do Vale à guarda: ex-mercenário que já faz a vigia de Ponte Alta"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_klara.json",
+      "value": {
+        "id": "npc_klara",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Klara",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 416,
+            "season": "primavera",
+            "day": 40
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humana de cabelo castanho-escuro, cacheado e cheio, preso num lenço azul com cachos escapando na nuca; pele morena clara, corada nas maçãs; rosto redondo, de queixo pequeno e nariz arrebitado; olhos castanho-mel, rápidos; uma pinta escura acima do lábio, à direita",
+          "build": "1,60 m, cheia de corpo e de cintura marcada; seios grandes e pesados, presos alto no corpete; quadril largo; braços roliços e fortes de carregar saco de farinha; mãos pequenas, com manchas de tinta no dedo médio direito",
+          "marks": [
+            "uma pinta escura acima do lábio, à direita",
+            "manchas de tinta no dedo médio da mão direita",
+            "um anel de casamento de cobre pendurado num cordão no pescoço"
+          ],
+          "outfit": "vestido de lã verde-escura com corpete de couro marrom e avental branco empoado de farinha; lenço azul na cabeça; tamancos de madeira; um livro de contas costurado à mão no bolso do avental",
+          "personality": "Esperta, de língua rápida e riso alto; faz conta de cabeça mais depressa do que o freguês fala; não deixa ninguém ser roubado na moagem, nem ela mesma",
+          "voice": "Viva e cantada, alta, de quem fala por cima da roda do moinho",
+          "background": "Viúva do moleiro de Moinho há três anos; ficou com o moinho grande e com o livro dele, e o moinho rende mais com ela do que rendia com o marido. Sabe de cor quanto cada família do Vale mói por estação, logo quanto colhe e quanto pode pagar",
+          "wants": "Manter o moinho no nome dela, sem cunhado nem senhor que o tome por ela ser viúva",
+          "wound": "O cunhado tentou tomar o moinho pela lei do morto e só desistiu porque Liesel, de Salgueiro, julgou a favor dela",
+          "topics": [
+            "moagem e farinha",
+            "quanto cada família colhe",
+            "contas e pesos",
+            "o moinho de Moinho"
+          ],
+          "stance": {
+            "admira": "quem paga certo e cobra certo",
+            "nao_suporta": "quem rouba no peso"
+          },
+          "social_category": "comum",
+          "apparent_age": 34,
+          "body": "Pele morena clara e lisa, mais clara onde o vestido cobre; seios grandes e pesados, macios, de aréolas largas e redondas, castanho-escuras, e mamilos grossos castanho-escuros; marcas finas e prateadas de estria nos lados dos seios e no quadril; barriga macia e redonda abaixo do umbigo; quadril largo e coxas cheias; pelos castanho-escuros, fartos, entre as pernas; uma mancha de nascença cor de café do tamanho de uma moeda na nádega esquerda",
+          "desire_match": "NÃO",
+          "pc_interest": "quer"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 15,
+            "CON": 11,
+            "CAR": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_aldeia_moinho",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "candidata do Vale a intendente em Freixo (braço da fazenda de Hans, que está em Ars): viúva do moinho grande, sabe quanto cada família colhe"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lorenz.json",
+      "value": {
+        "id": "npc_lorenz",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lorenz",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 388,
+            "season": "inverno",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humano velho de cabelo branco ralo, cortado curto, com a coroa da cabeça calva; barba branca curta e bem aparada; rosto magro e comprido de pele fina, manchada de sol nas têmporas; olhos azul-desbotados, míopes, que ele aperta para enxergar longe; nariz comprido e fino",
+          "build": "1,70 m, magro e um pouco curvado; mãos finas de dedos compridos e juntas grossas de frio",
+          "marks": [
+            "um pingente de Milis de madeira escura, gasto pelo dedo",
+            "a ponta do nariz sempre vermelha de frio",
+            "juntas inchadas nos dedos das mãos"
+          ],
+          "outfit": "batina de lã cinza remendada nos cotovelos, com cordão branco na cintura; sandálias de couro com meias de lã; um manto escuro velho por cima",
+          "personality": "Manso, paciente e curioso; gosta de gente e de ouvir confissão mais que de pregar; tem medo de bispo, não de senhor",
+          "voice": "Baixa e trêmula, de quem reza mais do que fala; pausa no meio das frases para achar a palavra",
+          "background": "Padre da capela de Freixo há trinta anos, mandado pela diocese; batizou metade do Vale, enterrou a outra metade e escreve uma vez por estação ao bispo o que se passa na paróquia. Da porta da capela, ao lado da torre do sino, viu o palácio branco subir na manhã do dia 23",
+          "wants": "Que o rebanho dele fique em paz e coma, seja qual for o senhor",
+          "wound": "A carta de cada estação ao bispo: ele escreve o que vê, porque sempre escreveu, e não sabe o que o bispo faz com ela",
+          "topics": [
+            "a capela e a fé de Milis",
+            "batizados, casamentos e enterros do Vale",
+            "as famílias de Freixo",
+            "a diocese e o bispo"
+          ],
+          "stance": {
+            "admira": "quem dá de comer ao pobre sem pedir nada",
+            "teme": "o que a Igreja não conhece"
+          },
+          "social_category": "comum",
+          "apparent_age": 62
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 8,
+            "VIT": 9,
+            "INT": 14,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 8,
+            "current": 8
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "o padre da capela de Freixo (loc_vila_freixo: torre do sino encostada numa capela), cabeça da fé do Vale"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_vale_guarda.json",
+      "value": {
+        "id": "quest_vale_guarda",
+        "title": "A guarda do Vale",
+        "type": "domain",
+        "rank": "C",
+        "giver": null,
+        "status": "open",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Escolher quem comanda a guarda do Vale",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Reunir e pagar a guarda própria do Vale",
+            "done": false
+          },
+          {
+            "id": "o3",
+            "text": "A guarda do Vale de pé antes de os 40 da Coroa saírem",
+            "done": false
+          }
+        ],
+        "deadline_day": 162110,
+        "reward": {
+          "copper": 0,
+          "other": []
+        },
+        "on_ignore": "No dia 21 do verão os 40 guardas da Coroa saem (SCH0017) e o Vale fica com a vigia de voluntários de Ponte Alta",
+        "on_fail": "O Vale fica sem guarda: estrada, vau e povoados por conta de voluntários",
+        "briefing": "Pelo tratado de 21 da primavera, os 40 guardas da Coroa chegam com o arauto no dia 43 (SCH0026) e saem no máximo no dia 21 do verão (SCH0017). A ficha do Vale prevê 200.000 cobres por estação para guarda e abastecimento; hoje a guarda é 0. Rolf tem a defesa só até o fim da primavera. Em Ponte Alta, Bram, ex-mercenário, já faz uma vigia de doze voluntários pagos em comida."
+      },
+      "reason": "problema aberto do domínio com prazo do tratado (SCH0017)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_silbern_dentro.json",
+      "value": {
+        "id": "quest_silbern_dentro",
+        "title": "O Silbern por dentro",
+        "type": "domain",
+        "rank": "C",
+        "giver": null,
+        "status": "open",
+        "accepted_by": "pc_dante",
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Portas e vidros",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Água no palácio",
+            "done": false
+          },
+          {
+            "id": "o3",
+            "text": "Móveis e cozinha",
+            "done": false
+          },
+          {
+            "id": "o4",
+            "text": "Gente que more e trabalhe no Silbern",
+            "done": false
+          }
+        ],
+        "deadline_day": null,
+        "reward": {
+          "copper": 0,
+          "other": []
+        },
+        "on_ignore": "O Silbern fica de pé e vazio no ombro da serra, à vista do rio",
+        "on_fail": "O palácio segue só pedra",
+        "briefing": "O Silbern subiu inteiro de pedra branca na manhã do dia 23 da primavera: muralha, cinco torres, pátio de armas, salão de colunas, duas alas, torre de menagem. Por dentro, só pedra: faltam portas, vidros, móveis, água e gente. A guilda dos pedreiros da Pedreira, de mestre Dorn, é quem faz obra de pedra no Vale."
+      },
+      "reason": "problema aberto do domínio: o Silbern vazio"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "faccoes_internas",
+      "value": [
+        "Lavradores dos campos (Freixo e Salgueiro; regedora Liesel): dão 405.000 da renda; querem imposto baixo, divisas em paz e juiz que já conhecem; nunca viram o senhor novo",
+        "Pedreiros da Pedreira (mestre Dorn): vivem de obra; o Silbern subiu sem eles, e por dentro ainda é só pedra",
+        "Moleiros e oficinas de Moinho (Klara, do moinho grande): dão 33.750 da renda; cobram a moagem e sabem quanto cada família colhe",
+        "Barqueiros e carreteiros de Ponte Alta (vigia de Bram): dão a maior parte dos 67.500 da passagem; com a ponte de Freixo à espera de conserto, as carroças dão a volta por Ponte Alta e pagam a eles",
+        "A capela de Milis em Freixo (padre Lorenz): a fé do reino no Vale; o padre escreve ao bispo uma vez por estação o que vê na paróquia",
+        "As nove famílias em servidão por dívida: livres de direito desde o dia 21, ainda não sabem (arauto no dia 43)"
+      ],
+      "reason": "o povo do Vale por interesse, a partir das fontes de renda e dos povoados do cadastro"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "ministros",
+      "value": {
+        "npc": "npc_hans",
+        "pasta": "fazenda",
+        "traco": "prático",
+        "origem_da_confianca": "pai de Dante; nomeado na fazenda por carta no dia 21 (E000362) e já cota mantimentos em nome da fazenda do Vale (E000401)",
+        "verba_estacao_copper": 0,
+        "delegacao": "verba"
+      },
+      "reason": "Hans foi nomeado na fazenda em E000362 e já age como fazenda (E000401); faltava na ficha"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "regente",
+      "value": "npc_marta",
+      "reason": "Marta foi nomeada regente por ora em E000362; faltava na ficha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_vila_salgueiro.json",
+      "path": "state",
+      "value": "Vila de lavradores do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto da Coroa no dia 43). A regedora Liesel julga as divisas e a água dos canais",
+      "reason": "o estado dizia 'ainda não concedido a Dante', velho desde o tratado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_vila_ponte_alta.json",
+      "path": "state",
+      "value": "Vila de barqueiros e carreteiros do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto no dia 43). Com a ponte de Freixo à espera de conserto, as carroças dão a volta pela ponte daqui; Bram faz a vigia do vau e da estrada com doze voluntários",
+      "reason": "o estado dizia 'ainda não concedido a Dante', velho desde o tratado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_aldeia_moinho.json",
+      "path": "state",
+      "value": "Aldeia dos moinhos e oficinas do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto no dia 43). O moinho grande é de Klara, viúva do moleiro",
+      "reason": "o estado dizia 'ainda não concedido a Dante', velho desde o tratado"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_aldeia_pedreira.json",
+      "path": "state",
+      "value": "Aldeia dos pedreiros do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto no dia 43). A guilda dos pedreiros de mestre Dorn corta a pedra do Vale",
+      "reason": "o estado dizia 'ainda não concedido a Dante', velho desde o tratado"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_klara.json",
+      "value": {
+        "from": "npc_klara",
+        "edges": [
+          {
+            "to": "npc_liesel",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que Liesel siga julgando o Vale, porque foi o julgamento dela que deixou o moinho no nome de Klara",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "o laço que a ficha de Klara cita: Liesel julgou o moinho a favor dela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.build",
+      "value": "1,72 m, magra de cintura e de ombros largos de quem puxou arado; seios extremamente grandes, pesados e altos, que o corpete de couro amarrado na frente mal segura e que balançam no passo comprido dela pelo sulco; quadril estreito; braços compridos e secos, mãos grandes e calejadas, unhas curtas com terra na beira",
+      "reason": "o dado do gosto deu SIM (T000238): o corpo tem o gosto no grau da faixa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.body",
+      "value": "Rosto, braços e colo queimados de sol até a linha do corpete; abaixo, pele muito clara, quase branca, com sardas que rareiam no vale entre os seios; seios extremamente grandes e pesados, de aréolas largas e redondas, rosa-claras, e mamilos rosados e salientes; marca vermelha do corpete embaixo dos seios e na cintura; ventre liso e seco; costas magras de ombros largos, com as escápulas aparecendo; pelos cor de palha, ralos, entre as pernas; uma cicatriz antiga e clara de queda no joelho direito",
+      "reason": "o dado do gosto deu SIM (T000238)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_liesel.json",
+      "value": {
+        "npc": "npc_liesel",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que as divisas do Vale fiquem onde estão",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que o senhor novo não mande juiz de fora",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Julgar as divisas de Salgueiro como sempre; ouvir o que se diz do senhor novo"
+        ],
+        "mood": "seca, à espera de ver o senhor novo",
+        "trajectory": {
+          "procura": "Ver o senhor novo julgar ou prometer diante de testemunha; se a palavra dele valer, ela, que nunca quis homem de passagem, quer ficar perto dele e não diz: aparece onde ele estiver com um assunto de divisa na mão",
+          "evita": "Pedir, e mostrar o que quer antes de ele provar a palavra",
+          "oferece": "O julgamento do Vale e a memória de cada divisa"
+        }
+      },
+      "reason": "objetivos e intenção de quem nasce no Vale (T000238); a trajetória vem do dado do interesse quando ele deu quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_dorn.json",
+      "value": {
+        "npc": "npc_dorn",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Obra grande para a guilda da Pedreira",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Dar de comer às famílias da Pedreira",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Cortar a pedra da estação e saber quem ergueu o palácio sem a guilda"
+        ],
+        "mood": "desconfiado"
+      },
+      "reason": "objetivos e intenção de quem nasce no Vale (T000238); a trajetória vem do dado do interesse quando ele deu quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_bram.json",
+      "value": {
+        "npc": "npc_bram",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Uma guarda de verdade no Vale, com soldo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Manter a vigia do vau e da estrada",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Fazer a vigia de Ponte Alta com os doze voluntários"
+        ],
+        "mood": "cansado, de olho no vau"
+      },
+      "reason": "objetivos e intenção de quem nasce no Vale (T000238); a trajetória vem do dado do interesse quando ele deu quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_klara.json",
+      "value": {
+        "npc": "npc_klara",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Manter o moinho no nome dela",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que ninguém roube no peso",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Moer a farinha da estação e fechar o livro do moinho"
+        ],
+        "mood": "animada, contando sacos",
+        "trajectory": {
+          "procura": "Chegar ao senhor pelo livro de contas: levar ela mesma a conta do moinho a ele e ficar para conversar; viúva há três anos, quer a noite e diz isso rindo, quando ele der abertura",
+          "evita": "Que tomem o moinho dela e que a tratem como viúva a proteger",
+          "oferece": "Quanto cada família do Vale colhe e pode pagar, e a farinha do Silbern"
+        }
+      },
+      "reason": "objetivos e intenção de quem nasce no Vale (T000238); a trajetória vem do dado do interesse quando ele deu quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lorenz.json",
+      "value": {
+        "npc": "npc_lorenz",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o rebanho fique em paz e coma, seja qual for o senhor",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Escrever ao bispo a carta da estação",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Entender o que é o palácio branco e a cruz de cinco pontas"
+        ],
+        "mood": "assustado e curioso"
+      },
+      "reason": "objetivos e intenção de quem nasce no Vale (T000238); a trajetória vem do dado do interesse quando ele deu quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_elin.json",
+      "value": {
+        "id": "npc_elin",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Elin",
+          "aliases": [],
+          "race": "race_elfo",
+          "sex": "f",
+          "birth": {
+            "year": 330,
+            "season": "verao",
+            "day": 17
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Elfa de cabelo verde-claro, da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco; orelhas longas e pontudas, com três argolas de osso na esquerda; pele clara e bronzeada de serra; rosto anguloso de maçãs altas e queixo fino; olhos cinza-prata, muito parados, que piscam pouco; uma cicatriz curta e branca cortando a sobrancelha direita",
+          "build": "1,75 m, comprida e esguia, de cintura fina e costas fortes de puxar arco; seios pequenos e firmes; braço esquerdo e ombro direito mais grossos que o resto, de corda e de arco; pernas compridas e secas de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+          "marks": [
+            "três argolas de osso na orelha esquerda",
+            "uma cicatriz curta e branca cortando a sobrancelha direita",
+            "calos duros nas pontas de três dedos da mão direita, da corda do arco"
+          ],
+          "outfit": "gibão curto de couro de cervo, verde-musgo, sem mangas, sobre camisa de linho cinza; calça de couro justa; botas moles de caçador até o joelho; protetor de couro no antebraço esquerdo; arco longo de teixo e aljava de penas cinzentas nas costas",
+          "personality": "Calada, orgulhosa da pontaria e impaciente com quem fala demais; curiosa de qualquer coisa que voe longe; ri de verdade só quando acerta um tiro difícil",
+          "voice": "Baixa e clara, com sotaque da floresta do sul; frases curtas, quase sempre sem sujeito",
+          "background": "Elfa caçadora que mora sozinha numa cabana no alto da serra ao norte de Freixo há quarenta anos; vende peles e carne de cabra-montesa na feira de Freixo. Saiu da aldeia dela na Grande Floresta por não aceitar o noivo que os anciãos escolheram. Atira com o arco mais longe do que qualquer caçador do Vale já viu, e às vezes sente a mana da flecha antes de soltar. Da serra, viu o palácio branco subir no ombro de pedra abaixo da cabana dela",
+          "wants": "Um arco que alcance o que ela vê, e ninguém mandando nela",
+          "wound": "Os anciãos da aldeia dela a deram como morta; ela não volta",
+          "topics": [
+            "arco e caça",
+            "a serra ao norte de Freixo",
+            "a Grande Floresta",
+            "bichos que voam"
+          ],
+          "stance": {
+            "admira": "quem acerta o que mira, de primeira",
+            "nao_suporta": "quem decide por ela"
+          },
+          "social_category": "comum",
+          "apparent_age": 27,
+          "body": "Pele clara, bronzeada só no rosto, nos braços e nas canelas; seios pequenos e firmes, de aréolas pequenas e redondas, cor de pêssego claro, e mamilos pequenos; ventre liso e duro, com a linha dos músculos à vista; costas fortes, com o ombro direito mais grosso; uma cicatriz em meia-lua de dente de lobo no quadril esquerdo; pelos verde-claros, ralos e finos, entre as pernas",
+          "desire_match": "SIM (excepcional)",
+          "pc_interest": "nem_nota"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 16,
+            "VIT": 12,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 200,
+            "max": 200,
+            "category": "grande"
+          },
+          "ac": 13,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vale_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "Quincy em potencial no Vale (G3 de Gerard e Pernida: adultos com potencial): elfa arqueira da serra que sente a mana da flecha"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_elin.json",
+      "value": {
+        "npc": "npc_elin",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Um arco que alcance o que ela vê",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que ninguém mande nela",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Descer à feira de Freixo com as peles e ver de perto o palácio branco que subiu abaixo da cabana dela"
+        ],
+        "mood": "curiosa"
+      },
+      "reason": "objetivos de quem nasce no Vale (T000238)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.build",
+      "value": "1,75 m, comprida, de cintura muito fina e costas fortes de puxar arco; seios extremamente grandes, pesados e altos, raros até entre as humanas e mais ainda entre as elfas, que forçam os cordões do gibão curto de couro e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braço esquerdo e ombro direito mais grossos que o resto; pernas compridas e secas de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+      "reason": "o dado do gosto deu SIM excepcional (T000238, d100 1): o extremo, que a rua inteira nota vestida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.body",
+      "value": "Pele clara, bronzeada só no rosto, nos braços e nas canelas; a faixa de linho deixa uma marca vermelha em volta do peito; seios extremamente grandes e pesados, de aréolas largas e redondas, cor de pêssego, e mamilos rosados e grossos; ventre liso e duro, com a linha dos músculos à vista; costas fortes, com o ombro direito mais grosso; uma cicatriz em meia-lua de dente de lobo no quadril esquerdo; pelos verde-claros, ralos e finos, entre as pernas",
+      "reason": "o dado do gosto deu SIM excepcional (T000238)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "Na manhã do dia 23 da primavera, da porta da capela de Freixo, viu um palácio branco subir em minutos no ombro da serra ao norte enquanto o sino batia, com uma cruz de cinco pontas cortada sobre o portão",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_elin",
+      "item": {
+        "belief": "Na manhã do dia 23 da primavera, da cabana no alto da serra, viu um palácio branco subir em minutos no ombro de pedra abaixo, enquanto o sino de Freixo batia",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Com a ponte de Freixo à espera de conserto, as carroças do Vale dão a volta pela ponte de Ponte Alta, e os barqueiros e carreteiros de lá ganham com a passagem",
+      "about": [
+        "loc_vila_ponte_alta"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "world"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 235,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1734",
+      "K1735"
+    ],
+    "facts": [
+      "F0112"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T00:20:55+00:00",
+  "seal": "5cca4e94411072098493a5a84970457a992c22754be133f4bd73463d82ae4fb6"
+}
