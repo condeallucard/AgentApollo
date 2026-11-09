@@ -30,6 +30,7 @@ Cápsula de estilo da campanha; regras gerais ficam no AGENTS.md e nas skills.
 - T000169 (OOC do jogador, 2026-11-06): menu e ritmo pela regra geral (policies/narration.md §6.4; rules/narration.json#pace, a mesa é acelerado_total).
 - T000188 (jogador, 2026-11-07): Gerard não recua de luta, nem por ordem de recuar "os feridos": o Milagre é dele, se ferir e ficar mais forte; ferido, ele avança e pede mais.
 - T000218 (OOC do jogador, 2026-11-08): blusa ou camisa molhada entra na descrição com aréolas e mamilos (tom, tamanho, forma) da ficha; aréolas e mamilos moram no `profile.body` (o `build` é só o corpo vestido; leva 116), completado na ficha no turno em que ela aparece; o pano molhado é `content_flags exposicao` com `exposed`, e a prosa mostra só a parte que aparece.
+- T000255–T000258 (OOC do jogador, 2026-11-09): a adulta que aparece pela primeira vez com Dante (ficha nova ou antiga que rola agora) traz na narração desse turno as linhas do engine, uma por linha e com dado e chance: 💗 (corpo do gosto), 💞 (interesse por Dante) e 🌹 (temperamento e guarda). Exemplo: a primeira cena de Liesel e de Klara. O corpo segue a faixa do 💗 (Greta com o gosto pela TR0008). Corpo e fetiche não saem do ofício: o peito se mede por medida ou coisa comum, nunca pelo pão da padeira, e o fetiche é desejo de verdade, nunca a perícia (a pontaria da caçadora).
 
 ## Maneirismos de formatação
 - Fala em travessão, um parágrafo por fala; NPCs conversam entre si e reagem uns aos outros.
