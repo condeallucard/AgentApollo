@@ -129,12 +129,17 @@ GLUE = {"uma", "um", "os", "as", "de", "do", "da", "dos", "das", "que", "bem", "
         "ponta", "lado", "borda", "meio"}  # shortcut: lista curta de palavras de liga e de corpo; crescer se o aviso der falso
 
 
+# o nome da marca vem depois do artigo ou da preposição; o verbo vem depois do nome (achado dante T000262: o avental «cobre»
+# o peito da Gunda e os pelos «cor de cobre» dela). shortcut: sem classe de palavra, o verbo depois do pronome «o» ainda conta
+MARK_NOUN = re.compile(r"\b(?:o|a|os|as|um|uma|de|do|da|dos|das|no|na|nos|nas|em|com)\s+([a-z]{3,})")
+
+
 def office_words(prof: dict) -> set[str]:
     """Palavra da comparação do chest ou do body que também está nas marks da mesma ficha (recado nº 39 B3: a aréola da
     curtidora 'como casca de carvalho', a da vendedora de cebola 'como casca de cebola roxa')."""
     src = R.fold("; ".join([str(v or "") for v in _chest(prof).values()] + [str(prof.get("body") or "")]))
     words = {w for ph in CMP_PHRASE.findall(src) for w in ph.split() if len(w) >= 3 and w not in GLUE}
-    return words & set(re.findall(r"[a-z]{3,}", R.fold(" ".join(m for m in prof.get("marks") or [] if isinstance(m, str)))))
+    return words & set(MARK_NOUN.findall(R.fold("; ".join(m for m in prof.get("marks") or [] if isinstance(m, str)))))
 
 
 def chest_warnings(c: Campaign, cid: str, ch: dict) -> list[tuple[str, str]]:

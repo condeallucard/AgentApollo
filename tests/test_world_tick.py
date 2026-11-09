@@ -101,7 +101,8 @@ class TickTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
             create("world", "world/locations/loc_vale.json", {"id": "loc_vale", "name": "Vale", "kind": "territorio",
                                                               "parent": "loc_asura", "cadastro": {"area_km2": 350}}),
-            create("world", "world/locations/loc_freixo.json", {"id": "loc_freixo", "name": "Freixo", "kind": "vila", "parent": "loc_vale"}),
+            create("world", "world/locations/loc_freixo.json", {"id": "loc_freixo", "name": "Freixo", "kind": "vila", "parent": "loc_vale",
+                                                                "routes": [{"to": "loc_vila", "days": 22, "mode": "terra"}]}),
             create("world", "world/locations/loc_salgueiro.json", {"id": "loc_salgueiro", "name": "Salgueiro", "kind": "aldeia",
                                                                    "parent": "loc_vale"})])
         c = self.reopen()
@@ -109,6 +110,8 @@ class TickTest(SandboxCase):
         self.assertEqual({k: days()[k] for k in ("loc_freixo", "loc_vale", "loc_salgueiro", "loc_asura")},
                          {"loc_freixo": 1, "loc_vale": 2, "loc_salgueiro": 2, "loc_asura": 45})
         self.assertEqual((days("notavel")["loc_asura"], days("extraordinario")["loc_asura"], days("extraordinario")["loc_vale"]), (23, 12, 1))
+        back = {r["to"]: r["day"] - START_DAY for r in rumor_reach(c, "loc_vila", START_DAY)}  # achado dante T000263: a rota só em Freixo
+        self.assertEqual((days()["loc_vila"], back["loc_freixo"]), (23, 23))
         self.assert_refused("SCHEMA", rumors=[{"statement": "x", "origin": "loc_freixo", "weight": "enorme"}])
         self.play(rumors=[{"statement": "O palácio subiu", "origin": "loc_freixo", "weight": "extraordinario"}])
         rec = self.load("world/rumors.json")["rumors"][-1]

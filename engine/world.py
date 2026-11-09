@@ -72,10 +72,16 @@ def rumor_reach(c: Campaign, origin: str, start_day: int, weight: str | None = N
             at(lid, prop["other_region_days"])
         elif kind in CONTINENT_KINDS:
             at(lid, prop["other_continent_days"])
-    for town in [x for x in chain if (c.location(x) or {}).get("kind") in RUMOR_TOWNS]:  # a estrada sai de cada povoado da cadeia
+    towns = [x for x in chain if (c.location(x) or {}).get("kind") in RUMOR_TOWNS]
+    locs = [c.load(rel) or {} for rel in c.listdir("world/locations")] if towns else []
+    for town in towns:  # a estrada sai de cada povoado da cadeia
         for r in (c.location(town) or {}).get("routes") or []:
             if r.get("to") and r.get("days") is not None:
                 at(r["to"], days[town] + float(r["days"]))
+        for loc in locs:  # a rota gravada só no outro povoado vale nos dois sentidos, como no travel (achado dante T000263)
+            for r in loc.get("routes") or []:
+                if r.get("to") == town and loc.get("id") and r.get("days") is not None:
+                    at(loc["id"], days[town] + float(r["days"]))
         for r in (c.universe.rules("travel").get("routes") or {}).get("list", []):
             if town in (r.get("from"), r.get("to")) and r.get("days") is not None:
                 at(r["to"] if r.get("from") == town else r["from"], days[town] + float(r["days"]))

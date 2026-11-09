@@ -454,18 +454,22 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
 def temperament_ops(c: Campaign, turn: dict) -> None:
     """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_temperament), como o interest_ops: o dado vira as
     ops que gravam profile.temperament e profile.guard; refazer o lote devolve o mesmo dado."""
+    from .apply_narrative import author_overrides
     from .oracle import temperament_roll
 
     pc = c.meta.get("player_character")
     present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
     if pc not in present:
         return
-    ops = turn.setdefault("state_changes", [])
+    ops, mine = turn.setdefault("state_changes", []), None
     for npc in present:
         ch, rel = c.character(npc), f"entities/characters/{npc}.json"
         if not ch or any(o.get("file") == rel and (o.get("op") == "create" or o.get("path") in ("profile.temperament", "profile.guard"))
                          for o in ops):
             continue
+        mine = author_overrides(c) if mine is None else mine
+        if {(rel, "profile.temperament"), (rel, "profile.guard")} & mine:
+            continue  # a troca do autor vence o dado do log (achado dante_silbern T000262)
         roll = temperament_roll(c, npc, ch)
         prof = ch.get("profile") or {}
         if roll and (prof.get("temperament"), prof.get("guard")) != (roll["temperament"], roll["guard"]):
@@ -506,17 +510,21 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
 def interest_ops(c: Campaign, turn: dict) -> None:
     """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_interest): no turn new, quem já está; no turn add,
     quem o lote põe no scene.present. O dado vira a op que grava profile.pc_interest; refazer o lote devolve o mesmo dado."""
+    from .apply_narrative import author_overrides
     from .oracle import interest_roll
 
     pc = c.meta.get("player_character")
     present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
     if pc not in present:
         return
-    ops = turn.setdefault("state_changes", [])
+    ops, mine = turn.setdefault("state_changes", []), None
     for npc in present:
         ch, rel = c.character(npc), f"entities/characters/{npc}.json"
         if not ch or any(o.get("file") == rel and (o.get("op") == "create" or o.get("path") == "profile.pc_interest") for o in ops):
             continue
+        mine = author_overrides(c) if mine is None else mine
+        if (rel, "profile.pc_interest") in mine:
+            continue  # a troca do autor vence o dado do log (achado dante_silbern T000262)
         roll = interest_roll(c, npc, ch)
         if roll and (ch.get("profile") or {}).get("pc_interest") != roll["reading"]:
             ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.pc_interest", "value": roll["reading"],

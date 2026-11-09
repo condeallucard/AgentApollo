@@ -128,6 +128,19 @@ class TemperamentTest(SandboxCase):
         self.apply_pending()
         self.assertNotIn("temperament", self.reopen().character("npc_menina")["profile"])
 
+    def test_the_author_change_survives_her_next_scene(self):
+        """Achado dante_silbern T000262: a guarda da Magda trocada por retcon:autor voltava ao dado do log no turn new seguinte
+        com ela em cena com o PC (o temperament_ops via a ficha diferente do dado e regravava os dois)."""
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))  # exibicionista, tímida
+        self.apply_pending()
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("gm", "set", "entities/characters/npc_gerda.json", "profile.guard", "nenhuma", reason="retcon:autor:a nova Gerda")])
+        c = self.reopen()
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
+        tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
+        self.assertEqual([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"]
+                          if o.get("path") in ("profile.temperament", "profile.guard")], [])
+
     def test_the_guard_needs_the_line_and_the_fetish_says_which(self):
         """D4: com guarda, a linha «como os dois convivem»; com fetiche, qual. O lote do dado fica pendente; o apply recusa."""
         sheet = character("npc_gerda", name="Gerda")

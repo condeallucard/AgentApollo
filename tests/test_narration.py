@@ -609,6 +609,9 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(**born("npc_anke", ["mãos manchadas de casca de carvalho", "voz grave"],
                                dict(CHEST, size="cada um do tamanho de uma tigela funda", areolae="como casca de carvalho molhada")))
         self.assertIn("PORTRAIT_OFFICE", [w["code"] for w in res["warnings"]])
+        from engine.portrait import office_words  # achado dante T000262: o verbo da marca não é o ofício
+        self.assertEqual(office_words({"body": "pelos cor de cobre entre as pernas",
+                                       "marks": ["o avental de couro cobre o peito porque a faísca queima"]}), set())
 
     def test_portrait_copy_refuses_the_sheet_the_last_scene_and_the_ruler(self):
         """Recado nº 40 B (o autor, 2026-11-09: «25 cm» e «melões pequenos» não geram visual; o vício é repetir a mesma coisa):

@@ -184,7 +184,7 @@
     "same_region_days": 20,
     "other_region_days": 45,
     "other_continent_days": 180,
-    "routes": "o povoado ligado à origem por rota gravada (routes do local, rules/travel.json#routes) entra com os dias da rota",
+    "routes": "o povoado ligado à origem por rota gravada (routes de qualquer das duas pontas, rules/travel.json#routes) entra com os dias da rota",
     "weight": {"comum": 1, "notavel": 2, "extraordinario": 4},
     "weight_note": "o prazo de cada nível ÷ o peso, mínimo 1 dia: comum é o boato de feira e de estrada; notável, o feito que a cidade inteira viu; extraordinário, o que corre por correio, pregoeiro e mercador ao mesmo tempo (palácio que sobe, império proclamado, morte de rei). turn add rumor --peso <peso>; mudar o peso de um rumor ativo: set rumors '{\"rumor\": \"R…\", \"reach\": \"refazer\", \"weight\": \"<peso>\"}' --append num meta.retcon",
     "distortion": "sempre distorcido ('ouvi que você matou VINTE' — foram três)"

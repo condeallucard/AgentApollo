@@ -4,6 +4,24 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · dante_silbern T000262 (meta.config) · **[DEV] a troca do autor na guarda da Magda voltava ao dado do log
+  na cena seguinte** · **leva 125**. O `temperament_ops` (e o `interest_ops`, com o mesmo defeito no `pc_interest`)
+  comparava a ficha com o registro do `dice/log` e regravava o dado. Agora pula o NPC cujo caminho já teve troca do autor
+  num `meta.retcon` aplicado (`apply_narrative.author_overrides`: op set com `reason retcon:autor:`). Na cópia da dante, a
+  Magda em cena com o Dante sai sem op do dado; o contorno (`op set npc_magda profile.temperament fetiche`) não é mais
+  preciso. Testes em `test_temperament_traits.py` e `test_npc_interest.py` (reprovam no código antigo).
+
+- 2026-11-09 · dante_silbern T000262 · **[DEV] `PORTRAIT_OFFICE` falso para Gunda («cobre», verbo da marca)** ·
+  **leva 125**. As palavras das marcas contam só depois de artigo ou preposição (`portrait.MARK_NOUN`): o nome, não o
+  verbo. Medido nas duas mesas: o único disparo era o falso da Gunda; o novo não perde acerto (a curtidora «de casca de
+  carvalho» segue avisando). Teste em `test_narration.py`.
+
+- 2026-11-09 · dante_silbern T000263 · **[DEV] o rumor de Ars não chegava a Freixo (rota gravada só em Freixo)** ·
+  **leva 125**. O `rumor_reach` também lê a rota gravada no outro povoado (`to` igual ao povoado da cadeia), como o
+  `_route` do `travel`; `social.json#rumor_propagation.routes` diz "de qualquer das duas pontas". Na cópia da dante, o
+  R0011 alcança Freixo no dia +23 (Ars +1, a rota +22). O R0011 gravado não muda sozinho: o alcance se calcula ao
+  gravar. Teste em `test_world_tick.py`.
+
 - 2026-11-09 · recado nº 40 do Designer (autor) · **[Design] a ficha do peito era uma frase pronta, e a prosa a repetia
   em toda cena** · **leva 124** (1b163651). A ficha guarda a régua do Mestre e a proporção no corpo dela, sem objeto
   pedido; a prosa reescreve a cada cena (`portrait.reappearance`), e o `PORTRAIT_COPY` recusa a cópia, a repetição e a

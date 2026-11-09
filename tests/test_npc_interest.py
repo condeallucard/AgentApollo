@@ -95,6 +95,11 @@ class InterestTest(SandboxCase):
         self.assertFalse([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.pc_interest"])
         log = [r for r in dice_mod.read_log(self.c.root).values() if r.get("kind") == "interest"]
         self.assertEqual([r["npc"] for r in log], ["npc_bruno"])
+        turns_mod.discard_turn(self.reopen(), tid)  # a troca do autor fica na cena seguinte (achado dante_silbern T000262)
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.pc_interest",
+                                                                    "nota", reason="retcon:autor:como a mesa mostrou")])
+        tid, _ = turns_mod.new_turn(self.reopen(), "de novo", "")
+        self.assertFalse([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.pc_interest"])
 
     def test_who_wants_the_pc_may_seek_him_without_a_bond(self):
         from engine.world import initiative_due, initiative_moves

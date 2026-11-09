@@ -59,6 +59,18 @@ def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple)
     return True
 
 
+def author_overrides(c: Campaign) -> set[tuple[str, str]]:
+    """(file, path) que o autor já trocou num meta.retcon aplicado: o dado do dice/log não volta por cima da troca no turno
+    seguinte (achado dante_silbern T000262: a guarda da Magda)."""
+    out = set()
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") == "applied" and str((t.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+            out |= {(o.get("file"), o.get("path")) for o in t.get("state_changes") or []
+                    if o.get("op") == "set" and AUTHOR_RETCON.match(str(o.get("reason") or ""))}
+    return out
+
+
 def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
     """O desejo do PC (rules/social.json#pc_desire; recado nº 18 do Designer): a cena romântica do PC respeita o attracted_to,
     e o corpo do gosto na NPC nova é o do dado do engine, nunca o do Mestre. Roda antes das operações (a ficha ainda não existe)."""

@@ -2,6 +2,23 @@
 
 > 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
+## dante_silbern: leva 125 (dado ao autor em 2026-11-09)
+
+```
+OOC: o engine mudou (leva 125; responde aos 3 achados [DEV] do T000262 e do T000263).
+1. A troca do autor vence o dado: com a Magda em cena, o turn new/turn add não regrava mais profile.temperament nem profile.guard pelo dado do log (vale para todo campo trocado por meta.retcon com reason retcon:autor:, e também para o profile.pc_interest). O contorno 'op set npc_magda profile.temperament fetiche' acabou: não o use mais e tire-o do cursor no próximo /salvar.
+2. PORTRAIT_OFFICE: as palavras das marcas contam só depois de artigo ou preposição (o nome, não o verbo). O «cobre» do avental da Gunda não avisa mais; nada a refazer na ficha.
+3. Rumor: a rota gravada num povoado vale nos dois sentidos (rumor_propagation.routes). O R0011 (Ars) não tinha Freixo no alcance porque a rota Freixo–Ars está só em loc_vila_freixo. Refaça o alcance dele num turno de mesa, antes da próxima cena (testado numa cópia: Freixo entra no dia 162043, Ars +1 e a rota +22):
+python3 -m engine turn new dante_silbern --input "OOC: leva 125, alcance do R0011" --type meta.retcon
+python3 -m engine turn add dante_silbern <<'FIM'
+set rumors '[{"rumor": "R0011", "reach": "refazer", "weight": "comum"}]'
+set resolution mesa
+set narrative "OOC: o R0011 chega a Freixo pela rota de 22 dias (leva 125)."
+FIM
+python3 -m engine apply dante_silbern <o turno>
+Depois, siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## dante_silbern: leva 122 (dado ao autor em 2026-11-09)
 
 ```
