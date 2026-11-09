@@ -1,0 +1,1128 @@
+{
+  "turn": "T000261",
+  "session": "S0007",
+  "base_revision": 257,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 620
+  },
+  "player_input": "OOC do autor, recado nº 39 do Designer, Parte G (autorização única do autor, 2026-11-09): a nova Magda, a Greta com SIM, o peito de 7 fichas, a altura de 19 fichas e a idade aparente de 4",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon do autor (recado nº 39 do Designer, Parte G, autorização única): a nova Magda, a Greta com SIM, o peito de 7 fichas, a altura de 19 fichas e a idade aparente de 4"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d9+168",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 168,
+      "total": 173,
+      "source": "engine",
+      "purpose": "altura de npc_albrecht_guilda (m, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000328",
+      "id": "r1"
+    },
+    {
+      "formula": "1d9+168",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 168,
+      "total": 170,
+      "source": "engine",
+      "purpose": "altura de npc_barao_walter (m, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000329",
+      "id": "r2"
+    },
+    {
+      "formula": "1d8+164",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 164,
+      "total": 170,
+      "source": "engine",
+      "purpose": "altura de npc_celine_lirio (f, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000330",
+      "id": "r3"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 157,
+      "total": 164,
+      "source": "engine",
+      "purpose": "altura de npc_elsa_casa (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000331",
+      "id": "r4"
+    },
+    {
+      "formula": "1d9+168",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 168,
+      "total": 175,
+      "source": "engine",
+      "purpose": "altura de npc_hans (m, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000332",
+      "id": "r5"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 157,
+      "total": 163,
+      "source": "engine",
+      "purpose": "altura de npc_helga_guilda (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000333",
+      "id": "r6"
+    },
+    {
+      "formula": "1d8+164",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 164,
+      "total": 170,
+      "source": "engine",
+      "purpose": "altura de npc_ilse_casa (f, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000334",
+      "id": "r7"
+    },
+    {
+      "formula": "1d8+149",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 149,
+      "total": 154,
+      "source": "engine",
+      "purpose": "altura de npc_irma_lirio (f, terço low pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000335",
+      "id": "r8"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 157,
+      "total": 164,
+      "source": "engine",
+      "purpose": "altura de npc_lina_candeeiro (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000336",
+      "id": "r9"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 157,
+      "total": 159,
+      "source": "engine",
+      "purpose": "altura de npc_mara_casa (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000337",
+      "id": "r10"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 157,
+      "total": 164,
+      "source": "engine",
+      "purpose": "altura de npc_marta (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000338",
+      "id": "r11"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 157,
+      "total": 159,
+      "source": "engine",
+      "purpose": "altura de npc_mira_candeeiro (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000339",
+      "id": "r12"
+    },
+    {
+      "formula": "1d7+157",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 157,
+      "total": 158,
+      "source": "engine",
+      "purpose": "altura de npc_nina_casa (f, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000340",
+      "id": "r13"
+    },
+    {
+      "formula": "1d9+168",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 168,
+      "total": 174,
+      "source": "engine",
+      "purpose": "altura de npc_otto (m, terço mid pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000341",
+      "id": "r14"
+    },
+    {
+      "formula": "1d9+177",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": 177,
+      "total": 181,
+      "source": "engine",
+      "purpose": "altura de npc_rolf (m, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000342",
+      "id": "r15"
+    },
+    {
+      "formula": "1d8+164",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 164,
+      "total": 171,
+      "source": "engine",
+      "purpose": "altura de npc_sena_lirio (f, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000343",
+      "id": "r16"
+    },
+    {
+      "formula": "1d9+159",
+      "mode": "normal",
+      "dice": [
+        9
+      ],
+      "kept": 9,
+      "modifier": 159,
+      "total": 168,
+      "source": "engine",
+      "purpose": "altura de npc_silas_tecidos (m, terço low pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000344",
+      "id": "r17"
+    },
+    {
+      "formula": "1d8+164",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 164,
+      "total": 170,
+      "source": "engine",
+      "purpose": "altura de npc_talia_lirio (f, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000345",
+      "id": "r18"
+    },
+    {
+      "formula": "1d8+164",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 164,
+      "total": 170,
+      "source": "engine",
+      "purpose": "altura de npc_vera_casa (f, terço high pela palavra do build)",
+      "why": "rules/races.json#stature (recado nº 39 G4, decisão do autor): a ficha não tem altura e a prosa não a deu",
+      "log_id": "D000346",
+      "id": "r19"
+    },
+    {
+      "formula": "1d16+19",
+      "mode": "normal",
+      "dice": [
+        11
+      ],
+      "kept": 11,
+      "modifier": 19,
+      "total": 30,
+      "source": "engine",
+      "purpose": "idade aparente de npc_ilse_casa",
+      "why": "rules/races.json#stature.apparent_adult_age 20–35, nunca acima da idade (recado nº 39 G4): a raça vive mais que o humano e a ficha não tem apparent_age",
+      "log_id": "D000347",
+      "id": "r20"
+    },
+    {
+      "formula": "1d16+19",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 19,
+      "total": 24,
+      "source": "engine",
+      "purpose": "idade aparente de npc_sena_lirio",
+      "why": "rules/races.json#stature.apparent_adult_age 20–35, nunca acima da idade (recado nº 39 G4): a raça vive mais que o humano e a ficha não tem apparent_age",
+      "log_id": "D000348",
+      "id": "r21"
+    },
+    {
+      "formula": "1d16+19",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 19,
+      "total": 21,
+      "source": "engine",
+      "purpose": "idade aparente de npc_talia_lirio",
+      "why": "rules/races.json#stature.apparent_adult_age 20–35, nunca acima da idade (recado nº 39 G4): a raça vive mais que o humano e a ficha não tem apparent_age",
+      "log_id": "D000349",
+      "id": "r22"
+    },
+    {
+      "formula": "1d11+19",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 19,
+      "total": 21,
+      "source": "engine",
+      "purpose": "idade aparente de npc_vera_casa",
+      "why": "rules/races.json#stature.apparent_adult_age 20–35, nunca acima da idade (recado nº 39 G4): a raça vive mais que o humano e a ficha não tem apparent_age",
+      "log_id": "D000350",
+      "id": "r23"
+    }
+  ],
+  "oracle": [],
+  "resolution": "G1 Magda: 28 anos, governanta por seis, o corpo do gosto (SIM excepcional), sem guarda, fetiche e devoção pelo Rei, sem ciúme; o conhecimento K2113–K2118 refeito; errata do T000259 e do T000260. G2 Greta: desire_match SIM (TR0008 cumprida, corpo igual). G3: o peito de Anke, Elin, Frida, Greta, Gunda, Liesel e Lotte medido variando. G4: altura de 19 fichas e idade aparente de Ilse, Sena, Tália e Vera pelo dado (D000328–D000350). O dado de cada troca fica no dice/log.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.birth",
+      "value": {
+        "year": 421,
+        "season": "outono",
+        "day": 11
+      },
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.apparent_age",
+      "value": 28,
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.appearance",
+      "value": "Humana de vinte e oito anos, de cabelo castanho-escuro, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira e, quando o Rei está nela, não saem dele; boca cheia, que ela aperta para parecer séria",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.build",
+      "value": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; seios extremamente grandes, altos e pesados, que o vestido de lã abotoado até o pescoço não consegue tornar modestos: os botões do peito repuxam, e a praça inteira nota; cintura fina; quadris largos sob o avental; mãos compridas e limpas, de unhas aparadas rente",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.body",
+      "value": "Pele morena-clara, mais clara onde o vestido cobre; ventre liso e firme; costas retas; quadris largos e coxas cheias sob a saia comprida; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o vestido; soltos, descem pesados, se abrem para os lados e balançam ainda um instante depois que ela para",
+        "size": "cada um com uns 25 cm de lado a lado e pesado como um odre de vinho cheio; os botões do peito do vestido repuxam, e ela já alargou a costura duas vezes",
+        "areolae": "largas, uns 8 cm, cor de canela, lisas e de borda nítida",
+        "nipples": "grossos e escuros, cor de canela torrada; endurecem quando o Rei olha, e o vestido abotoado não esconde"
+      },
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.personality",
+      "value": "Exata, orgulhosa do serviço e seca de elogio com todos, menos com o Rei; manda baixo e é obedecida. Com Dante, a secura vira devoção que ela mal segura: fica perto, adivinha o que ele quer antes do pedido, e murcha quando ele não a chama. Sem ciúme das outras mulheres dele: a casa do Rei é grande, e o que ela quer é estar nela, perto dele",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.voice",
+      "value": "Baixa e clara, de quem fala de dentro de um corredor comprido; nunca repete uma ordem; com o Rei, desce meio tom e se demora nas palavras",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.background",
+      "value": "Nasceu em Freixo; aos quatorze foi servir em Ars, numa casa de conde da rua alta, e aos vinte subiu de copeira a governanta, a mais nova que a casa teve: por seis anos teve as chaves da casa inteira, trinta criados, a adega, a rouparia e as contas da cozinha. Quando a velha condessa morreu, o herdeiro trouxe governanta própria e a mandou embora com um mês de salário e as chaves velhas da ala que ele derrubou; voltou há dois invernos à casa do irmão, em Freixo, e costura para fora",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.wants",
+      "value": "As chaves da casa do Rei e ficar perto dele, sempre; e que desta vez a casa não a mande embora",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.wound",
+      "value": "Doze anos de serviço acabaram num mês de salário e num molho de chaves que não abre nada",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.fetish",
+      "value": "o Rei Dante: o cheiro dele nas roupas que ela recolhe, a cama que ela arruma, a voz dele dando ordem; e ser vista por ele: um botão do vestido que fica aberto, o corpo que se curva devagar quando ele olha, a porta mal fechada quando ela troca de roupa; só para ele, nunca para outro",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09); o dado D da ficha fica no log"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09); o dado deu pouco_interesse, que contradiz a obsessão"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.guard_line",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_magda.json",
+      "path": "goals[id=G1].text",
+      "value": "Ter as chaves da casa do Rei e ficar perto dele, sempre",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_magda.json",
+      "path": "trajectory.procura",
+      "value": "o Rei, sempre: ficar perto dele a qualquer pretexto (entra no quarto para trocar a roupa de cama já trocada, levar água que ninguém pediu, conferir a lareira acesa), servir antes do pedido e se mostrar só para ele; quer a noite com ele e já não esconde isso dele",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_magda.json",
+      "path": "trajectory.evita",
+      "value": "que outro homem a veja como ela se mostra ao Rei, e servir de novo uma casa que a mande embora",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_magda.json",
+      "path": "mood",
+      "value": "acesa quando o Rei está perto, murcha quando ele não a chama",
+      "reason": "retcon:autor:recado nº 39 G1, a nova Magda (governanta devota do Rei, sem ciúme; autor, 2026-11-09)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.desire_match",
+      "value": "SIM",
+      "reason": "retcon:autor:recado nº 39 G2, Greta segue a narração do T000249 (TR0008; o dado D000304 fica no log)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.build",
+      "value": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, cada um do tamanho de uma tigela funda de sopa emborcada, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest.shape",
+      "value": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco, se abrem para os lados e balançam devagar quando ela se curva",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest.size",
+      "value": "cada um do tamanho de uma tigela funda de sopa emborcada; no peito fino dela parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados quando ela ergue os braços",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest.areolae",
+      "value": "largas como a boca de um copo, marrom-escuras como café forte, franzidas e em relevo",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest.nipples",
+      "value": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido; ela cruza os braços quando percebe que se veem",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.build",
+      "value": "1,75 m, comprida, de cintura muito fina e costas retas e fortes de puxar arco; seios altos e pesados, extremamente grandes para uma elfa, cada um mais largo que um palmo aberto, que enchem o gibão curto de couro até os cordões repuxarem e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braços longos e secos, de músculo comprido; quadris estreitos de elfa; pernas compridas e firmes de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.chest.size",
+      "value": "cada um mais largo que um palmo aberto e pesado como um cântaro cheio; com a faixa, ocupam o gibão inteiro de couro até os cordões; soltos, sobem e descem com a respiração lenta dela",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.chest.areolae",
+      "value": "uns 7 cm de largura, cor de pêssego maduro do lado que não pega sol, lisas, de borda macia, sem linha marcada",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios pesados e altos, extremamente grandes, pesados como uma moringa cheia, que a fazem andar com os ombros um pouco para trás",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.body",
+      "value": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas escuras espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios pesados e altos, que balançam pesados no passo de corredora; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.chest.size",
+      "value": "extremamente grandes: cada um com mão e meia de largura e pesado como uma moringa cheia d'água; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.chest.shape",
+      "value": "fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira, e no passo sobem e descem atrasados, como água num balde",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.chest.size",
+      "value": "extremamente grandes: cada um mais largo que as duas mãos abertas de um homem juntas, e mais pesado do que parece; o avental os junta, e eles sobram pelos lados do peitilho",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.chest.shape",
+      "value": "redondos, firmes e pesados para o corpo baixo, juntos sob o avental; quase não se mexem no passo curto dela, e balançam de uma vez quando ela desce o martelo",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.chest.size",
+      "value": "cada um do tamanho de um melão pequeno, grandes para o corpo baixo; o avental de couro os aperta e achata quando ela se debruça",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.chest.areolae",
+      "value": "do tamanho de uma moeda grande de prata, castanho-avermelhadas como o cabelo dela, crespas de grãozinhos",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest.size",
+      "value": "extremamente grandes para o corpo magro de lavradora: redondos e pesados como duas bilhas de água cheias, mais do que o corpete de couro foi feito para segurar",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest.areolae",
+      "value": "largas como o fundo de uma tigela pequena, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.build",
+      "value": "1,63 m, robusta e cheia, de ombros redondos e braços fortes de carregar réstia; seios cheios e redondos, cada um do tamanho de uma laranja grande, que arredondam a camisa de linho por cima do corpete apertado; cintura marcada pelo corpete; quadris largos e coxas grossas; mãos curtas e fortes, de unhas curtas",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.chest.shape",
+      "value": "redondos e cheios, de peso macio, juntos e empurrados para cima pelo corpete; soltos, descem um pouco e se abrem para os lados; tremem de leve quando ela ri",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.chest.size",
+      "value": "médios para cheios: cada um do tamanho de uma laranja grande, firmes, que o corpete junta e empurra para cima",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.chest.areolae",
+      "value": "uns 5 cm, rosa-escuras como framboesa madura, lisas",
+      "reason": "retcon:autor:recado nº 39 G3, o peito medido variando e descrito além da medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "profile.build",
+      "value": "1,73 m. Homem de compleição robusta, ombros largos e tronco espesso sob a roupa.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000328"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_barao_walter.json",
+      "path": "profile.build",
+      "value": "1,70 m. Ombros largos, corpo robusto sob vestes nobres.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000329"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_celine_lirio.json",
+      "path": "profile.build",
+      "value": "1,70 m. Alta e magra: ombros retos, cintura fina, quadris estreitos, seios pequenos; postura de quem nunca se curva",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000330"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elsa_casa.json",
+      "path": "profile.build",
+      "value": "1,64 m. Mulher adulta com cintura mais estreita que os quadris, coxas arredondadas e busto volumoso visível sob o vestido verde.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000331"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hans.json",
+      "path": "profile.build",
+      "value": "1,75 m. Largo e barrigudo, com braços grossos sob o avental de couro.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000332"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.build",
+      "value": "1,63 m. Compleição média, ombros retos e cintura moderada sob a roupa de trabalho.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000333"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "path": "profile.build",
+      "value": "1,70 m. Alta, magra e longilínea: braços finos, mãos compridas, quadris estreitos, seios pequenos; orelhas longas de elfa.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000334"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.build",
+      "value": "1,54 m. Baixa e robusta, de corpo cheio: ombros redondos, cintura marcada, quadris largos e coxas fortes; seios pesados, que esticam o pano do colete a cada respiração e que o colete curto não consegue esconder",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000335"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lina_candeeiro.json",
+      "path": "profile.build",
+      "value": "1,64 m. Compleição cheia, ombros arredondados e cintura sob o avental; braços fortes de trabalho.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000336"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mara_casa.json",
+      "path": "profile.build",
+      "value": "1,59 m. Mulher adulta de ombros largos, braços espessos e mãos com asperezas do trabalho; cintura pouco marcada, abdômen arredondado e quadris quase da largura dos ombros. Seios pequenos, com curva discreta sob o corpete do vestido escuro.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000337"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.build",
+      "value": "1,64 m. Magra e ágil, ombros estreitos e cintura fina sob a roupa de trabalho.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000338"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "path": "profile.build",
+      "value": "1,59 m. Forte, ombros e braços firmes, cintura marcada e seios médios visíveis sob a túnica.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000339"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nina_casa.json",
+      "path": "profile.build",
+      "value": "1,58 m. Esguia e de pernas compridas: ombros estreitos, cintura fina, quadris modestos, seios pequenos; orelhas de gato ruivas de pontas escuras e cauda longa da mesma cor.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000340"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto.json",
+      "path": "profile.build",
+      "value": "1,74 m. Compleição sólida, braços de trabalhador e tronco largo sob o casaco.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000341"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.build",
+      "value": "1,81 m, alto, ombros largos e cintura estreita, corpo seco de estrada: músculo de trabalho, cordoso nos antebraços, sem gordura e sem volume de exibição; mãos grossas nos nós e calejadas",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000342"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.build",
+      "value": "1,71 m. Alta e esguia: ombros estreitos, braços longos, cintura fina, quadris estreitos, seios pequenos e altos; pernas longas",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000343"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_silas_tecidos.json",
+      "path": "profile.build",
+      "value": "1,68 m. Corpo robusto e baixa estatura, barriga sob casaco de lã.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000344"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.build",
+      "value": "1,70 m. Alta, de curvas cheias: ombros macios, cintura fina, quadris largos e coxas cheias; seios firmes e cheios, que enchem o corpete de seda até a borda, que ele mal segura e que a sala inteira nota",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000345"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.build",
+      "value": "1,70 m. Alta e de corpo cheio e macio: ombros arredondados, braços fortes, cintura marcada, quadris largos; seios muito grandes e pesados, que o roupão cruzado não fecha por cima.",
+      "reason": "retcon:autor:recado nº 39 G4, a altura no build pelo dado na faixa da raça (rules/races.json#stature); D000346"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ilse_casa.json",
+      "path": "profile.apparent_age",
+      "value": 30,
+      "reason": "retcon:autor:recado nº 39 G4, a idade aparente pelo dado (rules/races.json#stature.apparent_adult_age); D000347"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_sena_lirio.json",
+      "path": "profile.apparent_age",
+      "value": 24,
+      "reason": "retcon:autor:recado nº 39 G4, a idade aparente pelo dado (rules/races.json#stature.apparent_adult_age); D000348"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.apparent_age",
+      "value": 21,
+      "reason": "retcon:autor:recado nº 39 G4, a idade aparente pelo dado (rules/races.json#stature.apparent_adult_age); D000349"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.apparent_age",
+      "value": 21,
+      "reason": "retcon:autor:recado nº 39 G4, a idade aparente pelo dado (rules/races.json#stature.apparent_adult_age); D000350"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_frida",
+      "retract": "K2113",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "npc_frida",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    },
+    {
+      "holder": "npc_gerard",
+      "retract": "K2114",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "npc_gerard",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    },
+    {
+      "holder": "npc_aden",
+      "retract": "K2115",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "npc_aden",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    },
+    {
+      "holder": "npc_pernida",
+      "retract": "K2116",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "npc_pernida",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    },
+    {
+      "holder": "npc_magda",
+      "retract": "K2117",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "npc_magda",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    },
+    {
+      "holder": "pc_dante",
+      "retract": "K2118",
+      "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
+    },
+    {
+      "holder": "pc_dante",
+      "item": {
+        "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+        "about": [
+          "npc_pernida",
+          "npc_magda",
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "E000480"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "🎲 1d20+24 = 40 → quarenta anos",
+      "new": "🎲 1d20+24 = 40 → quarenta anos (trocado pelo autor no T000261: vinte e oito)",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "É humana, de quarenta anos. Tem o cabelo castanho-escuro com fios grisalhos nas têmporas, liso",
+      "new": "É humana, de vinte e oito anos. Tem o cabelo castanho-escuro, liso",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "medem a praça inteira antes de pousar no Rei. A boca é fina, de cantos firmes.",
+      "new": "medem a praça inteira e, quando pousam no Rei, não saem mais dele. A boca é cheia, e ela a aperta para parecer séria.",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "O corpo cabe nele sem folga e sem aperto. A cintura é fina e os seios, redondos e firmes, altos sob o pano, cada um do tamanho de uma maçã grande.",
+      "new": "O vestido não consegue torná-la modesta: os botões do peito repuxam, e a praça inteira nota. A cintura é fina e os seios, extremamente grandes, altos, cheios e pesados, de base larga, cada um com uns 25 cm de lado a lado, juntos e erguidos pelo corpete sob a lã.",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "→ NÃO: o corpo que ela tem, pela raça e pela vida dela",
+      "new": "→ NÃO: o corpo que ela tem, pela raça e pela vida dela (trocado pelo autor no T000261: SIM excepcional)",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "pouco interesse: não começa nada, responde quando o vínculo for alto",
+      "new": "pouco interesse: não começa nada, responde quando o vínculo for alto (trocado pelo autor no T000261: guarda nenhuma; o fetiche é o Rei)",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "Rua alta. Quatorze anos. Tinha",
+      "new": "Rua alta. Seis anos. Tinha",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "na rua alta de Ars, por quatorze anos.",
+      "new": "na rua alta de Ars, por seis anos.",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000259",
+      "field": "events[6].summary",
+      "old": "humana de quarenta anos, quatorze anos governanta",
+      "new": "humana de vinte e oito anos, seis anos governanta",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    },
+    {
+      "turn": "T000260",
+      "field": "narrative",
+      "old": "Os cantos da boca fina ficam firmes.",
+      "new": "Os cantos da boca cheia ficam firmes.",
+      "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+    }
+  ],
+  "revision_after": 258,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 620,
+    "label": "K450 Primavera 24, 10:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K2205",
+      "K2206",
+      "K2207",
+      "K2208",
+      "K2209",
+      "K2210"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T20:47:17+00:00",
+  "seal": "9cf1d3f5f8f08bd7f200e845f5a2323a5b23fe051f6416ba2d88d6af28ebcf9c"
+}

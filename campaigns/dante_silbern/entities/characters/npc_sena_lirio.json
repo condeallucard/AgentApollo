@@ -20,8 +20,9 @@
     "social_category": "profissional",
     "appearance": "Mulher adulta elfa de cabelo louro-prateado liso até a cintura, orelhas longas e finas, olhos verdes claros, rosto estreito e sério",
     "desire_match": "NÃO",
-    "build": "Alta e esguia: ombros estreitos, braços longos, cintura fina, quadris estreitos, seios pequenos e altos; pernas longas",
-    "current_clothing": "Túnica longa de seda azul-clara, mangas largas quase transparentes, cinto de cordão de prata; sandálias finas"
+    "build": "1,71 m. Alta e esguia: ombros estreitos, braços longos, cintura fina, quadris estreitos, seios pequenos e altos; pernas longas",
+    "current_clothing": "Túnica longa de seda azul-clara, mangas largas quase transparentes, cinto de cordão de prata; sandálias finas",
+    "apparent_age": 24
   },
   "stats": {
     "attributes": {

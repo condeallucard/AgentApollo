@@ -9,25 +9,25 @@
     "race": "race_humano",
     "sex": "f",
     "birth": {
-      "year": 410,
+      "year": 421,
       "season": "outono",
       "day": 11
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Humana de quarenta anos, de cabelo castanho-escuro com fios grisalhos nas têmporas, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira antes de pousar em alguém; boca fina, de cantos firmes",
-    "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; cintura fina sob o vestido abotoado até o pescoço; mãos compridas e limpas, de unhas aparadas rente",
+    "appearance": "Humana de vinte e oito anos, de cabelo castanho-escuro, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira e, quando o Rei está nela, não saem dele; boca cheia, que ela aperta para parecer séria",
+    "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; seios extremamente grandes, altos e pesados, que o vestido de lã abotoado até o pescoço não consegue tornar modestos: os botões do peito repuxam, e a praça inteira nota; cintura fina; quadris largos sob o avental; mãos compridas e limpas, de unhas aparadas rente",
     "marks": [
       "um molho de onze chaves de ferro, velhas, preso ao cinto, que não abrem porta nenhuma em Freixo",
       "passa o polegar na borda de qualquer mesa para ver se tem pó",
       "a costura do vestido é perfeita e o tecido é o mais gasto da praça"
     ],
     "outfit": "vestido de lã cinzenta abotoado até o pescoço, gola branca engomada, avental preto sem uma mancha, sapatos de couro de cidade remendados na sola",
-    "personality": "Exata, orgulhosa do serviço e seca de elogio; manda baixo e é obedecida; não suporta desordem nem quem chama trabalho de casa de trabalho pequeno",
-    "voice": "Baixa e clara, de quem fala de dentro de um corredor comprido; nunca repete uma ordem",
-    "background": "Nasceu em Freixo; aos dezessete foi servir em Ars, numa casa de conde da rua alta, e subiu de copeira a governanta: por quatorze anos teve as chaves da casa inteira, trinta criados, a adega, a rouparia e as contas da cozinha. Quando a velha condessa morreu, o herdeiro trouxe governanta própria e a mandou embora com um mês de salário e as chaves velhas da ala que ele derrubou; voltou há dois invernos à casa do irmão, em Freixo, e costura para fora",
-    "wants": "Ter de novo as chaves de uma casa grande, e que desta vez a casa não a mande embora",
-    "wound": "Quatorze anos de serviço acabaram num mês de salário e num molho de chaves que não abre nada",
+    "personality": "Exata, orgulhosa do serviço e seca de elogio com todos, menos com o Rei; manda baixo e é obedecida. Com Dante, a secura vira devoção que ela mal segura: fica perto, adivinha o que ele quer antes do pedido, e murcha quando ele não a chama. Sem ciúme das outras mulheres dele: a casa do Rei é grande, e o que ela quer é estar nela, perto dele",
+    "voice": "Baixa e clara, de quem fala de dentro de um corredor comprido; nunca repete uma ordem; com o Rei, desce meio tom e se demora nas palavras",
+    "background": "Nasceu em Freixo; aos quatorze foi servir em Ars, numa casa de conde da rua alta, e aos vinte subiu de copeira a governanta, a mais nova que a casa teve: por seis anos teve as chaves da casa inteira, trinta criados, a adega, a rouparia e as contas da cozinha. Quando a velha condessa morreu, o herdeiro trouxe governanta própria e a mandou embora com um mês de salário e as chaves velhas da ala que ele derrubou; voltou há dois invernos à casa do irmão, em Freixo, e costura para fora",
+    "wants": "As chaves da casa do Rei e ficar perto dele, sempre; e que desta vez a casa não a mande embora",
+    "wound": "Doze anos de serviço acabaram num mês de salário e num molho de chaves que não abre nada",
     "topics": [
       "casa grande de Ars",
       "rouparia e adega",
@@ -38,20 +38,19 @@
       "nao_suporta": "desordem e quem chama trabalho de casa de trabalho pequeno"
     },
     "social_category": "comum",
-    "apparent_age": 40,
-    "body": "Pele morena-clara, mais clara onde o vestido cobre desde menina; ventre liso, com duas linhas brancas finas de estria antiga no flanco; costas retas; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
+    "apparent_age": 28,
+    "body": "Pele morena-clara, mais clara onde o vestido cobre; ventre liso e firme; costas retas; quadris largos e coxas cheias sob a saia comprida; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
     "chest": {
-      "shape": "redondos e firmes, altos sob o vestido abotoado",
-      "size": "médios: cada um do tamanho de uma maçã grande, cabe na mão de um homem",
-      "areolae": "do tamanho de uma moeda de prata grande, cor de canela, lisas",
-      "nipples": "curtos e escuros, cor de canela torrada; endurecem com o frio da praça"
+      "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o vestido; soltos, descem pesados, se abrem para os lados e balançam ainda um instante depois que ela para",
+      "size": "cada um com uns 25 cm de lado a lado e pesado como um odre de vinho cheio; os botões do peito do vestido repuxam, e ela já alargou a costura duas vezes",
+      "areolae": "largas, uns 8 cm, cor de canela, lisas e de borda nítida",
+      "nipples": "grossos e escuros, cor de canela torrada; endurecem quando o Rei olha, e o vestido abotoado não esconde"
     },
-    "desire_match": "NÃO",
+    "desire_match": "SIM (excepcional)",
     "pc_interest": "quer",
     "temperament": "fetiche",
-    "guard": "pouco_interesse",
-    "fetish": "a nuca: a boca de um homem demorando na nuca que o coque apertado deixa à mostra, e os dentes de leve ali",
-    "guard_line": "Não começa nada: quer o Rei e guarda isso atrás do coque e do vestido abotoado até o pescoço; não olha duas vezes nem pede. Quando o vínculo for alto e ele chegar perto, responde inteira, e o que a desfaz é a boca dele na nuca",
+    "guard": "nenhuma",
+    "fetish": "o Rei Dante: o cheiro dele nas roupas que ela recolhe, a cama que ela arruma, a voz dele dando ordem; e ser vista por ele: um botão do vestido que fica aberto, o corpo que se curva devagar quando ele olha, a porta mal fechada quando ela troca de roupa; só para ele, nunca para outro",
     "loyalty": {
       "to": "pc_dante",
       "recognition": "Bebeu na praça de Freixo o vinho do Rei depois de ouvir dele que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",

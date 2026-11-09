@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Ter de novo as chaves de uma casa grande, que não a mande embora",
+      "text": "Ter as chaves da casa do Rei e ficar perto dele, sempre",
       "priority": 5,
       "status": "active"
     },
@@ -19,10 +19,10 @@
     "Ter as chaves do Silbern",
     "Pôr pano e gente no palácio"
   ],
-  "mood": "contida, com a casa inteira na cabeça",
+  "mood": "acesa quando o Rei está perto, murcha quando ele não a chama",
   "trajectory": {
-    "procura": "o Rei pelo serviço: as chaves do Silbern na cintura e o palácio dele em ordem pela mão dela; quer a noite com ele e nunca vai pedir: arruma o quarto dele ela mesma",
-    "evita": "mostrar o que quer diante de criado ou da praça, e servir de novo uma casa que a mande embora",
+    "procura": "o Rei, sempre: ficar perto dele a qualquer pretexto (entra no quarto para trocar a roupa de cama já trocada, levar água que ninguém pediu, conferir a lareira acesa), servir antes do pedido e se mostrar só para ele; quer a noite com ele e já não esconde isso dele",
+    "evita": "que outro homem a veja como ela se mostra ao Rei, e servir de novo uma casa que a mande embora",
     "oferece": "uma casa grande inteira em ordem: rouparia, adega, cozinha, contas e criados"
   },
   "wants_checked": 162023,

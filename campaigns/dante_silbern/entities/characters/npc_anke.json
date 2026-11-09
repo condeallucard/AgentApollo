@@ -16,7 +16,7 @@
     "physically_adult": true,
     "origin": "native",
     "appearance": "Meia-elfa de cabelo preto liso e fino, comprido até o meio das costas, preso num rabo baixo; orelhas meio pontudas; pele morena clara; rosto fino de queixo pontudo; olhos cor de âmbar, grandes, de cílios compridos",
-    "build": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, cada um maior que a mão aberta de um homem, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
+    "build": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, cada um do tamanho de uma tigela funda de sopa emborcada, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
     "marks": [
       "mãos manchadas de casca de carvalho até os pulsos",
       "cheira a casca de carvalho e couro cru, um cheiro que ela lava e não sai",
@@ -41,10 +41,10 @@
     "apparent_age": 28,
     "body": "Pele morena clara e lisa, um tom mais escura nos braços; ventre liso e fundo, com os ossos do quadril marcados; costas finas e compridas; coxas longas e finas; pelos pretos, ralos e finos, entre as pernas",
     "chest": {
-      "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco e se abrem para os lados",
-      "size": "cada um maior que a mão aberta de um homem; no peito fino dela parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados",
-      "areolae": "largas como a boca de um copo, marrom-escuras como casca de carvalho molhada, franzidas e em relevo",
-      "nipples": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido"
+      "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco, se abrem para os lados e balançam devagar quando ela se curva",
+      "size": "cada um do tamanho de uma tigela funda de sopa emborcada; no peito fino dela parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados quando ela ergue os braços",
+      "areolae": "largas como a boca de um copo, marrom-escuras como café forte, franzidas e em relevo",
+      "nipples": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido; ela cruza os braços quando percebe que se veem"
     },
     "unique": "as mãos manchadas de casca de carvalho até os pulsos, que ela esconde no avental quando alguém olha",
     "desire_match": "SIM",

@@ -19,8 +19,9 @@
     "wants": "Terminar o livro antes do movimento da tarde",
     "social_category": "profissional",
     "desire_match": "NÃO",
-    "build": "Alta, magra e longilínea: braços finos, mãos compridas, quadris estreitos, seios pequenos; orelhas longas de elfa.",
-    "current_clothing": "Vestido cinza-azulado de mangas compridas e gola alta, abotoado até o queixo; trança verde-clara sobre o ombro."
+    "build": "1,70 m. Alta, magra e longilínea: braços finos, mãos compridas, quadris estreitos, seios pequenos; orelhas longas de elfa.",
+    "current_clothing": "Vestido cinza-azulado de mangas compridas e gola alta, abotoado até o queixo; trança verde-clara sobre o ombro.",
+    "apparent_age": 30
   },
   "stats": {
     "attributes": {

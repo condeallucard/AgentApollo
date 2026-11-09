@@ -190,7 +190,7 @@
     },
     {
       "type": "social",
-      "summary": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "summary": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
       "witnesses": [
         "npc_frida",
         "npc_gerard",
@@ -212,7 +212,15 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000261",
+          "field": "summary",
+          "old": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+          "reason": "recado nº 39 G1: a nova Magda (autor, 2026-11-09)"
+        }
+      ]
     },
     {
       "type": "social",

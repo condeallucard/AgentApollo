@@ -5245,6 +5245,10 @@
       "learned": {
         "day": 162023,
         "turn": "T000259"
+      },
+      "retracted": {
+        "turn": "T000261",
+        "reason": "retcon:autor:recado nº 39 G1, Magda tem vinte e oito anos e foi governanta por seis"
       }
     },
     {
@@ -5341,6 +5345,27 @@
       "learned": {
         "day": 162023,
         "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de vinte e oito anos, seis anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "about": [
+        "npc_pernida",
+        "npc_magda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000480",
+      "id": "K2208",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000261"
       }
     }
   ]
