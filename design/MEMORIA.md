@@ -16,6 +16,11 @@
 
 ## Próximo passo
 
+**Recado nº 39 em rascunho** (09/11, `design/recado-dev.md`): os 7 [Design] abertos, idade e altura no retrato, a nova
+Magda (28 anos, SIM excepcional, fetiche no Rei com exibicionismo só para ele, sem guarda, sem ciúme) e o peito das
+8 fichas. Autorização única do autor: o DEV escreve na dante só neste recado (Parte G, por `meta.retcon`). Espera o OK
+do autor; depois, avisar o autor e mandar ao DEV. Depois da leva: tirar os 7 [Design] do `dev/achados.md`.
+
 **Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
 saldos (narration.md −23, content.md −15, skill −3); test_consequence_lines 5, test_world_tick 52 e test_narration 44
 passam, rodados pelo Designer. As sete divergências do DEV foram aceitas: os padrões medidos (dote, furt, tosse, nomes
