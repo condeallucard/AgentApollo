@@ -16,7 +16,7 @@
 
 ## Próximo passo
 
-**Recado nº 37 em rascunho** (`design/recado-dev.md`), decidido pelo autor em 08/11, ainda não enviado:
+**Recado nº 37 enviado ao DEV** (`design/recado-dev.md`, `a53ed722`), liberado pelo autor em 08/11:
 - **A:** a linha 🤝 e o 💧 conferidos no apply; as 🤝 do /salvar no fechamento; a decisão do NPC
   fora do menu (só texto); saldo −20 na `narration.md`;
 - **B:** a servidão de Freixo. Retratado não carrega tema; o tema que a lei do lugar proíbe não conta;
@@ -31,10 +31,9 @@
   da Tália (13 de 18 frases de grau na dante eram "extremamente grande");
 - **E:** troca P na `narration.md` §6 (−3): duas opções com a mesma página seguinte são uma só (o
   menu do discurso do T000231).
-- **D e E são propostas do Designer, ainda sem o OK do autor.**
 
 **Falta:**
-1. O autor dá o clear no chat DEV e libera o envio; **avisar o autor antes de mandar**.
+1. Esperar o "pronto" do DEV; a crítica dele se responde com medida, e o autor decide.
 2. Conferir a leva: o diff, os testes do recado, a dante com 🤝 em toda subida do `BOND_STALE`;
    `law_status` do Vale = crime, sem F0104–F0106 no 🌑; o primeiro 🌑 de tema novo como quadro de fundo.
 3. O próximo recado é o nº 38.
