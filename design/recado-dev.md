@@ -94,14 +94,16 @@ pede "tom, largura, forma", e o Mestre responde com uma palavra para cada item.
 2. **Nada de lista de palavras proibidas** ("mal segura", "não consegue esconder"): seria o TASTE_WORD de novo, e o
    Mestre só trocaria a palavra.
 
-**Texto pronto** (`rules/narration.json#portrait.slots.sob_a_roupa`, +52). Atual:
+**Texto pronto** (`rules/narration.json#portrait.slots.sob_a_roupa`, +65). Atual:
 ```
 profile.body: pele, peito (seios ou peitoral; aréolas: tom, largura, forma; mamilos: tom, tamanho), ventre, pelos e as marcas que a roupa esconde; o grau em forma
 ```
-novo:
+novo (sai "as marcas que a roupa esconde", que empurra o Mestre a inventar marca sob a roupa; entra que pele sem marca
+também é resposta):
 ```
-profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho com comparação, cor com referência, forma e relevo, o que fazem), ventre, pelos e o que a roupa esconde; nada que caiba em qualquer pessoa
+profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho com comparação, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa
 ```
+O único vem da própria descrição (cada corpo tem forma, aréola e pele próprias), não de marca acrescentada.
 
 **Texto pronto** (`rules/narration.json#portrait.prose`, −30). Sai o trecho entre parênteses, que tem dois exemplos que
 o Mestre copia (a roupa que não fecha e a sarda). Atual:
@@ -141,24 +143,29 @@ sardas". A medida da lição do topo confirma o segundo ponto: a marca obrigató
    | intimidade | o que só se vê na cena íntima (não vai para a ficha antes da cena) |
 
 2. **A ficha do gosto** (a NPC com `desire_match` SIM ou SIM excepcional): as quatro perguntas da Parte B, mais **um**
-   traço de qualquer família. Não é obrigado a ser marca na pele. Muitas vezes o traço vem do temperamento (Parte D).
-3. **`profile.marks`** segue com 2 ou mais, **de famílias diferentes.**
-4. **A sugestão sai do engine, não do texto:** a recusa do `PORTRAIT_MARKS` e o aviso do `validate` param de dar
+   traço de qualquer família. Muitas vezes o traço vem do temperamento (Parte D).
+3. **`profile.marks`** segue com 2 ou mais, **de famílias diferentes e nenhuma obrigatória.**
+4. **Nenhuma marca na pele é obrigatória, no corpo nem no peito** (autor: "também é normal uma NPC não ter nenhum sinal,
+   pinta, cicatriz ou sarda"). As duas marcas podem sair da voz, do cheiro, do gesto, do adorno, do cabelo, da roupa. Na
+   NPC sem marca na pele, a ficha diz a pele lisa, e isso já é descrição. Nem toda NPC tem sinal no peito: o traço do
+   peito pode ser a forma, a aréola, a roupa, o gesto ou a atitude.
+5. **A sugestão sai do engine, não do texto:** a recusa do `PORTRAIT_MARKS` e o aviso do `validate` param de dar
    exemplo fixo e mostram as **duas famílias menos usadas na mesa** (o engine conta nas fichas). Sai também o exemplo
    literal do `turn add`.
-5. **Variar, não proibir:** aviso (não recusa) quando uma família ou imagem já está em **mais de um quarto** das fichas
-   da mesa. Na dante, hoje: cicatriz (53%) e sarda (32%). O padrão de família é do Dev, medido na dante.
+6. **Variar, não proibir:** aviso (não recusa) quando uma família ou imagem já está em **mais de um quarto** das fichas
+   da mesa. Na dante, hoje: cicatriz (53%) e sarda (32%). É esse aviso que mantém a pinta e o sinal raros: quando eles
+   começam a aparecer em muitas, o engine avisa. O padrão de família é do Dev, medido na dante.
 
-**Texto pronto** (`rules/narration.json#portrait.slots.marcas`, +18). Atual:
+**Texto pronto** (`rules/narration.json#portrait.slots.marcas`, +36). Atual:
 ```
 profile.marks: 2 ou mais detalhes que só essa pessoa tem (sarda, pinta, cicatriz, dente, tatuagem, jeito de prender o cabelo, cor rara)
 ```
 novo:
 ```
-profile.marks: 2 ou mais detalhes que só essa pessoa tem, de famílias diferentes (portrait.trait_families); a família que já domina a mesa ganha aviso
+profile.marks: 2 ou mais detalhes que só essa pessoa tem, de famílias diferentes, nenhuma obrigatória (portrait.trait_families); a família que domina a mesa ganha aviso
 ```
 
-**Saldo das seis trocas (Partes A a C): −50 bytes.** As entradas novas (`trait_families` e a Parte D) são JSON que o
+**Saldo das seis trocas (Partes A a C): −19 bytes.** As entradas novas (`trait_families` e a Parte D) são JSON que o
 Mestre recebe pela saída do engine (o 🫂, a recusa), não pela leitura do turno.
 
 ---
