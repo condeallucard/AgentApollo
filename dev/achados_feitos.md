@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · recado nº 39 do Designer (dante T000231–T000259) · **[Design] os 7 achados de condução e retrato:
+  recompensa esquecida até o jogador cobrar (T000231–T000234), retrato com deformação, cicatriz e sarda de padrão e peito
+  evasivo (T000246–T000248), tesouro e renda do domínio nunca mostrados (T000178–T000254), traço do corpo e do desejo
+  tirado do ofício (T000238, T000249, T000257), o peito de toda NPC medido pela mão de um homem (T000238–T000259), menu
+  em que o jogador escreve tudo (T000259) e o turno composto parado antes da metade (T000259)** · **leva 123**
+  (c1a7cbce, 58e37726). Partes E, B, F, B2, B, C e D do nº 39; os peitos das 8 fichas pela Parte G3 (a Greta é a única
+  que guarda a mão). Conferido pelo Designer em 2026-11-09 (`design/recado-dev.md`).
+
 - 2026-11-09 · recado nº 39 do Designer (dante T000246–T000259; autor) · **[DEV] idade e altura, retrato sem padrão,
   menu, turno composto, recompensa no turno do feito, 🏛️, o corpo contra o 💗 e a Parte G na dante** · **leva 123**
   (c1a7cbce, 4abe1cbf, b0258844, 58e37726). A–F, H e I no commit c1a7cbce (trocas de texto: −313 bytes, como o Designer
