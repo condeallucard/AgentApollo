@@ -25,14 +25,14 @@
     "evita": "conversa comprida e lisonja",
     "oferece": "aço: as facas mais bem feitas do Vale, e a palavra seca dela"
   },
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Acena curto e vai para a rua dos ofícios, sem discurso",
+    "turn": "T000259",
+    "decision": "Fica de pé ao lado do barril, perto do Rei, sem pedir lugar, e passa as canecas vazias de volta a Frida",
     "uses_knowledge": [
-      "K1914"
+      "K2021"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259"
 }

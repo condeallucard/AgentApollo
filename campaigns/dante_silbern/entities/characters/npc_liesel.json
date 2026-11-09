@@ -48,7 +48,10 @@
       "size": "extremamente grandes para o corpo magro de lavradora: cada um passa da mão aberta de um homem, e as duas mãos juntas não cobrem um só",
       "areolae": "largas como a boca de uma caneca, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas",
       "nipples": "rosados e grossos, curtos; endurecem logo com o frio da manhã ou com o couro áspero do corpete"
-    }
+    },
+    "temperament": "conduz",
+    "guard": "pouco_interesse",
+    "guard_line": "Não dá o primeiro passo e não mostra que quer: chega com assunto de divisa e vai embora com ele resolvido. Quando o vínculo for alto e ele chegar, é ela quem escolhe o lugar, a hora e o ritmo, como escolhe onde a pedra fica"
   },
   "stats": {
     "attributes": {
@@ -90,7 +93,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_vila_salgueiro",
+  "location": "loc_vila_freixo",
   "conditions": [],
   "injuries": [],
   "titles": [],

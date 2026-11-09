@@ -132,6 +132,13 @@
       "price_copper": 42,
       "turn": "T000218",
       "basis": "tina grande de carvalho cintada de ferro, de tanoeiro da rua dos Tanoeiros, mais uma barra de sabão de cinza; régua: uns quatro dias de trabalho de artesão (1 diária simples = 10 cobres), acima do cobertor (15) e da mochila; a tabela não tem tina"
+    },
+    {
+      "item": "barril_vinho_tinto_comum",
+      "region": "loc_vila_freixo",
+      "price_copper": 200,
+      "turn": "T000259",
+      "basis": "barril de cem litros de tinto comum do Vale, da taverna da praça de Freixo, com as canecas de barro emprestadas; régua: uns dois cobres o litro, muito abaixo da garrafa boa do mercado de Ars (25 cobres, T000159)"
     }
   ]
 }

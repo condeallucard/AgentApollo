@@ -8378,6 +8378,207 @@
         "day": 162023,
         "turn": "T000258"
       }
+    },
+    {
+      "belief": "O Rei de branco desceu a pé da serra com os quatro dele, na primeira luz",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000474",
+      "confidence": "high",
+      "id": "K2054",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Pernida compra da taverna da praça um barril de cem litros de tinto comum, com as canecas de barro emprestadas, por 200 cobres da bolsa do Rei",
+      "about": [
+        "npc_pernida"
+      ],
+      "source": "witnessed",
+      "event": "E000475",
+      "confidence": "high",
+      "id": "K2059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000476",
+      "confidence": "high",
+      "id": "K2077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000477",
+      "confidence": "high",
+      "id": "K2093",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "De costas para a praça, com a mão sobre a boca de cada jarro que Frida enche no barril, Dante deixa cair uma gota do próprio sangue, depressa demais para olho nenhum; ninguém vê corte nem sangue",
+      "about": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000478",
+      "confidence": "high",
+      "id": "K2095",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K2109",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "about": [
+        "npc_pernida",
+        "npc_magda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000480",
+      "confidence": "high",
+      "id": "K2118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Junto ao poço da praça, Aden molha a mão no balde e diz ao filho, em três batidas, que são trezentas agora, que ele segura todas, e que o filho não as perca de vista pela pressa",
+      "about": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000481",
+      "confidence": "high",
+      "id": "K2120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Rolf, da beira da praça, vê um homem baixo e largo subir sozinho a trilha da serra e entrar pelo portão do Silbern, e diz ao Rei em poucas palavras",
+      "about": [
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000483",
+      "confidence": "high",
+      "id": "K2122",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "about": [
+        "npc_liesel"
+      ],
+      "source": "witnessed",
+      "event": "E000484",
+      "confidence": "high",
+      "id": "K2125",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
     }
   ]
 }

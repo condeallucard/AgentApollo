@@ -20,14 +20,14 @@
     "Servir o Rei"
   ],
   "mood": "atento",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Segura o irmão pela manga e vai com ele ao vau, de poucas palavras",
+    "turn": "T000259",
+    "decision": "Fecha a mão do irmão sobre a brasa e diz baixo que primeiro bebem, depois se mostra",
     "uses_knowledge": [
-      "K1911"
+      "K2018"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259"
 }

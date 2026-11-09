@@ -16,16 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Subir amanhã ao ombro da serra e ver de perto a pedra do palácio branco"
+    "Saber quem fez a pedra do Silbern sem junta",
+    "Pedir a obra de dentro para a guilda"
   ],
   "mood": "desconfiado e com fome de obra",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000241",
-    "decision": "Sobe à pedra alta da Pedreira, mede de longe o palácio branco com o olho e decide subir amanhã de manhã ao ombro da serra para ver de perto que pedra é aquela e quem a cortou",
+    "turn": "T000259",
+    "decision": "Sobe sozinho ao Silbern, passa a manhã de mão na pedra e não acha junta nem veio de corte; fica lá dentro, medindo as salas vazias com o olho",
     "uses_knowledge": [
       "K1742"
     ]

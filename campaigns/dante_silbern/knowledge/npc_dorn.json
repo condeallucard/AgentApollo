@@ -19,6 +19,44 @@
         "day": 162022,
         "turn": "T000241"
       }
+    },
+    {
+      "belief": "Dorn, mestre dos pedreiros da Pedreira, sobe sozinho ao ombro da serra, entra pelo portão sem folha do Silbern vazio e passa a manhã de mão na pedra: não acha junta, veio de corte nem marca de cinzel, nem num canto; a pedra é uma só, do portão à torre",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000482",
+      "confidence": "high",
+      "id": "K2121",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "A pedra do Silbern é uma só, do portão à torre: sem junta, sem veio de corte, sem marca de cinzel, e por dentro só salas vazias de pedra",
+      "about": [
+        "loc_palacio_silbern"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000482",
+      "id": "K2143",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
     }
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "holder": "npc_magda",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000476",
+      "confidence": "high",
+      "id": "K2075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000477",
+      "confidence": "high",
+      "id": "K2091",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K2112",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "about": [
+        "npc_pernida",
+        "npc_magda",
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000480",
+      "confidence": "high",
+      "id": "K2117",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "about": [
+        "npc_liesel"
+      ],
+      "source": "witnessed",
+      "event": "E000484",
+      "confidence": "high",
+      "id": "K2139",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Os oito novos Quincy bateram à noite na porta da casa do irmão dela: o Rei de branco dá de manhã, na praça, o vinho a quem quiser ser Quincy",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:um dos oito novos Quincy, de porta em porta (K2017–K2024)",
+      "id": "K2142",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    }
+  ]
+}

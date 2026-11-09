@@ -433,6 +433,65 @@
       ],
       "created_turn": "T000256",
       "resolved_turn": null
+    },
+    {
+      "id": "M0021",
+      "kind": "consequence",
+      "text": "Manhã do dia 24 da primavera de K450, praça de Freixo: Dante agradeceu aos oito por chamarem gente, repetiu o compromisso (servir o Rei, ser cuidado, família, lealdade fundamental) e 299 adultos de Freixo beberam o vinho com a gota e viraram Quincy Echt com a flecha de luz; o Elo tem 308 portadores do Fragmento. Entre eles, Magda, ex-governanta de casa de conde em Ars, que Pernida levou ao Rei.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "quincy",
+        "elo",
+        "freixo",
+        "lichtreich",
+        "magda"
+      ],
+      "events": [
+        "E000474",
+        "E000475",
+        "E000476",
+        "E000477",
+        "E000478",
+        "E000479",
+        "E000480",
+        "E000481",
+        "E000482",
+        "E000483",
+        "E000484"
+      ],
+      "created_turn": "T000259",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0022",
+      "kind": "goal",
+      "text": "Liesel, regedora de Salgueiro, fincou a vara diante de Dante na praça de Freixo e quer ouvir dele, diante de testemunha, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora; a resposta espera Dante.",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "liesel",
+        "salgueiro",
+        "divisas",
+        "dominio"
+      ],
+      "events": [
+        "E000474",
+        "E000475",
+        "E000476",
+        "E000477",
+        "E000478",
+        "E000479",
+        "E000480",
+        "E000481",
+        "E000482",
+        "E000483",
+        "E000484"
+      ],
+      "created_turn": "T000259",
+      "resolved_turn": null
     }
   ]
 }

@@ -56,14 +56,14 @@
     "evita": "resolver o problema do filho por ele ou falar por cima da decisão dele",
     "oferece": "bênção pequena sem pedido, a voz em três batidas, e o coração e a mão (Gerard e Pernida) agindo no mundo"
   },
-  "last_appearance_turn": "T000256",
-  "static_decisions": 0,
+  "last_appearance_turn": "T000259",
+  "static_decisions": 1,
   "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000256",
-    "decision": "Responde ao filho que o arco vem primeiro, pelo Vale que fica sem os guardas da Coroa antes do verão; dá a bênção pela mão molhada no peito e volta a pôr a mão na água",
+    "turn": "T000259",
+    "decision": "Senta-se na borda do poço com a mão no balde e fala ao filho, em três batidas, das trezentas almas que agora segura",
     "uses_knowledge": [
-      "K1909"
+      "K2031"
     ]
   },
   "next_initiative": {

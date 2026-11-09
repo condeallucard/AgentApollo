@@ -20,14 +20,14 @@
     "Servir o Rei"
   ],
   "mood": "calado, com propósito",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Mede o chão com o palmo sem perceber e vai às oficinas",
+    "turn": "T000259",
+    "decision": "Traz os de ofício de madeira e conta as vigas do telhado da capela enquanto espera",
     "uses_knowledge": [
-      "K1916"
+      "K2023"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259"
 }

@@ -16,20 +16,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Trazer os rapazes de Freixo que ele ensina",
-    "Servir o Rei"
+    "Pôr Freixo em fileira",
+    "Ensinar os novos a não apontar a mão para gente"
   ],
-  "mood": "com ordem e serviço de novo",
-  "wants_checked": 162022,
+  "mood": "em casa numa fila",
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Recebe a ordem como de capitão e sai chamando os rapazes do pomar e da lança para entrar",
+    "turn": "T000259",
+    "decision": "Sem esperar ordem, põe os que vêm em fileiras de dez, de frente para o barril, e manda baixar a mão de quem aponta a brasa para gente",
     "uses_knowledge": [
-      "K1913"
+      "K2020"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000256",
+  "last_appearance_turn": "T000259",
   "next_initiative": {
     "day": 162026
   }

@@ -284,6 +284,85 @@
         "day": 162023,
         "turn": "T000256"
       }
+    },
+    {
+      "belief": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000476",
+      "confidence": "high",
+      "id": "K2073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000477",
+      "confidence": "high",
+      "id": "K2089",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K2106",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "about": [
+        "npc_liesel"
+      ],
+      "source": "witnessed",
+      "event": "E000484",
+      "confidence": "high",
+      "id": "K2137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
     }
   ]
 }

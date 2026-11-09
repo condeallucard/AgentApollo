@@ -1,0 +1,320 @@
+{
+  "session": "S0007",
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Na primeira luz, Dante desce a pé do Silbern pela encosta com Gerard, Pernida, Rolf e Frida; Freixo vê o Rei de branco descer a serra",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco desceu a pé da serra com os quatro dele, na primeira luz",
+      "importance": 4,
+      "id": "E000474",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Pernida compra da taverna da praça um barril de cem litros de tinto comum, com as canecas de barro emprestadas, por 200 cobres da bolsa do Rei",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_pernida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 2,
+      "id": "E000475",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Diante da praça cheia, Dante agradece aos oito: bateram em porta a noite inteira, cada um que está ali veio pela mão deles, e o Rei viu",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "importance": 6,
+      "id": "E000476",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz aos que vieram o mesmo compromisso dito aos seis: ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e na família a lealdade é fundamental; quem não quiser pode voltar para casa sem culpa, cidadão como antes",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "importance": 7,
+      "feat": false,
+      "id": "E000477",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "De costas para a praça, com a mão sobre a boca de cada jarro que Frida enche no barril, Dante deixa cair uma gota do próprio sangue, depressa demais para olho nenhum; ninguém vê corte nem sangue",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000478",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Em fileiras de dez postas por Otto, 299 adultos de Freixo dizem nome e ofício a Pernida e bebem da mão do Rei o vinho com a gota: viram Quincy Echt pelo Fragmento, sentem o Rei como estrela imensa e contida e os portadores pelo Elo, e cada um acorda na palma a brasa azul-branca da flecha de luz; o Elo do Sangue passa de nove a 308 portadores do Fragmento",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "fulfills": "SCH0032",
+      "importance": 8,
+      "feat": false,
+      "id": "E000479",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "witnesses": [
+        "npc_frida",
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_magda",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000480",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Junto ao poço da praça, Aden molha a mão no balde e diz ao filho, em três batidas, que são trezentas agora, que ele segura todas, e que o filho não as perca de vista pela pressa",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6,
+      "id": "E000481",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dorn, mestre dos pedreiros da Pedreira, sobe sozinho ao ombro da serra, entra pelo portão sem folha do Silbern vazio e passa a manhã de mão na pedra: não acha junta, veio de corte nem marca de cinzel, nem num canto; a pedra é uma só, do portão à torre",
+      "witnesses": [],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "offscreen": true,
+      "fulfills": "SCH0029",
+      "importance": 4,
+      "id": "E000482",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Rolf, da beira da praça, vê um homem baixo e largo subir sozinho a trilha da serra e entrar pelo portão do Silbern, e diz ao Rei em poucas palavras",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3,
+      "id": "E000483",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Liesel, regedora de Salgueiro, chega à praça a meio da fila, fica de pé junto da capela com a vara de freixo e assiste até a última caneca; então atravessa a praça, finca a vara diante do Rei e diz que julga as divisas e a água do Vale há mais de sessenta anos; que quem deu o Vale não andou nas pedras dele e ela andou; que Salgueiro tem pedra com Freixo, com Moinho e com a serra; e que quer ouvir do senhor, diante dessa gente, se as pedras ficam onde estão e se vem juiz de fora",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "npc_liesel"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "importance": 6,
+      "id": "E000484",
+      "turn": "T000259",
+      "day": 162023,
+      "minute": 580,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

@@ -28,13 +28,13 @@
   },
   "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000256",
-    "decision": "Vigia a noite inteira no batente do Silbern sem pedir troca e vê o vale clarear",
+    "turn": "T000259",
+    "decision": "Fica na beira da praça de costas para a capela, olhando a estrada e a serra, e não para a fila; vê o homem baixo subir ao Silbern e avisa o Rei em cinco palavras",
     "uses_knowledge": [
-      "K1907"
+      "K1741"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "duel": {
     "opponent": "npc_gerard",
     "day": 162015,
@@ -43,7 +43,7 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000256",
+  "last_appearance_turn": "T000259",
   "location_note": "na cidade, por conta própria",
   "reflections": [
     {

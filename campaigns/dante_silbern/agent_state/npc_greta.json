@@ -25,14 +25,17 @@
     "evita": "parecer viúva atrás de marido",
     "oferece": "o forno, o pão de cada manhã e a rua inteira que a escuta"
   },
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Lembra o pão de amanhã cedo e sobe a rua de baixo batendo de porta em porta",
+    "turn": "T000259",
+    "decision": "Chega com dois cestos de pão quente do forno grande e põe um pão na mão de cada um que sai da fila, antes de beber ou depois, ninguém sai de barriga vazia",
     "uses_knowledge": [
-      "K1912"
+      "K2019"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259",
+  "next_initiative": {
+    "day": 162027
+  }
 }

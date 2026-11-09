@@ -1800,6 +1800,52 @@
         "day": 162022,
         "by": "event"
       }
+    },
+    {
+      "id": "F0116",
+      "statement": "Até a manhã do dia 24, Liesel, regedora de Salgueiro, já ouviu que o senhor novo do Vale está em Freixo (o palácio branco que subiu na serra, o sino, a proclamação e a grande mesa do dia 23)? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000259",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0117",
+      "statement": "Há, entre os cerca de 300 adultos de Freixo da praça de hoje, alguém que já trabalhou dentro de casa grande ou nobre (criado, cozinheira de solar, governanta)? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000259",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0118",
+      "statement": "Na manhã do dia 24 da primavera de K450, na praça de Freixo, 299 adultos de Freixo beberam da mão de Dante o vinho com a gota do sangue dele, depois de ouvir o compromisso, e viraram Quincy Echt pelo Fragmento, com a flecha de luz na palma; o Elo do Sangue tem 308 portadores do Fragmento (Frida, os oito e os 299), além de Gerard e Pernida pela graça do Aden",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "quincy",
+        "elo",
+        "freixo",
+        "lichtreich"
+      ],
+      "domain": "dom_vale_freixo",
+      "secret": false,
+      "established": {
+        "turn": "T000259",
+        "day": 162023,
+        "by": "event"
+      }
     }
   ]
 }

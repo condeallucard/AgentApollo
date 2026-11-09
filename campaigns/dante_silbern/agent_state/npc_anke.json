@@ -20,14 +20,14 @@
     "Servir o Rei"
   ],
   "mood": "de mãos à mostra",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Não esconde as mãos e vai ao curtume e ao rio chamar quem a conhece",
+    "turn": "T000259",
+    "decision": "Traz pela mão a gente do curtume e do rio e fica com eles na fileira até beberem",
     "uses_knowledge": [
-      "K1915"
+      "K2022"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259"
 }

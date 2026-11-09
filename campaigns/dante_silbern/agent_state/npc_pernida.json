@@ -26,17 +26,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quantas salas o Silbern tem"
+    "Contar quantos ofícios o Silbern ganhou na fila",
+    "Saber se a governanta serve ao Rei"
   ],
-  "mood": "curioso do palácio",
+  "mood": "curioso e ocupado",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Some pelos corredores do Silbern contando as salas e perde a conta",
+    "turn": "T000259",
+    "decision": "Anda ao longo da fila perguntando a cada um nome e ofício e se a brasa na mão é quente ou fria; separa a governanta da fileira e a leva ao Rei com uma pergunta: serve?",
     "uses_knowledge": [
-      "K1905"
+      "K1739"
     ]
   },
   "reflections": [
@@ -76,8 +77,8 @@
     "evita": "ficar sem resposta para o que vê",
     "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
   },
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "static_decisions": 0,
-  "last_appearance_turn": "T000254",
+  "last_appearance_turn": "T000259",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

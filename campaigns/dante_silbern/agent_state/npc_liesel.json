@@ -16,12 +16,25 @@
   ],
   "plan": null,
   "intentions": [
-    "Julgar as divisas de Salgueiro como sempre; ouvir o que se diz do senhor novo"
+    "Ouvir do senhor novo, diante de testemunha, se as pedras do Vale ficam onde estão e se vem juiz de fora"
   ],
-  "mood": "seca, à espera de ver o senhor novo",
+  "mood": "seca, medindo o senhor novo",
   "trajectory": {
     "procura": "Ver o senhor novo julgar ou prometer diante de testemunha; se a palavra dele valer, ela, que nunca quis homem de passagem, quer ficar perto dele e não diz: aparece onde ele estiver com um assunto de divisa na mão",
     "evita": "Pedir, e mostrar o que quer antes de ele provar a palavra",
     "oferece": "O julgamento do Vale e a memória de cada divisa"
-  }
+  },
+  "wants_checked": 162023,
+  "next_initiative": {
+    "day": 162026
+  },
+  "last_decision": {
+    "turn": "T000259",
+    "decision": "Sai de Salgueiro na primeira luz, chega a Freixo a meio da fila, assiste de pé até o fim para ver o senhor novo prometer diante de testemunha, e só então finca a vara diante dele com o assunto das pedras do Vale, sem pedir nada",
+    "uses_knowledge": [
+      "K2141"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000259"
 }

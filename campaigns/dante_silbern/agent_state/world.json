@@ -3,7 +3,7 @@
     "day": 162023,
     "minute": 330
   },
-  "turns_since_npc_initiative": 3,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -458,7 +458,7 @@
       "id": "SCH0029",
       "day": 162023,
       "description": "Dorn sobe ao ombro da serra para ver de perto a pedra do palácio branco",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "npc_offscreen",
         "location": "loc_palacio_silbern",
@@ -466,7 +466,8 @@
           "npc_dorn"
         ]
       },
-      "at": "manhã"
+      "at": "manhã",
+      "fulfilled_by": "E000482"
     },
     {
       "id": "SCH0030",
@@ -511,7 +512,7 @@
       "id": "SCH0032",
       "day": 162023,
       "description": "Cerca de 300 adultos de Freixo (23% dos ~1.300), chamados pelos oito e pelo feito da serra, vêm à praça pedir o vinho do Rei para ser Quincy",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_vila_freixo",
@@ -524,7 +525,8 @@
         "importance": 7
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000479"
     },
     {
       "id": "SCH0033",
@@ -542,17 +544,17 @@
       "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
     "slavery": 2,
     "violence": 0,
-    "tragedy": 3,
-    "desire_price": 9,
-    "poverty": 9,
-    "crime": 7,
-    "prejudice": 9,
-    "sickness": 9,
-    "ecchi": 9
+    "tragedy": 4,
+    "desire_price": 10,
+    "poverty": 10,
+    "crime": 8,
+    "prejudice": 10,
+    "sickness": 10,
+    "ecchi": 10
   },
   "theme_skips": {
     "violence": 0,
@@ -573,5 +575,7 @@
     }
   },
   "theme_due": [],
-  "theme_face": {}
+  "theme_face": {
+    "ecchi": 1
+  }
 }

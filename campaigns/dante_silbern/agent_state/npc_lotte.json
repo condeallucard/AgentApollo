@@ -20,14 +20,14 @@
     "Servir o Rei"
   ],
   "mood": "rindo, sem parar quieta",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Diz que a feira inteira a conhece e roda a praça de mesa em mesa chamando as mulheres das bancas",
+    "turn": "T000259",
+    "decision": "Traz as mulheres da feira em bando, rindo alto, e é a primeira a mostrar a palma acesa a elas",
     "uses_knowledge": [
-      "K1917"
+      "K2024"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259"
 }

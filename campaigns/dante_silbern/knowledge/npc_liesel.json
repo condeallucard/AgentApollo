@@ -1,0 +1,103 @@
+{
+  "holder": "npc_liesel",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000476",
+      "confidence": "high",
+      "id": "K2076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000477",
+      "confidence": "high",
+      "id": "K2092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K2108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "about": [
+        "npc_liesel"
+      ],
+      "source": "witnessed",
+      "event": "E000484",
+      "confidence": "high",
+      "id": "K2140",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Lavradores de Salgueiro que voltaram da feira de Freixo contaram: um palácio branco subiu na serra com o sino batendo; o senhor novo, Dante Silbern, disse na praça que a Coroa deu o Vale aos Quincy, que as dívidas com a Coroa foram perdoadas e que no Vale ninguém é escravo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "via": "fora:lavradores de Salgueiro de volta da feira de Freixo (oráculo do T000259: SIM)",
+      "id": "K2141",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000259"
+      }
+    }
+  ]
+}

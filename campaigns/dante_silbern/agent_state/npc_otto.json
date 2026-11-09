@@ -7,11 +7,11 @@
   ],
   "mood": "aliviado com frete",
   "next_initiative": {
-    "day": 162020
+    "day": 162026
   },
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Acha frete grande nos pontos de carga e se prepara para sair de Ars com a carroça cheia.",
+    "turn": "T000259",
+    "decision": "Em Ars, espera carga para o frete; nada que chegue ao Rei agora",
     "uses_knowledge": []
   },
   "reflections": [
@@ -23,8 +23,8 @@
       ]
     }
   ],
-  "wants_checked": 162017,
-  "static_decisions": 0,
+  "wants_checked": 162023,
+  "static_decisions": 1,
   "last_appearance_turn": "T000022",
   "maintenance_note": "Dia 10: eixos limpos e lubrificados; anotado no caderno para mostrar se perguntarem.",
   "availability_note": "Cópias da disponibilidade levadas aos pontos de carga junto aos armazéns; caderno guarda os locais consultados; sem frete fechado",

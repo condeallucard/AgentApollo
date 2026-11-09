@@ -1,5 +1,5 @@
 {
-  "location": "loc_palacio_silbern",
+  "location": "loc_vila_freixo",
   "time_label": "primeira luz do dia 24, no salão do Silbern",
   "present": [
     "pc_dante",
@@ -7,27 +7,37 @@
     "npc_pernida",
     "npc_rolf",
     "npc_frida",
-    "npc_aden"
+    "npc_aden",
+    "npc_kurt",
+    "npc_willi",
+    "npc_greta",
+    "npc_otto_soldado",
+    "npc_gunda",
+    "npc_anke",
+    "npc_rudi",
+    "npc_lotte",
+    "npc_magda",
+    "npc_liesel"
   ],
   "situation": "Silbern, primeira luz do dia 24: Dante acorda depois do sonho em que aceitou o arco (Distribuição da Alma estágio 3: todo portador do Fragmento com a flecha de luz). Gerard ronca, Frida dorme com a mão fechada, Rolf vigiou a noite no batente, Pernida conta salas. Em Freixo, os oito chamaram gente a noite inteira, e cerca de 300 adultos vêm à praça de manhã pedir o vinho.",
   "recent": [
-    "Dante devolve o olhar à elfa da serra; pergunta à mesa se mais alguém quer ser Quincy; pergunta aos seis nome, ofício e o que sabem fazer",
     "Dante chama os dois que se levantaram e lhes dá o vinho com a gota do sangue, como aos seis; depois responde à elfa da serra: não erra flecha nem pontaria; não puxou a corda de ninguém, eles já estavam apontados a ele",
     "Dante aceita o desafio da elfa: tira dela o arco e a aljava (bons velhos tempos), pega a flecha dela na mesa, vai até a ponta do banco de onde ela saiu e, puxando a corda, diz que hoje vão entender por que matou cinco monstros rank S sozinho; declara o alvo, o pico da serra, e atira. Depois devolve o arco: só não fez mais porque quebraria o arco dela, bom para quem caça na floresta",
     "Dante refaz com terra o pico da serra (não era para deformar assim); diz à elfa que, se quiser, é só virar Quincy, ou aparecer no Silbern quando quiser; manda os oito para casa, cidadãos como antes e agora Quincy, e diz que podem trazer mais gente; leva os quatro ao Silbern pela sombra e vai dormir: Aden vem ao sonho com a oferta do marco da fundação",
-    "No sonho, Dante pergunta a Aden qual das duas ofertas o Lichtreich precisa primeiro e aceita a resposta: o arco (Distribuição da Alma, estágio 3: todo portador do Fragmento com a flecha de luz). Dorme até a primeira luz no Silbern"
+    "No sonho, Dante pergunta a Aden qual das duas ofertas o Lichtreich precisa primeiro e aceita a resposta: o arco (Distribuição da Alma, estágio 3: todo portador do Fragmento com a flecha de luz). Dorme até a primeira luz no Silbern",
+    "Na primeira luz, Dante desce a pé do Silbern pela encosta com Gerard, Pernida, Rolf e Frida; Freixo vê o Rei de branco descer a serra"
   ],
-  "last_image": "A primeira luz cinzenta na janela alta do salão branco; Frida dormindo com a mão fechada junto do peito; Rolf no batente, de olhos abertos, olhando o vale; lá embaixo, a fumaça do forno grande de Freixo.",
+  "last_image": "Na borda do poço, a água do balde está parada.",
   "pending_menu": {
     "options": [
-      "Descer à praça com os quatro e receber os de Freixo que vierem pedir o vinho.",
-      "Chamar os oito ao Silbern pelo Elo e mostrar a eles a flecha de luz.",
-      "Começar o Silbern por dentro: portas, água e móveis (diga como).",
-      "Ir a Salgueiro conhecer a regedora Liesel."
+      "Responder a Liesel diante da praça sobre as pedras do Vale e o juiz de fora (escreva o que diz).",
+      "Chamar Magda e oferecer a ela a casa do Silbern (diga o que oferece).",
+      "Subir ao Silbern, onde o homem baixo entrou, e montar o palácio por dentro (diga como).",
+      "[Olhar do Rei] Olhar os 299 de uma vez e ver o que falta a cada alma, e se uma Letra dorme em alguém."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000256"
+    "served_turn": "T000259"
   },
   "pending_question": null,
-  "updated_turn": "T000258"
+  "updated_turn": "T000259"
 }

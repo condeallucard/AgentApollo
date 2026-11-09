@@ -20,14 +20,17 @@
     "Levar o irmão junto"
   ],
   "mood": "eufórico",
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Promete o vau inteiro e desce com Willi chamando os carregadores",
+    "turn": "T000259",
+    "decision": "Empurra Willi com o ombro para mostrarem juntos a brasa da palma à fila dos carregadores do vau; Willi fecha a mão do irmão e diz que primeiro bebem, depois se mostra",
     "uses_knowledge": [
-      "K1910"
+      "K2017"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259",
+  "next_initiative": {
+    "day": 162027
+  }
 }

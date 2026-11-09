@@ -1,0 +1,1139 @@
+{
+  "turn": "T000259",
+  "session": "S0007",
+  "base_revision": 255,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 330
+  },
+  "player_input": "Turno composto: descer à praça e dar o vinho aos que vieram; agradecer aos oito por terem chamado pessoas. Montar o interior do Silbern como palácio real, o mais chique e tecnológico do mundo, com temática Quincy, do Yhwach sem estar fundido com o Rei das Almas, ou seja, do Dante. Pode parar se Liesel ou outra pessoa for atrás de Dante.",
+  "intent": {
+    "type": "social.ritual",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "",
+      "why": "sexo de quem Pernida acha na fila: 1 mulher, 2 homem",
+      "log_id": "D000320",
+      "id": "r1"
+    },
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "",
+      "why": "povo de quem Pernida acha (Freixo, vila humana com outros povos: Anke meia-elfa, Gunda anã, Liesel meia-elfa): 1-3 humana, 4 mestiça, 5 bestial, 6 halfling",
+      "log_id": "D000321",
+      "id": "r2"
+    },
+    {
+      "formula": "1d20+24",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 24,
+      "total": 40,
+      "source": "engine",
+      "purpose": "",
+      "why": "idade da mulher achada, adulta que serviu anos em casa nobre: 25 a 44",
+      "log_id": "D000322",
+      "id": "r3"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Até a manhã do dia 24, Liesel, regedora de Salgueiro, já ouviu que o senhor novo do Vale está em Freixo (o palácio branco que subiu na serra, o sino, a proclamação e a grande mesa do dia 23)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Vale de 350 km2 com vilas a poucas horas a pé; dia 23 foi dia de feira em Freixo, onde lavradores de Salgueiro vendem; o palácio subiu à vista do rio com o sino batendo (F0111 diz Freixo, não Salgueiro); a intenção gravada dela é ouvir o que se diz do senhor novo; contra: o rumor gravado chega ao Vale inteiro só mais tarde",
+      "roll": 60,
+      "answer": "SIM",
+      "log_id": "D000318"
+    },
+    {
+      "question": "Há, entre os cerca de 300 adultos de Freixo da praça de hoje, alguém que já trabalhou dentro de casa grande ou nobre (criado, cozinheira de solar, governanta)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Freixo é vila grande de 2.100 com mercado, capela e estrada de carroças para Ars; 300 adultos são uma fatia grande; gente do Vale vai servir em Ars e volta; contra: o Vale nunca teve senhor nem solar",
+      "roll": 5,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000319"
+    }
+  ],
+  "resolution": "Sem resistência: os que vieram já tinham escolhido e ouviram o compromisso antes (TR0002); quem não quisesse voltava cidadão como antes (TR0005). 299 adultos bebem e viram Quincy Echt com a flecha de luz (estágio 3); o Elo passa a 308 portadores do Fragmento. Pernida acha Magda, ex-governanta de casa de conde em Ars (oráculo SIM excepcional), que bebe também. Liesel ouviu do senhor novo (oráculo SIM) e veio procurá-lo pela trajetória dela: assiste até o fim e finca a vara com o assunto das pedras do Vale; o turno para aqui, como o jogador pediu, antes do interior do Silbern. Dorn está no Silbern vazio desde a manhã (SCH0029); Rolf o viu subir",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerard",
+      "decision": "Sobe na borda do poço e proclama cada fileira de dez como irmãos novos do sangue, no vozeirão, e bate no peito da armadura amassada a cada uma; à vista da vara fincada de Liesel, para de gritar e fica olhando, de braços cruzados",
+      "uses_knowledge": [
+        "K1738"
+      ],
+      "perceived": [
+        "@5",
+        "@10"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Anda ao longo da fila perguntando a cada um nome e ofício e se a brasa na mão é quente ou fria; separa a governanta da fileira e a leva ao Rei com uma pergunta: serve?",
+      "uses_knowledge": [
+        "K1739"
+      ],
+      "perceived": [
+        "@5",
+        "@6"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Contar quantos ofícios o Silbern ganhou na fila",
+          "Saber se a governanta serve ao Rei"
+        ],
+        "mood": "curioso e ocupado"
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Fica na beira da praça de costas para a capela, olhando a estrada e a serra, e não para a fila; vê o homem baixo subir ao Silbern e avisa o Rei em cinco palavras",
+      "uses_knowledge": [
+        "K1741"
+      ],
+      "perceived": [
+        "@9"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Enche os jarros no barril, um atrás do outro, sem olhar a mão do Rei sobre a boca deles, e entrega cada jarro com as duas mãos",
+      "uses_knowledge": [
+        "K1740"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Senta-se na borda do poço com a mão no balde e fala ao filho, em três batidas, das trezentas almas que agora segura",
+      "uses_knowledge": [
+        "K2031"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_otto_soldado",
+      "decision": "Sem esperar ordem, põe os que vêm em fileiras de dez, de frente para o barril, e manda baixar a mão de quem aponta a brasa para gente",
+      "uses_knowledge": [
+        "K2020"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Pôr Freixo em fileira",
+          "Ensinar os novos a não apontar a mão para gente"
+        ],
+        "mood": "em casa numa fila"
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Chega com dois cestos de pão quente do forno grande e põe um pão na mão de cada um que sai da fila, antes de beber ou depois, ninguém sai de barriga vazia",
+      "uses_knowledge": [
+        "K2019"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "Empurra Willi com o ombro para mostrarem juntos a brasa da palma à fila dos carregadores do vau; Willi fecha a mão do irmão e diz que primeiro bebem, depois se mostra",
+      "uses_knowledge": [
+        "K2017"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_willi"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_willi",
+      "decision": "Fecha a mão do irmão sobre a brasa e diz baixo que primeiro bebem, depois se mostra",
+      "uses_knowledge": [
+        "K2018"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_gunda",
+      "decision": "Fica de pé ao lado do barril, perto do Rei, sem pedir lugar, e passa as canecas vazias de volta a Frida",
+      "uses_knowledge": [
+        "K2021"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_anke",
+      "decision": "Traz pela mão a gente do curtume e do rio e fica com eles na fileira até beberem",
+      "uses_knowledge": [
+        "K2022"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_rudi",
+      "decision": "Traz os de ofício de madeira e conta as vigas do telhado da capela enquanto espera",
+      "uses_knowledge": [
+        "K2023"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_lotte",
+      "decision": "Traz as mulheres da feira em bando, rindo alto, e é a primeira a mostrar a palma acesa a elas",
+      "uses_knowledge": [
+        "K2024"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_magda",
+      "decision": "Ouve o compromisso inteiro sem piscar, segue Pernida até o Rei, bebe a caneca devagar e inteira e, ao devolvê-la, olha uma vez para o Silbern na serra e uma vez para ele, e não diz nada além do nome e do serviço",
+      "uses_knowledge": [
+        "K2142"
+      ],
+      "perceived": [
+        "@3",
+        "@6"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Saber se o palácio da serra tem quem o governe por dentro"
+        ],
+        "mood": "contida, com a brasa na mão fechada"
+      }
+    },
+    {
+      "npc": "npc_liesel",
+      "decision": "Sai de Salgueiro na primeira luz, chega a Freixo a meio da fila, assiste de pé até o fim para ver o senhor novo prometer diante de testemunha, e só então finca a vara diante dele com o assunto das pedras do Vale, sem pedir nada",
+      "uses_knowledge": [
+        "K2141"
+      ],
+      "perceived": [
+        "@2",
+        "@3",
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ouvir do senhor novo, diante de testemunha, se as pedras do Vale ficam onde estão e se vem juiz de fora"
+        ],
+        "mood": "seca, medindo o senhor novo"
+      }
+    },
+    {
+      "npc": "npc_dorn",
+      "decision": "Sobe sozinho ao Silbern, passa a manhã de mão na pedra e não acha junta nem veio de corte; fica lá dentro, medindo as salas vazias com o olho",
+      "uses_knowledge": [
+        "K1742"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Saber quem fez a pedra do Silbern sem junta",
+          "Pedir a obra de dentro para a guilda"
+        ],
+        "mood": "desconfiado e com fome de obra"
+      },
+      "perceived": [
+        "@8"
+      ]
+    },
+    {
+      "npc": "npc_klara",
+      "decision": "No moinho grande, confere as contas da moagem da semana; nada que chegue ao Rei agora",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_otto",
+      "decision": "Em Ars, espera carga para o frete; nada que chegue ao Rei agora",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_magda.json",
+      "value": {
+        "id": "npc_magda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Magda",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 410,
+            "season": "outono",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humana de quarenta anos, de cabelo castanho-escuro com fios grisalhos nas têmporas, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira antes de pousar em alguém; boca fina, de cantos firmes",
+          "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; cintura fina sob o vestido abotoado até o pescoço; mãos compridas e limpas, de unhas aparadas rente",
+          "marks": [
+            "um molho de onze chaves de ferro, velhas, preso ao cinto, que não abrem porta nenhuma em Freixo",
+            "passa o polegar na borda de qualquer mesa para ver se tem pó",
+            "a costura do vestido é perfeita e o tecido é o mais gasto da praça"
+          ],
+          "outfit": "vestido de lã cinzenta abotoado até o pescoço, gola branca engomada, avental preto sem uma mancha, sapatos de couro de cidade remendados na sola",
+          "personality": "Exata, orgulhosa do serviço e seca de elogio; manda baixo e é obedecida; não suporta desordem nem quem chama trabalho de casa de trabalho pequeno",
+          "voice": "Baixa e clara, de quem fala de dentro de um corredor comprido; nunca repete uma ordem",
+          "background": "Nasceu em Freixo; aos dezessete foi servir em Ars, numa casa de conde da rua alta, e subiu de copeira a governanta: por quatorze anos teve as chaves da casa inteira, trinta criados, a adega, a rouparia e as contas da cozinha. Quando a velha condessa morreu, o herdeiro trouxe governanta própria e a mandou embora com um mês de salário e as chaves velhas da ala que ele derrubou; voltou há dois invernos à casa do irmão, em Freixo, e costura para fora",
+          "wants": "Ter de novo as chaves de uma casa grande, e que desta vez a casa não a mande embora",
+          "wound": "Quatorze anos de serviço acabaram num mês de salário e num molho de chaves que não abre nada",
+          "topics": [
+            "casa grande de Ars",
+            "rouparia e adega",
+            "criados bons e ruins"
+          ],
+          "stance": {
+            "admira": "quem sabe o que quer da casa e diz uma vez",
+            "nao_suporta": "desordem e quem chama trabalho de casa de trabalho pequeno"
+          },
+          "social_category": "comum",
+          "apparent_age": 40,
+          "body": "Pele morena-clara, mais clara onde o vestido cobre desde menina; ventre liso, com duas linhas brancas finas de estria antiga no flanco; costas retas; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
+          "chest": {
+            "shape": "redondos e firmes, altos sob o vestido abotoado",
+            "size": "médios: cada um do tamanho de uma maçã grande, cabe na mão de um homem",
+            "areolae": "do tamanho de uma moeda de prata grande, cor de canela, lisas",
+            "nipples": "curtos e escuros, cor de canela torrada; endurecem com o frio da praça"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "quer",
+          "temperament": "fetiche",
+          "guard": "pouco_interesse"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 11,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "chaves_velhas_magda",
+              "name": "Molho de onze chaves de ferro de uma ala derrubada de casa de conde em Ars",
+              "qty": 1,
+              "weight_kg": 0.4,
+              "value_copper": 0
+            }
+          ],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "achada por Pernida na fila do vinho (oráculo SIM excepcional): ex-governanta de casa de conde em Ars; decide com consequência (bebe e aceita ou não o Silbern)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_magda.json",
+      "value": {
+        "npc": "npc_magda",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ter de novo as chaves de uma casa grande, que não a mande embora",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Não depender do irmão",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei o vinho para ser Quincy",
+          "Ver de perto o palácio branco da serra"
+        ],
+        "mood": "contida, de olho no palácio"
+      },
+      "reason": "plano da NPC nova"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.temperament",
+      "value": "conduz",
+      "reason": "dado do temperamento e da guarda (D000326; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.guard",
+      "value": "pouco_interesse",
+      "reason": "dado do temperamento e da guarda (D000326; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.fetish",
+      "value": "a nuca: a boca de um homem demorando na nuca que o coque apertado deixa à mostra, e os dentes de leve ali",
+      "reason": "dado do temperamento fetiche (rules/social.json#npc_temperament): o desejo dela, não o ofício"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.guard_line",
+      "value": "Não começa nada: quer o Rei e guarda isso atrás do coque e do vestido abotoado até o pescoço; não olha duas vezes nem pede. Quando o vínculo for alto e ele chegar perto, responde inteira, e o que a desfaz é a boca dele na nuca",
+      "reason": "guarda pouco interesse com o fetiche (rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_magda.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Rei pelo serviço: as chaves do Silbern na cintura e o palácio dele em ordem pela mão dela; quer a noite com ele e nunca vai pedir: arruma o quarto dele ela mesma",
+        "evita": "mostrar o que quer diante de criado ou da praça, e servir de novo uma casa que a mande embora",
+        "oferece": "uma casa grande inteira em ordem: rouparia, adega, cozinha, contas e criados"
+      },
+      "reason": "dado do interesse: quer (rules/social.json#npc_interest), pela personalidade exata e contida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.guard_line",
+      "value": "Não dá o primeiro passo e não mostra que quer: chega com assunto de divisa e vai embora com ele resolvido. Quando o vínculo for alto e ele chegar, é ela quem escolhe o lugar, a hora e o ritmo, como escolhe onde a pedra fica",
+      "reason": "guarda pouco interesse com o temperamento conduz (rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "barril_vinho_tinto_comum",
+        "region": "loc_vila_freixo",
+        "price_copper": 200,
+        "turn": "T000259",
+        "basis": "barril de cem litros de tinto comum do Vale, da taverna da praça de Freixo, com as canecas de barro emprestadas; régua: uns dois cobres o litro, muito abaixo da garrafa boa do mercado de Ars (25 cobres, T000159)"
+      },
+      "reason": "preço praticado do barril de vinho comum em Freixo (SM §24)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -200,
+      "reason": "barril de tinto comum da taverna da praça de Freixo para o vinho dos que vieram"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_magda.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da praça de Freixo (T000259): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; a flecha de luz na palma (Distribuição da Alma estágio 3, cresce com o treino da arte heilig_pfeil); sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "bebeu o vinho com a gota (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu na praça de Freixo o vinho do Rei depois de ouvir dele que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Veio à praça chamada pelos oito, por vontade própria, de olho no palácio branco",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000259"
+      },
+      "reason": "compromisso ouvido antes de beber (TR0002, TR0007)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_vila_freixo",
+      "reason": "desceu a pé do Silbern à praça de Freixo"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_liesel",
+      "item": {
+        "belief": "Lavradores de Salgueiro que voltaram da feira de Freixo contaram: um palácio branco subiu na serra com o sino batendo; o senhor novo, Dante Silbern, disse na praça que a Coroa deu o Vale aos Quincy, que as dívidas com a Coroa foram perdoadas e que no Vale ninguém é escravo",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "rumor",
+        "confidence": "high",
+        "via": "fora:lavradores de Salgueiro de volta da feira de Freixo (oráculo do T000259: SIM)"
+      },
+      "label": "liesel_ouviu"
+    },
+    {
+      "holder": "npc_magda",
+      "item": {
+        "belief": "Os oito novos Quincy bateram à noite na porta da casa do irmão dela: o Rei de branco dá de manhã, na praça, o vinho a quem quiser ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:um dos oito novos Quincy, de porta em porta (K2017–K2024)"
+      },
+      "label": "magda_chamada"
+    },
+    {
+      "holder": "npc_dorn",
+      "item": {
+        "belief": "A pedra do Silbern é uma só, do portão à torre: sem junta, sem veio de corte, sem marca de cinzel, e por dentro só salas vazias de pedra",
+        "about": [
+          "loc_palacio_silbern"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@8"
+      }
+    },
+    {
+      "holder": "npc_rolf",
+      "item": {
+        "belief": "Um homem baixo e largo subiu sozinho a trilha da serra e entrou pelo portão do Silbern na manhã do dia 24",
+        "about": [
+          "loc_palacio_silbern"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@9"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Até a manhã do dia 24, Liesel, regedora de Salgueiro, já ouviu que o senhor novo do Vale está em Freixo (o palácio branco que subiu na serra, o sino, a proclamação e a grande mesa do dia 23)? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há, entre os cerca de 300 adultos de Freixo da praça de hoje, alguém que já trabalhou dentro de casa grande ou nobre (criado, cozinheira de solar, governanta)? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na manhã do dia 24 da primavera de K450, na praça de Freixo, 299 adultos de Freixo beberam da mão de Dante o vinho com a gota do sangue dele, depois de ouvir o compromisso, e viraram Quincy Echt pelo Fragmento, com a flecha de luz na palma; o Elo do Sangue tem 308 portadores do Fragmento (Frida, os oito e os 299), além de Gerard e Pernida pela graça do Aden",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "quincy",
+        "elo",
+        "freixo",
+        "lichtreich"
+      ],
+      "secret": false,
+      "domain": "dom_vale_freixo"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho que os deixa parados um instante, como quem ouve um sino longe; e saíram com uma brasa azul na palma da mão",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@5"
+    }
+  ],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Na primeira luz, Dante desce a pé do Silbern pela encosta com Gerard, Pernida, Rolf e Frida; Freixo vê o Rei de branco descer a serra",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco desceu a pé da serra com os quatro dele, na primeira luz",
+      "importance": 4
+    },
+    {
+      "type": "trade",
+      "summary": "Pernida compra da taverna da praça um barril de cem litros de tinto comum, com as canecas de barro emprestadas, por 200 cobres da bolsa do Rei",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_pernida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Diante da praça cheia, Dante agradece aos oito: bateram em porta a noite inteira, cada um que está ali veio pela mão deles, e o Rei viu",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco agradeceu em voz baixa, diante da praça, aos oito Quincy de Freixo que chamaram gente a noite inteira",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz aos que vieram o mesmo compromisso dito aos seis: ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e na família a lealdade é fundamental; quem não quiser pode voltar para casa sem culpa, cidadão como antes",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco disse à praça que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "De costas para a praça, com a mão sobre a boca de cada jarro que Frida enche no barril, Dante deixa cair uma gota do próprio sangue, depressa demais para olho nenhum; ninguém vê corte nem sangue",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Em fileiras de dez postas por Otto, 299 adultos de Freixo dizem nome e ofício a Pernida e bebem da mão do Rei o vinho com a gota: viram Quincy Echt pelo Fragmento, sentem o Rei como estrela imensa e contida e os portadores pelo Elo, e cada um acorda na palma a brasa azul-branca da flecha de luz; o Elo do Sangue passa de nove a 308 portadores do Fragmento",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_liesel"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_otto_soldado",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho tinto comum, e cada um parou um instante de olhos abertos, como quem ouve um sino longe",
+      "fulfills": "SCH0032",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Pernida, que pergunta o ofício de cada um na fila, tira Magda da fileira e a leva a Dante: humana de quarenta anos, quatorze anos governanta de uma casa de conde na rua alta de Ars, mandada embora com um mês de salário; ela bebe da mão do Rei como os outros",
+      "witnesses": [
+        "npc_frida",
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_magda",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Junto ao poço da praça, Aden molha a mão no balde e diz ao filho, em três batidas, que são trezentas agora, que ele segura todas, e que o filho não as perca de vista pela pressa",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dorn, mestre dos pedreiros da Pedreira, sobe sozinho ao ombro da serra, entra pelo portão sem folha do Silbern vazio e passa a manhã de mão na pedra: não acha junta, veio de corte nem marca de cinzel, nem num canto; a pedra é uma só, do portão à torre",
+      "witnesses": [],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "offscreen": true,
+      "fulfills": "SCH0029",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Rolf, da beira da praça, vê um homem baixo e largo subir sozinho a trilha da serra e entrar pelo portão do Silbern, e diz ao Rei em poucas palavras",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Liesel, regedora de Salgueiro, chega à praça a meio da fila, fica de pé junto da capela com a vara de freixo e assiste até a última caneca; então atravessa a praça, finca a vara diante do Rei e diz que julga as divisas e a água do Vale há mais de sessenta anos; que quem deu o Vale não andou nas pedras dele e ela andou; que Salgueiro tem pedra com Freixo, com Moinho e com a serra; e que quer ouvir do senhor, diante dessa gente, se as pedras ficam onde estão e se vem juiz de fora",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "npc_liesel"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A regedora de Salgueiro fincou a vara de freixo diante do Rei de branco na praça e perguntou, diante de todos, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 8,
+        "text": "Manhã do dia 24 da primavera de K450, praça de Freixo: Dante agradeceu aos oito por chamarem gente, repetiu o compromisso (servir o Rei, ser cuidado, família, lealdade fundamental) e 299 adultos de Freixo beberam o vinho com a gota e viraram Quincy Echt com a flecha de luz; o Elo tem 308 portadores do Fragmento. Entre eles, Magda, ex-governanta de casa de conde em Ars, que Pernida levou ao Rei.",
+        "tags": [
+          "quincy",
+          "elo",
+          "freixo",
+          "lichtreich",
+          "magda"
+        ]
+      },
+      {
+        "kind": "goal",
+        "importance": 7,
+        "text": "Liesel, regedora de Salgueiro, fincou a vara diante de Dante na praça de Freixo e quer ouvir dele, diante de testemunha, se as pedras de divisa do Vale ficam onde estão e se vem juiz de fora; a resposta espera Dante.",
+        "tags": [
+          "liesel",
+          "salgueiro",
+          "divisas",
+          "dominio"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 250
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida",
+      "npc_aden",
+      "npc_kurt",
+      "npc_willi",
+      "npc_greta",
+      "npc_otto_soldado",
+      "npc_gunda",
+      "npc_anke",
+      "npc_rudi",
+      "npc_lotte",
+      "npc_magda",
+      "npc_liesel"
+    ],
+    "location": "loc_vila_freixo"
+  },
+  "menu": {
+    "options": [
+      "Responder a Liesel diante da praça sobre as pedras do Vale e o juiz de fora (escreva o que diz).",
+      "Chamar Magda e oferecer a ela a casa do Silbern (diga o que oferece).",
+      "Subir ao Silbern, onde o homem baixo entrou, e montar o palácio por dentro (diga como).",
+      "[Olhar do Rei] Olhar os 299 de uma vez e ver o que falta a cada alma, e se uma Letra dorme em alguém."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo, praça do mercado · 🕰️ Dia 24 da primavera de K450, manhã · 📅 Cerca de 300 adultos de Freixo vêm à praça pedir o vinho do Rei para ser Quincy (hoje, manhã) · A ombreira de aço de anão de Gerard fica pronta na forja de Udo, em Ars; Gerard vai buscá-la pela sombra (dia 26 da primavera, tarde) · O arauto da Coroa chega a Freixo e anuncia a cessão do Vale, o perdão dos atrasados e a soltura das nove famílias (dia 43 da primavera, manhã) · Vence o segundo mês da cozinha de Berta: 300 cobres, ou 150 se a casa estiver fechada (dia 52 da primavera, manhã)\n\nA trilha da serra desce em curvas de pedra solta entre urzes molhadas de orvalho, e a primeira luz ainda não chegou ao fundo do vale. Dante desce a pé. Gerard vai na frente, com a capa branca rasgada na barra varrendo o mato. Pernida vai um passo atrás, contando alto as curvas. Rolf fecha a fila com a mão no punho da espada, e Frida anda ao lado do Rei sem que ninguém mande.\n\nEm Freixo, as primeiras janelas abrem antes que eles cheguem às casas. Uma mulher para com o balde a meio caminho do poço. Um menino corre pela rua dos tanoeiros gritando que o Rei vem descendo a serra a pé.\n\nA praça já está cheia.\n\nNão é feira. São gente de pé em grupos, de roupa de trabalho, com as mãos vazias e sem saber onde pô-las. Carregadores do vau, ainda descalços. Mulheres da feira com o lenço da banca na cabeça. Um velho de cajado apoiado no ombro do neto. Dois anões do lado da forja, de avental de couro. Uma meia-elfa magra do curtume, de mãos manchadas de casca. O cheiro é de fumaça de forno e de lã molhada. O barulho baixa em ondas, do lado da trilha para o lado da capela, à medida que Freixo vê o homem de branco chegar.\n\nOtto não espera ordem. O velho lanceiro de uma orelha só atravessa a praça a passos de fileira, põe a mão no ombro do primeiro carregador e o planta de frente para o poço.\n\n— Dez aqui. Dez atrás. Quem empurrar volta para o fim.\n\nEm pouco tempo a praça tem forma: fileiras de dez, da porta da capela até a boca da rua do forno.\n\nPernida some na taverna da esquina e volta rolando com o pé um barril de cem litros de tinto comum. Vem com as mãos cheias de canecas de barro emprestadas, empilhadas até o queixo.\n\n💰 −200 cobres: barril de tinto comum da taverna da praça, com as canecas emprestadas.\n\nGreta chega pela rua do forno com um cesto de pão em cada braço, quente ainda, pelo vapor que sobe do pano. Põe o primeiro cesto no chão ao lado do barril, olha a fila inteira e diz para a praça, alto, com voz de mãe chamando para a mesa:\n\n— Ninguém sai daqui de barriga vazia! Pão antes ou pão depois, mas pão!\n\nOs oito estão juntos perto do poço. Kurt e Willi, Greta de mãos brancas de farinha, Otto de volta à frente da fila, Gunda de braços cruzados, Anke de mãos à mostra, Rudi de serragem no avental, Lotte rindo de nervoso. Têm os olhos de quem não dormiu e a mão de quem quer mostrar alguma coisa. Na palma de cada um, quando abrem os dedos, há uma brasa azul-branca do tamanho de uma semente, zumbindo baixo como corda esticada.\n\nDante para diante deles. A praça faz silêncio sem que ninguém peça.\n\n— Vocês bateram em porta a noite inteira. — A voz sai grave e baixa, e chega à última fileira mesmo assim. — Cada um que está nesta praça veio pela mão de vocês. Eu vi. — Uma pausa. — Obrigado.\n\nKurt abre a boca e não sai nada. Willi baixa a cabeça. Lotte ri e enxuga o olho com o pulso, e Gunda finge que não viu. Greta põe as duas mãos de farinha no peito, uma sobre a outra. Otto bate o calcanhar no chão, como na fileira, há trinta anos.\n\nGerard não aguenta. Sobe na borda do poço com a armadura amassada no ombro e abre os braços para a praça.\n\n— OUVIRAM?! O REI AGRADECE! LEMBREM DESTE DIA ATÉ MORRER: VIRAM UM MILAGRE AGRADECER A UM CARREGADOR DE SACA!\n\nKurt fica vermelho até as orelhas.\n\nDante se vira para as fileiras.\n\n— Ser Quincy é honrar e servir o Rei. É também ser cuidado, e ser família. — Os olhos dele correm as fileiras devagar, uma a uma. — E na família, a lealdade é fundamental. Quem não quiser volta para casa como veio, cidadão como antes, e ninguém lhe cobra nada.\n\nNinguém sai da fila. Um homem da terceira fileira tira o chapéu, e os outros fazem o mesmo, em onda, sem combinar.\n\nFrida enche os jarros no barril, um atrás do outro, e os entrega com as duas mãos. Dante recebe cada um de costas para a praça, com a mão aberta sobre a boca do jarro. Ninguém vê corte nem sangue: só o Rei segurando um jarro, depressa demais para o olho, e depois servindo.\n\nAden está sentado na borda do poço, do lado que ninguém usa, de olhos fechados, com a manga esquerda vazia caída no colo e a mão direita mergulhada até o pulso no balde de água fria. Ninguém olha para lá.\n\nA primeira fileira bebe. Dez canecas sobem juntas e descem juntas. E os dez param: um instante, de olhos abertos, como quem ouve um sino muito longe. Um carregador do vau abre a mão devagar e olha a palma. A brasa está ali, azul-branca, zumbindo. Ele fecha a mão de novo, como se fosse fugir.\n\n— IRMÃOS DO SANGUE! — troveja Gerard do poço, e bate no peito da armadura. — DEZ! A PRÓXIMA!\n\nAssim vai a manhã. Fileira por fileira, caneca por caneca. Pernida anda ao longo da fila com um pedaço de carvão e uma tábua, perguntando a cada um nome e ofício, e se a brasa na mão é quente ou fria. Ninguém responde igual. Otto manda baixar a mão de um rapaz que aponta a palma acesa para o amigo, de brincadeira.\n\n— Não se aponta para gente. Nunca. Entendeu?\n\nKurt empurra Willi com o ombro para mostrarem juntos a brasa à fileira dos carregadores. Willi fecha a mão do irmão por cima e diz baixo que primeiro eles bebem, depois se mostra. Lotte faz o contrário: chega à frente de um bando de mulheres da feira, rindo alto, e é a primeira a abrir a palma acesa diante delas. Anke traz pela mão a gente do curtume e do rio, um por um, e fica com eles na fileira até beberem. Rudi conta as vigas do telhado da capela enquanto espera os de madeira. Gunda se plantou ao lado do barril, perto do Rei, sem pedir lugar, e devolve as canecas vazias a Frida sem uma palavra.\n\nLá pela metade da fila, quando o sol já bate na torre do sino, a água do balde mexe sem vento.\n\n— Trezentas — diz Aden, baixo, e a voz chega a Dante de onde ele está, sem atravessar o barulho da praça. — Eu seguro todas. — Uma pausa do tamanho de um batimento. — Não as perca de vista pela pressa.\n\nEle não abre os olhos. A mão continua no balde.\n\n🔮 Oráculo (provável, 70%): há entre os da praça alguém que já trabalhou dentro de casa grande ou nobre? → d100 = 5 → SIM (excepcional)\n🎲 1d2 = 1 → mulher · 🎲 1d6 = 3 → humana · 🎲 1d20+24 = 40 → quarenta anos\n\nPernida para diante de uma mulher da sétima fileira e fica olhando para ela um tempo, de cabeça inclinada. Depois a tira da fila pelo cotovelo, com cuidado, como quem tira um livro da estante.\n\nÉ humana, de quarenta anos. Tem o cabelo castanho-escuro com fios grisalhos nas têmporas, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora. A pele é morena-clara, de quem passou anos dentro de casa. O rosto é oval, de maçãs altas e queixo fino, e os olhos cinzentos e claros medem a praça inteira antes de pousar no Rei. A boca é fina, de cantos firmes. Tem 1,68 m e as costas retas como cabo de vassoura. O vestido de lã cinzenta, abotoado até o pescoço, tem a gola branca engomada; a costura é perfeita e o tecido é o mais gasto da praça. O corpo cabe nele sem folga e sem aperto. A cintura é fina e os seios, redondos e firmes, altos sob o pano, cada um do tamanho de uma maçã grande. No cinto, um molho de onze chaves velhas de ferro tilinta a cada passo.\n\n💗 Magda: o corpo do gosto do PC, d100 36 contra 30% (improvável) → NÃO: o corpo que ela tem, pela raça e pela vida dela\n💞 Magda: interesse pelo PC (CAR 30, provável 70%, fração 3), d100 10 → SIM (excepcional) → quer: quer o Rei, e a personalidade dela decide como\n🌹 Magda: temperamento 1d7 → 3: fetiche (a nuca que o coque deixa à mostra); guarda 1d100 → 93: pouco interesse: não começa nada, responde quando o vínculo for alto\n\n— Serviu casa de conde — diz Pernida a Dante, apontando com o carvão. — Em Ars. Rua alta. Quatorze anos. Tinha as chaves da casa inteira. — Inclina a cabeça para o outro lado. — Serve?\n\nA mulher não espera ser apresentada.\n\n— Magda, senhor. — A voz é baixa e clara, de quem fala de dentro de um corredor comprido. — Governanta da casa do conde, na rua alta de Ars, por quatorze anos. Trinta criados, a adega, a rouparia e as contas da cozinha. O herdeiro trouxe a dele. — Uma pausa curta, sem queixa. — Costuro para fora, desde então.\n\nFrida põe na mão dela uma caneca do jarro novo. Magda ouviu o compromisso inteiro da fileira, sem piscar. Bebe devagar, até o fim, sem tirar os olhos da caneca. Para um instante, como os outros, ouvindo o sino longe. Depois devolve a caneca vazia a Frida com as duas mãos, do jeito certo, com a asa virada para quem recebe.\n\nAntes de voltar para a fila, olha uma vez para o Silbern, branco no ombro da serra, vazio de porta e de vidro. Depois olha uma vez para Dante. Não diz mais nada. A mão direita está fechada sobre a brasa.\n\nRolf não olhou a fila a manhã inteira. Ficou na beira da praça de costas para a capela, com os olhos na estrada e na serra. Agora se aproxima de Dante pelo lado, sem pressa, e fala baixo:\n\n— Subiu um homem ao palácio. Baixo. Sozinho.\n\nLá em cima, na trilha, não se vê mais ninguém. O portão sem folha do Silbern está aberto como ficou.\n\n🔮 Oráculo (provável, 70%): até a manhã do dia 24, Liesel, regedora de Salgueiro, já tinha ouvido do senhor novo em Freixo? → d100 = 60 → SIM: ouviu dos lavradores que voltaram da feira e saiu de Salgueiro na primeira luz\n\nFoi Frida quem viu primeiro a mulher da capela. Ela chegou a meio da fila e não entrou em fileira nenhuma. Ficou de pé junto da parede da capela, com uma vara comprida de freixo na mão, assistindo, e não se mexeu mais.\n\nÉ mestiça, meia-elfa, de 1,72 m. Tem o cabelo cor de palha, liso e grosso, numa trança única que bate na cintura, com dois fios brancos nas têmporas. As orelhas, compridas e meio pontudas, ficam à mostra. A pele é clara, corada de sol no nariz e nos ombros. O rosto é comprido, de queixo firme, e os olhos verde-musgo são fundos, com os pés de galinha de quem aperta a vista no campo. É magra de cintura e larga de ombros, de quem puxou arado. Os seios, altos e pesados, de base larga, extremamente grandes para o corpo magro de lavradora, tomam a frente inteira do corpete de couro amarrado, que mal os segura: cada um passa da mão aberta de um homem. O vestido é de lã cor de ferrugem, de mangas arregaçadas, e o avental é de linho cru. As botas têm terra de sulco seca na biqueira. Não sorri.\n\n💗 Liesel: o corpo do gosto do PC, d100 20 contra 50% (incerto) → SIM\n💞 Liesel: interesse pelo PC (CAR 30, provável 70%, fração 3), d100 2 → SIM (excepcional) → quer\n🌹 Liesel: temperamento 1d7 → 5: conduz (decide o ritmo, o lugar e o quê); guarda 1d100 → 97: pouco interesse: não dá o primeiro passo; quando o vínculo for alto, é ela quem escolhe a hora e o lugar\n\nEla viu o Rei agradecer aos oito. Ouviu o compromisso. Viu a fila inteira beber, até a última caneca.\n\nQuando Frida põe o jarro vazio no chão e o barril soa oco, a mulher da capela se desencosta da parede e atravessa a praça. As fileiras se abrem para ela sem que ninguém mande: em Freixo todo mundo sabe quem é. Alguém diz o nome dela baixinho, *a regedora*, e o nome corre a praça na frente dela.\n\nEla para a três passos de Dante e finca a vara de freixo na terra batida, entre os dois. A vara fica de pé.\n\n— Liesel. De Salgueiro. — A voz é seca e lenta, de vogais compridas do campo. — Julgo as divisas e a água deste Vale há mais de sessenta anos. — Olha o Rei de baixo a cima, uma vez, sem pressa. — Quem deu o Vale ao senhor não andou nas pedras dele. Eu andei. Salgueiro tem pedra com Freixo, com Moinho e com a serra, e eu sei onde cada uma estava antes de os pais desta gente nascerem. — Põe a mão aberta no alto da vara. — Quero ouvir do senhor, diante desta gente, se as pedras ficam onde estão. E se vem juiz de fora.\n\nEla não espera resposta para terminar a frase. Termina e fica ali, de mão na vara.\n\nGerard, que gritou a manhã inteira, desce do poço e fica de braços cruzados, calado, olhando. Pernida para com o carvão no ar. Os 299 de palma acesa e a praça inteira atrás deles estão olhando para o Rei.\n\nNa borda do poço, a água do balde está parada.\n\n**O que Dante faz?**\n\n1. Responder a Liesel diante da praça sobre as pedras do Vale e o juiz de fora (escreva o que diz).\n2. Chamar Magda e oferecer a ela a casa do Silbern (diga o que oferece).\n3. Subir ao Silbern, onde o homem baixo entrou, e montar o palácio por dentro (diga como).\n4. [Olhar do Rei] Olhar os 299 de uma vez e ver o que falta a cada alma, e se uma Letra dorme em alguém.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162023,
+    "to_day": 162023,
+    "report": [],
+    "pending": [
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 256,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 580,
+    "label": "K450 Primavera 24, 09:40"
+  },
+  "assigned": {
+    "events": [
+      "E000474",
+      "E000475",
+      "E000476",
+      "E000477",
+      "E000478",
+      "E000479",
+      "E000480",
+      "E000481",
+      "E000482",
+      "E000483",
+      "E000484"
+    ],
+    "knowledge": [
+      "K2053",
+      "K2054",
+      "K2055",
+      "K2056",
+      "K2057",
+      "K2058",
+      "K2059",
+      "K2060",
+      "K2061",
+      "K2062",
+      "K2063",
+      "K2064",
+      "K2065",
+      "K2066",
+      "K2067",
+      "K2068",
+      "K2069",
+      "K2070",
+      "K2071",
+      "K2072",
+      "K2073",
+      "K2074",
+      "K2075",
+      "K2076",
+      "K2077",
+      "K2078",
+      "K2079",
+      "K2080",
+      "K2081",
+      "K2082",
+      "K2083",
+      "K2084",
+      "K2085",
+      "K2086",
+      "K2087",
+      "K2088",
+      "K2089",
+      "K2090",
+      "K2091",
+      "K2092",
+      "K2093",
+      "K2094",
+      "K2095",
+      "K2096",
+      "K2097",
+      "K2098",
+      "K2099",
+      "K2100",
+      "K2101",
+      "K2102",
+      "K2103",
+      "K2104",
+      "K2105",
+      "K2106",
+      "K2107",
+      "K2108",
+      "K2109",
+      "K2110",
+      "K2111",
+      "K2112",
+      "K2113",
+      "K2114",
+      "K2115",
+      "K2116",
+      "K2117",
+      "K2118",
+      "K2119",
+      "K2120",
+      "K2121",
+      "K2122",
+      "K2123",
+      "K2124",
+      "K2125",
+      "K2126",
+      "K2127",
+      "K2128",
+      "K2129",
+      "K2130",
+      "K2131",
+      "K2132",
+      "K2133",
+      "K2134",
+      "K2135",
+      "K2136",
+      "K2137",
+      "K2138",
+      "K2139",
+      "K2140",
+      "K2141",
+      "K2142",
+      "K2143",
+      "K2144"
+    ],
+    "facts": [
+      "F0116",
+      "F0117",
+      "F0118"
+    ],
+    "rumors": [
+      "R0017"
+    ],
+    "memory": [
+      "M0021",
+      "M0022"
+    ]
+  },
+  "applied_at": "2026-11-09T17:27:58+00:00",
+  "seal": "3a0b99b7a2c1ca9e9fef849e7b1cd1a35003b8e56c6becf7f16d071c903b520b"
+}

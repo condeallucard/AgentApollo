@@ -623,6 +623,36 @@
       "delivered": [
         "loc_vila_freixo"
       ]
+    },
+    {
+      "id": "R0017",
+      "about_event": "E000479",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Quase trezentos de Freixo beberam na praça, da mão do Rei de branco, um vinho que os deixa parados um instante, como quem ouve um sino longe; e saíram com uma brasa azul na palma da mão",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162023,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162024
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162113
+        },
+        {
+          "to": "loc_asura",
+          "day": 162113
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162388
+        }
+      ],
+      "delivered": []
     }
   ]
 }

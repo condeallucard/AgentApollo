@@ -29,16 +29,16 @@
     "evita": "graduação que não tem e parecer mais do que é",
     "oferece": "as duas facas, o trabalho de estrada e a lealdade jurada da vida inteira"
   },
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000254",
-    "decision": "Enrola o casaco como travesseiro perto do degrau onde o Rei deita, sem perguntar se pode",
+    "turn": "T000259",
+    "decision": "Enche os jarros no barril, um atrás do outro, sem olhar a mão do Rei sobre a boca deles, e entrega cada jarro com as duas mãos",
     "uses_knowledge": [
-      "K1906"
+      "K1740"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000256",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000259",
   "next_initiative": {
     "day": 162025
   },

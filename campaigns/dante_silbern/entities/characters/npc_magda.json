@@ -1,0 +1,128 @@
+{
+  "id": "npc_magda",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Magda",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 410,
+      "season": "outono",
+      "day": 11
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humana de quarenta anos, de cabelo castanho-escuro com fios grisalhos nas têmporas, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira antes de pousar em alguém; boca fina, de cantos firmes",
+    "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; cintura fina sob o vestido abotoado até o pescoço; mãos compridas e limpas, de unhas aparadas rente",
+    "marks": [
+      "um molho de onze chaves de ferro, velhas, preso ao cinto, que não abrem porta nenhuma em Freixo",
+      "passa o polegar na borda de qualquer mesa para ver se tem pó",
+      "a costura do vestido é perfeita e o tecido é o mais gasto da praça"
+    ],
+    "outfit": "vestido de lã cinzenta abotoado até o pescoço, gola branca engomada, avental preto sem uma mancha, sapatos de couro de cidade remendados na sola",
+    "personality": "Exata, orgulhosa do serviço e seca de elogio; manda baixo e é obedecida; não suporta desordem nem quem chama trabalho de casa de trabalho pequeno",
+    "voice": "Baixa e clara, de quem fala de dentro de um corredor comprido; nunca repete uma ordem",
+    "background": "Nasceu em Freixo; aos dezessete foi servir em Ars, numa casa de conde da rua alta, e subiu de copeira a governanta: por quatorze anos teve as chaves da casa inteira, trinta criados, a adega, a rouparia e as contas da cozinha. Quando a velha condessa morreu, o herdeiro trouxe governanta própria e a mandou embora com um mês de salário e as chaves velhas da ala que ele derrubou; voltou há dois invernos à casa do irmão, em Freixo, e costura para fora",
+    "wants": "Ter de novo as chaves de uma casa grande, e que desta vez a casa não a mande embora",
+    "wound": "Quatorze anos de serviço acabaram num mês de salário e num molho de chaves que não abre nada",
+    "topics": [
+      "casa grande de Ars",
+      "rouparia e adega",
+      "criados bons e ruins"
+    ],
+    "stance": {
+      "admira": "quem sabe o que quer da casa e diz uma vez",
+      "nao_suporta": "desordem e quem chama trabalho de casa de trabalho pequeno"
+    },
+    "social_category": "comum",
+    "apparent_age": 40,
+    "body": "Pele morena-clara, mais clara onde o vestido cobre desde menina; ventre liso, com duas linhas brancas finas de estria antiga no flanco; costas retas; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
+    "chest": {
+      "shape": "redondos e firmes, altos sob o vestido abotoado",
+      "size": "médios: cada um do tamanho de uma maçã grande, cabe na mão de um homem",
+      "areolae": "do tamanho de uma moeda de prata grande, cor de canela, lisas",
+      "nipples": "curtos e escuros, cor de canela torrada; endurecem com o frio da praça"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "quer",
+    "temperament": "fetiche",
+    "guard": "pouco_interesse",
+    "fetish": "a nuca: a boca de um homem demorando na nuca que o coque apertado deixa à mostra, e os dentes de leve ali",
+    "guard_line": "Não começa nada: quer o Rei e guarda isso atrás do coque e do vestido abotoado até o pescoço; não olha duas vezes nem pede. Quando o vínculo for alto e ele chegar perto, responde inteira, e o que a desfaz é a boca dele na nuca",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu na praça de Freixo o vinho do Rei depois de ouvir dele que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Veio à praça chamada pelos oito, por vontade própria, de olho no palácio branco",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000259"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 11,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da praça de Freixo (T000259): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; a flecha de luz na palma (Distribuição da Alma estágio 3, cresce com o treino da arte heilig_pfeil); sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "chaves_velhas_magda",
+        "name": "Molho de onze chaves de ferro de uma ala derrubada de casa de conde em Ars",
+        "qty": 1,
+        "weight_kg": 0.4,
+        "value_copper": 0
+      }
+    ],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

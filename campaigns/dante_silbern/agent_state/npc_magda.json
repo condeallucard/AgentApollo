@@ -1,0 +1,37 @@
+{
+  "npc": "npc_magda",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ter de novo as chaves de uma casa grande, que não a mande embora",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Não depender do irmão",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Saber se o palácio da serra tem quem o governe por dentro"
+  ],
+  "mood": "contida, com a brasa na mão fechada",
+  "trajectory": {
+    "procura": "o Rei pelo serviço: as chaves do Silbern na cintura e o palácio dele em ordem pela mão dela; quer a noite com ele e nunca vai pedir: arruma o quarto dele ela mesma",
+    "evita": "mostrar o que quer diante de criado ou da praça, e servir de novo uma casa que a mande embora",
+    "oferece": "uma casa grande inteira em ordem: rouparia, adega, cozinha, contas e criados"
+  },
+  "wants_checked": 162023,
+  "last_decision": {
+    "turn": "T000259",
+    "decision": "Ouve o compromisso inteiro sem piscar, segue Pernida até o Rei, bebe a caneca devagar e inteira e, ao devolvê-la, olha uma vez para o Silbern na serra e uma vez para ele, e não diz nada além do nome e do serviço",
+    "uses_knowledge": [
+      "K2142"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000259"
+}

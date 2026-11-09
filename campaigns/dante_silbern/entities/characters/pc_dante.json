@@ -273,7 +273,7 @@
         "kind": "major",
         "name": "Olhar do Rei",
         "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
-        "last_relevant_turn": "T000246",
+        "last_relevant_turn": "T000259",
         "narrative_only": true
       },
       {
@@ -732,9 +732,9 @@
     }
   },
   "money": {
-    "copper": 1336185
+    "copper": 1335985
   },
-  "location": "loc_palacio_silbern",
+  "location": "loc_vila_freixo",
   "conditions": [],
   "injuries": [],
   "titles": [],
