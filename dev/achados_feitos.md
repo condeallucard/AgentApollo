@@ -4,8 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · recado nº 40 do Designer (autor) · **[Design] a ficha do peito era uma frase pronta, e a prosa a repetia
+  em toda cena** · **leva 124** (1b163651). A ficha guarda a régua do Mestre e a proporção no corpo dela, sem objeto
+  pedido; a prosa reescreve a cada cena (`portrait.reappearance`), e o `PORTRAIT_COPY` recusa a cópia, a repetição e a
+  régua na prosa. As 8 fichas da dante e Irma, Tália e Vera vão pelo OOC único das levas 123 e 124. Conferido pelo
+  Designer em 2026-11-09 (`design/recado-dev.md`).
+
 - 2026-11-09 · recado nº 40 do Designer (autor, depois da leva 123) · **[DEV] o `PORTRAIT_FIRST_LOOK` obrigava a prosa a
-  copiar a ficha** · **leva 124** (e756d215). A: o `chest.size`, o `areolae`, o `sob_a_roupa` e o `chest.rule` pela régua
+  copiar a ficha** · **leva 124** (1b163651). A: o `chest.size`, o `areolae`, o `sob_a_roupa` e o `chest.rule` pela régua
   e a proporção no corpo dela; saem o `chest.objects`, o `CHEST_COMPARISON_COMMON` e a dica de objeto do `BODY_MISSING`.
   B: `PORTRAIT_COPY` no apply (`narration.json#portrait.copy`): 5+ trechos de 5 palavras das frases do corpo iguais à
   ficha (todas as frases do turno, porque a apresentação vem antes do nome: a Liesel do T000259) ou às frases do corpo
