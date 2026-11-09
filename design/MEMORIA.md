@@ -41,7 +41,10 @@ mais).
 - **Medido em 08/11, só para a conversa:** turno mediano de 15 minutos na dante e 40 no Grokbot; últimos 40 turnos em
   2 dias na dante e 13 no Grokbot; 0 de 28 objetivos de NPC contra o Dante. O autor: o Grokbot "não criou nenhuma
   regra", aceitava o lado ruim e corrupto e fazia os NPCs agirem assim.
-- O próximo recado é o nº 38, sem conteúdo ainda.
+- **Recado nº 38 enviado ao DEV em 08/11** (liberado pelo autor; `design/recado-dev.md`, `e2628cae`): o rótulo do gosto
+  volta, as quatro perguntas, as famílias de traço sem exemplo literal (nenhuma marca obrigatória) e o temperamento e a
+  guarda pelo dado. Falta conferir o "pronto" do DEV (diff e medida). Lição: exemplo literal no que o Mestre lê vira a
+  resposta dele (as marcas da Hilda copiadas da recusa do PORTRAIT_MARKS).
 
 ## Medir na dante (abertos de recados já aplicados)
 
