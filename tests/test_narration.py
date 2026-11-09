@@ -26,6 +26,7 @@ MENU_TXT = "1. Seguir o rastro\n2. Voltar à vila\n3. Falar com Bruno\n4. Montar
 GOOD = ("O vento traz cheiro de chuva e de fumaça de lenha.\n\n"
         "Bruno aponta o rastro com o queixo. — Três homens, um mancando. Foram pro vau.\n\n"
         "A trilha some na lama perto da cerca velha.\n\n" + MENU_TXT)
+HANS_GOOD = "Hans, uns 50 anos e 1,85 m, encosta na porta.\n\n" + GOOD  # a primeira aparição com o PC (recado nº 39 A)
 BAD = ("Você pega a picada e sente medo, porque você sabe que o vau é perigoso.\n"
        "— Isso aqui é mais rápido que um carro — diz Bruno, apontando npc_davi no mapa.")  # um parágrafo só: ralo
 
@@ -216,7 +217,8 @@ class NarrationAuditTest(SandboxCase):
     def test_first_appearance_needs_a_body(self):
         npc = character("npc_elsa", name="Elsa", location="loc_vila")
         npc["profile"]["appearance"] = "ruiva sardenta de tranças longas, avental de ferreira"
-        checks = self.audit(intent={"type": "creation.npc"}, narrative=GOOD, state_changes=[create("rules", "entities/characters/npc_elsa.json", npc)],
+        checks = self.audit(intent={"type": "creation.npc"}, narrative="Elsa, uns 30 anos e 1,70 m, espera.\n\n" + GOOD,
+                            state_changes=[create("rules", "entities/characters/npc_elsa.json", npc)],
                             mentions=[PC, "npc_bruno", "npc_elsa"])
         self.assertFalse(checks["FIRST_LOOK"])
 
@@ -234,8 +236,8 @@ class NarrationAuditTest(SandboxCase):
             look = {ch["code"]: ch["ok"] for ch in narration.audit(self.reopen(), [res["turn"]])["turns"][0]["checks"]}["FIRST_LOOK"]
             return "BUILD_MISSING" in [w["code"] for w in res["warnings"]], look
 
-        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
-        build = "forte, ombros largos, cintura marcada sob o avental de couro"
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, uns 30 anos e 1,70 m, enxuga as mãos no avental. A trilha")
+        build = "1,70 m, forte, ombros largos, cintura marcada sob o avental de couro"
         self.assertEqual(first("npc_elsa", text=seen), (True, True))
         self.assertEqual(first("npc_elsa2", build, text=seen), (False, False))  # a ficha tem o corpo e a prosa não o usa
         body = seen.replace("enxuga", "ombros largos e cintura marcada, enxuga")
@@ -252,7 +254,7 @@ class NarrationAuditTest(SandboxCase):
         # isso pega o NPC criado fora de cena que aparece depois (o carregador de um tema gravado num turno meta)
         hans = character("npc_hans", name="Hans", location="loc_vila")
         self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_hans.json", hans)])
-        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        enters = self.play(narrative=HANS_GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
         self.assertIn("BUILD_MISSING", [w["code"] for w in enters["warnings"]])
         again = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
         self.assertNotIn("BUILD_MISSING", [w["code"] for w in again["warnings"]])  # aviso de pé não se repete a cada turno
@@ -264,14 +266,14 @@ class NarrationAuditTest(SandboxCase):
         sem elas ganha aviso (rules/narration.json#portrait). Esboço, monstro e criança ficam fora, como no BUILD_MISSING."""
         def sheet(cid, marks, **kw):
             npc = character(cid, name="Elsa", location="loc_vila", **kw)
-            npc["profile"]["build"] = "forte, ombros largos, cintura marcada sob o avental de couro"
+            npc["profile"]["build"] = "1,70 m, forte, ombros largos, cintura marcada sob o avental de couro"
             if marks is None:
                 npc["profile"].pop("marks", None)
             else:
                 npc["profile"]["marks"] = marks
             return [create("rules", f"entities/characters/{cid}.json", npc)]
 
-        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, uns 30 anos e 1,70 m, enxuga as mãos no avental. A trilha")
         new = dict(intent={"type": "creation.npc"}, narrative=seen, menu=MENU)
         self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None), **new)
         self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta na nuca"]), **new)
@@ -283,12 +285,12 @@ class NarrationAuditTest(SandboxCase):
         # a ficha antiga (gravada antes da regra) avisa quando entra em cena, uma vez, e na prosa
         old = character("npc_hans", name="Hans", location="loc_vila")
         old["profile"].pop("marks")
-        old["profile"]["build"] = "magro, alto"
+        old["profile"]["build"] = "1,85 m, magro, alto"
         c = self.reopen()
         c.write_now("entities/characters/npc_hans.json", old)
         prose = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
         self.assertIn("PORTRAIT_MARKS", [w["code"] for w in prose["warnings"]])
-        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        enters = self.play(narrative=HANS_GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
         self.assertIn("PORTRAIT_MARKS", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertIn("PORTRAIT_MARKS", [w["code"] for w in enters["warnings"]])
         fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"],
@@ -304,7 +306,7 @@ class NarrationAuditTest(SandboxCase):
         antiga avisa quando aparece. Esboço, monstro e criança ficam fora, como no PORTRAIT_MARKS."""
         def sheet(cid, outfit, marks=True, **kw):
             npc = character(cid, name="Elsa", location="loc_vila", **kw)
-            npc["profile"]["build"] = "forte de trabalho, ombros largos, cintura marcada sob o cinto"
+            npc["profile"]["build"] = "1,70 m, forte de trabalho, ombros largos, cintura marcada sob o cinto"
             npc["profile"].pop("outfit", None)
             if outfit:
                 npc["profile"]["outfit"] = outfit
@@ -312,7 +314,7 @@ class NarrationAuditTest(SandboxCase):
                 npc["profile"].pop("marks", None)
             return [create("rules", f"entities/characters/{cid}.json", npc)]
 
-        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, enxuga as mãos no avental. A trilha")
+        seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, uns 30 anos e 1,70 m, enxuga as mãos no avental. A trilha")
         new = dict(intent={"type": "creation.npc"}, narrative=seen, menu=MENU)
         self.assert_refused("OUTFIT_MISSING", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None), **new)
         both = self.assert_refused("OUTFIT_MISSING", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None, marks=False), **new)
@@ -326,11 +328,11 @@ class NarrationAuditTest(SandboxCase):
         # a ficha antiga avisa quando entra em cena e na prosa; o validate, enquanto ela está em cena
         old = character("npc_hans", name="Hans", location="loc_vila")
         old["profile"].pop("outfit", None)
-        old["profile"]["build"] = "magro, alto"
+        old["profile"]["build"] = "1,85 m, magro, alto"
         self.reopen().write_now("entities/characters/npc_hans.json", old)
         prose = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
         self.assertIn("OUTFIT_MISSING", [w["code"] for w in prose["warnings"]])
-        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        enters = self.play(narrative=HANS_GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
         self.assertIn("OUTFIT_MISSING", [w["code"] for w in enters["warnings"]])
         self.assertIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"],
@@ -351,7 +353,7 @@ class NarrationAuditTest(SandboxCase):
 
         def sheet(cid, body=None, sex="f", marks=True, chest=None, **kw):
             npc = character(cid, name="Elsa", location="loc_vila", **kw)
-            npc["profile"].update(sex=sex, build="forte de trabalho, ombros largos, cintura marcada")
+            npc["profile"].update(sex=sex, build="1,70 m, forte de trabalho, ombros largos, cintura marcada")
             if body:
                 npc["profile"]["body"] = body
             if chest:
@@ -391,7 +393,7 @@ class NarrationAuditTest(SandboxCase):
         self.reopen().write_now("entities/characters/npc_hans.json", old)
         hans = lambda ws: [w["message"] for w in ws if w["code"] == "BODY_MISSING" and "npc_hans" in w["message"]]  # noqa: E731
         self.assertTrue(hans(self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])["warnings"]))
-        enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
+        enters = self.play(narrative=HANS_GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
         self.assertTrue(hans(enters["warnings"]))
         self.assertTrue(hans(validate_campaign(self.reopen()).warnings))
         self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
@@ -472,38 +474,40 @@ class NarrationAuditTest(SandboxCase):
         gravada chega ao Mestre na linha de quem entra e de todos os presentes quando o local muda (os companheiros não
         'entram': do T000176 ao T000181 da dante mudou o local e ninguém entrou), e não nos turnos em que nada disso muda."""
         lia = character("npc_lia", name="Lia", race="race_elfo", birth=(330, "primavera", 1), location="loc_vila")
-        lia["profile"]["build"] = "alta e magra, ombros finos, cintura estreita"
+        lia["profile"]["build"] = "1,78 m, alta e magra, ombros finos, cintura estreita"
         lia["profile"]["outfit"] = "túnica de linho verde-musgo presa num ombro só, calça justa de couro claro, sandálias de tiras"
-        born = self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_lia.json", lia)])
-        self.assertIn("APPARENT_AGE_MISSING", [w["code"] for w in born["warnings"]])
-        self.play(intent={"type": "meta.ledger"}, state_changes=[op("rules", "set", "entities/characters/npc_lia.json",
-                                                                    "profile.apparent_age", 25)])
+        # a ficha nova sem ela é recusada (recado nº 39 A); a antiga só avisa quando aparece
+        lia["profile"].pop("apparent_age", None)
+        self.assert_refused("APPARENT_AGE_MISSING", intent={"type": "meta.ledger"},
+                            state_changes=[create("rules", "entities/characters/npc_lia.json", lia)])
+        lia["profile"]["apparent_age"] = 25
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_lia.json", lia)])
         # humano: a idade da linha é a real, sem 'aparenta' e sem aviso; o humano que passou do tempo de vida da raça avisa
         self.assertNotIn("APPARENT_AGE_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         old = character("npc_velho", name="Ger", birth=(-999550, "primavera", 1), location="loc_vila")
-        old["profile"]["build"] = "enorme, peito de barril"
-        aged = self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_velho.json", old)])
-        self.assertIn("APPARENT_AGE_MISSING", [w["code"] for w in aged["warnings"]])
+        old["profile"]["build"] = "1,95 m, enorme, peito de barril"
+        self.assert_refused("APPARENT_AGE_MISSING", intent={"type": "meta.ledger"},
+                            state_changes=[create("rules", "entities/characters/npc_velho.json", old)])
         tid, _ = turns.new_turn(self.reopen(), "chamo a Lia", "social.talk")
         res = turns.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_lia"])
         lia_line = "\n".join(ln for ln in res["npcs_entering"] if "(npc_lia" in ln or ln.startswith("      veste: túnica"))
-        self.assertIn("Lia (npc_lia, 120 anos, aparenta ~25)", lia_line)
+        self.assertIn("Lia (npc_lia, 120 anos, aparenta ~25, 1,78 m)", lia_line)
         self.assertIn("veste: túnica de linho verde-musgo", lia_line)
         self.assertFalse(any("(npc_bruno" in ln for ln in res["npcs_entering"]))  # quem fica não sai de novo
         turns.discard_turn(self.reopen(), tid)
         plain = "\n".join(memory.npc_lines(self.reopen()))  # o turn new de todo turno: sem a roupa
         self.assertNotIn("veste:", plain)
-        self.assertIn("Bruno (npc_bruno, 20 anos)", plain)
+        self.assertIn("Bruno (npc_bruno, 20 anos, 1,64 m)", plain)
         # o local muda: todos os presentes saem com a roupa (ou o aviso de que não há)
         tid, _ = turns.new_turn(self.reopen(), "vamos à mata", "explore.travel")
         moved = turns.add_pieces(self.reopen(), ["set scene.location loc_mata"])
         text = "\n".join(moved["npcs_entering"])
-        self.assertIn("(npc_bruno, 20 anos)", text)
+        self.assertIn("(npc_bruno, 20 anos, 1,64 m)", text)
         self.assertIn("veste: roupa de npc_bruno", text)
         # quem não é novo sai curto: o nome com a idade e a roupa; o bloco inteiro já saiu no turn new (o Designer mediu
         # na volta à guilda da leva 101: 3.118 bytes, dos quais 296 eram a roupa)
         bruno = next(ln for ln in moved["npcs_entering"] if "(npc_bruno" in ln)
-        self.assertEqual(bruno, "   Bruno (npc_bruno, 20 anos)\n      veste: roupa de npc_bruno (teste)")
+        self.assertEqual(bruno, "   Bruno (npc_bruno, 20 anos, 1,64 m)\n      veste: roupa de npc_bruno (teste)")
         self.assertFalse(any(ln.lstrip().startswith(("entre eles", "lembram juntos")) for ln in moved["npcs_entering"]))
         turns.discard_turn(self.reopen(), tid)
 
@@ -584,6 +588,48 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(menu=MENU, narrative=clean, player_input="espero")
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
+    def test_portrait_family_refuses_and_chest_comparison_varies(self):
+        """Recado nº 39 B (dante: cicatriz em 10 de 19 fichas; a mão de um homem em 8 de 8 peitos; a aréola da curtidora 'como
+        casca de carvalho' e da vendedora de cebola 'como casca de cebola roxa'): a ficha nova de famílias acima de 1/4 da
+        mesa é recusada (PORTRAIT_COMMON); o objeto da comparação repetido e a comparação pelo ofício avisam."""
+        c = self.reopen()
+        hand = dict(CHEST, size="cada um maior que a mão aberta de um homem", areolae="largas como uma moeda, rosadas")
+        for i in range(8):
+            npc = character(f"npc_m{i}", name=f"Mara{i}", location="loc_vila")
+            npc["profile"].update(marks=[f"sarda no ombro de M{i}", f"cicatriz no queixo de M{i}"], chest=dict(hand), body="pele clara")
+            c.write_now(f"entities/characters/npc_m{i}.json", npc)
+
+        def born(cid, marks, chest):
+            npc = character(cid, name="Elsa", location="loc_vila")
+            npc["profile"].update(build="1,70 m, forte", marks=marks, chest=chest, body="pele clara")
+            return dict(intent={"type": "meta.ledger"}, state_changes=[create("rules", f"entities/characters/{cid}.json", npc)])
+        self.assert_refused("PORTRAIT_COMMON", **born("npc_elsa", ["sarda no nariz", "cicatriz na mão"], dict(hand)))
+        res = self.play(**born("npc_elsa", ["anel de cobre no polegar", "voz rouca de fumo"], dict(hand)))
+        self.assertIn("CHEST_COMPARISON_COMMON", [w["code"] for w in res["warnings"]])
+        res = self.play(**born("npc_anke", ["mãos manchadas de casca de carvalho", "voz grave"],
+                               dict(CHEST, size="cada um do tamanho de uma tigela funda", areolae="como casca de carvalho molhada")))
+        codes = [w["code"] for w in res["warnings"]]
+        self.assertIn("PORTRAIT_OFFICE", codes)
+        self.assertNotIn("CHEST_COMPARISON_COMMON", codes)
+
+    def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
+        """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30
+        primeiras aparições e a altura em 8; 16 de 43 fichas adultas sem altura): o build abre com a altura em metro
+        (PORTRAIT_HEIGHT), e a primeira aparição com o PC traz idade e altura na prosa (PORTRAIT_FIRST_LOOK)."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["build"] = "forte, ombros largos"
+        self.assert_refused("PORTRAIT_HEIGHT", intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        elsa["profile"]["build"] = "1,70 m, forte, ombros largos"
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        self.assertIn("(npc_elsa, 29 anos, 1,70 m)", memory.npc_head(self.reopen(), "npc_elsa"))
+        self.assert_refused("PORTRAIT_HEIGHT", intent={"type": "meta.ledger"},
+                            state_changes=[op("rules", "set", "entities/characters/npc_elsa.json", "profile.build", "forte")])
+        meet = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, menu=MENU, mentions=[PC, "npc_elsa"],
+                    scene={"present": [PC, "npc_bruno", "npc_carla", "npc_elsa"]})
+        self.assert_refused("PORTRAIT_FIRST_LOOK", narrative="Elsa entra e acena.\n\n" + MENU_TXT, **meet)
+        self.play(narrative="Elsa entra, beirando os 30, quase da altura de Bruno, e acena.\n\n" + MENU_TXT, **meet)
+        self.play(narrative="Elsa acena de novo.\n\n" + MENU_TXT, **meet)  # só a primeira aparição
+
     def test_homonym_introduced_as_someone_new(self):
         """Achado dante_silbern T000087: 'há um curtidor, Otto' com npc_otto (carroceiro) já em jogo; o NAME_UNREGISTERED
         calava porque o nome existe. NAME_CLASH: apresentado pelo ofício, fora de mentions e sem ficha nova no turno."""
@@ -593,7 +639,8 @@ class NarrationAuditTest(SandboxCase):
         self.assertTrue(warned and "npc_davi" in warned[0], warned)
         self.assertEqual(clash(self.play(menu=MENU, narrative=text, player_input="pergunto do couro", mentions=[PC, "npc_davi"])), [])
         twin = character("npc_davi_rio", name="Davi", location="loc_vila")
-        res = self.play(intent={"type": "creation.npc"}, menu=MENU, narrative=text, mentions=[PC, "npc_davi_rio"],
+        res = self.play(intent={"type": "creation.npc"}, menu=MENU, mentions=[PC, "npc_davi_rio"],
+                        narrative=text.replace("Davi,", "Davi, uns 40 anos e 1,75 m,"),
                         state_changes=[create("rules", "entities/characters/npc_davi_rio.json", twin)])
         self.assertEqual(clash(res), [])
 

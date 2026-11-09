@@ -144,12 +144,12 @@ class KnowledgeTest(SandboxCase):
             {"holder": "npc_bruno", "item": {"belief": "Carla sorri na praça", "about": ["npc_carla"], "source": "witnessed"}}])
         lines = "\n".join(npc_lines(self.reopen()))
         kid = self.kid("npc_bruno", "Carla treina")
-        self.assertIn("Bruno (npc_bruno, 20 anos) · calmo · quer: proteger a vila", lines)  # sem intenção, o objetivo ativo
+        self.assertIn("Bruno (npc_bruno, 20 anos, 1,64 m) · calmo · quer: proteger a vila", lines)  # sem intenção, o objetivo ativo
         self.assertIn(f"{kid} Carla treina sozinha", lines)
         self.assertNotIn("Carla sorri", lines)  # o de hoje o GM já tem na cena; o bloco traz o de antes
         self.assertNotIn("Davi esconde", lines)  # Davi não está na cena
         self.assertNotIn("moleiro", lines)  # lembrança só dele mesmo não é sobre quem está ali
-        self.assertIn("Carla (npc_carla, 20 anos) · humor não gravado · quer: nada gravado", lines)
+        self.assertIn("Carla (npc_carla, 20 anos, 1,80 m) · humor não gravado · quer: nada gravado", lines)
         self.assertNotIn(PC + ")", lines)  # o PC tem a régua dele
 
     def test_secret_reaches_only_who_holds_it(self):
@@ -193,7 +193,7 @@ class KnowledgeTest(SandboxCase):
         self.assertIn("SEX_TREATMENT_UNSET", {w["code"] for w in validate_campaign(self.reopen()).warnings})
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.grammatical_gender", "m")])
         lines = npc_lines(self.reopen())
-        self.assertIn("(npc_bruno, 20 anos) · andrógino, tratar no masculino gramatical · calmo", next(ln for ln in lines if "(npc_bruno" in ln))
+        self.assertIn("(npc_bruno, 20 anos, 1,64 m) · andrógino, tratar no masculino gramatical · calmo", next(ln for ln in lines if "(npc_bruno" in ln))
         self.assertNotIn("gramatical", next(ln for ln in lines if "(npc_carla" in ln))  # m e f: nada
         self.assertNotIn("SEX_TREATMENT_UNSET", {w["code"] for w in validate_campaign(self.reopen()).warnings})
 
@@ -210,12 +210,12 @@ class KnowledgeTest(SandboxCase):
         warn = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]  # noqa: E731
         self.assertIn(arrival, warn(self.play(npc_decisions=[dec]))[0])
         self.assertFalse(warn(self.play(npc_decisions=[dict(dec, uses_knowledge=[arrival])])))
-        self.assertIn("Bruno (npc_bruno, 20 anos) · calmo · quer: proteger a vila · ⏳ sem prazo", "\n".join(npc_lines(self.reopen())))
+        self.assertIn("Bruno (npc_bruno, 20 anos, 1,64 m) · calmo · quer: proteger a vila · ⏳ sem prazo", "\n".join(npc_lines(self.reopen())))
         due = {"id": "SCH0099", "day": self.reopen().today() + 3, "status": "pending", "description": "Bruno cobra o moleiro",
                "event": {"type": "social", "summary": "Bruno cobra o moleiro", "actors": ["npc_bruno"], "location": "loc_vila",
                          "importance": 3}}
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", due)])
-        self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno, 20 anos)")[1].split("\n")[0])
+        self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno, 20 anos, 1,64 m)")[1].split("\n")[0])
 
     def test_npc_entering_the_scene_is_shown_by_turn_add_and_not_charged(self):
         """Achado da simulação jogada (2026-10-22, dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
@@ -226,7 +226,7 @@ class KnowledgeTest(SandboxCase):
         self.play(time={"advance_minutes": 1440})
         tid, _ = turns_mod.new_turn(self.reopen(), "chamo o Davi", "social.talk")
         res = turns_mod.add_pieces(self.reopen(), [f"set scene.present {PC},npc_bruno,npc_carla,npc_davi",
-                                                   "npc npc_davi 'acena para Ana'", "set narrative 'Davi chega.'"])
+                                                   "npc npc_davi 'acena para Ana'", "set narrative 'Davi chega, uns 40 anos e 1,75 m.'"])
         self.assertTrue(any("Ana salvou o irmão de Davi" in ln for ln in res["npcs_entering"]), res["npcs_entering"])
         self.assertFalse(any("(npc_bruno" in ln for ln in res["npcs_entering"]))  # o Bruno o turn new já mostrou
         warned = [w for w in apply_turn(self.reopen(), tid)["warnings"] if w["code"] == "NPC_MEMORY_IGNORED"]

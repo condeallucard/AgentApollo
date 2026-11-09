@@ -163,6 +163,7 @@ class DesireTest(SandboxCase):
 
         self.assertIn("DESIRE_BODY_MISMATCH", born("npc_greta", 60, label))  # 60 contra 30%: NÃO
         self.assertEqual(born("npc_greta", 60, BODY), [])
+        self.assertIn("DESIRE_BODY_MISMATCH", born("npc_frida", 6, BODY))  # o SIM sem a palavra (recado nº 39 I)
         self.assertNotIn("DESIRE_BODY_MISMATCH", born("npc_anke", 6, label))  # o SIM leva o rótulo
         scene = {"present": [PC, "npc_greta"]}
         self.assert_refused("DESIRE_LINE_UNSHOWN", scene=scene, narrative="Greta serve o pão.")

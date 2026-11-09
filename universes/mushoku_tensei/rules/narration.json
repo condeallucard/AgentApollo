@@ -148,29 +148,30 @@
   "portrait": {
     "source": "recados nº 31 e 33 do Designer (2026-11-07: a palavra do gosto copiada da ficha; o teste da IA de imagem, que errou idade, silhueta e roupa; legível para humano no turno); nº 36 (2026-11-08: o corpo sob a roupa sem aréolas nem mamilos em 18 de 19 adultas da dante)",
     "slots": {
-      "idade": "a aparente, em número ou faixa ('uns 26', 'beirando os 40'): a da linha do NPC no turn new e no turn add (a idade pelo birth; a raça que vive mais que o humano tem profile.apparent_age, 'aparenta ~25', porque nenhuma conta a tira do lifespan_years)",
+      "idade": "humana: a idade, em número ou faixa ('uns 26', 'beirando os 40'); raça que vive mais: a idade e a aparente ('120 anos, aparenta uns 27'; profile.apparent_age, que conta nenhuma tira do lifespan_years); as duas da linha do NPC no turn new",
       "pele": "tom e textura",
       "cabelo": "cor, textura, comprimento e como está preso",
       "rosto": "forma, sobrancelha, olhos e boca",
       "maos": "como são e o que fazem",
-      "corpo": "profile.build: a silhueta (músculo e gordura; a cintura contra os ombros e os quadris; 'forte de trabalho' não é 'de academia') e o grau escrito em forma; metáfora só ao lado da forma, nunca no lugar dela",
+      "corpo": "profile.build: a altura em metro e a silhueta (músculo e gordura; cintura contra ombros e quadris; 'forte de trabalho' não é 'de academia'), sem deformar por ofício; o grau em forma, metáfora só ao lado dela",
       "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho com comparação, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa",
       "roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda; a roupa vem só do outfit, o appearance e o build não vestem",
-      "marcas": "profile.marks: 2 ou mais detalhes que só essa pessoa tem, de famílias diferentes, nenhuma obrigatória (portrait.trait_families); a família que domina a mesa ganha aviso"
+      "marcas": "profile.marks: 2+ detalhes só dela, de famílias diferentes (trait_families), nenhum obrigatório; cicatriz e sarda com motivo, adorno pela cultura; família acima de 1/4 da mesa: recusa"
     },
-    "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) vêm com forma: o peso, o volume contra a mão, como se move com o passo e a respiração, o que se vê dele; o rótulo do gosto pode estar na ficha ao lado da forma e na prosa de vez em quando, nunca no lugar dela",
+    "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) vêm com forma: o peso, o volume, como se move com o passo e a respiração, o que se vê dele; o rótulo do gosto pode estar na ficha ao lado da forma e na prosa de vez em quando, nunca no lugar dela",
     "reappearance": "na reaparição, o que mudou (luz, roupa do dia, gesto, cansaço, o que o corpo faz agora) e uma marca; nunca o build copiado de novo",
     "prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o traço preso ao que ela faz agora); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
     "test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
     "apparent_age_base_lifespan": 80,
     "chest": {
       "source": "recado nº 38 B do Designer (2026-11-08; o autor: 'Aréola é como? É de que cor?'; na dante, 'aréolas largas e redondas' em 4 de 5 fichas do gosto)",
-      "fields": {"shape": "forma e relevo", "size": "tamanho com comparação (do tamanho de quê)", "areolae": "aréolas: tamanho com comparação, cor com referência, forma e relevo", "nipples": "mamilos: tamanho, cor, relevo, o que fazem"},
+      "fields": {"shape": "forma e relevo", "size": "tamanho com comparação variada (palmo, cm, mãos, copo, fruta), nunca pelo ofício", "areolae": "aréolas: tamanho com comparação, cor com referência, forma e relevo", "nipples": "mamilos: tamanho, cor, relevo, o que fazem"},
       "compared": ["size", "areolae"],
+      "objects": ["mao", "palmo", "cm", "copo", "caneca", "tigela", "pires", "moeda", "melao", "laranja", "maca", "pera", "odre", "moringa", "bilha", "cantaro"],
       "rule": "profile.chest {shape, size, areolae, nipples} na NPC do filtro do BODY_MISSING, ao lado do profile.body (prosa livre): o campo vazio e o tamanho sem comparação são recusados na ficha nova e na tocada, e avisados na que aparece; nada de lista de palavras proibidas"
     },
     "comparison": ["\\b(?:d|n)[oa]s?\\s+(?:tamanho|largura|grossura|altura|comprimento|volume)\\s+d", "\\b(?:maior|menor|mais|menos)(?:es)?\\s+(?:\\w+\\s+)?(?:que|do que)\\b", "\\bcomo\\s+(?:um|uma|o|a|os|as|dois|duas|tres)\\b", "\\d+\\s*(?:cm|mm|dedos?|palmos?|polegadas?)\\b", "\\b(?:um|uma|dois|duas|tres|meio|meia)\\s+(?:dedos?|palmos?|maos?|polegadas?)\\b", "\\b(?:cabem?|enchem?|transbordam?|ultrapassam?|sobram?)\\b[^,;]{0,30}\\bmaos?\\b"],
-    "comparison_note": "o tamanho com comparação (recado nº 38 B): 'do tamanho de', 'da largura de', 'maior que', 'como uma', a medida ou a mão que enche; sem acento (o engine dobra o texto). Medido na dante: das 8 frases do rótulo nas 5 fichas do gosto antes do T000240, 0 com comparação; das 8 do peito nas fichas de hoje, 1 ('transbordam da mão aberta')",
+    "comparison_note": "o tamanho com comparação (recado nº 38 B): 'do tamanho de', 'da largura de', 'maior que', 'como uma', a medida; sem acento (o engine dobra o texto)",
     "trait_families": {
       "source": "recado nº 38 C do Designer (2026-11-08; o autor: 'nem toda NPC tem um sinal ou pinta nos peitos'; na dante, cicatriz em 10 de 19 fichas com marcas, 5 'fina e branca', e sarda em 6, de onde a recusa do PORTRAIT_MARKS dava o exemplo)",
       "families": {

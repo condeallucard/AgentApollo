@@ -90,11 +90,11 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
 
 - Alternar aventura e vida; a alternância É a obra.
 - Side quest fica menor que o fio principal escolhido pelo jogador.
-- Viagem e espera: montagem com 2–4 eventos que mudam algo, sem linguiça.
 - Time skip com o protocolo completo (`gm/time_and_world.md`); no skip as
   decisões ficam com o jogador e as recompensas chegam.
-- **Turno composto** (SM §34) só a pedido do jogador (ou opção do menu),
-  parando em decisão real, revelação ou cena de vínculo; pulo: `SKIP_SHORT`.
+- **Turno composto** (SM §34) só a pedido do jogador (ou opção do menu):
+  primeiro o que não depende de quem pode interromper; para em decisão
+  real, revelação ou cena de vínculo; pulo: `SKIP_SHORT`.
   Consulta pedida ("vê com eles") acaba em decisão: unânime, executa-se;
   dividida, para no PC.
 - **Entre inventar e pular tempo, pula-se o tempo.** O GM faz o que é dele
@@ -142,9 +142,9 @@ Detalhe e códigos em `gm/governance.md` e `gm/domain.md`.
   pago com algo do catálogo que muda a ficha, no rank do feito: feito D
   paga D, feito S beira o divino; fechar um arco é feito pela escala, sem
   nada acima de S. Dinheiro, fama, convite, chave, lanterna e segredo não pagam.
-  Atributo pode vir, mas raro e coerente com o que o gera. A entrega pode
-  esperar a hora certa da história, marcada numa data; entrega garantida
-  vale mais que entrega elegante, e nunca vem com gancho.
+  Atributo pode vir, mas raro e coerente com o que o gera. No turno do feito,
+  a recompensa vem ou ganha data (`FEAT_REWARD_MISSING`); entrega
+  garantida vale mais que elegante, e nunca vem com gancho.
 
 ## 10. Fases da vida (SM §9–§12)
 

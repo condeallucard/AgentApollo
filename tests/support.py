@@ -36,6 +36,8 @@ PC = "pc_ana"
 # a NPC do gosto do PC nasce com o corpo sob a roupa, com aréolas e mamilos (BODY_MISSING; recado nº 36)
 BODY = "pele clara, seios médios de aréolas rosadas e mamilos curtos, ventre liso, pelos castanhos"
 # e o peito pelas quatro perguntas, com o tamanho comparado (profile.chest; recado nº 38 B)
+_LIFESPAN = {k: v.get("lifespan_years") for k, v in json.loads((REPO / "universes/mushoku_tensei/rules/races.json")
+                                                             .read_text(encoding="utf-8"))["races"].items() if isinstance(v, dict)}
 CHEST = {"shape": "redondos e altos (teste)", "size": "cada um do tamanho de uma maçã (teste)",
          "areolae": "da largura de uma moeda de cobre, rosadas como a boca (teste)", "nipples": "curtos, rosados, sobem no frio (teste)"}
 START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
@@ -59,6 +61,8 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
     sheet = _character(cid, kind, name, race, birth, base, hp, mana, location, disciplines, sword_rank, guild_rank, money,
                        origin, carried, traits, faction_ids, status, canon_ref, physically_adult)
     sheet["stats"]["physical_milestones"] = milestones
+    if race and _LIFESPAN.get(race, _LIFESPAN.get("race_humano")) != _LIFESPAN.get("race_humano"):
+        sheet["profile"]["apparent_age"] = 25  # a raça que vive mais nasce com a aparente (APPARENT_AGE_MISSING; recado nº 39 A)
     if body:  # o corpo sob a roupa (rules/narration.json#portrait.slots.sob_a_roupa; recado nº 36) e o peito (nº 38 B)
         sheet["profile"]["body"] = body
         sheet["profile"]["chest"] = dict(CHEST)
@@ -76,7 +80,9 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                     "birth": {"year": birth[0], "season": birth[1], "day": birth[2]},
                     "physically_adult": physically_adult, "origin": origin,
                     "appearance": f"aparência de {cid} (teste)", "personality": "", "voice": "", "background": "",
-                    "marks": [f"sarda no queixo de {cid}", f"cicatriz fina na mão de {cid}"],  # rules/narration.json#portrait
+                    # 2 marcas que nenhuma família conta: as fichas de teste não enchem a mesa de uma família só
+                    # (PORTRAIT_COMMON recusa a ficha nova de famílias acima de 1/4; recado nº 39 B1)
+                    "marks": [f"detalhe próprio de {cid} (teste)", f"outro detalhe de {cid} (teste)"],
                     "outfit": f"roupa de {cid} (teste)",  # recado nº 33
                     "stance": {"nao_suporta": f"quem mente para {cid} (teste)"},  # recado nº 35
                     # o dado do temperamento e da guarda pede a linha e o qual (TEMPERAMENT_LINE; recado nº 38 D)
@@ -116,9 +122,9 @@ def setup_fields() -> dict:
     pc = character(PC, "pc", name="Ana", birth=(432, "primavera", 1), attrs={"INT": 14, "CON": 15, "CAR": 12, "FOR": 8},
                    hp=12, mana=(100, 100), disciplines={"agua": "intermediario"}, guild_rank="E", money=1000)
     bruno = character("npc_bruno", name="Bruno", attrs={"FOR": 14}, hp=14, guild_rank="D", disciplines={"fogo": "iniciante"})
-    bruno["profile"]["build"] = "atarracado, braços grossos, barriga firme sob o colete de couro"
+    bruno["profile"]["build"] = "1,64 m, atarracado, braços grossos, barriga firme sob o colete de couro"
     carla =character("npc_carla", name="Carla", faction_ids=["fac_guarda"], sword_rank="intermediario", carried=[ARMS[0]])
-    carla["profile"]["build"] = "alta e seca, ombros de quem carrega lança, quadris estreitos sob o gibão"  # BUILD_MISSING
+    carla["profile"]["build"] = "1,80 m, alta e seca, ombros de quem carrega lança, quadris estreitos sob o gibão"  # BUILD_MISSING
     davi = character("npc_davi", name="Davi", location="loc_ars")
     ops = [
         create("world", "world/locations/loc_vila.json",
@@ -194,7 +200,7 @@ def setup_fields() -> dict:
         "memory": {"episodic": "Ana chega à vila", "persistent": [
             {"kind": "goal", "text": "Ana quer o rank D", "importance": 5}], "resolve_persistent": [], "chronicle": None},
         "mentions": [PC, "npc_bruno", "npc_carla", "loc_vila"],
-        "narrative": "A vila acorda.",
+        "narrative": "A vila acorda. Bruno, uns 30 anos e 1,64 m, abre a forja; Carla, beirando os 40 e 1,80 m, vigia o poço.",  # recado nº 39 A
     }
 
 

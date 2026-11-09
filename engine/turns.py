@@ -24,6 +24,7 @@ from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, _step, apply_op, parse_path
 from .validate import hp_max, turn_seal
+from .domain import treasury_line
 from .world import contest_issue, domain_first_scene, initiative_load, scene_turns as _scene_turns  # noqa: F401 (o cli lê turns.initiative_load)
 
 
@@ -1203,7 +1204,9 @@ def add_pieces(c: Campaign, lines: list) -> dict:
             "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
             "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "temperament": temperament_lines(c, turn),
             "race": race_lines(c, turn),
-            "domain": [x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else []}
+            "domain": ([x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else [])
+            + [treasury_line(o["value"]) + " (vai à prosa: recado nº 39 F)" for o in turn.get("state_changes") or []
+               if o.get("op") == "create" and str(o.get("file") or "").startswith("world/domains/") and isinstance(o.get("value"), dict)]}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:

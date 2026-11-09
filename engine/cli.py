@@ -431,7 +431,8 @@ def cmd_domain(args) -> int:
         plan = domain.season_plan(c, args.domain)
         if args.turn:
             domain.attach_season(c, args.turn, plan)
-        return _out(args, True, plan, domain.season_text(plan))
+        line = domain.treasury_line(c.load(f"world/domains/{args.domain}.json"), plan["record"]["tesouro_depois"])
+        return _out(args, True, plan, domain.season_text(plan) + f"\n   na prosa: {line}")
     r = domain.domain_report(c, args.domain)
     return _out(args, True, r, domain.domain_text(r))
 

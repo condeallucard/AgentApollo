@@ -122,7 +122,7 @@ class BlessingStageTest(SandboxCase):
                                  op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 1, "narrative_only": True}])])
         grown = [op("rules", "set", PCF, "abilities.traits", [{"id": "olhos_do_pai", "name": "Olhos do Pai", "stage": 2, "narrative_only": True}])]
         self.assert_refused("BLESSING_STAGE", state_changes=grown)
-        fid = self.play(events=[dict(FEAT, feat_rank="A")])["assigned"]["events"][0]
+        fid = self.play(intent={"type": "meta.ledger"}, events=[dict(FEAT, feat_rank="A")])["assigned"]["events"][0]  # recado nº 39 E
         reward = {"type": "social", "summary": "P aprofunda os Olhos do Pai", "actors": ["npc_patrono", PC], "location": "loc_vila",
                   "reward_of": fid, "reward": {"category": "bencao_melhoria", "rank": "A", "item": "olhos_do_pai",
                                                "uso_hoje": "vê o golpe vindo de mais longe na próxima luta"}}

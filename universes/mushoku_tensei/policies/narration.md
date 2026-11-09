@@ -10,8 +10,8 @@
 - Nunca narrar decisão, fala, sentimento, crença ou reação interna do PC
   que o jogador não declarou. A fala do PC só aparece se o jogador deu a
   intenção, e nunca no limiar de um clímax.
-- **Fala declarada = discurso direto.** Opção de fala no menu traz a fala
-  escrita e, escolhida, vai ao pé da letra. Com só a intenção, o PC a diz
+- **Fala declarada = discurso direto.** Opção de fala traz a fala e
+  vai ao pé da letra. Com só a intenção, o PC a diz
   com travessão, na voz dele, numa frase mínima, sem compromisso, fato ou
   emoção que o jogador não declarou; nunca em resumo ou discurso indireto
   ("você agradece e propõe…"). Fala longa vai em batidas: nas partes e
@@ -188,8 +188,9 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    mesma página seguinte são uma só. Em cena social
    ou de corte, uma opção lê as facções. Título que serve a dois na
    cena ("Pai") vai pelo nome.
-   **Opção é decisão sobre o que já está gravado, nunca resultado nem
-   pedaço.** Opção ou pergunta com fato que não existe ("tenho novidade")
+   **Opção é decisão (o quê, a quem) sobre o que já está gravado, nunca
+   resultado nem pedaço;** só uma pede que o jogador escreva
+   (`MENU_WRITE_IN`). Opção ou pergunta com fato que não existe ("tenho novidade")
    vira a ação de buscar ("ir perguntar"); escolhida, `/retcon` da fala ou
    o PC diz o que sabe. Vem no turno, sem opção: o que alguém em cena
    sabe e o PC pediu ou a cena pede, o que sentido sempre ligado vê, a
@@ -234,6 +235,6 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - Traço físico, nome e detalhe vêm da ficha: se a cena precisa distinguir
   dois NPCs iguais, registre a diferença antes de narrá-la.
 - O marco se narra inteiro, com o corte de reação, e para antes do clímax
-  que é do jogador (resumo como "você lança o feitiço e o inimigo morre", não).
+  que é do jogador, sem resumo.
 - O poder do PC entra sem ressalva: sem conselho de moderação não pedido
   ("talvez seja demais") nem "apesar de todo o seu poder…" (SM §6).

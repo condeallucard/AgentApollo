@@ -17,6 +17,29 @@ from engine.validate import validate_campaign
 CARLA = "relationships/npc_carla.json"
 
 
+class Recado39Test(SandboxCase):
+    """Recado nº 39 C e F: o menu em que o jogador escreve tudo (dante, 6 de 47 menus com 2+ opções «(escreva…)») e o tesouro
+    do domínio que a mesa nunca mostrou (o Vale nasceu com renda 506.250 e a conta não chegou ao jogador)."""
+
+    def test_menu_with_two_write_ins_is_refused(self):
+        menu = lambda *o: {"options": list(o), "free": "4. Outra ação (descreva)"}  # noqa: E731
+        text = "Liesel espera.\n\n1. a\n2. b\n3. c\n4. Outra ação (descreva)"
+        self.assert_refused("MENU_WRITE_IN", narrative=text, menu=menu("Responder a Liesel (escreva o que diz)",
+                                                                     "Chamar Magda (diga o que oferece)", "Subir ao Silbern"))
+        self.play(narrative=text, menu=menu("— Fique com as chaves, Magda.", "Chamar Magda (diga o que oferece)", "Subir ao Silbern"))
+
+    def test_domain_treasury_line_reaches_the_prose(self):
+        dom = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "populacao": 2500, "capital": "loc_vila", "tesouro_copper": 0,
+               "renda_estacao": 506250, "despesa_estacao": 350000, "prosperidade": "mediano",
+               "sentimento": {"loc_vila": {"aprovacao": 50, "devocao": 40}}}
+        born = dict(intent={"type": "social.politics"}, state_changes=[create("rules", "world/domains/dom_vale.json", dom)])
+        said = self.assert_refused("CONSEQUENCE_LINE", narrative="O conde assina.", **born)
+        self.play(narrative="O conde assina.\n\n🏛️ Vale: tesouro 0 · renda 506.250 · despesa 350.000 · saldo +156.250/estação", **born)
+        from engine.domain import treasury_line
+        self.assertEqual(treasury_line(dom), "🏛️ Vale: tesouro 0 · renda 506.250 · despesa 350.000 · saldo +156.250/estação")
+        self.assertTrue(said)
+
+
 class ConsequenceLineTest(SandboxCase):
     def _bond(self, bond: int) -> None:
         self.play(state_changes=[create("rules", CARLA, {"from": "npc_carla", "edges": [
@@ -84,7 +107,7 @@ class TasteWordTest(SandboxCase):
         bare = "Larga de ombros, seios extremamente grandes, pesados e altos, que o gibão mal segura"
         self.assert_refused("TASTE_WORD_BARE", state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build", bare)])
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build",
-                                    "Larga de ombros, seios extremamente grandes, cada um maior que a mão aberta, que puxam os "
+                                    "1,80 m, larga de ombros, seios extremamente grandes, cada um maior que a mão aberta, que puxam os "
                                     "ombros dela para trás no passo")])
         self.assertIn("só ao lado da forma", recap(self.reopen())["content_tone"]["desire"])
         c = self.reopen()  # a ficha velha com o rótulo sozinho: o validate avisa até o OOC limpar
@@ -99,10 +122,11 @@ class TasteWordTest(SandboxCase):
         self._taste(self.TASTE)
         self.enterContext(mock.patch.object(dice_mod, "default_rng", lambda sides: sides))  # o d100 no 100: nem nota
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build",
-                                    "Larga de ombros, cintura marcada no cinto de couro tacheado, quadris largos")])
+                                    "1,80 m, larga de ombros, cintura marcada no cinto de couro tacheado, quadris largos")])
         once = "Carla para no balcão, o cinto de couro tacheado marcando a cintura, os seios extremamente grandes subindo com o fôlego."
         self.assert_refused("TASTE_WORD_REPEAT", mentions=["npc_carla"], narrative=once + "\n\nCarla ri, e os seios extremamente grandes balançam.")
-        self.play(mentions=["npc_carla"], narrative=once)  # a primeira vez no trecho passa
+        self.play(mentions=["npc_carla"], narrative=once + "\n\n💞 Bruno: d100 100 → nem nota\n💞 Carla: d100 100 → nem nota")  # a primeira vez
+        # no trecho passa; o 💞 que rolou neste turno vai à prosa (recado nº 39 I)
         codes = self.assert_refused("TASTE_WORD_REPEAT", mentions=["npc_carla"], narrative="Carla volta com o cinto tacheado frouxo, os seios "
                                                                                           "extremamente grandes contra o avental.")
         self.assertEqual(codes, ["TASTE_WORD_REPEAT"])

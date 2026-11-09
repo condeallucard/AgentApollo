@@ -87,10 +87,12 @@ def shown_memories(c: Campaign, present: list[str]) -> dict[str, list[dict]]:
 def npc_head(c: Campaign, cid: str) -> str:
     """O nome com a idade de hoje pelo birth (o texto da aparência envelhece) e, na raça longeva ou em quem passou do tempo
     da raça, a idade que o corpo mostra (profile.apparent_age; recado nº 33)."""
+    from .portrait import height_of
+
     ch = c.character(cid) or {}
-    age, seems = c.age_of(ch), (ch.get("profile") or {}).get("apparent_age")
+    age, seems, tall = c.age_of(ch), (ch.get("profile") or {}).get("apparent_age"), height_of(ch.get("profile") or {})
     return (f"{(ch.get('profile') or {}).get('name') or cid} ({cid}{f', {age} anos' if age is not None else ''}"
-            f"{f', aparenta ~{seems}' if seems is not None else ''})")
+            f"{f', aparenta ~{seems}' if seems is not None else ''}{f', {tall}' if tall else ''})")  # a altura: recado nº 39 A
 
 
 def dress_line(c: Campaign, cid: str) -> str | None:

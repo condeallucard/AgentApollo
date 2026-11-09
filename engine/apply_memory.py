@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 from . import calendar as cal_mod
@@ -89,6 +90,24 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
                     "item": {"belief": ev.get("public_summary") or ev["summary"], "about": ev["actors"], "source": "witnessed",
                              "event": eid, "confidence": "high"},
                 })
+    at = dict(zip(range(len(events)), ids)) if len(ids) == len(events) else {}
+
+    def resolve(rec: dict, where: str) -> None:  # reward_of @n: o feito do mesmo turno (recado nº 39 E)
+        refs = rec.get("reward_of")
+        if isinstance(refs, (str, list)) and "@" in str(refs):
+            got = [at.get(int(r[1:])) if isinstance(r, str) and r[1:].isdigit() and r.startswith("@") else r
+                   for r in (refs if isinstance(refs, list) else [refs])]
+            if None in got:
+                rep.error("REF", f"{where}: reward_of {refs} não é evento deste turno")
+            rec["reward_of"] = got if isinstance(refs, list) else got[0]
+
+    for ev in data["events"][-len(ids):] if ids else []:
+        resolve(ev, ev["id"])
+    ws = c.load_copy("agent_state/world.json", {}) if "@" in json.dumps(c.load("agent_state/world.json", {}).get("scheduled") or []) else None
+    if ws is not None:
+        for s in ws.get("scheduled") or []:
+            resolve(s, f"agendado {s.get('id')}")
+        c.stage("agent_state/world.json", ws)
     c.stage(rel, data)
     return ids
 

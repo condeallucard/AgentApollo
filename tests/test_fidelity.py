@@ -482,11 +482,11 @@ class WorldStructuresTest(SandboxCase):
                "capital": "loc_vila", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 100, "despesa_estacao": 50,
                "ministros": [{"npc": "npc_fantasma", "pasta": "fazenda", "traco": "x", "origem_da_confianca": "y"}],
                "sentimento": {"loc_vila": {"aprovacao": 20, "devocao": 10}}}
-        self.assert_refused("MINISTER_REF", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        self.assert_refused("MINISTER_REF", intent={"type": "meta.ledger"}, state_changes=[create("world", "world/domains/dom_vale.json", dom)])
         dom["ministros"][0]["npc"] = "npc_carla"  # existe, mas nunca esteve em cena (SM §30-A)
-        self.assert_refused("MINISTER_UNINTRODUCED", state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        self.assert_refused("MINISTER_UNINTRODUCED", intent={"type": "meta.ledger"}, state_changes=[create("world", "world/domains/dom_vale.json", dom)])
         dom["ministros"][0]["npc"] = "npc_bruno"  # testemunhou a chegada de Ana na sessão zero
-        self.play(state_changes=[create("world", "world/domains/dom_vale.json", dom)])
+        self.play(intent={"type": "meta.ledger"}, state_changes=[create("world", "world/domains/dom_vale.json", dom)])
         from engine.domain import domain_report
 
         r = domain_report(self.reopen(), "dom_vale")

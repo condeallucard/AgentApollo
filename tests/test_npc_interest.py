@@ -87,7 +87,8 @@ class InterestTest(SandboxCase):
         got = {o["file"]: o["value"] for o in turn["state_changes"] if o.get("path") == "profile.pc_interest"}
         self.assertEqual(got, {"entities/characters/npc_bruno.json": "nem_nota"})
         self.assertIn("sem retcon", "\n".join(turns_mod.interest_lines(self.c, turn)))
-        turns_mod.add_pieces(self.reopen(), [["set", "narrative", "Ação de teste."], ["set", "intent.type", "explore.search"]])
+        turns_mod.add_pieces(self.reopen(), [["set", "narrative", "Ação de teste.\n\n💞 Bruno: d100 40 → nem nota"],  # recado nº 39 I
+                                             ["set", "intent.type", "explore.search"]])
         self.apply_pending()
         self.assertEqual(self.char("npc_bruno")["profile"]["pc_interest"], "nem_nota")
         tid, _ = turns_mod.new_turn(self.reopen(), "de novo", "")  # rolou: não rola de novo

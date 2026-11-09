@@ -20,6 +20,9 @@ from engine.validate import validate_campaign
 PCF = f"entities/characters/{PC}.json"
 FEAT = {"type": "world", "summary": "Ana ergue a represa rompida diante da vila", "actors": [PC], "location": "loc_vila",
         "witnesses": ["npc_bruno", "npc_carla"], "importance": 7, "feat": True, "feat_rank": "C"}
+# o feito gravado num turno meta (o Mestre o marca depois): a dívida que estes testes medem. No turno de cena, o feito sem
+# recompensa nem data é recusado (FEAT_REWARD_MISSING, recado nº 39 E; test_feat_pays_or_gets_a_date_in_its_own_turn)
+LATER = {"intent": {"type": "meta.ledger"}}
 RING = {"id": "item_anel_da_represa", "name": "Anel da Represa (Água: segura a correnteza ao redor)", "qty": 1,
         "weight_kg": 0.01, "value_copper": 300, "tags": ["magico"]}
 
@@ -39,10 +42,10 @@ class RewardTest(SandboxCase):
 
     def test_new_feat_declares_its_rank(self):
         self.assert_refused("FEAT_RANK", events=[dict(FEAT, feat_rank=None)])
-        self.play(events=[FEAT])
+        self.play(**LATER, events=[FEAT])
 
     def test_echo_does_not_pay_and_debt_reaches_recap_and_turn_new(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assertEqual(self.due(), [])  # dentro do prazo
         seen = []
         for _ in range(12):  # o prazo vence em turnos de cena, não só em dias (93 turnos de klein_caelwyn = 6 dias)
@@ -102,14 +105,14 @@ class RewardTest(SandboxCase):
         alone = codes(self.play(events=[dict(duel, witnesses=["npc_carla"])], state_changes=closing))  # só quem lutou viu
         self.assertNotIn("FEAT_UNMARKED", alone)
         self.play(state_changes=[create("world", enc, {"active": True, "round": 1, "participants": [side(PC), side("npc_carla")]})])
-        marked = codes(self.play(events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
+        marked = codes(self.play(intent={"type": "combat.end"}, events=[dict(duel, feat=True, feat_rank="C")], state_changes=closing))
         self.assertEqual(("FEAT_UNMARKED" in marked, "FEAT_NO_RUMOR" in marked), (False, True))
 
     def test_session_review_lists_the_feat_before_its_deadline(self):
         """Achado dante_silbern T000231–T000234: o Silbern (feito S) foi gravado com feat, e nem o apply nem o fechamento
         falaram da recompensa, porque o REWARD_DUE só cobra depois do prazo; o jogador cobrou. O fim da sessão é o ponto em que
         o Mestre propõe: o review lista todo feito da sessão sem recompensa nem entrega marcada, mesmo dentro do prazo."""
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assertEqual(self.due(), [])  # dentro do prazo: o validate ainda não cobra
         rev = memory.session_review(self.reopen())
         self.assertEqual([(d["event"], d["rank"]) for d in rev["rewards"]], [(fid, "C")])
@@ -135,7 +138,7 @@ class RewardTest(SandboxCase):
     def test_meta_turns_do_not_run_the_reward_clock(self):
         """Recado nº 22: o prazo de 10 turnos é de cena; o retcon, a revisão de vínculo e o turno de mesa não contam (na dante,
         três turnos meta depois do duelo venciam o prazo no turno de jogo seguinte)."""
-        self.play(events=[FEAT])
+        self.play(**LATER, events=[FEAT])
         for _ in range(12):
             self.play(intent={"type": "meta.config"}, player_input="")
         self.assertEqual(self.due(), [])
@@ -147,7 +150,7 @@ class RewardTest(SandboxCase):
         """Achado dante_silbern (E000297, 20+ turnos de 🎁 só no aviso). Medido em 2026-11-07: 8 de 11 recompensas das mesas
         saíram depois do prazo. Escolha do autor: no dobro do prazo (rules/rewards.json#overdue) o apply recusa o turno de
         cena; adiar vale uma vez, com motivo, e dá defer_turns turnos; o turno de combate e o meta não travam."""
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         for _ in range(19):
             self.play()
         self.assert_refused("REWARD_OVERDUE")
@@ -166,7 +169,7 @@ class RewardTest(SandboxCase):
         self.assertEqual(self.due(), [])
 
     def test_scheduling_the_delivery_releases_the_overdue_turn(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         for _ in range(19):
             self.play()
         promise = {"id": "SCH0099", "day": self.reopen().today() + 2, "description": "Cerimônia do conselho da vila para Ana",
@@ -176,11 +179,11 @@ class RewardTest(SandboxCase):
 
     def test_deferral_spends_only_the_valve_of_the_debt_that_blocks(self):
         """Simulação da leva 97 na dante: adiar a mantícora (vencida) gastava também a válvula do golem (E000338, no prazo)."""
-        old = self.play(events=[FEAT])["assigned"]["events"][0]
+        old = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         for _ in range(9):
             self.play()
-        new = self.play(events=[dict(FEAT, summary="Ana fecha a comporta da represa no meio da cheia")])["assigned"]["events"][0]
-        for _ in range(8):  # a antiga em 18 turnos: o turno proposto seria o 19º
+        new = self.play(**LATER, events=[dict(FEAT, summary="Ana fecha a comporta da represa no meio da cheia")])["assigned"]["events"][0]
+        for _ in range(9):  # a antiga em 18 turnos (o feito novo, meta, não conta): o proposto seria o 19º
             self.play()
         self.assert_refused("REWARD_DEFER", reward_deferred="cedo demais")  # as duas devem, nenhuma trava ainda
         self.play()
@@ -193,17 +196,17 @@ class RewardTest(SandboxCase):
         (origins.json#patron.asked_blessings.large_paths) e nenhuma definição. rules/progression.json#arc_milestone: um kind
         do catálogo, feat: true, importância ≥ 8, o PC ou a casa dele em actors; a crônica marca a linha."""
         arc = dict(FEAT, importance=9, arc_milestone="fundacao", summary="Ana funda a Casa da Represa com a carta do conselho")
-        self.assert_refused("ARC_MILESTONE", events=[{k: v for k, v in arc.items() if k not in ("feat", "feat_rank")}])
-        self.assert_refused("ARC_MILESTONE", events=[dict(arc, importance=7)])
-        self.assert_refused("ARC_MILESTONE", events=[dict(arc, arc_milestone="vitoria")])
-        self.play(events=[arc])
+        self.assert_refused("ARC_MILESTONE", **LATER, events=[{k: v for k, v in arc.items() if k not in ("feat", "feat_rank")}])
+        self.assert_refused("ARC_MILESTONE", **LATER, events=[dict(arc, importance=7)])
+        self.assert_refused("ARC_MILESTONE", **LATER, events=[dict(arc, arc_milestone="vitoria")])
+        self.play(**LATER, events=[arc])
         chron = (self.reopen().root / "memory" / "chronicle.md").read_text(encoding="utf-8")
         self.assertIn("🏛️ Marco de arco (fundacao): Ana funda a Casa da Represa", chron)
 
     def test_arc_milestone_marked_later_by_retcon_gains_its_chronicle_line(self):
         """Recado nº 31: a dante marca o E000357 sem reescrever o evento (event_amend, só em meta.retcon, como o feat do nº 22);
         a linha nova entra na crônica e a antiga fica."""
-        fid = self.play(events=[dict(FEAT, importance=9, summary="Ana sela o tratado da represa com o conde")])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[dict(FEAT, importance=9, summary="Ana sela o tratado da represa com o conde")])["assigned"]["events"][0]
         fix = [{"event": fid, "field": "arc_milestone", "value": "tratado", "reason": "o tratado é marco de arco (recado nº 31)"}]
         self.assert_refused("ARC_MILESTONE", intent={"type": "meta.retcon"}, resolution="errata", event_amend=[dict(fix[0], value="vitoria")])
         self.play(intent={"type": "meta.retcon"}, resolution="errata", event_amend=fix)
@@ -222,7 +225,7 @@ class RewardTest(SandboxCase):
                                  create("gm", "agent_state/npc_patrono.json", {"npc": "npc_patrono", "goals": [], "plan": None, "intentions": [],
                                                                                "mood": None, "next_initiative": None, "last_decision": None,
                                                                                "reflections": []})])
-        self.play(events=[dict(FEAT, importance=9, arc_milestone="fundacao")])
+        self.play(**LATER, events=[dict(FEAT, importance=9, arc_milestone="fundacao")])
         for _ in range(10):
             self.play()
         via = "marco de arco: a oferta de poder do patrono é a via"
@@ -231,24 +234,43 @@ class RewardTest(SandboxCase):
         self.assertNotIn(via, memory.recap_text(memory.recap(self.reopen())))
 
     def test_reward_must_change_the_sheet_in_the_same_turn(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_SHEET_UNCHANGED", events=[self.reward(fid)])
 
     def test_reward_has_the_weight_of_the_feat(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_UNDER", events=[self.reward(fid, rank="D")], state_changes=self.ring())
         self.play(events=[self.reward(fid, rank="B")], state_changes=self.ring())
 
     def test_only_the_catalog_with_a_use_today_pays(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_CATEGORY", events=[self.reward(fid, category="convite")], state_changes=self.ring())
         self.assert_refused("REWARD_CATEGORY", events=[self.reward(fid, category="dinheiro")], state_changes=self.ring())
         self.assert_refused("REWARD_USE", events=[self.reward(fid, uso_hoje="")], state_changes=self.ring())
 
+    def test_feat_pays_or_gets_a_date_in_its_own_turn(self):
+        """Recado nº 39 E (achado dante T000231–T000234: o Silbern, feito S, sem recompensa até o jogador cobrar; nas duas
+        mesas, 1 de 16 turnos com feito pagou no próprio turno): o turno de cena com o feito traz a recompensa (reward_of @n)
+        ou a data marcada (scheduled com reward_of @n), e o @n vira o id do feito ao gravar (FEAT_REWARD_MISSING)."""
+        self.assert_refused("FEAT_REWARD_MISSING", events=[FEAT])
+        res = self.play(events=[FEAT, self.reward("@0")], state_changes=self.ring())
+        fid, rid = res["assigned"]["events"][:2]
+        c = self.reopen()
+        stored = next(e for rel in c.listdir("events") for e in c.load(rel)["events"] if e["id"] == rid)
+        self.assertEqual(stored["reward_of"], fid)
+        self.assertEqual(self.due(), [])
+        promise = {"id": "SCH0098", "day": self.reopen().today() + 5, "description": "Cerimônia do conselho", "status": "pending",
+                   "reward_of": "@0"}
+        later = self.play(events=[dict(FEAT, summary="Ana fecha a comporta na cheia")],
+                          state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])["assigned"]["events"][0]
+        sched = next(s for s in self.reopen().load("agent_state/world.json")["scheduled"] if s["id"] == "SCH0098")
+        self.assertEqual(sched["reward_of"], later)
+        self.play(intent={"type": "combat.end"}, events=[dict(FEAT, summary="Ana vence o campeão")])  # o combate não trava
+
     def test_delivery_can_be_scheduled_without_alarm(self):
         """Pedido do jogador: o feito não tem de ser pago no turno dele (atrapalharia a história). Entrega marcada numa
         data cala o alarme até a data; passada a data sem recompensa, ele volta."""
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         promise = {"id": "SCH0099", "day": self.reopen().today() + 5, "description": "Cerimônia do conselho da vila para Ana",
                    "status": "pending", "reward_of": fid}
         self.play(state_changes=[op("world", "append", "agent_state/world.json", "scheduled", promise)])
@@ -261,7 +283,7 @@ class RewardTest(SandboxCase):
     def test_scheduled_delivery_paid_in_scene_does_not_happen_again(self):
         """Achado klein_caelwyn T000097: a entrega marcada para hoje (SCH0010, o anel com o selo) é feita em cena; o
         agendamento seguia 'pending', e o tick da virada do dia gravaria a mesma entrega de novo, fora de cena."""
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         promise = {"id": "SCH0099", "day": self.reopen().today(), "description": "Cerimônia do conselho da vila para Ana",
                    "status": "pending", "reward_of": fid,
                    "event": {"type": "social", "summary": "O conselho da vila entrega a Ana o anel", "location": "loc_vila"}}
@@ -285,7 +307,7 @@ class RewardTest(SandboxCase):
     def test_attribute_reward_is_rare_and_coherent(self):
         """Pedido do jogador: recompensa pode dar atributo, mas não toda hora e com coerência com o que o gera (sem
         virar apelão nem mecânico): só corpo ou bênção, com o porquê, +1 (+2 em S), e espaçado entre recompensas."""
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         why = "+1 CAR: o banho no veio de mana deixou na voz dela um eco que a sala escuta"
 
         def plus(n):
@@ -301,7 +323,7 @@ class RewardTest(SandboxCase):
         self.play(events=[self.reward(fid, category="corpo", attribute=why)], state_changes=plus(1))
 
     def test_blessing_is_for_a_patron_pc_and_a_high_rank(self):
-        fid = self.play(events=[FEAT])["assigned"]["events"][0]
+        fid = self.play(**LATER, events=[FEAT])["assigned"]["events"][0]
         self.assert_refused("REWARD_BLESSING", events=[self.reward(fid, rank="S", category="bencao_nova")], state_changes=self.ring())
 
 

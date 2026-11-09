@@ -59,10 +59,10 @@ class RaceTest(SandboxCase):
         meet = lambda text: dict(intent={"type": "social.talk"}, state_changes=born, mentions=["npc_suri"], narrative=text)  # noqa: E731
         said = self.refused("RACE_NOT_NARRATED", **meet("Suri sorri do balcão.\n💗 npc_suri: povo-fera"))
         self.assertIn("povo-fera", said)
-        self.play(**meet("Suri, uma mulher do povo-fera de orelhas pardas, sorri do balcão."))
+        self.play(**meet("Suri, uma mulher do povo-fera de orelhas pardas, uns 25 anos e 1,60 m, sorri do balcão."))
         self.play(intent={"type": "social.talk"}, mentions=["npc_suri"], narrative="Suri serve a cerveja.")
         # a raça mais comum da demografia do lugar fica sem nome (decisão do autor, 2026-11-03): humano na vila de Asura
-        self.play(**dict(self.born("npc_hans"), intent={"type": "social.talk"}, mentions=["npc_hans"], narrative="Hans acena."))
+        self.play(**dict(self.born("npc_hans"), intent={"type": "social.talk"}, mentions=["npc_hans"], narrative="Hans, uns 40 anos e 1,75 m, acena."))
         # a ficha criada num turno e vista noutro, sem agent_state (o furo que a simulação jogada achou: dev/playtest/leva71)
         self.play(**self.born("npc_nadia", race="race_mestico"))
         later = lambda text: dict(intent={"type": "social.talk"}, mentions=["npc_nadia"], narrative=text)  # noqa: E731
@@ -90,6 +90,7 @@ class RaceTest(SandboxCase):
         try:
             turns_mod.new_turn(self.reopen(), "", "")
             doc = character(cid, **sheet)
+            doc["profile"]["apparent_age"] = 25  # a raça sai do dado: a longeva nasce com a aparente (recado nº 39 A)
             if doc["profile"]["race"] is None:
                 del doc["profile"]["race"]
             res = turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(doc)], ["set", "intent.type", "creation.npc"]])
@@ -136,6 +137,7 @@ class RaceTest(SandboxCase):
         halfling = sum(w for r, w in rows[:[r for r, _ in rows].index("race_halfling") + 1])  # a face do halfling na rua
         doc = character("npc_lirio", location="loc_casa")
         del doc["profile"]["race"], doc["profile"]["appearance"]
+        doc["profile"]["apparent_age"] = 25  # a raça sai do dado (recado nº 39 A)
         old = dice_mod.default_rng
         dice_mod.default_rng = lambda sides: halfling
         try:

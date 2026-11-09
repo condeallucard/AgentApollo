@@ -697,7 +697,7 @@ class NarrationRequiredTest(SandboxCase):
         """T000117: o GM narrou 24 e 20 anos lidos da aparência; pelo birth eram 23 e 19."""
         from engine import memory
 
-        self.assertTrue(any("(npc_bruno, 20 anos)" in ln for ln in memory.npc_lines(self.c, [PC, "npc_bruno"])))
+        self.assertTrue(any("(npc_bruno, 20 anos, 1,64 m)" in ln for ln in memory.npc_lines(self.c, [PC, "npc_bruno"])))
 
     def test_day_turning_without_new_scene_warns(self):
         """T000119–T000121: a cena ficou na 'noite do dia 13' por dias; o TIME_LABEL_CLOCK só via o rótulo. Medido: klein 1 de 17
@@ -965,6 +965,7 @@ class RollLineAndOffscreenTrainingTest(SandboxCase):
         self.assertEqual(warned(), [])  # Carla leva a espada
         eva = character("npc_eva", name="Eva", location="loc_vila", sword_rank="avancado")
         self.play(state_changes=[create("rules", "entities/characters/npc_eva.json", eva)], scene={"present": [PC, "npc_eva"]},
+                  narrative="Eva, uns 30 anos e 1,72 m, apoia a mão no punho vazio.",
                   mentions=[PC, "npc_eva"])
         self.assertEqual([m[:40] for m in warned()], ["npc_eva está em cena com espada avancado"])
         self.play(state_changes=[op("gm", "set", "entities/characters/npc_eva.json", "inventory", {"carried": [ARMS[0]], "equipped": {}})])
@@ -1021,7 +1022,8 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
 
     def test_npc_in_scene_is_where_the_scene_is(self):
         """T000192: Ivo jantou no Solar com a ficha em Wishiru, e o 🏠 do turn new nunca o listava entre os de casa."""
-        res = self.play(scene={"present": [PC, "npc_bruno", "npc_carla", "npc_davi"]}, mentions=[PC, "npc_davi"])
+        res = self.play(scene={"present": [PC, "npc_bruno", "npc_carla", "npc_davi"]}, mentions=[PC, "npc_davi"],
+                        narrative="Davi, uns 40 anos e 1,75 m, entra no solar.")
         self.assertEqual(self.char("npc_davi")["location"], "loc_vila")
         self.assertEqual(len(self.warns(res, "SCENE_MOVED")), 1)
         self.assertEqual(self.warns(self.play(), "SCENE_MOVED"), [])

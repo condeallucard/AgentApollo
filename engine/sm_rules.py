@@ -7,6 +7,7 @@ avisos são auditoria de condução (o GM decide).
 
 from __future__ import annotations
 
+import json
 from pathlib import PurePosixPath
 
 from . import rules as R
@@ -962,9 +963,17 @@ def check_rewards(c: Campaign, turn: dict, rep: Report) -> None:
     files = {op.get("file") for op in turn.get("state_changes") or []}
     raised = [op for op in turn.get("state_changes") or []
               if op.get("file") == f"entities/characters/{pc}.json" and str(op.get("path") or "").startswith("stats.attributes")]
+    itype = str((turn.get("intent") or {}).get("type") or "")
+    later = json.dumps([o.get("value") for o in turn.get("state_changes") or [] if o.get("file") == "agent_state/world.json"
+                        and str(o.get("path") or "").startswith("scheduled")], ensure_ascii=False)
     for i, e in enumerate(turn.get("events") or []):
         if e.get("feat") and _rank_pos(c, e.get("feat_rank")) < 0:
             rep.error("FEAT_RANK", f"events[{i}]: feito do PC declara 'feat_rank' ({'/'.join(c.universe.guild_ranks)}): {rule.get('feat_rank')}")
+        paid = any(f"@{i}" in _ids(x.get("reward_of")) for x in turn.get("events") or []) or f'"@{i}"' in later
+        if e.get("feat") is True and not paid and not itype.startswith(("meta.", "creation.", "world.", "combat.")):
+            rep.error("FEAT_REWARD_MISSING", f"events[{i}]: feito {e.get('feat_rank') or ''} sem recompensa no turno: entregue (event … "
+                                             f"--extra '{{\"reward_of\": \"@{i}\", \"reward\": {{…}}}}' com a ficha mudada) ou marque a "
+                                             f"data (scheduled com \"reward_of\": \"@{i}\") (policies/gm_conduct.md §9; recado nº 39 E)")
         r = e.get("reward")
         if not isinstance(r, dict):
             continue

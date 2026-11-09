@@ -292,12 +292,12 @@ class SessionTest(SandboxCase):
         self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "acompanha Ana até o poço", "uses_knowledge": [], "perceived": []}])
         feat = {"type": "world", "summary": "Ana seca o poço envenenado", "actors": [PC], "location": "loc_vila",
                 "witnesses": ["npc_bruno"], "importance": 6, "feat": True, "feat_rank": "D"}
-        self.play(events=[feat])
+        self.play(intent={"type": "meta.ledger"}, events=[feat])  # sem recompensa: só no meta (recado nº 39 E)
         rev = memory.session_review(self.reopen())
         self.assertEqual([b["npc"] for b in rev["bonds"]], ["npc_bruno"])
         self.assertEqual([f["summary"] for f in rev["fame"]], ["Ana seca o poço envenenado"])
         self.assertIn("npc_bruno", memory.session_review_text(rev))
-        self.play(state_changes=[op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
+        self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 10, "reputacao": 60}})],
                   events=[dict(feat, summary="Ana mostra à vila o poço limpo")])
         self.assertEqual([b["npc"] for b in memory.session_review(self.reopen())["bonds"]], ["npc_bruno"])
         # "fica" também é revisão: linha em history com change 0 e o porquê

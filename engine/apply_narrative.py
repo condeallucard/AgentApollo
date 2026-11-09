@@ -8,7 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
-from .portrait import common_warnings, least_used, same_family
+from .portrait import FAMILY_WARNING, chest_warnings, common_warnings, height_of, least_used, same_family
 from .validate import apparent_age_missing, body_missing, marks_ok, outfit_ok, portrait_applies
 
 
@@ -334,12 +334,20 @@ def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
 MENU_TAG = re.compile(r"\[([^\]]+)\]")
 
 
+WRITE_IN = re.compile(r"\((?:escreva|diga|descreva|conte|fale)\b[^)]*\)\s*[.!?]?\s*$")  # «(escreva o que diz)», «(diga como)»
+
+
 def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
     """Etiquetas do menu honestas (rules/narration.json#menu_tags; narration.md §6.5): perícia com o atributo da tabela,
     antecedente com domínio declarado, teto de opções etiquetadas. Etiqueta de capacidade ([Seis Olhos · CON]) fica com o GM."""
     u = c.universe
     rule = u.rules("narration").get("menu_tags") or {}
     options = (turn.get("menu") or {}).get("options") or []
+    write_in = [str(o) for o in options if WRITE_IN.search(R.fold(str(o)))]
+    if len(write_in) >= 2:  # recado nº 39 C: na dante, 6 de 47 menus (T000231–T000234, T000253, T000259)
+        rep.error("MENU_WRITE_IN", f"{len(write_in)} opções pedem que o jogador escreva ({'; '.join(o[:60] for o in write_in)}): a "
+                                   f"opção de fala traz a fala, e a decisão diz o quê e a quem; só uma pode pedir que ele escreva "
+                                   f"(policies/narration.md §6.4)")
     if not rule or not options:
         return
     skills = {R.fold(v["name"]): v["attribute"] for v in (u.rules("checks").get("skills") or {}).values() if isinstance(v, dict)}
@@ -431,10 +439,13 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
                                         + (f"de famílias diferentes (as {len(ch['profile']['marks'])} são de {same_family(c, ch).replace('_', ' ')}); "
                                            if marks_ok(ch) else "de famílias diferentes, nenhuma obrigatória; ")
                                         + f"as menos usadas na mesa: {least_used(c, skip=who)} (rules/narration.json#portrait.trait_families)")
-        if portrait_applies(c, ch):  # variar, não proibir: a imagem e a família que dominam a mesa (recado nº 38 C6)
+        if portrait_applies(c, ch):  # a imagem que domina a mesa avisa; a família acima de 1/4 recusa (recado nº 38 C6, nº 39 B1)
             for why in common_warnings(c, who, ch):
-                rep.warn("PORTRAIT_COMMON", f"{who}: {why}; varie, de outra família: {least_used(c, skip=who)} "
-                                            f"(rules/narration.json#portrait.trait_families)")
+                (rep.error if why.startswith(FAMILY_WARNING) else rep.warn)(
+                    "PORTRAIT_COMMON", f"{who}: {why}; varie, de outra família: {least_used(c, skip=who)} "
+                                       f"(rules/narration.json#portrait.trait_families)")
+            for code, why in chest_warnings(c, who, ch):
+                rep.warn(code, f"{who}: {why} (rules/narration.json#portrait.chest; recado nº 39 B)")
         if portrait_applies(c, c.character(who) or {}) and not outfit_ok(c.character(who) or {}):  # na mesma volta das marcas
             rep.error("OUTFIT_MISSING", f"{who}: NPC adulto nasce com profile.outfit, o que veste agora (peças, material, cor, "
                                         f"comprimento e calçado: \"outfit\": \"avental de couro sobre vestido de lã parda até a canela; "
@@ -460,10 +471,14 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
                                      f"fazem) e tire-o do build (rules/narration.json#portrait.chest)")
     for who in sorted(first | (in_scene - present)):
         ch = c.character(who) or {}
-        if portrait_applies(c, ch) and apparent_age_missing(c, ch):
-            rep.warn("APPARENT_AGE_MISSING", f"{who} não tem profile.apparent_age, e a raça dele não envelhece como a humana: "
-                                             f"grave a idade que o corpo mostra (número; a elfa de 120 com corpo de uns 25), e a "
-                                             f"linha do NPC a diz (rules/narration.json#portrait)")
+        if portrait_applies(c, ch) and apparent_age_missing(c, ch):  # a ficha nova: recusa (recado nº 39 A)
+            (rep.error if who in first else rep.warn)(
+                "APPARENT_AGE_MISSING", f"{who} não tem profile.apparent_age, e a raça dele não envelhece como a humana: "
+                                        f"grave a idade que o corpo mostra (número; a elfa de 120 com corpo de uns 25), e a "
+                                        f"linha do NPC a diz (rules/narration.json#portrait)")
+        if who in first and portrait_applies(c, ch) and str((ch.get("profile") or {}).get("build") or "").strip() and not height_of(ch.get("profile") or {}):
+            rep.error("PORTRAIT_HEIGHT", f"{who}: o profile.build abre com a altura em metro (\"1,68 m, …\"); a linha do NPC a diz "
+                                         f"(rules/narration.json#portrait.slots.corpo; recado nº 39 A)")
     for who in sorted(first & in_scene - present):
         ch = c.character(who) or {}
         if ch.get("kind") != "npc" or ch.get("monster") is not None or ch.get("stub") or (ch.get("profile") or {}).get("build"):
@@ -569,6 +584,13 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             c.stage(rel, state)
     _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
     _check_race_said(c, turn, rep, introduced)
+    here = _in_scene(c, turn)  # quem aparece com o PC: apresentado e em cena com ele, não só citado (recado nº 39 A)
+    from .jsonio import load_json  # quem já estava em cena antes do turno já apareceu: o scene.json do disco (o staged é o do fim)
+
+    before = set((load_json(c.root / "scene.json") if (c.root / "scene.json").exists() else {}).get("present") or [])
+    looks = [m for m in introduced if m in here and m not in before] if c.meta.get("player_character") in here else []
+    check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
+    check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
     from .narration import name_vocab, unregistered_names
 
     names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []
@@ -682,6 +704,16 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
             rep.warn("BOND_CHANGED", f"{line}: o jogador não viu; mostre-a no fechamento (rpg-end-session, passo 6)")
         return
     text = turn.get("narrative") or ""
+    from .domain import treasury_line  # a 🏛️ do domínio que nasce ou fecha a estação (recado nº 39 F)
+
+    doms = {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []
+            if o.get("op") == "create" and str(o.get("file") or "").startswith("world/domains/")}
+    doms |= {r.get("domain") for r in turn.get("domain_seasons") or [] if r.get("domain")}
+    for did in sorted(doms) if text else []:
+        d = c.load(f"world/domains/{did}.json", {}) or {}
+        if not _has_line(text, "🏛️", str(d.get("nome") or did).split()[0]):
+            rep.error("CONSEQUENCE_LINE", f"o domínio nasceu ou fechou a estação e a narração não tem a conta: ponha «{treasury_line(d)}» "
+                                          f"no ponto da prosa (policies/narration.md §6.3; recado nº 39 F)")
     if not text or itype.startswith("world."):
         return
     for first, line in bonds:
@@ -711,61 +743,129 @@ def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
 BODY_TEXT = ("build", "body", "outfit")
 
 
+def _body_text(prof: dict) -> str:
+    chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
+    return R.fold(" ".join([str(prof.get(k) or "") for k in BODY_TEXT] + [str(v or "") for v in chest.values()]))
+
+
+def _in_scene(c: Campaign, turn: dict) -> set[str]:
+    """Quem está na cena do turno: o scene.present (do turno ou o gravado) e as fichas que o turno cria."""
+    return set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or []) \
+        | {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []
+           if o.get("op") == "create" and str(o.get("file") or "").startswith("entities/characters/")}
+
+
+def _play_turn(turn: dict) -> bool:
+    return bool(str(turn.get("narrative") or "").strip()) and not str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
+
+
 def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
-    """O corpo escrito segue o 💗 (achado dante T000249: Greta com NÃO excepcional e seios «extremamente grandes»): na ficha
-    nova ou tocada com desire_match NÃO ou NÃO (excepcional), o rótulo do gosto (profile.desire.taste_words) não entra no
-    corpo; o NÃO tira o grau do gosto (rules/social.json#pc_desire.bands)."""
+    """O corpo escrito segue o 💗 (achado dante T000249; recado nº 39 I): a palavra do gosto (profile.desire.taste_words) no
+    build ou no chest em todo SIM, nenhuma no NÃO (rules/social.json#pc_desire). Recusa na ficha nova ou tocada, aviso na
+    que está em cena no turno de jogo. A distância entre SIM e SIM (excepcional) fica com a prosa."""
     from .oracle import pc_desire
 
     words = [R.fold(w) for w in (pc_desire(c) or {}).get("taste_words") or [] if str(w).strip()]
     if not words:
         return
 
-    def text(prof: dict) -> str:
-        chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
-        return R.fold(" ".join([str(prof.get(k) or "") for k in BODY_TEXT] + [str(v or "") for v in chest.values()]))
+    def wrong(prof: dict) -> str | None:
+        band, hit = str(prof.get("desire_match") or ""), [w for w in words if w in _body_text(prof)]
+        if band.startswith("SIM") and not hit:
+            return f"o 💗 deu {band}, e o corpo não tem a palavra do gosto («{words[0]}»), ao lado da forma"
+        if band.startswith("NÃO") and hit:
+            return f"o 💗 deu {band}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do gosto"
+        return None
 
+    touched = set()
     for rel, before in sorted(originals.items()):
         if not rel.startswith("entities/characters/"):
             continue
         new = (c.load(rel, {}) or {}).get("profile") or {}
-        if new.get("desire_match") not in ("NÃO", "NÃO (excepcional)") or text(new) == text((before or {}).get("profile") or {}):
-            continue
-        hit = [w for w in words if w in text(new)]
-        if hit:
-            rep.error("DESIRE_BODY_MISMATCH", f"{rel}: o 💗 deu {new['desire_match']}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do "
-                                              f"gosto; o corpo é o dela pela raça e pela vida, sem o rótulo (rules/social.json#pc_desire)", rel)
+        old = (before or {}).get("profile") or {}
+        if _body_text(new) != _body_text(old) or new.get("desire_match") != old.get("desire_match"):
+            touched.add(rel.rsplit("/", 1)[-1].removesuffix(".json"))
+            if why := wrong(new):
+                rep.error("DESIRE_BODY_MISMATCH", f"{rel}: {why} (rules/social.json#pc_desire)", rel)
+    for npc in sorted(_in_scene(c, turn) - touched) if _play_turn(turn) else []:
+        if why := wrong((c.character(npc) or {}).get("profile") or {}):
+            rep.warn("DESIRE_BODY_MISMATCH", f"{npc} aparece e {why}: grave o corpo na faixa (rules/social.json#pc_desire)")
 
 
-def check_desire_line(c: Campaign, turn: dict, rep: Report) -> None:
-    """A linha 💗 chega ao jogador (achado dante T000249, T000252: o jogador perguntou quem tem o gosto porque «não viu
-    rolagem»; 5 de 20 NPCs com o dado o mostraram): no primeiro turno narrado de jogo em que a NPC com o dado está em cena,
-    a narração traz a linha 💗 dela, como as 🎲 e ⚙️. Uma vez por NPC."""
+def _keys(c: Campaign, npc: str) -> list[str]:
+    name = str(((c.character(npc) or {}).get("profile") or {}).get("name") or "")
+    return [npc] + [R.fold(w) for w in re.split(r"[\s,()]+", name) if len(w) >= 4]  # «Princesa Hilda»: qualquer palavra
+
+
+def _shown(c: Campaign, text, npc: str, emoji: str) -> bool:
+    return any(ln.lstrip().startswith(emoji) and any(k in R.fold(ln) for k in _keys(c, npc)) for ln in str(text or "").splitlines())
+
+
+ROLL_LINES = (("desire", "💗", "desire_match"), ("interest", "💞", "pc_interest"), ("temperament", "🌹", "temperament"))
+
+
+def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
+    """As linhas do dado chegam ao jogador (achado dante T000249, T000252: «não vi rolagem»; recado nº 39 I; decisão do autor,
+    2026-11-09): a 💗 que o jogador nunca viu, na cena em que a NPC está; a 💞 e a 🌹 no turno de jogo em que rolam ou em que
+    a NPC aparece pela primeira vez com o PC. Só a ficha que tem o campo. Numa recusa só, com as linhas prontas."""
     from .dice import read_log
+    from .turns import interest_lines, temperament_lines
 
-    if not str(turn.get("narrative") or "").strip() or str((turn.get("intent") or {}).get("type") or "").startswith("meta."):
+    if not _play_turn(turn):
         return
-    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "desire"}
-    here = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or []) \
-        | {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []
-           if o.get("op") == "create" and str(o.get("file") or "").startswith("entities/characters/")}
-    want = sorted(n for n in here if n in log)
-    if not want:
-        return
-
-    def keys(npc: str) -> list[str]:
-        name = str(((c.character(npc) or {}).get("profile") or {}).get("name") or "")
-        return [npc] + [R.fold(w) for w in re.split(r"[\s,()]+", name) if len(w) >= 4]  # «Princesa Hilda»: qualquer palavra
-
-    def shown(text, npc: str) -> bool:
-        return any(ln.lstrip().startswith("💗") and any(k in R.fold(ln) for k in keys(npc)) for ln in str(text or "").splitlines())
-
-    missing = [n for n in want if not shown(turn["narrative"], n)]
-    if not missing:
-        return
-    past = [c.load(rel).get("narrative") for rel in c.listdir("turns") if c.load(rel).get("status") == "applied"]
-    lines = [f"«💗 {npc}: d100 {log[npc]['total']} contra {log[npc]['chance']}% → {log[npc]['answer']}»"
-             for npc in missing if not any(shown(t, npc) for t in past)]
+    logs = {kind: {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == kind} for kind, _, _ in ROLL_LINES}
+    here = _in_scene(c, turn)
+    rolled = {line.split(":", 1)[0].split(" ", 1)[1] for line in interest_lines(c, turn) + temperament_lines(c, turn)}
+    past = None
+    lines = []
+    for kind, emoji, field in ROLL_LINES:
+        for npc in sorted(here):
+            r = logs[kind].get(npc)
+            if not r or ((c.character(npc) or {}).get("profile") or {}).get(field) is None or _shown(c, turn["narrative"], npc, emoji):
+                continue
+            if kind == "desire":
+                if past is None:
+                    past = [c.load(rel).get("narrative") for rel in c.listdir("turns") if c.load(rel).get("status") == "applied"]
+                if any(_shown(c, t, npc, emoji) for t in past):
+                    continue
+                lines.append(f"«💗 {npc}: d100 {r['total']} contra {r['chance']}% → {r['answer']}»")
+            elif npc in rolled or npc in looks:
+                lines.append(f"«💞 {npc}: d100 {r['total']} → {r['reading']}»" if kind == "interest"
+                             else f"«🌹 {npc}: {r['temperament']}, guarda {r['guard']}»")
     if lines:  # numa recusa só: a cena com cinco pendentes dava cinco erros e cinco 📚 iguais (simulação da leva 123)
-        rep.error("DESIRE_LINE_UNSHOWN", f"em cena, e o jogador nunca viu o dado do gosto delas: ponha na narração, uma por linha, "
-                                         f"{' '.join(lines)} (com o nome no lugar do id, se quiser; rules/social.json#pc_desire)")
+        rep.error("DESIRE_LINE_UNSHOWN", f"o jogador não viu o dado: ponha na narração, uma por linha (o turn add as imprime; o nome "
+                                         f"no lugar do id, se quiser), {' '.join(lines)} (rules/social.json#pc_desire)")
+
+
+AGE_SAID = re.compile(r"\banos\b|aparenta|beirando|na casa dos|\buns? \d{2}\b|\bidade\b")
+HEIGHT_SAID = re.compile(r"\d[,.]\d{1,2}\s?m\b|\bmais alt|\bmais baix|\baltura\b|\bpalmos?\b")
+
+
+def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
+    """A primeira aparição da pessoa adulta com o PC traz a idade e a altura na prosa (recado nº 39 A: na dante, a idade saía
+    em 9 de 30 e a altura em 8); na adulta do gosto (desire_match SIM), também o tamanho com comparação e a forma do
+    profile.chest. A janela é de 900 caracteres a partir da primeira menção pelo nome (PORTRAIT_FIRST_LOOK)."""
+    from .portrait import compared
+
+    if not _play_turn(turn):
+        return
+    text = str(turn.get("narrative") or "")
+    for npc in looks:
+        ch = c.character(npc) or {}
+        if not portrait_applies(c, ch):
+            continue
+        prof, low = ch.get("profile") or {}, R.fold(text)
+        at = min([i for i in (low.find(k) for k in _keys(c, npc)) if i >= 0], default=0)
+        win = low[at:at + 900]
+        need = [w for w, rx in (("a idade (número ou faixa; na raça que vive mais, a real e a aparente)", AGE_SAID),
+                                ("a altura (metro, ou comparada à do PC)", HEIGHT_SAID)) if not rx.search(win)]
+        chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
+        if str(prof.get("desire_match") or "").startswith("SIM") and chest:
+            words = {w for w in re.findall(r"\w{5,}", R.fold(f"{chest.get('size')} {chest.get('shape')}"))}
+            if not compared(c, win) or not words & set(re.findall(r"\w{5,}", win)):
+                need.append("o peito pelo profile.chest (o tamanho com a comparação e a forma)")
+        if need:
+            rep.error("PORTRAIT_FIRST_LOOK", f"{npc} aparece pela primeira vez com o PC e a prosa não traz {'; '.join(need)} "
+                                             f"(rules/narration.json#portrait.slots; recado nº 39 A)")
+
+

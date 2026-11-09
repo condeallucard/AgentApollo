@@ -734,8 +734,9 @@ conta (`rules/rewards.json`): evento com `"reward_of"` (feito ou lista) e
 `"reward": {"category", "rank", "item", "uso_hoje"}` (+ `"attribute"` com o
 porquê, se der ponto de atributo). A categoria é do catálogo (o que muda a
 ficha), o rank é o do feito ou maior, e o turno da entrega põe a recompensa
-na ficha. O feito não precisa ser pago no turno dele: a entrega pode ser
-marcada em `agent_state/world.json#scheduled` com `"reward_of"`; entregue em
+na ficha. No turno de cena do feito (fora `meta.`, `creation.`, `world.` e `combat.`), a recompensa vem
+(`"reward_of": "@n"`, o feito do mesmo turno) ou ganha data em `agent_state/world.json#scheduled` com
+`"reward_of": "@n"` ou o id (`FEAT_REWARD_MISSING`); o `@n` vira o id ao gravar. Entregue em
 cena antes da data, o tick fecha o agendamento sem gravar a entrega de novo.
 O `event.type` de um agendamento é um tipo de evento válido (`SCHEMA` no
 `apply` que o agenda, não no tick do dia marcado). Sem

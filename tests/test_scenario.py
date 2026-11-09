@@ -38,7 +38,7 @@ class CombatScenarioTest(SandboxCase):
                                                      "order": [PC, "npc_bandido"], "round": 1, "log": []})],
             events=[{"type": "encounter", "summary": "Um bandido salta do beco e exige a bolsa de Ana", "actors": ["npc_bandido", PC],
                      "location": "loc_vila", "witnesses": ["npc_carla"], "importance": 4}],
-            mentions=[PC, "npc_bandido"])
+            mentions=[PC, "npc_bandido"], narrative="Um bandido de capuz, uns 30 anos e 1,75 m, salta do beco.")  # recado nº 39 A
 
         # --- resolver: feitiço de Água intermediário contra a CA do bandido
         tid = self.propose(player_input="Lanço uma lança de água no peito dele",

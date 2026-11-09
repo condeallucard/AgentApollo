@@ -338,6 +338,19 @@ def attach_season(c: Campaign, turn: str, plan: dict) -> None:
     c.write_now(rel, data)
 
 
+def _br(n: int) -> str:
+    return f"{int(n):,}".replace(",", ".")
+
+
+def treasury_line(d: dict, treasury: int | None = None) -> str:
+    """A 🏛️ que vai à prosa ao nascer o domínio e a cada estação (recado nº 39 F: o Vale nasceu com renda 506.250 e a mesa
+    nunca mostrou a conta)."""
+    renda, despesa = int(d.get("renda_estacao", 0)), int(d.get("despesa_estacao", 0))
+    t = int(d.get("tesouro_copper", 0)) if treasury is None else int(treasury)
+    return (f"🏛️ {d.get('nome') or d.get('id')}: tesouro {_br(t)} · renda {_br(renda)} · despesa {_br(despesa)} · "
+            f"saldo {'+' if renda >= despesa else '−'}{_br(abs(renda - despesa))}/estação")
+
+
 def season_text(plan: dict) -> str:
     r = plan["record"]
     lines = [f"🏛️ Fechamento da estação — {r['domain']} · {r['label']}",
