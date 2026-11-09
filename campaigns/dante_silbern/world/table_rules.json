@@ -29,6 +29,15 @@
       "scope": "dominio:dom_vale_freixo",
       "turn": "T000232",
       "text": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: só adulto, com consentimento e lealdade extrema prévios; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo."
+    },
+    {
+      "id": "TR0006",
+      "scope": "dominio:dom_vale_freixo",
+      "text": "O Lichtreich nunca foi escravista (palavra do autor, 2026-11-08)",
+      "lei": {
+        "tema": "escravidao",
+        "status": "crime"
+      }
     }
   ]
 }

@@ -39,7 +39,10 @@
       ],
       "taste": "Dante sente preferência por mulheres adultas com seios extremamente grandes; associa essa preferência, como crença pessoal oriunda de uma referência cultural japonesa, à ideia de fertilidade e carinho, sem tratar aparência como prova do caráter ou fertilidade de alguém.",
       "affection": "Dante gosta de mulheres carinhosas; aprecia carinho nas relações e na companhia, conforme declaração do jogador em T000074. Preferência de temperamento independente do gosto corporal.",
-      "physical_affection": "Gosta de carinho físico e conversa próxima; deseja que a mulher também fique satisfeita na intimidade, conforme declaração em T000076."
+      "physical_affection": "Gosta de carinho físico e conversa próxima; deseja que a mulher também fique satisfeita na intimidade, conforme declaração em T000076.",
+      "taste_words": [
+        "extremamente grande"
+      ]
     },
     "leisure": "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars.",
     "current_clothing": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda.",
