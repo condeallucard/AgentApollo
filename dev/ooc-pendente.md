@@ -1,9 +1,9 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 119): o OOC da dante da leva 119 está no topo, para mandar; o da 118 foi aplicado pelo SESSÃO
+> 2026-11-08 (leva 119): o OOC da dante da leva 119 está no topo, enviado ao SESSÃO; o da 118 foi aplicado pelo SESSÃO
 > (T000235–T000236, commit 4a5fad4f). A klein segue com os dela (a 119 no topo da seção dela).
 
-## dante_silbern: leva 119 (a enviar ao SESSÃO; o autor cola ou libera o envio)
+## dante_silbern: leva 119 (enviado ao SESSÃO em 2026-11-08; apagar quando ele confirmar o validate)
 
 ```
 OOC: o engine mudou (leva 119, o recado nº 37 do Designer). Um turno meta.config, sem narrativa, e sirva o menu em aberto igual.
