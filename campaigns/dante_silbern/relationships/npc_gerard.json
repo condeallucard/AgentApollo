@@ -38,6 +38,12 @@
           "turn": "T000233",
           "change": 0,
           "why": "Já é casa/família (5); engoliu o anúncio no mercado pela ordem do Rei, depois tocou o sino e anunciou o Rei com orgulho; o laço não muda, só se mostra"
+        },
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 0,
+          "why": "Casa e família (5): tocou o sino, proclamou os oito e as wyverns, dorme no Silbern; nada a subir"
         }
       ]
     },

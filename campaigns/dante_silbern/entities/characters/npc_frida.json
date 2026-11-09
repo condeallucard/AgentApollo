@@ -48,7 +48,16 @@
     },
     "body": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas escuras espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios pesados e altos, que transbordam da mão aberta, de aréolas largas e redondas, castanho-rosadas, e mamilos grossos e salientes; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
     "intimate": "Faz como faz tudo, direito: pergunta o que é para fazer, responde ela mesma antes de ouvir, cora das sardas do peito até a testa e não recua nem se cobre; quando gosta, as orelhas sobem sozinhas e ela não consegue fazê-las descer; a base da orelha esquerda, a da ponta cortada, é o ponto dela: ali ela perde a voz e o corpo se fecha em volta de quem toca (ninguém tinha tocado ali antes de Dante, T000220); as orelhas se sacodem sozinhas quando entra água",
-    "unique": "as orelhas caídas sobem sozinhas quando ela fica contente ou atenta, antes de o rosto mostrar qualquer coisa"
+    "unique": "as orelhas caídas sobem sozinhas quando ela fica contente ou atenta, antes de o rosto mostrar qualquer coisa",
+    "chest": {
+      "shape": "altos e redondos, pesados embaixo, com o vale fundo entre os dois; puxam os ombros dela um pouco para trás quando anda",
+      "size": "cada um maior que a mão aberta de um homem; no casaco cortado largo, enchem o peitilho até os botões repuxarem",
+      "areolae": "largas como a boca de uma caneca de taverna, castanho-rosadas como casca de avelã clara, redondas e quase planas, com uns poucos grãos em volta",
+      "nipples": "grossos e salientes como a ponta do polegar, de um castanho mais escuro que a aréola; endurecem com o frio da água e quando as orelhas sobem"
+    },
+    "temperament": "entrega",
+    "guard": "timida",
+    "guard_line": "Cora das sardas do peito até a testa e as mãos ficam sem lugar, mas não recua nem se cobre: espera que o Rei conduza e vai aonde ele leva; o que ela quer, as orelhas dizem antes da boca"
   },
   "stats": {
     "attributes": {
@@ -157,7 +166,7 @@
   "money": {
     "copper": 59226
   },
-  "location": "loc_vila_freixo",
+  "location": "loc_palacio_silbern",
   "conditions": [],
   "injuries": [],
   "titles": [

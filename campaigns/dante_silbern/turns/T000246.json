@@ -1,0 +1,377 @@
+{
+  "turn": "T000246",
+  "session": "S0006",
+  "base_revision": 242,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 621
+  },
+  "player_input": "Lorenz, essa cruz representa eu mesmo. Encostar o dedo nele levemente e fazer o canto 'Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.' Kirchenlied: Relax and Healing — não precisa anotar a técnica; só uma cura para melhorar o padre e as dores, de preferência sem ninguém ouvir. Aceitar as mesas e os bancos da capela e chamar Gerard e Rolf para levá-los à praça. O Mestre pode dar uma avançada até a mesa, talvez novas pessoas tenham chegado já, tipo Elin. Mas só talvez.",
+  "intent": {
+    "type": "social.cura",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante diz a Lorenz que a cruz representa ele mesmo, encosta o dedo de leve no padre e canta baixo a cura (Kirchenlied), só para ele ouvir; aceita as mesas e os bancos da capela e chama Gerard e Rolf para levá-los; o tempo avança até a grande mesa do entardecer"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 0,
+      "total": 6,
+      "source": "engine",
+      "purpose": "quantos adultos de Freixo se levantam primeiro, na mesa, quando Gerard repete o chamado do sangue",
+      "why": "o chamado foi feito de manhã com o perdão ainda fresco; povo de vila desconfia do novo, mas hoje comeu de graça e viu o Rei andar a pé no meio dele; o dado dá o tamanho da primeira leva, não quem é",
+      "log_id": "D000303",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Cura de Dante (rei) em rank avançado, 40 de mana: a inflamação e a dor velha das juntas de Lorenz somem; os ossos engrossados ficam. Canto pleno dito a meio palmo, no barulho da praça: só Lorenz ouve; Rolf, de costas para as ruelas, não. Lorenz fica sem fala, abre as mãos e leva Gerard e Rolf às mesas. A tarde passa em montagem; Elin chega à feira com as peles (SCH0028) e fica para a mesa. Ao entardecer começa a grande mesa (SCH0030).",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Abre e fecha as mãos sem dor pela primeira vez em muitos invernos, fica sem fala, com os olhos molhados; não se ajoelha nem pergunta mais nada; destranca a capela e mostra a Gerard e Rolf as doze mesas de cavalete e os bancos compridos",
+      "uses_knowledge": [
+        "K1795"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Pensar no que escrever ao bispo na carta da estação sobre o homem cuja cruz é ele mesmo e que cura com um canto",
+          "Ver o povo comer sentado na grande mesa"
+        ],
+        "mood": "abalado, sem dor e sem saber o que pensa"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_elin",
+      "decision": "Come sozinha na ponta de um banco, de frente para a serra, olhando o palácio branco mais que a comida; quando Gerard chama quem quiser ser Quincy, não se levanta: observa quem se levanta",
+      "uses_knowledge": [
+        "K1735"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ver de perto quem ergueu o palácio branco",
+          "Não jurar a ninguém"
+        ],
+        "mood": "curiosa e de pé atrás"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.temperament",
+      "value": "fetiche",
+      "reason": "dado do temperamento e da guarda (D000302; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "dado do temperamento e da guarda (D000302; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e juntos, de base larga, achatados pela faixa de linho; soltos, descem um pouco e se abrem para os lados",
+        "size": "cada um passa da mão aberta de um homem; com a faixa, ocupam o gibão inteiro de couro até os cordões; sem ela, mais que um palmo largo de cada lado",
+        "areolae": "largas como a boca de um copo de barro, cor de pêssego maduro do lado que não pega sol, lisas, com a borda macia, sem linha marcada",
+        "nipples": "rosados como a parte de dentro do lábio, grossos como a ponta do mindinho e curtos; com o vento da serra ou o frio da faixa solta, endurecem e apontam"
+      },
+      "reason": "leva 120: o peito no campo próprio, pelas quatro perguntas, na primeira cena dela com Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.fetish",
+      "value": "pontaria: ver alguém acertar de primeira o tiro difícil a acende; quer as mãos firmes de quem atira bem nela, como a corda presa no arco",
+      "reason": "leva 120: temperamento fetiche do dado; coerente com a ficha (admira quem acerta o que mira, de primeira; ri só quando acerta tiro difícil)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.unique",
+      "value": "ri de verdade só quando acerta um tiro difícil: um riso curto e alto, que não combina com o rosto parado, e some na hora",
+      "reason": "leva 120: o traço único dela, da personalidade da ficha"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "Dante Silbern disse a ele, à porta da capela, que a cruz de cinco pontas representa ele mesmo; encostou o dedo no peito dele e cantou baixo um verso de pastor e rebanho, e as dores velhas das juntas sumiram",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "cura"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À porta da capela, Dante diz a Lorenz que a cruz de cinco pontas representa ele mesmo; encosta a ponta do dedo de leve no peito do padre e canta, a meio palmo, baixo, só para ele: 'Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.' A cura desce às juntas inchadas das mãos, aos joelhos e às costas de Lorenz e apaga a inflamação e a dor velha do frio; os ossos engrossados ficam como estão",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita as mesas e os bancos da capela e chama Gerard e Rolf; Gerard leva quatro mesas de cavalete de uma vez nos ombros, Rolf leva os bancos de dois em dois, e as doze mesas e os bancos vão para a praça, em volta do poço",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "A tarde em Freixo vira cozinha: fogo e panelas na praça, Frida regateando, Pernida pagando e contando, as mulheres das bancas cozinhando; Elin desce da serra com o fardo de peles, vende na feira, olha o palácio branco da praça e fica para a grande mesa",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "fulfills": "SCH0028",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Ao entardecer começa a primeira grande mesa do Rei na praça de Freixo: as doze mesas da capela e os bancos em volta do poço, panos e esteiras no chão para o resto, cerca de duas mil pessoas comendo pão, sopa de nabo e cebola com toucinho, queijo e cerveja por conta do Rei",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A primeira grande mesa do Rei de branco na praça de Freixo: Freixo inteira comeu sentada, de graça, ao entardecer",
+      "fulfills": "SCH0030",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na grande mesa, já com o sol baixo, Gerard sobe num banco e repete o chamado: quem quiser ser Quincy, que venha ao Rei. Seis adultos de Freixo se levantam das mesas e das esteiras e começam a andar para onde Dante está",
+      "witnesses": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na mesa do Rei, o gigante chamou quem quisesse ser Quincy, e seis de Freixo se levantaram",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 430
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_lorenz",
+      "npc_elin"
+    ],
+    "time_label": "entardecer do dia 23, na grande mesa da praça de Freixo",
+    "situation": "Praça de Freixo, entardecer do dia 23: a primeira grande mesa do Rei está posta, Freixo inteira comeu nas doze mesas da capela, nos bancos e nas esteiras; Gerard repetiu do banco o chamado de quem quer ser Quincy, e seis adultos de Freixo se levantaram e param diante de Dante (os dois rapazes do muro, a mulher dos antebraços de farinha, o grisalho de uma orelha só, a anã das facas e a meia-elfa do curtume); Elin, sentada na ponta de um banco, não se levantou e observa; Lorenz, curado das dores, está na ponta de uma mesa com as mãos abertas",
+    "last_image": "Seis de Freixo de pé diante do Rei entre as mesas, duas mil cabeças olhando; a elfa da serra sentada na ponta do banco, olhos cinza-prata parados; o Silbern apagando do vermelho para o branco na serra."
+  },
+  "menu": {
+    "options": [
+      "Receber os seis um por um, ouvindo o nome e o porquê de cada um antes de dar o sangue.",
+      "Falar aos seis juntos, diante da mesa inteira, e dar o sangue ali mesmo (escreva o que diz).",
+      "Levar os seis pela sombra ao Silbern e dar o sangue lá dentro, longe da praça.",
+      "[Olhar do Rei] Olhar os seis com o Vislumbre antes de tudo: o peso que cada um carrega."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo · 🕰️ Dia 23 da primavera de K450, manhã → entardecer · 📅 Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\n— Lorenz. Essa cruz representa eu mesmo.\n\nO padre não entende de uma vez. Os olhos azul-desbotados descem da cruz para o rosto de Dante e voltam para a cruz, e a boca abre para uma pergunta que não sai.\n\nDante levanta a mão e encosta a ponta do dedo, de leve, no peito da batina cinza, onde as costelas magras ficam logo debaixo da lã. Inclina a cabeça a meio palmo do velho e canta baixo. Na praça, a gordura chia nas panelas e as velhas discutem por um caldeirão, e o canto não passa do padre.\n\n— Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor. — E o nome, mais baixo ainda, quase dentro do ouvido do velho: — Kirchenlied: Relax and Healing.\n\n✨ Kirchenlied · cura, rank avançado, canto pleno a meia voz · a dor velha sai das juntas, os ossos ficam\n⚙️ cura = rei (ficha) · custo 40 (rules/ranks.json#mana_cost[avancado]) · cura avançada: recuperação plena (rules/magic.json#healing_table)\n💧 Dante: mana 3350 → 3310\n\nSó Dante ouve o coro. Vem de muito longe, de vozes que não estão na praça, e acaba junto com o verso.\n\nA luz é pouca e entra pelo dedo. Desce pelo peito do velho até os ombros e escorre pelos braços para as mãos. Nas juntas grossas dos dedos, inchadas de trinta invernos, alguma coisa se solta, como corda molhada que seca e afrouxa. Desce pelas costas curvadas até os joelhos. Os ossos continuam grossos onde engrossaram. A dor é que não está mais lá.\n\nLorenz baixa os olhos para as próprias mãos. Abre. Fecha. Abre de novo, devagar, os dedos compridos se esticando até o fim, onde antes paravam na metade. Fecha o punho com força, e o rosto dele espera a dor que não vem.\n\nNão diz nada. Os olhos se enchem e não transbordam. Não se ajoelha e não pergunta mais nada sobre a cruz. Fica olhando as mãos como olharia as de outro homem.\n\nDante se vira para a praça.\n\n— Gerard. Rolf. As mesas e os bancos da capela vão para a praça.\n\nLorenz tira uma chave de ferro do cordão e destranca a porta da capela. As mãos dele acertam a fechadura de primeira, e ele fica um instante olhando para isso também.\n\nLá dentro, no escuro fresco que cheira a cera, as doze mesas de cavalete estão encostadas na parede. A da perna quebrada fica de lado. Gerard põe duas num ombro e duas no outro e sai pela porta de lado, abaixando a cabeça, proclamando que madeira de igreja aguenta mais que a dos homens. Rolf pega os bancos compridos de dois em dois, sem comentário, e faz a viagem nove vezes.\n\n---\n\nA tarde passa em fogo e fumaça.\n\nFrida comanda as bancas como comandaria uma escolta. Pernida paga cada moeda olhando o vendedor no rosto e pergunta ao queijeiro por que a balança dele pende. O queijeiro fica vermelho e acerta a balança. A mulher dos nabos descasca até as unhas ficarem pretas. Três panelas viram sete. Lá pelo meio da tarde, alguém traz um porco inteiro de uma casa da rua de baixo e não aceita moeda por ele.\n\nDo lado do vau, uma elfa desce da trilha da serra com um fardo de peles nas costas.\n\nÉ alta e comprida, de cabelo verde-claro da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco. As orelhas são longas e pontudas, e a esquerda tem três argolinhas de prata. A pele é clara, bronzeada só no rosto e nos braços. O rosto é anguloso, de maçãs altas e queixo fino, e os olhos cinza-prata são muito parados e piscam pouco. O gibão curto de couro de cervo, verde-musgo e sem mangas, mal fecha no peito: os seios são altos e pesados, cada um maior que a mão aberta de um homem, e mesmo achatados pela faixa de linho que ela usa por baixo para a corda do arco não pegar, enchem o couro até os cordões repuxarem nos ilhoses, com o vale fundo entre os dois aparecendo na abertura do gibão. A cintura, logo abaixo, é muito fina, e as costas são retas e fortes de puxar arco. O arco longo de teixo e a aljava de penas cinzentas vão por cima de tudo, e ela cheira a resina e a fumaça de pinho.\n\nEla vende as peles ao curtidor em três frases sem sujeito, conta as moedas duas vezes e fica parada no meio da praça, com o rosto virado para a serra, olhando o palácio branco. Olha muito tempo. Ninguém lhe diz nada, e ela não pergunta nada a ninguém. Quando entende que a mesa é de graça, fica.\n\n---\n\nAo entardecer, o sol desce por trás da serra e o Silbern fica dourado na pedra, depois vermelho.\n\nAs doze mesas da capela estão em volta do poço, e os bancos compridos em volta delas. O resto de Freixo come nas esteiras, em panos estendidos no chão de terra, nos degraus, nos muros. São duas mil pessoas comendo ao mesmo tempo, e o barulho é de chuva grossa. Há pão escuro, sopa de nabo com cebola e toucinho, queijo cortado na faca, porco assado em pedaços, e a cerveja passa de mão em mão em canecas que não são de ninguém.\n\n— Duas mil e cento e quarenta — diz Pernida, de pé num banco, ainda contando. — E nove. Por que o número muda?\n\n— Porque chegou gente da rua de baixo — diz Frida, comendo em pé, com a tigela na mão e as orelhas em pé. — E porque você conta as crianças duas vezes quando elas correm.\n\nO carroceiro do vau come do lado do boi, que ele trouxe amarrado para a praça, como quem mostra um parente. A anã das facas come de braços fincados na mesa, mastigando devagar. Lorenz está sentado na ponta de uma mesa, com a tigela intocada e as mãos abertas em cima da madeira, palmas para cima. De vez em quando, fecha uma delas.\n\nNa ponta de um banco, de frente para a serra, a elfa come sozinha e olha mais o palácio que a comida.\n\nNa ponta da mesa mais perto da torre, Aden está sentado de lado num banco que ninguém ocupa, com a manga esquerda vazia caindo do banco. Tem um pedaço de pão na mão direita e não come. Os olhos estão fechados.\n\nQuando as tigelas começam a voltar vazias, Gerard sobe num banco. O banco reclama.\n\n— POVO DE FREIXO! — A praça vai calando de mesa em mesa. — O REI DISSE DE MANHÃ, E EU REPITO NA MESA DELE! QUEM QUISER SER QUINCY, QUE VENHA AO REI!\n\nO silêncio dura. Ninguém se mexe primeiro.\n\n🎲 1d6 = 6 · quantos se levantam no primeiro chamado\n\nDepois, um banco arrasta. Os dois rapazes do muro de manhã se levantam juntos, um empurrando o outro. Uma mulher larga, de antebraços brancos de farinha até o cotovelo, limpa as mãos no avental e se levanta. Um homem grisalho, com uma orelha só e o outro lado da cabeça liso de cicatriz, se levanta devagar, apoiado na mesa. A anã das facas larga a caneca, pensa um instante e se levanta também, de braços ainda cruzados. Por último, uma meia-elfa magra, de avental de couro de curtume e mãos manchadas de casca de carvalho, se levanta das esteiras do fundo e passa por cima de três pessoas para chegar ao corredor entre as mesas.\n\nSão seis. Andam na direção de Dante entre as mesas, cada um do seu jeito, e duas mil cabeças os acompanham.\n\nNa ponta do banco, a elfa não se levanta. Pousa a tigela e olha os seis passarem com os olhos cinza-prata parados, um por um, como quem conta flechas.\n\nO sol some atrás da serra. Lá em cima, o Silbern apaga devagar, do vermelho para o branco.\n\nFreixo: a grande mesa está posta, e seis de Freixo param diante do Rei\n\n1. Receber os seis um por um, ouvindo o nome e o porquê de cada um antes de dar o sangue.\n2. Falar aos seis juntos, diante da mesa inteira, e dar o sangue ali mesmo (escreva o que diz).\n3. Levar os seis pela sombra ao Silbern e dar o sangue lá dentro, longe da praça.\n4. [Olhar do Rei] Olhar os seis com o Vislumbre antes de tudo: o peso que cada um carrega.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "cura",
+      "spell_rank": "avancado",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 3350,
+      "mana_after": 3310,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": null,
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "a ponta do dedo encosta de leve no peito do padre; a cura entra pelo toque e desce às juntas inchadas das mãos, aos joelhos e às costas curvadas, apagando a inflamação e a dor velha do frio; os ossos engrossados ficam como estão",
+      "velocidade": "um fôlego, em voz baixa, só para o padre",
+      "verso": "Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.",
+      "healing": "lesões graves, órgãos danificados, recuperação acelerada plena",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 243,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1051,
+    "label": "K450 Primavera 23, 17:31"
+  },
+  "assigned": {
+    "events": [
+      "E000444",
+      "E000445",
+      "E000446",
+      "E000447",
+      "E000448"
+    ],
+    "knowledge": [
+      "K1765",
+      "K1766",
+      "K1767",
+      "K1768",
+      "K1769",
+      "K1770",
+      "K1771",
+      "K1772",
+      "K1773",
+      "K1774",
+      "K1775",
+      "K1776",
+      "K1777",
+      "K1778",
+      "K1779",
+      "K1780",
+      "K1781",
+      "K1782",
+      "K1783",
+      "K1784",
+      "K1785",
+      "K1786",
+      "K1787",
+      "K1788",
+      "K1789",
+      "K1790",
+      "K1791",
+      "K1792",
+      "K1793",
+      "K1794",
+      "K1795"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T12:51:04+00:00",
+  "seal": "19d2ec97de84fd37bae7f4749eb56c6fcdc6d55f65b425df9fb1512e8ec771f6",
+  "amended": [
+    {
+      "turn": "T000247",
+      "field": "narrative",
+      "old": "— Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.\n",
+      "new": "— Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor. — E o nome, mais baixo ainda, quase dentro do ouvido do velho: — Kirchenlied: Relax and Healing.\n",
+      "reason": "retcon:o jogador nomeou a técnica na ação (T000246) e a prosa saiu sem o nome na boca de Dante; nome de magia sai dito, como em anime",
+      "seal_was": "ef0f14efb03caabe94ee5ef06ac3b99aa4120250f330ee3c92b0b7980d6e75a6"
+    },
+    {
+      "turn": "T000248",
+      "field": "narrative",
+      "old": "É alta e comprida, de cabelo verde-claro da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco. As orelhas são longas e pontudas, e a esquerda tem três argolas de osso. A pele é clara e bronzeada só no rosto e nos braços. O rosto é anguloso, de maçãs altas, com uma cicatriz curta e branca cortando a sobrancelha direita. Os olhos cinza-prata são muito parados e piscam pouco. O gibão curto de couro de cervo, verde-musgo e sem mangas, força os cordões no peito, apesar da faixa de linho que ela usa por baixo para a corda do arco não pegar. As costas são fortes, a cintura é muito fina, e o ombro direito é mais grosso que o esquerdo. O arco longo de teixo e a aljava de penas cinzentas vão por cima de tudo.",
+      "new": "É alta e comprida, de cabelo verde-claro da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco. As orelhas são longas e pontudas, e a esquerda tem três argolinhas de prata. A pele é clara, bronzeada só no rosto e nos braços. O rosto é anguloso, de maçãs altas e queixo fino, e os olhos cinza-prata são muito parados e piscam pouco. O gibão curto de couro de cervo, verde-musgo e sem mangas, mal fecha no peito: os seios são altos e pesados, cada um maior que a mão aberta de um homem, e mesmo achatados pela faixa de linho que ela usa por baixo para a corda do arco não pegar, enchem o couro até os cordões repuxarem nos ilhoses, com o vale fundo entre os dois aparecendo na abertura do gibão. A cintura, logo abaixo, é muito fina, e as costas são retas e fortes de puxar arco. O arco longo de teixo e a aljava de penas cinzentas vão por cima de tudo, e ela cheira a resina e a fumaça de pinho.",
+      "reason": "retcon:o jogador pediu o retrato de Elin sem deformação (ombro), sem cicatriz e com argolas de prata em vez de osso, e o peito descrito de forma concreta",
+      "seal_was": "d27b8c4a2d232997acecc9646a35b1f6a45213e8c05ac069998cda18aff88fd0"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
       "id": "TR0002",
       "scope": "mundo",
       "turn": "T000110",
-      "text": "Adesão Quincy por concessão de Dante requer adulto,consentimento e lealdade extrema prévios. Candidatos ouvem o compromisso e escolhem aderir sem divulgação antecipada de Fragmento,sangue,Letra ou mecanismo da transformação. Os segredos e o saber correspondente chegam depois do ingresso pelo vínculo de sangue/alma; apenas conteúdo definido ou transmitido é registrado emknowledge,nunca onisciência. Nascimento pela linhagem segue a transposição vigente. Orientação expressa do autor emT000110; não cria lealdade,consentimento ou dom retroativos."
+      "text": "Adesão Quincy por concessão de Dante: o sangue vai a quem quiser, adulto e com consentimento; não pede lealdade prévia (decisão do jogador em 2026-11-09, T000245, que substitui a exigência de lealdade extrema prévia de T000110). Candidatos ouvem o compromisso e escolhem aderir sem divulgação antecipada de Fragmento, sangue, Letra ou mecanismo da transformação. Os segredos e o saber correspondente chegam depois do ingresso pelo vínculo de sangue/alma; apenas conteúdo definido ou transmitido é registrado em knowledge, nunca onisciência. A lealdade se cobra depois, pela TR0007. Nascimento pela linhagem segue a transposição vigente."
     },
     {
       "id": "TR0003",
@@ -28,7 +28,7 @@
       "id": "TR0005",
       "scope": "dominio:dom_vale_freixo",
       "turn": "T000232",
-      "text": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: só adulto, com consentimento e lealdade extrema prévios; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo."
+      "text": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: adulto e com consentimento; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo; a TR0002 mudou em 2026-11-09."
     },
     {
       "id": "TR0006",
@@ -38,6 +38,18 @@
         "tema": "escravidao",
         "status": "crime"
       }
+    },
+    {
+      "id": "TR0007",
+      "scope": "mundo",
+      "turn": "T000244",
+      "text": "O sangue de Dante prende quem o recebe. Yhwach precisa dar os poderes dele: Dante dá o sangue a quem quiser (TR0002), sem lealdade prévia, e a lealdade se cobra depois. Quem receber o sangue e não for leal, cedo ou tarde, tem o poder puxado de volta pelo Rei (Auswählen) e morre. Cânone Bleach: o Auswählen toma o reiryoku e o Schrift do Quincy, e o tomado perece (gm/research/quincy_canone.md §1.3); a campanha antiga Dante Silverhawk tinha a mesma regra. Não fere a ferida M0001: o juramento de Dante é nunca tomar de quem confia nele sem consentimento, e o desleal já rompeu a confiança. Decisão do jogador em 2026-11-09, antes da grande mesa de Freixo."
+    },
+    {
+      "id": "TR0008",
+      "scope": "mundo",
+      "turn": "T000255",
+      "text": "Decisão do autor (2026-11-09, T000255): Greta (npc_greta) tem o gosto de Dante no grau SIM, como foi narrada no T000249 (seios extremamente grandes, cada um do tamanho de um pão redondo de dois quilos), contra o dado do engine (D000304: NÃO excepcional). O profile.desire_match dela guarda o dado até o engine aceitar a troca do autor (achado [DEV]); a narração, o build e o profile.chest seguem esta regra. Anke (D000310: SIM) teve o corpo corrigido para o gosto no mesmo turno."
     }
   ]
 }

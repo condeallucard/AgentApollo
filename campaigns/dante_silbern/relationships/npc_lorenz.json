@@ -1,0 +1,21 @@
+{
+  "from": "npc_lorenz",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Entender o homem cuja cruz é ele mesmo e que cura com um canto, sem trair a Igreja",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Curado das dores das juntas pelo canto do Rei; reza sem terminar diante do que a Igreja não conhece"
+        }
+      ]
+    }
+  ]
+}

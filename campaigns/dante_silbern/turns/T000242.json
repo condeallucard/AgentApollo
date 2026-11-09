@@ -1,0 +1,109 @@
+{
+  "turn": "T000242",
+  "session": "S0006",
+  "base_revision": 238,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 581
+  },
+  "player_input": "OOC: leva 121, temperamento fora da regra",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.temperament",
+      "reason": "leva 121: fora do 🌹 (o Dante só tem romance com mulheres)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.guard",
+      "reason": "leva 121"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.temperament",
+      "reason": "leva 121: fora do 🌹"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.guard",
+      "reason": "leva 121"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.temperament",
+      "reason": "leva 121: fora do 🌹 (andrógino e sem sexo)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.guard",
+      "reason": "leva 121"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.fetish",
+      "reason": "leva 121"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: temperamento de Gerard, Rolf e Pernida retirado (leva 121).",
+  "revision_after": 239,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 581,
+    "label": "K450 Primavera 23, 09:41"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T12:28:52+00:00",
+  "seal": "1b1c569206e8eb4c122464636302f99f09c2bca5f1392410bcbb38aee7b42f69"
+}

@@ -1,0 +1,141 @@
+{
+  "turn": "T000250",
+  "session": "S0006",
+  "base_revision": 246,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1081
+  },
+  "player_input": "OOC: quilo e não libra; nariz de Kurt levemente desviado; anã sem barba; idade aparente de Gunda e Anke; o porquê da orelha de Otto",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "profile.appearance",
+      "value": "Humano de vinte anos, de cabelo castanho-claro cortado curto e espetado, rosto largo e sorridente, nariz quebrado uma vez numa briga de feira, aos quinze, e levemente desviado para a esquerda, olhos castanhos vivos",
+      "reason": "pedido do jogador: o nariz é levemente desviado, não torto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "profile.marks",
+      "value": [
+        "o nariz levemente desviado para a esquerda, de uma briga de feira aos quinze anos",
+        "ri antes de terminar a própria piada",
+        "empurra o irmão com o ombro quando quer coragem"
+      ],
+      "reason": "pedido do jogador: o nariz é levemente desviado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.build",
+      "value": "1,62 m, larga e forte, de ombros redondos e braços grossos de sovar massa, brancos de farinha até o cotovelo; seios fartos e baixos, extremamente grandes, cada um do tamanho de um pão redondo de dois quilos, que enchem o avental; cintura grossa e quadris largos",
+      "reason": "pedido do jogador: medidas em quilo e grama, nunca libra"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.chest.size",
+      "value": "cada um do tamanho de um pão redondo de dois quilos, mais que as duas mãos de um homem juntas",
+      "reason": "pedido do jogador: medidas em quilo e grama"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.appearance",
+      "value": "Anã de cabelo cor de cobre grosso, em duas tranças curtas presas com argolas de ferro; rosto largo e quadrado, liso e sem barba, de bochechas vermelhas de forja; nariz curto e largo; sobrancelhas grossas; olhos verde-escuros pequenos e duros; parece ter uns quarenta anos",
+      "reason": "pedido do jogador: anã sem barba; idade aparente dita"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: errata do T000249 (pão de dois quilos; nariz de Kurt levemente desviado; Gunda sem barba e com uns quarenta anos de aparência; Anke com vinte e oito); fichas de Kurt, Greta e Gunda corrigidas.",
+  "event_amend": [
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "Kurt, o mais alto dos dois irmãos do vau, tem o cabelo castanho-claro espetado e o nariz torto para a esquerda,",
+      "new": "Kurt, o mais alto dos dois irmãos do vau, tem o cabelo castanho-claro espetado e o nariz levemente desviado para a esquerda, de uma briga de feira,",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)"
+    },
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "cada um do tamanho de um pão redondo de quatro libras",
+      "new": "cada um do tamanho de um pão redondo de dois quilos",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)"
+    },
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "O RAPAZ DO NARIZ TORTO!",
+      "new": "O RAPAZ ALTO DO VAU!",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)"
+    },
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "Gunda, a anã das facas, é só um metro e trinta",
+      "new": "Gunda, a anã das facas, de rosto liso e sem barba, que parece ter uns quarenta anos, é só um metro e trinta",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)"
+    },
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "é comprida e magra, de cabelo preto liso preso num rabo baixo",
+      "new": "parece ter vinte e oito anos e é comprida e magra, de cabelo preto liso preso num rabo baixo",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)"
+    }
+  ],
+  "revision_after": 247,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1081,
+    "label": "K450 Primavera 23, 18:01"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T14:29:00+00:00",
+  "seal": "87224dd4914fbb2ab60fd27a833363458bd179af645ae2e06d52b6f95cb3f1a6"
+}

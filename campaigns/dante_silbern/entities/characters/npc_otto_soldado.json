@@ -1,0 +1,106 @@
+{
+  "id": "npc_otto_soldado",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Otto",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 398,
+      "season": "verao",
+      "day": 11
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humano de cinquenta e dois anos, grisalho, de cabelo cortado rente; falta-lhe a orelha esquerda, e o lado esquerdo da cabeça é liso e repuxado da ferida que a levou; rosto quadrado e curtido, barba grisalha curta, olhos cinzentos calmos",
+    "build": "1,76 m, ainda reto, de peito largo e braços fortes que já foram de lança; a barriga começou a ganhar a briga",
+    "marks": [
+      "a orelha esquerda que falta",
+      "fica em pé como quem está de guarda, sem perceber",
+      "chama todo mundo de rapaz, até mulher"
+    ],
+    "outfit": "gibão de couro velho de soldado, sem insígnia, sobre camisa de lã; calça de lã escura, botas de cano gastas",
+    "personality": "Calmo, seco e prático; já viu guerra e não romantiza; gosta de ordem",
+    "voice": "Grave e rouca, de quem já gritou em fileira",
+    "background": "Ex-lanceiro da Coroa; perdeu a orelha numa escaramuça na fronteira e voltou a Freixo para cuidar do pomar do pai; dá aulas de lança aos rapazes por cerveja",
+    "wants": "Servir a um senhor que mereça, uma última vez",
+    "wound": "Viu o capitão dele vender os homens por uma promoção",
+    "topics": [
+      "guerra e lança",
+      "o pomar",
+      "os rapazes de Freixo"
+    ],
+    "stance": {
+      "admira": "comandante que vai na frente",
+      "nao_suporta": "quem manda os outros morrerem por ele"
+    },
+    "social_category": "comum",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000249"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 13,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

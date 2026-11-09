@@ -514,7 +514,14 @@
           "day": 162387
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_vila_freixo"
+      ],
+      "fame_settled": {
+        "day": 162023,
+        "turn": "T000258",
+        "reason": "os forasteiros de branco no mercado entraram no renome 10 do Vale pago no T000241"
+      }
     },
     {
       "id": "R0014",
@@ -544,7 +551,78 @@
           "day": 162387
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_vila_freixo"
+      ],
+      "fame_settled": {
+        "day": 162023,
+        "turn": "T000258",
+        "reason": "o Silbern subindo entrou no renome 10 do Vale pago no T000241"
+      }
+    },
+    {
+      "id": "R0015",
+      "about_event": "E000439",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Em Freixo, o Rei de branco do palácio da serra, Dante Silbern, proclamou o Império da Luz no Vale, disse que a Coroa perdoou as dívidas por pedido dos Quincy e que ali ninguém é escravo",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162022,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162023
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162112
+        },
+        {
+          "to": "loc_asura",
+          "day": 162112
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162387
+        }
+      ],
+      "delivered": [
+        "loc_vila_freixo"
+      ]
+    },
+    {
+      "id": "R0016",
+      "about_event": "E000461",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "O Rei de branco dos Quincy arrancou com uma flecha só, do arco de uma elfa, a ponta do pico da serra de Freixo; e diz que matou sozinho cinco monstros rank S",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162022,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162023
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162112
+        },
+        {
+          "to": "loc_asura",
+          "day": 162112
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162387
+        }
+      ],
+      "delivered": [
+        "loc_vila_freixo"
+      ]
     }
   ]
 }

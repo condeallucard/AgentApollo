@@ -1,0 +1,404 @@
+{
+  "turn": "T000241",
+  "session": "S0006",
+  "base_revision": 237,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "Opção 3: Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso). — Deixar o silêncio durar até a praça calar por completo, e só então falar. Discurso: Olá. Que todos tenham um bom dia. Sou Dante Silbern, a coroa deu a cessão destas terras para nós. Nós que somos Quincys. (o Mestre escreve Dante explicando como eles viram Quincys sem dizer nada dos segredos) E também todas dívidas foram perdoadas pela Coroa por um esforço de nós. Ao fazer um trabalho especial pedimos também o perdão de todas as dívidas. Agora nos proclamamos o Império da Luz, Lichtreich! E um aviso, somos extremamente contra a escravidão. Que nós possamos um dia fazer uma grande mesa e comer em comunhão.",
+  "intent": {
+    "type": "social.discurso",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante deixa o silêncio da praça durar até calar por completo e só então faz o discurso: apresenta-se, diz que a Coroa cedeu o Vale aos Quincy, explica que ser Quincy é escolha de adulto com juramento, anuncia o perdão das dívidas pedido pelo trabalho dos Quincy, proclama o Lichtreich e declara os Quincy contra a escravidão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "discurso da proclamação na praça de Freixo: o povo desconfia de papel da Coroa e de gente nova (E000436)",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = social 'comum' (faixa 8–10, rules/checks.json#social_dc)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 26 +4 distribuicao_da_alma → mod +10 (ficha pc_dante) · CD 9 = social 'comum' (faixa 8–10, rules/checks.json#social_dc) · faixa: CAR 30 (monstro vivo (nível das Sete Potências)) vs tarefa 'gente comum' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há linha de vista aberta entre a aldeia da Pedreira e o ombro de pedra da serra ao norte de Freixo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "F0111 e F0109 dizem que se vê de Freixo e do rio, não da Pedreira; a Pedreira corta pedra da mesma serra do Vale e o palácio é do tamanho de uma fortaleza",
+      "roll": 63,
+      "answer": "SIM",
+      "log_id": "D000301"
+    }
+  ],
+  "resolution": "Persuasão de Dante (CAR 30) contra a desconfiança de gente comum: sucesso automático pela escala, quatro faixas acima; a praça inteira ouve a voz baixa dele. O peso de dívida que o Vislumbre via na praça (bênção de Aden, até o fim do dia 23) cai de muitos ao ouvir o perdão. Marco de arco: fundação do Lichtreich no Vale (feito B, região). Iniciativas fora de cena: Elin desce da serra para Freixo, Dorn decide ir ver o palácio de perto amanhã, Bram faz a conta da guarda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elin",
+      "decision": "Desce da serra com o fardo de peles para a feira de Freixo, para ver de perto o palácio branco que subiu abaixo da cabana dela e quem o ergueu",
+      "uses_knowledge": [
+        "K1735"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Vender as peles na feira de Freixo e ver de perto o palácio branco e quem o ergueu"
+        ],
+        "mood": "curiosa"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_dorn",
+      "decision": "Sobe à pedra alta da Pedreira, mede de longe o palácio branco com o olho e decide subir amanhã de manhã ao ombro da serra para ver de perto que pedra é aquela e quem a cortou",
+      "uses_knowledge": [
+        "K1742"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Subir amanhã ao ombro da serra e ver de perto a pedra do palácio branco"
+        ],
+        "mood": "desconfiado e com fome de obra"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_bram",
+      "decision": "Conta na vigia de Ponte Alta os doze voluntários, as lanças e o que falta, e escreve a conta do soldo de uma guarda de verdade para levar a quem mandar no Vale",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Levar a conta da guarda a quem mandar no Vale"
+        ],
+        "mood": "cansado, fazendo conta"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.temperament",
+      "value": "curiosa",
+      "reason": "dado do temperamento e da guarda (D000298; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "dado do temperamento e da guarda (D000298; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.temperament",
+      "value": "fetiche",
+      "reason": "dado do temperamento e da guarda (D000299; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "dado do temperamento e da guarda (D000299; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.temperament",
+      "value": "curiosa",
+      "reason": "dado do temperamento e da guarda (D000300; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "dado do temperamento e da guarda (D000300; rules/social.json#npc_temperament)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "sentimento.loc_vila_freixo.aprovacao",
+      "value": 10,
+      "reason": "alcance:reino"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "sentimento.loc_vila_freixo.devocao",
+      "value": 10,
+      "reason": "cena pública em Freixo: o Silbern subindo da serra e o discurso do Rei na praça, diante de centenas"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_vale_freixo",
+      "value": {
+        "renome": 10,
+        "reputacao": 60,
+        "epithets": [
+          "o do palácio branco"
+        ]
+      },
+      "reason": "centenas na praça de Freixo viram o Silbern subir e ouviram a proclamação (evento do turno, em Freixo)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e redondos, pesados embaixo, com o vale fundo entre os dois; puxam os ombros dela um pouco para trás quando anda",
+        "size": "cada um maior que a mão aberta de um homem; no casaco cortado largo, enchem o peitilho até os botões repuxarem",
+        "areolae": "largas como a boca de uma caneca de taverna, castanho-rosadas como casca de avelã clara, redondas e quase planas, com uns poucos grãos em volta",
+        "nipples": "grossos e salientes como a ponta do polegar, de um castanho mais escuro que a aréola; endurecem com o frio da água e quando as orelhas sobem"
+      },
+      "reason": "leva 120: o peito no campo próprio, pelo que a ficha e a mesa já mostraram (T000218–T000221)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.temperament",
+      "value": "entrega",
+      "reason": "leva 120: pelo que a mesa mostrou na tina (T000219–T000221): as mãos sem lugar até Dante as pôr na nuca dele; vai aonde ele leva"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.guard",
+      "value": "timida",
+      "reason": "leva 120: pelo que a mesa mostrou (T000219–T000221): cora do peito à testa, começa 'Rei...' e não termina"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.guard_line",
+      "value": "Cora das sardas do peito até a testa e as mãos ficam sem lugar, mas não recua nem se cobre: espera que o Rei conduza e vai aonde ele leva; o que ela quer, as orelhas dizem antes da boca",
+      "reason": "leva 120: como a entrega convive com a timidez nela (T000219–T000221)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "profile.fetish",
+      "value": "mãos: as mãos dos outros, como seguram, tocam e aprendem; é pelas mãos que Pernida conhece alguém, e deixar que as aprendam o fascina",
+      "reason": "leva 120: temperamento fetiche do dado; coerente com a mão esquerda do Rei das Almas, que aprende o mundo tocando"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0028",
+        "day": 162022,
+        "description": "Elin chega à feira de Freixo com o fardo de peles",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_vila_freixo",
+          "actors": [
+            "npc_elin"
+          ]
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0029",
+        "day": 162023,
+        "description": "Dorn sobe ao ombro da serra para ver de perto a pedra do palácio branco",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_palacio_silbern",
+          "actors": [
+            "npc_dorn"
+          ]
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_dorn",
+      "item": {
+        "belief": "Na manhã do dia 23 da primavera, da Pedreira, viu um palácio branco do tamanho de uma fortaleza subir em minutos no ombro de pedra da serra ao norte de Freixo, enquanto o sino de Freixo batia",
+        "about": [
+          "loc_palacio_silbern"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "palacio"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há linha de vista aberta entre a aldeia da Pedreira e o ombro de pedra da serra ao norte de Freixo? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Em Freixo, o Rei de branco do palácio da serra, Dante Silbern, proclamou o Império da Luz no Vale, disse que a Coroa perdoou as dívidas por pedido dos Quincy e que ali ninguém é escravo",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0",
+      "as": "Dante"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na praça de Freixo, Dante deixa o silêncio durar até a praça calar por completo e fala, sem levantar a voz: diz quem é, que a Coroa cedeu o Vale aos Quincy, que ser Quincy é escolha de adulto que jura lealdade e é aceito e que morar no Vale não obriga ninguém a jurar; que todas as dívidas foram perdoadas pela Coroa por esforço dos Quincy, que fizeram um trabalho especial e pediram o perdão; proclama o Império da Luz, o Lichtreich; avisa que os Quincy são contra a escravidão; e deseja que um dia todos façam uma grande mesa e comam em comunhão. O povo ouve, e a notícia do perdão corre a praça",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na praça de Freixo, o homem alto de branco disse chamar-se Dante Silbern, que a Coroa deu o Vale aos Quincy, que todas as dívidas com a Coroa foram perdoadas por pedido deles, que ali agora é o Império da Luz, o Lichtreich, que eles são contra a escravidão e que um dia todos vão comer à mesma mesa",
+      "importance": 9,
+      "feat": true,
+      "feat_rank": "B",
+      "arc_milestone": "fundacao"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 9,
+        "text": "Dia 23 da primavera de K450, praça de Freixo: Dante proclamou o Lichtreich, o Império da Luz, diante de centenas; disse que ser Quincy é escolha de adulto que jura e é aceito, e que morar no Vale não obriga a jurar; anunciou o perdão das dívidas pedido pelos Quincy; declarou os Quincy contra a escravidão; desejou um dia uma grande mesa em comunhão. Freixo soube do perdão antes do arauto do dia 43.",
+        "tags": [
+          "lichtreich",
+          "proclamacao",
+          "freixo",
+          "dominio",
+          "marco"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "manhã do dia 23, na praça de Freixo, logo depois da proclamação do Lichtreich",
+    "situation": "Praça de Freixo, manhã do dia 23: Dante acabou de proclamar o Lichtreich ao pé da torre do sino; disse que a Coroa cedeu o Vale aos Quincy, que ser Quincy é escolha de adulto, que as dívidas foram perdoadas por pedido dos Quincy e que são contra a escravidão; a praça aplaudiu, Gerard gritou o nome, e as centenas continuam nos muros, telhados e em volta do poço, esperando o que o Rei faz agora; a mulher dos nabos ainda está com as moedas abertas na palma",
+    "last_image": "A praça de Freixo cheia depois das palmas, ninguém indo embora, todos virados para Dante ao pé da torre; a mulher dos nabos com as moedas abertas na palma; o Silbern branco na serra."
+  },
+  "menu": {
+    "options": [
+      "Descer até o povo e atravessar a praça a pé, deixando que se aproximem.",
+      "[Olhar do Rei] Procurar na praça, com o Vislumbre, quem ainda carrega peso depois do perdão.",
+      "Mandar Gerard anunciar a primeira mesa: hoje, na praça, o Rei paga a comida de Freixo.",
+      "Subir ao Silbern com os quatro e ver o palácio por dentro."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo, ao pé da torre do sino · 🕰️ Dia 23 da primavera de K450, manhã · 📅 Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\nDante não fala.\n\nA praça ainda tem barulho miúdo dentro do silêncio. Uma mãe cala a filha com a mão. Num telhado, uma cabra pisa a telha solta e alguém a puxa pelo chifre. A corda do sino ainda balança acima da cabeça de Gerard, cada vez mais curta, e o bronze lá em cima continua zumbindo baixo, sozinho, de tanto que apanhou.\n\nEle espera. O zumbido acaba. A cabra para. A menina põe as duas mãos na boca, por conta própria.\n\nEntão não sobra nada. Centenas de pessoas apertadas entre os muros, e o que Dante ouve é a água pingando do balde do poço.\n\nNa borda do poço, Aden está sentado de lado, com a manga esquerda pendurada vazia para fora da pedra e a mão direita mergulhada no balde até o pulso. Os olhos estão fechados. Ninguém olha para lá.\n\nNo silêncio, Dante sente a sombra.\n\nEla está nos calcanhares dele, curta, porque o sol já está alto. Mas pesa como nunca pesou. O Silbern está lá dentro, inteiro. As cinco torres, a muralha, o salão de colunas vazio e as duas alas sem um móvel ficam assentados na sombra dele como pedra no fundo de um bolso. É frio e quieto. Por dentro não se ouve passo nenhum. Basta fechar a mão para o palácio afundar na serra e deixar o ombro de pedra nu, com o capim e as cabras. Dante não fecha a mão. O palácio continua branco lá em cima, atrás de todas as cabeças.\n\nO Vislumbre ainda tem a bênção da madrugada. Dante vê a praça com o peso das almas. Não é cor nem luz: é peso. Puxa os ombros da mulher dos nabos para baixo, perto do poço, com o lenço de nó apertado na mão. Senta nas costas do carroceiro do vau. É o mesmo peso em dezenas de pessoas espalhadas pela praça, igual em todas, curvando o pescoço de quem nem sabe que está curvado.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 9 · 4 faixas acima\n⚙️ Persuasão → CAR · CAR 26 +4 distribuição da alma → mod +10 (ficha) · CD 9 = gente comum (rules/checks.json#social_dc) · CAR 30 contra gente comum: feito casual\n\n— Olá.\n\nA voz sai baixa e grave, sem esforço, e chega ao último telhado como se ele estivesse ao lado de cada um.\n\n— Que todos tenham um bom dia.\n\nNinguém responde. Um velho no muro tira o chapéu sem perceber que tirou.\n\n— Sou Dante Silbern. A Coroa deu a cessão destas terras para nós. Nós, que somos Quincy.\n\nEle deixa a palavra assentar. Na frente, uma anã de avental de couro, a das facas da feira, aperta os olhos para a cruz de cinco pontas no peito dele.\n\n— Ninguém aqui será feito Quincy à força. Quincy é quem escolhe. Um adulto, de vontade própria, que jura lealdade inteira e é aceito. Quem quiser, um dia, que venha falar conosco. Quem não quiser continua dono da própria casa, do próprio campo e da própria vida. Morar neste vale não obriga ninguém a jurar nada.\n\nAtrás dele, Rolf não se vira. Os olhos continuam nas ruelas que saem da praça. Mas a mão que estava no cabo da espada desce para o cinto e fica lá.\n\n— E também todas as dívidas foram perdoadas pela Coroa, por um esforço nosso. Fizemos um trabalho especial, e por ele pedimos também o perdão de todas as dívidas.\n\nPor um instante, nada acontece. As pessoas não entendem de uma vez. Entendem uma de cada vez.\n\nDante vê no Vislumbre. O peso escorrega dos ombros da mulher dos nabos como capa molhada que se solta do prego. Ela desfaz o nó do lenço com os dedos, sem olhar, e fica parada com as moedas na palma, olhando para elas como se fossem de outra pessoa. O carroceiro do vau endireita as costas de uma vez. No meio da praça, numa pessoa e depois em outra e depois em dez, o peso desce e não volta. Ninguém grita. É um barulho de gente soltando o ar.\n\n— Perdoadas? — pergunta uma voz de homem, lá de trás, rachada. — Os atrasados?\n\nGerard dá meio passo à frente. O peito sobe para trovejar, e Dante não precisa olhar para ele: Gerard engole a proclamação inteira e volta ao lugar, com o rosto vermelho de tanto segurar.\n\n— Agora nos proclamamos o Império da Luz. Lichtreich.\n\nDante não levanta a voz nem para isso. A palavra estrangeira atravessa a praça baixa e inteira, e lá em cima, na serra, o Silbern recebe o sol da manhã no portão virado para o rio.\n\n— Agora tem nome. — A voz de Aden chega da borda do poço, de onde ele está, sem atravessar a praça. Uma pausa do tamanho de uma gota. — Eu ouvi. — Ele mexe a mão dentro do balde, devagar. — Continue, filho.\n\n— E um aviso — diz Dante. — Somos extremamente contra a escravidão.\n\nA anã das facas solta um grunhido curto pelo nariz e cruza os braços, como quem assina embaixo. Perto da torre, uma mulher de cabelo grisalho fecha os olhos e mexe a boca sem som. Ninguém pergunta nada.\n\n— Que nós possamos, um dia, fazer uma grande mesa e comer em comunhão.\n\nE para.\n\nO silêncio volta, mas é outro. O primeiro a quebrá-lo é o carroceiro do vau, que ri. É uma risada alta e feia, de quem não acredita e acredita ao mesmo tempo, e ele cobre a boca com a mão grossa e não consegue parar. Alguém bate palma uma vez, sozinho, e fica com vergonha. Depois são dez palmas, depois a praça.\n\nAí Gerard não aguenta mais.\n\n— LICHTREICH! — O grito sobe pela torre e faz o bronze do sino zumbir outra vez. — O IMPÉRIO DA LUZ! LEMBREM O NOME! É UM MILAGRE QUE VOCÊS ESTEJAM VIVOS PARA OUVI-LO!\n\nA praça tenta repetir. Sai \"Lichtraich\", \"Licht-o-quê\", \"Império da Luz\" na boca dos mais velhos, que desistem da palavra estrangeira e ficam com a de casa. Um menino de muro grita \"Lichtreich!\" certinho e é aplaudido pelos vizinhos.\n\n— Por que erram o nome? — Pernida está do lado do poço, a meio palmo de onde Aden mergulha a mão, e não olha para lá. — É difícil assim?\n\n— É estrangeiro — diz Frida, sem tirar os olhos da praça. As orelhas caídas dela estão em pé, retas, as duas, e não descem. — Vão acertar. A gente acerta o que repete.\n\n— E se não repetirem?\n\n— Gerard repete por eles.\n\nRolf continua olhando as ruelas.\n\n— Ninguém saiu correndo para avisar ninguém — diz, rouco, para ninguém em especial. — Ficaram todos.\n\nÉ verdade. A praça não se esvazia. As palmas morrem aos poucos, e as pessoas continuam onde estavam, nos muros, nos telhados, em volta do poço, com o rosto virado para o homem alto de branco ao pé da torre, esperando o que ele faz agora. A mulher dos nabos ainda está com as moedas abertas na palma.\n\n🔮 Fora de cena · Oráculo (provável, 70%): há linha de vista aberta entre a aldeia da Pedreira e o ombro da serra? → d100 = 63 → SIM\n\n🏛️ Marco de arco: fundação do Lichtreich no Vale · Freixo: aprovação 50 → 60, devoção 0 → 10 · o Vale do Freixo conhece Dante: renome 10, \"o do palácio branco\"\n\n1. Descer até o povo e atravessar a praça a pé, deixando que se aproximem.\n2. [Olhar do Rei] Procurar na praça, com o Vislumbre, quem ainda carrega peso depois do perdão.\n3. Mandar Gerard anunciar a primeira mesa: hoje, na praça, o Rei paga a comida de Freixo.\n4. Subir ao Silbern com os quatro e ver o palácio por dentro.\n5. Outra ação (descreva)",
+  "revision_after": 238,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 581,
+    "label": "K450 Primavera 23, 09:41"
+  },
+  "assigned": {
+    "events": [
+      "E000439"
+    ],
+    "knowledge": [
+      "K1736",
+      "K1737",
+      "K1738",
+      "K1739",
+      "K1740",
+      "K1741",
+      "K1742"
+    ],
+    "facts": [
+      "F0113"
+    ],
+    "rumors": [
+      "R0015"
+    ],
+    "memory": [
+      "M0013"
+    ]
+  },
+  "applied_at": "2026-11-09T10:55:41+00:00",
+  "seal": "e0fd3b2676f888fb16ac3ccbaa91f2f7c238cabdfba1a1476e8af784e7c33f92"
+}

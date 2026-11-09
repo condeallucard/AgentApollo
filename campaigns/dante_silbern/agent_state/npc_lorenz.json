@@ -16,7 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Entender o que é o palácio branco e a cruz de cinco pontas"
+    "Pensar no que escrever ao bispo na carta da estação sobre o homem cuja cruz é ele mesmo e que cura com um canto",
+    "Ver o povo comer sentado na grande mesa"
   ],
-  "mood": "assustado e curioso"
+  "mood": "com medo do que a Igreja não conhece, rezando sem terminar",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000253",
+    "decision": "Faz o sinal da cruz com a mão tremendo e não termina; os lábios continuam rezando",
+    "uses_knowledge": [
+      "K1908"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000254",
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "o que a Igreja não conhece",
+    "turn": "T000253",
+    "day": 162022
+  }
 }

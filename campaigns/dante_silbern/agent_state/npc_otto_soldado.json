@@ -1,0 +1,36 @@
+{
+  "npc": "npc_otto_soldado",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir a um senhor que mereça, uma última vez",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ensinar os rapazes de Freixo a não morrer à toa",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer os rapazes de Freixo que ele ensina",
+    "Servir o Rei"
+  ],
+  "mood": "com ordem e serviço de novo",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Recebe a ordem como de capitão e sai chamando os rapazes do pomar e da lança para entrar",
+    "uses_knowledge": [
+      "K1913"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256",
+  "next_initiative": {
+    "day": 162026
+  }
+}

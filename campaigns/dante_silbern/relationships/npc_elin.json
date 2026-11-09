@@ -1,0 +1,21 @@
+{
+  "from": "npc_elin",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Aprender a atirar até onde vê, sem jurar a ninguém",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Viu o tiro da serra com o próprio arco, pediu que ele ensinasse e vai ao Silbern quando quiser; não jura"
+        }
+      ]
+    }
+  ]
+}

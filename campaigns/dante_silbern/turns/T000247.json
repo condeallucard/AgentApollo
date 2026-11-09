@@ -1,0 +1,68 @@
+{
+  "turn": "T000247",
+  "session": "S0006",
+  "base_revision": 243,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1051
+  },
+  "player_input": "OOC: Dante não falou o nome da magia (Kirchenlied: Relax and Healing) no T000246; errata da prosa",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: errata do T000246: Dante diz o nome da magia depois do canto — Kirchenlied: Relax and Healing.",
+  "event_amend": [
+    {
+      "turn": "T000246",
+      "field": "narrative",
+      "old": "— Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.\n",
+      "new": "— Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor. — E o nome, mais baixo ainda, quase dentro do ouvido do velho: — Kirchenlied: Relax and Healing.\n",
+      "reason": "retcon:o jogador nomeou a técnica na ação (T000246) e a prosa saiu sem o nome na boca de Dante; nome de magia sai dito, como em anime"
+    }
+  ],
+  "revision_after": 244,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1051,
+    "label": "K450 Primavera 23, 17:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T13:16:17+00:00",
+  "seal": "4ee34c568bd000a8edf1e2663e28836793a3ce377bfcd042739abb24c9bf8bd1"
+}

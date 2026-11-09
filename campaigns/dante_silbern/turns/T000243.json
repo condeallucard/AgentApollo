@@ -1,0 +1,287 @@
+{
+  "turn": "T000243",
+  "session": "S0006",
+  "base_revision": 239,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 581
+  },
+  "player_input": "Opção 3: Mandar Gerard anunciar a primeira mesa: hoje, na praça, o Rei paga a comida de Freixo. — Mandar Gerard anunciar a primeira grande mesa hoje, na praça, o Rei paga a comida de Freixo. E também, peço pro Mestre transformar em Quincy quem quiser. A mesa serve para isso. Dante desce até o povo, e atravessa a praça a pé, deixando que se aproximem. Aceito que a recompensa venha em sonho.",
+  "intent": {
+    "type": "social.ordem",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante manda Gerard anunciar a primeira grande mesa, hoje, na praça, com a comida de Freixo paga pelo Rei, e que à mesa quem quiser ser Quincy fale ao Rei; Dante desce da torre e atravessa a praça a pé, deixando o povo se aproximar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ordem aos próprios companheiros e compra paga à vista na feira. A mesa fica para o entardecer (comida para cerca de 2.100 bocas, 10 cobres por cabeça: 21.000 cobres, pagos por Pernida e Frida nas bancas). O povo se aproxima de Dante sem medo de papel da Coroa. Lorenz, da porta da capela, oferece por iniciativa própria as mesas de cavalete e os bancos da capela (eco da proclamação) e pergunta da cruz. A recompensa do marco fica para o sonho desta noite, como o jogador aceitou.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorenz",
+      "decision": "Sai da porta da capela, para diante de Dante e oferece, para a grande mesa, as mesas de cavalete e os bancos compridos da capela, que o povo usa nas festas de santo; depois, apertando os olhos para a cruz de cinco pontas no peito dele, pergunta, com pausa no meio, de que santo é aquela cruz",
+      "uses_knowledge": [
+        "K1764",
+        "K1734"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Emprestar as mesas e os bancos da capela para a grande mesa",
+          "Entender a cruz de cinco pontas antes de escrever ao bispo"
+        ],
+        "mood": "comovido e com medo do que a Igreja não conhece"
+      },
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -21000,
+      "reason": "comida da grande mesa de Freixo: cerca de 2.100 bocas a 10 cobres (rules/economy.json#items.refeicao_taberna, faixa 5–15), paga por Pernida e Frida nas bancas da feira"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "sentimento.loc_vila_freixo.aprovacao",
+      "value": 2,
+      "reason": "alcance:local"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "sentimento.loc_vila_freixo.devocao",
+      "value": 3,
+      "reason": "cena pública em Freixo: o Rei atravessa a praça a pé, no meio do povo, e paga a grande mesa"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0030",
+        "day": 162022,
+        "description": "A primeira grande mesa do Rei na praça de Freixo, para Freixo inteira; à mesa, quem quiser ser Quincy fala ao Rei",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_vila_freixo",
+          "actors": [
+            "pc_dante",
+            "npc_gerard",
+            "npc_pernida",
+            "npc_frida",
+            "npc_rolf",
+            "npc_lorenz"
+          ]
+        },
+        "at": "entardecer",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0031",
+        "day": 162022,
+        "description": "Aden vem ao sonho de Dante com a oferta do marco da fundação do Lichtreich",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_vila_freixo",
+          "actors": [
+            "npc_aden",
+            "pc_dante"
+          ]
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorenz",
+      "item": {
+        "belief": "Ouviu da porta da capela, ao pé da torre do sino, o discurso do homem alto de branco: Dante Silbern disse que a Coroa cedeu o Vale aos Quincy, que ser Quincy é escolha de adulto que jura e é aceito, que as dívidas com a Coroa foram perdoadas por pedido deles, proclamou o Império da Luz, o Lichtreich, disse que são contra a escravidão e desejou uma grande mesa em comunhão",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "discurso"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao pé da torre, Dante manda Gerard anunciar a primeira grande mesa: hoje, na praça, o Rei paga a comida de Freixo; e quem quiser ser Quincy, que venha falar ao Rei à mesa. Pernida pergunta para quantos; Frida diz que a feira não tem comida pronta para duas mil bocas antes do entardecer. Gerard sobe à torre e proclama, com o sino, a grande mesa do Rei ao entardecer, para Freixo inteira, e que à mesa quem quiser ser Quincy fale ao Rei",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden",
+        "npc_lorenz"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da torre do sino de Freixo, o gigante de armadura anunciou que hoje, ao entardecer, o Rei dá uma grande mesa na praça para Freixo inteira, por conta dele, e que à mesa quem quiser ser Quincy pode falar ao Rei",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "summary": "Dante entrega a Pernida 21.000 cobres para a comida da grande mesa, 10 por cabeça para cerca de 2.100 de Freixo; Pernida e Frida percorrem as bancas da feira comprando pão, nabo, cebola, toucinho, queijo, lentilha, cerveja e o que mais houver, pagando à vista, e chamam as mulheres das bancas para cozinhar na praça",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os de branco compraram a feira de Freixo inteira à vista, para a mesa do Rei",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce da torre e atravessa a praça a pé, devagar; o povo de Freixo se aproxima sem medo: tocam o manto branco dele, o carroceiro do vau diz que agora fica com o boi, crianças correm na frente; Rolf vai um passo atrás, de olho nas ruelas",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden",
+        "npc_gerard",
+        "npc_lorenz"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco atravessou a praça de Freixo a pé, no meio do povo, e deixou que tocassem nele",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Por iniciativa própria, o padre Lorenz oferece a Dante, para a grande mesa, as mesas de cavalete e os bancos compridos da capela de Freixo, que o povo usa nas festas de santo, e pergunta de que santo é a cruz de cinco pontas",
+      "witnesses": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "echo_of": "E000439",
+      "echo_kind": "oferta"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_lorenz"
+    ],
+    "time_label": "manhã do dia 23, na praça de Freixo, à porta da capela, com a grande mesa anunciada para o entardecer",
+    "situation": "Praça de Freixo, manhã do dia 23: Gerard anunciou da torre a primeira grande mesa do Rei ao entardecer, para Freixo inteira, e que à mesa quem quiser ser Quincy fale ao Rei; Frida e Pernida compram a feira com 21.000 cobres e as mulheres acendem fogo e trazem panelas; Dante atravessou a praça a pé no meio do povo e está à porta da capela, diante do padre Lorenz, que ofereceu as doze mesas de cavalete e os bancos da capela e perguntou de que santo é a cruz de cinco pontas",
+    "last_image": "O padre Lorenz à porta da capela, de mãos unidas e trêmulas, apertando os olhos para a cruz de cinco pontas no peito de Dante; atrás, a praça acendendo fogo e cheirando a cebola."
+  },
+  "menu": {
+    "options": [
+      "Responder a Lorenz sobre a cruz (escreva a resposta).",
+      "Aceitar as mesas e os bancos da capela e chamar Gerard e Rolf para levá-los à praça.",
+      "[Olhar do Rei] Ler Lorenz com o Vislumbre, que ainda mostra o peso das almas.",
+      "Seguir até as bancas, onde Frida e Pernida compram a comida da mesa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo · 🕰️ Dia 23 da primavera de K450, manhã · 📅 A grande mesa do Rei na praça (hoje, entardecer) · Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\n— Gerard.\n\nO gigante se vira tão depressa que a armadura amassada range nas juntas.\n\n— Anuncie a primeira grande mesa — diz Dante, baixo. — Hoje, nesta praça. O Rei paga a comida de Freixo. E quem quiser ser Quincy, que venha à mesa falar comigo.\n\nPor um instante, Gerard não diz nada, e isso nele é mais alto que um grito. Depois o rosto inteiro se abre.\n\n— Uma mesa! — Ele bate o punho no peito. — O Rei dá de comer ao reino no primeiro dia! Se isso não é milagre, a palavra não serve pra nada!\n\n— Para quantos? — Pernida já está olhando a praça, os muros, os telhados, contando com os olhos. — Todos?\n\n— Freixo inteira — diz Frida. Ela olha as bancas da feira, uma por uma, e as orelhas caídas se viram para lá antes do rosto. — Duas mil bocas, Rei, mais ou menos. A feira tem nabo, cebola, toucinho, queijo e cerveja de sobra. Pão assado pra tudo isso não tem antes do entardecer. Nem panela.\n\n— Então é ao entardecer — diz Gerard, como quem decide uma batalha.\n\nDante tira a bolsa do cinto e a põe na mão de Pernida. Pernida a pesa, de cima para baixo, duas vezes.\n\n— Quanto disso é a mesa?\n\n— Vinte e um mil cobres — diz Frida, antes de Dante. — Dez por cabeça. Dá e sobra, se a gente não deixar o queijeiro roubar no peso.\n\n— Por que o queijeiro roubaria no peso?\n\n— Porque é queijeiro.\n\nPernida pensa nisso, guarda a resposta e vai atrás dela para as bancas, com a bolsa apertada nas duas mãos.\n\n💰 −21.000 cobres para a comida da mesa (10 por cabeça, cerca de 2.100 de Freixo) · Dante: 1.336.185 cobres\n\nGerard sobe a escada da torre de dois em dois degraus, e a torre inteira sente cada um deles. Lá em cima, ele não toca o sino como de manhã. Dá três batidas largas, espaçadas, e espera o bronze calar entre uma e outra. Depois se debruça no parapeito, enorme contra o céu.\n\n— POVO DE FREIXO! HOJE, AO ENTARDECER, NESTA PRAÇA, O REI DÁ A PRIMEIRA GRANDE MESA DO LICHTREICH! PARA FREIXO INTEIRA! A COMIDA É POR CONTA DELE! — Ele toma ar, e a praça inteira toma junto. — E À MESA, QUEM QUISER SER QUINCY, QUE FALE AO REI!\n\nDessa vez a praça não demora. Uma mulher ri e cobre a boca. Dois rapazes do muro se olham, e um deles diz alguma coisa ao outro que ninguém ouve, por causa das palmas. As velhas da frente já discutem em voz alta quem tem o caldeirão maior.\n\nDante desce os dois degraus da torre e entra na praça a pé.\n\nNão abrem caminho para ele, e ele não pede. As pessoas se aproximam devagar, primeiro as crianças, que correm na frente e param a três passos, de boca aberta, olhando para o alto. Depois os adultos. Uma mão encosta no manto branco, perto do ombro, e se retira rápido como de brasa. Outra encosta e fica. Uma menina segura a barra do manto com o punho fechado e anda do lado dele um pedaço, sem dizer nada, até a mãe a puxar.\n\nO carroceiro do vau aparece na frente dele, de chapéu na mão, ainda vermelho da risada.\n\n— Fico com o boi, senhor. — A voz dele racha. — Fico com o boi.\n\nE vai embora antes que alguém o veja chorar.\n\nA anã das facas não se aproxima. Só acompanha Dante com os olhos da banca dela, de braços cruzados, e acena uma vez com a cabeça quando ele passa.\n\nRolf vem um passo atrás, a mão no cinto, olhando as ruelas por cima das cabeças. Quando um homem bêbado tropeça na direção de Dante, Rolf não faz nada além de olhar para ele. O homem se endireita sozinho e vai tropeçar para outro lado.\n\nNa borda do poço, Aden tira a mão do balde e sacode os dedos. As gotas caem na pedra e somem. Ele não abre os olhos quando Dante passa por ele, e não fala.\n\nDo outro lado da praça, as bancas já mudaram de cara. Frida vai na frente, apontando: aquilo, aquilo e aquilo, e não, aquilo não, que está velho. Pernida vem atrás pagando, de moeda em moeda, olhando cada vendedor no rosto como quem decifra. A mulher dos nabos não vende os nabos. Ela vira o cesto inteiro no chão, ao lado do poço, e começa a descascar ali mesmo, de joelhos. Duas vizinhas trazem uma panela de ferro do tamanho de uma roda de carroça, uma de cada lado. Alguém acende fogo. Antes de Dante chegar ao fim da praça, o cheiro de cebola na gordura já passou por ele.\n\nAo pé da torre, na porta da capela, um velho de batina cinza espera.\n\nÉ magro e um pouco curvado, com os cotovelos da batina remendados e um cordão branco na cintura. O cabelo branco ralo deixa a coroa da cabeça calva. O rosto é comprido, de pele fina e manchada de sol nas têmporas. Os olhos azul-desbotados se apertam para enxergar Dante, embora Dante já esteja perto. As mãos de dedos compridos e juntas grossas de frio estão unidas na frente do corpo, e tremem um pouco.\n\n— Senhor. — A voz é baixa e trêmula. Ele para no meio para achar a palavra. — Sou Lorenz. Cuido da... da capela. — Faz um gesto pequeno para a porta atrás dele. — A capela tem mesas de cavalete. E os bancos compridos, os das festas de santo. Doze mesas, se não contarmos a que está com a perna quebrada. São do povo. — Uma pausa. — Para a sua mesa, se o senhor quiser. O povo come melhor sentado.\n\nEle baixa os olhos. Depois os levanta, devagar, e os aperta para o peito de Dante, para a cruz de cinco pontas costurada no branco.\n\n— E eu... perdoe a pergunta de um velho. — As mãos apertam uma na outra. — Essa cruz, senhor. De cinco pontas. — Respira. — É de que santo?\n\nFreixo: aprovação 60 → 62 · devoção 10 → 13\n\n1. Responder a Lorenz sobre a cruz (escreva a resposta).\n2. Aceitar as mesas e os bancos da capela e chamar Gerard e Rolf para levá-los à praça.\n3. [Olhar do Rei] Ler Lorenz com o Vislumbre, que ainda mostra o peso das almas.\n4. Seguir até as bancas, onde Frida e Pernida compram a comida da mesa.\n5. Outra ação (descreva)",
+  "revision_after": 240,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 621,
+    "label": "K450 Primavera 23, 10:21"
+  },
+  "assigned": {
+    "events": [
+      "E000440",
+      "E000441",
+      "E000442",
+      "E000443"
+    ],
+    "knowledge": [
+      "K1743",
+      "K1744",
+      "K1745",
+      "K1746",
+      "K1747",
+      "K1748",
+      "K1749",
+      "K1750",
+      "K1751",
+      "K1752",
+      "K1753",
+      "K1754",
+      "K1755",
+      "K1756",
+      "K1757",
+      "K1758",
+      "K1759",
+      "K1760",
+      "K1761",
+      "K1762",
+      "K1763",
+      "K1764"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T12:32:00+00:00",
+  "seal": "8ff35aaf75a4148ab18e3ddf66e25636f60db5e71e600e181b0b48df233190b3"
+}

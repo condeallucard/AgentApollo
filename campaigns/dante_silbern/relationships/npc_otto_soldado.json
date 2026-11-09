@@ -1,0 +1,21 @@
+{
+  "from": "npc_otto_soldado",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Servir uma última vez a um senhor que vai na frente",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho, recebeu a ordem como de capitão e pôs os oito em fila"
+        }
+      ]
+    }
+  ]
+}

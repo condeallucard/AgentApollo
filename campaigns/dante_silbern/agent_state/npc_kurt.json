@@ -1,0 +1,33 @@
+{
+  "npc": "npc_kurt",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser mais que carregador de saca, e levar o irmão junto",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Proteger o irmão",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer os carregadores do vau",
+    "Levar o irmão junto"
+  ],
+  "mood": "eufórico",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Promete o vau inteiro e desce com Willi chamando os carregadores",
+    "uses_knowledge": [
+      "K1910"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

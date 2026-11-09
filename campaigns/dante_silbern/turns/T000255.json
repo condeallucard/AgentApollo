@@ -1,0 +1,111 @@
+{
+  "turn": "T000255",
+  "session": "S0006",
+  "base_revision": 251,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1366
+  },
+  "player_input": "OOC: Greta mude o dado e deixe como foi narrada com o gosto; Anke sobe para o gosto",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC do autor: Greta fica com o gosto como foi narrada, contra o dado (regra de mesa TR0008, porque o engine não aceita trocar o desire_match); Anke sobe para o gosto, como o dado dela já dizia (D000310: SIM), na ficha e na prosa do T000249; a ficha de Dante passa para o Silbern, onde ele dorme"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.build",
+      "value": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, cada um maior que a mão aberta de um homem, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
+      "reason": "retcon do autor: o dado do gosto deu SIM (D000310) e o build dizia seios pequenos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco e se abrem para os lados",
+        "size": "cada um maior que a mão aberta de um homem; no peito fino dela parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados",
+        "areolae": "largas como a boca de um copo, marrom-escuras como casca de carvalho molhada, franzidas e em relevo",
+        "nipples": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido"
+      },
+      "reason": "retcon do autor: o dado do gosto deu SIM (D000310) e o chest dizia pequenos"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0008",
+        "scope": "mundo",
+        "turn": "T000255",
+        "text": "Decisão do autor (2026-11-09, T000255): Greta (npc_greta) tem o gosto de Dante no grau SIM, como foi narrada no T000249 (seios extremamente grandes, cada um do tamanho de um pão redondo de dois quilos), contra o dado do engine (D000304: NÃO excepcional). O profile.desire_match dela guarda o dado até o engine aceitar a troca do autor (achado [DEV]); a narração, o build e o profile.chest seguem esta regra. Anke (D000310: SIM) teve o corpo corrigido para o gosto no mesmo turno."
+      },
+      "reason": "decisão do autor: Greta com o gosto, contra o dado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "Dante dorme no Silbern desde o T000254 (SCENE_LOCATION_MISMATCH)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: Greta fica com o gosto como foi narrada (regra de mesa TR0008); Anke sobe para o gosto na ficha e na prosa do T000249; a ficha de Dante passa para o Silbern.",
+  "event_amend": [
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "A lã parda do vestido cai reta sobre um peito pequeno e alto, dois montes pontudos e bem separados, com os bicos escuros marcando o pano.",
+      "new": "A lã parda do vestido não cai reta: o peito é alto e pesado, extremamente grande para o corpo fino dela, cada seio maior que a mão aberta de um homem, e o pano repuxa nas costuras dos lados, com os bicos escuros e grossos marcando a lã.",
+      "reason": "retcon:o dado do gosto de Anke deu SIM (D000310) e a ficha e a prosa a fizeram com seios pequenos; o autor mandou subir para o gosto (T000255)"
+    }
+  ],
+  "revision_after": 252,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1366,
+    "label": "K450 Primavera 23, 22:46"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T16:30:21+00:00",
+  "seal": "547541b8cbde078998f30e02d5c08c7f9b7e34722323ea806f7e03e8645f2519"
+}

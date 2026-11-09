@@ -1,0 +1,21 @@
+{
+  "from": "npc_greta",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Dar de comer ao Rei com as próprias mãos e uma vida melhor para os filhos",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho, é Quincy e saiu chamando a rua de baixo; prometeu ao Rei o primeiro pão"
+        }
+      ]
+    }
+  ]
+}

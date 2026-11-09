@@ -18,7 +18,7 @@
   "intentions": [
     "Segurar as almas do Elo quando caírem"
   ],
-  "mood": "calado, de mão na água",
+  "mood": "quieto, de mão na água",
   "reflections": [
     {
       "session": "S0001",
@@ -56,18 +56,18 @@
     "evita": "resolver o problema do filho por ele ou falar por cima da decisão dele",
     "oferece": "bênção pequena sem pedido, a voz em três batidas, e o coração e a mão (Gerard e Pernida) agindo no mundo"
   },
-  "last_appearance_turn": "T000234",
-  "static_decisions": 1,
-  "wants_checked": 162022,
+  "last_appearance_turn": "T000256",
+  "static_decisions": 0,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000231",
-    "decision": "Fecha a mão aberta no joelho quando o Silbern sobe e diz a Dante, em três batidas, que a casa veio antes do nome e que o povo vai lembrar o que ele disser agora",
+    "turn": "T000256",
+    "decision": "Responde ao filho que o arco vem primeiro, pelo Vale que fica sem os guardas da Coroa antes do verão; dá a bênção pela mão molhada no peito e volta a pôr a mão na água",
     "uses_knowledge": [
-      "K1567"
+      "K1909"
     ]
   },
   "next_initiative": {
     "day": 162023
   },
-  "last_blessing_turn": "T000222"
+  "last_blessing_turn": "T000252"
 }

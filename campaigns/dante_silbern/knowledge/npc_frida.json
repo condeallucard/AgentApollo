@@ -2109,6 +2109,494 @@
         "day": 162022,
         "turn": "T000231"
       }
+    },
+    {
+      "belief": "Na praça de Freixo, o homem alto de branco disse chamar-se Dante Silbern, que a Coroa deu o Vale aos Quincy, que todas as dívidas com a Coroa foram perdoadas por pedido deles, que ali agora é o Império da Luz, o Lichtreich, que eles são contra a escravidão e que um dia todos vão comer à mesma mesa",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "source": "witnessed",
+      "event": "E000439",
+      "confidence": "high",
+      "id": "K1740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000241"
+      }
+    },
+    {
+      "belief": "Da torre do sino de Freixo, o gigante de armadura anunciou que hoje, ao entardecer, o Rei dá uma grande mesa na praça para Freixo inteira, por conta dele, e que à mesa quem quiser ser Quincy pode falar ao Rei",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000440",
+      "confidence": "high",
+      "id": "K1749",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "Os de branco compraram a feira de Freixo inteira à vista, para a mesa do Rei",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000441",
+      "confidence": "high",
+      "id": "K1754",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "A tarde em Freixo vira cozinha: fogo e panelas na praça, Frida regateando, Pernida pagando e contando, as mulheres das bancas cozinhando; Elin desce da serra com o fardo de peles, vende na feira, olha o palácio branco da praça e fica para a grande mesa",
+      "about": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000446",
+      "confidence": "high",
+      "id": "K1776",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "A primeira grande mesa do Rei de branco na praça de Freixo: Freixo inteira comeu sentada, de graça, ao entardecer",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000447",
+      "confidence": "high",
+      "id": "K1783",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Na mesa do Rei, o gigante chamou quem quisesse ser Quincy, e seis de Freixo se levantaram",
+      "about": [
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000448",
+      "confidence": "high",
+      "id": "K1789",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco falou aos seis que se levantaram: ser Quincy é servir o Rei e ser cuidado por ele, ser família, e na família a lealdade vem primeiro; e serviu vinho a eles com a própria mão",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000450",
+      "confidence": "high",
+      "id": "K1800",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "Os seis bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida, e pelo Elo do Sangue sentem Gerard, Pernida e Frida; o saber do sangue chega a eles pelo vínculo",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000451",
+      "confidence": "high",
+      "id": "K1814",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "Dante devolve o olhar à elfa da serra, na ponta do banco; ela não desvia nem pisca; depois, do banco, sem se levantar, pergunta em poucas palavras o que foi que puxou a corda dela quando os seis beberam",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000453",
+      "confidence": "high",
+      "id": "K1840",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000251"
+      }
+    },
+    {
+      "belief": "Na mesa do Rei, mais dois de Freixo se levantaram para ser Quincy, e os seis disseram ao Rei quem eram e o que sabiam fazer",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000454",
+      "confidence": "high",
+      "id": "K1845",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000251"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco serviu vinho com a própria mão a mais dois que se levantaram: Rudi, o carpinteiro, e Lotte, da banca de cebola",
+      "about": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "source": "witnessed",
+      "event": "E000456",
+      "confidence": "high",
+      "id": "K1862",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Rudi e Lotte bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida e, pelo Elo do Sangue, Gerard, Pernida, Frida e os seis de Freixo; o saber do sangue chega a eles pelo vínculo",
+      "about": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "source": "witnessed",
+      "event": "E000457",
+      "confidence": "high",
+      "id": "K1878",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Os dois novos beberam o vinho do Rei e pararam um instante, como os seis antes deles; o velho lanceiro os pôs na fila com os outros",
+      "about": [
+        "npc_rudi",
+        "npc_lotte",
+        "npc_otto_soldado",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000458",
+      "confidence": "high",
+      "id": "K1892",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Na grande mesa, o Rei de branco disse à elfa da serra que não erra flecha nem pontaria; ela pôs uma flecha diante dele e o desafiou a mostrar",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000459",
+      "confidence": "high",
+      "id": "K1906",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco pegou o arco da elfa da serra, disse que tinha matado sozinho cinco monstros rank S e, da praça, com uma flecha só, arrancou em luz azul a ponta do pico da serra, que ficou cortado reto",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000461",
+      "confidence": "high",
+      "id": "K1926",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na praça de Freixo, o gigante dos Quincy proclamou que o Rei matou cinco wyverns de caverna rank S num só fôlego, e o espadachim de placa disse que estava lá",
+      "about": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000462",
+      "confidence": "high",
+      "id": "K1941",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "O Rei devolveu o arco à elfa da serra, inteiro, e ela pediu que ele a ensinasse",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000463",
+      "confidence": "high",
+      "id": "K1958",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Da praça de Freixo, o Rei de branco cantou e o pico da serra voltou a crescer como era, e a luz azul se apagou",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000464",
+      "confidence": "high",
+      "id": "K1973",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "Dante diz à elfa: se quiser, é só virar Quincy; ou apareça no Silbern quando quiser. Elin responde que jurar, não; que o palácio fica embaixo da porta dela; e que vai quando ela quiser; sai pela encosta",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000465",
+      "confidence": "high",
+      "id": "K1989",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "O Rei mandou os oito novos Quincy para casa e disse que quem quisesse entrar viesse",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "source": "witnessed",
+      "event": "E000466",
+      "confidence": "high",
+      "id": "K2004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "Pela sombra de Dante, os cinco descem ao Silbern, ainda só pedra branca, sem porta nem móvel; Gerard dorme na capa, rindo; Pernida conta as salas e perde a conta; Rolf vigia sentado no batente com a espada nos joelhos; Frida deita perto do degrau do Rei; Dante dorme na pedra",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000468",
+      "confidence": "high",
+      "id": "K2030",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "Pelo Elo, na mesma hora, Frida e os oito de Freixo sentem, dormindo, uma brasa azul-branca do tamanho de uma semente no meio da palma da mão, zumbindo baixo como corda esticada; Lotte fecha a mão sem acordar",
+      "about": [
+        "npc_frida",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "source": "witnessed",
+      "event": "E000471",
+      "confidence": "high",
+      "id": "K2037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000256"
+      }
     }
   ]
 }

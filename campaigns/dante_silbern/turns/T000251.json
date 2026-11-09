@@ -1,0 +1,257 @@
+{
+  "turn": "T000251",
+  "session": "S0006",
+  "base_revision": 247,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1081
+  },
+  "player_input": "Devolver o olhar para a elfa da serra. Perguntar se mais alguém quer, e perguntar aos seis nome, ofício e o que sabem fazer.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante devolve o olhar à elfa da serra; pergunta à mesa se mais alguém quer ser Quincy; pergunta aos seis nome, ofício e o que sabem fazer"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6-2",
+      "mode": "normal",
+      "dice": [
+        4
+      ],
+      "kept": 4,
+      "modifier": -2,
+      "total": 2,
+      "source": "engine",
+      "purpose": "quantos mais de Freixo se levantam quando o Rei pergunta se mais alguém quer (abaixo de 1: ninguém)",
+      "why": "a praça viu os seis pararem como quem ouve um sino: uns ficam com medo, outros com vontade; o primeiro chamado já levou os mais decididos",
+      "log_id": "D000313",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Sem teste: conversa. A elfa sustenta o olhar e pergunta do banco o que puxou a corda dela. Dois mais de Freixo se levantam (1d6-2 = 2) e esperam; os seis dizem nome, ofício e o que sabem fazer; Otto conta que perdeu a orelha numa escaramuça na fronteira quando era lanceiro da Coroa.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elin",
+      "decision": "Sustenta o olhar do Rei sem piscar, por orgulho; depois, do banco e sem se levantar, pergunta em três palavras o que foi aquilo que puxou a corda dela",
+      "uses_knowledge": [
+        "K1825"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Saber o que puxou a corda dela",
+          "Não jurar a ninguém"
+        ],
+        "mood": "intrigada, de pé atrás"
+      }
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "Diz o nome e o do irmão, que carregam saca no vau desde os doze, e que aguenta peso e briga de feira",
+      "uses_knowledge": [
+        "K1832"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_willi",
+      "decision": "Diz só o nome e que faz as contas da família de cabeça, sem errar um cobre",
+      "uses_knowledge": [
+        "K1833"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Diz o nome, que assa o pão de meia Freixo no forno grande da rua de baixo, e que amanhã cedo o primeiro pão do forno é do Rei",
+      "uses_knowledge": [
+        "K1834"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_otto_soldado",
+      "decision": "Diz o nome, que foi lanceiro da Coroa até perder a orelha esquerda numa escaramuça na fronteira, que cuida do pomar do pai e ensina lança aos rapazes de Freixo por cerveja",
+      "uses_knowledge": [
+        "K1835"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_gunda",
+      "decision": "Diz o nome e o ofício em dois grunhidos: cuteleira, faz as facas de metade do Vale; olha as mãos do Rei e diz que ele não carrega faca nenhuma",
+      "uses_knowledge": [
+        "K1836"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_anke",
+      "decision": "Diz o nome depressa, que é mestra do curtume perto do rio e faz couro de qualquer bicho, de bota a arreio",
+      "uses_knowledge": [
+        "K1837"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante devolve o olhar à elfa da serra, na ponta do banco; ela não desvia nem pisca; depois, do banco, sem se levantar, pergunta em poucas palavras o que foi que puxou a corda dela quando os seis beberam",
+      "witnesses": [
+        "npc_aden",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta à mesa se mais alguém quer ser Quincy; dois mais de Freixo se levantam e esperam atrás dos seis. Depois pergunta aos seis o nome, o ofício e o que sabem fazer: Kurt e Willi, irmãos, carregam saca no vau, Kurt briga e aguenta peso, Willi faz conta de cabeça; Greta assa o pão de meia Freixo no forno grande da rua de baixo; Otto foi lanceiro da Coroa, perdeu a orelha numa escaramuça na fronteira, cuida do pomar e ensina lança aos rapazes; Gunda é cuteleira e faz as facas de metade do Vale; Anke é mestra do curtume perto do rio e faz couro de qualquer coisa",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na mesa do Rei, mais dois de Freixo se levantaram para ser Quincy, e os seis disseram ao Rei quem eram e o que sabiam fazer",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "time_label": "anoitecer do dia 23, na grande mesa da praça de Freixo",
+    "situation": "Praça de Freixo, anoitecer do dia 23: na grande mesa, os seis novos Quincy (Kurt e Willi, Greta, Otto, Gunda, Anke) disseram ao Rei nome, ofício e o que sabem fazer; Greta prometeu a Dante o primeiro pão do forno amanhã cedo; dois mais de Freixo (um carpinteiro ruivo e uma mulher de tranças louras da banca de cebolas) se levantaram para ser Quincy e esperam atrás dos seis, ainda sem beber; Elin, sentada na ponta do banco, sustentou o olhar de Dante e perguntou o que puxou a corda dela; a pergunta espera a resposta do Rei",
+    "last_image": "A elfa da serra na ponta do banco, a mão da corda erguida um palmo, fechada em volta de nada, os olhos cinza-prata em Dante; atrás dos seis, os dois novos de pé esperando."
+  },
+  "menu": {
+    "options": [
+      "Responder à elfa da serra o que puxou a corda dela (escreva a resposta).",
+      "Chamar os dois que se levantaram agora e dar o vinho a eles também.",
+      "Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.",
+      "Encerrar o dia e recolher-se para dormir (o sonho com Aden)."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo, na grande mesa · 🕰️ Dia 23 da primavera de K450, anoitecer · 📅 Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\nDante devolve o olhar.\n\nNão há pressa nele. Por cima das mesas, das cabeças e da fumaça das panelas, os olhos dele encontram os cinza-prata na ponta do banco e ficam ali.\n\nA elfa não desvia. Também não pisca. Fica com o queixo fino um pouco erguido, as três argolinhas de prata pegando o fogo, o polegar parado na corda do arco, como quem sustenta a mira por orgulho e não por coragem. Passa o tempo de três fôlegos. O de Pernida chega até ela pelo meio da praça, e ela nem olha.\n\nDante vira o rosto para a mesa.\n\n— Mais alguém quer?\n\n🎲 1d6-2 = 2 · quantos mais se levantam\n\nA praça hesita. Viu os seis pararem como quem ouve um sino, e uma parte dela recuou no banco. Mas um carpinteiro ruivo de avental de serragem empurra a caneca para o meio da mesa e se levanta. Do outro lado, uma mulher de tranças louras da banca de cebolas solta a mão da vizinha, que tenta segurá-la, e se levanta também. Os dois vêm pelo corredor das mesas e param atrás dos seis, sem dizer nada.\n\n— Dois! — Gerard aponta do banco, como quem conta inimigos caídos. — OITO!\n\nDante volta aos seis.\n\n— Digam o nome. O ofício. E o que sabem fazer.\n\n— Kurt. — O mais alto ri antes de terminar. — E esse é o Willi, meu irmão. A gente carrega saca no vau desde os doze. Eu aguento duas sacas de cinquenta quilos de uma vez. E brigo, se precisar. Feira, vau, taverna.\n\n— Willi. — O mais novo fala baixo e devagar. — Faço as contas da casa. De cabeça. Nunca errei um cobre.\n\n— Greta. — A padeira ri pelo nariz antes de responder, e a farinha sobe do avental. — O pão de meia Freixo sai do meu forno, o grande da rua de baixo. Sei fazer pão, sopa e gente comer. — Olha o Rei de frente, de mãos na cintura. — Amanhã cedo, o primeiro pão do forno é seu.\n\nO grisalho dá meio passo à frente, reto, como quem se apresenta ao capitão.\n\n— Otto. Lanceiro da Coroa por dezenove anos. — Toca, sem pensar, o lado esquerdo da cabeça, onde a orelha não está e a pele ficou lisa e repuxada. — Esta ficou na fronteira, numa escaramuça de nada, na ponta da lança de um homem que eu nem vi. Voltei para o pomar do meu pai. Ensino lança aos rapazes de Freixo por cerveja. Sei ficar de pé numa fileira quando todo mundo quer correr.\n\n— Gunda. — A anã fala pelo nariz, de braços cruzados. — Cuteleira. Faço as facas de metade do Vale. — Os olhos verde-escuros descem do rosto do Rei para as mãos dele e ficam ali um tempo. — O senhor não carrega faca nenhuma.\n\n— Anke. — A meia-elfa fala depressa e baixo, olhando para as próprias mãos manchadas, que desta vez não esconde. — Mestra do curtume, perto do rio. Faço couro de qualquer bicho. Bota, arreio, gibão. Qualquer coisa.\n\nPernida escuta tudo de perto, repetindo os nomes baixinho, um por um, como quem guarda moedas no bolso. Gerard escuta de cima do banco e, a cada nome, abre a boca para proclamar e Frida o puxa pelo cinto antes que ele consiga.\n\nEntão a voz vem da ponta do banco.\n\nÉ baixa e clara, com um sotaque de floresta do sul, e atravessa a praça sem esforço, como uma flecha atravessa o ar parado. A elfa não se levantou. Continua sentada, de frente para Dante, com a mão da corda erguida um palmo, os dedos calejados ainda fechados em volta de nada.\n\n— Puxou a corda. — Uma pausa curta. — Daqui. — Os olhos cinza-prata não saem dos dele. — O que foi aquilo?\n\n1. Responder à elfa da serra o que puxou a corda dela (escreva a resposta).\n2. Chamar os dois que se levantaram agora e dar o vinho a eles também.\n3. Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.\n4. Encerrar o dia e recolher-se para dormir (o sonho com Aden).\n5. Outra ação (descreva)",
+  "revision_after": 248,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1101,
+    "label": "K450 Primavera 23, 18:21"
+  },
+  "assigned": {
+    "events": [
+      "E000453",
+      "E000454"
+    ],
+    "knowledge": [
+      "K1838",
+      "K1839",
+      "K1840",
+      "K1841",
+      "K1842",
+      "K1843",
+      "K1844",
+      "K1845",
+      "K1846",
+      "K1847",
+      "K1848",
+      "K1849",
+      "K1850",
+      "K1851",
+      "K1852",
+      "K1853",
+      "K1854",
+      "K1855",
+      "K1856"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T14:30:15+00:00",
+  "seal": "afc7b5f28e75535f0afef7b06de3ca62fd88f410ce4ce0e8cd797c9e3d3625c1"
+}

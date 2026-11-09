@@ -15,9 +15,9 @@
     }
   ],
   "intentions": [
-    "Guardar a praça enquanto o Rei fala"
+    "Medir o serviço dos Quincy até o fim da primavera"
   ],
-  "mood": "alerta, sem tirar os olhos das ruelas",
+  "mood": "acordado, de guarda",
   "trajectory": {
     "procura": "medir o serviço dos Quincy até o fim da primavera antes de dar a resposta de lealdade",
     "evita": "disputar prestígio por passatempo e prometer o que não vai cumprir",
@@ -26,12 +26,12 @@
   "next_initiative": {
     "day": 162024
   },
-  "wants_checked": 162022,
+  "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000231",
-    "decision": "Fica encostado no poço com a mão perto da espada, de olho em todas as ruelas enquanto a praça enche; ninguém empurra nem corre",
+    "turn": "T000256",
+    "decision": "Vigia a noite inteira no batente do Silbern sem pedir troca e vê o vale clarear",
     "uses_knowledge": [
-      "K1373"
+      "K1907"
     ]
   },
   "static_decisions": 0,
@@ -43,7 +43,7 @@
     "nonlethal": true,
     "finish": "rendição ou incapacidade"
   },
-  "last_appearance_turn": "T000231",
+  "last_appearance_turn": "T000256",
   "location_note": "na cidade, por conta própria",
   "reflections": [
     {

@@ -21,9 +21,9 @@
     }
   ],
   "intentions": [
-    "Ficar perto do Rei no degrau enquanto ele fala"
+    "Dormir perto do Rei no Silbern"
   ],
-  "mood": "de orelhas em pé, com o peito apertado",
+  "mood": "perto do Rei",
   "trajectory": {
     "procura": "um lugar no Lichtreich pelo próprio trabalho, perto do Rei, sem pedir dele mais do que ele dá",
     "evita": "graduação que não tem e parecer mais do que é",
@@ -31,14 +31,14 @@
   },
   "wants_checked": 162022,
   "last_decision": {
-    "turn": "T000231",
-    "decision": "Abre caminho até o degrau da capela, debaixo da torre, e espera ali o Rei, de orelhas viradas para o norte",
+    "turn": "T000254",
+    "decision": "Enrola o casaco como travesseiro perto do degrau onde o Rei deita, sem perguntar se pode",
     "uses_knowledge": [
-      "K1396"
+      "K1906"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000231",
+  "last_appearance_turn": "T000256",
   "next_initiative": {
     "day": 162025
   },

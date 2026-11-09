@@ -1,0 +1,84 @@
+{
+  "turn": "T000245",
+  "session": "S0006",
+  "base_revision": 241,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 621
+  },
+  "player_input": "OOC: ninguém precisa de lealdade extrema; Dante dá o sangue a quem quiser, e quem não for leal eventualmente morre, porque Yhwach precisa dar os poderes dele",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0002].text",
+      "value": "Adesão Quincy por concessão de Dante: o sangue vai a quem quiser, adulto e com consentimento; não pede lealdade prévia (decisão do jogador em 2026-11-09, T000245, que substitui a exigência de lealdade extrema prévia de T000110). Candidatos ouvem o compromisso e escolhem aderir sem divulgação antecipada de Fragmento, sangue, Letra ou mecanismo da transformação. Os segredos e o saber correspondente chegam depois do ingresso pelo vínculo de sangue/alma; apenas conteúdo definido ou transmitido é registrado em knowledge, nunca onisciência. A lealdade se cobra depois, pela TR0007. Nascimento pela linhagem segue a transposição vigente.",
+      "reason": "OOC do jogador, 2026-11-09: sangue para quem quiser"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0005].text",
+      "value": "Quem mora no Vale do Freixo é cidadão do Lichtreich, não súdito: tem a própria vida, casa, trabalho e escolha. Ser Quincy (o sangue de Dante) segue a TR0002: adulto e com consentimento; morar no Vale não obriga a jurar nem a receber o sangue. Decisão do jogador em 2026-11-08, antes do discurso de Dante na praça de Freixo; a TR0002 mudou em 2026-11-09.",
+      "reason": "OOC do jogador, 2026-11-09: a TR0002 não pede mais lealdade prévia"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0007].text",
+      "value": "O sangue de Dante prende quem o recebe. Yhwach precisa dar os poderes dele: Dante dá o sangue a quem quiser (TR0002), sem lealdade prévia, e a lealdade se cobra depois. Quem receber o sangue e não for leal, cedo ou tarde, tem o poder puxado de volta pelo Rei (Auswählen) e morre. Cânone Bleach: o Auswählen toma o reiryoku e o Schrift do Quincy, e o tomado perece (gm/research/quincy_canone.md §1.3); a campanha antiga Dante Silverhawk tinha a mesma regra. Não fere a ferida M0001: o juramento de Dante é nunca tomar de quem confia nele sem consentimento, e o desleal já rompeu a confiança. Decisão do jogador em 2026-11-09, antes da grande mesa de Freixo.",
+      "reason": "OOC do jogador, 2026-11-09: corrige o T000244, que manteve a lealdade prévia sem o jogador decidir"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: TR0002 mudada (o sangue vai a quem quiser, adulto e com consentimento, sem lealdade prévia); TR0007 corrigida (quem não for leal, cedo ou tarde, tem o poder puxado de volta e morre); TR0005 acompanha.",
+  "revision_after": 242,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 621,
+    "label": "K450 Primavera 23, 10:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T12:39:37+00:00",
+  "seal": "90aad75b4ac7f40f15fbb62f75174068b4fbba659e8facd4f84ae197dd1e3cda"
+}

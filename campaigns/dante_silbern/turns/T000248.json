@@ -1,0 +1,146 @@
+{
+  "turn": "T000248",
+  "session": "S0006",
+  "base_revision": 244,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1051
+  },
+  "player_input": "OOC: retrato sem deformação, sem cicatriz e sarda por padrão; Elin com argolas de prata (osso só de tribo), ombro normal, sem cicatriz; o peito descrito sem evasão",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.appearance",
+      "value": "Elfa de cabelo verde-claro, da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco; orelhas longas e pontudas, com três argolinhas de prata na esquerda; pele clara, bronzeada de serra no rosto e nos braços; rosto anguloso de maçãs altas e queixo fino; sobrancelhas retas, verde-escuras; olhos cinza-prata, muito parados, que piscam pouco; boca fina que quase não se mexe quando fala",
+      "reason": "retcon do jogador: argolas de prata (osso só de tribo), sem cicatriz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.build",
+      "value": "1,75 m, comprida, de cintura muito fina e costas retas e fortes de puxar arco; seios altos e pesados, extremamente grandes para uma elfa, cada um maior que a mão aberta de um homem, que enchem o gibão curto de couro até os cordões repuxarem e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braços longos e secos, de músculo comprido; quadris estreitos de elfa; pernas compridas e firmes de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+      "reason": "retcon do jogador: sem ombro e braço deformados"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.body",
+      "value": "Pele clara, bronzeada só no rosto, nos braços e nas canelas, e muito branca onde a roupa cobre; a faixa de linho deixa uma marca vermelha em volta do peito, que some devagar quando ela a solta; ventre liso e duro, com a linha dos músculos à vista; costas retas e fortes; coxas compridas e firmes; pelos verde-claros, ralos e finos, entre as pernas",
+      "reason": "retcon do jogador: sem ombro deformado e sem cicatriz; o peito mora no profile.chest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.marks",
+      "value": [
+        "três argolinhas de prata na orelha esquerda",
+        "cheira a resina de teixo e a fumaça de lenha de pinho",
+        "passa o polegar devagar pela corda do arco quando está pensando"
+      ],
+      "reason": "retcon do jogador: marcas de famílias diferentes (adorno, cheiro, gesto), sem cicatriz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.appearance",
+      "value": "Meia-elfa: cabelo cor de palha, liso e grosso, preso numa trança única que bate na cintura, com dois fios brancos nas têmporas; orelhas compridas e meio pontudas, que ela não esconde; pele clara, corada de sol no nariz e nos ombros; rosto comprido de queixo firme; olhos verde-musgo, fundos, com pés de galinha de quem aperta a vista no campo; boca larga que sorri pouco e de lado",
+      "reason": "pedido do jogador (T000248): sem sardas e cicatriz por padrão; Liesel ainda não apareceu a Dante"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.marks",
+      "value": [
+        "dois fios brancos nas têmporas, numa trança cor de palha",
+        "a vara de marcar terreno, de freixo, sempre à mão",
+        "termina a frase antes de ouvir a resposta, com as vogais compridas do campo"
+      ],
+      "reason": "pedido do jogador: marcas de famílias diferentes (cabelo, objeto, voz), sem cicatriz nem sarda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.body",
+      "value": "Rosto, braços e colo queimados de sol até a linha do corpete; abaixo, pele muito clara, quase branca; ventre liso e seco, com a marca rosada do corpete na cintura; costas magras de ombros largos, com as escápulas aparecendo; pelos cor de palha, ralos, entre as pernas",
+      "reason": "pedido do jogador: sem sardas nem cicatriz; o peito mora no profile.chest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "firmes e redondos, altos, de base estreita, que quase não se mexem quando ela anda",
+        "size": "médios: cada um cabe inteiro na mão de um homem, enchendo a concha da palma",
+        "areolae": "pequenas como uma moeda de cobre, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas, quase rentes à pele",
+        "nipples": "pequenos, rosados e curtos; endurecem logo com o frio da manhã ou com o pano áspero do corpete"
+      },
+      "reason": "leva 120: o peito no campo próprio, pelas quatro perguntas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: retrato de Elin corrigido (argolas de prata, sem cicatriz, sem ombro deformado, o peito descrito de forma concreta; errata no T000246); Liesel, que ainda não apareceu, sem sardas nem cicatrizes.",
+  "event_amend": [
+    {
+      "turn": "T000246",
+      "field": "narrative",
+      "old": "É alta e comprida, de cabelo verde-claro da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco. As orelhas são longas e pontudas, e a esquerda tem três argolas de osso. A pele é clara e bronzeada só no rosto e nos braços. O rosto é anguloso, de maçãs altas, com uma cicatriz curta e branca cortando a sobrancelha direita. Os olhos cinza-prata são muito parados e piscam pouco. O gibão curto de couro de cervo, verde-musgo e sem mangas, força os cordões no peito, apesar da faixa de linho que ela usa por baixo para a corda do arco não pegar. As costas são fortes, a cintura é muito fina, e o ombro direito é mais grosso que o esquerdo. O arco longo de teixo e a aljava de penas cinzentas vão por cima de tudo.",
+      "new": "É alta e comprida, de cabelo verde-claro da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco. As orelhas são longas e pontudas, e a esquerda tem três argolinhas de prata. A pele é clara, bronzeada só no rosto e nos braços. O rosto é anguloso, de maçãs altas e queixo fino, e os olhos cinza-prata são muito parados e piscam pouco. O gibão curto de couro de cervo, verde-musgo e sem mangas, mal fecha no peito: os seios são altos e pesados, cada um maior que a mão aberta de um homem, e mesmo achatados pela faixa de linho que ela usa por baixo para a corda do arco não pegar, enchem o couro até os cordões repuxarem nos ilhoses, com o vale fundo entre os dois aparecendo na abertura do gibão. A cintura, logo abaixo, é muito fina, e as costas são retas e fortes de puxar arco. O arco longo de teixo e a aljava de penas cinzentas vão por cima de tudo, e ela cheira a resina e a fumaça de pinho.",
+      "reason": "retcon:o jogador pediu o retrato de Elin sem deformação (ombro), sem cicatriz e com argolas de prata em vez de osso, e o peito descrito de forma concreta"
+    }
+  ],
+  "revision_after": 245,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1051,
+    "label": "K450 Primavera 23, 17:31"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T13:30:18+00:00",
+  "seal": "922254a72e6748f94899929fb146b20b39edf815bdf51fe7109067b41089adfc"
+}

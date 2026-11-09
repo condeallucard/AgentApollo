@@ -1,0 +1,38 @@
+{
+  "npc": "npc_gunda",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o ofício seja respeitado",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que ninguém seja vendido no Vale",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer quem trabalha com as mãos",
+    "Servir o Rei"
+  ],
+  "mood": "seca e decidida",
+  "trajectory": {
+    "procura": "o Rei de perto, pelas mãos e pelo que ele faz; ela mesma decide quando e onde se aproxima, sem esperar convite",
+    "evita": "conversa comprida e lisonja",
+    "oferece": "aço: as facas mais bem feitas do Vale, e a palavra seca dela"
+  },
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Acena curto e vai para a rua dos ofícios, sem discurso",
+    "uses_knowledge": [
+      "K1914"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

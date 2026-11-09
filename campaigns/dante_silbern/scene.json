@@ -1,32 +1,33 @@
 {
-  "location": "loc_vila_freixo",
-  "time_label": "manhã do dia 23, na praça de Freixo, ao pé da torre do sino, com o Silbern de pé na serra",
+  "location": "loc_palacio_silbern",
+  "time_label": "primeira luz do dia 24, no salão do Silbern",
   "present": [
     "pc_dante",
-    "npc_frida",
     "npc_gerard",
     "npc_pernida",
     "npc_rolf",
+    "npc_frida",
     "npc_aden"
   ],
-  "situation": "Praça de Freixo, manhã do dia 23: o Silbern acabou de subir branco no ombro de pedra da serra ao norte; Gerard tocou o sino e anunciou que o Rei vai falar; centenas de pessoas de Freixo encheram a praça, os muros e os telhados e esperam em silêncio; Dante está ao pé da torre do sino, com Gerard um passo atrás; o discurso é do jogador",
+  "situation": "Silbern, primeira luz do dia 24: Dante acorda depois do sonho em que aceitou o arco (Distribuição da Alma estágio 3: todo portador do Fragmento com a flecha de luz). Gerard ronca, Frida dorme com a mão fechada, Rolf vigiou a noite no batente, Pernida conta salas. Em Freixo, os oito chamaram gente a noite inteira, e cerca de 300 adultos vêm à praça de manhã pedir o vinho.",
   "recent": [
-    "Manhã do dia 23: Berta assume a cozinha, Frida treina com Gerard, Aden dá uma bênção pequena, e o armeiro Udo oferece uma ombreira nova a Gerard",
-    "Dante diz a Gerard que a ombreira é dele e que, se quiser, vai buscá-la ele mesmo pela sombra; Gerard aceita o aço de Udo, que tira a medida e marca o dia 26. Berta fica com a casa fechada. Os Quincy partem pelo Schatten: Gerard e Pernida pela sombra deles, Frida e Rolf dentro da sombra de Dante, até o arco da ponte quebrada de Freixo",
-    "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam",
-    "Dante sobe do vau ao mercado de Freixo sem dizer quem é, com Gerard, Pernida, Frida e Rolf, para ver de perto as pessoas que pesam (refeito depois do retcon do T000229)",
-    "Dante manda Gerard tocar o sino para chamar Freixo à praça, ergue o Silbern com magia de terra no ombro de pedra da serra e volta à praça para falar"
+    "Dante devolve o olhar à elfa da serra; pergunta à mesa se mais alguém quer ser Quincy; pergunta aos seis nome, ofício e o que sabem fazer",
+    "Dante chama os dois que se levantaram e lhes dá o vinho com a gota do sangue, como aos seis; depois responde à elfa da serra: não erra flecha nem pontaria; não puxou a corda de ninguém, eles já estavam apontados a ele",
+    "Dante aceita o desafio da elfa: tira dela o arco e a aljava (bons velhos tempos), pega a flecha dela na mesa, vai até a ponta do banco de onde ela saiu e, puxando a corda, diz que hoje vão entender por que matou cinco monstros rank S sozinho; declara o alvo, o pico da serra, e atira. Depois devolve o arco: só não fez mais porque quebraria o arco dela, bom para quem caça na floresta",
+    "Dante refaz com terra o pico da serra (não era para deformar assim); diz à elfa que, se quiser, é só virar Quincy, ou aparecer no Silbern quando quiser; manda os oito para casa, cidadãos como antes e agora Quincy, e diz que podem trazer mais gente; leva os quatro ao Silbern pela sombra e vai dormir: Aden vem ao sonho com a oferta do marco da fundação",
+    "No sonho, Dante pergunta a Aden qual das duas ofertas o Lichtreich precisa primeiro e aceita a resposta: o arco (Distribuição da Alma, estágio 3: todo portador do Fragmento com a flecha de luz). Dorme até a primeira luz no Silbern"
   ],
-  "last_image": "Centenas de pessoas na praça de Freixo, viradas para Dante ao pé da torre do sino, esperam em silêncio; atrás delas, o Silbern branco na serra.",
+  "last_image": "A primeira luz cinzenta na janela alta do salão branco; Frida dormindo com a mão fechada junto do peito; Rolf no batente, de olhos abertos, olhando o vale; lá embaixo, a fumaça do forno grande de Freixo.",
   "pending_menu": {
     "options": [
-      "Subir na mureta do poço, onde a praça inteira o vê, e falar (escreva o discurso).",
-      "Falar de onde está, ao pé da torre do sino, com Gerard atrás (escreva o discurso).",
-      "Deixar o silêncio durar até a praça calar por completo, e só então falar (escreva o discurso)."
+      "Descer à praça com os quatro e receber os de Freixo que vierem pedir o vinho.",
+      "Chamar os oito ao Silbern pelo Elo e mostrar a eles a flecha de luz.",
+      "Começar o Silbern por dentro: portas, água e móveis (diga como).",
+      "Ir a Salgueiro conhecer a regedora Liesel."
     ],
-    "free": "4. Outra ação (descreva)",
-    "served_turn": "T000234"
+    "free": "5. Outra ação (descreva)",
+    "served_turn": "T000256"
   },
   "pending_question": null,
-  "updated_turn": "T000240"
+  "updated_turn": "T000258"
 }

@@ -1,0 +1,33 @@
+{
+  "npc": "npc_rudi",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Construir uma coisa que dure mais que ele",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Não ficar sozinho com a oficina",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer os de ofício de madeira",
+    "Servir o Rei"
+  ],
+  "mood": "calado, com propósito",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Mede o chão com o palmo sem perceber e vai às oficinas",
+    "uses_knowledge": [
+      "K1916"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

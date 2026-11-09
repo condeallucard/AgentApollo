@@ -16,7 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Fazer a vigia de Ponte Alta com os doze voluntários"
+    "Levar a conta da guarda a quem mandar no Vale"
   ],
-  "mood": "cansado, de olho no vau"
+  "mood": "cansado, fazendo conta",
+  "wants_checked": 162022,
+  "next_initiative": {
+    "day": 162026
+  },
+  "last_decision": {
+    "turn": "T000241",
+    "decision": "Conta na vigia de Ponte Alta os doze voluntários, as lanças e o que falta, e escreve a conta do soldo de uma guarda de verdade para levar a quem mandar no Vale",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0
 }

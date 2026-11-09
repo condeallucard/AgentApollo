@@ -1,0 +1,73 @@
+{
+  "turn": "T000244",
+  "session": "S0006",
+  "base_revision": 240,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 621
+  },
+  "player_input": "OOC: o sangue pede lealdade extrema prévia porque Dante quer ser um rei bom; depois de receber, quem trair pode ter o poder puxado de volta pelo Rei e morre (como na Dante Silverhawk)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0007",
+        "scope": "mundo",
+        "turn": "T000244",
+        "text": "O sangue de Dante prende quem o recebe. A lealdade extrema prévia da TR0002 é escolha de Dante, porque ele quer ser um rei bom, e não é a única garantia: depois de receber o sangue, quem trair o Rei pode ter o poder puxado de volta por ele (Auswählen), e quem perde o poder assim morre. Cânone Bleach: o Auswählen toma o reiryoku e o Schrift do Quincy, e o tomado perece (gm/research/quincy_canone.md §1.3); a campanha antiga Dante Silverhawk tinha a mesma regra. Não fere a ferida M0001: o juramento de Dante é nunca tomar de quem confia nele sem consentimento, e o traidor já rompeu a confiança. Decisão do jogador em 2026-11-09, antes da grande mesa de Freixo."
+      },
+      "reason": "OOC do jogador, 2026-11-09"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: regra de mesa TR0007 gravada (o sangue prende: quem trai pode ter o poder puxado de volta pelo Rei, e morre). A TR0002 segue: lealdade extrema prévia para receber.",
+  "revision_after": 241,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 621,
+    "label": "K450 Primavera 23, 10:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T12:36:38+00:00",
+  "seal": "7c1536129f1fcf163bc53f5441e7b4b58946b3213a338642d0a892cb299dd88e"
+}

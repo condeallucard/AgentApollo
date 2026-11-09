@@ -1,0 +1,21 @@
+{
+  "from": "npc_anke",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Um lugar onde não seja a meia de nada",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho, ouviu que é família e não escondeu mais as mãos"
+        }
+      ]
+    }
+  ]
+}

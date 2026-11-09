@@ -1,0 +1,98 @@
+{
+  "turn": "T000257",
+  "session": "S0006",
+  "base_revision": 253,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 330
+  },
+  "player_input": "OOC: fetiche de pontaria da Elin é o mesmo erro de comparar o peito da Greta com pão por ela ser padeira; consertar",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC do autor: o fetiche de pontaria da Elin e o peito da Greta comparado a pão são o mesmo erro, o traço tirado do ofício; consertar para ficar correto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.fetish",
+      "value": "a voz grave e baixa dita rente ao ouvido: as orelhas compridas de elfa são o ponto dela, e uma voz funda falando perto delas a desmonta; quer quem fale baixo e perto, sem pressa",
+      "reason": "retcon do autor: o fetiche era a pontaria, tirado do ofício de caçadora; agora é desejo de verdade, do corpo dela (as orelhas) e de quem fala baixo e perto"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.build",
+      "value": "1,62 m, larga e forte, de ombros redondos e braços grossos de sovar massa, brancos de farinha até o cotovelo; seios fartos e baixos, extremamente grandes, cada um mais largo que as duas mãos abertas de um homem juntas, que enchem o avental; cintura grossa e quadris largos",
+      "reason": "retcon do autor: comparação pelo ofício (pão para a padeira) trocada pela medida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira",
+        "size": "extremamente grandes: cada um mais largo que as duas mãos abertas de um homem juntas, e mais pesado do que parece",
+        "areolae": "largas como um pires, castanho-claras, de borda difusa e com grãozinhos em volta",
+        "nipples": "grossos e castanho-escuros, curtos e macios; endurecem com o frio da madrugada"
+      },
+      "reason": "retcon do autor: tamanho, aréola e mamilo sem comparação de padaria"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: o fetiche de Elin deixa de ser a pontaria e passa a ser a voz grave e baixa dita rente ao ouvido (as orelhas compridas são o ponto dela); o peito de Greta deixa de ser comparado a pão e passa a ser medido pelas mãos, na ficha e na prosa do T000249.",
+  "event_amend": [
+    {
+      "turn": "T000249",
+      "field": "narrative",
+      "old": "os seios são fartos e baixos, cada um do tamanho de um pão redondo de dois quilos, e descansam",
+      "new": "os seios são fartos e baixos, cada um mais largo que as duas mãos abertas de um homem juntas, e descansam",
+      "reason": "retcon:o autor cobrou a comparação tirada do ofício (pão para a padeira); o corpo se compara pela medida, não pela profissão (T000257)"
+    }
+  ],
+  "revision_after": 254,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 330,
+    "label": "K450 Primavera 24, 05:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T16:44:09+00:00",
+  "seal": "b8385d69f6bed2549afba4e033259e9cd9df05e7f8f3bc66c81cdcbcef977b17"
+}

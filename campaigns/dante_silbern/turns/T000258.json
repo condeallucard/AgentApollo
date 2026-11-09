@@ -1,0 +1,449 @@
+{
+  "turn": "T000258",
+  "session": "S0006",
+  "base_revision": 254,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 330
+  },
+  "player_input": "/sair: fechamento da sessão S0006",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Fechamento da S0006: revisão de vínculo e fama, recompensa do feito da serra marcada"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_greta.json",
+      "value": {
+        "from": "npc_greta",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Dar de comer ao Rei com as próprias mãos e uma vida melhor para os filhos",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho, é Quincy e saiu chamando a rua de baixo; prometeu ao Rei o primeiro pão"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho, é Quincy e saiu chamando a rua de baixo; prometeu ao Rei o primeiro pão"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_otto_soldado.json",
+      "value": {
+        "from": "npc_otto_soldado",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Servir uma última vez a um senhor que vai na frente",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho, recebeu a ordem como de capitão e pôs os oito em fila"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho, recebeu a ordem como de capitão e pôs os oito em fila"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gunda.json",
+      "value": {
+        "from": "npc_gunda",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ver o Rei de perto, pelas mãos e pelo que ele faz",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho e saiu chamando quem trabalha com as mãos"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho e saiu chamando quem trabalha com as mãos"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_anke.json",
+      "value": {
+        "from": "npc_anke",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Um lugar onde não seja a meia de nada",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho, ouviu que é família e não escondeu mais as mãos"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho, ouviu que é família e não escondeu mais as mãos"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_rudi.json",
+      "value": {
+        "from": "npc_rudi",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Construir uma coisa que dure mais que ele",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho e saiu chamando os de ofício"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho e saiu chamando os de ofício"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lotte.json",
+      "value": {
+        "from": "npc_lotte",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Uma vida que não caiba numa banca de cebola",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Bebeu o vinho de uma vez, rindo, e rodou a feira chamando as mulheres"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho de uma vez, rindo, e rodou a feira chamando as mulheres"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_elin.json",
+      "value": {
+        "from": "npc_elin",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Aprender a atirar até onde vê, sem jurar a ninguém",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Viu o tiro da serra com o próprio arco, pediu que ele ensinasse e vai ao Silbern quando quiser; não jura"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: o tiro da serra e o convite ao Silbern"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lorenz.json",
+      "value": {
+        "from": "npc_lorenz",
+        "edges": [
+          {
+            "to": "pc_dante",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Entender o homem cuja cruz é ele mesmo e que cura com um canto, sem trair a Igreja",
+            "last_scene": "T000254",
+            "history": [
+              {
+                "session": "S0006",
+                "turn": "T000258",
+                "change": 1,
+                "reason": "Curado das dores das juntas pelo canto do Rei; reza sem terminar diante do que a Igreja não conhece"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: a cura das juntas"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_kurt.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Ser mais que carregador de saca, e levar o irmão junto",
+        "last_scene": "T000254",
+        "history": [
+          {
+            "session": "S0006",
+            "turn": "T000258",
+            "change": 1,
+            "reason": "Bebeu o vinho e desceu ao vau chamando os carregadores"
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho e desceu ao vau chamando os carregadores"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_willi.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_dante",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que o irmão não se meta em encrenca sem ele",
+        "last_scene": "T000254",
+        "history": [
+          {
+            "session": "S0006",
+            "turn": "T000258",
+            "change": 1,
+            "reason": "Bebeu o vinho primeiro e foi com o irmão ao vau"
+          }
+        ]
+      },
+      "reason": "revisão de vínculo da S0006: Bebeu o vinho primeiro e foi com o irmão ao vau"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gerard.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0006",
+        "turn": "T000258",
+        "change": 0,
+        "why": "Casa e família (5): tocou o sino, proclamou os oito e as wyverns, dorme no Silbern; nada a subir"
+      },
+      "reason": "revisão de vínculo da S0006 (fica)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_pernida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0006",
+        "turn": "T000258",
+        "change": 0,
+        "why": "Casa e família (5): contou o povo e as salas, perguntou da estrela; nada a subir"
+      },
+      "reason": "revisão de vínculo da S0006 (fica)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rolf.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0006",
+        "turn": "T000258",
+        "change": 0,
+        "why": "Confiança (2): confirmou as wyverns na praça e vigiou o Silbern a noite inteira; mede o serviço até o fim da primavera, como combinado"
+      },
+      "reason": "revisão de vínculo da S0006 (fica)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_aden.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0006",
+        "turn": "T000258",
+        "change": 0,
+        "why": "Declarado (4): deu a bênção do arco pela fundação; fica"
+      },
+      "reason": "revisão de vínculo da S0006 (fica)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_frida.json",
+      "path": "edges[to=pc_dante].history",
+      "value": {
+        "session": "S0006",
+        "turn": "T000258",
+        "change": 0,
+        "why": "Confiança (2): uma cena só na sessão, dormindo perto do Rei; fica"
+      },
+      "reason": "revisão de vínculo da S0006 (fica)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "regions.loc_vale_freixo.renome",
+      "value": 15,
+      "reason": "R0016 em Freixo: centenas viram a flecha da praça desfazer a ponta da serra e o pico voltar pelo canto; e ouviram que o Rei matou sozinho cinco monstros rank S"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "regions.loc_vale_freixo.reputacao",
+      "value": 5,
+      "reason": "R0015 em Freixo: a grande mesa de graça para a vila inteira e o perdão dos atrasados anunciado pelo Rei"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0033",
+        "day": 162026,
+        "description": "Recompensa do feito da serra (E000461, rank C): proposta ao jogador e entregue até esta data",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_vila_freixo",
+          "actors": [
+            "pc_dante"
+          ],
+          "importance": 5
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0013",
+      "fame_settled": "os forasteiros de branco no mercado entraram no renome 10 do Vale pago no T000241"
+    },
+    {
+      "rumor": "R0014",
+      "fame_settled": "o Silbern subindo entrou no renome 10 do Vale pago no T000241"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na madrugada do dia 24, Freixo inteira fala do Rei de branco nas casas e no forno: a flecha que desfez a ponta da serra e o canto que a refez, as cinco wyverns rank S, a grande mesa de graça e o perdão dos atrasados (R0015, R0016)",
+      "witnesses": [],
+      "location": "loc_vila_freixo",
+      "offscreen": true,
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ]
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: fechamento da S0006 (vínculos dos oito, de Elin e de Lorenz; fama de Freixo; recompensa do feito da serra marcada até o dia 27).",
+  "revision_after": 255,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 330,
+    "label": "K450 Primavera 24, 05:30"
+  },
+  "assigned": {
+    "events": [
+      "E000473"
+    ],
+    "knowledge": [
+      "K2052"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T16:46:03+00:00",
+  "seal": "c79b19ed8434da4d64cd21ac46ee061da984be8241d3c83909b4dca15b952067"
+}

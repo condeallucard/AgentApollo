@@ -1,4 +1,1045 @@
 {
   "session": "S0006",
-  "events": []
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na praça de Freixo, Dante deixa o silêncio durar até a praça calar por completo e fala, sem levantar a voz: diz quem é, que a Coroa cedeu o Vale aos Quincy, que ser Quincy é escolha de adulto que jura lealdade e é aceito e que morar no Vale não obriga ninguém a jurar; que todas as dívidas foram perdoadas pela Coroa por esforço dos Quincy, que fizeram um trabalho especial e pediram o perdão; proclama o Império da Luz, o Lichtreich; avisa que os Quincy são contra a escravidão; e deseja que um dia todos façam uma grande mesa e comam em comunhão. O povo ouve, e a notícia do perdão corre a praça",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na praça de Freixo, o homem alto de branco disse chamar-se Dante Silbern, que a Coroa deu o Vale aos Quincy, que todas as dívidas com a Coroa foram perdoadas por pedido deles, que ali agora é o Império da Luz, o Lichtreich, que eles são contra a escravidão e que um dia todos vão comer à mesma mesa",
+      "importance": 9,
+      "feat": true,
+      "feat_rank": "B",
+      "arc_milestone": "fundacao",
+      "id": "E000439",
+      "turn": "T000241",
+      "day": 162022,
+      "minute": 581,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao pé da torre, Dante manda Gerard anunciar a primeira grande mesa: hoje, na praça, o Rei paga a comida de Freixo; e quem quiser ser Quincy, que venha falar ao Rei à mesa. Pernida pergunta para quantos; Frida diz que a feira não tem comida pronta para duas mil bocas antes do entardecer. Gerard sobe à torre e proclama, com o sino, a grande mesa do Rei ao entardecer, para Freixo inteira, e que à mesa quem quiser ser Quincy fale ao Rei",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden",
+        "npc_lorenz"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da torre do sino de Freixo, o gigante de armadura anunciou que hoje, ao entardecer, o Rei dá uma grande mesa na praça para Freixo inteira, por conta dele, e que à mesa quem quiser ser Quincy pode falar ao Rei",
+      "importance": 6,
+      "id": "E000440",
+      "turn": "T000243",
+      "day": 162022,
+      "minute": 621,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Dante entrega a Pernida 21.000 cobres para a comida da grande mesa, 10 por cabeça para cerca de 2.100 de Freixo; Pernida e Frida percorrem as bancas da feira comprando pão, nabo, cebola, toucinho, queijo, lentilha, cerveja e o que mais houver, pagando à vista, e chamam as mulheres das bancas para cozinhar na praça",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os de branco compraram a feira de Freixo inteira à vista, para a mesa do Rei",
+      "importance": 4,
+      "id": "E000441",
+      "turn": "T000243",
+      "day": 162022,
+      "minute": 621,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante desce da torre e atravessa a praça a pé, devagar; o povo de Freixo se aproxima sem medo: tocam o manto branco dele, o carroceiro do vau diz que agora fica com o boi, crianças correm na frente; Rolf vai um passo atrás, de olho nas ruelas",
+      "witnesses": [
+        "npc_rolf",
+        "npc_aden",
+        "npc_gerard",
+        "npc_lorenz"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco atravessou a praça de Freixo a pé, no meio do povo, e deixou que tocassem nele",
+      "importance": 4,
+      "id": "E000442",
+      "turn": "T000243",
+      "day": 162022,
+      "minute": 621,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por iniciativa própria, o padre Lorenz oferece a Dante, para a grande mesa, as mesas de cavalete e os bancos compridos da capela de Freixo, que o povo usa nas festas de santo, e pergunta de que santo é a cruz de cinco pontas",
+      "witnesses": [
+        "pc_dante",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "echo_of": "E000439",
+      "echo_kind": "oferta",
+      "id": "E000443",
+      "turn": "T000243",
+      "day": 162022,
+      "minute": 621,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À porta da capela, Dante diz a Lorenz que a cruz de cinco pontas representa ele mesmo; encosta a ponta do dedo de leve no peito do padre e canta, a meio palmo, baixo, só para ele: 'Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.' A cura desce às juntas inchadas das mãos, aos joelhos e às costas de Lorenz e apaga a inflamação e a dor velha do frio; os ossos engrossados ficam como estão",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6,
+      "id": "E000444",
+      "turn": "T000246",
+      "day": 162022,
+      "minute": 1051,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante aceita as mesas e os bancos da capela e chama Gerard e Rolf; Gerard leva quatro mesas de cavalete de uma vez nos ombros, Rolf leva os bancos de dois em dois, e as doze mesas e os bancos vão para a praça, em volta do poço",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3,
+      "id": "E000445",
+      "turn": "T000246",
+      "day": 162022,
+      "minute": 1051,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A tarde em Freixo vira cozinha: fogo e panelas na praça, Frida regateando, Pernida pagando e contando, as mulheres das bancas cozinhando; Elin desce da serra com o fardo de peles, vende na feira, olha o palácio branco da praça e fica para a grande mesa",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "fulfills": "SCH0028",
+      "importance": 3,
+      "id": "E000446",
+      "turn": "T000246",
+      "day": 162022,
+      "minute": 1051,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao entardecer começa a primeira grande mesa do Rei na praça de Freixo: as doze mesas da capela e os bancos em volta do poço, panos e esteiras no chão para o resto, cerca de duas mil pessoas comendo pão, sopa de nabo e cebola com toucinho, queijo e cerveja por conta do Rei",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A primeira grande mesa do Rei de branco na praça de Freixo: Freixo inteira comeu sentada, de graça, ao entardecer",
+      "fulfills": "SCH0030",
+      "importance": 6,
+      "id": "E000447",
+      "turn": "T000246",
+      "day": 162022,
+      "minute": 1051,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na grande mesa, já com o sol baixo, Gerard sobe num banco e repete o chamado: quem quiser ser Quincy, que venha ao Rei. Seis adultos de Freixo se levantam das mesas e das esteiras e começam a andar para onde Dante está",
+      "witnesses": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na mesa do Rei, o gigante chamou quem quisesse ser Quincy, e seis de Freixo se levantaram",
+      "importance": 5,
+      "id": "E000448",
+      "turn": "T000246",
+      "day": 162022,
+      "minute": 1051,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes de falar, Dante manda Pernida trazer da feira, do que sobrou da bolsa, um jarro de vinho tinto e seis taças de barro; ao receber o jarro, de costas para a praça e com a mão sobre a boca dele, deixa cair dentro uma gota do próprio sangue, depressa demais para olho nenhum: ninguém vê corte nem sangue",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000449",
+      "turn": "T000249",
+      "day": 162022,
+      "minute": 1081,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Diante da mesa inteira, Dante fala aos seis juntos: ser Quincy é honrar e servir o Rei, mas também é ser cuidado e fazer parte da própria família dos Quincy, e, como em qualquer família, lealdade é fundamental. Serve o vinho do jarro nas seis taças com a própria mão e as dá a eles",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco falou aos seis que se levantaram: ser Quincy é servir o Rei e ser cuidado por ele, ser família, e na família a lealdade vem primeiro; e serviu vinho a eles com a própria mão",
+      "importance": 7,
+      "feat": false,
+      "id": "E000450",
+      "turn": "T000249",
+      "day": 162022,
+      "minute": 1081,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os seis bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida, e pelo Elo do Sangue sentem Gerard, Pernida e Frida; o saber do sangue chega a eles pelo vínculo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 8,
+      "feat": false,
+      "id": "E000451",
+      "turn": "T000249",
+      "day": 162022,
+      "minute": 1081,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os seis de Freixo bebem o vinho do Rei de pé diante da mesa; a praça vê os seis pararem um instante, de olhos abertos, como quem ouve um sino longe",
+      "witnesses": [
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "actors": [
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os seis beberam o vinho do Rei e ficaram um instante parados, como quem ouve um sino longe",
+      "importance": 5,
+      "id": "E000452",
+      "turn": "T000249",
+      "day": 162022,
+      "minute": 1081,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante devolve o olhar à elfa da serra, na ponta do banco; ela não desvia nem pisca; depois, do banco, sem se levantar, pergunta em poucas palavras o que foi que puxou a corda dela quando os seis beberam",
+      "witnesses": [
+        "npc_aden",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "id": "E000453",
+      "turn": "T000251",
+      "day": 162022,
+      "minute": 1101,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta à mesa se mais alguém quer ser Quincy; dois mais de Freixo se levantam e esperam atrás dos seis. Depois pergunta aos seis o nome, o ofício e o que sabem fazer: Kurt e Willi, irmãos, carregam saca no vau, Kurt briga e aguenta peso, Willi faz conta de cabeça; Greta assa o pão de meia Freixo no forno grande da rua de baixo; Otto foi lanceiro da Coroa, perdeu a orelha numa escaramuça na fronteira, cuida do pomar e ensina lança aos rapazes; Gunda é cuteleira e faz as facas de metade do Vale; Anke é mestra do curtume perto do rio e faz couro de qualquer coisa",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na mesa do Rei, mais dois de Freixo se levantaram para ser Quincy, e os seis disseram ao Rei quem eram e o que sabiam fazer",
+      "importance": 5,
+      "id": "E000454",
+      "turn": "T000251",
+      "day": 162022,
+      "minute": 1101,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chama os dois que se levantaram; Pernida tira duas taças limpas da pilha; de costas para a praça, com a mão sobre a boca do jarro, Dante deixa cair dentro uma gota do próprio sangue, depressa demais para olho nenhum",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000455",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Rudi, carpinteiro ruivo, e Lotte, da banca de cebola, dizem ao Rei nome e ofício (Lotte: a mãe morreu atrás da banca pagando a Coroa, e ela não vai morrer lá); Dante serve o vinho do jarro nas duas taças com a própria mão; Rudi bebe devagar, Lotte de uma vez, rindo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco serviu vinho com a própria mão a mais dois que se levantaram: Rudi, o carpinteiro, e Lotte, da banca de cebola",
+      "importance": 6,
+      "id": "E000456",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Rudi e Lotte bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida e, pelo Elo do Sangue, Gerard, Pernida, Frida e os seis de Freixo; o saber do sangue chega a eles pelo vínculo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 7,
+      "id": "E000457",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os dois param um instante de olhos abertos, como quem ouve um sino longe; Elin sente de novo o puxão na mão da corda e conta os dois com os olhos; Gerard proclama oito irmãos; Otto põe Rudi e Lotte na ponta da fila dos seis, ombro com ombro",
+      "witnesses": [
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_frida",
+        "npc_pernida",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_gunda",
+        "npc_anke",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rudi",
+        "npc_lotte",
+        "npc_otto_soldado",
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os dois novos beberam o vinho do Rei e pararam um instante, como os seis antes deles; o velho lanceiro os pôs na fila com os outros",
+      "importance": 5,
+      "id": "E000458",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde à elfa da serra diante da praça: 'Eu não erro flecha, nem pontaria. Eu não puxei a corda de ninguém. Eles já estavam apontados a mim.' Elin se levanta pela primeira vez, vem até a frente do Rei, deita na mesa diante dele uma flecha de penas cinzentas com a ponta virada para ele e diz: 'Toda flecha erra. Uma vez. Quem diz que não erra, mostra.'",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa, o Rei de branco disse à elfa da serra que não erra flecha nem pontaria; ela pôs uma flecha diante dele e o desafiou a mostrar",
+      "importance": 6,
+      "id": "E000459",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No degrau da fonte, Aden ergue a mão direita da água e a deixa pingar duas vezes; Dante sente as duas gotas caírem dentro dele também: as duas luzes novas assentam no Elo, inteiras e sem rachadura, como pedra assentada no prumo",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda: Dante sente as almas de Rudi e Lotte assentarem inteiras no Elo, sem rachadura"
+      },
+      "id": "E000460",
+      "turn": "T000252",
+      "day": 162022,
+      "minute": 1116,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante tira da elfa o arco de teixo e a aljava (ela deixa, foi ela quem pediu que mostrasse), diz 'Bons velhos tempos', pega a flecha dela na mesa e vai até a ponta do banco de onde ela saiu; abre a corda até um fio de rachar o arco e para; diz 'Hoje vocês vão entender por que eu matei cinco monstros rank S sozinho. O alvo é o pico da serra.' A flecha vira luz azul-branca sólida; ele solta: um traço de luz risca a noite da praça até a serra, a ponta de rocha do pico estoura em azul e se desfaz em poeira de luz, e o pico fica cortado reto como uma mesa, com uma poça de luz azul em cima; o estalo chega muitos fôlegos depois",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco pegou o arco da elfa da serra, disse que tinha matado sozinho cinco monstros rank S e, da praça, com uma flecha só, arrancou em luz azul a ponta do pico da serra, que ficou cortado reto",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "C",
+      "id": "E000461",
+      "turn": "T000253",
+      "day": 162022,
+      "minute": 1126,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Gerard sobe na mesa e proclama as cinco wyverns de caverna rank S, cada uma do tamanho de três carroças, num só fôlego, no fundo da terra: ele viu; aquilo foi o Rei contendo a mão. Rolf, da esquina, diz seco 'Cinco. Eu estava lá.' Pernida pergunta se a luz lá em cima vai apagar. Lorenz faz o sinal da cruz e não termina. A praça explode em falatório com o nome de Dante",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na praça de Freixo, o gigante dos Quincy proclamou que o Rei matou cinco wyverns de caverna rank S num só fôlego, e o espadachim de placa disse que estava lá",
+      "importance": 6,
+      "id": "E000462",
+      "turn": "T000253",
+      "day": 162022,
+      "minute": 1126,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante devolve o arco e a aljava à elfa: 'Só não fiz mais porque quebraria seu arco. Ele é bom para quem caça na floresta.' Ela procura rachadura na madeira e não acha; a cor sobe do pescoço às pontas das orelhas, a respiração encurta, os olhos descem do pico para as mãos dele; diz que há quarenta anos olha aquela pedra da porta de casa, e pede: 'Ensina.'",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei devolveu o arco à elfa da serra, inteiro, e ela pediu que ele a ensinasse",
+      "importance": 6,
+      "id": "E000463",
+      "turn": "T000253",
+      "day": 162022,
+      "minute": 1126,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz baixo que não era para deformar assim e, com terra imperial em canto pleno ('Pedra que eu feri, volta ao teu lugar. O que a luz levou, a terra devolve.' — Retorno da Pedra), refaz a ponta do pico da serra: a poça de luz afunda e se apaga, e a pedra cinzenta da própria serra sobe do corte até onde estava, com as mesmas veias e quinas",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da praça de Freixo, o Rei de branco cantou e o pico da serra voltou a crescer como era, e a luz azul se apagou",
+      "importance": 6,
+      "feat": false,
+      "id": "E000464",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz à elfa: se quiser, é só virar Quincy; ou apareça no Silbern quando quiser. Elin responde que jurar, não; que o palácio fica embaixo da porta dela; e que vai quando ela quiser; sai pela encosta",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000465",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda os oito para casa: amanhã voltam ao forno, ao vau, à banca e à forja como antes, mas agora são Quincy e Freixo vai olhá-los de outro jeito; e podem trazer mais gente: quem quiser entrar, que venha. Otto responde sim, senhor; Kurt promete o vau inteiro; Lotte diz que a feira inteira a conhece; Greta lembra o pão de amanhã cedo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei mandou os oito novos Quincy para casa e disse que quem quisesse entrar viesse",
+      "importance": 6,
+      "id": "E000466",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os oito se espalham por Freixo e, em vez de ir para casa, vão de porta em porta, ao vau e de mesa em mesa chamando quem quer entrar; as vozes sobem nas ruas até tarde",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os oito novos Quincy passaram a noite batendo de porta em porta em Freixo, chamando quem quisesse entrar",
+      "importance": 5,
+      "id": "E000467",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pela sombra de Dante, os cinco descem ao Silbern, ainda só pedra branca, sem porta nem móvel; Gerard dorme na capa, rindo; Pernida conta as salas e perde a conta; Rolf vigia sentado no batente com a espada nos joelhos; Frida deita perto do degrau do Rei; Dante dorme na pedra",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4,
+      "id": "E000468",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No sonho de Dante, num degrau de pedra branca, Aden diz que o filho fundou, numa praça, com pão, e traz uma coisa por isso: oferece o estandarte do Lichtreich (erguido no Silbern, todo Quincy do Vale sabe onde o rei está e acha o caminho de casa; quem entra no Vale com mana à vista, o rei vê) ou o sangue que dá o arco (o Fragmento passa a dar a flecha de luz, pequena no começo e crescendo com o treino); ou o que o filho pedir. Espera a resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "fulfills": "SCH0031",
+      "importance": 7,
+      "id": "E000469",
+      "turn": "T000254",
+      "day": 162022,
+      "minute": 1366,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No sonho, Dante pergunta a Aden qual das duas o Lichtreich precisa primeiro; Aden responde: o arco, porque os da Coroa vão embora antes do verão e o Vale fica com as mãos que tiver; a bandeira diz onde o rei está, o arco diz quem fica de pé quando o rei não está; primeiro as mãos. Dante aceita. Aden afunda o estandarte na água e encosta a mão molhada no peito do filho: a Distribuição da Alma sobe ao estágio 3, e todo portador do Fragmento passa a ter a flecha de luz na mão, pequena no começo",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 8,
+      "reward_of": "E000439",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "distribuicao_da_alma",
+        "uso_hoje": "os de Freixo que beberem o vinho hoje de manhã já chegam com a flecha de luz na mão, e os oito e Frida acordaram com ela; o Vale começa a ter guarda própria antes de os 40 da Coroa irem embora"
+      },
+      "id": "E000470",
+      "turn": "T000256",
+      "day": 162023,
+      "minute": 330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, na mesma hora, Frida e os oito de Freixo sentem, dormindo, uma brasa azul-branca do tamanho de uma semente no meio da palma da mão, zumbindo baixo como corda esticada; Lotte fecha a mão sem acordar",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vale_freixo",
+      "importance": 5,
+      "id": "E000471",
+      "turn": "T000256",
+      "day": 162023,
+      "minute": 330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante dorme o resto da noite sem sonho e acorda com a primeira luz no Silbern: Gerard ronca na capa, Frida dorme com a mão fechada junto do peito, Rolf vigiou a noite inteira no batente, Pernida ainda conta salas; em Freixo sai fumaça do forno grande",
+      "witnesses": [
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 3,
+      "id": "E000472",
+      "turn": "T000256",
+      "day": 162023,
+      "minute": 330,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na madrugada do dia 24, Freixo inteira fala do Rei de branco nas casas e no forno: a flecha que desfez a ponta da serra e o canto que a refez, as cinco wyverns rank S, a grande mesa de graça e o perdão dos atrasados (R0015, R0016)",
+      "witnesses": [],
+      "location": "loc_vila_freixo",
+      "offscreen": true,
+      "importance": 4,
+      "actors": [
+        "pc_dante"
+      ],
+      "id": "E000473",
+      "turn": "T000258",
+      "day": 162023,
+      "minute": 330,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
 }

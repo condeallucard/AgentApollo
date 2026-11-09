@@ -1,0 +1,119 @@
+{
+  "id": "npc_anke",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Anke",
+    "aliases": [],
+    "race": "race_mestico",
+    "sex": "f",
+    "birth": {
+      "year": 402,
+      "season": "primavera",
+      "day": 7
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Meia-elfa de cabelo preto liso e fino, comprido até o meio das costas, preso num rabo baixo; orelhas meio pontudas; pele morena clara; rosto fino de queixo pontudo; olhos cor de âmbar, grandes, de cílios compridos",
+    "build": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, cada um maior que a mão aberta de um homem, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
+    "marks": [
+      "mãos manchadas de casca de carvalho até os pulsos",
+      "cheira a casca de carvalho e couro cru, um cheiro que ela lava e não sai",
+      "fala depressa e baixo, olhando para as mãos"
+    ],
+    "outfit": "avental de couro de curtume manchado sobre vestido curto de lã parda, mangas presas acima do cotovelo, tamancos",
+    "personality": "Tímida com gente, decidida com o trabalho; quando resolve, não volta atrás",
+    "voice": "Baixa e depressa, quase para dentro",
+    "background": "Meia-elfa (mestiça de elfo e humano), aprendiz e depois mestra do curtume de Freixo, perto do rio; os elfos não a quiseram, os humanos a toleram; vive do couro há quarenta anos com a cara de vinte e oito",
+    "wants": "Um lugar onde ela não seja a meia de nada",
+    "wound": "A mãe elfa a deixou no curtume e voltou para a floresta",
+    "topics": [
+      "couro e curtume",
+      "o rio",
+      "quem a trata como meia"
+    ],
+    "stance": {
+      "admira": "quem trata todo mundo igual",
+      "nao_suporta": "quem a chama de meia"
+    },
+    "social_category": "comum",
+    "apparent_age": 28,
+    "body": "Pele morena clara e lisa, um tom mais escura nos braços; ventre liso e fundo, com os ossos do quadril marcados; costas finas e compridas; coxas longas e finas; pelos pretos, ralos e finos, entre as pernas",
+    "chest": {
+      "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco e se abrem para os lados",
+      "size": "cada um maior que a mão aberta de um homem; no peito fino dela parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados",
+      "areolae": "largas como a boca de um copo, marrom-escuras como casca de carvalho molhada, franzidas e em relevo",
+      "nipples": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido"
+    },
+    "unique": "as mãos manchadas de casca de carvalho até os pulsos, que ela esconde no avental quando alguém olha",
+    "desire_match": "SIM",
+    "pc_interest": "nem_nota",
+    "temperament": "conduz",
+    "guard": "nenhuma",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000249"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 13,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

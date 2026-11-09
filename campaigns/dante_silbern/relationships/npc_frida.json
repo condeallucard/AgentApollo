@@ -33,6 +33,12 @@
           "turn": "T000233",
           "change": 0,
           "why": "Confiança (2); viu o Vale pela primeira vez e esperou o Rei no degrau da capela; a cena não trouxe nada novo entre os dois"
+        },
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 0,
+          "why": "Confiança (2): uma cena só na sessão, dormindo perto do Rei; fica"
         }
       ]
     },

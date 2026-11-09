@@ -1,0 +1,27 @@
+{
+  "from": "npc_willi",
+  "edges": [
+    {
+      "to": "npc_kurt",
+      "bond": 5,
+      "attitude": "devoted",
+      "wants": "Que o irmão não se meta em encrenca sem ele"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o irmão não se meta em encrenca sem ele",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho primeiro e foi com o irmão ao vau"
+        }
+      ]
+    }
+  ]
+}

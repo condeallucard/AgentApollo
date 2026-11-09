@@ -17,6 +17,386 @@
         "day": 162022,
         "turn": "T000238"
       }
+    },
+    {
+      "belief": "Da torre do sino de Freixo, o gigante de armadura anunciou que hoje, ao entardecer, o Rei dá uma grande mesa na praça para Freixo inteira, por conta dele, e que à mesa quem quiser ser Quincy pode falar ao Rei",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000440",
+      "confidence": "high",
+      "id": "K1745",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "O Rei de branco atravessou a praça de Freixo a pé, no meio do povo, e deixou que tocassem nele",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000442",
+      "confidence": "high",
+      "id": "K1758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "Por iniciativa própria, o padre Lorenz oferece a Dante, para a grande mesa, as mesas de cavalete e os bancos compridos da capela de Freixo, que o povo usa nas festas de santo, e pergunta de que santo é a cruz de cinco pontas",
+      "about": [
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000443",
+      "confidence": "high",
+      "id": "K1763",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "Ouviu da porta da capela, ao pé da torre do sino, o discurso do homem alto de branco: Dante Silbern disse que a Coroa cedeu o Vale aos Quincy, que ser Quincy é escolha de adulto que jura e é aceito, que as dívidas com a Coroa foram perdoadas por pedido deles, proclamou o Império da Luz, o Lichtreich, disse que são contra a escravidão e desejou uma grande mesa em comunhão",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1764",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000243"
+      }
+    },
+    {
+      "belief": "À porta da capela, Dante diz a Lorenz que a cruz de cinco pontas representa ele mesmo; encosta a ponta do dedo de leve no peito do padre e canta, a meio palmo, baixo, só para ele: 'Pratas que marcham os votos divinos deste rebanho. Que as ovelhas glorifiquem o seu próprio pastor.' A cura desce às juntas inchadas das mãos, aos joelhos e às costas de Lorenz e apaga a inflamação e a dor velha do frio; os ossos engrossados ficam como estão",
+      "about": [
+        "pc_dante",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000444",
+      "confidence": "high",
+      "id": "K1767",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Dante aceita as mesas e os bancos da capela e chama Gerard e Rolf; Gerard leva quatro mesas de cavalete de uma vez nos ombros, Rolf leva os bancos de dois em dois, e as doze mesas e os bancos vão para a praça, em volta do poço",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000445",
+      "confidence": "high",
+      "id": "K1772",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "A primeira grande mesa do Rei de branco na praça de Freixo: Freixo inteira comeu sentada, de graça, ao entardecer",
+      "about": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000447",
+      "confidence": "high",
+      "id": "K1785",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Na mesa do Rei, o gigante chamou quem quisesse ser Quincy, e seis de Freixo se levantaram",
+      "about": [
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000448",
+      "confidence": "high",
+      "id": "K1791",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Dante Silbern disse a ele, à porta da capela, que a cruz de cinco pontas representa ele mesmo; encostou o dedo no peito dele e cantou baixo um verso de pastor e rebanho, e as dores velhas das juntas sumiram",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1795",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco falou aos seis que se levantaram: ser Quincy é servir o Rei e ser cuidado por ele, ser família, e na família a lealdade vem primeiro; e serviu vinho a eles com a própria mão",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000450",
+      "confidence": "high",
+      "id": "K1802",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "Os seis beberam o vinho do Rei e ficaram um instante parados, como quem ouve um sino longe",
+      "about": [
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000452",
+      "confidence": "high",
+      "id": "K1824",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000249"
+      }
+    },
+    {
+      "belief": "Na mesa do Rei, mais dois de Freixo se levantaram para ser Quincy, e os seis disseram ao Rei quem eram e o que sabiam fazer",
+      "about": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "source": "witnessed",
+      "event": "E000454",
+      "confidence": "high",
+      "id": "K1847",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000251"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco serviu vinho com a própria mão a mais dois que se levantaram: Rudi, o carpinteiro, e Lotte, da banca de cebola",
+      "about": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "source": "witnessed",
+      "event": "E000456",
+      "confidence": "high",
+      "id": "K1864",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Os dois novos beberam o vinho do Rei e pararam um instante, como os seis antes deles; o velho lanceiro os pôs na fila com os outros",
+      "about": [
+        "npc_rudi",
+        "npc_lotte",
+        "npc_otto_soldado",
+        "npc_gerard"
+      ],
+      "source": "witnessed",
+      "event": "E000458",
+      "confidence": "high",
+      "id": "K1890",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Na grande mesa, o Rei de branco disse à elfa da serra que não erra flecha nem pontaria; ela pôs uma flecha diante dele e o desafiou a mostrar",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000459",
+      "confidence": "high",
+      "id": "K1908",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "Na grande mesa de Freixo, o Rei de branco pegou o arco da elfa da serra, disse que tinha matado sozinho cinco monstros rank S e, da praça, com uma flecha só, arrancou em luz azul a ponta do pico da serra, que ficou cortado reto",
+      "about": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "source": "witnessed",
+      "event": "E000461",
+      "confidence": "high",
+      "id": "K1928",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Na praça de Freixo, o gigante dos Quincy proclamou que o Rei matou cinco wyverns de caverna rank S num só fôlego, e o espadachim de placa disse que estava lá",
+      "about": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_lorenz"
+      ],
+      "source": "witnessed",
+      "event": "E000462",
+      "confidence": "high",
+      "id": "K1955",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000253"
+      }
+    },
+    {
+      "belief": "Da praça de Freixo, o Rei de branco cantou e o pico da serra voltou a crescer como era, e a luz azul se apagou",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000464",
+      "confidence": "high",
+      "id": "K1975",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162022,
+        "turn": "T000254"
+      }
     }
   ]
 }

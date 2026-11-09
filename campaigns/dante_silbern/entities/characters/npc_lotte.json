@@ -1,0 +1,119 @@
+{
+  "id": "npc_lotte",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lotte",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 419,
+      "season": "verao",
+      "day": 2
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humana de cabelo louro-mel, grosso e ondulado, em duas tranças compridas que batem abaixo da cintura, presas na ponta com tira de palha de cebola trançada; pele clara e rosada, corada de sol nas maçãs e no nariz; rosto redondo de queixo curto; sobrancelhas louro-escuras e cheias; olhos azul-claros, de cílios claros e curtos; boca cheia, de lábio de baixo mais grosso",
+    "build": "1,63 m, robusta e cheia, de ombros redondos e braços fortes de carregar réstia; seios cheios e redondos, cada um do tamanho de encher a mão de um homem, que arredondam a camisa de linho por cima do corpete apertado; cintura marcada pelo corpete; quadris largos e coxas grossas; mãos curtas e fortes, de unhas curtas",
+    "marks": [
+      "duas tranças louro-mel presas com tira de palha de cebola",
+      "cheira a cebola cortada e a terra úmida da banca",
+      "segura o próprio pulso atrás das costas quando decide alguma coisa"
+    ],
+    "outfit": "camisa de linho branco de mangas arregaçadas, corpete de lã azul desbotado amarrado na frente, saia comprida marrom com a barra suja de terra, avental curto, tamancos",
+    "personality": "Rápida de língua e de decisão; ri alto; não aguenta ficar parada atrás da banca enquanto a vida passa",
+    "voice": "Alta e cantada, de quem apregoa na feira",
+    "background": "Vende cebola, alho e nabo numa banca da feira de Freixo desde menina, com a mãe; a mãe morreu no inverno passado e ela ficou com a banca e os atrasados da Coroa; solteira, mora num quarto em cima do celeiro do tio",
+    "wants": "Uma vida que não caiba numa banca de cebola",
+    "wound": "Viu a mãe trabalhar na banca até morrer, pela dívida que agora foi perdoada",
+    "topics": [
+      "a feira",
+      "cebola e horta",
+      "a mãe"
+    ],
+    "stance": {
+      "admira": "quem decide e vai",
+      "nao_suporta": "quem segura a mão dela para ela não ir"
+    },
+    "body": "Pele clara e rosada, mais branca onde o corpete cobre, com a marca vermelha dos cordões nas costelas quando ela o solta; barriga macia e redonda; costas largas; quadris largos e coxas grossas e macias; pelos louro-escuros, cheios e encaracolados, entre as pernas",
+    "chest": {
+      "shape": "redondos e cheios, juntos no corpete; soltos, descem um pouco e se abrem para os lados",
+      "size": "médios para cheios: cada um enche a mão de um homem, sem sobrar",
+      "areolae": "largas como uma moeda de prata grande, rosa-escuras como casca de cebola roxa, lisas",
+      "nipples": "rosados e gordos, curtos; endurecem com o vento da manhã na feira"
+    },
+    "unique": "a covinha só na bochecha esquerda, que aparece até quando ela está séria",
+    "social_category": "comum",
+    "apparent_age": 31,
+    "desire_match": "NÃO",
+    "pc_interest": "nem_nota",
+    "temperament": "exibicionista",
+    "guard": "nenhuma",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir, da mesa, o Rei dizer aos seis que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação, depois de ver os seis beberem",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000252"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 10,
+      "current": 10
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000252): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

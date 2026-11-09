@@ -16,7 +16,27 @@
   ],
   "plan": null,
   "intentions": [
-    "Descer à feira de Freixo com as peles e ver de perto o palácio branco que subiu abaixo da cabana dela"
+    "Ir ao Silbern aprender a atirar quando ela quiser",
+    "Não jurar a ninguém"
   ],
-  "mood": "curiosa"
+  "mood": "acesa ainda, de pé atrás menos",
+  "wants_checked": 162022,
+  "next_initiative": {
+    "day": 162024
+  },
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Ouve que pode virar Quincy ou ir ao Silbern quando quiser; recusa jurar, guarda o arco e diz que vai ao palácio, embaixo da porta dela, quando ela quiser; volta para a serra",
+    "uses_knowledge": [
+      "K1919"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000254",
+  "stance_vs_pc": {
+    "line": "nao_suporta",
+    "text": "quem decide por ela",
+    "turn": "T000254",
+    "day": 162022
+  }
 }

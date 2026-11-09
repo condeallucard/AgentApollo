@@ -1,0 +1,33 @@
+{
+  "npc": "npc_lotte",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Uma vida que não caiba numa banca de cebola",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que ninguém mais a segure pela mão",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer as mulheres da feira",
+    "Servir o Rei"
+  ],
+  "mood": "rindo, sem parar quieta",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Diz que a feira inteira a conhece e roda a praça de mesa em mesa chamando as mulheres das bancas",
+    "uses_knowledge": [
+      "K1917"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

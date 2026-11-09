@@ -1,0 +1,21 @@
+{
+  "from": "npc_gunda",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ver o Rei de perto, pelas mãos e pelo que ele faz",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho e saiu chamando quem trabalha com as mãos"
+        }
+      ]
+    }
+  ]
+}

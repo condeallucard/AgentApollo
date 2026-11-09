@@ -26,17 +26,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quantos de Freixo vieram e quem olha o Rei com medo, com fome ou com fogo"
+    "Saber quantas salas o Silbern tem"
   ],
-  "mood": "atento, contando o povo",
+  "mood": "curioso do palácio",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000231",
-    "decision": "Sobe na mureta do poço e olha as caras da praça uma por uma, como quem conta quantos vieram e como olham",
+    "turn": "T000254",
+    "decision": "Some pelos corredores do Silbern contando as salas e perde a conta",
     "uses_knowledge": [
-      "K1395"
+      "K1905"
     ]
   },
   "reflections": [
@@ -78,6 +78,6 @@
   },
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000231",
+  "last_appearance_turn": "T000254",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

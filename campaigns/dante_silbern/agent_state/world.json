@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162022,
-    "minute": 466
+    "day": 162023,
+    "minute": 330
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 3,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -438,18 +438,127 @@
         "importance": 5
       },
       "at": "tarde"
+    },
+    {
+      "id": "SCH0028",
+      "day": 162022,
+      "description": "Elin chega à feira de Freixo com o fardo de peles",
+      "status": "done",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_vila_freixo",
+        "actors": [
+          "npc_elin"
+        ]
+      },
+      "at": "tarde",
+      "fulfilled_by": "E000446"
+    },
+    {
+      "id": "SCH0029",
+      "day": 162023,
+      "description": "Dorn sobe ao ombro da serra para ver de perto a pedra do palácio branco",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_palacio_silbern",
+        "actors": [
+          "npc_dorn"
+        ]
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0030",
+      "day": 162022,
+      "description": "A primeira grande mesa do Rei na praça de Freixo, para Freixo inteira; à mesa, quem quiser ser Quincy fala ao Rei",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_vila_freixo",
+        "actors": [
+          "pc_dante",
+          "npc_gerard",
+          "npc_pernida",
+          "npc_frida",
+          "npc_rolf",
+          "npc_lorenz"
+        ]
+      },
+      "at": "entardecer",
+      "agenda": true,
+      "fulfilled_by": "E000447"
+    },
+    {
+      "id": "SCH0031",
+      "day": 162022,
+      "description": "Aden vem ao sonho de Dante com a oferta do marco da fundação do Lichtreich",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_vila_freixo",
+        "actors": [
+          "npc_aden",
+          "pc_dante"
+        ]
+      },
+      "at": "noite",
+      "agenda": true,
+      "reminder": true,
+      "fulfilled_by": "E000469"
+    },
+    {
+      "id": "SCH0032",
+      "day": 162023,
+      "description": "Cerca de 300 adultos de Freixo (23% dos ~1.300), chamados pelos oito e pelo feito da serra, vêm à praça pedir o vinho do Rei para ser Quincy",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_vila_freixo",
+        "actors": [
+          "npc_kurt",
+          "npc_lotte",
+          "npc_greta",
+          "npc_otto_soldado"
+        ],
+        "importance": 7
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0033",
+      "day": 162026,
+      "description": "Recompensa do feito da serra (E000461, rank C): proposta ao jogador e entregue até esta data",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_vila_freixo",
+        "actors": [
+          "pc_dante"
+        ],
+        "importance": 5
+      },
+      "at": "manhã"
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 3,
   "turns_since_theme": {
     "slavery": 2,
-    "violence": 5,
-    "tragedy": 1
+    "violence": 0,
+    "tragedy": 3,
+    "desire_price": 9,
+    "poverty": 9,
+    "crime": 7,
+    "prejudice": 9,
+    "sickness": 9,
+    "ecchi": 9
   },
   "theme_skips": {
     "violence": 0,
     "slavery": 0,
-    "tragedy": 0
+    "tragedy": 0,
+    "crime": 0
   },
   "theme_clear": {},
   "fame_draw_last": {
@@ -462,5 +571,7 @@
       "day": 162020,
       "reason": "Aden ofereceu na escada a ampliação da Blut Vene (cúpula Anhaben) pela mantícora e pelo Vale (E000297, E000357); a entrega espera a resposta de Dante, que é dele"
     }
-  }
+  },
+  "theme_due": [],
+  "theme_face": {}
 }

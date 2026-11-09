@@ -32,17 +32,17 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar à direita do Rei enquanto ele fala ao povo do Vale"
+    "Guardar o Rei no Silbern"
   ],
-  "mood": "exultante, com o sino ainda nos braços",
+  "mood": "em casa, num castelo do Rei",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000231",
-    "decision": "Toca o sino de Freixo com o corpo todo, mais forte do que já foi tocado, e troveja da torre que o Rei vai falar e que todo Freixo vá à praça; depois sai e fica um passo atrás do Rei, à direita",
+    "turn": "T000254",
+    "decision": "Fica calado de olhos brilhando quando o pico volta; no Silbern dorme na capa, rindo, como num castelo dele",
     "uses_knowledge": [
-      "K1394"
+      "K1904"
     ]
   },
   "reflections": [
@@ -83,5 +83,5 @@
   },
   "wants_checked": 162022,
   "static_decisions": 0,
-  "last_appearance_turn": "T000231"
+  "last_appearance_turn": "T000254"
 }

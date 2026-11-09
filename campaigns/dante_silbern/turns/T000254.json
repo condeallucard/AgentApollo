@@ -1,0 +1,683 @@
+{
+  "turn": "T000254",
+  "session": "S0006",
+  "base_revision": 250,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1126
+  },
+  "player_input": "Usar terra para consertar a Serra (não era para deformar assim). Dizer à elfa que, se ela quiser, é só virar Quincy, ou aparecer no Silbern quando quiser. Os oito Quincy voltam para suas casas, cidadãos normais, agora importantes por serem Quincy; o Palácio é para Pernida, Dante, Gerard, Rolf e Frida. Dizer que os oito podem ajudar arrumando mais gente para entrar. E ir dormir.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante refaz com terra o pico da serra (não era para deformar assim); diz à elfa que, se quiser, é só virar Quincy, ou aparecer no Silbern quando quiser; manda os oito para casa, cidadãos como antes e agora Quincy, e diz que podem trazer mais gente; leva os quatro ao Silbern pela sombra e vai dormir: Aden vem ao sonho com a oferta do marco da fundação"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Terra imperial com canto pleno, sem dado: obra no rank da arte (fortaleza/distrito), o pico volta como era e a poça de luz se apaga. Elin não jura e decide ir ao Silbern quando ela quiser (G2, nao_suporta quem decide por ela). Os oito vão para casa e saem chamando gente. Adesão corrigida (pedido do jogador: o 1d6 do T000246 e o 1d6-2 do T000251 punham teto de 6 numa praça de centenas; achado [DEV] em dev/achados.md): 3d10+10 % dos cerca de 1.300 adultos de Freixo, rolado pelo engine (D000317, rolado antes do turn new ao conferir a sintaxe do comando, único e valendo) = 23%, cerca de 300 adultos pedem o vinho na manhã do dia 24. Sonho: Aden cumpre o SCH0031 e oferece a recompensa do marco da fundação (E000439, feat B): o estandarte do Lichtreich (artefato B) ou o estágio 3 da Distribuição da Alma, o Fragmento que dá o arco (bênção que cresce A); ou o que o filho pedir. A ficha só muda quando Dante escolher. Liesel: o profile.chest dizia médios contra o SIM do dado (D000292) e o próprio build; corrigido antes da primeira aparição.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elin",
+      "decision": "Ouve que pode virar Quincy ou ir ao Silbern quando quiser; recusa jurar, guarda o arco e diz que vai ao palácio, embaixo da porta dela, quando ela quiser; volta para a serra",
+      "uses_knowledge": [
+        "K1919"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "não jura a ninguém; quem decide quando vai é ela",
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ir ao Silbern aprender a atirar quando ela quiser",
+          "Não jurar a ninguém"
+        ],
+        "mood": "acesa ainda, de pé atrás menos"
+      }
+    },
+    {
+      "npc": "npc_otto_soldado",
+      "decision": "Recebe a ordem como de capitão e sai chamando os rapazes do pomar e da lança para entrar",
+      "uses_knowledge": [
+        "K1913"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer os rapazes de Freixo que ele ensina",
+          "Servir o Rei"
+        ],
+        "mood": "com ordem e serviço de novo"
+      }
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "Promete o vau inteiro e desce com Willi chamando os carregadores",
+      "uses_knowledge": [
+        "K1910"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer os carregadores do vau",
+          "Levar o irmão junto"
+        ],
+        "mood": "eufórico"
+      }
+    },
+    {
+      "npc": "npc_willi",
+      "decision": "Segura o irmão pela manga e vai com ele ao vau, de poucas palavras",
+      "uses_knowledge": [
+        "K1911"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Que o irmão não se meta em encrenca chamando gente",
+          "Servir o Rei"
+        ],
+        "mood": "atento"
+      }
+    },
+    {
+      "npc": "npc_lotte",
+      "decision": "Diz que a feira inteira a conhece e roda a praça de mesa em mesa chamando as mulheres das bancas",
+      "uses_knowledge": [
+        "K1917"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer as mulheres da feira",
+          "Servir o Rei"
+        ],
+        "mood": "rindo, sem parar quieta"
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Lembra o pão de amanhã cedo e sobe a rua de baixo batendo de porta em porta",
+      "uses_knowledge": [
+        "K1912"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Levar o primeiro pão ao Rei amanhã cedo",
+          "Trazer as famílias da rua de baixo"
+        ],
+        "mood": "mãe chamando para a mesa"
+      }
+    },
+    {
+      "npc": "npc_gunda",
+      "decision": "Acena curto e vai para a rua dos ofícios, sem discurso",
+      "uses_knowledge": [
+        "K1914"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer quem trabalha com as mãos",
+          "Servir o Rei"
+        ],
+        "mood": "seca e decidida"
+      }
+    },
+    {
+      "npc": "npc_anke",
+      "decision": "Não esconde as mãos e vai ao curtume e ao rio chamar quem a conhece",
+      "uses_knowledge": [
+        "K1915"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer a gente do rio",
+          "Servir o Rei"
+        ],
+        "mood": "de mãos à mostra"
+      }
+    },
+    {
+      "npc": "npc_rudi",
+      "decision": "Mede o chão com o palmo sem perceber e vai às oficinas",
+      "uses_knowledge": [
+        "K1916"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Trazer os de ofício de madeira",
+          "Servir o Rei"
+        ],
+        "mood": "calado, com propósito"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Fica calado de olhos brilhando quando o pico volta; no Silbern dorme na capa, rindo, como num castelo dele",
+      "uses_knowledge": [
+        "K1904"
+      ],
+      "perceived": [
+        "@0",
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "em casa, num castelo do Rei",
+        "intentions": [
+          "Guardar o Rei no Silbern"
+        ]
+      }
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Some pelos corredores do Silbern contando as salas e perde a conta",
+      "uses_knowledge": [
+        "K1905"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso do palácio",
+        "intentions": [
+          "Saber quantas salas o Silbern tem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Senta no batente da entrada do Silbern, de frente para fora, com a espada nos joelhos, sem perguntar quem vigia",
+      "uses_knowledge": [
+        "K1907"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de guarda",
+        "intentions": [
+          "Vigiar o Silbern de noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Enrola o casaco como travesseiro perto do degrau onde o Rei deita, sem perguntar se pode",
+      "uses_knowledge": [
+        "K1906"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "perto do Rei",
+        "intentions": [
+          "Dormir perto do Rei no Silbern"
+        ]
+      }
+    },
+    {
+      "npc": "npc_aden",
+      "decision": "Vem ao sonho e oferece, pela fundação na praça, o estandarte ou o sangue que dá o arco, ou o que o filho pedir; espera de olhos fechados",
+      "uses_knowledge": [
+        "K1909"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "esperando a escolha do filho",
+        "intentions": [
+          "Dar ao filho o que ele escolher pela fundação"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e pesados, de base larga, que tomam a frente inteira do corpete de couro amarrado e balançam no passo comprido dela pelo sulco",
+        "size": "extremamente grandes para o corpo magro de lavradora: cada um passa da mão aberta de um homem, e as duas mãos juntas não cobrem um só",
+        "areolae": "largas como a boca de uma caneca, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas",
+        "nipples": "rosados e grossos, curtos; endurecem logo com o frio da manhã ou com o couro áspero do corpete"
+      },
+      "reason": "correção: o chest dizia médios contra o SIM do dado D000292 (pc_desire) e contra o build dela; Liesel ainda não apareceu a Dante"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0032",
+        "day": 162023,
+        "description": "Cerca de 300 adultos de Freixo (23% dos ~1.300), chamados pelos oito e pelo feito da serra, vêm à praça pedir o vinho do Rei para ser Quincy",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_vila_freixo",
+          "actors": [
+            "npc_kurt",
+            "npc_lotte",
+            "npc_greta",
+            "npc_otto_soldado"
+          ],
+          "importance": 7
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -600,
+      "reason": "cast:c1"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na noite do dia 23 da primavera de K450, Dante refez com terra a ponta do pico da serra ao norte de Freixo, que a flecha tinha desfeito: o pico voltou como era, e a poça de luz se apagou",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "serra",
+        "freixo"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante diz baixo que não era para deformar assim e, com terra imperial em canto pleno ('Pedra que eu feri, volta ao teu lugar. O que a luz levou, a terra devolve.' — Retorno da Pedra), refaz a ponta do pico da serra: a poça de luz afunda e se apaga, e a pedra cinzenta da própria serra sobe do corte até onde estava, com as mesmas veias e quinas",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da praça de Freixo, o Rei de branco cantou e o pico da serra voltou a crescer como era, e a luz azul se apagou",
+      "importance": 6,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Dante diz à elfa: se quiser, é só virar Quincy; ou apareça no Silbern quando quiser. Elin responde que jurar, não; que o palácio fica embaixo da porta dela; e que vai quando ela quiser; sai pela encosta",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda os oito para casa: amanhã voltam ao forno, ao vau, à banca e à forja como antes, mas agora são Quincy e Freixo vai olhá-los de outro jeito; e podem trazer mais gente: quem quiser entrar, que venha. Otto responde sim, senhor; Kurt promete o vau inteiro; Lotte diz que a feira inteira a conhece; Greta lembra o pão de amanhã cedo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei mandou os oito novos Quincy para casa e disse que quem quisesse entrar viesse",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Os oito se espalham por Freixo e, em vez de ir para casa, vão de porta em porta, ao vau e de mesa em mesa chamando quem quer entrar; as vozes sobem nas ruas até tarde",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os oito novos Quincy passaram a noite batendo de porta em porta em Freixo, chamando quem quisesse entrar",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Pela sombra de Dante, os cinco descem ao Silbern, ainda só pedra branca, sem porta nem móvel; Gerard dorme na capa, rindo; Pernida conta as salas e perde a conta; Rolf vigia sentado no batente com a espada nos joelhos; Frida deita perto do degrau do Rei; Dante dorme na pedra",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No sonho de Dante, num degrau de pedra branca, Aden diz que o filho fundou, numa praça, com pão, e traz uma coisa por isso: oferece o estandarte do Lichtreich (erguido no Silbern, todo Quincy do Vale sabe onde o rei está e acha o caminho de casa; quem entra no Vale com mana à vista, o rei vê) ou o sangue que dá o arco (o Fragmento passa a dar a flecha de luz, pequena no começo e crescendo com o treino); ou o que o filho pedir. Espera a resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "fulfills": "SCH0031",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "importance": 8,
+        "text": "Noite do dia 23 da primavera de K450: no sonho, Aden oferece pela fundação do Lichtreich (E000439, feat B) o estandarte do Lichtreich (erguido no Silbern: todo Quincy do Vale sabe onde o rei está e acha o caminho de casa; o rei vê quem entra no Vale com mana à vista) ou o estágio 3 da Distribuição da Alma (o Fragmento dá a flecha de luz, crescendo com o treino), ou o que Dante pedir. A escolha espera Dante.",
+        "tags": [
+          "aden",
+          "recompensa",
+          "lichtreich",
+          "marco"
+        ]
+      },
+      {
+        "kind": "consequence",
+        "importance": 7,
+        "text": "Dante mandou os oito novos Quincy para casa (cidadãos como antes, agora Quincy) e disse que podem trazer mais gente; o Silbern é a casa de Dante, Gerard, Pernida, Rolf e Frida. Os oito saíram chamando gente: cerca de 300 adultos de Freixo (23%, D000317) pedem o vinho na manhã do dia 24. Elin não jura e vai ao Silbern quando quiser.",
+        "tags": [
+          "quincy",
+          "freixo",
+          "silbern",
+          "elin"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 240
+  },
+  "scene": {
+    "location": "loc_palacio_silbern",
+    "time_label": "noite do dia 23, no Silbern, no sonho de Dante",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida",
+      "npc_aden"
+    ],
+    "situation": "Silbern, noite do dia 23: os cinco dormem na pedra branca (Gerard na capa, Rolf vigiando o batente, Frida perto do degrau do Rei, Pernida perdido contando salas). No sonho, num degrau branco, Aden oferece pela fundação o estandarte do Lichtreich ou o sangue que dá o arco, ou o que o filho pedir, e espera. Em Freixo, os oito chamaram gente: cerca de 300 adultos pedem o vinho de manhã.",
+    "last_image": "Aden um degrau abaixo, de olhos fechados, a mão direita fechada no joelho, o estandarte branco com a cruz de prata dobrado no degrau entre os dois, a água correndo sem som ao lado."
+  },
+  "menu": {
+    "options": [
+      "Aceitar o estandarte do Lichtreich.",
+      "Aceitar o sangue que dá o arco: cada Quincy do Fragmento com a flecha de luz.",
+      "Pedir outra coisa a Aden (diga o quê).",
+      "Perguntar a Aden o que ele acha que o Lichtreich precisa primeiro."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo → o Silbern · 🕰️ Dia 23 da primavera de K450, anoitecer → noite · 📅 Os de Freixo pedem o vinho do Rei (amanhã, manhã) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã)\n\nDante olha para a serra. O pico cortado está lá em cima, reto como a tampa de uma mesa, com a poça azul brilhando na pedra.\n\n— Não era para deformar assim.\n\nDiz baixo, mais para a pedra do que para alguém. Abre a mão na direção do norte, por cima das cabeças, e canta na voz grave que não sobe:\n\n> *Pedra que eu feri, volta ao teu lugar. O que a luz levou, a terra devolve. Retorno da Pedra.*\n\nO nome sai por último, mais baixo, e a pedra lá em cima escuta.\n\n✨ Terra imperial, canto pleno · 🎲 sem dado: obra no rank da arte\n⚙️ terra=imperial (ficha pc_dante) · custo 600 (rules/ranks.json#mana_cost[imperial]) · sobrecarga efetiva ×3, potência ×2.5 · 📐 obra: distrito, fortaleza (narrar nesse tamanho)\n💧 mana 3310 → 2710\n\nPrimeiro vem o som que se sente nos pés: um gemido fundo de pedra se mexendo dentro da serra, que faz as tigelas tremerem na mesa. Lá em cima, a poça de luz azul afunda na rocha como água em areia seca e se apaga. Então o pico cresce. A pedra sobe do corte, cinzenta, a mesma pedra da serra, com as mesmas veias escuras e as mesmas quinas tortas, como se nunca tivesse saído dali. Sobe até o ponto onde estava e para. A ponta pega de novo o resto de céu.\n\nO gemido desce a serra, passa por baixo da praça e some no rio.\n\nUm velho junto da fonte tira o chapéu e não sabe o que fazer com ele. Lorenz termina, enfim, o sinal da cruz. Gerard abre a boca, olha o Rei e, pela primeira vez na noite, fecha sem dizer nada, com os olhos brilhando.\n\nElin olha o pico voltar. O polegar dela corre na corda do arco, uma vez, e para.\n\nDante volta para ela.\n\n— Se quiser, é só virar Quincy. — Uma pausa curta. — Ou apareça no Silbern quando quiser.\n\nOs olhos cinza-prata vão para os oito em fila, que beberam e pararam como quem ouve um sino, e voltam a ele.\n\n— Jurar, não. — A voz já saiu do rouco. Ela põe o arco nas costas e prende a aljava. — O palácio fica embaixo da minha porta.\n\nNão pergunta a hora. Os dedos passam pelo lugar vazio na aljava, onde faltava a flecha de penas cinzentas que agora é poeira de luz levada pelo vento da serra.\n\n— Quando eu quiser.\n\nEla sai pelo corredor das mesas, comprida e sem pressa, e a praça abre caminho de novo. No fim da rua de cima, a escuridão da encosta a engole.\n\nDante se vira para os oito.\n\n— Vão para casa. Durmam nas suas camas. Amanhã cada um volta ao forno, ao vau, à banca e à forja, como antes. — Os olhos dele passam por eles, um por um. — Mas agora são Quincy. Freixo vai olhar para vocês de outro jeito.\n\nUma pausa do tamanho de um fôlego.\n\n— E podem trazer mais gente. Quem quiser entrar, que venha.\n\n— Sim, senhor. — Otto responde antes de todos, de queixo erguido, como a um capitão.\n\n— Eu trago o vau inteiro! — Kurt já está meio virado para a rua. Willi o segura pela manga e não diz nada, mas não solta.\n\n— A feira inteira me conhece — diz Lotte, rindo, com a covinha funda.\n\nGreta limpa as mãos no avental.\n\n— O pão amanhã cedo, Majestade. Não esqueço.\n\nGunda olha as próprias mãos, depois as dele, e dá um aceno curto pelo nariz. Anke não olha para as mãos. Rudi mede o chão da praça com o palmo, sem perceber, e vai.\n\nOs oito se espalham pelas ruas. Dante vê pelo Elo as oito luzes pequenas se separando, cada uma para um lado de Freixo, e nenhuma para em casa. A da padeira entra na rua de baixo e para numa porta, depois noutra. A de Kurt e Willi desce para o vau. A de Lotte dá voltas na praça, de mesa em mesa. Atrás delas, as vozes sobem nas ruas escuras.\n\n🎲 3d10+10 = 23 · porcentagem dos cerca de 1.300 adultos de Freixo que vão pedir o vinho do Rei até a manhã de amanhã (D000317)\n\n---\n\nA sombra de Dante se abre no chão da praça como água preta, e os cinco descem por ela.\n\nO Silbern está escuro e branco por dentro. É pedra lisa e mais nada: sem porta, sem móvel e sem fogo, só salas enormes que guardam o eco dos passos. Pela janela alta do salão grande, Freixo é um punhado de janelas acesas lá embaixo, mais do que deveria haver a esta hora.\n\nGerard estende a capa no chão do salão e se deita de braços abertos, rindo sozinho, como quem dorme num castelo dele. Pernida some pelos corredores para contar as salas, e a voz dele volta de longe:\n\n— Quantas salas tem? — E depois, mais longe: — Perdi a conta. Começo de novo?\n\nRolf se senta encostado no batente da entrada, de frente para fora, com a espada longa atravessada nos joelhos. Não pergunta quem vigia. Frida enrola o casaco como travesseiro perto do degrau onde o Rei vai deitar, sem perguntar se pode.\n\nDante se deita na pedra branca e fecha os olhos.\n\n---\n\nEle está sentado num degrau de pedra branca.\n\nNão é o Silbern, ou é o Silbern antes de existir: a mesma brancura, sem paredes, com um céu sem estrelas e sem escuro. Um degrau abaixo, Aden está sentado de olhos fechados, com a manga esquerda vazia caída ao lado do corpo e a mão direita no joelho. Ao lado dele, a água corre por um sulco na pedra, sem fazer barulho.\n\n— Fundou. — A voz chega de onde ele está, baixa e sem pressa. — Numa praça. Com pão.\n\nUma pausa do tamanho de um batimento.\n\n— O pai traz uma coisa ao filho por isso.\n\nMergulha a mão direita na água. Quando a tira, segura um pano branco e pesado, dobrado, com a cruz de cinco pontas bordada em prata. Põe o pano no degrau, entre os dois.\n\n— O estandarte. — Uma pausa. — Erguido no Silbern, todo Quincy do Vale sabe onde o rei está e acha o caminho de casa. Quem entra no Vale com mana à vista, o rei vê.\n\nA mão volta à água vazia e sai vazia. Ele a abre, devagar, com a palma para cima.\n\n— Ou o sangue. — Mais baixo. — Hoje a gota dá o Elo. Pode dar o arco: cada Quincy do Fragmento com a flecha de luz na mão, pequena no começo, crescendo com o treino.\n\nFecha a mão sobre o joelho.\n\n— Ou o filho pede.\n\nE espera, de olhos fechados, com a água correndo ao lado.\n\n1. Aceitar o estandarte do Lichtreich.\n2. Aceitar o sangue que dá o arco: cada Quincy do Fragmento com a flecha de luz.\n3. Pedir outra coisa a Aden (diga o quê).\n4. Perguntar a Aden o que ele acha que o Lichtreich precisa primeiro.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "imperial",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 600,
+      "mana_before": 3310,
+      "mana_after": 2710,
+      "effective_rank": "imperial",
+      "potency_multiplier": 2.5,
+      "damage": "narrative",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "refazer a ponta de rocha do pico da serra ao norte de Freixo como era antes da flecha, pedra da mesma serra, e apagar a poça de luz",
+      "velocidade": null,
+      "verso": "Pedra que eu feri, volta ao teu lugar. O que a luz levou, a terra devolve. Retorno da Pedra.",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 251,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1366,
+    "label": "K450 Primavera 23, 22:46"
+  },
+  "assigned": {
+    "events": [
+      "E000464",
+      "E000465",
+      "E000466",
+      "E000467",
+      "E000468",
+      "E000469"
+    ],
+    "knowledge": [
+      "K1971",
+      "K1972",
+      "K1973",
+      "K1974",
+      "K1975",
+      "K1976",
+      "K1977",
+      "K1978",
+      "K1979",
+      "K1980",
+      "K1981",
+      "K1982",
+      "K1983",
+      "K1984",
+      "K1985",
+      "K1986",
+      "K1987",
+      "K1988",
+      "K1989",
+      "K1990",
+      "K1991",
+      "K1992",
+      "K1993",
+      "K1994",
+      "K1995",
+      "K1996",
+      "K1997",
+      "K1998",
+      "K1999",
+      "K2000",
+      "K2001",
+      "K2002",
+      "K2003",
+      "K2004",
+      "K2005",
+      "K2006",
+      "K2007",
+      "K2008",
+      "K2009",
+      "K2010",
+      "K2011",
+      "K2012",
+      "K2013",
+      "K2014",
+      "K2015",
+      "K2016",
+      "K2017",
+      "K2018",
+      "K2019",
+      "K2020",
+      "K2021",
+      "K2022",
+      "K2023",
+      "K2024",
+      "K2025",
+      "K2026",
+      "K2027",
+      "K2028",
+      "K2029",
+      "K2030",
+      "K2031",
+      "K2032"
+    ],
+    "facts": [
+      "F0115"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0018",
+      "M0019"
+    ]
+  },
+  "applied_at": "2026-11-09T16:08:13+00:00",
+  "seal": "eb9a7724db4d2dcbbe86ba4544997610953a2fc831410fd0445eddbd7738b3cb"
+}

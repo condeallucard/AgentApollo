@@ -16,7 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Cortar a pedra da estação e saber quem ergueu o palácio sem a guilda"
+    "Subir amanhã ao ombro da serra e ver de perto a pedra do palácio branco"
   ],
-  "mood": "desconfiado"
+  "mood": "desconfiado e com fome de obra",
+  "wants_checked": 162022,
+  "next_initiative": {
+    "day": 162025
+  },
+  "last_decision": {
+    "turn": "T000241",
+    "decision": "Sobe à pedra alta da Pedreira, mede de longe o palácio branco com o olho e decide subir amanhã de manhã ao ombro da serra para ver de perto que pedra é aquela e quem a cortou",
+    "uses_knowledge": [
+      "K1742"
+    ]
+  },
+  "static_decisions": 0
 }

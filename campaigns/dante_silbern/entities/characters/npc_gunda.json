@@ -1,0 +1,119 @@
+{
+  "id": "npc_gunda",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Gunda",
+    "aliases": [],
+    "race": "race_anao",
+    "sex": "f",
+    "birth": {
+      "year": 378,
+      "season": "inverno",
+      "day": 15
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Anã de cabelo cor de cobre grosso, em duas tranças curtas presas com argolas de ferro; rosto largo e quadrado, liso e sem barba, de bochechas vermelhas de forja; nariz curto e largo; sobrancelhas grossas; olhos verde-escuros pequenos e duros; parece ter uns quarenta anos",
+    "build": "1,30 m, atarracada e forte, de ombros largos e quadrados e braços grossos de martelar lâmina; seios pesados e firmes, altos para o corpo baixo, cada um do tamanho de um melão pequeno, apertados sob o avental de couro; cintura grossa, quadris largos, pernas curtas e fortes",
+    "marks": [
+      "argolas de ferro nas tranças, forjadas por ela",
+      "não esconde o corpo nem o enfeita: o avental de couro cobre o peito porque a faísca queima, não por vergonha",
+      "fala pelo nariz, em grunhidos curtos"
+    ],
+    "outfit": "avental de couro grosso queimado de faísca sobre camisa de linho escuro de mangas enroladas, calça de lona, botas de biqueira de ferro",
+    "personality": "Desconfiada, honesta até a grosseria, orgulhosa do ofício; não gosta de conversa comprida",
+    "voice": "Rouca e curta, pelo nariz",
+    "background": "Cuteleira de Freixo há trinta anos, veio do sul com o pai ferreiro e ficou; faz as facas de metade do Vale e vende na feira",
+    "wants": "Que o ofício dela seja respeitado e que ninguém lhe diga como bater o ferro",
+    "wound": "Na terra do pai, viu anões vendidos por dívida de mina",
+    "topics": [
+      "facas e aço",
+      "a feira",
+      "o sul de onde veio"
+    ],
+    "stance": {
+      "admira": "quem trabalha com as mãos e fala pouco",
+      "nao_suporta": "quem vende gente"
+    },
+    "social_category": "comum",
+    "apparent_age": 40,
+    "body": "Pele avermelhada de forja no rosto, no pescoço e nos braços, clara e firme no resto; ventre firme e um pouco cheio; costas largas e fortes; coxas grossas e curtas; pelos cor de cobre, grossos e crespos, entre as pernas",
+    "chest": {
+      "shape": "redondos e firmes, altos para o corpo baixo, juntos sob o avental",
+      "size": "cada um do tamanho de um melão pequeno, mais que a mão aberta de um homem",
+      "areolae": "do tamanho de uma moeda grande de prata, cor de cobre velho, crespas de grãozinhos",
+      "nipples": "curtos e grossos, cor de cobre escuro, firmes como a ponta de um polegar"
+    },
+    "unique": "cruza os braços para tudo, e só os olhos dizem se é sim ou não",
+    "desire_match": "NÃO, mas",
+    "pc_interest": "quer",
+    "temperament": "conduz",
+    "guard": "nenhuma",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000249"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 9,
+      "VIT": 14,
+      "INT": 11,
+      "CON": 13,
+      "CAR": 8
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 14,
+      "current": 14
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

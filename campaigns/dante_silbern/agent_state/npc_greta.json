@@ -1,0 +1,38 @@
+{
+  "npc": "npc_greta",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que ninguém da rua passe fome",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Vida melhor para os filhos",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Levar o primeiro pão ao Rei amanhã cedo",
+    "Trazer as famílias da rua de baixo"
+  ],
+  "mood": "mãe chamando para a mesa",
+  "trajectory": {
+    "procura": "o Rei à mesa: dar de comer a ele primeiro, com as próprias mãos, e ver de perto o homem que pagou a mesa de Freixo; curiosa do que nunca provou",
+    "evita": "parecer viúva atrás de marido",
+    "oferece": "o forno, o pão de cada manhã e a rua inteira que a escuta"
+  },
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Lembra o pão de amanhã cedo e sobe a rua de baixo batendo de porta em porta",
+    "uses_knowledge": [
+      "K1912"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

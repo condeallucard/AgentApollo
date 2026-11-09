@@ -1,0 +1,118 @@
+{
+  "id": "npc_greta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Greta",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 412,
+      "season": "outono",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humana de trinta e oito anos, de cabelo castanho-escuro grosso preso num coque sob um lenço de linho branco; rosto redondo e corado do calor do forno; olhos castanhos miúdos e risonhos; nariz largo; papada leve que treme quando ela ri",
+    "build": "1,62 m, larga e forte, de ombros redondos e braços grossos de sovar massa, brancos de farinha até o cotovelo; seios fartos e baixos, extremamente grandes, cada um mais largo que as duas mãos abertas de um homem juntas, que enchem o avental; cintura grossa e quadris largos",
+    "marks": [
+      "cheira a fermento e a pão quente, mesmo de manhã cedo",
+      "ri alto pelo nariz antes de responder",
+      "o lenço de linho branco na cabeça, sempre com farinha"
+    ],
+    "outfit": "vestido de lã azul-desbotado de mangas arregaçadas, avental de linho cru branco de farinha, lenço branco na cabeça, tamancos de madeira",
+    "personality": "Generosa, mandona e de riso fácil; trata Freixo inteira como se fosse a cozinha dela",
+    "voice": "Alta e calorosa, de mãe que chama para a mesa",
+    "background": "Viúva, padeira do forno grande da rua de baixo; assa o pão de meia Freixo desde os vinte anos e criou dois filhos no forno",
+    "wants": "Que ninguém da rua passe fome, e que os filhos tenham vida melhor que a dela",
+    "wound": "Enterrou o marido no inverno da febre, há seis anos",
+    "topics": [
+      "pão e forno",
+      "os filhos",
+      "quem está passando fome na rua"
+    ],
+    "stance": {
+      "admira": "quem dá de comer sem pedir nada",
+      "nao_suporta": "quem desperdiça comida"
+    },
+    "social_category": "comum",
+    "body": "Pele clara, rosada no rosto, no colo e nos antebraços do calor do forno, muito branca e macia no resto; ventre macio e redondo, com as marcas prateadas e finas dos dois filhos; quadris largos e coxas grossas e macias; pelos castanho-escuros e fartos entre as pernas",
+    "chest": {
+      "shape": "fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira",
+      "size": "extremamente grandes: cada um mais largo que as duas mãos abertas de um homem juntas, e mais pesado do que parece",
+      "areolae": "largas como um pires, castanho-claras, de borda difusa e com grãozinhos em volta",
+      "nipples": "grossos e castanho-escuros, curtos e macios; endurecem com o frio da madrugada"
+    },
+    "unique": "ri alto pelo nariz antes de responder, e o riso chega antes dela em qualquer cômodo",
+    "desire_match": "NÃO (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "curiosa",
+    "guard": "nenhuma",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000249"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 9,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 12,
+      "CAR": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

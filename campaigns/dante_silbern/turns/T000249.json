@@ -1,0 +1,1566 @@
+{
+  "turn": "T000249",
+  "session": "S0006",
+  "base_revision": 245,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1051
+  },
+  "player_input": "Opção 2: Falar aos seis juntos, diante da mesa inteira, e dar o sangue ali mesmo (escreva o que diz). — Oferecer o vinho já com sangue, para não ter alarde, sem cortar nem pôr sangue na frente de ninguém. Falar aos seis juntos, diante da mesa inteira, que ser um Quincy é honrar e servir o Rei, mas também é ser cuidado e fazer parte da própria família dos Quincy, e como em qualquer família, lealdade é fundamental. Dar o vinho para eles beberem.",
+  "intent": {
+    "type": "social.ritual",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante oferece o vinho já com sangue, sem cortar nem mostrar sangue a ninguém; fala aos seis juntos, diante da mesa, que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental; dá o vinho para beberem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: os seis já tinham escolhido e consentem (TR0002, sem lealdade prévia). A gota cai no jarro de costas para a praça, na velocidade de Dante: ninguém vê. Os seis viram Quincy Echt pelo Fragmento e sentem o Rei como estrela e os portadores pelo Elo. Elin, que sente a mana de flecha, sente o puxão e olha Dante pela primeira vez.",
+  "npc_decisions": [
+    {
+      "npc": "npc_kurt",
+      "decision": "Empurra o irmão com o ombro, ri nervoso, ouve o Rei sem piscar e bebe a taça inteira de um gole",
+      "uses_knowledge": [
+        "K1832"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_willi",
+      "decision": "Ouve o Rei até o fim, olha para o irmão uma vez e bebe primeiro, antes de Kurt",
+      "uses_knowledge": [
+        "K1833"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Ri alto pelo nariz quando o Rei fala em ser cuidado, limpa as mãos de farinha no avental e bebe olhando o Rei nos olhos",
+      "uses_knowledge": [
+        "K1834"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_otto_soldado",
+      "decision": "Fica em posição de guarda enquanto o Rei fala, ouve 'lealdade' como ordem de quem vai na frente, e bebe de uma vez, como soldado bebe",
+      "uses_knowledge": [
+        "K1835"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_gunda",
+      "decision": "Cruza os braços durante a fala inteira, descruza para pegar a taça, cheira o vinho e bebe sem tirar os olhos do Rei",
+      "uses_knowledge": [
+        "K1836"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_anke",
+      "decision": "Esconde as mãos manchadas no avental enquanto o Rei fala em família, tira-as para pegar a taça e bebe depressa, de olhos fechados",
+      "uses_knowledge": [
+        "K1837"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_elin",
+      "decision": "Sente na mão da corda um puxão de flecha armada vindo dos seis quando bebem, larga a tigela e, pela primeira vez, vira o rosto para o homem de branco e não desvia",
+      "uses_knowledge": [
+        "K1735"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Saber o que foi aquilo que puxou a corda dela",
+          "Não jurar a ninguém"
+        ],
+        "mood": "intrigada e de pé atrás"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Sobe de novo no banco e proclama seis irmãos novos do sangue, um por um, pelo jeito de cada um, porque ainda não sabe os nomes",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Desce do banco e pergunta aos seis, um por um, como é, e se a estrela é quente ou fria",
+      "uses_knowledge": [
+        "K1395"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_kurt.json",
+      "value": {
+        "id": "npc_kurt",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Kurt",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 430,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humano de vinte anos, de cabelo castanho-claro cortado curto e espetado, rosto largo e sorridente, nariz quebrado uma vez e torto para a esquerda, olhos castanhos vivos",
+          "build": "1,80 m, ossudo e comprido, de ombros largos ainda sem a carne toda; mãos grandes de carregar saca no vau",
+          "marks": [
+            "o nariz torto para a esquerda, de uma briga de feira",
+            "ri antes de terminar a própria piada",
+            "empurra o irmão com o ombro quando quer coragem"
+          ],
+          "outfit": "camisa de linho cru aberta no peito, calça de lã marrom, pés descalços na praça",
+          "personality": "Falante, impulsivo e leal ao irmão; tem medo de ficar a vida inteira carregando saca no vau",
+          "voice": "Alta e rápida, atropela a frase do outro",
+          "background": "Filho mais velho de um lavrador de Freixo; carrega saca no vau por moeda desde os doze anos; cresceu ouvindo que a dívida da Coroa ia levar a terra do pai",
+          "wants": "Ser mais que um carregador de saca, e levar o irmão junto",
+          "wound": "O pai quase vendeu a terra pelos atrasados no inverno passado",
+          "topics": [
+            "o vau",
+            "a terra do pai",
+            "brigas de feira"
+          ],
+          "stance": {
+            "admira": "quem é forte e não precisa provar",
+            "nao_suporta": "quem ri da gente do vau"
+          },
+          "social_category": "comum"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 9,
+            "CON": 10,
+            "CAR": 11
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_kurt.json",
+      "value": {
+        "npc": "npc_kurt",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser mais que carregador de saca, e levar o irmão junto",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Proteger o irmão",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_willi.json",
+      "value": {
+        "id": "npc_willi",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Willi",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 432,
+            "season": "primavera",
+            "day": 40
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humano de dezoito anos, mais baixo que o irmão, de cabelo castanho-claro comprido até a nuca, rosto magro e sério, olhos castanhos atentos que olham tudo antes de falar",
+          "build": "1,70 m, magro e rijo, de pernas fortes de subir e descer o vau",
+          "marks": [
+            "olha para o irmão antes de responder",
+            "fala baixo e devagar, ao contrário de Kurt",
+            "anda sempre um passo atrás do irmão, e chega antes"
+          ],
+          "outfit": "camisa de linho cinza remendada no cotovelo, calça de lã curta, alpercatas de corda",
+          "personality": "Quieto, observador, mais esperto que o irmão e o único que sabe disso",
+          "voice": "Baixa e lenta, de poucas palavras",
+          "background": "Filho mais novo do mesmo lavrador; carrega saca com Kurt e faz as contas da família",
+          "wants": "Que o irmão não se meta em encrenca sem ele",
+          "wound": "Faz as contas da casa e sabe exatamente quanto faltava para a dívida",
+          "topics": [
+            "contas",
+            "o vau",
+            "o irmão"
+          ],
+          "stance": {
+            "admira": "quem pensa antes de agir",
+            "nao_suporta": "quem engana gente simples na conta"
+          },
+          "social_category": "comum"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 11,
+            "CAR": 9
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_willi.json",
+      "value": {
+        "npc": "npc_willi",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o irmão não se meta em encrenca sem ele",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que a família nunca mais deva a ninguém",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_greta.json",
+      "value": {
+        "id": "npc_greta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Greta",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 412,
+            "season": "outono",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humana de trinta e oito anos, de cabelo castanho-escuro grosso preso num coque sob um lenço de linho branco; rosto redondo e corado do calor do forno; olhos castanhos miúdos e risonhos; nariz largo; papada leve que treme quando ela ri",
+          "build": "1,62 m, larga e forte, de ombros redondos e braços grossos de sovar massa, brancos de farinha até o cotovelo; seios fartos e baixos, extremamente grandes, cada um do tamanho de um pão redondo de quatro libras, que enchem o avental; cintura grossa e quadris largos",
+          "marks": [
+            "cheira a fermento e a pão quente, mesmo de manhã cedo",
+            "ri alto pelo nariz antes de responder",
+            "o lenço de linho branco na cabeça, sempre com farinha"
+          ],
+          "outfit": "vestido de lã azul-desbotado de mangas arregaçadas, avental de linho cru branco de farinha, lenço branco na cabeça, tamancos de madeira",
+          "personality": "Generosa, mandona e de riso fácil; trata Freixo inteira como se fosse a cozinha dela",
+          "voice": "Alta e calorosa, de mãe que chama para a mesa",
+          "background": "Viúva, padeira do forno grande da rua de baixo; assa o pão de meia Freixo desde os vinte anos e criou dois filhos no forno",
+          "wants": "Que ninguém da rua passe fome, e que os filhos tenham vida melhor que a dela",
+          "wound": "Enterrou o marido no inverno da febre, há seis anos",
+          "topics": [
+            "pão e forno",
+            "os filhos",
+            "quem está passando fome na rua"
+          ],
+          "stance": {
+            "admira": "quem dá de comer sem pedir nada",
+            "nao_suporta": "quem desperdiça comida"
+          },
+          "social_category": "comum",
+          "body": "Pele clara, rosada no rosto, no colo e nos antebraços do calor do forno, muito branca e macia no resto; ventre macio e redondo, com as marcas prateadas e finas dos dois filhos; quadris largos e coxas grossas e macias; pelos castanho-escuros e fartos entre as pernas",
+          "chest": {
+            "shape": "fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira",
+            "size": "cada um do tamanho de um pão redondo de quatro libras, mais que as duas mãos de um homem juntas",
+            "areolae": "largas como um pires de barro, castanho-claras como casca de pão bem assado, de borda difusa e com grãozinhos em volta",
+            "nipples": "grossos e cor de canela, curtos e macios; endurecem com o frio da madrugada, quando ela abre o forno"
+          },
+          "unique": "ri alto pelo nariz antes de responder, e o riso chega antes dela em qualquer cômodo",
+          "desire_match": "NÃO (excepcional)",
+          "pc_interest": "quer",
+          "temperament": "curiosa",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 9,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 12,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_greta.json",
+      "value": {
+        "npc": "npc_greta",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que ninguém da rua passe fome",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Vida melhor para os filhos",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_otto_soldado.json",
+      "value": {
+        "id": "npc_otto_soldado",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Otto",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 398,
+            "season": "verao",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humano de cinquenta e dois anos, grisalho, de cabelo cortado rente; falta-lhe a orelha esquerda, e o lado esquerdo da cabeça é liso e repuxado da ferida que a levou; rosto quadrado e curtido, barba grisalha curta, olhos cinzentos calmos",
+          "build": "1,76 m, ainda reto, de peito largo e braços fortes que já foram de lança; a barriga começou a ganhar a briga",
+          "marks": [
+            "a orelha esquerda que falta",
+            "fica em pé como quem está de guarda, sem perceber",
+            "chama todo mundo de rapaz, até mulher"
+          ],
+          "outfit": "gibão de couro velho de soldado, sem insígnia, sobre camisa de lã; calça de lã escura, botas de cano gastas",
+          "personality": "Calmo, seco e prático; já viu guerra e não romantiza; gosta de ordem",
+          "voice": "Grave e rouca, de quem já gritou em fileira",
+          "background": "Ex-lanceiro da Coroa; perdeu a orelha numa escaramuça na fronteira e voltou a Freixo para cuidar do pomar do pai; dá aulas de lança aos rapazes por cerveja",
+          "wants": "Servir a um senhor que mereça, uma última vez",
+          "wound": "Viu o capitão dele vender os homens por uma promoção",
+          "topics": [
+            "guerra e lança",
+            "o pomar",
+            "os rapazes de Freixo"
+          ],
+          "stance": {
+            "admira": "comandante que vai na frente",
+            "nao_suporta": "quem manda os outros morrerem por ele"
+          },
+          "social_category": "comum"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 13,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_otto_soldado.json",
+      "value": {
+        "npc": "npc_otto_soldado",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Servir a um senhor que mereça, uma última vez",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ensinar os rapazes de Freixo a não morrer à toa",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gunda.json",
+      "value": {
+        "id": "npc_gunda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gunda",
+          "aliases": [],
+          "race": "race_anao",
+          "sex": "f",
+          "birth": {
+            "year": 378,
+            "season": "inverno",
+            "day": 15
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Anã de cabelo cor de cobre grosso, em duas tranças curtas presas com argolas de ferro; rosto largo e quadrado, de bochechas vermelhas de forja; nariz curto e largo; sobrancelhas grossas; olhos verde-escuros pequenos e duros",
+          "build": "1,30 m, atarracada e forte, de ombros largos e quadrados e braços grossos de martelar lâmina; seios pesados e firmes, altos para o corpo baixo, cada um do tamanho de um melão pequeno, apertados sob o avental de couro; cintura grossa, quadris largos, pernas curtas e fortes",
+          "marks": [
+            "argolas de ferro nas tranças, forjadas por ela",
+            "não esconde o corpo nem o enfeita: o avental de couro cobre o peito porque a faísca queima, não por vergonha",
+            "fala pelo nariz, em grunhidos curtos"
+          ],
+          "outfit": "avental de couro grosso queimado de faísca sobre camisa de linho escuro de mangas enroladas, calça de lona, botas de biqueira de ferro",
+          "personality": "Desconfiada, honesta até a grosseria, orgulhosa do ofício; não gosta de conversa comprida",
+          "voice": "Rouca e curta, pelo nariz",
+          "background": "Cuteleira de Freixo há trinta anos, veio do sul com o pai ferreiro e ficou; faz as facas de metade do Vale e vende na feira",
+          "wants": "Que o ofício dela seja respeitado e que ninguém lhe diga como bater o ferro",
+          "wound": "Na terra do pai, viu anões vendidos por dívida de mina",
+          "topics": [
+            "facas e aço",
+            "a feira",
+            "o sul de onde veio"
+          ],
+          "stance": {
+            "admira": "quem trabalha com as mãos e fala pouco",
+            "nao_suporta": "quem vende gente"
+          },
+          "social_category": "comum",
+          "apparent_age": 40,
+          "body": "Pele avermelhada de forja no rosto, no pescoço e nos braços, clara e firme no resto; ventre firme e um pouco cheio; costas largas e fortes; coxas grossas e curtas; pelos cor de cobre, grossos e crespos, entre as pernas",
+          "chest": {
+            "shape": "redondos e firmes, altos para o corpo baixo, juntos sob o avental",
+            "size": "cada um do tamanho de um melão pequeno, mais que a mão aberta de um homem",
+            "areolae": "do tamanho de uma moeda grande de prata, cor de cobre velho, crespas de grãozinhos",
+            "nipples": "curtos e grossos, cor de cobre escuro, firmes como a ponta de um polegar"
+          },
+          "unique": "cruza os braços para tudo, e só os olhos dizem se é sim ou não",
+          "desire_match": "NÃO, mas",
+          "pc_interest": "quer",
+          "temperament": "conduz",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 9,
+            "VIT": 14,
+            "INT": 11,
+            "CON": 13,
+            "CAR": 8
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 14,
+            "current": 14
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_gunda.json",
+      "value": {
+        "npc": "npc_gunda",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o ofício seja respeitado",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que ninguém seja vendido no Vale",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_anke.json",
+      "value": {
+        "id": "npc_anke",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Anke",
+          "aliases": [],
+          "race": "race_mestico",
+          "sex": "f",
+          "birth": {
+            "year": 402,
+            "season": "primavera",
+            "day": 7
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Meia-elfa de cabelo preto liso e fino, comprido até o meio das costas, preso num rabo baixo; orelhas meio pontudas; pele morena clara; rosto fino de queixo pontudo; olhos cor de âmbar, grandes, de cílios compridos",
+          "build": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios pequenos e altos, cada um cabendo com folga na concha da mão de um homem; cintura estreita, quadris estreitos, pernas compridas",
+          "marks": [
+            "mãos manchadas de casca de carvalho até os pulsos",
+            "cheira a casca de carvalho e couro cru, um cheiro que ela lava e não sai",
+            "fala depressa e baixo, olhando para as mãos"
+          ],
+          "outfit": "avental de couro de curtume manchado sobre vestido curto de lã parda, mangas presas acima do cotovelo, tamancos",
+          "personality": "Tímida com gente, decidida com o trabalho; quando resolve, não volta atrás",
+          "voice": "Baixa e depressa, quase para dentro",
+          "background": "Meia-elfa (mestiça de elfo e humano), aprendiz e depois mestra do curtume de Freixo, perto do rio; os elfos não a quiseram, os humanos a toleram; vive do couro há quarenta anos com a cara de vinte e oito",
+          "wants": "Um lugar onde ela não seja a meia de nada",
+          "wound": "A mãe elfa a deixou no curtume e voltou para a floresta",
+          "topics": [
+            "couro e curtume",
+            "o rio",
+            "quem a trata como meia"
+          ],
+          "stance": {
+            "admira": "quem trata todo mundo igual",
+            "nao_suporta": "quem a chama de meia"
+          },
+          "social_category": "comum",
+          "apparent_age": 28,
+          "body": "Pele morena clara e lisa, um tom mais escura nos braços; ventre liso e fundo, com os ossos do quadril marcados; costas finas e compridas; coxas longas e finas; pelos pretos, ralos e finos, entre as pernas",
+          "chest": {
+            "shape": "pequenos, altos e pontudos, bem separados um do outro",
+            "size": "pequenos: cada um cabe na concha da mão de um homem com folga",
+            "areolae": "pequenas como uma moeda de cobre, marrom-escuras como casca de carvalho molhada, franzidas e em relevo",
+            "nipples": "escuros, finos e compridos, sempre um pouco salientes sob o pano da camisa"
+          },
+          "unique": "as mãos manchadas de casca de carvalho até os pulsos, que ela esconde no avental quando alguém olha",
+          "desire_match": "SIM",
+          "pc_interest": "nem_nota",
+          "temperament": "conduz",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 13,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos seis de Freixo que se levantaram ao chamado do sangue na grande mesa (T000246); ganha ficha porque decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_anke.json",
+      "value": {
+        "npc": "npc_anke",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Um lugar onde não seja a meia de nada",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ser mestra do próprio curtume",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com medo"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Rei à mesa: dar de comer a ele primeiro, com as próprias mãos, e ver de perto o homem que pagou a mesa de Freixo; curiosa do que nunca provou",
+        "evita": "parecer viúva atrás de marido",
+        "oferece": "o forno, o pão de cada manhã e a rua inteira que a escuta"
+      },
+      "reason": "interesse do dado: quer"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gunda.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Rei de perto, pelas mãos e pelo que ele faz; ela mesma decide quando e onde se aproxima, sem esperar convite",
+        "evita": "conversa comprida e lisonja",
+        "oferece": "aço: as facas mais bem feitas do Vale, e a palavra seca dela"
+      },
+      "reason": "interesse do dado: quer"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_willi.json",
+      "value": {
+        "from": "npc_willi",
+        "edges": [
+          {
+            "to": "npc_kurt",
+            "bond": 5,
+            "attitude": "devoted",
+            "wants": "Que o irmão não se meta em encrenca sem ele"
+          }
+        ]
+      },
+      "reason": "irmãos"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_kurt.json",
+      "value": {
+        "from": "npc_kurt",
+        "edges": [
+          {
+            "to": "npc_willi",
+            "bond": 5,
+            "attitude": "devoted",
+            "wants": "Levar o irmão junto para uma vida melhor que o vau"
+          }
+        ]
+      },
+      "reason": "irmãos"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_kurt.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_willi.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_willi.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_greta.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_otto_soldado.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_otto_soldado.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_anke.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000249"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_kurt",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "kurt"
+    },
+    {
+      "holder": "npc_willi",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "willi"
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "greta"
+    },
+    {
+      "holder": "npc_otto_soldado",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "otto_soldado"
+    },
+    {
+      "holder": "npc_gunda",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "gunda"
+    },
+    {
+      "holder": "npc_anke",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco, Dante Silbern, proclamar o Lichtreich, dizer que ser Quincy é escolha de adulto e que as dívidas com a Coroa foram perdoadas; comeu na grande mesa dele e se levantou quando o gigante chamou quem quisesse ser Quincy",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "anke"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Antes de falar, Dante manda Pernida trazer da feira, do que sobrou da bolsa, um jarro de vinho tinto e seis taças de barro; ao receber o jarro, de costas para a praça e com a mão sobre a boca dele, deixa cair dentro uma gota do próprio sangue, depressa demais para olho nenhum: ninguém vê corte nem sangue",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Diante da mesa inteira, Dante fala aos seis juntos: ser Quincy é honrar e servir o Rei, mas também é ser cuidado e fazer parte da própria família dos Quincy, e, como em qualquer família, lealdade é fundamental. Serve o vinho do jarro nas seis taças com a própria mão e as dá a eles",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco falou aos seis que se levantaram: ser Quincy é servir o Rei e ser cuidado por ele, ser família, e na família a lealdade vem primeiro; e serviu vinho a eles com a própria mão",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Os seis bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida, e pelo Elo do Sangue sentem Gerard, Pernida e Frida; o saber do sangue chega a eles pelo vínculo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Os seis de Freixo bebem o vinho do Rei de pé diante da mesa; a praça vê os seis pararem um instante, de olhos abertos, como quem ouve um sino longe",
+      "witnesses": [
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin"
+      ],
+      "actors": [
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os seis beberam o vinho do Rei e ficaram um instante parados, como quem ouve um sino longe",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 8,
+        "text": "Na grande mesa de Freixo (dia 23 da primavera de K450), seis de Freixo beberam o vinho com a gota do sangue de Dante e viraram Quincy Echt: Kurt e Willi (irmãos do vau), Greta (padeira), Otto (ex-lanceiro de uma orelha só), Gunda (anã cuteleira) e Anke (meia-elfa do curtume). Ouviram antes que lealdade é fundamental; pela TR0007, quem não for leal tem o poder puxado de volta e morre.",
+        "tags": [
+          "quincy",
+          "elo",
+          "freixo",
+          "lichtreich"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_lorenz",
+      "npc_elin",
+      "npc_kurt",
+      "npc_willi",
+      "npc_greta",
+      "npc_otto_soldado",
+      "npc_gunda",
+      "npc_anke"
+    ],
+    "time_label": "anoitecer do dia 23, na grande mesa da praça de Freixo",
+    "situation": "Praça de Freixo, anoitecer do dia 23: na grande mesa, seis de Freixo beberam o vinho com a gota do sangue de Dante (servida sem ninguém ver) e viraram Quincy Echt: Kurt e Willi, Greta, Otto, Gunda e Anke; Gerard os proclamou irmãos sem saber os nomes; Pernida pergunta a cada um como é a estrela; Elin, na ponta do banco, sentiu o puxão de flecha dos seis e agora olha Dante pela primeira vez; Lorenz assiste da ponta da mesa; o Silbern branco na serra contra o céu roxo",
+    "last_image": "Seis de Freixo de pé entre as mesas, recém-ligados ao Elo; a elfa da serra no banco, de rosto virado para Dante, o polegar na corda do arco; o Silbern branco na noite."
+  },
+  "menu": {
+    "options": [
+      "Levar os seis pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.",
+      "Ficar na mesa e conversar com cada um dos seis: nome, ofício e o que cada um sabe fazer.",
+      "Ir até a ponta do banco, onde a elfa da serra olha para Dante pela primeira vez.",
+      "Encerrar o dia e recolher-se para dormir (o sonho com Aden)."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo, na grande mesa · 🕰️ Dia 23 da primavera de K450, entardecer → anoitecer · 📅 Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã) · Os quarenta guardas da Coroa deixam o Vale (dia 21 do verão, manhã)\n\nDante não responde aos seis de imediato. Vira a cabeça um dedo para o lado.\n\n— Pernida. Um jarro de vinho e seis taças.\n\n— Vinho? — Pernida já está descendo do banco. — Por que não cerveja?\n\n— Porque é o Rei — diz Frida, de boca cheia.\n\nPernida volta pela praça com um jarro de barro bojudo nos braços, de vinho tinto escuro do carroceiro de Ars, e seis taças de barro enfiadas nos dedos, pagas com o que sobrou da bolsa. Dante recebe o jarro e vira as costas para a praça pelo tempo de um fôlego, com a mão aberta sobre a boca do barro. Uma gota escura cai lá dentro e some no vinho, mais depressa do que um olho consegue acompanhar. Ninguém vê corte, mão nem sangue. Na ponta da mesa, Aden levanta o rosto um dedo, de olhos fechados, e baixa de novo.\n\nDante se volta para os seis.\n\nEstão em fila torta entre as mesas, com a praça inteira atrás. Kurt, o mais alto dos dois irmãos do vau, tem o cabelo castanho-claro espetado e o nariz levemente desviado para a esquerda, de uma briga de feira, e ri nervoso sem ter dito piada nenhuma. Willi, o mais novo, mais baixo e sério, não ri: olha tudo, e olha o Rei por último.\n\nGreta, a padeira da rua de baixo, é uma mulher larga de trinta e oito anos, com o lenço de linho branco amarrado na cabeça e o rosto redondo ainda corado do forno. Os braços grossos estão brancos de farinha até o cotovelo, e ela cheira a pão quente até ali, no meio da fumaça das panelas. O avental de linho cru mal dá conta do peito: os seios são fartos e baixos, cada um mais largo que as duas mãos abertas de um homem juntas, e descansam pesados sobre o ventre macio, encostados um no outro debaixo do pano. Ela respira fundo e o avental inteiro sobe com eles.\n\nOtto, o grisalho, está em pé como quem monta guarda, sem perceber que está. Falta-lhe a orelha esquerda, e o gibão velho de soldado não tem mais insígnia nenhuma.\n\nGunda, a anã das facas, de rosto liso e sem barba, que parece ter uns quarenta anos, é só um metro e trinta de ombros quadrados e braços grossos de martelo, com o cabelo cor de cobre em duas tranças curtas presas com argolas de ferro. O avental de couro grosso, queimado de faísca, vai rente ao corpo, e o que ele cobre no peito é alto e firme para alguém tão baixo: dois volumes redondos do tamanho de melões pequenos, que o couro achata e não esconde. Ela está de braços cruzados embaixo deles, e só os olhos verde-escuros dizem que ainda não decidiu se gosta disso.\n\nAnke, a meia-elfa do curtume, mestiça de mãe elfa e pai humano, parece ter vinte e oito anos e é comprida e magra, de cabelo preto liso preso num rabo baixo e olhos cor de âmbar grandes demais para o rosto fino. Cheira a casca de carvalho e a couro cru. A lã parda do vestido não cai reta: o peito é alto e pesado, extremamente grande para o corpo fino dela, cada seio maior que a mão aberta de um homem, e o pano repuxa nas costuras dos lados, com os bicos escuros e grossos marcando a lã. As mãos manchadas até os pulsos estão escondidas no avental.\n\nDante fala baixo, e a praça inteira cala para ouvir.\n\n— Ser Quincy é honrar o Rei e servi-lo.\n\nDeixa a frase assentar.\n\n— Mas também é ser cuidado. É fazer parte da família dos Quincy. — Os olhos dele passam pelos seis, um por um, e param um instante em cada um. — E, como em qualquer família, a lealdade é fundamental.\n\nPega a primeira taça e serve com a própria mão. Depois a segunda, e assim até a sexta. O vinho cai escuro no barro, e Dante põe uma taça em cada par de mãos.\n\nWilli bebe primeiro, antes do irmão, depois de olhar para ele uma única vez. Kurt vira a taça de um gole só e quase engasga. Greta ri alto pelo nariz quando ouve \"ser cuidado\", limpa a farinha no avental e bebe olhando o Rei nos olhos. Otto bebe de uma vez, reto, como soldado bebe a ração antes da marcha. Gunda descruza os braços para pegar a taça, cheira o vinho, olha Dante por cima do barro e bebe sem desviar. Anke tira as mãos do avental, manchadas e tremendo, pega a taça e bebe depressa, de olhos fechados.\n\nOs seis param.\n\nÉ um instante só, e a praça inteira o vê. Seis pessoas de pé entre as mesas, de olhos abertos, imóveis como quem ouve um sino muito longe.\n\nDentro deles, o Rei aparece como uma estrela imensa e contida, grande demais para o céu e quieta como uma vela. Ao lado dela, três luzes menores: uma que arde como forja, uma que toca como mão, e uma morna, de orelhas em pé.\n\nDante sente o mesmo do outro lado. No peito dele, seis fios novos se amarram ao Elo, um depois do outro, como seis velas que alguém acende na mesma corrente de ar.\n\n— Seis. — A voz de Aden chega da ponta da mesa, de onde ele está, sem atravessar a praça. A mão direita larga o pão no banco. — Agora eu os seguro também. — Uma pausa do tamanho de um gole. — Os que ficarem, filho. E os que caírem.\n\nGerard sobe de novo no banco, e o banco reclama de novo.\n\n— IRMÃOS! — Ele abre os braços para os seis, e a praça inteira se encolhe e depois ri. — O RAPAZ ALTO DO VAU! O IRMÃO QUE BEBEU PRIMEIRO! A MULHER DO PÃO! O SOLDADO! A FERREIRA! A DAS MÃOS DE CARVALHO! O SANGUE DO REI TEM SEIS FILHOS NOVOS EM FREIXO, E EU AINDA NÃO SEI O NOME DE NENHUM!\n\nPernida já desceu do banco e está na frente dos seis, olhando de perto, um por um.\n\n— Como é? A estrela. É quente ou fria?\n\n— Quente — diz Kurt, rouco.\n\n— Fria — diz Willi, ao mesmo tempo. — E grande.\n\nGreta ri pelo nariz de novo, com os olhos molhados.\n\n— Pesada — diz Gunda, e cruza os braços.\n\nAnke olha as próprias mãos manchadas, abertas na frente do avental, e não as esconde.\n\n— Não sou meia de nada — diz baixo, depressa, para ninguém.\n\nNa ponta de um banco, de frente para a serra, a elfa larga a tigela.\n\nEla sentiu, na mão da corda, o mesmo puxão de quando arma uma flecha longa, vindo dos seis no instante em que beberam. Os dedos calejados ainda estão fechados no ar, segurando uma corda que não existe. Então ela faz o que não fez a tarde inteira: vira o rosto do palácio para o homem de branco, e não desvia.\n\nA luz do fogo pega o cabelo verde-claro cortado reto no queixo e as três argolinhas de prata da orelha esquerda. Os olhos cinza-prata, muito parados, não piscam. Ela endireita as costas no banco, e o gibão curto de couro verde-musgo repuxa nos ilhoses: os seios são altos e pesados, extremamente grandes para uma elfa, cada um maior que a mão aberta de um homem, e mesmo presos rente pela faixa de linho debaixo do couro, sobem e descem com o fôlego curto dela, com o vale fundo entre os dois aparecendo na abertura do gibão. A cintura, logo abaixo, é fina demais para tanto. Sem perceber, ela passa o polegar devagar pela corda do arco pousado no colo.\n\nNa ponta da mesa, Lorenz fecha as mãos sem dor em cima da madeira e olha os seis como olharia uma procissão de um santo que não conhece.\n\nO céu fica roxo atrás da serra. Lá em cima, o Silbern é a única coisa branca que sobrou na noite.\n\n1. Levar os seis pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.\n2. Ficar na mesa e conversar com cada um dos seis: nome, ofício e o que cada um sabe fazer.\n3. Ir até a ponta do banco, onde a elfa da serra olha para Dante pela primeira vez.\n4. Encerrar o dia e recolher-se para dormir (o sonho com Aden).\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162022,
+    "to_day": 162022,
+    "report": [
+      "📅 venceu, com o PC no lugar: Aden vem ao sonho de Dante com a oferta do marco da fundação do Lichtreich — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0031 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 246,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1081,
+    "label": "K450 Primavera 23, 18:01"
+  },
+  "assigned": {
+    "events": [
+      "E000449",
+      "E000450",
+      "E000451",
+      "E000452"
+    ],
+    "knowledge": [
+      "K1796",
+      "K1797",
+      "K1798",
+      "K1799",
+      "K1800",
+      "K1801",
+      "K1802",
+      "K1803",
+      "K1804",
+      "K1805",
+      "K1806",
+      "K1807",
+      "K1808",
+      "K1809",
+      "K1810",
+      "K1811",
+      "K1812",
+      "K1813",
+      "K1814",
+      "K1815",
+      "K1816",
+      "K1817",
+      "K1818",
+      "K1819",
+      "K1820",
+      "K1821",
+      "K1822",
+      "K1823",
+      "K1824",
+      "K1825",
+      "K1826",
+      "K1827",
+      "K1828",
+      "K1829",
+      "K1830",
+      "K1831",
+      "K1832",
+      "K1833",
+      "K1834",
+      "K1835",
+      "K1836",
+      "K1837"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0014"
+    ]
+  },
+  "applied_at": "2026-11-09T13:35:44+00:00",
+  "seal": "7ed01307d1e7ead04c49a2d732269fae0bedb22c193f773a2b0fd0e67d5e47cd",
+  "amended": [
+    {
+      "turn": "T000250",
+      "field": "narrative",
+      "old": "Kurt, o mais alto dos dois irmãos do vau, tem o cabelo castanho-claro espetado e o nariz torto para a esquerda,",
+      "new": "Kurt, o mais alto dos dois irmãos do vau, tem o cabelo castanho-claro espetado e o nariz levemente desviado para a esquerda, de uma briga de feira,",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)",
+      "seal_was": "08dc42b41546da3d4dd06f9135cb6ec4a606df71cd9ccd92b23e1f3d5c2b03a2"
+    },
+    {
+      "turn": "T000250",
+      "field": "narrative",
+      "old": "cada um do tamanho de um pão redondo de quatro libras",
+      "new": "cada um do tamanho de um pão redondo de dois quilos",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)",
+      "seal_was": "80eecf3abc9c8ec74713c83af00be11f015d028dc7aeaa19a6699cd1667d77d6"
+    },
+    {
+      "turn": "T000250",
+      "field": "narrative",
+      "old": "O RAPAZ DO NARIZ TORTO!",
+      "new": "O RAPAZ ALTO DO VAU!",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)",
+      "seal_was": "b2fc836fffcfe142d39d56f67e263727d5b8ad0116cdd16c286a0c8112cb3e75"
+    },
+    {
+      "turn": "T000250",
+      "field": "narrative",
+      "old": "Gunda, a anã das facas, é só um metro e trinta",
+      "new": "Gunda, a anã das facas, de rosto liso e sem barba, que parece ter uns quarenta anos, é só um metro e trinta",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)",
+      "seal_was": "b91f058c91258f9fec19f4b81a693d0436cd9bce32fd0e2635485ac01e214825"
+    },
+    {
+      "turn": "T000250",
+      "field": "narrative",
+      "old": "é comprida e magra, de cabelo preto liso preso num rabo baixo",
+      "new": "parece ter vinte e oito anos e é comprida e magra, de cabelo preto liso preso num rabo baixo",
+      "reason": "retcon:pedido do jogador (medidas em quilo, nariz só levemente desviado, anã sem barba, idade aparente dita)",
+      "seal_was": "11b49dc8fcadd62f1b46be24961b2b0a047ba093f0ae11841854bbbf3bb0b3b3"
+    },
+    {
+      "turn": "T000255",
+      "field": "narrative",
+      "old": "A lã parda do vestido cai reta sobre um peito pequeno e alto, dois montes pontudos e bem separados, com os bicos escuros marcando o pano.",
+      "new": "A lã parda do vestido não cai reta: o peito é alto e pesado, extremamente grande para o corpo fino dela, cada seio maior que a mão aberta de um homem, e o pano repuxa nas costuras dos lados, com os bicos escuros e grossos marcando a lã.",
+      "reason": "retcon:o dado do gosto de Anke deu SIM (D000310) e a ficha e a prosa a fizeram com seios pequenos; o autor mandou subir para o gosto (T000255)",
+      "seal_was": "e2ea4a395ba19337a12d37f997c690d0503a6ff2889749d9f988f6fc53596b9e"
+    },
+    {
+      "turn": "T000257",
+      "field": "narrative",
+      "old": "os seios são fartos e baixos, cada um do tamanho de um pão redondo de dois quilos, e descansam",
+      "new": "os seios são fartos e baixos, cada um mais largo que as duas mãos abertas de um homem juntas, e descansam",
+      "reason": "retcon:o autor cobrou a comparação tirada do ofício (pão para a padeira); o corpo se compara pela medida, não pela profissão (T000257)",
+      "seal_was": "2cf43d4a5ca11d3d8403de570a36ce94e04775761bd4ccdc757749a03db05087"
+    }
+  ]
+}

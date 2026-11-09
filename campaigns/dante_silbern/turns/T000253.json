@@ -1,0 +1,345 @@
+{
+  "turn": "T000253",
+  "session": "S0006",
+  "base_revision": 249,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1116
+  },
+  "player_input": "Opção 1: Pegar a flecha da elfa e mostrar. Pegar uma flecha e atirar da onde ela saiu; apontar para a serra e atirar. Dante pega o arco e a aljava e diz: bons velhos tempos. Pega o arco, puxa a corda com a flecha e diz: hoje vocês vão entender por que eu matei 5 monstros rank S sozinho; declara que o alvo é o pico da serra. Volta para a elfa e diz: só não fiz mais porque quebraria seu arco. Ele é bom para quem caça na floresta.",
+  "intent": {
+    "type": "social.feat",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante aceita o desafio da elfa: tira dela o arco e a aljava (bons velhos tempos), pega a flecha dela na mesa, vai até a ponta do banco de onde ela saiu e, puxando a corda, diz que hoje vão entender por que matou cinco monstros rank S sozinho; declara o alvo, o pico da serra, e atira. Depois devolve o arco: só não fez mais porque quebraria o arco dela, bom para quem caça na floresta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: alvo parado e sem resistência; feito casual na régua de Dante (Heilig Pfeil pela herança plena, monstro vivo nível Sete Potências), contido pelo arco de teixo, que ele abre até um fio de rachar e para. A flecha carregada de luz risca a noite da praça ao pico e desfaz a ponta de rocha em poeira de luz; o pico fica cortado reto, com uma poça de luz azul (resíduo da 🎨). A fala dos cinco rank S é verdade (E000370, T000189: Sankt Bogen nas cinco wyverns de caverna S). Feito público sem ameaça: rank pela escala de quem vê (o Vale inteiro vê a serra mudar: C). Elin deixou tirar o arco porque ela pediu que ele mostrasse; o tiro bate na linha do que ela admira e no fetiche dela (pontaria): ela pede que ele ensine.",
+  "npc_decisions": [
+    {
+      "npc": "npc_elin",
+      "decision": "Deixa o Rei tirar o arco e a aljava, porque pediu que ele mostrasse; vê o tiro; recebe o arco de volta, procura rachadura e não acha; acesa pela pontaria, diz que há quarenta anos olha aquela pedra e pede que ele ensine",
+      "uses_knowledge": [
+        "K1919"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender com o homem de branco a atirar até onde vê",
+          "Não jurar a ninguém"
+        ],
+        "mood": "acesa, sem fôlego, olhando as mãos dele"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Sobe na mesa e proclama as cinco wyverns de caverna S num só fôlego, que ele viu, e que aquilo foi o Rei contendo a mão",
+      "uses_knowledge": [
+        "K1904"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "em glória, contando ao Vale o que viu no ninho",
+        "intentions": [
+          "Que Freixo inteira saiba das cinco wyverns"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Da esquina, sem tirar os olhos da serra, confirma seco: cinco, eu estava lá; não diz mais nada",
+      "uses_knowledge": [
+        "K1907"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Fica do lado do Rei olhando a poça de luz e pergunta se vai apagar ou ficar",
+      "uses_knowledge": [
+        "K1905"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "curioso da luz que ficou na pedra",
+        "intentions": [
+          "Subir amanhã ao pico para ver se a luz ficou"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorenz",
+      "decision": "Faz o sinal da cruz com a mão tremendo e não termina; os lábios continuam rezando",
+      "uses_knowledge": [
+        "K1908"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "com medo do que a Igreja não conhece, rezando sem terminar"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na noite do dia 23 da primavera de K450, uma flecha de Dante atirada da praça de Freixo desfez a ponta de rocha do pico da serra ao norte de Freixo: o pico ficou cortado reto como uma mesa, com uma poça de luz azul em cima da pedra cortada, visível do Vale",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "serra",
+        "freixo",
+        "feito"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O Rei de branco dos Quincy arrancou com uma flecha só, do arco de uma elfa, a ponta do pico da serra de Freixo; e diz que matou sozinho cinco monstros rank S",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@0",
+      "as": "Dante"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante tira da elfa o arco de teixo e a aljava (ela deixa, foi ela quem pediu que mostrasse), diz 'Bons velhos tempos', pega a flecha dela na mesa e vai até a ponta do banco de onde ela saiu; abre a corda até um fio de rachar o arco e para; diz 'Hoje vocês vão entender por que eu matei cinco monstros rank S sozinho. O alvo é o pico da serra.' A flecha vira luz azul-branca sólida; ele solta: um traço de luz risca a noite da praça até a serra, a ponta de rocha do pico estoura em azul e se desfaz em poeira de luz, e o pico fica cortado reto como uma mesa, com uma poça de luz azul em cima; o estalo chega muitos fôlegos depois",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco pegou o arco da elfa da serra, disse que tinha matado sozinho cinco monstros rank S e, da praça, com uma flecha só, arrancou em luz azul a ponta do pico da serra, que ficou cortado reto",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "C"
+    },
+    {
+      "type": "social",
+      "summary": "Gerard sobe na mesa e proclama as cinco wyverns de caverna rank S, cada uma do tamanho de três carroças, num só fôlego, no fundo da terra: ele viu; aquilo foi o Rei contendo a mão. Rolf, da esquina, diz seco 'Cinco. Eu estava lá.' Pernida pergunta se a luz lá em cima vai apagar. Lorenz faz o sinal da cruz e não termina. A praça explode em falatório com o nome de Dante",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_pernida",
+        "npc_lorenz"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na praça de Freixo, o gigante dos Quincy proclamou que o Rei matou cinco wyverns de caverna rank S num só fôlego, e o espadachim de placa disse que estava lá",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante devolve o arco e a aljava à elfa: 'Só não fiz mais porque quebraria seu arco. Ele é bom para quem caça na floresta.' Ela procura rachadura na madeira e não acha; a cor sobe do pescoço às pontas das orelhas, a respiração encurta, os olhos descem do pico para as mãos dele; diz que há quarenta anos olha aquela pedra da porta de casa, e pede: 'Ensina.'",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei devolveu o arco à elfa da serra, inteiro, e ela pediu que ele a ensinasse",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 8,
+        "text": "Noite do dia 23 da primavera de K450, praça de Freixo: com o arco de teixo de Elin e uma flecha dela, contido para não rachar o arco, Dante desfez em luz a ponta do pico da serra ao norte de Freixo (cortado reto, poça de luz azul em cima) e disse em público que matou sozinho cinco monstros rank S; Gerard proclamou as cinco wyverns e Rolf confirmou que estava lá. Elin pediu: Ensina.",
+        "tags": [
+          "feito",
+          "freixo",
+          "serra",
+          "elin",
+          "fama"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "time_label": "fim do anoitecer do dia 23, na grande mesa da praça de Freixo",
+    "situation": "Praça de Freixo, noite do dia 23: Dante, com o arco de Elin, desfez em luz a ponta do pico da serra (cortado reto, poça de luz azul em cima) e disse que matou sozinho cinco monstros rank S; Gerard proclamou as cinco wyverns, Rolf confirmou, a praça fervendo com o nome dele. Dante devolveu o arco: só não fez mais porque quebraria o arco. Elin, acesa, de arco inteiro nas mãos, pediu: Ensina. A resposta espera o Rei.",
+    "last_image": "A elfa da serra de arco inteiro nas duas mãos, as orelhas vermelhas até a ponta, os olhos nas mãos do Rei; lá em cima, o pico cortado reto com a poça de luz azul brilhando na noite."
+  },
+  "menu": {
+    "options": [
+      "Responder à elfa que pediu \"Ensina\" (escreva a resposta).",
+      "Falar à praça agora que ela viu (escreva o que diz).",
+      "Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.",
+      "Encerrar o dia e recolher-se para dormir (o sonho com Aden)."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo, na grande mesa · 🕰️ Dia 23 da primavera de K450, anoitecer · 📅 Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã)\n\nA última luz saiu do céu enquanto ninguém olhava. Por cima dos telhados, a serra ao norte virou um recorte escuro contra um azul quase preto: o ombro de pedra com o palácio branco, ainda claro de tão branco, e acima dele a encosta subindo até o pico, uma ponta de rocha nua que pega o último resto de céu.\n\nDante estende a mão e tira da elfa o arco de teixo e a aljava de penas cinzentas. Ela deixa. Foi ela quem pediu que ele mostrasse. Ele sente o peso do arco na palma, a madeira lisa de tanto uso, o couro da empunhadura escuro da mão dela.\n\n— Bons velhos tempos.\n\nPega na mesa a flecha que ela deitou e vai, sem pressa, pelo corredor das mesas até a ponta do banco, o lugar de onde ela saiu. A praça se vira inteira para segui-lo. Ele para ali, de frente para o norte, encaixa a flecha na corda e puxa.\n\nO teixo geme. Dante abre a corda até o canto da boca e mais um dedo, e o arco, que nunca foi aberto tanto assim, para a um fio de rachar. Ele para nesse fio.\n\n— Hoje vocês vão entender por que eu matei cinco monstros rank S sozinho. — A voz é baixa e não precisa subir. — O alvo é o pico da serra.\n\nNinguém respira. O Vislumbre se abre e Dante vê a flecha chegar antes de soltá-la: a ponta de rocha lá em cima, o lugar exato onde ela vai entrar.\n\nA flecha de madeira e pena cinzenta muda na corda. Uma luz azul-branca corre por ela da pena à ponta, até virar uma haste de luz sólida que zumbe baixo junto do rosto dele, e um assobio fino cresce no ar.\n\n⚙️ Sem dado: alvo parado e sem resistência; feito casual na régua de Dante (Heilig Pfeil, herança plena), com o arco de teixo da elfa como limite.\n\nEle solta.\n\nO estalo seco bate nas paredes da praça. A flecha some da corda, e no lugar dela fica um traço de luz reto, do banco até a serra, que risca a noite por cima dos telhados, do palácio branco e da encosta inteira. O traço demora um instante para apagar, e durante esse instante Freixo inteira tem o rosto azul.\n\nLá em cima, a ponta do pico estoura em azul.\n\nNão há fogo nem pedra voando. A coroa de rocha, a ponta que a serra teve desde sempre, acende por dentro como vidro contra o sol e se desfaz numa poeira de luz que o vento da serra leva para o outro lado. Quando a luz baixa, o pico acaba mais embaixo e reto, cortado como uma mesa, com uma poça de luz azul brilhando em cima da pedra cortada.\n\nMuitos fôlegos depois, o som chega à praça: um estalo longe e um eco curto, que rola pelo vale e se perde no rio.\n\nNinguém fala.\n\nUm menino, de pé no banco, aponta para a serra com o pedaço de pão ainda na mão. Um cachorro late uma vez e se cala. Lorenz, de pé junto à mesa, faz o sinal da cruz com a mão tremendo e não termina. Os lábios dele continuam se mexendo.\n\n— CINCO! — Gerard sobe na mesa, não no banco, e as tigelas pulam. — CINCO WYVERNS DE CAVERNA! RANK S, CADA UMA DO TAMANHO DE TRÊS CARROÇAS! NUM SÓ FÔLEGO, NO FUNDO DA TERRA! EU VI! — Abre os braços para a praça inteira. — ISSO FOI O REI CONTENDO A MÃO!\n\nFrida não o puxa desta vez. Está olhando para o pico, de boca aberta, com as orelhas em pé.\n\nRolf, encostado na esquina da ruela, não tira os olhos da serra.\n\n— Cinco. — Rouco e seco, para quem estiver perto. — Eu estava lá.\n\nQuem estava perto da esquina se vira para o espadachim de placa S. Ele não diz mais nada.\n\nPernida está do lado de Dante, olhando a poça de luz lá em cima.\n\n— Vai apagar? — Inclina a cabeça. — Ou fica?\n\nNo degrau da fonte, Aden vira o rosto de olhos fechados para a serra, como quem sente um calor, e volta a pôr a mão na água.\n\nOs oito em fila diante da mesa não se mexem. Mas Dante sente, pelo Elo, oito luzes pequenas batendo mais forte ao mesmo tempo.\n\nEntão a praça explode. Não em vivas: num barulho de gente falando ao mesmo tempo, de banco arrastado e de mulher chamando o nome de alguém, e o nome que corre de mesa em mesa é o dele.\n\nDante volta pelo corredor até a elfa. Ela não se mexeu. Está de pé no mesmo lugar, com a mão da corda aberta ao lado do corpo e os olhos cinza-prata ainda no pico. Ele devolve o arco e a aljava.\n\n— Só não fiz mais porque quebraria seu arco. Ele é bom para quem caça na floresta.\n\nEla pega o arco com as duas mãos. O polegar corre pela corda, que ainda treme, e para no lugar onde os dedos dele estiveram. Ela vira a madeira à luz das panelas e procura a rachadura. Não acha.\n\nA cor sobe do pescoço, por cima da faixa de linho, até as pontas das orelhas compridas, que ficam vermelhas na hora. A respiração encurta debaixo do couro do gibão. Os olhos descem do pico para as mãos dele e ficam ali.\n\n— Quarenta anos. — A voz baixa e clara sai mais rouca. — Olhando aquela pedra da porta de casa.\n\nUma pausa curta. Ela não pisca.\n\n— Ensina.\n\n1. Responder à elfa que pediu \"Ensina\" (escreva a resposta).\n2. Falar à praça agora que ela viu (escreva o que diz).\n3. Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.\n4. Encerrar o dia e recolher-se para dormir (o sonho com Aden).\n5. Outra ação (descreva)",
+  "revision_after": 250,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1126,
+    "label": "K450 Primavera 23, 18:46"
+  },
+  "assigned": {
+    "events": [
+      "E000461",
+      "E000462",
+      "E000463"
+    ],
+    "knowledge": [
+      "K1924",
+      "K1925",
+      "K1926",
+      "K1927",
+      "K1928",
+      "K1929",
+      "K1930",
+      "K1931",
+      "K1932",
+      "K1933",
+      "K1934",
+      "K1935",
+      "K1936",
+      "K1937",
+      "K1938",
+      "K1939",
+      "K1940",
+      "K1941",
+      "K1942",
+      "K1943",
+      "K1944",
+      "K1945",
+      "K1946",
+      "K1947",
+      "K1948",
+      "K1949",
+      "K1950",
+      "K1951",
+      "K1952",
+      "K1953",
+      "K1954",
+      "K1955",
+      "K1956",
+      "K1957",
+      "K1958",
+      "K1959",
+      "K1960",
+      "K1961",
+      "K1962",
+      "K1963",
+      "K1964",
+      "K1965",
+      "K1966",
+      "K1967",
+      "K1968",
+      "K1969",
+      "K1970"
+    ],
+    "facts": [
+      "F0114"
+    ],
+    "rumors": [
+      "R0016"
+    ],
+    "memory": [
+      "M0017"
+    ]
+  },
+  "applied_at": "2026-11-09T15:38:16+00:00",
+  "seal": "24c44d61188310081e95cebe3fa561c323cad704201a53cf99c89eb6ae4bbdb1"
+}

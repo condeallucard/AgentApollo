@@ -58,7 +58,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 3350,
+      "current": 4000,
       "max": 4000,
       "category": "calamidade"
     },
@@ -219,13 +219,13 @@
           "Vislumbre",
           "The Almighty"
         ],
-        "last_relevant_turn": "T000230"
+        "last_relevant_turn": "T000253"
       },
       {
         "id": "distribuicao_da_alma",
         "kind": "supreme",
         "name": "Distribuição da Alma (Schrift e Auswählen)",
-        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4. Estágio 2, Elo do Sangue: Dante sente a qualquer distância onde está e como está (vivo, ferido, em perigo, inconsciente) cada portador do sangue dele e o coração e a mão do Aden (Gerard e Pernida), e troca com eles palavras em pensamento, nos dois sentidos, sem mana. Cada um pode calar o próprio lado quando quiser; o elo não lê pensamento nem comanda.",
+        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4. Estágio 2, Elo do Sangue: Dante sente a qualquer distância onde está e como está (vivo, ferido, em perigo, inconsciente) cada portador do sangue dele e o coração e a mão do Aden (Gerard e Pernida), e troca com eles palavras em pensamento, nos dois sentidos, sem mana. Cada um pode calar o próprio lado quando quiser; o elo não lê pensamento nem comanda. Estágio 3, o Arco do Sangue (T000256, recompensa da fundação do Lichtreich, bênção que cresce A, graça livre do Aden): todo portador do Fragmento, os de antes e os que vierem, tem a flecha de luz: o arco de luz nasce na mão quando ele chama, sem arma, e dispara Heilig Pfeil no rank iniciante (fere uma pessoa), que cresce com o treino da arte heilig_pfeil como qualquer arte.",
         "mechanics": {
           "CAR": 4,
           "lend_free": true,
@@ -238,10 +238,17 @@
             "member_can_mute": true,
             "reads_thoughts": false,
             "commands": false
+          },
+          "fragment_bow": {
+            "who": "todo portador do Fragmento de Dante, os de antes e os novos",
+            "what": "arco de luz que nasce na mão quando o portador chama; dispara Heilig Pfeil",
+            "rank": "iniciante",
+            "grows": "treino da arte heilig_pfeil (engine train), como qualquer arte",
+            "source": "reward:E000439"
           }
         },
-        "last_relevant_turn": "T000149",
-        "stage": 2
+        "last_relevant_turn": "T000256",
+        "stage": 3
       },
       {
         "id": "mestre_de_todas_as_artes",
@@ -266,7 +273,7 @@
         "kind": "major",
         "name": "Olhar do Rei",
         "effect": "Avaliação: vê o que falta a cada alma (o que a pessoa é, sabe e lhe falta) e que Letra dorme na alma de quem pode recebê-la",
-        "last_relevant_turn": "T000228",
+        "last_relevant_turn": "T000246",
         "narrative_only": true
       },
       {
@@ -725,9 +732,9 @@
     }
   },
   "money": {
-    "copper": 1357185
+    "copper": 1336185
   },
-  "location": "loc_vila_freixo",
+  "location": "loc_palacio_silbern",
   "conditions": [],
   "injuries": [],
   "titles": [],

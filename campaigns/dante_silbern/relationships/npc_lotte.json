@@ -1,0 +1,21 @@
+{
+  "from": "npc_lotte",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Uma vida que não caiba numa banca de cebola",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho de uma vez, rindo, e rodou a feira chamando as mulheres"
+        }
+      ]
+    }
+  ]
+}

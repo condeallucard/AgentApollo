@@ -1,0 +1,27 @@
+{
+  "from": "npc_kurt",
+  "edges": [
+    {
+      "to": "npc_willi",
+      "bond": 5,
+      "attitude": "devoted",
+      "wants": "Levar o irmão junto para uma vida melhor que o vau"
+    },
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser mais que carregador de saca, e levar o irmão junto",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho e desceu ao vau chamando os carregadores"
+        }
+      ]
+    }
+  ]
+}

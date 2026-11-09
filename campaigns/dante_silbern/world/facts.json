@@ -1750,6 +1750,56 @@
         "day": 162022,
         "by": "world"
       }
+    },
+    {
+      "id": "F0113",
+      "statement": "Há linha de vista aberta entre a aldeia da Pedreira e o ombro de pedra da serra ao norte de Freixo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000241",
+        "day": 162022,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0114",
+      "statement": "Na noite do dia 23 da primavera de K450, uma flecha de Dante atirada da praça de Freixo desfez a ponta de rocha do pico da serra ao norte de Freixo: o pico ficou cortado reto como uma mesa, com uma poça de luz azul em cima da pedra cortada, visível do Vale",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "serra",
+        "freixo",
+        "feito"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000253",
+        "day": 162022,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0115",
+      "statement": "Na noite do dia 23 da primavera de K450, Dante refez com terra a ponta do pico da serra ao norte de Freixo, que a flecha tinha desfeito: o pico voltou como era, e a poça de luz se apagou",
+      "about": [
+        "pc_dante"
+      ],
+      "tags": [
+        "serra",
+        "freixo"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000254",
+        "day": 162022,
+        "by": "event"
+      }
     }
   ]
 }

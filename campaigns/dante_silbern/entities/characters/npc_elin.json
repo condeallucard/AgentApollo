@@ -15,12 +15,12 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Elfa de cabelo verde-claro, da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco; orelhas longas e pontudas, com três argolas de osso na esquerda; pele clara e bronzeada de serra; rosto anguloso de maçãs altas e queixo fino; olhos cinza-prata, muito parados, que piscam pouco; uma cicatriz curta e branca cortando a sobrancelha direita",
-    "build": "1,75 m, comprida, de cintura muito fina e costas fortes de puxar arco; seios pesados e altos, raros até entre as humanas e mais ainda entre as elfas, que forçam os cordões do gibão curto de couro e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braço esquerdo e ombro direito mais grossos que o resto; pernas compridas e secas de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
+    "appearance": "Elfa de cabelo verde-claro, da cor de folha nova, liso e fino, cortado reto na altura do queixo para não prender no arco; orelhas longas e pontudas, com três argolinhas de prata na esquerda; pele clara, bronzeada de serra no rosto e nos braços; rosto anguloso de maçãs altas e queixo fino; sobrancelhas retas, verde-escuras; olhos cinza-prata, muito parados, que piscam pouco; boca fina que quase não se mexe quando fala",
+    "build": "1,75 m, comprida, de cintura muito fina e costas retas e fortes de puxar arco; seios altos e pesados, extremamente grandes para uma elfa, cada um maior que a mão aberta de um homem, que enchem o gibão curto de couro até os cordões repuxarem e que ela prende rente com uma faixa de linho para a corda do arco não pegar; braços longos e secos, de músculo comprido; quadris estreitos de elfa; pernas compridas e firmes de subir serra; mãos de dedos longos com calos duros nos três dedos da corda",
     "marks": [
-      "três argolas de osso na orelha esquerda",
-      "uma cicatriz curta e branca cortando a sobrancelha direita",
-      "calos duros nas pontas de três dedos da mão direita, da corda do arco"
+      "três argolinhas de prata na orelha esquerda",
+      "cheira a resina de teixo e a fumaça de lenha de pinho",
+      "passa o polegar devagar pela corda do arco quando está pensando"
     ],
     "outfit": "gibão curto de couro de cervo, verde-musgo, sem mangas, sobre camisa de linho cinza; calça de couro justa; botas moles de caçador até o joelho; protetor de couro no antebraço esquerdo; arco longo de teixo e aljava de penas cinzentas nas costas",
     "personality": "Calada, orgulhosa da pontaria e impaciente com quem fala demais; curiosa de qualquer coisa que voe longe; ri de verdade só quando acerta um tiro difícil",
@@ -40,9 +40,19 @@
     },
     "social_category": "comum",
     "apparent_age": 27,
-    "body": "Pele clara, bronzeada só no rosto, nos braços e nas canelas; a faixa de linho deixa uma marca vermelha em volta do peito; seios pesados, que a faixa achata e que voltam fartos quando ela a solta, de aréolas largas e redondas, cor de pêssego, e mamilos rosados e grossos; ventre liso e duro, com a linha dos músculos à vista; costas fortes, com o ombro direito mais grosso; uma cicatriz em meia-lua de dente de lobo no quadril esquerdo; pelos verde-claros, ralos e finos, entre as pernas",
+    "body": "Pele clara, bronzeada só no rosto, nos braços e nas canelas, e muito branca onde a roupa cobre; a faixa de linho deixa uma marca vermelha em volta do peito, que some devagar quando ela a solta; ventre liso e duro, com a linha dos músculos à vista; costas retas e fortes; coxas compridas e firmes; pelos verde-claros, ralos e finos, entre as pernas",
     "desire_match": "SIM (excepcional)",
-    "pc_interest": "nem_nota"
+    "pc_interest": "nem_nota",
+    "temperament": "fetiche",
+    "guard": "nenhuma",
+    "chest": {
+      "shape": "altos e juntos, de base larga, achatados pela faixa de linho; soltos, descem um pouco e se abrem para os lados",
+      "size": "cada um passa da mão aberta de um homem; com a faixa, ocupam o gibão inteiro de couro até os cordões; sem ela, mais que um palmo largo de cada lado",
+      "areolae": "largas como a boca de um copo de barro, cor de pêssego maduro do lado que não pega sol, lisas, com a borda macia, sem linha marcada",
+      "nipples": "rosados como a parte de dentro do lábio, grossos como a ponta do mindinho e curtos; com o vento da serra ou o frio da faixa solta, endurecem e apontam"
+    },
+    "fetish": "a voz grave e baixa dita rente ao ouvido: as orelhas compridas de elfa são o ponto dela, e uma voz funda falando perto delas a desmonta; quer quem fale baixo e perto, sem pressa",
+    "unique": "ri de verdade só quando acerta um tiro difícil: um riso curto e alto, que não combina com o rosto parado, e some na hora"
   },
   "stats": {
     "attributes": {
@@ -84,7 +94,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_vale_freixo",
+  "location": "loc_vila_freixo",
   "conditions": [],
   "injuries": [],
   "titles": [],

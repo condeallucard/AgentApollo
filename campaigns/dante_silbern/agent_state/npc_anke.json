@@ -1,0 +1,33 @@
+{
+  "npc": "npc_anke",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Um lugar onde não seja a meia de nada",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ser mestra do próprio curtume",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Trazer a gente do rio",
+    "Servir o Rei"
+  ],
+  "mood": "de mãos à mostra",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Não esconde as mãos e vai ao curtume e ao rio chamar quem a conhece",
+    "uses_knowledge": [
+      "K1915"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

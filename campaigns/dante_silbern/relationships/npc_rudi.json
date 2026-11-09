@@ -1,0 +1,21 @@
+{
+  "from": "npc_rudi",
+  "edges": [
+    {
+      "to": "pc_dante",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Construir uma coisa que dure mais que ele",
+      "last_scene": "T000254",
+      "history": [
+        {
+          "session": "S0006",
+          "turn": "T000258",
+          "change": 1,
+          "reason": "Bebeu o vinho e saiu chamando os de ofício"
+        }
+      ]
+    }
+  ]
+}

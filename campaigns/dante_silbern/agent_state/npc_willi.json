@@ -1,0 +1,33 @@
+{
+  "npc": "npc_willi",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o irmão não se meta em encrenca sem ele",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Que a família nunca mais deva a ninguém",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Que o irmão não se meta em encrenca chamando gente",
+    "Servir o Rei"
+  ],
+  "mood": "atento",
+  "wants_checked": 162022,
+  "last_decision": {
+    "turn": "T000254",
+    "decision": "Segura o irmão pela manga e vai com ele ao vau, de poucas palavras",
+    "uses_knowledge": [
+      "K1911"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000256"
+}

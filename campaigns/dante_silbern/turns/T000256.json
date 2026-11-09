@@ -1,0 +1,277 @@
+{
+  "turn": "T000256",
+  "session": "S0006",
+  "base_revision": 252,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1366
+  },
+  "player_input": "Opção 4 e aceitar: perguntar a Aden qual dos dois ele acha que o Lichtreich precisa ter primeiro, e aceitar o que ele disser. Depois do fim do sonho, dormir até de manhã.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "No sonho, Dante pergunta a Aden qual das duas ofertas o Lichtreich precisa primeiro e aceita a resposta: o arco (Distribuição da Alma, estágio 3: todo portador do Fragmento com a flecha de luz). Dorme até a primeira luz no Silbern"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aden responde pelo estado: os 40 guardas da Coroa saem antes do verão e o Vale precisa de guarda própria (problema aberto do domínio); escolhe o arco. Dante aceita. Recompensa do marco da fundação (E000439, feat B) entregue como bênção que cresce A (rewards.json: rank do feito ou maior; bencao_melhoria exige A e patrono), item distribuicao_da_alma, estágio 2 para 3. O estandarte volta à água, sem promessa. Sono pleno até a madrugada do dia 24: mana cheia.",
+  "npc_decisions": [
+    {
+      "npc": "npc_aden",
+      "decision": "Responde ao filho que o arco vem primeiro, pelo Vale que fica sem os guardas da Coroa antes do verão; dá a bênção pela mão molhada no peito e volta a pôr a mão na água",
+      "uses_knowledge": [
+        "K1909"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieto, de mão na água",
+        "intentions": [
+          "Segurar as almas do Elo quando caírem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rolf",
+      "decision": "Vigia a noite inteira no batente do Silbern sem pedir troca e vê o vale clarear",
+      "uses_knowledge": [
+        "K1907"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acordado, de guarda",
+        "intentions": [
+          "Medir o serviço dos Quincy até o fim da primavera"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.traits[id=distribuicao_da_alma]",
+      "value": {
+        "stage": 3,
+        "last_relevant_turn": "T000256",
+        "effect": "conceitual (dar e retomar). Dá pelo sangue: uma gota = Fragmento; a taça = Letra (Schrift). Auswählen retoma à força o que ele deu e o que corre do sangue dele. Fragmento e Letra só em adulto que consente. CAR +4. Estágio 2, Elo do Sangue: Dante sente a qualquer distância onde está e como está (vivo, ferido, em perigo, inconsciente) cada portador do sangue dele e o coração e a mão do Aden (Gerard e Pernida), e troca com eles palavras em pensamento, nos dois sentidos, sem mana. Cada um pode calar o próprio lado quando quiser; o elo não lê pensamento nem comanda. Estágio 3, o Arco do Sangue (T000256, recompensa da fundação do Lichtreich, bênção que cresce A, graça livre do Aden): todo portador do Fragmento, os de antes e os que vierem, tem a flecha de luz: o arco de luz nasce na mão quando ele chama, sem arma, e dispara Heilig Pfeil no rank iniciante (fere uma pessoa), que cresce com o treino da arte heilig_pfeil como qualquer arte.",
+        "mechanics": {
+          "CAR": 4,
+          "lend_free": true,
+          "blood_link": {
+            "members": "portadores de Fragmento ou Letra de Dante; Gerard e Pernida, por graça do Aden",
+            "senses": "onde está e como está: vivo, ferido, em perigo, inconsciente",
+            "speech": "palavras em pensamento nos dois sentidos",
+            "range": "qualquer distância",
+            "mana_cost": 0,
+            "member_can_mute": true,
+            "reads_thoughts": false,
+            "commands": false
+          },
+          "fragment_bow": {
+            "who": "todo portador do Fragmento de Dante, os de antes e os novos",
+            "what": "arco de luz que nasce na mão quando o portador chama; dispara Heilig Pfeil",
+            "rank": "iniciante",
+            "grows": "treino da arte heilig_pfeil (engine train), como qualquer arte",
+            "source": "reward:E000439"
+          }
+        }
+      },
+      "reason": "reward:E000439 bencao_melhoria A: estágio 3, o Arco do Sangue"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": 4000,
+      "reason": "descanso: sono pleno no Silbern, noite do dia 23 para o 24"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No sonho, Dante pergunta a Aden qual das duas o Lichtreich precisa primeiro; Aden responde: o arco, porque os da Coroa vão embora antes do verão e o Vale fica com as mãos que tiver; a bandeira diz onde o rei está, o arco diz quem fica de pé quando o rei não está; primeiro as mãos. Dante aceita. Aden afunda o estandarte na água e encosta a mão molhada no peito do filho: a Distribuição da Alma sobe ao estágio 3, e todo portador do Fragmento passa a ter a flecha de luz na mão, pequena no começo",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 8,
+      "reward_of": "E000439",
+      "reward": {
+        "category": "bencao_melhoria",
+        "rank": "A",
+        "item": "distribuicao_da_alma",
+        "uso_hoje": "os de Freixo que beberem o vinho hoje de manhã já chegam com a flecha de luz na mão, e os oito e Frida acordaram com ela; o Vale começa a ter guarda própria antes de os 40 da Coroa irem embora"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Pelo Elo, na mesma hora, Frida e os oito de Freixo sentem, dormindo, uma brasa azul-branca do tamanho de uma semente no meio da palma da mão, zumbindo baixo como corda esticada; Lotte fecha a mão sem acordar",
+      "witnesses": [
+        "pc_dante",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vale_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Dante dorme o resto da noite sem sonho e acorda com a primeira luz no Silbern: Gerard ronca na capa, Frida dorme com a mão fechada junto do peito, Rolf vigiou a noite inteira no batente, Pernida ainda conta salas; em Freixo sai fumaça do forno grande",
+      "witnesses": [
+        "npc_rolf"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 8,
+        "text": "Na noite do dia 23 para o 24 da primavera de K450, no sonho, Aden respondeu que o Lichtreich precisa primeiro do arco (o Vale fica sem os 40 da Coroa antes do verão) e Dante aceitou: Distribuição da Alma estágio 3, o Arco do Sangue: todo portador do Fragmento, os de antes e os novos, tem a flecha de luz (Heilig Pfeil iniciante, cresce com treino). Recompensa do marco da fundação (E000439). O estandarte ficou com Aden.",
+        "tags": [
+          "aden",
+          "recompensa",
+          "lichtreich",
+          "quincy",
+          "arco"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 404,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "time_label": "primeira luz do dia 24, no salão do Silbern",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_frida",
+      "npc_aden"
+    ],
+    "situation": "Silbern, primeira luz do dia 24: Dante acorda depois do sonho em que aceitou o arco (Distribuição da Alma estágio 3: todo portador do Fragmento com a flecha de luz). Gerard ronca, Frida dorme com a mão fechada, Rolf vigiou a noite no batente, Pernida conta salas. Em Freixo, os oito chamaram gente a noite inteira, e cerca de 300 adultos vêm à praça de manhã pedir o vinho.",
+    "last_image": "A primeira luz cinzenta na janela alta do salão branco; Frida dormindo com a mão fechada junto do peito; Rolf no batente, de olhos abertos, olhando o vale; lá embaixo, a fumaça do forno grande de Freixo."
+  },
+  "menu": {
+    "options": [
+      "Descer à praça com os quatro e receber os de Freixo que vierem pedir o vinho.",
+      "Chamar os oito ao Silbern pelo Elo e mostrar a eles a flecha de luz.",
+      "Começar o Silbern por dentro: portas, água e móveis (diga como).",
+      "Ir a Salgueiro conhecer a regedora Liesel."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 O Silbern · 🕰️ Noite do dia 23 → madrugada do dia 24 da primavera de K450 · 📅 Os de Freixo pedem o vinho do Rei (hoje, manhã) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã)\n\nDante olha o pano branco no degrau e depois a mão fechada do pai.\n\n— Qual dos dois o Lichtreich precisa primeiro?\n\nA água corre no sulco sem barulho. Aden não abre os olhos. Fica um tempo com o rosto virado para o lado onde, longe, uma praça dorme.\n\n— O arco. — A voz chega de onde ele está, baixa. — Os da Coroa vão embora antes do verão. O Vale fica com as mãos que tiver.\n\nUma pausa do tamanho de um batimento.\n\n— A bandeira diz onde o rei está. O arco diz quem fica de pé quando o rei não está. — Os dedos da mão direita se abrem devagar sobre o joelho. — Primeiro as mãos.\n\n— Aceito.\n\nAden mergulha a mão na água outra vez. O estandarte dobrado afunda no degrau como se o degrau também fosse água e some, sem pressa. Quando a mão sai, está molhada e vazia, e ele a encosta no peito do filho, do lado do coração, com a palma aberta.\n\nO frio da água atravessa a pele e chega ao sangue.\n\nDante sente o próprio sangue de um jeito que nunca sentiu: não como coisa que corre, mas como coisa que foi dada. Cada gota que saiu dele e caiu num jarro de vinho está lá fora, numa pessoa, e todas acendem ao mesmo tempo. A de Frida, no chão de pedra a três passos dele. As oito de Freixo, espalhadas pelas casas. Em cada uma, no meio da palma da mão, uma brasa azul-branca pequena, do tamanho de uma semente, zumbindo baixo como uma corda de arco esticada no escuro.\n\nEm Freixo, na cama dela em cima do celeiro, Lotte vira de lado dormindo e fecha a mão sem acordar.\n\n✨ Bênção que cresce (A), por graça livre do Aden · Distribuição da Alma, estágio 3: o Arco do Sangue · todo portador do Fragmento tem a flecha de luz (Heilig Pfeil iniciante, que cresce com o treino), os de antes e os que vierem\n\n— Feito. — Aden tira a mão. A palma está seca. — Pequeno no começo. — Uma pausa. — Como tudo que fica.\n\nEle volta a pôr a mão na água e não diz mais nada.\n\nO degrau branco perde a borda, depois a cor, e o sonho se desfaz devagar, sem corte, como a luz da poça lá em cima da serra quando afundou na pedra.\n\n---\n\nDante dorme o resto da noite na pedra lisa do Silbern, sem sonho nenhum.\n\nAcorda com a primeira luz entrando cinzenta pela janela alta do salão. A pedra branca está fria, e o ar cheira a poeira nova de palácio que nunca teve fogo. Gerard ronca de braços abertos em cima da capa, com a armadura amassada subindo e descendo. Frida dorme enrolada perto do degrau, com as orelhas dobradas para trás e uma das mãos fechada junto do peito, como quem segura alguma coisa pequena e quente. Na entrada, Rolf não se mexeu. Continua sentado no batente com a espada longa nos joelhos, de olhos abertos, olhando o vale clarear. Em algum lugar no fundo dos corredores, Pernida ainda conta baixinho.\n\nLá embaixo, Freixo acorda. Sai fumaça do forno grande da rua de baixo.\n\n💧 mana 2710 → 4000 (sono pleno)\n\n1. Descer à praça com os quatro e receber os de Freixo que vierem pedir o vinho.\n2. Chamar os oito ao Silbern pelo Elo e mostrar a eles a flecha de luz.\n3. Começar o Silbern por dentro: portas, água e móveis (diga como).\n4. Ir a Salgueiro conhecer a regedora Liesel.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162022,
+    "to_day": 162023,
+    "report": [
+      "🗣️ rumor R0013 espalhou-se em loc_vila_freixo, a origem",
+      "🗣️ rumor R0014 espalhou-se em loc_vila_freixo, a origem",
+      "🗣️ rumor R0015 espalhou-se em loc_vila_freixo, a origem",
+      "🗣️ rumor R0016 espalhou-se em loc_vila_freixo, a origem"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_aden age em cena (está presente) — pelo que quer: Agir no mundo pelo Gerard e pelo Pernida, sem resolver o problema do filho por ele (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerard age em cena (está presente) — pelo que quer: Lutar com alguém que valha o milagre (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: avança o próprio plano: Que ninguém da rua passe fome (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_dante) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_klara age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Manter o moinho no nome dela (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_kurt age fora de cena — lance: mexe com Willi (npc_willi), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_willi) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_liesel age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_dante) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lotte age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Que ninguém mais a segure pela mão (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_otto age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Sair de Ars com o frete e entregar a carga inteira (motivo: i1); desfecho incerto = check com a ficha dele, e a falha é revés; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_pernida age em cena (está presente) — pelo que quer: Recomendar a Dante adultos voluntários com potencial para crescer, ajudar e melhorar, incluindo ofícios e habilidades além do combate, sem exigir arteAvançada (motivo: G3); procura adultos voluntários com potencial, incluindo ofícios e habilidades além do combate em Ars: o oráculo diz se existe (faixa pelo tamanho do lugar, rules/domain.json#population_floor, e pelo que se procura), o check de quem procura diz se acha; o achado vem com nome, ofício, rank observado e o que a pessoa quer, e o consentimento é dela, em cena; se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 15"
+    ],
+    "events": []
+  },
+  "revision_after": 253,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 330,
+    "label": "K450 Primavera 24, 05:30"
+  },
+  "assigned": {
+    "events": [
+      "E000470",
+      "E000471",
+      "E000472"
+    ],
+    "knowledge": [
+      "K2033",
+      "K2034",
+      "K2035",
+      "K2036",
+      "K2037",
+      "K2038",
+      "K2039",
+      "K2040",
+      "K2041",
+      "K2042",
+      "K2043",
+      "K2044",
+      "K2045",
+      "K2046",
+      "K2047",
+      "K2048",
+      "K2049",
+      "K2050",
+      "K2051"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0020"
+    ]
+  },
+  "applied_at": "2026-11-09T16:43:25+00:00",
+  "seal": "01c2f8c97d5ae91446642b86259e521736ce8240b597735e1d228ddab0c682f5"
+}

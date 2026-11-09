@@ -252,6 +252,187 @@
         "sucessao",
         "carta"
       ]
+    },
+    {
+      "id": "M0013",
+      "kind": "consequence",
+      "text": "Dia 23 da primavera de K450, praça de Freixo: Dante proclamou o Lichtreich, o Império da Luz, diante de centenas; disse que ser Quincy é escolha de adulto que jura e é aceito, e que morar no Vale não obriga a jurar; anunciou o perdão das dívidas pedido pelos Quincy; declarou os Quincy contra a escravidão; desejou um dia uma grande mesa em comunhão. Freixo soube do perdão antes do arauto do dia 43.",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "lichtreich",
+        "proclamacao",
+        "freixo",
+        "dominio",
+        "marco"
+      ],
+      "events": [
+        "E000439"
+      ],
+      "created_turn": "T000241",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0014",
+      "kind": "consequence",
+      "text": "Na grande mesa de Freixo (dia 23 da primavera de K450), seis de Freixo beberam o vinho com a gota do sangue de Dante e viraram Quincy Echt: Kurt e Willi (irmãos do vau), Greta (padeira), Otto (ex-lanceiro de uma orelha só), Gunda (anã cuteleira) e Anke (meia-elfa do curtume). Ouviram antes que lealdade é fundamental; pela TR0007, quem não for leal tem o poder puxado de volta e morre.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "quincy",
+        "elo",
+        "freixo",
+        "lichtreich"
+      ],
+      "events": [
+        "E000449",
+        "E000450",
+        "E000451",
+        "E000452"
+      ],
+      "created_turn": "T000249",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0015",
+      "kind": "consequence",
+      "text": "Na grande mesa de Freixo (dia 23 da primavera de K450), mais dois beberam o vinho com a gota do sangue de Dante e viraram Quincy Echt: Rudi (carpinteiro ruivo, viúvo) e Lotte (da banca de cebola, a mãe morreu pagando a Coroa). São oito de Freixo no Elo; ouviram antes que lealdade é fundamental (TR0007).",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "quincy",
+        "elo",
+        "freixo",
+        "lichtreich"
+      ],
+      "events": [
+        "E000455",
+        "E000456",
+        "E000457",
+        "E000458",
+        "E000459",
+        "E000460"
+      ],
+      "created_turn": "T000252",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0016",
+      "kind": "consequence",
+      "text": "Elin, a elfa caçadora da serra, sentiu o puxão do sangue quando os oito beberam; Dante lhe disse que não erra flecha nem pontaria e que não puxou a corda de ninguém, eles já estavam apontados a ele. Ela deitou uma flecha diante dele e o desafiou: quem diz que não erra, mostra.",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "elin",
+        "freixo",
+        "pontaria"
+      ],
+      "events": [
+        "E000455",
+        "E000456",
+        "E000457",
+        "E000458",
+        "E000459",
+        "E000460"
+      ],
+      "created_turn": "T000252",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0017",
+      "kind": "consequence",
+      "text": "Noite do dia 23 da primavera de K450, praça de Freixo: com o arco de teixo de Elin e uma flecha dela, contido para não rachar o arco, Dante desfez em luz a ponta do pico da serra ao norte de Freixo (cortado reto, poça de luz azul em cima) e disse em público que matou sozinho cinco monstros rank S; Gerard proclamou as cinco wyverns e Rolf confirmou que estava lá. Elin pediu: Ensina.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "feito",
+        "freixo",
+        "serra",
+        "elin",
+        "fama"
+      ],
+      "events": [
+        "E000461",
+        "E000462",
+        "E000463"
+      ],
+      "created_turn": "T000253",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0018",
+      "kind": "decision",
+      "text": "Noite do dia 23 da primavera de K450: no sonho, Aden oferece pela fundação do Lichtreich (E000439, feat B) o estandarte do Lichtreich (erguido no Silbern: todo Quincy do Vale sabe onde o rei está e acha o caminho de casa; o rei vê quem entra no Vale com mana à vista) ou o estágio 3 da Distribuição da Alma (o Fragmento dá a flecha de luz, crescendo com o treino), ou o que Dante pedir. A escolha espera Dante.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "aden",
+        "recompensa",
+        "lichtreich",
+        "marco"
+      ],
+      "events": [
+        "E000464",
+        "E000465",
+        "E000466",
+        "E000467",
+        "E000468",
+        "E000469"
+      ],
+      "created_turn": "T000254",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0019",
+      "kind": "consequence",
+      "text": "Dante mandou os oito novos Quincy para casa (cidadãos como antes, agora Quincy) e disse que podem trazer mais gente; o Silbern é a casa de Dante, Gerard, Pernida, Rolf e Frida. Os oito saíram chamando gente: cerca de 300 adultos de Freixo (23%, D000317) pedem o vinho na manhã do dia 24. Elin não jura e vai ao Silbern quando quiser.",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "quincy",
+        "freixo",
+        "silbern",
+        "elin"
+      ],
+      "events": [
+        "E000464",
+        "E000465",
+        "E000466",
+        "E000467",
+        "E000468",
+        "E000469"
+      ],
+      "created_turn": "T000254",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0020",
+      "kind": "consequence",
+      "text": "Na noite do dia 23 para o 24 da primavera de K450, no sonho, Aden respondeu que o Lichtreich precisa primeiro do arco (o Vale fica sem os 40 da Coroa antes do verão) e Dante aceitou: Distribuição da Alma estágio 3, o Arco do Sangue: todo portador do Fragmento, os de antes e os novos, tem a flecha de luz (Heilig Pfeil iniciante, cresce com treino). Recompensa do marco da fundação (E000439). O estandarte ficou com Aden.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "aden",
+        "recompensa",
+        "lichtreich",
+        "quincy",
+        "arco"
+      ],
+      "events": [
+        "E000470",
+        "E000471",
+        "E000472"
+      ],
+      "created_turn": "T000256",
+      "resolved_turn": null
     }
   ]
 }

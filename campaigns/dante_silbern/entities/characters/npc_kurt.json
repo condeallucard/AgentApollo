@@ -1,0 +1,106 @@
+{
+  "id": "npc_kurt",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Kurt",
+    "aliases": [],
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 430,
+      "season": "inverno",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Humano de vinte anos, de cabelo castanho-claro cortado curto e espetado, rosto largo e sorridente, nariz quebrado uma vez numa briga de feira, aos quinze, e levemente desviado para a esquerda, olhos castanhos vivos",
+    "build": "1,80 m, ossudo e comprido, de ombros largos ainda sem a carne toda; mãos grandes de carregar saca no vau",
+    "marks": [
+      "o nariz levemente desviado para a esquerda, de uma briga de feira aos quinze anos",
+      "ri antes de terminar a própria piada",
+      "empurra o irmão com o ombro quando quer coragem"
+    ],
+    "outfit": "camisa de linho cru aberta no peito, calça de lã marrom, pés descalços na praça",
+    "personality": "Falante, impulsivo e leal ao irmão; tem medo de ficar a vida inteira carregando saca no vau",
+    "voice": "Alta e rápida, atropela a frase do outro",
+    "background": "Filho mais velho de um lavrador de Freixo; carrega saca no vau por moeda desde os doze anos; cresceu ouvindo que a dívida da Coroa ia levar a terra do pai",
+    "wants": "Ser mais que um carregador de saca, e levar o irmão junto",
+    "wound": "O pai quase vendeu a terra pelos atrasados no inverno passado",
+    "topics": [
+      "o vau",
+      "a terra do pai",
+      "brigas de feira"
+    ],
+    "stance": {
+      "admira": "quem é forte e não precisa provar",
+      "nao_suporta": "quem ri da gente do vau"
+    },
+    "social_category": "comum",
+    "loyalty": {
+      "to": "pc_dante",
+      "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+      "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação",
+      "public_reason": "Fazer parte da família dos Quincy",
+      "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+      "source": "T000249"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 9,
+      "CON": 10,
+      "CAR": 11
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0,
+    "hp": {
+      "max": 12,
+      "current": 12
+    }
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000249): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      }
+    ],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_vila_freixo",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": null,
+  "faction_ids": []
+}

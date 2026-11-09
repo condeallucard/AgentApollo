@@ -1,0 +1,783 @@
+{
+  "turn": "T000252",
+  "session": "S0006",
+  "base_revision": 248,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 1101
+  },
+  "player_input": "Opções 2 e 1: Dar o vinho para os dois que se levantaram. E responder à elfa: Eu não erro flecha, nem pontaria. Eu não puxei a corda de ninguém, eles já estavam apontados à mim.",
+  "intent": {
+    "type": "social.ritual",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dante chama os dois que se levantaram e lhes dá o vinho com a gota do sangue, como aos seis; depois responde à elfa da serra: não erra flecha nem pontaria; não puxou a corda de ninguém, eles já estavam apontados a ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: Rudi e Lotte se levantaram por vontade própria, ouviram da mesa o compromisso dito aos seis e bebem (TR0002, TR0007). A gota cai no jarro de costas para a praça, ninguém vê. Os dois viram Quincy Echt pelo Fragmento. Elin sente o puxão de novo e vê de quem vem. A resposta de Dante não revela o sangue; ela ouve 'não erro' pela linha do que admira e desafia: põe uma flecha diante dele e pede que mostre. Otto toma a iniciativa e põe os dois na fila (mundo vivo).",
+  "npc_decisions": [
+    {
+      "npc": "npc_rudi",
+      "decision": "Mede a mesa com o palmo sem perceber, diz nome e ofício devagar, cheira o vinho como madeira e bebe até o fim",
+      "uses_knowledge": [
+        "K1922"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonto, inteiro, ligado ao Rei"
+      }
+    },
+    {
+      "npc": "npc_lotte",
+      "decision": "Solta a mão da vizinha, diz que a mãe morreu atrás da banca pagando a Coroa e que ela não vai morrer lá, vira a taça de uma vez rindo; responde a Pernida que a estrela é quente",
+      "uses_knowledge": [
+        "K1923"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Aprender o que é ser Quincy",
+          "Servir o Rei"
+        ],
+        "mood": "tonta, inteira, rindo, ligada ao Rei"
+      }
+    },
+    {
+      "npc": "npc_otto_soldado",
+      "decision": "Sem esperar ordem, põe Rudi pelo ombro e Lotte pelo cotovelo na ponta da fila dos seis: fila não tem buraco",
+      "uses_knowledge": [
+        "K1835"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Pôr os oito em ordem como fileira",
+          "Servir o Rei"
+        ],
+        "mood": "à vontade de novo numa fila"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Fica de pé no banco e proclama oito irmãos, um milagre por noite é pouco para o Vale; Frida o puxa pelo cinto",
+      "uses_knowledge": [
+        "K1394"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Tira duas taças limpas da pilha antes de mandarem; depois pergunta a Lotte se a estrela é quente ou fria",
+      "uses_knowledge": [
+        "K1395"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_elin",
+      "decision": "Sente o puxão de novo e conta os dois com os olhos; ouve o Rei dizer que não erra flecha nem pontaria e que eles já estavam apontados a ele; levanta-se pela primeira vez, vai até a frente dele, deita uma flecha na mesa com a ponta virada para ele e o desafia a mostrar, sem pedir nem jurar nada",
+      "uses_knowledge": [
+        "K1842"
+      ],
+      "perceived": [
+        "@3",
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ver o homem de branco acertar o que diz que não erra",
+          "Não jurar a ninguém"
+        ],
+        "mood": "acesa pelo desafio, de pé atrás ainda"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rudi.json",
+      "value": {
+        "id": "npc_rudi",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rudi",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 416,
+            "season": "outono",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humano de cabelo ruivo-cobre, curto e crespo, e barba ruiva aparada rente; pele clara, avermelhada de sol no pescoço; rosto quadrado de nariz reto e queixo largo; sobrancelhas ruivas e grossas; olhos verdes, apertados de quem mede madeira",
+          "build": "1,78 m, atarracado e de ombros grossos; antebraços largos de serrar, cobertos de pelo ruivo; mãos grossas e calejadas, de dedos curtos",
+          "marks": [
+            "serragem presa na barba ruiva",
+            "um toco de carvão de marcar atrás da orelha direita",
+            "mede as coisas com o palmo antes de falar delas"
+          ],
+          "outfit": "avental de couro cheio de serragem sobre camisa de linho cru de mangas enroladas, calça de lã cinza, botas gastas",
+          "personality": "Calado e paciente; teimoso quando decide; não suporta coisa mal feita",
+          "voice": "Grave e lenta, de quem pensa em medidas",
+          "background": "Carpinteiro de Freixo: faz telhado, carroça, mesa e caixão; já remendou a ponte do vau tantas vezes quanto ela caiu. Viúvo há três invernos, mora sozinho atrás da oficina",
+          "wants": "Construir uma coisa que dure mais que ele",
+          "wound": "Fez o caixão da própria mulher, morta de febre há três invernos",
+          "topics": [
+            "madeira e telhado",
+            "a ponte do vau",
+            "a oficina"
+          ],
+          "stance": {
+            "admira": "quem constrói o que dura",
+            "nao_suporta": "trabalho mal feito"
+          },
+          "social_category": "comum",
+          "apparent_age": 34
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 9
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 12,
+            "current": 12
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "um dos dois que se levantaram ao chamado na grande mesa (T000251); bebe o vinho do Rei: decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lotte.json",
+      "value": {
+        "id": "npc_lotte",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lotte",
+          "aliases": [],
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 419,
+            "season": "verao",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Humana de cabelo louro-mel, grosso e ondulado, em duas tranças compridas que batem abaixo da cintura, presas na ponta com tira de palha de cebola trançada; pele clara e rosada, corada de sol nas maçãs e no nariz; rosto redondo de queixo curto; sobrancelhas louro-escuras e cheias; olhos azul-claros, de cílios claros e curtos; boca cheia, de lábio de baixo mais grosso",
+          "build": "1,63 m, robusta e cheia, de ombros redondos e braços fortes de carregar réstia; seios cheios e redondos, cada um do tamanho de encher a mão de um homem, que arredondam a camisa de linho por cima do corpete apertado; cintura marcada pelo corpete; quadris largos e coxas grossas; mãos curtas e fortes, de unhas curtas",
+          "marks": [
+            "duas tranças louro-mel presas com tira de palha de cebola",
+            "cheira a cebola cortada e a terra úmida da banca",
+            "segura o próprio pulso atrás das costas quando decide alguma coisa"
+          ],
+          "outfit": "camisa de linho branco de mangas arregaçadas, corpete de lã azul desbotado amarrado na frente, saia comprida marrom com a barra suja de terra, avental curto, tamancos",
+          "personality": "Rápida de língua e de decisão; ri alto; não aguenta ficar parada atrás da banca enquanto a vida passa",
+          "voice": "Alta e cantada, de quem apregoa na feira",
+          "background": "Vende cebola, alho e nabo numa banca da feira de Freixo desde menina, com a mãe; a mãe morreu no inverno passado e ela ficou com a banca e os atrasados da Coroa; solteira, mora num quarto em cima do celeiro do tio",
+          "wants": "Uma vida que não caiba numa banca de cebola",
+          "wound": "Viu a mãe trabalhar na banca até morrer, pela dívida que agora foi perdoada",
+          "topics": [
+            "a feira",
+            "cebola e horta",
+            "a mãe"
+          ],
+          "stance": {
+            "admira": "quem decide e vai",
+            "nao_suporta": "quem segura a mão dela para ela não ir"
+          },
+          "body": "Pele clara e rosada, mais branca onde o corpete cobre, com a marca vermelha dos cordões nas costelas quando ela o solta; barriga macia e redonda; costas largas; quadris largos e coxas grossas e macias; pelos louro-escuros, cheios e encaracolados, entre as pernas",
+          "chest": {
+            "shape": "redondos e cheios, juntos no corpete; soltos, descem um pouco e se abrem para os lados",
+            "size": "médios para cheios: cada um enche a mão de um homem, sem sobrar",
+            "areolae": "largas como uma moeda de prata grande, rosa-escuras como casca de cebola roxa, lisas",
+            "nipples": "rosados e gordos, curtos; endurecem com o vento da manhã na feira"
+          },
+          "unique": "a covinha só na bochecha esquerda, que aparece até quando ela está séria",
+          "social_category": "comum",
+          "apparent_age": 31,
+          "desire_match": "NÃO",
+          "pc_interest": "nem_nota",
+          "temperament": "exibicionista",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0,
+          "hp": {
+            "max": 10,
+            "current": 10
+          }
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_vila_freixo",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": null,
+        "faction_ids": []
+      },
+      "reason": "uma dos dois que se levantaram ao chamado na grande mesa (T000251); bebe o vinho do Rei: decide com consequência"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_rudi.json",
+      "value": {
+        "npc": "npc_rudi",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Construir uma coisa que dure mais que ele",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Não ficar sozinho com a oficina",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com o coração na boca"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lotte.json",
+      "value": {
+        "npc": "npc_lotte",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Uma vida que não caiba numa banca de cebola",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Que ninguém mais a segure pela mão",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pedir ao Rei para ser Quincy na grande mesa"
+        ],
+        "mood": "decidido e com o coração na boca"
+      },
+      "reason": "plano do NPC novo"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_rudi.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000252): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "linhagem_quincy",
+        "kind": "dom",
+        "name": "Linhagem Quincy (Echt), pelo Fragmento",
+        "passive": true,
+        "narrative_only": true,
+        "source": "dom:pc_dante",
+        "effect": "Quincy Echt pela gota do sangue de Dante no vinho da grande mesa de Freixo (T000252): membro do Elo do Sangue, sente e fala em pensamento com o rei e os portadores; sem reserva de mana nova e sem Letra; na morte, o que aprendeu volta a Dante (Grimório da Alma); quem não for leal tem o poder puxado de volta pelo Rei e morre (TR0007)"
+      },
+      "reason": "Fragmento de Dante no vinho, com consentimento (TR0002)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rudi.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir, da mesa, o Rei dizer aos seis que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação, depois de ver os seis beberem",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000252"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.loyalty",
+      "value": {
+        "to": "pc_dante",
+        "recognition": "Bebeu o vinho do Rei diante da grande mesa de Freixo depois de ouvir, da mesa, o Rei dizer aos seis que ser Quincy é honrar e servir o Rei, ser cuidado e ser família, e que lealdade é fundamental (TR0002, TR0007)",
+        "private_basis": "Levantou-se ao chamado do sangue por vontade própria, no dia da proclamação, depois de ver os seis beberem",
+        "public_reason": "Fazer parte da família dos Quincy",
+        "discretion": "Não revela o sangue, o Fragmento nem o Elo a quem não é do sangue",
+        "source": "T000252"
+      },
+      "reason": "o compromisso ouvido antes de beber"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rudi",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco proclamar o Lichtreich e o perdão dos atrasados, comeu na grande mesa dele e o ouviu dizer aos seis que se levantaram que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro; viu os seis beberem o vinho e pararem como quem ouve um sino",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "rudi"
+    },
+    {
+      "holder": "npc_lotte",
+      "item": {
+        "belief": "Na praça de Freixo, no dia 23, ouviu o Rei de branco proclamar o Lichtreich e o perdão dos atrasados, comeu na grande mesa dele e o ouviu dizer aos seis que se levantaram que ser Quincy é servir o Rei e ser cuidado por ele, ser família, e que na família a lealdade vem primeiro; viu os seis beberem o vinho e pararem como quem ouve um sino",
+        "about": [
+          "pc_dante"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "lotte"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante chama os dois que se levantaram; Pernida tira duas taças limpas da pilha; de costas para a praça, com a mão sobre a boca do jarro, Dante deixa cair dentro uma gota do próprio sangue, depressa demais para olho nenhum",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Rudi, carpinteiro ruivo, e Lotte, da banca de cebola, dizem ao Rei nome e ofício (Lotte: a mãe morreu atrás da banca pagando a Coroa, e ela não vai morrer lá); Dante serve o vinho do jarro nas duas taças com a própria mão; Rudi bebe devagar, Lotte de uma vez, rindo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa de Freixo, o Rei de branco serviu vinho com a própria mão a mais dois que se levantaram: Rudi, o carpinteiro, e Lotte, da banca de cebola",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Rudi e Lotte bebem o vinho com a gota do sangue de Dante e viram Quincy Echt pelo Fragmento: sentem o Rei como uma estrela imensa e contida e, pelo Elo do Sangue, Gerard, Pernida, Frida e os seis de Freixo; o saber do sangue chega a eles pelo vínculo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Os dois param um instante de olhos abertos, como quem ouve um sino longe; Elin sente de novo o puxão na mão da corda e conta os dois com os olhos; Gerard proclama oito irmãos; Otto põe Rudi e Lotte na ponta da fila dos seis, ombro com ombro",
+      "witnesses": [
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_elin",
+        "npc_frida",
+        "npc_pernida",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_gunda",
+        "npc_anke",
+        "npc_aden"
+      ],
+      "actors": [
+        "npc_rudi",
+        "npc_lotte",
+        "npc_otto_soldado",
+        "npc_gerard"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Os dois novos beberam o vinho do Rei e pararam um instante, como os seis antes deles; o velho lanceiro os pôs na fila com os outros",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde à elfa da serra diante da praça: 'Eu não erro flecha, nem pontaria. Eu não puxei a corda de ninguém. Eles já estavam apontados a mim.' Elin se levanta pela primeira vez, vem até a frente do Rei, deita na mesa diante dele uma flecha de penas cinzentas com a ponta virada para ele e diz: 'Toda flecha erra. Uma vez. Quem diz que não erra, mostra.'",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_frida",
+        "npc_rolf",
+        "npc_lorenz",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_elin"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Na grande mesa, o Rei de branco disse à elfa da serra que não erra flecha nem pontaria; ela pôs uma flecha diante dele e o desafiou a mostrar",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No degrau da fonte, Aden ergue a mão direita da água e a deixa pingar duas vezes; Dante sente as duas gotas caírem dentro dele também: as duas luzes novas assentam no Elo, inteiras e sem rachadura, como pedra assentada no prumo",
+      "witnesses": [],
+      "actors": [
+        "npc_aden",
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda: Dante sente as almas de Rudi e Lotte assentarem inteiras no Elo, sem rachadura"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 7,
+        "text": "Na grande mesa de Freixo (dia 23 da primavera de K450), mais dois beberam o vinho com a gota do sangue de Dante e viraram Quincy Echt: Rudi (carpinteiro ruivo, viúvo) e Lotte (da banca de cebola, a mãe morreu pagando a Coroa). São oito de Freixo no Elo; ouviram antes que lealdade é fundamental (TR0007).",
+        "tags": [
+          "quincy",
+          "elo",
+          "freixo",
+          "lichtreich"
+        ]
+      },
+      {
+        "kind": "consequence",
+        "importance": 6,
+        "text": "Elin, a elfa caçadora da serra, sentiu o puxão do sangue quando os oito beberam; Dante lhe disse que não erra flecha nem pontaria e que não puxou a corda de ninguém, eles já estavam apontados a ele. Ela deitou uma flecha diante dele e o desafiou: quem diz que não erra, mostra.",
+        "tags": [
+          "elin",
+          "freixo",
+          "pontaria"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_frida",
+      "npc_gerard",
+      "npc_pernida",
+      "npc_rolf",
+      "npc_aden",
+      "npc_lorenz",
+      "npc_elin",
+      "npc_kurt",
+      "npc_willi",
+      "npc_greta",
+      "npc_otto_soldado",
+      "npc_gunda",
+      "npc_anke",
+      "npc_rudi",
+      "npc_lotte"
+    ],
+    "situation": "Praça de Freixo, anoitecer do dia 23: Rudi (carpinteiro) e Lotte (banca de cebola) beberam o vinho do Rei e são Quincy; Otto pôs os oito em fila diante da mesa. Dante respondeu à elfa da serra que não erra flecha nem pontaria e que os oito já estavam apontados a ele; ela se levantou, deitou uma flecha de penas cinzentas na mesa diante dele, com a ponta virada para ele, e o desafiou: quem diz que não erra, mostra. A praça espera.",
+    "last_image": "A elfa da serra de pé diante do Rei, do outro lado das tábuas, a flecha de penas cinzentas deitada entre os dois com a ponta virada para ele, a mão da corda aberta ao lado do corpo; atrás, os oito de Freixo em fila."
+  },
+  "menu": {
+    "options": [
+      "Pegar a flecha da elfa e mostrar (diga o alvo, a distância e como atira).",
+      "Perguntar à elfa o nome e o que ela vê lá de cima da serra.",
+      "Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.",
+      "Encerrar o dia e recolher-se para dormir (o sonho com Aden)."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Praça de Freixo, na grande mesa · 🕰️ Dia 23 da primavera de K450, anoitecer · 📅 Aden no sonho de Dante (hoje, noite) · Gerard busca a ombreira de Udo pela sombra (dia 26, tarde) · O arauto da Coroa anuncia em Freixo a cessão e o perdão (dia 43, manhã) · Segundo mês da cozinha de Berta (dia 52, manhã)\n\nO fogo das panelas já baixou para brasa. Nas mesas de trás, as mulheres empilham tigelas, e um menino dorme de boca aberta no colo do avô, com um pedaço de pão ainda na mão. A praça inteira está olhando para a ponta do banco e para o homem de branco, esperando para ver qual dos dois vai falar primeiro.\n\nDante não responde ainda. Ergue dois dedos para os dois que esperam atrás dos seis.\n\n— Vocês dois. Venham.\n\nPernida já está tirando duas taças de barro limpas da pilha antes que alguém mande. Dante pega o jarro de costas para a praça, com a mão sobre a boca dele, e uma gota cai lá dentro, depressa demais para olho nenhum. Quando ele se vira, o jarro é só vinho tinto.\n\nO carpinteiro chega primeiro. É humano, ruivo, de cabelo cor de cobre curto e crespo, e tem a barba aparada rente, com serragem presa nela. Os ombros são grossos de serrar, e há um toco de carvão de marcar atrás da orelha direita. Para diante do Rei e mede a borda da mesa com o palmo, sem perceber que está medindo.\n\n— Rudi. Carpinteiro. — A voz é grave e lenta. — Faço telhado, carroça, mesa. Caixão também.\n\nA mulher vem logo atrás, segurando o próprio pulso atrás das costas. Tem duas tranças louro-mel, grossas e onduladas, que batem abaixo da cintura e terminam presas numa tira de palha de cebola trançada. O rosto é redondo, corado de sol nas maçãs e no nariz, com olhos azul-claros de cílios curtos, boca cheia e uma covinha só na bochecha esquerda, que aparece mesmo quando ela está séria. É humana, baixa e robusta, de braços fortes de carregar réstia. Os seios, cheios e redondos, cada um do tamanho de encher a mão de um homem, arredondam a camisa de linho branco por cima do corpete azul desbotado. Cheira a cebola cortada e a terra úmida.\n\n— Lotte. Da banca de cebola. — Fala alto e cantado, como quem apregoa na feira. — Minha mãe morreu atrás daquela banca pagando a Coroa. Eu não vou morrer lá.\n\nOs dois estavam na mesa quando o Rei falou aos seis e ouviram tudo. Dante enche as duas taças com a própria mão e as entrega.\n\nRudi cheira o vinho como quem cheira madeira para ver se está seca, e bebe devagar até o fim. Lotte não espera: vira a taça de uma vez e ri alto, com o vinho ainda na boca.\n\nOs dois param.\n\nFicam um instante de olhos abertos, como os seis antes deles, ouvindo um sino longe. A taça de Lotte fica parada a meio caminho da mesa. Rudi põe a mão espalmada no peito, onde nada dói. Para os dois, agora, o Rei está ali como uma estrela imensa e contida, bem diante deles. Em volta, há três luzes fortes que eles não conheciam, e seis que conhecem da feira a vida inteira.\n\nNo degrau da fonte, Aden ergue a mão direita da água, de olhos fechados, e a deixa pingar duas vezes. Dante sente as duas gotas caírem dentro dele também: as duas luzes novas assentam no Elo, inteiras, sem rachadura, como pedra assentada no prumo.\n\nNa ponta do banco, a mão da corda da elfa se fecha outra vez em volta de nada. Desta vez ela não olha para o Rei. Olha os dois, um depois do outro, e só então volta a ele, como quem conta as flechas que saíram da aljava.\n\n— OITO IRMÃOS! — Gerard está de pé no banco, com os braços abertos. — UM MILAGRE POR NOITE É POUCO PARA ESTE VALE!\n\nFrida o puxa pelo cinto.\n\nO grisalho de uma orelha só não espera ordem. Pega Rudi pelo ombro e Lotte pelo cotovelo e os põe na ponta da fila dos seis, ombro com ombro.\n\n— Aqui. Do lado do Kurt. — A voz é rouca de fileira. — Fila não tem buraco.\n\nKurt abre espaço rindo, e Willi se endireita sozinho, sem ninguém pedir. Pernida para diante de Lotte, de cabeça inclinada.\n\n— Quente ou fria?\n\n— Quente. — Lotte solta o pulso e ri. — Que nem o forno da Greta.\n\nGreta ri pelo nariz, e a farinha do avental sobe.\n\nDante volta os olhos para a ponta do banco. A praça cala de novo, porque entendeu que agora é a vez dela.\n\n— Eu não erro flecha, nem pontaria. — A voz é baixa e grave e chega à ponta do banco sem precisar subir. — Eu não puxei a corda de ninguém. Eles já estavam apontados a mim.\n\nO polegar da elfa corre devagar pela corda do arco, uma vez, da ponta até o meio. Os olhos cinza-prata descem dele para os oito em fila e voltam.\n\nEntão ela se levanta. É a primeira vez que sai do banco desde que sentou. Vem pelo corredor das mesas, comprida, com o arco de teixo nas costas, e a praça abre caminho para ela como abriu para os oito. Só que ela não para atrás de ninguém: para na frente do Rei, do outro lado das tábuas. Tira da aljava uma flecha de penas cinzentas e a deita na mesa diante dele, com a ponta virada para ele.\n\n— Toda flecha erra. — Uma pausa curta. — Uma vez. — Os olhos não piscam. — Quem diz que não erra, mostra.\n\nNão pede nada. Não jura nada. Fica de pé, de braços soltos, esperando, com a mão da corda aberta ao lado do corpo pela primeira vez na noite.\n\n1. Pegar a flecha da elfa e mostrar (diga o alvo, a distância e como atira).\n2. Perguntar à elfa o nome e o que ela vê lá de cima da serra.\n3. Levar os oito pela sombra ao Silbern, com os quatro, para a primeira noite no palácio.\n4. Encerrar o dia e recolher-se para dormir (o sonho com Aden).\n5. Outra ação (descreva)",
+  "revision_after": 249,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 1116,
+    "label": "K450 Primavera 23, 18:36"
+  },
+  "assigned": {
+    "events": [
+      "E000455",
+      "E000456",
+      "E000457",
+      "E000458",
+      "E000459",
+      "E000460"
+    ],
+    "knowledge": [
+      "K1857",
+      "K1858",
+      "K1859",
+      "K1860",
+      "K1861",
+      "K1862",
+      "K1863",
+      "K1864",
+      "K1865",
+      "K1866",
+      "K1867",
+      "K1868",
+      "K1869",
+      "K1870",
+      "K1871",
+      "K1872",
+      "K1873",
+      "K1874",
+      "K1875",
+      "K1876",
+      "K1877",
+      "K1878",
+      "K1879",
+      "K1880",
+      "K1881",
+      "K1882",
+      "K1883",
+      "K1884",
+      "K1885",
+      "K1886",
+      "K1887",
+      "K1888",
+      "K1889",
+      "K1890",
+      "K1891",
+      "K1892",
+      "K1893",
+      "K1894",
+      "K1895",
+      "K1896",
+      "K1897",
+      "K1898",
+      "K1899",
+      "K1900",
+      "K1901",
+      "K1902",
+      "K1903",
+      "K1904",
+      "K1905",
+      "K1906",
+      "K1907",
+      "K1908",
+      "K1909",
+      "K1910",
+      "K1911",
+      "K1912",
+      "K1913",
+      "K1914",
+      "K1915",
+      "K1916",
+      "K1917",
+      "K1918",
+      "K1919",
+      "K1920",
+      "K1921",
+      "K1922",
+      "K1923"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0015",
+      "M0016"
+    ]
+  },
+  "applied_at": "2026-11-09T15:23:00+00:00",
+  "seal": "0a14fd1500ed296a8e0d43381d6a83811c6162f325bfbe92bf2cb69c043552b7"
+}
