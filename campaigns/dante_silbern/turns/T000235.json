@@ -1,0 +1,79 @@
+{
+  "turn": "T000235",
+  "session": "S0006",
+  "base_revision": 231,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "OOC do DEV, leva 118: marcar feat nos eventos E000259, E000374 e E000378",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Retcon de mesa (OOC do DEV, leva 118): E000259, E000374 e E000378 marcados como não feito"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "E000259: o jogador decidiu que a chuva de Ars não conta; E000374 e E000378 são a entrega do feito E000370",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "event": "E000259",
+      "field": "feat",
+      "value": false,
+      "reason": "o jogador decidiu que a chuva não conta"
+    },
+    {
+      "event": "E000374",
+      "field": "feat",
+      "value": false,
+      "reason": "entrega do feito E000370"
+    },
+    {
+      "event": "E000378",
+      "field": "feat",
+      "value": false,
+      "reason": "entrega do feito E000370"
+    }
+  ],
+  "revision_after": 232,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T00:02:09+00:00",
+  "seal": "9e9ca4ce79467d9b118bc5b956dd13b20eb15e56e39f625e97e17ba761ebfc4b"
+}

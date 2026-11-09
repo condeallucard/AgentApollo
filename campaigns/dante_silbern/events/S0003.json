@@ -2668,7 +2668,16 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000235",
+          "field": "feat",
+          "old": null,
+          "reason": "o jogador decidiu que a chuva não conta"
+        }
+      ],
+      "feat": false
     },
     {
       "type": "social",

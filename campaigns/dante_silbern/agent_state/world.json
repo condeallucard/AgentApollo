@@ -414,6 +414,30 @@
       },
       "at": "tarde",
       "agenda": true
+    },
+    {
+      "id": "SCH0026",
+      "day": 162042,
+      "description": "Os quarenta guardas da Coroa chegam a Freixo com o arauto, para ficar no Vale até os Quincy porem os seus",
+      "status": "pending",
+      "event": {
+        "type": "domain",
+        "location": "loc_vila_freixo",
+        "importance": 6
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0027",
+      "day": 162057,
+      "description": "Os pedreiros da Coroa, que vieram com o arauto, terminam o conserto da ponte de Freixo",
+      "status": "pending",
+      "event": {
+        "type": "domain",
+        "location": "loc_vila_freixo",
+        "importance": 5
+      },
+      "at": "tarde"
     }
   ],
   "turns_since_offstage_event": 4,

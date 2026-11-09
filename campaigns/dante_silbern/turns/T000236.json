@@ -1,0 +1,135 @@
+{
+  "turn": "T000236",
+  "session": "S0006",
+  "base_revision": 232,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "OOC do DEV, leva 118: obrigações do tratado com a Coroa; datas da ponte e dos 40 guardas pelo papel World",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Mesa (OOC do DEV, leva 118): datas que o tratado não tinha, decididas pelo papel World, e a lista de obrigações do tratado com a Coroa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "World: a Coroa manda a guarda e os pedreiros junto com o arauto (dia 43), porque a guarda escolta o anúncio da cessão e os pedreiros vêm na mesma coluna; o conserto da ponte leva duas semanas depois da chegada (dia 58)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0026",
+        "day": 162042,
+        "description": "Os quarenta guardas da Coroa chegam a Freixo com o arauto, para ficar no Vale até os Quincy porem os seus",
+        "status": "pending",
+        "event": {
+          "type": "domain",
+          "location": "loc_vila_freixo",
+          "importance": 6
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0027",
+        "day": 162057,
+        "description": "Os pedreiros da Coroa, que vieram com o arauto, terminam o conserto da ponte de Freixo",
+        "status": "pending",
+        "event": {
+          "type": "domain",
+          "location": "loc_vila_freixo",
+          "importance": 5
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "tratados[0].obrigacoes",
+      "value": [
+        {
+          "quem": "coroa_asura",
+          "o_que": "conserta a ponte de Freixo",
+          "schedule": "SCH0027"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "perdoa os atrasados dos moradores",
+          "sem_prazo": "cumprida: vale desde o dia 21; o arauto anuncia no SCH0018"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "o arauto anuncia em Freixo a cessão do Vale à casa Silbern",
+          "schedule": "SCH0018"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "os 40 guardas chegam ao Vale",
+          "schedule": "SCH0026"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "40 guardas no Vale até os Quincy porem os seus, no máximo uma estação",
+          "schedule": "SCH0017"
+        },
+        {
+          "quem": "fac_casa_silbern",
+          "o_que": "neutralidade na sucessão",
+          "sem_prazo": "enquanto Konrad viver"
+        }
+      ],
+      "reason": "leva 118: obrigações do tratado de 21 da primavera; a com prazo é agendamento"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 233,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T00:02:36+00:00",
+  "seal": "b2039f440683c86ff5a3e49041d1692dd0f3b3c738ae2e7d9163a89e516ce0f9"
+}

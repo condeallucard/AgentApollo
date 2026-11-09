@@ -83,7 +83,39 @@
     {
       "com": "coroa_asura",
       "dia": 162020,
-      "termos": "Cessão do Vale do Freixo à casa Silbern em soberania, como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; 40 guardas da Coroa no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo do golem fica com a Coroa; wyverns por contrato à parte; enquanto Konrad viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, sem obrigação de negar amizade; o senhor da casa Silbern tem porta aberta no Palácio de Prata"
+      "termos": "Cessão do Vale do Freixo à casa Silbern em soberania, como vizinho, não feudo; a Coroa conserta a ponte de Freixo e perdoa aos moradores os atrasados; 40 guardas da Coroa no Vale até os Quincy porem os seus, no máximo uma estação; o núcleo do golem fica com a Coroa; wyverns por contrato à parte; enquanto Konrad viver, os Quincy não erguem armas, ouro nem voz no conselho por nenhum herdeiro, sem obrigação de negar amizade; o senhor da casa Silbern tem porta aberta no Palácio de Prata",
+      "obrigacoes": [
+        {
+          "quem": "coroa_asura",
+          "o_que": "conserta a ponte de Freixo",
+          "schedule": "SCH0027"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "perdoa os atrasados dos moradores",
+          "sem_prazo": "cumprida: vale desde o dia 21; o arauto anuncia no SCH0018"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "o arauto anuncia em Freixo a cessão do Vale à casa Silbern",
+          "schedule": "SCH0018"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "os 40 guardas chegam ao Vale",
+          "schedule": "SCH0026"
+        },
+        {
+          "quem": "coroa_asura",
+          "o_que": "40 guardas no Vale até os Quincy porem os seus, no máximo uma estação",
+          "schedule": "SCH0017"
+        },
+        {
+          "quem": "fac_casa_silbern",
+          "o_que": "neutralidade na sucessão",
+          "sem_prazo": "enquanto Konrad viver"
+        }
+      ]
     }
   ],
   "sentimento": {
