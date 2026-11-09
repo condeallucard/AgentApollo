@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · recado nº 39 do Designer (dante T000246–T000259; autor) · **[DEV] idade e altura, retrato sem padrão,
+  menu, turno composto, recompensa no turno do feito, 🏛️, o corpo contra o 💗 e a Parte G na dante** · **leva 123**
+  (c1a7cbce, 4abe1cbf, b0258844, 58e37726). A–F, H e I no commit c1a7cbce (trocas de texto: −313 bytes, como o Designer
+  mediu). `races.json#stature` (decisão do autor: faixa por raça e sexo, terço pela palavra do build, aparente adulta
+  20–35). G pelo turno `meta.retcon` T000261 da dante (autorização única): G1 Magda pela tabela, K2113–K2118 retirados e
+  refeitos (K2205–K2210), errata do T000259 (idade, cabelo, boca, peito, "quatorze anos" duas vezes, o evento E000480; as
+  linhas 🎲 💗 🌹 ficam, com a troca anotada) e do T000260 ("boca fina"); G2 Greta SIM; G3 os 7 peitos pela tabela; G4
+  altura em 19 fichas (não 16: Hans, Marta e Otto também; o 20º da conta antiga era Dante, sem `build`) e `apparent_age`
+  em Ilse 30, Sena 24, Tália 21 e Vera 21, pelo dado (D000328–D000350); nenhuma altura estava na prosa. G5: `validate`
+  limpo; avisos da Parte B sobre as 8 fichas: 6 (`CHEST_COMPARISON_COMMON` «cm» em Elin, Lotte e Magda;
+  `PORTRAIT_OFFICE` Gunda «cobre» e Liesel «palha», de campos fora da tabela; `TASTE_WORD_BARE` no build novo da Magda,
+  sem comparação), e 3 `DESIRE_BODY_MISMATCH` de fichas SIM fora do recado (Irma, Tália, Vera, sem a palavra do gosto).
+  Medido: a recompensa no turno do feito (`FEAT_REWARD_MISSING`) recusaria 15 dos 16 turnos com feito das duas mesas.
+
 - 2026-11-09 · dante_silbern T000246 (autor) · **[DEV] a magia nomeada pelo jogador saiu sem o nome na boca de Dante** ·
   **leva 123**. Causa medida: 31 de 32 casts do PC com voz na dante não gravavam poder herdado, e o `POWER_NAME_UNSAID` só
   olhava o `heritage_power`. Agora o cast do PC com voz leva `--nome "<nome>"`, `--power` ou `--sem-nome "<motivo>"`
