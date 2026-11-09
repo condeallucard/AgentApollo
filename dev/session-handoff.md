@@ -66,6 +66,8 @@ anota atritos (`SEM_SISTEMA`, `SISTEMA_RASO`, `RECUSA_INDEVIDA`, `PASSOU_INDEVID
 - No worktree o `test_skills_follow_the_open_standard` pode falhar (sem o link `.claude/skills`); no `main` passa.
 - `engine check`/`attack`/`train` gravam no `dice/log.jsonl`: teste pelo CLI só numa cópia (o driver, ou a
   campanha dentro do worktree, revertida com `git checkout -- campaigns/` e `git clean -fd campaigns/`).
+- O PowerShell 5.1 (`Get-Content -Raw` + `Set-Content`) lê e grava em ANSI e estraga a acentuação (o cursor da leva 119): edite
+  com o Edit ou com Python em UTF-8, nunca pelo PowerShell.
 - `Path.write_text` no Windows grava CRLF: Edit, `write_bytes` ou `open(..., newline="\n")`. `json.dump`
   reformata o arquivo de regra inteiro: insira blocos como texto.
 - Saída com emoji: `PYTHONIOENCODING=utf-8`. Os testes rodam de dentro de `tests/` (`cd tests && python3 -m
