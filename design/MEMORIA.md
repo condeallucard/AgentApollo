@@ -16,27 +16,21 @@
 
 ## Próximo passo
 
-**Recado nº 37 enviado ao DEV** (`design/recado-dev.md`, `a53ed722`), liberado pelo autor em 08/11:
-- **A:** a linha 🤝 e o 💧 conferidos no apply; as 🤝 do /salvar no fechamento; a decisão do NPC
-  fora do menu (só texto); saldo −20 na `narration.md`;
-- **B:** a servidão de Freixo. Retratado não carrega tema; o tema que a lei do lugar proíbe não conta;
-  lei de domínio no domínio inteiro; 📎 da primeira cena no domínio; `tail` do 🌑; OOC da lei do
-  Lichtreich;
-- **C:** o 🌑 com cinco temas sombrios (`desire_price`, `poverty`, `crime`, `prejudice`, `sickness`),
-  com `faces`, um 🌑 por cena, o tema que falta vale `present` e a contagem começa na leva; o `ecchi`
-  de situação com vaga própria, a cada 10 cenas, zerado só pela flag `exposicao`/`nudez` (rubor não
-  conta); troca T na `content.md` (−15);
-- **D:** o rótulo do gosto. `taste_words` no PC; `TASTE_WORD` recusa a palavra do gosto na ficha de
-  outro e na prosa; o `recap` e o 💗 mostram "nunca a palavra"; OOC tira o rótulo da Frida, da Irma e
-  da Tália (13 de 18 frases de grau na dante eram "extremamente grande");
-- **E:** troca P na `narration.md` §6 (−3): duas opções com a mesma página seguinte são uma só (o
-  menu do discurso do T000231).
+**Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
+saldos (narration.md −23, content.md −15, skill −3); test_consequence_lines 5, test_world_tick 52 e test_narration 44
+passam, rodados pelo Designer. As sete divergências do DEV foram aceitas: os padrões medidos (dote, furt, tosse, nomes
+de raça fora e "aberração" dentro), o 💧 só do PC, o desempate do 🌑 pela ordem, o ecchi como 🌶️ separado, o
+BOND_CHANGED em todo meta.*, o TASTE_WORD também no validate, e a 📎 só na primeira cena do domínio (na dante não sai
+mais).
 
 **Falta:**
-1. Esperar o "pronto" do DEV; a crítica dele se responde com medida, e o autor decide.
-2. Conferir a leva: o diff, os testes do recado, a dante com 🤝 em toda subida do `BOND_STALE`;
-   `law_status` do Vale = crime, sem F0104–F0106 no 🌑; o primeiro 🌑 de tema novo como quadro de fundo.
-3. O próximo recado é o nº 38.
+1. O OOC da dante (B6, a lei do Lichtreich; D4, as `taste_words` e as fichas da Frida, da Irma e da Tália) vai ao
+   SESSÃO pelo DEV quando o autor liberar.
+2. Medir uma sessão da dante: toda subida de vínculo com 🤝; nenhum cast sem 💧; o ruído do 🌑 com oito temas (o DEV
+   estima um a cada 2–3 cenas; nada de trégua sem medida, nem regra que force); o primeiro 🌑 de tema novo e o
+   primeiro 🌶️ entram sem cena solta; 0 "extremamente grande" depois do OOC.
+3. Os falsos portadores, para medir: a Pernida carrega a pobreza por "com fome" numa intenção, e o Gerard carrega a
+   violência pelo "sangue" do Fragmento. É anterior à leva; levar ao DEV só se repetir, com o número.
 
 ## Storytelling (para conversar com o autor; nada proposto)
 
