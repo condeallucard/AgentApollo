@@ -22,22 +22,6 @@ linha das 4 fichas dentro). A mesa está parada, e o autor cola o OOC quando vol
 ainda pede «comparação». Medir na dante: a recompensa no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela);
 o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 
-**Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
-saldos (narration.md −23, content.md −15, skill −3); test_consequence_lines 5, test_world_tick 52 e test_narration 44
-passam, rodados pelo Designer. As sete divergências do DEV foram aceitas: os padrões medidos (dote, furt, tosse, nomes
-de raça fora e "aberração" dentro), o 💧 só do PC, o desempate do 🌑 pela ordem, o ecchi como 🌶️ separado, o
-BOND_CHANGED em todo meta.*, o TASTE_WORD também no validate, e a 📎 só na primeira cena do domínio (na dante não sai
-mais).
-
-**Falta:**
-1. O OOC da dante (B6, a lei do Lichtreich; D4, as `taste_words` e as fichas da Frida, da Irma e da Tália) vai ao
-   SESSÃO pelo DEV quando o autor liberar.
-2. Medir uma sessão da dante: toda subida de vínculo com 🤝; nenhum cast sem 💧; o ruído do 🌑 com oito temas (o DEV
-   estima um a cada 2–3 cenas; nada de trégua sem medida, nem regra que force); o primeiro 🌑 de tema novo e o
-   primeiro 🌶️ entram sem cena solta; 0 "extremamente grande" depois do OOC.
-3. Os falsos portadores, para medir: a Pernida carrega a pobreza por "com fome" numa intenção, e o Gerard carrega a
-   violência pelo "sangue" do Fragmento. É anterior à leva; levar ao DEV só se repetir, com o número.
-
 ## Storytelling (para conversar com o autor; nada proposto)
 
 - **Recusado pelo autor em 08/11, não voltar:** "quem perde" em cada marco; relógio por cena; defeito obrigatório e NPC
@@ -47,14 +31,16 @@ mais).
 - **Medido em 08/11, só para a conversa:** turno mediano de 15 minutos na dante e 40 no Grokbot; últimos 40 turnos em
   2 dias na dante e 13 no Grokbot; 0 de 28 objetivos de NPC contra o Dante. O autor: o Grokbot "não criou nenhuma
   regra", aceitava o lado ruim e corrupto e fazia os NPCs agirem assim.
-- **Recado nº 38 aplicado na leva 120 (`1bd4ea25`) e conferido** (08/11; resumo em `design/recado-dev.md`): o rótulo
-  do gosto volta, as quatro perguntas (`profile.chest`), as famílias de traço sem exemplo literal (nenhuma marca
-  obrigatória), o temperamento e a guarda pelo dado. Falta: o autor liberar o OOC da leva 120; depois, medir uma sessão
-  da dante (proporção do dado, famílias das fichas novas, rótulo a cada 3 aparições, a comparação virando molde).
-  Lição: exemplo literal no que o Mestre lê vira a resposta dele (as marcas da Hilda copiadas da recusa do PORTRAIT_MARKS).
 
 ## Medir na dante (abertos de recados já aplicados)
 
+- nº 40 e 39: o `PORTRAIT_COPY` recusa demais na primeira cena da Magda ou da Liesel? a recompensa sai no turno
+  do feito? as 11 fichas do OOC das levas 123 e 124 saem sem objeto?
+- nº 38: proporção do dado de temperamento e guarda nas NPCs novas; famílias das fichas novas; rótulo do gosto a cada
+  3 aparições. Lição: exemplo literal no que o Mestre lê vira a resposta dele.
+- nº 37: toda subida de vínculo com 🤝; nenhum cast sem 💧; o ruído do 🌑 com oito temas (o DEV estima um a cada 2–3
+  cenas; nada de trégua sem medida); o primeiro 🌑 de tema novo e o primeiro 🌶️ sem cena solta. O B6 (a lei do
+  Lichtreich) foi para a mesa? Os falsos portadores (Pernida "com fome", Gerard "sangue"): ao DEV só se repetir.
 - nº 36: o SESSÃO aplicou o OOC da leva 116 (aréolas fora do `build` da Frida, as da Hilda)? quantas
   adultas novas ganham o `body` completo; a `exposicao` aparece?
 - nº 35: a linha 💞 sai? a NPC que "quer" ganha `trajectory.procura` e vai atrás? o `--stance` aparece?

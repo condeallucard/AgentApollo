@@ -368,3 +368,6 @@ As lições que valem para qualquer recado. A origem de cada uma está no git.
     bom para recomendar, não recomende.
 14. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
     ninguém consegue ler inteiro gera inconsistência (autor, 08/11).
+15. **O que a regra pede vira o atalho do Mestre** (nº 39 → nº 40, 09/11). Pedir «comparação» encheu as fichas
+    de objeto, e o check da primeira aparição fez colar a frase da ficha. Medida e objeto não geram visual: a
+    trava mira o vício (a cópia, a repetição), não a palavra que passa, e a régua fica na ficha.
