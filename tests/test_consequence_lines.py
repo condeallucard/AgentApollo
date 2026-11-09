@@ -56,7 +56,7 @@ class ConsequenceLineTest(SandboxCase):
     def test_pc_cast_with_cost_needs_the_mana_line(self):
         """Casts do PC sem o 💧: dante 7 de 18 turnos, klein 3 de 11. A recusa traz a linha do primeiro antes ao último depois."""
         tid = self.propose(narrative="A água sobe da mão de Ana.")
-        magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="um jato fino")
+        magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="um jato fino", sem_nome="o teste é do 💧")
         rec = self.reopen().load(f"turns/{tid}.json")["casts"][0]
         with self.assertRaises(Exception) as ctx:
             apply_turn(self.reopen(), tid)

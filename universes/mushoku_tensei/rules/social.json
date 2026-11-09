@@ -40,6 +40,7 @@
               "SIM": "tem o gosto", "SIM, mas": "tem, mas algo o encobre na hora (armadura, roupa de trabalho, capa, escuro)",
               "NÃO, mas": "o traço perto do grau do gosto, sem chegar", "NÃO": "sem o gosto no grau dele: o corpo que ela tiver, pela raça e pela vida dela, e o traço pode estar nele em grau comum; o NÃO não é o contrário do gosto", "NÃO (excepcional)": "longe do gosto"},
     "line": "o build tem o gosto (profile.desire.taste) no grau da faixa, com forma e um traço só dela (portrait.trait_families); gente da cidade, nunca prêmio nem preço. O dado decide o corpo; o que sente e quer é dela (rpg-npc-act)",
+    "author_override": "a troca do autor contra o dado (achado dante T000255): turno meta.retcon com op set no caminho exato (profile.desire_match, profile.pc_interest, profile.temperament, profile.guard), valor da tabela da regra e reason retcon:autor:<motivo>; o dado fica no dice/log e a troca no ledger. Fora disso, DESIRE_, INTEREST_ e TEMPERAMENT_ROLL_OVERRIDE recusam",
     "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING). Recado nº 38: o nº 37 D as proibia, e o autor queria variedade, não proibição"
   },
   "taste_repeat": {
@@ -159,7 +160,7 @@
     "unmarked_min_importance": 7,
     "unmarked": "evento com public_summary, testemunhas e o PC em actors, de importância ≥ unmarked_min_importance, com o feat em branco: FEAT_UNMARKED no apply e no validate até o Mestre dizer feat true (com feat_rank) ou feat false (achado dante_silbern E000259, 2026-11-08; medido: 3 na dante, 0 na klein)",
     "days": 7,
-    "days_source": "rpg_adaptation: o prazo do rumor que chega à cidade vizinha (rumor_propagation.neighbor_settlement_days)",
+    "days_source": "rpg_adaptation: era o prazo do rumor à cidade vizinha antes da leva 123 (o rumor agora chega em 2 dias; o prazo do eco ficou em 7)",
     "positive_kinds": ["premio", "presente", "favor_devido", "oferta", "convite", "desconto", "hospitalidade", "mecenas", "titulo"],
     "negative_kinds": ["medo", "cobica"],
     "prefer_positive": "medo e cobiça são eco legítimo quando o feito pede (massacre, poder exibido), mas o feito precisa de pelo menos um eco positivo; só negativo vira aviso ECHO_ONLY_NEGATIVE, que o GM mantém apenas com motivo",
@@ -174,12 +175,18 @@
     "record": "o eco é um evento com 'echo_of': <id do feito> (ou lista) e 'echo_kind'; aviso ECHO_MISSING no apply, validate e recap quando o feito passa 'days' dias sem eco"
   },
   "rumor_propagation": {
-    "source": "SM §28, §24-A (palavras); dias = rpg_interpretation",
+    "source": "SM §28, §24-A (palavras); dias = rpg_adaptation, decisão do autor (2026-11-09, pop-up, achado dante T000259: 'não deveria esperar 90 dias no Reino todo'); régua: o mensageiro real inglês fazia 50–55 km/dia no circuito comum e ~120 no urgente (a morte de Eduardo I, 1307, chegou a Londres a ~75 milhas/dia), o correio da Ordem Teutônica 70–80 km/dia, o de Ragusa a Constantinopla ~40 km/dia (1.200 km em até 30 dias); o boato anda no passo do mercador e da carroça",
     "same_settlement_days": 1,
-    "neighbor_settlement_days": 7,
-    "same_region_days": 30,
-    "other_region_days": 90,
-    "other_continent_days": 365,
+    "neighbor_settlement_days": 2,
+    "small_territory_days": 2,
+    "small_territory_km2": 2000,
+    "small_territory_note": "feudo, e território com cadastro.area_km2 até small_territory_km2: o domínio pequeno ouve em dias, e os povoados dele (os irmãos da origem) entram no alcance com neighbor_settlement_days",
+    "same_region_days": 20,
+    "other_region_days": 45,
+    "other_continent_days": 180,
+    "routes": "o povoado ligado à origem por rota gravada (routes do local, rules/travel.json#routes) entra com os dias da rota",
+    "weight": {"comum": 1, "notavel": 2, "extraordinario": 4},
+    "weight_note": "o prazo de cada nível ÷ o peso, mínimo 1 dia: comum é o boato de feira e de estrada; notável, o feito que a cidade inteira viu; extraordinário, o que corre por correio, pregoeiro e mercador ao mesmo tempo (palácio que sobe, império proclamado, morte de rei). turn add rumor --peso <peso>; mudar o peso de um rumor ativo: set rumors '{\"rumor\": \"R…\", \"reach\": \"refazer\", \"weight\": \"<peso>\"}' --append num meta.retcon",
     "distortion": "sempre distorcido ('ouvi que você matou VINTE' — foram três)"
   },
   "nobility": {
@@ -341,7 +348,7 @@
     "generations": "filhos crescem nos skips, herdam talentos e teimosias (nunca a Herança do Reencarnado: rules/origins.json#origins.heritage.descendants) e podem virar personagens jogáveis; pais envelhecem e morrem; a família é a maior recompensa E a maior vulnerabilidade",
     "jealousy_betrayal": "drama adulto com causa, consequência e (às vezes) reparo"
   },
-  "recruitment_call": {"source": "AD&D 2e DMG, 'Finding the Right People' (responde ~10% da população da área para trabalho comum, ~5% incomum, 1% ou menos especialista; incentivo de pagamento ou status soma 1% a 10%); alcance = faixas de público de fame.gain.by_audience; decisão do autor (2026-11-06, pop-up: 'centenas' = 1000)", "reach": {"poucos": 10, "dezenas": 100, "centenas": 1000, "regiao": "a população da região (rules/domain.json#population_floor)"}, "reach_note": "o teto de cada faixa da fama: um anúncio na guilda, uma praça ou um pregoeiro na cidade é 'centenas' (fame.gain.by_audience); bardo ou decreto é 'regiao'", "response_pct": {"comum": 10, "incomum": 5, "especialista": 1}, "inducement_pct": [1, 10], "rule": "Chamado do PC (anúncio na guilda, pregão, decreto): respostas = alcance × response_pct do que se pede (+ inducement_pct se oferece pagamento ou status), ao longo da semana. Elas ficam 'em volta' (scene_cast.rings): ficha só para quem fala com o PC ou age por motivo próprio. O mesmo público não responde duas vezes ao mesmo chamado na semana. O filtro de quem serve é da mesa; o quanto o PC consegue dar ou partilhar é regra da campanha, nunca do chamado"},
+  "recruitment_call": {"source": "AD&D 2e DMG, 'Finding the Right People' (responde ~10% da população da área para trabalho comum, ~5% incomum, 1% ou menos especialista; incentivo de pagamento ou status soma 1% a 10%); alcance = faixas de público de fame.gain.by_audience; decisão do autor (2026-11-06, pop-up: 'centenas' = 1000)", "reach": {"poucos": 10, "dezenas": 100, "centenas": 1000, "regiao": "a população da região (rules/domain.json#population_floor)"}, "reach_note": "o teto de cada faixa da fama: um anúncio na guilda, uma praça ou um pregoeiro na cidade é 'centenas' (fame.gain.by_audience); bardo ou decreto é 'regiao'", "response_pct": {"comum": 10, "incomum": 5, "especialista": 1}, "inducement_pct": [1, 10], "adult_share": 0.6, "adult_share_source": "rpg_adaptation: a população pré-industrial tem perto de quatro em cada dez abaixo dos 15 anos (Inglaterra, poll tax de 1377, J. C. Russell); decisão do autor, 2026-11-09 (achado dante T000246)", "car": "o mod de CAR efetivo de quem chama soma em pontos percentuais (Dante, CAR 22: +6%)", "floor_pct": 1, "command": "engine crowd <c> --local <loc> --pede comum|incomum|especialista [--incentivo \"<o que oferece>\"] [--alcance <faixa>] --why \"…\" --turn T…: o alcance é o dos adultos do lugar (population ou cadastro.populacao × adult_share), limitado pela faixa quando o chamado só chega a parte dele; o incentivo rola 1d10%. O roll cujo --why cita um lugar com população e cujo teto fica abaixo de floor_pct% dos adultos dele é recusado (CROWD_SCALE; achado dante T000246, T000251: 1d6 numa praça de 2.100)", "rule": "Chamado do PC (anúncio na guilda, pregão, decreto): respostas = alcance × (response_pct do que se pede + inducement_pct se oferece pagamento ou status + o CAR), ao longo da semana. Elas ficam 'em volta' (scene_cast.rings): ficha só para quem fala com o PC ou age por motivo próprio. O mesmo público não responde duas vezes ao mesmo chamado na semana. O filtro de quem serve é da mesa; o quanto o PC consegue dar ou partilhar é regra da campanha, nunca do chamado"},
   "consent": {
     "source": "policies/content.md §1.3 (consentimento na ficção) + SM §31 (selos mágicos de obediência)",
     "blocking_conditions": ["escravizado", "selo_obediencia", "cativo", "dominado", "enfeiticado", "drogado", "inconsciente", "morrendo", "estabilizado"],

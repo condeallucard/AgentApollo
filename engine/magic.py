@@ -163,7 +163,8 @@ def heritage_cost_multiplier(c: Campaign, ch: dict) -> tuple[float, str | None]:
 def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, overcharge: int = 1,
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
-              afford: bool = True, verso: str | None = None, power_required: bool = True) -> dict:
+              afford: bool = True, verso: str | None = None, power_required: bool = True, nome: str | None = None,
+              sem_nome: str | None = None) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``)."""
     u = c.universe
@@ -313,6 +314,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         rec["release"] = release
     if metodo is not None:
         rec["metodo"] = str(metodo).strip()
+    for key, val in (("nome", nome), ("sem_nome", sem_nome)):
+        if val is not None and str(val).strip():
+            rec[key] = str(val).strip()
     prov = [f"{discipline}={disc_rank} (ficha {caster})" if mixed is None else
             f"mista {parts[0]}={ranks[0]} + {parts[1]}={ranks[1]} → feitiço até {disc_rank}; {mixed['check']['attribute']} CD "
             f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
@@ -403,6 +407,8 @@ def cast_on_turn(c: Campaign, turn: str, caster: str, discipline: str, spell_ran
     plan = plan_cast(c, caster, discipline, spell_rank, **kw)  # recusa antes de rolar
     if verse_missing(plan["cast"]):
         raise EngineError("CAST_NO_VERSE", verse_missing(plan["cast"]))
+    if cast_name_missing(c, plan["cast"]):
+        raise EngineError("CAST_NO_NAME", cast_name_missing(c, plan["cast"]))
     if "+" in discipline:
         n = len(c.load(turn_rel(c, turn)).get("casts", []) or []) + 1
         check = c.universe.rules("magic")["mixed_magic"]["check"]
@@ -447,18 +453,36 @@ def _name_key(text: str) -> str:
     return " ".join(re.sub(r"[^\w]+", " ", str(text).casefold()).split())
 
 
+def _pc_voice(c: Campaign, rec: dict) -> bool:
+    return rec.get("caster") == c.meta.get("player_character") and not rec.get("silent")
+
+
+def cast_name_missing(c: Campaign, rec: dict) -> str | None:
+    """O cast do PC com voz e sem nome nenhum (magic.json#speaking.name_said; dante T000246: 31 de 32 casts do PC sem poder
+    gravado escapavam da cobrança)."""
+    if not _pc_voice(c, rec) or rec.get("heritage_power") or rec.get("nome") or rec.get("sem_nome"):
+        return None
+    return ("o PC diz o nome da magia: passe --nome \"<nome>\" (o que o jogador escreveu, ou o do feitiço) ou "
+            "--sem-nome \"<motivo>\" (rules/magic.json#speaking.name_said)")
+
+
 def power_name_unsaid(c: Campaign, rec: dict, narrative: str) -> str | None:
-    """O poder herdado com o nome por canto (canto nome) ou por gesto ('nome' na assinatura.gesto) e sem o nome na
-    narração fora das linhas de procedência e do menu (magic.json#speaking.name_said; recado nº 34 do Designer)."""
-    name = rec.get("heritage_power")
-    if not name or rec.get("silent") or not str(narrative or "").strip():
+    """O nome do cast fora da narração (fora das linhas de procedência e do menu): o --nome e o poder herdado do PC com
+    voz sempre; o poder herdado de NPC só no canto nome ou no gesto com 'nome' (magic.json#speaking.name_said)."""
+    if rec.get("silent") or rec.get("sem_nome") or not str(narrative or "").strip():
         return None
-    power = next((p for p in ((c.character(rec.get("caster")) or {}).get("abilities") or {}).get("heritage") or []
-                  if isinstance(p, dict) and p.get("name") == name), {})
-    gesto = str((power.get("assinatura") or {}).get("gesto") or "") if isinstance(power.get("assinatura"), dict) else ""
-    why = "o canto é o nome" if rec.get("chant") == "nome" else f"o gesto diz o nome ('{gesto}')" if "nome" in _name_key(gesto).split() else None
-    if why is None:
-        return None
+    name, why = rec.get("nome"), "o PC diz o nome da magia"
+    if not name:
+        name = rec.get("heritage_power")
+        if not name:
+            return None
+        power = next((p for p in ((c.character(rec.get("caster")) or {}).get("abilities") or {}).get("heritage") or []
+                      if isinstance(p, dict) and p.get("name") == name), {})
+        gesto = str((power.get("assinatura") or {}).get("gesto") or "") if isinstance(power.get("assinatura"), dict) else ""
+        why = ("o canto é o nome" if rec.get("chant") == "nome" else f"o gesto diz o nome ('{gesto}')"
+               if "nome" in _name_key(gesto).split() else why if _pc_voice(c, rec) else None)
+        if why is None:
+            return None
     spoken = _name_key("\n".join(ln for ln in str(narrative).splitlines() if not SPOKEN_SKIP.match(ln)))
     if f" {_name_key(name)} " in f" {spoken} ":
         return None
@@ -491,6 +515,8 @@ def check_casts(c: Campaign, turn: dict, rep) -> None:
             if verse not in _flat(turn["narrative"]):
                 rep.error("VERSE_NOT_NARRATED", f"{where}: o verso do canto não está na narração: \"{rec['verso']}\" "
                                                 f"(o canto é cena: policies/narration.md §4)")
+        if missing := cast_name_missing(c, rec):
+            rep.error("CAST_NO_NAME", f"{where}: {missing}")
         if unsaid := power_name_unsaid(c, rec, turn.get("narrative") or ""):
             rep.error("POWER_NAME_UNSAID", f"{where}: {unsaid}")
         degree, keys = None, ("cost", "effective_rank", "damage")

@@ -4,6 +4,55 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · dante_silbern T000246 (autor) · **[DEV] a magia nomeada pelo jogador saiu sem o nome na boca de Dante** ·
+  **leva 123**. Causa medida: 31 de 32 casts do PC com voz na dante não gravavam poder herdado, e o `POWER_NAME_UNSAID` só
+  olhava o `heritage_power`. Agora o cast do PC com voz leva `--nome "<nome>"`, `--power` ou `--sem-nome "<motivo>"`
+  (`CAST_NO_NAME`, no `cast --turn` e no apply), e o nome vai à boca fora das linhas de procedência
+  (`magic.json#speaking.name_said`). O poder herdado do PC também cobra o nome sem gesto que o diga (o Schatten), com o
+  `--sem-nome` de válvula; o de NPC segue a regra do recado nº 34. Teste novo em `tests/test_heritage.py` (reprova no
+  código antigo); os antigos que conjuravam sem nome ganharam o nome na prosa ou o `--sem-nome`.
+
+- 2026-11-09 · dante_silbern T000255 (autor) · **[DEV] o autor não conseguia trocar o `desire_match`** · **leva 123**.
+  `apply_narrative.author_override`: num `meta.retcon`, `op set` no caminho exato (`profile.desire_match`,
+  `profile.pc_interest`, `profile.temperament`, `profile.guard`) com reason `retcon:autor:<motivo>` e valor da tabela da
+  regra grava a troca; o dado fica no dice/log e a troca no ledger (`social.json#pc_desire.author_override`). Valor fora da
+  tabela: `AUTHOR_OVERRIDE_VALUE`. Sem o reason do autor ou fora do retcon, os três `*_ROLL_OVERRIDE` seguem recusando.
+  Testes em `test_relationships`, `test_npc_interest` e `test_temperament_traits`.
+
+- 2026-11-09 · dante_silbern T000249, T000252 (autor) · **[DEV] o corpo contradiz o 💗, e a linha não chega ao jogador**
+  · **leva 123**. (1) `DESIRE_BODY_MISMATCH`: a ficha nova ou tocada com `desire_match` NÃO ou NÃO (excepcional) não leva
+  o rótulo do gosto (`profile.desire.taste_words`) no corpo; recusa já no `turn add`. Medido: das 23 fichas com o dado, só
+  a Greta cai. O lado SIM ficou ao Designer (decisão do autor, 2026-11-09: 5 de 8 fichas SIM da dante dizem o gosto sem o
+  rótulo literal, e exigi-lo robotizaria). (2) `DESIRE_LINE_UNSHOWN`: no primeiro turno narrado de jogo em que a NPC com
+  o dado está em cena, a narração traz a linha 💗 dela (pelo id ou por uma palavra do nome), uma vez por NPC. Medido: 17
+  de 23 nunca a mostraram; na cena viva da dante, Anke, Frida, Greta, Gunda e Lotte a pedem no próximo turno narrado.
+  Teste novo em `tests/test_relationships.py`.
+
+- 2026-11-09 · dante_silbern T000246, T000251, T000254 (autor) · **[DEV] adesão de multidão sem regra (1d6 numa praça de
+  2.100)** · **leva 123**. A regra já existia (`social.json#recruitment_call`, AD&D 2e DMG), sem comando e com teto de
+  1.000. Decisão do autor (2026-11-09, pop-up): `engine crowd <c> --local --pede [--incentivo] [--alcance] [--quem]`
+  dá os adultos do lugar (`population` ou `cadastro.populacao` × `adult_share` 0,6; Russell, poll tax de 1377) × (o % do
+  pedido + 1d10% de incentivo + o mod de CAR de quem chama). O `roll` cujo `--why` cita um lugar com população e cujo
+  teto fica abaixo de 1% dos adultos é recusado (`CROWD_SCALE`). Replay nas duas mesas: recusa as 2 rolagens do achado e
+  nenhuma das outras 416. Freixo, Dante com CAR efetivo 30: 252 sem incentivo, 265–378 com (o T000254 deu ~300). Teste
+  novo em `tests/test_crowd.py`.
+
+- 2026-11-09 · dante_silbern T000259 (autor) · **[DEV] rumor levava 90 dias para o reino e o mesmo para o próprio Vale**
+  · **leva 123**. Causa: o `territorio` contava como reino (90 dias) qualquer que fosse o tamanho, os povoados irmãos não
+  entravam no alcance e as rotas não contavam. Decisão do autor (2026-11-09, pop-up, "peso + vizinhança"): o feudo e o
+  território até 2.000 km² ouvem em 2 dias, e os povoados dele também; a rota gravada (do local ou de
+  `travel.json#routes`) leva o rumor de cada povoado da cadeia pelos dias dela; região 20, reino 45, continente 180; o
+  peso (`turn add rumor --peso notavel|extraordinario`) divide o prazo por 2 ou 4, mínimo 1 dia, e fica no rumor
+  (`weight`; refazer com outro peso num `meta.retcon`). Freixo extraordinário: Vale e os cinco povoados em 1 dia, Asura
+  em 12. Fontes: mensageiros reais ingleses 50–55 km/dia no circuito e ~120 no urgente (a morte de Eduardo I em 1307
+  chegou a Londres a ~75 milhas/dia), correio da Ordem Teutônica 70–80 km/dia, Ragusa–Constantinopla ~1.200 km em até 30
+  dias ([florilegium.org](https://florilegium.org/files/COMMERCE/Messengers-art.html),
+  [Jiazhu Hu, St Andrews 2017](https://www.medievalists.net/2017/11/messengers-later-medieval-england/),
+  [Cambridge, Historical Journal](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/084ECC49975A2AE8E47EA1D92EEA7954/S0018246X2400058Xa.pdf/venetian-control-of-information-flows-with-constantinople-and-the-soft-power-of-a-renaissance-state.pdf),
+  [historyrise.com](https://historyrise.com/article/the-development-of-medieval-german-postal-systems-and-communication/)).
+  O eco do feito ficou em 7 dias (`victory_echo.days`, que citava o prazo antigo). Ars só entra no alcance de Freixo com a
+  rota gravada. Testes em `tests/test_world_tick.py` (o antigo dos 90 dias atualizado).
+
 - 2026-11-09 · dante_silbern T000243 (Mestre) · **[DEV] TIME_LABEL_CLOCK em falso: "manhã do dia 23, … com a grande mesa
   anunciada para o entardecer" às 10:21** · **leva 122**. Causa: `calendar.period_in` escolhia o nome de período mais
   longo do texto ("entardecer" vence "manhã"), não o que abre o rótulo. Agora vale o primeiro que aparece (no mesmo ponto,

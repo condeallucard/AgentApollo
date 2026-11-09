@@ -61,7 +61,7 @@
     {"when": "limite do modelo que narra, o modelo recusa, mundo cruel, vilão, achatamento moral", "see": ["AGENTS.md §13", "policies/content.md §3"]},
     {"when": "tom adulto, registro, noitada, taverna, bordel, poligamia, ecchi, descrever corpo, compleição, sanitizar, campanha limpa, lado pior, escravidão, fome, crime", "see": ["policies/content.md §2", "policies/content.md §3", "rules/narration.json#clean_world"]},
     {"when": "por que algo acontece ao PC, nêmesis, ameaça, drama, causa, PC parado, fio do mundo, mundo vivo", "see": ["policies/gm_conduct.md §3", "policies/gm_conduct.md §4"]},
-    {"when": "anúncio, chamado, recrutar, recrutamento, pregão, cartaz na guilda, procurar voluntários, contratar gente, quantos respondem, seguidores, aprendizes", "see": ["rules/social.json#recruitment_call", "rules/social.json#scene_cast.rings"]},
+    {"when": "anúncio, chamado, recrutar, recrutamento, pregão, cartaz na guilda, procurar voluntários, contratar gente, quantos respondem, adesão da multidão, quantos da praça se levantam (engine crowd), seguidores, aprendizes", "see": ["rules/social.json#recruitment_call", "rules/social.json#scene_cast.rings"]},
     {"when": "quarto do PC, banho, gabinete, privacidade, ficar sozinho, quem entra sem bater, companheiro que não sai da sala, quem fica em cena, multidão de seguidores, elenco grande", "see": ["rules/social.json#scene_cast"]},
     {"when": "alguém procura o PC pela fama, visitante, pretendente, desafiante, quem vem pelo rumor, FAME_DRAW", "see": ["rules/social.json#fame.draw"]},
     {"when": "NPC procura gente, objeto ou lugar, companheiro recomenda candidatos, busca de quem, achar alguém na cidade", "see": ["rules/social.json#npc_initiative.seeks", "rules/domain.json#population_floor"]},

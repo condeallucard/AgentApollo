@@ -39,7 +39,7 @@ serve igual, depois de um parágrafo de "anteriormente".
      `source: "treino:<arte>"`) e `inc training.<arte>.clock.pendentes -1` no mesmo turno
    - feitiço (`rules/magic.json#speaking`): o jogador diz forma, potência e velocidade (SM §14); leia o tamanho do
      efeito na escada (`ranks.json#impact_scale`, `#work_scale`; cura: `magic.json#healing_table`) e passe-o:
-     `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] [--verso "…"] --turn T…`
+     `python3 -m engine cast <c> --caster <id> --discipline <d|a+b> --forma "…" --escala <rank> [--mana N] [--velocidade "…"] [--silent] [--chant …] [--verso "…"] --nome "…" --turn T…`
      (`--rank` se o jogador nomeia o feitiço do rank). O padrão é o canto pleno anunciado, mesmo para quem domina
      o silêncio; `--silent` só se o jogador pedir. O engine escolhe rank e sobrecarga,
      grava a mana e diz na 📐 o tamanho a narrar

@@ -115,6 +115,9 @@ class TemperamentTest(SandboxCase):
         self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
         self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[
             op("gm", "set", "entities/characters/npc_gerda.json", "profile.temperament", "carinhosa")])
+        self.play(intent={"type": "meta.retcon"}, state_changes=[  # a troca do autor (achado dante T000255)
+            op("gm", "set", "entities/characters/npc_gerda.json", "profile.temperament", "carinhosa", reason="retcon:autor:como foi narrada")])
+        self.assertEqual(self.reopen().character("npc_gerda")["profile"]["temperament"], "carinhosa")
         man = character("npc_otto2", name="Otto")
         man["profile"]["sex"] = "m"
         self.born("npc_otto2", man, seq(1, 1))

@@ -34,7 +34,7 @@ from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_
                            _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_consequence_lines,
-                               check_desire, check_interest, check_taste_word, check_temperament, check_temperament_lines)
+                               check_desire, check_desire_body, check_desire_line, check_interest, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
@@ -59,7 +59,7 @@ PIECE_KEYS = {
                "echo_kind", "reward_of", "reward", "blessing", "happened", "auto_knowledge", "day", "minute"),
     "facts": ("statement", "about", "tags", "secret", "by", "domain", "retract", "reason", "oracle_of"),
     "rumors": ("statement", "origin", "about", "accurate", "about_event", "started_day", "reach", "rumor", "as", "as_why",
-               "fame_settled", "retract", "reason"),
+               "fame_settled", "retract", "reason", "weight"),
     "knowledge_changes": ("holder", "item", "retract", "reason", "label", "group"),
     "npc_decisions": ("npc", "decision", "uses_knowledge", "perceived", "agent_state", "checked", "motive", "initiative", "keeps",
                       "consent", "stance", "fulfills"),
@@ -220,6 +220,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)
     check_consequence_lines(c, turn, rep, original_docs)  # 🤝 e 💧 na prosa (recado nº 37 A)
+    check_desire_body(c, turn, rep, original_docs)  # o corpo segue o 💗 (achado dante T000249)
+    check_desire_line(c, turn, rep)  # o 💗 chega ao jogador na primeira cena da NPC (achado dante T000252)
     check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto ao lado da forma e uma vez por pessoa no trecho (recado nº 38 A)
     check_temperament_lines(c, turn, rep, original_docs)  # a guarda com a linha, o fetiche com o qual (recado nº 38 D4)
     check_portrait_touched(c, turn, rep, original_docs)  # a ficha tocada: o peito e as famílias (recado nº 38 B e C)

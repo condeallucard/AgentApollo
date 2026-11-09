@@ -194,7 +194,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
   fact <afirmação>                 --about --tags --by --domain --secret
-  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --as-why <conta do grupo com título> --since <dia|-N|"-4 anos"> (antigo)
+  rumor <afirmação> --origin <loc> --about --event @n|E… --accurate --as <outro nome do PC, ou o verdadeiro> --as-why <conta do grupo com título> --since <dia|-N|"-4 anos"> (antigo) --peso notavel|extraordinario (prazo ÷2, ÷4)
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
                                    --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)
@@ -266,6 +266,7 @@ def piece_parser() -> argparse.ArgumentParser:
     for flag in ("--about", "--event", "--as", "--as-why", "--since"):
         r.add_argument(flag)
     r.add_argument("--accurate", action="store_true")
+    r.add_argument("--peso", choices=["comum", "notavel", "extraordinario"])
     sc = sub.add_parser("schedule", add_help=False)
     sc.add_argument("day")
     sc.add_argument("description")
@@ -687,7 +688,7 @@ def _fact(c: Campaign, turn: dict, a) -> tuple:
 
 def _rumor(c: Campaign, turn: dict, a) -> tuple:
     r = {"statement": a.statement, "origin": a.origin, "about": _ids(a.about), "accurate": a.accurate}
-    r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as")), ("as_why", a.as_why)) if v})
+    r.update({k: v for k, v in (("about_event", a.event), ("as", getattr(a, "as")), ("as_why", a.as_why), ("weight", a.peso)) if v})
     if a.since:  # rumor antigo: dia absoluto ou tempo atrás, -40 / -4 anos
         span = cal_mod.span_days(c.universe.calendar(), a.since)
         if span and span[0] == "+":

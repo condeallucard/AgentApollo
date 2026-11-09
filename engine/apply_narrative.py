@@ -37,6 +37,28 @@ def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) 
                                     "testemunhas, para que as consequências existam (policies/content.md §1.5)")
 
 
+AUTHOR_RETCON = re.compile(r"^retcon:autor:\s*\S")
+
+
+def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple) -> bool:
+    """A troca do autor no campo do dado (achado dante T000255: Greta narrada com o gosto contra o NÃO excepcional): só num
+    meta.retcon, com op set no caminho exato e reason 'retcon:autor:<motivo>'. O dado fica no dice/log, a troca no ledger
+    (rules/social.json#pc_desire.author_override). True: a op é a troca (o valor fora da regra vira erro aqui)."""
+    if not (o.get("path") in paths and str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon") and o.get("op") == "set"
+            and AUTHOR_RETCON.match(str(o.get("reason") or ""))):
+        return False
+    social = c.universe.rules("social")
+    allowed = {"profile.desire_match": list(social["pc_desire"]["bands"]),
+               "profile.pc_interest": sorted(set(social["npc_interest"]["reading"].values())),
+               "profile.temperament": list(social["npc_temperament"]["temperaments"]),
+               "profile.guard": list(social["npc_temperament"].get("guards") or {})}.get(o.get("path"))
+    if allowed is None:
+        return False
+    if o.get("value") not in allowed:
+        rep.error("AUTHOR_OVERRIDE_VALUE", f"{o.get('file')}: {o.get('path')} {o.get('value')!r} fora da regra ({', '.join(allowed)})")
+    return True
+
+
 def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
     """O desejo do PC (rules/social.json#pc_desire; recado nº 18 do Designer): a cena romântica do PC respeita o attracted_to,
     e o corpo do gosto na NPC nova é o do dado do engine, nunca o do Mestre. Roda antes das operações (a ficha ainda não existe)."""
@@ -67,6 +89,8 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
             elif (roll or {}).get("answer") != got:
                 rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match {got!r}, e o dado do engine deu "
                                                   f"{(roll or {}).get('answer')!r}: só o engine grava o campo (rules/social.json#pc_desire)")
+        elif author_override(c, turn, o, rep, ("profile.desire_match",)):
+            continue
         elif "desire_match" in str(o.get("path") or "") or (isinstance(value, dict) and "desire_match" in value):
             rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match é do dado do engine na criação da ficha; o Mestre não o "
                                               f"troca nem o grava depois (rules/social.json#pc_desire)")
@@ -95,6 +119,8 @@ def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
             elif (roll or {}).get("reading") != got:
                 rep.error("INTEREST_ROLL_OVERRIDE", f"{npc}: profile.pc_interest {got!r}, e o dado do engine deu "
                                                     f"{(roll or {}).get('reading')!r}: só o engine grava o campo")
+        elif author_override(c, turn, o, rep, ("profile.pc_interest",)):
+            touched.add(npc)
         elif o.get("path") == "profile.pc_interest" or "pc_interest" in str(o.get("path") or "") or (
                 isinstance(value, dict) and "pc_interest" in value):
             touched.add(npc)
@@ -138,6 +164,8 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.temperament/guard {prof.get('temperament')!r}/{prof.get('guard')!r}, "
                                                        f"e o dado do engine deu {(r or {}).get('temperament')!r}/{(r or {}).get('guard')!r}: "
                                                        f"crie a ficha {how}")
+        elif author_override(c, turn, o, rep, TEMPER_PATHS):
+            continue
         elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
                 o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
             if not temperament_applies(c, c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
@@ -678,3 +706,66 @@ def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
     if not words or str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
         return
     check_taste(c, turn, rep, originals, words, desire.get("attracted_to") or [])
+
+
+BODY_TEXT = ("build", "body", "outfit")
+
+
+def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O corpo escrito segue o 💗 (achado dante T000249: Greta com NÃO excepcional e seios «extremamente grandes»): na ficha
+    nova ou tocada com desire_match NÃO ou NÃO (excepcional), o rótulo do gosto (profile.desire.taste_words) não entra no
+    corpo; o NÃO tira o grau do gosto (rules/social.json#pc_desire.bands)."""
+    from .oracle import pc_desire
+
+    words = [R.fold(w) for w in (pc_desire(c) or {}).get("taste_words") or [] if str(w).strip()]
+    if not words:
+        return
+
+    def text(prof: dict) -> str:
+        chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
+        return R.fold(" ".join([str(prof.get(k) or "") for k in BODY_TEXT] + [str(v or "") for v in chest.values()]))
+
+    for rel, before in sorted(originals.items()):
+        if not rel.startswith("entities/characters/"):
+            continue
+        new = (c.load(rel, {}) or {}).get("profile") or {}
+        if new.get("desire_match") not in ("NÃO", "NÃO (excepcional)") or text(new) == text((before or {}).get("profile") or {}):
+            continue
+        hit = [w for w in words if w in text(new)]
+        if hit:
+            rep.error("DESIRE_BODY_MISMATCH", f"{rel}: o 💗 deu {new['desire_match']}, e o corpo tem «{hit[0]}»: o NÃO tira o grau do "
+                                              f"gosto; o corpo é o dela pela raça e pela vida, sem o rótulo (rules/social.json#pc_desire)", rel)
+
+
+def check_desire_line(c: Campaign, turn: dict, rep: Report) -> None:
+    """A linha 💗 chega ao jogador (achado dante T000249, T000252: o jogador perguntou quem tem o gosto porque «não viu
+    rolagem»; 5 de 20 NPCs com o dado o mostraram): no primeiro turno narrado de jogo em que a NPC com o dado está em cena,
+    a narração traz a linha 💗 dela, como as 🎲 e ⚙️. Uma vez por NPC."""
+    from .dice import read_log
+
+    if not str(turn.get("narrative") or "").strip() or str((turn.get("intent") or {}).get("type") or "").startswith("meta."):
+        return
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "desire"}
+    here = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or []) \
+        | {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []
+           if o.get("op") == "create" and str(o.get("file") or "").startswith("entities/characters/")}
+    want = sorted(n for n in here if n in log)
+    if not want:
+        return
+
+    def keys(npc: str) -> list[str]:
+        name = str(((c.character(npc) or {}).get("profile") or {}).get("name") or "")
+        return [npc] + [R.fold(w) for w in re.split(r"[\s,()]+", name) if len(w) >= 4]  # «Princesa Hilda»: qualquer palavra
+
+    def shown(text, npc: str) -> bool:
+        return any(ln.lstrip().startswith("💗") and any(k in R.fold(ln) for k in keys(npc)) for ln in str(text or "").splitlines())
+
+    missing = [n for n in want if not shown(turn["narrative"], n)]
+    if not missing:
+        return
+    past = [c.load(rel).get("narrative") for rel in c.listdir("turns") if c.load(rel).get("status") == "applied"]
+    lines = [f"«💗 {npc}: d100 {log[npc]['total']} contra {log[npc]['chance']}% → {log[npc]['answer']}»"
+             for npc in missing if not any(shown(t, npc) for t in past)]
+    if lines:  # numa recusa só: a cena com cinco pendentes dava cinco erros e cinco 📚 iguais (simulação da leva 123)
+        rep.error("DESIRE_LINE_UNSHOWN", f"em cena, e o jogador nunca viu o dado do gosto delas: ponha na narração, uma por linha, "
+                                         f"{' '.join(lines)} (com o nome no lugar do id, se quiser; rules/social.json#pc_desire)")

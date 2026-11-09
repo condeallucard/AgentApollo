@@ -335,6 +335,7 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
     if not rumors:
         return ids, knowledge, report
     data = c.load_copy("world/rumors.json", {"rumors": []})
+    weights = list(c.universe.rules("social")["rumor_propagation"].get("weight") or {})
     for i, r in enumerate(rumors):
         if r.get("retract"):
             _retract_rumor(c, rep, f"rumors[{i}]", data, r, turn)
@@ -344,7 +345,13 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
             if rec is None or not str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
                 rep.error("REF", f"rumors[{i}]: refazer o alcance de {r['rumor']} exige rumor ativo e turno meta.retcon")
                 continue
-            rec["reach"] = rumor_reach(c, rec["origin"], int(rec.get("started_day", end_abs)))  # o dado de lugar do lote vale
+            weight = r.get("weight") or rec.get("weight")
+            if weight not in (None, *weights):
+                rep.error("SCHEMA", f"rumors[{i}]: weight {weight!r}: {', '.join(weights)} (rules/social.json#rumor_propagation.weight)")
+                continue
+            if weight:
+                rec["weight"] = weight
+            rec["reach"] = rumor_reach(c, rec["origin"], int(rec.get("started_day", end_abs)), weight)  # o dado de lugar do lote vale
             k, lines = deliver_rumor(rec, end_abs)
             knowledge += k
             report += lines
@@ -412,10 +419,15 @@ def _apply_rumors(c: Campaign, turn: dict, rep: Report, end_abs: int, event_ids:
             if about_event is None:
                 rep.error("REF", f"rumors[{i}]: about_event {r['about_event']} não é evento deste turno")
                 continue
+        if r.get("weight") not in (None, *weights):
+            rep.error("SCHEMA", f"rumors[{i}]: weight {r['weight']!r}: {', '.join(weights)} (rules/social.json#rumor_propagation.weight)")
+            continue
         rid = c.next_id("rumor", "R", 4)
         rec = {"id": rid, "about_event": about_event, "about": r.get("about", []), "statement": r["statement"],
                "accurate": bool(r.get("accurate", False)), "origin": r["origin"], "started_day": started,
-               "reach": r.get("reach") or rumor_reach(c, r["origin"], started), "delivered": []}
+               "reach": r.get("reach") or rumor_reach(c, r["origin"], started, r.get("weight")), "delivered": []}
+        if r.get("weight"):
+            rec["weight"] = r["weight"]
         if r.get("as") and not true_name:
             rec["as"] = r["as"]  # o nome por que o rumor conhece o PC: a fama vai para names.<nome> (SM §28)
             if str(r.get("as_why") or "").strip():

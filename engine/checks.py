@@ -732,8 +732,78 @@ def attach_roll(c: Campaign, turn: str, record: dict) -> None:
     c.write_now(rel, data)
 
 
+def place_adults(c: Campaign, lid: str) -> tuple[int, int] | None:
+    """(população, adultos) do local: population ou cadastro.populacao × adult_share (rules/social.json#recruitment_call)."""
+    loc = c.location(lid) or {}
+    pop = loc.get("population") or ((loc.get("cadastro") or {}).get("populacao") if isinstance(loc.get("cadastro"), dict) else None)
+    if not isinstance(pop, (int, float)) or pop <= 0:
+        return None
+    return int(pop), int(pop * float(c.universe.rules("social")["recruitment_call"]["adult_share"]))
+
+
+def crowd_floor(c: Campaign, expr: str, why: str) -> None:
+    """O dado de multidão na escala da população (achado dante T000246, T000251: 1d6 numa praça de 2.100): o --why que cita
+    um lugar com população pelo nome e o teto do dado abaixo de floor_pct% dos adultos dele é recusado (CROWD_SCALE)."""
+    count, sides, mod = dice_mod.parse(expr)
+    text = R.fold(why)
+    best = None
+    for rel in c.listdir("world/locations"):
+        loc = c.load(rel) or {}
+        name = R.fold(loc.get("name") or "")
+        if len(name) >= 3 and re.search(rf"\b{re.escape(name)}\b", text) and (got := place_adults(c, loc.get("id"))):
+            best = max(best or (0, 0, ""), (got[1], got[0], loc.get("name")))
+    if best is None:
+        return
+    rule = c.universe.rules("social")["recruitment_call"]
+    floor = best[0] * float(rule["floor_pct"]) / 100
+    if count * sides + mod < floor:
+        raise EngineError("CROWD_SCALE", f"{expr} tem teto {count * sides + mod}, e {best[2]} tem {best[1]} moradores (~{best[0]} adultos): "
+                                         f"a resposta de multidão rola na escala dela, engine crowd --local … --pede … "
+                                         f"(rules/social.json#recruitment_call)")
+
+
+def run_crowd(c: Campaign, lid: str, ask: str, *, incentive: str | None = None, reach: str | None = None, who: str | None = None,
+              turn: str | None = None, why: str = "", rng: Callable[[int], int] | None = None) -> dict:
+    """Quantos respondem ao chamado (rules/social.json#recruitment_call; decisão do autor, 2026-11-09): os adultos do lugar,
+    limitados pela faixa do alcance, × (o % do que se pede + 1d10% de incentivo + o mod de CAR de quem chama)."""
+    rule = c.universe.rules("social")["recruitment_call"]
+    if ask not in rule["response_pct"]:
+        raise EngineError("BAD_ARGS", f"--pede: {', '.join(rule['response_pct'])}")
+    got = place_adults(c, lid)
+    cap = rule["reach"].get(reach) if reach else None
+    if reach and not isinstance(cap, int):
+        raise EngineError("BAD_ARGS", f"--alcance: {', '.join(k for k, v in rule['reach'].items() if isinstance(v, int))} (sem ele, os "
+                                      f"adultos do lugar)")
+    if got is None and cap is None:
+        raise EngineError("CROWD_NO_POPULATION", f"{lid} sem population nem cadastro.populacao: grave a população do lugar ou passe "
+                                                 f"--alcance (rules/social.json#recruitment_call.reach)")
+    adults = got[1] if got else cap
+    pool = min(adults, cap) if cap is not None else adults
+    who = who or c.meta.get("player_character")
+    car = R.effective_attribute(c.universe, c.character(who), "CAR")[0] if c.character(who) else 10
+    car_mod = R.modifier(c.universe, car)
+    pct = int(rule["response_pct"][ask]) + car_mod
+    parts = [f"{ask} {rule['response_pct'][ask]}%", f"CAR {car} ({car_mod:+d}%)"]
+    line = ""
+    if incentive:
+        res = run_roll(c, "1d10", purpose=f"incentivo do chamado em {lid}: {incentive}", turn=turn, rng=rng,
+                       why=f"rules/social.json#recruitment_call.inducement_pct (1 a 10%): {incentive}", floor=False)
+        pct += res["roll"]["total"]
+        parts.append(f"incentivo {res['roll']['total']}%")
+        line = res["line"] + "\n"
+    pct = max(0, pct)
+    n = pool * pct // 100
+    whose = f"{got[1]} adultos de {got[0]}" if got else "o alcance"
+    line += (f"👥 {lid}: {n} respondem ao chamado ({pct}% de {pool}: {' + '.join(parts)}; {whose}"
+             + (f", alcance {reach} {cap}" if cap is not None else "") + ")"
+             + f"\n⚙️ rules/social.json#recruitment_call{'; ' + why if why else ''}")
+    return {"line": line, "count": n, "pct": pct, "pool": pool, "adults": got[1] if got else None, "population": got[0] if got else None}
+
+
 def run_roll(c: Campaign | None, expr: str, *, mode: str = "normal", purpose: str = "", turn: str | None = None,
-             rng: Callable[[int], int] | None = None, use_pool: bool = False, why: str = "") -> dict:
+             rng: Callable[[int], int] | None = None, use_pool: bool = False, why: str = "", floor: bool = True) -> dict:
+    if c is not None and why and floor:
+        crowd_floor(c, expr, why)
     finish = None
     source = "engine"
     if use_pool:

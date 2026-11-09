@@ -74,8 +74,9 @@ class TickTest(SandboxCase):
         rumor = self.load("world/rumors.json")["rumors"][0]
         reach = {r["to"]: r["day"] - START_DAY for r in rumor["reach"]}
         self.assertEqual(reach["loc_vila"], 1)
-        self.assertEqual(reach["loc_fittoa"], 30)
-        self.assertEqual(reach["loc_asura"], 90)
+        self.assertEqual(reach["loc_fittoa"], 20)  # decisão do autor, 2026-11-09 (achado dante T000259): o reino em 45, não 90
+        self.assertEqual(reach["loc_asura"], 45)
+        self.assertEqual(reach["loc_ars"], 13)  # Roa está na cadeia, e a estrada Ars–Roa (rules/travel.json#routes) leva 12 dias
         text = "Ana matou TRÊS ursos com as mãos"
 
         def knows(who):
@@ -85,11 +86,33 @@ class TickTest(SandboxCase):
         self.advance(2)
         self.assertTrue(knows("npc_carla"))  # mesma vila: 1 dia
         self.assertFalse(knows("npc_davi"))  # Ars fica em outra região do reino
-        res = self.advance(89)  # dia 91: o rumor alcança o reino inteiro
-        self.assertTrue(knows("npc_davi"))
+        self.advance(11)
+        self.assertTrue(knows("npc_davi"))  # dia 13: chegou pela estrada de Roa
+        res = self.advance(78)
         item = next(i for i in knowledge_of(self.c, "npc_davi") if i["belief"] == text)
         self.assertEqual((item["source"], item["accurate"], item["confidence"]), ("rumor", False, "low"))
         self.assertTrue(any("Troca de estação" in p for p in res["world_tick"]["pending"]))
+
+    def test_rumor_weight_and_the_small_territory(self):
+        """Achado dante T000259 (decisão do autor, 2026-11-09): o Vale de 350 km² ouvia Freixo em 90 dias, como o reino. O
+        território pequeno e os povoados dele ouvem em 2 dias; o peso divide o prazo (rules/social.json#rumor_propagation)."""
+        from engine.world import rumor_reach
+
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            create("world", "world/locations/loc_vale.json", {"id": "loc_vale", "name": "Vale", "kind": "territorio",
+                                                              "parent": "loc_asura", "cadastro": {"area_km2": 350}}),
+            create("world", "world/locations/loc_freixo.json", {"id": "loc_freixo", "name": "Freixo", "kind": "vila", "parent": "loc_vale"}),
+            create("world", "world/locations/loc_salgueiro.json", {"id": "loc_salgueiro", "name": "Salgueiro", "kind": "aldeia",
+                                                                   "parent": "loc_vale"})])
+        c = self.reopen()
+        days = lambda w=None: {r["to"]: r["day"] - START_DAY for r in rumor_reach(c, "loc_freixo", START_DAY, w)}
+        self.assertEqual({k: days()[k] for k in ("loc_freixo", "loc_vale", "loc_salgueiro", "loc_asura")},
+                         {"loc_freixo": 1, "loc_vale": 2, "loc_salgueiro": 2, "loc_asura": 45})
+        self.assertEqual((days("notavel")["loc_asura"], days("extraordinario")["loc_asura"], days("extraordinario")["loc_vale"]), (23, 12, 1))
+        self.assert_refused("SCHEMA", rumors=[{"statement": "x", "origin": "loc_freixo", "weight": "enorme"}])
+        self.play(rumors=[{"statement": "O palácio subiu", "origin": "loc_freixo", "weight": "extraordinario"}])
+        rec = self.load("world/rumors.json")["rumors"][-1]
+        self.assertEqual((rec["weight"], {r["to"]: r["day"] - START_DAY for r in rec["reach"]}["loc_asura"]), ("extraordinario", 12))
 
     def test_rumor_spreading_at_its_origin_says_so(self):
         """"rumor R0001 chegou a loc_vila_alva", a própria origem, um dia
@@ -106,18 +129,19 @@ class TickTest(SandboxCase):
         que o fio diz que já falava dele. Rumor com started_day no passado (decisão do autor, 2026-10-18): o alcance conta
         desde aquele dia, o que o tempo já cobriu chega no mesmo apply, o resto viaja pelo tick; dia no futuro é recusado."""
         text = "Dizem que uma luz azul caiu na estrada"
-        self.play(rumors=[{"statement": text, "origin": "loc_vila", "about": [PC], "accurate": True, "started_day": START_DAY - 40}])
+        self.play(rumors=[{"statement": text, "origin": "loc_vila", "about": [PC], "accurate": True, "started_day": START_DAY - 25}])
         rumor = self.load("world/rumors.json")["rumors"][0]
-        self.assertEqual(rumor["started_day"], START_DAY - 40)
-        self.assertIn("loc_fittoa", rumor["delivered"])  # a região: 30 dias desde o começo
+        self.assertEqual(rumor["started_day"], START_DAY - 25)
+        self.assertIn("loc_fittoa", rumor["delivered"])  # a região: 20 dias desde o começo
+        self.assertNotIn("loc_asura", rumor["delivered"])  # o reino: 45
 
         def knows(who):
             return any(i["belief"] == text for i in knowledge_of(self.reopen(), who))
 
         self.assertTrue(knows("npc_carla"))  # a vila já tinha ouvido
-        self.assertFalse(knows("npc_davi"))  # Ars fica a 90 dias do começo: faltam 50
-        self.advance(50)
-        self.assertTrue(knows("npc_davi"))
+        self.assertTrue(knows("npc_davi"))  # Ars, pela estrada de Roa: 13 dias
+        self.advance(21)
+        self.assertIn("loc_asura", self.load("world/rumors.json")["rumors"][0]["delivered"])
         self.assert_refused("SCHEMA", rumors=[{"statement": "x", "origin": "loc_vila", "started_day": self.reopen().today() + 1}])
 
     def test_time_never_goes_backwards(self):

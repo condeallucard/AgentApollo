@@ -355,7 +355,7 @@ def cmd_cast(args) -> int:
         rank, oc = args.rank, args.overcharge or 1
     else:
         raise EngineError("BAD_ARGS", "diga o efeito pedido (--escala) ou o rank do feitiço (--rank)")
-    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade, verso=args.verso)
+    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade, verso=args.verso, nome=args.nome, sem_nome=args.sem_nome)
     if args.turn:
         res = magic.cast_on_turn(c, args.turn, args.caster, args.discipline, rank, **kw)
     else:
@@ -448,6 +448,13 @@ def cmd_roll(args) -> int:
     mode = "adv" if args.adv else "dis" if args.dis else "normal"
     res = checks.run_roll(c, args.expr, mode=mode, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                           why=args.why or "")
+    return _out(args, True, res, res["line"])
+
+
+def cmd_crowd(args) -> int:
+    c = Campaign.open(args.campaign)
+    res = checks.run_crowd(c, args.local, args.pede, incentive=args.incentivo, reach=args.alcance, who=args.quem, turn=args.turn,
+                           why=args.why)
     return _out(args, True, res, res["line"])
 
 
@@ -736,6 +743,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--power", help="qual poder herdado se usa: obrigatório na heranca com mais de um poder (HERITAGE_AMBIGUOUS); "
                                     "vai ao registro (heritage_power), dá a 🎨 e cobra o nome na boca no canto nome ou no gesto "
                                     "que diz o nome (POWER_NAME_UNSAID)")
+    sp.add_argument("--nome", help="o nome da magia que o PC diz (o que o jogador escreveu, ou o do feitiço): cast do PC com voz "
+                                   "pede --nome, --power ou --sem-nome (CAST_NO_NAME), e o nome vai à boca (POWER_NAME_UNSAID)")
+    sp.add_argument("--sem-nome", dest="sem_nome", help="o motivo de o PC conjurar com voz sem dizer nome nenhum")
     sp.add_argument("--metodo", help="Física Aplicada do Reencarnado: o princípio físico declarado (+1 rank efetivo, 1×/cena; SM 5-A)")
     sp.add_argument("--turn", help="anexar ao turno proposto (registro + gasto de mana)")
 
@@ -803,6 +813,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--why", help="fato do mundo que o estado não tem: a base da faixa (o que está gravado, por que esse dado)")
     sp.add_argument("--turn")
     sp.add_argument("--pool", action="store_true")
+
+    sp = add("crowd", cmd_crowd, "quantos respondem a um chamado público, na escala da população (rules/social.json#recruitment_call)")
+    sp.add_argument("campaign")
+    sp.add_argument("--local", required=True, help="o lugar do chamado (population ou cadastro.populacao)")
+    sp.add_argument("--pede", required=True, choices=["comum", "incomum", "especialista"], help="o que se pede de quem responde")
+    sp.add_argument("--incentivo", help="o que o chamado oferece (pagamento, status, o feito visto): rola 1d10%%")
+    sp.add_argument("--alcance", choices=["poucos", "dezenas", "centenas"], help="quando o chamado só chega a parte do lugar")
+    sp.add_argument("--quem", help="quem chama (padrão: o PC); o mod de CAR dele soma em %%")
+    sp.add_argument("--why", default="")
+    sp.add_argument("--turn")
 
     sp = add("oracle", cmd_oracle, "pergunta de oráculo")
     sp.add_argument("campaign")

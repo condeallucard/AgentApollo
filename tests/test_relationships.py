@@ -132,6 +132,45 @@ class DesireTest(SandboxCase):
         self.assert_refused("DESIRE_ORIENTATION", **self.flirt("npc_hugo"))
         self.play(**self.flirt("npc_elena"))
 
+    def test_body_follows_the_roll_and_the_line_reaches_the_player(self):
+        """Achado dante T000249, T000252: Greta com NÃO (excepcional) e o corpo «extremamente grandes» (DESIRE_BODY_MISMATCH),
+        e 17 de 23 NPCs com o dado nunca mostraram o 💗 ao jogador (DESIRE_LINE_UNSHOWN, uma vez por NPC)."""
+        import json
+
+        from engine import dice as dice_mod
+        from engine import turns as turns_mod
+        from engine.apply import ValidationFailed, apply_turn
+
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[op(
+            "gm", "set", f"entities/characters/{PC}.json", "profile.desire",
+            {"attracted_to": ["f"], "taste": "seios extremamente grandes", "taste_words": ["extremamente grande"]})])
+        label = "seios extremamente grandes, cada um do tamanho de um melão, que o avental mal segura"
+
+        def born(cid: str, value: int, body: str):
+            old = dice_mod.default_rng
+            dice_mod.default_rng = lambda sides, it=iter([value]): next(it, 99)
+            tid, _ = turns_mod.new_turn(self.reopen(), "", "")
+            try:
+                sheet = character(cid, name=cid[4:].title(), birth=(425, "verao", 3), body=body)
+                turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
+                apply_turn(self.reopen(), tid)
+            except ValidationFailed as exc:  # o turn add já recusa no lote (ponto de uso)
+                turns_mod.discard_turn(self.reopen(), tid)
+                return exc.report.codes()
+            finally:
+                dice_mod.default_rng = old
+            return []
+
+        self.assertIn("DESIRE_BODY_MISMATCH", born("npc_greta", 60, label))  # 60 contra 30%: NÃO
+        self.assertEqual(born("npc_greta", 60, BODY), [])
+        self.assertNotIn("DESIRE_BODY_MISMATCH", born("npc_anke", 6, label))  # o SIM leva o rótulo
+        scene = {"present": [PC, "npc_greta"]}
+        self.assert_refused("DESIRE_LINE_UNSHOWN", scene=scene, narrative="Greta serve o pão.")
+        self.play(scene=scene, narrative="Greta serve o pão.\n\n💗 Greta: d100 60 contra 30% → NÃO")
+        self.play(scene=scene, narrative="Greta ri.")  # uma vez por NPC
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC, "npc_anke"]})  # turno meta não cobra
+        self.assert_refused("DESIRE_LINE_UNSHOWN", scene={"present": [PC, "npc_anke"]}, narrative="Anke passa.")
+
     def test_new_woman_gets_the_body_roll_from_the_engine(self):
         """A chance é da raça (humana 30%, as outras 50%); a resposta inteira do oráculo vai para a ficha e o log."""
         import json
@@ -166,6 +205,15 @@ class DesireTest(SandboxCase):
                             state_changes=[create("rules", "entities/characters/npc_e.json", bad)])
         self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.ledger"},
                             state_changes=[op("gm", "set", "entities/characters/npc_b.json", "profile.desire_match", "SIM")])
+        # a troca do autor (achado dante T000255): só no meta.retcon, com retcon:autor:<motivo> e valor da tabela
+        swap = op("gm", "set", "entities/characters/npc_b.json", "profile.desire_match", "SIM", reason="retcon:autor:narrada com o gosto")
+        self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.retcon"}, state_changes=[dict(swap, reason="retcon:mesa")])
+        self.assert_refused("DESIRE_ROLL_OVERRIDE", intent={"type": "meta.ledger"}, state_changes=[swap])
+        self.assert_refused("AUTHOR_OVERRIDE_VALUE", intent={"type": "meta.retcon"}, state_changes=[dict(swap, value="talvez")])
+        self.play(intent={"type": "meta.retcon"}, state_changes=[swap])
+        self.assertEqual(self.char("npc_b")["profile"]["desire_match"], "SIM")
+        self.assertEqual(next(r for r in dice_mod.read_log(self.c.root).values() if r.get("npc") == "npc_b" and r.get("kind") == "desire")
+                         ["answer"], "NÃO, mas")  # o dado fica no log
         for cid, kw in (("npc_hal", {"race": "race_halfling", "birth": (400, "verao", 3)}), ("npc_mig", {"race": "race_migurd", "birth": (380, "verao", 3)}),
                         ("npc_men", {"birth": (440, "verao", 3)}), ("npc_ivo", {"birth": (425, "verao", 3)})):
             self.add(cid, sex="m" if cid == "npc_ivo" else "f", **kw)  # Halfling, Migurd, menor, homem: sem dado

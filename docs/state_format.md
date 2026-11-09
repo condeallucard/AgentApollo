@@ -139,6 +139,9 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // "as_changed": [{from, to, day, turn, reason}] (fame.names.change)
 // Rumor antigo (corria antes da cena: backstory, lenda local) leva "started_day" no passado (turn add rumor --since -N|"-4 anos"|<dia>):
 // o alcance conta desde aquele dia e o que o tempo já cobriu chega no mesmo apply; dia no futuro é recusado (SCHEMA).
+// "weight": notavel | extraordinario (turn add rumor --peso) divide o prazo por 2 ou 4 e fica gravado; sem ele, comum. O alcance
+// soma os povoados do domínio pequeno e os ligados por rota (rules/social.json#rumor_propagation); {"rumor": "R…", "reach":
+// "refazer", "weight": "<peso>"} num meta.retcon refaz o alcance com o peso novo.
 // Na origem o rumor não "chega": vira conversa do lugar no dia seguinte (mesmo assentamento), e o tick diz "espalhou-se".
 
 // world/prices.json  (SM §24) — item da tabela fica na faixa (alargada pelos modificadores regionais: PRICE_RANGE);
@@ -814,8 +817,8 @@ exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicaçã
 (`magic.json#healing_table.applies_to`) não têm dano, e o registro leva `healing`, a escala de cura; `forma` é obrigatória
 (`CAST_NO_FORM`), `verso` também no canto pleno e no ritual (`CAST_NO_VERSE`), literal na narração
 (`VERSE_NOT_NARRATED`), `heritage_power` é o poder herdado usado (na `heranca`, sempre; obrigatório com mais de um,
-`HERITAGE_AMBIGUOUS`), e o nome dele vai à boca no canto `nome` ou no gesto que diz o nome (`POWER_NAME_UNSAID`,
-`magic.json#speaking.name_said`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
+`HERITAGE_AMBIGUOUS`), `nome` é o nome que o PC diz e `sem_nome` o motivo de não dizer (o cast do PC com voz leva um
+dos dois ou o poder, `CAST_NO_NAME`), e o nome vai à boca (`POWER_NAME_UNSAID`, `magic.json#speaking.name_said`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
 grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
 `CAST_MIXED_CHECK`), `content_flags`
 (`romance` · `intimidade` · `sexual` · `nudez` · `exposicao`, em parte; as duas

@@ -67,6 +67,10 @@ class InterestTest(SandboxCase):
                             state_changes=[create("rules", "entities/characters/npc_e.json", bad)])
         self.assert_refused("INTEREST_ROLL_OVERRIDE", intent={"type": "meta.ledger"},
                             state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.pc_interest", "quer")])
+        # a troca do autor no meta.retcon (achado dante T000255; rules/social.json#pc_desire.author_override)
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.pc_interest",
+                                                                    "nem_nota", reason="retcon:autor:como a mesa mostrou")])
+        self.assertEqual(self.reopen().character("npc_bruno")["profile"]["pc_interest"], "nem_nota")
 
     def test_old_sheet_rolls_once_in_scene_with_the_pc_unless_something_is_recorded(self):
         """Bruno e Carla estão na cena com o PC: rolam no turn new, uma vez; a de romance com o PC não rola."""

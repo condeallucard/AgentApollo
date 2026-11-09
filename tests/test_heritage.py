@@ -47,7 +47,7 @@ class HeritageTest(SandboxCase):
                   state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
 
     def cast_turn(self, release: str | None, rank: str = "intermediario", extra=(), events=(), **kw) -> str:
-        tid = self.propose(events=list(events), narrative="A maré sobe.\n\n💧 mana")  # a linha do custo (recado nº 37 A)
+        tid = self.propose(events=list(events), narrative="— Maré do Fim! — e a maré sobe.\n\n💧 mana")  # a linha do custo (recado nº 37 A)
         c = self.reopen()
         magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, forma="a maré sobe", **kw)["cast"])
         if extra:
@@ -633,7 +633,8 @@ class NamedPowerTest(SandboxCase):
         self.assertIn("· grita o nome; cai calmo", out.getvalue())
         # o cast gravado antes da leva 103 (sem heritage_power) ainda aplica
         tid = self.propose(narrative="A luz cai.\n\n💧 mana")
-        rec = magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Passo de Sombra", chant="curto")["cast"]
+        rec = magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Passo de Sombra", chant="curto",
+                              sem_nome="registro de antes da leva 103")["cast"]
         rec.pop("heritage_power")
         magic.attach_cast(self.reopen(), tid, rec)
         self.assertEqual(self.outcome(tid), [])
@@ -645,8 +646,11 @@ class NamedPowerTest(SandboxCase):
         self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast(said_only_off_mouth, "Arco Santo", chant="curto", verso=VERSE)))
         self.assertEqual(self.outcome(self.cast(f"— {VERSE}! Arco Santo! — e o arco se abre.\n{prov}", "Arco Santo",
                                                 chant="curto", verso=VERSE)), [])
-        # sem gesto que diga o nome, o canto com verso não cobra o nome (o Schatten)
-        self.assertEqual(self.outcome(self.cast(f"— {VERSE}. — e ele some na sombra.", "Passo de Sombra", chant="pleno", verso=VERSE)), [])
+        # o PC diz o nome mesmo sem gesto que o diga (o Schatten; o autor, dante T000246); o --sem-nome cala com motivo
+        self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast(f"— {VERSE}. — e ele some na sombra.", "Passo de Sombra",
+                                                                  chant="pleno", verso=VERSE)))
+        self.assertEqual(self.outcome(self.cast(f"— {VERSE}. — e ele some na sombra.", "Passo de Sombra", chant="pleno", verso=VERSE,
+                                                sem_nome="some sem anunciar, na emboscada")), [])
         # o canto nome é o nome: cobra, sem caixa e sem pontuação
         self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast("Ele some na sombra.\n💧 Passo de Sombra", "Passo de Sombra", chant="nome")))
         self.assertEqual(self.outcome(self.cast("— PASSO DE SOMBRA. — e ele some.", "Passo de Sombra", chant="nome")), [])
@@ -654,3 +658,26 @@ class NamedPowerTest(SandboxCase):
         self.assertIn("POWER_NAME_UNSAID", self.outcome(self.cast("— Hino… e a luz se ergue.", "Hino: Muralha", chant="nome")))
         # o silencioso não fala
         self.assertEqual(self.outcome(self.cast("O arco se abre no céu, sem uma palavra.", "Arco Santo", silent=True)), [])
+
+    def test_every_voiced_pc_cast_says_its_name(self):
+        """Achado dante T000246 (o autor: «o RPG é isso»): «Kirchenlied: Relax and Healing» saiu só com o verso; 31 de 32
+        casts do PC com voz não gravavam poder, e nada cobrava. O cast do PC com voz pede --nome, --power ou --sem-nome
+        (CAST_NO_NAME), e o --nome vai à boca (POWER_NAME_UNSAID; rules/magic.json#speaking.name_said)."""
+        def heal(narrative: str, **kw) -> str:
+            tid = self.propose(narrative=narrative + "\n\n💧 mana")
+            magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="a mão no peito", **kw)
+            return tid
+        tid = self.propose(narrative="A água corre.\n\n💧 mana")
+        with self.assertRaises(EngineError) as ctx:
+            magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="a mão no peito")
+        self.assertEqual(ctx.exception.code, "CAST_NO_NAME")
+        turns_mod.discard_turn(self.reopen(), tid)
+        name = "Kirchenlied: Relax and Healing"
+        self.assertIn("POWER_NAME_UNSAID", self.outcome(heal("A água corre, e o verso acaba.", nome=name)))
+        self.assertEqual(self.outcome(heal("— Kirchenlied… Relax and Healing. — e a água corre.", nome=name)), [])
+        self.assertEqual(self.outcome(heal("A água corre sem palavra de nome.", sem_nome="o jogador pediu sem nome")), [])
+        # o registro sem nome nenhum (montado à mão) também recusa no apply
+        tid = self.propose(narrative="A água corre.\n\n💧 mana")
+        rec = magic.plan_cast(self.reopen(), PC, "agua", "iniciante", forma="a mão no peito")["cast"]
+        magic.attach_cast(self.reopen(), tid, rec)
+        self.assertIn("CAST_NO_NAME", self.outcome(tid))

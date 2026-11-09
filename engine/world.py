@@ -10,6 +10,7 @@ e NPC), nunca do engine.
 from __future__ import annotations
 
 import copy
+import math
 import hashlib
 import json
 import re
@@ -33,24 +34,52 @@ def adult_venue(c: Campaign, lid: str | None) -> bool:
     return any((c.location(x) or {}).get("adult_venue") for x in c.location_chain(lid))
 
 
-def rumor_reach(c: Campaign, origin: str, start_day: int) -> list[dict]:
-    """Calcula o alcance de um rumor pela cadeia de locais (rules/social.json)."""
+RUMOR_TOWNS = SETTLEMENT_KINDS | {"aldeia"}
+
+
+def _small_territory(c: Campaign, loc: dict, prop: dict) -> bool:
+    """O feudo e o território com cadastro.area_km2 até o teto (rules/social.json#rumor_propagation.small_territory_km2)."""
+    area = (loc.get("cadastro") or {}).get("area_km2") if isinstance(loc.get("cadastro"), dict) else None
+    return loc.get("kind") == "feudo" or (loc.get("kind") == "territorio" and isinstance(area, (int, float))
+                                          and area <= float(prop["small_territory_km2"]))
+
+
+def rumor_reach(c: Campaign, origin: str, start_day: int, weight: str | None = None) -> list[dict]:
+    """O alcance de um rumor pela cadeia de locais, pelos povoados do domínio pequeno e pelas rotas gravadas, com o prazo ÷
+    o peso (rules/social.json#rumor_propagation; achado dante T000259: o Vale de 350 km² ouvia Freixo em 90 dias)."""
     prop = c.universe.rules("social")["rumor_propagation"]
-    reach = []
-    for lid in c.location_chain(origin):
-        kind = (c.location(lid) or {}).get("kind", "")
-        if kind in SETTLEMENT_KINDS:
-            delay = prop["same_settlement_days"]
+    div = float((prop.get("weight") or {}).get(weight or "comum", 1))
+    days: dict[str, float] = {}
+
+    def at(lid: str, delay: float) -> None:
+        days[lid] = min(days.get(lid, delay), delay)
+
+    chain = c.location_chain(origin)
+    for lid in chain:
+        loc = c.location(lid) or {}
+        kind = loc.get("kind", "")
+        if kind in RUMOR_TOWNS:
+            at(lid, prop["same_settlement_days"])
+        elif _small_territory(c, loc, prop):
+            at(lid, prop["small_territory_days"])
+            for rel in c.listdir("world/locations"):
+                sib = c.load(rel) or {}
+                if sib.get("parent") == lid and sib.get("kind") in RUMOR_TOWNS and sib.get("id") not in chain:
+                    at(sib["id"], prop["neighbor_settlement_days"])
         elif kind in REGION_KINDS:
-            delay = prop["same_region_days"]
+            at(lid, prop["same_region_days"])
         elif kind in REALM_KINDS:
-            delay = prop["other_region_days"]
+            at(lid, prop["other_region_days"])
         elif kind in CONTINENT_KINDS:
-            delay = prop["other_continent_days"]
-        else:
-            continue
-        reach.append({"to": lid, "day": int(start_day) + int(delay)})
-    return reach
+            at(lid, prop["other_continent_days"])
+    for town in [x for x in chain if (c.location(x) or {}).get("kind") in RUMOR_TOWNS]:  # a estrada sai de cada povoado da cadeia
+        for r in (c.location(town) or {}).get("routes") or []:
+            if r.get("to") and r.get("days") is not None:
+                at(r["to"], days[town] + float(r["days"]))
+        for r in (c.universe.rules("travel").get("routes") or {}).get("list", []):
+            if town in (r.get("from"), r.get("to")) and r.get("days") is not None:
+                at(r["to"] if r.get("from") == town else r["from"], days[town] + float(r["days"]))
+    return [{"to": lid, "day": int(start_day) + max(1, math.ceil(d / div))} for lid, d in days.items()]
 
 
 def deliver_rumor(r: dict, day: int) -> tuple[list[dict], list[str]]:
