@@ -2,6 +2,29 @@
 
 > 2026-11-08 (leva 120): o OOC da dante da leva 120 foi ao SESSÃO; os das levas 118 e 119 já foram aplicados (T000235–T000236 e T000240). A klein segue com os dela (a 120 no topo da seção dela).
 
+## dante_silbern: leva 121 (dado ao autor em 2026-11-09)
+
+```
+OOC: o engine mudou (leva 121; responde ao achado do 🌹 do T000241). Sem retcon.
+1. O temperamento e a guarda (🌹) rolam só para NPC adulta de um sexo do profile.desire.attracted_to do Dante (hoje, mulheres): homem e quem não é m nem f não rolam, nem na primeira cena com ele. O item 4 do OOC da leva 120 ("de qualquer sexo") não vale mais. Gerard, Rolf e Pernida rolaram fora da regra (o validate avisa TEMPERAMENT_OFF_RULE): tire num turno de mesa, antes da próxima cena:
+python3 -m engine turn new dante_silbern --input "OOC: leva 121, temperamento fora da regra" --type meta.config
+python3 -m engine turn add dante_silbern <<'FIM'
+op remove npc_gerard profile.temperament --by gm --reason "leva 121: fora do 🌹 (o Dante só tem romance com mulheres)"
+op remove npc_gerard profile.guard --by gm --reason "leva 121"
+op remove npc_rolf profile.temperament --by gm --reason "leva 121: fora do 🌹"
+op remove npc_rolf profile.guard --by gm --reason "leva 121"
+op remove npc_pernida profile.temperament --by gm --reason "leva 121: fora do 🌹 (andrógino e sem sexo)"
+op remove npc_pernida profile.guard --by gm --reason "leva 121"
+op remove npc_pernida profile.fetish --by gm --reason "leva 121"
+set resolution mesa
+set narrative "OOC: temperamento de Gerard, Rolf e Pernida retirado (leva 121)."
+FIM
+python3 -m engine apply dante_silbern <o turno do turn new>
+O apply aceita o remove só nessas fichas e recusa gravar de novo. Nada do que saiu deles vai para a narração. A Frida fica como está.
+2. Quando um homem rolar (numa mesa em que o PC deseja homens), o 🌹 e o 🫂 dizem o rótulo no masculino (tímido, curioso, inteiro); o id gravado é o mesmo.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## dante_silbern: leva 120 (enviado ao SESSÃO em 2026-11-08)
 
 ```
@@ -42,7 +65,7 @@ está (a S0005 abre com session open; sirva o menu em aberto igual).
 ```
 OOC: o engine mudou (leva 120, recado nº 38). Nada a migrar de uma vez.
 1. Marcas: 2 ou mais, de famílias diferentes, nenhuma obrigatória (voz, cheiro, gesto, adorno, roupa e atitude valem; nenhuma marca na pele é obrigatória). A recusa e o aviso mostram as 2 famílias menos usadas na mesa, sem exemplo pronto.
-2. Toda NPC adulta, de qualquer sexo, ganha do dado o temperamento e a guarda: a nova no turn add, a antiga na primeira cena com o Klein (linha 🌹). Com guarda, grave no mesmo turno profile.guard_line (como os dois convivem); com fetiche, profile.fetish (qual). O 🫂 mostra a guarda pelo vínculo (0–2 inteira, 3 abrindo, 4 à vontade, 5 aberta). Bettina, Ithriel e Nayra já tiveram cena íntima e não rolam: o 🫂 pede, e você grava pelo que a mesa já mostrou (op set npc_<id> profile.temperament '"<id>"' e profile.guard), sem contradizer o passado.
+2. (leva 121) Só a NPC adulta de um sexo do profile.desire.attracted_to do Klein ganha do dado o temperamento e a guarda; o Klein ainda não tem profile.desire (OOC da leva 114), então nada rola até o jogador dizer. Depois: a nova no turn add, a antiga na primeira cena com o Klein (linha 🌹); para homem, o rótulo sai no masculino (tímido, curioso). Com guarda, grave no mesmo turno profile.guard_line (como os dois convivem); com fetiche, profile.fetish (qual). O 🫂 mostra a guarda pelo vínculo (0–2 inteira, 3 abrindo, 4 à vontade, 5 aberta). Bettina, Ithriel e Nayra já tiveram cena íntima e não rolam: o 🫂 pede, e você grava pelo que a mesa já mostrou (op set npc_<id> profile.temperament '"<id>"' e profile.guard), sem contradizer o passado.
 ```
 
 ## klein_caelwyn: leva 119 (colar na próxima vez que a mesa abrir)

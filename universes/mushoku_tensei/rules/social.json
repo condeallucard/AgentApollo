@@ -50,7 +50,7 @@
   },
   "npc_temperament": {
     "source": "projeto (decisão do autor, 2026-11-08: 'pessoas carinhosas, pessoas com fetiche, pessoas com desejos, pessoas com vontade alta de sexo [...] e pessoas que sejam exibicionistas'; recado nº 38 D do Designer). Cânone (obra): a maldição da Elinalise exige relações frequentes; a raça bestial tem estação de acasalamento. Régua: Monsterhearts (o movimento de sexo de cada tipo); 'pouco interesse' é desejo responsivo (Basson; Nagoski, Come As You Are)",
-    "rule": "Toda NPC adulta e romance_eligible, de qualquer sexo e com ou sem o gosto do PC, ganha do dado do engine, sem o Mestre chamar, profile.temperament (fixo) e profile.guard: a nova no turn add que a cria; a que já existe, uma vez, no turno em que está no scene.present com o PC. Gravado no dice/log (kind temperament); valor do Mestre diferente do dado é recusado (TEMPERAMENT_ROLL_OVERRIDE). A que já teve cena íntima gravada (content_participants de turno com intimidade ou sexual) não rola: o Mestre grava os dois pelo que a mesa mostrou, sem contradizer o passado. Com guarda, profile.guard_line diz como o temperamento aparece com a guarda (a tímida exibicionista); com fetiche, profile.fetish diz qual; sem eles, o apply recusa (TEMPERAMENT_LINE). A guarda abre com o vínculo (opens) e o 🫂 mostra o estado de agora. O que não muda: o consentimento é a decisão dela em cada cena (consent); a guarda aberta muda como ela decide, não o resultado. 'Não' é 'não'; desejo nunca é preço nem castigo; só adultos. Inexperiência não é temperamento: é fato da ficha",
+    "rule": "Toda NPC adulta e romance_eligible de um sexo do profile.desire.attracted_to do PC (decisão do autor, 2026-11-09: quem não pode ter romance com o PC não rola; sem profile.desire, ninguém rola, como o npc_interest), com ou sem o gosto do PC, ganha do dado do engine, sem o Mestre chamar, profile.temperament (fixo) e profile.guard: a nova no turn add que a cria; a que já existe, uma vez, no turno em que está no scene.present com o PC. Gravado no dice/log (kind temperament); valor do Mestre diferente do dado é recusado (TEMPERAMENT_ROLL_OVERRIDE). A que já teve cena íntima gravada (content_participants de turno com intimidade ou sexual) não rola: o Mestre grava os dois pelo que a mesa mostrou, sem contradizer o passado. Com guarda, profile.guard_line diz como o temperamento aparece com a guarda (a tímida exibicionista); com fetiche, profile.fetish diz qual; sem eles, o apply recusa (TEMPERAMENT_LINE). A guarda abre com o vínculo (opens) e o 🫂 mostra o estado de agora. O que não muda: o consentimento é a decisão da pessoa em cada cena (consent); a guarda aberta muda como decide, não o resultado. A linha 🌹 e o 🫂 dizem o rótulo no gênero gramatical da ficha (forms: tímida, tímido). 'Não' é 'não'; desejo nunca é preço nem castigo; só adultos. Inexperiência não é temperamento: é fato da ficha",
     "temperaments": {
       "carinhosa": "o desejo vem pelo cuidado, pelo toque e pela ternura",
       "libido_alta": "quer muito e quer sempre; o corpo pede antes da cabeça",
@@ -59,6 +59,12 @@
       "conduz": "gosta de conduzir: decide o ritmo, o lugar e o quê",
       "entrega": "gosta de se entregar: que o outro conduza",
       "curiosa": "quer provar o que não conhece"
+    },
+    "forms": {
+      "note": "o rótulo na saída pelo gênero gramatical da ficha (profile.sex m|f, ou profile.grammatical_gender): o id fica o mesmo (decisão do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido')",
+      "f": {"carinhosa": "carinhosa", "libido_alta": "libido alta", "fetiche": "fetiche", "exibicionista": "exibicionista", "conduz": "conduz", "entrega": "entrega", "curiosa": "curiosa", "nenhuma": "nenhuma", "timida": "tímida", "reservada": "reservada", "pouco_interesse": "pouco interesse"},
+      "m": {"carinhosa": "carinhoso", "libido_alta": "libido alta", "fetiche": "fetiche", "exibicionista": "exibicionista", "conduz": "conduz", "entrega": "entrega", "curiosa": "curioso", "nenhuma": "nenhuma", "timida": "tímido", "reservada": "reservado", "pouco_interesse": "pouco interesse"},
+      "meaning_m": {"exibicionista": "gosta de ser visto; o olhar dos outros o acende"}
     },
     "guards": {
       "nenhuma": {"weight": 64, "meaning": "sem guarda: o temperamento aparece como é"},
@@ -72,10 +78,10 @@
       {"guard": "pouco_interesse", "race": "race_bestial", "why": "o desejo é normal para eles"}
     ],
     "opens": [
-      {"min": 0, "state": "inteira", "meaning": "o temperamento aparece só em sinais, nunca em ato"},
-      {"min": 3, "state": "abrindo", "meaning": "com ele, a sós, ela mostra; ainda não toma a iniciativa"},
+      {"min": 0, "state": "inteira", "state_m": "inteiro", "meaning": "o temperamento aparece só em sinais, nunca em ato"},
+      {"min": 3, "state": "abrindo", "meaning": "com o PC, a sós, mostra; ainda não toma a iniciativa"},
       {"min": 4, "state": "à vontade", "meaning": "às vezes toma a iniciativa"},
-      {"min": 5, "state": "aberta", "meaning": "com ele, o temperamento aparece inteiro; a guarda fica só com os outros"}
+      {"min": 5, "state": "aberta", "state_m": "aberto", "meaning": "com o PC, o temperamento aparece inteiro; a guarda fica só com os outros"}
     ],
     "opens_note": "pelo vínculo dela com o PC (bond_levels); o vínculo caiu, a guarda fecha de novo"
   },

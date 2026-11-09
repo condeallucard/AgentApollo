@@ -475,6 +475,7 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
 def temperament_lines(c: Campaign, turn: dict) -> list[str]:
     """O 🌹 do turno: o dado do temperamento e da guarda de cada NPC que o turno grava, com o que a ficha ainda pede."""
     from .dice import read_log
+    from .oracle import grammatical_gender, temperament_form
 
     rule = c.universe.rules("social").get("npc_temperament") or {}
     log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
@@ -482,7 +483,7 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
     for o in turn.get("state_changes") or []:
         npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
         r = log.get(npc) if str(o.get("file")).startswith("entities/characters/") and npc not in seen and (
-            o.get("op") == "create" or o.get("path") == "profile.temperament") else None
+            o.get("op") == "create" or (o.get("path") == "profile.temperament" and o.get("op") != "remove")) else None
         if not r:
             continue
         seen.add(npc)
@@ -490,8 +491,10 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
         need = (["profile.guard_line (como o temperamento aparece com a guarda)"] if r["guard"] != "nenhuma"
                 and not str(prof.get("guard_line") or "").strip() else []) \
             + (["profile.fetish (qual)"] if r["temperament"] == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
-        out.append(f"🌹 {npc}: temperamento {r['expr']} → {r['total']}: {r['temperament']} ({(rule.get('temperaments') or {}).get(r['temperament'], '')}); "
-                   f"guarda {r['guard_expr']} → {r['guard_total']}: {r['guard']}"
+        meaning = ((rule.get("forms") or {}).get("meaning_m") or {}).get(r["temperament"]) if grammatical_gender(prof) == "m" else None
+        meaning = meaning or (rule.get("temperaments") or {}).get(r["temperament"], "")
+        out.append(f"🌹 {npc}: temperamento {r['expr']} → {r['total']}: {temperament_form(c, prof, r['temperament'])} ({meaning}); "
+                   f"guarda {r['guard_expr']} → {r['guard_total']}: {temperament_form(c, prof, r['guard'])}"
                    + (f"; grave {' e '.join(need)} neste turno" if need else "")
                    + ("; na ficha antiga, é o que já era e não se mostrou: revela-se daqui em diante, sem retcon"
                       if o.get("op") != "create" else ""))

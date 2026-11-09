@@ -15,7 +15,7 @@ from engine.apply import ValidationFailed, apply_turn
 from engine.memory import npc_lines
 from engine.turns import next_turn_id
 from engine.validate import validate_campaign
-from support import PC, SandboxCase, character, create, op
+from support import BODY, CHEST, PC, SandboxCase, character, create, op
 
 
 def seq(*values):
@@ -75,8 +75,26 @@ class TraitFamiliesTest(SandboxCase):
 
 class TemperamentTest(SandboxCase):
     roll_temperament = True
+
+    def setUp(self) -> None:
+        super().setUp()
+        for target in ("engine.oracle.desire_roll", "engine.oracle.interest_roll"):  # o rng fixo é só do 🌹 aqui
+            patcher = mock.patch(target, return_value=None)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        self.desire(["f"])
+
+    def desire(self, sexes):
+        """O PC homem que deseja esses sexos: o 🌹 rola só para eles (decisão do autor, 2026-11-09)."""
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"].update(sex="m", desire={"attracted_to": sexes, "taste": "ruivas"})
+        c.write_now(f"entities/characters/{PC}.json", pc)
+
     def born(self, cid, sheet, rng):
-        """A NPC nova pelo turn add, com o dado fixo; devolve o resultado do lote."""
+        """A NPC nova pelo turn add, com o dado fixo; devolve o resultado do lote. Do sexo do gosto, nasce com o corpo."""
+        sheet["profile"].setdefault("body", BODY)
+        sheet["profile"].setdefault("chest", dict(CHEST))
         with mock.patch.object(dice_mod, "default_rng", lambda sides: 1):  # quem já está na cena com o PC rola no turn new
             turns_mod.new_turn(self.reopen(), "", "")
         with mock.patch.object(dice_mod, "default_rng", rng):
@@ -87,11 +105,11 @@ class TemperamentTest(SandboxCase):
         return apply_turn(c, next_turn_id(c))
 
     def test_the_dice_sets_temperament_and_guard_and_the_gm_cannot_change_them(self):
-        """D1 e D2: toda NPC adulta e romance_eligible, de qualquer sexo e sem o gosto do PC; 7 temperamentos e a guarda
-        64/12/12/12. O 4 é exibicionista; 70 cai na tímida (65–76)."""
+        """D1 e D2: toda NPC adulta e romance_eligible de um sexo do attracted_to do PC, sem o gosto dele; 7 temperamentos e a
+        guarda 64/12/12/12. O 4 é exibicionista; 70 cai na tímida (65–76). O homem, fora do attracted_to, não rola."""
         res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
         self.assertIn("🌹 npc_gerda: temperamento 1d7 → 4: exibicionista", "\n".join(res["temperament"]))
-        self.assertIn("1d88 → 70: timida", "\n".join(res["temperament"]))  # exibicionista: sem o pouco interesse, 1d88
+        self.assertIn("1d88 → 70: tímida", "\n".join(res["temperament"]))  # exibicionista: sem o pouco interesse, 1d88
         self.apply_pending()
         prof = self.reopen().character("npc_gerda")["profile"]
         self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
@@ -101,7 +119,7 @@ class TemperamentTest(SandboxCase):
         man["profile"]["sex"] = "m"
         self.born("npc_otto2", man, seq(1, 1))
         self.apply_pending()
-        self.assertEqual(self.reopen().character("npc_otto2")["profile"]["temperament"], "carinhosa")
+        self.assertNotIn("temperament", self.reopen().character("npc_otto2")["profile"])
         child = character("npc_menina", name="Lise", birth=(445, "primavera", 1))
         self.born("npc_menina", child, seq(1, 1))
         self.apply_pending()
@@ -151,11 +169,11 @@ class TemperamentTest(SandboxCase):
         self.apply_pending()
         c = self.reopen()
         block = lambda: "\n".join(npc_lines(self.reopen(), [PC, "npc_gerda"]))  # noqa: E731
-        self.assertIn("guarda timida: inteira com ele, vínculo 0", block())
+        self.assertIn("guarda tímida: inteira com ele, vínculo 0", block())
         for level, state in ((3, "abrindo"), (5, "aberta")):
             c.write_now("relationships/npc_gerda.json", {"from": "npc_gerda", "edges": [
                 {"to": PC, "attitude": "amistosa", "bond": level, "history": [{"turn": "T000001", "change": 0, "why": "teste"}]}]})
-            self.assertIn(f"guarda timida: {state} com ele, vínculo {level}", block())
+            self.assertIn(f"guarda tímida: {state} com ele, vínculo {level}", block())
 
     def test_the_old_sheet_rolls_once_in_its_first_scene_unless_the_table_already_showed_her(self):
         """D9: a ficha antiga rola na primeira cena com o PC; a que já teve cena íntima não rola, e o Mestre grava pelo que a
@@ -179,6 +197,68 @@ class TemperamentTest(SandboxCase):
             self.play(state_changes=[op("gm", "set", "entities/characters/npc_hilde.json", "profile.temperament", "conduz"),
                                      op("gm", "set", "entities/characters/npc_hilde.json", "profile.guard", "nenhuma")])
         self.assertEqual(self.reopen().character("npc_hilde")["profile"]["temperament"], "conduz")
+
+    def test_who_cannot_have_romance_with_the_pc_never_rolls(self):
+        """Achado dante_silbern T000241 (decisão do autor, 2026-11-09): Gerard e Rolf (homens) e Pernida (andrógino, tratado
+        no masculino) rolaram, e o Dante só tem romance com mulheres. Fora do attracted_to ninguém rola, nem na primeira cena
+        com o PC; sem profile.desire, ninguém."""
+        c = self.reopen()
+        for cid, sex in (("npc_gerard", "m"), ("npc_pernida", "andrógino")):
+            sheet = character(cid, name=cid)
+            sheet["profile"].update(sex=sex, **({"grammatical_gender": "m"} if sex != "m" else {}))
+            c.write_now(f"entities/characters/{cid}.json", sheet)
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerard", "npc_pernida"]))
+        with mock.patch.object(dice_mod, "default_rng", seq(7, 1, 3, 1)):
+            tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
+        self.assertEqual([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"]
+                          if o.get("path") in ("profile.temperament", "profile.guard")], [])
+        turns_mod.discard_turn(self.reopen(), tid)
+        rolf = character("npc_rolf", name="Rolf")
+        rolf["profile"]["sex"] = "m"
+        self.assertEqual(self.born("npc_rolf", rolf, seq(7, 1))["temperament"], [])
+        self.apply_pending()
+        self.assertNotIn("temperament", self.reopen().character("npc_rolf")["profile"])
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"].pop("desire")
+        c.write_now(f"entities/characters/{PC}.json", pc)
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
+        self.apply_pending()
+        self.assertNotIn("temperament", self.reopen().character("npc_gerda")["profile"])
+
+    def test_the_man_who_rolls_gets_the_masculine_labels(self):
+        """Decisão do autor, 2026-11-09: para homem sai tímido, e não tímida. Com o PC que deseja homens, o 🌹 e o 🫂 dizem o
+        rótulo no gênero da ficha; o id gravado é o mesmo."""
+        self.desire(["m"])
+        man = character("npc_otto2", name="Otto")
+        man["profile"]["sex"] = "m"
+        res = "\n".join(self.born("npc_otto2", man, seq(7, 70))["temperament"])  # curiosa, tímida
+        self.assertIn("1d7 → 7: curioso", res)
+        self.assertIn("1d100 → 70: tímido", res)
+        self.assertNotIn("tímida", res)
+        turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_otto2", "profile.guard_line", json.dumps("cora e quer provar")]])
+        self.apply_pending()
+        self.assertEqual(self.reopen().character("npc_otto2")["profile"]["guard"], "timida")
+        block = "\n".join(npc_lines(self.reopen(), [PC, "npc_otto2"]))
+        self.assertIn("temperamento curioso · guarda tímido: inteiro com ele", block)
+
+    def test_what_rolled_outside_the_rule_warns_and_comes_off_without_retcon(self):
+        """As fichas da dante que já rolaram (Gerard, Rolf, Pernida): o validate avisa e o Mestre tira com op remove, que o
+        apply aceita só para quem está fora da regra."""
+        c = self.reopen()
+        sheet = character("npc_gerard", name="Gerard")
+        sheet["profile"].update(sex="m", temperament="curiosa", guard="nenhuma")
+        c.write_now("entities/characters/npc_gerard.json", sheet)
+        dice_mod.append_log(c.root, {"kind": "temperament", "npc": "npc_gerard", "expr": "1d7", "total": 7, "temperament": "curiosa",
+                                     "guard_expr": "1d100", "guard_total": 1, "guard": "nenhuma", "guard_table": {}})
+        self.assertIn("TEMPERAMENT_OFF_RULE", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.play(intent={"type": "meta.config"}, resolution="mesa", narrative="OOC: nota.", state_changes=[
+            op("gm", "remove", "entities/characters/npc_gerard.json", "profile.temperament", None),
+            op("gm", "remove", "entities/characters/npc_gerard.json", "profile.guard", None)])
+        self.assertNotIn("temperament", self.reopen().character("npc_gerard")["profile"])
+        self.assertNotIn("TEMPERAMENT_OFF_RULE", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[  # e não volta pela mão do Mestre
+            op("gm", "set", "entities/characters/npc_gerard.json", "profile.temperament", "curiosa")])
 
     def test_validate_knows_the_ids(self):
         c = self.reopen()

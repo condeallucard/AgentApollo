@@ -287,7 +287,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (sob a roupa: pele,
   ventre, pelos; a pele sem marca também é resposta), `profile.chest` (`{shape, size, areolae, nipples}`: o peito pelas quatro
   perguntas, o tamanho e as aréolas com comparação; na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
-  `profile.temperament` e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`; a NPC que já teve
+  `profile.temperament` e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`, e só na NPC de
+  um sexo do `profile.desire.attracted_to` do PC: fora dele, `TEMPERAMENT_OFF_RULE` pede `op remove`; o 🌹 e o 🫂 dizem o
+  rótulo no gênero gramatical da ficha, `forms`: tímida, tímido; a NPC que já teve
   cena íntima, pelo que a mesa mostrou), `profile.guard_line` (como o temperamento aparece com a guarda) e `profile.fetish`
   (qual; os dois cobrados no turno do dado, `TEMPERAMENT_LINE`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada

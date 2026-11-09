@@ -251,6 +251,13 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                 prof.get("guard") not in (None, *(temper.get("guards") or {})):
             rep.error("SCHEMA", f"profile.temperament {prof.get('temperament')!r} / profile.guard {prof.get('guard')!r}: os ids de "
                                 f"rules/social.json#npc_temperament", where)
+        if temper and (prof.get("temperament") or prof.get("guard")) and ch.get("kind") == "npc":
+            from .oracle import temperament_applies  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
+            if not temperament_applies(c, ch):
+                extra = [k for k in ("temperament", "guard", "guard_line", "fetish") if prof.get(k) is not None]
+                rep.warn("TEMPERAMENT_OFF_RULE", f"profile.{', profile.'.join(extra)} numa ficha fora do 🌹 (só a NPC adulta de um "
+                                                 f"sexo do profile.desire.attracted_to do PC rola): tire com op remove em cada "
+                                                 f"campo, sem retcon (rules/social.json#npc_temperament)", where)
         stance = prof.get("stance")  # recado nº 35 do Designer (policies/npc_conduct.md, Ficha de vários lados)
         if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
                                        and all(isinstance(t, str) and t.strip() for t in stance.values())):

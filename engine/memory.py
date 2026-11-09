@@ -336,7 +336,7 @@ def never_words(desire: dict) -> str:
 def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     """O temperamento e a guarda no estado de agora, pelo vínculo com o PC (rules/social.json#npc_temperament.opens), ou o
     pedido de gravá-los pela história na NPC que já teve cena íntima e nunca rolou (recado nº 38 D)."""
-    from .oracle import intimate_history, temperament_applies
+    from .oracle import grammatical_gender, intimate_history, temperament_applies, temperament_form
 
     rule, prof = c.universe.rules("social").get("npc_temperament") or {}, ch.get("profile") or {}
     temper, guard = prof.get("temperament"), prof.get("guard")
@@ -345,11 +345,14 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     if not temper:
         return ("temperamento e guarda: grave pelo que a mesa já mostrou, sem dado (set profile.temperament e profile.guard; "
                 "rules/social.json#npc_temperament)") if intimate_history(c, cid) else None
-    out = f"temperamento {temper.replace('_', ' ')}" + (f" ({prof['fetish']})" if temper == "fetiche" and prof.get("fetish") else "")
+    out = f"temperamento {temperament_form(c, prof, temper)}" + (f" ({prof['fetish']})" if temper == "fetiche" and prof.get("fetish") else "")
     if guard and guard != "nenhuma":
         level = bond if isinstance(bond, int) else 0
         state = [o for o in rule.get("opens") or [] if level >= int(o["min"])][-1:]
-        out += f" · guarda {guard.replace('_', ' ')}" + (f": {state[0]['state']} com ele, vínculo {level} ({state[0]['meaning']})" if state else "")
+        word = ((state[0].get("state_m") if grammatical_gender(prof) == "m" else None) or state[0]["state"]) if state else ""
+        pc = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
+        them = "com ela" if grammatical_gender(pc) == "f" else "com ele"  # o PC (o rótulo no gênero da ficha: decisão de 2026-11-09)
+        out += f" · guarda {temperament_form(c, prof, guard)}" + (f": {word} {them}, vínculo {level} ({state[0]['meaning']})" if state else "")
         out += f"; {prof['guard_line']}" if str(prof.get("guard_line") or "").strip() else ""
     return out
 

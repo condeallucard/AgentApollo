@@ -138,9 +138,26 @@ def intimate_history(c: Campaign, npc: str) -> bool:
 
 
 def temperament_applies(c: Campaign, ch: dict) -> bool:
-    """Toda NPC adulta e romance_eligible, de qualquer sexo, com ou sem o gosto do PC (rules/social.json#npc_temperament)."""
+    """A NPC adulta e romance_eligible de um sexo do profile.desire.attracted_to do PC, com ou sem o gosto dele
+    (rules/social.json#npc_temperament). Decisão do autor, 2026-11-09 (achado dante_silbern T000241: Gerard, Rolf e Pernida
+    rolaram, e o Dante só tem romance com mulheres): quem não pode ter romance com o PC não rola; sem desire, ninguém."""
+    desire = pc_desire(c) or {}
     return ch.get("kind") == "npc" and not ch.get("stub") and ch.get("monster") is None and not ch.get("clone_of") \
-            and ch.get("status") != "dead" and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
+            and ch.get("status") != "dead" and (ch.get("profile") or {}).get("sex") in (desire.get("attracted_to") or []) \
+            and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
+
+
+def grammatical_gender(prof: dict) -> str | None:
+    """m ou f: o profile.sex, ou o profile.grammatical_gender de quem não é m nem f (Pernida); None sem nenhum dos dois."""
+    sex, gram = prof.get("sex"), prof.get("grammatical_gender")
+    return sex if sex in ("m", "f") else gram if gram in ("m", "f") else None
+
+
+def temperament_form(c: Campaign, prof: dict, key: str | None) -> str:
+    """O rótulo do temperamento ou da guarda no gênero gramatical da ficha (rules/social.json#npc_temperament.forms; decisão
+    do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido'). Sem gênero gravado, o id sem sublinhado."""
+    forms = (c.universe.rules("social").get("npc_temperament") or {}).get("forms") or {}
+    return (forms.get(grammatical_gender(prof) or "") or {}).get(key or "") or str(key or "").replace("_", " ")
 
 
 def guard_table(c: Campaign, temperament: str, race: str) -> dict[str, int]:

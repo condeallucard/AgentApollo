@@ -117,7 +117,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
     pc_interest. A que já teve cena íntima gravada não rola: o Mestre os grava pelo que a mesa mostrou. A ficha criada sem o
     turn add (sem o dado) rola na primeira cena com o PC. Roda antes das operações."""
     from .dice import read_log
-    from .oracle import intimate_history, temperament_roll
+    from .oracle import intimate_history, temperament_applies, temperament_roll
 
     rule = c.universe.rules("social").get("npc_temperament") or {}
     if not rule:
@@ -140,6 +140,12 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                                                        f"crie a ficha {how}")
         elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
                 o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
+            if not temperament_applies(c, c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
+                if not (o.get("op") == "remove" and o.get("path") in TEMPER_PATHS):  # o que rolou fora da regra só sai
+                    rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: fora do 🌹 (só a NPC adulta de um sexo do "
+                                                           f"profile.desire.attracted_to do PC tem temperamento e guarda); o que "
+                                                           f"já rolou sai com op remove (TEMPERAMENT_OFF_RULE)")
+                continue
             r = log.get(npc)
             key = str(o.get("path") or "").removeprefix("profile.")
             if r and o.get("path") in TEMPER_PATHS and r.get(key) == value:
@@ -167,10 +173,13 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
         and (o.get("op") == "create" or o.get("path") in TEMPER_PATHS)]
     if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
         rolled += [f"entities/characters/{w}.json" for w in [*(intent.get("targets") or []), *(turn.get("content_participants") or [])]]
+    from .oracle import temperament_applies
+
     for rel in dict.fromkeys(rolled):
-        prof = (c.load(rel, {}) or {}).get("profile") or {}
+        sheet = c.load(rel, {}) or {}
+        prof = sheet.get("profile") or {}
         miss = need(prof)
-        if miss and prof.get("temperament"):
+        if miss and prof.get("temperament") and temperament_applies(c, sheet):  # fora da regra, sai (TEMPERAMENT_OFF_RULE)
             npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
             rep.error("TEMPERAMENT_LINE", f"{npc}: {prof.get('temperament')} com guarda {prof.get('guard')}: grave {' e '.join(miss)} "
                                           f"neste turno; costuma ser o traço único dela (rules/social.json#npc_temperament)", rel)

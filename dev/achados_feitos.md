@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · dante_silbern T000241 (autor) · **[DEV] o 🌹 da leva 120 rolou temperamento e guarda para Gerard, Rolf e
+  Pernida (homens; Pernida andrógino e sem sexo) e pediu `profile.fetish` à Pernida** · **leva 121**. Decisões do autor:
+  «como meu personagem não tem romance com homens, os homens não deveriam rolar» e «para homens não deveria sair tímida, e
+  sim tímido». Responde à pergunta do achado (só com quem pode ter romance com o PC) e desfaz a divergência da leva 120
+  («rola para todo sexo»). `oracle.temperament_applies` exige o sexo no `profile.desire.attracted_to` do PC (sem desire,
+  ninguém rola, como o `npc_interest` da leva 114); o filtro vale no turn add, no turn new, no 🫂 e no `TEMPERAMENT_LINE`.
+  `social.json#npc_temperament.forms` (rótulo por gênero gramatical, `profile.sex` ou `profile.grammatical_gender`; os ids
+  gravados não mudam) e `opens[].state_m`; o 🌹 e o 🫂 dizem «curioso», «tímido», «inteiro», e o 🫂 diz «com ela» para PC
+  mulher. `TEMPERAMENT_OFF_RULE` (aviso do validate) na ficha fora da regra que tem os campos; o apply aceita `op remove`
+  deles só nessa ficha e recusa gravá-los de novo (`TEMPERAMENT_ROLL_OVERRIDE`). Medido na cópia da dante de agora: 3
+  avisos (Gerard, Pernida, Rolf), a Frida fica; o OOC de 7 `op remove` (meta.config) passa e zera os avisos. Klein: sem
+  `profile.desire`, nada rola (o item 2 do OOC 120 da klein foi reescrito). Testes: 3 novos em
+  `tests/test_temperament_traits.py` (reprovam no código antigo) e os antigos com o PC homem que deseja mulheres.
+
 - 2026-11-08 · dante_silbern (autor) · **[Design] o retrato do gosto ficou robotizado** · **recado nº 38, leva 120**. Respondido pelas Partes B e C: as quatro perguntas no `profile.chest` (tamanho e aréolas com comparação), o `TASTE_WORD_REPEAT` na prosa, as famílias de traço sem exemplo literal (a recusa sugere as duas menos usadas), o `PORTRAIT_COMMON` e as trocas de texto do retrato (sai "a roupa que cede ou repuxa" e os exemplos da prosa). Conferido pelo Designer: diff contra o recado e test_temperament_traits 10, test_narration 44 e test_consequence_lines 6 passando. A medir numa sessão da dante.
 - 2026-11-08 · recado nº 38 do Designer (dante T000240; autor) · **[DEV] a palavra do gosto volta, o peito pelas quatro
   perguntas, o traço único por famílias, o temperamento e a guarda de cada NPC** · **leva 120**. Responde ao [DEV] do
