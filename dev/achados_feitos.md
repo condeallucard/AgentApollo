@@ -4,6 +4,23 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-09 · recado nº 40 do Designer (autor, depois da leva 123) · **[DEV] o `PORTRAIT_FIRST_LOOK` obrigava a prosa a
+  copiar a ficha** · **leva 124** (e756d215). A: o `chest.size`, o `areolae`, o `sob_a_roupa` e o `chest.rule` pela régua
+  e a proporção no corpo dela; saem o `chest.objects`, o `CHEST_COMPARISON_COMMON` e a dica de objeto do `BODY_MISSING`.
+  B: `PORTRAIT_COPY` no apply (`narration.json#portrait.copy`): 5+ trechos de 5 palavras das frases do corpo iguais à
+  ficha (todas as frases do turno, porque a apresentação vem antes do nome: a Liesel do T000259) ou às frases do corpo
+  dela nas 3 últimas aparições (a frase é de quem foi nomeado por último antes dela; a cena desfeita por um `meta.retcon`
+  logo depois não conta: o bloco do T000132 e do T000230, e o T000095 da klein, é a cena refeita), e a régua (cm, mm)
+  numa frase do corpo, no turno inteiro. O `check_first_look` pede só os seios nomeados na adulta SIM. Medido nas duas
+  mesas, 1.122 janelas: a língua dá de 0 a 4; a cópia e a repetição, de 6 a 15 (limite 5, como o Designer). A réplica
+  recusaria, na dante, Frida T000176, T000217, T000219; Hilda T000205; Elin T000246, T000249; Greta T000249; Lotte
+  T000252; Liesel e Magda T000259 (esta, da errata do Dev); Tália T000144 (repete o T000141); e a régua do T000259. Na
+  klein, nada. Saldo das trocas: −201 bytes (o Designer contou −194; os 7 a mais são o recuo da linha do `objects`), e
+  −24 em duas mensagens que o recado não listava e ainda pediam comparação (o `BODY_MISSING` da ficha nova e a nota do
+  rótulo do gosto no recap e no 💗). Teste novo em `tests/test_narration.py` (reprova no código antigo), com os dois
+  parágrafos do Dev de fixture. De carona, um resto da leva 123: o `races.json#stature` não tinha entrada no índice
+  (`test_lookup` reprovava); entrou na linha de raça e idade adulta do `rules/index.json`. Suíte: 858 testes.
+
 - 2026-11-09 · recado nº 39 do Designer (dante T000231–T000259) · **[Design] os 7 achados de condução e retrato:
   recompensa esquecida até o jogador cobrar (T000231–T000234), retrato com deformação, cicatriz e sarda de padrão e peito
   evasivo (T000246–T000248), tesouro e renda do domínio nunca mostrados (T000178–T000254), traço do corpo e do desejo
