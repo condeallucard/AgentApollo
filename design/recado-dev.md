@@ -221,11 +221,14 @@ na tabela ficam como estão.
 | Frida | `body`, trecho | `que transbordam da mão aberta, de aréolas largas e redondas, castanho-rosadas, e mamilos grossos e salientes` → `que balançam pesados no passo de corredora` (o peito fica no `chest`) |
 | Frida | `chest.size` | `cada um com mão e meia de largura e pesado como uma moringa cheia d'água; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela` |
 | Greta | `chest.shape` | `fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira, e no passo sobem e descem atrasados, como água num balde` |
+| Greta | `chest.size` | `extremamente grandes: cada um mais largo que as duas mãos abertas de um homem juntas, e mais pesado do que parece; o avental os junta, e eles sobram pelos lados do peitilho` |
+| Gunda | `chest.shape` | `redondos, firmes e pesados para o corpo baixo, juntos sob o avental; quase não se mexem no passo curto dela, e balançam de uma vez quando ela desce o martelo` |
 | Gunda | `chest.size` | `cada um do tamanho de um melão pequeno, grandes para o corpo baixo; o avental de couro os aperta e achata quando ela se debruça` |
 | Gunda | `chest.areolae` | `do tamanho de uma moeda grande de prata, castanho-avermelhadas como o cabelo dela, crespas de grãozinhos` |
 | Liesel | `chest.size` | `extremamente grandes para o corpo magro de lavradora: redondos e pesados como duas bilhas de água cheias, mais do que o corpete de couro foi feito para segurar` |
 | Liesel | `chest.areolae` | `largas como o fundo de uma tigela pequena, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas` |
 | Lotte | `build`, trecho | `cada um do tamanho de encher a mão de um homem` → `cada um do tamanho de uma laranja grande` |
+| Lotte | `chest.shape` | `redondos e cheios, de peso macio, juntos e empurrados para cima pelo corpete; soltos, descem um pouco e se abrem para os lados; tremem de leve quando ela ri` |
 | Lotte | `chest.size` | `médios para cheios: cada um do tamanho de uma laranja grande, firmes, que o corpete junta e empurra para cima` |
 | Lotte | `chest.areolae` | `uns 5 cm, rosa-escuras como framboesa madura, lisas` |
 
