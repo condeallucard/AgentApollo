@@ -3,7 +3,7 @@
     "day": 162023,
     "minute": 330
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -547,14 +547,14 @@
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
     "slavery": 2,
-    "violence": 0,
-    "tragedy": 4,
-    "desire_price": 10,
-    "poverty": 10,
-    "crime": 8,
-    "prejudice": 10,
-    "sickness": 10,
-    "ecchi": 10
+    "violence": 1,
+    "tragedy": 5,
+    "desire_price": 11,
+    "poverty": 11,
+    "crime": 9,
+    "prejudice": 11,
+    "sickness": 11,
+    "ecchi": 11
   },
   "theme_skips": {
     "violence": 0,

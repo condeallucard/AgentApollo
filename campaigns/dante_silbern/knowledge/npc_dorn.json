@@ -57,6 +57,44 @@
         "day": 162023,
         "turn": "T000259"
       }
+    },
+    {
+      "belief": "Dentro do Silbern, Dorn vê a pedra branca correr à volta dele como água sem tocá-lo, as portas girarem nos eixos, o vidro nascer nas janelas e a luz azul acender sob a mão dele; ajoelha-se, põe as duas mãos no piso polido e fica assim até a fonte do pátio jorrar; depois desce a trilha da serra para Freixo",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000489",
+      "confidence": "high",
+      "id": "K2200",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Dentro do Silbern, na manhã do dia 24, a pedra branca correu à volta dele sem tocá-lo e virou portas, móveis, banheiras e cozinha; o vidro nasceu nas janelas, a luz azul acendeu sob a mão dele e uma fonte jorrou no pátio, sem um pedreiro",
+      "about": [
+        "loc_palacio_silbern"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000489",
+      "id": "K2204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
     }
   ]
 }

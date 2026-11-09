@@ -39,10 +39,10 @@
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Sobe na borda do poço e proclama cada fileira de dez como irmãos novos do sangue, no vozeirão, e bate no peito da armadura amassada a cada uma; à vista da vara fincada de Liesel, para de gritar e fica olhando, de braços cruzados",
+    "turn": "T000260",
+    "decision": "Sobe de novo no poço quando a fonte jorra lá em cima e proclama à praça o milagre das janelas, com as duas mãos para a serra",
     "uses_knowledge": [
-      "K1738"
+      "K2126"
     ]
   },
   "reflections": [
@@ -82,6 +82,6 @@
     "oferece": "a força e a voz do coração do Rei em toda porta"
   },
   "wants_checked": 162023,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000259"
+  "static_decisions": 2,
+  "last_appearance_turn": "T000260"
 }

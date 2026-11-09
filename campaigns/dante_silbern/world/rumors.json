@@ -653,6 +653,36 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0018",
+      "about_event": "E000488",
+      "about": [
+        "pc_dante"
+      ],
+      "statement": "Da praça de Freixo, o Rei de branco cantou para o palácio da serra, e as janelas brilharam de vidro, uma fonte jorrou no pátio e luz azul acendeu em todas as salas",
+      "accurate": true,
+      "origin": "loc_vila_freixo",
+      "started_day": 162023,
+      "reach": [
+        {
+          "to": "loc_vila_freixo",
+          "day": 162024
+        },
+        {
+          "to": "loc_vale_freixo",
+          "day": 162113
+        },
+        {
+          "to": "loc_asura",
+          "day": 162113
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162388
+        }
+      ],
+      "delivered": []
     }
   ]
 }

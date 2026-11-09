@@ -1846,6 +1846,26 @@
         "day": 162023,
         "by": "event"
       }
+    },
+    {
+      "id": "F0119",
+      "statement": "Na manhã do dia 24 da primavera de K450, Dante montou da praça de Freixo o interior do Silbern: portas de pedra em eixos, vidro em todas as janelas, móveis, banheiras e cozinha de pedra branca com o trono de sete degraus, aqueduto, cisternas, canais e fonte, e círculos de prata que dão luz azul-branca fria e aquecem o piso e os banhos; faltam os panos (colchões, roupa de cama, cortinas e tapetes) e gente",
+      "about": [
+        "loc_palacio_silbern",
+        "pc_dante"
+      ],
+      "tags": [
+        "silbern",
+        "obra",
+        "lichtreich"
+      ],
+      "domain": "dom_vale_freixo",
+      "secret": false,
+      "established": {
+        "turn": "T000260",
+        "day": 162023,
+        "by": "event"
+      }
     }
   ]
 }

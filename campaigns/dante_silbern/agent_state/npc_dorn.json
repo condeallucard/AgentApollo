@@ -16,19 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber quem fez a pedra do Silbern sem junta",
-    "Pedir a obra de dentro para a guilda"
+    "Ver de perto quem fez a pedra do Silbern por dentro"
   ],
-  "mood": "desconfiado e com fome de obra",
+  "mood": "abalado e com fome de obra",
   "wants_checked": 162023,
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Sobe sozinho ao Silbern, passa a manhã de mão na pedra e não acha junta nem veio de corte; fica lá dentro, medindo as salas vazias com o olho",
+    "turn": "T000260",
+    "decision": "Sente a pedra correr à volta dele sem tocá-lo, ajoelha e põe as mãos no piso até a fonte jorrar; depois desce a trilha da serra para Freixo, depressa, para ver quem fez aquilo",
     "uses_knowledge": [
-      "K1742"
+      "K2143"
     ]
   },
   "static_decisions": 0

@@ -119,6 +119,83 @@
         "day": 162023,
         "turn": "T000259"
       }
+    },
+    {
+      "belief": "O Rei de branco respondeu à regedora de Salgueiro, diante da praça, que não conhecia juiz de fora nenhum, que tudo no Vale é do Lichtreich, que governam bem para todos e vão fazer o melhor para a gente do Vale",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000485",
+      "confidence": "high",
+      "id": "K2159",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "A regedora de Salgueiro ouviu o Rei de branco, arrancou a vara do chão e disse diante de todos que as pedras do Vale ficam com quem as conhece, e que mostra ao Rei onde cada uma está quando ele quiser",
+      "about": [
+        "npc_liesel"
+      ],
+      "source": "witnessed",
+      "event": "E000486",
+      "confidence": "high",
+      "id": "K2175",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Dante pergunta a Magda o que ela quer; ela aponta o Silbern e pede as chaves daquela casa: uma casa daquele tamanho sem governanta é pedra com gente perdida dentro; ela sabe pôr uma casa de pé, rouparia, adega, cozinha, criados e contas; e quer que desta vez a casa não a mande embora",
+      "about": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000487",
+      "confidence": "high",
+      "id": "K2183",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
+    },
+    {
+      "belief": "Da praça de Freixo, o Rei de branco cantou para o palácio da serra, e em menos de uma hora a areia do rio subiu a encosta, as janelas do Silbern brilharam de vidro, uma fonte jorrou no pátio e luz azul acendeu em todas as salas",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "witnessed",
+      "event": "E000488",
+      "confidence": "high",
+      "id": "K2198",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000260"
+      }
     }
   ]
 }

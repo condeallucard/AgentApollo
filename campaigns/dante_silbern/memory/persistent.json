@@ -492,6 +492,74 @@
       ],
       "created_turn": "T000259",
       "resolved_turn": null
+    },
+    {
+      "id": "M0023",
+      "kind": "consequence",
+      "text": "Manhã do dia 24 da primavera de K450: da praça de Freixo, Dante montou o Silbern por dentro (Silberne Hallen, Gläserner Blick, Quelle des Königs, Lichtkreis): portas de pedra, vidro, móveis, banhos, cozinha, trono de sete degraus, aqueduto, cisternas, fonte em cruz e círculos de luz e calor. Faltam colchões, roupa de cama, cortinas, tapetes e gente.",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "silbern",
+        "obra",
+        "lichtreich"
+      ],
+      "events": [
+        "E000485",
+        "E000486",
+        "E000487",
+        "E000488",
+        "E000489",
+        "E000490"
+      ],
+      "created_turn": "T000260",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0024",
+      "kind": "consequence",
+      "text": "Diante da praça de Freixo, Dante disse a Liesel que não conhece juiz de fora, que tudo é do Lichtreich, que governam bem para todos e farão o melhor pela população; ela fica com as pedras do Vale até ele dizer outra coisa e mostra onde estão quando ele quiser.",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "liesel",
+        "divisas",
+        "dominio"
+      ],
+      "events": [
+        "E000485",
+        "E000486",
+        "E000487",
+        "E000488",
+        "E000489",
+        "E000490"
+      ],
+      "created_turn": "T000260",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0025",
+      "kind": "goal",
+      "text": "Magda pediu a Dante as chaves do Silbern: quer ser a governanta, pôr pano e gente no palácio, e que a casa não a mande embora. A resposta espera Dante.",
+      "importance": 6,
+      "status": "open",
+      "related": [],
+      "tags": [
+        "magda",
+        "silbern"
+      ],
+      "events": [
+        "E000485",
+        "E000486",
+        "E000487",
+        "E000488",
+        "E000489",
+        "E000490"
+      ],
+      "created_turn": "T000260",
+      "resolved_turn": null
     }
   ]
 }

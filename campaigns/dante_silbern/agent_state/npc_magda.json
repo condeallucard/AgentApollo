@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber se o palácio da serra tem quem o governe por dentro"
+    "Ter as chaves do Silbern",
+    "Pôr pano e gente no palácio"
   ],
-  "mood": "contida, com a brasa na mão fechada",
+  "mood": "contida, com a casa inteira na cabeça",
   "trajectory": {
     "procura": "o Rei pelo serviço: as chaves do Silbern na cintura e o palácio dele em ordem pela mão dela; quer a noite com ele e nunca vai pedir: arruma o quarto dele ela mesma",
     "evita": "mostrar o que quer diante de criado ou da praça, e servir de novo uma casa que a mande embora",
@@ -26,12 +27,12 @@
   },
   "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Ouve o compromisso inteiro sem piscar, segue Pernida até o Rei, bebe a caneca devagar e inteira e, ao devolvê-la, olha uma vez para o Silbern na serra e uma vez para ele, e não diz nada além do nome e do serviço",
+    "turn": "T000260",
+    "decision": "Diz ao Rei o que quer: as chaves do Silbern e uma casa que não a mande embora; quando as janelas acendem lá em cima, diz baixo o que a pedra não dá: colchão, lençol, cortina, tapete e gente",
     "uses_knowledge": [
       "K2142"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000259"
+  "last_appearance_turn": "T000260"
 }

@@ -315,6 +315,189 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante responde a Liesel diante da praça: não sabe que juiz é esse; tudo ali é do Lichtreich, e eles governam bem para todos; vão fazer o melhor para a população",
+      "witnesses": [
+        "npc_liesel",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco respondeu à regedora de Salgueiro, diante da praça, que não conhecia juiz de fora nenhum, que tudo no Vale é do Lichtreich, que governam bem para todos e vão fazer o melhor para a gente do Vale",
+      "importance": 6,
+      "feat": false,
+      "id": "E000485",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Liesel explica que juiz de fora é o que o senhor manda de longe, com papel e sem conhecer pedra, para julgar no lugar de quem julga; que se o senhor não sabe que juiz é esse, é porque não mandou nenhum; que então as pedras ficam com quem as conhece, até o senhor dizer outra coisa; arranca a vara do chão e diz que, quando o senhor quiser andar nas pedras do Vale, ela mostra onde cada uma está",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "npc_liesel"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A regedora de Salgueiro ouviu o Rei de branco, arrancou a vara do chão e disse diante de todos que as pedras do Vale ficam com quem as conhece, e que mostra ao Rei onde cada uma está quando ele quiser",
+      "importance": 6,
+      "id": "E000486",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Magda o que ela quer; ela aponta o Silbern e pede as chaves daquela casa: uma casa daquele tamanho sem governanta é pedra com gente perdida dentro; ela sabe pôr uma casa de pé, rouparia, adega, cozinha, criados e contas; e quer que desta vez a casa não a mande embora",
+      "witnesses": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_gerard",
+        "npc_gunda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5,
+      "id": "E000487",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Da praça de Freixo, de olhos no Silbern, Dante canta quatro vezes e diz o nome de cada obra: Silberne Hallen (terra imperial), e a pedra branca do palácio corre por dentro em portas, móveis, banheiras, cozinha e o trono de sete degraus; Gläserner Blick (terra e fogo), e a areia do rio sobe a serra e vira vidro claro em todas as janelas; Quelle des Königs (água), e a nascente da serra desce por aqueduto a três cisternas, aos canais das paredes e à fonte em cruz do pátio; Lichtkreis (invocação), e círculos de prata acendem luz azul-branca em cada sala e aquecem o piso e os banhos",
+      "witnesses": [
+        "npc_liesel",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da praça de Freixo, o Rei de branco cantou para o palácio da serra, e em menos de uma hora a areia do rio subiu a encosta, as janelas do Silbern brilharam de vidro, uma fonte jorrou no pátio e luz azul acendeu em todas as salas",
+      "importance": 8,
+      "feat": false,
+      "id": "E000488",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dentro do Silbern, Dorn vê a pedra branca correr à volta dele como água sem tocá-lo, as portas girarem nos eixos, o vidro nascer nas janelas e a luz azul acender sob a mão dele; ajoelha-se, põe as duas mãos no piso polido e fica assim até a fonte do pátio jorrar; depois desce a trilha da serra para Freixo",
+      "witnesses": [],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000489",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na beira da praça, Rolf vê o homem baixo e largo descer a trilha da serra depressa, e diz ao Rei que o homem do palácio vem descendo",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3,
+      "id": "E000490",
+      "turn": "T000260",
+      "day": 162023,
+      "minute": 620,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

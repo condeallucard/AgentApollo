@@ -10,17 +10,17 @@
     {
       "id": "o1",
       "text": "Portas e vidros",
-      "done": false
+      "done": true
     },
     {
       "id": "o2",
       "text": "Água no palácio",
-      "done": false
+      "done": true
     },
     {
       "id": "o3",
       "text": "Móveis e cozinha",
-      "done": false
+      "done": true
     },
     {
       "id": "o4",

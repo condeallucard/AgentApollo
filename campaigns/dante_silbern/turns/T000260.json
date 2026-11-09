@@ -1,0 +1,614 @@
+{
+  "turn": "T000260",
+  "session": "S0007",
+  "base_revision": 256,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 580
+  },
+  "player_input": "Turno composto: perguntar a Magda o que ela quer. Responder a Liesel que não sabe que juiz é esse, mas tudo é do Lichtreich e nós governamos bem para todos, e que vamos fazer o melhor para a população. Montar o Silbern por dentro como palácio real, o mais chique e tecnológico do mundo, com temática Quincy, do Yhwach sem estar fundido com o Rei das Almas (o Dante); o palácio deve ficar todo montado, inclusive o interior.",
+  "intent": {
+    "type": "social.dialogue",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_dante",
+      "purpose": "magia mista terra+fogo (cast:c2)",
+      "attribute": "CON",
+      "dc": 15,
+      "dc_basis": "CD 15 = rules/magic.json#mixed_magic.check.dc",
+      "manual": false,
+      "form": "regra",
+      "derived": true,
+      "formula": "1d20+10",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 10,
+      "total": 27,
+      "margin": 12,
+      "degree": "success",
+      "source": "engine",
+      "band": "com sobra",
+      "log_id": "D000327",
+      "provenance": "CON 26 +4 todo_poderoso → mod +10 (ficha pc_dante) · CD 15 = rules/magic.json#mixed_magic.check.dc",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Sem resistência. Dante responde a Liesel com as palavras do jogador; ela explica o juiz de fora, entende que ele não mandou nenhum e fica com as pedras até ele dizer outra coisa (G1 e G2 atendidos pela palavra dele diante de testemunha). Magda diz o que quer: as chaves do Silbern. Dante monta o interior da praça com quatro casts (1.350 de mana; terra+fogo passou a CON CD 15 com 27): pedra, vidro, água e luz; os panos e a gente ficam por fazer, porque não saem de terra, água nem luz. Dorn viu tudo de dentro e desce para Freixo",
+  "npc_decisions": [
+    {
+      "npc": "npc_liesel",
+      "decision": "Ouve o senhor dizer diante de testemunha que governa bem para todos e não conhece juiz de fora; explica o que é o juiz de fora, decide que as pedras ficam com ela até ele dizer outra coisa, arranca a vara e oferece mostrar as pedras do Vale quando ele quiser, sem pedir nada; vê as janelas do Silbern acenderem, olha para o Rei uma vez demorado e volta a Salgueiro",
+      "uses_knowledge": [
+        "K2141"
+      ],
+      "perceived": [
+        "@0",
+        "@3"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Julgar as pedras do Vale até o senhor dizer outra coisa",
+          "Mostrar ao Rei as pedras do Vale quando ele quiser andar nelas"
+        ],
+        "mood": "seca, com a palavra dele na mão"
+      }
+    },
+    {
+      "npc": "npc_magda",
+      "decision": "Diz ao Rei o que quer: as chaves do Silbern e uma casa que não a mande embora; quando as janelas acendem lá em cima, diz baixo o que a pedra não dá: colchão, lençol, cortina, tapete e gente",
+      "uses_knowledge": [
+        "K2142"
+      ],
+      "perceived": [
+        "@2",
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ter as chaves do Silbern",
+          "Pôr pano e gente no palácio"
+        ],
+        "mood": "contida, com a casa inteira na cabeça"
+      }
+    },
+    {
+      "npc": "npc_gerard",
+      "decision": "Sobe de novo no poço quando a fonte jorra lá em cima e proclama à praça o milagre das janelas, com as duas mãos para a serra",
+      "uses_knowledge": [
+        "K2126"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Olha as janelas acesas uma a uma e pergunta ao Rei se agora pode contar as salas de novo, e se a luz apaga quando ninguém está",
+      "uses_knowledge": [
+        "K2127"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_dorn",
+      "decision": "Sente a pedra correr à volta dele sem tocá-lo, ajoelha e põe as mãos no piso até a fonte jorrar; depois desce a trilha da serra para Freixo, depressa, para ver quem fez aquilo",
+      "uses_knowledge": [
+        "K2143"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "Ver de perto quem fez a pedra do Silbern por dentro"
+        ],
+        "mood": "abalado e com fome de obra"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -600,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c3"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c4"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_palacio_silbern.json",
+      "path": "state",
+      "value": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, com a cruz de cinco pontas cortada em cima. Por dentro, desde a manhã do dia 24 (T000260): portas de pedra lavrada sobre eixos de pedra, que giram com um dedo; vidro claro em todas as janelas, com a cruz de cinco pontas em fosco nos vitrais altos do salão, e lustres de cristal nos corredores; mesas, bancos, estantes, armações de cama, banheiras, pias e latrinas de pedra branca polida, com a cruz em veios de prata no piso; no salão de colunas, o trono de pedra branca no alto de sete degraus; cozinha com fornos, chaminés e fornalhas de círculo de fogo que acendem sem lenha. Água: aqueduto de pedra da nascente da serra até três cisternas sob o pátio, canais dentro das paredes até cada pia, banheira e latrina, fonte em cruz de cinco pontas no meio do pátio de armas, esgoto em canal fechado até um poço de decantação longe do rio. Círculos de prata em cada sala, corredor e escada bebem a mana do ar e dão luz azul-branca fria ao toque ou ao passo; outros aquecem o piso dos quartos e a água dos banhos e mantêm limpas as cisternas. Falta o que não é pedra, vidro, água nem luz: colchões, roupa de cama, cortinas, tapetes e panos; e gente que more e trabalhe nele.",
+      "reason": "interior montado por Dante no T000260 (terra imperial, terra+fogo rei, água rei, invocação rei)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_silbern_dentro.json",
+      "path": "objectives[id=o1].done",
+      "value": true,
+      "reason": "portas e vidros: terra imperial e terra+fogo (T000260)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_silbern_dentro.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "água: aqueduto, cisternas, canais e fonte (T000260)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_silbern_dentro.json",
+      "path": "objectives[id=o3].done",
+      "value": true,
+      "reason": "móveis de pedra e cozinha com fornalhas de círculo (T000260); os panos ficam por fazer"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_dorn",
+      "item": {
+        "belief": "Dentro do Silbern, na manhã do dia 24, a pedra branca correu à volta dele sem tocá-lo e virou portas, móveis, banheiras e cozinha; o vidro nasceu nas janelas, a luz azul acendeu sob a mão dele e uma fonte jorrou no pátio, sem um pedreiro",
+        "about": [
+          "loc_palacio_silbern"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@4"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na manhã do dia 24 da primavera de K450, Dante montou da praça de Freixo o interior do Silbern: portas de pedra em eixos, vidro em todas as janelas, móveis, banheiras e cozinha de pedra branca com o trono de sete degraus, aqueduto, cisternas, canais e fonte, e círculos de prata que dão luz azul-branca fria e aquecem o piso e os banhos; faltam os panos (colchões, roupa de cama, cortinas e tapetes) e gente",
+      "about": [
+        "loc_palacio_silbern",
+        "pc_dante"
+      ],
+      "tags": [
+        "silbern",
+        "obra",
+        "lichtreich"
+      ],
+      "secret": false,
+      "domain": "dom_vale_freixo"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Da praça de Freixo, o Rei de branco cantou para o palácio da serra, e as janelas brilharam de vidro, uma fonte jorrou no pátio e luz azul acendeu em todas as salas",
+      "origin": "loc_vila_freixo",
+      "about": [
+        "pc_dante"
+      ],
+      "accurate": true,
+      "about_event": "@3"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Dante responde a Liesel diante da praça: não sabe que juiz é esse; tudo ali é do Lichtreich, e eles governam bem para todos; vão fazer o melhor para a população",
+      "witnesses": [
+        "npc_liesel",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco respondeu à regedora de Salgueiro, diante da praça, que não conhecia juiz de fora nenhum, que tudo no Vale é do Lichtreich, que governam bem para todos e vão fazer o melhor para a gente do Vale",
+      "importance": 6,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Liesel explica que juiz de fora é o que o senhor manda de longe, com papel e sem conhecer pedra, para julgar no lugar de quem julga; que se o senhor não sabe que juiz é esse, é porque não mandou nenhum; que então as pedras ficam com quem as conhece, até o senhor dizer outra coisa; arranca a vara do chão e diz que, quando o senhor quiser andar nas pedras do Vale, ela mostra onde cada uma está",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "npc_liesel"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "A regedora de Salgueiro ouviu o Rei de branco, arrancou a vara do chão e disse diante de todos que as pedras do Vale ficam com quem as conhece, e que mostra ao Rei onde cada uma está quando ele quiser",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante pergunta a Magda o que ela quer; ela aponta o Silbern e pede as chaves daquela casa: uma casa daquele tamanho sem governanta é pedra com gente perdida dentro; ela sabe pôr uma casa de pé, rouparia, adega, cozinha, criados e contas; e quer que desta vez a casa não a mande embora",
+      "witnesses": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_gerard",
+        "npc_gunda",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Da praça de Freixo, de olhos no Silbern, Dante canta quatro vezes e diz o nome de cada obra: Silberne Hallen (terra imperial), e a pedra branca do palácio corre por dentro em portas, móveis, banheiras, cozinha e o trono de sete degraus; Gläserner Blick (terra e fogo), e a areia do rio sobe a serra e vira vidro claro em todas as janelas; Quelle des Königs (água), e a nascente da serra desce por aqueduto a três cisternas, aos canais das paredes e à fonte em cruz do pátio; Lichtkreis (invocação), e círculos de prata acendem luz azul-branca em cada sala e aquecem o piso e os banhos",
+      "witnesses": [
+        "npc_liesel",
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "Da praça de Freixo, o Rei de branco cantou para o palácio da serra, e em menos de uma hora a areia do rio subiu a encosta, as janelas do Silbern brilharam de vidro, uma fonte jorrou no pátio e luz azul acendeu em todas as salas",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Dentro do Silbern, Dorn vê a pedra branca correr à volta dele como água sem tocá-lo, as portas girarem nos eixos, o vidro nascer nas janelas e a luz azul acender sob a mão dele; ajoelha-se, põe as duas mãos no piso polido e fica assim até a fonte do pátio jorrar; depois desce a trilha da serra para Freixo",
+      "witnesses": [],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na beira da praça, Rolf vê o homem baixo e largo descer a trilha da serra depressa, e diz ao Rei que o homem do palácio vem descendo",
+      "witnesses": [
+        "pc_dante",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_rolf"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "importance": 8,
+        "text": "Manhã do dia 24 da primavera de K450: da praça de Freixo, Dante montou o Silbern por dentro (Silberne Hallen, Gläserner Blick, Quelle des Königs, Lichtkreis): portas de pedra, vidro, móveis, banhos, cozinha, trono de sete degraus, aqueduto, cisternas, fonte em cruz e círculos de luz e calor. Faltam colchões, roupa de cama, cortinas, tapetes e gente.",
+        "tags": [
+          "silbern",
+          "obra",
+          "lichtreich"
+        ]
+      },
+      {
+        "kind": "consequence",
+        "importance": 7,
+        "text": "Diante da praça de Freixo, Dante disse a Liesel que não conhece juiz de fora, que tudo é do Lichtreich, que governam bem para todos e farão o melhor pela população; ela fica com as pedras do Vale até ele dizer outra coisa e mostra onde estão quando ele quiser.",
+        "tags": [
+          "liesel",
+          "divisas",
+          "dominio"
+        ]
+      },
+      {
+        "kind": "goal",
+        "importance": 6,
+        "text": "Magda pediu a Dante as chaves do Silbern: quer ser a governanta, pôr pano e gente no palácio, e que a casa não a mande embora. A resposta espera Dante.",
+        "tags": [
+          "magda",
+          "silbern"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— As chaves são suas, Magda. O Silbern é a sua casa a partir de hoje. (dar a ela o posto de governanta)",
+      "— Suba primeiro e veja a casa. Depois me diga o que falta. (levar Magda ao Silbern antes de decidir)",
+      "Mandar Pernida e Gerard a Ars pela sombra, com Magda, comprar o pano do palácio: colchões, roupa de cama, cortinas e tapetes.",
+      "Esperar na praça o homem baixo que desce da serra."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Freixo, praça do mercado · 🕰️ Dia 24 da primavera de K450, manhã · 📅 A ombreira de aço de anão de Gerard fica pronta na forja de Udo, em Ars; Gerard vai buscá-la pela sombra (dia 26 da primavera, tarde) · O arauto da Coroa chega a Freixo e anuncia a cessão do Vale, o perdão dos atrasados e a soltura das nove famílias (dia 43 da primavera, manhã) · Vence o segundo mês da cozinha de Berta: 300 cobres, ou 150 se a casa estiver fechada (dia 52 da primavera, manhã) · Prazo do tratado: os quarenta guardas da Coroa deixam o Vale; a guarda passa aos Quincy (dia 21 do verão, manhã)\n\nA vara de freixo continua de pé na terra batida, entre os dois. Dante olha para ela, depois para a mulher que a fincou.\n\n— Não sei que juiz é esse.\n\nLiesel não pisca. Na terceira fileira, alguém tosse e se arrepende.\n\n— Tudo aqui é do Lichtreich — diz Dante, baixo, e a praça inteira ouve. — E nós governamos bem para todos.\n\nGerard descruza os braços. Greta aperta o pão que tinha na mão até a casca estalar.\n\n— Vamos fazer o melhor para a população.\n\nPor um instante ninguém respira. Liesel mede o Rei de baixo a cima outra vez, sem pressa, como mede uma pedra antes de dizer de quem é.\n\n— Juiz de fora é o que o senhor manda de longe. — A voz sai seca e lenta, de vogais compridas. — Vem com papel e selo, não conhece pedra nenhuma, e julga no lugar de quem julga. — Põe a mão no alto da vara. — Se o senhor não sabe que juiz é esse, é porque não mandou nenhum. Então as pedras ficam com quem as conhece. Até o senhor dizer outra coisa.\n\nEla arranca a vara do chão com um puxão só. A terra solta escorre da ponta.\n\n— Diante desta gente. — Olha a praça uma vez, de lado a lado, para que ninguém diga depois que não ouviu. — Quando o senhor quiser andar nas pedras do Vale, eu mostro onde cada uma está.\n\nNão pede nada. Termina a frase e encosta a vara no ombro, como quem já vai.\n\nMagda não saiu do lugar desde que devolveu a caneca. Está de pé dois passos atrás de Pernida, com as mãos juntas na frente do avental preto e a mão direita ainda fechada sobre a brasa. Dante se vira para ela.\n\n— O que você quer, Magda?\n\nEla não olha para ele. Olha por cima do ombro dele, para a serra, onde o Silbern está branco e oco no sol da manhã, com as janelas abertas como buracos.\n\n— As chaves daquela casa, senhor. — A voz baixa e clara não treme. — Uma casa daquele tamanho sem governanta é pedra com gente perdida dentro. Eu sei pôr uma casa de pé: rouparia, adega, cozinha, criados e contas. — Uma pausa curta. Os cantos da boca fina ficam firmes. — E quero que desta vez a casa não me mande embora.\n\nPernida inclina a cabeça para um lado, depois para o outro, olhando dela para o Rei.\n\n— Ela disse chaves. O senhor tem chaves?\n\nDante não responde a ele. Levanta os olhos para a serra.\n\nO Silbern está lá em cima, no ombro de pedra, do tamanho de uma fortaleza, e vazio. Na trilha, ninguém. No portão sem folha, a sombra fria da manhã.\n\nA praça vê o Rei de branco erguer a mão direita, aberta, para o palácio, e ouve a voz dele subir, grave, sem gritar, chegando à última fileira:\n\n— Pedra que eu ergui, abre-te por dentro. Sê porta onde eu passo, mesa onde eu sento, trono onde eu espero. — Uma pausa. — *Silberne Hallen.*\n\n💧 mana 4000 → 3400 (terra imperial, canto pleno)\n\nLá em cima, o Silbern não se mexe por fora. Mas de cada janela vazia sai um som que Freixo nunca ouviu: um rangido longo, de pedra correndo como água, que desce a encosta e enche a praça. Pelas janelas se vê o branco das paredes andando por dentro. Arcos se fecham em portas de pedra lavrada, com a cruz de cinco pontas em relevo, que giram sobre eixos de pedra tão bem assentados que uma criança as abriria com um dedo. Do chão sobem mesas compridas, bancos, estantes, armações de cama, banheiras fundas, pias, a cozinha inteira com fornos e chaminés. O piso de cada sala se alisa até brilhar, e a cruz corre por ele em veios de prata arrancados da própria serra. No fundo do salão de colunas, a pedra sobe em sete degraus e para num trono branco, de espaldar alto, com a cruz de cinco pontas aberta atrás dele, como uma estrela.\n\nNão leva um minuto.\n\n— Areia do rio, queima e fica clara. O que era chão vira olho do palácio. — *Gläserner Blick.*\n\n🎲 CON 1d20+10 = [17]+10 = 27 contra CD 15 → SUCESSO com sobra: terra e fogo juntos, sem uma faísca fora do lugar\n💧 mana 3400 → 3150 (terra e fogo, rei)\n\nDo leito do rio, atrás da praça, a areia levanta. Não em nuvem: num fio, uma fita fina e dourada que sobe a encosta da serra serpenteando sobre as urzes, alto acima dos telhados, e entra pelas janelas do Silbern. Lá dentro, cada janela acende num clarão branco de forno, curto, e se apaga. Quando o clarão passa, a janela está cheia de vidro, claro como água parada. Nos vitrais altos do salão de colunas, a cruz de cinco pontas fica gravada em fosco, de modo que a luz que entra desenha a cruz no piso de prata. Nos corredores, o vidro que sobrou pinga do teto em lustres de cristal.\n\nUma mulher da feira solta um grito curto e tapa a boca.\n\n— Água da serra, desce à minha casa. Corre limpa, corre sempre, e volta ao rio sem sujar ninguém. — *Quelle des Königs.*\n\n💧 mana 3150 → 2900 (água, rei)\n\nAcima do Silbern, onde a nascente da serra brotava entre duas pedras, a rocha se abre. A água sai em jato e cai num aqueduto de pedra branca que nasce sob ela e corre pelo alto da muralha, em arcos, até sumir dentro do pátio. Por um tempo não acontece mais nada, e a praça segura o fôlego. Então, no meio do pátio de armas, uma fonte sobe. A praça não vê a fonte, só o jato branco acima da muralha, alto como uma torre e partido em cinco, que cai de volta e faz arco-íris contra a serra.\n\nGerard não aguenta mais. Sobe na borda do poço com as duas mãos abertas para a serra.\n\n— VEJAM! VEJAM, GENTE DE FREIXO! O REI PÕE ÁGUA NA PEDRA COMO QUEM PÕE VINHO NA CANECA! ISSO É UM MILAGRE, E VOCÊS ESTÃO VIVOS PARA VER!\n\n— Círculo, guarda a luz que eu te dou. Bebe do ar, e não te apagues enquanto o Rei viver. — *Lichtkreis.*\n\n💧 mana 2900 → 2650 (invocação, rei)\n\nO último canto é o mais baixo. Lá em cima, nada parece mudar. Depois, janela por janela, de baixo para cima, das alas à torre de menagem, o Silbern acende por dentro com uma luz azul-branca, fria e sem chama, que não tremula como vela. São os círculos de prata gravados em cada sala, corredor e escada, presos aos veios do piso, que bebem a mana do ar da serra. Acendem ao passo de quem entra e apagam quando a sala fica vazia. Sob o piso dos quartos e dos banhos, outros círculos aquecem a pedra. Na cozinha, as fornalhas acendem sem lenha. Na cisterna, um círculo deixa a água limpa como saiu da serra.\n\nA torre de menagem é a última a acender. Fica lá em cima, azul, contra o céu claro da manhã.\n\nNinguém na praça diz nada.\n\nPernida é o primeiro a mexer. Conta as janelas acesas com o dedo, devagar, uma a uma, e para no meio.\n\n— Mudou. — Vira-se para Dante. — Posso contar as salas de novo? — Inclina a cabeça. — E a luz apaga quando ninguém está?\n\nLiesel olha as janelas acesas um bom tempo, de vara no ombro. Depois olha para o Rei: uma vez, demorado, mais do que olhou para qualquer pedra. Não diz nada. Vira-se e atravessa a praça na direção da estrada de Salgueiro, com o passo comprido de quem anda no sulco. As fileiras se abrem para ela de novo.\n\nMagda não se mexeu. Olha o Silbern aceso com os olhos cinzentos apertados, como quem conta o que tem numa casa antes de entrar nela. Quando fala, é baixo, só para o Rei:\n\n— Porta, vidro, água e luz o senhor deu. — Os cantos da boca não se mexem. — Pano a pedra não dá. Colchão, lençol, cortina, tapete. — Uma pausa. — E gente.\n\nRolf, na beira da praça, não olhou o palácio acender. Olhou a trilha. Agora chega pelo lado de Dante, sem pressa.\n\n— O homem do palácio. Vem descendo. Depressa.\n\nNa trilha da serra, entre as urzes, um vulto baixo e largo desce aos saltos curtos de quem não sabe correr e corre assim mesmo, com a poeira branca da pedra levantando dos pés.\n\n**O que Dante faz?**\n\n1. — As chaves são suas, Magda. O Silbern é a sua casa a partir de hoje. (dar a ela o posto de governanta)\n2. — Suba primeiro e veja a casa. Depois me diga o que falta. (levar Magda ao Silbern antes de decidir)\n3. Mandar Pernida e Gerard a Ars pela sombra, com Magda, comprar o pano do palácio: colchões, roupa de cama, cortinas e tapetes.\n4. Esperar na praça o homem baixo que desce da serra.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "imperial",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 600,
+      "mana_before": 4000,
+      "mana_after": 3400,
+      "effective_rank": "imperial",
+      "potency_multiplier": 2.5,
+      "damage": "narrative",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "o interior inteiro do Silbern de uma vez: a pedra branca das paredes corre como água e se abre em portas de pedra lavrada sobre eixos de pedra, tão bem equilibradas que uma criança as gira com um dedo; sobem do chão as mesas, bancos, estantes, armações de cama, banheiras, pias, latrinas com água corrente e a cozinha com fornos e chaminés; o salão de colunas ganha o trono de pedra branca no alto de sete degraus, com a cruz de cinco pontas atrás, e o piso inteiro se alisa em pedra polida com a cruz incrustada em veios de prata da própria serra",
+      "velocidade": "a obra inteira em menos de um minuto, de cima da torre de menagem",
+      "verso": "Pedra que eu ergui, abre-te por dentro. Sê porta onde eu passo, mesa onde eu sento, trono onde eu espero.",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "terra+fogo",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 250,
+      "mana_before": 4000,
+      "mana_after": 3750,
+      "effective_rank": "rei",
+      "potency_multiplier": 2.5,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "areia do leito do rio sobe a serra num rio de poeira, entra pelas janelas e se funde no ar em fogo branco: vira vidro claro como água em todas as janelas do Silbern, com a cruz de cinco pontas gravada em fosco no centro de cada vitral alto do salão; nos corredores, o vidro desce em lustres e quebra-luzes de cristal",
+      "velocidade": "a vidraça inteira em alguns minutos",
+      "verso": "Areia do rio, queima e fica clara. O que era chão vira olho do palácio.",
+      "mixed_check": "success",
+      "id": "c2"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "agua",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 250,
+      "mana_before": 4000,
+      "mana_after": 3750,
+      "effective_rank": "rei",
+      "potency_multiplier": 2.5,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "a nascente da serra acima do Silbern se abre num aqueduto de pedra branca que corre pela muralha até três cisternas fundas sob o pátio; dali a água desce por canais dentro das paredes até cada pia, banheira e latrina, e sobe no meio do pátio de armas numa fonte em cruz de cinco pontas; o que sai das latrinas corre por canal fechado até um poço de decantação longe do rio",
+      "velocidade": "o caminho inteiro da água em minutos",
+      "verso": "Água da serra, desce à minha casa. Corre limpa, corre sempre, e volta ao rio sem sujar ninguém.",
+      "id": "c3"
+    },
+    {
+      "caster": "pc_dante",
+      "discipline": "invocacao",
+      "spell_rank": "rei",
+      "caster_rank": "rei",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 250,
+      "mana_before": 4000,
+      "mana_after": 3750,
+      "effective_rank": "rei",
+      "potency_multiplier": 2.5,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "círculos mágicos gravados em prata na pedra de cada sala, corredor e escada, presos aos veios de prata do piso: bebem a mana pura do ar da serra e acendem, ao toque da mão ou ao passo de quem entra, uma luz azul-branca, fria e sem chama, sem fumaça nem fuligem; sob o piso dos quartos e dos banhos, outros círculos aquecem a pedra e a água das banheiras; nas cisternas, um círculo mantém a água limpa; na cozinha, as fornalhas têm círculo de fogo que acende sem lenha",
+      "velocidade": "cada círculo traçado e aceso em minutos, sala a sala",
+      "verso": "Círculo, guarda a luz que eu te dou. Bebe do ar, e não te apagues enquanto o Rei viver.",
+      "id": "c4"
+    }
+  ],
+  "revision_after": 257,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 620,
+    "label": "K450 Primavera 24, 10:20"
+  },
+  "assigned": {
+    "events": [
+      "E000485",
+      "E000486",
+      "E000487",
+      "E000488",
+      "E000489",
+      "E000490"
+    ],
+    "knowledge": [
+      "K2145",
+      "K2146",
+      "K2147",
+      "K2148",
+      "K2149",
+      "K2150",
+      "K2151",
+      "K2152",
+      "K2153",
+      "K2154",
+      "K2155",
+      "K2156",
+      "K2157",
+      "K2158",
+      "K2159",
+      "K2160",
+      "K2161",
+      "K2162",
+      "K2163",
+      "K2164",
+      "K2165",
+      "K2166",
+      "K2167",
+      "K2168",
+      "K2169",
+      "K2170",
+      "K2171",
+      "K2172",
+      "K2173",
+      "K2174",
+      "K2175",
+      "K2176",
+      "K2177",
+      "K2178",
+      "K2179",
+      "K2180",
+      "K2181",
+      "K2182",
+      "K2183",
+      "K2184",
+      "K2185",
+      "K2186",
+      "K2187",
+      "K2188",
+      "K2189",
+      "K2190",
+      "K2191",
+      "K2192",
+      "K2193",
+      "K2194",
+      "K2195",
+      "K2196",
+      "K2197",
+      "K2198",
+      "K2199",
+      "K2200",
+      "K2201",
+      "K2202",
+      "K2203",
+      "K2204"
+    ],
+    "facts": [
+      "F0119"
+    ],
+    "rumors": [
+      "R0018"
+    ],
+    "memory": [
+      "M0023",
+      "M0024",
+      "M0025"
+    ]
+  },
+  "applied_at": "2026-11-09T18:00:14+00:00",
+  "seal": "e68c36fc632a326dfcbc7a5dcce2d2f674895ae6d7f00a6e4cbff414977d0aba"
+}

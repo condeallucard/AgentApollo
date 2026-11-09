@@ -34,10 +34,10 @@
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Anda ao longo da fila perguntando a cada um nome e ofício e se a brasa na mão é quente ou fria; separa a governanta da fileira e a leva ao Rei com uma pergunta: serve?",
+    "turn": "T000260",
+    "decision": "Olha as janelas acesas uma a uma e pergunta ao Rei se agora pode contar as salas de novo, e se a luz apaga quando ninguém está",
     "uses_knowledge": [
-      "K1739"
+      "K2127"
     ]
   },
   "reflections": [
@@ -78,7 +78,7 @@
     "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
   },
   "wants_checked": 162023,
-  "static_decisions": 0,
-  "last_appearance_turn": "T000259",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000260",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }
