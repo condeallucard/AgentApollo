@@ -1,0 +1,68 @@
+{
+  "turn": "T000237",
+  "session": "S0006",
+  "base_revision": 233,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162022,
+    "minute": 561
+  },
+  "player_input": "Autor: a Vera é meio-daemon (o rótulo 'povos chamados demônio' não é povo)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Mesa: a raça da Vera passa do rótulo político para o povo, meio-daemon, por decisão do autor"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Vera é meio-daemon: a aparência narrada (pele cinza-azulada, cabelo branco, olhos violeta) não muda",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.race",
+      "value": "race_meio_daemon",
+      "reason": "decisão do autor: o povo da Vera é meio-daemon; race_povos_demonio é rótulo político (rules/races.json)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 234,
+  "clock_after": {
+    "absolute_day": 162022,
+    "minute": 561,
+    "label": "K450 Primavera 23, 09:21"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T00:06:21+00:00",
+  "seal": "f9348c45a27bbf6659bc0131750cf866034db74948a796fda2d95c7a21bf44dc"
+}
