@@ -361,5 +361,9 @@ As lições que valem para qualquer recado. A origem de cada uma está no git.
 12. **Medir o padrão certo e ler o trecho.** Um padrão largo mente ("nua" casava com "continua", e
     deu 135 de 180 para um ecchi que não existia); e "grau sem forma" errava o defeito, porque o
     defeito era o rótulo repetido. Uma recusa antiga cai quando o número novo a desmente.
-13. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
+13. **Mundo fraco não se cura com regra que força o ruim** (autor, 08/11). O Grokbot fez boa história
+    sem regra nenhuma: deixou quem é ruim agir como é. Antes de propor regra, procure a trava que já
+    domina o Mestre (o "não abre arco sozinha" do meu recado nº 6 era uma) e tire-a. Proposta que
+    obriga NPC a ter algo ruim abre buraco nos leais. Sem nada bom para recomendar, não recomende.
+14. **Este arquivo e a MEMORIA se limpam a cada fechamento:** o que foi superado sai. Arquivo que
     ninguém consegue ler inteiro gera inconsistência (autor, 08/11).
