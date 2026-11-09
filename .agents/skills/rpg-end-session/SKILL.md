@@ -41,7 +41,7 @@ git add -A campaigns/<c> && git commit -m "campanha <c>: até T<n>"
    Sem Python: marque `session.open: false` em `campaign.json` e escreva
    `campaigns/<c>/RETOMAR.md` à mão no mesmo formato.
 5. Commit de campanha (o mesmo do `/salvar`).
-6. Confirme ao jogador em uma linha onde a história parou.
+6. Diga onde a história parou, com cada 🤝 que mudou.
 
 Se a sessão de trabalho foi de DESENVOLVIMENTO:
 `python3 -m engine retomar --mode dev --next "<próximo passo>"` (grava `dev/RETOMAR.md`).

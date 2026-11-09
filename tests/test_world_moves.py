@@ -122,7 +122,7 @@ class WorldMovesTest(SandboxCase):
         bond = [op("npc:npc_bruno", "set", "relationships/npc_bruno.json", f"edges[to={PC}].bond", 2),
                 op("npc:npc_bruno", "append", "relationships/npc_bruno.json", f"edges[to={PC}].history",
                    {"turn": tid, "change": 1, "why": "ela o ajudou com a cerca"})]
-        self.play(state_changes=bond, events=[{"type": "social", "summary": "Bruno conversa com Ana", "actors": [PC, "npc_bruno"],
+        self.play(state_changes=bond, narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança", events=[{"type": "social", "summary": "Bruno conversa com Ana", "actors": [PC, "npc_bruno"],
                                                "location": "loc_vila", "importance": 2}])
         for _ in range(12):  # 12 turnos no mesmo dia, sem o Bruno: antes era aviso
             self.play(scene={"present": [PC]})

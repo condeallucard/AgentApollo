@@ -144,6 +144,10 @@ def cmd_turn_new(args) -> int:
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
     for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
         text += "\n" + line
+    from .world import domain_first_scene
+
+    if first := domain_first_scene(c, c.load("scene.json", {}).get("location")):  # recado nº 37 B4
+        text += "\n" + first
     every = int((c.universe.rules("checks").get("roll_streak") or {}).get("every") or 0)
     streak = turns.rollless_streak(c) if every else 0
     if streak and streak % every == 0:  # decisão do autor, 2026-10-26: a cada 6 (klein 4 vezes em 161 turnos de jogo, dante 4 em 92)
@@ -237,6 +241,7 @@ def cmd_turn_add(args) -> int:
     text += res["race"]  # a raça do NPC novo: o dado da demografia ou a escolha do Mestre (rules/races.json#demography)
     text += res["desire"]  # o dado do corpo do gosto, antes da prosa (rules/social.json#pc_desire)
     text += res["interest"]  # o dado do interesse pelo PC, antes da prosa (rules/social.json#npc_interest)
+    text += res["domain"]  # a primeira cena num domínio do PC: a pauta e os tratados com a data (recado nº 37 B4)
     if res["npcs_entering"]:  # quem entra na cena neste turno: o 🫂 do turn new não o mostrou
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
         text += res["npcs_entering"]

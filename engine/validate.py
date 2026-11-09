@@ -62,6 +62,14 @@ def apparent_age_missing(c: Campaign, ch: dict) -> bool:
     return life != base or (age is not None and age > life)
 
 
+def _taste_words(c: Campaign) -> list[str]:
+    """profile.desire.taste_words do PC, em minúsculas (recado nº 37 D)."""
+    from .oracle import pc_desire
+
+    words = (pc_desire(c) or {}).get("taste_words")
+    return [w.lower() for w in words if isinstance(w, str) and w.strip()] if isinstance(words, list) else []
+
+
 def body_missing(c: Campaign, ch: dict) -> str:
     """O que falta ao corpo sob a roupa (profile.body) da NPC adulta de um sexo do profile.desire.attracted_to do PC, ou ''
     (recado nº 36: na dante, 18 de 19 adultas sem body e a Frida com as aréolas no build; os 4 body das duas mesas sem aréola
@@ -220,6 +228,17 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                        and isinstance(desire.get("taste", ""), str)):
             rep.error("SCHEMA", "profile.desire é {attracted_to: [sexos do profile.sex, ex. \"f\"], taste: \"as palavras do jogador\"} "
                                 "(rules/social.json#pc_desire)", where)
+        elif isinstance(desire, dict) and str(desire.get("taste") or "").strip() and not desire.get("taste_words"):
+            rep.warn("TASTE_WORDS_MISSING", "profile.desire.taste sem taste_words: as palavras do gosto que nunca entram na ficha "
+                                            "de outro nem na prosa (ex. [\"extremamente grande\"]; o apply as recusa, TASTE_WORD)", where)
+        elif isinstance(desire, dict) and desire.get("taste_words") is not None and not (
+                isinstance(desire["taste_words"], list) and all(isinstance(w, str) and w.strip() for w in desire["taste_words"])):
+            rep.error("SCHEMA", "profile.desire.taste_words é lista de palavras (rules/social.json#pc_desire)", where)
+        if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo do gosto: o apply recusa só a que o lote toca
+            said = [k for k in ("build", "body", "outfit") if any(w in str(prof.get(k) or "").lower() for w in taste)]
+            if said:
+                rep.warn("TASTE_WORD", f"profile.{', '.join(said)} com a palavra do gosto do PC ({', '.join(taste)}): reescreva em forma, "
+                                       f"de cada uma (rules/narration.json#portrait.grade_to_form)", where)
         stance = prof.get("stance")  # recado nº 35 do Designer (policies/npc_conduct.md, Ficha de vários lados)
         if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
                                        and all(isinstance(t, str) and t.strip() for t in stance.values())):

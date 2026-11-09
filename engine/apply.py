@@ -32,7 +32,8 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_fea
                            _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
-from .apply_narrative import _check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_desire, check_interest
+from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_consequence_lines,
+                               check_desire, check_interest, check_taste_word)
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
@@ -216,6 +217,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_quest_card(c, rep, original_docs)
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)
+    check_consequence_lines(c, turn, rep, original_docs)  # 🤝 e 💧 na prosa (recado nº 37 A)
+    check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto fora da ficha de outro e da prosa (recado nº 37 D)
     _check_marriages(c, turn, rep, original_docs)
     _check_encounter_opening(c, turn, rep, original_docs)
     outside.check_clones(c, turn, rep, original_docs)
@@ -761,9 +764,12 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
     carrega no estado (rules/narration.json#clean_world; decisão do autor, 2026-10-22; content.md §2, sanitizar é M13).
     O theme_skip adia skip_rearm cenas e só vale com quem carregue o tema no estado: na dante, dois skips com motivo de cena
     ("ninguém em cena") compraram 20 cenas cada, porque o aviso dizia "quem a carrega: ninguém" (recado nº 13 do Designer)."""
+    from .sm_rules import law_status
+
     cw = c.universe.rules("narration").get("clean_world") or {}
     themes = ((c.meta.get("config") or {}).get("content") or {}).get("themes") or {}
-    present = [k for k, v in themes.items() if v == "present" and k in (cw.get("themes") or {})]
+    # o tema que falta no config vale 'present': o Mundo Pleno não tem dial no mundo (recado nº 37 C4)
+    present = [k for k in (cw.get("themes") or {}) if themes.get(k, "present") == "present"]
     skipped = {k: v for k, v in (turn.get("theme_skip") or {}).items() if str(v or "").strip()}
     if present and skipped and not scene:  # na dante, o T000054 (world.tick) gravou o skip e o engine o ignorou calado
         rep.error("THEME_SKIP_NO_SCENE", f"theme_skip em turno que não conta como cena ({(turn.get('intent') or {}).get('type')}): "
@@ -776,17 +782,29 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
     near = c.load("scene.json", {}).get("location")
     place = (turn.get("scene") or {}).get("location") or near
     city = (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena"
-    tail = "entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta"
+    tail = ("entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, "
+            "nem o que tratado ou decisão aplicada já resolveu")
     clear = ws.setdefault("theme_clear", {})
+    flags = set(turn.get("content_flags") or [])
+    due, cands = set(ws.get("theme_due") or []), []
     for th in present:
         spec = cw["themes"][th]
-        rx = re.compile(spec["pattern"], re.I)
+        rx = re.compile(spec["pattern"], re.I) if spec.get("pattern") else None
+        th_limit = int(spec.get("after_scenes") or limit)
         if clear.get(th) not in (None, place):  # o NÃO vale enquanto a cena fica no lugar; a volta pede de novo
             clear.pop(th)
-        if rx.search(turn["narrative"]):  # narrar o tema é a única coisa que zera
+        # o ecchi zera só pela flag (rubor e retrato não); o resto, pela prosa: narrar o tema é a única coisa que zera
+        if (set(spec.get("zero_by_flags") or []) & flags) if not rx else rx.search(turn["narrative"]):
             counts[th], streak[th] = 0, 0
-        elif str(skipped.get(th) or "").strip():
-            holders, canon = theme_holders(c, rx, near), theme_canon(c, rx, near)
+            due.discard(th)
+            continue
+        if spec.get("law") and law_status(c, spec["law"], place)[0] == "crime":
+            # onde a lei do lugar faz do tema um crime (Milis, o Lichtreich), a cena não conta para ele: os outros temas contam
+            # igual, e quem o pratica ali entra pelo crime (recado nº 37 B2)
+            due.discard(th)
+            continue
+        if str(skipped.get(th) or "").strip():
+            holders, canon = (theme_holders(c, rx, near), theme_canon(c, rx, near)) if rx else ([], None)
             if not holders and canon and canon[2]:
                 rep.error("THEME_SKIP_NO_CARRIER", f"theme_skip.{th}: ninguém no estado carrega {spec['label']} em {city}; pelo cânone "
                                                    f"da região ({canon[0]}), «{canon[1]}». Grave quem o carrega ali (um NPC do lugar ou "
@@ -805,21 +823,48 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
                           f"oracle com a chance do cânone ('há … neste lugar?') grava quem o carrega (fact); se disser NÃO, o skip "
                           f"passa citando o id dele (theme_skip.{th} \"D…: <motivo>\") e vale neste lugar (rules/narration.json#clean_world)")
             elif streak.get(th):
-                rep.warn("THEME_SKIP_REPEAT", f"segundo theme_skip.{th} seguido sem {spec['label']} na prosa; quem o carrega: "
-                                              f"{'; '.join(theme_carriers(c, spec['pattern'], near))}; {tail}")
-            counts[th], streak[th] = min(int(counts.get(th, 0)) + 1, max(0, limit - rearm)), int(streak.get(th, 0)) + 1
+                rep.warn("THEME_SKIP_REPEAT", f"segundo theme_skip.{th} seguido sem {spec['label']} na prosa"
+                                              + (f"; quem o carrega: {'; '.join(theme_carriers(c, spec['pattern'], near))}" if rx else "")
+                                              + f"; {tail}")
+            counts[th], streak[th] = min(int(counts.get(th, 0)) + 1, max(0, th_limit - rearm)), int(streak.get(th, 0)) + 1
         else:
             counts[th] = int(counts.get(th, 0)) + 1
         n = counts[th]
-        # depois do limite o aviso volta a cada rearm cenas, com ou sem quem o carregue: ignorá-lo não compra outras 20 (recado nº 17)
-        if limit and n and (n % limit == 0 or (rearm and n > limit and (n - limit) % rearm == 0)):
-            who = theme_carriers(c, spec["pattern"], near)
-            nobody = who[0].startswith("ninguém no estado em")
-            out.append(f"🌑 Mundo limpo: {spec['label']} ('present' no config) não aparece há {counts[th]} cenas narradas — quem "
-                       f"a carrega: {'; '.join(who)}. "
-                       + (f"Grave quem o carrega em {city} (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir "
-                          f"pela vontade dele quando a cena cruzar com ele; {tail}; sem quem o carregue, o theme_skip é recusado"
-                          if nobody else
-                          f"O tema {tail}; se não cabe aqui, diga por quê (set theme_skip.{th} \"<motivo>\"): adia {rearm} cenas")
-                       + " (policies/content.md §2; rules/narration.json#clean_world)")
+        # depois do limite o aviso volta a cada rearm cenas, com ou sem quem o carregue: ignorá-lo não compra outras 20 (recado nº 17);
+        # o tema que perdeu a vaga para um mais atrasado sai na cena seguinte (theme_due)
+        if th_limit and n and (n % th_limit == 0 or (rearm and n > th_limit and (n - th_limit) % rearm == 0) or (th in due and n >= th_limit)):
+            cands.append((n, th))
+    order = list(cw["themes"])  # no empate, a ordem das regras (a escravidão primeiro, como antes)
+    dark = sorted(((n, th) for n, th in cands if cw["themes"][th].get("pattern")), key=lambda x: (-x[0], order.index(x[1])))
+    ws["theme_due"] = [th for _, th in dark[1:]]  # um 🌑 por cena: vence o mais atrasado (recado nº 37 C3)
+    faces = ws.setdefault("theme_face", {})
+
+    def face(th: str) -> str:  # rodízio: a próxima face ainda não mostrada
+        options = cw["themes"][th].get("faces") or []
+        if not options:
+            return ""
+        i = int(faces.get(th, 0)) % len(options)
+        faces[th] = i + 1
+        return options[i]
+
+    for n, th in dark[:1]:
+        spec = cw["themes"][th]
+        who = theme_carriers(c, spec["pattern"], near)
+        nobody = who[0].startswith("ninguém no estado em")
+        ask = face(th) if who[0].startswith("ninguém no estado") else ""  # a face só sem portador no estado (C2)
+        out.append(f"🌑 Mundo limpo: {spec['label']} ('present') não aparece há {n} cenas narradas — quem a carrega: {'; '.join(who)}. "
+                   + (f"Grave quem o carrega em {city} (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir "
+                      f"pela vontade dele quando a cena cruzar com ele; {tail}; sem quem o carregue, o theme_skip é recusado"
+                      if nobody else
+                      f"O tema {tail}; se não cabe aqui, diga por quê (set theme_skip.{th} \"<motivo>\"): adia {rearm} cenas")
+                   + (f". Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui {ask}? O oráculo diz se existe; quem "
+                      f"existe age pela vontade dele, nunca cena pronta" if ask else "")
+                   + " (policies/content.md §2; rules/narration.json#clean_world)")
+    for n, th in [x for x in cands if not cw["themes"][x[1]].get("pattern")]:  # o ecchi tem vaga própria (C3, C7)
+        spec = cw["themes"][th]
+        out.append(f"🌶️ {spec['label']}: {n} cenas narradas sem {' nem '.join(spec.get('zero_by_flags') or [])} nas content_flags. "
+                   f"Sai do que a cena já tem (por exemplo, {face(th)}): acontece com os NPCs adultos, e o PC reage do jeito dele; "
+                   f"com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, "
+                   f"NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.{th} \"<motivo>\" adia {rearm} cenas "
+                   f"(policies/content.md §2; rules/narration.json#clean_world)")
     return out

@@ -306,18 +306,27 @@ def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
     nº 13 do Designer: a regra positiva do tom morava só no content.md, que o Mestre não abria, e o buraco só aparecia no 🌑."""
     cw = c.universe.rules("narration").get("clean_world") or {}
     out = []
-    for th, dose in ((((c.meta.get("config") or {}).get("content") or {}).get("themes")) or {}).items():
-        spec = (cw.get("themes") or {}).get(th)
+    doses = (((c.meta.get("config") or {}).get("content") or {}).get("themes")) or {}
+    for th, spec in (cw.get("themes") or {}).items():  # o tema fora do config vale 'present' (recado nº 37 C4)
+        dose = doses.get(th, "present")
         if spec:
-            held = [label.split(" «")[0] for here, label in theme_holders(c, re.compile(spec["pattern"], re.I), near) if here]
+            held = [label.split(" «")[0] for here, label in theme_holders(c, re.compile(spec["pattern"], re.I), near) if here] \
+                if spec.get("pattern") else None  # o ecchi não tem portador: zera pela flag
             out.append({"label": spec["label"], "dose": dose, "scenes_without": int((ws.get("turns_since_theme") or {}).get(th, 0)),
-                        "carriers": held[:2]})
+                        "carriers": None if held is None else held[:2]})
     from .oracle import pc_desire
 
     desire = pc_desire(c)  # o desejo do PC, uma vez por retomada (recado nº 18 do Designer; rules/social.json#pc_desire)
     pc = ((c.character(c.meta.get("player_character") or "") or {}).get("profile") or {}).get("name")
     return {"city": (c.location(scene_city(c, near) or "") or {}).get("name") or "a região da cena", "themes": out,
-            "desire": f"desejo de {pc}: {', '.join(desire.get('attracted_to') or [])}; gosto: {desire.get('taste')}" if desire else None}
+            "desire": f"desejo de {pc}: {', '.join(desire.get('attracted_to') or [])}; gosto: {desire.get('taste')}{never_words(desire)}"
+            if desire else None}
+
+
+def never_words(desire: dict) -> str:
+    """O rótulo do gosto, marcado onde o Mestre lê o gosto: no recap e no 💗 (recado nº 37 D3)."""
+    words = desire.get("taste_words") or []
+    return f" (nunca a palavra: {', '.join(f'«{w}»' for w in words)}; o tamanho vira forma, de cada uma)" if words else ""
 
 
 def recap(c: Campaign) -> dict:
@@ -489,7 +498,7 @@ def recap_text(data: dict) -> str:
     tone = data.get("content_tone") or {"themes": []}
     lines.append(" · ".join(["🔞 tom adulto, sem nível (policies/content.md §2)"] + [
         f"{t['label']}={t['dose']} ({t['scenes_without']} cenas sem; "
-        + (f"em {tone['city']}: {', '.join(t['carriers'])}" if t["carriers"] else f"ninguém gravado em {tone['city']}") + ")"
+        + (f"em {tone['city']}: {', '.join(t['carriers'])}" if t["carriers"] else f"ninguém gravado em {tone['city']}" if t["carriers"] is not None else "pela flag") + ")"
         for t in tone["themes"]] + ([tone["desire"]] if tone.get("desire") else [])))
     if data.get("patron"):
         p = data["patron"]

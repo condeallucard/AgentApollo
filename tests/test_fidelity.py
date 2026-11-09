@@ -756,7 +756,7 @@ class BondPersonTest(SandboxCase):
         rel = "relationships/npc_bruno.json"
         up = [op("rules", "set", rel, "edges[to=pc_ana].bond", 2),
               op("rules", "append", rel, "edges[to=pc_ana].history", {"turn": "T000002", "change": 1, "why": "ela ficou no pior dia"})]
-        res = self.play(state_changes=up)
+        res = self.play(state_changes=up, narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
         codes = [w["code"] for w in res["warnings"]]
         self.assertIn("TRAJECTORY_MISSING", codes)
         self.assertIn("PERSON_INCOMPLETE", codes)

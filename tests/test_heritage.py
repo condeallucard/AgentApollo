@@ -47,7 +47,7 @@ class HeritageTest(SandboxCase):
                   state_changes=[op("rules", "set", PCF, "abilities.heritage", stage("contida"))])
 
     def cast_turn(self, release: str | None, rank: str = "intermediario", extra=(), events=(), **kw) -> str:
-        tid = self.propose(events=list(events))
+        tid = self.propose(events=list(events), narrative="A maré sobe.\n\n💧 mana")  # a linha do custo (recado nº 37 A)
         c = self.reopen()
         magic.attach_cast(c, tid, magic.plan_cast(c, PC, "agua", rank, release=release, forma="a maré sobe", **kw)["cast"])
         if extra:
@@ -579,7 +579,7 @@ class NamedPowerTest(SandboxCase):
                                  op("rules", "set", PCF, "abilities.heritage", [POWER, BOW, SHADOW, HYMN])])
 
     def cast(self, narrative: str, power: str | None, **kw) -> str:
-        tid = self.propose(narrative=narrative)
+        tid = self.propose(narrative=narrative if "💧" in narrative else narrative + "\n\n💧 mana")  # recado nº 37 A
         magic.cast_on_turn(self.reopen(), tid, PC, "heranca", "iniciante", forma="luz no céu", power=power, **kw)
         return tid
 
@@ -632,7 +632,7 @@ class NamedPowerTest(SandboxCase):
             cli.main(["cast", root, "--caster", PC, "--discipline", "heranca", "--forma", "luz", "--rank", "iniciante", "--power", "Arco Santo"])
         self.assertIn("· grita o nome; cai calmo", out.getvalue())
         # o cast gravado antes da leva 103 (sem heritage_power) ainda aplica
-        tid = self.propose(narrative="A luz cai.")
+        tid = self.propose(narrative="A luz cai.\n\n💧 mana")
         rec = magic.plan_cast(c, PC, "heranca", "iniciante", forma="luz", power="Passo de Sombra", chant="curto")["cast"]
         rec.pop("heritage_power")
         magic.attach_cast(self.reopen(), tid, rec)

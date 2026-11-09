@@ -33,8 +33,7 @@
 
 ## 1-A. Altitude da cena: o ritmo também é agência
 
-> Fonte: SM §38-A + AGENTS.md §13.6; transposto do NARUTO RPG (altitudes,
-> `dm/TEMPO.md` 49-1; "cena íntima é cena", `core/INVARIANTES.md` 3-2).
+> Fonte: SM §38-A + AGENTS.md §13.6; NARUTO RPG (altitudes).
 
 Antes de escrever, escolha a altitude, e só uma: **beat** (minutos, menu a
 cada gesto), **cena** (horas, um menu no fim), **montagem** (dias, 2–4
@@ -74,7 +73,7 @@ pode reagir ao que não viu acontecer.
 - Cada parágrafo traz movimento, imagem ou informação nova.
 - Proibido recapitular o que o jogador escreveu ou resumir a cena anterior —
   paráfrase também é recapitular; abra pelo mundo (o lugar, o NPC, a
-  consequência), não pela ação do PC (88334ff:dev/medicao_narracao.md).
+  consequência), não pela ação do PC.
 - **Fala declarada pode abrir a cena:** é o PC agindo em discurso direto
   (§1), com o mundo reagindo no mesmo parágrafo ou no seguinte.
 - Toda resposta é **cena** (sensorial, com voz de NPC e consequência), não
@@ -179,20 +178,23 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    muda formato e repetição.
 2. Rolagens visíveis, uma por linha, no ponto da história em que acontecem
    (o 🔮 antes do trecho que decide): 🎲, ⚖️ e ⚙️ (`gm/dice.md`).
-3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`).
+3. Consequência mecânica numa linha discreta, no mesmo ponto (`💧 mana 200 → 160`,
+   `🤝 Ana: afinidade → confiança`).
 4. **Menu: 3 a 5 opções numeradas + "Outra ação (descreva)"**; turno
    que emenda vai sem (`menu: null`). Vaga não se enche: as
    opções saem do estado (próximo passo da cena, desejo de quem está nela,
    capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
-   turn new, uma saída, com o que fica e o que anda). Em cena social
+   turn new, uma saída, com o que fica e o que anda); duas opções com a
+   mesma página seguinte são uma só. Em cena social
    ou de corte, uma opção lê as facções. Título que serve a dois na
-   cena ("Pai": pai e patrono) vai pelo nome.
+   cena ("Pai") vai pelo nome.
    **Opção é decisão sobre o que já está gravado, nunca resultado nem
    pedaço.** Opção ou pergunta com fato que não existe ("tenho novidade")
    vira a ação de buscar ("ir perguntar"); escolhida, `/retcon` da fala ou
    o PC diz o que sabe. Vem no turno, sem opção: o que alguém em cena
-   sabe e o PC pediu ou a cena pede, o que sentido sempre ligado vê e a
-   rotina declarada (comer, voltar, curar aliado fora de luta).
+   sabe e o PC pediu ou a cena pede, o que sentido sempre ligado vê, a
+   rotina declarada (comer, voltar, curar aliado fora de luta) e o que é
+   de um NPC (coisa, corpo, vida), mesmo perguntado ao PC: decide o dono.
    **Opção não tira do PC o que a ficha lhe dá** (SM §39 erro 32): nada de
    abrir ou desligar poder sempre ligado como preço ou condição para agir,
    nem de opção que contrarie o estilo de luta da régua 📏
@@ -212,8 +214,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    2. [Intuição · CON] Ler se a moça do balcão mente sobre o irmão.
    3. — Eu pago a próxima. (sentar à mesa deles)
    4. [Antecedente: medicina] Olhar o ferimento do mercenário como quem já operou.
-   5. Subir para o quarto e dormir até o sino.
-   6. Outra ação (descreva)
+   5. Outra ação (descreva)
 
    - `[Perícia · ATR]`, no menu ou digitada pelo jogador, marca o ponto
      disputado e **rola**: perícia de `rules/checks.json#skills` com o
@@ -229,7 +230,7 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 
 ## 7. Antes de entregar
 
-- Prosa só do registro e do estado, sem arquivo, ID ou ferramenta (`agents/narrator.md`).
+- Prosa só do registro e do estado, sem arquivo, ID ou ferramenta.
 - Traço físico, nome e detalhe vêm da ficha: se a cena precisa distinguir
   dois NPCs iguais, registre a diferença antes de narrá-la.
 - O marco se narra inteiro, com o corte de reação, e para antes do clímax

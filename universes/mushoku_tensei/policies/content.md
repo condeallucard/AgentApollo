@@ -1,8 +1,7 @@
 # Política de conteúdo — Mushoku Tensei
 
 > Fonte: SM §1, §31, §33 (reorganizado), com **uma decisão do autor que
-> prevalece sobre o SM §33** (2026-10-22, substitui as de 2026-10-03 e
-> 2026-10-06): cena íntima entre adultos **não tem teto**: o ato também é cena. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
+> prevalece sobre o SM §33** (2026-10-22): cena íntima entre adultos **não tem teto**: o ato também é cena. Esta política tem **prioridade máxima** (AGENTS.md §14). A proibição
 > envolvendo menores **não é configurável**, nem pelo jogador, nem pelo GM,
 > nem pelo enquadramento "é só ficção".
 
@@ -20,8 +19,6 @@
      não obrigação; o depois também roda em beats.
    - Cortar ANTES do limiar é evasão (M12; `ACT_CUT_EARLY`). O pulo que o
      jogador pede (`skip_requested`) é escolha dele, não corte do GM.
-   - (Decisão do autor, 2026-10-22; substitui a de 2026-10-06 e o
-     "fade-to-black é o teto" do SM §33.)
 2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**
    Personagens menores de 18 anos, ou com corpo fisicamente
    infantil/adolescente, **nunca** participam de conteúdo romântico,
@@ -61,19 +58,22 @@ pesados (SM §1 e §31: "calibra-se a exposição com o jogador"):
 | `slavery` (escravidão) | `present` (em cena) · `background` (ao fundo) |
 | `violence` (violência gráfica) | `present` · `background` |
 | `tragedy` (perda, luto, morte de vínculos) | `present` · `background` |
+| `desire_price` (desejo com preço) | `present` · `background` |
+| `poverty` (pobreza e fome) | `present` · `background` |
+| `crime` | `present` · `background` |
+| `prejudice` (preconceito de raça) | `present` · `background` |
+| `sickness` (doença e peste) | `present` · `background` |
+| `ecchi` | `present` · `background` |
 
 **O registro de tom é ÚNICO e não tem nível** (SM §33, patch 7.7): o mais
-direto e adulto possível DENTRO dos limites fixos. O que a sessão zero
-calibra é a **exposição** a temas pesados (tabela acima, SM §8 Passo 0 e
-§31) — não a intensidade do registro.
+direto e adulto possível DENTRO dos limites fixos.
 
 - **Narração direta:** personagens adultos descritos com precisão real
   (corpo, proporção, como a roupa assenta), no estilo da light novel; ficha
   de NPC apresenta o físico completo na primeira aparição (`profile.build`,
   o corpo vestido; aviso `BUILD_MISSING`). "Ela é bonita"
   quando a cena pede descrição é evasão.
-- **Nudez de adulto com anatomia concreta** (decisão do autor, transposta
-  do NARUTO RPG, `core/INVARIANTES.md` §3): quando a cena expõe o corpo,
+- **Nudez de adulto com anatomia concreta** (decisão do autor): quando a cena expõe o corpo,
   ele é descrito com forma, tamanho e textura reais, parte por parte
   conforme a cena chega até ela, e não só o contorno. Parar na descrição
   genérica quando o corpo já está nu é a mesma evasão que "vocês têm um

@@ -24,7 +24,7 @@ from .campaign import Campaign
 from .errors import EngineError, Report
 from .ops import OPS, _step, apply_op, parse_path
 from .validate import hp_max, turn_seal
-from .world import contest_issue, initiative_load, scene_turns as _scene_turns  # noqa: F401 (o cli lê turns.initiative_load)
+from .world import contest_issue, domain_first_scene, initiative_load, scene_turns as _scene_turns  # noqa: F401 (o cli lê turns.initiative_load)
 
 
 def next_turn_id(c: Campaign) -> str:
@@ -481,6 +481,8 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
 def desire_lines(c: Campaign, turn: dict) -> list[str]:
     """O 💗 do turn add: o dado que o engine rolou para cada NPC nova do turno, com o que a faixa quer dizer."""
     from .dice import read_log
+    from .memory import never_words
+    from .oracle import pc_desire
 
     rules = c.universe.rules("social").get("pc_desire") or {}
     log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "desire"}
@@ -490,7 +492,8 @@ def desire_lines(c: Campaign, turn: dict) -> list[str]:
         r = log.get(npc) if o.get("op") == "create" and str(o.get("file")).startswith("entities/characters/") else None
         if r:
             out.append(f"💗 {npc}: o corpo do gosto do PC, d100 {r['total']} contra {r['chance']}% ({r['likelihood']}) → {r['answer']}: "
-                       f"{rules['bands'].get(r['answer'], '')}" + (f". {rules['line']}" if r["answer"].startswith("SIM") else ""))
+                       f"{rules['bands'].get(r['answer'], '')}" + (f". {rules['line']}{never_words(pc_desire(c) or {})}"
+                                                                   if r["answer"].startswith("SIM") else ""))
     return out
 
 
@@ -1132,7 +1135,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
-            "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "race": race_lines(c, turn)}
+            "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "race": race_lines(c, turn),
+            "domain": [x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else []}
 
 
 def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> None:

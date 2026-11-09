@@ -360,6 +360,34 @@ def scene_city(c: Campaign, near: str | None) -> str | None:
     return next((l for l in c.location_chain(near) if (c.location(l) or {}).get("kind") in CITY_KINDS), None)
 
 
+def domain_places(d: dict) -> set[str]:
+    """Os lugares de um domínio: a capital e os povoados do sentimento (o Vale do Freixo tem cinco; recado nº 37 B3)."""
+    return ({d["capital"]} if d.get("capital") else set()) | set(d.get("sentimento") or {})
+
+
+def domain_first_scene(c: Campaign, place: str | None) -> str | None:
+    """A 📎 da primeira cena num domínio do PC (recado nº 37 B4; dante T000228: a servidão que o tratado do dia 21 já tinha
+    perdoado custou um retcon). Primeira = nenhum turno de jogo anterior pôs a cena num lugar do domínio."""
+    pc, chain = c.meta.get("player_character"), set(c.location_chain(place))
+    for rel in c.listdir("world/domains"):
+        d = c.load(rel)
+        places = domain_places(d)
+        if not chain & places or (c.faction(d.get("casa") or "") or {}).get("leader") != pc:
+            continue
+        if any(set(c.location_chain((t.get("scene") or {}).get("location"))) & places for t in scene_turns(c)):
+            return None
+        cal = c.universe.calendar()
+        deals = []
+        for t in d.get("tratados") or []:
+            y, s, day = cal_mod.from_absolute(cal, int(t["dia"])) if isinstance(t.get("dia"), int) else (None, None, None)
+            when = f"K{y} {cal.get('season_labels', {}).get(s, s)} {day}" if y is not None else "sem data"
+            deals.append(f"com {t.get('com')} ({when}): {t.get('termos')}")
+        return (f"📎 Primeira cena em {d.get('nome') or rel} (domínio do PC). Pauta aberta: {'; '.join(d.get('problemas_abertos') or []) or '—'}. "
+                f"Tratados: {' | '.join(deals) or 'nenhum'}. A primeira cena serve à fundação; o que um tratado resolveu vale desde "
+                f"a data dele (o povo que não sabe é ironia, não a condição de volta)")
+    return None
+
+
 def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[bool, str]]:
     """Quem carrega um tema no estado: local (nome e estado), NPC (perfil e o que quer), facção (agenda) e fato do lugar, com o
     trecho que casou; (está na cidade da cena, rótulo), os da cidade primeiro."""
@@ -384,6 +412,8 @@ def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[b
     for fid, f in c.factions().items():
         add(f.get("base"), f"{f.get('name')} ({fid})", f.get("agenda") or "")
     for f in c.load("world/facts.json", {"facts": []}).get("facts", []):  # o fato mora no lugar (ou com a pessoa) de que fala
+        if f.get("retracted"):  # a chapa e o escrivão desfeitos de Freixo (dante F0105, F0106) voltavam ao 🌑 (recado nº 37 B1)
+            continue
         where = [a if c.location(a) else (c.character(a) or {}).get("location") for a in f.get("about") or []]
         add(next(filter(None, where), None), f"fato {f.get('id')}", f.get("statement") or "")
     return sorted(found, key=lambda x: not x[0])

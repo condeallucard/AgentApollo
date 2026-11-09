@@ -37,7 +37,8 @@ class RelationshipTest(SandboxCase):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, state_changes=[
             op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", 1),
             op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "friendly"),
-            op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T000002", "change": 1, "why": "ela ajudou"})])
+            op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T000002", "change": 1, "why": "ela ajudou"})],
+                  narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
         self.reopen()
         edge = bond_of(self)
         self.assertEqual((edge["bond"], edge["attitude"]), (2, "friendly"))
@@ -55,7 +56,8 @@ class RelationshipTest(SandboxCase):
                             state_changes=[op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", 1)])
         # cair durante o skip pode (distância esfria), subir não
         self.play(intent={"type": "time.skip"}, time={"advance_minutes": 1440 * 30},
-                  state_changes=[op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", -1)])
+                  state_changes=[op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", -1)],
+                  narrative="Ação de teste.\n\n🤝 Bruno: afinidade → conhecido")
         self.assertEqual(bond_of(self)["bond"], 0)
 
     def test_npc_writes_only_its_own_relationships(self):

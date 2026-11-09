@@ -170,7 +170,8 @@ class TrajectoryAndTopicsTest(SandboxCase):
         rel = "relationships/npc_bruno.json"
         self.play(state_changes=[op("rules", "set", rel, "edges[to=pc_ana].bond", 2),
                                  op("rules", "append", rel, "edges[to=pc_ana].history", {"turn": "T", "change": 1, "why": "o pior dia"}),
-                                 op("gm", "set", "entities/characters/npc_bruno.json", "profile.topics", ["o moinho", "a colheita"])])
+                                 op("gm", "set", "entities/characters/npc_bruno.json", "profile.topics", ["o moinho", "a colheita"])],
+                  narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
         decide = {"npc": "npc_bruno", "decision": "ajuda no celeiro", "uses_knowledge": [], "perceived": []}
         self.assert_refused("TRAJECTORY_DUE", npc_decisions=[decide])
         st = self.c.load_copy("agent_state/npc_bruno.json")

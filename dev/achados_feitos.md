@@ -4,6 +4,25 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · recado nº 37 do Designer (dante T000222, T000225, T000228, T000230–T000231; autor) · **[DEV] a linha de
+  consequência, o tema que a lei do lugar proíbe, a outra face do 🌑 e o ecchi, o rótulo do gosto, a página seguinte** ·
+  **leva 119**. A: `CONSEQUENCE_LINE` no apply (vínculo de NPC para o PC que muda sem a linha 🤝 com o primeiro nome, a
+  recusa traz a linha pronta com os nomes de `bond_levels`; cast do PC com custo sem 💧, com a mana do primeiro antes ao
+  último depois). O cast de NPC não pede linha (0 turnos com cast só de NPC nas duas mesas). O turno `meta.*` avisa
+  `BOND_CHANGED` com o 🤝, e a skill `rpg-end-session` (passo 6) o mostra. B: `theme_holders` pula o fato retratado;
+  `clean_world.themes.<t>.law` liga o tema ao `laws.json` e, onde o `law_status` do lugar diz crime, a cena não conta para
+  esse tema; a lei `dominio:` vale na capital e nos povoados do `sentimento` (`domain_places`); a 📎 da primeira cena num
+  domínio do PC sai no `turn new` e no `turn add` que põe a cena lá (`domain_first_scene`); o `tail` do 🌑 diz "nem o que
+  tratado ou decisão aplicada já resolveu". C: cinco temas com `faces` e o `ecchi` (`after_scenes` 10, `zero_by_flags`);
+  o tema fora do config vale `present`; um 🌑 por cena (vence o mais atrasado, empate pela ordem das regras, o resto em
+  `theme_due` para a cena seguinte); a face sai em rodízio (`theme_face`) só sem portador no estado. Padrões medidos nas
+  duas mesas e corrigidos: `dote\b` casava com "sacerdote" e o dote nobre, `\bfurt` com a perícia Furtividade das linhas
+  🎲, "tosse" com a tosse de riso, e os nomes de raça (superd, meio-elfa, mestiço) contavam como preconceito. D:
+  `profile.desire.taste_words`; `TASTE_WORD` recusa a ficha de outro que o lote toca (build, body, outfit) e a prosa, e o
+  validate avisa a ficha velha; `TASTE_WORDS_MISSING` quando há taste; o recap e o 💗 dizem "nunca a palavra". E e as
+  trocas de texto: narration.md −23 bytes, content.md −15, a skill −3, como o recado. OOC da dante (B6, D4) e da klein em
+  `dev/ooc-pendente.md`. Visto e não mudado: "mata" (a floresta) casa com a violência, 3 turnos por mesa.
+
 - 2026-11-08 · dante_silbern/T000231–T000234 · **[DEV] recompensa esquecida até o jogador cobrar; o feito público sem
   `feat`; o tratado sem agenda** · **leva 118**. Causa: `rewards_due` só cobra depois de 7 dias ou 10 turnos de cena, e o
   `session review` não olhava recompensa; a sessão S0005 fechou com o feito S sem proposta. Feito: `rewards_due(early=True)`

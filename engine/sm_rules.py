@@ -547,8 +547,11 @@ def law_status(c: Campaign, theme: str, location: str | None) -> tuple[str | Non
         head, _, target = str(r.get("scope", "")).partition(":")
         if head == "reino":
             consider(target, lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
-        elif head == "dominio" and c.exists(f"world/domains/{target}.json"):
-            consider(c.load(f"world/domains/{target}.json").get("capital"), lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
+        elif head == "dominio" and c.exists(f"world/domains/{target}.json"):  # o domínio inteiro, não só a capital (recado nº 37 B3)
+            from .world import domain_places
+
+            for lid in domain_places(c.load(f"world/domains/{target}.json")):
+                consider(lid, lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
         elif head == "mundo":
             consider(chain[-1] if chain else "", lei["status"], f"world/table_rules.json#{r.get('id')}", 0)
     return (best[2], best[3]) if best else (None, "")

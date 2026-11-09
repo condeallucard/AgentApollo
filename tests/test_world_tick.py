@@ -222,7 +222,8 @@ class TickTest(SandboxCase):
         self.assertFalse(any("npc_carla" in p for p in self.advance(1)["world_tick"]["pending"]))
         self.play(state_changes=[op("rules", "set", "relationships/npc_carla.json", "edges[to=pc_ana].bond", least),
                                  op("rules", "append", "relationships/npc_carla.json", "edges[to=pc_ana].history",
-                                    {"turn": "T", "change": 1, "why": "teste"})])
+                                    {"turn": "T", "change": 1, "why": "teste"})],
+                  narrative="Carla sorri.\n\n🤝 Carla: afinidade → confiança")  # a linha da subida (recado nº 37 A)
         self.assertTrue(any("Iniciativa vencida: npc_carla" in p for p in self.advance(1)["world_tick"]["pending"]))
 
     def test_story_npc_without_schedule_takes_initiative_by_its_own_reason(self):
@@ -334,7 +335,7 @@ class TickTest(SandboxCase):
         com 20: violência nunca dispara; escravidão 7 na klein e 2 na dante. Narrar o tema zera o contador."""
         limit, rearm = (int(self.u.rules("narration")["clean_world"][k]) for k in ("after_scenes", "skip_rearm"))
         alarm = lambda res: [p for p in (res.get("world_tick") or {}).get("pending", []) if p.startswith("🌑 Mundo limpo")]  # noqa: E731
-        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": self._only("slavery")}})
         self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "world/locations/loc_vila.json", "state",
                                     "Vila de lavradores; no moinho, dois homens servem por dívida impagável ao moleiro")])
         quiet = [self.play(narrative="A vila acorda.") for _ in range(limit)]
@@ -354,6 +355,88 @@ class TickTest(SandboxCase):
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 2)
         self.play(narrative="A vila dorme.", theme_skip={"slavery": "a cena é no solar, longe do moinho e do mercado"})
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 3)
+
+    def _only(self, theme: str) -> dict:
+        """Um tema 'present' e o resto 'background': o tema fora do config vale 'present' (recado nº 37 C4)."""
+        return {k: ("present" if k == theme else "background") for k in self.u.rules("narration")["clean_world"]["themes"]}
+
+    def _clean(self, counts: dict, **turn) -> tuple[list[str], dict]:
+        """Um turno de cena pelo _clean_world_lines, com os contadores dados (o replay de 20 cenas fica para os testes acima)."""
+        from engine.apply import _clean_world_lines
+        from engine.errors import Report
+
+        ws = {"turns_since_theme": dict(counts), **turn.pop("ws", {})}
+        return _clean_world_lines(self.reopen(), {"narrative": "A vila acorda.", **turn}, True, ws, Report()), ws
+
+    def test_one_dark_theme_per_scene_with_a_face_and_the_ecchi_apart(self):
+        """Recado nº 37 C (autor, 2026-11-08): cinco temas da outra face; o tema fora do config vale 'present'; um 🌑 por cena
+        (vence o mais atrasado, o outro sai na cena seguinte); sem portador no estado, uma face como pergunta ao oráculo, em
+        rodízio; o ecchi tem vaga própria, lembra a cada 10 cenas e zera só pela flag (o rubor não zera)."""
+        cw = self.u.rules("narration")["clean_world"]
+        self.assertTrue({"desire_price", "poverty", "crime", "prejudice", "sickness", "ecchi"} <= set(cw["themes"]))
+        out, ws = self._clean({"poverty": 19, "crime": 19, "ecchi": 9})
+        dark = [x for x in out if x.startswith("🌑")]
+        self.assertEqual(len(dark), 1)
+        self.assertTrue(dark[0].startswith("🌑 Mundo limpo: pobreza e fome"))
+        self.assertIn(f"há aqui {cw['themes']['poverty']['faces'][0]}?", dark[0])
+        self.assertEqual(ws["theme_due"], ["crime"])
+        self.assertTrue(any(x.startswith("🌶️ ecchi de situação: 10 cenas") for x in out))
+        again, ws = self._clean(ws["turns_since_theme"], ws={k: ws[k] for k in ("theme_due", "theme_face")})
+        self.assertTrue([x for x in again if x.startswith("🌑")][0].startswith("🌑 Mundo limpo: crime"))  # a vez dele, na seguinte
+        self.assertEqual(ws["turns_since_theme"]["ecchi"], 11)
+        _, ws = self._clean({"ecchi": 9}, narrative="Ela cora; o rubor sobe ao rosto.")
+        self.assertEqual(ws["turns_since_theme"]["ecchi"], 10)
+        _, ws = self._clean({"ecchi": 9}, content_flags=["exposicao"])
+        self.assertEqual(ws["turns_since_theme"]["ecchi"], 0)
+        # o tema 'background' não conta; o novo nasce em 0 (sem retroativo, C5)
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"poverty": "background"}}})
+        _, ws = self._clean({})
+        self.assertNotIn("poverty", ws["turns_since_theme"])
+        self.assertEqual(ws["turns_since_theme"]["crime"], 1)
+
+    def test_theme_the_law_forbids_pauses_there_and_retracted_facts_carry_nothing(self):
+        """Recado nº 37 B (dante T000228): a chapa e o escrivão desfeitos (F0105, F0106) voltavam ao 🌑 de Freixo; a escravidão
+        conta cena em qualquer lugar, até onde a lei a faz crime; a lei de domínio só cobria a capital; e a primeira cena no
+        domínio não mostrava o tratado que já tinha perdoado os atrasados."""
+        import re as _re
+
+        from engine.campaign import Campaign
+        from engine.sm_rules import law_status
+        from engine.world import domain_first_scene, theme_holders
+
+        rx = _re.compile(self.u.rules("narration")["clean_world"]["themes"]["slavery"]["pattern"], _re.I)
+        c = self.reopen()
+        facts = c.load_copy("world/facts.json", {"facts": []})
+        facts["facts"].append({"id": "F9001", "statement": "Na praça da vila, a chapa da servidão por dívida", "about": ["loc_vila"],
+                               "domain": "world", "retracted": True})
+        c.write_now("world/facts.json", facts)
+        self.assertFalse([x for x in theme_holders(self.reopen(), rx, "loc_vila") if "F9001" in x[1]])
+        # o domínio do PC: a Vila é a capital e a Mata é um povoado do sentimento
+        self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "entities/factions/fac_guarda.json", "leader", PC)])
+        dom = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "populacao": 2500, "capital": "loc_vila", "casa": "fac_guarda",
+               "tesouro_copper": 0, "renda_estacao": 250000, "despesa_estacao": 100000, "prosperidade": "mediano",
+               "sentimento": {"loc_vila": {"aprovacao": 50, "devocao": 0}, "loc_mata": {"aprovacao": 50, "devocao": 0}},
+               "problemas_abertos": ["a ponte espera conserto"],
+               "tratados": [{"com": "pot_asura", "dia": START_DAY - 3, "termos": "perdoa aos moradores os atrasados", "obrigacoes": []}]}
+        self.play(intent={"type": "world.domain"}, state_changes=[create("rules", "world/domains/dom_vale.json", dom)])
+        first = domain_first_scene(self.reopen(), "loc_mata")
+        self.assertIn("Primeira cena em Vale", first)
+        self.assertIn("a ponte espera conserto", first)
+        self.assertIn("perdoa aos moradores os atrasados", first)
+        self.play(intent={"type": "world.domain"}, state_changes=[op("world", "set", "world/table_rules.json", "rules", [
+            {"id": "TR0001", "text": "O Vale nunca foi escravista", "scope": "dominio:dom_vale", "lei": {"tema": "escravidao", "status": "crime"}}])])
+        self.assertEqual(law_status(Campaign.open("teste"), "escravidao", "loc_mata")[0], "crime")  # o povoado, não só a capital
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {**self._only("slavery"), "violence": "present"}}})
+        self.play(narrative="A mata.", scene={"location": "loc_mata"})
+        self.assertIsNone(domain_first_scene(self.reopen(), "loc_vila"))  # a segunda cena no domínio não repete a 📎
+        counts = self.load("agent_state/world.json")["turns_since_theme"]
+        before = dict(counts)
+        self.play(narrative="As árvores de novo.")  # "mata" casa com a violência (mat(a|ou...)): o bosque não diz
+        counts = self.load("agent_state/world.json")["turns_since_theme"]
+        self.assertEqual(counts.get("slavery", 0), before.get("slavery", 0))  # pausado onde é crime
+        self.assertEqual(counts["violence"], before["violence"] + 1)  # o resto do Mundo Pleno conta igual
+        self.play(narrative="Ars.", scene={"location": "loc_ars"})
+        self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], before.get("slavery", 0) + 1)
 
     def test_theme_dose_is_present_or_background(self):
         """Recado nº 13 do Designer, decisão do autor (2026-11-02): o 'absent' tirava o tema do mundo, um dial no mundo
@@ -381,7 +464,7 @@ class TickTest(SandboxCase):
         self.assertEqual((rid, regional), ("cult_escravidao", True))
         self.assertIn("Asura:", text)
         self.assertNotIn("Norte do Central", text)
-        self.play(intent={"type": "meta.config"}, config={"content": {"themes": {"slavery": "present"}}})
+        self.play(intent={"type": "meta.config"}, config={"content": {"themes": self._only("slavery")}})
         quiet = [self.play(narrative="A vila acorda.") for _ in range(limit)]
         msg = alarm(quiet[-1])[0]
         self.assertIn("ninguém no estado em Vila de Teste", msg)

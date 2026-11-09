@@ -1,31 +1,22 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 118): o OOC da dante da leva 118 está no topo, para mandar; o da 117 foi enviado ao SESSÃO. A klein
-> segue com os dela (a leva 117 no topo da seção dela; a 118 não pede nada à klein).
+> 2026-11-08 (leva 119): o OOC da dante da leva 119 está no topo, para mandar; o da 118 foi aplicado pelo SESSÃO
+> (T000235–T000236, commit 4a5fad4f). A klein segue com os dela (a 119 no topo da seção dela).
 
-## dante_silbern: leva 118 (a enviar ao SESSÃO; o autor cola ou libera o envio)
+## dante_silbern: leva 119 (a enviar ao SESSÃO; o autor cola ou libera o envio)
 
 ```
-OOC: o engine mudou (leva 118, o achado da recompensa esquecida). Faça um turno meta.retcon e um meta.config, sem
-narrativa, e sirva o menu em aberto igual (o discurso do T000231).
-1. O session review agora tem a linha 🎁: todo feito da sessão sem recompensa nem data, mesmo dentro do prazo. No
-/salvar, proponha a recompensa ao jogador no rank do feito ou marque a data antes de fechar.
-2. Evento público do Dante (com public_summary) de importância 7+ com o feat em branco dá FEAT_UNMARKED no apply e no
-validate. A resposta é feat true com feat_rank, ou feat false. Hoje há três: E000259 (a chuva de Ars: o jogador já
-disse que não conta), E000374 e E000378 (as carcaças e as cabeças, que são a entrega do feito E000370). Turno
-meta.retcon:
-set event_amend '[{"event":"E000259","field":"feat","value":false,"reason":"o jogador decidiu que a chuva não conta"},{"event":"E000374","field":"feat","value":false,"reason":"entrega do feito E000370"},{"event":"E000378","field":"feat","value":false,"reason":"entrega do feito E000370"}]'
-3. Tratado novo agora lista as obrigações (tratados[].obrigacoes: {quem, o_que, schedule | sem_prazo}). A obrigação com
-prazo vira agendamento; sem a lista, o apply recusa (TREATY_OBLIGATIONS). O tratado com a Coroa só avisa. Turno
-meta.config: decida pelo papel World as datas que o estado não tem (o conserto da ponte, a chegada dos 40 guardas):
-agende as duas com turn add schedule (o turn add mostra o SCH novo) e, no mesmo turno ou no seguinte,
-op set world/domains/dom_vale_freixo.json 'tratados[0].obrigacoes' --from <arquivo> --by rules, com:
-[{"quem":"coroa_asura","o_que":"conserta a ponte de Freixo","schedule":"<SCH da ponte>"},
- {"quem":"coroa_asura","o_que":"perdoa os atrasados dos moradores","sem_prazo":"cumprida: vale desde o dia 21; o arauto anuncia no SCH0018"},
- {"quem":"coroa_asura","o_que":"os 40 guardas chegam ao Vale","schedule":"<SCH da chegada>"},
- {"quem":"coroa_asura","o_que":"40 guardas no Vale até os Quincy porem os seus, no máximo uma estação","schedule":"SCH0017"},
- {"quem":"fac_casa_silbern","o_que":"neutralidade na sucessão","sem_prazo":"enquanto Konrad viver"}]
-Acrescente outra obrigação do tratado que tenha prazo. Depois, o validate fica sem FEAT_UNMARKED e sem TREATY_OBLIGATIONS.
+OOC: o engine mudou (leva 119, o recado nº 37 do Designer). Um turno meta.config, sem narrativa, e sirva o menu em aberto igual.
+1. A lei do Lichtreich (palavra do autor, 2026-11-08: "o Lichtreich nunca foi escravista"). Grave a regra de mesa com o próximo id:
+op append world/table_rules.json rules '{"id":"TR000N","scope":"dominio:dom_vale_freixo","text":"O Lichtreich nunca foi escravista (palavra do autor, 2026-11-08)","lei":{"tema":"escravidao","status":"crime"}}' --by world
+Agora a lei de domínio vale no Vale inteiro (os cinco povoados), e ali a escravidão não conta para o 🌑: entra só como crime, por quem quebra a lei. O resto do Mundo Pleno segue no Vale (bordel, desejo pago, violência, tragédia). Os fatos retratados (F0104 a F0106) não aparecem mais como portadores.
+2. O rótulo do gosto. Grave no Dante:
+op set entities/characters/pc_dante.json profile.desire.taste_words '["extremamente grande"]' --by gm
+Daqui em diante o apply recusa a palavra na ficha de outro e na prosa (TASTE_WORD), e o recap e o 💗 mostram "nunca a palavra". No mesmo turno, reescreva as fichas que ainda a têm (o validate avisa TASTE_WORD em cada uma): Frida (build, body, outfit), Irma e Tália (build). A forma que já está ali fica ("pesados e altos, que a fazem andar com os ombros um pouco para trás"; "que o colete curto não consegue esconder"; "que o corpete de seda mal segura"); onde o tamanho só existia no rótulo, ele vira o volume contra a mão, o espaço que ocupa no tecido ou o peso no passo, de cada uma. O outfit diz a roupa, não o corpo: "cortado largo no peito" basta.
+3. Linhas de consequência: o apply agora recusa o turno de jogo em que um vínculo do NPC com o Dante muda sem a linha 🤝 (a recusa traz a linha pronta, "🤝 Frida: afinidade → confiança"), e o cast do Dante com custo sem a linha 💧. O "fica" (change 0) não pede linha. No /salvar, a revisão avisa BOND_CHANGED com cada 🤝 que mudou: mostre-as ao jogador no fechamento.
+4. O 🌑 ganhou a outra face do Mundo Pleno (desejo com preço, pobreza, crime, preconceito de raça, doença) e o ecchi de situação (🌶️, a cada 10 cenas, zera só pelas flags exposicao ou nudez; rubor não conta). Um 🌑 por cena. Sem portador no estado, o aviso traz uma face como pergunta ao oráculo ("há aqui …?"), nunca cena pronta. Os contadores novos começam em 0.
+5. Menu: o que é de um NPC (coisa, corpo, vida) se decide no turno, pelo dono, mesmo quando perguntam ao Dante; e duas opções com a mesma página seguinte são uma só.
+Depois, o validate fica sem TASTE_WORD nem TASTE_WORDS_MISSING.
 ```
 
 ## dante_silbern: leva 117 (enviado ao SESSÃO em 2026-11-08)
@@ -47,6 +38,15 @@ Todas as Artes nunca aparecem na prosa. Quando a cena os usar (ver técnica nova
 nomeie na prosa; não crie cena só para isso.
 Os dois [Design] (a linha 🤝 na prosa e o menu com a decisão do companheiro) ficam com o Designer. Siga a mesa de onde
 está (a S0005 abre com session open; sirva o menu em aberto igual).
+```
+
+## klein_caelwyn: leva 119 (colar na próxima vez que a mesa abrir)
+
+```
+OOC: o engine mudou (leva 119). Nada a gravar; só o que muda na condução.
+1. O apply recusa o turno de jogo em que um vínculo de NPC com o Klein muda sem a linha 🤝 (a recusa traz a linha pronta, "🤝 Liese: afinidade → confiança"), e o cast do Klein com custo sem a linha 💧. O "fica" não pede linha. No /salvar, a revisão avisa BOND_CHANGED: mostre cada 🤝 ao jogador no fechamento.
+2. O 🌑 ganhou a outra face do Mundo Pleno (desejo com preço, pobreza, crime, preconceito de raça, doença) e o ecchi de situação (🌶️, a cada 10 cenas, zera só pelas flags exposicao ou nudez). Um 🌑 por cena; sem portador, uma face como pergunta ao oráculo, nunca cena pronta. Os contadores novos começam em 0.
+3. Menu: o que é de um NPC se decide no turno, pelo dono, mesmo perguntado ao Klein; duas opções com a mesma página seguinte são uma só.
 ```
 
 ## klein_caelwyn: leva 117 (colar na próxima vez que a mesa abrir)

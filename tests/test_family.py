@@ -69,9 +69,11 @@ class FamilyTest(SandboxCase):
                                                         op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", why(1))])
         self.assert_refused("BOND_UNSOURCED", state_changes=[op("npc:npc_mirabel", "inc", rel, f"edges[to={PC}].bond", 1)])
         self.play(state_changes=[op("npc:npc_mirabel", "inc", rel, f"edges[to={PC}].bond", 1),
-                                 op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", why(1))])
+                                 op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", why(1))],
+                  narrative="Ação de teste.\n\n🤝 Mirabel: afinidade → confiança")
         self.play(state_changes=[op("npc:npc_mirabel", "inc", rel, f"edges[to={PC}].bond", -1),  # esfria com aviso, um passo
-                                 op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", dict(why(2), change=-1))])
+                                 op("npc:npc_mirabel", "append", rel, f"edges[to={PC}].history", dict(why(2), change=-1))],
+                  narrative="Ação de teste.\n\n🤝 Mirabel: confiança → afinidade")
 
     def test_bond_record_error_is_fixed_by_retcon_in_one_turn(self):
         """Achado klein_caelwyn T000075–T000078: o DM gravou 3 onde era 1, tentou corrigir num meta.ledger, levou BOND_JUMP e
@@ -164,7 +166,8 @@ class BondReviewTest(SandboxCase):
         self.assertIn("com o PC: vínculo 1 (afinidade) · revisto nunca · 2 cena(s) desde", text)
         rel = "relationships/npc_bruno.json"
         self.play(state_changes=[op("npc:npc_bruno", "inc", rel, f"edges[to={PC}].bond", 1),
-                                 op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", why(1))])
+                                 op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history", why(1))],
+                  narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
         text = "\n".join(npc_lines(self.reopen()))
         self.assertIn("vínculo 2 (confiança) · revisto T", text)
         self.assertIn("0 cena(s) desde", text)

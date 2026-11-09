@@ -531,3 +531,83 @@ def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) ->
                                         f"o corpo à mostra em parte (pano molhado ou transparente, roupa rasgada) é 'exposicao', "
                                         f"que confere a idade e o profile.body de quem fica exposto (exposed) "
                                         f"(rules/narration.json#scene_altitude.exposure_words)")
+
+
+def _has_line(text: str, mark: str, *words: str) -> bool:
+    """Uma linha da narração que começa com a marca (crase, citação ou negrito antes valem) e traz as palavras."""
+    return any(ln.lstrip(" `>*-_").startswith(mark) and all(w in ln for w in words) for ln in (text or "").splitlines())
+
+
+def bond_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
+    """Os vínculos de NPC para o PC que mudaram no lote: (primeiro nome, a linha 🤝 pronta). A aresta nova não é mudança."""
+    pc, levels = c.meta.get("player_character"), c.universe.rules("social").get("bond_levels") or {}
+    out = []
+    for rel, before in sorted(originals.items()):
+        if not rel.startswith("relationships/") or not isinstance(before, dict):
+            continue
+        old = next((e.get("bond") for e in before.get("edges") or [] if e.get("to") == pc), None)
+        new = next((e.get("bond") for e in (c.load(rel, {}) or {}).get("edges") or [] if e.get("to") == pc), None)
+        if isinstance(old, int) and isinstance(new, int) and old != new and 0 <= new <= 5:  # fora de 0–5 é do POST_STATE
+            npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
+            first = (((c.character(npc) or {}).get("profile") or {}).get("name") or npc).split()[0]
+            out.append((first, f"🤝 {first}: {levels.get(str(old), old)} → {levels.get(str(new), new)}"))
+    return out
+
+
+def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """A consequência mecânica numa linha no ponto da prosa (policies/narration.md §6.3), conferida para o vínculo que muda e o
+    feitiço do PC com custo (recado nº 37 A, decisão do autor de 2026-11-08). Medido: klein 6 subidas de vínculo em turno de
+    jogo e 0 linhas; casts do PC sem o 💧, dante 7 de 18 turnos, klein 3 de 11. O NPC que lança não pede linha: a mana dele
+    não é recurso do jogador (nas duas mesas, 0 turnos com cast só de NPC). O turno meta (a revisão do /salvar) não tem prosa:
+    o 🤝 sai como aviso, para o fechamento mostrá-lo (rpg-end-session, passo 6)."""
+    itype = str((turn.get("intent") or {}).get("type") or "")
+    if itype.startswith("creation."):
+        return
+    bonds = bond_changes(c, originals)
+    if itype.startswith("meta."):
+        for _, line in bonds:
+            rep.warn("BOND_CHANGED", f"{line}: o jogador não viu; mostre-a no fechamento (rpg-end-session, passo 6)")
+        return
+    text = turn.get("narrative") or ""
+    if not text or itype.startswith("world."):
+        return
+    for first, line in bonds:
+        if not _has_line(text, "🤝", first):
+            rep.error("CONSEQUENCE_LINE", f"o vínculo mudou e a narração não tem a linha: ponha «{line}» no ponto da prosa em que "
+                                          f"muda (policies/narration.md §6.3)")
+    pc = c.meta.get("player_character")
+    casts = [x for x in turn.get("casts") or [] if x.get("caster") == pc and (x.get("cost") or 0) > 0]
+    if casts and not _has_line(text, "💧"):
+        rep.error("CONSEQUENCE_LINE", f"feitiço com custo e a narração sem a linha da mana: ponha «💧 mana {casts[0].get('mana_before')} → "
+                                      f"{casts[-1].get('mana_after')}» no ponto da prosa em que ele sai (policies/narration.md §6.3)")
+
+
+def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O rótulo do gosto do PC (profile.desire.taste_words) nunca entra na ficha de outro nem na prosa (recado nº 37 D; o nº 31
+    tinha recusado o detector com 9 casos; com o formato da ficha já na leva 98, o rótulo seguiu: na dante, 13 de 18 frases
+    de grau com parte do corpo usam «extremamente grande», a palavra do gosto do Dante). Só a ficha que o lote tocou: a velha
+    se limpa pelo OOC, sem travar o turno de outra coisa."""
+    from .oracle import pc_desire
+
+    words = [str(w).lower() for w in (pc_desire(c) or {}).get("taste_words") or [] if str(w).strip()]
+    if not words or str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+        return
+    form = "o tamanho vira o que ele faz: o peso, o volume contra a mão, o tecido que estica ou cede, o passo; cada uma com o seu"
+    pc = c.meta.get("player_character")
+    for rel, before in sorted(originals.items()):
+        if not rel.startswith("entities/characters/") or rel.endswith(f"/{pc}.json"):
+            continue
+        old, new = ((before or {}).get("profile") or {}), ((c.load(rel, {}) or {}).get("profile") or {})
+        for key in ("build", "body", "outfit"):
+            text = str(new.get(key) or "")
+            hit = next((w for w in words if w in text.lower()), None)
+            if hit and text != str(old.get(key) or ""):
+                i = text.lower().index(hit)
+                rep.error("TASTE_WORD", f"{rel} profile.{key}: «…{text[max(0, i - 40):i + len(hit) + 30]}…» tem a palavra do gosto do PC "
+                                        f"(«{hit}»): {form} (rules/narration.json#portrait.grade_to_form)", rel)
+    prose = (turn.get("narrative") or "").lower()
+    hit = next((w for w in words if w in prose), None)
+    if hit:
+        i = prose.index(hit)
+        rep.error("TASTE_WORD", f"a narração tem a palavra do gosto do PC: «…{turn['narrative'][max(0, i - 40):i + len(hit) + 30]}…»; {form} "
+                                f"(rules/narration.json#portrait.grade_to_form)")

@@ -212,7 +212,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
     "name": "Rudi",
     "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar; o lugar pode ser criado no mesmo lote, e o appearance pode vir no lote seguinte, depois do 🎲
     "sex": "m",  // m ou f; outro (andrógino, sem sexo) pede "grammatical_gender": "m"|"f", o gênero da prosa (o 🫂 o mostra; SEX_TREATMENT_UNSET)
-    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador"},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add
+    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"]},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words nunca na ficha de outro nem na prosa (TASTE_WORD)
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,
     "origin": "native",
@@ -583,7 +583,9 @@ citou em `motive`; desempate: `priority`). Em cena, a linha da iniciativa traz o
 não intenção: a intenção é do momento e a próxima decisão a troca.
 `turns_since_theme` é do engine: por tema `present` do config, turnos de cena narrados sem ele; a cada
 `rules/narration.json#clean_world.after_scenes` o `apply` lista quem o carrega no estado ("Mundo limpo"); `theme_skips`
-conta os `theme_skip` seguidos de cada tema sem ele na prosa (o segundo avisa `THEME_SKIP_REPEAT`).
+conta os `theme_skip` seguidos de cada tema sem ele na prosa (o segundo avisa `THEME_SKIP_REPEAT`). O tema fora do config
+vale `present`; um 🌑 por cena (o mais atrasado), e `theme_due` guarda os que esperam a cena seguinte; `theme_face` é o
+rodízio das faces; o ecchi tem vaga própria e zera pela flag (`rules/narration.json#clean_world`, recado nº 37).
 `reward_deferred` guarda, por feito, o adiamento único da recompensa vencida: `{turn, day, reason}` (do campo `reward_deferred`
 do turno; `rules/rewards.json#overdue`).
 `fame_draw_last` é do engine: por região (ou `<nome>@<região>`), o dia da última semana em que o tick contou a fama que

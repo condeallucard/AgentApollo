@@ -83,10 +83,57 @@
     "doses": ["present", "background"],
     "note": "Tema 'present' em config.content.themes que não aparece na narração de after_scenes turnos de cena narrados seguidos: o apply lista quem o carrega no estado (local, NPC, facção, fato; os da cidade da cena primeiro) e, sem ninguém, o trecho do cânone da região da cena (a frase 'Região: …' do lugar mais perto na cadeia; sem ela, o resumo inteiro). O tema entra como quadro de fundo (uma frase do que o PC já vê, tirada de quem o carrega, sem fala dirigida ao PC, sem gancho e sem opção no menu: o painel de fundo do mangá) ou pela vontade de quem o carrega; nunca por cena solta, NPC que aparece só para sofrer diante do PC, opção que empurra o PC ao tema ou sermão (medo do autor: o engine forçar o que a história não explica). O GM pode registrar por que o tema não cabe na cena (turno: theme_skip.<tema> \"<motivo>\", por ex. o solar longe do mercado): o skip adia skip_rearm cenas, não zera, e só vale com alguém no estado que carregue o tema; sem ninguém e com o tema no cânone da região, é recusado (THEME_SKIP_NO_CARRIER: grave quem o carrega na cidade); o segundo skip seguido avisa (THEME_SKIP_REPEAT) e o terceiro é recusado (THEME_SKIP_LOOP; passa citando o oráculo do turno que disse NÃO ali); o skip num turno que não é cena narrada é recusado (THEME_SKIP_NO_SCENE: na dante, o do T000054 foi num world.tick e sumiu calado). Depois do limite, com ou sem quem o carregue, o aviso volta a cada skip_rearm cenas: ignorá-lo não compra outras 20 (recado nº 17 do Designer: na dante, gravar o carregador desligava o lembrete e o tema não entrou; na klein são 21 avisos em mais de 200 turnos, contra 7). Narrar o tema é a única coisa que zera. Medir por palavra induz a enfiar a palavra (decisão do autor, 2026-10-23): o skip mede o motivo, não a palavra. Recado nº 13 do Designer (2026-11-02): na dante os dois skips tinham motivo de cena ('ninguém em cena') e compravam 20 cenas cada. doses: o 'absent' saiu (tirava o tema do mundo; o Mundo Pleno não tem dial no mundo, gm_conduct.md §8); 'background' deixa o tema na borda. Em MT a escravidão é rede de gente (mercador, escravista, casa que compra), não instituição (canon cult_escravidao). Replay com 20: violência nunca dispara (maior intervalo 15 nas duas mesas); escravidão 7 na klein e 2 na dante; tragédia 4 e 0. Replay do skip que adia 5: a klein não muda (0 skips); na dante o 2º aviso viria 5 cenas depois do skip (T000035), não 26; avisar a cada 5 depois do 20 daria 21 avisos na klein contra 7 (ruído, descartado)",
     "themes": {
-      "slavery": {"label": "escravidão", "pattern": "escrav|cativ[oa]s?\\b|coleira|selo de obedi[êe]ncia|leil[ãa]o de|mercad\\w+ de (gente|escrav)|servid[ãa]o por d[íi]vida|d[íi]vida impag[áa]vel|vendid[oa]s? como"},
+      "slavery": {"label": "escravidão", "law": "escravidao", "pattern": "escrav|cativ[oa]s?\\b|coleira|selo de obedi[êe]ncia|leil[ãa]o de|mercad\\w+ de (gente|escrav)|servid[ãa]o por d[íi]vida|d[íi]vida impag[áa]vel|vendid[oa]s? como"},
       "violence": {"label": "violência", "pattern": "sangue|sangr|feri[dm]|mat(a|ou|ar|aram)\\b|morto|morta|cad[áa]ver|tortur|forca\\b|enforc|execu[çc]"},
-      "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"}
-    }
+      "tragedy": {"label": "tragédia", "pattern": "luto|enterr|t[úu]mulo|vi[úu]v[oa]|[óo]rf[ãa]o|morreu|morreram|perdeu (o|a) (filh|pai|m[ãa]e|marido|mulher)"},
+      "desire_price": {"label": "desejo com preço", "pattern": "bordel|bord[ée]is|cortes[ãa]|casa de prazer|prostitu|meretri|rameira|cafet[ãa]|amante\\b|patr[ãa]o\\w* .{0,80}(cama|quarto|demit|despedi)|(criad|empregad|camareir)\\w* .{0,80}(cama|quarto d[oa] (patr|senhor)|demit|despedi)", "faces": [
+        "a criada contratada para servir que o patrão quer: ela cede porque ele ameaça pô-la na rua e a família vive do salário; ou o desejo é dos dois e vira escândalo quando a esposa descobre",
+        "a criada grávida mandada embora sem a paga do mês",
+        "o criado ou cavalariço que a senhora da casa chama ao quarto e que não pode dizer não sem perder o lugar",
+        "a casa de prazer por dentro: a dívida com a casa que nunca fecha, a cafetina que fica com a metade, o cliente que bate e paga a mais para ninguém falar",
+        "o favor na cama como moeda: o guarda que libera a carroça, o mestre de guilda que dá o contrato, o senhorio que perdoa o aluguel",
+        "a filha adulta casada com o velho rico para pagar a dívida da casa",
+        "a amante mantida, e a esposa que sabe e se cala pela casa"]},
+      "poverty": {"label": "pobreza e fome", "pattern": "mendig|fome\\b|faminto|famint|esmola|casebre|barraco|mis[ée]ri|andrajo|sopa dos pobres", "faces": [
+        "o mendigo da escadaria do templo",
+        "a família que come o pão dormido e vende a cadeira no inverno",
+        "a criança que carrega água ou rouba fruta para o irmão",
+        "a viúva que vende o anel do marido; o velho que o inverno leva",
+        "a fila da sopa dos pobres, maior quando o pão sobe",
+        "o aventureiro que voltou aleijado e pede na porta da guilda",
+        "o pai que bebe a paga da semana e a dívida de jogo que cai na casa"]},
+      "crime": {"label": "crime", "pattern": "ladr[ãa]o|ladr[õo]es|\\broub|\\bfurt(o|a|ou|ar|aram|ado)s?\\b|contraband|suborn|propina|batedor de|assalt|agiota|extors|gangue|quadrilha|pelourinho|sem julgamento", "faces": [
+        "o batedor de carteira da feira; o ladrão de cavalos",
+        "o agiota que quebra dedos, e a dívida que passa ao filho",
+        "o guarda subornado; o juiz comprado",
+        "o contrabando na ponte ou no porto",
+        "a gangue que cobra proteção das bancas e põe fogo na que não paga",
+        "o poder acima da lei: a carruagem do nobre que atropela e não para, o castigo no pelourinho sem julgamento, o coletor que leva a semente junto com o imposto",
+        "onde a lei proíbe a escravidão: o traficante escondido, a carroça fechada que passa de noite"]},
+      "prejudice": {"label": "preconceito de raça", "pattern": "sangue (sujo|de dem)|imund[oa]s? (mesti|demon|bestia|superd|elf)|herege|ca[çc]ad\\w* de dem|aberra[çc][ãa]o|n[ãa]o (serv|vend|atend|aceit)\\w* (a |para |os |as )?(demon|elf|an[õo]|bestia|mesti|superd)", "faces": [
+        "a loja que não vende ao mestiço de demônio, ou vende pelo dobro",
+        "a mãe que puxa o filho para longe do cabelo verde ou da lança de três pontas",
+        "o templário de Milis que pede o selo de quem tem traço de demônio",
+        "o bestial que paga mais pelo quarto e dorme no estábulo",
+        "o meio-elfo que não é aceito pelos elfos nem pelos humanos",
+        "o anão chamado de ladrão de mina; a piada que a taverna inteira ri"]},
+      "sickness": {"label": "doença e peste", "pattern": "doen[çc]a|doente|febre|peste\\b|praga\\b|lepr|enferm|curandeir|contagi|tosse (seca|de sangue|que n[ãa]o para)", "faces": [
+        "a febre do bairro baixo, que o mago de cura não visita",
+        "a casa marcada com a cruz de giz, e a família que ninguém visita",
+        "o curandeiro que cobra o que a família não tem",
+        "a tosse do inverno nos velhos e nas crianças",
+        "o aventureiro com a ferida que apodrece porque a poção é cara",
+        "o gado que adoece, e a aldeia que culpa o forasteiro"]},
+      "ecchi": {"label": "ecchi de situação", "after_scenes": 10, "zero_by_flags": ["exposicao", "nudez"], "faces": [
+        "a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)",
+        "o banho: a casa de banhos de horário misto, a porta errada, a fonte termal sem divisória",
+        "a queda: a escada ou o tropeço que derruba alguém por cima, com a roupa fora do lugar",
+        "o calor: a aventureira que tira a armadura e fica de camisa encharcada de suor, a forja, a cozinha",
+        "o vento ou o aperto: a saia que sobe, a costura que estoura, o corpete que não fecha",
+        "a troca de roupa: a cortina que não fecha, a costureira tirando a medida",
+        "o povo sem o pudor humano: a bestial adulta no cio, a raça que se banha no rio sem cerimônia"]}
+    },
+    "note_37": "Recado nº 37 do Designer (autor, 2026-11-08). C: cinco temas da outra face (desire_price, poverty, crime, prejudice, sickness) e o ecchi de situação; o tema que falta em config.content.themes vale 'present' (o Mundo Pleno não tem dial no mundo), e o contador nasce em 0 (sem retroativo). Um 🌑 por cena: vence o tema mais atrasado e os outros esperam a cena seguinte (theme_due); o ecchi tem vaga própria, zera só pelas flags zero_by_flags (rubor e retrato não) e lembra a cada after_scenes. A face (rodízio) sai só sem portador no estado: é pergunta ao mundo pelo oráculo, nunca cena pronta. Padrões medidos nas duas mesas: saíram 'dote' (casava com 'sacerdote' e com o dote de casamento nobre), 'furt' solto (a perícia Furtividade nas linhas 🎲), 'tosse' solta (a tosse de riso), e os nomes de raça no preconceito ('superd', 'meio-elfa' e 'mestiço' são retrato, não preconceito). B2: 'law' liga o tema ao tema de rules/laws.json; onde o law_status do lugar da cena diz crime, a cena não conta para esse tema (os outros contam igual) e o tema ali entra pelo crime"
   },
   "soundtrack": {
     "source": "rpg_adaptation (autor, recado nº 28, 2026-11-06); recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder grande: todos ouvem')",
