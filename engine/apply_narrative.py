@@ -785,8 +785,11 @@ def check_desire_body(c: Campaign, turn: dict, rep: Report, originals: dict) -> 
         old = (before or {}).get("profile") or {}
         if _body_text(new) != _body_text(old) or new.get("desire_match") != old.get("desire_match"):
             touched.add(rel.rsplit("/", 1)[-1].removesuffix(".json"))
+            # a altura acrescentada ao build (o texto velho inteiro dentro do novo) não é retrato novo: avisa (recado nº 39 G4)
+            grown = before is not None and new.get("desire_match") == old.get("desire_match") and new.get("chest") == old.get("chest") \
+                and all(str(old.get(k) or "") in str(new.get(k) or "") for k in BODY_TEXT)
             if why := wrong(new):
-                rep.error("DESIRE_BODY_MISMATCH", f"{rel}: {why} (rules/social.json#pc_desire)", rel)
+                (rep.warn if grown else rep.error)("DESIRE_BODY_MISMATCH", f"{rel}: {why} (rules/social.json#pc_desire)", rel)
     for npc in sorted(_in_scene(c, turn) - touched) if _play_turn(turn) else []:
         if why := wrong((c.character(npc) or {}).get("profile") or {}):
             rep.warn("DESIRE_BODY_MISMATCH", f"{npc} aparece e {why}: grave o corpo na faixa (rules/social.json#pc_desire)")

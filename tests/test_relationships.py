@@ -165,6 +165,14 @@ class DesireTest(SandboxCase):
         self.assertEqual(born("npc_greta", 60, BODY), [])
         self.assertIn("DESIRE_BODY_MISMATCH", born("npc_frida", 6, BODY))  # o SIM sem a palavra (recado nº 39 I)
         self.assertNotIn("DESIRE_BODY_MISMATCH", born("npc_anke", 6, label))  # o SIM leva o rótulo
+        vera = character("npc_vera", name="Vera", birth=(425, "verao", 3))  # a ficha antiga SIM sem a palavra (dante: Irma, Tália, Vera)
+        vera["profile"].update(desire_match="SIM", build="alta e cheia")
+        self.reopen().write_now("entities/characters/npc_vera.json", vera)
+        res = self.play(intent={"type": "meta.retcon"}, state_changes=[op("gm", "set", "entities/characters/npc_vera.json", "profile.build",
+                                                                           "1,80 m, alta e cheia", reason="retcon:autor:a altura")])
+        self.assertIn("DESIRE_BODY_MISMATCH", [w["code"] for w in res["warnings"]])  # só a altura: aviso (recado nº 39 G4)
+        self.assert_refused("DESIRE_BODY_MISMATCH", intent={"type": "meta.retcon"}, state_changes=[
+            op("gm", "set", "entities/characters/npc_vera.json", "profile.build", "1,80 m, magra", reason="retcon:autor:outro corpo")])
         scene = {"present": [PC, "npc_greta"]}
         self.assert_refused("DESIRE_LINE_UNSHOWN", scene=scene, narrative="Greta serve o pão.")
         self.play(scene=scene, narrative="Greta serve o pão.\n\n💗 Greta: d100 60 contra 30% → NÃO")
