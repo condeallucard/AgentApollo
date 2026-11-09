@@ -16,17 +16,11 @@
 
 ## Próximo passo
 
-**Recado nº 39 aplicado na leva 123 e conferido** (09/11; resumo em `design/recado-dev.md`): diff A–I, −313 bytes,
-129 testes dos arquivos tocados passam, validate da dante limpo; a Magda nova e a Greta SIM no T000261. Os 7 [Design]
-foram para o `dev/achados_feitos.md`. Sobra na dante (avisos, viram recusa quando a ficha for tocada): o build da
-Magda sem comparação (`TASTE_WORD_BARE`) e Irma, Tália e Vera, SIM sem a palavra do gosto nem `chest`
-(`DESIRE_BODY_MISMATCH`). A linha do OOC foi dada ao autor em 09/11, sem número nem objeto no peito, para ele colar
-com o OOC da leva 123. **Recado nº 40 liberado e mandado ao DEV em 09/11** (o peito copiado da ficha, achados
-1402818b; `PORTRAIT_COPY`, a régua só na ficha, sem `chest.objects`, as 8 fichas por OOC; −194 bytes). O autor: se o
-DEV discordar, manda mensagem ao Designer; se concordar, segue. Depois: conferir e mover os 2 achados. **A mesa está
-parada e o autor não colou nada:** depois do "pronto", ler o OOC do DEV, juntar a linha das 4 fichas (ajustada à regra
-nova) e mandar ao autor um OOC só, pronto para colar. Medir: a
-recompensa sai no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela).
+**Recados nº 39 e nº 40 aplicados (levas 123 e 124) e conferidos** (09/11; resumo em `design/recado-dev.md`). Os 7 + 2
+achados foram para o `dev/achados_feitos.md`. O OOC único das levas 123 e 124 está com o autor (na conversa do DEV, com a
+linha das 4 fichas dentro). A mesa está parada, e o autor cola o OOC quando voltar. Resto pequeno: o `TASTE_WORD_BARE`
+ainda pede «comparação». Medir na dante: a recompensa no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela);
+o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 
 **Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
 saldos (narration.md −23, content.md −15, skill −3); test_consequence_lines 5, test_world_tick 52 e test_narration 44
