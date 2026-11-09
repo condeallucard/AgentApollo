@@ -4,6 +4,7 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · dante_silbern (autor) · **[Design] o retrato do gosto ficou robotizado** · **recado nº 38, leva 120**. Respondido pelas Partes B e C: as quatro perguntas no `profile.chest` (tamanho e aréolas com comparação), o `TASTE_WORD_REPEAT` na prosa, as famílias de traço sem exemplo literal (a recusa sugere as duas menos usadas), o `PORTRAIT_COMMON` e as trocas de texto do retrato (sai "a roupa que cede ou repuxa" e os exemplos da prosa). Conferido pelo Designer: diff contra o recado e test_temperament_traits 10, test_narration 44 e test_consequence_lines 6 passando. A medir numa sessão da dante.
 - 2026-11-08 · recado nº 38 do Designer (dante T000240; autor) · **[DEV] a palavra do gosto volta, o peito pelas quatro
   perguntas, o traço único por famílias, o temperamento e a guarda de cada NPC** · **leva 120**. Responde ao [DEV] do
   TASTE_WORD (T000240). A: `TASTE_WORD` sai; `TASTE_WORD_BARE` recusa na ficha nova ou tocada a frase com o rótulo sem
