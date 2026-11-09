@@ -588,10 +588,10 @@ class NarrationAuditTest(SandboxCase):
         res = self.play(menu=MENU, narrative=clean, player_input="espero")
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
-    def test_portrait_family_refuses_and_chest_comparison_varies(self):
-        """Recado nº 39 B (dante: cicatriz em 10 de 19 fichas; a mão de um homem em 8 de 8 peitos; a aréola da curtidora 'como
-        casca de carvalho' e da vendedora de cebola 'como casca de cebola roxa'): a ficha nova de famílias acima de 1/4 da
-        mesa é recusada (PORTRAIT_COMMON); o objeto da comparação repetido e a comparação pelo ofício avisam."""
+    def test_portrait_family_refuses_and_chest_office_warns(self):
+        """Recado nº 39 B (dante: cicatriz em 10 de 19 fichas; a aréola da curtidora 'como casca de carvalho' e da vendedora de
+        cebola 'como casca de cebola roxa'): a ficha nova de famílias acima de 1/4 da mesa é recusada (PORTRAIT_COMMON); a
+        comparação pelo ofício avisa. O objeto repetido na mesa não avisa mais (recado nº 40 A: o aviso empurrava para outro)."""
         c = self.reopen()
         hand = dict(CHEST, size="cada um maior que a mão aberta de um homem", areolae="largas como uma moeda, rosadas")
         for i in range(8):
@@ -605,12 +605,46 @@ class NarrationAuditTest(SandboxCase):
             return dict(intent={"type": "meta.ledger"}, state_changes=[create("rules", f"entities/characters/{cid}.json", npc)])
         self.assert_refused("PORTRAIT_COMMON", **born("npc_elsa", ["sarda no nariz", "cicatriz na mão"], dict(hand)))
         res = self.play(**born("npc_elsa", ["anel de cobre no polegar", "voz rouca de fumo"], dict(hand)))
-        self.assertIn("CHEST_COMPARISON_COMMON", [w["code"] for w in res["warnings"]])
+        self.assertNotIn("CHEST_COMPARISON_COMMON", [w["code"] for w in res["warnings"]])
         res = self.play(**born("npc_anke", ["mãos manchadas de casca de carvalho", "voz grave"],
                                dict(CHEST, size="cada um do tamanho de uma tigela funda", areolae="como casca de carvalho molhada")))
-        codes = [w["code"] for w in res["warnings"]]
-        self.assertIn("PORTRAIT_OFFICE", codes)
-        self.assertNotIn("CHEST_COMPARISON_COMMON", codes)
+        self.assertIn("PORTRAIT_OFFICE", [w["code"] for w in res["warnings"]])
+
+    def test_portrait_copy_refuses_the_sheet_the_last_scene_and_the_ruler(self):
+        """Recado nº 40 B (o autor, 2026-11-09: «25 cm» e «melões pequenos» não geram visual; o vício é repetir a mesma coisa):
+        a prosa reescreve o corpo a cada cena. PORTRAIT_COPY recusa 5+ trechos de 5 palavras iguais à ficha (a Liesel do
+        T000259 da dante, 12, descrita antes do nome), iguais às frases do corpo dela na última aparição e a régua (cm) na
+        prosa; na primeira aparição da adulta SIM, só os seios nomeados (PORTRAIT_FIRST_LOOK). Os dois parágrafos do DEV
+        (fixture, nunca regra) passam."""
+        c = self.reopen()
+        liesel = character("npc_liesel", name="Liesel", location="loc_vila", birth=(410, "verao", 3), body="pele clara")
+        liesel["profile"].update(desire_match="SIM", build=(
+            "1,72 m, magra de cintura e de ombros largos de quem puxou arado; seios pesados e altos, que tomam a frente inteira "
+            "do corpete de couro amarrado, que ele mal segura, e que balançam no passo comprido dela pelo sulco; quadril estreito"),
+            chest=dict(CHEST, shape="altos e pesados, de base larga, que tomam a frente inteira do corpete de couro amarrado e "
+                                    "balançam no passo comprido dela pelo sulco",
+                       size="extremamente grandes para o corpo magro de lavradora: cada um passa da mão aberta de um homem, e "
+                            "as duas mãos juntas não cobrem um só"))
+        c.write_now("entities/characters/npc_liesel.json", liesel)
+        meet = dict(intent={"type": "social.talk", "targets": ["npc_liesel"]}, menu=MENU, mentions=[PC, "npc_liesel"],
+                    scene={"present": [PC, "npc_bruno", "npc_carla", "npc_liesel"]})
+        t259 = ("Uma mulher para junto da capela, de uns 40 anos. É meia-elfa, de 1,72 m. É magra de cintura e larga de ombros, "
+                "de quem puxou arado. Os seios, altos e pesados, de base larga, extremamente grandes para o corpo magro de "
+                "lavradora, tomam a frente inteira do corpete de couro amarrado, que mal os segura: cada um passa da mão aberta "
+                "de um homem. Liesel não sorri.")
+        sun = ("Liesel, de uns 40 anos e 1,72 m, para junto da capela. O vestido foi cortado para uma mulher menor. Do pescoço "
+               "à cintura, a lã é obrigada a fazer uma curva que a costureira não previu: os botões do peito esticam as casas. "
+               "Os seios são altos e largos, tomam o peito dela de um braço ao outro, e quando ela se curva para pegar a caneca "
+               "o pano desce junto, pesado, e demora um instante para assentar.")
+        dark = ("Liesel volta à noite. Sem o corpete, eles descem e se abrem para os lados. A lareira pega só a borda de cada um, "
+                "uma meia-lua laranja na pele, e o resto fica no escuro; quando ela respira, a sombra entre os dois se fecha e abre.")
+        end = "\n\n" + MENU_TXT
+        self.assert_refused("PORTRAIT_FIRST_LOOK", narrative="Liesel, de uns 40 anos e 1,72 m, não sorri." + end, **meet)
+        self.assert_refused("PORTRAIT_COPY", narrative=t259 + end, **meet)
+        self.assert_refused("PORTRAIT_COPY", narrative=sun.replace("tomam o peito", "uns 25 cm cada, tomam o peito") + end, **meet)
+        self.play(narrative=sun + end, **meet)
+        self.assert_refused("PORTRAIT_COPY", narrative="Liesel volta. " + sun.split(". ", 1)[1] + end, **meet)
+        self.play(narrative=dark + end, **meet)
 
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30

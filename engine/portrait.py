@@ -45,8 +45,8 @@ def chest_missing(c: Campaign, prof: dict) -> str:
     if empty:
         return f"com profile.chest sem {', '.join(empty)}"
     loose = [k for k in spec.get("compared") or [] if not compared(c, chest.get(k))]
-    return (f"com profile.chest.{' e .'.join(loose)} sem comparação (do tamanho de quê; a medida, ou os menos usados na mesa: "
-            f"{least_objects(c)})") if loose else ""  # sem molde fixo: o «do tamanho de» virava a mão de todas (recado nº 39 B)
+    # sem sugerir objeto: a lista empurrava o Mestre para a fruta e a moringa (recado nº 40 A)
+    return f"com profile.chest.{' e .'.join(loose)} sem régua (cm ou mãos, e a proporção no corpo dela)" if loose else ""
 
 
 # ---------------------------------------------------------------- as famílias do traço (recado nº 38 C)
@@ -124,19 +124,6 @@ def _chest(prof: dict) -> dict:
     return prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
 
 
-def chest_objects(c: Campaign, prof: dict) -> set[str]:
-    """Os objetos da comparação no chest.size e no chest.areolae (portrait.chest.objects: a mão, o copo, a moeda…)."""
-    text = R.fold(f"{_chest(prof).get('size') or ''} {_chest(prof).get('areolae') or ''}")
-    return {o for o in (_portrait(c).get("chest") or {}).get("objects") or [] if re.search(rf"\b{re.escape(o)}", text)}
-
-
-def least_objects(c: Campaign, n: int = 2, skip: str | None = None) -> str:
-    """Os n objetos de comparação menos usados nos peitos da mesa: a sugestão do BODY_MISSING em vez de um molde fixo."""
-    used = Counter(o for cid, ch in c.characters().items() if cid != skip for o in chest_objects(c, ch.get("profile") or {}))
-    objs = list((_portrait(c).get("chest") or {}).get("objects") or [])
-    return ", ".join(f"«{o}» ({used[o]})" for o in sorted(objs, key=lambda o: (used[o], objs.index(o)))[:n])
-
-
 CMP_PHRASE = re.compile(r"\b(?:como|cor de|tamanho de|largura de|feito|que nem)\s+(?=((?:[a-z]+ ?){1,4}))")  # sem consumir
 GLUE = {"uma", "um", "os", "as", "de", "do", "da", "dos", "das", "que", "bem", "mais", "muito", "num", "numa",
         "ponta", "lado", "borda", "meio"}  # shortcut: lista curta de palavras de liga e de corpo; crescer se o aviso der falso
@@ -151,20 +138,10 @@ def office_words(prof: dict) -> set[str]:
 
 
 def chest_warnings(c: Campaign, cid: str, ch: dict) -> list[tuple[str, str]]:
-    """(código, motivo) do peito da ficha nova ou tocada: o objeto que já está em mais de common_share das fichas com chest
-    (variar, não proibir; o autor: «pode usar isso, mas tá começando a usar em todas») e a comparação pelo ofício."""
-    spec = _portrait(c).get("trait_families") or {}
-    share, need = float(spec.get("common_share") or 0), int(spec.get("min_sheets") or 0)
-    prof = ch.get("profile") or {}
+    """(código, motivo) do peito da ficha nova ou tocada: a comparação pelo ofício. O objeto repetido na mesa deixou de
+    avisar (recado nº 40 A: o aviso empurrava para outro objeto, e objeto não é descrição)."""
     out = []
-    sheets = [x for k, x in c.characters().items() if k != cid and _chest(x.get("profile") or {})]
-    if share and sheets and len(sheets) + 1 >= max(need, 1):  # a mesa com a própria ficha
-        for o in sorted(chest_objects(c, prof)):
-            n = sum(1 for x in sheets if o in chest_objects(c, x.get("profile") or {}))
-            if n / len(sheets) > share:
-                out.append(("CHEST_COMPARISON_COMMON", f"a comparação «{o}» já está em {n} de {len(sheets)} peitos da mesa; varie: "
-                                                       f"{least_objects(c, skip=cid)}"))
-    if hit := office_words(prof):
+    if hit := office_words(ch.get("profile") or {}):
         out.append(("PORTRAIT_OFFICE", f"a comparação do corpo usa «{', '.join(sorted(hit))}», que também está nas marcas: o corpo "
                                        f"se compara por medida e coisa comum, nunca pelo ofício"))
     return out
@@ -287,9 +264,101 @@ def check_portrait_touched(c: Campaign, turn: dict, rep: Report, originals: dict
             for code, why in chest_warnings(c, who, ch):
                 rep.warn(code, f"{who}: {why} (rules/narration.json#portrait.chest; recado nº 39 B)", rel)
         if new.get("chest") != old.get("chest") and (miss := body_missing(c, ch)):
-            rep.error("BODY_MISSING", f"{who} {miss}: o peito pelas quatro perguntas (tamanho com comparação, cor com referência, "
+            rep.error("BODY_MISSING", f"{who} {miss}: o peito pelas quatro perguntas (tamanho pela régua, cor com referência, "
                                       f"forma e relevo, o que fazem) (rules/narration.json#portrait.chest)", rel)
         if new.get("marks") != old.get("marks") and portrait_applies(c, ch):
             for why in common_warnings(c, who, ch):
                 rep.warn("PORTRAIT_COMMON", f"{who}: {why}; varie, de outra família: {least_used(c, skip=who)} "
                                             f"(rules/narration.json#portrait.trait_families)", rel)
+
+
+# ---------------------------------------------------------------- a prosa reescreve a cada cena (recado nº 40 B)
+def _grams(text: str, n: int) -> set[tuple]:
+    w = re.findall(r"[a-z0-9]+", R.fold(text or ""))
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def _body_split(c: Campaign, turn: dict) -> tuple[dict[str, list[str]], list[str]]:
+    """As frases do corpo (portrait.copy.body: seio, peito, aréola…) de cada pessoa do turno, fora das linhas de procedência,
+    e todas as do turno. A frase é de quem foi nomeado por último antes dela, até a janela (window) ou o nome de outra
+    pessoa. shortcut: a descrição que vem antes do nome fica com quem foi nomeado antes (a Magda do T000259 cai na Pernida);
+    se isso esconder cópia, ancorar também pelo «uma mulher» da apresentação."""
+    from .narration import _prose
+    from .validate import portrait_applies
+
+    spec = _portrait(c).get("copy") or {}
+    body, win = re.compile(spec.get("body") or r"(?!)"), int(spec.get("window") or 0)
+    text = R.fold("\n\n".join(_prose(turn.get("narrative") or "")))
+    people = {w: ch for w in people_of(c, turn) if (ch := c.character(w)) and portrait_applies(c, ch)}
+    marks = sorted((m.start(), w) for w, ch in people.items() for n in _names(ch) for m in re.finditer(rf"\b{re.escape(n)}\b", text))
+
+    def split(chunk: str) -> list[str]:
+        return [x for x in re.split(r"(?<=[.;:!?])\s+", chunk) if body.search(x)]
+
+    out: dict[str, list[str]] = {}
+    for k, (at, w) in enumerate(marks):
+        end = next((p for p, o in marks[k + 1:] if o != w), len(text))
+        out.setdefault(w, []).extend(x for x in split(text[at:min(end, at + win)]) if x not in out.get(w, []))
+    return out, split(text)
+
+
+def _past_appearances(c: Campaign, turn: dict, who: str, n: int, scan: int) -> list[dict]:
+    """As n últimas aparições narradas dela antes deste turno. A cena desfeita por um meta.retcon logo depois não conta:
+    o turno refeito a repete de propósito (dante T000130→T000132 e T000228→T000230, klein T000093→T000095).
+    shortcut: qualquer meta.retcon logo depois desconta a cena; se um retcon que não refaz vier a esconder repetição, ler o motivo."""
+    names = [r for r in sorted(c.listdir("turns")) if r < f"turns/{turn.get('turn')}.json"][-(scan + 1):]  # só os de antes
+    loaded = [c.load(r) for r in names]
+    out = []
+    for k in range(len(loaded) - 1, -1, -1):
+        t = loaded[k]
+        nxt = loaded[k + 1] if k + 1 < len(loaded) else {}
+        if t.get("status") != "applied" or not t.get("narrative") or str((t.get("intent") or {}).get("type") or "").startswith("meta."):
+            continue
+        if str((nxt.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
+            continue
+        if who in people_of(c, t):
+            out.append(t)
+            if len(out) >= n:
+                break
+    return out
+
+
+def copy_hits(c: Campaign, turn: dict) -> list[tuple[str, str]]:
+    """(pessoa, motivo) do PORTRAIT_COPY: as frases do corpo dela na prosa com refuse_at+ trechos de gram palavras iguais
+    à ficha (build, body, chest) ou às frases do corpo dela nas últimas aparições, ou com a régua (cm, mm). Medido nas duas
+    mesas (1.122 janelas): a língua dá de 0 a 4 trechos; a cópia e a repetição, de 6 a 15. A cópia da ficha olha todas as
+    frases do corpo do turno, porque a apresentação vem antes do nome (a Liesel do T000259): 5 trechos da ficha dela são dela."""
+    from .validate import portrait_applies
+
+    spec = _portrait(c).get("copy") or {}
+    n, limit = int(spec.get("gram") or 5), int(spec.get("refuse_at") or 0)
+    if not limit or not turn.get("narrative"):
+        return []
+    ruler, out = re.compile(spec.get("ruler") or r"(?!)"), []
+    mine_all, every = _body_split(c, turn)
+    seen = set().union(set(), *(_grams(x, n) for x in every))
+    for who in sorted(people_of(c, turn)):
+        ch = c.character(who) or {}
+        if not portrait_applies(c, ch):
+            continue
+        prof = ch.get("profile") or {}
+        sheet = _grams(" ".join([str(prof.get("build") or ""), str(prof.get("body") or "")] + [str(v or "") for v in _chest(prof).values()]), n)
+        if len(seen & sheet) >= limit:
+            out.append((who, f"{len(seen & sheet)} trechos de {n} palavras iguais à ficha"))
+        mine = set().union(set(), *(_grams(x, n) for x in mine_all.get(who, [])))
+        for t in _past_appearances(c, turn, who, int(spec.get("appearances") or 0), int(spec.get("scan_turns") or 0)) if mine else []:
+            got = mine & set().union(set(), *(_grams(x, n) for x in _body_split(c, t)[0].get(who, [])))
+            if len(got) >= limit:
+                out.append((who, f"{len(got)} trechos de {n} palavras iguais ao corpo dela no {t['turn']}"))
+                break
+    if num := next((x for x in every if ruler.search(x)), None):  # a régua vale para o turno: a frase pode vir antes do nome
+        out.append(("", f"a régua da ficha na prosa («{num[:80]}»)"))
+    return out
+
+
+def check_copy(c: Campaign, turn: dict, rep: Report) -> None:
+    """A prosa reescreve o corpo a cada cena (rules/narration.json#portrait.copy e .reappearance; recado nº 40 B)."""
+    for who, why in copy_hits(c, turn):
+        name = ((c.character(who) or {}).get("profile") or {}).get("name") or who or "a prosa"
+        rep.error("PORTRAIT_COPY", f"{name}: {why}: o corpo pela luz, pela roupa, pelo gesto e pelo olhar desta cena, sem "
+                                   f"copiar a ficha nem a última cena, e sem a régua (rules/narration.json#portrait.reappearance)")

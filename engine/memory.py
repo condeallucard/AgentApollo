@@ -331,8 +331,8 @@ def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
 def never_words(desire: dict) -> str:
     """O rótulo do gosto, marcado onde o Mestre lê o gosto: no recap e no 💗 (recado nº 37 D3; nº 38 A: volta, sem repetir)."""
     words = desire.get("taste_words") or []
-    return (f" (o rótulo {', '.join(f'«{w}»' for w in words)}: só ao lado da forma, uma vez por pessoa no trecho; o tamanho "
-            f"com comparação e o que só ela tem)") if words else ""
+    return (f" (o rótulo {', '.join(f'«{w}»' for w in words)}: só ao lado da forma, uma vez por pessoa no trecho; a forma "
+            f"e o que só ela tem)") if words else ""
 
 
 def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:

@@ -154,24 +154,24 @@
       "rosto": "forma, sobrancelha, olhos e boca",
       "maos": "como são e o que fazem",
       "corpo": "profile.build: a altura em metro e a silhueta (músculo e gordura; cintura contra ombros e quadris; 'forte de trabalho' não é 'de academia'), sem deformar por ofício; o grau em forma, metáfora só ao lado dela",
-      "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho com comparação, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa",
+      "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho pela régua, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa",
       "roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda; a roupa vem só do outfit, o appearance e o build não vestem",
       "marcas": "profile.marks: 2+ detalhes só dela, de famílias diferentes (trait_families), nenhum obrigatório; cicatriz e sarda com motivo, adorno pela cultura; família acima de 1/4 da mesa: recusa"
     },
     "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) vêm com forma: o peso, o volume, como se move com o passo e a respiração, o que se vê dele; o rótulo do gosto pode estar na ficha ao lado da forma e na prosa de vez em quando, nunca no lugar dela",
-    "reappearance": "na reaparição, o que mudou (luz, roupa do dia, gesto, cansaço, o que o corpo faz agora) e uma marca; nunca o build copiado de novo",
+    "reappearance": "a cada cena, o corpo pela luz, roupa, gesto e olhar, e uma marca; sem copiar a ficha nem a última cena, sem a régua (PORTRAIT_COPY)",
     "prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o traço preso ao que ela faz agora); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
     "test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
     "apparent_age_base_lifespan": 80,
     "chest": {
-      "source": "recado nº 38 B do Designer (2026-11-08; o autor: 'Aréola é como? É de que cor?'; na dante, 'aréolas largas e redondas' em 4 de 5 fichas do gosto)",
-      "fields": {"shape": "forma e relevo", "size": "tamanho com comparação variada (palmo, cm, mãos, copo, fruta), nunca pelo ofício", "areolae": "aréolas: tamanho com comparação, cor com referência, forma e relevo", "nipples": "mamilos: tamanho, cor, relevo, o que fazem"},
+      "source": "recado nº 38 B do Designer (2026-11-08; o autor: 'Aréola é como? É de que cor?'; na dante, 'aréolas largas e redondas' em 4 de 5 fichas do gosto); nº 40 (2026-11-09: 'não gera visual')",
+      "fields": {"shape": "forma e relevo", "size": "a régua do Mestre (cm ou mãos) e a proporção no corpo dela, nunca pelo ofício", "areolae": "aréolas: largura pela régua, cor com referência, forma e relevo", "nipples": "mamilos: tamanho, cor, relevo, o que fazem"},
       "compared": ["size", "areolae"],
-      "objects": ["mao", "palmo", "cm", "copo", "caneca", "tigela", "pires", "moeda", "melao", "laranja", "maca", "pera", "odre", "moringa", "bilha", "cantaro"],
-      "rule": "profile.chest {shape, size, areolae, nipples} na NPC do filtro do BODY_MISSING, ao lado do profile.body (prosa livre): o campo vazio e o tamanho sem comparação são recusados na ficha nova e na tocada, e avisados na que aparece; nada de lista de palavras proibidas"
+      "rule": "profile.chest {shape, size, areolae, nipples} na NPC do filtro do BODY_MISSING, ao lado do profile.body (prosa livre): o campo vazio e o tamanho sem régua são recusados na ficha nova e na tocada, e avisados na que aparece; nada de lista de palavras proibidas"
     },
     "comparison": ["\\b(?:d|n)[oa]s?\\s+(?:tamanho|largura|grossura|altura|comprimento|volume)\\s+d", "\\b(?:maior|menor|mais|menos)(?:es)?\\s+(?:\\w+\\s+)?(?:que|do que)\\b", "\\bcomo\\s+(?:um|uma|o|a|os|as|dois|duas|tres)\\b", "\\d+\\s*(?:cm|mm|dedos?|palmos?|polegadas?)\\b", "\\b(?:um|uma|dois|duas|tres|meio|meia)\\s+(?:dedos?|palmos?|maos?|polegadas?)\\b", "\\b(?:cabem?|enchem?|transbordam?|ultrapassam?|sobram?)\\b[^,;]{0,30}\\bmaos?\\b"],
-    "comparison_note": "o tamanho com comparação (recado nº 38 B): 'do tamanho de', 'da largura de', 'maior que', 'como uma', a medida; sem acento (o engine dobra o texto)",
+    "comparison_note": "a régua da ficha (recado nº 38 B), nunca na prosa; sem acento (o engine dobra o texto)",
+    "copy": {"source": "recado nº 40 B do Designer (2026-11-09); medido nas duas mesas: 0–3 trechos iguais é a língua, a cópia vai de 5 a 10", "gram": 5, "refuse_at": 5, "window": 1500, "appearances": 3, "scan_turns": 80, "body": "\\b(seio|peito|areol|mamil|quadri|cintur|coxa|ventre)", "ruler": "\\d+\\s*(cm|mm)\\b|centimetro|milimetro"},
     "trait_families": {
       "source": "recado nº 38 C do Designer (2026-11-08; o autor: 'nem toda NPC tem um sinal ou pinta nos peitos'; na dante, cicatriz em 10 de 19 fichas com marcas, 5 'fina e branca', e sarda em 6, de onde a recusa do PORTRAIT_MARKS dava o exemplo)",
       "families": {

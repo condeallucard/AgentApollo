@@ -8,7 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
-from .portrait import FAMILY_WARNING, chest_warnings, common_warnings, height_of, least_used, same_family
+from .portrait import FAMILY_WARNING, check_copy, chest_warnings, common_warnings, height_of, least_used, same_family
 from .validate import apparent_age_missing, body_missing, marks_ok, outfit_ok, portrait_applies
 
 
@@ -453,8 +453,8 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
         if body_missing(c, c.character(who) or {}):  # recado nº 36, na mesma volta: a NPC do gosto do PC nasce com o body
             rep.error("BODY_MISSING", f"{who} {body_missing(c, c.character(who) or {})}: NPC adulta de um sexo do "
                                       f"profile.desire.attracted_to do PC nasce com profile.body (pele, ventre, pelos; pele sem "
-                                      f"marca também é resposta) e profile.chest {{shape, size, areolae, nipples}}: tamanho com "
-                                      f"comparação, cor com referência, forma e relevo, o que fazem; o build fica vestido "
+                                      f"marca também é resposta) e profile.chest {{shape, size, areolae, nipples}}: tamanho pela "
+                                      f"régua, cor com referência, forma e relevo, o que fazem; o build fica vestido "
                                       f"(rules/narration.json#portrait.chest)")
     for who in sorted(in_scene - first - present):
         ch = c.character(who) or {}
@@ -467,7 +467,7 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
                                        f"comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)")
         if body_missing(c, ch):  # a ficha cresce no turno em que ela aparece; o build fica vestido
             rep.warn("BODY_MISSING", f"{who} aparece {body_missing(c, ch)}: grave o corpo sob a roupa (profile.body; profile.chest "
-                                     f"com as quatro perguntas: tamanho com comparação, cor com referência, forma e relevo, o que "
+                                     f"com as quatro perguntas: tamanho pela régua, cor com referência, forma e relevo, o que "
                                      f"fazem) e tire-o do build (rules/narration.json#portrait.chest)")
     for who in sorted(first | (in_scene - present)):
         ch = c.character(who) or {}
@@ -591,6 +591,8 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     looks = [m for m in introduced if m in here and m not in before] if c.meta.get("player_character") in here else []
     check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
     check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
+    if _play_turn(turn):
+        check_copy(c, turn, rep)  # o corpo reescrito a cada cena, sem a ficha nem a última cena (recado nº 40 B)
     from .narration import name_vocab, unregistered_names
 
     names = unregistered_names(turn.get("narrative") or "", name_vocab(c)) if turn.get("narrative") else []
@@ -846,10 +848,9 @@ HEIGHT_SAID = re.compile(r"\d[,.]\d{1,2}\s?m\b|\bmais alt|\bmais baix|\baltura\b
 
 def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
     """A primeira aparição da pessoa adulta com o PC traz a idade e a altura na prosa (recado nº 39 A: na dante, a idade saía
-    em 9 de 30 e a altura em 8); na adulta do gosto (desire_match SIM), também o tamanho com comparação e a forma do
-    profile.chest. A janela é de 900 caracteres a partir da primeira menção pelo nome (PORTRAIT_FIRST_LOOK)."""
-    from .portrait import compared
-
+    em 9 de 30 e a altura em 8); na adulta do gosto (desire_match SIM), também os seios nomeados. A janela é de 900
+    caracteres a partir da primeira menção pelo nome (PORTRAIT_FIRST_LOOK). Comparação e palavra da ficha não se cobram mais:
+    empurravam a cópia (recado nº 40 B; a qualidade fica com a regra e com o PORTRAIT_COPY)."""
     if not _play_turn(turn):
         return
     text = str(turn.get("narrative") or "")
@@ -862,11 +863,8 @@ def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
         win = low[at:at + 900]
         need = [w for w, rx in (("a idade (número ou faixa; na raça que vive mais, a real e a aparente)", AGE_SAID),
                                 ("a altura (metro, ou comparada à do PC)", HEIGHT_SAID)) if not rx.search(win)]
-        chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
-        if str(prof.get("desire_match") or "").startswith("SIM") and chest:
-            words = {w for w in re.findall(r"\w{5,}", R.fold(f"{chest.get('size')} {chest.get('shape')}"))}
-            if not compared(c, win) or not words & set(re.findall(r"\w{5,}", win)):
-                need.append("o peito pelo profile.chest (o tamanho com a comparação e a forma)")
+        if str(prof.get("desire_match") or "").startswith("SIM") and prof.get("chest") and not re.search(r"\bseios?\b", win):
+            need.append("os seios (pela luz, pela roupa e pelo gesto da cena; a régua fica na ficha)")
         if need:
             rep.error("PORTRAIT_FIRST_LOOK", f"{npc} aparece pela primeira vez com o PC e a prosa não traz {'; '.join(need)} "
                                              f"(rules/narration.json#portrait.slots; recado nº 39 A)")

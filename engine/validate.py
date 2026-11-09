@@ -978,7 +978,7 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
                                        f"(rules/narration.json#portrait)", "scene.json")
         if body_missing(c, ch):  # recado nº 36: o corpo sob a roupa do gosto do PC, com aréolas e mamilos
             rep.warn("BODY_MISSING", f"{who} está em cena {body_missing(c, ch)}: grave o corpo sob a roupa (profile.body; "
-                                     f"profile.chest com as quatro perguntas: tamanho com comparação, cor com referência, forma e "
+                                     f"profile.chest com as quatro perguntas: tamanho pela régua, cor com referência, forma e "
                                      f"relevo, o que fazem) (rules/narration.json#portrait.chest)",
                      "scene.json")
         if portrait_applies(c, ch) and apparent_age_missing(c, ch):
