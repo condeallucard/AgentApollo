@@ -16,7 +16,7 @@
 
 ## Próximo passo
 
-**Recado nº 39 em rascunho** (09/11, `design/recado-dev.md`): os 7 [Design] abertos, idade e altura no retrato, a nova
+**Recado nº 39 liberado pelo autor** (09/11, `design/recado-dev.md`): os 7 [Design] abertos, idade e altura no retrato, a nova
 Magda (28 anos, SIM excepcional, fetiche no Rei com exibicionismo só para ele, sem guarda, sem ciúme) e o peito das
 8 fichas. Autorização única do autor: o DEV escreve na dante só neste recado (Parte G, por `meta.retcon`). Espera o OK
 do autor; depois, avisar o autor e mandar ao DEV. Depois da leva: tirar os 7 [Design] do `dev/achados.md`.

@@ -4,7 +4,7 @@
 > (`git log -- design/recado-dev.md`; o resumo do nº 38 está em `f6c9d797:design/recado-dev.md`, o texto inteiro em
 > `e2628cae:design/recado-dev.md`) e no `dev/achados_feitos.md`.
 
-## Nº 39 — RASCUNHO (2026-11-09), espera o OK do autor
+## Nº 39 — liberado pelo autor (2026-11-09)
 
 Os sete [Design] abertos do `dev/achados.md`, o [DEV] do corpo contra o 💗 (o DEV o passou ao Designer), duas anotações do autor (idade e altura; a nova Magda) e o pedido do
 autor de reescrever o peito das 8 fichas da dante.
@@ -157,7 +157,7 @@ apply a cobra na narração, como as outras linhas de consequência.
 
 **Medido na dante (23 fichas com `desire_match`):**
 - Pela palavra do gosto (`taste_words`: "extremamente grande") no `build` ou no `chest`, 6 fichas destoam da faixa. A
-  Greta tem NÃO (excepcional) e a palavra; a Parte G2 resolve. Frida, Irma, Tália e Vera têm SIM e Wanda tem SIM
+  Greta tem NÃO (excepcional) e a palavra; o corpo dela fica, por decisão do autor, e a Parte G2 troca só o campo. Frida, Irma, Tália e Vera têm SIM e Wanda tem SIM
   (excepcional), todas sem a palavra. Vera ("muito grandes") e Wanda ("enorme") estão no grau, só com outra palavra;
   Irma, Tália e Frida ficam no meio. Os dois casos do achado (Anke "pequenos", Liesel "médios") já foram corrigidos no
   T000255.
@@ -238,8 +238,10 @@ olhar dele, e o campo já diz isso.
 Gunda, Kurt e da própria Magda (T000259). Vira "vinte e oito anos, seis anos governanta" no mesmo retcon. A prosa do
 T000259 ganha errata pelo caminho de sempre.
 
-**G2. Greta (`npc_greta`):** `desire_match` → `SIM` (autor, TR0008, T000255). A TR0008 fica cumprida: o campo deixa de
-contradizer a narração.
+**G2. Greta (`npc_greta`):** `desire_match` → `SIM` (autor, TR0008, T000255). **O corpo dela não muda.** O dado deu
+NÃO (excepcional) e o Mestre a narrou com o gosto no T000249. Foi erro do Mestre, mas o autor decidiu que fica assim
+porque já está na história (autor, 2026-11-09). Só o campo passa a seguir a narração, e a TR0008 fica cumprida. Fica no
+log o dado D000304 e a troca.
 
 **G3. O peito das outras 7 fichas** (pedido do autor no achado da mão de um homem). Cada uma tem medida diferente e
 descrição além dela. A mão de um homem fica numa só, a Greta. O dado do 💗 de cada uma não muda. Campos que não estão
