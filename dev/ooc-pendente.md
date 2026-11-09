@@ -1,23 +1,6 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 119): o OOC da dante da leva 119 está no topo, enviado ao SESSÃO; o da 118 foi aplicado pelo SESSÃO
-> (T000235–T000236, commit 4a5fad4f). A klein segue com os dela (a 119 no topo da seção dela).
-
-## dante_silbern: leva 119 (enviado ao SESSÃO em 2026-11-08; apagar quando ele confirmar o validate)
-
-```
-OOC: o engine mudou (leva 119, o recado nº 37 do Designer). Um turno meta.config, sem narrativa, e sirva o menu em aberto igual.
-1. A lei do Lichtreich (palavra do autor, 2026-11-08: "o Lichtreich nunca foi escravista"). Grave a regra de mesa com o próximo id:
-op append world/table_rules.json rules '{"id":"TR000N","scope":"dominio:dom_vale_freixo","text":"O Lichtreich nunca foi escravista (palavra do autor, 2026-11-08)","lei":{"tema":"escravidao","status":"crime"}}' --by world
-Agora a lei de domínio vale no Vale inteiro (os cinco povoados), e ali a escravidão não conta para o 🌑: entra só como crime, por quem quebra a lei. O resto do Mundo Pleno segue no Vale (bordel, desejo pago, violência, tragédia). Os fatos retratados (F0104 a F0106) não aparecem mais como portadores.
-2. O rótulo do gosto. Grave no Dante:
-op set entities/characters/pc_dante.json profile.desire.taste_words '["extremamente grande"]' --by gm
-Daqui em diante o apply recusa a palavra na ficha de outro e na prosa (TASTE_WORD), e o recap e o 💗 mostram "nunca a palavra". No mesmo turno, reescreva as fichas que ainda a têm (o validate avisa TASTE_WORD em cada uma): Frida (build, body, outfit), Irma e Tália (build). A forma que já está ali fica ("pesados e altos, que a fazem andar com os ombros um pouco para trás"; "que o colete curto não consegue esconder"; "que o corpete de seda mal segura"); onde o tamanho só existia no rótulo, ele vira o volume contra a mão, o espaço que ocupa no tecido ou o peso no passo, de cada uma. O outfit diz a roupa, não o corpo: "cortado largo no peito" basta.
-3. Linhas de consequência: o apply agora recusa o turno de jogo em que um vínculo do NPC com o Dante muda sem a linha 🤝 (a recusa traz a linha pronta, "🤝 Frida: afinidade → confiança"), e o cast do Dante com custo sem a linha 💧. O "fica" (change 0) não pede linha. No /salvar, a revisão avisa BOND_CHANGED com cada 🤝 que mudou: mostre-as ao jogador no fechamento.
-4. O 🌑 ganhou a outra face do Mundo Pleno (desejo com preço, pobreza, crime, preconceito de raça, doença) e o ecchi de situação (🌶️, a cada 10 cenas, zera só pelas flags exposicao ou nudez; rubor não conta). Um 🌑 por cena. Sem portador no estado, o aviso traz uma face como pergunta ao oráculo ("há aqui …?"), nunca cena pronta. Os contadores novos começam em 0.
-5. Menu: o que é de um NPC (coisa, corpo, vida) se decide no turno, pelo dono, mesmo quando perguntam ao Dante; e duas opções com a mesma página seguinte são uma só.
-Depois, o validate fica sem TASTE_WORD nem TASTE_WORDS_MISSING.
-```
+> 2026-11-08 (leva 119): os OOC da dante das levas 118 e 119 foram aplicados pelo SESSÃO (T000235–T000236 e T000240). A klein segue com os dela (a 119 no topo da seção dela).
 
 ## dante_silbern: leva 117 (enviado ao SESSÃO em 2026-11-08)
 
