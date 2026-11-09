@@ -21,8 +21,9 @@
 foram para o `dev/achados_feitos.md`. Sobra na dante (avisos, viram recusa quando a ficha for tocada): o build da
 Magda sem comparação (`TASTE_WORD_BARE`) e Irma, Tália e Vera, SIM sem a palavra do gosto nem `chest`
 (`DESIRE_BODY_MISMATCH`). A linha do OOC foi dada ao autor em 09/11, sem número nem objeto no peito, para ele colar
-com o OOC da leva 123. Aberto: a crítica à proposta do DEV sobre o peito copiado da ficha (achados 1402818b), o
-recado nº 40 se o autor liberar. Medir: a
+com o OOC da leva 123. **Recado nº 40 liberado e mandado ao DEV em 09/11** (o peito copiado da ficha, achados
+1402818b; `PORTRAIT_COPY`, a régua só na ficha, sem `chest.objects`, as 8 fichas por OOC; −194 bytes). O autor: se o
+DEV discordar, manda mensagem ao Designer; se concordar, segue. Depois: conferir e mover os 2 achados. Medir: a
 recompensa sai no turno do feito (o DEV mediu 15 de 16 turnos antigos sem ela).
 
 **Recado nº 37 aplicado na leva 119 (`1a8b079a`) e conferido** (08/11): o diff bate com as Partes A–E e com os
