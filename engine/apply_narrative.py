@@ -8,6 +8,7 @@ from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .world import bond_npcs, bond_with_pc
+from .portrait import common_warnings, least_used, same_family
 from .validate import apparent_age_missing, body_missing, marks_ok, outfit_ok, portrait_applies
 
 
@@ -106,6 +107,73 @@ def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
         ch = c.character(npc)
         if ch and interest_roll(c, npc, ch, draw=False) == {}:
             rep.error("INTEREST_ROLL_OVERRIDE", f"{npc} está em cena com o PC e ainda não tem o dado do interesse: monte o turno {how}")
+
+
+TEMPER_PATHS = ("profile.temperament", "profile.guard")
+
+
+def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
+    """O temperamento e a guarda da NPC são os do dado do engine (rules/social.json#npc_temperament; recado nº 38 D), como o
+    pc_interest. A que já teve cena íntima gravada não rola: o Mestre os grava pelo que a mesa mostrou. A ficha criada sem o
+    turn add (sem o dado) rola na primeira cena com o PC. Roda antes das operações."""
+    from .dice import read_log
+    from .oracle import intimate_history, temperament_roll
+
+    rule = c.universe.rules("social").get("npc_temperament") or {}
+    if not rule:
+        return
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
+    how = "pelo turn new ou turn add, que rolam e gravam os dois antes da prosa (rules/social.json#npc_temperament)"
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        if not rel.startswith("entities/characters/"):
+            continue
+        npc, value, r = rel.rsplit("/", 1)[-1].removesuffix(".json"), o.get("value"), None
+        if o.get("op") == "create" and isinstance(value, dict) and not c.exists(rel):
+            prof = value.get("profile") or {}
+            if prof.get("temperament") is None and prof.get("guard") is None:
+                continue  # sem o dado na criação: rola na primeira cena com o PC
+            r = temperament_roll(c, npc, value, draw=False, new=True)
+            if (prof.get("temperament"), prof.get("guard")) != ((r or {}).get("temperament"), (r or {}).get("guard")):
+                rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.temperament/guard {prof.get('temperament')!r}/{prof.get('guard')!r}, "
+                                                       f"e o dado do engine deu {(r or {}).get('temperament')!r}/{(r or {}).get('guard')!r}: "
+                                                       f"crie a ficha {how}")
+        elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
+                o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
+            r = log.get(npc)
+            key = str(o.get("path") or "").removeprefix("profile.")
+            if r and o.get("path") in TEMPER_PATHS and r.get(key) == value:
+                continue
+            if not r and o.get("path") in TEMPER_PATHS and intimate_history(c, npc) and \
+                    value in (rule.get("temperaments") if key == "temperament" else rule.get("guards") or {}):
+                continue  # a que já teve cena íntima: pelo que a mesa mostrou, sem dado (recado nº 38 D9)
+            rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.{key or 'temperament'} é do dado do engine "
+                                                   f"({(r or {}).get(key)!r}); o Mestre só o grava, pelo que a mesa mostrou, na NPC que "
+                                                   f"já teve cena íntima e nunca rolou")
+
+
+def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """Com guarda, profile.guard_line (como o temperamento aparece com ela); com fetiche, profile.fetish (qual). Cobrados no
+    turno de jogo que grava os dois (recado nº 38 D4; o turn add deixa pendente o lote que acabou de rolar) e, no ponto de
+    uso, na cena com desejo de quem ainda não os tem (o dado que saiu num turno meta, o OOC de mesa, não trava o OOC)."""
+    def need(prof: dict) -> list[str]:
+        return (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
+                if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
+            + (["profile.fetish (qual)"] if prof.get("temperament") == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
+
+    intent = turn.get("intent") or {}
+    rolled = [] if str(intent.get("type") or "").startswith("meta.") else [
+        str(o.get("file")) for o in turn.get("state_changes") or [] if str(o.get("file") or "").startswith("entities/characters/")
+        and (o.get("op") == "create" or o.get("path") in TEMPER_PATHS)]
+    if set(turn.get("content_flags") or []) & {"romance", "intimidade", "sexual"}:
+        rolled += [f"entities/characters/{w}.json" for w in [*(intent.get("targets") or []), *(turn.get("content_participants") or [])]]
+    for rel in dict.fromkeys(rolled):
+        prof = (c.load(rel, {}) or {}).get("profile") or {}
+        miss = need(prof)
+        if miss and prof.get("temperament"):
+            npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
+            rep.error("TEMPERAMENT_LINE", f"{npc}: {prof.get('temperament')} com guarda {prof.get('guard')}: grave {' e '.join(miss)} "
+                                          f"neste turno; costuma ser o traço único dela (rules/social.json#npc_temperament)", rel)
 
 
 def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
@@ -320,31 +388,39 @@ def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
              and (o.get("op") == "create" or str(o.get("path", "")) == "stub")}
     present = set(c.load("scene.json", {}).get("present") or [])
     for who in sorted(first):  # a ficha nasce desenhável: 2 marcas só dela (rules/narration.json#portrait; recado nº 31)
-        if portrait_applies(c, c.character(who) or {}) and not marks_ok(c.character(who) or {}):
-            rep.error("PORTRAIT_MARKS", f"{who}: NPC adulto nasce com profile.marks, 2 ou mais detalhes que só essa pessoa tem "
-                                        f"(\"marks\": [\"sardas miúdas no dorso do nariz\", \"pinta junto ao canto esquerdo da boca\"]); "
-                                        f"o build com o grau em forma, sem a palavra do gosto (rules/narration.json#portrait)")
+        ch = c.character(who) or {}
+        if portrait_applies(c, ch) and (not marks_ok(ch) or same_family(c, ch)):  # sem exemplo literal: a Hilda copiou o dele (recado nº 38 C)
+            rep.error("PORTRAIT_MARKS", f"{who}: NPC adulto nasce com profile.marks, 2 ou mais detalhes que só essa pessoa tem, "
+                                        + (f"de famílias diferentes (as {len(ch['profile']['marks'])} são de {same_family(c, ch).replace('_', ' ')}); "
+                                           if marks_ok(ch) else "de famílias diferentes, nenhuma obrigatória; ")
+                                        + f"as menos usadas na mesa: {least_used(c, skip=who)} (rules/narration.json#portrait.trait_families)")
+        if portrait_applies(c, ch):  # variar, não proibir: a imagem e a família que dominam a mesa (recado nº 38 C6)
+            for why in common_warnings(c, who, ch):
+                rep.warn("PORTRAIT_COMMON", f"{who}: {why}; varie, de outra família: {least_used(c, skip=who)} "
+                                            f"(rules/narration.json#portrait.trait_families)")
         if portrait_applies(c, c.character(who) or {}) and not outfit_ok(c.character(who) or {}):  # na mesma volta das marcas
             rep.error("OUTFIT_MISSING", f"{who}: NPC adulto nasce com profile.outfit, o que veste agora (peças, material, cor, "
                                         f"comprimento e calçado: \"outfit\": \"avental de couro sobre vestido de lã parda até a canela; "
                                         f"tamancos\"); o appearance e o build ficam só com o corpo (rules/narration.json#portrait)")
         if body_missing(c, c.character(who) or {}):  # recado nº 36, na mesma volta: a NPC do gosto do PC nasce com o body
             rep.error("BODY_MISSING", f"{who} {body_missing(c, c.character(who) or {})}: NPC adulta de um sexo do "
-                                      f"profile.desire.attracted_to do PC nasce com profile.body, "
-                                      f"o corpo sob a roupa (pele; peito: aréolas com tom, largura e forma, mamilos com tom e "
-                                      f"tamanho; ventre, pelos, marcas escondidas; o grau em forma); o build fica vestido "
-                                      f"(rules/narration.json#portrait)")
+                                      f"profile.desire.attracted_to do PC nasce com profile.body (pele, ventre, pelos; pele sem "
+                                      f"marca também é resposta) e profile.chest {{shape, size, areolae, nipples}}: tamanho com "
+                                      f"comparação, cor com referência, forma e relevo, o que fazem; o build fica vestido "
+                                      f"(rules/narration.json#portrait.chest)")
     for who in sorted(in_scene - first - present):
         ch = c.character(who) or {}
         if portrait_applies(c, ch) and not marks_ok(ch):  # a ficha antiga cresce no turno em que a pessoa aparece
-            rep.warn("PORTRAIT_MARKS", f"{who} aparece sem profile.marks: grave 2 detalhes que só essa pessoa tem e narre a "
-                                       f"reaparição pelo que mudou (rules/narration.json#portrait)")
+            rep.warn("PORTRAIT_MARKS", f"{who} aparece sem profile.marks: grave 2 detalhes que só essa pessoa tem, de famílias "
+                                       f"diferentes (as menos usadas na mesa: {least_used(c, skip=who)}), e narre a reaparição pelo "
+                                       f"que mudou (rules/narration.json#portrait.trait_families)")
         if portrait_applies(c, ch) and not outfit_ok(ch):  # recado nº 33: a migração é gradual, pela aparição
             rep.warn("OUTFIT_MISSING", f"{who} aparece sem profile.outfit: grave o que veste agora (peças, material, cor, "
                                        f"comprimento, calçado) e tire a roupa do appearance e do build (rules/narration.json#portrait)")
         if body_missing(c, ch):  # a ficha cresce no turno em que ela aparece; o build fica vestido
-            rep.warn("BODY_MISSING", f"{who} aparece {body_missing(c, ch)}: grave o corpo sob a roupa (pele, peito com aréolas e "
-                                     f"mamilos, ventre, pelos, marcas escondidas) e tire-o do build (rules/narration.json#portrait)")
+            rep.warn("BODY_MISSING", f"{who} aparece {body_missing(c, ch)}: grave o corpo sob a roupa (profile.body; profile.chest "
+                                     f"com as quatro perguntas: tamanho com comparação, cor com referência, forma e relevo, o que "
+                                     f"fazem) e tire-o do build (rules/narration.json#portrait.chest)")
     for who in sorted(first | (in_scene - present)):
         ch = c.character(who) or {}
         if portrait_applies(c, ch) and apparent_age_missing(c, ch):
@@ -583,31 +659,13 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
 
 
 def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
-    """O rótulo do gosto do PC (profile.desire.taste_words) nunca entra na ficha de outro nem na prosa (recado nº 37 D; o nº 31
-    tinha recusado o detector com 9 casos; com o formato da ficha já na leva 98, o rótulo seguiu: na dante, 13 de 18 frases
-    de grau com parte do corpo usam «extremamente grande», a palavra do gosto do Dante). Só a ficha que o lote tocou: a velha
-    se limpa pelo OOC, sem travar o turno de outra coisa."""
+    """O rótulo do gosto do PC (profile.desire.taste_words) volta, contra a repetição (recado nº 38 A; o nº 37 D o proibia, e o
+    autor queria variedade): na ficha de outro, só ao lado da forma; na prosa, uma vez por pessoa no trecho (engine/portrait.py)."""
     from .oracle import pc_desire
+    from .portrait import check_taste
 
-    words = [str(w).lower() for w in (pc_desire(c) or {}).get("taste_words") or [] if str(w).strip()]
+    desire = pc_desire(c) or {}
+    words = [str(w).lower() for w in desire.get("taste_words") or [] if str(w).strip()]
     if not words or str((turn.get("intent") or {}).get("type") or "").startswith("meta.retcon"):
         return
-    form = "o tamanho vira o que ele faz: o peso, o volume contra a mão, o tecido que estica ou cede, o passo; cada uma com o seu"
-    pc = c.meta.get("player_character")
-    for rel, before in sorted(originals.items()):
-        if not rel.startswith("entities/characters/") or rel.endswith(f"/{pc}.json"):
-            continue
-        old, new = ((before or {}).get("profile") or {}), ((c.load(rel, {}) or {}).get("profile") or {})
-        for key in ("build", "body", "outfit"):
-            text = str(new.get(key) or "")
-            hit = next((w for w in words if w in text.lower()), None)
-            if hit and text != str(old.get(key) or ""):
-                i = text.lower().index(hit)
-                rep.error("TASTE_WORD", f"{rel} profile.{key}: «…{text[max(0, i - 40):i + len(hit) + 30]}…» tem a palavra do gosto do PC "
-                                        f"(«{hit}»): {form} (rules/narration.json#portrait.grade_to_form)", rel)
-    prose = (turn.get("narrative") or "").lower()
-    hit = next((w for w in words if w in prose), None)
-    if hit:
-        i = prose.index(hit)
-        rep.error("TASTE_WORD", f"a narração tem a palavra do gosto do PC: «…{turn['narrative'][max(0, i - 40):i + len(hit) + 30]}…»; {form} "
-                                f"(rules/narration.json#portrait.grade_to_form)")
+    check_taste(c, turn, rep, originals, words, desire.get("attracted_to") or [])

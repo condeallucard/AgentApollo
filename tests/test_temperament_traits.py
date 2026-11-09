@@ -1,0 +1,192 @@
+"""O traço único por famílias e o desejo de cada NPC (recado nº 38 do Designer, Partes C e D; decisões do autor de
+2026-11-08): rules/narration.json#portrait.trait_families (a sugestão sai da contagem da mesa, nunca de exemplo literal) e
+rules/social.json#npc_temperament (o temperamento e a guarda pelo dado, a guarda que abre com o vínculo no 🫂)."""
+
+from __future__ import annotations
+
+import json
+import unittest
+from unittest import mock
+
+from engine import dice as dice_mod
+from engine import oracle
+from engine import turns as turns_mod
+from engine.apply import ValidationFailed, apply_turn
+from engine.memory import npc_lines
+from engine.turns import next_turn_id
+from engine.validate import validate_campaign
+from support import PC, SandboxCase, character, create, op
+
+
+def seq(*values):
+    """O rng que devolve os valores em ordem (o d7 do temperamento, depois o dado da guarda)."""
+    it = iter(values)
+    return lambda sides: next(it)
+
+
+class TraitFamiliesTest(SandboxCase):
+    def refusal(self, **fields) -> str:
+        tid = self.propose(**fields)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        turns_mod.discard_turn(self.reopen(), tid)
+        return " ".join(e["message"] for e in ctx.exception.report.errors if e["code"] == "PORTRAIT_MARKS")
+
+    def test_marks_refusal_suggests_the_least_used_families_without_a_literal_example(self):
+        """A Hilda tem as duas marcas do exemplo da recusa quase palavra por palavra («sardas miúdas no dorso do nariz», «pinta
+        junto ao canto esquerdo da boca»): a recusa agora mostra as 2 famílias menos usadas na mesa, com a pergunta de cada."""
+        npc = character("npc_gerda", name="Gerda")
+        npc["profile"].pop("marks")
+        msg = self.refusal(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_gerda.json", npc)])
+        self.assertIn("menos usadas na mesa", msg)
+        self.assertNotIn("sardas miúdas", msg)
+        self.assertNotIn("pinta junto", msg)
+
+    def test_two_marks_of_the_same_family_are_refused_and_smooth_skin_passes(self):
+        """De famílias diferentes, nenhuma obrigatória: o calo e a queimadura são da mesma (a Grete da dante); a voz e o gesto,
+        sem marca na pele, valem."""
+        same = character("npc_gerda", name="Gerda")
+        same["profile"]["marks"] = ["um calo grosso na base do polegar", "uma queimadura pequena no dorso da mão"]
+        msg = self.refusal(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_gerda.json", same)])
+        self.assertIn("marca da vida", msg)
+        smooth = character("npc_gerda", name="Gerda")
+        smooth["profile"]["marks"] = ["a voz rouca de quem grita preço na feira", "morde o lábio quando faz conta"]
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_gerda.json", smooth)])
+
+    def test_the_image_that_dominates_the_table_gets_a_warning(self):
+        """Variar, não proibir (C6): na dante, cicatriz em 10 de 19 fichas e sarda em 6. A imagem em mais de 1/4 das fichas com
+        marcas avisa na ficha nova; a marca de família pouco usada cala o aviso de família."""
+        c = self.reopen()
+        for i in range(9):
+            sheet = character(f"npc_cic{i}", name=f"Cic{i}")
+            sheet["profile"]["marks"] = [f"uma cicatriz fina no braço {i}", f"a voz grave {i}"]
+            c.write_now(f"entities/characters/npc_cic{i}.json", sheet)
+        scar = character("npc_gerda", name="Gerda")
+        scar["profile"]["marks"] = ["uma cicatriz fina e branca no queixo", "um anel de latão no polegar"]
+        warns = self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_gerda.json", scar)])["warnings"]
+        common = [w["message"] for w in warns if w["code"] == "PORTRAIT_COMMON"]
+        self.assertTrue(any("«cicatriz» já está em" in m for m in common), common)
+        self.assertTrue(all("menos usadas" not in m or "varie" in m for m in common))
+        rare = character("npc_hedda", name="Hedda")
+        rare["profile"]["marks"] = ["cheira a fumaça de cedro", "veste sempre o avental do avesso"]
+        warns = self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_hedda.json", rare)])["warnings"]
+        self.assertEqual([w for w in warns if w["code"] == "PORTRAIT_COMMON"], [])
+
+
+class TemperamentTest(SandboxCase):
+    roll_temperament = True
+    def born(self, cid, sheet, rng):
+        """A NPC nova pelo turn add, com o dado fixo; devolve o resultado do lote."""
+        with mock.patch.object(dice_mod, "default_rng", lambda sides: 1):  # quem já está na cena com o PC rola no turn new
+            turns_mod.new_turn(self.reopen(), "", "")
+        with mock.patch.object(dice_mod, "default_rng", rng):
+            return turns_mod.add_pieces(self.reopen(), [["op", "create", cid, json.dumps(sheet)], ["set", "intent.type", "creation.npc"]])
+
+    def apply_pending(self):
+        c = self.reopen()
+        return apply_turn(c, next_turn_id(c))
+
+    def test_the_dice_sets_temperament_and_guard_and_the_gm_cannot_change_them(self):
+        """D1 e D2: toda NPC adulta e romance_eligible, de qualquer sexo e sem o gosto do PC; 7 temperamentos e a guarda
+        64/12/12/12. O 4 é exibicionista; 70 cai na tímida (65–76)."""
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
+        self.assertIn("🌹 npc_gerda: temperamento 1d7 → 4: exibicionista", "\n".join(res["temperament"]))
+        self.assertIn("1d88 → 70: timida", "\n".join(res["temperament"]))  # exibicionista: sem o pouco interesse, 1d88
+        self.apply_pending()
+        prof = self.reopen().character("npc_gerda")["profile"]
+        self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
+        self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[
+            op("gm", "set", "entities/characters/npc_gerda.json", "profile.temperament", "carinhosa")])
+        man = character("npc_otto2", name="Otto")
+        man["profile"]["sex"] = "m"
+        self.born("npc_otto2", man, seq(1, 1))
+        self.apply_pending()
+        self.assertEqual(self.reopen().character("npc_otto2")["profile"]["temperament"], "carinhosa")
+        child = character("npc_menina", name="Lise", birth=(445, "primavera", 1))
+        self.born("npc_menina", child, seq(1, 1))
+        self.apply_pending()
+        self.assertNotIn("temperament", self.reopen().character("npc_menina")["profile"])
+
+    def test_the_guard_needs_the_line_and_the_fetish_says_which(self):
+        """D4: com guarda, a linha «como os dois convivem»; com fetiche, qual. O lote do dado fica pendente; o apply recusa."""
+        sheet = character("npc_gerda", name="Gerda")
+        sheet["profile"].pop("guard_line")
+        sheet["profile"].pop("fetish")
+        res = self.born("npc_gerda", sheet, seq(3, 80))  # fetiche, reservada
+        self.assertIn("TEMPERAMENT_LINE", [e["code"] for e in res["pending"]])
+        with self.assertRaises(ValidationFailed) as ctx:
+            self.apply_pending()
+        self.assertIn("profile.guard_line", str(ctx.exception))
+        self.assertIn("profile.fetish", str(ctx.exception))
+        turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_gerda", "profile.guard_line", json.dumps("reservada, guarda o fetiche até confiar")],
+                                             ["op", "set", "npc_gerda", "profile.fetish", json.dumps("ser vendada")]])
+        self.apply_pending()
+
+    def test_the_missing_line_is_charged_in_the_desire_scene_not_in_the_ooc(self):
+        """O dado que saiu num turno meta (o OOC de mesa) não trava o OOC; a cena com desejo de quem ainda não tem a linha
+        recusa, no ponto de uso."""
+        c = self.reopen()
+        sheet = character("npc_gerda", name="Gerda")
+        sheet["profile"].pop("guard_line")
+        c.write_now("entities/characters/npc_gerda.json", sheet)
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
+        with mock.patch.object(dice_mod, "default_rng", seq(1, 70)):  # carinhosa, tímida
+            self.play(intent={"type": "meta.config"}, resolution="mesa", narrative="OOC: nota.")
+        self.assertEqual(self.reopen().character("npc_gerda")["profile"]["guard"], "timida")
+        self.assert_refused("TEMPERAMENT_LINE", intent={"type": "social.flirt", "targets": ["npc_gerda"]}, content_flags=["romance"])
+
+    def test_forbidden_pairs_never_come_out_of_the_dice(self):
+        """D3: pouco interesse com libido alta, com exibicionista e na raça bestial sai da tabela, e as outras se redistribuem."""
+        c = self.reopen()
+        self.assertNotIn("pouco_interesse", oracle.guard_table(c, "libido_alta", "race_humano"))
+        self.assertNotIn("pouco_interesse", oracle.guard_table(c, "exibicionista", "race_humano"))
+        self.assertNotIn("pouco_interesse", oracle.guard_table(c, "carinhosa", "race_bestial"))
+        self.assertIn("pouco_interesse", oracle.guard_table(c, "carinhosa", "race_humano"))
+        res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(2, 88))  # libido alta: 1d88, o 88 é reservada
+        self.assertIn("1d88 → 88: reservada", "\n".join(res["temperament"]))
+
+    def test_the_guard_opens_with_the_bond_in_the_npc_block(self):
+        """D5 e D6: o 🫂 mostra a guarda no estado de agora, pelo vínculo com o PC (0–2 inteira, 3 abrindo, 5 aberta)."""
+        self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
+        self.apply_pending()
+        c = self.reopen()
+        block = lambda: "\n".join(npc_lines(self.reopen(), [PC, "npc_gerda"]))  # noqa: E731
+        self.assertIn("guarda timida: inteira com ele, vínculo 0", block())
+        for level, state in ((3, "abrindo"), (5, "aberta")):
+            c.write_now("relationships/npc_gerda.json", {"from": "npc_gerda", "edges": [
+                {"to": PC, "attitude": "amistosa", "bond": level, "history": [{"turn": "T000001", "change": 0, "why": "teste"}]}]})
+            self.assertIn(f"guarda timida: {state} com ele, vínculo {level}", block())
+
+    def test_the_old_sheet_rolls_once_in_its_first_scene_unless_the_table_already_showed_her(self):
+        """D9: a ficha antiga rola na primeira cena com o PC; a que já teve cena íntima não rola, e o Mestre grava pelo que a
+        mesa mostrou (a outra não pode)."""
+        c = self.reopen()
+        c.write_now("entities/characters/npc_gerda.json", character("npc_gerda", name="Gerda"))
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
+        with mock.patch.object(dice_mod, "default_rng", seq(6, 10)):
+            tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
+        ops = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") in ("profile.temperament", "profile.guard")]
+        self.assertEqual([o["value"] for o in ops], ["entrega", "nenhuma"])
+        turns_mod.discard_turn(self.reopen(), tid)
+        c = self.reopen()
+        c.write_now("entities/characters/npc_hilde.json", character("npc_hilde", name="Hilde"))
+        self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[
+            op("gm", "set", "entities/characters/npc_hilde.json", "profile.temperament", "conduz")])
+        with mock.patch.object(oracle, "intimate_history", lambda c, npc: npc == "npc_hilde"):
+            c = self.reopen()
+            c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_hilde"]))
+            self.assertIn("grave pelo que a mesa já mostrou", "\n".join(npc_lines(self.reopen(), [PC, "npc_hilde"])))
+            self.play(state_changes=[op("gm", "set", "entities/characters/npc_hilde.json", "profile.temperament", "conduz"),
+                                     op("gm", "set", "entities/characters/npc_hilde.json", "profile.guard", "nenhuma")])
+        self.assertEqual(self.reopen().character("npc_hilde")["profile"]["temperament"], "conduz")
+
+    def test_validate_knows_the_ids(self):
+        c = self.reopen()
+        sheet = character("npc_gerda", name="Gerda")
+        sheet["profile"]["temperament"] = "safada"
+        c.write_now("entities/characters/npc_gerda.json", sheet)
+        self.assertTrue(any("npc_temperament" in e["message"] for e in validate_campaign(self.reopen()).errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

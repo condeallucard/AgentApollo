@@ -15,7 +15,7 @@ import io
 import json
 import unittest
 
-from support import PC, SandboxCase, character, create, op
+from support import CHEST, PC, SandboxCase, character, create, op
 
 from engine import checks, cli, memory, narration, oracle, turns
 from engine.apply import ValidationFailed, apply_turn
@@ -343,14 +343,19 @@ class NarrationAuditTest(SandboxCase):
         """Recado nº 36 do Designer (dante T000218: as aréolas da Frida gravadas no build, o corpo vestido; 18 de 19 adultas da
         dante sem profile.body, e os 4 body das duas mesas sem aréola ou sem mamilo): a NPC adulta de um sexo do
         profile.desire.attracted_to do PC nasce com profile.body, na mesma volta das marcas; a ficha antiga avisa quando
-        aparece sem ele ou sem aréola e mamilo (rules/narration.json#portrait). PC sem desire (a klein) não cobra nada."""
-        full = "pele clara, seios pesados de aréolas largas cor de cobre e mamilos curtos, ventre macio, pelos ruivos"
+        aparece sem ele (rules/narration.json#portrait). PC sem desire (a klein) não cobra nada. Recado nº 38 B: o peito pelas
+        quatro perguntas em profile.chest, recusado vazio ou com o tamanho sem comparação («aréolas largas e redondas» em 4 de 5
+        fichas do gosto da dante; ninguém desenha)."""
+        full = "pele clara, ventre macio, pelos ruivos"
+        vague = dict(CHEST, size="grandes e pesados", areolae="largas e redondas, cor de cobre")
 
-        def sheet(cid, body=None, sex="f", marks=True, **kw):
+        def sheet(cid, body=None, sex="f", marks=True, chest=None, **kw):
             npc = character(cid, name="Elsa", location="loc_vila", **kw)
             npc["profile"].update(sex=sex, build="forte de trabalho, ombros largos, cintura marcada")
             if body:
                 npc["profile"]["body"] = body
+            if chest:
+                npc["profile"]["chest"] = chest
             if not marks:
                 npc["profile"].pop("marks")
             return npc
@@ -375,7 +380,9 @@ class NarrationAuditTest(SandboxCase):
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa")))
         self.assertIn("PORTRAIT_MARKS", born("npc_elsa", sheet("npc_elsa", marks=False)))  # a mesma volta corrige as duas
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", marks=False)))
-        self.assertEqual(born("npc_elsa", sheet("npc_elsa", full)), [])
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full)))  # o body sem o peito
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full, chest=vague)))  # o tamanho sem comparação
+        self.assertEqual(born("npc_elsa", sheet("npc_elsa", full, chest=CHEST)), [])
         self.assertEqual(born("npc_otto", sheet("npc_otto", sex="m")), [])  # fora do attracted_to
         self.assertEqual(born("npc_menina", sheet("npc_menina", birth=(445, "primavera", 1))), [])  # criança fora
         # a ficha antiga avisa na prosa e em cena; o body sem aréola ainda avisa; o completo cala
@@ -387,11 +394,13 @@ class NarrationAuditTest(SandboxCase):
         enters = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], scene={"present": [PC, "npc_bruno", "npc_hans"]})
         self.assertTrue(hans(enters["warnings"]))
         self.assertTrue(hans(validate_campaign(self.reopen()).warnings))
-        half = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
-            op("rules", "set", "entities/characters/npc_hans.json", "profile.body", "seios pesados de mamilos escuros")])
-        self.assertIn("aréol", hans(validate_campaign(self.reopen()).warnings)[0])
-        fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
+        self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
             op("rules", "set", "entities/characters/npc_hans.json", "profile.body", full)])
+        self.assertIn("sem profile.chest", hans(validate_campaign(self.reopen()).warnings)[0])
+        self.assert_refused("BODY_MISSING", narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[  # a tocada recusa
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.chest", vague)])
+        fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.chest", CHEST)])
         self.assertEqual(hans(fixed["warnings"]) + hans(validate_campaign(self.reopen()).warnings), [])
 
     def test_partial_exposure_in_the_prose_needs_its_flag(self):

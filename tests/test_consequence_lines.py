@@ -1,13 +1,15 @@
 """Recado nº 37 do Designer, Partes A e D (leva 119, 2026-11-08): a linha 🤝 do vínculo que muda e a 💧 do feitiço do PC
-conferidas no apply (CONSEQUENCE_LINE), e o rótulo do gosto do PC fora da ficha de outro e da prosa (TASTE_WORD)."""
+conferidas no apply (CONSEQUENCE_LINE), e o rótulo do gosto do PC ao lado da forma na ficha de outro (TASTE_WORD_BARE) e
+uma vez por pessoa no trecho da prosa (TASTE_WORD_REPEAT; recado nº 38 A)."""
 
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
 from support import PC, SandboxCase, character, create, op
 
-from engine import magic
+from engine import dice as dice_mod, magic
 from engine.apply import apply_turn
 from engine.memory import recap
 from engine.validate import validate_campaign
@@ -74,21 +76,39 @@ class TasteWordTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
             op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", desire)])
 
-    def test_taste_word_is_refused_on_another_sheet_and_in_the_prose(self):
-        """Dante: 13 de 18 frases de grau com parte do corpo usam «extremamente grande», a palavra do gosto; o recap copiava
-        o gosto, o Mestre copiava para a ficha e a prosa copiava a ficha."""
+    def test_taste_word_on_another_sheet_comes_only_beside_the_form(self):
+        """Recado nº 38 A (o nº 37 D proibia; o autor: «pode usar, só não toda hora»): na ficha nova ou tocada, o rótulo sozinho
+        é recusado e ao lado da forma passa. Na dante, as 8 frases do rótulo nas 5 fichas do gosto tinham adjetivo («pesados e
+        altos») e nenhuma comparação; a régua de «pelo menos uma forma» não pegaria nenhuma."""
         self._taste(self.TASTE)
-        build = "Larga de ombros, seios extremamente grandes que o gibão mal segura"
-        self.assert_refused("TASTE_WORD", state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build", build)])
+        bare = "Larga de ombros, seios extremamente grandes, pesados e altos, que o gibão mal segura"
+        self.assert_refused("TASTE_WORD_BARE", state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build", bare)])
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build",
-                                    "Larga de ombros, seios pesados que repuxam os laços do gibão a cada passo")])
-        self.assert_refused("TASTE_WORD", narrative="Carla passa, os seios extremamente grandes balançando.")
-        self.assertIn("nunca a palavra: «extremamente grande»", recap(self.reopen())["content_tone"]["desire"])
-        c = self.reopen()  # a ficha velha com o rótulo: o validate avisa até o OOC limpar
+                                    "Larga de ombros, seios extremamente grandes, cada um maior que a mão aberta, que puxam os "
+                                    "ombros dela para trás no passo")])
+        self.assertIn("só ao lado da forma", recap(self.reopen())["content_tone"]["desire"])
+        c = self.reopen()  # a ficha velha com o rótulo sozinho: o validate avisa até o OOC limpar
         carla = c.load_copy("entities/characters/npc_carla.json")
-        carla["profile"]["body"] = build
+        carla["profile"]["body"] = bare
         c.write_now("entities/characters/npc_carla.json", carla)
-        self.assertIn("TASTE_WORD", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+        self.assertIn("TASTE_WORD_BARE", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+
+    def test_taste_word_in_the_prose_once_per_person_in_the_stretch(self):
+        """Recado nº 38 A2: na dante, a Tália no T140, T141, T143 e T144 (a mesma noite) e a Frida no T217 a T219; a janela
+        de 3 aparições deixa o primeiro e pega os seguintes. A pessoa é a da ficha que casa com o parágrafo."""
+        self._taste(self.TASTE)
+        self.enterContext(mock.patch.object(dice_mod, "default_rng", lambda sides: sides))  # o d100 no 100: nem nota
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.build",
+                                    "Larga de ombros, cintura marcada no cinto de couro tacheado, quadris largos")])
+        once = "Carla para no balcão, o cinto de couro tacheado marcando a cintura, os seios extremamente grandes subindo com o fôlego."
+        self.assert_refused("TASTE_WORD_REPEAT", mentions=["npc_carla"], narrative=once + "\n\nCarla ri, e os seios extremamente grandes balançam.")
+        self.play(mentions=["npc_carla"], narrative=once)  # a primeira vez no trecho passa
+        codes = self.assert_refused("TASTE_WORD_REPEAT", mentions=["npc_carla"], narrative="Carla volta com o cinto tacheado frouxo, os seios "
+                                                                                          "extremamente grandes contra o avental.")
+        self.assertEqual(codes, ["TASTE_WORD_REPEAT"])
+        for _ in range(3):  # três aparições sem o rótulo: o trecho acabou
+            self.play(mentions=["npc_carla"], narrative="Carla serve a mesa do canto.")
+        self.play(mentions=["npc_carla"], narrative=once)
 
     def test_pc_without_taste_words_changes_nothing_and_validate_asks_for_them(self):
         """A klein não tem profile.desire: nada muda. Com taste e sem taste_words, o validate pede o campo."""

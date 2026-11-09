@@ -154,17 +154,45 @@
       "rosto": "forma, sobrancelha, olhos e boca",
       "maos": "como são e o que fazem",
       "corpo": "profile.build: a silhueta (músculo e gordura; a cintura contra os ombros e os quadris; 'forte de trabalho' não é 'de academia') e o grau escrito em forma; metáfora só ao lado da forma, nunca no lugar dela",
-      "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas: tom, largura, forma; mamilos: tom, tamanho), ventre, pelos e as marcas que a roupa esconde; o grau em forma",
+      "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho com comparação, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa",
       "roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda; a roupa vem só do outfit, o appearance e o build não vestem",
-      "marcas": "profile.marks: 2 ou mais detalhes que só essa pessoa tem (sarda, pinta, cicatriz, dente, tatuagem, jeito de prender o cabelo, cor rara)"
+      "marcas": "profile.marks: 2 ou mais detalhes que só essa pessoa tem, de famílias diferentes, nenhuma obrigatória (portrait.trait_families); a família que domina a mesa ganha aviso"
     },
-    "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) se escrevem em forma: o peso, o volume contra a mão, o tecido ou o cinto, a roupa que cede ou repuxa por causa dele, como se move com o passo e a respiração; o rótulo do gosto nunca entra na ficha nem na prosa",
+    "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) vêm com forma: o peso, o volume contra a mão, como se move com o passo e a respiração, o que se vê dele; o rótulo do gosto pode estar na ficha ao lado da forma e na prosa de vez em quando, nunca no lugar dela",
     "reappearance": "na reaparição, o que mudou (luz, roupa do dia, gesto, cansaço, o que o corpo faz agora) e uma marca; nunca o build copiado de novo",
-    "prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o casaco que não fecha porque ela respira, a sarda que ela coça); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
+    "prose": "a lista é da ficha e do prompt, nunca da prosa: a prosa mostra pelo olhar do PC, um ou dois traços por frase, presos ao gesto ou ao que a pessoa faz (o traço preso ao que ela faz agora); o corpo inteiro só quando a cena para nele; nunca em sequência de catálogo ('A pele é… O rosto é… As orelhas…')",
     "test": "o parágrafo do turno, colado como está numa IA de imagem, gera a pessoa (idade, silhueta, roupa e marcas certas) e não a confunde com outra da mesma raça; e um humano o lê como cena, não como ficha",
     "apparent_age_base_lifespan": 80,
-      "body_says": ["aréol", "mamil"],
+    "chest": {
+      "source": "recado nº 38 B do Designer (2026-11-08; o autor: 'Aréola é como? É de que cor?'; na dante, 'aréolas largas e redondas' em 4 de 5 fichas do gosto)",
+      "fields": {"shape": "forma e relevo", "size": "tamanho com comparação (do tamanho de quê)", "areolae": "aréolas: tamanho com comparação, cor com referência, forma e relevo", "nipples": "mamilos: tamanho, cor, relevo, o que fazem"},
+      "compared": ["size", "areolae"],
+      "rule": "profile.chest {shape, size, areolae, nipples} na NPC do filtro do BODY_MISSING, ao lado do profile.body (prosa livre): o campo vazio e o tamanho sem comparação são recusados na ficha nova e na tocada, e avisados na que aparece; nada de lista de palavras proibidas"
+    },
+    "comparison": ["\\b(?:d|n)[oa]s?\\s+(?:tamanho|largura|grossura|altura|comprimento|volume)\\s+d", "\\b(?:maior|menor|mais|menos)(?:es)?\\s+(?:\\w+\\s+)?(?:que|do que)\\b", "\\bcomo\\s+(?:um|uma|o|a|os|as|dois|duas|tres)\\b", "\\d+\\s*(?:cm|mm|dedos?|palmos?|polegadas?)\\b", "\\b(?:um|uma|dois|duas|tres|meio|meia)\\s+(?:dedos?|palmos?|maos?|polegadas?)\\b", "\\b(?:cabem?|enchem?|transbordam?|ultrapassam?|sobram?)\\b[^,;]{0,30}\\bmaos?\\b"],
+    "comparison_note": "o tamanho com comparação (recado nº 38 B): 'do tamanho de', 'da largura de', 'maior que', 'como uma', a medida ou a mão que enche; sem acento (o engine dobra o texto). Medido na dante: das 8 frases do rótulo nas 5 fichas do gosto antes do T000240, 0 com comparação; das 8 do peito nas fichas de hoje, 1 ('transbordam da mão aberta')",
+    "trait_families": {
+      "source": "recado nº 38 C do Designer (2026-11-08; o autor: 'nem toda NPC tem um sinal ou pinta nos peitos'; na dante, cicatriz em 10 de 19 fichas com marcas, 5 'fina e branca', e sarda em 6, de onde a recusa do PORTRAIT_MARKS dava o exemplo)",
+      "families": {
+        "forma": {"ask": "o desenho do corpo, que só ela tem", "pattern": "\\b(?:ombros?|quadris?|cintura|coxas?|ancas?|pescoco|silhueta|costas)\\b"},
+        "areola_mamilo": {"ask": "as quatro perguntas do profile.chest", "pattern": "\\b(?:areol\\w*|mamil\\w*)", "marks": false},
+        "pele": {"ask": "cor, textura, o que o sol ou a vida deixaram", "pattern": "\\b(?:sardas?|pintas?|verrugas?|sinal|sinais|manchas? de nascenca|pele|bronze\\w*|palid\\w*|estrias?)\\b"},
+        "marca_da_vida": {"ask": "o que um acidente, um ofício ou uma história deixou no corpo", "pattern": "\\b(?:cicatriz\\w*|queimadura\\w*|calos?|corte|fratura|falta\\w*|rasgad\\w*|tort[oa]|inchad\\w*|tinta|po de pedra|dentes? de (?:ferro|ouro))\\b"},
+        "adorno": {"ask": "o que ela põe no corpo e por quê", "pattern": "\\b(?:ane(?:l|is)|argolas?|alianca|pingente|colar|brincos?|tatua\\w*|oculos|diadema|piercing|pulseiras?|cordao)\\b"},
+        "cabelo_rosto": {"ask": "o que só o rosto e o cabelo dela têm", "pattern": "\\b(?:cabelos?|barba|trancas?|grisalho|fios? brancos?|sobrancelhas?|olhos?|nariz|labios?|boca|dentes?|queixo|tempora\\w*|cilios)\\b"},
+        "raca": {"ask": "o que a raça dela dá ao corpo", "pattern": "\\b(?:pelagem|cauda|chifres?|escamas?|presas|orelhas? (?:longa|pontuda)\\w*|focinho)\\b"},
+        "voz_cheiro": {"ask": "como ela soa, ri, fala; o que se sente perto dela", "pattern": "\\b(?:voz|riso|risada|cheir\\w*|perfume|sotaque|assobi\\w*|canta\\w*)\\b"},
+        "gesto_postura": {"ask": "o que o corpo dela faz sem ela perceber", "pattern": "\\b(?:gira|coca|morde|ajeita|quando (?:ela|ele) \\w+|sempre|mania|postura|tamborila|estala|encolhe)\\b"},
+        "roupa": {"ask": "como ela resolve o corpo na roupa", "pattern": "\\b(?:veste|avental|lenco|mangas?|gola|botas?|cinto|corpete|vestido|capuz)\\b"},
+        "atitude": {"ask": "o que ela sente pelo próprio corpo e como mostra", "pattern": "\\b(?:orgulh\\w*|escond\\w*|exib\\w*|vergonha|mostra)\\b"},
+        "intimidade": {"ask": "o que só se vê na cena íntima (não vai para a ficha antes da cena)", "pattern": null, "marks": false}
+      },
+      "images": ["cicatriz", "sarda", "pinta", "calo", "verruga", "queimadura", "argola", "anel", "tatua", "sinal"],
+      "common_share": 0.25,
+      "min_sheets": 8,
+      "rule": "as marcas de famílias diferentes (PORTRAIT_MARKS recusa as 2 da mesma na ficha nova); a recusa e o aviso sugerem as 2 famílias menos usadas na mesa, sem exemplo literal; aviso PORTRAIT_COMMON na ficha nova ou tocada quando uma imagem já está em mais de common_share das fichas com marcas (marks e body), ou quando nenhuma das marcas dela sai de família abaixo disso; mesa com menos de min_sheets fichas com marcas não conta. Nenhuma marca na pele é obrigatória: a pele lisa bem descrita vale"
+    },
     "applies_to": "NPC adulto sem stub e sem monster (o filtro do BUILD_MISSING), de qualquer sexo",
-    "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5); o mesmo vale para profile.outfit (OUTFIT_MISSING, a recusa na mesma volta das marcas) e, na raça com lifespan_years diferente do humano ou em quem passou do tempo de vida da raça, profile.apparent_age (aviso APPARENT_AGE_MISSING); e profile.body na NPC de um sexo do profile.desire.attracted_to do PC (BODY_MISSING); a linha do NPC mostra 'aparenta ~N' e a roupa ('veste:') de quem entra em cena e de todos os presentes quando o local muda"
+    "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5); o mesmo vale para profile.outfit (OUTFIT_MISSING, a recusa na mesma volta das marcas) e, na raça com lifespan_years diferente do humano ou em quem passou do tempo de vida da raça, profile.apparent_age (aviso APPARENT_AGE_MISSING); e profile.body com o profile.chest (portrait.chest) na NPC de um sexo do profile.desire.attracted_to do PC (BODY_MISSING); a linha do NPC mostra 'aparenta ~N' e a roupa ('veste:') de quem entra em cena e de todos os presentes quando o local muda"
   }
 }

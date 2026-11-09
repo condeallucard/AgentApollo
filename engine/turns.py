@@ -144,6 +144,7 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
     turn = blank_turn(c, player_input, intent_type)
     if not intent_type.startswith("meta."):
         interest_ops(c, turn)  # quem já está na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
+        temperament_ops(c, turn)  # e o temperamento e a guarda (rules/social.json#npc_temperament)
     c.write_now(rel, turn)
     return tid, False
 
@@ -438,6 +439,65 @@ def _interest_new(c: Campaign, rel: str, sheet) -> None:
         sheet.setdefault("profile", {})["pc_interest"] = roll["reading"]
 
 
+def _temperament_new(c: Campaign, rel: str, sheet) -> None:
+    """A NPC nova chega com o temperamento e a guarda do dado (rules/social.json#npc_temperament; recado nº 38 D)."""
+    from .oracle import temperament_roll
+
+    roll = temperament_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"), sheet, new=True) \
+            if isinstance(sheet, dict) and not c.exists(rel) else None
+    if roll:
+        sheet.setdefault("profile", {}).update(temperament=roll["temperament"], guard=roll["guard"])
+
+
+def temperament_ops(c: Campaign, turn: dict) -> None:
+    """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_temperament), como o interest_ops: o dado vira as
+    ops que gravam profile.temperament e profile.guard; refazer o lote devolve o mesmo dado."""
+    from .oracle import temperament_roll
+
+    pc = c.meta.get("player_character")
+    present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
+    if pc not in present:
+        return
+    ops = turn.setdefault("state_changes", [])
+    for npc in present:
+        ch, rel = c.character(npc), f"entities/characters/{npc}.json"
+        if not ch or any(o.get("file") == rel and (o.get("op") == "create" or o.get("path") in ("profile.temperament", "profile.guard"))
+                         for o in ops):
+            continue
+        roll = temperament_roll(c, npc, ch)
+        prof = ch.get("profile") or {}
+        if roll and (prof.get("temperament"), prof.get("guard")) != (roll["temperament"], roll["guard"]):
+            why = f"dado do temperamento e da guarda ({roll['id']}; rules/social.json#npc_temperament)"
+            ops += [{"by": "rules", "op": "set", "file": rel, "path": "profile.temperament", "value": roll["temperament"], "reason": why},
+                    {"by": "rules", "op": "set", "file": rel, "path": "profile.guard", "value": roll["guard"], "reason": why}]
+
+
+def temperament_lines(c: Campaign, turn: dict) -> list[str]:
+    """O 🌹 do turno: o dado do temperamento e da guarda de cada NPC que o turno grava, com o que a ficha ainda pede."""
+    from .dice import read_log
+
+    rule = c.universe.rules("social").get("npc_temperament") or {}
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
+    out, seen = [], set()
+    for o in turn.get("state_changes") or []:
+        npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+        r = log.get(npc) if str(o.get("file")).startswith("entities/characters/") and npc not in seen and (
+            o.get("op") == "create" or o.get("path") == "profile.temperament") else None
+        if not r:
+            continue
+        seen.add(npc)
+        prof = ((o.get("value") if o.get("op") == "create" else c.character(npc)) or {}).get("profile") or {}
+        need = (["profile.guard_line (como o temperamento aparece com a guarda)"] if r["guard"] != "nenhuma"
+                and not str(prof.get("guard_line") or "").strip() else []) \
+            + (["profile.fetish (qual)"] if r["temperament"] == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
+        out.append(f"🌹 {npc}: temperamento {r['expr']} → {r['total']}: {r['temperament']} ({(rule.get('temperaments') or {}).get(r['temperament'], '')}); "
+                   f"guarda {r['guard_expr']} → {r['guard_total']}: {r['guard']}"
+                   + (f"; grave {' e '.join(need)} neste turno" if need else "")
+                   + ("; na ficha antiga, é o que já era e não se mostrou: revela-se daqui em diante, sem retcon"
+                      if o.get("op") != "create" else ""))
+    return out
+
+
 def interest_ops(c: Campaign, turn: dict) -> None:
     """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_interest): no turn new, quem já está; no turn add,
     quem o lote põe no scene.present. O dado vira a op que grava profile.pc_interest; refazer o lote devolve o mesmo dado."""
@@ -510,6 +570,7 @@ def _op(c: Campaign, turn: dict, a) -> tuple:
             _derive_hp(c, op["value"])
             _desire_match(c, rel, op["value"])
             _interest_new(c, rel, op["value"])
+            _temperament_new(c, rel, op["value"])
     else:
         if not rest:
             raise EngineError("BAD_PIECE", f"{a.kind} <alvo> <caminho> <valor>: falta o caminho")
@@ -1090,6 +1151,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
     _entering_unread(c, before, turn, origin)
     interest_ops(c, turn)  # quem o lote põe na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
+    temperament_ops(c, turn)  # e o temperamento e a guarda (rules/social.json#npc_temperament)
     _dissolve_clones(c, turn)
     _late_defaults(c, turn, origin)
     errors, warnings = _dry_run(c, rel, turn)
@@ -1099,7 +1161,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
         # o menu que a narração já traz pode vir no lote seguinte: fica pendente, e o apply final o cobra (MENU_UNRECORDED)
         # e a trajetória da que o dado do lote acabou de dizer que quer ou segura (rules/social.json#npc_interest)
-        new = [e for e in errors if _key(e) not in old and e["code"] not in ("MENU_UNRECORDED", "INTEREST_NO_TRAJECTORY")]
+        new = [e for e in errors if _key(e) not in old and e["code"] not in ("MENU_UNRECORDED", "INTEREST_NO_TRAJECTORY", "TEMPERAMENT_LINE")]
         later = _portrait_after_dice(c, turn, new)
         if later and all(e in later or e["code"] == "POST_STATE_INVALID" for e in new):
             new = []  # só falta o retrato da ficha que o dado acabou de rolar: fica pendente, e o apply final ainda o cobra
@@ -1135,7 +1197,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,
-            "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "race": race_lines(c, turn),
+            "desire": desire_lines(c, turn), "interest": interest_lines(c, turn), "temperament": temperament_lines(c, turn),
+            "race": race_lines(c, turn),
             "domain": [x for x in [domain_first_scene(c, moved)] if x] if (moved := (turn.get("scene") or {}).get("location")) else []}
 
 

@@ -35,6 +35,9 @@ CID = "teste"
 PC = "pc_ana"
 # a NPC do gosto do PC nasce com o corpo sob a roupa, com aréolas e mamilos (BODY_MISSING; recado nº 36)
 BODY = "pele clara, seios médios de aréolas rosadas e mamilos curtos, ventre liso, pelos castanhos"
+# e o peito pelas quatro perguntas, com o tamanho comparado (profile.chest; recado nº 38 B)
+CHEST = {"shape": "redondos e altos (teste)", "size": "cada um do tamanho de uma maçã (teste)",
+         "areolae": "da largura de uma moeda de cobre, rosadas como a boca (teste)", "nipples": "curtos, rosados, sobem no frio (teste)"}
 START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
 # pasta só dos sandboxes: no Windows, excluí-la do antivírus corta o exame de cada arquivo novo sem abrir o %TEMP% inteiro
 SANDBOXES = Path(tempfile.gettempdir()) / "rpg-testes"
@@ -56,8 +59,9 @@ def character(cid: str, kind: str = "npc", *, name: str | None = None, race: str
     sheet = _character(cid, kind, name, race, birth, base, hp, mana, location, disciplines, sword_rank, guild_rank, money,
                        origin, carried, traits, faction_ids, status, canon_ref, physically_adult)
     sheet["stats"]["physical_milestones"] = milestones
-    if body:  # o corpo sob a roupa (rules/narration.json#portrait.slots.sob_a_roupa; recado nº 36)
+    if body:  # o corpo sob a roupa (rules/narration.json#portrait.slots.sob_a_roupa; recado nº 36) e o peito (nº 38 B)
         sheet["profile"]["body"] = body
+        sheet["profile"]["chest"] = dict(CHEST)
     cats = json.loads((REPO / "universes/mushoku_tensei/rules/magic.json").read_text(encoding="utf-8"))["mana_categories"]
     fit = [k for k, v in cats.items() if isinstance(v, int) and v <= mana[1]] or ["pequena"]
     sheet["stats"]["mana"]["category"] = max(fit, key=lambda k: cats.get(k, 0))  # coerente com o máximo
@@ -75,6 +79,8 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                     "marks": [f"sarda no queixo de {cid}", f"cicatriz fina na mão de {cid}"],  # rules/narration.json#portrait
                     "outfit": f"roupa de {cid} (teste)",  # recado nº 33
                     "stance": {"nao_suporta": f"quem mente para {cid} (teste)"},  # recado nº 35
+                    # o dado do temperamento e da guarda pede a linha e o qual (TEMPERAMENT_LINE; recado nº 38 D)
+                    "guard_line": f"como {cid} convive com a guarda (teste)", "fetish": f"o fetiche de {cid} (teste)",
                     "earth_background": None, "wants": "", "wound": ""},
         "stats": {"attributes": base, "hp": {"current": hp, "max": hp},
                   "mana": {"current": mana[0], "max": mana[1], "category": "media"}, "ac": 10, "physical_milestones": 0},
@@ -201,6 +207,8 @@ class SandboxCase(unittest.TestCase):
     strict_rolls = False  # o fixture narra "Ação de teste." antes de rolar: só o teste do ROLLS_UNSHOWN liga a recusa
     review_wants = False  # os NPCs do fixture decidem sem --checked: só o teste do NPC_WANTS_UNCHECKED liga a recusa
     review_bonds = False  # o Bruno do fixture anda com a Ana sem revisão de vínculo: só o teste do BOND_STALE liga a recusa
+    # o dado do temperamento soma ops ao turn new e gasta o rng fixo dos testes: só os testes dele o ligam (recado nº 38 D)
+    roll_temperament = False
 
     def setUp(self) -> None:
         SANDBOXES.mkdir(exist_ok=True)
@@ -209,7 +217,8 @@ class SandboxCase(unittest.TestCase):
         self._old_root = os.environ.get("RPG_ROOT")
         patches = ([] if self.strict_rolls else [("engine.apply.unseen_rolls", [])]) + \
             ([] if self.review_wants else [("engine.apply_npc.wants_review", None), ("engine.memory.wants_review", None)]) + \
-            ([] if self.review_bonds else [("engine.apply._check_bond_review", None)])
+            ([] if self.review_bonds else [("engine.apply._check_bond_review", None)]) + \
+            ([] if self.roll_temperament else [("engine.turns.temperament_ops", None), ("engine.turns._temperament_new", None)])
         for target, value in patches:
             patcher = mock.patch(target, return_value=value)
             patcher.start()

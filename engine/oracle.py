@@ -127,6 +127,60 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
                                         "reading": rule["reading"][answer]})
 
 
+def intimate_history(c: Campaign, npc: str) -> bool:
+    """Já teve cena íntima gravada: content_participants de turno aplicado com intimidade ou sexual (recado nº 38 D9)."""
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") == "applied" and npc in (t.get("content_participants") or []) \
+                and set(t.get("content_flags") or []) & {"intimidade", "sexual"}:
+            return True
+    return False
+
+
+def temperament_applies(c: Campaign, ch: dict) -> bool:
+    """Toda NPC adulta e romance_eligible, de qualquer sexo, com ou sem o gosto do PC (rules/social.json#npc_temperament)."""
+    return ch.get("kind") == "npc" and not ch.get("stub") and ch.get("monster") is None and not ch.get("clone_of") \
+            and ch.get("status") != "dead" and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
+
+
+def guard_table(c: Campaign, temperament: str, race: str) -> dict[str, int]:
+    """Os pesos da guarda sem os pares proibidos para essa NPC: as outras chances se redistribuem."""
+    rule = c.universe.rules("social")["npc_temperament"]
+    banned = {f["guard"] for f in rule.get("forbidden") or []
+              if f.get("temperament", temperament) == temperament and f.get("race", race) == race}
+    return {k: int(v["weight"]) for k, v in rule["guards"].items() if k not in banned}
+
+
+def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
+                     new: bool = False) -> dict | None:
+    """O temperamento (fixo) e a guarda da NPC pelo dado do engine (rules/social.json#npc_temperament; recado nº 38 D). Como o
+    interest_roll: uma vez por NPC, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha nasce no
+    turno; a antiga rola se ainda não tem temperamento e nunca teve cena íntima gravada (essa vem do que a mesa mostrou)."""
+    if not temperament_applies(c, ch):
+        return None
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "temperament" and r.get("npc") == npc), None)
+    if done:
+        return done
+    if not new and ((ch.get("profile") or {}).get("temperament") or intimate_history(c, npc)):
+        return None
+    if not draw:
+        return {}
+    rule = c.universe.rules("social")["npc_temperament"]
+    temps = list(rule["temperaments"])
+    t = (dice_mod.roll(f"1d{len(temps)}", rng=rng)["total"] - 1) % len(temps) + 1  # o rng fixo de teste pode passar do lado
+    table = guard_table(c, temps[t - 1], (ch.get("profile") or {}).get("race") or "")
+    g = (dice_mod.roll(f"1d{sum(table.values())}", rng=rng)["total"] - 1) % sum(table.values()) + 1
+    acc, guard = 0, None
+    for k, w in table.items():
+        acc += w
+        if g <= acc:
+            guard = k
+            break
+    return dice_mod.append_log(c.root, {"kind": "temperament", "npc": npc, "expr": f"1d{len(temps)}", "total": t,
+                                        "temperament": temps[t - 1], "guard_expr": f"1d{sum(table.values())}", "guard_total": g,
+                                        "guard": guard, "guard_table": table})
+
+
 def demography_at(c: Campaign, lid: str | None) -> str | None:
     """O primeiro local da cadeia com pesos em rules/races.json#demography.weights, ou None."""
     weights = (c.universe.rules("races").get("demography") or {}).get("weights") or {}

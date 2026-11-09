@@ -71,19 +71,18 @@ def _taste_words(c: Campaign) -> list[str]:
 
 
 def body_missing(c: Campaign, ch: dict) -> str:
-    """O que falta ao corpo sob a roupa (profile.body) da NPC adulta de um sexo do profile.desire.attracted_to do PC, ou ''
-    (recado nº 36: na dante, 18 de 19 adultas sem body e a Frida com as aréolas no build; os 4 body das duas mesas sem aréola
-    ou sem mamilo). PC sem desire não cobra (a klein). Os radicais: rules/narration.json#portrait.body_says."""
+    """O que falta ao corpo sob a roupa (profile.body e profile.chest) da NPC adulta de um sexo do profile.desire.attracted_to
+    do PC, ou '' (recado nº 36: na dante, 18 de 19 adultas sem body; recado nº 38 B: o peito pelas quatro perguntas, com o
+    tamanho comparado, porque «aréolas largas e redondas» saía em 4 de 5 fichas do gosto). PC sem desire não cobra (a klein)."""
     from .oracle import pc_desire
+    from .portrait import chest_missing
 
     desire, prof = pc_desire(c), ch.get("profile") or {}
     if not desire or prof.get("sex") not in (desire.get("attracted_to") or []) or not portrait_applies(c, ch):
         return ""
-    body = R.fold(prof.get("body") or "")
-    if not body:
+    if not str(prof.get("body") or "").strip():
         return "sem profile.body"
-    miss = [w for w in (c.universe.rules("narration").get("portrait") or {}).get("body_says") or [] if R.fold(w) not in body]
-    return f"com profile.body sem {' nem '.join(miss)}" if miss else ""
+    return chest_missing(c, prof)
 
 
 def marks_ok(ch: dict) -> bool:
@@ -229,16 +228,29 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("SCHEMA", "profile.desire é {attracted_to: [sexos do profile.sex, ex. \"f\"], taste: \"as palavras do jogador\"} "
                                 "(rules/social.json#pc_desire)", where)
         elif isinstance(desire, dict) and str(desire.get("taste") or "").strip() and not desire.get("taste_words"):
-            rep.warn("TASTE_WORDS_MISSING", "profile.desire.taste sem taste_words: as palavras do gosto que nunca entram na ficha "
-                                            "de outro nem na prosa (ex. [\"extremamente grande\"]; o apply as recusa, TASTE_WORD)", where)
+            rep.warn("TASTE_WORDS_MISSING", "profile.desire.taste sem taste_words: as palavras do gosto, que na ficha de outro vêm só "
+                                            "ao lado da forma e na prosa uma vez por pessoa no trecho (ex. [\"extremamente grande\"]; "
+                                            "TASTE_WORD_BARE, TASTE_WORD_REPEAT)", where)
         elif isinstance(desire, dict) and desire.get("taste_words") is not None and not (
                 isinstance(desire["taste_words"], list) and all(isinstance(w, str) and w.strip() for w in desire["taste_words"])):
             rep.error("SCHEMA", "profile.desire.taste_words é lista de palavras (rules/social.json#pc_desire)", where)
-        if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo do gosto: o apply recusa só a que o lote toca
-            said = [k for k in ("build", "body", "outfit") if any(w in str(prof.get(k) or "").lower() for w in taste)]
+        if desire is None and (taste := _taste_words(c)):  # a ficha velha com o rótulo sozinho: o apply recusa só a que o lote toca
+            from .portrait import bare_label
+
+            said = sorted({k for k, _ in bare_label(c, prof, taste)})
             if said:
-                rep.warn("TASTE_WORD", f"profile.{', '.join(said)} com a palavra do gosto do PC ({', '.join(taste)}): reescreva em forma, "
-                                       f"de cada uma (rules/narration.json#portrait.grade_to_form)", where)
+                rep.warn("TASTE_WORD_BARE", f"profile.{', '.join(said)} com o rótulo do gosto do PC ({', '.join(taste)}) sem a forma: "
+                                            f"o tamanho com comparação, o peso, como se move (rules/narration.json#portrait.grade_to_form)", where)
+        chest = prof.get("chest")  # recado nº 38 B (rules/narration.json#portrait.chest)
+        if chest is not None and not (isinstance(chest, dict) and set(chest) <= set(((u.rules("narration").get("portrait") or {})
+                                                                                     .get("chest") or {}).get("fields") or {})
+                                      and all(isinstance(v, str) for v in chest.values())):
+            rep.error("SCHEMA", "profile.chest é {shape, size, areolae, nipples: \"texto\"} (rules/narration.json#portrait.chest)", where)
+        temper = u.rules("social").get("npc_temperament") or {}  # recado nº 38 D
+        if prof.get("temperament") not in (None, *(temper.get("temperaments") or {})) or \
+                prof.get("guard") not in (None, *(temper.get("guards") or {})):
+            rep.error("SCHEMA", f"profile.temperament {prof.get('temperament')!r} / profile.guard {prof.get('guard')!r}: os ids de "
+                                f"rules/social.json#npc_temperament", where)
         stance = prof.get("stance")  # recado nº 35 do Designer (policies/npc_conduct.md, Ficha de vários lados)
         if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
                                        and all(isinstance(t, str) and t.strip() for t in stance.values())):
@@ -948,16 +960,19 @@ def _validate_scene(c: Campaign, rep: Report) -> None:
                                       f"linha (\"forte, ombros largos, cintura marcada sob o cinto\"), e a prosa a usa "
                                       f"(policies/content.md §2)", "scene.json")
         if portrait_applies(c, ch) and not marks_ok(ch):  # recado nº 31: de 15 fichas de mulher da dante, só a Hilda desenhável
-            rep.warn("PORTRAIT_MARKS", f"{who} está em cena sem profile.marks: 2 detalhes que só essa pessoa tem (sarda, pinta, "
-                                       f"cicatriz, jeito de prender o cabelo), e o build com o grau em forma "
-                                       f"(rules/narration.json#portrait)", "scene.json")
+            from .portrait import least_used
+
+            rep.warn("PORTRAIT_MARKS", f"{who} está em cena sem profile.marks: 2 detalhes que só essa pessoa tem, de famílias "
+                                       f"diferentes, nenhuma obrigatória (as menos usadas na mesa: {least_used(c, skip=who)}), e o "
+                                       f"build com o grau em forma (rules/narration.json#portrait.trait_families)", "scene.json")
         if portrait_applies(c, ch) and not outfit_ok(ch):  # recado nº 33: a roupa muda, o corpo não; misturadas, a velha volta
             rep.warn("OUTFIT_MISSING", f"{who} está em cena sem profile.outfit: grave o que veste agora (peças, material, cor, "
                                        f"comprimento, calçado) e tire a roupa do appearance e do build "
                                        f"(rules/narration.json#portrait)", "scene.json")
         if body_missing(c, ch):  # recado nº 36: o corpo sob a roupa do gosto do PC, com aréolas e mamilos
-            rep.warn("BODY_MISSING", f"{who} está em cena {body_missing(c, ch)}: grave o corpo sob a roupa (pele, peito com "
-                                     f"aréolas e mamilos, ventre, pelos, marcas escondidas) (rules/narration.json#portrait)",
+            rep.warn("BODY_MISSING", f"{who} está em cena {body_missing(c, ch)}: grave o corpo sob a roupa (profile.body; "
+                                     f"profile.chest com as quatro perguntas: tamanho com comparação, cor com referência, forma e "
+                                     f"relevo, o que fazem) (rules/narration.json#portrait.chest)",
                      "scene.json")
         if portrait_applies(c, ch) and apparent_age_missing(c, ch):
             rep.warn("APPARENT_AGE_MISSING", f"{who} está em cena sem profile.apparent_age, e a raça dele não envelhece como a "

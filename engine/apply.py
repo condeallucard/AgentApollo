@@ -32,8 +32,9 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_fea
                            _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
+from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_consequence_lines,
-                               check_desire, check_interest, check_taste_word)
+                               check_desire, check_interest, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
@@ -196,6 +197,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_seasons(c, turn, rep)
     check_desire(c, turn, rep)
     check_interest(c, turn, rep)
+    check_temperament(c, turn, rep)  # o temperamento e a guarda do dado (recado nº 38 D)
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
@@ -218,7 +220,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)
     check_consequence_lines(c, turn, rep, original_docs)  # 🤝 e 💧 na prosa (recado nº 37 A)
-    check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto fora da ficha de outro e da prosa (recado nº 37 D)
+    check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto ao lado da forma e uma vez por pessoa no trecho (recado nº 38 A)
+    check_temperament_lines(c, turn, rep, original_docs)  # a guarda com a linha, o fetiche com o qual (recado nº 38 D4)
+    check_portrait_touched(c, turn, rep, original_docs)  # a ficha tocada: o peito e as famílias (recado nº 38 B e C)
     _check_marriages(c, turn, rep, original_docs)
     _check_encounter_opening(c, turn, rep, original_docs)
     outside.check_clones(c, turn, rep, original_docs)

@@ -4,6 +4,42 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-08 · recado nº 38 do Designer (dante T000240; autor) · **[DEV] a palavra do gosto volta, o peito pelas quatro
+  perguntas, o traço único por famílias, o temperamento e a guarda de cada NPC** · **leva 120**. Responde ao [DEV] do
+  TASTE_WORD (T000240). A: `TASTE_WORD` sai; `TASTE_WORD_BARE` recusa na ficha nova ou tocada a frase com o rótulo sem
+  comparação (o detector do tamanho, `portrait.comparison`: «do tamanho de», «maior que», a medida, a mão que enche), e
+  `TASTE_WORD_REPEAT` recusa na prosa o rótulo duas vezes para a mesma pessoa no turno ou nas últimas 3 aparições dela
+  (`social.json#taste_repeat`). A pessoa é a do sexo do `attracted_to` cuja ficha mais casa com o parágrafo do rótulo (o
+  nome no parágrafo vale 5 palavras): pelo nome mais próximo, os dois do T140 caíam no Aden (a Tália entra sem nome) e o
+  do T176 no Gerard; pela ficha, 13 de 13. Medido: a janela de 3 deixa o T140 e o T217 e pega o T141 (Tália e Irma), T143, T144, T218
+  e T219, como o recado, e também o T176 (Frida, 3 aparições depois do T171); a de 2 deixava o T144; a de 6 pegava o T193 e
+  o T217. Na ficha: as 8 frases do rótulo nas 5 fichas do gosto antes do T000240 tinham adjetivo e nenhuma comparação (a
+  régua «pelo menos uma forma» não pegaria nenhuma; esta pega as 8). B: `profile.chest {shape, size, areolae, nipples}` ao
+  lado do `profile.body` (que segue prosa livre); `BODY_MISSING` cobra o campo vazio e o tamanho sem comparação no `size`
+  **e nas `areolae`** (divergência: o recado pedia o tamanho; o autor perguntou da aréola, e «largas e redondas» saía em 4 de
+  5 fichas); recusa na ficha nova e na tocada, aviso na que aparece; o `body_says` (aréol, mamil no body) sai, o chest o
+  cobre. Nada de lista de palavras proibidas. C: `portrait.trait_families` (12 famílias com a pergunta e o padrão; sem
+  exemplo literal) e `portrait.trait_families.images`; a recusa do `PORTRAIT_MARKS`, o aviso do apply e o do validate
+  mostram as 2 famílias menos usadas na mesa (a aréola e a intimidade ficam fora da sugestão das marcas: o chest cobre uma,
+  a outra não vai à ficha antes da cena); as 2 marcas da mesma família são recusadas na ficha nova (na dante, 1 de 19: a
+  Grete, calo e queimadura). `PORTRAIT_COMMON` (aviso, ficha nova ou com as marcas tocadas): a imagem em mais de 1/4 das
+  fichas com marcas (marks e body: cicatriz 10 de 19, sarda 6, como o recado mediu) e a ficha cujas marcas saem **todas**
+  de famílias acima de 1/4 (divergência: «qualquer marca em família acima de 1/4» avisaria 18 de 19 fichas da dante,
+  marca da vida 89%, cabelo e rosto 73%, adorno 52%, pele 42%); mesa com menos de 8 fichas com marcas não conta (a klein
+  tem 0). C2 sem código próprio: o traço da ficha do gosto sai das 2 marcas de famílias diferentes e do chest. D:
+  `social.json#npc_temperament` (7 temperamentos, a guarda 64/12/12/12, os 3 pares proibidos com a tabela redistribuída:
+  1d88, a escada de vínculo); o dado no turn add que cria e, na ficha antiga, no turn new ou turn add que a põe na cena com
+  o PC (como o `pc_interest`), no dice/log (`kind temperament`) e em `profile.temperament`/`profile.guard`;
+  `TEMPERAMENT_ROLL_OVERRIDE`; `TEMPERAMENT_LINE` (guarda sem `profile.guard_line`, fetiche sem `profile.fetish`) pendente no
+  turn add e recusa no apply; o 🌹 no turn new e no turn add; o 🫂 mostra «guarda tímida: abrindo com ele, vínculo 3 (…)».
+  Divergências: a ficha criada sem o turn add (sem dado) não é recusada, rola na primeira cena com o PC; o turno meta (o
+  OOC de mesa) não cobra a linha, que fica cobrada no ponto de uso, a cena com desejo de quem não a tem; «já teve cena
+  íntima» = `content_participants` de turno aplicado com intimidade ou sexual, e o 🫂 pede o temperamento pela história;
+  rola para todo sexo (o texto não supõe «ela»). As seis trocas de texto do recado entraram como estão (taste_words com os
+  dois códigos no lugar de «uma vez por pessoa no mesmo trecho»). Simulado numa cópia da dante: a Frida pede o temperamento
+  pela história; Gerard libido alta com 1d88 (sem o pouco interesse); o rótulo duas vezes para a Frida no mesmo turno
+  recusa, uma vez passa. Fica para medir numa sessão: a proporção do dado nas NPCs novas e as famílias das fichas novas.
+
 - 2026-11-08 · recado nº 37 do Designer (dante T000222, T000225, T000228, T000230–T000231; autor) · **[DEV] a linha de
   consequência, o tema que a lei do lugar proíbe, a outra face do 🌑 e o ecchi, o rótulo do gosto, a página seguinte** ·
   **leva 119**. A: `CONSEQUENCE_LINE` no apply (vínculo de NPC para o PC que muda sem a linha 🤝 com o primeiro nome, a

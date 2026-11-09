@@ -1,6 +1,20 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-08 (leva 119): os OOC da dante das levas 118 e 119 foram aplicados pelo SESSÃO (T000235–T000236 e T000240). A klein segue com os dela (a 119 no topo da seção dela).
+> 2026-11-08 (leva 120): o OOC da dante da leva 120 foi ao SESSÃO; os das levas 118 e 119 já foram aplicados (T000235–T000236 e T000240). A klein segue com os dela (a 120 no topo da seção dela).
+
+## dante_silbern: leva 120 (enviado ao SESSÃO em 2026-11-08)
+
+```
+OOC: o engine mudou (leva 120, recado nº 38 do Designer; responde ao achado do TASTE_WORD do T000240). Sem retcon; nada a migrar de uma vez.
+1. A palavra do gosto volta. Na ficha de outro, "extremamente grande" pode estar ao lado da forma: a frase com o rótulo pede comparação (do tamanho de quê: "maior que a mão aberta", "do tamanho de", a medida), senão o apply recusa a ficha nova ou tocada (TASTE_WORD_BARE). Na prosa, o rótulo sai no máximo uma vez por pessoa no trecho, no mesmo turno ou nas 3 últimas aparições dela; a segunda recusa (TASTE_WORD_REPEAT). No resto, a forma de cada uma.
+2. O peito tem campo próprio na NPC adulta do gosto: profile.chest {shape, size, areolae, nipples}, pelas quatro perguntas (tamanho com comparação, cor com referência, forma e relevo, o que fazem). O tamanho e as aréolas sem comparação ("largas e redondas") recusam. Frida, Irma, Tália, Liesel e Elin, e as outras, ganham o chest quando cada uma reaparecer (o aviso BODY_MISSING lembra); o traço único de cada uma pode sair dali. O body fica com pele, ventre e pelos; pele sem marca também é resposta.
+3. Marcas: 2 ou mais, de famílias diferentes, nenhuma obrigatória (voz, cheiro, gesto, adorno, roupa e atitude valem; nenhuma marca na pele é obrigatória). A recusa e o aviso mostram as 2 famílias menos usadas na mesa; PORTRAIT_COMMON avisa quando a imagem já está em mais de 1/4 das fichas (hoje cicatriz em 10 de 19 e sarda em 6). Nenhuma ficha se reescreve só por isso.
+4. Toda NPC adulta, de qualquer sexo, ganha do dado o temperamento (carinhosa, libido alta, fetiche, exibicionista, conduz, entrega, curiosa) e a guarda (nenhuma, tímida, reservada, pouco interesse): a nova no turn add, a antiga na primeira cena com o Dante (linha 🌹). Com guarda, grave no mesmo turno profile.guard_line (como os dois convivem: a tímida exibicionista); com fetiche, profile.fetish (qual). O 🫂 mostra a guarda pelo vínculo (0–2 inteira, 3 abrindo, 4 à vontade, 5 aberta). Frida, Hilda e Elsa já tiveram cena íntima e não rolam: o 🫂 pede, e você grava pelo que a mesa já mostrou, sem contradizer o passado:
+op set npc_frida profile.temperament '"<id>"'
+op set npc_frida profile.guard '"<id>"'
+(e guard_line ou fetish se couber). O consentimento segue a decisão dela em cada cena; a guarda aberta muda como ela decide, não o resultado.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
 
 ## dante_silbern: leva 117 (enviado ao SESSÃO em 2026-11-08)
 
@@ -21,6 +35,14 @@ Todas as Artes nunca aparecem na prosa. Quando a cena os usar (ver técnica nova
 nomeie na prosa; não crie cena só para isso.
 Os dois [Design] (a linha 🤝 na prosa e o menu com a decisão do companheiro) ficam com o Designer. Siga a mesa de onde
 está (a S0005 abre com session open; sirva o menu em aberto igual).
+```
+
+## klein_caelwyn: leva 120 (colar na próxima vez que a mesa abrir)
+
+```
+OOC: o engine mudou (leva 120, recado nº 38). Nada a migrar de uma vez.
+1. Marcas: 2 ou mais, de famílias diferentes, nenhuma obrigatória (voz, cheiro, gesto, adorno, roupa e atitude valem; nenhuma marca na pele é obrigatória). A recusa e o aviso mostram as 2 famílias menos usadas na mesa, sem exemplo pronto.
+2. Toda NPC adulta, de qualquer sexo, ganha do dado o temperamento e a guarda: a nova no turn add, a antiga na primeira cena com o Klein (linha 🌹). Com guarda, grave no mesmo turno profile.guard_line (como os dois convivem); com fetiche, profile.fetish (qual). O 🫂 mostra a guarda pelo vínculo (0–2 inteira, 3 abrindo, 4 à vontade, 5 aberta). Bettina, Ithriel e Nayra já tiveram cena íntima e não rolam: o 🫂 pede, e você grava pelo que a mesa já mostrou (op set npc_<id> profile.temperament '"<id>"' e profile.guard), sem contradizer o passado.
 ```
 
 ## klein_caelwyn: leva 119 (colar na próxima vez que a mesa abrir)

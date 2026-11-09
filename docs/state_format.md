@@ -212,7 +212,7 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
     "name": "Rudi",
     "race": "race_humano",  // povo concreto de rules/races.json (RACE_NOT_CONCRETE); no NPC novo, sem raça ou só o filtro ("nao_humana", "adulta"), o turn add rola pela demografia do lugar (rules/races.json#demography) e a prosa que o apresenta diz a raça (RACE_NOT_NARRATED), salvo a mais comum do lugar; o lugar pode ser criado no mesmo lote, e o appearance pode vir no lote seguinte, depois do 🎲
     "sex": "m",  // m ou f; outro (andrógino, sem sexo) pede "grammatical_gender": "m"|"f", o gênero da prosa (o 🫂 o mostra; SEX_TREATMENT_UNSET)
-    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"]},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words nunca na ficha de outro nem na prosa (TASTE_WORD)
+    "desire": {"attracted_to": ["f"], "taste": "as palavras do jogador", "taste_words": ["extremamente grande"]},  // só no PC: rules/social.json#pc_desire; a NPC nova ganha profile.desire_match do dado do engine no turn add; taste_words na ficha de outro só ao lado da forma e na prosa uma vez por pessoa no trecho (TASTE_WORD_BARE, TASTE_WORD_REPEAT); a ficha de outro nem na prosa (TASTE_WORD)
     "birth": {"year": 433, "season": "inverno", "day": 3},
     "physically_adult": null,
     "origin": "native",
@@ -278,13 +278,18 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
   NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
-  primeira aparição), `profile.marks` (2 ou mais detalhes que só essa pessoa tem: sarda, pinta, cicatriz, jeito de
-  prender o cabelo; o NPC adulto nasce com elas, `PORTRAIT_MARKS`; `rules/narration.json#portrait`), `profile.outfit` (o que
+  primeira aparição), `profile.marks` (2 ou mais detalhes que só essa pessoa tem, de famílias diferentes e nenhuma
+  obrigatória; o NPC adulto nasce com elas, `PORTRAIT_MARKS`, e a imagem que domina a mesa avisa, `PORTRAIT_COMMON`;
+  `rules/narration.json#portrait.trait_families`), `profile.outfit` (o que
   veste agora: peças, material, cor, comprimento e calçado; gravado no turno em que a roupa muda; o NPC adulto nasce com
   ele, `OUTFIT_MISSING`, e a ficha antiga avisa quando aparece; o `appearance` e o `build` ficam só com o corpo),
   `profile.apparent_age` (número, só na raça com `lifespan_years` diferente do humano: a idade que o corpo mostra, "uns 25"
-  na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (sob a roupa: peito,
-  aréolas, mamilos), `profile.fixed` (lista curta do que a narração nunca
+  na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (sob a roupa: pele,
+  ventre, pelos; a pele sem marca também é resposta), `profile.chest` (`{shape, size, areolae, nipples}`: o peito pelas quatro
+  perguntas, o tamanho e as aréolas com comparação; na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
+  `profile.temperament` e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`; a NPC que já teve
+  cena íntima, pelo que a mesa mostrou), `profile.guard_line` (como o temperamento aparece com a guarda) e `profile.fetish`
+  (qual; os dois cobrados no turno do dado, `TEMPERAMENT_LINE`), `profile.fixed` (lista curta do que a narração nunca
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a

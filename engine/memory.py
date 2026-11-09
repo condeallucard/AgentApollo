@@ -151,6 +151,9 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                 due = review_at and b["scenes"] >= review_at
                 bits.insert(0, f"vínculo {bond_label(c, b['bond'])} · revisto {b['since'] or 'nunca'} · {b['scenes']} cena(s) desde"
                                + (" · revise neste turno (history change 0 = fica, ±1 com o inc; BOND_STALE)" if due else ""))
+            temper = temperament_bit(c, cid, ch, b["bond"] if b else None)  # a guarda no estado de agora (recado nº 38 D6)
+            if temper:
+                bits.append(temper)
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)
@@ -324,9 +327,31 @@ def content_tone(c: Campaign, ws: dict, near: str | None) -> dict:
 
 
 def never_words(desire: dict) -> str:
-    """O rótulo do gosto, marcado onde o Mestre lê o gosto: no recap e no 💗 (recado nº 37 D3)."""
+    """O rótulo do gosto, marcado onde o Mestre lê o gosto: no recap e no 💗 (recado nº 37 D3; nº 38 A: volta, sem repetir)."""
     words = desire.get("taste_words") or []
-    return f" (nunca a palavra: {', '.join(f'«{w}»' for w in words)}; o tamanho vira forma, de cada uma)" if words else ""
+    return (f" (o rótulo {', '.join(f'«{w}»' for w in words)}: só ao lado da forma, uma vez por pessoa no trecho; o tamanho "
+            f"com comparação e o que só ela tem)") if words else ""
+
+
+def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
+    """O temperamento e a guarda no estado de agora, pelo vínculo com o PC (rules/social.json#npc_temperament.opens), ou o
+    pedido de gravá-los pela história na NPC que já teve cena íntima e nunca rolou (recado nº 38 D)."""
+    from .oracle import intimate_history, temperament_applies
+
+    rule, prof = c.universe.rules("social").get("npc_temperament") or {}, ch.get("profile") or {}
+    temper, guard = prof.get("temperament"), prof.get("guard")
+    if not rule or not temperament_applies(c, ch):
+        return None
+    if not temper:
+        return ("temperamento e guarda: grave pelo que a mesa já mostrou, sem dado (set profile.temperament e profile.guard; "
+                "rules/social.json#npc_temperament)") if intimate_history(c, cid) else None
+    out = f"temperamento {temper.replace('_', ' ')}" + (f" ({prof['fetish']})" if temper == "fetiche" and prof.get("fetish") else "")
+    if guard and guard != "nenhuma":
+        level = bond if isinstance(bond, int) else 0
+        state = [o for o in rule.get("opens") or [] if level >= int(o["min"])][-1:]
+        out += f" · guarda {guard.replace('_', ' ')}" + (f": {state[0]['state']} com ele, vínculo {level} ({state[0]['meaning']})" if state else "")
+        out += f"; {prof['guard_line']}" if str(prof.get("guard_line") or "").strip() else ""
+    return out
 
 
 def recap(c: Campaign) -> dict:
