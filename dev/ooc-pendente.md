@@ -8,7 +8,7 @@
 OOC: o engine mudou (leva 127; responde ao achado [DEV] do T000011). Sem retcon de evento, nada a refazer na mesa.
 1. O `retomar` (e o `session review`) não cai mais com `op set relationships/<npc> edges <lista>`: a lista com a aresta para o PC conta como revisão, igual ao append. O T000011 (Flora e Nora) fica como está.
 2. O cursor da mesa já tinha sido escrito antes do erro; só a revisão da sessão se perdeu. Ao fechar (/salvar ou /sair), ela agora sai inteira: o 🎁 do E000003 (o dragão, rank S, sem recompensa marcada) e os 4 ganchos dos fios tocados.
-3. Para o engine novo chegar à mesa: git fetch origin claude/sharp-hamilton-phlddq && git merge origin/claude/sharp-hamilton-phlddq (traz também a leva 126: o peito comparado a objeto é recusado; as fichas da don_asura já estão pela régua desde o T000005).
+3. Para o engine novo chegar à mesa: git fetch origin claude/sharp-hamilton-phlddq && git merge -X theirs --no-edit origin/claude/sharp-hamilton-phlddq (o -X theirs resolve o dev/achados.md e o dev/achados_feitos.md, os únicos em conflito; o save da mesa não é tocado; traz também a leva 126: o peito comparado a objeto é recusado; as fichas da don_asura já estão pela régua desde o T000005).
 Siga a mesa de onde está; sirva o menu em aberto do T000011 igual.
 ```
 
