@@ -1,0 +1,9 @@
+{
+  "situations": [
+    {
+      "when": "banho fora da mesa Grok resumo cena externa",
+      "see": ["gm/fora_da_mesa/LEIA-ME.md"],
+      "note": "Cena jogada fora da mesa: o resumo fica em gm/fora_da_mesa/banho.md; ler e gravar um único turno act_cut a partir dele, sem os turnos de lá"
+    }
+  ]
+}
