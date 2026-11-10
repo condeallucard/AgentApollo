@@ -29,10 +29,12 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Entra no quarto antes de ele acordar, abre a cortina do nascente, separa a roupa do dia e espera ao pé da cama com o convite da Condessa e o recado do rei",
-    "uses_knowledge": []
+    "turn": "T000007",
+    "decision": "Lê o convite inteiro, sem pôr nada de seu nas palavras da Condessa, curvada para a luz da janela ao lado da cabeceira; dobra o papel e oferece escrever a resposta como o príncipe ditar e mandar pelo menino da ala",
+    "uses_knowledge": [
+      "K0018"
+    ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000006"
+  "static_decisions": 2,
+  "last_appearance_turn": "T000007"
 }

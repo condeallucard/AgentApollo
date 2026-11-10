@@ -198,6 +198,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro",
+      "id": "E000009",
+      "turn": "T000007",
+      "day": 162000,
+      "minute": 485,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

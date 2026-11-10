@@ -96,6 +96,25 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0024",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
     }
   ]
 }

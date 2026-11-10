@@ -6,25 +6,26 @@
     "npc_mila",
     "npc_grande_sabio"
   ],
-  "situation": "Primeira manhã do Don em casa depois de quatro anos, no quarto de dormir da Ala do Herdeiro. Mila já está no quarto, ao pé da cama, com o convite da Condessa Beatriz e o recado do rei (gabinete ao meio-dia). No banho de mármore ao lado, Nora e Flora enchem a banheira. À noite, o baile de boas-vindas no Salão Grande, com Cordelia Purplebull e Vivienne Redbat. O Grande Sábio flutua perto do ombro esquerdo do Don.",
+  "situation": "Primeira manhã do Don na Ala do Herdeiro, ainda na cama. Mila, de pé ao lado da cabeceira, acaba de ler o convite da Condessa Beatriz (noite no palacete amanhã, ela quer ouvir a idade dele da boca dele, venha só) e oferece escrever a resposta como ele ditar. No banho ao lado, Nora e Flora acabaram de encher a banheira. Rei ao meio-dia; baile à noite. O Grande Sábio flutua perto do ombro esquerdo do Don.",
   "recent": [
     "Sessão zero: ficha do Don, o Grande Sábio como patrono e o bloco de config",
     "Sessão zero: a família real e a corte",
     "Sessão zero: as mulheres da ala do herdeiro e da cidade alta",
-    "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas"
+    "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas",
+    "Don pede à Mila que leia o convite da Condessa Beatriz"
   ],
-  "last_image": "Mila não olha para a porta do banho. Passa a palma devagar pelo próprio colo, de cima para baixo, como quem tira um pó que não existe.",
+  "last_image": "Perto do ombro esquerdo dele, o hexágono azul-pálido dá meia volta sobre si mesmo e para, uma aresta apontada para o papel dobrado.",
   "pending_menu": {
     "options": [
-      "— Bom dia, Mila. Leia o convite da Condessa para mim.",
-      "Levantar e ir direto ao banho que Nora e Flora estão enchendo.",
-      "Perguntar ao Grande Sábio, em pensamento, o que mudou na corte nesses quatro anos.",
-      "Perguntar à Mila quem da corte já mandou recado ou perguntou por ele desde que chegou (ler as casas).",
-      "Chamar a Mila para perto da cama e ouvir o que ela quer dizer baixinho."
+      "— Responda que eu vou, Mila. Escreva assim: \"Dezenove. Amanhã a senhora ouve da minha boca.\"",
+      "Ditar uma recusa cortês, deixando a porta aberta para outro dia, até saber o que o rei quer ao meio-dia.",
+      "Perguntar à Mila o que se fala na corte da Condessa e de quem frequenta o salão dela (ler as casas).",
+      "Pedir à Mila que se sente na beira da cama e diga o que ela mesma acha desse convite.",
+      "Levantar e ir ao banho que Nora e Flora acabaram de encher."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000006"
+    "served_turn": "T000007"
   },
   "pending_question": null,
-  "updated_turn": "T000006"
+  "updated_turn": "T000007"
 }
