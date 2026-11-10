@@ -18,7 +18,8 @@ Repositório: `condeallucard/LIKE-MUSHOKU-TENSEI-IA-RPG---AgentApollo`, pasta `c
 | `memory/narration_dna.md` | o estilo desta mesa: 3ª pessoa próxima, presente, pt-BR; o Don conversa em travessão |
 | `world/table_rules.json` | regras da mesa (poligamia aceita na casa; as NPCs agem e o Don responde) |
 
-**Ponto de partida:** o turno que o jogador indicar, normalmente o último em `turns/` (o de número maior). A
+**Ponto de partida:** o turno que o jogador indicar, normalmente o último **de jogo** em `turns/` (os de
+`intent.type` `meta.*` não contam: são ajuste de mesa, como o T000010). A
 situação, a hora e quem está em cena estão no `narrative` dele e em `scene.json`; a agenda (rei, baile,
 compromissos) está em `world/clock.json`. Leia as fichas e o `agent_state` de quem está em cena, não só destas três.
 
@@ -27,6 +28,17 @@ compromissos) está em `world/clock.json`. Leia as fichas e o `agent_state` de q
 - Só adultos (`physically_adult: true` na ficha; sem isso, nada íntimo, sob enquadramento nenhum). O "não" de uma NPC é "não".
 - As NPCs agem pelo que querem (ficha e `agent_state`); o Don faz e diz só o que o jogador declarar.
 - Nada da corte, da sucessão ou da Igreja muda nesta cena além do que elas já sabem (`knowledge/`).
+
+## OOC do autor: como descrever (vale lá fora também)
+
+- **O Don conversa.** A fala que o jogador dá sai na boca dele, em travessão e em parágrafo próprio, com a
+  resposta da NPC em seguida, como em light novel. Nunca «ele dita», «ele faz a piada», «ele elogia».
+- **Mamilo é mamilo ou bico, nunca só «ponta» ou «ponta grossa».** Leia `profile.chest.nipples` da ficha e
+  diga, conforme a cena chega lá: a **cor** (com referência: «cor de canela torrada», «castanho-escuro, um tom
+  acima da aréola»), o **tamanho** (pequeno, médio, grande, comprido), o **tipo** (estufado/puffy; o bico comum
+  que estufa e, duro, vira bico; comprido; plano ou invertido), **o que faz ao endurecer** (a aréola se contrai
+  e franze junto, o bico se ergue rígido) e a **sensibilidade** (frio, toque, olhar; como ela reage).
+- O corpo pela forma e pelo olhar do Don, nunca por objeto (fruta, odre); a régua em cm fica na ficha, não na prosa.
 
 ## O que NÃO fazer
 

@@ -26,6 +26,9 @@
 - T000008 (o jogador, 2026-11-10): o Don CONVERSA. Toda fala que o jogador dá sai na boca dele, em travessão e em
   parágrafo próprio, com a resposta da NPC em seguida, como em livro ou light novel; nunca «ele dita», «ele faz a
   piada», «ele diz que ela está bonita». O ditado da carta é o Don falando as palavras, e a Mila escrevendo.
+- Depois do T000009 (o jogador, 2026-11-10): mamilo é mamilo ou bico, nunca «ponta grossa». Cor com referência,
+  tamanho, tipo (estufado, bico que estufa e endurece, comprido), o que faz ao endurecer (a aréola franze junto) e a
+  sensibilidade, da ficha (`profile.chest.nipples`, completado no T000010 para Mila, Nora e Flora).
 - Sessão zero (decisões do jogador): as NPCs agem e o Don responde; sem travas de bonzinho; poligamia sem ciúme na casa dele.
 
 ## Trechos-exemplo reais
