@@ -1,0 +1,102 @@
+{
+  "id": "npc_nora",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Nora",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 415,
+      "season": "verao",
+      "day": 17
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Trinta e quatro anos, rosto largo e corado de bochechas altas, boca grande e sempre meio aberta num sorriso, olhos castanhos quentes de cílios espessos; cabelo castanho-acobreado ondulado, preso num coque frouxo que solta fios na nuca",
+    "marks": [
+      "as mangas sempre arregaçadas até acima do cotovelo, mesmo no frio",
+      "uma risada alta que ela abafa com a mão e não consegue"
+    ],
+    "outfit": "vestido de camareira de algodão azul-claro com avental branco, decote quadrado de aldeia que a casa tolera nela, touca branca torta, tamancos de madeira",
+    "personality": "Alegre, mandona e sem vergonha nenhuma; trata o príncipe como quem trata o homem mais bonito que já viu, porque é; insiste no banho, entra junto, fecha a porta por dentro e se mostra",
+    "voice": "Alta e calorosa, cheia de 'meu príncipe' e de risadas",
+    "background": "Camareira-chefe da coroa, criada na aldeia de uma terra da coroa e no palácio há doze anos; foi posta na ala do herdeiro neste inverno, para a volta dele",
+    "wants": "O príncipe no banho, e ela dentro com ele",
+    "wound": "Casou cedo com um soldado que morreu na fronteira; não quer mais esperar por nada",
+    "topics": [
+      "os banhos e a roupa de cama",
+      "as fofocas das criadas",
+      "a aldeia dela"
+    ],
+    "stance": {
+      "admira": "homem que ri com ela",
+      "nao_suporta": "nobre que fala com criada sem olhar"
+    },
+    "unique": "Testa a água do banho com o cotovelo nu e depois com o decote",
+    "social_category": "comum",
+    "build": "1,66 m, corpo largo e forte de mulher de aldeia, ombros redondos, braços cheios, cintura grossa, quadris largos, seios médios e baixos que balançam no decote quadrado",
+    "body": "Pele corada do sol da aldeia nos braços e no colo, mais branca onde o vestido cobre; ventre macio e arredondado; pelos castanho-acobreados, cheios e sem aparar",
+    "chest": {
+      "shape": "cheios e um pouco caídos, de base larga, que se abrem para os lados quando ela se inclina",
+      "size": "médios: cada um maior que a mão de um homem, do tamanho de um melão pequeno",
+      "areolae": "largas, uns 6 cm, castanho-rosadas, de borda irregular",
+      "nipples": "grossos e castanhos, que endurecem com o vapor do banho"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "quer",
+    "temperament": "exibicionista",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 11,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

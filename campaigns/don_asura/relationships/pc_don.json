@@ -1,0 +1,35 @@
+{
+  "from": "pc_don",
+  "edges": [
+    {
+      "to": "npc_rei_aldric",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_grande_sabio",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_mila",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "npc_clara",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Clara",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 418,
+      "season": "inverno",
+      "day": 28
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Trinta e um anos, rosto miúdo e bonito de queixo pontudo, olhos castanho-claros enormes e quietos, boca pequena; cabelo castanho-claro, fino e liso, até os ombros, que ela prende atrás da orelha",
+    "marks": [
+      "nunca faz barulho: o príncipe só sabe que ela entrou quando ela já está perto",
+      "gosta do próprio corpo à luz de vela e se arruma para ser vista nela"
+    ],
+    "outfit": "de dia, vestido de copeira de linho cinza-claro com avental; à noite, para servir o quarto, camisola de linho fino quase transparente sob um xale que escorrega",
+    "personality": "Silenciosa e exibicionista; não diz nada, mostra: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar",
+    "voice": "Um sussurro; fala só o necessário, e o necessário é quase sempre o nome dele",
+    "background": "Copeira do palácio há dez anos, filha de um cocheiro de Ars; foi posta na ala do herdeiro neste inverno para servir o quarto à noite",
+    "wants": "Que o príncipe olhe, e depois que a chame",
+    "wound": "Ninguém nunca a viu, a vida inteira",
+    "topics": [
+      "vinho e água da noite",
+      "as velas da ala",
+      "o que se ouve no palácio de madrugada"
+    ],
+    "stance": {
+      "admira": "quem nota o que ninguém nota",
+      "teme": "ser mandada embora por ser vista"
+    },
+    "unique": "Deixa sempre uma vela a mais acesa, perto de onde ela vai ficar",
+    "social_category": "comum",
+    "build": "1,58 m, corpo miúdo e delicado, ombros estreitos, cintura fina, quadris pequenos, peito quase reto sob o linho",
+    "body": "Pele muito clara, quase translúcida, com veias azuis no peito; ventre liso e côncavo; pelos castanho-claros, finos e ralos",
+    "chest": {
+      "shape": "quase planos, dois relevos suaves sob a camisola fina",
+      "size": "muito pequenos: menores que um ovo, quase só a aréola",
+      "areolae": "pequenas, uns 2,5 cm, cor de rosa-pálido, macias",
+      "nipples": "pequenos e claros, que marcam a camisola fina na luz da vela"
+    },
+    "fetish": "ser vista pelo príncipe: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar; só o olhar dele",
+    "desire_match": "NÃO (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "fetiche",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 13,
+      "VIT": 10,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

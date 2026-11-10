@@ -1,0 +1,105 @@
+{
+  "id": "npc_solange",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Solange",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 413,
+      "season": "verao",
+      "day": 11
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Madame Solange"
+    ],
+    "appearance": "Trinta e seis anos, beleza escura e madura: rosto em coração, lábios cheios pintados de ameixa, olhos negros delineados de kohl e de pálpebra pesada; cabelo negro-azulado em ondas largas até o meio das costas, preso de um lado por uma camélia branca",
+    "marks": [
+      "uma camélia branca fresca no cabelo todo dia, a mesma flor do portão",
+      "fuma uma piteira longa de marfim e solta a fumaça devagar na direção de quem ela quer"
+    ],
+    "outfit": "vestido de seda negra de alças, colado ao corpo, decote em V fundo, xale de renda vermelha, luvas curtas de renda, sapatos de salto",
+    "personality": "Sensual, segura e dona de si; conduz: decide o ritmo, o lugar e o quê; quer uma noite com o príncipe pelo prazer e pelo prestígio, e não esconde nenhum dos dois; inventa pretexto (o banho, o vinho, a sala de cima) e fecha a porta ela mesma",
+    "voice": "Grave e lenta, um ronronar de sotaque do sul; ri com a garganta",
+    "background": "Começou como cortesã aos dezessete e aos vinte e oito comprou o salão do antigo dono; hoje recebe metade da nobreza de Ars e sabe o segredo de cada um",
+    "wants": "Uma noite com o Príncipe Anunciado, e que Ars inteira saiba que foi no salão dela",
+    "wound": "Foi vendida pelo pai por uma dívida de jogo; jurou nunca mais ser de ninguém",
+    "topics": [
+      "os segredos da nobreza",
+      "vinhos do sul",
+      "o que os homens pagam para ter"
+    ],
+    "stance": {
+      "admira": "quem não se faz de santo",
+      "nao_suporta": "homem que paga e não olha"
+    },
+    "unique": "Tira a camélia do cabelo e a põe na mão de quem ela escolheu para a noite",
+    "social_category": "profissional",
+    "build": "1,70 m, corpo esguio de bailarina madura, ombros finos, cintura fina, quadris estreitos, seios pequenos e altos que a seda negra colada mostra sem cuidado",
+    "body": "Pele morena-dourada do sul, lisa, com uma tatuagem pequena de camélia no quadril esquerdo; ventre liso; pelos negros, depilados por inteiro",
+    "chest": {
+      "shape": "pequenos e altos, em gota, firmes, separados",
+      "size": "pequenos: do tamanho de um figo maduro, cabem inteiros na palma",
+      "areolae": "pequenas, uns 2,5 cm, castanho-escuras, lisas",
+      "nipples": "pequenos e escuros, cor de ameixa"
+    },
+    "desire_match": "NÃO (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "conduz",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 12,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 13,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_salao_camelias",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1,0 +1,102 @@
+{
+  "id": "npc_dora",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Dora",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 409,
+      "season": "verao",
+      "day": 30
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Quarenta anos, rosto redondo e corado do calor do forno, covinhas fundas, boca carnuda que ri fácil, olhos negros brilhantes; cabelo negro com mechas brancas, grosso e crespo, preso num lenço vermelho",
+    "marks": [
+      "antebraços fortes salpicados de queimaduras pequenas de forno",
+      "prova a comida com o dedo e lambe devagar, olhando"
+    ],
+    "outfit": "vestido de algodão marrom de cozinheira com mangas presas, avental grande manchado de farinha, lenço vermelho na cabeça, chinelos de couro",
+    "personality": "Calorosa, sensual e direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão dormir, e diz",
+    "voice": "Cheia e risonha, com 'meu menino bonito' que ela não diz para mais ninguém",
+    "background": "Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herdeiro quando a mandaram prepará-la, e reformou a cozinha inteira para a volta dele",
+    "wants": "O príncipe na cozinha de madrugada, comendo da mão dela, e depois o resto",
+    "wound": "O padeiro morreu de febre no segundo ano de casamento; ela nunca mais teve um homem para quem cozinhar",
+    "topics": [
+      "comida",
+      "o mercado de Ars",
+      "as criadas que comem pouco"
+    ],
+    "stance": {
+      "admira": "quem come com vontade",
+      "nao_suporta": "quem recusa comida"
+    },
+    "unique": "Guarda o melhor pedaço de tudo numa panela de cobre para o príncipe, mesmo que ele não peça",
+    "social_category": "comum",
+    "build": "1,64 m, corpo cheio e forte de cozinheira, ombros largos, braços grossos, barriga redonda, quadris largos, seios médios e pesados presos pelo avental",
+    "body": "Pele morena quente, corada do forno no rosto e no colo; ventre redondo e macio; pelos negros e crespos, cheios",
+    "chest": {
+      "shape": "redondos e pesados, de base larga, baixos sob o avental, que se movem quando ela sova a massa",
+      "size": "médios: cada um do tamanho de um pão redondo grande, maiores que a mão de um homem",
+      "areolae": "largas, uns 6 cm, castanho-escuras, de borda nítida",
+      "nipples": "grossos e escuros, cor de café"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "quer",
+    "temperament": "carinhosa",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 13,
+      "AGI": 9,
+      "VIT": 13,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

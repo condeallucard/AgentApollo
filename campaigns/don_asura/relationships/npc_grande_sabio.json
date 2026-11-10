@@ -1,0 +1,15 @@
+{
+  "from": "npc_grande_sabio",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Servir o mestre e aprender com ele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

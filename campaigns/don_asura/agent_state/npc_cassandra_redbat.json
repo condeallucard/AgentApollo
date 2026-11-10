@@ -1,0 +1,27 @@
+{
+  "npc": "npc_cassandra_redbat",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Gustav no trono",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "O herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Mandar Vivienne à cama do herdeiro"
+  ],
+  "mood": "paciente, de leque fechado",
+  "trajectory": {
+    "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno",
+    "evita": "aparecer como a mão por trás de nada",
+    "oferece": "a sobrinha Vivienne, a Igreja e a nobreza velha"
+  }
+}

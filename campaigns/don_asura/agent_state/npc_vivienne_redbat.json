@@ -1,0 +1,25 @@
+{
+  "npc": "npc_vivienne_redbat",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "A cama do príncipe herdeiro, a qualquer custo",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Tirar dele o que der para a tia",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "acesa, de caça",
+  "trajectory": {
+    "procura": "o príncipe: entrar na ala dele de qualquer jeito, a sós, e chegar à cama; o corpo, a ocasião, a mentira e a insistência, sem desistir no primeiro não",
+    "evita": "nada; só ser pega pela guarda antes da hora",
+    "oferece": "o corpo, a ousadia e os segredos da corte"
+  }
+}

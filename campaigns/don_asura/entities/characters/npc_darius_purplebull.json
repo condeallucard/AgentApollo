@@ -1,0 +1,98 @@
+{
+  "id": "npc_darius_purplebull",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Darius Purplebull",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 388,
+      "season": "outono",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o Chanceler"
+    ],
+    "appearance": "Sessenta e um anos, careca lustrosa cercada de uma coroa de cabelo branco curto, barba branca em ponta bem cuidada, olhos castanhos pequenos e úmidos que sorriem antes da boca; rosto largo de bochechas caídas",
+    "build": "1,70 m, corpo pesado de banquete, barriga redonda sob o gibão, mãos gordas e macias de dedos cheios de anéis",
+    "marks": [
+      "seis anéis de ouro, um em cada dedo menos nos polegares, que ele tira e põe enquanto negocia",
+      "cheiro de água de violeta que chega antes dele"
+    ],
+    "outfit": "túnica longa de veludo púrpura com o touro bordado em prata no peito, corrente de ouro do cargo de Grão-Chanceler, sapatos de cetim",
+    "personality": "Cortês, paciente e corrupto até o osso; compra tudo o que pode e chama de presente; quer um rei que ele possa moldar",
+    "voice": "Melosa e lenta, cheia de 'Alteza' e de diminutivos; nunca diz não, diz 'vejamos'",
+    "background": "Marquês e Grão-Chanceler de Asura há quinze anos, chefe da nobreza velha; segura o caixa da Coroa e metade dos votos do conselho",
+    "wants": "Um rei jovem que lhe deva tudo: ouro, poder e mulheres na mão do príncipe, e a filha na cama dele",
+    "wound": "Nasceu segundo filho, sem terra; tudo o que tem comprou",
+    "topics": [
+      "o caixa da Coroa",
+      "os votos do conselho",
+      "presentes"
+    ],
+    "stance": {
+      "admira": "quem aceita um presente sem perguntar o preço",
+      "nao_suporta": "quem mexe no que funciona"
+    },
+    "unique": "Oferece um anel do próprio dedo a quem quer comprar, e conta depois quantos anéis lhe faltam",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "Grão-Chanceler de Asura",
+      "marquês, chefe da casa Purplebull"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 8,
+      "VIT": 9,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 8,
+      "max": 8
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

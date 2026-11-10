@@ -1,0 +1,27 @@
+{
+  "npc": "npc_mila",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser do príncipe, inteira",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ter as chaves da casa dele para sempre",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Acordar o príncipe na primeira manhã"
+  ],
+  "mood": "acesa desde a madrugada",
+  "trajectory": {
+    "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
+    "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
+    "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
+  }
+}

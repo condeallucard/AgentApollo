@@ -1,0 +1,110 @@
+{
+  "id": "npc_cassandra_redbat",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Cassandra Redbat",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 409,
+      "season": "outono",
+      "day": 21
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Consorte Cassandra"
+    ],
+    "appearance": "Quarenta anos, rosto de beleza fria e acabada, maçãs altas, lábios pintados de vinho, olhos verdes estreitos e pacientes; cabelo ruivo-escuro, cor de sangue seco, preso alto com pentes de ouro",
+    "marks": [
+      "um leque negro de varetas de osso que ela fecha de um golpe quando a conversa acaba",
+      "uma pinta escura no canto da boca, à esquerda"
+    ],
+    "outfit": "vestido de seda vinho de corte justo, decote quadrado bordado de granadas, luvas negras até o cotovelo, sapatos de salto de cetim",
+    "personality": "Bela e venenosa; sorri para quem vai destruir; quer o trono para o filho e não tem pressa nem escrúpulo",
+    "voice": "Rouca e baixa, doce na superfície; fala de morte como de jardinagem",
+    "background": "Segunda consorte do Rei Aldric, filha da casa Redbat, mãe do Príncipe Gustav; nos quatro anos da ausência do herdeiro, construiu a facção do filho com a nobreza velha e a Igreja",
+    "wants": "Gustav no trono, e o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+    "wound": "Foi dada ao rei como segunda, nunca como rainha",
+    "topics": [
+      "a coroação de maioridade",
+      "a casa Redbat",
+      "as falhas dos outros"
+    ],
+    "stance": {
+      "nao_suporta": "quem passa à frente do filho dela",
+      "admira": "quem joga longo e não deixa rastro"
+    },
+    "unique": "Manda flores brancas a quem pretende arruinar, sempre na véspera",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "segunda consorte do Rei Aldric",
+      "mãe do Príncipe Gustav"
+    ],
+    "build": "1,70 m, corpo esguio e bem guardado de quem vigia a própria cintura, ombros finos, quadril estreito, seios médios e altos que o decote quadrado ergue",
+    "body": "Pele muito branca, de quem nunca pega sol, com veias azuis finas nos pulsos; ventre liso, com as estrias claras do parto de Gustav; pelos ruivo-escuros, depilados por inteiro à moda das consortes",
+    "chest": {
+      "shape": "redondos e altos, juntos pelo espartilho; soltos, firmes e pouco caídos, apontando para os lados",
+      "size": "médios: cada um enche uma mão aberta, do tamanho de uma maçã grande",
+      "areolae": "pequenas, uns 3 cm, cor de rosa-chá, de borda nítida",
+      "nipples": "curtos e rosados, que endurecem com o frio e com a raiva"
+    },
+    "fetish": "ver um homem mais jovem e mais forte do que ela ter medo dela; só então o deseja",
+    "desire_match": "NÃO",
+    "pc_interest": "nota",
+    "temperament": "fetiche",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 17
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

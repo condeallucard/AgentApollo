@@ -1,0 +1,9 @@
+{
+  "id": "npc_valeria",
+  "kind": "npc",
+  "status": "alive",
+  "stub": true,
+  "profile": {
+    "name": "Princesa Valeria Asura"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "npc": "npc_nora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "O príncipe no banho, e ela dentro com ele",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Preparar o banho da primeira manhã"
+  ],
+  "mood": "alegre e impaciente",
+  "trajectory": {
+    "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
+    "evita": "perder a vez para as outras",
+    "oferece": "o banho, a roupa de cama e as fofocas da casa"
+  }
+}

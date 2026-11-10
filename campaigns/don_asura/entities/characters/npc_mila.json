@@ -1,0 +1,103 @@
+{
+  "id": "npc_mila",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Mila",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 423,
+      "season": "outono",
+      "day": 5
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Vinte e seis anos, rosto oval de queixo fino e boca cheia, sobrancelhas negras retas, olhos verde-escuros que não piscam quando olham para o príncipe; cabelo negro, liso e pesado, solto até a cintura quando ninguém da casa está vendo, numa trança longa quando está",
+    "marks": [
+      "o molho de chaves da ala do herdeiro preso ao cinto por uma corrente de prata, que ela toca quando o príncipe passa",
+      "passa o dedo em toda superfície para ver se tem pó, menos quando ele está olhando: aí passa a mão no próprio colo"
+    ],
+    "outfit": "uniforme de governanta de lã negra ajustado de propósito ao corpo, gola branca engomada aberta um botão abaixo do que a casa manda, avental branco curto, meias negras e sapatos de fivela",
+    "personality": "Exata, orgulhosa do serviço e obcecada pelo príncipe; exibicionista e sedutora sem rodeio: o botão que ela mesma abre, o corpo que se curva devagar quando ele está na sala, a porta que deixa aberta de propósito, o que quer dito na cara dele, baixinho; sem ciúme das outras mulheres dele: o que ela quer é ser dele e ter as chaves da casa dele",
+    "voice": "Baixa e clara, de quem nunca repete uma ordem; com o príncipe, desce meio tom e se demora nas palavras",
+    "background": "Filha de uma lavadeira do palácio; subiu de copeira a governanta, a mais nova que a ala leste já teve. Quando a Voz do Mundo anunciou o dragão abatido pelo herdeiro, o rei mandou preparar a ala dele, e ela a preparou por meses com as próprias mãos; ouviu tudo o que se contava do príncipe adulto, dormiu na cama nova dele nas noites antes da volta e, nesta madrugada, já cheirou a camisa de viagem que ele tirou ontem",
+    "wants": "Ser dele, inteira, e ficar com as chaves da casa dele para sempre",
+    "wound": "A mãe lavou roupa do palácio a vida inteira e morreu sem que ninguém da família real soubesse o nome dela",
+    "topics": [
+      "a ordem da ala",
+      "o que o príncipe gosta de comer e vestir",
+      "as criadas da casa"
+    ],
+    "stance": {
+      "admira": "quem diz uma vez o que quer da casa",
+      "nao_suporta": "desordem e quem chama trabalho de casa de trabalho pequeno"
+    },
+    "unique": "Dobra a roupa dele e a aperta contra o rosto antes de guardar, e não para quando alguém vê",
+    "social_category": "profissional",
+    "build": "1,72 m, costas retas e ombros estreitos, cintura fina, quadris largos; seios extremamente grandes, exagerados para o corpo esguio dela, altos e pesados, que o uniforme de lã ajustado de propósito não consegue tornar modestos: os botões do peito repuxam a cada respiração e balançam quando ela anda",
+    "body": "Pele clara de quem vive dentro do palácio, uma pinta escura na base do pescoço; ventre liso e firme; pelos negros, aparados curtos",
+    "chest": {
+      "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o uniforme; soltos, descem pesados, se abrem para os lados e balançam ainda um instante depois que ela para",
+      "size": "extremos: cada um com uns 26 cm de lado a lado e pesado como um odre de vinho cheio; ela já alargou a costura do uniforme três vezes",
+      "areolae": "largas, uns 8 cm, cor de canela clara, lisas e de borda nítida",
+      "nipples": "grossos e escuros, cor de canela torrada; endurecem quando o príncipe olha, e o uniforme não esconde"
+    },
+    "fetish": "o príncipe: o cheiro dele nas camisas que ela recolhe, a cama que ela arruma, a voz dele dando ordem; e ser vista por ele: o botão que fica aberto, o corpo que se curva devagar, a porta que ela deixa aberta quando troca de roupa; só para ele, nunca para outro",
+    "desire_match": "SIM (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "fetiche",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

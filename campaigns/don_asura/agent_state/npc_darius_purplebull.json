@@ -1,0 +1,27 @@
+{
+  "npc": "npc_darius_purplebull",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Um rei jovem que lhe deva tudo",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "A filha casada com o herdeiro",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Mandar Cordelia ao príncipe na primeira semana"
+  ],
+  "mood": "satisfeito, contando anéis",
+  "trajectory": {
+    "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
+    "evita": "quem mexe no caixa da Coroa ou no conselho",
+    "oferece": "presentes, votos do conselho e a filha"
+  }
+}

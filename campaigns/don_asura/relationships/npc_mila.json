@@ -1,0 +1,15 @@
+{
+  "from": "npc_mila",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser dele e ficar com as chaves da casa dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

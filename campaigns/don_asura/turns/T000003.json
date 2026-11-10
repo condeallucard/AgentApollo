@@ -1,0 +1,1222 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero: as mulheres da ala do herdeiro e da cidade alta",
+  "intent": {
+    "type": "creation.npc",
+    "actor": null,
+    "targets": [],
+    "summary": "Sessão zero: as mulheres da ala do herdeiro e da cidade alta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_salao_camelias.json",
+      "value": {
+        "id": "loc_salao_camelias",
+        "canon_ref": null,
+        "name": "Salão das Camélias",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Na cidade alta de Ars, a seis ruas do Palácio de Prata: casa de três andares de pedra rosada, portão de ferro com camélias de bronze; salão de música e jogo no térreo, salas reservadas nos andares de cima para mais do que a conversa; frequentado pela nobreza de dinheiro, homens e mulheres; o mais caro de Ars",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_palacete_whitestag.json",
+      "value": {
+        "id": "loc_palacete_whitestag",
+        "canon_ref": null,
+        "name": "Palacete Whitestag",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Palacete da Condessa Beatriz Whitestag na cidade alta de Ars: fachada branca com o cervo de mármore sobre a porta, jardim de inverno de vidro, o salão onde ela dá as noites da corte",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_mila.json",
+      "value": {
+        "id": "npc_mila",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Mila",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 423,
+            "season": "outono",
+            "day": 5
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Vinte e seis anos, rosto oval de queixo fino e boca cheia, sobrancelhas negras retas, olhos verde-escuros que não piscam quando olham para o príncipe; cabelo negro, liso e pesado, solto até a cintura quando ninguém da casa está vendo, numa trança longa quando está",
+          "marks": [
+            "o molho de chaves da ala do herdeiro preso ao cinto por uma corrente de prata, que ela toca quando o príncipe passa",
+            "passa o dedo em toda superfície para ver se tem pó, menos quando ele está olhando: aí passa a mão no próprio colo"
+          ],
+          "outfit": "uniforme de governanta de lã negra ajustado de propósito ao corpo, gola branca engomada aberta um botão abaixo do que a casa manda, avental branco curto, meias negras e sapatos de fivela",
+          "personality": "Exata, orgulhosa do serviço e obcecada pelo príncipe; exibicionista e sedutora sem rodeio: o botão que ela mesma abre, o corpo que se curva devagar quando ele está na sala, a porta que deixa aberta de propósito, o que quer dito na cara dele, baixinho; sem ciúme das outras mulheres dele: o que ela quer é ser dele e ter as chaves da casa dele",
+          "voice": "Baixa e clara, de quem nunca repete uma ordem; com o príncipe, desce meio tom e se demora nas palavras",
+          "background": "Filha de uma lavadeira do palácio; subiu de copeira a governanta, a mais nova que a ala leste já teve. Quando a Voz do Mundo anunciou o dragão abatido pelo herdeiro, o rei mandou preparar a ala dele, e ela a preparou por meses com as próprias mãos; ouviu tudo o que se contava do príncipe adulto, dormiu na cama nova dele nas noites antes da volta e, nesta madrugada, já cheirou a camisa de viagem que ele tirou ontem",
+          "wants": "Ser dele, inteira, e ficar com as chaves da casa dele para sempre",
+          "wound": "A mãe lavou roupa do palácio a vida inteira e morreu sem que ninguém da família real soubesse o nome dela",
+          "topics": [
+            "a ordem da ala",
+            "o que o príncipe gosta de comer e vestir",
+            "as criadas da casa"
+          ],
+          "stance": {
+            "admira": "quem diz uma vez o que quer da casa",
+            "nao_suporta": "desordem e quem chama trabalho de casa de trabalho pequeno"
+          },
+          "unique": "Dobra a roupa dele e a aperta contra o rosto antes de guardar, e não para quando alguém vê",
+          "social_category": "profissional",
+          "build": "1,72 m, corpo longo e reto de quem anda ereta, ombros estreitos, cintura fina, quadris largos, peito quase liso sob o uniforme ajustado",
+          "body": "Pele clara de quem vive dentro do palácio, uma pinta escura na base do pescoço; ventre liso e firme; pelos negros, aparados curtos",
+          "chest": {
+            "shape": "quase planos, só um leve relevo sob o uniforme, com o osso do peito à vista",
+            "size": "muito pequenos: menores que uma tangerina, cabem inteiros sob dois dedos",
+            "areolae": "pequenas, uns 2 cm, castanho-claras, lisas",
+            "nipples": "pequenos e escuros, que marcam o tecido de lã quando ela fica perto dele"
+          },
+          "fetish": "o príncipe: o cheiro dele nas camisas que ela recolhe, a cama que ela arruma, a voz dele dando ordem; e ser vista por ele: o botão que fica aberto, o corpo que se curva devagar, a porta que ela deixa aberta quando troca de roupa; só para ele, nunca para outro",
+          "desire_match": "NÃO (excepcional)",
+          "pc_interest": "quer",
+          "temperament": "curiosa",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_nora.json",
+      "value": {
+        "id": "npc_nora",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Nora",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 415,
+            "season": "verao",
+            "day": 17
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Trinta e quatro anos, rosto largo e corado de bochechas altas, boca grande e sempre meio aberta num sorriso, olhos castanhos quentes de cílios espessos; cabelo castanho-acobreado ondulado, preso num coque frouxo que solta fios na nuca",
+          "marks": [
+            "as mangas sempre arregaçadas até acima do cotovelo, mesmo no frio",
+            "uma risada alta que ela abafa com a mão e não consegue"
+          ],
+          "outfit": "vestido de camareira de algodão azul-claro com avental branco, decote quadrado de aldeia que a casa tolera nela, touca branca torta, tamancos de madeira",
+          "personality": "Alegre, mandona e sem vergonha nenhuma; trata o príncipe como quem trata o homem mais bonito que já viu, porque é; insiste no banho, entra junto, fecha a porta por dentro e se mostra",
+          "voice": "Alta e calorosa, cheia de 'meu príncipe' e de risadas",
+          "background": "Camareira-chefe da coroa, criada na aldeia de uma terra da coroa e no palácio há doze anos; foi posta na ala do herdeiro neste inverno, para a volta dele",
+          "wants": "O príncipe no banho, e ela dentro com ele",
+          "wound": "Casou cedo com um soldado que morreu na fronteira; não quer mais esperar por nada",
+          "topics": [
+            "os banhos e a roupa de cama",
+            "as fofocas das criadas",
+            "a aldeia dela"
+          ],
+          "stance": {
+            "admira": "homem que ri com ela",
+            "nao_suporta": "nobre que fala com criada sem olhar"
+          },
+          "unique": "Testa a água do banho com o cotovelo nu e depois com o decote",
+          "social_category": "comum",
+          "build": "1,66 m, corpo largo e forte de mulher de aldeia, ombros redondos, braços cheios, cintura grossa, quadris largos, seios médios e baixos que balançam no decote quadrado",
+          "body": "Pele corada do sol da aldeia nos braços e no colo, mais branca onde o vestido cobre; ventre macio e arredondado; pelos castanho-acobreados, cheios e sem aparar",
+          "chest": {
+            "shape": "cheios e um pouco caídos, de base larga, que se abrem para os lados quando ela se inclina",
+            "size": "médios: cada um maior que a mão de um homem, do tamanho de um melão pequeno",
+            "areolae": "largas, uns 6 cm, castanho-rosadas, de borda irregular",
+            "nipples": "grossos e castanhos, que endurecem com o vapor do banho"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nota",
+          "temperament": "entrega",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 11,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_flora.json",
+      "value": {
+        "id": "npc_flora",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Flora",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 410,
+            "season": "outono",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Trinta e nove anos, beleza madura e séria: rosto comprido de maçãs altas, boca larga e firme, olhos cinza-azulados que encaram sem pressa, rugas finas nos cantos; cabelo louro-escuro com fios prateados, preso num coque baixo e pesado",
+          "marks": [
+            "um anel de casamento de ferro que ela ainda usa no polegar",
+            "o cheiro de óleo de rosa e de sabão de lavanda que fica no ar depois que ela sai"
+          ],
+          "outfit": "vestido de lã cinza de viúva, de manga comprida e gola alta, avental de linho branco; nos banhos, só a camisa de linho fina, que a água cola ao corpo",
+          "personality": "Séria, calada e a mais obcecada da casa; quer o desejo do príncipe jovem nela, nem que seja uma vez, e já não esconde: olha, demora as mãos, diz",
+          "voice": "Grave e baixa, poucas palavras; quando fala dele, a voz falha um instante",
+          "background": "Viúva de um mestre-de-banhos de Ars; encarregada dos banhos reais há três anos, depois que o herdeiro já tinha partido; nunca o viu antes da volta, só ouviu a Voz do Mundo e as histórias, e foi posta na ala dele neste inverno",
+          "wants": "Ser desejada pelo príncipe, nem que seja uma noite; e depois, outra",
+          "wound": "Dez anos de casamento com um homem que nunca a olhou com fome",
+          "topics": [
+            "óleos e ervas do banho",
+            "o marido morto",
+            "o silêncio da casa à noite"
+          ],
+          "stance": {
+            "admira": "homem que olha sem pedir desculpa",
+            "teme": "envelhecer sem ser desejada"
+          },
+          "unique": "Aquece a toalha do príncipe contra o próprio corpo antes de entregá-la",
+          "social_category": "comum",
+          "build": "1,74 m, corpo alto e magro de ossos longos, ombros retos, cintura sem curva, quadris estreitos, seios pequenos e caídos sob a lã de viúva",
+          "body": "Pele clara e fina, de sardas antigas nos ombros, com rugas leves no pescoço e no colo; ventre liso e um pouco frouxo abaixo do umbigo; pelos louro-escuros com fios prateados, cheios",
+          "chest": {
+            "shape": "pequenos e alongados, caídos com a idade, de pele fina que mostra as veias",
+            "size": "pequenos: menores que a palma da mão dela, do tamanho de uma pera pequena",
+            "areolae": "médias para o tamanho, uns 4 cm, cor de pele queimada clara, de borda apagada",
+            "nipples": "longos e claros, que endurecem quando a camisa molhada encosta neles"
+          },
+          "fetish": "o desejo do príncipe jovem nela, mulher mais velha: ser olhada com fome por um homem vinte anos mais novo",
+          "desire_match": "NÃO",
+          "pc_interest": "quer",
+          "temperament": "carinhosa",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 11,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_clara.json",
+      "value": {
+        "id": "npc_clara",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Clara",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 418,
+            "season": "inverno",
+            "day": 28
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Trinta e um anos, rosto miúdo e bonito de queixo pontudo, olhos castanho-claros enormes e quietos, boca pequena; cabelo castanho-claro, fino e liso, até os ombros, que ela prende atrás da orelha",
+          "marks": [
+            "nunca faz barulho: o príncipe só sabe que ela entrou quando ela já está perto",
+            "gosta do próprio corpo à luz de vela e se arruma para ser vista nela"
+          ],
+          "outfit": "de dia, vestido de copeira de linho cinza-claro com avental; à noite, para servir o quarto, camisola de linho fino quase transparente sob um xale que escorrega",
+          "personality": "Silenciosa e exibicionista; não diz nada, mostra: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar",
+          "voice": "Um sussurro; fala só o necessário, e o necessário é quase sempre o nome dele",
+          "background": "Copeira do palácio há dez anos, filha de um cocheiro de Ars; foi posta na ala do herdeiro neste inverno para servir o quarto à noite",
+          "wants": "Que o príncipe olhe, e depois que a chame",
+          "wound": "Ninguém nunca a viu, a vida inteira",
+          "topics": [
+            "vinho e água da noite",
+            "as velas da ala",
+            "o que se ouve no palácio de madrugada"
+          ],
+          "stance": {
+            "admira": "quem nota o que ninguém nota",
+            "teme": "ser mandada embora por ser vista"
+          },
+          "unique": "Deixa sempre uma vela a mais acesa, perto de onde ela vai ficar",
+          "social_category": "comum",
+          "build": "1,58 m, corpo miúdo e delicado, ombros estreitos, cintura fina, quadris pequenos, peito quase reto sob o linho",
+          "body": "Pele muito clara, quase translúcida, com veias azuis no peito; ventre liso e côncavo; pelos castanho-claros, finos e ralos",
+          "chest": {
+            "shape": "quase planos, dois relevos suaves sob a camisola fina",
+            "size": "muito pequenos: menores que um ovo, quase só a aréola",
+            "areolae": "pequenas, uns 2,5 cm, cor de rosa-pálido, macias",
+            "nipples": "pequenos e claros, que marcam a camisola fina na luz da vela"
+          },
+          "fetish": "ser vista pelo príncipe: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar; só o olhar dele",
+          "desire_match": "NÃO (excepcional)",
+          "pc_interest": "nota",
+          "temperament": "fetiche",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 13,
+            "VIT": 10,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_dora.json",
+      "value": {
+        "id": "npc_dora",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Dora",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 409,
+            "season": "verao",
+            "day": 30
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Quarenta anos, rosto redondo e corado do calor do forno, covinhas fundas, boca carnuda que ri fácil, olhos negros brilhantes; cabelo negro com mechas brancas, grosso e crespo, preso num lenço vermelho",
+          "marks": [
+            "antebraços fortes salpicados de queimaduras pequenas de forno",
+            "prova a comida com o dedo e lambe devagar, olhando"
+          ],
+          "outfit": "vestido de algodão marrom de cozinheira com mangas presas, avental grande manchado de farinha, lenço vermelho na cabeça, chinelos de couro",
+          "personality": "Calorosa, sensual e direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão dormir, e diz",
+          "voice": "Cheia e risonha, com 'meu menino bonito' que ela não diz para mais ninguém",
+          "background": "Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herdeiro quando a mandaram prepará-la, e reformou a cozinha inteira para a volta dele",
+          "wants": "O príncipe na cozinha de madrugada, comendo da mão dela, e depois o resto",
+          "wound": "O padeiro morreu de febre no segundo ano de casamento; ela nunca mais teve um homem para quem cozinhar",
+          "topics": [
+            "comida",
+            "o mercado de Ars",
+            "as criadas que comem pouco"
+          ],
+          "stance": {
+            "admira": "quem come com vontade",
+            "nao_suporta": "quem recusa comida"
+          },
+          "unique": "Guarda o melhor pedaço de tudo numa panela de cobre para o príncipe, mesmo que ele não peça",
+          "social_category": "comum",
+          "build": "1,64 m, corpo cheio e forte de cozinheira, ombros largos, braços grossos, barriga redonda, quadris largos, seios médios e pesados presos pelo avental",
+          "body": "Pele morena quente, corada do forno no rosto e no colo; ventre redondo e macio; pelos negros e crespos, cheios",
+          "chest": {
+            "shape": "redondos e pesados, de base larga, baixos sob o avental, que se movem quando ela sova a massa",
+            "size": "médios: cada um do tamanho de um pão redondo grande, maiores que a mão de um homem",
+            "areolae": "largas, uns 6 cm, castanho-escuras, de borda nítida",
+            "nipples": "grossos e escuros, cor de café"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nem_nota",
+          "temperament": "carinhosa",
+          "guard": "pouco_interesse"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 13,
+            "AGI": 9,
+            "VIT": 13,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_solange.json",
+      "value": {
+        "id": "npc_solange",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Solange",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 413,
+            "season": "verao",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Madame Solange"
+          ],
+          "appearance": "Trinta e seis anos, beleza escura e madura: rosto em coração, lábios cheios pintados de ameixa, olhos negros delineados de kohl e de pálpebra pesada; cabelo negro-azulado em ondas largas até o meio das costas, preso de um lado por uma camélia branca",
+          "marks": [
+            "uma camélia branca fresca no cabelo todo dia, a mesma flor do portão",
+            "fuma uma piteira longa de marfim e solta a fumaça devagar na direção de quem ela quer"
+          ],
+          "outfit": "vestido de seda negra de alças, colado ao corpo, decote em V fundo, xale de renda vermelha, luvas curtas de renda, sapatos de salto",
+          "personality": "Sensual, segura e dona de si; conduz: decide o ritmo, o lugar e o quê; quer uma noite com o príncipe pelo prazer e pelo prestígio, e não esconde nenhum dos dois; inventa pretexto (o banho, o vinho, a sala de cima) e fecha a porta ela mesma",
+          "voice": "Grave e lenta, um ronronar de sotaque do sul; ri com a garganta",
+          "background": "Começou como cortesã aos dezessete e aos vinte e oito comprou o salão do antigo dono; hoje recebe metade da nobreza de Ars e sabe o segredo de cada um",
+          "wants": "Uma noite com o Príncipe Anunciado, e que Ars inteira saiba que foi no salão dela",
+          "wound": "Foi vendida pelo pai por uma dívida de jogo; jurou nunca mais ser de ninguém",
+          "topics": [
+            "os segredos da nobreza",
+            "vinhos do sul",
+            "o que os homens pagam para ter"
+          ],
+          "stance": {
+            "admira": "quem não se faz de santo",
+            "nao_suporta": "homem que paga e não olha"
+          },
+          "unique": "Tira a camélia do cabelo e a põe na mão de quem ela escolheu para a noite",
+          "social_category": "profissional",
+          "build": "1,70 m, corpo esguio de bailarina madura, ombros finos, cintura fina, quadris estreitos, seios pequenos e altos que a seda negra colada mostra sem cuidado",
+          "body": "Pele morena-dourada do sul, lisa, com uma tatuagem pequena de camélia no quadril esquerdo; ventre liso; pelos negros, depilados por inteiro",
+          "chest": {
+            "shape": "pequenos e altos, em gota, firmes, separados",
+            "size": "pequenos: do tamanho de um figo maduro, cabem inteiros na palma",
+            "areolae": "pequenas, uns 2,5 cm, castanho-escuras, lisas",
+            "nipples": "pequenos e escuros, cor de ameixa"
+          },
+          "desire_match": "NÃO (excepcional)",
+          "pc_interest": "nem_nota",
+          "temperament": "exibicionista",
+          "guard": "timida"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 12,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 13,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_salao_camelias",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_beatriz.json",
+      "value": {
+        "id": "npc_beatriz",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Beatriz Whitestag",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 410,
+            "season": "inverno",
+            "day": 6
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Condessa Beatriz"
+          ],
+          "appearance": "Trinta e nove anos, beleza loura e aristocrática: rosto de ossos finos, nariz reto, boca larga de sorriso lento, olhos azul-claros e frios que esquentam devagar; cabelo louro-mel preso num penteado alto de corte com fios soltos de propósito",
+          "marks": [
+            "um monóculo de ouro preso numa corrente, que ela ergue para olhar os homens jovens de cima a baixo",
+            "um cervo de prata no broche do decote"
+          ],
+          "outfit": "vestido de corte de seda azul-gelo de decote largo nos ombros, espartilho por baixo, colar de safiras, luvas brancas longas, sapatos de cetim",
+          "personality": "Curiosa, mundana e caprichosa; coleciona homens jovens como coleciona vinhos, e quer o mais jovem e mais raro de todos: o Príncipe Anunciado; convida, insiste e cria a ocasião",
+          "voice": "Arrastada e divertida, de quem acha graça em tudo; chama os rapazes de 'meu caro'",
+          "background": "Viúva do velho Conde Whitestag, que lhe deixou a maior fortuna de Ars fora das grandes casas; dá os salões mais disputados da corte e decide quem entra",
+          "wants": "O príncipe no salão dela e depois na cama dela, para provar o que ninguém provou",
+          "wound": "Casou aos dezessete com um homem de sessenta; passou a juventude ao lado de um velho",
+          "topics": [
+            "os salões da corte",
+            "vinhos raros",
+            "os rapazes de quem a corte fala"
+          ],
+          "stance": {
+            "admira": "homem jovem que não se intimida com ela",
+            "nao_suporta": "tédio"
+          },
+          "unique": "Pergunta a idade exata de todo homem que lhe apresentam e anota numa caderneta de capa de marfim",
+          "social_category": "elite_mortal",
+          "build": "1,72 m, corpo cheio e aristocrático, ombros largos e brancos, cintura apertada pelo espartilho, quadris largos; seios enormes, exagerados para o corpo dela, que o decote largo nos ombros mal segura: pesados, altos no espartilho, cada um do tamanho de uma cabeça de criança, e se movem a cada respiração",
+          "body": "Pele muito branca e lisa, com uma pinta escura no alto do seio esquerdo; ventre macio e um pouco arredondado; pelos louro-mel, aparados em triângulo",
+          "chest": {
+            "shape": "pesados e de base larga, cada um do tamanho de um melão grande; no espartilho, altos e juntos num vale fundo; soltos, descem pesados, se abrem para os lados e balançam ainda depois que ela para",
+            "size": "extremos: cada um com uns 26 cm de lado a lado, pesado como um melão grande; ela manda alargar todos os corpetes",
+            "areolae": "largas, uns 9 cm, rosa-pálido, de borda suave",
+            "nipples": "grossos e rosados, que endurecem com o olhar de homem jovem"
+          },
+          "desire_match": "SIM",
+          "pc_interest": "nem_nota",
+          "temperament": "libido_alta",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacete_whitestag",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_beatriz.json",
+      "value": {
+        "npc": "npc_beatriz",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O príncipe no salão dela e depois na cama dela",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "divertida e caçadora",
+        "trajectory": {
+          "procura": "o príncipe: convidá-lo à noite do palacete, insistir e criar a ocasião a sós",
+          "evita": "tédio e rapaz que se intimida",
+          "oferece": "o salão mais disputado da corte e a fortuna dela"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_clara.json",
+      "value": {
+        "npc": "npc_clara",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o príncipe olhe, e depois que a chame",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "quieta e acesa",
+        "trajectory": {
+          "procura": "o olhar do príncipe: servir o quarto à noite de camisola fina, pôr a vela onde ele vai olhar, deixar o xale cair",
+          "evita": "ser mandada embora por ser vista",
+          "oferece": "o vinho da noite, as velas e o silêncio"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_dora.json",
+      "value": {
+        "npc": "npc_dora",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O príncipe na cozinha de madrugada, comendo da mão dela, e depois o resto",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "calorosa, de forno aceso",
+        "trajectory": {
+          "procura": "o príncipe à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
+          "evita": "que ele recuse comida",
+          "oferece": "comida, a melhor de Ars, e o calor da cozinha"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_flora.json",
+      "value": {
+        "npc": "npc_flora",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser desejada pelo príncipe, nem que seja uma noite",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Preparar o banho da primeira manhã com Nora"
+        ],
+        "mood": "calada, com fome",
+        "trajectory": {
+          "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
+          "evita": "que ele a veja como velha",
+          "oferece": "os óleos, a toalha quente e o corpo dela"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_mila.json",
+      "value": {
+        "npc": "npc_mila",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser do príncipe, inteira",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ter as chaves da casa dele para sempre",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Acordar o príncipe na primeira manhã"
+        ],
+        "mood": "acesa desde a madrugada",
+        "trajectory": {
+          "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
+          "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
+          "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_nora.json",
+      "value": {
+        "npc": "npc_nora",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O príncipe no banho, e ela dentro com ele",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Preparar o banho da primeira manhã"
+        ],
+        "mood": "alegre e impaciente",
+        "trajectory": {
+          "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
+          "evita": "perder a vez para as outras",
+          "oferece": "o banho, a roupa de cama e as fofocas da casa"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_solange.json",
+      "value": {
+        "npc": "npc_solange",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Uma noite com o Príncipe Anunciado, e que Ars inteira saiba",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "segura e paciente",
+        "trajectory": {
+          "procura": "o príncipe: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
+          "evita": "pressa: quem corre paga mais",
+          "oferece": "o salão, o vinho e os segredos da nobreza"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_beatriz.json",
+      "value": {
+        "from": "npc_beatriz",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_clara.json",
+      "value": {
+        "from": "npc_clara",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_dora.json",
+      "value": {
+        "from": "npc_dora",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_flora.json",
+      "value": {
+        "from": "npc_flora",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_mila.json",
+      "value": {
+        "from": "npc_mila",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ser dele e ficar com as chaves da casa dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_nora.json",
+      "value": {
+        "from": "npc_nora",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_solange.json",
+      "value": {
+        "from": "npc_solange",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/pc_don.json",
+      "value": {
+        "from": "pc_don",
+        "edges": [
+          {
+            "to": "npc_rei_aldric",
+            "bond": 2,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_grande_sabio",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_mila",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.guard_line",
+      "value": "o carinho sai pela comida: não começa nada, mas quando o vínculo é alto responde com a mão que demora no ombro e o prato que ela mesma leva à boca dele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.guard_line",
+      "value": "exibicionista tímida: gosta de ser vista, mas só no escuro do salão e de longe; cora quando o olhar chega perto"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T12:35:15+00:00",
+  "seal": "a0bb3d609a773444f363418e6078183a247eb5e68df6322b6973670ead76d5cb"
+}

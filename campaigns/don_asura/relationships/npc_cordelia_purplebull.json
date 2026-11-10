@@ -1,0 +1,25 @@
+{
+  "from": "npc_cordelia_purplebull",
+  "edges": [
+    {
+      "to": "npc_darius_purplebull",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Não decepcionar o pai",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Cumprir a ordem do pai",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

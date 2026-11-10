@@ -1,0 +1,19 @@
+{
+  "npc": "npc_dora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "O príncipe na cozinha de madrugada, comendo da mão dela, e depois o resto",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "calorosa, de forno aceso",
+  "trajectory": {
+    "procura": "o príncipe à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
+    "evita": "que ele recuse comida",
+    "oferece": "comida, a melhor de Ars, e o calor da cozinha"
+  }
+}

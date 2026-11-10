@@ -1,0 +1,21 @@
+{
+  "npc": "npc_flora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser desejada pelo príncipe, nem que seja uma noite",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Preparar o banho da primeira manhã com Nora"
+  ],
+  "mood": "calada, com fome",
+  "trajectory": {
+    "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
+    "evita": "que ele a veja como velha",
+    "oferece": "os óleos, a toalha quente e o corpo dela"
+  }
+}

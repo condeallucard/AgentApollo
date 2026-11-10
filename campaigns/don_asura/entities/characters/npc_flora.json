@@ -1,0 +1,103 @@
+{
+  "id": "npc_flora",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Flora",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 410,
+      "season": "outono",
+      "day": 2
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Trinta e nove anos, beleza madura e séria: rosto comprido de maçãs altas, boca larga e firme, olhos cinza-azulados que encaram sem pressa, rugas finas nos cantos; cabelo louro-escuro com fios prateados, preso num coque baixo e pesado",
+    "marks": [
+      "um anel de casamento de ferro que ela ainda usa no polegar",
+      "o cheiro de óleo de rosa e de sabão de lavanda que fica no ar depois que ela sai"
+    ],
+    "outfit": "vestido de lã cinza de viúva, de manga comprida e gola alta, avental de linho branco; nos banhos, só a camisa de linho fina, que a água cola ao corpo",
+    "personality": "Séria, calada e a mais obcecada da casa; quer o desejo do príncipe jovem nela, nem que seja uma vez, e já não esconde: olha, demora as mãos, diz",
+    "voice": "Grave e baixa, poucas palavras; quando fala dele, a voz falha um instante",
+    "background": "Viúva de um mestre-de-banhos de Ars; encarregada dos banhos reais há três anos, depois que o herdeiro já tinha partido; nunca o viu antes da volta, só ouviu a Voz do Mundo e as histórias, e foi posta na ala dele neste inverno",
+    "wants": "Ser desejada pelo príncipe, nem que seja uma noite; e depois, outra",
+    "wound": "Dez anos de casamento com um homem que nunca a olhou com fome",
+    "topics": [
+      "óleos e ervas do banho",
+      "o marido morto",
+      "o silêncio da casa à noite"
+    ],
+    "stance": {
+      "admira": "homem que olha sem pedir desculpa",
+      "teme": "envelhecer sem ser desejada"
+    },
+    "unique": "Aquece a toalha do príncipe contra o próprio corpo antes de entregá-la",
+    "social_category": "comum",
+    "build": "1,74 m, corpo alto e magro de ossos longos, ombros retos, cintura sem curva, quadris estreitos, seios pequenos e caídos sob a lã de viúva",
+    "body": "Pele clara e fina, de sardas antigas nos ombros, com rugas leves no pescoço e no colo; ventre liso e um pouco frouxo abaixo do umbigo; pelos louro-escuros com fios prateados, cheios",
+    "chest": {
+      "shape": "pequenos e alongados, caídos com a idade, de pele fina que mostra as veias",
+      "size": "pequenos: menores que a palma da mão dela, do tamanho de uma pera pequena",
+      "areolae": "médias para o tamanho, uns 4 cm, cor de pele queimada clara, de borda apagada",
+      "nipples": "longos e claros, que endurecem quando a camisa molhada encosta neles"
+    },
+    "fetish": "o desejo do príncipe jovem nela, mulher mais velha: ser olhada com fome por um homem vinte anos mais novo",
+    "desire_match": "NÃO",
+    "pc_interest": "quer",
+    "temperament": "fetiche",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 11,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

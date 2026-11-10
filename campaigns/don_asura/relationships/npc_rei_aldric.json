@@ -1,0 +1,25 @@
+{
+  "from": "npc_rei_aldric",
+  "edges": [
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a Rainha segure a casa Bluewolf ao lado da Coroa",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Saber se o filho vai segurar o trono ou tomá-lo antes da hora",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}
