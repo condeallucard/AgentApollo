@@ -384,6 +384,20 @@ class NarrationAuditTest(SandboxCase):
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", marks=False)))
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full)))  # o body sem o peito
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full, chest=vague)))  # o tamanho sem comparação
+        # achado don_asura T000003: o objeto passava como régua («do tamanho de um melão», «pesado como um odre»)
+        melon = dict(CHEST, size="cada um com uns 26 cm de lado a lado, pesado como um odre de vinho cheio")
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full, chest=melon)))
+        head = sheet("npc_elsa", full, chest=CHEST)
+        head["profile"]["build"] += "; seios enormes, cada um do tamanho de uma cabeça"
+        self.assertIn("BODY_MISSING", born("npc_elsa", head))
+        from engine.portrait import chest_objects
+        self.assertEqual(chest_objects(self.reopen(), {"chest": {"size": "menores que um ovo, do tamanho de uma pera"}}), ["ovo", "pera"])
+        self.assertEqual(chest_objects(self.reopen(), {"chest": {"size": "mais largo que um palmo aberto e pesado como um cântaro"}}),
+                         ["cantaro"])  # a Elin da dante: a segunda comparação da frase
+        self.assertEqual(chest_objects(self.reopen(), {"build": "1,58 m; seios mais largos que a caixa das costelas", "chest": {
+            "size": "uns 25 cm, maiores que a palma da mão dela, mais pesado do que parece",
+            "areolae": "largas como o fundo de uma tigela, rosadas como a parte de dentro do lábio",
+            "nipples": "grossos como a ponta do polegar"}}), ["tigela"])
         self.assertEqual(born("npc_elsa", sheet("npc_elsa", full, chest=CHEST)), [])
         self.assertEqual(born("npc_otto", sheet("npc_otto", sex="m")), [])  # fora do attracted_to
         self.assertEqual(born("npc_menina", sheet("npc_menina", birth=(445, "primavera", 1))), [])  # criança fora
@@ -404,6 +418,17 @@ class NarrationAuditTest(SandboxCase):
         fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
             op("rules", "set", "entities/characters/npc_hans.json", "profile.chest", CHEST)])
         self.assertEqual(hans(fixed["warnings"]) + hans(validate_campaign(self.reopen()).warnings), [])
+        # a ficha antiga com objeto que aparece num turno recusa (achado don_asura: o aviso da dante ficou 2 levas sem conserto)
+        c = self.reopen()
+        sheet_h = c.character("npc_hans")
+        sheet_h["profile"]["chest"] = dict(CHEST, size="cada um do tamanho de um melão pequeno")
+        c.write_now("entities/characters/npc_hans.json", sheet_h)
+        self.assert_refused("BODY_MISSING", narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
+        self.assert_refused("BODY_MISSING", narrative=GOOD, menu=MENU, mentions=[PC, "npc_bruno"], scene={"present": [PC, "npc_hans"]})
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC, "npc_hans"]})  # o turno de mesa não cobra
+        self.assertTrue(hans(validate_campaign(self.reopen()).warnings))  # o validate avisa
+        self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[  # o mesmo turno conserta
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.chest.size", CHEST["size"])])
 
     def test_partial_exposure_in_the_prose_needs_its_flag(self):
         """Recado nº 36 (dante T000218: a blusa molhada com aréolas e mamilos e content_flags []): sem flag, o engine não

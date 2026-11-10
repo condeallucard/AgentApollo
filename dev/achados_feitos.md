@@ -4,6 +4,27 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-10 · don_asura T000011 · **[DEV] `retomar` quebrava com `op set relationships/<npc> edges <lista>`** · **leva
+  127**. O `session_review` supunha que o `set` de `edges` trazia uma aresta só (dict); o T000011 gravou a lista inteira
+  (Flora e Nora), o apply aceitou e o `retomar` caía em `AttributeError` depois de escrever o cursor. Agora a lista com a
+  aresta para o PC conta como revisão, igual ao `append` (`memory._edge_targets`). Na cópia da don_asura, o
+  `session review` sai inteiro (o 🎁 do E000003 e os 4 ganchos). Nada a refazer na mesa. Teste em `test_persistence.py`
+  (reprova no código antigo). Suíte: 862.
+
+- 2026-11-10 · don_asura T000003–T000004 (corrigido pela mesa no T000005; o branch da mesa,
+  `claude/affectionate-cannon-ff90px`, entrou no do Dev por merge, e a linha saiu do `dev/achados.md`) · **[DEV] o tamanho do peito com objeto passou depois da leva 124** · **leva 126**.
+  O `comparison` aceitava «do tamanho de» e «como um» como régua, e nada olhava o que vinha depois. Agora o
+  `portrait.chest_objects` lê o alvo da comparação no `chest` e na frase do peito do `build` e do `body`, e o
+  `BODY_MISSING` recusa o alvo que não é régua nem o corpo dela (`narration.json#portrait.chest.her_body`: lista do que
+  vale, nunca do que é proibido) na ficha nova, no chest ou build tocado e, para não depender de aviso (o da leva 124
+  ficou duas levas sem conserto na dante), na ficha antiga que aparece num turno fora de meta: conserta-se no mesmo
+  turno; o turno de mesa não cobra e o validate avisa. O
+  `TASTE_WORD_BARE` pede «a régua ou a proporção» no apply e no validate (o resto do recado nº 40 que o Designer anotou).
+  Medido: as 10 fichas do Don antes do T000005 caem todas (melão, odre, ovo, maçã, pêssego, pão, pera, figo, laranja,
+  cabeça) e nenhuma depois; na dante, 8 fichas (Anke, Elin, Frida, Greta, Gunda, Liesel, Lotte, Magda); klein e demo,
+  nada. Na cópia da dante, a Magda num `social.talk` trava; o turno de mesa do OOC conserta e aplica. Os fixtures `CHEST` (`tests/support.py`) e o rótulo do `test_relationships` usavam maçã, moeda e melão: foram
+  para a régua. Teste em `test_narration.py` (reprova no código antigo). Suíte: 859.
+
 - 2026-11-10 · don_asura T000009 · **[DEV] o mamilo saía como «ponta grossa»** (Nora e Flora, duas vezes), sem cor,
   tipo nem o que faz ao endurecer · Agora o apply recusa com `NIPPLE_AS_TIP` a «ponta» junto do seio ou da aréola sem
   mamilo nem bico nomeado, e com `NIPPLE_UNDESCRIBED` o corpo nu que mostra o mamilo sem a cor

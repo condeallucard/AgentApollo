@@ -144,7 +144,7 @@ class DesireTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC]}, state_changes=[op(
             "gm", "set", f"entities/characters/{PC}.json", "profile.desire",
             {"attracted_to": ["f"], "taste": "seios extremamente grandes", "taste_words": ["extremamente grande"]})])
-        label = "seios extremamente grandes, cada um do tamanho de um melão, que o avental mal segura"
+        label = "seios extremamente grandes, cada um com uns 26 cm de lado a lado, que o avental mal segura"
 
         def born(cid: str, value: int, body: str):
             old = dice_mod.default_rng

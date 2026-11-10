@@ -28,9 +28,37 @@ def height_of(prof: dict) -> str | None:
 
 
 def compared(c: Campaign, text) -> bool:
-    """O tamanho com comparação: 'do tamanho de', 'maior que', a medida, a mão que enche (portrait.comparison)."""
+    """O tamanho com comparação: 'do tamanho de', 'maior que', a medida, a mão que enche (portrait.comparison); o alvo
+    da comparação do peito o chest_objects confere."""
     t = R.fold(text or "")
     return any(re.search(rx, t) for rx in _portrait(c).get("comparison") or [])
+
+
+_ART = r"(?:(?:um|uma|uns|umas|o|a|os|as|dois|duas|tres|meio|meia)\s+){0,2}"
+_TARGET = re.compile(r"\b(?:d[oa]s?\s+(?:tamanho|largura|grossura|altura|comprimento|volume)\s+d[eoa]s?\s+" + _ART +
+                     r"|como\s+(?:um|uma|o|a|os|as|dois|duas|tres)\s+" + _ART +
+                     r"|(?:maior|menor|mais|menos)(?:es)?\s+(?:\w+\s+)?(?:que|do que)\s+" + _ART + r")([a-z]+)(?=((?:\s+\w+){0,8}))")  # o resto em lookahead: a segunda comparação da frase também conta
+_CHEST = re.compile(r"\b(?:seios?|peitos?|busto|mamas?)\b")
+
+
+def chest_objects(c: Campaign, prof: dict) -> list[str]:
+    """O alvo das comparações do peito que não é régua nem o corpo dela (portrait.chest.her_body), na ficha: o chest e a
+    frase do peito no build e no body (achado don_asura T000003: «do tamanho de um melão», «pesado como um odre»)."""
+    spec = (_portrait(c).get("chest") or {}).get("her_body") or {}
+    ok, fillers = set(spec.get("targets") or []), set(spec.get("fillers") or [])
+    chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
+    texts = [str(v or "") for v in chest.values()] + [s for k in ("build", "body") for s in re.split(r"[;.]", str(prof.get(k) or ""))
+                                                      if _CHEST.search(R.fold(s))]
+    out = []
+    for t in texts:
+        for m in _TARGET.finditer(R.fold(t)):
+            word, rest = m.group(1), m.group(2).split()
+            while word in fillers and rest:  # «a ponta do polegar», «o fundo de uma tigela»: o alvo vem depois
+                rest = [w for w in rest if w not in ("de", "do", "da", "dos", "das", "um", "uma", "o", "a", "os", "as")]
+                word, rest = (rest[0], rest[1:]) if rest else (word, [])
+            if word not in ok | fillers and word not in out:
+                out.append(word)
+    return out if spec else []
 
 
 def chest_missing(c: Campaign, prof: dict) -> str:
@@ -46,7 +74,11 @@ def chest_missing(c: Campaign, prof: dict) -> str:
         return f"com profile.chest sem {', '.join(empty)}"
     loose = [k for k in spec.get("compared") or [] if not compared(c, chest.get(k))]
     # sem sugerir objeto: a lista empurrava o Mestre para a fruta e a moringa (recado nº 40 A)
-    return f"com profile.chest.{' e .'.join(loose)} sem régua (cm ou mãos, e a proporção no corpo dela)" if loose else ""
+    if loose:
+        return f"com profile.chest.{' e .'.join(loose)} sem régua (cm ou mãos, e a proporção no corpo dela)"
+    objs = chest_objects(c, prof)
+    return (f"com o peito comparado a objeto ({', '.join(objs)}): meça pela régua (cm ou mãos) e pela proporção "
+            f"no corpo dela, no chest e no build") if objs else ""
 
 
 # ---------------------------------------------------------------- as famílias do traço (recado nº 38 C)
@@ -240,8 +272,8 @@ def check_taste(c: Campaign, turn: dict, rep: Report, originals: dict, words: li
         stale = set(bare_label(c, old, words))
         for key, s in bare_label(c, new, words):
             if (key, s) not in stale:
-                rep.error("TASTE_WORD_BARE", f"{rel} profile.{key}: «{s[:120]}» tem o rótulo do gosto sem a forma: diga o tamanho com "
-                                             f"comparação (do tamanho de quê), o peso, como se move; o rótulo pode ficar ao lado "
+                rep.error("TASTE_WORD_BARE", f"{rel} profile.{key}: «{s[:120]}» tem o rótulo do gosto sem a forma: diga o tamanho "
+                                             f"pela régua ou pela proporção no corpo dela, o peso, como se move; o rótulo pode ficar ao lado "
                                              f"(rules/narration.json#portrait.grade_to_form)", rel)
     if not turn.get("narrative"):
         return
@@ -253,10 +285,11 @@ def check_taste(c: Campaign, turn: dict, rep: Report, originals: dict, words: li
 
 def check_portrait_touched(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """A ficha antiga que o lote toca (recado nº 38 B e C): o peito mexido passa pelas quatro perguntas (BODY_MISSING, erro) e as
-    marcas mexidas pela família que domina a mesa (PORTRAIT_COMMON, aviso). A nova o _check_build já confere."""
+    marcas mexidas pela família que domina a mesa (PORTRAIT_COMMON, aviso). A nova o _check_build já confere. Fora do turno meta,
+    a ficha antiga com o peito comparado a objeto que aparece no turno também recusa: conserta-se no mesmo turno."""
     from .validate import body_missing, portrait_applies
 
-    pc = c.meta.get("player_character")
+    pc, refused = c.meta.get("player_character"), set()
     for rel, before in sorted(originals.items()):
         if not rel.startswith("entities/characters/") or rel.endswith(f"/{pc}.json") or not isinstance(before, dict):
             continue
@@ -268,13 +301,27 @@ def check_portrait_touched(c: Campaign, turn: dict, rep: Report, originals: dict
         if new.get("chest") != old.get("chest") or new.get("body") != old.get("body"):
             for code, why in chest_warnings(c, who, ch):
                 rep.warn(code, f"{who}: {why} (rules/narration.json#portrait.chest; recado nº 39 B)", rel)
-        if new.get("chest") != old.get("chest") and (miss := body_missing(c, ch)):
+        miss = body_missing(c, ch) if new.get("chest") != old.get("chest") else ""
+        if not miss and new.get("build") != old.get("build") and (objs := chest_objects(c, new)) and body_missing(c, ch):
+            miss = f"com o peito comparado a objeto ({', '.join(objs)}): a régua (cm ou mãos) e a proporção no corpo dela"
+        if miss:
+            refused.add(who)
             rep.error("BODY_MISSING", f"{who} {miss}: o peito pelas quatro perguntas (tamanho pela régua, cor com referência, "
                                       f"forma e relevo, o que fazem) (rules/narration.json#portrait.chest)", rel)
         if new.get("marks") != old.get("marks") and portrait_applies(c, ch):
             for why in common_warnings(c, who, ch):
                 rep.warn("PORTRAIT_COMMON", f"{who}: {why}; varie, de outra família: {least_used(c, skip=who)} "
                                             f"(rules/narration.json#portrait.trait_families)", rel)
+    if str((turn.get("intent") or {}).get("type") or "").startswith("meta."):
+        return  # o turno de mesa conserta a ficha; não cobra
+    refused |= {rel.rsplit("/", 1)[-1].removesuffix(".json") for rel, before in originals.items() if before is None}  # a nova: _check_build
+    for who in sorted(people_of(c, turn) - refused - {pc}):  # a ficha antiga com objeto não entra em turno (achado don_asura T000003)
+        ch = c.character(who) or {}
+        if (objs := chest_objects(c, ch.get("profile") or {})) and body_missing(c, ch):
+            rep.error("BODY_MISSING", f"{who} aparece com o peito comparado a objeto ({', '.join(objs)}): reescreva neste turno o "
+                                      f"profile.chest e a frase do peito do build pela régua (cm ou mãos) e pela proporção no corpo "
+                                      f"dela (op set {who} profile.chest.size \"…\" --by rules) (rules/narration.json#portrait.chest.her_body)",
+                      f"entities/characters/{who}.json")
 
 
 # ---------------------------------------------------------------- a prosa reescreve a cada cena (recado nº 40 B)

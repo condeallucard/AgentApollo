@@ -315,6 +315,16 @@ class SessionTest(SandboxCase):
         self.play(state_changes=[op("npc:npc_carla", "append", "relationships/npc_carla.json", "edges", edge)])
         self.assertEqual(memory.session_review(self.reopen())["bonds"], [])
 
+    def test_session_review_takes_edges_set_as_a_list(self):
+        """Achado da don_asura T000011: `op set relationships/<npc> edges [{…}]` (a lista inteira) passava no apply e o
+        `retomar` caía com AttributeError no session_review. A lista com a aresta para o PC é revisão como o append."""
+        rel = "relationships/npc_bruno.json"
+        edge = {"to": PC, "bond": 1, "attitude": "friendly", "romance": False, "wants": "o poço limpo", "wound": "", "last_scene": None,
+                "history": [{"turn": "T", "change": 1, "why": "o poço"}]}
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "ajuda Ana no poço", "uses_knowledge": [], "perceived": []}],
+                  state_changes=[op("npc:npc_bruno", "set", rel, "edges", [edge])])
+        self.assertEqual(memory.session_review(self.reopen())["bonds"], [])
+
     def test_session_review_lists_hooks_of_threads_played(self):
         """O gancho do fio da sucessão ainda dizia "esconde a tosse" depois da
         cura. O engine não sabe se o fato do gancho mudou; o review lista o gancho dos fios tocados na sessão, o DM relê."""

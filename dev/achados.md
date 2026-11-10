@@ -24,17 +24,3 @@
   conversa tinha acabado de começar: o peso era dos turnos da sessão zero (T000001–T000006, criação, feitos em outro
   chat). O jogador estranhou. Esperado: o cursor gravado no fim da sessão zero zera a conta, ou turno `creation.*`
   não pesa. Suspeito: `engine/memory.py` (a conta de KB perto de `checkpoint_kb`, ~l. 283–302).
-- 2026-11-10 · don_asura T000003–T000004 (corrigido no T000005) · **[DEV] o tamanho do peito com objeto passou depois
-  da leva 124** · As 10 fichas da sessão zero saíram com fruta e utensílio no `chest.size` e no `build` («do tamanho de
-  um melão grande», «pesado como um odre», «maçã», «pêssego»; a Beatriz com «cabeça de criança»), e o autor não
-  consegue ver nada nisso. Esperado: a régua (cm, mãos) e a proporção no corpo dela, como a leva 124 diz. Causa
-  provável: a 124 só tirou a sugestão do objeto; nada recusa o objeto, e o `TASTE_WORD_BARE` ainda pede «o tamanho com
-  comparação (do tamanho de quê)» no apply e no validate (o resto que o Designer já anotou), e o `comparison` aceita
-  «do tamanho de» e «como um» como régua. Suspeitos: `engine/portrait.py` (`check_taste`, `compared`, `chest_missing`),
-  `engine/validate.py` (o aviso `TASTE_WORD_BARE`), `rules/narration.json#portrait.comparison`.
-- 2026-11-10 · don_asura T000011 · **[DEV] `retomar` quebra com `op set relationships/<npc> edges <lista>`** · O
-  T000011 gravou o vínculo de Flora e Nora com `op set relationships/npc_x edges '[{…}]'` (o apply aceitou). Depois
-  disso, `python3 -m engine retomar --mode jogo --campaign don_asura --next …` escreve o cursor e só então cai em
-  `BAD_INPUT: AttributeError: 'list' object has no attribute 'get'`. Esperado: o `session_review` aceita o `set` de
-  `edges` com lista (ou o apply recusa essa forma e indica o `append`/`set edges.0.bond`). Suspeito:
-  `engine/memory.py` `session_review` (~l. 580: `(s.get("value") or {}).get("to")` supõe dict).
