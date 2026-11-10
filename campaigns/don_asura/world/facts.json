@@ -57,6 +57,19 @@
         "day": 162000,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0005",
+      "statement": "O Rei Aldric está livre para receber o herdeiro no gabinete antes do meio-dia? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000013",
+        "day": 162000,
+        "by": "oracle"
+      }
     }
   ]
 }

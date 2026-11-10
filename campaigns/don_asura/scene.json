@@ -1,33 +1,30 @@
 {
-  "location": "loc_ala_herdeiro",
+  "location": "loc_palacio_de_prata",
   "time_label": "manhã",
   "present": [
     "pc_don",
-    "npc_nora",
-    "npc_flora",
-    "npc_grande_sabio",
-    "npc_mila"
+    "npc_grande_sabio"
   ],
   "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
   "recent": [
-    "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas",
     "Don pede à Mila que leia o convite da Condessa Beatriz",
     "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho",
     "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele",
-    "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta"
+    "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta",
+    "Don promete a Nora e Flora tentar ir ao banho à noite e que não vão esperar muito; manda a Mila vesti-lo e vai ao gabinete do rei, que está no conselho até o meio-dia"
   ],
-  "last_image": "Do quarto, um tilintar curto de chaves no molho da cintura da Mila. Depois, mais nada.",
+  "last_image": "Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar.",
   "pending_menu": {
     "options": [
-      "— Hoje à noite, Nora, depois do baile. Deixa a água quente.",
-      "— Pode entrar, Mila. — Destrancar a porta, ainda dentro da toalha da Flora.",
-      "Perguntar ao Sábio, em pensamento, o que o rei quer medir ao meio-dia e de que lado anda cada casa do conselho (ler as casas).",
-      "Ficar mais um instante com a Flora na toalha e responder ao pedido dela de não esperar muito.",
-      "Vestir-se depressa e ir ao gabinete do rei antes da hora, para chegar primeiro."
+      "Esperar na antessala, à vista, e ver quem sai do conselho e em que ordem (ler as casas).",
+      "— Diga a Sua Majestade que o filho chegou cedo e espera. — E sentar na antessala.",
+      "Pedir ao Sábio, em pensamento, a análise das vozes do outro lado da porta.",
+      "Subir ao jardim em terraço e esperar o meio-dia onde a corte o vê passar.",
+      "Voltar à ala do herdeiro e usar a hora e quarenta e cinco que sobra."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000011"
+    "served_turn": "T000013"
   },
   "pending_question": null,
-  "updated_turn": "T000011"
+  "updated_turn": "T000013"
 }

@@ -10,9 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Que o príncipe não a deixe esperando muito pela próxima vez"
+    "Esquentar a toalha à noite e esperar o príncipe, contando com a palavra dele"
   ],
-  "mood": "saciada e serena, de olhos nele",
+  "mood": "serena, guardando a promessa",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
@@ -20,10 +20,10 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000011",
-    "decision": "Seca o príncipe com a toalha que esquentou para ele, nua, sem se cobrir, e deixa as mãos ficarem nos ombros dele",
+    "turn": "T000013",
+    "decision": "Solta a toalha dos ombros dele por último e diz que vai esquentar a toalha mesmo assim, que ouviu a promessa",
     "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000011"
+  "last_appearance_turn": "T000013"
 }

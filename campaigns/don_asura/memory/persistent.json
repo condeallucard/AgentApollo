@@ -70,7 +70,7 @@
       "kind": "decision",
       "text": "Nora quer o Don no banho hoje à noite, depois do baile, e amanhã; da próxima vez quem chama é ela. Don ainda não respondeu",
       "importance": 5,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "npc_nora"
       ],
@@ -82,6 +82,25 @@
         "E000018"
       ],
       "created_turn": "T000011",
+      "resolved_turn": "T000013"
+    },
+    {
+      "id": "M0005",
+      "kind": "promise",
+      "text": "Don prometeu a Nora e Flora tentar ir ao banho com elas hoje à noite, depois do baile, e que não vão esperar muito",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "tags": [],
+      "events": [
+        "E000019",
+        "E000020",
+        "E000021"
+      ],
+      "created_turn": "T000013",
       "resolved_turn": null
     }
   ]

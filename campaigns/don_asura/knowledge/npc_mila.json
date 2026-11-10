@@ -197,6 +197,42 @@
         "day": 162000,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "Don destranca a porta do banho; Mila o vê de toalha com a Nora e a Flora nuas atrás, diz que a chave da ala ficou com ela e o veste, peça por peça, com a roupa do gabinete do rei",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Nora e Flora estiveram nuas no banho com o príncipe, de porta trancada, enquanto ela descia",
+      "about": [],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
     }
   ]
 }

@@ -10,9 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Chamar o príncipe ao banho hoje à noite, depois do baile"
+    "Ter a água quente à noite e buscar o príncipe no baile se ele demorar"
   ],
-  "mood": "contente, rindo e mandando de novo",
+  "mood": "contente e decidida",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
@@ -20,10 +20,10 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000011",
-    "decision": "Torce o cabelo, apressa o príncipe para o rei e avisa que hoje à noite, depois do baile, quem o chama ao banho é ela",
+    "turn": "T000013",
+    "decision": "Ri do 'tentar' e diz que a água vai estar quente de qualquer jeito e que busca o príncipe no baile se for preciso",
     "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000011"
+  "last_appearance_turn": "T000013"
 }

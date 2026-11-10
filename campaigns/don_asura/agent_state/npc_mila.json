@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar com a chave da ala e vestir o príncipe para o rei"
+    "Guardar a chave da ala e ter a ala pronta para a volta do príncipe"
   ],
-  "mood": "acesa, cumprindo a ordem dele",
+  "mood": "acesa, com a chave da ala",
   "trajectory": {
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -29,10 +29,12 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000011",
-    "decision": "Volta com a roupa do gabinete, para do outro lado da porta trancada e não bate; espera com a chave da ala no molho da cintura",
-    "uses_knowledge": []
+    "turn": "T000013",
+    "decision": "Vê as duas nuas no banho, não muda o rosto, avisa que a chave da ala ficou com ela, veste o príncipe pela ordem dele e pede que ele peça sempre assim, uma vez só; aperta a toalha contra o rosto antes de guardar",
+    "uses_knowledge": [
+      "K0076"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000011"
+  "last_appearance_turn": "T000013"
 }

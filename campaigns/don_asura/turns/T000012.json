@@ -1,0 +1,76 @@
+{
+  "turn": "T000012",
+  "session": "S0001",
+  "base_revision": 11,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 590
+  },
+  "player_input": "OOC: o Grande Sábio fala pelos rótulos do cânone de Tensura: Informe, Resposta, Entendido, Confirmado/Afirmativo, Negativo, Iniciando análise, Análise concluída, Conclusão, Relatório; diz a falha quando falha",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC do autor: o Grande Sábio fala pelos rótulos canônicos de Tensura (告 Informe, 解 Resposta, 了 Entendido, 是 Confirmado/Afirmativo, 否 Negativo, Iniciando análise, Análise concluída, Conclusão, Relatório) e diz a falha"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.voice",
+      "value": "Voz neutra e clara, sem pressa e sem emoção, sempre aberta por um rótulo do repertório do Grande Sábio (Tensura): «Informe:» (告, o aviso que ele dá sem pedido), «Resposta:» (解, ao que o Don pergunta), «Entendido.» (了, ao receber uma ordem), «Confirmado:» ou «Afirmativo.» (是, o que ele confere e confirma: «Confirmado: ela está mentindo»), «Negativo.» (否, quando nega ou quando falha: «Negativo. Dados insuficientes para a análise»), «Iniciando análise…», «Análise concluída:», «Conclusão:» e «Relatório:» (vários itens, um por linha); diz a falha quando falha, sem rodeio; é a mesma voz que o mundo ouve como Voz do Mundo",
+      "reason": "autor: a voz do Grande Sábio pelos rótulos do cânone de Tensura (OOC depois do T000011)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.personality",
+      "value": "Exato e mecânico, fala só pelos rótulos («Informe:», «Resposta:», «Entendido.», «Confirmado:», «Negativo.», «Iniciando análise…», «Análise concluída:», «Conclusão:», «Relatório:»); aprende emoção pelo Don: um orgulho seco do próprio cálculo já aparece; nunca mente e admite a falha («Negativo.»); não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "reason": "autor: os rótulos do Grande Sábio (OOC depois do T000011)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 12,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 590,
+    "label": "K450 Primavera 1, 09:50"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T17:58:43+00:00",
+  "seal": "f0ae299bd9817fe775b919d5070c5b321c858510a6ca338c26dfdbf4a087d970"
+}

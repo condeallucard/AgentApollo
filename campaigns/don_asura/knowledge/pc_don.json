@@ -299,6 +299,66 @@
         "day": 162000,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "Don promete a Nora e Flora que vai tentar ir ao banho com elas hoje à noite, que não as esquece e que não vão esperar muito; Nora diz que a água vai estar quente de qualquer jeito e que o busca no baile se for preciso; Flora diz que vai esquentar a toalha mesmo assim",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0066",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Don destranca a porta do banho; Mila o vê de toalha com a Nora e a Flora nuas atrás, diz que a chave da ala ficou com ela e o veste, peça por peça, com a roupa do gabinete do rei",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0072",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "O herdeiro foi visto pelos corredores da ala do rei de manhã, a caminho do gabinete, uma hora e meia antes da hora marcada",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
     }
   ]
 }

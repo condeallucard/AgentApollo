@@ -19,7 +19,7 @@
 - Mila: baixa e clara, desce meio tom com o príncipe e se demora nas palavras.
 
 ## Patrono em cena
-- O Grande Sábio é um hexágono de luz azul-pálida do tamanho de uma moeda, perto do ombro esquerdo do Don; só o Don o vê e ouve. Calado, ainda presente (arestas girando quando calcula). Fala por gatilho, sempre pelo rótulo ("Resposta:", "Informe:"). A Voz do Mundo é a voz dele, e ninguém sabe disso.
+- O Grande Sábio é um hexágono de luz azul-pálida do tamanho de uma moeda, perto do ombro esquerdo do Don; só o Don o vê e ouve. Calado, ainda presente (arestas girando quando calcula). Fala por gatilho, sempre por um rótulo do cânone de Tensura (T000012): "Informe:" (aviso sem pedido), "Resposta:" (ao que o Don pergunta), "Entendido." (ordem recebida), "Confirmado:"/"Afirmativo." ("Confirmado: ela está mentindo"), "Negativo." (nega ou falhou: diz a falha), "Iniciando análise…", "Análise concluída:", "Conclusão:", "Relatório:" (itens um por linha). A Voz do Mundo é a voz dele, e ninguém sabe disso.
 
 ## Correções da mesa
 - T000005 (OOC do jogador, 2026-11-10): o corpo pela régua (cm, mãos) e pela proporção no corpo dela na ficha, NUNCA por objeto (fruta, odre, "cabeça de criança"); na prosa, a forma pelo olhar do Don (peso, como se move, o que o pano não resolve), sem número. Ninguém da casa fica NÃO (excepcional).
@@ -29,6 +29,8 @@
 - Depois do T000009 (o jogador, 2026-11-10): mamilo é mamilo ou bico, nunca «ponta grossa». Cor com referência,
   tamanho, tipo (estufado, bico que estufa e endurece, comprido), o que faz ao endurecer (a aréola franze junto) e a
   sensibilidade, da ficha (`profile.chest.nipples`, completado no T000010 para Mila, Nora e Flora).
+- T000012 (OOC do jogador, 2026-11-10): o Grande Sábio usa o repertório inteiro de rótulos do cânone (Informe, Resposta,
+  Entendido, Confirmado/Afirmativo, Negativo, Iniciando análise, Análise concluída, Conclusão, Relatório) e diz a falha quando falha.
 - Sessão zero (decisões do jogador): as NPCs agem e o Don responde; sem travas de bonzinho; poligamia sem ciúme na casa dele.
 
 ## Trechos-exemplo reais
