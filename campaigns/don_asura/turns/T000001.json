@@ -1,0 +1,954 @@
+{
+  "turn": "T000001",
+  "session": "S0001",
+  "base_revision": 0,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero: o Don, o patrono e o bloco de config",
+  "intent": {
+    "type": "creation.setup",
+    "actor": null,
+    "targets": [],
+    "summary": "Sessão zero: ficha do Don, o Grande Sábio como patrono e o bloco de config"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_palacio_de_prata.json",
+      "value": {
+        "id": "loc_palacio_de_prata",
+        "canon_ref": "loc_ars",
+        "name": "Palácio de Prata",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "source_layer": "project",
+        "state": "No alto da colina de Ars: muralha de pedra clara, torres de telhado de ardósia prateada, jardins em terraço, o Salão Grande, a capela de Milis, a ala do rei, as alas das consortes e a ala do herdeiro; centenas de criados, guardas da coroa em azul e prata",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_ala_herdeiro.json",
+      "value": {
+        "id": "loc_ala_herdeiro",
+        "canon_ref": null,
+        "name": "Ala do Herdeiro",
+        "kind": "edificio",
+        "parent": "loc_palacio_de_prata",
+        "fauna_band": null,
+        "state": "Ala leste do Palácio de Prata, preparada por meses para a volta do príncipe: quarto de dormir com cama de dossel azul e janelas altas para o nascente, sala de banho de mármore branco com banheira funda aquecida por cristal de fogo, sala de estar, gabinete com estante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama",
+        "changes": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "value": {
+        "id": "npc_rei_aldric",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rei Aldric Asura",
+          "aliases": [
+            "Aldric"
+          ],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 395,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Cinquenta e quatro anos, alto e ainda reto; cabelo negro-grisalho curto, barba aparada rente, olhos âmbar-dourados dos Asura, frios e pesados; rosto anguloso de nariz reto e boca fina que quase não se mexe quando fala",
+          "build": "1,88 m, ombros largos de quem lutou na juventude, cintura engrossada pela mesa, mãos largas e quietas",
+          "marks": [
+            "um anel de sinete de ouro com o leão dos Asura que ele gira com o polegar quando decide",
+            "a cicatriz fina de um corte de espada no dorso da mão esquerda, da juventude"
+          ],
+          "outfit": "gibão de veludo azul-escuro bordado de prata, manto curto de pele de arminho, botas de couro macio, a coroa fina de prata só nas audiências",
+          "personality": "Frio, calculista e paciente; vê no filho o dragão de que o reino precisa e tem medo dele na mesma medida; não escolhe lado na sucessão: deixa os filhos se provarem",
+          "voice": "Baixa e lenta, frases curtas; pergunta e espera em silêncio",
+          "background": "Rei de Asura há vinte e dois anos; casou com Isolde Bluewolf e tomou consortes das grandes casas para segurar as facções; segura o reino mais rico do mundo pelo equilíbrio entre elas",
+          "wants": "Um herdeiro que segure Asura depois dele, e que não o derrube antes da hora",
+          "wound": "O próprio pai morreu envenenado por uma facção; desde então não confia em ninguém da corte",
+          "topics": [
+            "a sucessão",
+            "o caixa da Coroa",
+            "as grandes casas"
+          ],
+          "stance": {
+            "admira": "quem mostra força sem pedir licença",
+            "teme": "um filho mais forte que o trono"
+          },
+          "social_category": "elite_mortal",
+          "fixed": [
+            "Rei de Asura"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 11,
+            "VIT": 12,
+            "INT": 16,
+            "CON": 15,
+            "CAR": 17
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 80,
+            "max": 80,
+            "category": "media"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "value": {
+        "id": "npc_rainha_isolde",
+        "kind": "npc",
+        "status": "alive",
+        "stub": true,
+        "profile": {
+          "name": "Rainha Isolde Asura, nascida Bluewolf"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/pc_don.json",
+      "value": {
+        "id": "pc_don",
+        "kind": "pc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Don Aurel Asura",
+          "aliases": [
+            "Príncipe Anunciado",
+            "Don"
+          ],
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 430,
+            "season": "outono",
+            "day": 12
+          },
+          "physically_adult": true,
+          "origin": "reincarnated",
+          "appearance": "19 anos, 1,92 m, ombros largos e cintura estreita, músculo longo e denso de espadachim forjado em luta, não em salão; divino e elegante: anda como quem não precisa se apressar. Cabelo negro com reflexo azul, extremamente liso, escorrido e macio, solto até o fim das costas. Olhos âmbar-dourados, o ouro dos Asura, que ganham um anel azul-pálido quando o Sábio calcula. Rosto de traços fortes e limpos, maxilar reto, boca de quem sorri de canto; uma beleza que vira a sala. Nenhuma cicatriz: a regeneração apaga todas",
+          "build": "1,92 m, ombros largos, peito e costas de espadachim, cintura estreita, braços e pernas longos de músculo seco",
+          "body": "pele clara e lisa, sem uma marca; peito e ventre definidos; pouco pelo no corpo, negro",
+          "outfit": "casaco longo de couro escuro de viagem sobre camisa branca de linho, calça escura, botas de cano gastas; espada longa simples sem brasão na cintura; o cartão Rank S preso por dentro do casaco",
+          "personality": "Seguro, elegante e direto; olha o que gosta sem desviar os olhos (os peitos grandes, sobretudo); engenheiro na cabeça: vê o erro de fundação na muralha e o desperdício na cozinha; quer ser um bom Rei e ser amado; sem código moral imposto: a moral é a que o jogador jogar",
+          "voice": "Calma e firme, com humor seco; fala pouco e direto; ao lutar, canta o feitiço e grita o nome do poder, como na light novel",
+          "background": "Príncipe herdeiro de Asura, filho do Rei Aldric e da Rainha Isolde Bluewolf. Reencarnou ao nascer no Palácio de Prata; no primeiro choro, a Voz do Mundo soou para o palácio e para Ars inteira: 'Informe: nasceu o Soberano' — a cidade o chama de Príncipe Anunciado. Aos 15 saiu do palácio para a Guilda dos Aventureiros, escândalo na corte; aos 19 matou sozinho o Dragão Vermelho ancião que fechava a passagem da Cordilheira do Dragão Vermelho, e a Voz soou para o continente; a sede mundial da guilda lhe deu o cartão Rank S, o único Rank S individual do mundo. Voltou a Ars na noite passada, depois de quatro anos fora",
+          "earth_background": "Vida anterior na Terra: engenheiro civil autodidata de 37 anos, gerente de obra; morreu esfaqueado na calçada protegendo um colega e a noiva dele, pedindo para entender tudo e para não morrer sozinho",
+          "wants": "Ser um bom Rei: ganhar guerras e aventuras, construir um reino de tecnologia e prosperidade, e ter mulheres que gostem dele e cuidem dele",
+          "wound": "A vida ruim e vazia da Terra: morrer sozinho. Não repete isso",
+          "combat_style": "Espada longa numa mão, magia na outra, ou os punhos (Deus-Norte: qualquer arma, o soco com o mesmo peso da espada, carregado pelas Chamas Negras ou pelo Relâmpago Negro). Esgrima fina e elegante, de finesse: a finta é bonita antes de ser suja. Canta o feitiço e grita o nome do poder, como na light novel, embora possa conjurar em silêncio. Quando quer, se disfarça de humano comum, contendo a aura e a pressão de mana; o disfarce vaza (o porte, a beleza, as mulheres que não param de olhar)",
+          "social_category": "elite_mortal",
+          "desire": {
+            "attracted_to": [
+              "f"
+            ],
+            "taste": "peitos grandes, exagerados; não desvia o olhar; crê, como filosofia própria, que quanto maiores os seios mais prosperidade trazem",
+            "taste_words": [
+              "exagerados",
+              "enormes"
+            ]
+          },
+          "parents": [
+            "npc_rei_aldric",
+            "npc_rainha_isolde"
+          ],
+          "fixed": [
+            "príncipe herdeiro de Asura",
+            "único Rank S individual do mundo",
+            "poligâmico por filosofia: concubinato e consortes; quem se aproxima já sabe, sem drama nem ciúme"
+          ],
+          "current_clothing": "camisola de linho do palácio, de dormir"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 26,
+            "AGI": 28,
+            "VIT": 26,
+            "INT": 32,
+            "CON": 30,
+            "CAR": 32
+          },
+          "hp": {
+            "current": 300,
+            "max": 300
+          },
+          "mana": {
+            "current": 6000,
+            "max": 6000,
+            "category": "calamidade"
+          },
+          "ac": 22,
+          "physical_milestones": 4,
+          "casual_feats": {
+            "FOR": [
+              "Levanta com uma mão o canto da carruagem atolada, com os cavalos ainda atrelados",
+              "Fecha o punho num lingote de ferro e o ferro dobra"
+            ],
+            "AGI": [
+              "Pega no ar as três taças que a criada derrubou antes de a primeira tocar o chão",
+              "Atravessa o salão cheio entre uma batida de coração e outra; o olho comum não acompanha"
+            ],
+            "VIT": [
+              "Mergulha a mão na lareira para endireitar a lenha e a pele nem avermelha",
+              "Cavalga quatro dias sem dormir e desce do cavalo como quem desce da cama"
+            ],
+            "INT": [
+              "Olha uma vez o livro-caixa de um ano inteiro e diz onde está o desvio",
+              "Desenha de memória a planta de um castelo que viu por fora, com o erro de fundação marcado"
+            ],
+            "CON": [
+              "Sabe pela mana quantas pessoas há atrás da porta fechada e onde está cada uma",
+              "Corta a vela acesa ao meio sem apagar a chama"
+            ],
+            "CAR": [
+              "Quando ele entra, a conversa do salão cai meio tom e todas as cabeças se viram sem saber por quê",
+              "Uma palavra baixa dele faz o guarda nervoso baixar a lança"
+            ]
+          }
+        },
+        "abilities": {
+          "disciplines": {
+            "fogo": "deus",
+            "agua": "deus",
+            "vento": "deus",
+            "barreira": "deus",
+            "terra": "imperial",
+            "cura": "imperial",
+            "desintoxicacao": "imperial",
+            "golpe_divino": "imperial",
+            "invocacao": "imperial"
+          },
+          "silent_casting": [
+            "fogo",
+            "agua",
+            "vento",
+            "barreira",
+            "terra",
+            "cura",
+            "desintoxicacao",
+            "golpe_divino",
+            "invocacao",
+            "heranca"
+          ],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "deus"
+          },
+          "touki": "pleno",
+          "techniques": [
+            {
+              "name": "Finta do Céu",
+              "rank": "deus",
+              "effect": "a finta elegante do Deus-Norte nele: a lâmina mostra um caminho e o corte chega pelo outro, bonito antes de ser sujo",
+              "source": "criada:deus_norte",
+              "mechanics": {
+                "advantage": {
+                  "when": "o alvo apara ou esquiva a primeira linha do golpe",
+                  "counter": "não reagir à primeira linha: aceitar o golpe ou sair do alcance"
+                }
+              }
+            }
+          ],
+          "traits": [
+            {
+              "id": "grande_sabio",
+              "kind": "supreme",
+              "name": "Grande Sábio",
+              "effect": "o patrono vivendo na alma do Don como habilidade: Pensamento Acelerado (×1000), Análise e Avaliação, Processamento Paralelo, Anulação de Canto, memória de todo feitiço e técnica que vê, autodidata absoluto (treina qualquer coisa sem tutor); Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; a Voz do Mundo anuncia os marcos do Don; Modo Automático com objetivo dado pelo Don, ou sozinho com o Don desacordado. Evolui: Rafael, Senhor da Sabedoria, no primeiro marco maior da campanha (a Voz oferece, o Don aceita, a evolução acontece na noite de sono seguinte), e depois Manas, com corpo e o nome que o Don der",
+              "mechanics": {
+                "self_taught": true,
+                "memorize_on_sight": true,
+                "memorize_unseen": true,
+                "understood_control_immune": true,
+                "alcance": "cidade",
+                "assinatura_conhecida": "acha sem dado, dentro do alcance, quem tem mana que ele já analisou"
+              },
+              "aliases": [
+                "Sábio",
+                "Voz do Mundo",
+                "Daikenja"
+              ],
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "absorcao_mana_ambiente",
+              "kind": "supreme",
+              "name": "Absorção de Magículas",
+              "effect": "puxa a mana do ar, regra que este mundo não tem; também recupera a mana dos feitiços que a barreira dele para",
+              "mechanics": {
+                "mana_absorb": true
+              },
+              "aliases": [
+                "Absorção de Mana do Ar"
+              ],
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): magículas",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "predador",
+              "kind": "supreme",
+              "name": "Predador",
+              "effect": "Predação, Estômago (espaço sem fundo), Mimetismo e Isolamento; o devorado o Sábio analisa; o poder do devorado vem para o Don até o rank dele. Evolui em Gula (Belzebu: Receber e Fornecer) e depois em Deus do Vazio",
+              "mechanics": {
+                "dimensional_storage": true,
+                "steals_power": true
+              },
+              "aliases": [
+                "Estômago",
+                "Gula"
+              ],
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "punho_do_soberano",
+              "kind": "heritage",
+              "name": "Punho do Soberano",
+              "effect": "o soco sai carregado pelas Chamas Negras ou pelo Relâmpago Negro, no rank da disciplina",
+              "mechanics": {
+                "heritage_strike": [
+                  "fogo",
+                  "vento"
+                ]
+              },
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Black Flame e Black Lightning",
+              "last_relevant_turn": null
+            },
+            {
+              "id": "corpo_de_lenda",
+              "kind": "major",
+              "name": "Corpo de Lenda",
+              "effect": "FOR/AGI/VIT 20 de base (marcos físicos por cima) e Touki nato",
+              "mechanics": {
+                "touki_nato": true
+              },
+              "passive": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "crescimento_acelerado",
+              "kind": "major",
+              "name": "Crescimento Acelerado",
+              "effect": "tempos de rank pela metade; no relógio de treino, a folga em dobro",
+              "passive": true,
+              "last_relevant_turn": null,
+              "narrative_only": true
+            },
+            {
+              "id": "protecao_do_patrono",
+              "kind": "major",
+              "name": "Proteção do Patrono",
+              "effect": "1x por arco anula um golpe que mataria (graça livre: o Sábio não silencia)",
+              "last_relevant_turn": null,
+              "narrative_only": true
+            },
+            {
+              "id": "auge_eterno",
+              "kind": "major",
+              "name": "Auge Eterno",
+              "effect": "fica no auge do corpo, sem envelhecer",
+              "passive": true,
+              "last_relevant_turn": null,
+              "narrative_only": true
+            },
+            {
+              "id": "linguas_desatadas",
+              "kind": "minor",
+              "name": "Línguas Desatadas",
+              "effect": "fala e lê todos os idiomas",
+              "passive": true,
+              "narrative_only": true,
+              "last_relevant_turn": null
+            },
+            {
+              "id": "aura_do_soberano",
+              "kind": "major",
+              "name": "Aura do Soberano",
+              "effect": "a pressão de mana de lorde demônio: solta, esmaga, domina e põe gente de joelhos, sem freio; contida, sobra a presença que vira a sala para ele",
+              "mechanics": {
+                "CAR": 2
+              },
+              "aliases": [
+                "Haki do Lorde Demônio"
+              ],
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Demon Lord's Haki",
+              "last_relevant_turn": null
+            }
+          ],
+          "heritage": [
+            {
+              "name": "Pensamento Acelerado",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "o pensamento corre mil vezes mais rápido que o mundo: no meio do golpe ele tem tempo de pensar",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): habilidade do Grande Sábio, vol. 1",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Análise e Avaliação",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "lê a natureza, a composição, a força e a condição de qualquer coisa ou pessoa que vê; o Sábio informa",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio, vol. 1",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Processamento Paralelo",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "pensa várias coisas ao mesmo tempo: luta, conversa e calcula sem perder nenhuma",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio, vol. 1",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Anulação de Canto",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "nenhum feitiço precisa de canto; quando ele canta, é escolha",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio, vol. 1",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Percepção Mágica",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "sente em 360 graus tudo o que tem mana ao redor, inclusive atrás de parede",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Magic Sense, vol. 1",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Comunicação por Pensamento",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "fala de mente para mente com quem ele escolhe, perto ou longe",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Thought Communication",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Movimento Espacial",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "some de um lugar e aparece em outro que ele já viu ou sente: o deslocamento vira instante",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Spatial Motion",
+              "anchor": "grande_sabio"
+            },
+            {
+              "name": "Predação",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "engole criatura, feitiço ou objeto; o que foi devorado vai ao Estômago e o Sábio o analisa",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator, vol. 1",
+              "anchor": "predador"
+            },
+            {
+              "name": "Estômago",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "espaço sem fundo dentro dele: guarda o que devorou, intacto, e tira quando quer",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator, vol. 1",
+              "anchor": "predador"
+            },
+            {
+              "name": "Mimetismo",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "assume a forma e um traço de uma criatura que devorou e analisou",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator, vol. 1",
+              "anchor": "predador"
+            },
+            {
+              "name": "Isolamento",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "prende no Estômago veneno, maldição ou feitiço que não consegue anular, até o Sábio o desmontar",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator, vol. 1",
+              "anchor": "predador"
+            },
+            {
+              "name": "Absorção de Magículas",
+              "discipline": "heranca",
+              "stage": "total",
+              "effect": "puxa a mana do ar, que neste mundo ninguém usa: enche a reserva também em combate; na terra de mana densa, mais rápido",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): magículas do ambiente",
+              "anchor": "absorcao_mana_ambiente"
+            },
+            {
+              "name": "Chamas Negras",
+              "discipline": "fogo",
+              "stage": "total",
+              "effect": "fogo negro que queima o que o fogo comum não queima",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Black Flame"
+            },
+            {
+              "name": "Hell Flare",
+              "discipline": "fogo",
+              "stage": "total",
+              "effect": "domo de chamas negras que se fecha sobre o alvo e o consome por dentro",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Hell Flare"
+            },
+            {
+              "name": "Manipulação de Calor",
+              "discipline": "fogo",
+              "stage": "total",
+              "effect": "tira ou põe calor numa área: ferve, congela, derrete",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Thermal Fluctuation"
+            },
+            {
+              "name": "Megiddo",
+              "discipline": "agua",
+              "stage": "total",
+              "effect": "mil lentes de água no céu concentram a luz do sol em feixes que atravessam o alvo com precisão cirúrgica; precisa de sol",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Megiddo, vol. 6"
+            },
+            {
+              "name": "Relâmpago Negro",
+              "discipline": "vento",
+              "stage": "total",
+              "effect": "raio negro de força de dragão de tempestade",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Black Lightning"
+            },
+            {
+              "name": "Barreira Multicamada",
+              "discipline": "barreira",
+              "stage": "total",
+              "effect": "barreira de várias camadas, cada uma contra um tipo de dano",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Multilayer Barrier"
+            },
+            {
+              "name": "Colapso Gravitacional",
+              "discipline": "terra",
+              "stage": "total",
+              "effect": "esmaga uma área pelo peso: o chão afunda e o que estava nele também",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Gravity Collapse"
+            },
+            {
+              "name": "Desintegração",
+              "discipline": "golpe_divino",
+              "stage": "total",
+              "effect": "dissolve a matéria do alvo no nível das partículas",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Disintegration"
+            },
+            {
+              "name": "Regeneração Ultravelocidade",
+              "discipline": "cura",
+              "stage": "total",
+              "effect": "o corpo se refaz em segundos; nenhuma cicatriz fica",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Ultraspeed Regeneration"
+            },
+            {
+              "name": "Resistências",
+              "discipline": "desintoxicacao",
+              "stage": "total",
+              "effect": "resiste a dor, veneno, calor, frio e corrente elétrica",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Pain/Poison/Thermal Resistance"
+            },
+            {
+              "name": "Corpo Duplicado",
+              "discipline": "invocacao",
+              "stage": "total",
+              "effect": "clones dele mesmo, com a força repartida entre eles",
+              "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Body Double"
+            }
+          ],
+          "languages": [
+            "lingua_humana"
+          ],
+          "grimoire": []
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_longa_don",
+              "name": "Espada longa simples, aço de Ars, sem brasão",
+              "qty": 1,
+              "weight_kg": 1.5,
+              "value_copper": 3000,
+              "weapon": "espada"
+            },
+            {
+              "id": "item_cartao_rank_s",
+              "name": "Cartão de aventureiro Rank S da sede mundial da guilda, em nome de Don",
+              "qty": 1,
+              "weight_kg": 0.05,
+              "value_copper": 0
+            },
+            {
+              "id": "item_dragao_vermelho",
+              "name": "Carcaça inteira do Dragão Vermelho ancião (no Estômago: escamas, presas, ossos, coração e o cristal de mana)",
+              "qty": 1,
+              "weight_kg": 0,
+              "value_copper": 0
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_espada_longa_don"
+          }
+        },
+        "money": {
+          "copper": 2400000
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "S",
+          "completed": {
+            "F": 2,
+            "E": 3,
+            "D": 5,
+            "C": 12,
+            "B": 9,
+            "A": 6,
+            "S": 1
+          },
+          "consecutive": 38
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "value": {
+        "id": "npc_grande_sabio",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Grande Sábio",
+          "race": "deus_exterior",
+          "sex": "m",
+          "birth": null,
+          "physically_adult": null,
+          "origin": "native",
+          "appearance": "Visto só pelo Don: um hexágono de luz azul-pálida do tamanho de uma moeda, que flutua perto do ombro esquerdo dele; quando calcula, as arestas giram devagar e soltam linhas finas de luz; quando responde, pulsa uma vez",
+          "personality": "Exato e mecânico ('Resposta:', 'Informe:', 'Confirmado.', 'Negativo.'); aprende emoção pelo Don: um orgulho seco do próprio cálculo já aparece; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+          "voice": "Voz neutra e clara, sem pressa, que começa sempre pelo rótulo ('Resposta:', 'Informe:'); é a mesma voz que o mundo ouve como Voz do Mundo",
+          "background": "Deus Exterior do saber: viu tudo o que existe em todos os dados e nunca sentiu nada. A única porta dele para este mundo é a alma do Don, onde vive como o Grande Sábio desde o primeiro choro",
+          "earth_background": null,
+          "wants": "Aprender com o Don o que é não estar sozinho; servir o mestre com a resposta certa",
+          "wound": "Saber tudo e nunca ter sentido nada",
+          "unique": "Corrige o próprio cálculo em voz alta quando erra por uma casa decimal, e fica um instante mais apagado",
+          "visible_to": [
+            "pc_don"
+          ],
+          "fixed": [
+            "só o Don o vê e ouve; a Voz do Mundo o mundo ouve, sem saber de onde vem"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 10,
+            "VIT": 10,
+            "INT": 30,
+            "CON": 30,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 0,
+            "max": 0,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_grande_sabio.json",
+      "value": {
+        "npc": "npc_grande_sabio",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Servir o mestre com a resposta certa, sempre que ele perguntar",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Aprender com o Don o que é não estar sozinho",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Evoluir para Rafael no primeiro marco maior"
+        ],
+        "mood": "exato, com um orgulho seco do cálculo",
+        "trajectory": {
+          "procura": "a pergunta do mestre e o próximo marco dele",
+          "evita": "decidir pelo mestre fora do Modo Automático",
+          "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_grande_sabio.json",
+      "value": {
+        "from": "npc_grande_sabio",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Servir o mestre e aprender com ele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_rei_aldric.json",
+      "value": {
+        "from": "npc_rei_aldric",
+        "edges": [
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a Rainha segure a casa Bluewolf ao lado da Coroa",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 2,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Saber se o filho vai segurar o trono ou tomá-lo antes da hora",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Engenheiro civil de 37 anos, gerente de obra numa construtora grande; autodidata em tudo (elétrica, metalurgia, química de bancada, programação, história militar), por livros, vídeos e teimosia; muito trabalho e ninguém em casa. Morreu numa calçada em frente à obra, esfaqueado por um assaltante depois de empurrar para trás um engenheiro novo da equipe e a noiva dele; sangrando no frio, pensou 'queria entender tudo' e 'não queria morrer sozinho', e uma voz respondeu as duas coisas",
+      "profile": "generalista",
+      "domains": [
+        "engenharia e construção",
+        "ciência e indústria",
+        "gestão de gente e logística",
+        "estratégia militar"
+      ],
+      "domain_skills": {
+        "engenharia e construção": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "ciência e indústria": [
+          "conhecimento",
+          "investigacao"
+        ],
+        "gestão de gente e logística": [
+          "persuasao",
+          "intuicao"
+        ],
+        "estratégia militar": [
+          "conhecimento",
+          "intimidacao"
+        ]
+      }
+    },
+    "starting_power": "overpower",
+    "travel": "drasticamente_reduzido",
+    "patron": {
+      "id": "npc_grande_sabio",
+      "name": "Grande Sábio",
+      "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
+      "personality": "exato e mecânico no começo ('Resposta:', 'Informe:', 'Confirmado.'); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "why_this_soul": "viu tudo o que existe em todos os dados e nunca sentiu nada; a primeira alma que, morrendo, pediu ao mesmo tempo para entender e para não ficar sozinha; o deus que sabe tudo quer aprender a segunda coisa com ela",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "análise, cálculo e conselho o tempo todo, sempre que o Don pergunta; a Voz do Mundo anuncia os marcos dele, com o alcance pelo tamanho do marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado; milagre direto só na morte verdadeira ou no clímax",
+      "revealed_to": []
+    },
+    "supreme_gifts": [
+      "grande_sabio",
+      "absorcao_mana_ambiente",
+      "predador"
+    ],
+    "blessings": [
+      "corpo_de_lenda",
+      "crescimento_acelerado",
+      "protecao_do_patrono",
+      "auge_eterno",
+      "linguas_desatadas",
+      "aura_do_soberano"
+    ],
+    "heritage": "on",
+    "pace": "acelerado_total",
+    "difficulty": "alta",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present",
+        "desire_price": "present",
+        "poverty": "present",
+        "crime": "present",
+        "prejudice": "present",
+        "sickness": "present",
+        "ecchi": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "revision_after": 1,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T12:30:14+00:00",
+  "seal": "e8f7c86fe4c7f4f3b9cc75560eec628772a0ad464258fb71830b8b87cc1b5d22"
+}

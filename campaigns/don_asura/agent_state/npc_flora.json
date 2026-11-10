@@ -1,0 +1,29 @@
+{
+  "npc": "npc_flora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser desejada pelo príncipe de novo, e de novo, sem ficar esperando",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Esquentar a toalha à noite e esperar o príncipe, contando com a palavra dele"
+  ],
+  "mood": "serena, guardando a promessa",
+  "trajectory": {
+    "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
+    "evita": "que ele a veja como velha",
+    "oferece": "os óleos, a toalha quente e o corpo dela"
+  },
+  "wants_checked": 162000,
+  "last_decision": {
+    "turn": "T000013",
+    "decision": "Solta a toalha dos ombros dele por último e diz que vai esquentar a toalha mesmo assim, que ouviu a promessa",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000013"
+}

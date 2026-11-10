@@ -1,0 +1,516 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "world",
+      "summary": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_darius_purplebull",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "happened": "K430, outono 12",
+      "id": "E000001",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K445, outono",
+      "feat": false,
+      "id": "E000002",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Don mata sozinho o Dragão Vermelho ancião que fechava a passagem da Cordilheira do Dragão Vermelho e guarda a carcaça inteira consigo; a Voz do Mundo anuncia o feito ao continente central",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "public_summary": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "importance": 9,
+      "happened": "K449, outono",
+      "feat": true,
+      "feat_rank": "S",
+      "creature_rank": "S",
+      "id": "E000003",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "A sede da Guilda de Aventureiros em Millishion entrega a Don o cartão Rank S, pelo dragão da passagem",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_millishion",
+      "importance": 7,
+      "happened": "K449, inverno",
+      "feat": false,
+      "echo_of": "E000003",
+      "echo_kind": "titulo",
+      "id": "E000004",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Rei Aldric manda preparar a Ala do Herdeiro para a volta do filho e marca, para a noite seguinte à chegada, um baile de boas-vindas no Salão Grande",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K449, outono",
+      "echo_of": "E000003",
+      "echo_kind": "hospitalidade",
+      "id": "E000005",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "happened": "K449, último dia do inverno, noite",
+      "feat": false,
+      "id": "E000006",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem da casa Whitestag deixa na porta da Ala do Herdeiro, ao nascer do sol, um convite da Condessa Beatriz Whitestag para o salão dela, antes de qualquer outra casa",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "echo_of": "E000003",
+      "echo_kind": "convite",
+      "id": "E000007",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do rei avisa a Mila que o Rei Aldric chama o herdeiro ao gabinete dele ao meio-dia",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000008",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro",
+      "id": "E000009",
+      "turn": "T000007",
+      "day": 162000,
+      "minute": 485,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don dita a resposta ao convite da Condessa Beatriz, só «Vou. Tenho dezenove.»; Mila a escreve, sela com o sinete da ala e manda pelo menino da ala ao Palacete Whitestag",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro",
+      "id": "E000010",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 500,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don brinca que no palacete pelo menos a comida é de graça e elogia a beleza da Mila; ela responde que se arrumou para ele desde a madrugada, que abriu o botão sozinha e que, quando ele quiser ver o resto, é só mandar uma vez",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro",
+      "id": "E000011",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 500,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don entra no banho de mármore da ala; Nora testa a água com o cotovelo e com o decote, fecha a porta por dentro e diz que vai esfregar as costas dele e não sai; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo e o olha sem pressa",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro",
+      "id": "E000012",
+      "turn": "T000008",
+      "day": 162000,
+      "minute": 500,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Don olha a Flora sem pressa pela camisa de linho molhada e ela se deixa olhar e diz que ele pode olhar; Don manda a Nora esfregá-lo, se despe e entra na água; Nora se despe, entra atrás dele e esfrega as costas dele",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro",
+      "id": "E000013",
+      "turn": "T000009",
+      "day": 162000,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na água, Don pergunta o que as criadas falam; Nora conta a fofoca da copa sobre a volta dele, sobre Gustav e a nobreza velha nos aposentos da Consorte Cassandra e sobre Cordelia e Vivienne no baile; Flora conta que a Igreja em Ars está dividida sobre ele e a Voz; Flora aquece o óleo de rosa nas mãos e diz que, quando a Nora acabar as costas, a frente dele é dela",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro",
+      "id": "E000014",
+      "turn": "T000009",
+      "day": 162000,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho trancado da Ala do Herdeiro, Don tem relação com a Flora e a Nora, as duas adultas, que consentem e tomam a iniciativa; Flora conta que nunca tinha chegado ao prazer com ninguém e jura pelo anel de ferro do marido que o que aconteceu fica na água; Nora diz que quer de novo hoje à noite, depois do baile, e amanhã",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000015",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "witnesses": [
+        "pc_don",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000016",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000017",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio, sem pedido, avisa o Don de que a Mila está do outro lado da porta há quarenta segundos com a roupa, sem bater",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "uma percepção: quem está atrás da porta, há quanto tempo e o que traz"
+      },
+      "id": "E000018",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don promete a Nora e Flora que vai tentar ir ao banho com elas hoje à noite, que não as esquece e que não vão esperar muito; Nora diz que a água vai estar quente de qualquer jeito e que o busca no baile se for preciso; Flora diz que vai esquentar a toalha mesmo assim",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000019",
+      "turn": "T000013",
+      "day": 162000,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don destranca a porta do banho; Mila o vê de toalha com a Nora e a Flora nuas atrás, diz que a chave da ala ficou com ela e o veste, peça por peça, com a roupa do gabinete do rei",
+      "witnesses": [
+        "npc_nora",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000020",
+      "turn": "T000013",
+      "day": 162000,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don atravessa a ala do rei até a antessala do gabinete às 10h15; o secretário diz que o rei está no conselho e o recebe ao meio-dia, como marcado; criados e guardas o veem passar",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro foi visto pelos corredores da ala do rei de manhã, a caminho do gabinete, uma hora e meia antes da hora marcada",
+      "importance": 3,
+      "id": "E000021",
+      "turn": "T000013",
+      "day": 162000,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

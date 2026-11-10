@@ -1,0 +1,45 @@
+{
+  "from": "npc_cassandra_redbat",
+  "edges": [
+    {
+      "to": "npc_gustav",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O filho no trono",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rei_aldric",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o rei escolha Gustav",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_vivienne_redbat",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a sobrinha chegue à cama do herdeiro",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "O herdeiro morto ou desonrado",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

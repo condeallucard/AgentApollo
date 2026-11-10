@@ -1,0 +1,96 @@
+{
+  "id": "npc_rei_aldric",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Rei Aldric Asura",
+    "aliases": [
+      "Aldric"
+    ],
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 395,
+      "season": "inverno",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Cinquenta e quatro anos, alto e ainda reto; cabelo negro-grisalho curto, barba aparada rente, olhos âmbar-dourados dos Asura, frios e pesados; rosto anguloso de nariz reto e boca fina que quase não se mexe quando fala",
+    "build": "1,88 m, ombros largos de quem lutou na juventude, cintura engrossada pela mesa, mãos largas e quietas",
+    "marks": [
+      "um anel de sinete de ouro com o leão dos Asura que ele gira com o polegar quando decide",
+      "a cicatriz fina de um corte de espada no dorso da mão esquerda, da juventude"
+    ],
+    "outfit": "gibão de veludo azul-escuro bordado de prata, manto curto de pele de arminho, botas de couro macio, a coroa fina de prata só nas audiências",
+    "personality": "Frio, calculista e paciente; vê no filho o dragão de que o reino precisa e tem medo dele na mesma medida; não escolhe lado na sucessão: deixa os filhos se provarem",
+    "voice": "Baixa e lenta, frases curtas; pergunta e espera em silêncio",
+    "background": "Rei de Asura há vinte e dois anos; casou com Isolde Bluewolf e tomou consortes das grandes casas para segurar as facções; segura o reino mais rico do mundo pelo equilíbrio entre elas",
+    "wants": "Um herdeiro que segure Asura depois dele, e que não o derrube antes da hora",
+    "wound": "O próprio pai morreu envenenado por uma facção; desde então não confia em ninguém da corte",
+    "topics": [
+      "a sucessão",
+      "o caixa da Coroa",
+      "as grandes casas"
+    ],
+    "stance": {
+      "admira": "quem mostra força sem pedir licença",
+      "teme": "um filho mais forte que o trono"
+    },
+    "social_category": "elite_mortal",
+    "fixed": [
+      "Rei de Asura"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 11,
+      "VIT": 12,
+      "INT": 16,
+      "CON": 15,
+      "CAR": 17
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

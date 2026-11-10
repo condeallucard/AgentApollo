@@ -1,0 +1,21 @@
+{
+  "from": "npc_flora",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": true,
+      "wants": "O príncipe de novo, e de novo, sem esperar muito",
+      "wound": "Dez anos de casamento com um homem que nunca a olhou com fome",
+      "last_scene": "T000011",
+      "history": [
+        {
+          "turn": "T000011",
+          "change": 1,
+          "why": "no banho trancado, se deu a ele e contou o que nunca contou: que nunca tinha chegado ao prazer com ninguém; jurou pelo anel do marido que fica na água"
+        }
+      ]
+    }
+  ]
+}

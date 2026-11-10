@@ -1,0 +1,116 @@
+{
+  "id": "npc_gustav",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Príncipe Gustav Asura",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 431,
+      "season": "inverno",
+      "day": 2
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Gustav"
+    ],
+    "appearance": "Dezoito anos, bonito de um jeito afiado: cabelo ruivo-escuro da mãe curto e penteado para trás, olhos âmbar dos Asura mais claros que os do irmão, queixo fino, sorriso de quem já ganhou",
+    "build": "1,80 m, magro e rápido, de espadachim de salão, ombros estreitos",
+    "marks": [
+      "um anel de sinete Redbat no polegar, que ele não usa com o dos Asura",
+      "orgulha-se das mãos de espadachim e as mostra, tirando a luva branca só para isso"
+    ],
+    "outfit": "gibão de veludo vinho com o morcego bordado em ouro, capa curta, espada fina de cerimônia com punho de rubi, botas altas de montaria",
+    "personality": "Ambicioso, vaidoso e inteligente; cresceu como o príncipe que ficou, e acha que o trono é dele por direito de presença",
+    "voice": "Clara e cortante, educada demais; ri baixo das próprias frases",
+    "background": "Segundo príncipe, filho do Rei Aldric e da consorte Cassandra Redbat; nos quatro anos da ausência do irmão, foi o príncipe que a corte viu; tem a nobreza velha e a Igreja de Milis atrás dele",
+    "wants": "O trono, e o irmão morto ou desonrado antes da coroação de maioridade",
+    "wound": "Ouviu a vida inteira que nasceu depois do Príncipe Anunciado",
+    "topics": [
+      "a corte",
+      "esgrima de salão",
+      "a Igreja de Milis"
+    ],
+    "stance": {
+      "nao_suporta": "quem o trata como o segundo",
+      "teme": "um poder que ele não consegue medir"
+    },
+    "unique": "Ensaia na frente do espelho as frases que vai dizer no conselho",
+    "social_category": "elite_mortal",
+    "parents": [
+      "npc_rei_aldric",
+      "npc_cassandra_redbat"
+    ],
+    "fixed": [
+      "segundo príncipe de Asura"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 14,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 13,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_espada",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [
+      {
+        "name": "Golpe da Luz",
+        "rank": "avancado",
+        "effect": "ataque com vantagem que ignora reação de alvo de rank inferior",
+        "source": "treino:espada",
+        "mechanics": {
+          "advantage": {
+            "when": "primeiro golpe da troca, antes de o alvo reagir",
+            "counter": "não dar o primeiro golpe: distância, ou atacar antes"
+          },
+          "ignores_parry_below": true,
+          "limit": "1x/combate por nível acima de Avançado"
+        }
+      }
+    ],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Don não quer repetir a vida vazia da Terra: muito trabalho e ninguém em casa",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_don"
+      ],
+      "tags": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004",
+        "E000005",
+        "E000006",
+        "E000007",
+        "E000008"
+      ],
+      "created_turn": "T000006",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "decision",
+      "text": "Don tem um fraco por peitos grandes e não desvia o olhar; crê, como filosofia própria, que quanto maiores os seios mais prosperidade trazem",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_don"
+      ],
+      "tags": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004",
+        "E000005",
+        "E000006",
+        "E000007",
+        "E000008"
+      ],
+      "created_turn": "T000006",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "secret",
+      "text": "Flora nunca tinha chegado ao prazer com ninguém antes do Don; jurou pelo anel de ferro do marido que o banho fica na água e pediu que ele não a deixe esperando muito",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_flora"
+      ],
+      "tags": [],
+      "events": [
+        "E000015",
+        "E000016",
+        "E000017",
+        "E000018"
+      ],
+      "created_turn": "T000011",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "decision",
+      "text": "Nora quer o Don no banho hoje à noite, depois do baile, e amanhã; da próxima vez quem chama é ela. Don ainda não respondeu",
+      "importance": 5,
+      "status": "resolved",
+      "related": [
+        "npc_nora"
+      ],
+      "tags": [],
+      "events": [
+        "E000015",
+        "E000016",
+        "E000017",
+        "E000018"
+      ],
+      "created_turn": "T000011",
+      "resolved_turn": "T000013"
+    },
+    {
+      "id": "M0005",
+      "kind": "promise",
+      "text": "Don prometeu a Nora e Flora tentar ir ao banho com elas hoje à noite, depois do baile, e que não vão esperar muito",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "tags": [],
+      "events": [
+        "E000019",
+        "E000020",
+        "E000021"
+      ],
+      "created_turn": "T000013",
+      "resolved_turn": null
+    }
+  ]
+}

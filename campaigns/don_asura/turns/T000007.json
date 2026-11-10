@@ -1,0 +1,128 @@
+{
+  "turn": "T000007",
+  "session": "S0001",
+  "base_revision": 6,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Opção 1: — Bom dia, Mila. Leia o convite da Condessa para mim. — Bom dia, Mila. Leia a carta para mim por favor.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pede à Mila que leia o convite da Condessa Beatriz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: Mila lê o convite em voz alta. A Condessa chama o príncipe para uma noite pequena no palacete amanhã, quer ouvir a idade dele da boca dele e diz que mandou antes das outras casas. Mila oferece escrever a resposta como ele ditar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Lê o convite inteiro, sem pôr nada de seu nas palavras da Condessa, curvada para a luz da janela ao lado da cabeceira; dobra o papel e oferece escrever a resposta como o príncipe ditar e mandar pelo menino da ala",
+      "uses_knowledge": [
+        "K0018"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0003",
+        "day": 162001,
+        "description": "Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacete_whitestag",
+          "actors": [
+            "npc_beatriz"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Primeira manhã do Don na Ala do Herdeiro, ainda na cama. Mila, de pé ao lado da cabeceira, acaba de ler o convite da Condessa Beatriz (noite no palacete amanhã, ela quer ouvir a idade dele da boca dele, venha só) e oferece escrever a resposta como ele ditar. No banho ao lado, Nora e Flora acabaram de encher a banheira. Rei ao meio-dia; baile à noite. O Grande Sábio flutua perto do ombro esquerdo do Don.",
+    "last_image": "Perto do ombro esquerdo dele, o hexágono azul-pálido dá meia volta sobre si mesmo e para, uma aresta apontada para o papel dobrado."
+  },
+  "menu": {
+    "options": [
+      "— Responda que eu vou, Mila. Escreva assim: \"Dezenove. Amanhã a senhora ouve da minha boca.\"",
+      "Ditar uma recusa cortês, deixando a porta aberta para outro dia, até saber o que o rei quer ao meio-dia.",
+      "Perguntar à Mila o que se fala na corte da Condessa e de quem frequenta o salão dela (ler as casas).",
+      "Pedir à Mila que se sente na beira da cama e diga o que ela mesma acha desse convite.",
+      "Levantar e ir ao banho que Nora e Flora acabaram de encher."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nDo outro lado da parede, alguém despeja o último balde e a água assenta no mármore com um barulho grosso. Depois só se ouve a voz grave mandando a outra trazer as toalhas.\n\nMila inclina a cabeça, uma vez, como quem recebe a ordem que esperava. Rodeia o pé da cama sem pressa e vem até a cabeceira, do lado da janela, onde a luz é boa. Fica de pé ao lado dele, perto o bastante para a saia de lã roçar o lençol. Quebra o lacre com a unha do polegar, e o cervo de prata se parte em dois pedaços limpos. Do papel sobe um perfume de mulher, pesado, de âmbar e flor de laranjeira, que ela mantém longe do próprio rosto.\n\nPara ler, ela se curva um pouco na direção da janela. O peito pesa para a frente com o movimento e repuxa de novo a fila de botões, bem na altura dos olhos dele. Ela não se endireita.\n\n— «Meu caro Príncipe» — lê, na voz baixa e clara, sem pôr nada de seu nas palavras da outra. — «Esta noite a corte inteira vai olhar para o senhor no baile do seu pai, e ninguém vai conseguir lhe dizer mais de três frases. Eu detesto três frases.»\n\nEla vira a folha. A letra do outro lado é grande e inclinada, de quem escreve rindo.\n\n— «Amanhã à noite abro o palacete para pouca gente. Um vinho do ano em que o senhor nasceu, músicos que não tocam alto e o meu jardim de inverno, onde ninguém ouve ninguém. Dizem que o senhor tem dezenove anos. Eu anoto a idade de todos os homens que conheço, e a sua eu quero ouvir da sua boca, não da corte. Venha. Venha só, se tiver coragem. Beatriz, Condessa Whitestag.»\n\nHá mais uma linha embaixo, separada do resto. Mila demora um segundo antes de ler.\n\n— «Mandei este convite antes de todas as outras casas. Gosto de ser a primeira.»\n\nEla dobra o papel em três, alisando a dobra com dois dedos, e só então levanta os olhos verde-escuros para ele. Não está ofendida. Está atenta, como quem confere um rol de roupa.\n\n— Amanhã à noite, então, Alteza. — Uma pausa curta, as palavras se demorando. — Se o senhor quiser responder, eu escrevo como o senhor ditar e mando agora pelo menino da ala. A Condessa vai saber da resposta antes do meio-dia.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido dá meia volta sobre si mesmo e para, uma aresta apontada para o papel dobrado. O Grande Sábio não diz nada.\n\n1. — Responda que eu vou, Mila. Escreva assim: \"Dezenove. Amanhã a senhora ouve da minha boca.\"\n2. Ditar uma recusa cortês, deixando a porta aberta para outro dia, até saber o que o rei quer ao meio-dia.\n3. Perguntar à Mila o que se fala na corte da Condessa e de quem frequenta o salão dela (ler as casas).\n4. Pedir à Mila que se sente na beira da cama e diga o que ela mesma acha desse convite.\n5. Levantar e ir ao banho que Nora e Flora acabaram de encher.\n6. Outra ação (descreva)",
+  "revision_after": 7,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 485,
+    "label": "K450 Primavera 1, 08:05"
+  },
+  "assigned": {
+    "events": [
+      "E000009"
+    ],
+    "knowledge": [
+      "K0022",
+      "K0023",
+      "K0024"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T13:48:00+00:00",
+  "seal": "54c47f8738de255ff313f9909a1122025770e9d779fdd50c5273d937a512f531"
+}

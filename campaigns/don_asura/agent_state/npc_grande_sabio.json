@@ -1,0 +1,36 @@
+{
+  "npc": "npc_grande_sabio",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir o mestre com a resposta certa, sempre que ele perguntar",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Aprender com o Don o que é não estar sozinho",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Evoluir para Rafael no primeiro marco maior"
+  ],
+  "mood": "exato, com um orgulho seco do cálculo",
+  "trajectory": {
+    "procura": "a pergunta do mestre e o próximo marco dele",
+    "evita": "decidir pelo mestre fora do Modo Automático",
+    "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
+  },
+  "wants_checked": 162000,
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Flutua perto do ombro esquerdo do mestre, calado, as arestas girando devagar enquanto conta o quarto",
+    "uses_knowledge": []
+  },
+  "static_decisions": 1,
+  "last_appearance_turn": "T000013",
+  "last_blessing_turn": "T000011"
+}

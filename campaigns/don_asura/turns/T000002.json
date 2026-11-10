@@ -1,0 +1,1012 @@
+{
+  "turn": "T000002",
+  "session": "S0001",
+  "base_revision": 1,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero: o elenco da corte e da ala do herdeiro",
+  "intent": {
+    "type": "creation.npc",
+    "actor": null,
+    "targets": [],
+    "summary": "Sessão zero: a família real e a corte"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_darius_purplebull.json",
+      "value": {
+        "id": "npc_darius_purplebull",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Darius Purplebull",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 388,
+            "season": "outono",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o Chanceler"
+          ],
+          "appearance": "Sessenta e um anos, careca lustrosa cercada de uma coroa de cabelo branco curto, barba branca em ponta bem cuidada, olhos castanhos pequenos e úmidos que sorriem antes da boca; rosto largo de bochechas caídas",
+          "build": "1,70 m, corpo pesado de banquete, barriga redonda sob o gibão, mãos gordas e macias de dedos cheios de anéis",
+          "marks": [
+            "seis anéis de ouro, um em cada dedo menos nos polegares, que ele tira e põe enquanto negocia",
+            "cheiro de água de violeta que chega antes dele"
+          ],
+          "outfit": "túnica longa de veludo púrpura com o touro bordado em prata no peito, corrente de ouro do cargo de Grão-Chanceler, sapatos de cetim",
+          "personality": "Cortês, paciente e corrupto até o osso; compra tudo o que pode e chama de presente; quer um rei que ele possa moldar",
+          "voice": "Melosa e lenta, cheia de 'Alteza' e de diminutivos; nunca diz não, diz 'vejamos'",
+          "background": "Marquês e Grão-Chanceler de Asura há quinze anos, chefe da nobreza velha; segura o caixa da Coroa e metade dos votos do conselho",
+          "wants": "Um rei jovem que lhe deva tudo: ouro, poder e mulheres na mão do príncipe, e a filha na cama dele",
+          "wound": "Nasceu segundo filho, sem terra; tudo o que tem comprou",
+          "topics": [
+            "o caixa da Coroa",
+            "os votos do conselho",
+            "presentes"
+          ],
+          "stance": {
+            "admira": "quem aceita um presente sem perguntar o preço",
+            "nao_suporta": "quem mexe no que funciona"
+          },
+          "unique": "Oferece um anel do próprio dedo a quem quer comprar, e conta depois quantos anéis lhe faltam",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "Grão-Chanceler de Asura",
+            "marquês, chefe da casa Purplebull"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 8,
+            "VIT": 9,
+            "INT": 16,
+            "CON": 14,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 8,
+            "max": 8
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "value": {
+        "id": "npc_cassandra_redbat",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Cassandra Redbat",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 409,
+            "season": "outono",
+            "day": 21
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Consorte Cassandra"
+          ],
+          "appearance": "Quarenta anos, rosto de beleza fria e acabada, maçãs altas, lábios pintados de vinho, olhos verdes estreitos e pacientes; cabelo ruivo-escuro, cor de sangue seco, preso alto com pentes de ouro",
+          "marks": [
+            "um leque negro de varetas de osso que ela fecha de um golpe quando a conversa acaba",
+            "uma pinta escura no canto da boca, à esquerda"
+          ],
+          "outfit": "vestido de seda vinho de corte justo, decote quadrado bordado de granadas, luvas negras até o cotovelo, sapatos de salto de cetim",
+          "personality": "Bela e venenosa; sorri para quem vai destruir; quer o trono para o filho e não tem pressa nem escrúpulo",
+          "voice": "Rouca e baixa, doce na superfície; fala de morte como de jardinagem",
+          "background": "Segunda consorte do Rei Aldric, filha da casa Redbat, mãe do Príncipe Gustav; nos quatro anos da ausência do herdeiro, construiu a facção do filho com a nobreza velha e a Igreja",
+          "wants": "Gustav no trono, e o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+          "wound": "Foi dada ao rei como segunda, nunca como rainha",
+          "topics": [
+            "a coroação de maioridade",
+            "a casa Redbat",
+            "as falhas dos outros"
+          ],
+          "stance": {
+            "nao_suporta": "quem passa à frente do filho dela",
+            "admira": "quem joga longo e não deixa rastro"
+          },
+          "unique": "Manda flores brancas a quem pretende arruinar, sempre na véspera",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "segunda consorte do Rei Aldric",
+            "mãe do Príncipe Gustav"
+          ],
+          "build": "1,70 m, corpo esguio e bem guardado de quem vigia a própria cintura, ombros finos, quadril estreito, seios médios e altos que o decote quadrado ergue",
+          "body": "Pele muito branca, de quem nunca pega sol, com veias azuis finas nos pulsos; ventre liso, com as estrias claras do parto de Gustav; pelos ruivo-escuros, depilados por inteiro à moda das consortes",
+          "chest": {
+            "shape": "redondos e altos, juntos pelo espartilho; soltos, firmes e pouco caídos, apontando para os lados",
+            "size": "médios: cada um enche uma mão aberta, do tamanho de uma maçã grande",
+            "areolae": "pequenas, uns 3 cm, cor de rosa-chá, de borda nítida",
+            "nipples": "curtos e rosados, que endurecem com o frio e com a raiva"
+          },
+          "fetish": "ver um homem mais jovem e mais forte do que ela ter medo dela; só então o deseja",
+          "desire_match": "NÃO",
+          "pc_interest": "nota",
+          "temperament": "fetiche",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 16,
+            "CON": 14,
+            "CAR": 17
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gustav.json",
+      "value": {
+        "id": "npc_gustav",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Príncipe Gustav Asura",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 431,
+            "season": "inverno",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Gustav"
+          ],
+          "appearance": "Dezoito anos, bonito de um jeito afiado: cabelo ruivo-escuro da mãe curto e penteado para trás, olhos âmbar dos Asura mais claros que os do irmão, queixo fino, sorriso de quem já ganhou",
+          "build": "1,80 m, magro e rápido, de espadachim de salão, ombros estreitos",
+          "marks": [
+            "um anel de sinete Redbat no polegar, que ele não usa com o dos Asura",
+            "orgulha-se das mãos de espadachim e as mostra, tirando a luva branca só para isso"
+          ],
+          "outfit": "gibão de veludo vinho com o morcego bordado em ouro, capa curta, espada fina de cerimônia com punho de rubi, botas altas de montaria",
+          "personality": "Ambicioso, vaidoso e inteligente; cresceu como o príncipe que ficou, e acha que o trono é dele por direito de presença",
+          "voice": "Clara e cortante, educada demais; ri baixo das próprias frases",
+          "background": "Segundo príncipe, filho do Rei Aldric e da consorte Cassandra Redbat; nos quatro anos da ausência do irmão, foi o príncipe que a corte viu; tem a nobreza velha e a Igreja de Milis atrás dele",
+          "wants": "O trono, e o irmão morto ou desonrado antes da coroação de maioridade",
+          "wound": "Ouviu a vida inteira que nasceu depois do Príncipe Anunciado",
+          "topics": [
+            "a corte",
+            "esgrima de salão",
+            "a Igreja de Milis"
+          ],
+          "stance": {
+            "nao_suporta": "quem o trata como o segundo",
+            "teme": "um poder que ele não consegue medir"
+          },
+          "unique": "Ensaia na frente do espelho as frases que vai dizer no conselho",
+          "social_category": "elite_mortal",
+          "parents": [
+            "npc_rei_aldric",
+            "npc_cassandra_redbat"
+          ],
+          "fixed": [
+            "segundo príncipe de Asura"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 14,
+            "VIT": 12,
+            "INT": 14,
+            "CON": 13,
+            "CAR": 15
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_espada",
+            "rank": "avancado"
+          },
+          "touki": null,
+          "techniques": [
+            {
+              "name": "Golpe da Luz",
+              "rank": "avancado",
+              "effect": "ataque com vantagem que ignora reação de alvo de rank inferior",
+              "source": "treino:espada",
+              "mechanics": {
+                "advantage": {
+                  "when": "primeiro golpe da troca, antes de o alvo reagir",
+                  "counter": "não dar o primeiro golpe: distância, ou atacar antes"
+                },
+                "ignores_parry_below": true,
+                "limit": "1x/combate por nível acima de Avançado"
+              }
+            }
+          ],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "value": {
+        "id": "npc_cordelia_purplebull",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Cordelia Purplebull",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 427,
+            "season": "verao",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Lady Cordelia"
+          ],
+          "appearance": "Vinte e dois anos, rosto redondo de boneca bem pintada, boca pequena e cheia, olhos castanho-mel grandes, cabelo castanho-dourado em cachos longos até o meio das costas, presos de um lado só",
+          "marks": [
+            "um sorriso ensaiado que sobe um dente a mais do lado esquerdo",
+            "uma fita púrpura amarrada no pulso, que ela solta quando está nervosa"
+          ],
+          "outfit": "vestido de corte de seda lilás com decote de corte baixo, renda creme nas mangas, colar de pérolas de três voltas, sapatos de cetim",
+          "personality": "Treinada para agradar e seduzir; obediente ao pai por fora, curiosa e solitária por dentro; ainda não sabe o que quer quando ninguém está mandando",
+          "voice": "Doce e ensaiada, ri na hora certa; quando esquece o ensaio, fala rápido e baixo",
+          "background": "Filha única do Grão-Chanceler Darius Purplebull, criada na corte para casar no topo; o pai a mandou ao príncipe herdeiro na primeira semana da volta dele",
+          "wants": "Por ordem do pai, a cama do príncipe e, depois, o casamento; por ela mesma, ainda não sabe",
+          "wound": "Nunca escolheu nada sozinha",
+          "topics": [
+            "os bailes da corte",
+            "as ordens do pai",
+            "música de harpa"
+          ],
+          "stance": {
+            "admira": "quem pergunta o que ela quer",
+            "teme": "decepcionar o pai"
+          },
+          "unique": "Toca harpa melhor do que qualquer um sabe, e só quando acha que está sozinha",
+          "social_category": "profissional",
+          "parents": [
+            "npc_darius_purplebull"
+          ],
+          "build": "1,62 m, corpo macio e miúdo de moça de corte, ombros redondos, cintura apertada pelo espartilho, quadris cheios, seios pequenos que o decote baixo tenta fazer parecer maiores",
+          "body": "Pele clara e rosada, macia como a de quem nunca trabalhou, sardas leves nos ombros; ventre liso e macio; pelos castanho-dourados, aparados curtos",
+          "chest": {
+            "shape": "pequenos e cônicos, altos, separados por um palmo; o espartilho os empurra juntos",
+            "size": "pequenos: cabem inteiros na palma, do tamanho de um pêssego",
+            "areolae": "pequenas e claras, uns 2,5 cm, cor de pêssego, de borda suave",
+            "nipples": "pequenos e rosados, que quase somem quando ela está calma"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nota",
+          "temperament": "entrega",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 15
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "value": {
+        "id": "npc_vivienne_redbat",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Vivienne Redbat",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 429,
+            "season": "inverno",
+            "day": 14
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Lady Vivienne"
+          ],
+          "appearance": "Vinte anos, rosto de raposa, bonito e atrevido: queixo fino, nariz arrebitado, olhos verdes de pálpebra pesada, boca larga pintada de carmim; cabelo ruivo-vivo, liso, solto até a cintura",
+          "marks": [
+            "uma adaga fina de prata presa na liga, por baixo da saia",
+            "sardas no colo e nos ombros, que ela não cobre"
+          ],
+          "outfit": "vestido de seda verde-escura de alças finas e decote fundo, fenda na saia até o meio da coxa, braceletes de ouro, sapatilhas de dança",
+          "personality": "Atrevida, sensual e sem medo; espiã da facção Redbat por gosto, não por dever; quer a cama do príncipe e faz de tudo para chegar lá: o corpo, a ocasião, a mentira e a insistência",
+          "voice": "Rouca e risonha, provocadora; diz o que quer na cara e ri depois",
+          "background": "Sobrinha da consorte Cassandra e prima do Príncipe Gustav; criada entre os Redbat como a arma bonita da casa; a tia a mandou à cama do herdeiro para tirar dele o que der",
+          "wants": "A cama do príncipe herdeiro, a qualquer custo, pela tia e por ela mesma",
+          "wound": "A casa sempre a usou como isca; ela aprendeu a gostar do anzol",
+          "topics": [
+            "os segredos da corte",
+            "dança",
+            "o que cada homem quer"
+          ],
+          "stance": {
+            "admira": "quem não se faz de santo",
+            "nao_suporta": "homem que finge não olhar"
+          },
+          "unique": "Lambe o polegar e apaga a vela com ele quando quer que a conversa fique séria",
+          "social_category": "profissional",
+          "build": "1,68 m, corpo de dançarina, longo e flexível, cintura fina, pernas longas e fortes, quadris estreitos, seios pequenos e firmes que o decote fundo mostra quase inteiros",
+          "body": "Pele clara cheia de sardas no colo, nos ombros e nas costas; ventre chato e duro de dança; pelos ruivo-vivos, num triângulo pequeno e bem aparado",
+          "chest": {
+            "shape": "pequenos, altos e muito firmes, quase sem queda, apontando para cima",
+            "size": "pequenos: menores que a mão dela, do tamanho de uma laranja-lima",
+            "areolae": "pequenas, uns 3 cm, rosa-escuro, salpicadas de sardas em volta",
+            "nipples": "salientes e escuros, que marcam a seda fina sem ela se importar"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "quer",
+          "temperament": "entrega",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 14,
+            "VIT": 11,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 16
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_valeria.json",
+      "value": {
+        "id": "npc_valeria",
+        "kind": "npc",
+        "status": "alive",
+        "stub": true,
+        "profile": {
+          "name": "Princesa Valeria Asura"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "value": {
+        "npc": "npc_cassandra_redbat",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Gustav no trono",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "O herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Mandar Vivienne à cama do herdeiro"
+        ],
+        "mood": "paciente, de leque fechado",
+        "trajectory": {
+          "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno",
+          "evita": "aparecer como a mão por trás de nada",
+          "oferece": "a sobrinha Vivienne, a Igreja e a nobreza velha"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "value": {
+        "npc": "npc_cordelia_purplebull",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Cumprir a ordem do pai: a cama e o casamento com o príncipe",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Descobrir o que ela mesma quer",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "nervosa por baixo do sorriso",
+        "trajectory": {
+          "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
+          "evita": "decepcionar o pai",
+          "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "value": {
+        "npc": "npc_darius_purplebull",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Um rei jovem que lhe deva tudo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "A filha casada com o herdeiro",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Mandar Cordelia ao príncipe na primeira semana"
+        ],
+        "mood": "satisfeito, contando anéis",
+        "trajectory": {
+          "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
+          "evita": "quem mexe no caixa da Coroa ou no conselho",
+          "oferece": "presentes, votos do conselho e a filha"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_gustav.json",
+      "value": {
+        "npc": "npc_gustav",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O trono",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "O irmão desonrado ou morto antes da coroação",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "tenso e vaidoso",
+        "trajectory": {
+          "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
+          "evita": "duelar com o irmão de verdade",
+          "oferece": "a Igreja de Milis e a nobreza velha"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_rei_aldric.json",
+      "value": {
+        "npc": "npc_rei_aldric",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Um herdeiro que segure Asura depois dele",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Segurar as grandes casas em equilíbrio",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Chamar o herdeiro ao meio-dia"
+        ],
+        "mood": "frio e atento",
+        "trajectory": {
+          "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
+          "evita": "escolher lado na sucessão antes da hora",
+          "oferece": "audiência, o conselho e o peso da Coroa"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "value": {
+        "npc": "npc_vivienne_redbat",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "A cama do príncipe herdeiro, a qualquer custo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Tirar dele o que der para a tia",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "acesa, de caça",
+        "trajectory": {
+          "procura": "o príncipe: entrar na ala dele de qualquer jeito, a sós, e chegar à cama; o corpo, a ocasião, a mentira e a insistência, sem desistir no primeiro não",
+          "evita": "nada; só ser pega pela guarda antes da hora",
+          "oferece": "o corpo, a ousadia e os segredos da corte"
+        }
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "value": {
+        "from": "npc_cassandra_redbat",
+        "edges": [
+          {
+            "to": "npc_gustav",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O filho no trono",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rei_aldric",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que o rei escolha Gustav",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_vivienne_redbat",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a sobrinha chegue à cama do herdeiro",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "O herdeiro morto ou desonrado",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "value": {
+        "from": "npc_cordelia_purplebull",
+        "edges": [
+          {
+            "to": "npc_darius_purplebull",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Não decepcionar o pai",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Cumprir a ordem do pai",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_darius_purplebull.json",
+      "value": {
+        "from": "npc_darius_purplebull",
+        "edges": [
+          {
+            "to": "npc_cordelia_purplebull",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a filha conquiste o herdeiro",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Comprar o príncipe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gustav.json",
+      "value": {
+        "from": "npc_gustav",
+        "edges": [
+          {
+            "to": "npc_cassandra_redbat",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a mãe lhe dê o trono",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rei_aldric",
+            "bond": 2,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Ser escolhido",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "O irmão fora do caminho",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "value": {
+        "from": "npc_vivienne_redbat",
+        "edges": [
+          {
+            "to": "npc_cassandra_redbat",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Servir a tia",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_gustav",
+            "bond": 1,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que o primo ganhe",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "A cama dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 2,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T12:35:00+00:00",
+  "seal": "54977b626987bf843d59bfac66e0fc9c61a619db84717e9c398ad8187258fa03"
+}

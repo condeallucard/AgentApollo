@@ -1,0 +1,238 @@
+{
+  "holder": "npc_mila",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "O Rei Aldric manda preparar a Ala do Herdeiro para a volta do filho e marca, para a noite seguinte à chegada, um baile de boas-vindas no Salão Grande",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000005",
+      "confidence": "high",
+      "id": "K0014",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Um pajem da casa Whitestag deixa na porta da Ala do Herdeiro, ao nascer do sol, um convite da Condessa Beatriz Whitestag para o salão dela, antes de qualquer outra casa",
+      "about": [
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0018",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Um pajem do rei avisa a Mila que o Rei Aldric chama o herdeiro ao gabinete dele ao meio-dia",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000008",
+      "confidence": "high",
+      "id": "K0020",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0024",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Don dita a resposta ao convite da Condessa Beatriz, só «Vou. Tenho dezenove.»; Mila a escreve, sela com o sinete da ala e manda pelo menino da ala ao Palacete Whitestag",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0027",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Don brinca que no palacete pelo menos a comida é de graça e elogia a beleza da Mila; ela responde que se arrumou para ele desde a madrugada, que abriu o botão sozinha e que, quando ele quiser ver o resto, é só mandar uma vez",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0030",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "about": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0055",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "about": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0060",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Don destranca a porta do banho; Mila o vê de toalha com a Nora e a Flora nuas atrás, diz que a chave da ala ficou com ela e o veste, peça por peça, com a roupa do gabinete do rei",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Nora e Flora estiveram nuas no banho com o príncipe, de porta trancada, enquanto ela descia",
+      "about": [],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    }
+  ]
+}

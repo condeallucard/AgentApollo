@@ -1,0 +1,25 @@
+{
+  "npc": "npc_cordelia_purplebull",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Cumprir a ordem do pai: a cama e o casamento com o príncipe",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Descobrir o que ela mesma quer",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "nervosa por baixo do sorriso",
+  "trajectory": {
+    "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
+    "evita": "decepcionar o pai",
+    "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
+  }
+}

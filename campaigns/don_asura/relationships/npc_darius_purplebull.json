@@ -1,0 +1,25 @@
+{
+  "from": "npc_darius_purplebull",
+  "edges": [
+    {
+      "to": "npc_cordelia_purplebull",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a filha conquiste o herdeiro",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Comprar o príncipe",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

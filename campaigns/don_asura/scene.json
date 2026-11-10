@@ -1,0 +1,30 @@
+{
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã",
+  "present": [
+    "pc_don",
+    "npc_grande_sabio"
+  ],
+  "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
+  "recent": [
+    "Don pede à Mila que leia o convite da Condessa Beatriz",
+    "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho",
+    "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele",
+    "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta",
+    "Don promete a Nora e Flora tentar ir ao banho à noite e que não vão esperar muito; manda a Mila vesti-lo e vai ao gabinete do rei, que está no conselho até o meio-dia"
+  ],
+  "last_image": "Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar.",
+  "pending_menu": {
+    "options": [
+      "Esperar na antessala, à vista, e ver quem sai do conselho e em que ordem (ler as casas).",
+      "— Diga a Sua Majestade que o filho chegou cedo e espera. — E sentar na antessala.",
+      "Pedir ao Sábio, em pensamento, a análise das vozes do outro lado da porta.",
+      "Subir ao jardim em terraço e esperar o meio-dia onde a corte o vê passar.",
+      "Voltar à ala do herdeiro e usar a hora e quarenta e cinco que sobra."
+    ],
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000013"
+  },
+  "pending_question": null,
+  "updated_turn": "T000013"
+}

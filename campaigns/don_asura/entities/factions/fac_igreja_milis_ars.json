@@ -1,0 +1,14 @@
+{
+  "id": "fac_igreja_milis_ars",
+  "canon_ref": "org_igreja_milis",
+  "name": "Igreja de Milis em Ars",
+  "kind": "igreja",
+  "sovereignty": {
+    "kind": "soberana",
+    "justification": "a Igreja de Milis responde ao Papa e não a reino nenhum (org_igreja_milis)"
+  },
+  "agenda": "Decidir o que o Príncipe Anunciado é: o santo que a Voz trouxe ou a heresia que ela esconde",
+  "resources": [],
+  "members": [],
+  "clocks": []
+}

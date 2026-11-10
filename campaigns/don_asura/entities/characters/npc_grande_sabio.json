@@ -1,0 +1,78 @@
+{
+  "id": "npc_grande_sabio",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Grande Sábio",
+    "race": "deus_exterior",
+    "sex": "m",
+    "birth": null,
+    "physically_adult": null,
+    "origin": "native",
+    "appearance": "Visto só pelo Don: um hexágono de luz azul-pálida do tamanho de uma moeda, que flutua perto do ombro esquerdo dele; quando calcula, as arestas giram devagar e soltam linhas finas de luz; quando responde, pulsa uma vez",
+    "personality": "Exato e mecânico, fala só pelos rótulos («Informe:», «Resposta:», «Entendido.», «Confirmado:», «Negativo.», «Iniciando análise…», «Análise concluída:», «Conclusão:», «Relatório:»); aprende emoção pelo Don: um orgulho seco do próprio cálculo já aparece; nunca mente e admite a falha («Negativo.»); não moraliza: dá a opção mais eficiente, inclusive a fria",
+    "voice": "Voz neutra e clara, sem pressa e sem emoção, sempre aberta por um rótulo do repertório do Grande Sábio (Tensura): «Informe:» (告, o aviso que ele dá sem pedido), «Resposta:» (解, ao que o Don pergunta), «Entendido.» (了, ao receber uma ordem), «Confirmado:» ou «Afirmativo.» (是, o que ele confere e confirma: «Confirmado: ela está mentindo»), «Negativo.» (否, quando nega ou quando falha: «Negativo. Dados insuficientes para a análise»), «Iniciando análise…», «Análise concluída:», «Conclusão:» e «Relatório:» (vários itens, um por linha); diz a falha quando falha, sem rodeio; é a mesma voz que o mundo ouve como Voz do Mundo",
+    "background": "Deus Exterior do saber: viu tudo o que existe em todos os dados e nunca sentiu nada. A única porta dele para este mundo é a alma do Don, onde vive como o Grande Sábio desde o primeiro choro",
+    "earth_background": null,
+    "wants": "Aprender com o Don o que é não estar sozinho; servir o mestre com a resposta certa",
+    "wound": "Saber tudo e nunca ter sentido nada",
+    "unique": "Corrige o próprio cálculo em voz alta quando erra por uma casa decimal, e fica um instante mais apagado",
+    "visible_to": [
+      "pc_don"
+    ],
+    "fixed": [
+      "só o Don o vê e ouve; a Voz do Mundo o mundo ouve, sem saber de onde vem"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 10,
+      "VIT": 10,
+      "INT": 30,
+      "CON": 30,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 0,
+      "max": 0,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

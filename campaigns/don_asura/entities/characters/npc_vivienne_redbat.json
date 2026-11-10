@@ -1,0 +1,105 @@
+{
+  "id": "npc_vivienne_redbat",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Vivienne Redbat",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 429,
+      "season": "inverno",
+      "day": 14
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Lady Vivienne"
+    ],
+    "appearance": "Vinte anos, rosto de raposa, bonito e atrevido: queixo fino, nariz arrebitado, olhos verdes de pálpebra pesada, boca larga pintada de carmim; cabelo ruivo-vivo, liso, solto até a cintura",
+    "marks": [
+      "uma adaga fina de prata presa na liga, por baixo da saia",
+      "sardas no colo e nos ombros, que ela não cobre"
+    ],
+    "outfit": "vestido de seda verde-escura de alças finas e decote fundo, fenda na saia até o meio da coxa, braceletes de ouro, sapatilhas de dança",
+    "personality": "Atrevida, sensual e sem medo; espiã da facção Redbat por gosto, não por dever; quer a cama do príncipe e faz de tudo para chegar lá: o corpo, a ocasião, a mentira e a insistência",
+    "voice": "Rouca e risonha, provocadora; diz o que quer na cara e ri depois",
+    "background": "Sobrinha da consorte Cassandra e prima do Príncipe Gustav; criada entre os Redbat como a arma bonita da casa; a tia a mandou à cama do herdeiro para tirar dele o que der",
+    "wants": "A cama do príncipe herdeiro, a qualquer custo, pela tia e por ela mesma",
+    "wound": "A casa sempre a usou como isca; ela aprendeu a gostar do anzol",
+    "topics": [
+      "os segredos da corte",
+      "dança",
+      "o que cada homem quer"
+    ],
+    "stance": {
+      "admira": "quem não se faz de santo",
+      "nao_suporta": "homem que finge não olhar"
+    },
+    "unique": "Lambe o polegar e apaga a vela com ele quando quer que a conversa fique séria",
+    "social_category": "profissional",
+    "build": "1,68 m, corpo de dançarina, longo e flexível, cintura fina, pernas longas e fortes, quadris estreitos, seios pequenos e firmes que o decote fundo mostra quase inteiros",
+    "body": "Pele clara cheia de sardas no colo, nos ombros e nas costas; ventre chato e duro de dança; pelos ruivo-vivos, num triângulo pequeno e bem aparado",
+    "chest": {
+      "shape": "pequenos, altos e muito firmes, quase sem queda, apontando para cima",
+      "size": "pequenos para o corpo longo dela: cada um com uns 10 cm de lado a lado, menor que a mão dela",
+      "areolae": "pequenas, uns 3 cm, rosa-escuro, salpicadas de sardas em volta",
+      "nipples": "salientes e escuros, que marcam a seda fina sem ela se importar"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "quer",
+    "temperament": "entrega",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 14,
+      "VIT": 11,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 16
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

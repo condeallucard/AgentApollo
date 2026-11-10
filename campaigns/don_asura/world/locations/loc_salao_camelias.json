@@ -1,0 +1,10 @@
+{
+  "id": "loc_salao_camelias",
+  "canon_ref": null,
+  "name": "Salão das Camélias",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Na cidade alta de Ars, a seis ruas do Palácio de Prata: casa de três andares de pedra rosada, portão de ferro com camélias de bronze; salão de música e jogo no térreo, salas reservadas nos andares de cima para mais do que a conversa; frequentado pela nobreza de dinheiro, homens e mulheres; o mais caro de Ars",
+  "changes": []
+}
