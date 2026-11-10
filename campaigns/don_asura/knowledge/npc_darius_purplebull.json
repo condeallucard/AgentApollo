@@ -1,0 +1,44 @@
+{
+  "holder": "npc_darius_purplebull",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0009",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    }
+  ]
+}

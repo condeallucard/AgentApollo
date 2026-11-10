@@ -23,5 +23,16 @@
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
-  }
+  },
+  "wants_checked": 162000,
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Entra no quarto antes de ele acordar, abre a cortina do nascente, separa a roupa do dia e espera ao pé da cama com o convite da Condessa e o recado do rei",
+    "uses_knowledge": []
+  },
+  "static_decisions": 1,
+  "last_appearance_turn": "T000006"
 }

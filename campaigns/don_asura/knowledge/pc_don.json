@@ -1,0 +1,101 @@
+{
+  "holder": "pc_don",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0012",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "A sede da Guilda de Aventureiros em Millishion entrega a Don o cartão Rank S, pelo dragão da passagem",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000004",
+      "confidence": "high",
+      "id": "K0013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0017",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    }
+  ]
+}

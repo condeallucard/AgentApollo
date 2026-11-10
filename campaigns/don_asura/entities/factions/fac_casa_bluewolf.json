@@ -1,0 +1,17 @@
+{
+  "id": "fac_casa_bluewolf",
+  "canon_ref": null,
+  "name": "Casa Bluewolf",
+  "kind": "casa",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "fac_coroa_asura"
+  },
+  "agenda": "O filho da rainha no trono e a casa Bluewolf de volta ao peso que a Redbat tomou na ausência dele",
+  "resources": [],
+  "members": [
+    "npc_rainha_isolde"
+  ],
+  "clocks": [],
+  "leader": "npc_rainha_isolde"
+}

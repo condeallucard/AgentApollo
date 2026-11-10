@@ -2,9 +2,9 @@
 
 > Cursor da campanha `don_asura`. Vence a memória da conversa.
 
-- **Modo:** JOGO (sessão zero, criação ainda aberta)
+- **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Os corpos já foram trocados no T000005 (não perguntar de novo). Terminar a sessão zero: falta o turno creation.world. Ler campaigns/don_asura/gm/sessao_zero_plano.md (tudo o que o jogador já decidiu e o plano do mundo), montar e aplicar o creation.world, rodar validate, preencher memory/narration_dna.md e narrar a abertura: a primeira manhã do Don na Ala do Herdeiro, com a Mila já no quarto. Peito sempre pela régua e pela proporção, nunca por objeto. Não perguntar de novo o que o plano diz que está decidido.
+- **Próximo passo:** Sessão zero fechada no T000006 (creation.world). Continuar a sessão S0001 (aberta) na primeira manhã do Don, no quarto da Ala do Herdeiro: servir igual o menu em aberto do T000006 com um parágrafo de anteriormente. Mila está ao pé da cama com o convite da Condessa Beatriz; Nora e Flora acabam de encher o banho ao lado; o rei o espera ao meio-dia (SCH0001), baile à noite com Cordelia e Vivienne (SCH0002). Iniciativas vencidas ainda: Cassandra e Clara. Peito sempre pela régua na ficha e pela forma na prosa, nunca por objeto (narration_dna). 3ª pessoa próxima, presente.
 - **Escrito em:** 2026-11-10 UTC
 
-Modo JOGO → skill `rpg-start-campaign` (passo 3, creation.world) e depois `rpg-turn`.
+Modo JOGO → skill `rpg-resume` e depois `rpg-turn`.

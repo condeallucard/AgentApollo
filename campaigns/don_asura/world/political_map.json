@@ -1,3 +1,123 @@
 {
-  "powers": []
+  "powers": [
+    {
+      "id": "fac_coroa_asura",
+      "name": "Coroa de Asura",
+      "scale": "reino",
+      "capital": "loc_ars",
+      "relation_to_pc": "friendly",
+      "agenda": "Coroar o herdeiro maior de idade no verão e segurar as grandes casas em equilíbrio",
+      "face": "Rei Aldric Asura",
+      "wound": "Para segurar o trono, tomou consortes das grandes casas, e cada casa cobra o preço num herdeiro",
+      "clock": {
+        "name": "A coroação de maioridade",
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 7,
+        "next_tick_day": 162007,
+        "on_complete": "se ninguém impedir: no verão, o rei apresenta o herdeiro maior de idade às casas e ao conselho, e quem não se dobrou até lá vira inimigo da coroa"
+      }
+    },
+    {
+      "id": "fac_igreja_milis_ars",
+      "name": "Igreja de Milis em Ars",
+      "scale": "mundo",
+      "relation_to_pc": "neutral",
+      "agenda": "Decidir o que o Príncipe Anunciado é: o santo que a Voz trouxe ou a heresia que ela esconde",
+      "face": "o Bispo de Ars",
+      "wound": "O cisma de Milis entra em Ars: a Aceitação quer um santo, a Expulsão quer um herege",
+      "clock": {
+        "name": "Santo ou herege",
+        "segments": 6,
+        "filled": 1,
+        "cadence_days": 7,
+        "next_tick_day": 162007,
+        "on_complete": "se ninguém impedir: o inquisidor da Ordem do Templo chega a Ars e abre o processo contra a Voz, com metade da Igreja de Ars contra a outra"
+      }
+    },
+    {
+      "id": "fac_companhias_asura",
+      "name": "Companhias de Comércio de Asura",
+      "scale": "reino",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "agenda": "Controlar a passagem da Cordilheira, aberta desde o dragão, antes que a coroa a taxe",
+      "face": "o Conselho das Companhias, em Ars",
+      "wound": "Perderam caravanas por gerações nas mandíbulas da Cordilheira, e o mundo que dá lucro a elas é o mundo como está",
+      "clock": {
+        "name": "A passagem",
+        "segments": 4,
+        "filled": 1,
+        "cadence_days": 7,
+        "next_tick_day": 162007,
+        "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas"
+      }
+    },
+    {
+      "id": "fac_casa_redbat",
+      "name": "Casa Redbat",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "hostile",
+      "agenda": "Gustav no trono; o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+      "face": "Consorte Cassandra Redbat",
+      "wound": "Cassandra foi dada ao rei como segunda, nunca como rainha",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "fac_coroa_asura"
+      },
+      "clock": {
+        "name": "Derrubar o herdeiro",
+        "segments": 6,
+        "filled": 2,
+        "cadence_days": 5,
+        "next_tick_day": 162005,
+        "on_complete": "se ninguém impedir: um escândalo ou um atentado tira o herdeiro da linha antes do verão, e Gustav é apresentado no lugar dele"
+      }
+    },
+    {
+      "id": "fac_casa_purplebull",
+      "name": "Casa Purplebull",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "neutral",
+      "agenda": "Um rei jovem que deva tudo a Darius: Cordelia casada com o herdeiro",
+      "face": "Marquês Darius Purplebull, Grão-Chanceler",
+      "wound": "Segura o caixa da Coroa há quinze anos e ainda não tem um rei que lhe deva o trono",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "fac_coroa_asura"
+      },
+      "clock": {
+        "name": "O noivado",
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": 7,
+        "next_tick_day": 162007,
+        "on_complete": "se ninguém impedir: Darius propõe ao rei, no conselho, o noivado de Cordelia com o herdeiro e cobra o voto das casas velhas"
+      }
+    },
+    {
+      "id": "fac_casa_bluewolf",
+      "name": "Casa Bluewolf",
+      "scale": "regiao",
+      "capital": "loc_ars",
+      "relation_to_pc": "friendly",
+      "agenda": "O filho da rainha no trono e a casa Bluewolf de volta ao peso que a Redbat tomou na ausência dele",
+      "face": "Rainha Isolde Asura, nascida Bluewolf",
+      "wound": "Nos quatro anos sem o filho, viu a corte se curvar a Cassandra e a Gustav",
+      "sovereignty": {
+        "type": "subordinada",
+        "of": "fac_coroa_asura"
+      },
+      "clock": {
+        "name": "Retomar a corte",
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": 7,
+        "next_tick_day": 162007,
+        "on_complete": "se ninguém impedir: os Bluewolf recolhem os votos que a Redbat comprou, e a rainha volta a decidir quem entra na corte"
+      }
+    }
+  ]
 }

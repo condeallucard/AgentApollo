@@ -1,3 +1,23 @@
 {
-  "facts": []
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "O Dragão Vermelho ancião não desceu à passagem da Cordilheira por acaso: um mago a serviço da casa Redbat o atraiu com um cristal-isca de dragão, comprado por uma caravana das Companhias de Comércio de Asura",
+      "about": [
+        "npc_cassandra_redbat",
+        "fac_casa_redbat",
+        "fac_companhias_asura"
+      ],
+      "tags": [
+        "thread_dragao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "event"
+      }
+    }
+  ]
 }

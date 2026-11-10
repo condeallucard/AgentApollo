@@ -1,0 +1,25 @@
+{
+  "holder": "npc_gustav",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    }
+  ]
+}

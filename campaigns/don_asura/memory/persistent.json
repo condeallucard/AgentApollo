@@ -1,3 +1,50 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "M0001",
+      "kind": "goal",
+      "text": "Don não quer repetir a vida vazia da Terra: muito trabalho e ninguém em casa",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "pc_don"
+      ],
+      "tags": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004",
+        "E000005",
+        "E000006",
+        "E000007",
+        "E000008"
+      ],
+      "created_turn": "T000006",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0002",
+      "kind": "decision",
+      "text": "Don tem um fraco por peitos grandes e não desvia o olhar; crê, como filosofia própria, que quanto maiores os seios mais prosperidade trazem",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "pc_don"
+      ],
+      "tags": [],
+      "events": [
+        "E000001",
+        "E000002",
+        "E000003",
+        "E000004",
+        "E000005",
+        "E000006",
+        "E000007",
+        "E000008"
+      ],
+      "created_turn": "T000006",
+      "resolved_turn": null
+    }
+  ]
 }

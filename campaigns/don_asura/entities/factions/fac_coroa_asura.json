@@ -1,0 +1,24 @@
+{
+  "id": "fac_coroa_asura",
+  "canon_ref": "loc_asura",
+  "name": "Coroa de Asura",
+  "kind": "coroa",
+  "sovereignty": {
+    "kind": "soberana",
+    "justification": "o trono do Reino de Asura, a maior potência nacional do mundo (loc_asura)"
+  },
+  "agenda": "Coroar o herdeiro maior de idade no verão e segurar as grandes casas em equilíbrio",
+  "resources": [],
+  "members": [
+    "npc_rei_aldric",
+    "pc_don",
+    "npc_gustav",
+    "npc_valeria"
+  ],
+  "clocks": [],
+  "leader": "npc_rei_aldric",
+  "heraldry": {
+    "color": "azul e prata",
+    "livery": "guardas da coroa em azul e prata"
+  }
+}

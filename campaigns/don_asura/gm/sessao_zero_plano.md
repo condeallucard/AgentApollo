@@ -25,7 +25,7 @@ da Magda; Nora, Flora, Clara, Dora, Solange e Beatriz com interesse 'quer' e a i
 - O autor não quer ninguém NÃO (excepcional). Todo tamanho pela régua (cm, mãos) e pela proporção no corpo dela, NUNCA por
   objeto (fruta, odre): leva 124; o achado do porquê está em dev/achados.md (2026-11-10).
 
-## creation.world (a fazer)
+## creation.world (FEITO no T000006)
 - Eventos com `happened` (só em creation.*): nascimento com a Voz do Mundo (K430 outono 12, Palácio de Prata, Ars ouviu);
   saída para a guilda aos 15; o Dragão Vermelho ancião abatido sozinho aos 19 na passagem da Cordilheira do Dragão Vermelho
   (a Voz para o continente; reason de marco maior); cartão Rank S da sede mundial; a volta a Ars na noite passada.

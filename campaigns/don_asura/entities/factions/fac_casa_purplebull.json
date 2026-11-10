@@ -1,0 +1,18 @@
+{
+  "id": "fac_casa_purplebull",
+  "canon_ref": null,
+  "name": "Casa Purplebull",
+  "kind": "casa",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "fac_coroa_asura"
+  },
+  "agenda": "Um rei jovem que deva tudo a Darius: Cordelia casada com o herdeiro",
+  "resources": [],
+  "members": [
+    "npc_darius_purplebull",
+    "npc_cordelia_purplebull"
+  ],
+  "clocks": [],
+  "leader": "npc_darius_purplebull"
+}

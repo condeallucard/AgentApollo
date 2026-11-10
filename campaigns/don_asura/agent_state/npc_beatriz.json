@@ -15,5 +15,16 @@
     "procura": "o príncipe: convidá-lo à noite do palacete, insistir e criar a ocasião a sós",
     "evita": "tédio e rapaz que se intimida",
     "oferece": "o salão mais disputado da corte e a fortuna dela"
-  }
+  },
+  "wants_checked": 162000,
+  "next_initiative": {
+    "day": 162002
+  },
+  "last_decision": {
+    "turn": "T000006",
+    "decision": "Manda, ao nascer do sol, um pajem com o convite para o salão dela, antes de qualquer outra casa",
+    "uses_knowledge": []
+  },
+  "static_decisions": 1,
+  "last_appearance_turn": "T000006"
 }

@@ -1,0 +1,816 @@
+{
+  "turn": "T000006",
+  "session": "S0001",
+  "base_revision": 5,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero: o mundo, os fios e a abertura (a primeira manhã do Don na Ala do Herdeiro)",
+  "intent": {
+    "type": "creation.world",
+    "actor": null,
+    "targets": [],
+    "summary": "Mundo em camadas, quatro fios, regras da mesa e a abertura: a primeira manhã do Don na Ala do Herdeiro, com a Mila já no quarto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Mapa político: Coroa de Asura (reino), Igreja de Milis em Ars (mundo), Companhias de Comércio (reino) e as casas Redbat, Purplebull e Bluewolf (região), cada uma com rosto, ferida e relógio. Quatro fios: sucessão, o dragão da passagem (mistério, verdade no fato secreto), o reino novo e a Voz do Mundo. Fama em Ars, Asura e no continente central. Eco do dragão: o cartão Rank S, a ala preparada pelo rei e o convite da Condessa Beatriz",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Manda, ao nascer do sol, um pajem com o convite para o salão dela, antes de qualquer outra casa",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "perceived": [
+        "@6"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Entra no quarto antes de ele acordar, abre a cortina do nascente, separa a roupa do dia e espera ao pé da cama com o convite da Condessa e o recado do rei",
+      "uses_knowledge": [],
+      "perceived": [
+        "@6",
+        "@7"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Flutua perto do ombro esquerdo do mestre, calado, as arestas girando devagar enquanto conta o quarto",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions",
+      "value": {
+        "loc_ars": {
+          "renome": 90,
+          "reputacao": 80,
+          "epithets": [
+            "o Príncipe Anunciado",
+            "o Matador do Dragão"
+          ]
+        },
+        "loc_asura": {
+          "renome": 75,
+          "reputacao": 75,
+          "epithets": [
+            "o Príncipe Anunciado",
+            "o Matador do Dragão"
+          ]
+        },
+        "loc_continente_central": {
+          "renome": 60,
+          "reputacao": 70,
+          "epithets": [
+            "o Matador do Dragão"
+          ]
+        }
+      },
+      "reason": "criacao:sessao0 (creation.world): a Voz no nascimento e no dragão"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_coroa_asura.json",
+      "value": {
+        "id": "fac_coroa_asura",
+        "canon_ref": "loc_asura",
+        "name": "Coroa de Asura",
+        "kind": "coroa",
+        "sovereignty": {
+          "kind": "soberana",
+          "justification": "o trono do Reino de Asura, a maior potência nacional do mundo (loc_asura)"
+        },
+        "agenda": "Coroar o herdeiro maior de idade no verão e segurar as grandes casas em equilíbrio",
+        "resources": [],
+        "members": [
+          "npc_rei_aldric",
+          "pc_don",
+          "npc_gustav",
+          "npc_valeria"
+        ],
+        "clocks": [],
+        "leader": "npc_rei_aldric",
+        "heraldry": {
+          "color": "azul e prata",
+          "livery": "guardas da coroa em azul e prata"
+        }
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_casa_redbat.json",
+      "value": {
+        "id": "fac_casa_redbat",
+        "canon_ref": null,
+        "name": "Casa Redbat",
+        "kind": "casa",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "fac_coroa_asura"
+        },
+        "agenda": "Gustav no trono; o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+        "resources": [],
+        "members": [
+          "npc_cassandra_redbat",
+          "npc_vivienne_redbat",
+          "npc_gustav"
+        ],
+        "clocks": [],
+        "leader": "npc_cassandra_redbat"
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_casa_purplebull.json",
+      "value": {
+        "id": "fac_casa_purplebull",
+        "canon_ref": null,
+        "name": "Casa Purplebull",
+        "kind": "casa",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "fac_coroa_asura"
+        },
+        "agenda": "Um rei jovem que deva tudo a Darius: Cordelia casada com o herdeiro",
+        "resources": [],
+        "members": [
+          "npc_darius_purplebull",
+          "npc_cordelia_purplebull"
+        ],
+        "clocks": [],
+        "leader": "npc_darius_purplebull"
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_casa_bluewolf.json",
+      "value": {
+        "id": "fac_casa_bluewolf",
+        "canon_ref": null,
+        "name": "Casa Bluewolf",
+        "kind": "casa",
+        "sovereignty": {
+          "kind": "vassala",
+          "of": "fac_coroa_asura"
+        },
+        "agenda": "O filho da rainha no trono e a casa Bluewolf de volta ao peso que a Redbat tomou na ausência dele",
+        "resources": [],
+        "members": [
+          "npc_rainha_isolde"
+        ],
+        "clocks": [],
+        "leader": "npc_rainha_isolde"
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_igreja_milis_ars.json",
+      "value": {
+        "id": "fac_igreja_milis_ars",
+        "canon_ref": "org_igreja_milis",
+        "name": "Igreja de Milis em Ars",
+        "kind": "igreja",
+        "sovereignty": {
+          "kind": "soberana",
+          "justification": "a Igreja de Milis responde ao Papa e não a reino nenhum (org_igreja_milis)"
+        },
+        "agenda": "Decidir o que o Príncipe Anunciado é: o santo que a Voz trouxe ou a heresia que ela esconde",
+        "resources": [],
+        "members": [],
+        "clocks": []
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/factions/fac_companhias_asura.json",
+      "value": {
+        "id": "fac_companhias_asura",
+        "canon_ref": "org_companhias_asura",
+        "name": "Companhias de Comércio de Asura",
+        "kind": "comercio",
+        "sovereignty": {
+          "kind": "mercante_sem_titulo"
+        },
+        "agenda": "Controlar a passagem da Cordilheira, aberta desde o dragão, antes que a coroa a taxe",
+        "resources": [],
+        "members": [],
+        "clocks": []
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": [
+        {
+          "id": "fac_coroa_asura",
+          "name": "Coroa de Asura",
+          "scale": "reino",
+          "capital": "loc_ars",
+          "relation_to_pc": "friendly",
+          "agenda": "Coroar o herdeiro maior de idade no verão e segurar as grandes casas em equilíbrio",
+          "face": "Rei Aldric Asura",
+          "wound": "Para segurar o trono, tomou consortes das grandes casas, e cada casa cobra o preço num herdeiro",
+          "clock": {
+            "name": "A coroação de maioridade",
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 7,
+            "next_tick_day": 162007,
+            "on_complete": "se ninguém impedir: no verão, o rei apresenta o herdeiro maior de idade às casas e ao conselho, e quem não se dobrou até lá vira inimigo da coroa"
+          }
+        },
+        {
+          "id": "fac_igreja_milis_ars",
+          "name": "Igreja de Milis em Ars",
+          "scale": "mundo",
+          "relation_to_pc": "neutral",
+          "agenda": "Decidir o que o Príncipe Anunciado é: o santo que a Voz trouxe ou a heresia que ela esconde",
+          "face": "o Bispo de Ars",
+          "wound": "O cisma de Milis entra em Ars: a Aceitação quer um santo, a Expulsão quer um herege",
+          "clock": {
+            "name": "Santo ou herege",
+            "segments": 6,
+            "filled": 1,
+            "cadence_days": 7,
+            "next_tick_day": 162007,
+            "on_complete": "se ninguém impedir: o inquisidor da Ordem do Templo chega a Ars e abre o processo contra a Voz, com metade da Igreja de Ars contra a outra"
+          }
+        },
+        {
+          "id": "fac_companhias_asura",
+          "name": "Companhias de Comércio de Asura",
+          "scale": "reino",
+          "capital": "loc_ars",
+          "relation_to_pc": "neutral",
+          "agenda": "Controlar a passagem da Cordilheira, aberta desde o dragão, antes que a coroa a taxe",
+          "face": "o Conselho das Companhias, em Ars",
+          "wound": "Perderam caravanas por gerações nas mandíbulas da Cordilheira, e o mundo que dá lucro a elas é o mundo como está",
+          "clock": {
+            "name": "A passagem",
+            "segments": 4,
+            "filled": 1,
+            "cadence_days": 7,
+            "next_tick_day": 162007,
+            "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas"
+          }
+        },
+        {
+          "id": "fac_casa_redbat",
+          "name": "Casa Redbat",
+          "scale": "regiao",
+          "capital": "loc_ars",
+          "relation_to_pc": "hostile",
+          "agenda": "Gustav no trono; o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+          "face": "Consorte Cassandra Redbat",
+          "wound": "Cassandra foi dada ao rei como segunda, nunca como rainha",
+          "sovereignty": {
+            "type": "subordinada",
+            "of": "fac_coroa_asura"
+          },
+          "clock": {
+            "name": "Derrubar o herdeiro",
+            "segments": 6,
+            "filled": 2,
+            "cadence_days": 5,
+            "next_tick_day": 162005,
+            "on_complete": "se ninguém impedir: um escândalo ou um atentado tira o herdeiro da linha antes do verão, e Gustav é apresentado no lugar dele"
+          }
+        },
+        {
+          "id": "fac_casa_purplebull",
+          "name": "Casa Purplebull",
+          "scale": "regiao",
+          "capital": "loc_ars",
+          "relation_to_pc": "neutral",
+          "agenda": "Um rei jovem que deva tudo a Darius: Cordelia casada com o herdeiro",
+          "face": "Marquês Darius Purplebull, Grão-Chanceler",
+          "wound": "Segura o caixa da Coroa há quinze anos e ainda não tem um rei que lhe deva o trono",
+          "sovereignty": {
+            "type": "subordinada",
+            "of": "fac_coroa_asura"
+          },
+          "clock": {
+            "name": "O noivado",
+            "segments": 4,
+            "filled": 0,
+            "cadence_days": 7,
+            "next_tick_day": 162007,
+            "on_complete": "se ninguém impedir: Darius propõe ao rei, no conselho, o noivado de Cordelia com o herdeiro e cobra o voto das casas velhas"
+          }
+        },
+        {
+          "id": "fac_casa_bluewolf",
+          "name": "Casa Bluewolf",
+          "scale": "regiao",
+          "capital": "loc_ars",
+          "relation_to_pc": "friendly",
+          "agenda": "O filho da rainha no trono e a casa Bluewolf de volta ao peso que a Redbat tomou na ausência dele",
+          "face": "Rainha Isolde Asura, nascida Bluewolf",
+          "wound": "Nos quatro anos sem o filho, viu a corte se curvar a Cassandra e a Gustav",
+          "sovereignty": {
+            "type": "subordinada",
+            "of": "fac_coroa_asura"
+          },
+          "clock": {
+            "name": "Retomar a corte",
+            "segments": 4,
+            "filled": 0,
+            "cadence_days": 7,
+            "next_tick_day": 162007,
+            "on_complete": "se ninguém impedir: os Bluewolf recolhem os votos que a Redbat comprou, e a rainha volta a decidir quem entra na corte"
+          }
+        }
+      ],
+      "reason": "criacao:sessao0 (creation.world): mapa político em camadas"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_sucessao",
+        "title": "A sucessão",
+        "nature": "politico",
+        "status": "active",
+        "hook": "Cassandra e Gustav querem o herdeiro morto ou desonrado antes da coroação de maioridade, no verão; nos quatro anos da ausência dele, compraram a nobreza velha e metade da Igreja",
+        "clock": {
+          "segments": 6,
+          "filled": 2,
+          "cadence_days": 7,
+          "next_tick_day": 162007
+        },
+        "on_complete": "Gustav é apresentado às casas como herdeiro no lugar do irmão",
+        "related": [
+          "npc_cassandra_redbat",
+          "npc_gustav",
+          "fac_casa_redbat"
+        ]
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_dragao",
+        "title": "O dragão da passagem",
+        "nature": "aventura",
+        "status": "active",
+        "hook": "A passagem da Cordilheira estava aberta havia gerações; ninguém sabe por que um Dragão Vermelho ancião desceu para ela e a fechou",
+        "related": [
+          "loc_cordilheira_dragao_vermelho"
+        ],
+        "mystery": {
+          "question": "Por que o Dragão Vermelho ancião desceu à passagem e a fechou?",
+          "truth": {
+            "statement": "Um mago a serviço da casa Redbat o atraiu com um cristal-isca de dragão, comprado por uma caravana das Companhias de Comércio de Asura",
+            "source": "@f0"
+          },
+          "revelations": [
+            {
+              "id": "R1",
+              "text": "Há fragmentos de um cristal-isca de dragão no estômago da carcaça",
+              "paths": [
+                "o Grande Sábio analisa a carcaça que Don guarda",
+                "um alquimista ou mago examina o estômago da carcaça",
+                "um caçador de dragões velho reconhece o cheiro do cristal nas escamas"
+              ]
+            },
+            {
+              "id": "R2",
+              "text": "O cristal-isca saiu de Ars numa caravana das Companhias de Comércio de Asura",
+              "paths": [
+                "os livros de carga das Companhias",
+                "um caravaneiro que fez a rota da passagem no outono",
+                "quem vende cristal de mana proibido no mercado de Ars"
+              ]
+            },
+            {
+              "id": "R3",
+              "text": "Quem levou o cristal à passagem foi um mago a serviço da casa Redbat",
+              "paths": [
+                "o mago, se for achado e falar",
+                "a criadagem da casa Redbat, que viu quem saiu no outono",
+                "o pagamento ao mago nas contas da casa"
+              ]
+            }
+          ],
+          "open": [
+            {
+              "q": "Quem na casa Redbat mandou o mago, e se queria o herdeiro morto ou só a passagem fechada?",
+              "link": "liga o dragão à sucessão"
+            }
+          ]
+        }
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_reino_novo",
+        "title": "O reino novo",
+        "nature": "economico",
+        "status": "active",
+        "hook": "O herdeiro traz de outra vida ideias de engenharia e indústria; a primeira que sair do papel bate na nobreza velha e nas Companhias, que vivem do mundo como ele está",
+        "related": [
+          "fac_companhias_asura",
+          "fac_casa_purplebull"
+        ]
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads",
+      "value": {
+        "id": "thread_voz",
+        "title": "A Voz do Mundo",
+        "nature": "cosmico",
+        "status": "active",
+        "hook": "Metade da Igreja de Milis em Ars quer santificar o Príncipe Anunciado; a outra metade mandou chamar um inquisidor da Ordem do Templo para julgar de onde vem a Voz",
+        "clock": {
+          "segments": 6,
+          "filled": 1,
+          "cadence_days": 7,
+          "next_tick_day": 162007
+        },
+        "on_complete": "O inquisidor chega a Ars e abre o processo contra a Voz",
+        "related": [
+          "fac_igreja_milis_ars"
+        ]
+      },
+      "reason": "criacao:sessao0 (creation.world)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0001",
+        "scope": "mundo",
+        "turn": "T000006",
+        "text": "A Voz do Mundo é a voz do Grande Sábio; o alcance vai pelo marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro). Ninguém sabe que a Voz é o Sábio. Quem ouve sabe na hora: a fama sai no mesmo turno"
+      },
+      "reason": "criacao:sessao0 (creation.world): decisão do jogador"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0002",
+        "scope": "mundo",
+        "turn": "T000006",
+        "text": "Poligamia aceita na casa do Don: as mulheres dele não sentem ciúme umas das outras"
+      },
+      "reason": "criacao:sessao0 (creation.world): decisão do jogador"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0003",
+        "scope": "mundo",
+        "turn": "T000006",
+        "text": "As NPCs agem e o Don responde: elas tomam a iniciativa, ele não precisa procurar"
+      },
+      "reason": "criacao:sessao0 (creation.world): decisão do jogador"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0001",
+        "day": 162000,
+        "description": "O Rei Aldric recebe o herdeiro no gabinete dele",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ]
+        },
+        "at": "meio-dia",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0002",
+        "day": 162000,
+        "description": "Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_cordelia_purplebull",
+            "npc_vivienne_redbat"
+          ]
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O Dragão Vermelho ancião não desceu à passagem da Cordilheira por acaso: um mago a serviço da casa Redbat o atraiu com um cristal-isca de dragão, comprado por uma caravana das Companhias de Comércio de Asura",
+      "about": [
+        "npc_cassandra_redbat",
+        "fac_casa_redbat",
+        "fac_companhias_asura"
+      ],
+      "tags": [
+        "thread_dragao"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_darius_purplebull",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "happened": "K430, outono 12"
+    },
+    {
+      "type": "social",
+      "summary": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K445, outono",
+      "feat": false
+    },
+    {
+      "type": "combat",
+      "summary": "Don mata sozinho o Dragão Vermelho ancião que fechava a passagem da Cordilheira do Dragão Vermelho e guarda a carcaça inteira consigo; a Voz do Mundo anuncia o feito ao continente central",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "public_summary": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "importance": 9,
+      "happened": "K449, outono",
+      "feat": true,
+      "feat_rank": "S",
+      "creature_rank": "S"
+    },
+    {
+      "type": "quest",
+      "summary": "A sede da Guilda de Aventureiros em Millishion entrega a Don o cartão Rank S, pelo dragão da passagem",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_millishion",
+      "importance": 7,
+      "happened": "K449, inverno",
+      "feat": false,
+      "echo_of": "E000003",
+      "echo_kind": "titulo"
+    },
+    {
+      "type": "social",
+      "summary": "O Rei Aldric manda preparar a Ala do Herdeiro para a volta do filho e marca, para a noite seguinte à chegada, um baile de boas-vindas no Salão Grande",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K449, outono",
+      "echo_of": "E000003",
+      "echo_kind": "hospitalidade"
+    },
+    {
+      "type": "travel",
+      "summary": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "happened": "K449, último dia do inverno, noite",
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem da casa Whitestag deixa na porta da Ala do Herdeiro, ao nascer do sol, um convite da Condessa Beatriz Whitestag para o salão dela, antes de qualquer outra casa",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "echo_of": "E000003",
+      "echo_kind": "convite"
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do rei avisa a Mila que o Rei Aldric chama o herdeiro ao gabinete dele ao meio-dia",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas",
+    "persistent": [
+      {
+        "kind": "goal",
+        "importance": 8,
+        "related": [
+          "pc_don"
+        ],
+        "text": "Don não quer repetir a vida vazia da Terra: muito trabalho e ninguém em casa"
+      },
+      {
+        "kind": "decision",
+        "importance": 6,
+        "related": [
+          "pc_don"
+        ],
+        "text": "Don tem um fraco por peitos grandes e não desvia o olhar; crê, como filosofia própria, que quanto maiores os seios mais prosperidade trazem"
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_mila",
+      "npc_grande_sabio"
+    ],
+    "time_label": "manhã",
+    "situation": "Primeira manhã do Don em casa depois de quatro anos, no quarto de dormir da Ala do Herdeiro. Mila já está no quarto, ao pé da cama, com o convite da Condessa Beatriz e o recado do rei (gabinete ao meio-dia). No banho de mármore ao lado, Nora e Flora enchem a banheira. À noite, o baile de boas-vindas no Salão Grande, com Cordelia Purplebull e Vivienne Redbat. O Grande Sábio flutua perto do ombro esquerdo do Don."
+  },
+  "menu": {
+    "options": [
+      "— Bom dia, Mila. Leia o convite da Condessa para mim.",
+      "Levantar e ir direto ao banho que Nora e Flora estão enchendo.",
+      "Perguntar ao Grande Sábio, em pensamento, o que mudou na corte nesses quatro anos.",
+      "Perguntar à Mila quem da corte já mandou recado ou perguntou por ele desde que chegou (ler as casas).",
+      "Chamar a Mila para perto da cama e ouvir o que ela quer dizer baixinho."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite)\n\nO sol do primeiro dia da primavera entra pelas janelas altas do nascente e cai em faixas sobre o dossel azul. A cortina foi aberta por alguém antes dele: as argolas ainda balançam no varão. O quarto cheira a cera nova e a lavanda nas fronhas, e do outro lado da parede vem o barulho da água caindo em mármore, dois baldes e uma risada abafada de mulher, o banho sendo enchido.\n\nDon está deitado de costas no meio da cama larga demais, o lençol de linho embolado na cintura. Dezenove anos e quase dois metros de corpo que não cabem inteiros nem naquela cama: ombros largos, peito e costas de espadachim, o músculo longo e seco de quem aprendeu a lutar em estrada e não em salão. O cabelo negro, liso e escorrido como tinta, se espalha pelo travesseiro inteiro e escorre pela beira da cama, com um reflexo azul onde a luz bate. A pele não guarda uma cicatriz sequer de quatro anos de guilda e de um dragão. Quando os olhos abrem, são o ouro âmbar dos Asura, e a luz da janela fica neles.\n\nPerto do ombro esquerdo dele, um hexágono de luz azul-pálida do tamanho de uma moeda flutua no ar parado do quarto. As arestas giram devagar e soltam uma linha fina de luz, que se apaga. O Grande Sábio está contando alguma coisa, calado.\n\nAo pé da cama, de pé desde antes do sol, está Mila. Uns vinte e seis anos, alta, quase da altura do ombro dele, as costas retas de governanta e a trança negra, grossa e pesada caindo até a cintura. O uniforme de lã negra foi ajustado ao corpo de propósito: a gola branca engomada está aberta um botão abaixo do que a casa manda, e o avental curto só desenha melhor a cintura fina e o quadril largo. O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco. Na mão direita, um envelope de papel grosso com um cervo de prata no lacre; no cinto, o molho de chaves da ala preso numa corrente de prata, que ela toca com dois dedos quando ele se mexe.\n\n💗 Mila: d100 94 contra 30% → NÃO (excepcional); trocado pelo autor para SIM (excepcional) na sessão zero\n💞 Mila: d100 10 → quer\n🌹 Mila: curiosa, guarda nenhuma; trocado pelo autor para fetiche na sessão zero\n\nOs olhos verde-escuros dela não piscam. A voz desce meio tom, clara e baixa.\n\n— Bom dia, Alteza. A ala está em ordem desde a meia-noite. — Ela ergue o envelope. — Isto chegou ao nascer do sol, antes de qualquer outra casa: a Condessa Beatriz Whitestag, convidando para o salão dela. O pajem do rei veio logo depois. Sua Majestade espera o senhor no gabinete ao meio-dia. E hoje à noite tem o baile de boas-vindas no Salão Grande.\n\nAtrás da parede, a água para de cair. Uma voz de mulher, larga e de aldeia, pergunta alto se o príncipe já acordou, e outra, mais grave, manda a primeira falar baixo.\n\nMila não olha para a porta do banho. Passa a palma devagar pelo próprio colo, de cima para baixo, como quem tira um pó que não existe.\n\n— Nora e Flora estão terminando o banho. A roupa do dia está separada na cadeira. — Uma pausa curta, as palavras se demorando. — E eu estou aqui para o que o senhor mandar primeiro.\n\n1. — Bom dia, Mila. Leia o convite da Condessa para mim.\n2. Levantar e ir direto ao banho que Nora e Flora estão enchendo.\n3. Perguntar ao Grande Sábio, em pensamento, o que mudou na corte nesses quatro anos.\n4. Perguntar à Mila quem da corte já mandou recado ou perguntou por ele desde que chegou (ler as casas).\n5. Chamar a Mila para perto da cama e ouvir o que ela quer dizer baixinho.\n6. Outra ação (descreva)",
+  "revision_after": 6,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000001",
+      "E000002",
+      "E000003",
+      "E000004",
+      "E000005",
+      "E000006",
+      "E000007",
+      "E000008"
+    ],
+    "knowledge": [
+      "K0001",
+      "K0002",
+      "K0003",
+      "K0004",
+      "K0005",
+      "K0006",
+      "K0007",
+      "K0008",
+      "K0009",
+      "K0010",
+      "K0011",
+      "K0012",
+      "K0013",
+      "K0014",
+      "K0015",
+      "K0016",
+      "K0017",
+      "K0018",
+      "K0019",
+      "K0020",
+      "K0021"
+    ],
+    "facts": [
+      "F0001"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0001",
+      "M0002"
+    ]
+  },
+  "applied_at": "2026-11-10T13:09:23+00:00",
+  "seal": "060bc72578bbfd9ce54d3c5755d419ce34f4658700af812816984100c271b200"
+}

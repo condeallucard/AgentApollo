@@ -1,3 +1,27 @@
 {
-  "regions": {}
+  "regions": {
+    "loc_ars": {
+      "renome": 90,
+      "reputacao": 80,
+      "epithets": [
+        "o Príncipe Anunciado",
+        "o Matador do Dragão"
+      ]
+    },
+    "loc_asura": {
+      "renome": 75,
+      "reputacao": 75,
+      "epithets": [
+        "o Príncipe Anunciado",
+        "o Matador do Dragão"
+      ]
+    },
+    "loc_continente_central": {
+      "renome": 60,
+      "reputacao": 70,
+      "epithets": [
+        "o Matador do Dragão"
+      ]
+    }
+  }
 }

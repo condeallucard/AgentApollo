@@ -1,0 +1,25 @@
+{
+  "holder": "npc_grande_sabio",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0011",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    }
+  ]
+}

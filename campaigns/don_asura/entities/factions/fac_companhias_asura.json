@@ -1,0 +1,13 @@
+{
+  "id": "fac_companhias_asura",
+  "canon_ref": "org_companhias_asura",
+  "name": "Companhias de Comércio de Asura",
+  "kind": "comercio",
+  "sovereignty": {
+    "kind": "mercante_sem_titulo"
+  },
+  "agenda": "Controlar a passagem da Cordilheira, aberta desde o dragão, antes que a coroa a taxe",
+  "resources": [],
+  "members": [],
+  "clocks": []
+}

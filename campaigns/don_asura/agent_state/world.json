@@ -1,5 +1,39 @@
 {
   "last_tick": null,
   "turns_since_npc_initiative": 0,
-  "scheduled": []
+  "scheduled": [
+    {
+      "id": "SCH0001",
+      "day": 162000,
+      "description": "O Rei Aldric recebe o herdeiro no gabinete dele",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ]
+      },
+      "at": "meio-dia",
+      "agenda": true
+    },
+    {
+      "id": "SCH0002",
+      "day": 162000,
+      "description": "Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_cordelia_purplebull",
+          "npc_vivienne_redbat"
+        ]
+      },
+      "at": "noite",
+      "agenda": true
+    }
+  ],
+  "turns_since_offstage_event": 0
 }

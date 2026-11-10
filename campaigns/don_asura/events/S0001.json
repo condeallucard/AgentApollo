@@ -1,4 +1,203 @@
 {
   "session": "S0001",
-  "events": []
+  "events": [
+    {
+      "type": "world",
+      "summary": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_darius_purplebull",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "happened": "K430, outono 12",
+      "id": "E000001",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K445, outono",
+      "feat": false,
+      "id": "E000002",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Don mata sozinho o Dragão Vermelho ancião que fechava a passagem da Cordilheira do Dragão Vermelho e guarda a carcaça inteira consigo; a Voz do Mundo anuncia o feito ao continente central",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "public_summary": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "importance": 9,
+      "happened": "K449, outono",
+      "feat": true,
+      "feat_rank": "S",
+      "creature_rank": "S",
+      "id": "E000003",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "A sede da Guilda de Aventureiros em Millishion entrega a Don o cartão Rank S, pelo dragão da passagem",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_millishion",
+      "importance": 7,
+      "happened": "K449, inverno",
+      "feat": false,
+      "echo_of": "E000003",
+      "echo_kind": "titulo",
+      "id": "E000004",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Rei Aldric manda preparar a Ala do Herdeiro para a volta do filho e marca, para a noite seguinte à chegada, um baile de boas-vindas no Salão Grande",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "happened": "K449, outono",
+      "echo_of": "E000003",
+      "echo_kind": "hospitalidade",
+      "id": "E000005",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "happened": "K449, último dia do inverno, noite",
+      "feat": false,
+      "id": "E000006",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem da casa Whitestag deixa na porta da Ala do Herdeiro, ao nascer do sol, um convite da Condessa Beatriz Whitestag para o salão dela, antes de qualquer outra casa",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "echo_of": "E000003",
+      "echo_kind": "convite",
+      "id": "E000007",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do rei avisa a Mila que o Rei Aldric chama o herdeiro ao gabinete dele ao meio-dia",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000008",
+      "turn": "T000006",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
 }

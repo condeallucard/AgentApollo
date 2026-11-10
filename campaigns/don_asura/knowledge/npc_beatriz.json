@@ -1,0 +1,25 @@
+{
+  "holder": "npc_beatriz",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Um pajem da casa Whitestag deixa na porta da Ala do Herdeiro, ao nascer do sol, um convite da Condessa Beatriz Whitestag para o salão dela, antes de qualquer outra casa",
+      "about": [
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000007",
+      "confidence": "high",
+      "id": "K0019",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    }
+  ]
+}

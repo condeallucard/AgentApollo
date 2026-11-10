@@ -1,3 +1,22 @@
 {
-  "rules": []
+  "rules": [
+    {
+      "id": "TR0001",
+      "scope": "mundo",
+      "turn": "T000006",
+      "text": "A Voz do Mundo é a voz do Grande Sábio; o alcance vai pelo marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro). Ninguém sabe que a Voz é o Sábio. Quem ouve sabe na hora: a fama sai no mesmo turno"
+    },
+    {
+      "id": "TR0002",
+      "scope": "mundo",
+      "turn": "T000006",
+      "text": "Poligamia aceita na casa do Don: as mulheres dele não sentem ciúme umas das outras"
+    },
+    {
+      "id": "TR0003",
+      "scope": "mundo",
+      "turn": "T000006",
+      "text": "As NPCs agem e o Don responde: elas tomam a iniciativa, ele não precisa procurar"
+    }
+  ]
 }
