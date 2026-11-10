@@ -3,16 +3,16 @@
   "goals": [
     {
       "id": "G1",
-      "text": "O príncipe no banho, e ela dentro com ele",
+      "text": "O príncipe no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Esfregar o príncipe inteiro"
+    "Chamar o príncipe ao banho hoje à noite, depois do baile"
   ],
-  "mood": "alegre, dentro do banho com ele",
+  "mood": "contente, rindo e mandando de novo",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
@@ -20,13 +20,10 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000009",
-    "decision": "Se despe e se mostra na borda, entra atrás do príncipe e esfrega as costas dele contando as fofocas da copa",
-    "uses_knowledge": [
-      "K0044",
-      "K0045"
-    ]
+    "turn": "T000011",
+    "decision": "Torce o cabelo, apressa o príncipe para o rei e avisa que hoje à noite, depois do baile, quem o chama ao banho é ela",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000011"
 }

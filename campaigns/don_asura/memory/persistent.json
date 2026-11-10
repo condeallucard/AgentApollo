@@ -45,6 +45,44 @@
       ],
       "created_turn": "T000006",
       "resolved_turn": null
+    },
+    {
+      "id": "M0003",
+      "kind": "secret",
+      "text": "Flora nunca tinha chegado ao prazer com ninguém antes do Don; jurou pelo anel de ferro do marido que o banho fica na água e pediu que ele não a deixe esperando muito",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_flora"
+      ],
+      "tags": [],
+      "events": [
+        "E000015",
+        "E000016",
+        "E000017",
+        "E000018"
+      ],
+      "created_turn": "T000011",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0004",
+      "kind": "decision",
+      "text": "Nora quer o Don no banho hoje à noite, depois do baile, e amanhã; da próxima vez quem chama é ela. Don ainda não respondeu",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_nora"
+      ],
+      "tags": [],
+      "events": [
+        "E000015",
+        "E000016",
+        "E000017",
+        "E000018"
+      ],
+      "created_turn": "T000011",
+      "resolved_turn": null
     }
   ]
 }

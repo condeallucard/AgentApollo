@@ -3,16 +3,16 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Ser desejada pelo príncipe, nem que seja uma noite",
+      "text": "Ser desejada pelo príncipe de novo, e de novo, sem ficar esperando",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Passar o óleo na frente do príncipe"
+    "Que o príncipe não a deixe esperando muito pela próxima vez"
   ],
-  "mood": "acesa, olhada com fome",
+  "mood": "saciada e serena, de olhos nele",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
@@ -20,12 +20,10 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000009",
-    "decision": "Se deixa olhar, baixa a toalha do ventre e diz que ele pode olhar; depois conta o que ouviu das damas sobre a Igreja e, com o óleo aquecido nas mãos, diz que a frente dele é dela",
-    "uses_knowledge": [
-      "K0046"
-    ]
+    "turn": "T000011",
+    "decision": "Seca o príncipe com a toalha que esquentou para ele, nua, sem se cobrir, e deixa as mãos ficarem nos ombros dele",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000009"
+  "last_appearance_turn": "T000011"
 }

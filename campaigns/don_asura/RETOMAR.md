@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Sessão S0001 aberta, último turno T000009 (banho: Nora nua esfregando as costas do Don, Flora com o óleo na borda; 8h40). O jogador vai jogar o resto do banho fora da mesa (outro agente, só GitHub; guia em gm/fora_da_mesa/LEIA-ME.md). Na volta: ler o resumo em gm/fora_da_mesa/ cujo turno de partida é o último de jogo (T000010 é meta) (agora banho-T000009.md) e gravar UM turno act_cut (o depois, com o tempo, eventos neutros e humor/intenção de cada uma), sem os turnos de lá; depois seguir. Se não houver resumo desse turno, servir o menu em aberto do T000009. Rei ao meio-dia (SCH0001); baile à noite (SCH0002); palacete amanhã à noite (SCH0003). O Don conversa em travessão (DNA).
-- **Escrito em:** 2026-11-10 14:23 UTC
+- **Próximo passo:** Sessão S0001 aberta, último turno T000011 (corte do banho jogado fora da mesa: gm/fora_da_mesa/banho-T000009.md já gravado; 9h50). Servir o menu em aberto do T000011: Mila na porta com a roupa, Nora pediu o banho de hoje à noite. Rei ao meio-dia (SCH0001): o REWARD_DUE do E000003 (o dragão) pode ser pago pela Coroa nessa audiência. Baile à noite (SCH0002): Cassandra mandou Vivienne pela primeira dança e pela cama do herdeiro (T000011). Palacete amanhã à noite (SCH0003). O Don conversa em travessão (DNA).
+- **Escrito em:** 2026-11-10 17:37 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

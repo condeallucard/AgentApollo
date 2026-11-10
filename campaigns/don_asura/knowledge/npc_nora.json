@@ -99,6 +99,69 @@
         "day": 162000,
         "turn": "T000009"
       }
+    },
+    {
+      "belief": "No banho trancado da Ala do Herdeiro, Don tem relação com a Flora e a Nora, as duas adultas, que consentem e tomam a iniciativa; Flora conta que nunca tinha chegado ao prazer com ninguém e jura pelo anel de ferro do marido que o que aconteceu fica na água; Nora diz que quer de novo hoje à noite, depois do baile, e amanhã",
+      "about": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0050",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "about": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0054",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "about": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
     }
   ]
 }

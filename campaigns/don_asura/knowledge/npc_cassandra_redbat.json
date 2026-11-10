@@ -39,6 +39,23 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "O rei marcou para esta noite, no Salão Grande, o baile de boas-vindas do herdeiro",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:o mestre de cerimônias do palácio",
+      "event": "E000005",
+      "id": "K0063",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
     }
   ]
 }

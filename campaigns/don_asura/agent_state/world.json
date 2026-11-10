@@ -1,6 +1,6 @@
 {
   "last_tick": null,
-  "turns_since_npc_initiative": 3,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -51,16 +51,16 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 3,
+  "turns_since_offstage_event": 4,
   "turns_since_theme": {
-    "slavery": 3,
-    "violence": 0,
-    "tragedy": 3,
-    "desire_price": 3,
-    "poverty": 3,
-    "crime": 3,
-    "prejudice": 3,
-    "sickness": 3,
+    "slavery": 4,
+    "violence": 1,
+    "tragedy": 4,
+    "desire_price": 4,
+    "poverty": 4,
+    "crime": 4,
+    "prejudice": 4,
+    "sickness": 4,
     "ecchi": 0
   },
   "theme_skips": {

@@ -1,0 +1,387 @@
+{
+  "turn": "T000011",
+  "session": "S0001",
+  "base_revision": 10,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 520
+  },
+  "player_input": "Cena jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): o resto do banho com a Flora e a Nora; a mesa volta no depois, às 9h50",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora",
+      "npc_nora"
+    ],
+    "summary": "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Corte de cena: o ato foi jogado fora da mesa e entra pelo resumo neutro (banho-T000009.md), sem os turnos de lá. Do resumo, o Mestre aceita os fatos da cena (consentimento das duas, adultas, iniciativa delas, a Mila mandada descer antes, a ala vazia a essa hora) e decide o resto aqui: profile.intimate próprio para Flora e Nora (o da Scheherazade fazia a Nora abafar o gemido, contra o temperamento exibicionista, e roteirizava o Don), o vínculo honesto 1 de cada uma, a bênção pequena do Sábio na volta (a percepção da Mila na porta) e a iniciativa vencida da Consorte Cassandra fora de cena.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Seca o príncipe com a toalha que esquentou para ele, nua, sem se cobrir, e deixa as mãos ficarem nos ombros dele",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "saciada e serena, de olhos nele",
+        "intentions": [
+          "Que o príncipe não a deixe esperando muito pela próxima vez"
+        ],
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser desejada pelo príncipe de novo, e de novo, sem ficar esperando",
+            "priority": 5,
+            "status": "active"
+          }
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Torce o cabelo, apressa o príncipe para o rei e avisa que hoje à noite, depois do baile, quem o chama ao banho é ela",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "contente, rindo e mandando de novo",
+        "intentions": [
+          "Chamar o príncipe ao banho hoje à noite, depois do baile"
+        ],
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O príncipe no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
+            "priority": 5,
+            "status": "active"
+          }
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Volta com a roupa do gabinete, para do outro lado da porta trancada e não bate; espera com a chave da ala no molho da cintura",
+      "uses_knowledge": [],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acesa, cumprindo a ordem dele",
+        "intentions": [
+          "Ficar com a chave da ala e vestir o príncipe para o rei"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Manda chamar a sobrinha Vivienne aos aposentos dela e a instrui para o baile de hoje: a primeira dança do herdeiro é dela, e a noite acaba com ele na cama dela ou ela na dele; o resto, a Consorte acerta com quem lhe deve",
+      "uses_knowledge": [
+        "K0063"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "paciente, de leque fechado",
+        "intentions": [
+          "Mandar Vivienne à cama do herdeiro esta noite, no baile"
+        ],
+        "next_initiative": {
+          "day": 162001
+        }
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.intimate",
+      "value": "Devagar para abrir e, aberta, sem freio: só se solta quando se vê olhada com fome, e aí guia as mãos dele sem pedir licença, monta e pede mais; descobriu com o Don o primeiro prazer da vida e, depois do primeiro, não consegue parar; quase não fala, e a voz falha e some quando chega perto; depois fica olhando para ele, e o que a fere é ser tratada como coisa de uma vez só ou como mulher velha",
+      "reason": "profile.intimate do Mestre (INTIMATE_UNDEFINED; a proposta da Scheherazade, revista: sem roteiro do Don, da wound, do fetish e do primeiro prazer da cena)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.intimate",
+      "value": "Ri e manda do começo ao fim: escolhe a vez e o jeito, diz em voz alta o que quer e não baixa a voz por ninguém; goza rápido e alto, gosta de ser vista e ouvida chegando lá, e depois do primeiro ri e pede outra; a ternura vem só depois, quieta e curta, antes de voltar a mandar",
+      "reason": "profile.intimate do Mestre (INTIMATE_UNDEFINED; revista: a exibicionista não abafa, e o Don não é roteirizado)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_flora.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_don",
+          "bond": 1,
+          "attitude": "friendly",
+          "romance": true,
+          "wants": "O príncipe de novo, e de novo, sem esperar muito",
+          "wound": "Dez anos de casamento com um homem que nunca a olhou com fome",
+          "last_scene": "T000011",
+          "history": [
+            {
+              "turn": "T000011",
+              "change": 1,
+              "why": "no banho trancado, se deu a ele e contou o que nunca contou: que nunca tinha chegado ao prazer com ninguém; jurou pelo anel do marido que fica na água"
+            }
+          ]
+        }
+      ],
+      "reason": "vínculo honesto da cena do banho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": [
+        {
+          "to": "pc_don",
+          "bond": 1,
+          "attitude": "friendly",
+          "romance": true,
+          "wants": "O príncipe no banho hoje à noite, depois do baile, e amanhã",
+          "wound": "O soldado que morreu na fronteira",
+          "last_scene": "T000011",
+          "history": [
+            {
+              "turn": "T000011",
+              "change": 1,
+              "why": "no banho trancado, se deu a ele e contou que não estava com ninguém desde que o soldado morreu"
+            }
+          ]
+        }
+      ],
+      "reason": "vínculo honesto da cena do banho"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_cassandra_redbat",
+      "item": {
+        "belief": "O rei marcou para esta noite, no Salão Grande, o baile de boas-vindas do herdeiro",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o mestre de cerimônias do palácio",
+        "event": "E000005"
+      },
+      "label": "baile"
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "A tia, a Consorte Cassandra, quer que ela tenha a primeira dança do herdeiro no baile de hoje e que a noite acabe com ele na cama dela",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_cassandra_redbat"
+      },
+      "label": "ordem"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No banho trancado da Ala do Herdeiro, Don tem relação com a Flora e a Nora, as duas adultas, que consentem e tomam a iniciativa; Flora conta que nunca tinha chegado ao prazer com ninguém e jura pelo anel de ferro do marido que o que aconteceu fica na água; Nora diz que quer de novo hoje à noite, depois do baile, e amanhã",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "witnesses": [
+        "pc_don",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio, sem pedido, avisa o Don de que a Mila está do outro lado da porta há quarenta segundos com a roupa, sem bater",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "uma percepção: quem está atrás da porta, há quanto tempo e o que traz"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "secret",
+        "text": "Flora nunca tinha chegado ao prazer com ninguém antes do Don; jurou pelo anel de ferro do marido que o banho fica na água e pediu que ele não a deixe esperando muito",
+        "importance": 5,
+        "related": [
+          "npc_flora"
+        ]
+      },
+      {
+        "kind": "decision",
+        "text": "Nora quer o Don no banho hoje à noite, depois do baile, e amanhã; da próxima vez quem chama é ela. Don ainda não respondeu",
+        "importance": 5,
+        "related": [
+          "npc_nora"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 70
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_nora",
+      "npc_flora",
+      "npc_grande_sabio",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Hoje à noite, Nora, depois do baile. Deixa a água quente.",
+      "— Pode entrar, Mila. — Destrancar a porta, ainda dentro da toalha da Flora.",
+      "Perguntar ao Sábio, em pensamento, o que o rei quer medir ao meio-dia e de que lado anda cada casa do conselho (ler as casas).",
+      "Ficar mais um instante com a Flora na toalha e responder ao pedido dela de não esperar muito.",
+      "Vestir-se depressa e ir ao gabinete do rei antes da hora, para chegar primeiro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "sexual",
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "O vapor já baixou. A luz da janela alta entra mais branca no mármore, e a água do tanque esfriou o bastante para não fumegar; nela boiam pétalas soltas e um fio de óleo de rosa que gira devagar sem se desfazer. A bucha da Nora ficou esquecida na borda, encharcada. Longe, na capela do palácio, o sino bate a meia hora antes das dez.\n\nDon sai da água.\n\nFlora já está de pé no mármore, esperando com a toalha quente aberta nas duas mãos. Não vestiu a camisa de volta. O coque baixo se desfez, e o cabelo louro-escuro de fios prateados desce molhado pelas costas e cola nas sardas antigas dos ombros. Os seios longos e pesados caem soltos sobre o tronco magro, e o ar frio que entra pela fresta da janela ainda segura as aréolas largas, cor de pele queimada clara, franzidas e encolhidas; os bicos, compridos e de um rosa-bege um tom acima delas, continuam alongados e rígidos, e ela sente o frio neles sem se cobrir. A pele clara e fina se arrepia do colo ao ventre liso, um pouco frouxo abaixo do umbigo, onde os pelos louro-escuros de fios prateados ainda pingam. Olha para ele sem pressa, com os olhos cinza-azulados que encaram. No polegar da mão que segura a toalha, o anel de ferro.\n\n— Vem, Alteza. — A voz sai grave e quase não sai. — Antes que esfrie.\n\n🤝 Flora: conhecido → afinidade\n\nNora já está fora do tanque, torcendo o cabelo castanho-acobreado com as duas mãos, nua e sem pressa nenhuma de se cobrir, a pele corada dos braços e do colo contra o branco do resto, o ventre macio e arredondado, os pelos castanho-acobreados cheios e molhados. Os seios grandes e baixos balançam a cada torção, e os mamilos castanho-escuros, grossos e curtos, ainda estufados sobre as aréolas castanho-rosadas, seguem firmes e salientes; quando a ponta do cabelo frio pinga neles, ela ri e prende o fôlego.\n\n— Meu príncipe, o rei não é homem de esperar, e o senhor está saindo daqui cheirando a rosa! — Ela ri alto e não baixa a voz para ninguém. — Seca ele direito, Flora, que o cabelo é comigo. E hoje à noite, depois do baile, a água vai estar quente de novo. Quem chama sou eu.\n\n🤝 Nora: conhecido → afinidade\n\nDo outro lado da porta trancada, no quarto, uns passos chegam e param.\n\nPerto do ombro esquerdo dele, um tom fino de vidro soa e some. O hexágono azul-pálido gira uma volta inteira no ar úmido e para com uma aresta voltada para a porta.\n\n— Informe: a Mila está do outro lado da porta há quarenta segundos, com a roupa do gabinete no braço. Não bateu.\n\nFlora fecha a toalha em volta dos ombros dele e deixa as mãos ficarem ali. Nora olha para a porta, depois para ele, e sorri com a boca inteira.\n\nDo quarto, um tilintar curto de chaves no molho da cintura da Mila. Depois, mais nada.\n\n1. — Hoje à noite, Nora, depois do baile. Deixa a água quente.\n2. — Pode entrar, Mila. — Destrancar a porta, ainda dentro da toalha da Flora.\n3. Perguntar ao Sábio, em pensamento, o que o rei quer medir ao meio-dia e de que lado anda cada casa do conselho (ler as casas).\n4. Ficar mais um instante com a Flora na toalha e responder ao pedido dela de não esperar muito.\n5. Vestir-se depressa e ir ao gabinete do rei antes da hora, para chegar primeiro.\n6. Outra ação (descreva)",
+  "content_participants": [
+    "npc_flora",
+    "npc_nora"
+  ],
+  "act_cut": true,
+  "skip_requested": "O jogador jogou o resto do banho fora da mesa, em outro agente, e pediu a volta no depois (cursor do T000010; resumo gm/fora_da_mesa/banho-T000009.md)",
+  "revision_after": 11,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 590,
+    "label": "K450 Primavera 1, 09:50"
+  },
+  "assigned": {
+    "events": [
+      "E000015",
+      "E000016",
+      "E000017",
+      "E000018"
+    ],
+    "knowledge": [
+      "K0047",
+      "K0048",
+      "K0049",
+      "K0050",
+      "K0051",
+      "K0052",
+      "K0053",
+      "K0054",
+      "K0055",
+      "K0056",
+      "K0057",
+      "K0058",
+      "K0059",
+      "K0060",
+      "K0061",
+      "K0062",
+      "K0063",
+      "K0064"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0003",
+      "M0004"
+    ]
+  },
+  "applied_at": "2026-11-10T17:36:09+00:00",
+  "seal": "1d65e7a44ba1063b2d3c888e98a5eef4ea76b74b8b5714c3e689a96ae08bbf0b"
+}

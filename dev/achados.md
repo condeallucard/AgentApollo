@@ -32,3 +32,9 @@
   comparação (do tamanho de quê)» no apply e no validate (o resto que o Designer já anotou), e o `comparison` aceita
   «do tamanho de» e «como um» como régua. Suspeitos: `engine/portrait.py` (`check_taste`, `compared`, `chest_missing`),
   `engine/validate.py` (o aviso `TASTE_WORD_BARE`), `rules/narration.json#portrait.comparison`.
+- 2026-11-10 · don_asura T000011 · **[DEV] `retomar` quebra com `op set relationships/<npc> edges <lista>`** · O
+  T000011 gravou o vínculo de Flora e Nora com `op set relationships/npc_x edges '[{…}]'` (o apply aceitou). Depois
+  disso, `python3 -m engine retomar --mode jogo --campaign don_asura --next …` escreve o cursor e só então cai em
+  `BAD_INPUT: AttributeError: 'list' object has no attribute 'get'`. Esperado: o `session_review` aceita o `set` de
+  `edges` com lista (ou o apply recusa essa forma e indica o `append`/`set edges.0.bond`). Suspeito:
+  `engine/memory.py` `session_review` (~l. 580: `(s.get("value") or {}).get("to")` supõe dict).

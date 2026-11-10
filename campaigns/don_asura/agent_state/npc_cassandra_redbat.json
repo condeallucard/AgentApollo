@@ -16,7 +16,7 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar Vivienne à cama do herdeiro"
+    "Mandar Vivienne à cama do herdeiro esta noite, no baile"
   ],
   "mood": "paciente, de leque fechado",
   "trajectory": {
@@ -24,5 +24,17 @@
     "evita": "aparecer como a mão por trás de nada",
     "oferece": "a sobrinha Vivienne, a Igreja e a nobreza velha"
   },
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000006",
+  "wants_checked": 162000,
+  "next_initiative": {
+    "day": 162001
+  },
+  "last_decision": {
+    "turn": "T000011",
+    "decision": "Manda chamar a sobrinha Vivienne aos aposentos dela e a instrui para o baile de hoje: a primeira dança do herdeiro é dela, e a noite acaba com ele na cama dela ou ela na dele; o resto, a Consorte acerta com quem lhe deve",
+    "uses_knowledge": [
+      "K0063"
+    ]
+  },
+  "static_decisions": 0
 }

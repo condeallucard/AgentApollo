@@ -339,6 +339,106 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho trancado da Ala do Herdeiro, Don tem relação com a Flora e a Nora, as duas adultas, que consentem e tomam a iniciativa; Flora conta que nunca tinha chegado ao prazer com ninguém e jura pelo anel de ferro do marido que o que aconteceu fica na água; Nora diz que quer de novo hoje à noite, depois do baile, e amanhã",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000015",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "witnesses": [
+        "pc_don",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000016",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000017",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio, sem pedido, avisa o Don de que a Mila está do outro lado da porta há quarenta segundos com a roupa, sem bater",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "uma percepção: quem está atrás da porta, há quanto tempo e o que traz"
+      },
+      "id": "E000018",
+      "turn": "T000011",
+      "day": 162000,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

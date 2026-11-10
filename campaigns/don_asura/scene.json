@@ -5,28 +5,29 @@
     "pc_don",
     "npc_nora",
     "npc_flora",
-    "npc_grande_sabio"
+    "npc_grande_sabio",
+    "npc_mila"
   ],
   "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
   "recent": [
-    "Sessão zero: as mulheres da ala do herdeiro e da cidade alta",
     "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas",
     "Don pede à Mila que leia o convite da Condessa Beatriz",
     "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho",
-    "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele"
+    "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele",
+    "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta"
   ],
-  "last_image": "— Quando a Nora acabar as costas, Alteza… — A voz falha, e ela deixa falhar. — A frente é minha.",
+  "last_image": "Do quarto, um tilintar curto de chaves no molho da cintura da Mila. Depois, mais nada.",
   "pending_menu": {
     "options": [
-      "— Pode ser, Flora. Mas entra na água, que daí da borda eu não te vejo direito.",
-      "Perguntar à Nora quem na copa leva e traz recado dos aposentos da Consorte Cassandra (ler as casas).",
-      "Virar-se na água para a Flora, de costas para a Nora, e deixar as mãos de óleo chegarem.",
-      "Perguntar à Flora do marido e de como ela veio parar nos banhos reais.",
-      "Encurtar o banho: o rei espera ao meio-dia, e ainda há a roupa e a Mila."
+      "— Hoje à noite, Nora, depois do baile. Deixa a água quente.",
+      "— Pode entrar, Mila. — Destrancar a porta, ainda dentro da toalha da Flora.",
+      "Perguntar ao Sábio, em pensamento, o que o rei quer medir ao meio-dia e de que lado anda cada casa do conselho (ler as casas).",
+      "Ficar mais um instante com a Flora na toalha e responder ao pedido dela de não esperar muito.",
+      "Vestir-se depressa e ir ao gabinete do rei antes da hora, para chegar primeiro."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000009"
+    "served_turn": "T000011"
   },
   "pending_question": null,
-  "updated_turn": "T000010"
+  "updated_turn": "T000011"
 }
