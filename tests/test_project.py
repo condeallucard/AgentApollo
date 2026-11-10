@@ -48,15 +48,17 @@ RULE_BUDGET = {
     ".agents/skills/rpg-end-session/SKILL.md": 2300, ".agents/skills/rpg-npc-act/SKILL.md": 2400,
     ".agents/skills/rpg-patron/SKILL.md": 2000, ".agents/skills/rpg-resume/SKILL.md": 1600,
     ".agents/skills/rpg-start-campaign/SKILL.md": 2800, ".agents/skills/rpg-turn/SKILL.md": 6800,
-    ".agents/skills/rpg-world-tick/SKILL.md": 2300, "universes/mushoku_tensei/policies/content.md": 8000,
+    ".agents/skills/rpg-world-tick/SKILL.md": 2300, "universes/mushoku_tensei/policies/content.md": 8400,
     "universes/mushoku_tensei/policies/erros_canonicos.md": 8700,
     "universes/mushoku_tensei/policies/gm_conduct.md": 9200,
     "universes/mushoku_tensei/policies/npc_conduct.md": 3900,
-    "universes/mushoku_tensei/policies/narration.md": 15000, "engine/README.md": 30200,
+    "universes/mushoku_tensei/policies/narration.md": 15100, "engine/README.md": 30200,
 }
 # leva 45 (2026-10-27): reação com estímulo, patrono por gatilho e ponytail fora do jogo; o autor aceita subir o teto
 # quando cortar arrisca perder regra viva (narration.md já estava a 86 bytes do dele). Leva 53 (2026-11-01): a quebra de
 # governance.md (+ domain.md) e gm_conduct.md (+ npc_conduct.md) sobe o que os títulos e ponteiros pedem (+310, OK do autor)
+# 2026-11-10 (don_asura T000008–T000009): o autor pede a regra inteira, sem enxugar («não precisa enxugar se for resolver
+# de vez»): content.md 8400 (o mamilo de verdade) e narration.md 15100 (o PC que conversa)
 RULE_TOTAL = 207_500  # leva 73 (2026-11-04): 175,0 KB de regra + o engine/README.md (29,6 KB), antes fora da conta
 # Caminho quente: o que entra em toda conversa de jogo (AGENTS.md §3, skill rpg-turn). Leva 73: 43,3 -> 38,1 KB com o
 # protocolo do turno numa versão só (era AGENTS §6 + rpg-turn + gm/turn.md); sobe só com o OK do autor.

@@ -32,7 +32,7 @@
     "exposure_words": ["aréol", "mamil", "seios nus"],
     "nipple": {
       "source": "o autor (don_asura T000009, 2026-11-10): «pontas grossas» não é descrição de mamilo; já tinha saído duas vezes",
-      "rule": "na prosa, o mamilo é mamilo ou bico, nunca só «ponta»; no corpo nu (nudez, sexual, intimidade), ao menos uma menção leva a cor (com referência), e o resto vem da ficha (profile.chest.nipples): tamanho, tipo, o que fazem ao endurecer e a sensibilidade",
+      "rule": "na prosa, o mamilo é mamilo ou bico, nunca só «ponta» nem a mesma fórmula para duas mulheres («grosso» vale, quando é o dela); no corpo nu (nudez, sexual, intimidade), ao menos uma menção leva a cor (com referência), e o resto vem da ficha (profile.chest.nipples): tamanho, tipo, o que fazem ao endurecer e a sensibilidade",
       "tip_words": ["ponta", "pontas"],
       "near_words": ["seio", "aréol", "peito", "colo"],
       "color_stems": ["ros", "castanh", "marrom", "escur", "clar", "canela", "vermelh", "avermelh", "pard", "moren", "cobre", "café", "chocolate", "bege", "pálid", "cor de", "cor-de"],

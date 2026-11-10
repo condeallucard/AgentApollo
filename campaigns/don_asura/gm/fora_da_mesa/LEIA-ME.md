@@ -33,7 +33,9 @@ compromissos) está em `world/clock.json`. Leia as fichas e o `agent_state` de q
 
 - **O Don conversa.** A fala que o jogador dá sai na boca dele, em travessão e em parágrafo próprio, com a
   resposta da NPC em seguida, como em light novel. Nunca «ele dita», «ele faz a piada», «ele elogia».
-- **Mamilo é mamilo ou bico, nunca só «ponta» ou «ponta grossa».** Leia `profile.chest.nipples` da ficha e
+- **Mamilo é mamilo ou bico, nunca só «ponta» ou «ponta grossa», e nunca a mesma fórmula para duas mulheres**
+  («grosso» vale, quando é o dela). Regra inteira: `universes/mushoku_tensei/policies/content.md`, «Mamilo, de verdade».
+  Leia `profile.chest.nipples` da ficha e
   diga, conforme a cena chega lá: a **cor** (com referência: «cor de canela torrada», «castanho-escuro, um tom
   acima da aréola»), o **tamanho** (pequeno, médio, grande, comprido), o **tipo** (estufado/puffy; o bico comum
   que estufa e, duro, vira bico; comprido; plano ou invertido), **o que faz ao endurecer** (a aréola se contrai

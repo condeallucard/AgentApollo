@@ -79,9 +79,7 @@ direto e adulto possível DENTRO dos limites fixos.
   genérica quando o corpo já está nu é a mesma evasão que "vocês têm um
   momento íntimo". A nudez é concreta (forma, tamanho, pele, proporção,
   como o corpo se move), no registro sensual da light novel; o ato segue o
-  §1.1. Mamilo é mamilo ou bico, nunca só «ponta»: cor, tamanho,
-  tipo (estufado, bico que estufa e endurece), o que faz ao endurecer (a
-  aréola franze junto) e a sensibilidade (`NIPPLE_AS_TIP`). O detalhe novo vai para a
+  §1.1. O detalhe novo vai para a
   ficha no mesmo turno (`narration.md` §5) e a cena roda em beats, com o
   jogador conduzindo (`narration.md` §1-A).
   No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
@@ -90,6 +88,22 @@ direto e adulto possível DENTRO dos limites fixos.
   que a ficha descreve, ao menos metade dele (`BODY_SHOWN`,
   `rules/narration.json#scene_altitude.body_shown_min_share`): a descrição
   inteira entra, não um pedaço.
+- **Mamilo, de verdade** (o autor, don_asura T000009): é mamilo ou bico,
+  nunca «ponta» nem «ponta grossa», e nunca a mesma fórmula para duas
+  mulheres. Cada um sai da ficha dela (`profile.chest.nipples`), conforme
+  a cena chega lá:
+  - a **cor**, com referência (canela torrada; castanho, um tom acima da
+    aréola; rosa-bege);
+  - o **tamanho**: pequeno, médio, grande, comprido; «grosso» vale,
+    quando é o dela;
+  - o **tipo**: estufado (puffy), em que aréola e mamilo fazem um montinho
+    macio; o bico comum, que estufa e, duro, vira bico; o comprido, que se
+    alonga; o plano ou invertido, que só aparece duro;
+  - o que faz **ao endurecer**: a aréola se contrai e franze junto, o bico
+    se ergue rígido;
+  - a **sensibilidade**: frio, pano, toque, olhar, e como ela reage.
+  O apply recusa a «ponta» sem mamilo nomeado (`NIPPLE_AS_TIP`) e o corpo
+  nu sem a cor do mamilo (`NIPPLE_UNDESCRIBED`).
 - **Ecchi mostrado, não aludido:** comédia de situação e tensão romântica
   real entre adultos acontecem EM cena, com naturalidade. O
   lado malandro do arquétipo Reencarnado é comédia de constrangimento SOBRE
