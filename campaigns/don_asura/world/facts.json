@@ -18,6 +18,45 @@
         "day": 162000,
         "by": "event"
       }
+    },
+    {
+      "id": "F0002",
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre a corte ter se acostumado com o Príncipe Gustav nos quatro anos da ausência do herdeiro? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000009",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0003",
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre a Igreja de Milis em Ars estar dividida a respeito do Príncipe Anunciado e da Voz? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000009",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0004",
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre as moças das casas Purplebull e Redbat no baile de hoje e o herdeiro? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000009",
+        "day": 162000,
+        "by": "oracle"
+      }
     }
   ]
 }

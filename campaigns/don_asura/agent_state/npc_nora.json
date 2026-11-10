@@ -10,9 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Entrar no banho com o príncipe"
+    "Esfregar o príncipe inteiro"
   ],
-  "mood": "alegre e decidida",
+  "mood": "alegre, dentro do banho com ele",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
@@ -20,10 +20,13 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000008",
-    "decision": "Testa a água com o cotovelo e depois com o decote, fecha a porta do banho por dentro e desamarra o avental: vai esfregar as costas do príncipe e não sai",
-    "uses_knowledge": []
+    "turn": "T000009",
+    "decision": "Se despe e se mostra na borda, entra atrás do príncipe e esfrega as costas dele contando as fofocas da copa",
+    "uses_knowledge": [
+      "K0044",
+      "K0045"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000008"
+  "last_appearance_turn": "T000009"
 }

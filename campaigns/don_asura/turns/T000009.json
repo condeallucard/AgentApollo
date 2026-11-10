@@ -1,0 +1,287 @@
+{
+  "turn": "T000009",
+  "session": "S0001",
+  "base_revision": 8,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 500
+  },
+  "player_input": "Ficar olhando para Flora sem pressa. A camisa colada e o que dá para ver. / Dizer a Nora que pode me esfregar. / Tirar a roupa, entrar na água e perguntar às duas o que as criadas andam falando da corte, das casas e da volta dele.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora",
+      "npc_nora"
+    ],
+    "summary": "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, na copa do palácio, fofoca de criadas sobre a corte ter se acostumado com o Príncipe Gustav nos quatro anos da ausência do herdeiro?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Gustav foi o príncipe que a corte viu por quatro anos, com a nobreza velha atrás dele; isso se vê de dentro do palácio, onde as criadas servem",
+      "roll": 7,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000038"
+    },
+    {
+      "question": "Há, na copa do palácio, fofoca de criadas sobre a Igreja de Milis em Ars estar dividida a respeito do Príncipe Anunciado e da Voz?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "renome 90 em Ars puxa para cima; a briga interna da Igreja é de clérigos e corte, longe da copa, puxa para baixo",
+      "roll": 20,
+      "answer": "SIM",
+      "log_id": "D000039"
+    },
+    {
+      "question": "Há, na copa do palácio, fofoca de criadas sobre as moças das casas Purplebull e Redbat no baile de hoje e o herdeiro?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o baile é público e Cordelia e Vivienne estão nele; moça casadoura de casa grande no baile do herdeiro é o que a copa comenta",
+      "roll": 62,
+      "answer": "SIM",
+      "log_id": "D000040"
+    }
+  ],
+  "resolution": "Sem resistência. Flora se deixa olhar e diz que ele pode olhar; Nora se despe, entra e esfrega as costas dele. Oráculo: há fofoca na copa sobre a corte acostumada com Gustav (SIM excepcional: o mais é que os criados dos salões já o chamavam 'o príncipe', sem nome, e a copa conta as carruagens da nobreza velha que vai toda semana aos aposentos da Consorte Cassandra), sobre a Igreja dividida a respeito do príncipe e da Voz (SIM) e sobre Cordelia e Vivienne no baile (SIM). Flora diz que a frente dele é dela.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Se deixa olhar, baixa a toalha do ventre e diz que ele pode olhar; depois conta o que ouviu das damas sobre a Igreja e, com o óleo aquecido nas mãos, diz que a frente dele é dela",
+      "uses_knowledge": [
+        "K0046"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "acesa, olhada com fome",
+        "intentions": [
+          "Passar o óleo na frente do príncipe"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Se despe e se mostra na borda, entra atrás do príncipe e esfrega as costas dele contando as fofocas da copa",
+      "uses_knowledge": [
+        "K0044",
+        "K0045"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "alegre, dentro do banho com ele",
+        "intentions": [
+          "Esfregar o príncipe inteiro"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_nora",
+      "item": {
+        "belief": "Na copa, a corte se acostumou com o Príncipe Gustav nos quatro anos; os criados o chamavam 'o príncipe', e a nobreza velha vai toda semana aos aposentos da Consorte Cassandra",
+        "about": [
+          "npc_gustav"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      },
+      "label": "gustav"
+    },
+    {
+      "holder": "npc_nora",
+      "item": {
+        "belief": "Na copa, a Lady Cordelia mandou fazer três vestidos para o baile, e a Lady Vivienne não vem para dançar",
+        "about": [
+          "npc_vivienne_redbat"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      },
+      "label": "baile"
+    },
+    {
+      "holder": "npc_flora",
+      "item": {
+        "belief": "Ouvido das damas no banho: a Igreja de Milis em Ars está dividida, metade quer o príncipe santo, metade quer saber de quem é a Voz",
+        "about": [
+          "pc_don"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      },
+      "label": "igreja"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre a corte ter se acostumado com o Príncipe Gustav nos quatro anos da ausência do herdeiro? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre a Igreja de Milis em Ars estar dividida a respeito do Príncipe Anunciado e da Voz? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há, na copa do palácio, fofoca de criadas sobre as moças das casas Purplebull e Redbat no baile de hoje e o herdeiro? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na copa do palácio: nos quatro anos da ausência do herdeiro, quem a corte viu foi o Príncipe Gustav; os criados dos salões o chamavam 'o príncipe', sem nome, e a nobreza velha vai toda semana aos aposentos da Consorte Cassandra, e a copa conta as carruagens",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_gustav"
+      ],
+      "accurate": true
+    },
+    {
+      "statement": "Na copa do palácio: a Igreja de Milis em Ars está dividida sobre o herdeiro; metade o quer santo, a outra metade quer saber de quem é a Voz",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true
+    },
+    {
+      "statement": "Na copa do palácio: a Lady Cordelia Purplebull mandou fazer três vestidos para o baile do herdeiro, e da Lady Vivienne Redbat se diz que não vem para dançar",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No banho, Don olha a Flora sem pressa pela camisa de linho molhada e ela se deixa olhar e diz que ele pode olhar; Don manda a Nora esfregá-lo, se despe e entra na água; Nora se despe, entra atrás dele e esfrega as costas dele",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro"
+    },
+    {
+      "type": "social",
+      "summary": "Na água, Don pergunta o que as criadas falam; Nora conta a fofoca da copa sobre a volta dele, sobre Gustav e a nobreza velha nos aposentos da Consorte Cassandra e sobre Cordelia e Vivienne no baile; Flora conta que a Igreja em Ars está dividida sobre ele e a Voz; Flora aquece o óleo de rosa nas mãos e diz que, quando a Nora acabar as costas, a frente dele é dela",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
+    "last_image": "— Quando a Nora acabar as costas, Alteza… — A voz falha, e ela deixa falhar. — A frente é minha."
+  },
+  "menu": {
+    "options": [
+      "— Pode ser, Flora. Mas entra na água, que daí da borda eu não te vejo direito.",
+      "Perguntar à Nora quem na copa leva e traz recado dos aposentos da Consorte Cassandra (ler as casas).",
+      "Virar-se na água para a Flora, de costas para a Nora, e deixar as mãos de óleo chegarem.",
+      "Perguntar à Flora do marido e de como ela veio parar nos banhos reais.",
+      "Encurtar o banho: o rei espera ao meio-dia, e ainda há a roupa e a Mila."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "nudez",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nO vapor sobe da banheira em véus lentos e se desfaz contra o teto de mármore. Uma gota cai da borda de uma jarra de cobre, depois outra.\n\nDon não tira os olhos de Flora. Ela sente o olhar antes de ver, porque as mãos dela param na toalha. Ele olha sem pressa, de cima a baixo, e ela deixa. O linho fino colou nela como uma segunda pele molhada: deixa ver o desenho das clavículas, a pele clara e fina do colo com uma veia azul correndo por baixo, e mais embaixo o peso dos seios, que caem compridos e macios até quase a cintura e se apartam para os lados do corpo estreito. Onde o pano encosta neles, molhado, aparece a sombra mais escura das aréolas, largas, cor de pele queimada clara, e no meio de cada uma a ponta já dura, marcando o linho. Mais abaixo, o ventre liso se solta um pouco embaixo do umbigo, e no fim da camisa o pano encharcado deixa adivinhar a sombra loura-escura, com um fio de prata, entre as coxas compridas.\n\nFlora não cobre nada. Ao contrário: baixa a toalha dobrada do ventre até as coxas, devagar, como quem tira uma tampa.\n\n— O senhor olha sem pedir desculpa, Alteza. — A voz grave falha na última palavra. Ela não desvia os olhos cinza-azulados. — Pode olhar.\n\nAo lado, o avental de Nora cai no mármore com um estalo molhado.\n\n— Pode me esfregar, Nora.\n\n— Ah, meu príncipe, eu ia de qualquer jeito! — Ela ri alto, abafa com a mão e não consegue.\n\nDon tira a roupa e larga tudo no banco de pedra. O corpo é longo e seco de espadachim, sem uma marca, e o vapor se assenta nele como em mármore novo. Ele desce os três degraus da banheira, e a água quente sobe pelas coxas, pela cintura, até o peito. O cabelo negro se espalha na superfície como tinta derramada.\n\nNora já puxou o vestido azul pela cabeça e jogou longe a touca. Fica um instante parada na borda, de propósito, com as mãos na cintura grossa, rindo para ele. O sol da aldeia ainda está nos braços e no colo dela, corados até onde o decote chegava, e daí para baixo a pele fica branca de repente, como se fosse outra mulher. Os seios, soltos, são cheios e baixos, de base larga, e balançam pesados quando ela se mexe. As aréolas, mais escuras que o colo corado, castanho-rosadas e de borda irregular, se contraem no vapor até as pontas grossas ficarem duras. O ventre é macio e redondo, e embaixo dele os pelos acobreados crescem cheios, sem aparar. Ela entra na água atrás dele com uma esponja de bucha numa mão e uma barra de sabão de lavanda na outra.\n\nAs mãos dela são fortes de lavar roupa. A bucha começa nos ombros dele e desce, firme, raspando.\n\n— Agora pergunta, meu príncipe, que a Nora sabe de tudo.\n\n— E então, o que as criadas andam falando? Da corte, das casas… e da minha volta.\n\n🔮 Oráculo (provavel, 70%): há fofoca de criadas sobre a corte acostumada com o Príncipe Gustav? → d100 = 7 → SIM (excepcional)\n⚙️ faixa provavel: Gustav foi o príncipe que a corte viu por quatro anos, com a nobreza velha atrás dele; isso se vê de dentro do palácio\n🔮 Oráculo (incerto, 50%): há fofoca de criadas sobre a Igreja de Milis em Ars dividida a respeito do príncipe e da Voz? → d100 = 20 → SIM\n⚙️ faixa incerto: renome 90 em Ars puxa para cima; a briga interna da Igreja é de clérigos e corte, longe da copa, puxa para baixo\n🔮 Oráculo (provavel, 70%): há fofoca de criadas sobre as moças Purplebull e Redbat no baile de hoje e o herdeiro? → d100 = 62 → SIM\n⚙️ faixa provavel: o baile é público e Cordelia e Vivienne estão nele; moça casadoura de casa grande no baile do herdeiro é o que a copa comenta\n\n— Da sua volta, só isso, desde o inverno! — Nora esfrega com força a escápula dele. — Que o senhor matou um dragão sozinho e a voz do céu contou para Ars inteira. Que voltou mais bonito do que foi. As meninas da copa brigaram de puxar cabelo para ver quem trazia a bandeja do senhor hoje. A Mila não deixou nenhuma.\n\nA bucha para um instante nas costas dele.\n\n— Agora, da corte… — A voz dela baixa, o que nela ainda é alto. — Esses quatro anos, quem a corte viu foi o Príncipe Gustav. Nos jantares, nas missas, na caçada do rei. Os criados dos salões já chamavam ele de \"o príncipe\", assim, sem nome, como se só houvesse um. E a nobreza velha, os condes de cabelo branco, vai toda semana aos aposentos da Consorte Cassandra. Toda semana, meu príncipe. A copa conta as carruagens.\n\nPerto do teto, o hexágono azul-pálido para de girar. Fica imóvel no vapor, uma aresta voltada para Nora.\n\n— Os da Igreja também vão — diz Flora, da borda, baixo. Ela se ajoelhou no mármore com o frasco de óleo de rosa no colo. — E brigam entre eles. Ouço as damas no banho. Metade quer o senhor santo. A outra metade quer saber de quem é a voz.\n\n— E hoje à noite, então! — Nora volta a esfregar, com gosto. — A filha do Chanceler, a Lady Cordelia, mandaram fazer três vestidos para ela escolher um. E a Lady Vivienne, a sobrinha da Consorte… — Ela ri pelo nariz. — Essa a copa diz que não vem para dançar.\n\nFlora tira a tampa do frasco. O cheiro de rosa sobe com o vapor. Ela derrama um fio de óleo na palma, esfrega as duas mãos devagar para aquecer e olha para ele da borda, o linho colado marcando cada respiração.\n\n— Quando a Nora acabar as costas, Alteza… — A voz falha, e ela deixa falhar. — A frente é minha.\n\n1. — Pode ser, Flora. Mas entra na água, que daí da borda eu não te vejo direito.\n2. Perguntar à Nora quem na copa leva e traz recado dos aposentos da Consorte Cassandra (ler as casas).\n3. Virar-se na água para a Flora, de costas para a Nora, e deixar as mãos de óleo chegarem.\n4. Perguntar à Flora do marido e de como ela veio parar nos banhos reais.\n5. Encurtar o banho: o rei espera ao meio-dia, e ainda há a roupa e a Mila.\n6. Outra ação (descreva)",
+  "exposed": [
+    "pc_don",
+    "npc_nora",
+    "npc_flora"
+  ],
+  "revision_after": 9,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 520,
+    "label": "K450 Primavera 1, 08:40"
+  },
+  "assigned": {
+    "events": [
+      "E000013",
+      "E000014"
+    ],
+    "knowledge": [
+      "K0036",
+      "K0037",
+      "K0038",
+      "K0039",
+      "K0040",
+      "K0041",
+      "K0042",
+      "K0043",
+      "K0044",
+      "K0045",
+      "K0046"
+    ],
+    "facts": [
+      "F0002",
+      "F0003",
+      "F0004"
+    ],
+    "rumors": [
+      "R0001",
+      "R0002",
+      "R0003"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T14:21:38+00:00",
+  "seal": "76761f87188bfce71c27aacd3ce996c3a3803d311a5d5825d1803aeaa9793495"
+}

@@ -10,9 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Que o príncipe a olhe com fome"
+    "Passar o óleo na frente do príncipe"
   ],
-  "mood": "calada, com fome",
+  "mood": "acesa, olhada com fome",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
@@ -20,10 +20,12 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000008",
-    "decision": "Espera do outro lado da banheira só de camisa de linho molhada, aquecendo a toalha contra o próprio ventre, e olha o príncipe de cima a baixo sem pedir desculpa",
-    "uses_knowledge": []
+    "turn": "T000009",
+    "decision": "Se deixa olhar, baixa a toalha do ventre e diz que ele pode olhar; depois conta o que ouviu das damas sobre a Igreja e, com o óleo aquecido nas mãos, diz que a frente dele é dela",
+    "uses_knowledge": [
+      "K0046"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000008"
+  "last_appearance_turn": "T000009"
 }

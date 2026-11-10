@@ -291,6 +291,54 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Don olha a Flora sem pressa pela camisa de linho molhada e ela se deixa olhar e diz que ele pode olhar; Don manda a Nora esfregá-lo, se despe e entra na água; Nora se despe, entra atrás dele e esfrega as costas dele",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro",
+      "id": "E000013",
+      "turn": "T000009",
+      "day": 162000,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na água, Don pergunta o que as criadas falam; Nora conta a fofoca da copa sobre a volta dele, sobre Gustav e a nobreza velha nos aposentos da Consorte Cassandra e sobre Cordelia e Vivienne no baile; Flora conta que a Igreja em Ars está dividida sobre ele e a Voz; Flora aquece o óleo de rosa nas mãos e diz que, quando a Nora acabar as costas, a frente dele é dela",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro",
+      "id": "E000014",
+      "turn": "T000009",
+      "day": 162000,
+      "minute": 520,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

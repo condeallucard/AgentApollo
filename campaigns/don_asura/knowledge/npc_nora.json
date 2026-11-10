@@ -21,6 +21,84 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "No banho, Don olha a Flora sem pressa pela camisa de linho molhada e ela se deixa olhar e diz que ele pode olhar; Don manda a Nora esfregá-lo, se despe e entra na água; Nora se despe, entra atrás dele e esfrega as costas dele",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0038",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Na água, Don pergunta o que as criadas falam; Nora conta a fofoca da copa sobre a volta dele, sobre Gustav e a nobreza velha nos aposentos da Consorte Cassandra e sobre Cordelia e Vivienne no baile; Flora conta que a Igreja em Ars está dividida sobre ele e a Voz; Flora aquece o óleo de rosa nas mãos e diz que, quando a Nora acabar as costas, a frente dele é dela",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0042",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Na copa, a corte se acostumou com o Príncipe Gustav nos quatro anos; os criados o chamavam 'o príncipe', e a nobreza velha vai toda semana aos aposentos da Consorte Cassandra",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0044",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Na copa, a Lady Cordelia mandou fazer três vestidos para o baile, e a Lady Vivienne não vem para dançar",
+      "about": [
+        "npc_vivienne_redbat"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0045",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
     }
   ]
 }

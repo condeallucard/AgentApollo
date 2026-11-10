@@ -7,26 +7,26 @@
     "npc_flora",
     "npc_grande_sabio"
   ],
-  "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don acaba de entrar; a banheira funda fumega. Nora fechou a porta por dentro e desamarra o avental para entrar e esfregar as costas dele; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo. Mila ficou no quarto, do outro lado da porta, depois de mandar a resposta à Condessa (Vou. Tenho dezenove.). Rei ao meio-dia; baile à noite; palacete amanhã à noite. O Grande Sábio gira no alto, perto da janelinha.",
+  "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
   "recent": [
-    "Sessão zero: a família real e a corte",
     "Sessão zero: as mulheres da ala do herdeiro e da cidade alta",
     "A primeira manhã do Don na Ala do Herdeiro: Mila já no quarto com o convite da Condessa Beatriz e o recado do rei para o meio-dia; Nora e Flora preparam o banho; à noite, o baile de boas-vindas",
     "Don pede à Mila que leia o convite da Condessa Beatriz",
-    "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho"
+    "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho",
+    "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele"
   ],
-  "last_image": "No alto, perto da janelinha embaçada, o hexágono azul-pálido gira devagar no vapor. A luz dele não embaça.",
+  "last_image": "— Quando a Nora acabar as costas, Alteza… — A voz falha, e ela deixa falhar. — A frente é minha.",
   "pending_menu": {
     "options": [
-      "— Pode entrar, Nora. Flora também: essa banheira cabe três.",
-      "Entrar na água sozinho e deixar que as duas esfreguem só de fora, da borda.",
-      "Já na água, perguntar às duas o que as criadas andam falando da corte e das casas desde que ele voltou (ler as casas).",
-      "Olhar a Flora sem pressa, a camisa colada, e perguntar há quanto tempo ela cuida dos banhos reais.",
-      "Perguntar ao Grande Sábio, em pensamento, o que o rei pode querer com ele ao meio-dia."
+      "— Pode ser, Flora. Mas entra na água, que daí da borda eu não te vejo direito.",
+      "Perguntar à Nora quem na copa leva e traz recado dos aposentos da Consorte Cassandra (ler as casas).",
+      "Virar-se na água para a Flora, de costas para a Nora, e deixar as mãos de óleo chegarem.",
+      "Perguntar à Flora do marido e de como ela veio parar nos banhos reais.",
+      "Encurtar o banho: o rei espera ao meio-dia, e ainda há a roupa e a Mila."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000008"
+    "served_turn": "T000009"
   },
   "pending_question": null,
-  "updated_turn": "T000008"
+  "updated_turn": "T000009"
 }

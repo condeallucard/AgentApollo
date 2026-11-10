@@ -1,3 +1,118 @@
 {
-  "rumors": []
+  "rumors": [
+    {
+      "id": "R0001",
+      "about_event": null,
+      "about": [
+        "npc_gustav"
+      ],
+      "statement": "Na copa do palácio: nos quatro anos da ausência do herdeiro, quem a corte viu foi o Príncipe Gustav; os criados dos salões o chamavam 'o príncipe', sem nome, e a nobreza velha vai toda semana aos aposentos da Consorte Cassandra, e a copa conta as carruagens",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0002",
+      "about_event": null,
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Na copa do palácio: a Igreja de Milis em Ars está dividida sobre o herdeiro; metade o quer santo, a outra metade quer saber de quem é a Voz",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0003",
+      "about_event": null,
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Na copa do palácio: a Lady Cordelia Purplebull mandou fazer três vestidos para o baile do herdeiro, e da Lady Vivienne Redbat se diz que não vem para dançar",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
+    }
+  ]
 }
