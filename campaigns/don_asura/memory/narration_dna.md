@@ -10,7 +10,7 @@
 - Cena de vida em 4–8 parágrafos curtos, um parágrafo por fala; parar antes da decisão do Don.
 
 ## Maneirismos de formatação
-- Falas com travessão; NPC fala de "o senhor" e "Alteza" ao Don.
+- Falas com travessão, do Don e das NPCs, um parágrafo por fala; NPC fala de "o senhor" e "Alteza" ao Don.
 - Dados do engine visíveis no ponto da cena, uma linha por dado (🎲, 💗, 💞, 🌹), com a troca do autor quando houver.
 - Menu: 5 opções + "Outra ação (descreva)"; uma de fala com a fala escrita; uma que lê as casas da corte.
 
@@ -23,6 +23,9 @@
 
 ## Correções da mesa
 - T000005 (OOC do jogador, 2026-11-10): o corpo pela régua (cm, mãos) e pela proporção no corpo dela na ficha, NUNCA por objeto (fruta, odre, "cabeça de criança"); na prosa, a forma pelo olhar do Don (peso, como se move, o que o pano não resolve), sem número. Ninguém da casa fica NÃO (excepcional).
+- T000008 (o jogador, 2026-11-10): o Don CONVERSA. Toda fala que o jogador dá sai na boca dele, em travessão e em
+  parágrafo próprio, com a resposta da NPC em seguida, como em livro ou light novel; nunca «ele dita», «ele faz a
+  piada», «ele diz que ela está bonita». O ditado da carta é o Don falando as palavras, e a Mila escrevendo.
 - Sessão zero (decisões do jogador): as NPCs agem e o Don responde; sem travas de bonzinho; poligamia sem ciúme na casa dele.
 
 ## Trechos-exemplo reais
