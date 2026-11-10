@@ -20,6 +20,24 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "O príncipe respondeu ao convite por escrito, só com «Vou. Tenho dezenove.», selado com o sinete da Ala do Herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "via": "a resposta levada pelo menino da ala",
+      "id": "K0035",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
     }
   ]
 }

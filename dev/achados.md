@@ -19,6 +19,11 @@
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
 
+- 2026-11-10 · don_asura T000007 · **[DEV] o ⏳ checkpoint pede chat novo no primeiro turno de um chat novo** · O
+  `turn new` do T000007 acusou «169 KB de turno (teto 120) desde o último cursor» e mandou sugerir chat novo, mas a
+  conversa tinha acabado de começar: o peso era dos turnos da sessão zero (T000001–T000006, criação, feitos em outro
+  chat). O jogador estranhou. Esperado: o cursor gravado no fim da sessão zero zera a conta, ou turno `creation.*`
+  não pesa. Suspeito: `engine/memory.py` (a conta de KB perto de `checkpoint_kb`, ~l. 283–302).
 - 2026-11-10 · don_asura T000003–T000004 (corrigido no T000005) · **[DEV] o tamanho do peito com objeto passou depois
   da leva 124** · As 10 fichas da sessão zero saíram com fruta e utensílio no `chest.size` e no `build` («do tamanho de
   um melão grande», «pesado como um odre», «maçã», «pêssego»; a Beatriz com «cabeça de criança»), e o autor não

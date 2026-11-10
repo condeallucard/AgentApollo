@@ -115,6 +115,66 @@
         "day": 162000,
         "turn": "T000007"
       }
+    },
+    {
+      "belief": "Don dita a resposta ao convite da Condessa Beatriz, só «Vou. Tenho dezenove.»; Mila a escreve, sela com o sinete da ala e manda pelo menino da ala ao Palacete Whitestag",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0026",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Don brinca que no palacete pelo menos a comida é de graça e elogia a beleza da Mila; ela responde que se arrumou para ele desde a madrugada, que abriu o botão sozinha e que, quando ele quiser ver o resto, é só mandar uma vez",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Don entra no banho de mármore da ala; Nora testa a água com o cotovelo e com o decote, fecha a porta por dentro e diz que vai esfregar as costas dele e não sai; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo e o olha sem pressa",
+      "about": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0031",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
     }
   ]
 }

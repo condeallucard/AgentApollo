@@ -1,0 +1,200 @@
+{
+  "turn": "T000008",
+  "session": "S0001",
+  "base_revision": 7,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 485
+  },
+  "player_input": "Responda que vou, e que tenho dezenove. Nada mais. / Pelo menos é comida de graça né Mila? / Está bem bonita hoje, Mila parabéns. / Levantar e ir ao banho que Nora e Flora acabaram de encher.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Mila escreve «Vou. Tenho dezenove.», sela com o sinete da ala e manda pelo menino da ala. Responde à piada e ao elogio dizendo baixinho o que quer. No banho, Nora fecha a porta por dentro e quer entrar junto; Flora aquece a toalha contra o corpo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Responde ao elogio dizendo baixinho o que quer: se arrumou para ele, abriu o botão sozinha, e mostra o resto quando ele mandar uma vez; depois dobra a camisa dele e a aperta contra o rosto, sem parar porque ele vê",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "acesa, e mais depois do elogio"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Testa a água com o cotovelo e depois com o decote, fecha a porta do banho por dentro e desamarra o avental: vai esfregar as costas do príncipe e não sai",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "alegre e decidida",
+        "intentions": [
+          "Entrar no banho com o príncipe"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Espera do outro lado da banheira só de camisa de linho molhada, aquecendo a toalha contra o próprio ventre, e olha o príncipe de cima a baixo sem pedir desculpa",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "calada, com fome",
+        "intentions": [
+          "Que o príncipe a olhe com fome"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_beatriz",
+      "item": {
+        "belief": "O príncipe respondeu ao convite por escrito, só com «Vou. Tenho dezenove.», selado com o sinete da Ala do Herdeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "a resposta levada pelo menino da ala"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don dita a resposta ao convite da Condessa Beatriz, só «Vou. Tenho dezenove.»; Mila a escreve, sela com o sinete da ala e manda pelo menino da ala ao Palacete Whitestag",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro"
+    },
+    {
+      "type": "social",
+      "summary": "Don brinca que no palacete pelo menos a comida é de graça e elogia a beleza da Mila; ela responde que se arrumou para ele desde a madrugada, que abriu o botão sozinha e que, quando ele quiser ver o resto, é só mandar uma vez",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "importance": 5,
+      "location": "loc_ala_herdeiro"
+    },
+    {
+      "type": "social",
+      "summary": "Don entra no banho de mármore da ala; Nora testa a água com o cotovelo e com o decote, fecha a porta por dentro e diz que vai esfregar as costas dele e não sai; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo e o olha sem pressa",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "importance": 4,
+      "location": "loc_ala_herdeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_nora",
+      "npc_flora",
+      "npc_grande_sabio"
+    ],
+    "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don acaba de entrar; a banheira funda fumega. Nora fechou a porta por dentro e desamarra o avental para entrar e esfregar as costas dele; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo. Mila ficou no quarto, do outro lado da porta, depois de mandar a resposta à Condessa (Vou. Tenho dezenove.). Rei ao meio-dia; baile à noite; palacete amanhã à noite. O Grande Sábio gira no alto, perto da janelinha.",
+    "last_image": "No alto, perto da janelinha embaçada, o hexágono azul-pálido gira devagar no vapor. A luz dele não embaça."
+  },
+  "menu": {
+    "options": [
+      "— Pode entrar, Nora. Flora também: essa banheira cabe três.",
+      "Entrar na água sozinho e deixar que as duas esfreguem só de fora, da borda.",
+      "Já na água, perguntar às duas o que as criadas andam falando da corte e das casas desde que ele voltou (ler as casas).",
+      "Olhar a Flora sem pressa, a camisa colada, e perguntar há quanto tempo ela cuida dos banhos reais.",
+      "Perguntar ao Grande Sábio, em pensamento, o que o rei pode querer com ele ao meio-dia."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA escrivaninha pequena fica embaixo da janela, com tinteiro, areia e um maço de papel com o sol dos Asura na cabeça da folha. Mila se senta na beira da cadeira, molha a pena uma vez e espera, as costas retas.\n\nEle dita. Ela escreve as duas frases na letra miúda e firme de quem aprendeu a escrever já adulta, e não pergunta se é só isso. Joga areia na tinta, sopra, dobra, pinga a cera azul e aperta nela o sinete da ala, que tira do molho de chaves. Vai até a porta do corredor e diz três palavras para alguém que espera ali. Passos pequenos de menino somem correndo pela galeria.\n\nQuando ela volta, ele faz a piada da comida de graça. O canto da boca dela se mexe, pouco.\n\n— Na casa da Condessa ninguém come de graça, Alteza. — Ela devolve a pena ao tinteiro, alinhando com o papel. — Mas o vinho do ano do senhor deve valer a conta.\n\nEntão ele diz que ela está bonita hoje. Mila para no meio do quarto. A mão vai até o molho de chaves no cinto e fica ali, fechada sobre ele. Os olhos verde-escuros descem um instante e voltam, e a voz desce o meio tom de sempre, e mais um pouco.\n\n— Obrigada, Alteza. Eu me arrumei para o senhor desde a madrugada. — Ela não sorri. Fala como quem dá conta de uma tarefa. — Esse botão eu abri sozinha. Quando o senhor quiser ver o resto, é só mandar uma vez.\n\nEle se levanta. O dossel, que parecia alto, fica baixo de repente; a cabeça dele passa perto da sanefa, e o lençol escorrega para a cama. Mila pega a camisa de linho que ele largou na cadeira ontem à noite, dobra em quatro e aperta contra o rosto, de olhos fechados, respirando fundo. Não para porque ele está vendo.\n\nA porta do banho já está entreaberta, e o vapor sai por ela em fita. Lá dentro o mármore é branco com veio cinza, a banheira é funda e redonda, embutida no chão, e a água fumega com folhas de alecrim boiando. Cheira a lavanda e a óleo de rosa.\n\nNora está ajoelhada na borda: trinta e poucos anos, larga e corada, uma mulher que de pé deixa a cabeça na altura do peito dele. Está de mangas arregaçadas até acima do cotovelo, a touca torta e a frente do vestido azul escura de água. Ela mergulha o cotovelo nu, tira, e depois, sem pressa nenhuma, se inclina mais e mergulha o decote. Os seios largos e pesados de aldeia enchem o decote quadrado e se abre para os lados com o movimento, e a água escorre entre os dois quando ela se ergue rindo. Ela vê o príncipe parado na porta e solta uma risada alta, que tenta abafar com a mão e não consegue.\n\n— Meu príncipe! Está no ponto, eu testei com o melhor termômetro da casa.\n\nFlora está de pé do outro lado, beirando os quarenta anos, alta e magra, mais alta que a Nora, o alto da cabeça na altura do ombro dele, só com a camisa de linho fina dos banhos. O vapor colou o linho ao corpo inteiro: os ombros sardentos, a cintura reta, e os seios longos e pesados, grandes demais para o tronco estreito, desenhado sob o pano molhado até as pontas. Ela segura a toalha grossa dobrada contra o próprio ventre, com os dois braços, aquecendo o pano com o corpo. Os olhos cinza-azulados encaram o príncipe de cima a baixo, devagar, sem pedir desculpa.\n\n— A água está esperando o senhor, Alteza. — A voz grave falha no meio, um instante, e ela não disfarça.\n\n💗 Nora: d100 51 contra 30% → NÃO; trocado pelo autor para SIM na sessão zero\n💞 Nora: d100 29 → nota; trocado pelo autor para quer na sessão zero\n🌹 Nora: entrega, guarda nenhuma; trocado pelo autor para exibicionista na sessão zero\n💗 Flora: d100 43 contra 30% → NÃO; trocado pelo autor para SIM na sessão zero\n💞 Flora: d100 16 → quer\n🌹 Flora: carinhosa, guarda nenhuma; trocado pelo autor para fetiche na sessão zero\n\nNora se levanta, passa por ele roçando o ombro no braço dele e fecha a porta do banho por dentro. O trinco de ferro estala.\n\n— Pronto. Agora o senhor entra, que eu esfrego essas costas de espadachim. — Ela já desamarra o avental. — E nem adianta mandar a Nora sair, meu príncipe, que a Nora não sai.\n\nNo alto, perto da janelinha embaçada, o hexágono azul-pálido gira devagar no vapor. A luz dele não embaça. O Grande Sábio está calado.\n\n1. — Pode entrar, Nora. Flora também: essa banheira cabe três.\n2. Entrar na água sozinho e deixar que as duas esfreguem só de fora, da borda.\n3. Já na água, perguntar às duas o que as criadas andam falando da corte e das casas desde que ele voltou (ler as casas).\n4. Olhar a Flora sem pressa, a camisa colada, e perguntar há quanto tempo ela cuida dos banhos reais.\n5. Perguntar ao Grande Sábio, em pensamento, o que o rei pode querer com ele ao meio-dia.\n6. Outra ação (descreva)",
+  "revision_after": 8,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 500,
+    "label": "K450 Primavera 1, 08:20"
+  },
+  "assigned": {
+    "events": [
+      "E000010",
+      "E000011",
+      "E000012"
+    ],
+    "knowledge": [
+      "K0025",
+      "K0026",
+      "K0027",
+      "K0028",
+      "K0029",
+      "K0030",
+      "K0031",
+      "K0032",
+      "K0033",
+      "K0034",
+      "K0035"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T13:57:16+00:00",
+  "seal": "62bc043392db1aaffa271b46668ba1e00d68037c098e66ba2371097ca1181196"
+}

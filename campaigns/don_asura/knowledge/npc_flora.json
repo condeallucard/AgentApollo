@@ -1,0 +1,26 @@
+{
+  "holder": "npc_flora",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Don entra no banho de mármore da ala; Nora testa a água com o cotovelo e com o decote, fecha a porta por dentro e diz que vai esfregar as costas dele e não sai; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo e o olha sem pressa",
+      "about": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0034",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    }
+  ]
+}

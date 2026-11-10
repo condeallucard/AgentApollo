@@ -18,7 +18,7 @@
   "intentions": [
     "Acordar o príncipe na primeira manhã"
   ],
-  "mood": "acesa desde a madrugada",
+  "mood": "acesa, e mais depois do elogio",
   "trajectory": {
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -29,12 +29,10 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000007",
-    "decision": "Lê o convite inteiro, sem pôr nada de seu nas palavras da Condessa, curvada para a luz da janela ao lado da cabeceira; dobra o papel e oferece escrever a resposta como o príncipe ditar e mandar pelo menino da ala",
-    "uses_knowledge": [
-      "K0018"
-    ]
+    "turn": "T000008",
+    "decision": "Responde ao elogio dizendo baixinho o que quer: se arrumou para ele, abriu o botão sozinha, e mostra o resto quando ele mandar uma vez; depois dobra a camisa dele e a aperta contra o rosto, sem parar porque ele vê",
+    "uses_knowledge": []
   },
-  "static_decisions": 2,
-  "last_appearance_turn": "T000007"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000008"
 }

@@ -10,12 +10,20 @@
   ],
   "plan": null,
   "intentions": [
-    "Preparar o banho da primeira manhã com Nora"
+    "Que o príncipe a olhe com fome"
   ],
   "mood": "calada, com fome",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
     "oferece": "os óleos, a toalha quente e o corpo dela"
-  }
+  },
+  "wants_checked": 162000,
+  "last_decision": {
+    "turn": "T000008",
+    "decision": "Espera do outro lado da banheira só de camisa de linho molhada, aquecendo a toalha contra o próprio ventre, e olha o príncipe de cima a baixo sem pedir desculpa",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000008"
 }
