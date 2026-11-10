@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 125 FECHADA no main (140d62a3; suíte 859): os 3 achados [DEV] da dante (T000262: a troca do autor vence o dado do log no temperament_ops e no interest_ops; PORTRAIT_OFFICE só com o nome da marca, não o verbo; T000263: rumor_reach lê a rota gravada no outro povoado). OOC entregue ao autor no chat e em dev/ooc-pendente.md (refazer o alcance do R0011 num meta.retcon; o contorno da Magda acabou). Próximo: recado nº 41 do Designer ou achado novo da mesa.
-- **Escrito em:** 2026-11-09 23:48 UTC
+- **Próximo passo:** Levas 126 e 127 no branch claude/sharp-hamilton-phlddq, só código, sem o save (suíte 862), à espera do PR para o main. 126: o peito comparado a objeto recusado pelo BODY_MISSING. 127: o retomar não cai com op set edges <lista> (achado don_asura T000011). Também trazidos da mesa da don_asura: PC_SPEECH_INDIRECT e NIPPLE_AS_TIP/NIPPLE_UNDESCRIBED. .gitattributes recolhe o save de campanha no diff do PR. OOC da Sessão-Don em dev/ooc-pendente.md (enviado; nada a refazer na mesa). Os branches affectionate-cannon e quirky-faraday ficam obsoletos com este merge. Aberto: o checkpoint que pede chat novo no 1º turno (don_asura T000007). Próximo: PR deste branch, depois o achado do checkpoint ou o recado nº 41.
+- **Escrito em:** 2026-11-10 17:46 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

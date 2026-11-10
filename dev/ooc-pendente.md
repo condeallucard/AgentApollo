@@ -2,6 +2,37 @@
 
 > 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
+## don_asura: leva 127 (para a Sessão-Don)
+
+```
+OOC: o engine mudou (leva 127; responde ao achado [DEV] do T000011). Sem retcon de evento, nada a refazer na mesa.
+1. O `retomar` (e o `session review`) não cai mais com `op set relationships/<npc> edges <lista>`: a lista com a aresta para o PC conta como revisão, igual ao append. O T000011 (Flora e Nora) fica como está.
+2. O cursor da mesa já tinha sido escrito antes do erro; só a revisão da sessão se perdeu. Ao fechar (/salvar ou /sair), ela agora sai inteira: o 🎁 do E000003 (o dragão, rank S, sem recompensa marcada) e os 4 ganchos dos fios tocados.
+3. Para o engine novo chegar à mesa: git fetch origin claude/sharp-hamilton-phlddq && git merge origin/claude/sharp-hamilton-phlddq (traz também a leva 126: o peito comparado a objeto é recusado; as fichas da don_asura já estão pela régua desde o T000005).
+Siga a mesa de onde está; sirva o menu em aberto do T000011 igual.
+```
+
+## dante_silbern: leva 126 (para dar ao autor)
+
+```
+OOC: o engine mudou (leva 126; responde ao achado da don_asura: o peito comparado a objeto passava como régua). Sem retcon de evento.
+1. O peito na ficha (profile.chest e a frase do peito no build e no body) se mede pela régua (cm ou mãos) e pela proporção no corpo dela. «do tamanho de um melão», «pesado como um odre», «largas como um pires» são recusados (BODY_MISSING) na ficha nova, na tocada e na ficha antiga que aparece num turno fora de meta; o validate avisa.
+2. Na dante, 8 fichas têm objeto e travam o turno em que aparecerem: Anke (chest.size e build: tigela), Elin (chest.size: cântaro), Frida (chest.size e build: moringa), Greta (chest.areolae: pires), Gunda (chest.size e build: melão; chest.areolae: moeda), Liesel (chest.size: bilhas e corpete; chest.areolae: tigela e concha), Lotte (chest.size e build: laranja), Magda (chest.size: odre).
+Conserte as 8 agora, num turno de mesa, antes da próxima cena. Troque só o trecho do objeto: mantenha o grau e a medida que a ficha já tem; onde não há cm, dê a medida coerente com o grau e a proporção no corpo dela (ombros, costelas, tronco, cintura, a mão dela ou a de um homem). O resto da ficha fica igual; o build mantém a altura e a palavra do gosto onde já tem.
+python3 -m engine turn new dante_silbern --input "OOC: leva 126, o peito sem objeto" --type meta.config
+python3 -m engine turn add dante_silbern <<'FIM'
+op set npc_magda profile.chest.size "<o texto novo, pela régua>" --by gm --reason "leva 126: a régua, sem objeto"
+(uma linha op set por campo da lista acima: profile.chest.size, profile.chest.areolae ou profile.build)
+set resolution mesa
+set narrative "OOC: as fichas do peito pela régua (leva 126)."
+FIM
+python3 -m engine apply dante_silbern <o turno>
+python3 -m engine validate dante_silbern
+Se o turn add recusar uma ficha com BODY_MISSING, falta um campo dela (o chest e o build se consertam juntos). Depois, nenhum BODY_MISSING de objeto no validate.
+3. O TASTE_WORD_BARE pede «a régua ou a proporção», não mais «do tamanho de quê».
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## dante_silbern: leva 125 (dado ao autor em 2026-11-09)
 
 ```

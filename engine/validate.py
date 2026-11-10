@@ -240,7 +240,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             said = sorted({k for k, _ in bare_label(c, prof, taste)})
             if said:
                 rep.warn("TASTE_WORD_BARE", f"profile.{', '.join(said)} com o rótulo do gosto do PC ({', '.join(taste)}) sem a forma: "
-                                            f"o tamanho com comparação, o peso, como se move (rules/narration.json#portrait.grade_to_form)", where)
+                                            f"o tamanho pela régua ou pela proporção, o peso, como se move (rules/narration.json#portrait.grade_to_form)", where)
         chest = prof.get("chest")  # recado nº 38 B (rules/narration.json#portrait.chest)
         if chest is not None and not (isinstance(chest, dict) and set(chest) <= set(((u.rules("narration").get("portrait") or {})
                                                                                      .get("chest") or {}).get("fields") or {})

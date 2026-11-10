@@ -562,6 +562,12 @@ def session_open(c: Campaign) -> dict:
     return {"session": sid}
 
 
+def _edge_targets(value) -> set:
+    """O `to` da aresta (append) ou das arestas (set edges com a lista inteira: don_asura T000011)."""
+    edges = value if isinstance(value, list) else [value]
+    return {e.get("to") for e in edges if isinstance(e, dict)}
+
+
 def session_review(c: Campaign) -> dict:
     """Fim de sessão: o que ficou sem revisão — NPC com cena e vínculo parado (SM §32: sobe por cena), feito ou rumor do PC
     sem mudança de fama (SM §28). Só lista; o DM decide. Revisão do autor (2026-10-07): na klein_caelwyn o vínculo mudou 7
@@ -577,7 +583,7 @@ def session_review(c: Campaign) -> dict:
             f = str(s.get("file", ""))
             # "fica" = history com change 0; a aresta nova para o PC também é revisão (recado nº 22: Hilda, Frida e Rolf)
             if f.startswith("relationships/") and (re.search(r"bond|history", str(s.get("path", ""))) or (
-                    s.get("path") == "edges" and (s.get("value") or {}).get("to") == pc)):
+                    s.get("path") == "edges" and pc in _edge_targets(s.get("value")))):
                 moved.add(f.rsplit("/", 1)[-1][:-5])
             fame_moved = fame_moved or f == "world/fame.json"
         born.update((t.get("assigned") or {}).get("events", []) + (t.get("assigned") or {}).get("rumors", []))

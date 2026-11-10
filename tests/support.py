@@ -38,8 +38,8 @@ BODY = "pele clara, seios médios de aréolas rosadas e mamilos curtos, ventre l
 # e o peito pelas quatro perguntas, com o tamanho comparado (profile.chest; recado nº 38 B)
 _LIFESPAN = {k: v.get("lifespan_years") for k, v in json.loads((REPO / "universes/mushoku_tensei/rules/races.json")
                                                              .read_text(encoding="utf-8"))["races"].items() if isinstance(v, dict)}
-CHEST = {"shape": "redondos e altos (teste)", "size": "cada um do tamanho de uma maçã (teste)",
-         "areolae": "da largura de uma moeda de cobre, rosadas como a boca (teste)", "nipples": "curtos, rosados, sobem no frio (teste)"}
+CHEST = {"shape": "redondos e altos (teste)", "size": "cada um com uns 14 cm de lado a lado (teste)",
+         "areolae": "uns 4 cm, rosadas como a boca dela (teste)", "nipples": "curtos, rosados, sobem no frio (teste)"}
 START_DAY = 162000  # K450 Primavera 1 (preset mundo_pleno_v7)
 # pasta só dos sandboxes: no Windows, excluí-la do antivírus corta o exame de cada arquivo novo sem abrir o %TEMP% inteiro
 SANDBOXES = Path(tempfile.gettempdir()) / "rpg-testes"

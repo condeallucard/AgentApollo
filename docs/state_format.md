@@ -289,7 +289,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `profile.apparent_age` (número, só na raça com `lifespan_years` diferente do humano: a idade que o corpo mostra, "uns 25"
   na elfa de 120; aviso `APPARENT_AGE_MISSING`; a linha do NPC no `turn new` a mostra), `profile.body` (sob a roupa: pele,
   ventre, pelos; a pele sem marca também é resposta), `profile.chest` (`{shape, size, areolae, nipples}`: o peito pelas quatro
-  perguntas, o tamanho e as aréolas com comparação; na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
+  perguntas, o tamanho e as aréolas pela régua (cm ou mãos) e pela proporção no corpo dela, nunca por objeto (o
+  `BODY_MISSING` recusa, também na ficha antiga que aparece num turno fora de meta; `portrait.chest.her_body`); na NPC do filtro do `BODY_MISSING`; `rules/narration.json#portrait.chest`),
   `profile.temperament` e `profile.guard` (só o dado do engine grava, `rules/social.json#npc_temperament`, e só na NPC de
   um sexo do `profile.desire.attracted_to` do PC: fora dele, `TEMPERAMENT_OFF_RULE` pede `op remove`; o 🌹 e o 🫂 dizem o
   rótulo no gênero gramatical da ficha, `forms`: tímida, tímido; a NPC que já teve
