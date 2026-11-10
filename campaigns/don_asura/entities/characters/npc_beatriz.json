@@ -39,15 +39,15 @@
     },
     "unique": "Pergunta a idade exata de todo homem que lhe apresentam e anota numa caderneta de capa de marfim",
     "social_category": "elite_mortal",
-    "build": "1,72 m, corpo cheio e aristocrático, ombros largos e brancos, cintura apertada pelo espartilho, quadris largos; seios enormes, exagerados para o corpo dela, que o decote largo nos ombros mal segura: pesados, altos no espartilho, cada um do tamanho de uma cabeça de criança, e se movem a cada respiração",
+    "build": "1,72 m, corpo cheio e aristocrático, ombros largos e brancos, cintura apertada pelo espartilho a uns 62 cm, quadris largos; seios enormes, exagerados para o corpo dela, uns 27 cm de lado a lado cada um, que o decote largo nos ombros mal segura: pesados, altos no espartilho, passam da largura dos ombros vista de frente e se movem a cada respiração",
     "body": "Pele muito branca e lisa, com uma pinta escura no alto do seio esquerdo; ventre macio e um pouco arredondado; pelos louro-mel, aparados em triângulo",
     "chest": {
-      "shape": "pesados e de base larga, cada um do tamanho de um melão grande; no espartilho, altos e juntos num vale fundo; soltos, descem pesados, se abrem para os lados e balançam ainda depois que ela para",
-      "size": "extremos: cada um com uns 26 cm de lado a lado, pesado como um melão grande; ela manda alargar todos os corpetes",
-      "areolae": "largas, uns 9 cm, rosa-pálido, de borda suave",
-      "nipples": "grossos e rosados, que endurecem com o olhar de homem jovem"
+      "shape": "pesados e de base larga, que começam logo abaixo da clavícula; no espartilho, altos e juntos num vale de uns 10 cm de fundo; soltos, descem pesados até a cintura, se abrem para os lados e balançam ainda depois que ela para",
+      "size": "extremos, raros até entre as damas da corte: cada um com uns 27 cm de lado a lado e uns 16 cm de projeção, mais largo que duas mãos de homem abertas lado a lado; ela manda alargar todos os corpetes",
+      "areolae": "largas, uns 9 cm, rosa-pálido como a boca dela, de borda suave",
+      "nipples": "grossos, uns 1,5 cm, rosados, que endurecem com o olhar de homem jovem"
     },
-    "desire_match": "SIM",
+    "desire_match": "SIM (excepcional)",
     "pc_interest": "quer",
     "temperament": "libido_alta",
     "guard": "nenhuma"

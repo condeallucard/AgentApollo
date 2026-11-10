@@ -18,3 +18,12 @@
 > evidência: `dev/playtest/rodada3/atritos.jsonl` e `relatorio.md`. **Sem trava desde 2026-11-02** (decisão do
 > autor, `programa.md` §9): corrige-se já, com a auditoria conjunta do Dev e do Designer (`dev/recado-designer-1.md`).
 > O motor de instituição (levas 66 e 68) e o turno meta da cópia (`T000016`) estão em `dev/achados_feitos.md`.
+
+- 2026-11-10 · don_asura T000003–T000004 (corrigido no T000005) · **[DEV] o tamanho do peito com objeto passou depois
+  da leva 124** · As 10 fichas da sessão zero saíram com fruta e utensílio no `chest.size` e no `build` («do tamanho de
+  um melão grande», «pesado como um odre», «maçã», «pêssego»; a Beatriz com «cabeça de criança»), e o autor não
+  consegue ver nada nisso. Esperado: a régua (cm, mãos) e a proporção no corpo dela, como a leva 124 diz. Causa
+  provável: a 124 só tirou a sugestão do objeto; nada recusa o objeto, e o `TASTE_WORD_BARE` ainda pede «o tamanho com
+  comparação (do tamanho de quê)» no apply e no validate (o resto que o Designer já anotou), e o `comparison` aceita
+  «do tamanho de» e «como um» como régua. Suspeitos: `engine/portrait.py` (`check_taste`, `compared`, `chest_missing`),
+  `engine/validate.py` (o aviso `TASTE_WORD_BARE`), `rules/narration.json#portrait.comparison`.

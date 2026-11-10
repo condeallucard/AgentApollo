@@ -1,0 +1,400 @@
+{
+  "turn": "T000005",
+  "session": "S0001",
+  "base_revision": 4,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Sessão zero (OOC do autor): reroll do corpo de Vivienne e Cordelia; Mila e Beatriz SIM (excepcional); Nora, Flora, Dora, Clara e Solange rolam só entre SIM e SIM (excepcional); ninguém fica NÃO (excepcional); as fichas do peito sem objeto, pela régua e pela proporção (leva 124)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O autor troca os corpos na sessão zero: Mila e Beatriz SIM (excepcional); reroll de Vivienne e Cordelia; Nora, Flora, Dora, Clara e Solange rolam só entre SIM e SIM (excepcional); ninguém NÃO (excepcional); todo peito pela régua e pela proporção, sem objeto (leva 124)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d86",
+      "mode": "normal",
+      "dice": [
+        82
+      ],
+      "kept": 82,
+      "modifier": 0,
+      "total": 82,
+      "source": "engine",
+      "purpose": "💗 reroll vivienne_redbat",
+      "why": "pedido do autor (OOC): reroll do 💗 na chance da humana (improvavel, 30), sem a faixa NÃO (excepcional) (87–100); 1d86 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM, 26–30 SIM mas, 31–35 NÃO mas, 36–86 NÃO",
+      "log_id": "D000031",
+      "id": "r1"
+    },
+    {
+      "formula": "1d86",
+      "mode": "normal",
+      "dice": [
+        66
+      ],
+      "kept": 66,
+      "modifier": 0,
+      "total": 66,
+      "source": "engine",
+      "purpose": "💗 reroll cordelia_purplebull",
+      "why": "pedido do autor (OOC): reroll do 💗 na chance da humana (improvavel, 30), sem a faixa NÃO (excepcional) (87–100); 1d86 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM, 26–30 SIM mas, 31–35 NÃO mas, 36–86 NÃO",
+      "log_id": "D000032",
+      "id": "r2"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        22
+      ],
+      "kept": 22,
+      "modifier": 0,
+      "total": 22,
+      "source": "engine",
+      "purpose": "💗 reroll nora",
+      "why": "pedido do autor (OOC): reroll do 💗 só dentro do SIM da humana (improvavel, 30), sem o SIM mas; 1d25 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM",
+      "log_id": "D000033",
+      "id": "r3"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 0,
+      "total": 15,
+      "source": "engine",
+      "purpose": "💗 reroll flora",
+      "why": "pedido do autor (OOC): reroll do 💗 só dentro do SIM da humana (improvavel, 30), sem o SIM mas; 1d25 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM",
+      "log_id": "D000034",
+      "id": "r4"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        25
+      ],
+      "kept": 25,
+      "modifier": 0,
+      "total": 25,
+      "source": "engine",
+      "purpose": "💗 reroll dora",
+      "why": "pedido do autor (OOC): reroll do 💗 só dentro do SIM da humana (improvavel, 30), sem o SIM mas; 1d25 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM",
+      "log_id": "D000035",
+      "id": "r5"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "💗 reroll clara",
+      "why": "pedido do autor (OOC): reroll do 💗 só dentro do SIM da humana (improvavel, 30), sem o SIM mas; 1d25 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM",
+      "log_id": "D000036",
+      "id": "r6"
+    },
+    {
+      "formula": "1d25",
+      "mode": "normal",
+      "dice": [
+        21
+      ],
+      "kept": 21,
+      "modifier": 0,
+      "total": 21,
+      "source": "engine",
+      "purpose": "💗 reroll solange",
+      "why": "pedido do autor (OOC): reroll do 💗 só dentro do SIM da humana (improvavel, 30), sem o SIM mas; 1d25 lido na tabela do oráculo: 1–6 SIM (excepcional), 7–25 SIM",
+      "log_id": "D000037",
+      "id": "r7"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Dados do engine no T000005: Vivienne 1d86=82 → NÃO; Cordelia 1d86=66 → NÃO (sem a faixa NÃO excepcional, 87–100, por pedido do autor); Nora 1d25=22 → SIM; Flora 1d25=15 → SIM; Dora 1d25=25 → SIM; Clara 1d25=5 → SIM (excepcional); Solange 1d25=21 → SIM (1–6 excepcional, 7–25 SIM). Mila e Beatriz SIM (excepcional) por escolha do autor. Cassandra fica NÃO. As fichas de T000003 e T000004 tinham objeto no tamanho (melão, odre, maçã, pêssego): reescritas em cm, mãos e proporção no corpo de cada uma.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.build",
+      "value": "1,72 m, costas retas e ombros estreitos, cintura fina de uns 60 cm, quadris largos; seios exagerados para o corpo esguio dela, uns 26 cm de lado a lado cada um, mais largos que a caixa das costelas, altos e pesados, que o uniforme de lã ajustado de propósito não consegue tornar modestos: os botões do peito repuxam a cada respiração e balançam quando ela anda",
+      "reason": "retcon:autor: Mila SIM (excepcional), a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o uniforme; soltos, descem pesados até a altura dos últimos arcos das costelas, se abrem para os lados e balançam ainda um instante depois que ela para",
+        "size": "extremos para o corpo esguio dela: cada um com uns 26 cm de lado a lado e uns 15 cm de projeção, e duas mãos de homem abertas não cobrem um só; vestida, o peito passa da linha dos ombros vista de frente; ela já alargou a costura do uniforme três vezes",
+        "areolae": "largas, uns 8 cm, cor de canela clara, lisas e de borda nítida",
+        "nipples": "grossos, uns 1,5 cm, escuros, cor de canela torrada; endurecem quando o príncipe olha, e o uniforme não esconde"
+      },
+      "reason": "retcon:autor: Mila SIM (excepcional), a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor: Beatriz SIM (excepcional) por escolha do autor; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.build",
+      "value": "1,72 m, corpo cheio e aristocrático, ombros largos e brancos, cintura apertada pelo espartilho a uns 62 cm, quadris largos; seios enormes, exagerados para o corpo dela, uns 27 cm de lado a lado cada um, que o decote largo nos ombros mal segura: pesados, altos no espartilho, passam da largura dos ombros vista de frente e se movem a cada respiração",
+      "reason": "retcon:autor: Beatriz SIM (excepcional) por escolha do autor; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "pesados e de base larga, que começam logo abaixo da clavícula; no espartilho, altos e juntos num vale de uns 10 cm de fundo; soltos, descem pesados até a cintura, se abrem para os lados e balançam ainda depois que ela para",
+        "size": "extremos, raros até entre as damas da corte: cada um com uns 27 cm de lado a lado e uns 16 cm de projeção, mais largo que duas mãos de homem abertas lado a lado; ela manda alargar todos os corpetes",
+        "areolae": "largas, uns 9 cm, rosa-pálido como a boca dela, de borda suave",
+        "nipples": "grossos, uns 1,5 cm, rosados, que endurecem com o olhar de homem jovem"
+      },
+      "reason": "retcon:autor: Beatriz SIM (excepcional) por escolha do autor; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.desire_match",
+      "value": "SIM",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=22 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.build",
+      "value": "1,66 m, corpo largo e forte de mulher de aldeia, ombros redondos, braços cheios, cintura grossa, quadris largos; seios grandes e pesados, exagerados no decote quadrado, uns 21 cm de lado a lado cada um, baixos, que balançam a cada passo e a cada vez que ela se inclina",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=22 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "cheios e baixos, de base larga, um pouco caídos pelo próprio peso; quando ela se inclina, se abrem para os lados e enchem o decote inteiro",
+        "size": "grandes para o corpo largo dela: cada um com uns 21 cm de lado a lado e uns 12 cm de projeção; uma mão de homem aberta cobre pouco mais da metade de um",
+        "areolae": "largas, uns 7 cm, castanho-rosadas, mais escuras que a pele corada do colo, de borda irregular",
+        "nipples": "grossos, uns 1,2 cm, castanhos, que endurecem com o vapor do banho"
+      },
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=22 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.desire_match",
+      "value": "SIM",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=15 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.build",
+      "value": "1,74 m, corpo alto e magro de ossos longos, ombros retos, cintura sem curva, quadris estreitos; seios grandes e exagerados para a magreza dela, uns 20 cm de lado a lado cada um, caídos com a idade e pesados sob a lã de viúva, que a gola alta não consegue achatar",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=15 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "longos e caídos com a idade, de pele fina que mostra as veias; soltos, descem até a altura dos cotovelos dobrados e se separam para os lados do corpo estreito",
+        "size": "grandes demais para o tronco magro dela: cada um com uns 20 cm de lado a lado e uns 22 cm do alto do colo à ponta, quase da largura dela de costela a costela; uma mão de homem aberta não segura um inteiro",
+        "areolae": "largas, uns 7 cm, cor de pele queimada clara, um tom acima da pele dela, de borda apagada",
+        "nipples": "longos, uns 1,5 cm, claros, que endurecem quando a camisa molhada encosta neles"
+      },
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=15 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.desire_match",
+      "value": "SIM",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=25 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.build",
+      "value": "1,64 m, corpo cheio e forte de cozinheira, ombros largos, braços grossos, barriga redonda, quadris largos; seios enormes e pesados, uns 24 cm de lado a lado cada um, que o avental mal prende e que se movem quando ela sova a massa",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=25 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "redondos e pesados, de base larga, baixos sob o avental, descansando sobre a barriga; se movem inteiros quando ela sova a massa ou ri",
+        "size": "grandes até para o corpo cheio dela: cada um com uns 24 cm de lado a lado e uns 14 cm de projeção; duas mãos de homem juntas cobrem um só",
+        "areolae": "largas, uns 8 cm, castanho-escuras, mais escuras que a pele morena, de borda nítida",
+        "nipples": "grossos, uns 1,5 cm, escuros, cor de café"
+      },
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=25 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=5 → SIM (excepcional); a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.build",
+      "value": "1,58 m, corpo miúdo e delicado de mulher de 31 anos, ombros estreitos, cintura fina de uns 56 cm, quadris pequenos; seios exagerados para o corpo pequeno dela, uns 25 cm de lado a lado cada um, que transbordam do linho, pesados e altos, e que a corte inteira nota mesmo com o xale",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=5 → SIM (excepcional); a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o linho; soltos, descem pesados até a cintura fina e balançam a cada passo curto dela",
+        "size": "extremos para uma mulher de 1,58 m: cada um com uns 25 cm de lado a lado e uns 15 cm de projeção, mais largos juntos que os ombros dela; duas mãos de homem abertas não cobrem um só",
+        "areolae": "largas, uns 8 cm, cor de rosa-pálido, um tom acima da pele quase translúcida, macias",
+        "nipples": "grossos, uns 1,2 cm, claros, que marcam a camisola fina na luz da vela"
+      },
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=5 → SIM (excepcional); a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.desire_match",
+      "value": "SIM",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=21 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.build",
+      "value": "1,70 m, corpo esguio de bailarina madura, ombros finos, cintura fina, quadris estreitos; seios grandes e exagerados para o corpo de dançarina, uns 21 cm de lado a lado cada um, altos e firmes, que a seda negra colada mostra sem cuidado",
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=21 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e cheios, em gota, firmes ainda, separados por uns 3 cm de vale; soltos, descem pouco e balançam com o passo de dança",
+        "size": "grandes para o corpo esguio dela: cada um com uns 21 cm de lado a lado e uns 13 cm de projeção; uma mão de homem aberta cobre pouco mais da metade de um",
+        "areolae": "médias, uns 6 cm, castanho-escuras, mais escuras que a pele morena-dourada, lisas",
+        "nipples": "uns 1 cm, escuros, cor de ameixa"
+      },
+      "reason": "retcon:autor: reroll do 💗 só entre SIM e SIM (excepcional), 1d25=21 → SIM; a ficha pela régua e sem objeto (leva 124)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "redondos e altos, juntos pelo espartilho; soltos, firmes e pouco caídos, apontando para os lados",
+        "size": "médios para o corpo esguio dela: cada um com uns 15 cm de lado a lado e enche uma mão aberta",
+        "areolae": "pequenas, uns 3 cm, cor de rosa-chá, de borda nítida",
+        "nipples": "curtos e rosados, que endurecem com o frio e com a raiva"
+      },
+      "reason": "retcon:autor: o tamanho pela régua e sem objeto (leva 124); 💗 sem troca"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "pequenos e cônicos, altos, separados por um palmo; o espartilho os empurra juntos",
+        "size": "pequenos para o corpo macio dela: cada um com uns 11 cm de lado a lado e cabe inteiro na palma",
+        "areolae": "pequenas e claras, uns 2,5 cm, cor de pêssego, de borda suave",
+        "nipples": "pequenos e rosados, que quase somem quando ela está calma"
+      },
+      "reason": "retcon:autor: o tamanho pela régua e sem objeto (leva 124); 💗 sem troca (reroll pedido: 1d86=66 → NÃO)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "pequenos, altos e muito firmes, quase sem queda, apontando para cima",
+        "size": "pequenos para o corpo longo dela: cada um com uns 10 cm de lado a lado, menor que a mão dela",
+        "areolae": "pequenas, uns 3 cm, rosa-escuro, salpicadas de sardas em volta",
+        "nipples": "salientes e escuros, que marcam a seda fina sem ela se importar"
+      },
+      "reason": "retcon:autor: o tamanho pela régua e sem objeto (leva 124); 💗 sem troca (reroll pedido: 1d86=82 → NÃO)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 5,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T13:01:51+00:00",
+  "seal": "2285c370aafdebb42476700cfcc610116314fd7df4b4f7f0b763cef1a17625dd"
+}

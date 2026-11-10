@@ -19,13 +19,11 @@ da Magda; Nora, Flora, Clara, Dora, Solange e Beatriz com interesse 'quer' e a i
 - Fama e domínio seguem a regra normal (o jogador não quer trabalho de Dev). Nada de achado sem avisar o jogador.
 - Fio "a casa do herdeiro / espiã entre as criadas" foi RECUSADO pelo jogador. Reika não existe. Começa dentro de casa.
 
-## Corpos (o jogador vai querer mudar: PERGUNTAR na retomada, antes do creation.world)
-O engine rolou o corpo de cada NPC contra o gosto do Don; o jogador avisou que quer trocar. Mostrar esta lista e perguntar
-quais mudar e como. Troca = meta.retcon com reason 'retcon:autor: ...' em profile.desire_match + build + chest (molde do T000004).
-- Mila: SIM (excepcional), já fixado pelo autor (molde da Magda).
-- Beatriz: SIM pelo dado (enormes).
-- Cassandra, Cordelia, Vivienne, Nora, Flora, Dora: NÃO (pequenos ou médios).
-- Clara, Solange: NÃO (excepcional) (muito pequenos).
+## Corpos (FEITO no T000005, meta.retcon do autor)
+- Mila e Beatriz: SIM (excepcional) pelo autor. Clara: SIM (excepcional) pelo dado. Nora, Flora, Dora, Solange: SIM pelo
+  dado (reroll só entre SIM e SIM excepcional). Vivienne e Cordelia: NÃO pelo reroll. Cassandra: NÃO.
+- O autor não quer ninguém NÃO (excepcional). Todo tamanho pela régua (cm, mãos) e pela proporção no corpo dela, NUNCA por
+  objeto (fruta, odre): leva 124; o achado do porquê está em dev/achados.md (2026-11-10).
 
 ## creation.world (a fazer)
 - Eventos com `happened` (só em creation.*): nascimento com a Voz do Mundo (K430 outono 12, Palácio de Prata, Ars ouviu);
