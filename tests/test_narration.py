@@ -150,7 +150,7 @@ class NarrationAuditTest(SandboxCase):
         checks = self.audit(narrative=speech, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
         self.assertTrue(checks["NO_RECAP"] and checks["REGISTER"], checks)
         recap = f"Ana diz ao tio que ele pode cortar o dinheiro, que ela se vira sozinho.\n\n" + GOOD
-        self.assertFalse(self.audit(narrative=recap, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])["NO_RECAP"])
+        self.assert_refused("PC_SPEECH_INDIRECT", narrative=recap, menu=MENU, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
 
     def test_pc_speech_after_another_beat_names_the_speaker(self):
         """A fala longa do PC em batidas (policies/narration.md §1)
@@ -648,6 +648,16 @@ class NarrationAuditTest(SandboxCase):
         self.play(narrative=sun + end, **meet)
         self.assert_refused("PORTRAIT_COPY", narrative="Liesel volta. " + sun.split(". ", 1)[1] + end, **meet)
         self.play(narrative=dark + end, **meet)
+
+    def test_declared_pc_speech_is_direct_speech(self):
+        """O autor (don_asura T000008): «Don deveria conversar, não você dizer que ele ditou, ele fez a piada». Entrada com
+        vocativo ou aspas pede o PC falando em travessão (PC_SPEECH_INDIRECT); ação sem fala passa sem travessão."""
+        said = "Bom dia, Bruno. Me mostra esse rastro?"
+        self.assert_refused("PC_SPEECH_INDIRECT", player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
+                            narrative="Ele cumprimenta Bruno e pede o rastro.\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
+        self.play(player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
+                  narrative="— Bom dia, Bruno. Me mostra esse rastro?\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
+        self.play(player_input="sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
 
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30

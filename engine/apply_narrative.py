@@ -603,6 +603,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     looks = [m for m in introduced if m in here and m not in before] if c.meta.get("player_character") in here else []
     check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
     check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
+    check_pc_speech(c, turn, rep)  # a fala que o jogador deu vai em travessão (don_asura T000008)
     if _play_turn(turn):
         check_copy(c, turn, rep)  # o corpo reescrito a cada cena, sem a ficha nem a última cena (recado nº 40 B)
     from .narration import name_vocab, unregistered_names
@@ -767,6 +768,31 @@ def _in_scene(c: Campaign, turn: dict) -> set[str]:
     return set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or []) \
         | {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []
            if o.get("op") == "create" and str(o.get("file") or "").startswith("entities/characters/")}
+
+
+SPEECH_WORD = re.compile(r"[^\W\d_]{4,}")
+
+
+def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
+    """Fala declarada = discurso direto (policies/narration.md §1; o autor, don_asura T000008: «Don deveria conversar, não
+    você dizer que ele ditou, ele fez a piada»). A entrada com fala (aspas, travessão, ou o nome de alguém da mesa em
+    vocativo: «Bom dia, Mila.», «né Mila?») pede na prosa um parágrafo de travessão com 2+ palavras dela, fora os nomes.
+    shortcut: vocativo pela vírgula ou «?» junto do nome; fala sem nome nem aspas passa, troque por marca na entrada se
+    escapar de novo."""
+    said_text = str(turn.get("player_input") or "")
+    if not _play_turn(turn) or not said_text.strip():
+        return
+    names = {w for ch in c.characters().values() for w in re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))}
+    vocative = any(re.search(rf"(,\s*{re.escape(n)}\b|\b{re.escape(n)}\s*[,?])", said_text) for n in names)
+    if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
+        return
+    said = {w.lower() for w in SPEECH_WORD.findall(said_text)} - {n.lower() for n in names}
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or ""))]
+    spoken = {w.lower() for b in blocks if b.startswith("—") for w in SPEECH_WORD.findall(b)}
+    if len(said) >= 2 and len(said & spoken) < 2:
+        rep.error("PC_SPEECH_INDIRECT", "o jogador deu fala ao PC e a prosa não a traz em travessão: o PC diz, em parágrafo próprio "
+                                        "(— …), as palavras do jogador, nunca em resumo («ele agradece», «ele faz a piada») "
+                                        "(policies/narration.md §1)")
 
 
 def _play_turn(turn: dict) -> bool:

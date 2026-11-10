@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-10 · don_asura T000007–T000008 · **[DEV] a fala que o jogador deu saía em resumo** («Ele dita», «ele faz a
+  piada da comida de graça», «ele diz que ela está bonita») · A regra já estava no `policies/narration.md` §1, e o autor
+  conta que a corrige em toda campanha nova; nada a cobrava. Agora o apply recusa com `PC_SPEECH_INDIRECT`
+  (`apply_narrative.check_pc_speech`): entrada com aspas, travessão ou vocativo («Bom dia, Mila.», «né Mila?») pede um
+  parágrafo de travessão com 2+ palavras dela. O molde `_template/memory/narration_dna.md` já nasce com a linha. Teste em
+  `test_narration.py` (reprova no código antigo).
+
 - 2026-11-09 · dante_silbern T000262 (meta.config) · **[DEV] a troca do autor na guarda da Magda voltava ao dado do log
   na cena seguinte** · **leva 125**. O `temperament_ops` (e o `interest_ops`, com o mesmo defeito no `pc_interest`)
   comparava a ficha com o registro do `dice/log` e regravava o dado. Agora pula o NPC cujo caminho já teve troca do autor
