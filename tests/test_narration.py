@@ -421,6 +421,24 @@ class NarrationAuditTest(SandboxCase):
             self.play(narrative=GOOD.replace("A trilha some", f"Elsa passa pela {false}. A trilha some"), **scene)
         self.play(narrative=wet, content_flags=["exposicao"], **scene)
 
+    def test_nipple_is_named_with_its_color(self):
+        """O autor (don_asura T000009): «pontas grossas» não é descrição de mamilo. No corpo à mostra, a «ponta» junto do seio
+        sem nomear mamilo ou bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo leva a cor (NIPPLE_UNDESCRIBED)."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo até o ventre"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", menu=MENU,
+                     mentions=[PC, "npc_elsa"], content_flags=["exposicao"])
+        tip = GOOD.replace("A trilha some", "A blusa molhada de Elsa cola nos seios, e as pontas duras marcam o linho. A trilha some")
+        self.assert_refused("NIPPLE_AS_TIP", narrative=tip, **scene)
+        self.play(narrative=tip.replace("as pontas duras", "os mamilos duros"), **scene)
+        self.play(narrative=GOOD.replace("A trilha some", "Elsa fica na ponta dos pés. A trilha some"), **scene)
+        nude = dict(scene, content_flags=["nudez"])
+        bare = GOOD.replace("A trilha some", "Elsa tira a blusa: seios fartos, sardas no colo e no ventre, os mamilos grossos "
+                                             "endurecendo no frio. A trilha some")
+        self.assert_refused("NIPPLE_UNDESCRIBED", narrative=bare, **nude)
+        self.play(narrative=bare.replace("os mamilos grossos", "os mamilos grossos, rosados como as aréolas largas,"), **nude)
+
     def test_partial_exposure_shows_the_part_from_the_sheet_without_the_catalog(self):
         """Recado nº 36: 'exposicao' cobra o piso de 3 palavras do profile.body de quem fica exposto, não os 50% da 'nudez'
         (a cena da blusa mostra a parte que aparece, e a parte sai da ficha; portrait.prose: nunca catálogo)."""

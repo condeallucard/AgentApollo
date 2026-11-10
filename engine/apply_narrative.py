@@ -617,6 +617,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)
     _check_exposure_flagged(c, turn, rep, flags)
+    check_nipple_prose(c, turn, rep, flags)  # mamilo é mamilo, com cor, nunca só «ponta» (don_asura T000009)
     desire = flags & {"romance", "intimidade", "sexual", "nudez"}
     if desire or "exposicao" in flags:  # o corpo à mostra em parte também passa pela trava de idade e corpo (recado nº 36)
         intent = turn.get("intent") or {}
@@ -681,6 +682,30 @@ def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) ->
                                         f"o corpo à mostra em parte (pano molhado ou transparente, roupa rasgada) é 'exposicao', "
                                         f"que confere a idade e o profile.body de quem fica exposto (exposed) "
                                         f"(rules/narration.json#scene_altitude.exposure_words)")
+
+
+def check_nipple_prose(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """O autor (don_asura T000009: «pontas grossas» não é descrição de mamilo; saiu duas vezes): no corpo à mostra, a «ponta»
+    junto do seio ou da aréola sem nomear mamilo nem bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo nomeado leva a cor
+    perto, ao menos uma vez (NIPPLE_UNDESCRIBED). O resto (tamanho, tipo, sensibilidade) vem da ficha, pela regra
+    (rules/narration.json#scene_altitude.nipple). shortcut: a cor por radical no começo de palavra, na janela; troque por par mamilo–cor se
+    a cor de outra parte do corpo passar por ela."""
+    cfg = (c.universe.rules("narration").get("scene_altitude") or {}).get("nipple") or {}
+    text = str(turn.get("narrative") or "")
+    if not cfg or not text or not flags & {"nudez", "exposicao", "sexual", "intimidade"}:
+        return
+    low, win = R.fold(text), int(cfg.get("window", 160))
+    named = [m.start() for m in re.finditer(r"\bmamil|\bbicos?\b", low)]
+    near = [R.fold(w) for w in cfg.get("near_words") or []]
+    tips = [m.start() for m in re.finditer(rf"\b(?:{'|'.join(map(re.escape, cfg.get('tip_words') or []))})\b", low)]
+    if not named and any(any(w in low[max(0, i - win):i + win] for w in near) for i in tips):
+        rep.error("NIPPLE_AS_TIP", "a prosa chama o mamilo de «ponta»: nomeie mamilo ou bico, com a cor, o tamanho, o tipo, o "
+                                   "que faz ao endurecer e a sensibilidade da ficha (rules/narration.json#scene_altitude.nipple)")
+    color = re.compile(rf"\b(?:{'|'.join(re.escape(R.fold(w)) for w in cfg.get('color_stems') or [])})")  # início de palavra: «grossos» não é «ros»
+    if named and flags & {"nudez", "sexual", "intimidade"} and \
+            not any(color.search(low[max(0, i - win):i + win]) for i in named):
+        rep.error("NIPPLE_UNDESCRIBED", "o corpo nu mostra o mamilo sem a cor: ao menos uma vez, a cor com referência, e da "
+                                        "ficha o tamanho, o tipo e o que faz ao endurecer (rules/narration.json#scene_altitude.nipple)")
 
 
 def _has_line(text: str, mark: str, *words: str) -> bool:

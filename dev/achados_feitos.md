@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-10 · don_asura T000009 · **[DEV] o mamilo saía como «ponta grossa»** (Nora e Flora, duas vezes), sem cor,
+  tipo nem o que faz ao endurecer · Agora o apply recusa com `NIPPLE_AS_TIP` a «ponta» junto do seio ou da aréola sem
+  mamilo nem bico nomeado, e com `NIPPLE_UNDESCRIBED` o corpo nu que mostra o mamilo sem a cor
+  (`apply_narrative.check_nipple_prose`, `rules/narration.json#scene_altitude.nipple`). O campo `chest.nipples` da ficha
+  pede também o tipo e a sensibilidade. De quebra, o `narration.md` voltou ao orçamento (o commit do `PC_SPEECH_INDIRECT`
+  passou de 15000 bytes). Teste em `test_narration.py`.
+
 - 2026-11-10 · don_asura T000007–T000008 · **[DEV] a fala que o jogador deu saía em resumo** («Ele dita», «ele faz a
   piada da comida de graça», «ele diz que ela está bonita») · A regra já estava no `policies/narration.md` §1, e o autor
   conta que a corrige em toda campanha nova; nada a cobrava. Agora o apply recusa com `PC_SPEECH_INDIRECT`

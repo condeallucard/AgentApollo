@@ -79,7 +79,9 @@ direto e adulto possível DENTRO dos limites fixos.
   genérica quando o corpo já está nu é a mesma evasão que "vocês têm um
   momento íntimo". A nudez é concreta (forma, tamanho, pele, proporção,
   como o corpo se move), no registro sensual da light novel; o ato segue o
-  §1.1. O detalhe novo vai para a
+  §1.1. Mamilo é mamilo ou bico, nunca só «ponta»: cor, tamanho,
+  tipo (estufado, bico que estufa e endurece), o que faz ao endurecer (a
+  aréola franze junto) e a sensibilidade (`NIPPLE_AS_TIP`). O detalhe novo vai para a
   ficha no mesmo turno (`narration.md` §5) e a cena roda em beats, com o
   jogador conduzindo (`narration.md` §1-A).
   No registro: `content_flags: ["nudez"]` exige `profile.body` de cada NPC
