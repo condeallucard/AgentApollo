@@ -1,1 +1,7 @@
 * text=auto eol=lf
+
+# O save de campanha (turnos, fichas, conhecimento) entra recolhido no diff do PR do GitHub;
+# o molde e a campanha de exemplo são do Dev e aparecem.
+campaigns/** linguist-generated=true
+campaigns/_template/** -linguist-generated
+campaigns/demo_roa/** -linguist-generated

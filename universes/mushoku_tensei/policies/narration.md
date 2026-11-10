@@ -18,6 +18,11 @@
   palavras do jogador, com a reação de quem ouve entre elas e nenhuma fala
   nova do PC; a parte que volta depois da reação leva quem fala (nome ou
   gesto do PC). NPCs também conversam entre si.
+  É conversa de livro e de light novel: o leitor vê o PC falar, em
+  terceira pessoa, e não lê «ele dita», «ele faz a piada», «ele elogia»
+  (o autor, don_asura T000008). Entrada com fala (aspas, travessão,
+  vocativo) sem travessão do PC na prosa: o apply recusa
+  (`PC_SPEECH_INDIRECT`).
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,

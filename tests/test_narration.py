@@ -150,7 +150,7 @@ class NarrationAuditTest(SandboxCase):
         checks = self.audit(narrative=speech, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
         self.assertTrue(checks["NO_RECAP"] and checks["REGISTER"], checks)
         recap = f"Ana diz ao tio que ele pode cortar o dinheiro, que ela se vira sozinho.\n\n" + GOOD
-        self.assertFalse(self.audit(narrative=recap, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])["NO_RECAP"])
+        self.assert_refused("PC_SPEECH_INDIRECT", narrative=recap, menu=MENU, player_input=f'"{said}"', mentions=[PC, "npc_bruno"])
 
     def test_pc_speech_after_another_beat_names_the_speaker(self):
         """A fala longa do PC em batidas (policies/narration.md §1)
@@ -384,6 +384,20 @@ class NarrationAuditTest(SandboxCase):
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", marks=False)))
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full)))  # o body sem o peito
         self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full, chest=vague)))  # o tamanho sem comparação
+        # achado don_asura T000003: o objeto passava como régua («do tamanho de um melão», «pesado como um odre»)
+        melon = dict(CHEST, size="cada um com uns 26 cm de lado a lado, pesado como um odre de vinho cheio")
+        self.assertIn("BODY_MISSING", born("npc_elsa", sheet("npc_elsa", full, chest=melon)))
+        head = sheet("npc_elsa", full, chest=CHEST)
+        head["profile"]["build"] += "; seios enormes, cada um do tamanho de uma cabeça"
+        self.assertIn("BODY_MISSING", born("npc_elsa", head))
+        from engine.portrait import chest_objects
+        self.assertEqual(chest_objects(self.reopen(), {"chest": {"size": "menores que um ovo, do tamanho de uma pera"}}), ["ovo", "pera"])
+        self.assertEqual(chest_objects(self.reopen(), {"chest": {"size": "mais largo que um palmo aberto e pesado como um cântaro"}}),
+                         ["cantaro"])  # a Elin da dante: a segunda comparação da frase
+        self.assertEqual(chest_objects(self.reopen(), {"build": "1,58 m; seios mais largos que a caixa das costelas", "chest": {
+            "size": "uns 25 cm, maiores que a palma da mão dela, mais pesado do que parece",
+            "areolae": "largas como o fundo de uma tigela, rosadas como a parte de dentro do lábio",
+            "nipples": "grossos como a ponta do polegar"}}), ["tigela"])
         self.assertEqual(born("npc_elsa", sheet("npc_elsa", full, chest=CHEST)), [])
         self.assertEqual(born("npc_otto", sheet("npc_otto", sex="m")), [])  # fora do attracted_to
         self.assertEqual(born("npc_menina", sheet("npc_menina", birth=(445, "primavera", 1))), [])  # criança fora
@@ -404,6 +418,17 @@ class NarrationAuditTest(SandboxCase):
         fixed = self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[
             op("rules", "set", "entities/characters/npc_hans.json", "profile.chest", CHEST)])
         self.assertEqual(hans(fixed["warnings"]) + hans(validate_campaign(self.reopen()).warnings), [])
+        # a ficha antiga com objeto que aparece num turno recusa (achado don_asura: o aviso da dante ficou 2 levas sem conserto)
+        c = self.reopen()
+        sheet_h = c.character("npc_hans")
+        sheet_h["profile"]["chest"] = dict(CHEST, size="cada um do tamanho de um melão pequeno")
+        c.write_now("entities/characters/npc_hans.json", sheet_h)
+        self.assert_refused("BODY_MISSING", narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"])
+        self.assert_refused("BODY_MISSING", narrative=GOOD, menu=MENU, mentions=[PC, "npc_bruno"], scene={"present": [PC, "npc_hans"]})
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC, "npc_hans"]})  # o turno de mesa não cobra
+        self.assertTrue(hans(validate_campaign(self.reopen()).warnings))  # o validate avisa
+        self.play(narrative=GOOD, menu=MENU, mentions=[PC, "npc_hans"], state_changes=[  # o mesmo turno conserta
+            op("rules", "set", "entities/characters/npc_hans.json", "profile.chest.size", CHEST["size"])])
 
     def test_partial_exposure_in_the_prose_needs_its_flag(self):
         """Recado nº 36 (dante T000218: a blusa molhada com aréolas e mamilos e content_flags []): sem flag, o engine não
@@ -420,6 +445,24 @@ class NarrationAuditTest(SandboxCase):
         for false in ("pedra nua", "ombro nu", "cortina transparente"):  # a lista larga fica fora
             self.play(narrative=GOOD.replace("A trilha some", f"Elsa passa pela {false}. A trilha some"), **scene)
         self.play(narrative=wet, content_flags=["exposicao"], **scene)
+
+    def test_nipple_is_named_with_its_color(self):
+        """O autor (don_asura T000009): «pontas grossas» não é descrição de mamilo. No corpo à mostra, a «ponta» junto do seio
+        sem nomear mamilo ou bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo leva a cor (NIPPLE_UNDESCRIBED)."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo até o ventre"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", menu=MENU,
+                     mentions=[PC, "npc_elsa"], content_flags=["exposicao"])
+        tip = GOOD.replace("A trilha some", "A blusa molhada de Elsa cola nos seios, e as pontas duras marcam o linho. A trilha some")
+        self.assert_refused("NIPPLE_AS_TIP", narrative=tip, **scene)
+        self.play(narrative=tip.replace("as pontas duras", "os mamilos duros"), **scene)
+        self.play(narrative=GOOD.replace("A trilha some", "Elsa fica na ponta dos pés. A trilha some"), **scene)
+        nude = dict(scene, content_flags=["nudez"])
+        bare = GOOD.replace("A trilha some", "Elsa tira a blusa: seios fartos, sardas no colo e no ventre, os mamilos grossos "
+                                             "endurecendo no frio. A trilha some")
+        self.assert_refused("NIPPLE_UNDESCRIBED", narrative=bare, **nude)
+        self.play(narrative=bare.replace("os mamilos grossos", "os mamilos grossos, rosados como as aréolas largas,"), **nude)
 
     def test_partial_exposure_shows_the_part_from_the_sheet_without_the_catalog(self):
         """Recado nº 36: 'exposicao' cobra o piso de 3 palavras do profile.body de quem fica exposto, não os 50% da 'nudez'
@@ -648,6 +691,16 @@ class NarrationAuditTest(SandboxCase):
         self.play(narrative=sun + end, **meet)
         self.assert_refused("PORTRAIT_COPY", narrative="Liesel volta. " + sun.split(". ", 1)[1] + end, **meet)
         self.play(narrative=dark + end, **meet)
+
+    def test_declared_pc_speech_is_direct_speech(self):
+        """O autor (don_asura T000008): «Don deveria conversar, não você dizer que ele ditou, ele fez a piada». Entrada com
+        vocativo ou aspas pede o PC falando em travessão (PC_SPEECH_INDIRECT); ação sem fala passa sem travessão."""
+        said = "Bom dia, Bruno. Me mostra esse rastro?"
+        self.assert_refused("PC_SPEECH_INDIRECT", player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
+                            narrative="Ele cumprimenta Bruno e pede o rastro.\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
+        self.play(player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
+                  narrative="— Bom dia, Bruno. Me mostra esse rastro?\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
+        self.play(player_input="sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
 
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30

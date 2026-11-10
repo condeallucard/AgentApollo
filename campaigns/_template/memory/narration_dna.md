@@ -11,6 +11,8 @@
 
 ## Maneirismos de formatação
 (como falas aparecem, como updates mecânicos são exibidos, como o menu é construído)
+- Padrão de toda mesa (policies/narration.md §1): o PC conversa. A fala que o jogador dá vai em travessão,
+  na boca do PC, um parágrafo por fala, com o NPC respondendo; nunca «ele dita», «ele faz a piada».
 
 ## Vozes
 (ver profile.voice de cada NPC; aqui, o padrão do narrador)
