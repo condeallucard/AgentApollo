@@ -1,0 +1,19 @@
+{
+  "npc": "npc_clara",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o príncipe olhe, e depois que a chame",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "quieta e acesa",
+  "trajectory": {
+    "procura": "o olhar do príncipe: servir o quarto à noite de camisola fina, pôr a vela onde ele vai olhar, deixar o xale cair",
+    "evita": "ser mandada embora por ser vista",
+    "oferece": "o vinho da noite, as velas e o silêncio"
+  }
+}

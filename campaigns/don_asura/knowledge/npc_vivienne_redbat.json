@@ -1,0 +1,22 @@
+{
+  "holder": "npc_vivienne_redbat",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "A tia, a Consorte Cassandra, quer que ela tenha a primeira dança do herdeiro no baile de hoje e que a noite acabe com ele na cama dela",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_cassandra_redbat",
+      "id": "K0064",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "npc": "npc_rei_aldric",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Um herdeiro que segure Asura depois dele",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Segurar as grandes casas em equilíbrio",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Chamar o herdeiro ao meio-dia"
+  ],
+  "mood": "frio e atento",
+  "trajectory": {
+    "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
+    "evita": "escolher lado na sucessão antes da hora",
+    "oferece": "audiência, o conselho e o peso da Coroa"
+  },
+  "last_appearance_turn": "T000006"
+}

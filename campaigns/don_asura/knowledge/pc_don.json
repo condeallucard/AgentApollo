@@ -1,0 +1,364 @@
+{
+  "holder": "pc_don",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No primeiro choro do príncipe herdeiro, uma voz sem dono soa sobre o Palácio de Prata e sobre Ars inteira: «Informe: nasceu o Soberano». A cidade passa a chamá-lo de Príncipe Anunciado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000001",
+      "confidence": "high",
+      "id": "K0005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Aos 15 anos, o príncipe herdeiro sai do Palácio de Prata para a Guilda de Aventureiros, e a corte chama de escândalo",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000002",
+      "confidence": "high",
+      "id": "K0010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Uma voz sem dono soa sobre o continente central: «Informe: o Soberano abateu o Dragão Vermelho ancião da passagem». A passagem que o dragão fechava está aberta",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000003",
+      "confidence": "high",
+      "id": "K0012",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "A sede da Guilda de Aventureiros em Millishion entrega a Don o cartão Rank S, pelo dragão da passagem",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000004",
+      "confidence": "high",
+      "id": "K0013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Don volta a Ars depois de quatro anos, de noite, e dorme na Ala do Herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000006",
+      "confidence": "high",
+      "id": "K0017",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000006"
+      }
+    },
+    {
+      "belief": "Mila lê em voz alta para o Don o convite da Condessa Beatriz Whitestag: uma noite para pouca gente no Palacete Whitestag amanhã à noite, com um vinho do ano em que ele nasceu e o jardim de inverno; ela quer ouvir a idade dele da boca dele, pede que venha só e escreve que mandou o convite antes de todas as outras casas",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000009",
+      "confidence": "high",
+      "id": "K0022",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000007"
+      }
+    },
+    {
+      "belief": "Don dita a resposta ao convite da Condessa Beatriz, só «Vou. Tenho dezenove.»; Mila a escreve, sela com o sinete da ala e manda pelo menino da ala ao Palacete Whitestag",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000010",
+      "confidence": "high",
+      "id": "K0026",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Don brinca que no palacete pelo menos a comida é de graça e elogia a beleza da Mila; ela responde que se arrumou para ele desde a madrugada, que abriu o botão sozinha e que, quando ele quiser ver o resto, é só mandar uma vez",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000011",
+      "confidence": "high",
+      "id": "K0029",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "Don entra no banho de mármore da ala; Nora testa a água com o cotovelo e com o decote, fecha a porta por dentro e diz que vai esfregar as costas dele e não sai; Flora, só de camisa de linho colada pelo vapor, aquece a toalha contra o corpo e o olha sem pressa",
+      "about": [
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000012",
+      "confidence": "high",
+      "id": "K0031",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000008"
+      }
+    },
+    {
+      "belief": "No banho, Don olha a Flora sem pressa pela camisa de linho molhada e ela se deixa olhar e diz que ele pode olhar; Don manda a Nora esfregá-lo, se despe e entra na água; Nora se despe, entra atrás dele e esfrega as costas dele",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000013",
+      "confidence": "high",
+      "id": "K0037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "Na água, Don pergunta o que as criadas falam; Nora conta a fofoca da copa sobre a volta dele, sobre Gustav e a nobreza velha nos aposentos da Consorte Cassandra e sobre Cordelia e Vivienne no baile; Flora conta que a Igreja em Ars está dividida sobre ele e a Voz; Flora aquece o óleo de rosa nas mãos e diz que, quando a Nora acabar as costas, a frente dele é dela",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000014",
+      "confidence": "high",
+      "id": "K0041",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000009"
+      }
+    },
+    {
+      "belief": "No banho trancado da Ala do Herdeiro, Don tem relação com a Flora e a Nora, as duas adultas, que consentem e tomam a iniciativa; Flora conta que nunca tinha chegado ao prazer com ninguém e jura pelo anel de ferro do marido que o que aconteceu fica na água; Nora diz que quer de novo hoje à noite, depois do baile, e amanhã",
+      "about": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora"
+      ],
+      "source": "witnessed",
+      "event": "E000015",
+      "confidence": "high",
+      "id": "K0048",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "No banho, Nora manda a Mila descer à rouparia buscar a roupa do gabinete do rei; Mila obedece e avisa que, quando voltar, a chave da ala fica com ela",
+      "about": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000016",
+      "confidence": "high",
+      "id": "K0051",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Às 9h50, Don sai da água; Flora o espera com a toalha quente, Nora o apressa para o rei e diz que hoje à noite quem chama é ela; Mila volta com a roupa e para do outro lado da porta trancada, sem bater",
+      "about": [
+        "pc_don",
+        "npc_flora",
+        "npc_nora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000017",
+      "confidence": "high",
+      "id": "K0057",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "O Grande Sábio, sem pedido, avisa o Don de que a Mila está do outro lado da porta há quarenta segundos com a roupa, sem bater",
+      "about": [
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000018",
+      "confidence": "high",
+      "id": "K0061",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000011"
+      }
+    },
+    {
+      "belief": "Don promete a Nora e Flora que vai tentar ir ao banho com elas hoje à noite, que não as esquece e que não vão esperar muito; Nora diz que a água vai estar quente de qualquer jeito e que o busca no baile se for preciso; Flora diz que vai esquentar a toalha mesmo assim",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000019",
+      "confidence": "high",
+      "id": "K0066",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "Don destranca a porta do banho; Mila o vê de toalha com a Nora e a Flora nuas atrás, diz que a chave da ala ficou com ela e o veste, peça por peça, com a roupa do gabinete do rei",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000020",
+      "confidence": "high",
+      "id": "K0072",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    },
+    {
+      "belief": "O herdeiro foi visto pelos corredores da ala do rei de manhã, a caminho do gabinete, uma hora e meia antes da hora marcada",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000021",
+      "confidence": "high",
+      "id": "K0075",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000013"
+      }
+    }
+  ]
+}

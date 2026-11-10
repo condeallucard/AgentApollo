@@ -1,0 +1,35 @@
+{
+  "from": "npc_gustav",
+  "edges": [
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a mãe lhe dê o trono",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rei_aldric",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Ser escolhido",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "O irmão fora do caminho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

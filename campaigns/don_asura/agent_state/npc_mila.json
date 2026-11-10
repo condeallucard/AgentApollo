@@ -1,0 +1,40 @@
+{
+  "npc": "npc_mila",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser do príncipe, inteira",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ter as chaves da casa dele para sempre",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Guardar a chave da ala e ter a ala pronta para a volta do príncipe"
+  ],
+  "mood": "acesa, com a chave da ala",
+  "trajectory": {
+    "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
+    "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
+    "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
+  },
+  "wants_checked": 162000,
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000013",
+    "decision": "Vê as duas nuas no banho, não muda o rosto, avisa que a chave da ala ficou com ela, veste o príncipe pela ordem dele e pede que ele peça sempre assim, uma vez só; aperta a toalha contra o rosto antes de guardar",
+    "uses_knowledge": [
+      "K0076"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000013"
+}

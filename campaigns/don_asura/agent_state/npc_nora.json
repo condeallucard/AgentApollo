@@ -1,0 +1,29 @@
+{
+  "npc": "npc_nora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "O príncipe no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ter a água quente à noite e buscar o príncipe no baile se ele demorar"
+  ],
+  "mood": "contente e decidida",
+  "trajectory": {
+    "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
+    "evita": "perder a vez para as outras",
+    "oferece": "o banho, a roupa de cama e as fofocas da casa"
+  },
+  "wants_checked": 162000,
+  "last_decision": {
+    "turn": "T000013",
+    "decision": "Ri do 'tentar' e diz que a água vai estar quente de qualquer jeito e que busca o príncipe no baile se for preciso",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000013"
+}

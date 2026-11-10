@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "id": "don_asura",
+  "title": "O Príncipe Anunciado",
+  "universe": "mushoku_tensei",
+  "preset": "mundo_pleno_v7",
+  "status": "active",
+  "revision": 13,
+  "player_character": "pc_don",
+  "config": {
+    "origin": "reincarnated_with_patron",
+    "background": {
+      "previous_life": "Engenheiro civil de 37 anos, gerente de obra numa construtora grande; autodidata em tudo (elétrica, metalurgia, química de bancada, programação, história militar), por livros, vídeos e teimosia; muito trabalho e ninguém em casa. Morreu numa calçada em frente à obra, esfaqueado por um assaltante depois de empurrar para trás um engenheiro novo da equipe e a noiva dele; sangrando no frio, pensou 'queria entender tudo' e 'não queria morrer sozinho', e uma voz respondeu as duas coisas",
+      "profile": "generalista",
+      "domains": [
+        "engenharia e construção",
+        "ciência e indústria",
+        "gestão de gente e logística",
+        "estratégia militar"
+      ],
+      "domain_skills": {
+        "engenharia e construção": [
+          "investigacao",
+          "conhecimento"
+        ],
+        "ciência e indústria": [
+          "conhecimento",
+          "investigacao"
+        ],
+        "gestão de gente e logística": [
+          "persuasao",
+          "intuicao"
+        ],
+        "estratégia militar": [
+          "conhecimento",
+          "intimidacao"
+        ]
+      }
+    },
+    "starting_power": "overpower",
+    "travel": "drasticamente_reduzido",
+    "patron": {
+      "id": "npc_grande_sabio",
+      "name": "Grande Sábio",
+      "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
+      "personality": "exato e mecânico no começo ('Resposta:', 'Informe:', 'Confirmado.'); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "why_this_soul": "viu tudo o que existe em todos os dados e nunca sentiu nada; a primeira alma que, morrendo, pediu ao mesmo tempo para entender e para não ficar sozinha; o deus que sabe tudo quer aprender a segunda coisa com ela",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "análise, cálculo e conselho o tempo todo, sempre que o Don pergunta; a Voz do Mundo anuncia os marcos dele, com o alcance pelo tamanho do marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado; milagre direto só na morte verdadeira ou no clímax",
+      "revealed_to": []
+    },
+    "supreme_gifts": [
+      "grande_sabio",
+      "absorcao_mana_ambiente",
+      "predador"
+    ],
+    "blessings": [
+      "corpo_de_lenda",
+      "crescimento_acelerado",
+      "protecao_do_patrono",
+      "auge_eterno",
+      "linguas_desatadas",
+      "aura_do_soberano"
+    ],
+    "heritage": "on",
+    "pace": "acelerado_total",
+    "difficulty": "alta",
+    "content": {
+      "themes": {
+        "slavery": "present",
+        "violence": "present",
+        "tragedy": "present",
+        "desire_price": "present",
+        "poverty": "present",
+        "crime": "present",
+        "prejudice": "present",
+        "sickness": "present",
+        "ecchi": "present"
+      }
+    },
+    "language": "pt-BR",
+    "offline_time": "none",
+    "npc_initiative_every_turns": 3
+  },
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000013"
+  },
+  "counters": {
+    "turn": 14,
+    "event": 22,
+    "knowledge": 77,
+    "fact": 6,
+    "rumor": 4,
+    "memory": 6
+  },
+  "last_checkpoint": null,
+  "sealed_from": "T000001"
+}

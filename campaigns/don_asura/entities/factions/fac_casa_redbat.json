@@ -1,0 +1,19 @@
+{
+  "id": "fac_casa_redbat",
+  "canon_ref": null,
+  "name": "Casa Redbat",
+  "kind": "casa",
+  "sovereignty": {
+    "kind": "vassala",
+    "of": "fac_coroa_asura"
+  },
+  "agenda": "Gustav no trono; o herdeiro morto ou desonrado antes da coroação de maioridade, no verão",
+  "resources": [],
+  "members": [
+    "npc_cassandra_redbat",
+    "npc_vivienne_redbat",
+    "npc_gustav"
+  ],
+  "clocks": [],
+  "leader": "npc_cassandra_redbat"
+}

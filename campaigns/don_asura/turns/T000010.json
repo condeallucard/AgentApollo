@@ -1,0 +1,84 @@
+{
+  "turn": "T000010",
+  "session": "S0001",
+  "base_revision": 9,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 520
+  },
+  "player_input": "OOC: mamilo não é «ponta grossa»: cor, tamanho, tipo, o que faz ao endurecer e a sensibilidade",
+  "intent": {
+    "type": "meta.ledger",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC do autor: o mamilo na ficha e na prosa leva cor, tamanho, tipo, o que faz ao endurecer e a sensibilidade"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.chest.nipples",
+      "value": "grossos e curtos, uns 1,2 cm, castanho-escuros, um tom mais escuros que as aréolas castanho-rosadas; do tipo estufado: em repouso, aréola e mamilo fazem juntos um montinho macio e inchado; quando endurecem (vapor, frio, toque), a aréola se contrai e franze em volta e o mamilo se ergue firme e saliente; muito sensíveis: ela ri e prende o fôlego quando o pano roça",
+      "reason": "autor: mamilo com tipo e sensibilidade (OOC depois do T000009)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.chest.nipples",
+      "value": "longos, uns 1,5 cm, claros, de um rosa-bege um tom acima das aréolas cor de pele queimada clara; bico comum e comprido, macio e meio deitado em repouso; quando a camisa molhada encosta ou alguém olha, a aréola se franze e encolhe e o bico se alonga, rígido, marcando o pano; sensíveis ao frio e ao olhar, e a voz dela falha quando são tocados",
+      "reason": "autor: mamilo com tipo e sensibilidade (OOC depois do T000009)"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.chest.nipples",
+      "value": "grossos, uns 1,5 cm, cor de canela torrada, mais escuros que as aréolas de canela clara; bico comum e cheio, que em repouso fica arredondado e liso; endurecem quando o príncipe olha: a aréola lisa se contrai e enruga em volta e o bico salta, duro, e o uniforme não esconde; sensíveis ao toque e ao olhar dele, e ela não disfarça",
+      "reason": "autor: mamilo com tipo e sensibilidade (OOC depois do T000009)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 10,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 520,
+    "label": "K450 Primavera 1, 08:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T14:54:50+00:00",
+  "seal": "056c040fa323f04c021ddd0b74d222c45a0c2e4168e2fecd6201c86a4d74f5c1"
+}

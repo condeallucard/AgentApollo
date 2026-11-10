@@ -1,0 +1,9 @@
+{
+  "id": "npc_rainha_isolde",
+  "kind": "npc",
+  "status": "alive",
+  "stub": true,
+  "profile": {
+    "name": "Rainha Isolde Asura, nascida Bluewolf"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "from": "npc_vivienne_redbat",
+  "edges": [
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Servir a tia",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o primo ganhe",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "A cama dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "npc_cordelia_purplebull",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Cordelia Purplebull",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 427,
+      "season": "verao",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Lady Cordelia"
+    ],
+    "appearance": "Vinte e dois anos, rosto redondo de boneca bem pintada, boca pequena e cheia, olhos castanho-mel grandes, cabelo castanho-dourado em cachos longos até o meio das costas, presos de um lado só",
+    "marks": [
+      "um sorriso ensaiado que sobe um dente a mais do lado esquerdo",
+      "uma fita púrpura amarrada no pulso, que ela solta quando está nervosa"
+    ],
+    "outfit": "vestido de corte de seda lilás com decote de corte baixo, renda creme nas mangas, colar de pérolas de três voltas, sapatos de cetim",
+    "personality": "Treinada para agradar e seduzir; obediente ao pai por fora, curiosa e solitária por dentro; ainda não sabe o que quer quando ninguém está mandando",
+    "voice": "Doce e ensaiada, ri na hora certa; quando esquece o ensaio, fala rápido e baixo",
+    "background": "Filha única do Grão-Chanceler Darius Purplebull, criada na corte para casar no topo; o pai a mandou ao príncipe herdeiro na primeira semana da volta dele",
+    "wants": "Por ordem do pai, a cama do príncipe e, depois, o casamento; por ela mesma, ainda não sabe",
+    "wound": "Nunca escolheu nada sozinha",
+    "topics": [
+      "os bailes da corte",
+      "as ordens do pai",
+      "música de harpa"
+    ],
+    "stance": {
+      "admira": "quem pergunta o que ela quer",
+      "teme": "decepcionar o pai"
+    },
+    "unique": "Toca harpa melhor do que qualquer um sabe, e só quando acha que está sozinha",
+    "social_category": "profissional",
+    "parents": [
+      "npc_darius_purplebull"
+    ],
+    "build": "1,62 m, corpo macio e miúdo de moça de corte, ombros redondos, cintura apertada pelo espartilho, quadris cheios, seios pequenos que o decote baixo tenta fazer parecer maiores",
+    "body": "Pele clara e rosada, macia como a de quem nunca trabalhou, sardas leves nos ombros; ventre liso e macio; pelos castanho-dourados, aparados curtos",
+    "chest": {
+      "shape": "pequenos e cônicos, altos, separados por um palmo; o espartilho os empurra juntos",
+      "size": "pequenos para o corpo macio dela: cada um com uns 11 cm de lado a lado e cabe inteiro na palma",
+      "areolae": "pequenas e claras, uns 2,5 cm, cor de pêssego, de borda suave",
+      "nipples": "pequenos e rosados, que quase somem quando ela está calma"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "nota",
+    "temperament": "entrega",
+    "guard": "nenhuma"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

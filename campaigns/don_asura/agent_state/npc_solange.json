@@ -1,0 +1,19 @@
+{
+  "npc": "npc_solange",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Uma noite com o Príncipe Anunciado, e que Ars inteira saiba",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "segura e paciente",
+  "trajectory": {
+    "procura": "o príncipe: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
+    "evita": "pressa: quem corre paga mais",
+    "oferece": "o salão, o vinho e os segredos da nobreza"
+  }
+}
