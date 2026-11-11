@@ -5,7 +5,7 @@
 ## Mesas: leva 129 (proposto; só usar após revisão e integração da branch)
 
 ```
-OOC: após a revisão e integração da leva 129, use caminhos relativos à campanha nas operações de estado: caminhos com drive Windows passam a ser recusados com PATH_ESCAPE. Citações de NPC somente nas linhas 🔮/⚙️/🎲, como nas opções do menu, deixam de contar como aparição; continue registrando aparições reais na prosa e nos eventos. Isso também vale para o patrono. A correção vale daqui em diante, sem alterar os registros anteriores. A resolução da raiz fica em cache, acompanhando RPG_ROOT e o diretório atual quando necessário, sem mudança de regras. O fluxo do Dev está em dev/fluxo-da-leva.md. Siga a cena de onde está e sirva o menu em aberto igual.
+OOC: Leva 129 no engine. Citar um NPC só nas linhas 🔮/⚙️/🎲 (como no menu) não conta mais como aparição e não grava last_appearance_turn, inclusive do patrono; aparição real continua sendo a prosa ou o evento. Em state_changes, caminho com drive do Windows (C:/...) agora é recusado com PATH_ESCAPE: use sempre o caminho relativo à campanha. Nada a aplicar na campanha. Sirva o menu em aberto igual.
 ```
 
 ## don_asura: leva 128 (para a Sessão-Don)

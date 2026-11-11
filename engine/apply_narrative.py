@@ -405,7 +405,7 @@ def _said(c: Campaign, turn: dict, who: str) -> tuple[bool, bool]:
     p = (c.character(who) or {}).get("profile") or {}
     names = [n for n in [re.split(r"[\s,(]", p.get("name") or "")[0], *(p.get("aliases") or [])] if n]
     lines = (turn.get("narrative") or "").splitlines()
-    cited = lambda s: re.match(r"\s*\d\.\s", s) or s.lstrip(" `>*-_").startswith(("🔮", "⚙️", "🎲"))  # noqa: E731
+    cited = lambda s: re.match(r"\s*\d\.\s", s) or s.lstrip(" `>*-_").startswith(("🔮", "⚙", "🎲"))  # noqa: E731
     prose = "\n".join(s for s in lines if not cited(s))
     menu = "\n".join([s for s in lines if cited(s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
     said = lambda txt: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731

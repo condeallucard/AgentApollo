@@ -25,6 +25,7 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
 10. Os arquivos são LF: antes do commit, confira que nenhum arquivo tocado virou CRLF.
 11. O achado resolvido sai de `dev/achados.md` e vai para o topo de `dev/achados_feitos.md`, com o commit.
 12. Commit só de arquivos de dev, nunca `campaigns/`.
+    No fim da leva, faça push normal para o origin sem perguntar ao autor; force nunca.
 13. No fim da leva, se a mudança afeta o Mestre, escreva um único bloco `OOC: ...` para colar na mesa:
     o que mudou, o que o Mestre faz ou deixa de fazer, e "sirva o menu em aberto igual". Guarde-o em
     `dev/ooc-pendente.md`. Regra nova que pode travar o jogo vai no topo do OOC.

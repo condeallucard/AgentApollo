@@ -790,7 +790,7 @@ class BondPersonTest(SandboxCase):
         last = lambda: self.load("agent_state/npc_bruno.json").get("last_appearance_turn")  # noqa: E731
         before = last()
         for line in ("🔮 Oráculo: Bruno está na estrada? → NÃO", "⚙️ Procedência: ficha de Bruno", "🎲 Bruno: 1d20 = 8",
-                     "**🎲 Bruno: 1d20 = 8**"):
+                     "**🎲 Bruno: 1d20 = 8**", "⚙ Procedência: ficha de Bruno"):
             with self.subTest(line=line):
                 self.play(mentions=["npc_bruno"], narrative="A praça está vazia.\n\n" + line,
                           scene={"present": [PC, "npc_carla"]})
