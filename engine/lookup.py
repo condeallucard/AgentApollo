@@ -402,7 +402,8 @@ def table_hits(c, text: str, n: int = 2) -> list[dict]:
 
 
 CARD_MAX = 700  # o cartão do gm/index.json sai inteiro no turn new: dois por turno, no máximo ~1,4 KB
-SCRATCH = re.compile(r"^(T\d{6}_|turno\d+_)|_tmp\b|^(diagnostico|preparar_|fechamento_)")  # rascunho de turno na gm/
+# rascunho de turno na gm/: o find o pula e o apply avisa (GM_SCRATCH); `.tmp-*` é o nome certo (o git ignora)
+SCRATCH = re.compile(r"^(T\d{6}_|turno\d+_|_|\.tmp-)|_tmp\b|^(diagnostico|preparar_|fechamento_)|\.py$")
 
 
 def _snippet(text: str, q: str, width: int = 150) -> str | None:

@@ -224,6 +224,8 @@ class FindTest(SandboxCase):
         (camp / "gm/assinaturas.json").write_text(json.dumps({"Ransōtengai Maior": {"som": "estalo de fio"}}), encoding="utf-8")
         (camp / "gm/T000099_pieces.txt").write_text("Ransōtengai rascunho", encoding="utf-8")
         (camp / "gm/T000099_narrative.md").write_text("Ransōtengai no rascunho", encoding="utf-8")
+        (camp / "gm/_t26_narr.md").write_text("Ransōtengai no rascunho do Grok", encoding="utf-8")  # leva 132, don_asura
+        (camp / "gm/.tmp-pieces.md").write_text("Ransōtengai no rascunho com o nome certo", encoding="utf-8")
         (camp / "world/table_rules.json").write_text(json.dumps({"rules": [{"id": "TR0001", "text": "Ransotengai só por treino."}]}),
                                                      encoding="utf-8")
         pc = camp / "entities/characters/pc_rudi.json"

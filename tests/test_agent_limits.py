@@ -18,7 +18,7 @@ from unittest import mock
 from support import PC, SandboxCase, character, create, op, snapshot
 
 from engine import turns
-from engine.apply import apply_turn
+from engine.apply import ValidationFailed, apply_turn
 
 PCF = f"entities/characters/{PC}.json"
 
@@ -37,6 +37,12 @@ class NarrativeIsNotTruthTest(SandboxCase):
 
     def test_mentions_must_be_registered_before_narrating(self):
         self.assert_refused("MENTION_UNREGISTERED", mentions=[PC, "npc_estranho"], narrative="Um estranho acena.")
+        tid = self.propose(self.c, mentions=[PC, "npc_estranho"], narrative="Um estranho acena.")
+        with self.assertRaises(ValidationFailed) as ctx:  # leva 132: a recusa diz a correção (o Grok a buscava no engine)
+            apply_turn(self.c, tid)
+        msg = next(e["message"] for e in ctx.exception.report.errors if e["code"] == "MENTION_UNREGISTERED")
+        self.assertIn("op create npc_estranho --from", msg)
+        turns.discard_turn(self.c, tid)
         self.play(intent={"type": "creation.npc"}, mentions=[PC, "npc_estranho"],
                   state_changes=[create("rules", "entities/characters/npc_estranho.json", character("npc_estranho"))])
 
@@ -131,6 +137,28 @@ class ConfigDialsTest(SandboxCase):
 
     def test_dial_values_come_from_the_universe(self):
         self.assert_refused("BAD_DIAL", intent={"type": "meta.config"}, config={"pace": "lento"})
+
+
+class ScratchWarningTest(SandboxCase):
+    """Leva 132: a don_asura juntou 54 rascunhos do Mestre na gm/ (_t26_narr.md, gen_npc.py), no git e no find."""
+
+    def apply(self, dry_run=False):
+        tid, _ = turns.new_turn(self.c, "", "meta.audit")
+        turns.add_pieces(self.c, ['set resolution "conferência de teste"'])
+        return [w for w in apply_turn(self.c, tid, dry_run=dry_run).get("warnings", []) if w["code"] == "GM_SCRATCH"]
+
+    def test_draft_in_gm_warns_and_tmp_name_or_material_does_not(self):
+        gm = self.c.path("gm")
+        (gm / "research").mkdir(parents=True, exist_ok=True)
+        for name in (".tmp-t26_pieces.txt", "research/obra.md", "index.json"):
+            (gm / name).write_text("{}", encoding="utf-8")
+        self.assertEqual(self.apply(), [])
+        for name in ("_t26_narr.md", "gen_npc.py"):
+            (gm / name).write_text("x", encoding="utf-8")
+        self.assertEqual(self.apply(dry_run=True), [])  # o turn add valida em dry_run: o aviso sai só no apply
+        warning, = self.apply()
+        self.assertIn("gm/_t26_narr.md, gm/gen_npc.py", warning["message"])
+        self.assertIn("gm/.tmp-", warning["message"])
 
 
 class WorkspaceWarningTest(SandboxCase):

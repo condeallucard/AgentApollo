@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 132 (Dev) · contexto do Mestre medido num registro real do Grok, rascunhos da gm/ e suíte.
+- Medida: a sessão do Grok no Cursor (don_asura, 10/11; retomada, T14, T15) pôs ~416 KB nos dois turnos; ~38% era
+  código do engine lido atrás da gramática e do sentido das recusas, ~20% regra lida aos pedaços, 40 KB um
+  `knows --json`. Feito: AGENTS §2 "nem lê `engine/` e `tests/`" (teto total das regras +50 bytes, com o OK do
+  autor); `turn add --help` mostra o `@arquivo` (só aparecia no `turn --help`); `MENTION_UNREGISTERED` diz a
+  correção; `--json` sem indentação (o mesmo dado, −27%); `knows` em texto marca `(segredo)`.
+- `GM_SCRATCH`: o apply avisa rascunho na `gm/` com nome que o git guarda (`_*`, `T000123_*`, `*.py`); o nome
+  certo é `gm/.tmp-*`, e o `find` deixou de ler os rascunhos (`engine/lookup.py#SCRATCH`). Medido nas mesas: 0
+  falsos positivos; teria pego os 54 da don_asura, apagados num commit de campanha com o OK do autor.
+- Suíte 349 → 291 s em série: cache das palavras do universo no `name_vocab` (`_universe_words`) e `scandir`
+  no `Campaign.listdir`. Para o Mestre (um processo por comando) só o `scandir` conta; o cache é da suíte.
+- Fechados com o autor: j3 encerrado no T14, `dev/proximo_goal.md` fora da árvore, recados da klein apagados.
+
 Leva 131 (Dev) · arrumação do que as levas 129 e 130 deixaram fora da convenção.
 - Testes por assunto, nunca pela leva: `test_leva130.py` foi para `test_fidelity.py#SkipRequestTest` e
   `test_agent_limits.py#WorkspaceWarningTest`. O relatório `dev/medicao-contexto.md` saiu da árvore

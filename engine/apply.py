@@ -104,17 +104,16 @@ class ApplyResult(dict):
 def apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     """Tudo ou nada: qualquer falha descarta o que estava em staging. ``dry_run`` valida tudo e descarta no fim
     (o montador de turno valida cada lote assim, sem cópia das regras: engine/turns.py#add_pieces)."""
-    from .workspace import dirty_warning
+    from .workspace import dirty_warning, scratch_warning
 
-    warning = None if dry_run else dirty_warning(c)
+    extra = [] if dry_run else [w for w in (dirty_warning(c), scratch_warning(c)) if w]
     try:
         result = _apply_turn(c, ref, dry_run)
-        if warning:
-            result.setdefault("warnings", []).append(warning)
+        if extra:
+            result.setdefault("warnings", []).extend(extra)
         return result
     except ValidationFailed as exc:
-        if warning:
-            exc.report.warnings.append(warning)
+        exc.report.warnings.extend(extra)
         c.discard()
         raise
     except BaseException:

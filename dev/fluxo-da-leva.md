@@ -7,7 +7,7 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
 - **Otimizar para o Mestre:** o engine cobre a enorme maioria (decisão, conta, lembrete e recusa na saída
   do comando); regra em prosa só onde o engine não alcança. Toda proposta diz quanto tira do Mestre.
 - **Proativo, crítico, perfeccionista:** no começo e no fim de cada leva, liste ao autor o que está parado
-  (`dev/session-handoff.md` §1, `dev/proximo_goal.md`, `dev/ooc-pendente.md`, abertos antigos de
+  (`dev/session-handoff.md` §1, `dev/ooc-pendente.md`, abertos antigos de
   `dev/achados.md`), cada item com a recomendação (fazer, mudar de estratégia ou encerrar). O autor não
   precisa ir atrás.
 - Quando houver um caminho melhor ou mais barato para o mesmo resultado, diga antes de executar o pedido,

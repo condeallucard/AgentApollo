@@ -584,7 +584,8 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     introduced = []
     for m in dict.fromkeys(list(turn.get("mentions", []) or []) + acted):
         if not c.entity_exists(m):
-            rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não está registrado: registre antes de narrar")
+            rep.error("MENTION_UNREGISTERED", f"a narrativa cita '{m}', que não tem ficha: crie no mesmo turno "
+                                              f"(op create {m} --from <ficha.json>) ou tire '{m}' de mentions")
             continue
         # rotação de elenco (SM §38): quem aparece em cena fica registrado
         rel = f"agent_state/{m}.json"

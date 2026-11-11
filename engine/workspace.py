@@ -9,6 +9,23 @@ from .campaign import Campaign
 from .paths import repo_root
 
 
+def scratch_warning(c: Campaign) -> dict | None:
+    """Rascunho do Mestre na gm/ com nome que o git guarda (a don_asura juntou 54, ~220 KB, e o find os lia)."""
+    from .lookup import SCRATCH
+
+    root = c.path("gm")
+    found = sorted(p.relative_to(c.root).as_posix() for p in root.rglob("*") if p.is_file()
+                   and SCRATCH.search(p.name) and not p.name.startswith(".tmp-")
+                   and "__pycache__" not in p.parts) if root.is_dir() else []
+    if not found:
+        return None
+    shown = ", ".join(found[:5]) + (f" (+{len(found) - 5})" if len(found) > 5 else "")
+    return {"code": "GM_SCRATCH", "message": f"rascunho na gm/ com nome que vai para o git: {shown}. Rascunho de turno "
+            "(peças, narração, script) se chama gm/.tmp-<nome> (o git ignora; as peças vão com `turn add <c> "
+            "@campaigns/<c>/gm/.tmp-pecas.txt`) ou se apaga depois do apply; material "
+            "que fica ganha nome próprio e entrada no campaigns/<c>/gm/index.json. Não bloqueia o turno.", "where": "gm/"}
+
+
 def dirty_warning(c: Campaign) -> dict | None:
     """Uma consulta Git por apply real; sem Git ou no sandbox RPG_ROOT não interfere."""
     if os.environ.get("RPG_ROOT"):

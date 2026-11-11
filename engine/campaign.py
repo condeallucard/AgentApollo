@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from functools import lru_cache
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
@@ -98,7 +99,9 @@ class Campaign:
         names: set[str] = set()
         base = self.root / rel_dir
         if base.is_dir():
-            names.update(f"{rel_dir}/{p.name}" for p in base.iterdir() if p.is_file() and p.name.endswith(suffix) and not p.name.startswith("."))
+            # scandir traz o tipo na listagem: o is_file() do Path era um stat por arquivo, ~10% da suíte (leva 132)
+            with os.scandir(base) as it:
+                names.update(f"{rel_dir}/{e.name}" for e in it if e.name.endswith(suffix) and not e.name.startswith(".") and e.is_file())
         names.update(k for k in list(self._staged) + list(self._staged_text) if k.startswith(rel_dir + "/") and k.endswith(suffix) and "/" not in k[len(rel_dir) + 1 :])
         return sorted(names)
 

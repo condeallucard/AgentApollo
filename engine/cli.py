@@ -52,7 +52,8 @@ def _out(args, ok: bool, data=None, text: str = "", errors=None, warnings=None) 
         elif (gist := _safe(lookup.rule_gist, e)):
             e["rule_gist"] = gist
     if getattr(args, "json", False):
-        print(json.dumps({"ok": ok, "errors": errors, "warnings": warnings, "data": data}, ensure_ascii=False, indent=2))
+        # sem indentação: o mesmo dado com ~27% menos bytes no contexto do Mestre (knows --json: 40 -> 29 KB, leva 132)
+        print(json.dumps({"ok": ok, "errors": errors, "warnings": warnings, "data": data}, ensure_ascii=False))
     else:
         if text:
             print(text)
@@ -492,7 +493,8 @@ def cmd_knows(args) -> int:
     if args.last:  # o K cresce com o tempo; o do grupo vem depois do próprio na lista
         items = sorted(items, key=lambda i: int(re.sub(r"\D", "", str(i.get("id"))) or 0))[-args.last:]
     text = "\n".join(f"{i.get('id')} [{i.get('source')}{'·via ' + i['via'] if i.get('via') else ''} · {i['_holder']}] {i.get('belief')}"
-                     + ("" if i.get("accurate", True) else "  (crença falsa)") for i in items) or "(nada)"
+                     + ("" if i.get("accurate", True) else "  (crença falsa)") + ("  (segredo)" if i.get("secret") else "")
+                     for i in items) or "(nada)"
     return _out(args, True, {"holder": args.holder, "items": items}, text)
 
 
@@ -665,6 +667,9 @@ def build_parser() -> argparse.ArgumentParser:
     tn.set_defaults(func=cmd_turn_new)
     tadd = tsub.add_parser("add", help="pedaços no turno proposto, validados pelo apply sem gravar; sem pedaço lê um por linha da "
                                        "entrada; @arquivo lê do arquivo", epilog=turns.PIECE_HELP,
+                           # o Grok leu o turns.py atrás disto: o help= só aparece no `turn --help` (leva 132)
+                           description="pedaços: como argumentos, um por linha na entrada, ou de um arquivo UTF-8 com "
+                                       "@campaigns/<c>/gm/.tmp-pecas.txt (no PowerShell, sem heredoc; o git ignora .tmp-*)",
                            formatter_class=argparse.RawDescriptionHelpFormatter)
     tadd.add_argument("campaign")
     tadd.add_argument("piece", nargs=argparse.REMAINDER)

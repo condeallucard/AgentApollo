@@ -60,7 +60,7 @@ RULE_BUDGET = {
 # governance.md (+ domain.md) e gm_conduct.md (+ npc_conduct.md) sobe o que os títulos e ponteiros pedem (+310, OK do autor)
 # 2026-11-10 (don_asura T000008–T000009): o autor pede a regra inteira, sem enxugar («não precisa enxugar se for resolver
 # de vez»): content.md 8400 (o mamilo de verdade) e narration.md 15100 (o PC que conversa)
-RULE_TOTAL = 209_500  # leva 130: +2 KB para gm/limite_do_modelo.md, autorizado fora do HOT_PATH (teto quente igual)
+RULE_TOTAL = 209_550  # leva 130: +2 KB para gm/limite_do_modelo.md; leva 132: +50 para "nem lê engine/" (AGENTS §2, autor)
 # Caminho quente: o que entra em toda conversa de jogo (AGENTS.md §3, skill rpg-turn). Leva 73: 43,3 -> 38,1 KB com o
 # protocolo do turno numa versão só (era AGENTS §6 + rpg-turn + gm/turn.md); sobe só com o OK do autor.
 HOT_PATH = ("AGENTS.md", ".agents/skills/rpg-turn/SKILL.md", "gm/turn.md",
@@ -318,6 +318,13 @@ class CliOnLiveCampaignTest(SandboxCase):
         out = cli("knows", "teste", "npc_carla", "--json", root=self.root)
         beliefs = [i["belief"] for i in json.loads(out.stdout)["data"]["items"]]
         self.assertIn("A patrulha passa pelo vau ao amanhecer", beliefs)
+        self.assertEqual(out.stdout.strip().count("\n"), 0)  # leva 132: sem indentação, ~27% menos no contexto do Mestre
+
+    def test_turn_add_help_shows_the_file_route(self):
+        """Leva 132: o Grok (PowerShell, sem heredoc) leu o turns.py atrás de como passar as peças; o @arquivo só
+        aparecia no `turn --help`."""
+        out = cli("turn", "add", "--help", root=self.root)
+        self.assertIn("@campaigns/<c>/gm/.tmp-", out.stdout)
 
 
 class OtherUniverseTest(SandboxCase):

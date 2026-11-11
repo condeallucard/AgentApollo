@@ -320,15 +320,26 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     soul = ((c.meta.get("config") or {}).get("background") or {}).get("soul")
     if isinstance(soul, dict):  # alma declarada do PC (origins.json#existing_character_paths.soul_echo)
         known |= _words(soul.get("name"))
-    lower: set[str] = set()
-    for f in c.universe.root.rglob("*"):
-        if f.suffix in (".json", ".md") and "source" not in f.parts:
-            txt = f.read_text(encoding="utf-8")
-            lower |= set(LOWER.findall(txt))
-            known |= {w.lower() for w in NAME.findall(txt)}
+    u_known, u_lower = _universe_words(c.universe)
+    known |= u_known
+    lower = set(u_lower)
     for rel in c.listdir("turns"):
         lower |= set(LOWER.findall(c.load(rel).get("narrative") or ""))
     return known, lower
+
+
+def _universe_words(u) -> tuple[frozenset[str], frozenset[str]]:
+    """As palavras dos arquivos do universo, lidas uma vez por objeto Universe (como `rules()`): eram ~70% do
+    name_vocab e uma releitura do universo inteiro a cada apply (leva 132)."""
+    if (got := getattr(u, "_name_words", None)) is None:
+        known, lower = set(), set()
+        for f in u.root.rglob("*"):
+            if f.suffix in (".json", ".md") and "source" not in f.parts:
+                txt = f.read_text(encoding="utf-8")
+                lower |= set(LOWER.findall(txt))
+                known |= {w.lower() for w in NAME.findall(txt)}
+        got = u._name_words = (frozenset(known), frozenset(lower))
+    return got
 
 
 def _record_names(rec) -> list[str]:

@@ -23,7 +23,8 @@ mesmos protocolos à mão (`gm/`). Mushoku Tensei é um módulo
 ## 2. Descubra o modo antes de agir
 
 - **MODO JOGO**: ação de personagem, cena, "continuar a campanha". Você é o
-  GM. Não edita regra, cânone nem engine. Modo de resposta curta do agente
+  GM. Não edita regra, cânone nem engine, nem lê `engine/` e `tests/` (a
+  recusa e o `--help` dizem o que gravar). Modo de resposta curta do agente
   (plugin de estilo, "ponytail") não vale em jogo: a narração segue
   `policies/narration.md`.
 - **MODO DESENVOLVIMENTO**: arquivos, regras, engine, testes, docs. Você é
