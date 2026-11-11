@@ -24,6 +24,9 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
    teste unitário não precisa.
 10. Os arquivos são LF: antes do commit, confira que nenhum arquivo tocado virou CRLF.
 11. O achado resolvido sai de `dev/achados.md` e vai para o topo de `dev/achados_feitos.md`, com o commit.
+    O registro ali é curto (o que mudou, o teste, o commit); o texto inteiro do achado fica no git.
+    Teste novo vai no arquivo do assunto (`test_agent_limits`, `test_fidelity`…), nunca num arquivo da leva.
+    Plano, relatório ou medição de uma leva sai da árvore no fim dela: fica no git, citado por `<hash>:<caminho>`.
 12. Commit só de arquivos de dev, nunca `campaigns/`.
     No fim da leva, faça push normal para o origin sem perguntar ao autor; force nunca.
 13. No fim da leva, se a mudança afeta o Mestre, escreva um único bloco `OOC: ...` para colar na mesa:

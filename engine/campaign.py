@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
+from functools import lru_cache
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
@@ -27,6 +28,11 @@ def safe_rel(rel: str) -> str:
     """Normaliza um caminho relativo à campanha e recusa fuga da pasta."""
     if not isinstance(rel, str) or not rel.strip():
         raise EngineError("BAD_PATH", "caminho vazio")
+    return _safe_rel(rel)
+
+
+@lru_cache(maxsize=4096)  # função pura, ~10 mil chamadas por validate (leva 131); a recusa não entra no cache
+def _safe_rel(rel: str) -> str:
     p = PurePosixPath(rel.replace("\\", "/"))
     win = PureWindowsPath(rel)
     if p.is_absolute() or ".." in p.parts or win.drive or win.anchor:

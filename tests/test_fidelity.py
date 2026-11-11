@@ -17,6 +17,7 @@ from support import PC, REPO, SandboxCase, character, create, op
 from engine import canon as canon_mod
 from engine import magic, memory
 from engine import turns as turns_mod
+from engine import turns
 from engine.apply import ValidationFailed, apply_turn
 from engine.errors import EngineError
 from engine.universe import clear_cache, get_universe
@@ -838,6 +839,31 @@ class NpcTopicsTest(SandboxCase):
         data.setdefault("config", {})["patron"] = {"id": "npc_bruno", "presence": "presente"}  # o patrono tem régua própria
         meta.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         self.assertEqual(self.warned(), [])
+
+
+class SkipRequestTest(SandboxCase):
+    def test_nontext_and_blank_requests_are_refused_by_apply(self):
+        """AP-01: uma declaração não textual nunca autoriza pular (content.md §1.1)."""
+        for value in (True, False, 1, 0, [], ["pular"], {}, None, "", "   "):
+            with self.subTest(value=value):
+                self.assert_refused("SKIP_REQUEST_TEXT", skip_requested=value)
+
+    def test_builder_rejects_boolean_and_preserves_the_proposal(self):
+        """AP-01: set interpreta JSON; a recusa precisa acontecer já no montador."""
+        tid, _ = turns.new_turn(self.c, "Olho a praça.", "explore.look")
+        before = self.c.path(f"turns/{tid}.json").read_bytes()
+        with self.assertRaises(ValidationFailed) as got:
+            turns.add_pieces(self.c, ["set skip_requested true"])
+        self.assertIn("SKIP_REQUEST_TEXT", [e["code"] for e in got.exception.report.errors])
+        self.assertEqual(self.c.path(f"turns/{tid}.json").read_bytes(), before)
+        # O turno em branco continua válido para receber o primeiro lote legítimo.
+        turns.add_pieces(self.c, ['set skip_requested "Pode avançar até o dia seguinte."'])
+        self.assertEqual(self.c.load(f"turns/{tid}.json")["skip_requested"], "Pode avançar até o dia seguinte.")
+
+    def test_paraphrase_keeps_the_legitimate_exception(self):
+        """Leva 130: não exigir cópia literal de player_input; o pedido pode ser parafraseado."""
+        self.play(player_input="Vamos para a manhã.", skip_requested="Pode passar ao dia seguinte.",
+                  act_cut=True, time={"advance_minutes": 120})
 
 
 if __name__ == "__main__":

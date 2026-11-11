@@ -1,7 +1,5 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-> 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
-
 ## Mesas: leva 130 (no main em 11/11; don_asura: entregue ao autor em 11/11; dante: por colar)
 
 ```
@@ -14,26 +12,6 @@ OOC: Leva 130 no engine. skip_requested agora só aceita texto com as palavras d
 OOC: Leva 129 no engine. Citar um NPC só nas linhas 🔮/⚙️/🎲 (como no menu) não conta mais como aparição e não grava last_appearance_turn, inclusive do patrono; aparição real continua sendo a prosa ou o evento. Em state_changes, caminho com drive do Windows (C:/...) agora é recusado com PATH_ESCAPE: use sempre o caminho relativo à campanha. Nada a aplicar na campanha. Sirva o menu em aberto igual.
 ```
 
-## don_asura: leva 128 (para a Sessão-Don)
-
-```
-OOC: o engine mudou (leva 128). O Grande Sábio agora é patrono E Dádiva Suprema ao mesmo tempo. Sem retcon: T000014 a T000016 ficam como estão.
-1. Aplique o ajuste: python3 -m engine turn new don_asura --type meta.config --input "OOC: o Grande Sábio é patrono e Dádiva Suprema"; python3 -m engine turn add don_asura < dev/ooc-leva128-don_asura.txt; python3 -m engine apply don_asura <turno>.
-2. Daqui em diante leia a linha 🧠 de cada turn new. O que ela traz sai sem dado e sem marco, com a mana do Don. O Sábio sabe tudo o que o Don viveu, antes da mesa também. O que o Don vê ou analisa ele aprende na hora: grave em abilities.heritage com anchor grande_sabio. Magia que a vida do Don justifica não se nega por faltar na ficha: grave e entregue.
-3. «Negativo» e «espera o marco» agora pedem npc --refused "<limite:id|barreira:E…|resposta>|<o que negou>", ou o turn add recusa. Os limites de hoje: pensamento literal e separar/sintetizar (Rafael), criar do nada (Manas). Somar habilidades que o Don já tem pode agora.
-4. Acrescente ao DNA: «o Grande Sábio é apelão: quase nunca falha; o padrão dele é Confirmado, Resposta e Análise concluída».
-Sirva o menu em aberto igual.
-```
-
-## don_asura: leva 127 (para a Sessão-Don)
-
-```
-OOC: o engine mudou (leva 127; responde ao achado [DEV] do T000011). Sem retcon de evento, nada a refazer na mesa.
-1. O `retomar` (e o `session review`) não cai mais com `op set relationships/<npc> edges <lista>`: a lista com a aresta para o PC conta como revisão, igual ao append. O T000011 (Flora e Nora) fica como está.
-2. O cursor da mesa já tinha sido escrito antes do erro; só a revisão da sessão se perdeu. Ao fechar (/salvar ou /sair), ela agora sai inteira: o 🎁 do E000003 (o dragão, rank S, sem recompensa marcada) e os 4 ganchos dos fios tocados.
-3. Para o engine novo chegar à mesa: git fetch origin claude/sharp-hamilton-phlddq && git merge -X theirs --no-edit origin/claude/sharp-hamilton-phlddq (o -X theirs resolve o dev/achados.md e o dev/achados_feitos.md, os únicos em conflito; o save da mesa não é tocado; traz também a leva 126: o peito comparado a objeto é recusado; as fichas da don_asura já estão pela régua desde o T000005).
-Siga a mesa de onde está; sirva o menu em aberto do T000011 igual.
-```
 
 ## dante_silbern: leva 126 (para dar ao autor)
 
@@ -54,90 +32,6 @@ python3 -m engine validate dante_silbern
 Se o turn add recusar uma ficha com BODY_MISSING, falta um campo dela (o chest e o build se consertam juntos). Depois, nenhum BODY_MISSING de objeto no validate.
 3. O TASTE_WORD_BARE pede «a régua ou a proporção», não mais «do tamanho de quê».
 Siga a mesa de onde está; sirva o menu em aberto igual.
-```
-
-## dante_silbern: leva 125 (dado ao autor em 2026-11-09)
-
-```
-OOC: o engine mudou (leva 125; responde aos 3 achados [DEV] do T000262 e do T000263).
-1. A troca do autor vence o dado: com a Magda em cena, o turn new/turn add não regrava mais profile.temperament nem profile.guard pelo dado do log (vale para todo campo trocado por meta.retcon com reason retcon:autor:, e também para o profile.pc_interest). O contorno 'op set npc_magda profile.temperament fetiche' acabou: não o use mais e tire-o do cursor no próximo /salvar.
-2. PORTRAIT_OFFICE: as palavras das marcas contam só depois de artigo ou preposição (o nome, não o verbo). O «cobre» do avental da Gunda não avisa mais; nada a refazer na ficha.
-3. Rumor: a rota gravada num povoado vale nos dois sentidos (rumor_propagation.routes). O R0011 (Ars) não tinha Freixo no alcance porque a rota Freixo–Ars está só em loc_vila_freixo. Refaça o alcance dele num turno de mesa, antes da próxima cena (testado numa cópia: Freixo entra no dia 162043, Ars +1 e a rota +22):
-python3 -m engine turn new dante_silbern --input "OOC: leva 125, alcance do R0011" --type meta.retcon
-python3 -m engine turn add dante_silbern <<'FIM'
-set rumors '[{"rumor": "R0011", "reach": "refazer", "weight": "comum"}]'
-set resolution mesa
-set narrative "OOC: o R0011 chega a Freixo pela rota de 22 dias (leva 125)."
-FIM
-python3 -m engine apply dante_silbern <o turno>
-Depois, siga a mesa de onde está; sirva o menu em aberto igual.
-```
-
-## dante_silbern: leva 122 (dado ao autor em 2026-11-09)
-
-```
-OOC: o engine mudou (leva 122; responde ao achado do TIME_LABEL_CLOCK do T000243). Nada a aplicar; sem retcon.
-1. O rótulo da cena vale pelo período que o abre: "manhã do dia 23, … com a grande mesa anunciada para o entardecer" às 10:21 não avisa mais. O período depois de "para o/a" é compromisso e não conta; "antes do amanhecer" continua sendo a hora da cena.
-2. O rótulo pode citar o horário de um compromisso ("para o entardecer", "para a noite"); a hora da cena é o período do começo.
-Siga a mesa de onde está; sirva o menu em aberto igual.
-```
-
-## dante_silbern: leva 121 (aplicado no T000242)
-
-```
-OOC: o engine mudou (leva 121; responde ao achado do 🌹 do T000241). Sem retcon.
-1. O temperamento e a guarda (🌹) rolam só para NPC adulta de um sexo do profile.desire.attracted_to do Dante (hoje, mulheres): homem e quem não é m nem f não rolam, nem na primeira cena com ele. O item 4 do OOC da leva 120 ("de qualquer sexo") não vale mais. Gerard, Rolf e Pernida rolaram fora da regra (o validate avisa TEMPERAMENT_OFF_RULE): tire num turno de mesa, antes da próxima cena:
-python3 -m engine turn new dante_silbern --input "OOC: leva 121, temperamento fora da regra" --type meta.config
-python3 -m engine turn add dante_silbern <<'FIM'
-op remove npc_gerard profile.temperament --by gm --reason "leva 121: fora do 🌹 (o Dante só tem romance com mulheres)"
-op remove npc_gerard profile.guard --by gm --reason "leva 121"
-op remove npc_rolf profile.temperament --by gm --reason "leva 121: fora do 🌹"
-op remove npc_rolf profile.guard --by gm --reason "leva 121"
-op remove npc_pernida profile.temperament --by gm --reason "leva 121: fora do 🌹 (andrógino e sem sexo)"
-op remove npc_pernida profile.guard --by gm --reason "leva 121"
-op remove npc_pernida profile.fetish --by gm --reason "leva 121"
-set resolution mesa
-set narrative "OOC: temperamento de Gerard, Rolf e Pernida retirado (leva 121)."
-FIM
-python3 -m engine apply dante_silbern <o turno do turn new>
-O apply aceita o remove só nessas fichas e recusa gravar de novo. Nada do que saiu deles vai para a narração. A Frida fica como está.
-2. Quando um homem rolar (numa mesa em que o PC deseja homens), o 🌹 e o 🫂 dizem o rótulo no masculino (tímido, curioso, inteiro); o id gravado é o mesmo.
-Siga a mesa de onde está; sirva o menu em aberto igual.
-```
-
-## dante_silbern: leva 120 (enviado ao SESSÃO em 2026-11-08)
-
-```
-OOC: o engine mudou (leva 120, recado nº 38 do Designer; responde ao achado do TASTE_WORD do T000240). Sem retcon; nada a migrar de uma vez.
-1. A palavra do gosto volta. Na ficha de outro, "extremamente grande" pode estar ao lado da forma: a frase com o rótulo pede comparação (do tamanho de quê: "maior que a mão aberta", "do tamanho de", a medida), senão o apply recusa a ficha nova ou tocada (TASTE_WORD_BARE). Na prosa, o rótulo sai no máximo uma vez por pessoa no trecho, no mesmo turno ou nas 3 últimas aparições dela; a segunda recusa (TASTE_WORD_REPEAT). No resto, a forma de cada uma.
-2. O peito tem campo próprio na NPC adulta do gosto: profile.chest {shape, size, areolae, nipples}, pelas quatro perguntas (tamanho com comparação, cor com referência, forma e relevo, o que fazem). O tamanho e as aréolas sem comparação ("largas e redondas") recusam. Frida, Irma, Tália, Liesel e Elin, e as outras, ganham o chest quando cada uma reaparecer (o aviso BODY_MISSING lembra); o traço único de cada uma pode sair dali. O body fica com pele, ventre e pelos; pele sem marca também é resposta.
-3. Marcas: 2 ou mais, de famílias diferentes, nenhuma obrigatória (voz, cheiro, gesto, adorno, roupa e atitude valem; nenhuma marca na pele é obrigatória). A recusa e o aviso mostram as 2 famílias menos usadas na mesa; PORTRAIT_COMMON avisa quando a imagem já está em mais de 1/4 das fichas (hoje cicatriz em 10 de 19 e sarda em 6). Nenhuma ficha se reescreve só por isso.
-4. Toda NPC adulta, de qualquer sexo, ganha do dado o temperamento (carinhosa, libido alta, fetiche, exibicionista, conduz, entrega, curiosa) e a guarda (nenhuma, tímida, reservada, pouco interesse): a nova no turn add, a antiga na primeira cena com o Dante (linha 🌹). Com guarda, grave no mesmo turno profile.guard_line (como os dois convivem: a tímida exibicionista); com fetiche, profile.fetish (qual). O 🫂 mostra a guarda pelo vínculo (0–2 inteira, 3 abrindo, 4 à vontade, 5 aberta). Frida, Hilda e Elsa já tiveram cena íntima e não rolam: o 🫂 pede, e você grava pelo que a mesa já mostrou, sem contradizer o passado:
-op set npc_frida profile.temperament '"<id>"'
-op set npc_frida profile.guard '"<id>"'
-(e guard_line ou fetish se couber). O consentimento segue a decisão dela em cada cena; a guarda aberta muda como ela decide, não o resultado.
-Siga a mesa de onde está; sirva o menu em aberto igual.
-```
-
-## dante_silbern: leva 117 (enviado ao SESSÃO em 2026-11-08)
-
-```
-OOC: o engine mudou (leva 117, achados [DEV] do T000225). Nada a migrar; sem retcon.
-1. Vínculo: o 🫂 do turn new mostra na linha "com o PC" o vínculo com o nome do nível, o turno da última revisão e as
-cenas desde ela (cena = dia e lugar com o NPC e o Dante juntos). Com 4 cenas sem revisão, o turno com ele na cena
-recusa (BOND_STALE) até a linha em history no mesmo turno:
-op append relationships/<npc> 'edges[to=pc_dante].history' '{"turn": "<T>", "change": 0, "why": "<o que as cenas mostraram>"}'
-(0 = fica, com o porquê; ±1 junto do op inc no bond). Não revise a cada turno, como o cursor diz: revise quando a cena
-mudou algo entre os dois, e o engine cobra no limiar. Não grave mais last_scene: nenhum código o lê.
-2. NPC com vínculo 2+ que decide sem trajetória {procura, evita, oferece} (ou "não definida") recusa (TRAJECTORY_DUE).
-Hans e Marta têm texto solto: na próxima decisão de cada um, --agent-state '{"trajectory": {"procura": "…", "evita": "…",
-"oferece": "…"}}' tirado do texto velho.
-3. O apply grava sozinho o last_relevant_turn da bênção do Dante que a narração nomeia (nome ou alias: Vislumbre,
-Coleta de Mana Pura, Olhar do Rei). Os UNUSED_TRAIT que restam são reais: Grimório da Alma, Blut Arterie e Mestre de
-Todas as Artes nunca aparecem na prosa. Quando a cena os usar (ver técnica nova, golpe carregado, aprender sozinho),
-nomeie na prosa; não crie cena só para isso.
-Os dois [Design] (a linha 🤝 na prosa e o menu com a decisão do companheiro) ficam com o Designer. Siga a mesa de onde
-está (a S0005 abre com session open; sirva o menu em aberto igual).
 ```
 
 ## klein_caelwyn: leva 120 (colar na próxima vez que a mesa abrir)

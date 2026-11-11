@@ -148,7 +148,9 @@ def can_accept_quest(u: Universe, adventurer_rank: str | None, quest_rank: str) 
 
 
 def trait_catalog(u: Universe) -> dict[str, dict]:
-    """Traços do universo por id (rules/origins.json#traits, qualquer grupo/tier)."""
+    """Traços do universo por id (rules/origins.json#traits, qualquer grupo/tier); guardado no universo, como as regras."""
+    if getattr(u, "_trait_catalog", None) is not None:
+        return u._trait_catalog  # ~450 chamadas por validate (leva 131)
     out: dict[str, dict] = {}
 
     def walk(node):
@@ -162,6 +164,7 @@ def trait_catalog(u: Universe) -> dict[str, dict]:
                 walk(v)
 
     walk(u.rules("origins").get("traits", {}))
+    u._trait_catalog = out
     return out
 
 
