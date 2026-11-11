@@ -8,6 +8,17 @@
 
 ## 1. Pendências vivas
 
+- **Contexto do Mestre por turno (prioridade do autor, 2026-11-11):** no Grok (300 mil de contexto), dois turnos
+  enchem e há compactação automática; o autor viu ~250 mil num turno. Medido na don_asura (só leitura): caminho
+  quente 39 KB, recap 15 KB, ficha do PC 21 KB, 20 fichas 85 KB, `rules/*.json` 309 KB (social 48, origins 47,
+  narration 31), `gm/` da mesa 198 KB, campanha inteira 841 KB. 250 mil tokens num turno pedem algo perto de 0,8 MB
+  de texto: o Mestre está abrindo arquivos inteiros (regra JSON, fichas, a `gm/` da mesa) ou repetindo leitura e
+  recusa. Hipótese: cada ponteiro (📎, `rules`, "ver arquivo X") convida a abrir o arquivo todo. Caminho, pelo
+  princípio do autor (o engine cobre a maioria): a saída do engine traz o trecho exato que o Mestre precisa
+  (cartão da regra, da ficha, da cena), em vez do caminho do arquivo. **Antes de mexer:** (1) medir um turno real
+  do Grok (pedir ao autor o log ou as chamadas daquela sessão); (2) qualidade: comparar a mesma cena numa cópia,
+  antes e depois, sem cortar nada de que o Mestre precise. Modularizar continua certo para o Dev: o problema é o
+  ponteiro virar leitura inteira para o Mestre.
 - **Suíte lenta (pedido do autor, 2026-11-11):** 891 testes; `tests/paralelo.py -j 4` levou 153 s no Dev e
   272 s no Codex; em série, 5 a 6 min. Próximo passo: medir por arquivo e por teste (os mais lentos, o custo
   do `setUp` que copia o workspace por teste, o que roda o CLI em subprocesso) e propor com o ganho medido.
