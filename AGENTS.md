@@ -207,7 +207,7 @@ sermão nem gratuidade. Tudo entra sem o jogador pedir (`config.content` só
 aproxima ou afasta o tema pesado), e NPC adulto chega com o corpo da ficha
 descrito. Cena
 íntima de adultos (18+, corpo adulto) em beats, sem teto, nunca cortada
-antes do limiar do ato; limite do modelo: `gm/limite_do_modelo.md`; romance,
+antes do limiar do ato; limite do modelo só no chat (`gm/limite_do_modelo.md`); romance,
 sensualidade e sexo **só entre adultos**, **nunca** com menor, corpo
 infantil, raça de aparência infantil ou reencarnado em corpo de criança,
 sob enquadramento nenhum (inviolável); o "não" de NPC é "não".

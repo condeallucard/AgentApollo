@@ -131,7 +131,7 @@ não um replay controlado do engine atual. Verificação futura: uma sessão
 comparável retomada após checkpoint, mesmos indicadores e revisão de agência,
 sem implementar instrumentação agora.
 
-AP-06: **avaliado, não se faz (decisão registrada do autor na leva 130)**.
+AP-06: **avaliado, não se faz (decisão do autor de 2026-10-26, mantida na revisão da leva 130)**.
 Recap e DNA ficam como estão. A inclusão integral recupera estilo após
 compactação (histórico em `dev/achados_feitos.md`, decisão de 2026-10-26).
 Esta medição não sustenta mudança de recap, truncamento/paginação novos nem

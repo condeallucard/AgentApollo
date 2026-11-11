@@ -31,8 +31,9 @@ aplicado, com o mesmo menu; a transferência não avança tempo nem cria ação.
 
 ## Em qualquer fase
 
-Não ponha `skip_requested`, `act_cut` ou `at_threshold` sem as palavras do
-jogador; nenhum desses campos serve para resolver uma limitação do modelo.
+`skip_requested` leva só as palavras do jogador. Nem ele, nem `act_cut`, nem
+`at_threshold` servem para resolver uma limitação do modelo: o limiar marca
+onde a cena parou de fato, não onde o modelo travou.
 Não edite engine, regra, cânone ou política durante o jogo. Não transforme a
 limitação em recusa de NPC, interrupção, encerramento da cena ou outro fato
 do mundo. Comunique o limite e deixe a decisão com o jogador.
