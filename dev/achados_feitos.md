@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 134 (Dev, 2026-11-11) · dois achados.
+- don_asura T000033 · **[DEV] «cabeça de alfinete» na pinta dava BODY_MISSING.** A frase do `profile.body` com «seio»
+  entrava na checagem do peito, e o «do tamanho de uma cabeça» da pinta contava como peito comparado a objeto. Resolvido em
+  `engine/portrait.py#chest_objects`: a comparação vale para o substantivo mais perto antes dela; se é marca de pele
+  (`portrait.mark_detail.image`), é régua da marca e não do peito. «seios do tamanho de melões, com uma pinta» ainda recusa.
+  Medido nas fichas das mesas: nenhum objeto de peito deixou de ser pego (as 4 fichas da dante com objeto seguem iguais).
+  Teste: `test_narration.py#test_npc_of_the_pc_desire_is_born_with_the_body_under_the_clothes` (reprova no código antigo).
+  A Beatriz ficou com «2 mm»: a frase pedida pelo jogador já pode voltar pelo `fix`.
+- Revisão da leva 129 · **[DEV] P2, a base de testes desliga quatro travas.** Novo em `tests/test_scenario.py`:
+  `CombatAllChecksTest` (o combate e a retomada com `strict_rolls`, `review_wants`, `review_bonds` e `roll_temperament`
+  ligados) e `BuilderAllChecksTest` (pelo `turn new` → `turn add` → `apply`: a consulta com dado, a decisão de NPC que pede
+  `--checked`, a NPC nova com o 🌹 do dado, as cenas até o `BOND_STALE` e a revisão pelo montador, e a retomada do disco). O
+  cenário pegou de saída o caminho real: com o PC que deseja, o `turn new` rola o 💞/🌹 de quem está na cena e o lote só passa
+  com as linhas na narração. Os testes unitários ficaram como estavam.
+
 Leva 133 (Dev, 2026-11-11) · melhoria do Mestre: sem roubo, desejo que aparece. Medida antes (registros do Claude Code, do
 Codex e do Cursor; 806 turnos das quatro mesas): o Mestre gravou estado por fora do engine em 24 de 57 sessões de jogo do
 Claude e 19 de 46 do Codex (quase sempre a correção do OOC); NPC contra o PC em 12% das decisões do Claude, 18% do Grok Bot

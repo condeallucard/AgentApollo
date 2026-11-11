@@ -8,14 +8,17 @@ fechar o terminal, reabrir com uma instância nova e continuar.
 from __future__ import annotations
 
 import itertools
+import json
 import unittest
+from unittest import mock
 
-from support import PC, SandboxCase, character, create, op
+from support import BODY, CHEST, PC, SandboxCase, character, create, op
 
 from engine import checks, memory
 from engine import dice as dice_mod
 from engine import rules as R
-from engine.apply import apply_turn
+from engine import turns
+from engine.apply import ValidationFailed, apply_turn
 from engine.knowledge import knowledge_of
 
 PCF = f"entities/characters/{PC}.json"
@@ -107,6 +110,68 @@ class CombatScenarioTest(SandboxCase):
     def test_narrating_a_death_without_applying_it_changes_nothing(self):
         self.play(narrative="Bruno cai morto.", memory={"episodic": "cena tensa"})
         self.assertEqual(self.char("npc_bruno")["status"], "alive")
+
+
+class AllChecksOn:
+    """Revisão da leva 129 (P2): a SandboxCase desliga quatro travas por padrão; aqui todas ligadas, no fluxo real."""
+    strict_rolls = review_wants = review_bonds = roll_temperament = True
+
+
+class CombatAllChecksTest(AllChecksOn, CombatScenarioTest):
+    """O combate e a retomada de ponta a ponta, sem nenhuma trava desligada."""
+
+
+class BuilderAllChecksTest(AllChecksOn, SandboxCase):
+    def turn(self, text, kind, pieces, rng=None):
+        """turn new → turn add → apply, como o Mestre faz; o rng fixa o dado do temperamento."""
+        with mock.patch.object(dice_mod, "default_rng", rng or scripted(1)):
+            tid, _ = turns.new_turn(self.reopen(), text, kind)
+            turns.add_pieces(self.reopen(), pieces)
+        return apply_turn(self.reopen(), tid)
+
+    def test_consult_new_npc_decision_and_bond_through_the_builder(self):
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"].update(sex="m", desire={"attracted_to": ["f"], "taste": "ruivas"})
+        c.write_now(PCF, pc)  # o PC que deseja: a NPC nova rola o temperamento
+        # consulta: o dado sem a linha 🎲 e a decisão sem conferir o que o NPC quer são recusados no lote
+        tid, _ = turns.new_turn(self.reopen(), "pergunto ao Bruno do lobo", "social.talk")
+        roll = checks.run_roll(self.reopen(), "1d20", turn=tid, rng=scripted(12), purpose="Bruno lembra?")
+        c, t = self.reopen(), self.reopen().load(f"turns/{tid}.json")  # o 💞/🌹 que o turn new rolou: o turn add os imprime
+        said = "Bruno coça a barba.\n" + "\n".join([roll["line"]] + turns.interest_lines(c, t) + turns.temperament_lines(c, t))
+        dec = 'npc npc_bruno "conta do lobo na mata"'
+        for pieces, code in ((["set narrative 'Bruno coça a barba.'"], "ROLLS_UNSHOWN"), ([dec], "NPC_WANTS_UNCHECKED")):
+            with self.assertRaises(ValidationFailed) as ctx:
+                turns.add_pieces(self.reopen(), pieces + ([["set", "narrative", said]] if code != "ROLLS_UNSHOWN" else []))
+            self.assertIn(code, ctx.exception.report.codes())
+        turns.add_pieces(self.reopen(), [dec + " --checked", ["set", "narrative", said]])
+        apply_turn(self.reopen(), tid)
+        # NPC nova pelo montador: o dado dá o temperamento e a guarda
+        gerda = character("npc_gerda", name="Gerda")
+        gerda["profile"].update(body=BODY, chest=dict(CHEST))
+        self.turn("", "creation.npc", [["op", "create", "npc_gerda", json.dumps(gerda)]], rng=scripted(4, 70))
+        prof = self.reopen().character("npc_gerda")["profile"]
+        self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))
+        # vínculo: cenas novas com Bruno até a revisão ser cobrada, e a revisão pelo montador
+        for loc in ("loc_mata", "loc_fittoa", "loc_roa", "loc_ars", "loc_vila") * 2:
+            tid = self.propose(scene={"location": loc, "present": [PC, "npc_bruno"]})
+            try:
+                apply_turn(self.reopen(), tid)
+            except ValidationFailed as e:
+                self.assertEqual(e.report.codes(), ["BOND_STALE"])
+                turns.discard_turn(self.reopen(), tid)
+                break
+        else:
+            self.fail("o vínculo nunca pediu revisão")
+        why = "fica: só trabalho junto"
+        self.turn("sigo com Bruno", "social.talk", [
+            ["op", "append", "relationships/npc_bruno.json", f"edges[to={PC}].history",
+             json.dumps({"turn": "T", "change": 0, "why": why}), "--by", "npc:npc_bruno"],
+            ["set", "narrative", "Bruno anda ao lado, calado."]])
+        c = self.reopen()  # a retomada lê tudo do disco
+        edge = next(e for e in c.load("relationships/npc_bruno.json")["edges"] if e["to"] == PC)
+        self.assertEqual(edge["history"][-1]["why"], why)
+        self.assertIn("Bruno anda ao lado", memory.recap_text(memory.recap(c)))
 
 
 if __name__ == "__main__":

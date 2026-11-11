@@ -398,6 +398,12 @@ class NarrationAuditTest(SandboxCase):
             "size": "uns 25 cm, maiores que a palma da mão dela, mais pesado do que parece",
             "areolae": "largas como o fundo de uma tigela, rosadas como a parte de dentro do lábio",
             "nipples": "grossos como a ponta do polegar"}}), ["tigela"])
+        # achado don_asura T000033: a régua da pinta no seio não é o peito comparado a objeto
+        pin = {"body": "Pele branca, com uma pinta castanha do tamanho de uma cabeça de alfinete na curva de cima do seio esquerdo",
+               "chest": {"areolae": "largas, uns 9 cm, com uma pinta rosada do tamanho de uma cabeça de alfinete"}}
+        self.assertEqual(chest_objects(self.reopen(), pin), [])
+        self.assertEqual(chest_objects(self.reopen(), {"build": "seios do tamanho de melões, com uma pinta castanha de 2 mm"}),
+                         ["meloes"])  # a comparação antes da marca ainda é do peito
         self.assertEqual(born("npc_elsa", sheet("npc_elsa", full, chest=CHEST)), [])
         self.assertEqual(born("npc_otto", sheet("npc_otto", sex="m")), [])  # fora do attracted_to
         self.assertEqual(born("npc_menina", sheet("npc_menina", birth=(445, "primavera", 1))), [])  # criança fora

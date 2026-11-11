@@ -49,9 +49,15 @@ def chest_objects(c: Campaign, prof: dict) -> list[str]:
     chest = prof.get("chest") if isinstance(prof.get("chest"), dict) else {}
     texts = [str(v or "") for v in chest.values()] + [s for k in ("build", "body") for s in re.split(r"[;.]", str(prof.get(k) or ""))
                                                       if _CHEST.search(R.fold(s))]
+    mark_rx = (_portrait(c).get("mark_detail") or {}).get("image")
     out = []
     for t in texts:
-        for m in _TARGET.finditer(R.fold(t)):
+        ft = R.fold(t)
+        for m in _TARGET.finditer(ft):
+            head = ft[:m.start()]
+            last = lambda rx: max((h.end() for h in re.finditer(rx, head)), default=-1)  # noqa: E731
+            if mark_rx and last(mark_rx) > last(_CHEST):
+                continue  # a régua da marca de pele («pinta ... do tamanho de uma cabeça de alfinete»), não do peito (achado don_asura T000033)
             word, rest = m.group(1), m.group(2).split()
             while word in fillers and rest:  # «a ponta do polegar», «o fundo de uma tigela»: o alvo vem depois
                 rest = [w for w in rest if w not in ("de", "do", "da", "dos", "das", "um", "uma", "o", "a", "os", "as")]
