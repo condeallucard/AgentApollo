@@ -4,8 +4,7 @@
 > `dev/achados.md`. Aqui fica só o que ainda vale: pendências vivas, como retomar o j3, o objetivo maior e as
 > armadilhas. O registro de cada leva está em `dev/achados_feitos.md` (o mais novo no topo) e no git; a versão
 > longa deste arquivo (o diário das levas 1–110 e a tabela de mecânicas) está em `git show d01afbed:dev/session-handoff.md`.
-> O fluxo da leva (teste que reprova e passa, worktree, OOC, commit + push) está na memória do agente
-> ("Fluxo Dev ← achados do jogo", "Mestre da dante"); não se repete aqui.
+> O fluxo autoritativo da leva está em [dev/fluxo-da-leva.md](fluxo-da-leva.md).
 
 ## 1. Pendências vivas
 

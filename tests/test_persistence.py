@@ -8,9 +8,11 @@ sessão só abre/fecha por declaração (narutorpg 49-3).
 from __future__ import annotations
 
 import json
+import os
 import re
 import unittest
 import unittest.mock
+from pathlib import Path
 
 from support import CID, PC, SandboxCase, op, snapshot
 
@@ -474,6 +476,45 @@ class ConsequencesPersistTest(SandboxCase):
 
 class WorkspaceIsolationTest(SandboxCase):
     with_campaign = False
+
+    def test_repo_root_resolves_once_for_the_same_environment(self):
+        """RPG_ROOT continua dinâmico, mas acesso repetido não refaz resolve (paths.py; leva 129)."""
+        from engine.paths import repo_root
+
+        target = str(self.root / "resolution-cache")
+        resolve = Path.resolve
+        with unittest.mock.patch.dict(os.environ, {"RPG_ROOT": target}), \
+                unittest.mock.patch.object(Path, "resolve", autospec=True, side_effect=resolve) as resolved:
+            roots = [repo_root() for _ in range(3)]
+        self.assertEqual(roots, [Path(target)] * 3)
+        self.assertEqual(resolved.call_count, 1)
+
+    def test_repo_root_tracks_environment_changes_and_unset(self):
+        """O cache não vaza entre sandboxes, e tirar RPG_ROOT volta à raiz do módulo (AGENTS §4; leva 129)."""
+        from engine import paths
+
+        for target in (self.root / "first", self.root / "second", self.root / "first"):
+            with unittest.mock.patch.dict(os.environ, {"RPG_ROOT": str(target)}):
+                self.assertEqual(paths.repo_root(), target.resolve())
+        with unittest.mock.patch.dict(os.environ):
+            os.environ.pop("RPG_ROOT", None)
+            self.assertEqual(paths.repo_root(), Path(paths.__file__).resolve().parent.parent)
+
+    def test_relative_rpg_root_tracks_the_working_directory(self):
+        """RPG_ROOT relativo depende do cwd atual, que faz parte da chave do cache (paths.py; leva 129)."""
+        from engine.paths import repo_root
+
+        first, second = self.root / "first", self.root / "second"
+        first.mkdir()
+        second.mkdir()
+        previous = Path.cwd()
+        try:
+            with unittest.mock.patch.dict(os.environ, {"RPG_ROOT": "relative"}):
+                for directory in (first, second, first):
+                    os.chdir(directory)
+                    self.assertEqual(repo_root(), directory / "relative")
+        finally:
+            os.chdir(previous)
 
     def test_rpg_root_isolates_everything(self):
         from engine.paths import campaigns_dir, repo_root

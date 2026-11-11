@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import copy
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any
 
 from . import calendar as cal_mod
@@ -28,7 +28,8 @@ def safe_rel(rel: str) -> str:
     if not isinstance(rel, str) or not rel.strip():
         raise EngineError("BAD_PATH", "caminho vazio")
     p = PurePosixPath(rel.replace("\\", "/"))
-    if p.is_absolute() or ".." in p.parts:
+    win = PureWindowsPath(rel)
+    if p.is_absolute() or ".." in p.parts or win.drive or win.anchor:
         raise EngineError("PATH_ESCAPE", f"caminho fora da campanha: {rel}")
     return str(p)
 

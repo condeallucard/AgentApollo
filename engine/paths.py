@@ -8,14 +8,21 @@ projeto narutorpg e do Claude-Code-Game-Master).
 from __future__ import annotations
 
 import os
+from functools import lru_cache
 from pathlib import Path
 
 
-def repo_root() -> Path:
-    env = os.environ.get("RPG_ROOT")
+@lru_cache(maxsize=16)
+def _resolved_root(env: str | None, cwd: str | None) -> Path:
+    """Cache pela configuração atual; a raiz relativa também depende do diretório de trabalho."""
     if env:
-        return Path(env).resolve()
+        return (Path(cwd) / env if cwd else Path(env)).resolve()
     return Path(__file__).resolve().parent.parent
+
+
+def repo_root() -> Path:
+    env = os.environ.get("RPG_ROOT") or None
+    return _resolved_root(env, os.getcwd() if env and not Path(env).is_absolute() else None)
 
 
 def campaigns_dir() -> Path:

@@ -392,8 +392,8 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
-    """O nome só está nas opções do menu, não na prosa: citar não é aparecer (achado do replay da poda, T000208;
-    na klein_caelwyn, 30 de 886 menções de NPC). Quem está num evento do turno apareceu."""
+    """O nome só está no menu ou em linha de dados, não na prosa: citar não é aparecer (SM §38; leva 129).
+    Quem está num evento do turno apareceu."""
     if any(who in (e.get("actors") or []) + (e.get("witnesses") or []) for e in turn.get("events") or []):
         return False
     menu, prose = _said(c, turn, who)
@@ -401,12 +401,13 @@ def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
 
 
 def _said(c: Campaign, turn: dict, who: str) -> tuple[bool, bool]:
-    """(no menu, na prosa): o primeiro nome (sem a vírgula de 'Aden, o Rei Sem Mãos') ou um alias de quem, no turno."""
+    """(em citação, na prosa): primeiro nome ou alias; menu e linhas 🔮/⚙️/🎲 são citação (SM §38; leva 129)."""
     p = (c.character(who) or {}).get("profile") or {}
     names = [n for n in [re.split(r"[\s,(]", p.get("name") or "")[0], *(p.get("aliases") or [])] if n]
     lines = (turn.get("narrative") or "").splitlines()
-    prose = "\n".join(s for s in lines if not re.match(r"\s*\d\.\s", s))
-    menu = "\n".join([s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
+    cited = lambda s: re.match(r"\s*\d\.\s", s) or s.lstrip(" `>*-_").startswith(("🔮", "⚙️", "🎲"))  # noqa: E731
+    prose = "\n".join(s for s in lines if not cited(s))
+    menu = "\n".join([s for s in lines if cited(s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []])
     said = lambda txt: any(re.search(rf"\b{re.escape(n)}\b", txt) for n in names)  # noqa: E731
     return said(menu), said(prose)
 

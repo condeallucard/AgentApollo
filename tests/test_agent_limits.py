@@ -81,6 +81,26 @@ class RolePermissionTest(SandboxCase):
 
 
 class PathSafetyTest(SandboxCase):
+    def test_windows_drives_and_anchors_cannot_escape_the_campaign(self):
+        """AGENTS §9 / PATH_ESCAPE vale também para drive Windows, mesmo num host Unix (leva 129)."""
+        from engine.campaign import safe_rel
+        from engine.errors import EngineError
+
+        for rel in ("C:/x.json", "C:x.json", r"D:\x.json", "//srv/share/x.json", r"\\srv\share\x.json", r"\x.json"):
+            with self.subTest(rel=rel):
+                with self.assertRaises(EngineError) as ctx:
+                    safe_rel(rel)
+                self.assertEqual(ctx.exception.code, "PATH_ESCAPE")
+
+    def test_relative_paths_keep_both_separator_styles(self):
+        """Caminho de estado relativo legítimo continua aceito nos dois hosts (AGENTS §9; leva 129)."""
+        from engine.campaign import safe_rel
+
+        for rel in ("world/state.json", r"world\state.json", "./world/state.json"):
+            with self.subTest(rel=rel):
+                self.assertEqual(safe_rel(rel), "world/state.json")
+                self.play(state_changes=[op("gm", "set", rel, "conditions", [])])
+
     def test_writes_cannot_escape_the_campaign(self):
         canon_before = snapshot(self.root / "universes")
         for rel in ("../../universes/mushoku_tensei/canon/characters/sete_potencias.json", "/etc/passwd.json",

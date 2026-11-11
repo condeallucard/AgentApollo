@@ -445,6 +445,12 @@ class CreationStateTest(SandboxCase):
         before = last()
         self.play(narrative="Ana sobe a escada fria.", menu={"options": ["Perguntar a Aden", "b", "c", "d", "e"]})
         self.assertEqual(last(), before)
+        # Leva 129 / don_asura T000026: a mesma filtragem vale para a detecção implícita do patrono.
+        for line in ("🔮 Oráculo: Aden está na torre? → NÃO", "⚙️ Procedência: ficha de Aden", "🎲 Aden: 1d20 = 8"):
+            for mentions in ([], ["npc_patrono"]):
+                with self.subTest(line=line, mentions=mentions):
+                    self.play(narrative="Ana sobe a escada fria.\n\n" + line, mentions=mentions)
+                    self.assertEqual(last(), before)
         res = self.play(narrative="No canto, Aden encosta o ombro na estante e não diz nada.")
         self.assertEqual(last(), res["turn"])
 
@@ -778,6 +784,26 @@ class BondPersonTest(SandboxCase):
         res = self.play(mentions=["npc_bruno"], narrative="Bruno acena da forja.",
                         menu={"options": ["Ir até Bruno", "b", "c", "d", "e"]})
         self.assertEqual(last(), res["turn"])
+
+    def test_roll_line_mention_is_not_an_appearance(self):
+        """don_asura T000026: citação em 🔮/⚙️/🎲 não zera rotação de elenco (SM §38; leva 129)."""
+        last = lambda: self.load("agent_state/npc_bruno.json").get("last_appearance_turn")  # noqa: E731
+        before = last()
+        for line in ("🔮 Oráculo: Bruno está na estrada? → NÃO", "⚙️ Procedência: ficha de Bruno", "🎲 Bruno: 1d20 = 8",
+                     "**🎲 Bruno: 1d20 = 8**"):
+            with self.subTest(line=line):
+                self.play(mentions=["npc_bruno"], narrative="A praça está vazia.\n\n" + line,
+                          scene={"present": [PC, "npc_carla"]})
+                self.assertEqual(last(), before)
+        res = self.play(mentions=["npc_bruno"], narrative="Bruno acena da forja.\n\n🎲 Bruno: 1d20 = 8")
+        self.assertEqual(last(), res["turn"])
+
+    def test_event_appearance_is_kept_with_a_roll_line(self):
+        """Ator ou testemunha do evento apareceu, ainda que o nome na prosa só esteja no dado (SM §38; leva 129)."""
+        res = self.play(mentions=["npc_bruno"], narrative="A janela abre.\n\n🎲 Bruno: 1d20 = 8",
+                        events=[{"type": "social", "summary": "Bruno abre a janela", "actors": ["npc_bruno"],
+                                 "witnesses": [PC], "location": "loc_vila", "importance": 2}])
+        self.assertEqual(self.load("agent_state/npc_bruno.json")["last_appearance_turn"], res["turn"])
 
 
 class NpcTopicsTest(SandboxCase):

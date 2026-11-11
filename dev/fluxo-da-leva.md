@@ -1,0 +1,32 @@
+# Fluxo da leva de desenvolvimento
+
+Referência autoritativa do fluxo. O recado da leva define o escopo e as exceções de entrega.
+
+1. Leia `dev/RETOMAR.md` (vence os outros documentos) e a seção Abertos de `dev/achados.md`.
+   Todo achado tem etiqueta: [DEV] é do Dev; [Design] é do Designer. O Dev não resolve [Design].
+2. Ache a causa antes de corrigir. Todo conserto leva um teste que reprova no código antigo e passa no
+   novo; confira isso de fato, restaurando o arquivo antigo temporariamente.
+3. Regra nova é agnóstica: deriva do parâmetro da regra, nunca de id de campanha, nome de NPC ou número
+   que só serve a uma mesa. Exceção de uma mesa vira dado dessa mesa, nunca `if`.
+4. Antes de transformar um aviso em recusa, meça no histórico real das campanhas quantas vezes ele
+   dispara e quantas acerta. Aviso que dispara à toa é ruído e piora o jogo.
+5. Recusa nova no apply tem de aparecer já no turno em branco do `turn new`; senão o `turn add` recusa
+   o primeiro lote.
+6. Worktree desde a primeira edição. Para juntar: rebase no main (ele anda com os commits das mesas
+   e do Designer) e depois `git merge --ff-only`.
+7. Enquanto trabalha, rode só os arquivos de teste afetados. A suíte inteira
+   (`python3 -m unittest discover -s tests`, cerca de 874 testes, 5 a 6 min) roda uma vez por leva, no fim,
+   antes do commit. Só repita se ela falhar.
+8. `python3 -m engine validate <c>` nas campanhas é consulta. `check`, `roll` e `oracle` gravam no
+   `dice/log.jsonl`: teste pelo CLI só numa cópia da campanha, nunca na real.
+9. Mudança que altera o que o Mestre faz em cena se joga numa cópia da campanha
+   (`turn new` → `turn add` → `apply`, com narração) antes de entregar. Correção pequena coberta por
+   teste unitário não precisa.
+10. Os arquivos são LF: antes do commit, confira que nenhum arquivo tocado virou CRLF.
+11. O achado resolvido sai de `dev/achados.md` e vai para o topo de `dev/achados_feitos.md`, com o commit.
+12. Commit só de arquivos de dev, nunca `campaigns/`.
+13. No fim da leva, se a mudança afeta o Mestre, escreva um único bloco `OOC: ...` para colar na mesa:
+    o que mudou, o que o Mestre faz ou deixa de fazer, e "sirva o menu em aberto igual". Guarde-o em
+    `dev/ooc-pendente.md`. Regra nova que pode travar o jogo vai no topo do OOC.
+14. Feche dizendo se o autor pode encerrar a conversa (commit feito, cursor do Dev gravado, OOC guardado,
+    nenhum processo em segundo plano vivo) ou o que ainda falta.
