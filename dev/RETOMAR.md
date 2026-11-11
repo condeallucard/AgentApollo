@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 133 (pedido do autor): melhoria do Mestre — descrição melhor e conferir se ele funciona bem; só entra o que o deixa melhor, nunca pior. Abrir listando o parado (handoff §1). Medir pelos registros do Claude Code (~/.claude/projects/<projeto>/*.jsonl guardam a saída) e pelo próximo do Grok (dev/playtest/contexto_registro.py): quantas recusas por turno e quais, e se alguma ainda manda o Mestre ao código. Achados da simulação 132: comando para o mapa político; roll --campaign com erro claro. No main desde 2023755d: MARK_VAGUE (marca de pele com tamanho e cor com nome; achado da Beatriz); ver nos registros se o aviso pega e se a recusa atrapalha. OOC: don_asura entregue (marcas e 132); por colar só na dante (dev/ooc-pendente.md). A klein foi apagada pelo autor (a pasta ainda está no repositório). Próximo recado do Designer: nº 41.
-- **Escrito em:** 2026-11-11 21:50 UTC
+- **Próximo passo:** Leva 133 no main (dfc48bd4): fix, ooc, selo do estado (STATE_EDITED_OUTSIDE) e o desejo que aparece (shows, desire_line, fetish_kind do dado, --motive desejo, DESIRE_UNSHOWN, procura peso 3). OOC da 133 por colar na dante e na don_asura (dev/ooc-pendente.md, no topo). Próximo: remedir com a régua da leva (handoff §1) depois de umas sessões; ideia 4 (esqueleto no turn new) a medir nos registros novos. OOC das marcas ainda por colar na dante. Próximo recado do Designer: nº 41.
+- **Escrito em:** 2026-11-11 23:02 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
