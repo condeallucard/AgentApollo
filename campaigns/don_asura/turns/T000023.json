@@ -1,0 +1,219 @@
+{
+  "turn": "T000023",
+  "session": "S0001",
+  "base_revision": 22,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 729
+  },
+  "player_input": "E eles vão ficar na porta? Eu tive que ficar com a porta fechada. Então o que quer de mim? Sentencia, majestade.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don pergunta se Gustav e Darius ficam na porta, lembra que esperou do lado de fora, pergunta o que o rei quer dele e manda sentenciar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa em batidas, sem dado. O rei responde não: a audiência fecha como fechou o conselho. Darius e Gustav saem, a porta fecha. Depois, a sós, ele diz o que queria: saber se o filho toma o trono com ele vivo; a resposta já veio. Sentenciar, dito por ele, é declarar o irmão e as casas culpados para a corte repetir como palavra do rei. Ele não declara. Não hoje. A Dádiva só confirma a recusa, com a mana do Don, sem análise nova e sem magia nova.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Não deixa os dois na porta: a audiência do herdeiro fecha como fechou o conselho. A sós, diz que queria a medida e já a tem. Recusa a sentença: não declara o irmão e as casas culpados para a corte repetir como palavra dele",
+      "uses_knowledge": [
+        "K0077",
+        "K0134"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "frio, a porta fechada, a sentença recusada",
+        "intentions": [
+          "A medida está dada; não declarar culpa do irmão nem das casas hoje"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "O rei manda sair. Recua para a antessala sem frase: teme o irmão e não desafia o pai na porta",
+      "uses_knowledge": [
+        "K0135"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "na antessala, porta fechada, sem frase"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "O rei manda sair. Recua sem discutir: contradizer na porta queima o presente, e a dança continua guardada",
+      "uses_knowledge": [
+        "K0136"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "na antessala, a porta fechada, a dança guardada"
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Não antecipa o rei. Depois que a recusa está dita em palavras claras, confirma que ele não declara culpa hoje e que isso não é mentira.",
+      "uses_knowledge": [
+        "K0140"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "exato, a recusa dita"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Com a porta fechada, Aldric diz que queria só a medida, já recebida, e que não declara hoje culpa de Gustav nem das casas. A recusa não é mentira.",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Sábio confirma: o rei não declara hoje culpa do irmão nem das casas. A recusa é verdadeira.",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta se Gustav e Darius ficam na porta e lembra que esperou com a porta fechada. O rei diz que não ficam, que o conselho era dele e esta audiência é do herdeiro, e manda o chanceler e o príncipe para fora. Os dois saem. A porta fecha.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "A porta do gabinete fecha; o chanceler e o príncipe Gustav ficam na antessala",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Com a porta fechada, Don pergunta o que o rei quer dele e manda sentenciar. O rei diz que queria saber se o filho toma o trono enquanto ele vive, que essa resposta já veio, e que sentenciar seria declarar o irmão e as casas nobres culpados para a corte repetir como palavra do rei. Ele não declara. Não hoje.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "O rei tira Gustav e Darius da porta e fecha a audiência. Diz que queria a medida, já dada, e que não sentencia o irmão nem as casas hoje.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Meio-dia, gabinete, porta fechada. Darius e Gustav ficaram na antessala. O rei disse que queria saber se o filho toma o trono com ele vivo, que essa resposta já veio, e que não declara hoje culpa do irmão nem das casas.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "A porta está fechada. Don segue sentado. Aldric espera de pé, sem declarar culpa."
+  },
+  "menu": {
+    "options": [
+      "— Então o senhor ouviu e não faz nada com eles. —",
+      "— A Coroa ouviu a Voz no outono. O que ela responde pelo dragão? —",
+      "Ficar calado e esperar a próxima frase do rei."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_gustav",
+    "npc_darius_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA ombreira continua aberta o bastante para a antessala entrar na sala. Do vão chega luz, e o cheiro de violeta de Darius. Gustav ocupa um lado, veludo vinho, a mão longe do rubi. O chanceler ocupa o outro, os anéis parados, a corrente do cargo no peito. Os dois estão perto o suficiente para repetir lá fora qualquer coisa que se diga aqui dentro. Aldric segue de pé do outro lado do tampo, o sinete quieto no polegar. A cadeira do herdeiro já tem dono.\n\n— E eles vão ficar na porta?\n\nO rei vira o rosto para o vão. Não para o filho. Os olhos âmbar passam por Gustav e param em Darius, e voltam. O que ele mede é a fresta, e os dois homens que a ocupam.\n\n— Não.\n\nDon continua, da cadeira.\n\n— Eu tive que ficar com a porta fechada.\n\nAldric assente uma vez, devagar. A boca fina quase não se move.\n\n— O conselho era meu. A porta ficou fechada até a hora. Esta sala é a audiência do senhor.\n\nEle olha de novo para o vão. A voz não sobe.\n\n— Senhor chanceler. Príncipe. Do lado de fora.\n\nDarius recua primeiro. O cetim sai do limiar, e o cheiro de violeta vai com ele. Gustav recua depois. A capa pega na ombreira, solta, e ele fica na antessala, ainda sem frase, a mão ainda longe da espada. Aldric põe a mão larga na folha de carvalho e empurra. A madeira encontra o batente. O trinco desce. A luz da antessala some do tampo. O gabinete fica só com a cera, o papel e os dois.\n\nDon, da cadeira.\n\n— Então o que quer de mim?\n\nO rei fica com a mão no trinco um instante, e tira. Quando fala, é a mesma voz baixa, e desta vez a frase não esconde o objeto.\n\n— Eu queria uma coisa só. Saber se o senhor toma o trono enquanto eu ainda vivo. O senhor disse que não toma. Era isso.\n\nO sinete não gira. Ele não pede assinatura, nem joelho, nem o nome de um lado.\n\nDon.\n\n— Sentencia, majestade.\n\nAldric entende a palavra e responde a ela, não a outra.\n\n— Sentenciar, aqui, é eu dizer que o seu irmão e as casas nobres são culpados, e a corte repetir isso como palavra do rei. Eu não digo. Não hoje.\n\nO polegar fica parado no leão de ouro. Do lado de fora da madeira não entra som. A recusa é esta: ele ouviu a medida, fechou a porta, e não vai declarar culpa nenhuma desta cadeira.\n\nPerto do ombro esquerdo, o hexágono pulsa uma vez.\n\n— Confirmado: a recusa é essa. Ele não declara culpa hoje.\n\nAldric espera, de pé, com a porta fechada entre a audiência e os dois que ficaram na antessala.\n\n1. — Então o senhor ouviu e não faz nada com eles. —\n2. — A Coroa ouviu a Voz no outono. O que ela responde pelo dragão? —\n3. Ficar calado e esperar a próxima frase do rei.\n4. Outra ação (descreva)",
+  "revision_after": 23,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 734,
+    "label": "K450 Primavera 1, 12:14"
+  },
+  "assigned": {
+    "events": [
+      "E000037",
+      "E000038"
+    ],
+    "knowledge": [
+      "K0142",
+      "K0143",
+      "K0144",
+      "K0145",
+      "K0146",
+      "K0147",
+      "K0148",
+      "K0149",
+      "K0150",
+      "K0151"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T01:37:25+00:00",
+  "seal": "e9b6b06574bcaf687d6d111f49f21260807d12be1f3f0b0e071898307f6b6bd1"
+}

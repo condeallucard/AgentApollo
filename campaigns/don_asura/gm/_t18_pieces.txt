@@ -1,0 +1,19 @@
+set intent.summary "Don solta a Aura do Soberano por um instante só no Gustav, fala com ele, agradece a Darius e entra ao dispor do rei."
+set intent.actor pc_don
+set intent.targets '["npc_gustav","npc_darius_purplebull","npc_rei_aldric"]'
+set resolution "Aura do Soberano solta e cortada no mesmo instante, mirando só o Gustav. Espada deus contra espada avancado é diferença de 4 ranks: a tabela de pressão, em 3 ou mais abaixo, não dá teste (rules/combat.json#mana_pressure). O traço põe de joelhos. Rei e Darius sentem o ar e ficam de pé. Gustav cai e não responde. Darius aceita o cuidado e segura a dança da filha. O rei cede a porta, não escolhe lado, e Don entra. A assinatura do instante chega a quem sente mana na cidade."
+event social "Don solta a Aura do Soberano por um instante, só em Gustav, que cai de joelhos e não consegue responder. Diz que a nobreza subiu à cabeça dele e que só fale quando tiver poder para tocá-lo. Agradece o presente de Darius, diz que vai pensar com cuidado e que o gibão púrpura é sempre bonito. Darius segura a primeira dança da filha para a noite. Don diz ao rei que está ao dispor e entra. Rei e Darius ficam de pé." --actors pc_don,npc_gustav,npc_darius_purplebull,npc_rei_aldric --witnesses pc_don,npc_grande_sabio,npc_gustav,npc_darius_purplebull,npc_rei_aldric --public "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete" --importance 6
+fact "Ao meio-dia, a Aura do Soberano sai por um instante na antessala do gabinete, cortada em um homem; quem sente mana num raio de quilômetros sabe de onde veio" --about pc_don --tags "mana,palacio"
+npc npc_grande_sabio "Confirma o corte em um, o joelho do Gustav, e que a assinatura do instante saiu para quem sente mana na cidade" --uses K0083 --perceived @0 --agent-state "{\"mood\": \"exato, o corte medido\"}"
+npc npc_gustav "Cai de joelhos, ouve a frase e não consegue entregar resposta" --uses K0008 --perceived @0 --stance teme --agent-state "{\"mood\": \"no joelho, sem frase\"}"
+npc npc_darius_purplebull "Fica de pé, aceita o cuidado e o elogio do gibão, e segura a primeira dança da filha para a noite" --uses K0009 --perceived @0 --agent-state "{\"mood\": \"meloso, a danca marcada na boca\"}"
+npc npc_rei_aldric "Cede a porta, não levanta o outro filho e não escolhe lado; deixa o herdeiro entrar e espera" --uses K0077 --perceived @0 --agent-state "{\"mood\": \"frio, os dois filhos medidos, sem lado\"}"
+set scene.situation "Meio-dia, dentro do gabinete, porta aberta. Don entrou e disse que está ao dispor. O rei espera do outro lado da mesa. Gustav está de joelhos na antessala, sem resposta. Darius ficou de pé, com a dança da filha oferecida para a noite. A assinatura do instante saiu para quem sente mana na cidade."
+set scene.present '["pc_don","npc_grande_sabio","npc_rei_aldric","npc_gustav","npc_darius_purplebull"]'
+set scene.time_label "meio-dia"
+set scene.last_image "A cadeira diante da mesa continua vazia. O rei espera do outro lado. Na porta aberta, Gustav ainda está no chão."
+set memory.episodic "Don derruba Gustav com um corte da Aura do Soberano, agradece Darius e entra no gabinete ao dispor do rei."
+set time.advance_minutes 2
+set mentions '["pc_don","npc_grande_sabio","npc_gustav","npc_darius_purplebull","npc_rei_aldric"]'
+set narrative --from "campaigns/don_asura/gm/_t18_narr.md"
+menu "— Majestade. O meu irmão acabou de aprender o tamanho. —" "Ficar em silêncio e esperar o rei falar." "— Sábio, quem na cidade sentiu o corte? —" "Ler as casas: o que a Redbat faz com o Gustav no chão, e o que a Purplebull faz com a dança oferecida." "Sair do gabinete para a ala do herdeiro até o baile: o rei fica medindo sozinho, e a Casa Redbat segue no relógio até o dia 6." --free

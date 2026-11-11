@@ -6,7 +6,7 @@
       "id": "SCH0001",
       "day": 162000,
       "description": "O Rei Aldric recebe o herdeiro no gabinete dele",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -15,7 +15,8 @@
         ]
       },
       "at": "meio-dia",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000032"
     },
     {
       "id": "SCH0002",
@@ -51,23 +52,27 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 5,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 5,
-    "violence": 2,
-    "tragedy": 5,
-    "desire_price": 5,
-    "poverty": 5,
-    "crime": 5,
-    "prejudice": 5,
-    "sickness": 5,
+    "slavery": 16,
+    "violence": 5,
+    "tragedy": 8,
+    "desire_price": 16,
+    "poverty": 16,
+    "crime": 16,
+    "prejudice": 8,
+    "sickness": 16,
     "ecchi": 0
   },
   "theme_skips": {
     "violence": 0,
-    "ecchi": 0
+    "ecchi": 0,
+    "tragedy": 0,
+    "prejudice": 0
   },
   "theme_clear": {},
   "theme_due": [],
-  "theme_face": {}
+  "theme_face": {
+    "ecchi": 1
+  }
 }

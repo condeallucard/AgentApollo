@@ -1,0 +1,50 @@
+{
+  "holder": "npc_nessa",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O herdeiro perguntou o nome das criadas dos lençóis e disse que são bonitas",
+      "about": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0090",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "O herdeiro parou as criadas dos lençóis no corredor da ala do rei, olhou e disse que podiam procurá-lo",
+      "about": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0100",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    }
+  ]
+}

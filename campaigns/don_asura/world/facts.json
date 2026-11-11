@@ -70,6 +70,71 @@
         "day": 162000,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0006",
+      "statement": "Darius Purplebull está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → SIM",
+      "about": [
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0007",
+      "statement": "O Príncipe Gustav está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → SIM",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0008",
+      "statement": "Há no gabinete do rei uma barreira mágica que impeça, de fora da porta, ouvir a fala ou ler a mana de quem está lá? → NÃO",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000014",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0009",
+      "statement": "Ao meio-dia, a Aura do Soberano sai por um instante na antessala do gabinete, cortada em um homem; quem sente mana num raio de quilômetros sabe de onde veio",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "mana",
+        "palacio"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000018",
+        "day": 162000,
+        "by": "event"
+      }
     }
   ]
 }

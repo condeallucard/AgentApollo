@@ -1,0 +1,20 @@
+set intent.summary "Don diz que o rei pode medir o que quiser, que Gustav se pôs no chão, e senta à espera da próxima frase."
+set intent.actor pc_don
+set intent.targets '["npc_rei_aldric"]'
+set resolution "Sem resistência e sem dado. Don senta na cadeira oferecida. A Dádiva relê Aldric com a mana do Don: a emoção não muda e a intenção imediata vai para o trono, sem escolher lado. O rei parado não mostra magia nem técnica nova; nada entra em heritage. O rei pergunta se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo, e espera."
+event social "Don diz que o rei pode medir o que quiser, que não pôs Gustav no chão e que quem mexe com fogo pode se queimar, e senta. O rei pergunta se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo. Gustav ouve e não fala. Darius fica na ombreira." --actors pc_don,npc_rei_aldric,npc_gustav,npc_darius_purplebull --witnesses pc_don,npc_grande_sabio,npc_rei_aldric,npc_gustav,npc_darius_purplebull --public "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono" --location loc_palacio_de_prata --importance 5
+know npc_grande_sabio "Depois da frase do fogo, Aldric continua frio e com medo de um filho maior que o trono; a intenção imediata é a pergunta que ele faz em voz alta: se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo; não escolhe lado; a pergunta não é mentira" --source deduced --secret --about npc_rei_aldric
+know pc_don "O Sábio confirma: a pergunta do trono é a intenção do rei, não é mentira, e ele continua sem escolher lado" --source told --via npc_grande_sabio --secret --about npc_rei_aldric
+npc npc_grande_sabio "Relê o rei sem dado, com a mana do Don: a emoção não muda e a intenção imediata é o trono, sem lado. Quando a frase sai, confirma que a pergunta é essa intenção e não é mentira." --uses K0123,K0117 --perceived @0 --agent-state "{\"mood\": \"exato, a pergunta conferida\"}"
+npc npc_rei_aldric "Não escolhe lado. Toma o que o filho devolveu e mede o trono: pergunta se ele segura Asura depois dele ou toma com ele ainda vivo, e espera" --uses K0120,K0077 --perceived @0 --agent-state "{\"mood\": \"frio, a pergunta do trono na mesa, sem lado\", \"intentions\": [\"Ouvir se o filho segura Asura depois dele ou toma com ele vivo\"]}"
+npc npc_gustav "Ouve a pergunta do trono, na porta, e não entrega frase: teme o poder do irmão e não vai duelar" --uses K0121 --perceived @0 --stance teme --agent-state "{\"mood\": \"ouviu o trono e ficou sem frase\"}"
+npc npc_darius_purplebull "Ouve a pergunta do trono da ombreira e não entra: falar agora queima o presente, e a dança continua guardada para a noite" --uses K0122 --perceived @0 --agent-state "{\"mood\": \"a sucessão dita na porta, a dança guardada\"}"
+set scene.situation "Meio-dia, gabinete, porta aberta. Don sentou. O rei perguntou se ele segura Asura depois dele ou toma o trono com ele ainda vivo, e espera. Gustav ouviu da porta e ficou sem frase. Darius ficou na ombreira, com a dança guardada."
+set scene.present '["pc_don","npc_grande_sabio","npc_rei_aldric","npc_gustav","npc_darius_purplebull"]'
+set scene.time_label "meio-dia"
+set scene.last_image "Don está sentado. Aldric espera do outro lado da mesa, a pergunta do trono ainda no ar. Na porta, Gustav continua de pé e calado."
+set memory.episodic "Don devolve a medida ao rei, diz que Gustav se queimou sozinho e senta. O rei pergunta se ele segura Asura depois dele ou toma o trono com ele ainda vivo."
+set time.advance_minutes 2
+set mentions '["pc_don","npc_grande_sabio","npc_rei_aldric","npc_gustav","npc_darius_purplebull"]'
+set narrative --from "campaigns/don_asura/gm/_t21_narr.md"
+menu "— Depois do senhor. Com o senhor vivo, eu sento nesta cadeira. —" "Ler as casas: Gustav ouviu o trono e ficou sem frase; Darius ouviu da ombreira e guardou a dança." "Levantar e sair para a ala do herdeiro até o baile: a pergunta fica sem resposta, e a Casa Redbat segue no relógio até o dia 6." --free

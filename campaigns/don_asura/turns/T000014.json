@@ -1,0 +1,284 @@
+{
+  "turn": "T000014",
+  "session": "S0001",
+  "base_revision": 13,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 615
+  },
+  "player_input": "Ir ver as criadas e dar um aceno, tipo oi, só para ver as reações delas. E pedir pro Grande Sábio analisar as vozes do outro lado da porta onde o Rei está.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don cumprimenta as criadas dos lençóis para ver a reação e pede ao Grande Sábio a análise das vozes do conselho."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Darius Purplebull está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ele é o Grão-Chanceler, segura metade dos votos do conselho, a manhã do rei é o conselho, e a ficha dele o coloca no Palácio de Prata.",
+      "roll": 46,
+      "answer": "SIM",
+      "log_id": "D000042"
+    },
+    {
+      "question": "O Príncipe Gustav está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ele ensaia frases de conselho e está no palácio, mas o rei evita escolher lado na sucessão e marcou o herdeiro para o meio-dia; os dois lados cabem.",
+      "roll": 44,
+      "answer": "SIM",
+      "log_id": "D000043"
+    },
+    {
+      "question": "Há no gabinete do rei uma barreira mágica que impeça, de fora da porta, ouvir a fala ou ler a mana de quem está lá?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Nada no estado descreve proteção mágica do gabinete; o segredo do rei até aqui é a porta de carvalho, o secretário e o hábito de não interromper o conselho.",
+      "roll": 75,
+      "answer": "NÃO",
+      "log_id": "D000044"
+    }
+  ],
+  "resolution": "Sem barreira e sem resistência: o Sábio ouve cinco vozes. O rei não escolhe lado, marca o meio-dia e o baile; o Chanceler oferece um presente e segura o caixa; a voz jovem cobra os quatro anos sem dizer o nome. As três criadas reverenciam e uma responde.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Diz, baixo, que o filho vem ao meio-dia, que o baile é hoje à noite, e que não escolhe lado nesta mesa",
+      "uses_knowledge": [
+        "K0015",
+        "K0021"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e atento"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Responde vejamos: o menino que saiu aos quinze volta para um baile, a casa tem um presente quando o rei quiser olhar, e o caixa aguenta a noite; quando perguntam do caixa, repete que aguenta",
+      "uses_knowledge": [
+        "K0009"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito, oferecendo o presente"
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Diz que faz quatro anos, que a corte teve um príncipe na sala e que o outro foi embora, e ri baixo da própria frase",
+      "uses_knowledge": [
+        "K0008"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cortante, rindo baixo"
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Entrega o relatório da porta: cinco manas, sem barreira, Majestade, Chanceler, voz jovem sem nome cravado, dois homens sem nome, a fala na ordem, e Negativo para rosto e pensamento",
+      "uses_knowledge": [
+        "K0040"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "exato, com um orgulho seco do cálculo"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "está com o Don na ala do rei"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Darius Purplebull está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → SIM",
+      "about": [
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "oracle"
+    },
+    {
+      "statement": "O Príncipe Gustav está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → SIM",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "oracle"
+    },
+    {
+      "statement": "Há no gabinete do rei uma barreira mágica que impeça, de fora da porta, ouvir a fala ou ler a mana de quem está lá? → NÃO",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "oracle"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis como quem cumprimenta gente",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho da manhã, o rei diz que o filho vem ao meio-dia, que o baile é hoje à noite e que não escolhe lado; Darius, o Chanceler, diz que o menino que saiu aos quinze volta para um baile, que a casa tem um presente e que o caixa aguenta a noite; Gustav diz que a corte teve um príncipe na sala quatro anos e que o outro foi embora; outro homem pergunta do caixa e o Chanceler responde que aguenta",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Don sai da antessala, acha as três criadas dos lençóis no corredor da ala do rei e diz oi; a palavra baixa vira as três, a conversa cai, elas reverenciam fundo, uma responde Alteza, e nenhuma desvia o olhar logo",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio analisa a porta do gabinete: cinco fontes de mana, sem barreira; a cabeceira é chamada de Majestade e tem mana média; a voz melosa é o Chanceler, mana pequena; a voz jovem não diz o nome e ele não crava que seja o Gustav da fofoca da Nora; dois homens sem nome, mana pequena; ele repete a fala do rei, do Chanceler e da voz jovem, e diz que não leu rosto nem pensamento",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz oi às criadas dos lençóis no corredor da ala do rei; o Sábio analisa o conselho: rei, Chanceler e uma voz jovem, sem barreira.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "situation": "Corredor da ala do rei, manhã. Don disse oi a três criadas dos lençóis; elas reverenciaram e uma respondeu, e ainda olham. O Grande Sábio analisou a porta do gabinete: cinco manas, sem barreira. Na sala, o rei não escolhe lado, o meio-dia e o baile foram ditos, o Chanceler oferece um presente e segura o caixa, e uma voz jovem cobra os quatro anos sem dizer o nome."
+  },
+  "menu": {
+    "options": [
+      "— Como vocês se chamam? —",
+      "Voltar à antessala e sentar à vista de quem sair do conselho.",
+      "Pedir ao Sábio que cruze as vozes com a fofoca da Nora e diga de que casa cada uma pode ser.",
+      "Mandar o secretário avisar o rei que o filho chegou cedo, e esperar na antessala.",
+      "Ir ao jardim em terraço e deixar a porta para trás."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_darius_purplebull",
+    "npc_gustav"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nO secretário fica com a pena suspensa. Don já saiu da antessala.\n\nO corredor da ala do rei está claro de manhã e cheira a linho lavado. Três criadas, as dos lençóis, ainda estão encostadas na parede de pedra, com a braçada apertada contra o corpo. São mulheres feitas: uma de cabelo preto preso, uma com fio branco na têmpora, uma de colarinho aberto e o pescoço já corado de ter visto o príncipe passar. Perto do ombro esquerdo dele, o hexágono azul-pálido para de girar e pulsa uma vez.\n\n— Entendido.\n\n— Iniciando análise…\n\nDon para na frente delas. Olha, e não tira os olhos. Na de colarinho aberto, o corpete claro não segura o peito: quando o corpo desce, o peso vai para a frente e o decote abre pele quente. O olhar dele fica ali.\n\n— Oi.\n\nA palavra é baixa. O cochicho do corredor cai meio tom, e as três cabeças viram ao mesmo tempo, sem que nenhuma tenha decidido virar. O linho escorrega. A reverência das três desce fundo demais e fica um instante longa demais. A de cabelo preto responde antes de a outra alcançar o avental dela, a voz fina e alta demais para o palácio.\n\n— Alteza.\n\nA do fio branco puxa o avental e baixa os olhos para o chão, tarde. A de colarinho aberto erra a reverência porque ainda está olhando a boca dele. A cor sobe do decote até a orelha. Nenhuma desvia logo. Até o linho voltar para os braços, os olhos tornam a subir.\n\nAs arestas do hexágono giram depressa e soltam linhas finas de luz, que se apagam.\n\n🔮 Oráculo (provável, 70%): Darius Purplebull está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → d100 = 46 → SIM\n⚙️ faixa provável: ele é o Grão-Chanceler, segura metade dos votos, a manhã do rei é o conselho, e ele está no palácio\n\n🔮 Oráculo (incerto, 50%): o Príncipe Gustav está nesta manhã dentro do gabinete do rei, no conselho, atrás da porta fechada? → d100 = 44 → SIM\n⚙️ faixa incerta: ele ensaia frases de conselho e está no palácio; o rei evita escolher lado e marcou o herdeiro para o meio-dia\n\n🔮 Oráculo (improvável, 30%): há no gabinete do rei uma barreira mágica que impeça, de fora da porta, ouvir a fala ou ler a mana de quem está lá? → d100 = 75 → NÃO\n⚙️ faixa improvável: nada no estado descreve proteção do gabinete; o segredo até aqui é a porta, o secretário e o hábito\n\n— Análise concluída:\n\n— Relatório:\n\n— Cinco fontes de mana atrás da porta. Nenhuma barreira.\n\n— A que fala pouco está à cabeceira. Os outros a chamam de Majestade. Mana média.\n\n— A voz melosa é chamada de Chanceler. Mana pequena.\n\n— Uma voz jovem, de homem, ri baixo. Negativo. O nome não foi dito. Compatível com o Gustav de que a Nora falou. Não cravado pela fala.\n\n— Duas vozes de homens, sem nome dito. Mana pequena.\n\n— A fala, na ordem. Majestade: «Meu filho vem ao meio-dia. O baile é hoje à noite. Eu não escolho lado nesta mesa.»\n\n— Chanceler: «Vejamos, Majestade. O menino que saiu aos quinze volta para um baile. A casa tem um presente, quando o senhor quiser olhar. O caixa aguenta a noite.»\n\n— Voz jovem: «Quatro anos, Majestade. A corte teve um príncipe na sala. O outro foi embora.»\n\n— Outra voz, só isto: «E o caixa, Chanceler?»\n\n— Chanceler: «Vejamos. Aguenta.»\n\n— Negativo. Rosto não entra na leitura. Pensamento não foi lido.\n\nA ponta de um lençol arrasta na pedra. As três ainda estão olhando.\n\n1. — Como vocês se chamam? —\n2. Voltar à antessala e sentar à vista de quem sair do conselho.\n3. Pedir ao Sábio que cruze as vozes com a fofoca da Nora e diga de que casa cada uma pode ser.\n4. Mandar o secretário avisar o rei que o filho chegou cedo, e esperar na antessala.\n5. Ir ao jardim em terraço e deixar a porta para trás.\n6. Outra ação (descreva)",
+  "revision_after": 14,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 625,
+    "label": "K450 Primavera 1, 10:25"
+  },
+  "assigned": {
+    "events": [
+      "E000022",
+      "E000023",
+      "E000024"
+    ],
+    "knowledge": [
+      "K0077",
+      "K0078",
+      "K0079",
+      "K0080",
+      "K0081",
+      "K0082",
+      "K0083"
+    ],
+    "facts": [
+      "F0006",
+      "F0007",
+      "F0008"
+    ],
+    "rumors": [
+      "R0004"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T20:24:49+00:00",
+  "seal": "8ea1a9ff13bf498ba71a013681cadadc8950ef93085ab78a289494fa884f52f7"
+}

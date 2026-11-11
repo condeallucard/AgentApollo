@@ -1,0 +1,198 @@
+{
+  "turn": "T000017",
+  "session": "S0001",
+  "base_revision": 16,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 640
+  },
+  "player_input": "Grande Sábio sei que você consegue rodar tudo automático infinitas vezes, então por favor. Faça o que você faz. E ficar sentado até a porta do conselho abrir, tentando fazer eles falar, porque o Grande Sábio pode rodar múltiplas instâncias.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [
+      "npc_grande_sabio",
+      "npc_gustav",
+      "npc_darius_purplebull",
+      "npc_rei_aldric"
+    ],
+    "summary": "Don liga o Modo Automático para ler a sala e repetir as frases até a boca soltar, e fica sentado até a porta do conselho abrir."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Modo Automático, sem dado e sem barreira: Percepção Mágica e Análise leem as cinco fontes. A voz jovem é Gustav. A mente dele confirma o trono e o irmão morto ou desonrado, sem duelo. Darius não pensa a frase da morte; quer o herdeiro vivo, lhe devendo, e a filha na cama dele. O rei não ouviu as frases. Comunicação por Pensamento não toma a boca; repetir não cria essa parte, e ela não está na ficha. Rafael não evolui: o texto da ficha espera o primeiro marco maior, a oferta da Voz, o aceite e a noite de sono seguinte. Às doze a porta abre. Gustav cobra o corredor. Darius oferece a filha na primeira dança. O rei diz para entrar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Liga o Modo Automático, lê a sala sem barreira, confirma Gustav, recoloca as frases até o cálculo fechar e informa que a boca não está ancorada e que Rafael espera o primeiro marco maior",
+      "uses_knowledge": [
+        "K0083",
+        "K0085"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, o calculo fechado",
+        "intentions": [
+          "Modo Automatico ligado ate o senhor desligar",
+          "Evoluir para Rafael no primeiro marco maior"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Sai, vê o irmão na cadeira, mata o riso e pergunta se a guilda ensinou a esperar no corredor",
+      "uses_knowledge": [
+        "K0008",
+        "K0079"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "cortante, o riso morto na porta"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Sai, oferece o presente da casa e a primeira dança da filha, sem dizer a frase que não era dele",
+      "uses_knowledge": [
+        "K0009",
+        "K0078"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "meloso, a filha ja oferecida"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Abre a porta na hora marcada, olha o filho na cadeira e diz para entrar, sem escolher lado",
+      "uses_knowledge": [
+        "K0077",
+        "K0095"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "frio, a porta aberta, sem lado"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don liga o Modo Automático para identificar a sala e repetir as frases até a boca soltar. O Sábio confirma que a voz jovem é Gustav, que ele quer o trono e o irmão morto ou desonrado e não quer duelo, que a frase do trono subiu como pensamento dele e a boca não repetiu, que Darius quer o herdeiro vivo e lhe devendo e que a frase da morte não é dele, que o rei não ouviu as frases e não escolhe lado, e que dois homens de mana pequena não são o Gustav. A boca não está ancorada. Rafael não evolui nesta manhã.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata"
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia a porta do gabinete abre. Gustav pergunta se a guilda ensinou a esperar no corredor. Darius oferece o presente da casa e a primeira dança da filha. Dois homens passam sem nome. O rei fica na porta e diz para entrar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "public_summary": "Ao meio-dia a porta do conselho abriu e o herdeiro já estava sentado na antessala",
+      "fulfills": "SCH0001",
+      "importance": 5,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "Don liga o Modo Automático. O Sábio confirma que a voz jovem é Gustav e que a boca não está ancorada. Ao meio-dia a porta abre e o rei diz para entrar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 80
+  },
+  "scene": {
+    "situation": "Meio-dia, antessala do gabinete, porta aberta. O rei está na ombreira e disse para entrar. Gustav e Darius estão na saída. O Sábio leu a sala: a voz jovem é Gustav, a boca não está ancorada, Rafael espera o primeiro marco maior.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_gustav",
+      "npc_darius_purplebull"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "A porta está aberta. O rei ocupa a ombreira, os olhos âmbar no filho, e a palavra entra ainda no ar. Perto do ombro, o hexágono gira devagar, calado."
+  },
+  "menu": {
+    "options": [
+      "— Majestade. Eu entrei antes da hora. —",
+      "— Diz em voz alta, Gustav. O trono e o irmão. —",
+      "Soltar a Aura do Soberano na sala, sem freio.",
+      "Ler as casas no que o Sábio acabou de abrir: Redbat no irmão, Purplebull no Chanceler, o rei sem lado.",
+      "Sair da antessala para a ala do herdeiro até o baile: a porta do rei fica aberta sem ele, e a Casa Redbat segue no relógio até o dia 6."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_gustav",
+    "npc_darius_purplebull",
+    "npc_rei_aldric"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA porta de carvalho continua fechada. A pena na mesa não anda. Perto do ombro esquerdo, o hexágono azul-pálido abre as arestas todas ao mesmo tempo, como várias moedas no mesmo lugar, e um clique seco some no ar.\n\n— Grande Sábio. Sei que você consegue rodar tudo automático, infinitas vezes. Então, por favor. Faça o que você faz.\n\n— Fica nisso até a boca deles soltar. E lê quem está lá. Se o Gustav está ou não.\n\n— Entendido.\n\n— Modo Automático. Objetivo: identificar a sala e repetir as frases até a boca repetir.\n\n— Iniciando análise…\n\nO risco de luz fica tão fino que parece parado. Do outro lado da porta, nada se move no corredor.\n\n— Análise concluída:\n\n— Confirmado: a voz jovem é o Príncipe Gustav Asura.\n\n— Relatório:\n\n— Cinco fontes. Sem barreira.\n\n— Majestade: Rei Aldric. Mana média. Não ouviu as frases. Viu o riso morrer e o anel do Chanceler. Não escolhe lado. Está medindo o filho.\n\n— Voz melosa: Darius Purplebull, o Chanceler. Mana pequena. A frase da morte não é pensamento dele. Quer o herdeiro vivo, lhe devendo, e a filha na cama dele.\n\n— Voz jovem: Gustav. Dezoito anos na mana, pequena. A frase do trono subiu como pensamento dele. Quer o trono, e o irmão morto ou desonrado. Não quer duelo de verdade. A boca não repetiu.\n\n— Dois homens. Mana pequena. Um perguntou do caixa. Nenhum é o Gustav. O nome próprio não foi dito.\n\n— Processamento Paralelo. A frase foi recolocada até o cálculo fechar.\n\n— Negativo. Comunicação por Pensamento fala na mente. Não toma a boca. Repetir não cria essa parte. Ela não está ancorada.\n\n— Rafael, Senhor da Sabedoria, está escrito para o primeiro marco maior. A Voz oferece, o senhor aceita, e a evolução cai na noite de sono seguinte. Esta manhã não é esse marco. Não evoluí.\n\n— Conclusão: a sala está lida. A boca continua deles.\n\nO hexágono volta a ser uma moeda só e gira devagar. Don fica na cadeira. A luz da janela alta sobe na pedra, passa do branco da manhã para o amarelo do meio-dia. A porta não abre antes da hora.\n\nO ferrolho corre.\n\nGustav sai primeiro. Dezoito anos, 1,80 m, magro dentro do veludo vinho, a capa curta batendo no joelho da bota. O punho da espada é um rubi pequeno. O anel de sinete no polegar não é o dos Asura. O cabelo ruivo-escuro está penteado para trás, e o riso baixo nasce e morre outra vez, sem frase. Os olhos âmbar, mais claros que os do irmão, acham Don na cadeira.\n\n— Irmão. A guilda ensinou a esperar no corredor?\n\nDarius vem atrás, sessenta e um anos, 1,70 m, a barriga do gibão púrpura entrando na antessala antes do sorriso. Água de violeta chega na frente dele. Os dedos gordos acham um anel e não tiram. A voz sai lenta.\n\n— Vejamos, Alteza. A casa trouxe um presente. Minha filha pede a primeira dança, hoje à noite.\n\nDois homens passam sem dizer o nome, mana pequena, um ainda com a cara de quem perguntou do caixa, e somem no corredor.\n\nO rei fica na ombreira. Cinquenta e quatro anos, 1,88 m, o veludo azul-escuro quase tocando os dois lados da porta. Os olhos âmbar-dourados são os do filho e não esquentam. A boca fina mal se mexe. O sinete do leão está quieto no polegar.\n\n— Entra.\n\n1. — Majestade. Eu entrei antes da hora. —\n2. — Diz em voz alta, Gustav. O trono e o irmão. —\n3. Soltar a Aura do Soberano na sala, sem freio.\n4. Ler as casas no que o Sábio acabou de abrir: Redbat no irmão, Purplebull no Chanceler, o rei sem lado.\n5. Sair da antessala para a ala do herdeiro até o baile: a porta do rei fica aberta sem ele, e a Casa Redbat segue no relógio até o dia 6.\n6. Outra ação (descreva)",
+  "revision_after": 17,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 720,
+    "label": "K450 Primavera 1, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000031",
+      "E000032"
+    ],
+    "knowledge": [
+      "K0105",
+      "K0106",
+      "K0107",
+      "K0108",
+      "K0109",
+      "K0110",
+      "K0111"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T00:22:38+00:00",
+  "seal": "286811576f56a5632664bac49a0f08de7d07c5c811f4946abf517ffcf95fe18e"
+}

@@ -1,0 +1,539 @@
+{
+  "turn": "T000015",
+  "session": "S0001",
+  "base_revision": 14,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 625
+  },
+  "player_input": "Pedir pro grande sábio sintetizar uma habilidade de troca de mente. Acredito que deve ter em Tensei Shitara que é de Rimuru, para tentar fazer o outro Principe falar alguma besteira. E o Grande Sábio pode pensar alguma habilidade ou truque para isso. Para as moças: Como vocês se chamam? São bem bonitas!",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pede ao Grande Sábio um meio de fazer a voz jovem do conselho dizer uma besteira, e pergunta o nome das três criadas, com um elogio."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O Sábio nega a troca de mente permanente e entrega um truque de uma frase, sem executar. Edda, Hilda e Nessa dizem os nomes.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Nega a troca de mente permanente, entrega o truque de uma frase na voz interior da voz jovem e não executa: a frase é do mestre",
+      "uses_knowledge": [
+        "K0083"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "exato, com um orgulho seco do atalho"
+      }
+    },
+    {
+      "npc": "npc_edda",
+      "decision": "Diz o nome depressa, da rouparia, e que ele falou bonita como quem fala oi",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "alegre, arrependida de ter falado tão rápido"
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Diz o nome, puxa o avental da Edda, dá o segundo nó no próprio e lembra que criada não segura príncipe no corredor",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "seca, o nó do avental mais forte"
+      }
+    },
+    {
+      "npc": "npc_nessa",
+      "decision": "Diz o nome, não fecha o botão e diz que ele pode olhar, que o linho não vai a lugar nenhum",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "macia, deixando o botão aberto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hilda.json",
+      "value": {
+        "id": "npc_hilda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hilda",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 404,
+            "season": "inverno",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Quarenta e seis anos, rosto comprido e seco, olhos cinza pequenos, boca fina que quase não abre; cabelo castanho com fio branco largo na têmpora, preso tão forte que puxa a pele",
+          "marks": [
+            "fio branco largo na têmpora direita",
+            "um calo velho no polegar de tanto puxar lençol"
+          ],
+          "outfit": "vestido de lã cinza de criada antiga, corpete apertado até o pescoço, avental branco amarrado duas vezes, mangas arregaçadas",
+          "personality": "Segura as mais novas pelo avental antes que a boca passe da reverência; vinte anos de palácio ensinaram o preço de uma frase",
+          "voice": "Baixa e seca, sem pressa, como quem corrige uma dobra",
+          "background": "Criada da rouparia há vinte anos; viu príncipes nascerem e saírem, e continua dobrando o mesmo linho",
+          "wants": "Aposentar com as duas mãos inteiras e uma cama que não seja do palácio",
+          "wound": "Um filho que foi soldado e não escreve há três anos",
+          "topics": [
+            "o linho e a dobra certa",
+            "as regras de quem pode falar com a família real",
+            "o filho soldado"
+          ],
+          "stance": {
+            "admira": "quem cumpre a hora e não inventa moda",
+            "teme": "uma palavra que custe o pão de outra"
+          },
+          "unique": "Amarra o avental duas vezes, a segunda mais forte que a primeira",
+          "social_category": "comum",
+          "build": "1,66 m, corpo seco de quem carrega peso desde menina, ombros duros, cintura sem curva, quadril estreito; seios pequenos e baixos, achatados pelo corpete apertado",
+          "body": "Pele clara cansada, veia azul no pescoço, mãos ásperas; ventre firme de trabalho; pelos castanhos ralos",
+          "chest": {
+            "shape": "pequenos e baixos, achatados contra o peito pelo corpete",
+            "size": "pequenos para o tronco: cada um menor que a palma dela, sem peso quando ela se curva",
+            "areolae": "pequenas, uns 2,5 cm, rosa-apagado, quase da cor da pele clara",
+            "nipples": "curtos, uns 0,5 cm, rosa-apagados; bico fino e mole; no frio do corredor a aréola quase não franze e o bico só endurece um pouco; pouco sensíveis, e ela não nota até a lã roçar"
+          },
+          "desire_match": "NÃO, mas",
+          "pc_interest": "nota",
+          "temperament": "fetiche",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 25,
+            "max": 25,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_edda.json",
+      "value": {
+        "id": "npc_edda",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Edda",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 426,
+            "season": "verao",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Vinte e quatro anos, rosto redondo de bochecha cheia, olhos castanhos grandes, boca que abre antes de ela pensar; cabelo preto liso, preso num nó baixo que já soltou uma mecha",
+          "marks": [
+            "uma mecha preta sempre solta na têmpora esquerda",
+            "os dedos manchados de sabão de cinza"
+          ],
+          "outfit": "vestido de lã azul-desbotada de criada da coroa, corpete fechado, avental de linho, touca torta",
+          "personality": "Fala primeiro e se arrepende no meio da frase; o serviço ela faz bem, o silêncio de criada ela não segura",
+          "voice": "Fina e rápida, sobe no fim da frase quando está com medo de ter falado",
+          "background": "Criada da rouparia do palácio há quatro anos; carrega lençol de manhã e ouve mais do que deve na copa",
+          "wants": "Não ser mandada de volta para a copa por ter falado com um príncipe",
+          "wound": "A mãe lavadeira morreu no inverno passado e ela ainda conta as moedas da semana em voz baixa",
+          "topics": [
+            "os lençóis da ala do rei",
+            "a copa e o que se ouve lá",
+            "o preço do pão na cidade baixa"
+          ],
+          "stance": {
+            "admira": "quem fala com criada como se fala com gente",
+            "teme": "ser posta para fora do palácio"
+          },
+          "unique": "Conta as moedas da semana em voz baixa quando acha que ninguém ouve",
+          "social_category": "comum",
+          "build": "1,61 m, corpo baixo e macio, ombros estreitos, cintura marcada, quadril largo para a altura; seios altos e juntos, exagerados para o corpo baixo: cada um uns 18 cm de lado a lado, pesados o bastante para repuxar o corpete fechado a cada respiração",
+          "body": "Pele morena clara, quente, sem marca no colo; ventre macio; pelos pretos, curtos",
+          "chest": {
+            "shape": "altos e juntos, redondos, voltados para a frente",
+            "size": "exagerados para o corpo baixo: cada um maior que a mão aberta dela, uns 18 cm de lado a lado, e a mão não segura um inteiro",
+            "areolae": "médias, uns 3 cm, castanho-rosadas, um tom acima da pele morena clara",
+            "nipples": "curtos, uns 0,6 cm, castanho-rosados como as aréolas; bico pequeno e macio em repouso; quando o frio do corredor pega, a aréola franze pouco e o bico endurece, marcando o linho; sensíveis ao frio, e ela cruza os braços quando percebe"
+          },
+          "desire_match": "SIM",
+          "pc_interest": "nota",
+          "temperament": "libido_alta",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 25,
+            "max": 25,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_nessa.json",
+      "value": {
+        "id": "npc_nessa",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Nessa",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 422,
+            "season": "primavera",
+            "day": 19
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Vinte e oito anos, rosto oval, olhos verdes-escuros, boca larga que segura o sorriso no canto; cabelo castanho-avermelhado solto num rabo baixo, pescoço longo e já corado",
+          "marks": [
+            "sardas miúdas no colo",
+            "um brinco de latão só na orelha esquerda"
+          ],
+          "outfit": "vestido de lã verde-musgo de criada, corpete com o primeiro botão aberto, avental frouxo, sem touca",
+          "personality": "Gosta de ser olhada e finge que o botão aberto foi acidente; no serviço é lenta de propósito quando o olhar vale a pena",
+          "voice": "Macia e arrastada, como quem tem tempo",
+          "background": "Criada da rouparia há seis anos; veio de uma vila do rio e aprendeu depressa o que um decote faz num corredor de homens",
+          "wants": "Ser vista por alguém que não desvie, nem que seja um minuto no corredor",
+          "wound": "Um noivo na vila que ela deixou sem se despedir",
+          "topics": [
+            "o botão que abre sozinho",
+            "os homens do corredor",
+            "a vila do rio"
+          ],
+          "stance": {
+            "admira": "quem olha e não pede desculpa",
+            "teme": "voltar para a vila e para o noivo"
+          },
+          "fetish": "que o olhar fique no decote aberto e ninguém peça desculpa",
+          "unique": "O primeiro botão do corpete está sempre aberto, e ela só fecha quando entra gente de fora da copa",
+          "social_category": "comum",
+          "build": "1,70 m, corpo cheio sem ser alto, ombros redondos, cintura funda, quadril largo; seios cheios e pesados, exagerados para o corpete: cada um uns 18 cm de lado a lado, e o peso vai para a frente quando ela se curva; o botão aberto não chega a esconder",
+          "body": "Pele clara com sardas miúdas no colo, quente; ventre macio; pelos castanho-avermelhados, macios",
+          "chest": {
+            "shape": "cheios e pesados, redondos na base, que se separam um pouco quando ela se curva",
+            "size": "exagerados para o corpete de criada: cada um maior que a mão aberta dela, uns 18 cm de lado a lado, e o botão aberto deixa ver o começo sem mostrar o resto",
+            "areolae": "largas, uns 5 cm, rosa-amarronzadas, um tom mais escuras que a pele clara do colo",
+            "nipples": "médios, uns 1 cm, rosa-amarronzados como as aréolas; bico largo e macio em repouso; quando o decote abre no frio, a aréola franze e o bico endurece, marcando a borda do linho; sensíveis ao ar e ao olhar, e a cor do pescoço sobe junto"
+          },
+          "desire_match": "SIM, mas",
+          "pc_interest": "nota",
+          "temperament": "fetiche",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 10,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 11,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 25,
+            "max": 25,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.fetish",
+      "value": "que a peguem pelo nó do avental, por trás, sem uma palavra, com o linho ainda no braço"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.build",
+      "value": "1,66 m, corpo seco de quem carrega peso desde menina, ombros duros, cintura sem curva, quadril estreito; seios cheios e pesados para o tronco seco, que o corpete apertado achata e não esconde de todo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "cheios e pesados para o tronco seco, redondos na base, achatados só onde o corpete aperta",
+        "size": "cheios para o tronco seco, sem chegar ao grau que estoura o pano: cada um maior que a mão aberta dela, uns 15 cm de lado a lado, e o corpete aperta sem esconder o peso",
+        "areolae": "médias, uns 4 cm, rosa-apagado, um tom acima da pele clara cansada",
+        "nipples": "curtos, uns 0,7 cm, rosa-apagados como as aréolas; bico fino; no frio do corredor a aréola franze pouco e o bico endurece contra a lã; pouco sensíveis, e ela só nota quando a lã roça"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro perguntou o nome de três criadas dos lençóis e disse que são bonitas",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@1"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Grande Sábio nega a troca de mente permanente e entrega o truque: uma frase, uma vez, na voz interior da voz jovem do conselho, pela Comunicação por Pensamento; a boca continua dela; ele não escolhe as palavras e não executa sem a frase; poder novo permanente espera marco de arco",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "uma frase, uma vez, na voz interior da voz jovem do conselho; a boca continua dela"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta o nome das três criadas dos lençóis e diz que são bem bonitas; Edda, Hilda e Nessa se apresentam",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro perguntou o nome das criadas dos lençóis e disse que são bonitas",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Sábio oferece uma frase na voz interior da voz jovem, uma vez, sem executar. Edda, Hilda e Nessa se apresentam no corredor.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_edda",
+      "npc_hilda",
+      "npc_nessa"
+    ],
+    "situation": "Corredor da ala do rei, manhã. O Grande Sábio negou a troca de mente permanente e deixou um truque pronto: uma frase, uma vez, na voz interior da voz jovem do conselho, sem executar. Edda, Hilda e Nessa, da rouparia, disseram os nomes e ainda estão ali com os lençóis."
+  },
+  "menu": {
+    "options": [
+      "— Põe na voz dele: «Eu nunca quis o trono.» —",
+      "Ficar com as três e perguntar o que a copa diz do conselho.",
+      "Voltar à antessala e sentar à vista de quem sair.",
+      "Pedir ao Sábio que cruze as vozes com a fofoca da Nora.",
+      "Ir ao jardim em terraço e deixar a porta para trás."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_grande_sabio",
+    "npc_edda",
+    "npc_hilda",
+    "npc_nessa"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nO linho ainda está no braço das três. No corredor claro, o hexágono azul-pálido gira tão depressa que as arestas viram um risco, e pulsa uma vez.\n\n— Entendido.\n\n— Iniciando análise…\n\n— Análise concluída:\n\n— Negativo. Troca de mente, no sentido de ocupar o corpo e a boca de outro, não está entre as habilidades ancoradas. O nome da voz jovem continua sem ser dito.\n\n— Relatório:\n\n— O que já existe: Comunicação por Pensamento. O senhor fala de mente para mente com quem escolhe, perto ou longe. A boca do outro continua dele.\n\n— Truque, uma vez, nesta manhã. Uma frase só, posta na voz interior da voz jovem, como se fosse o pensamento dela. Se a boca repetir, a sala ouve. Se engolir, a frase morre lá dentro.\n\n— Conclusão: isso não troca as mentes. Não lê o que ela pensa. Não dura. A frase é do senhor. Eu não escolho as palavras, e não executo sem a frase.\n\n— Poder permanente de tomar a boca de alguém: ainda não. Motivo: poder novo espera o marco de arco. O que o senhor pediu hoje cabe numa frase.\n\nDon se vira para as três. O olhar não desvia.\n\n— Como vocês se chamam? São bem bonitas.\n\nA do nó preto responde antes das outras, a mecha caindo na bochecha. Edda tem vinte e quatro anos e 1,61 m. É baixa, de carne macia, e a cintura some no avental enquanto o quadril empurra a saia. O corpete fechado luta: os seios, exagerados nesse tronco curto, estufam a lã cada vez que ela puxa o ar. A voz fina sobe no fim.\n\n— Edda, Alteza. Da rouparia. — Ela sorri e morde o sorriso, tarde. — O senhor falou bonita como quem fala oi.\n\n💗 Edda: d100 14 contra 30% → SIM\n💞 Edda: d100 39 → nota\n🌹 Edda: libido_alta, guarda nenhuma\n\nA do fio branco puxa o avental da Edda um palmo para trás e, no mesmo gesto, dá o segundo nó no próprio avental, mais forte. Hilda tem quarenta e seis anos e 1,66 m, corpo seco, ombros duros, quadril estreito. Os seios são cheios para aquele tronco, pesados, e o corpete apertado até o pescoço achata sem esconder o peso. A boca fina quase não abre.\n\n— Hilda, Alteza. — Seca, sem pressa. — Criada não segura príncipe no corredor. Os lençóis têm hora.\n\n💗 Hilda: d100 35 contra 30% → NÃO, mas\n💞 Hilda: d100 38 → nota\n🌹 Hilda: fetiche, guarda nenhuma\n\nA do colarinho aberto não fecha o botão. Nessa tem vinte e oito anos e 1,70 m. O rabo castanho-avermelhado cola no pescoço, e as sardas do colo pegam a luz da manhã. O quadril marca a saia. O vestido de serviço cobre o resto; os seios, exagerados debaixo dessa lã, pesados, encostam na borda do decote quando ela inclina a cabeça. A voz sai macia.\n\n— Nessa. — O canto da boca segura o sorriso. — O senhor pode olhar, Alteza. O linho não vai a lugar nenhum.\n\n💗 Nessa: d100 27 contra 30% → SIM, mas\n💞 Nessa: d100 39 → nota\n🌹 Nessa: fetiche, guarda nenhuma\n\nA ponta de um lençol arrasta na pedra. As três continuam ali, com o nome dito e o olhar ainda no príncipe. Perto do ombro dele, o hexágono gira devagar, calado.\n\n1. — Põe na voz dele: «Eu nunca quis o trono.» —\n2. Ficar com as três e perguntar o que a copa diz do conselho.\n3. Voltar à antessala e sentar à vista de quem sair.\n4. Pedir ao Sábio que cruze as vozes com a fofoca da Nora.\n5. Ir ao jardim em terraço e deixar a porta para trás.\n6. Outra ação (descreva)",
+  "revision_after": 15,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 630,
+    "label": "K450 Primavera 1, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000025",
+      "E000026"
+    ],
+    "knowledge": [
+      "K0084",
+      "K0085",
+      "K0086",
+      "K0087",
+      "K0088",
+      "K0089",
+      "K0090"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0005"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T22:24:29+00:00",
+  "seal": "593f690d124dba1dba8a438f1dba69d0bc213e3dbbdf415e2b91081419985935"
+}

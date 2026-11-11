@@ -16,13 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "Chamar o herdeiro ao meio-dia"
+    "O filho fica na casa e descansa; se precisar, o rei chama; o baile é à noite"
   ],
-  "mood": "frio e atento",
+  "mood": "frio, o acordo aceito, o filho saindo",
   "trajectory": {
     "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
     "evita": "escolher lado na sucessão antes da hora",
     "oferece": "audiência, o conselho e o peso da Coroa"
   },
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000025",
+  "wants_checked": 162000,
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000025",
+    "decision": "Aceita em duas frases: o filho fica, descansa e recusa as danças; se o rei precisar, chama",
+    "uses_knowledge": [
+      "K0154",
+      "K0015"
+    ]
+  },
+  "static_decisions": 0
 }

@@ -18,11 +18,23 @@
   "intentions": [
     "Mandar Cordelia ao príncipe na primeira semana"
   ],
-  "mood": "satisfeito, contando anéis",
+  "mood": "a antessala, o herdeiro passou, a dança para a noite",
   "trajectory": {
     "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000006"
+  "last_appearance_turn": "T000025",
+  "wants_checked": 162000,
+  "last_decision": {
+    "turn": "T000025",
+    "decision": "Vê o herdeiro atravessar a antessala e não o chama. A dança da filha continua para o baile, sem frase na porta",
+    "uses_knowledge": [
+      "K0155"
+    ]
+  },
+  "static_decisions": 0,
+  "next_initiative": {
+    "day": 162004
+  }
 }

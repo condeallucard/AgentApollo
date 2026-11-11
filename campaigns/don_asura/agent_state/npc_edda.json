@@ -1,0 +1,24 @@
+{
+  "npc": "npc_edda",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": "alegre, arrependida no meio da frase",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000016",
+    "decision": "Começa a dizer onde fica a rouparia e morde o resto, com medo de ter falado",
+    "uses_knowledge": [
+      "K0088"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000016",
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "ser posta para fora do palácio",
+    "turn": "T000016",
+    "day": 162000
+  }
+}

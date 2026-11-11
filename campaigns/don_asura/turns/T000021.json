@@ -1,0 +1,201 @@
+{
+  "turn": "T000021",
+  "session": "S0001",
+  "base_revision": 20,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 724
+  },
+  "player_input": "Pode medir o que quiser, Majestade. E eu não coloquei ele no chão, ele colocou a si mesmo, quem mexe com fogo uma hora pode se queimar. Sentar na cadeira e esperar a próxima frase do rei.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don diz que o rei pode medir o que quiser, que Gustav se pôs no chão, e senta à espera da próxima frase."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência e sem dado. Don senta na cadeira oferecida. A Dádiva relê Aldric com a mana do Don: a emoção não muda e a intenção imediata vai para o trono, sem escolher lado. O rei parado não mostra magia nem técnica nova; nada entra em heritage. O rei pergunta se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo, e espera.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Relê o rei sem dado, com a mana do Don: a emoção não muda e a intenção imediata é o trono, sem lado. Quando a frase sai, confirma que a pergunta é essa intenção e não é mentira.",
+      "uses_knowledge": [
+        "K0123",
+        "K0117"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, a pergunta conferida"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Não escolhe lado. Toma o que o filho devolveu e mede o trono: pergunta se ele segura Asura depois dele ou toma com ele ainda vivo, e espera",
+      "uses_knowledge": [
+        "K0120",
+        "K0077"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "frio, a pergunta do trono na mesa, sem lado",
+        "intentions": [
+          "Ouvir se o filho segura Asura depois dele ou toma com ele vivo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Ouve a pergunta do trono, na porta, e não entrega frase: teme o poder do irmão e não vai duelar",
+      "uses_knowledge": [
+        "K0121"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "ouviu o trono e ficou sem frase"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Ouve a pergunta do trono da ombreira e não entra: falar agora queima o presente, e a dança continua guardada para a noite",
+      "uses_knowledge": [
+        "K0122"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "a sucessão dita na porta, a dança guardada"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Depois da frase do fogo, Aldric continua frio e com medo de um filho maior que o trono; a intenção imediata é a pergunta que ele faz em voz alta: se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo; não escolhe lado; a pergunta não é mentira",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Sábio confirma: a pergunta do trono é a intenção do rei, não é mentira, e ele continua sem escolher lado",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que o rei pode medir o que quiser, que não pôs Gustav no chão e que quem mexe com fogo pode se queimar, e senta. O rei pergunta se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo. Gustav ouve e não fala. Darius fica na ombreira.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don devolve a medida ao rei, diz que Gustav se queimou sozinho e senta. O rei pergunta se ele segura Asura depois dele ou toma o trono com ele ainda vivo.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Meio-dia, gabinete, porta aberta. Don sentou. O rei perguntou se ele segura Asura depois dele ou toma o trono com ele ainda vivo, e espera. Gustav ouviu da porta e ficou sem frase. Darius ficou na ombreira, com a dança guardada.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_gustav",
+      "npc_darius_purplebull"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "Don está sentado. Aldric espera do outro lado da mesa, a pergunta do trono ainda no ar. Na porta, Gustav continua de pé e calado."
+  },
+  "menu": {
+    "options": [
+      "— Depois do senhor. Com o senhor vivo, eu sento nesta cadeira. —",
+      "Ler as casas: Gustav ouviu o trono e ficou sem frase; Darius ouviu da ombreira e guardou a dança.",
+      "Levantar e sair para a ala do herdeiro até o baile: a pergunta fica sem resposta, e a Casa Redbat segue no relógio até o dia 6."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_gustav",
+    "npc_darius_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA luz do meio-dia continua no tampo. Aldric fica de pé do outro lado, o sinete quieto no polegar. Na porta aberta, Gustav está de pé, a mão longe do rubi. Perto do ombro esquerdo, o hexágono azul-pálido gira devagar.\n\n— Pode medir o que quiser, Majestade. E eu não coloquei ele no chão, ele colocou a si mesmo, quem mexe com fogo uma hora pode se queimar.\n\nA cadeira recebe o peso. O tampo fica entre os dois. O hexágono para. Um clique seco soa e some.\n\n— Análise concluída:\nEmoção: frio, igual. O medo de um filho maior que o trono continua.\nIntenção imediata: o trono. Se o senhor segura Asura depois dele, ou toma com ele ainda vivo. O lado fica de fora.\n\nO polegar gira o leão de ouro uma vez e para. A voz não sobe.\n\n— O trono, então. O senhor o segura depois de mim. Ou o toma comigo ainda vivo?\n\n— Confirmado: a pergunta é essa intenção. Não mente.\n\nNa ombreira, a boca do Gustav abre e não entrega frase. O riso não nasce. Darius não atravessa. O anel fica parado no dedo.\n\nAldric espera. A pergunta fica no ar, do outro lado da mesa.\n\n1. — Depois do senhor. Com o senhor vivo, eu sento nesta cadeira. —\n2. Ler as casas: Gustav ouviu o trono e ficou sem frase; Darius ouviu da ombreira e guardou a dança.\n3. Levantar e sair para a ala do herdeiro até o baile: a pergunta fica sem resposta, e a Casa Redbat segue no relógio até o dia 6.\n4. Outra ação (descreva)",
+  "revision_after": 21,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 726,
+    "label": "K450 Primavera 1, 12:06"
+  },
+  "assigned": {
+    "events": [
+      "E000035"
+    ],
+    "knowledge": [
+      "K0125",
+      "K0126",
+      "K0127",
+      "K0128",
+      "K0129",
+      "K0130",
+      "K0131"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T01:18:35+00:00",
+  "seal": "1c9d16cd7af40c51ff281bff366a7ecfccf6e205740311147b5a2c2b35cb8801"
+}

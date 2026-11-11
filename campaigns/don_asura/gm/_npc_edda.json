@@ -1,0 +1,98 @@
+{
+  "id": "npc_edda",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Edda",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 426,
+      "season": "verao",
+      "day": 11
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Vinte e quatro anos, rosto redondo de bochecha cheia, olhos castanhos grandes, boca que abre antes de ela pensar; cabelo preto liso, preso num nó baixo que já soltou uma mecha",
+    "marks": [
+      "uma mecha preta sempre solta na têmpora esquerda",
+      "os dedos manchados de sabão de cinza"
+    ],
+    "outfit": "vestido de lã azul-desbotada de criada da coroa, corpete fechado, avental de linho, touca torta",
+    "personality": "Fala primeiro e se arrepende no meio da frase; o serviço ela faz bem, o silêncio de criada ela não segura",
+    "voice": "Fina e rápida, sobe no fim da frase quando está com medo de ter falado",
+    "background": "Criada da rouparia do palácio há quatro anos; carrega lençol de manhã e ouve mais do que deve na copa",
+    "wants": "Não ser mandada de volta para a copa por ter falado com um príncipe",
+    "wound": "A mãe lavadeira morreu no inverno passado e ela ainda conta as moedas da semana em voz baixa",
+    "topics": [
+      "os lençóis da ala do rei",
+      "a copa e o que se ouve lá",
+      "o preço do pão na cidade baixa"
+    ],
+    "stance": {
+      "admira": "quem fala com criada como se fala com gente",
+      "teme": "ser posta para fora do palácio"
+    },
+    "unique": "Conta as moedas da semana em voz baixa quando acha que ninguém ouve",
+    "social_category": "comum",
+    "build": "1,61 m, corpo baixo e macio, ombros estreitos, cintura marcada, quadril largo para a altura; seios altos e juntos, exagerados para o corpo baixo: cada um uns 18 cm de lado a lado, pesados o bastante para repuxar o corpete fechado a cada respiração",
+    "body": "Pele morena clara, quente, sem marca no colo; ventre macio; pelos pretos, curtos",
+    "chest": {
+      "shape": "altos e juntos, redondos, voltados para a frente",
+      "size": "exagerados para o corpo baixo: cada um maior que a mão aberta dela, uns 18 cm de lado a lado, e a mão não segura um inteiro",
+      "areolae": "médias, uns 3 cm, castanho-rosadas, um tom acima da pele morena clara",
+      "nipples": "curtos, uns 0,6 cm, castanho-rosados como as aréolas; bico pequeno e macio em repouso; quando o frio do corredor pega, a aréola franze pouco e o bico endurece, marcando o linho; sensíveis ao frio, e ela cruza os braços quando percebe"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 11,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 25,
+      "max": 25,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

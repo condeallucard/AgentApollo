@@ -113,6 +113,121 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0004",
+      "about_event": "E000023",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis como quem cumprimenta gente",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0005",
+      "about_event": "E000026",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro perguntou o nome de três criadas dos lençóis e disse que são bonitas",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0006",
+      "about_event": null,
+      "about": [
+        "npc_darius_purplebull",
+        "pc_don"
+      ],
+      "statement": "O chanceler mantém a primeira dança da filha com o herdeiro no baile de hoje à noite",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": []
     }
   ]
 }

@@ -511,6 +511,618 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho da manhã, o rei diz que o filho vem ao meio-dia, que o baile é hoje à noite e que não escolhe lado; Darius, o Chanceler, diz que o menino que saiu aos quinze volta para um baile, que a casa tem um presente e que o caixa aguenta a noite; Gustav diz que a corte teve um príncipe na sala quatro anos e que o outro foi embora; outro homem pergunta do caixa e o Chanceler responde que aguenta",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000022",
+      "turn": "T000014",
+      "day": 162000,
+      "minute": 625,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don sai da antessala, acha as três criadas dos lençóis no corredor da ala do rei e diz oi; a palavra baixa vira as três, a conversa cai, elas reverenciam fundo, uma responde Alteza, e nenhuma desvia o olhar logo",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis",
+      "importance": 4,
+      "id": "E000023",
+      "turn": "T000014",
+      "day": 162000,
+      "minute": 625,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio analisa a porta do gabinete: cinco fontes de mana, sem barreira; a cabeceira é chamada de Majestade e tem mana média; a voz melosa é o Chanceler, mana pequena; a voz jovem não diz o nome e ele não crava que seja o Gustav da fofoca da Nora; dois homens sem nome, mana pequena; ele repete a fala do rei, do Chanceler e da voz jovem, e diz que não leu rosto nem pensamento",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000024",
+      "turn": "T000014",
+      "day": 162000,
+      "minute": 625,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio nega a troca de mente permanente e entrega o truque: uma frase, uma vez, na voz interior da voz jovem do conselho, pela Comunicação por Pensamento; a boca continua dela; ele não escolhe as palavras e não executa sem a frase; poder novo permanente espera marco de arco",
+      "witnesses": [
+        "pc_don"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "blessing": {
+        "size": "pequena",
+        "what": "uma frase, uma vez, na voz interior da voz jovem do conselho; a boca continua dela"
+      },
+      "id": "E000025",
+      "turn": "T000015",
+      "day": 162000,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta o nome das três criadas dos lençóis e diz que são bem bonitas; Edda, Hilda e Nessa se apresentam",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro perguntou o nome das criadas dos lençóis e disse que são bonitas",
+      "importance": 4,
+      "id": "E000026",
+      "turn": "T000015",
+      "day": 162000,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don manda duas frases sincronizadas, na voz jovem e na do Chanceler, e autoriza a mana; o Sábio não gasta mana, não crava o nome Gustav, não lê pensamento e põe as frases pela Comunicação por Pensamento; a voz jovem ri baixo e para sem repetir; a voz do Chanceler não abre a boca e repete que o caixa aguenta; a cabeceira não pergunta",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 5,
+      "location": "loc_palacio_de_prata",
+      "id": "E000027",
+      "turn": "T000016",
+      "day": 162000,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, o riso baixo de Gustav morre sem frase; Darius mexe num anel e repete que o caixa aguenta; o rei gira o sinete dos Asura e não pergunta",
+      "witnesses": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000028",
+      "turn": "T000016",
+      "day": 162000,
+      "minute": 640,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don olha as três como Nessa pediu, diz que foi um prazer e que podem procurá-lo quando quiserem; Nessa deixa o botão aberto e diz que acha o corredor; Edda começa a dizer onde fica a rouparia e morde o resto; Hilda lembra que o linho tem hora e as leva",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "public_summary": "O herdeiro parou as criadas dos lençóis no corredor da ala do rei, olhou e disse que podiam procurá-lo",
+      "importance": 4,
+      "location": "loc_palacio_de_prata",
+      "id": "E000029",
+      "turn": "T000016",
+      "day": 162000,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don volta à antessala do gabinete e senta à vista da porta fechada, às dez e quarenta, com o conselho ainda lá dentro",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_palacio_de_prata",
+      "id": "E000030",
+      "turn": "T000016",
+      "day": 162000,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don liga o Modo Automático para identificar a sala e repetir as frases até a boca soltar. O Sábio confirma que a voz jovem é Gustav, que ele quer o trono e o irmão morto ou desonrado e não quer duelo, que a frase do trono subiu como pensamento dele e a boca não repetiu, que Darius quer o herdeiro vivo e lhe devendo e que a frase da morte não é dele, que o rei não ouviu as frases e não escolhe lado, e que dois homens de mana pequena não são o Gustav. A boca não está ancorada. Rafael não evolui nesta manhã.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 6,
+      "location": "loc_palacio_de_prata",
+      "id": "E000031",
+      "turn": "T000017",
+      "day": 162000,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao meio-dia a porta do gabinete abre. Gustav pergunta se a guilda ensinou a esperar no corredor. Darius oferece o presente da casa e a primeira dança da filha. Dois homens passam sem nome. O rei fica na porta e diz para entrar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "public_summary": "Ao meio-dia a porta do conselho abriu e o herdeiro já estava sentado na antessala",
+      "fulfills": "SCH0001",
+      "importance": 5,
+      "location": "loc_palacio_de_prata",
+      "id": "E000032",
+      "turn": "T000017",
+      "day": 162000,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don solta a Aura do Soberano por um instante, só em Gustav, que cai de joelhos e não consegue responder. Diz que a nobreza subiu à cabeça dele e que só fale quando tiver poder para tocá-lo. Agradece o presente de Darius, diz que vai pensar com cuidado e que o gibão púrpura é sempre bonito. Darius segura a primeira dança da filha para a noite. Don diz ao rei que está ao dispor e entra. Rei e Darius ficam de pé.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "public_summary": "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete",
+      "importance": 6,
+      "location": "loc_palacio_de_prata",
+      "id": "E000033",
+      "turn": "T000018",
+      "day": 162000,
+      "minute": 722,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don cumprimenta o rei, pergunta se está tudo bem e diz que está feliz em vê-lo bem. O rei responde que está, manda sentar e pergunta o que mede primeiro. Gustav levanta do joelho sem frase e sem puxar a espada. Darius fica na ombreira e não acrescenta a dança.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No gabinete, com a porta aberta, o herdeiro cumprimenta o rei e o príncipe Gustav se levanta sem falar",
+      "importance": 5,
+      "id": "E000034",
+      "turn": "T000020",
+      "day": 162000,
+      "minute": 724,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que o rei pode medir o que quiser, que não pôs Gustav no chão e que quem mexe com fogo pode se queimar, e senta. O rei pergunta se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo. Gustav ouve e não fala. Darius fica na ombreira.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono",
+      "importance": 5,
+      "id": "E000035",
+      "turn": "T000021",
+      "day": 162000,
+      "minute": 726,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que não toma o trono com o rei vivo, que saiu para respeitar a vida dele, que derrotou o Dragão Vermelho e que a Voz falou ao continente, e nomeia as casas nobres e os príncipes que não são herdeiros. O rei diz que ouviu a Voz, que o filho saiu e não tomou, e que não sentencia as casas com Gustav na porta. Gustav e Darius ouvem e não falam.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No gabinete, com a porta aberta, o herdeiro diz que não toma o trono com o rei vivo e nomeia as casas e os príncipes; o rei diz que ouviu a Voz e não sentencia",
+      "importance": 6,
+      "id": "E000036",
+      "turn": "T000022",
+      "day": 162000,
+      "minute": 729,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta se Gustav e Darius ficam na porta e lembra que esperou com a porta fechada. O rei diz que não ficam, que o conselho era dele e esta audiência é do herdeiro, e manda o chanceler e o príncipe para fora. Os dois saem. A porta fecha.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "A porta do gabinete fecha; o chanceler e o príncipe Gustav ficam na antessala",
+      "importance": 5,
+      "id": "E000037",
+      "turn": "T000023",
+      "day": 162000,
+      "minute": 734,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Com a porta fechada, Don pergunta o que o rei quer dele e manda sentenciar. O rei diz que queria saber se o filho toma o trono enquanto ele vive, que essa resposta já veio, e que sentenciar seria declarar o irmão e as casas nobres culpados para a corte repetir como palavra do rei. Ele não declara. Não hoje.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000038",
+      "turn": "T000023",
+      "day": 162000,
+      "minute": 734,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Com a porta fechada, Don diz que o rei sabe e não fez nada, que respeita o plano dele, que fica com a família e não pretende sair tão cedo, que está feliz com o rei no trono, pede para recusar a dança do chanceler e pergunta se está liberado. O rei diz que não declara a culpa deles, que o plano é o filho na casa e ele na cadeira até a hora, que a ala está pronta, que o trono fica com ele, que a dança é do filho e pode ser recusada com a corte vendo, e que desta sala ele está liberado. O baile segue à noite. Nada mais, hoje, da parte do rei.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000039",
+      "turn": "T000024",
+      "day": 162000,
+      "minute": 742,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na antessala, com a porta do gabinete fechada, Darius não bate. Mantém a primeira dança da filha para o baile de hoje.",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O chanceler espera na antessala e mantém a dança da filha para a noite",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000040",
+      "turn": "T000024",
+      "day": 162000,
+      "minute": 742,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don aceita o acordo: fica, descansa e recusa as danças, e diz que o rei chame se precisar. Aldric aceita. Diz que ele fique, descanse, que as danças ele recusa, e que chama se precisar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000041",
+      "turn": "T000025",
+      "day": 162000,
+      "minute": 757,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don abre a porta do gabinete, atravessa a antessala e não para. Darius não o chama. Gustav recua e deixa o corredor.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro sai do gabinete e atravessa a antessala sem parar",
+      "importance": 3,
+      "id": "E000042",
+      "turn": "T000025",
+      "day": 162000,
+      "minute": 757,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, Mila recebe Don com a chave da ala. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000043",
+      "turn": "T000025",
+      "day": 162000,
+      "minute": 757,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor, sem pedido, o Grande Sábio entrega uma percepção passageira e muda: uma pessoa na porta da ala, sem arma.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda, só desta caminhada: uma pessoa na porta da ala, sem arma"
+      },
+      "id": "E000044",
+      "turn": "T000025",
+      "day": 162000,
+      "minute": 757,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

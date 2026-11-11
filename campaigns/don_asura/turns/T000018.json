@@ -1,0 +1,186 @@
+{
+  "turn": "T000018",
+  "session": "S0001",
+  "base_revision": 17,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 720
+  },
+  "player_input": "Soltar a Aura do Soberano rapidamente só para Gustav cair. E dizer: A nobreza fez merda subir na sua cabeça, tá achando que tá falando com quem? Vai com seus joguinhos e conclaves político pra lá. Quando você sequer tiver poder para tocar em mim você dirige a palavra a mim. Senhor Darius! Obrigado pelo presente, irei pensar com devido cuidado. O Gibão púrpura sempre bonito. Responder ao Rei: Majestade. Ao seu dispor. e entrar.",
+  "intent": {
+    "type": "social.intimidate",
+    "actor": "pc_don",
+    "targets": [
+      "npc_gustav",
+      "npc_darius_purplebull",
+      "npc_rei_aldric"
+    ],
+    "summary": "Don solta a Aura do Soberano por um instante só no Gustav, fala com ele, agradece a Darius e entra ao dispor do rei."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Aura do Soberano solta e cortada no mesmo instante, mirando só o Gustav. Espada deus contra espada avancado é diferença de 4 ranks: a tabela de pressão, em 3 ou mais abaixo, não dá teste (rules/combat.json#mana_pressure). O traço põe de joelhos. Rei e Darius sentem o ar e ficam de pé. Gustav cai e não responde. Darius aceita o cuidado e segura a dança da filha. O rei cede a porta, não escolhe lado, e Don entra. A assinatura do instante chega a quem sente mana na cidade.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confirma o corte em um, o joelho do Gustav, e que a assinatura do instante saiu para quem sente mana na cidade",
+      "uses_knowledge": [
+        "K0083"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, o corte medido"
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Cai de joelhos, ouve a frase e não consegue entregar resposta",
+      "uses_knowledge": [
+        "K0008"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "no joelho, sem frase"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Fica de pé, aceita o cuidado e o elogio do gibão, e segura a primeira dança da filha para a noite",
+      "uses_knowledge": [
+        "K0009"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "meloso, a danca marcada na boca"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Cede a porta, não levanta o outro filho e não escolhe lado; deixa o herdeiro entrar e espera",
+      "uses_knowledge": [
+        "K0077"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "frio, os dois filhos medidos, sem lado"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Ao meio-dia, a Aura do Soberano sai por um instante na antessala do gabinete, cortada em um homem; quem sente mana num raio de quilômetros sabe de onde veio",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "mana",
+        "palacio"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don solta a Aura do Soberano por um instante, só em Gustav, que cai de joelhos e não consegue responder. Diz que a nobreza subiu à cabeça dele e que só fale quando tiver poder para tocá-lo. Agradece o presente de Darius, diz que vai pensar com cuidado e que o gibão púrpura é sempre bonito. Darius segura a primeira dança da filha para a noite. Don diz ao rei que está ao dispor e entra. Rei e Darius ficam de pé.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "public_summary": "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete",
+      "importance": 6,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "Don derruba Gustav com um corte da Aura do Soberano, agradece Darius e entra no gabinete ao dispor do rei.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Meio-dia, dentro do gabinete, porta aberta. Don entrou e disse que está ao dispor. O rei espera do outro lado da mesa. Gustav está de joelhos na antessala, sem resposta. Darius ficou de pé, com a dança da filha oferecida para a noite. A assinatura do instante saiu para quem sente mana na cidade.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_gustav",
+      "npc_darius_purplebull"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "A cadeira diante da mesa continua vazia. O rei espera do outro lado. Na porta aberta, Gustav ainda está no chão."
+  },
+  "menu": {
+    "options": [
+      "— Majestade. O meu irmão acabou de aprender o tamanho. —",
+      "Ficar em silêncio e esperar o rei falar.",
+      "— Sábio, quem na cidade sentiu o corte? —",
+      "Ler as casas: o que a Redbat faz com o Gustav no chão, e o que a Purplebull faz com a dança oferecida.",
+      "Sair do gabinete para a ala do herdeiro até o baile: o rei fica medindo sozinho, e a Casa Redbat segue no relógio até o dia 6."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_gustav",
+    "npc_darius_purplebull",
+    "npc_rei_aldric"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA palavra do rei ainda está no ar da porta. Perto do ombro esquerdo, o hexágono para.\n\nA Aura do Soberano sai e corta no mesmo instante, um golpe só, no homem do veludo vinho. O ar em volta dos outros nem chega a pousar. Um estalo grosso bate no peito do Gustav e some.\n\nO joelho dele encontra a pedra. A capa junta no chão. O rubi do punho toca a laje e fica. A mão abre na pedra e não sobe.\n\n— A nobreza fez merda subir na sua cabeça, tá achando que tá falando com quem? Vai com seus joguinhos e conclaves político pra lá. Quando você sequer tiver poder para tocar em mim você dirige a palavra a mim.\n\nGustav fica no joelho. A boca abre e não entrega frase. O riso que ele usa nas próprias palavras não nasce.\n\nDarius não se abaixa. A mão gorda alisa o peito do gibão, no touro de prata, como quem recebe um olhar e guarda.\n\n— Senhor Darius! Obrigado pelo presente, irei pensar com devido cuidado. O Gibão púrpura sempre bonito.\n\n— Vejamos, Alteza. — A voz continua lenta. O sorriso chega antes da boca acabar. — O gibão agradece. A dança da minha filha espera o senhor, hoje à noite.\n\nO rei cede a largura da ombreira. Não estende a mão ao filho que está no chão. O sinete fica quieto.\n\n— Majestade. Ao seu dispor.\n\nDon entra.\n\nO gabinete é mais baixo que a antessala e cheira a cera e a papel velho. Uma cadeira está diante da mesa, vazia. A luz do meio-dia entra pela fresta e corta o tampo. O rei fica de pé do outro lado, os olhos âmbar no filho que entrou, e não pergunta.\n\nO hexágono pulsa uma vez, só para ele.\n\n— Informe: corte em um. O joelho foi do Gustav. A assinatura saiu por um instante. Quem sente mana na cidade sabe o lugar.\n\nA cadeira continua vazia. Na porta aberta, Gustav ainda está no chão, e Darius ainda está de pé.\n\n1. — Majestade. O meu irmão acabou de aprender o tamanho. —\n2. Ficar em silêncio e esperar o rei falar.\n3. — Sábio, quem na cidade sentiu o corte? —\n4. Ler as casas: o que a Redbat faz com o Gustav no chão, e o que a Purplebull faz com a dança oferecida.\n5. Sair do gabinete para a ala do herdeiro até o baile: o rei fica medindo sozinho, e a Casa Redbat segue no relógio até o dia 6.\n6. Outra ação (descreva)",
+  "revision_after": 18,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 722,
+    "label": "K450 Primavera 1, 12:02"
+  },
+  "assigned": {
+    "events": [
+      "E000033"
+    ],
+    "knowledge": [
+      "K0112",
+      "K0113",
+      "K0114",
+      "K0115",
+      "K0116"
+    ],
+    "facts": [
+      "F0009"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T00:36:54+00:00",
+  "seal": "72bac3a68a5a7c7a0b5d5ae27bd04dda67bdf4f76b0563671aa5e6de5f730cea"
+}

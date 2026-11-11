@@ -20,6 +20,256 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "No conselho da manhã, o rei diz que o filho vem ao meio-dia, que o baile é hoje à noite e que não escolhe lado; Darius, o Chanceler, diz que o menino que saiu aos quinze volta para um baile, que a casa tem um presente e que o caixa aguenta a noite; Gustav diz que a corte teve um príncipe na sala quatro anos e que o outro foi embora; outro homem pergunta do caixa e o Chanceler responde que aguenta",
+      "about": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0079",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "No conselho, o riso baixo de Gustav morre sem frase; Darius mexe num anel e repete que o caixa aguenta; o rei gira o sinete dos Asura e não pergunta",
+      "about": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0093",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "No conselho, subiu uma frase na voz interior com gosto de pensamento próprio: Eu quero o trono pra mim, porque eu irei caçar o meu irmão. A boca não repetiu e o riso baixo morreu.",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Ao meio-dia a porta do conselho abriu e o herdeiro já estava sentado na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0110",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete",
+      "about": [
+        "pc_don",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0114",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro cumprimenta o rei e o príncipe Gustav se levanta sem falar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0121",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000035",
+      "confidence": "high",
+      "id": "K0128",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro diz que não toma o trono com o rei vivo e nomeia as casas e os príncipes; o rei diz que ouviu a Voz e não sentencia",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "No outono de K449, no Palácio de Prata, ouviu a Voz cobrir Ars: Informe, o Soberano abateu o Dragão Vermelho ancião da passagem",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0138",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "A porta do gabinete fecha; o chanceler e o príncipe Gustav ficam na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "O chanceler espera na antessala e mantém a dança da filha para a noite",
+      "about": [
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000040",
+      "confidence": "high",
+      "id": "K0156",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "O herdeiro sai do gabinete e atravessa a antessala sem parar",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0166",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
     }
   ]
 }

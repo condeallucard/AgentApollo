@@ -1,0 +1,18 @@
+{
+  "npc": "npc_nessa",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": "macia, o botão ainda aberto, o corredor combinado",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000016",
+    "decision": "Deixa o botão aberto, recebe o olhar sem pedido de desculpa e diz que acha o corredor quando ele quiser",
+    "uses_knowledge": [
+      "K0090"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000016"
+}

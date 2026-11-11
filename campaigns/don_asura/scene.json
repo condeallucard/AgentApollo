@@ -1,30 +1,29 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "manhã",
+  "location": "loc_ala_herdeiro",
+  "time_label": "meio-dia",
   "present": [
     "pc_don",
-    "npc_grande_sabio"
+    "npc_grande_sabio",
+    "npc_mila"
   ],
-  "situation": "Banho de mármore da Ala do Herdeiro, primeira manhã. Don está na água; Nora, nua, atrás dele, esfrega as costas dele com bucha e sabão de lavanda, contando as fofocas da copa (Gustav e a nobreza velha nos aposentos da Consorte Cassandra; a Igreja dividida; Cordelia e Vivienne no baile). Flora, de camisa de linho colada, ajoelhada na borda, aquece óleo de rosa nas mãos e disse que, quando a Nora acabar as costas, a frente dele é dela. Porta trancada por dentro; Mila no quarto. Rei ao meio-dia; baile à noite.",
+  "situation": "Meio-dia, porta da Ala do Herdeiro. O acordo com o rei está feito: Don fica, descansa, recusa as danças, e o rei chama se precisar. Mila o recebe com a chave e diz que a casa está pronta e que quer ser dele.",
   "recent": [
-    "Don pede à Mila que leia o convite da Condessa Beatriz",
-    "Don dita a resposta à Condessa (vai, e tem dezenove), brinca e elogia a Mila, e vai ao banho",
-    "Don olha a Flora sem pressa, deixa a Nora esfregá-lo, entra na água e pergunta às duas o que as criadas falam da corte, das casas e da volta dele",
-    "A cena do banho jogada fora da mesa (gm/fora_da_mesa/banho-T000009.md): Don, Flora e Nora no banho trancado até as 9h50; a mesa volta no depois, com a Mila na porta",
-    "Don promete a Nora e Flora tentar ir ao banho à noite e que não vão esperar muito; manda a Mila vesti-lo e vai ao gabinete do rei, que está no conselho até o meio-dia"
+    "Don devolve a medida ao rei, diz que Gustav se queimou sozinho e senta. O rei pergunta se ele segura Asura depois dele ou toma o trono com ele ainda vivo.",
+    "Don diz que não toma o trono com o rei vivo e prova com o dragão. O rei já tinha ouvido a Voz. Não sentencia as casas com Gustav na porta.",
+    "O rei tira Gustav e Darius da porta e fecha a audiência. Diz que queria a medida, já dada, e que não sentencia o irmão nem as casas hoje.",
+    "O rei não declara culpa, manda o filho ficar na ala, deixa a dança do chanceler nas mãos do Don e o libera da sala. O baile continua à noite.",
+    "Don aceita ficar, descansar e recusar danças. O rei chama se precisar. Na porta da ala, Mila diz que a casa está pronta e que quer ser dele."
   ],
-  "last_image": "Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar.",
+  "last_image": "Mila na porta da ala, a chave no cinto e a mão no peito. Don ainda não respondeu.",
   "pending_menu": {
     "options": [
-      "Esperar na antessala, à vista, e ver quem sai do conselho e em que ordem (ler as casas).",
-      "— Diga a Sua Majestade que o filho chegou cedo e espera. — E sentar na antessala.",
-      "Pedir ao Sábio, em pensamento, a análise das vozes do outro lado da porta.",
-      "Subir ao jardim em terraço e esperar o meio-dia onde a corte o vê passar.",
-      "Voltar à ala do herdeiro e usar a hora e quarenta e cinco que sobra."
+      "— Mostra a casa. Fala enquanto anda. —",
+      "Entrar e ver os cômodos, sem responder ainda.",
+      "— As chaves ficam com você. A casa eu vejo sozinho. —"
     ],
-    "free": "6. Outra ação (descreva)",
-    "served_turn": "T000013"
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000025"
   },
   "pending_question": null,
-  "updated_turn": "T000013"
+  "updated_turn": "T000025"
 }

@@ -12,7 +12,7 @@
 ## Maneirismos de formatação
 - Falas com travessão, do Don e das NPCs, um parágrafo por fala; NPC fala de "o senhor" e "Alteza" ao Don.
 - Dados do engine visíveis no ponto da cena, uma linha por dado (🎲, 💗, 💞, 🌹), com a troca do autor quando houver.
-- Menu: 5 opções + "Outra ação (descreva)"; uma de fala com a fala escrita; uma que lê as casas da corte.
+- Menu: de 3 a 5 opções + "Outra ação (descreva)"; a livre leva o número seguinte. Não encher até o teto. Uma de fala com a fala escrita; uma que lê as casas da corte, quando a cena tiver corte.
 
 ## Vozes
 - Narrador sensorial e direto, pt-BR úmido (gerúndio, você/o senhor), sem tom de ata.
@@ -20,6 +20,7 @@
 
 ## Patrono em cena
 - O Grande Sábio é um hexágono de luz azul-pálida do tamanho de uma moeda, perto do ombro esquerdo do Don; só o Don o vê e ouve. Calado, ainda presente (arestas girando quando calcula). Fala por gatilho, sempre por um rótulo do cânone de Tensura (T000012): "Informe:" (aviso sem pedido), "Resposta:" (ao que o Don pergunta), "Entendido." (ordem recebida), "Confirmado:"/"Afirmativo." ("Confirmado: ela está mentindo"), "Negativo." (nega ou falhou: diz a falha), "Iniciando análise…", "Análise concluída:", "Conclusão:", "Relatório:" (itens um por linha). A Voz do Mundo é a voz dele, e ninguém sabe disso.
+- O Grande Sábio é apelão: quase nunca falha; o padrão dele é Confirmado, Resposta e Análise concluída.
 
 ## Correções da mesa
 - T000005 (OOC do jogador, 2026-11-10): o corpo pela régua (cm, mãos) e pela proporção no corpo dela na ficha, NUNCA por objeto (fruta, odre, "cabeça de criança"); na prosa, a forma pelo olhar do Don (peso, como se move, o que o pano não resolve), sem número. Ninguém da casa fica NÃO (excepcional).
@@ -31,6 +32,10 @@
   sensibilidade, da ficha (`profile.chest.nipples`, completado no T000010 para Mila, Nora e Flora).
 - T000012 (OOC do jogador, 2026-11-10): o Grande Sábio usa o repertório inteiro de rótulos do cânone (Informe, Resposta,
   Entendido, Confirmado/Afirmativo, Negativo, Iniciando análise, Análise concluída, Conclusão, Relatório) e diz a falha quando falha.
+- T000019 (OOC do jogador, 2026-11-10): o Grande Sábio é apelão: quase nunca falha; o padrão dele é Confirmado, Resposta e Análise concluída.
+- T000021 (o jogador, 2026-11-10): seis opções de menu não são obrigatórias. A faixa do projeto é 3 a 5, mais a livre (narration.json#menu_size).
+- T000023 (o jogador, 2026-11-10): conversa é conversa, não bloco. Fala longa vai em batidas, com a reação de quem ouve no meio (narration.md §1). Não empilhar Sábio, rei e a porta na mesma tacada. Narrar o bastante para a sala existir, e a frase do rei tem de se entender sem rótulo: o que ele recusa, recusa em palavras claras.
+- T000025 (/salvar, rubrica 17/18 nos T000023–T000025): em cena de fala, um sinal concreto do rank da ficha chega à página (a sala, o passo, o olhar de quem está ali). Sem refazer a geografia e sem teste.
 - Sessão zero (decisões do jogador): as NPCs agem e o Don responde; sem travas de bonzinho; poligamia sem ciúme na casa dele.
 
 ## Trechos-exemplo reais

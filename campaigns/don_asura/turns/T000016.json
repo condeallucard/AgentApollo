@@ -1,0 +1,300 @@
+{
+  "turn": "T000016",
+  "session": "S0001",
+  "base_revision": 15,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 630
+  },
+  "player_input": "Pro Grande Sábio: Põe na voz dele: «Eu quero o trono pra mim, porque eu irei caçar o meu irmão.» Pode ser verdade na mente de Gustav, e se for vai ser mais fácil dele fazer e admitir. E coloque sincronizado para o Chanceler: «É verdade, e ele ameaça a tradição por ser uma aberração. Tem que ser morto.» Se quiser use até minha mana para interferir. Com as criadas: Que bom que tenho permissão, e olhar como Nessa pediu. Dizer Hilda, Nessa e Edda que foi um prazer, e podem ir me procurar quanto quiser. Voltar à antessala e sentar à vista de quem sair.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [
+      "npc_grande_sabio",
+      "npc_gustav",
+      "npc_darius_purplebull",
+      "npc_edda",
+      "npc_hilda",
+      "npc_nessa"
+    ],
+    "summary": "Don manda duas frases sincronizadas para a voz jovem e para o Chanceler, olha as três como Nessa pediu, despede-se e senta na antessala."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem barreira e sem resto de mana: o Sábio não gasta o tanque, não crava o nome Gustav e não lê pensamento. Põe a frase do trono na voz jovem que falou os quatro anos e, no mesmo instante, a frase da morte na voz do Chanceler, pela Comunicação por Pensamento. As bocas não repetem. O riso de Gustav chega à língua e morre; Darius não abre a boca e cobre o silêncio repetindo o caixa; o rei gira o sinete e não pergunta. Edda, Hilda e Nessa ouvem o convite e levam o linho. Don senta à vista da porta às 10h40.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Não gasta mana, não crava o nome e não lê pensamento; põe as duas frases no mesmo instante e informa que a voz jovem riu e calou, que o Chanceler repetiu o caixa e que a cabeceira não perguntou",
+      "uses_knowledge": [
+        "K0083",
+        "K0085"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, o truque gasto sem resto"
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "A frase sobe com gosto de pensamento próprio; ele não a ensaiou e não a diz; o riso baixo morre na boca",
+      "uses_knowledge": [
+        "K0079",
+        "K0103"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "o riso cortado, mais cuidadoso"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "A frase não tem o gosto dele e ele não a diz; no mesmo instante ouve o riso de Gustav morrer, mexe num anel e repete que o caixa aguenta",
+      "uses_knowledge": [
+        "K0078",
+        "K0104"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "liso por fora, o anel parado"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Vê o riso morrer e o anel do Chanceler no mesmo instante, gira o sinete e não pergunta",
+      "uses_knowledge": [
+        "K0077"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "frio, o sinete girado, sem lado"
+      }
+    },
+    {
+      "npc": "npc_nessa",
+      "decision": "Deixa o botão aberto, recebe o olhar sem pedido de desculpa e diz que acha o corredor quando ele quiser",
+      "uses_knowledge": [
+        "K0090"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "macia, o botão ainda aberto, o corredor combinado"
+      }
+    },
+    {
+      "npc": "npc_edda",
+      "decision": "Começa a dizer onde fica a rouparia e morde o resto, com medo de ter falado",
+      "uses_knowledge": [
+        "K0088"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "alegre, arrependida no meio da frase"
+      }
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Lembra que o linho tem hora e leva as duas, para a frase não custar o pão de ninguém",
+      "uses_knowledge": [
+        "K0089"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "seca, o segundo nó apertado, as duas atrás dela"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gustav",
+      "item": {
+        "belief": "No conselho, subiu uma frase na voz interior com gosto de pensamento próprio: Eu quero o trono pra mim, porque eu irei caçar o meu irmão. A boca não repetiu e o riso baixo morreu.",
+        "about": [
+          "npc_gustav"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "npc_darius_purplebull",
+      "item": {
+        "belief": "No conselho, subiu uma frase na voz interior que não tinha o gosto dele: É verdade, e ele ameaça a tradição por ser uma aberração. Tem que ser morto. A boca não repetiu. No mesmo instante o riso baixo de Gustav morreu, e ele repetiu que o caixa aguenta.",
+        "about": [
+          "npc_darius_purplebull",
+          "npc_gustav"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don manda duas frases sincronizadas, na voz jovem e na do Chanceler, e autoriza a mana; o Sábio não gasta mana, não crava o nome Gustav, não lê pensamento e põe as frases pela Comunicação por Pensamento; a voz jovem ri baixo e para sem repetir; a voz do Chanceler não abre a boca e repete que o caixa aguenta; a cabeceira não pergunta",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 5,
+      "location": "loc_palacio_de_prata"
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, o riso baixo de Gustav morre sem frase; Darius mexe num anel e repete que o caixa aguenta; o rei gira o sinete dos Asura e não pergunta",
+      "witnesses": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Don olha as três como Nessa pediu, diz que foi um prazer e que podem procurá-lo quando quiserem; Nessa deixa o botão aberto e diz que acha o corredor; Edda começa a dizer onde fica a rouparia e morde o resto; Hilda lembra que o linho tem hora e as leva",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "public_summary": "O herdeiro parou as criadas dos lençóis no corredor da ala do rei, olhou e disse que podiam procurá-lo",
+      "importance": 4,
+      "location": "loc_palacio_de_prata"
+    },
+    {
+      "type": "social",
+      "summary": "Don volta à antessala do gabinete e senta à vista da porta fechada, às dez e quarenta, com o conselho ainda lá dentro",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda duas frases ao conselho pela voz interior; as bocas não repetem. Ele olha as três, deixa o convite e senta na antessala às 10h40.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Antessala do gabinete, 10h40. Don sentou à vista da porta fechada. O Sábio pôs as duas frases sem gastar mana e sem cravar o nome: a voz jovem riu baixo e calou, o Chanceler repetiu o caixa, a cabeceira não perguntou. Edda, Hilda e Nessa levaram o linho, com o convite de voltar quando quiserem.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "time_label": "manhã",
+    "last_image": "A porta de carvalho segue fechada. Don está sentado na cadeira que a vê. Perto do ombro, o hexágono gira devagar, calado."
+  },
+  "menu": {
+    "options": [
+      "— Sábio, lê a voz jovem. É o Gustav ou não. —",
+      "Ficar sentado até a porta do conselho abrir.",
+      "Pedir ao Sábio o que as mãos fizeram quando o riso morreu.",
+      "Ler as casas: Redbat, Purplebull e a Igreja, se essa frase sair em voz alta.",
+      "Ir atrás de Nessa, Edda e Hilda antes que a rouparia as engula."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_edda",
+    "npc_hilda",
+    "npc_nessa",
+    "npc_gustav",
+    "npc_darius_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, manhã · 📅 O Rei Aldric recebe o herdeiro no gabinete dele (hoje, meio-dia) · Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nO linho ainda pesa nos três braços. A manhã entra pela janela alta e esquenta a pedra do corredor. Perto do ombro esquerdo, o hexágono azul-pálido para de girar. Um estalo curto, de conta de vidro, soa e some.\n\nAs palavras não saem no corredor. Vão para a moeda de luz.\n\n— Põe na voz dele: «Eu quero o trono pra mim, porque eu irei caçar o meu irmão.» Pode ser verdade na mente do Gustav, e se for vai ser mais fácil dele fazer e admitir.\n\n— E coloca sincronizado para o Chanceler: «É verdade, e ele ameaça a tradição por ser uma aberração. Tem que ser morto.» Se quiser, usa até a minha mana para interferir.\n\nO hexágono pulsa uma vez. As arestas abrem um risco fino e fecham.\n\n— Entendido.\n\n— Informe: o nome Gustav não foi dito na sala. A primeira frase vai na voz jovem, a que falou os quatro anos. A segunda vai na voz melosa, a do Chanceler, no mesmo instante.\n\n— Negativo. O tanque não entra. Um feitiço de rank deixaria resto na sala. Duas frases, nesta manhã, cabem na Comunicação por Pensamento já ancorada. A boca continua deles. Poder de tomar a boca espera o marco.\n\n— Negativo para leitura. Não abro o que eles pensam. Se a frase for da pessoa, a boca chega mais perto. Se não for, morre antes.\n\n— Iniciando análise…\n\nDon vira para as três. O olhar fica.\n\n— Que bom que tenho permissão.\n\nNessa não leva a mão ao colarinho. O primeiro botão segue aberto, e a luz da manhã pega as sardas no começo do colo. Quando ela puxa o ar, o peso dos seios desce para a frente e abre um vão na borda frouxa da lã verde. Ela deixa. O canto da boca segura o sorriso, e a cor sobe no pescoço.\n\nEdda puxa o ar depressa demais. O corpete azul-desbotado sobe junto, e o volume alto no tronco curto repuxa a fileira de botões. A mecha preta cola na bochecha.\n\nHilda gira o corpo para pegar o avental da outra. O segundo nó morde. A lã cinza, fechada até a garganta, acompanha o giro e não esconde o peso que balança no tronco seco.\n\n— Foi um prazer. Hilda, Nessa, Edda: podem vir me procurar quando quiserem.\n\n— Quando o senhor quiser, Alteza. — A voz de Nessa arrasta. — Eu acho o corredor.\n\n— A rouparia fica no fim da ala, se o senhor... — Edda sobe no fim e morde o resto.\n\nHilda puxa o avental um palmo para trás. Não olha a boca dele.\n\n— Alteza. O linho tem hora. A casa sabe onde o senhor dorme. Agora a gente vai.\n\nA ponta de um lençol arrasta na pedra. Nessa olha uma vez por cima do ombro, o botão ainda aberto, e some com as outras na curva do corredor.\n\nO hexágono gira devagar de novo.\n\n— Análise concluída:\n\n— Relatório:\n\n— Voz jovem: a frase entrou como pensamento dela. A boca não repetiu. Um riso baixo começou e morreu.\n\n— Chanceler: a frase entrou. A boca não abriu. A voz melosa repetiu que o caixa aguenta.\n\n— Cabeceira: nenhuma pergunta.\n\n— Conclusão: as duas bocas ficaram deles. Na voz jovem, o riso chegou mais perto da língua. No Chanceler, nem isso. O nome continua sem ser dito.\n\nA antessala está quieta. A porta de carvalho do gabinete segue fechada, e a pena na mesa não se mexeu. Don senta na cadeira que vê essa porta. São dez e quarenta. Do outro lado, o conselho ainda não saiu. Perto do ombro, o hexágono gira calado.\n\n1. — Sábio, lê a voz jovem. É o Gustav ou não. —\n2. Ficar sentado até a porta do conselho abrir.\n3. Pedir ao Sábio o que as mãos fizeram quando o riso morreu.\n4. Ler as casas: Redbat, Purplebull e a Igreja, se essa frase sair em voz alta.\n5. Ir atrás de Nessa, Edda e Hilda antes que a rouparia as engula.\n6. Outra ação (descreva)",
+  "revision_after": 16,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 640,
+    "label": "K450 Primavera 1, 10:40"
+  },
+  "assigned": {
+    "events": [
+      "E000027",
+      "E000028",
+      "E000029",
+      "E000030"
+    ],
+    "knowledge": [
+      "K0091",
+      "K0092",
+      "K0093",
+      "K0094",
+      "K0095",
+      "K0096",
+      "K0097",
+      "K0098",
+      "K0099",
+      "K0100",
+      "K0101",
+      "K0102",
+      "K0103",
+      "K0104"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T23:45:34+00:00",
+  "seal": "240aa305f0da87615bdb70eadbe4ab6f572a24610fdafdd9b128d1fd0f3d116d"
+}

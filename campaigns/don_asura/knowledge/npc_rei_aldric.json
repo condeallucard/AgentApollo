@@ -77,6 +77,279 @@
         "day": 162000,
         "turn": "T000006"
       }
+    },
+    {
+      "belief": "No conselho da manhã, o rei diz que o filho vem ao meio-dia, que o baile é hoje à noite e que não escolhe lado; Darius, o Chanceler, diz que o menino que saiu aos quinze volta para um baile, que a casa tem um presente e que o caixa aguenta a noite; Gustav diz que a corte teve um príncipe na sala quatro anos e que o outro foi embora; outro homem pergunta do caixa e o Chanceler responde que aguenta",
+      "about": [
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000022",
+      "confidence": "high",
+      "id": "K0077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "No conselho, o riso baixo de Gustav morre sem frase; Darius mexe num anel e repete que o caixa aguenta; o rei gira o sinete dos Asura e não pergunta",
+      "about": [
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000028",
+      "confidence": "high",
+      "id": "K0095",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Ao meio-dia a porta do conselho abriu e o herdeiro já estava sentado na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0109",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete",
+      "about": [
+        "pc_don",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0116",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro cumprimenta o rei e o príncipe Gustav se levanta sem falar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000035",
+      "confidence": "high",
+      "id": "K0127",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro diz que não toma o trono com o rei vivo e nomeia as casas e os príncipes; o rei diz que ouviu a Voz e não sentencia",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0134",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "No outono de K449, no Palácio de Prata, ouviu a mesma Voz do nascimento cobrir Ars: Informe, o Soberano abateu o Dragão Vermelho ancião da passagem",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "A porta do gabinete fecha; o chanceler e o príncipe Gustav ficam na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0144",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Com a porta fechada, Don pergunta o que o rei quer dele e manda sentenciar. O rei diz que queria saber se o filho toma o trono enquanto ele vive, que essa resposta já veio, e que sentenciar seria declarar o irmão e as casas nobres culpados para a corte repetir como palavra do rei. Ele não declara. Não hoje.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0149",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Com a porta fechada, Don diz que o rei sabe e não fez nada, que respeita o plano dele, que fica com a família e não pretende sair tão cedo, que está feliz com o rei no trono, pede para recusar a dança do chanceler e pergunta se está liberado. O rei diz que não declara a culpa deles, que o plano é o filho na casa e ele na cadeira até a hora, que a ala está pronta, que o trono fica com ele, que a dança é do filho e pode ser recusada com a corte vendo, e que desta sala ele está liberado. O baile segue à noite. Nada mais, hoje, da parte do rei.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0154",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Don aceita o acordo: fica, descansa e recusa as danças, e diz que o rei chame se precisar. Aldric aceita. Diz que ele fique, descanse, que as danças ele recusa, e que chama se precisar.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0161",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "O herdeiro sai do gabinete e atravessa a antessala sem parar",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0164",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
     }
   ]
 }

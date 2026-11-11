@@ -1,0 +1,24 @@
+{
+  "npc": "npc_hilda",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": "seca, o segundo nó apertado, as duas atrás dela",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000016",
+    "decision": "Lembra que o linho tem hora e leva as duas, para a frase não custar o pão de ninguém",
+    "uses_knowledge": [
+      "K0089"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000016",
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "uma palavra que custe o pão de outra",
+    "turn": "T000016",
+    "day": 162000
+  }
+}

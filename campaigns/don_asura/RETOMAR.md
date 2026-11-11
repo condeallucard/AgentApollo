@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Sessão S0001 aberta, último turno T000013 (10h15, antessala do gabinete do rei; o rei no conselho até o meio-dia, oráculo NÃO). Servir o menu em aberto do T000013. Don prometeu a Nora e Flora tentar o banho à noite (M0005). Rei ao meio-dia (SCH0001): o REWARD_DUE do E000003 (o dragão) pode ser pago pela Coroa na audiência. Baile à noite (SCH0002): Cassandra mandou Vivienne pela primeira dança e pela cama do herdeiro. Palacete amanhã à noite (SCH0003). O Sábio fala pelos rótulos de Tensura (T000012, DNA). O Don conversa em travessão.
-- **Escrito em:** 2026-11-10 18:01 UTC
+- **Próximo passo:** Meio-dia, porta da Ala do Herdeiro. Menu do T000025 em aberto: Mila disse que a casa está pronta e que quer ser dele; Don ainda não respondeu. Acordo com o rei feito: fica, descansa, recusa as danças, e o rei chama se precisar. Baile à noite. Recompensa do dragão E000003 ainda devida; o apply recusa em 4 turnos de cena.
+- **Escrito em:** 2026-11-11 03:19 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

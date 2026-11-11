@@ -1,0 +1,288 @@
+{
+  "turn": "T000025",
+  "session": "S0001",
+  "base_revision": 24,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 742
+  },
+  "player_input": "Certo então. É um bom acordo, e eu fico descansando e recusando danças. Se precisar de alguma coisa de mim só chamar. Sair para ver a casa e se alguém se aproxima. Pode ser até por interesse, já que o Principe Don é muito bonito",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric",
+      "npc_mila"
+    ],
+    "summary": "Don aceita o acordo: fica, descansa e recusa danças, e diz ao rei que chame se precisar. Sai do gabinete para ver a ala. Mila o recebe na porta."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa em batidas, sem dado. Aldric aceita: Don fica, descansa e recusa as danças; se o rei precisar, chama. Don se levanta e sai. Na antessala, Darius não o chama e Gustav cede o corredor sem frase. No corredor, uma bênção pequena e muda: uma pessoa na porta da ala, sem arma. Na porta, Mila diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves. A Dádiva só confirma depois, com a mana do Don: não é pose.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Aceita em duas frases: o filho fica, descansa e recusa as danças; se o rei precisar, chama",
+      "uses_knowledge": [
+        "K0154",
+        "K0015"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "frio, o acordo aceito, o filho saindo",
+        "intentions": [
+          "O filho fica na casa e descansa; se precisar, o rei chama; o baile é à noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Vê o herdeiro atravessar a antessala e não o chama. A dança da filha continua para o baile, sem frase na porta",
+      "uses_knowledge": [
+        "K0155"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "a antessala, o herdeiro passou, a dança para a noite"
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Recua um passo, a mão longe da espada, e não diz frase. Deixa o corredor",
+      "uses_knowledge": [
+        "K0156"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "o irmão saiu sem uma palavra, a mão longe da espada"
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Depois que ela fala, confirma: ela quer ser do Don, a casa está pronta, e não é pose.",
+      "uses_knowledge": [
+        "K0153"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "agent_state": {
+        "mood": "exato, a casa e o querer dela"
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe Don na porta com a chave. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves",
+      "uses_knowledge": [
+        "K0073"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "agent_state": {
+        "mood": "ele chegou, a chave na mão, o botão aberto",
+        "intentions": [
+          "Ser dele, dito baixinho; mostrar a casa se ele pedir"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "sai do gabinete e vai à ala do herdeiro"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Mila quer ser do Don, inteira, e a casa está pronta. O que o corpo faz confirma o que a boca diz. Não é pose.",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Sábio confirma: Mila quer ser dele, a casa está pronta, e não é pose.",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don aceita o acordo: fica, descansa e recusa as danças, e diz que o rei chame se precisar. Aldric aceita. Diz que ele fique, descanse, que as danças ele recusa, e que chama se precisar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Don abre a porta do gabinete, atravessa a antessala e não para. Darius não o chama. Gustav recua e deixa o corredor.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro sai do gabinete e atravessa a antessala sem parar",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, Mila recebe Don com a chave da ala. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No corredor, sem pedido, o Grande Sábio entrega uma percepção passageira e muda: uma pessoa na porta da ala, sem arma.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 2,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda, só desta caminhada: uma pessoa na porta da ala, sem arma"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Don aceita ficar, descansar e recusar danças. O rei chama se precisar. Na porta da ala, Mila diz que a casa está pronta e que quer ser dele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "situation": "Meio-dia, porta da Ala do Herdeiro. O acordo com o rei está feito: Don fica, descansa, recusa as danças, e o rei chama se precisar. Mila o recebe com a chave e diz que a casa está pronta e que quer ser dele.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "Mila na porta da ala, a chave no cinto e a mão no peito. Don ainda não respondeu."
+  },
+  "menu": {
+    "options": [
+      "— Mostra a casa. Fala enquanto anda. —",
+      "Entrar e ver os cômodos, sem responder ainda.",
+      "— As chaves ficam com você. A casa eu vejo sozinho. —"
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_darius_purplebull",
+    "npc_gustav",
+    "npc_mila"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA faixa de luz do meio-dia corta o gabinete e morre na borda da mesa. A porta segue fechada. Aldric está de pé. O anel de sinete não gira. A cadeira ainda guarda o peso de Don.\n\n— Certo então. É um bom acordo, e eu fico descansando e recusando danças.\n\nO rei não puxa outra cadeira. A voz sai baixa, e a frase acaba cedo.\n\n— Fique. Descanse. As danças, o senhor recusa.\n\n— Se precisar de alguma coisa de mim só chamar.\n\n— Eu chamo.\n\nDon se levanta. A cadeira anda um palmo no chão. A mão abre a porta.\n\nNa antessala, Darius está onde a audiência o deixou. A boca abre no tamanho de uma frase e fecha, porque o herdeiro não para. Gustav recua um passo, a mão longe do rubi da espada, e o corredor fica livre.\n\nNo corredor, o hexágono azul-pálido gira uma vez junto do ombro e para. Não há frase. O que chega é mudo: uma pessoa na porta da ala, e nenhuma arma.\n\nA ala leste cheira a cera nova e a lavanda nas roupas de cama. A porta da ala está entreaberta. Do fundo vem água correndo. Uma panela encosta em ferro e se cala.\n\nMila ocupa a fresta. Vinte e seis anos. O cabelo preto está solto, pesado, e desce reto até a cintura. O rosto é oval, o queixo fino, a boca cheia. As sobrancelhas escuras não sobem. Os olhos verde-escuros ficam nele e não piscam.\n\nEla é mais baixa que ele. As costas não cedem. Ombro estreito, cintura fina, quadril largo. A lã preta foi cortada por cima do corpo. A gola branca, dura de goma, perdeu um botão do que a casa exige. O avental branco acaba cedo. Meia preta. Fivela no sapato. No cinto, uma corrente de prata segura as chaves da ala. Os dedos tocam a corrente e param.\n\nO peito passa da linha dos ombros, alto, e o peso ainda se mexe um instante depois que o passo acaba. No tronco estreito, os seios são exagerados. A lã puxa a cada vez que ela respira e não chega a cobrir o volume. Uma pinta escura marca a base do pescoço, na pele clara de quem vive dentro do palácio.\n\nA voz desce meio tom e se demora em cada palavra.\n\n— Alteza. A casa está pronta. Eu esperei.\n\nO olhar fica no peito. Sob a lã, os mamilos grossos endurecem. O bico, cor de canela queimada, marca o pano. Em volta, a aréola larga, de um canela mais pálido, perde o liso e franze. Basta o olhar. Ela não cobre. A mão larga a corrente, sobe e fica aberta sobre o peito.\n\n— Eu quero ser do senhor. Inteira. As chaves ficam comigo.\n\nPerto do ombro esquerdo, o hexágono azul-pálido para de girar. Uma aresta fica virada para ela. Só ele vê.\n\n— Confirmado: ela quer ser do senhor. A casa está pronta. Não é pose.\n\n1. — Mostra a casa. Fala enquanto anda. —\n2. Entrar e ver os cômodos, sem responder ainda.\n3. — As chaves ficam com você. A casa eu vejo sozinho. —\n4. Outra ação (descreva)",
+  "exposed": [
+    "npc_mila"
+  ],
+  "revision_after": 25,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 757,
+    "label": "K450 Primavera 1, 12:37"
+  },
+  "assigned": {
+    "events": [
+      "E000041",
+      "E000042",
+      "E000043",
+      "E000044"
+    ],
+    "knowledge": [
+      "K0159",
+      "K0160",
+      "K0161",
+      "K0162",
+      "K0163",
+      "K0164",
+      "K0165",
+      "K0166",
+      "K0167",
+      "K0168",
+      "K0169",
+      "K0170",
+      "K0171",
+      "K0172",
+      "K0173"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T02:41:31+00:00",
+  "seal": "3ec833cfe16d1c4895f8865701a4b20c1bbf3539e02d565185df5f97dae7613f"
+}

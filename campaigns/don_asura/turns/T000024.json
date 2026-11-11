@@ -1,0 +1,220 @@
+{
+  "turn": "T000024",
+  "session": "S0001",
+  "base_revision": 23,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 734
+  },
+  "player_input": "Então o senhor sabe. E mesmo assim não fez nada com eles. Mas bem, seja lá qual seja o plano do senhor, saiba que eu irei respeitar. Enquanto isso eu curto minha família. Estava com saudades de casa. E não planejo sair durante um bom tempo, já rodei o mundo e atingi o topo dele. Sinceramente, estou até feliz que o senhor esteja no trono, vou poder descansar. Um pedido! Posso rejeitar a dança do Chanceller? Ele vai tentar usar a filha, empurrar pra mim. Mal cheguei de viagem, tou afim não. Mais alguma coisa ou estou liberado?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don diz que o rei sabe e não fez nada, que vai respeitar o plano dele, que fica com a família e não sai tão cedo, pede para recusar a dança do chanceler e pergunta se está liberado."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa em batidas, sem dado. O rei repete que não declara a culpa do irmão nem das casas. O plano que ele diz é o filho na casa e ele na cadeira até a hora. A ala já está pronta; Don fica. O trono continua com o rei. A dança do chanceler é do Don: ele pode recusar, e a corte vê. Desta sala ele está liberado; o baile segue à noite; o rei não acrescenta mais nada hoje. A Dádiva só confirma, no fim, com a mana do Don. Na antessala, Darius não bate e mantém a dança da filha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Responde em partes: não declara a culpa; o plano é o filho na casa e ele na cadeira até a hora; a ala está pronta; o trono fica com ele; a dança é do filho, recusar o chanceler no baile da Coroa a corte vê, e ele pode; desta sala está liberado, o baile é à noite, e hoje não há mais nada da parte do rei",
+      "uses_knowledge": [
+        "K0077",
+        "K0015",
+        "K0149"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "frio, a audiência encerrada, a dança do filho",
+        "intentions": [
+          "O filho fica na casa; a dança é dele; o baile é à noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Não bate na porta. Mantém a primeira dança da filha para o baile de hoje: a filha continua o caminho até o herdeiro",
+      "uses_knowledge": [
+        "K0146"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "na antessala, a dança mantida, sem bater"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Não antecipa. No fim, confirma que a dança pode ser recusada, que a sala está liberada e que isso não é mentira.",
+      "uses_knowledge": [
+        "K0150"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, a sala liberada"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Aldric não declara a culpa. O plano dito é o filho na casa e ele na cadeira até a hora. A dança do chanceler é do Don, e recusar é permitido. A sala está liberada. Nenhuma dessas frases é mentira.",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Sábio confirma: a dança pode ser recusada, a sala está liberada, e o rei não está mentindo.",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O chanceler mantém a primeira dança da filha com o herdeiro no baile de hoje à noite",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_darius_purplebull",
+        "pc_don"
+      ],
+      "accurate": true
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Com a porta fechada, Don diz que o rei sabe e não fez nada, que respeita o plano dele, que fica com a família e não pretende sair tão cedo, que está feliz com o rei no trono, pede para recusar a dança do chanceler e pergunta se está liberado. O rei diz que não declara a culpa deles, que o plano é o filho na casa e ele na cadeira até a hora, que a ala está pronta, que o trono fica com ele, que a dança é do filho e pode ser recusada com a corte vendo, e que desta sala ele está liberado. O baile segue à noite. Nada mais, hoje, da parte do rei.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na antessala, com a porta do gabinete fechada, Darius não bate. Mantém a primeira dança da filha para o baile de hoje.",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O chanceler espera na antessala e mantém a dança da filha para a noite",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "O rei não declara culpa, manda o filho ficar na ala, deixa a dança do chanceler nas mãos do Don e o libera da sala. O baile continua à noite.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Meio-dia, gabinete, porta fechada. O rei encerrou a audiência: não declara culpa, o filho fica na casa, a dança do chanceler é do Don e pode ser recusada, e desta sala ele está liberado. O baile segue à noite. Darius espera na antessala e mantém a dança.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "A porta segue fechada. Aldric espera de pé. Don continua sentado, liberado desta sala, com a dança por decidir."
+  },
+  "menu": {
+    "options": [
+      "— Então eu recuso. Dança não. —",
+      "Levantar e ir para a ala do herdeiro ver a casa.",
+      "— Antes de sair: e o dragão? O que a Coroa responde à Voz? —"
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_darius_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA porta continua fechada. Do lado de fora não entra voz. A cera esfria um pouco no tampo. Aldric segue de pé, a mão longe do trinco agora, o sinete quieto. A cadeira do herdeiro continua ocupada. Perto do ombro esquerdo, o hexágono azul-pálido gira devagar e não fala.\n\n— Então o senhor sabe. E mesmo assim não fez nada com eles.\n\nO rei entende quem são «eles»: o irmão e as casas, do lado de fora da madeira. Ele não finge que agiu.\n\n— Sei. E não fiz. Declarar a culpa deles, eu não declaro.\n\nDon, da cadeira.\n\n— Mas bem, seja lá qual seja o plano do senhor, saiba que eu irei respeitar.\n\nAldric não inventa um segundo plano para a frase caber. O que ele tem é curto, e ele diz curto.\n\n— O plano é este. O senhor nesta casa. Eu na cadeira. Até a hora.\n\nDon.\n\n— Enquanto isso eu curto minha família. Estava com saudades de casa. E não planejo sair durante um bom tempo, já rodei o mundo e atingi o topo dele.\n\nO rei ouve «fica». A ala que ele mandou abrir antes da chegada está do outro lado do palácio, cama feita, sala esperando. Ele não pergunta quem é a família. Responde à casa.\n\n— Então fica. A ala está pronta. A casa é sua.\n\nDon.\n\n— Sinceramente, estou até feliz que o senhor esteja no trono, vou poder descansar.\n\nO sinete não gira. O medo de um filho maior que a cadeira não vira frase. O que ele responde é o descanso, e quem fica sentado no trono.\n\n— Descanse. O trono fica comigo.\n\nDon.\n\n— Um pedido! Posso rejeitar a dança do Chanceller? Ele vai tentar usar a filha, empurrar pra mim. Mal cheguei de viagem, tou afim não.\n\nAldric separa as coisas, para a frase não virar ordem.\n\n— A dança é do senhor. Eu não mando aceitar. Não mando recusar. Recusar o chanceler no baile da Coroa, a corte vê. O senhor pode.\n\nDon.\n\n— Mais alguma coisa ou estou liberado?\n\nO rei olha a porta fechada, e a sala, e o filho sentado. A medida que ele queria já foi dita. O baile de hoje à noite continua de pé, porque foi marcado antes. Fora isso, ele não acrescenta conta.\n\n— Desta sala, liberado. O baile é à noite. De mim, hoje, nada mais.\n\nO hexágono para. Um clique seco soa e some.\n\n— Confirmado: a dança pode ser recusada. A sala está liberada. Não é mentira.\n\nAldric espera, de pé. A porta segue fechada. A cadeira segue ocupada, até o filho levantar.\n\n1. — Então eu recuso. Dança não. —\n2. Levantar e ir para a ala do herdeiro ver a casa.\n3. — Antes de sair: e o dragão? O que a Coroa responde à Voz? —\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162000,
+    "report": [],
+    "pending": [
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 24,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 742,
+    "label": "K450 Primavera 1, 12:22"
+  },
+  "assigned": {
+    "events": [
+      "E000039",
+      "E000040"
+    ],
+    "knowledge": [
+      "K0152",
+      "K0153",
+      "K0154",
+      "K0155",
+      "K0156",
+      "K0157",
+      "K0158"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0006"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T01:50:40+00:00",
+  "seal": "1dffd30e5ea4b6ef51980901fe8171ac397fd719fe6040aba1443ac29564b98c"
+}

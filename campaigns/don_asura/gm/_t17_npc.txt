@@ -1,0 +1,3 @@
+npc npc_gustav "Sai, vê o irmão na cadeira, mata o riso e pergunta se a guilda ensinou a esperar no corredor" --uses K0008,K0079 --perceived @1 --agent-state "{\"mood\": \"cortante, o riso morto na porta\"}"
+npc npc_darius_purplebull "Sai, oferece o presente da casa e a primeira dança da filha, sem dizer a frase que não era dele" --uses K0009,K0078 --perceived @1 --agent-state "{\"mood\": \"meloso, a filha ja oferecida\"}"
+npc npc_rei_aldric "Abre a porta na hora marcada, olha o filho na cadeira e diz para entrar, sem escolher lado" --uses K0077,K0095 --perceived @1 --agent-state "{\"mood\": \"frio, a porta aberta, sem lado\"}"

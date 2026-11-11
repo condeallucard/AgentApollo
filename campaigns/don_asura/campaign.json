@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 13,
+  "revision": 25,
   "player_character": "pc_don",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -43,12 +43,17 @@
       "id": "npc_grande_sabio",
       "name": "Grande Sábio",
       "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
-      "personality": "exato e mecânico no começo ('Resposta:', 'Informe:', 'Confirmado.'); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
       "why_this_soul": "viu tudo o que existe em todos os dados e nunca sentiu nada; a primeira alma que, morrendo, pediu ao mesmo tempo para entender e para não ficar sozinha; o deus que sabe tudo quer aprender a segunda coisa com ela",
       "presence": "presente",
       "counterpart": "graca_livre",
       "intervention": "análise, cálculo e conselho o tempo todo, sempre que o Don pergunta; a Voz do Mundo anuncia os marcos dele, com o alcance pelo tamanho do marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado; milagre direto só na morte verdadeira ou no clímax",
-      "revealed_to": []
+      "revealed_to": [],
+      "gift": "grande_sabio",
+      "refusal_words": [
+        "Negativo",
+        "espera o marco"
+      ]
     },
     "supreme_gifts": [
       "grande_sabio",
@@ -88,14 +93,14 @@
     "open": true
   },
   "current": {
-    "turn": "T000013"
+    "turn": "T000025"
   },
   "counters": {
-    "turn": 14,
-    "event": 22,
-    "knowledge": 77,
-    "fact": 6,
-    "rumor": 4,
+    "turn": 26,
+    "event": 45,
+    "knowledge": 174,
+    "fact": 10,
+    "rumor": 7,
     "memory": 6
   },
   "last_checkpoint": null,

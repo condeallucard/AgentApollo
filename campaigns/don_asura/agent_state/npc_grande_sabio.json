@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
+    "Modo Automatico ligado ate o senhor desligar",
     "Evoluir para Rafael no primeiro marco maior"
   ],
-  "mood": "exato, com um orgulho seco do cálculo",
+  "mood": "exato, a casa e o querer dela",
   "trajectory": {
     "procura": "a pergunta do mestre e o próximo marco dele",
     "evita": "decidir pelo mestre fora do Modo Automático",
@@ -26,11 +27,16 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Flutua perto do ombro esquerdo do mestre, calado, as arestas girando devagar enquanto conta o quarto",
-    "uses_knowledge": []
+    "turn": "T000025",
+    "decision": "Depois que ela fala, confirma: ela quer ser do Don, a casa está pronta, e não é pose.",
+    "uses_knowledge": [
+      "K0153"
+    ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000013",
-  "last_blessing_turn": "T000011"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000025",
+  "last_blessing_turn": "T000025",
+  "next_initiative": {
+    "day": 162003
+  }
 }

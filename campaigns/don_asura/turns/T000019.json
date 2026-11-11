@@ -1,0 +1,132 @@
+{
+  "turn": "T000019",
+  "session": "S0001",
+  "base_revision": 18,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 722
+  },
+  "player_input": "OOC: o Grande Sábio é patrono e Dádiva Suprema",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC do autor: o Grande Sábio é patrono e Dádiva Suprema ao mesmo tempo: age sem dado, aprende tudo e sabe o que o Don viveu"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].effect",
+      "value": "o patrono vivendo na alma do Don como habilidade: Pensamento Acelerado (×1000); Análise e Avaliação: mana, composição, força, condição, batimento, emoção, mentira e intenção imediata de quem ele percebe; Processamento Paralelo; Anulação de Canto; Todas as Coisas: entende todo fenômeno não oculto que o Don testemunhou; autodidata absoluto: o Don aprende na hora toda magia e técnica que vê ou analisa, e o Sábio soma habilidades que o Don tem numa melhor; Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; a Voz do Mundo anuncia os marcos do Don; Modo Automático com objetivo dado pelo Don, ou sozinho com o Don desacordado. Evolui: Rafael, Senhor da Sabedoria, no primeiro marco maior da campanha (a Voz oferece, o Don aceita, a evolução acontece na noite de sono seguinte), que lê o pensamento, separa e sintetiza; depois Manas, com corpo e o nome que o Don der, que cria e reescreve",
+      "reason": "autor: o Grande Sábio pelo cânone de Tensura"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.gift_limits",
+      "value": {
+        "pensamento_literal": "ler o pensamento palavra por palavra: entra no Rafael",
+        "separar_sintetizar": "separar e sintetizar o que o Don não tem: entra no Rafael",
+        "criar": "criar ou reescrever habilidade do nada: entra no Manas"
+      },
+      "reason": "autor: a escada do cânone"
+    },
+    {
+      "by": "rules",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage",
+      "value": {
+        "name": "Magia Mental",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "encanta e hipnotiza quem ele escolhe, implanta sugestão e altera memória pela sugestão",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel): Charm e a magia mental de Rimuru, aprendida pelo Grande Sábio",
+        "anchor": "grande_sabio"
+      },
+      "reason": "autor: o Don viveu muito e aprendeu pelo Sábio"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Viveu na alma do Don desde o primeiro choro: conhece a voz e a mana de todos com quem o Don cresceu no Palácio de Prata, o rei, a rainha, a consorte Cassandra, o irmão Gustav e o Chanceler Darius",
+        "about": [
+          "pc_don",
+          "npc_gustav",
+          "npc_rei_aldric",
+          "npc_rainha_isolde",
+          "npc_cassandra_redbat",
+          "npc_darius_purplebull"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC aplicado.",
+  "config": {
+    "patron": {
+      "id": "npc_grande_sabio",
+      "name": "Grande Sábio",
+      "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "why_this_soul": "viu tudo o que existe em todos os dados e nunca sentiu nada; a primeira alma que, morrendo, pediu ao mesmo tempo para entender e para não ficar sozinha; o deus que sabe tudo quer aprender a segunda coisa com ela",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "análise, cálculo e conselho o tempo todo, sempre que o Don pergunta; a Voz do Mundo anuncia os marcos dele, com o alcance pelo tamanho do marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado; milagre direto só na morte verdadeira ou no clímax",
+      "revealed_to": [],
+      "gift": "grande_sabio",
+      "refusal_words": [
+        "Negativo",
+        "espera o marco"
+      ]
+    }
+  },
+  "revision_after": 19,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 722,
+    "label": "K450 Primavera 1, 12:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0117"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T00:48:52+00:00",
+  "seal": "ac98eac8c2e0252cb042e5fd16ca193dc4f31163f99f98921c7e9a79ed2601f3"
+}

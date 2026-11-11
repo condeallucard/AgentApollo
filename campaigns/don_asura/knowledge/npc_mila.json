@@ -233,6 +233,26 @@
         "day": 162000,
         "turn": "T000013"
       }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, Mila recebe Don com a chave da ala. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0169",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
     }
   ]
 }

@@ -1,0 +1,206 @@
+{
+  "turn": "T000020",
+  "session": "S0001",
+  "base_revision": 19,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 722
+  },
+  "player_input": "Majestade. Tudo bom? Feliz em ver o senhor bem.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don cumprimenta o rei e diz que está feliz em vê-lo bem. O Sábio analisa Aldric sem dado. O rei responde curto, manda sentar e pergunta o que mede. Gustav levanta sem frase. Darius não acrescenta a dança."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Saudação sem resistência: sem dado. A Dádiva analisa o rei que o Don está olhando, com a mana dele, sem marco: mana média, sem barreira, sem canto, de pé; emoção fria, mede os dois e teme um filho maior que o trono; intenção imediata de medir se o herdeiro segura o reino ou toma antes da hora, sem escolher lado. A frase Estou não é mentira. O rei parado não mostra magia nem técnica nova: nada entra em heritage. A pressão do turno anterior já tinha cortado; Gustav levanta sem teste. Darius segura a frase.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Analisa o rei que o Don está olhando, sem dado, com a mana dele: mana média, sem barreira, sem canto, de pé; frio, mede os dois, teme um filho maior que o trono; intenção imediata de medir se o herdeiro segura o reino ou toma antes da hora, sem escolher lado. Depois da frase Estou, confirma que não é mentira.",
+      "uses_knowledge": [
+        "K0117"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "exato, o rei medido"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Responde que está, não escolhe lado, manda sentar e pergunta o que mede primeiro: o filho que pôs o irmão no chão e entrou perguntando dele",
+      "uses_knowledge": [
+        "K0116",
+        "K0077"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "frio, a cadeira oferecida, sem lado",
+        "intentions": [
+          "Medir o filho que entrou, sem escolher lado"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "A pressão já passou. Levanta do joelho sem puxar a espada e sem entregar frase: teme o poder e não vai duelar de verdade",
+      "uses_knowledge": [
+        "K0114"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "de pé, sem frase, a mão fora da espada"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Fica na ombreira, gira um anel e não acrescenta a dança: a frase do cuidado ainda está de pé, e falar por cima do rei queima o presente",
+      "uses_knowledge": [
+        "K0115"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "quieto na ombreira, a dança guardada"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "Aldric Asura, agora: mana média, sem barreira, sem canto, de pé e sem ferida; emoção fria, mede os dois filhos e teme um filho maior que o trono; intenção imediata é medir se o herdeiro segura o reino ou toma antes da hora, sem escolher lado; a frase Estou não é mentira",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Sábio informa: Aldric está de pé, mana média, sem barreira e sem canto; frio, mede os dois e teme um filho maior que o trono; quer medir se o herdeiro segura o reino ou toma antes da hora e não escolhe lado; a frase Estou não mente",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio",
+        "secret": true
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don cumprimenta o rei, pergunta se está tudo bem e diz que está feliz em vê-lo bem. O rei responde que está, manda sentar e pergunta o que mede primeiro. Gustav levanta do joelho sem frase e sem puxar a espada. Darius fica na ombreira e não acrescenta a dança.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No gabinete, com a porta aberta, o herdeiro cumprimenta o rei e o príncipe Gustav se levanta sem falar",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don cumprimenta o rei. O Sábio mede Aldric: frio, sem lado, a frase Estou não mente. O rei manda sentar e pergunta o que mede. Gustav levanta sem frase. Darius não acrescenta a dança.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Meio-dia, gabinete, porta aberta. Don cumprimentou o rei. O rei respondeu que está, mandou sentar e perguntou o que mede primeiro. A cadeira continua vazia. Gustav está de pé na porta, sem frase e sem a mão na espada. Darius ficou na ombreira, com a dança guardada.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_gustav",
+      "npc_darius_purplebull"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "A cadeira continua vazia. O rei espera do outro lado da mesa. Na porta aberta, Gustav está de pé e calado."
+  },
+  "menu": {
+    "options": [
+      "— O irmão aprendeu o tamanho. Eu vim ver o senhor. —",
+      "Sentar na cadeira e esperar a próxima frase do rei.",
+      "— Sábio, a cidade ainda está olhando para o corte? —",
+      "Ler as casas: Gustav de pé sem frase, Darius na ombreira com a dança guardada, e o que a Redbat e a Purplebull fazem com isso.",
+      "Sair do gabinete para a ala do herdeiro até o baile: a cadeira fica vazia, e a Casa Redbat segue no relógio até o dia 6."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_rei_aldric",
+    "npc_gustav",
+    "npc_darius_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA cera da mesa esquenta no corte de luz. Papel velho sobe da fresta. A cadeira diante do tampo continua vazia. Aldric fica de pé do outro lado, gibão azul-escuro, manto curto de arminho, o sinete quieto no polegar. Perto do ombro esquerdo, o hexágono azul-pálido gira uma aresta.\n\n— Majestade. Tudo bom? Feliz em ver o senhor bem.\n\nO hexágono para. Um clique seco, de conta de vidro, soa e some.\n\n— Análise concluída:\nRei Aldric. Mana média. Sem barreira. Sem canto ativo.\nCondição: de pé, sem ferida.\nEmoção: frio. Mede os dois. Tem medo de um filho maior que o trono.\nIntenção imediata: medir se o senhor segura o reino ou toma antes da hora. O lado, ele segura.\n\nO polegar gira o leão de ouro uma vez e para. A voz sai baixa, sem subir.\n\n— Estou.\n\n— Confirmado: a frase não mente.\n\nAldric não oferece a mão. Os olhos âmbar ficam no filho que entrou.\n\n— O senhor põe o irmão no chão e entra perguntando de mim. Senta. O que eu meço primeiro?\n\nNa porta aberta, o joelho do Gustav deixa a pedra. A capa sobe com ele. A mão fica longe do rubi. A boca abre e não entrega frase. O riso não nasce.\n\nDarius não atravessa a ombreira. Um anel gira no dedo gordo e volta ao lugar. A boca melosa fica fechada.\n\nA cadeira continua vazia. O rei espera, do outro lado da mesa.\n\n1. — O irmão aprendeu o tamanho. Eu vim ver o senhor. —\n2. Sentar na cadeira e esperar a próxima frase do rei.\n3. — Sábio, a cidade ainda está olhando para o corte? —\n4. Ler as casas: Gustav de pé sem frase, Darius na ombreira com a dança guardada, e o que a Redbat e a Purplebull fazem com isso.\n5. Sair do gabinete para a ala do herdeiro até o baile: a cadeira fica vazia, e a Casa Redbat segue no relógio até o dia 6.\n6. Outra ação (descreva)",
+  "revision_after": 20,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 724,
+    "label": "K450 Primavera 1, 12:04"
+  },
+  "assigned": {
+    "events": [
+      "E000034"
+    ],
+    "knowledge": [
+      "K0118",
+      "K0119",
+      "K0120",
+      "K0121",
+      "K0122",
+      "K0123",
+      "K0124"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T00:58:13+00:00",
+  "seal": "715186e9d1b966bfb3cf5efd503ae82a5235530f76a0cb237e188197827ea445"
+}

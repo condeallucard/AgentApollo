@@ -283,6 +283,550 @@
         "day": 162000,
         "turn": "T000013"
       }
+    },
+    {
+      "belief": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000023",
+      "confidence": "high",
+      "id": "K0080",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O Grande Sábio analisa a porta do gabinete: cinco fontes de mana, sem barreira; a cabeceira é chamada de Majestade e tem mana média; a voz melosa é o Chanceler, mana pequena; a voz jovem não diz o nome e ele não crava que seja o Gustav da fofoca da Nora; dois homens sem nome, mana pequena; ele repete a fala do rei, do Chanceler e da voz jovem, e diz que não leu rosto nem pensamento",
+      "about": [
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000024",
+      "confidence": "high",
+      "id": "K0083",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000014"
+      }
+    },
+    {
+      "belief": "O Grande Sábio nega a troca de mente permanente e entrega o truque: uma frase, uma vez, na voz interior da voz jovem do conselho, pela Comunicação por Pensamento; a boca continua dela; ele não escolhe as palavras e não executa sem a frase; poder novo permanente espera marco de arco",
+      "about": [
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000025",
+      "confidence": "high",
+      "id": "K0085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "O herdeiro perguntou o nome das criadas dos lençóis e disse que são bonitas",
+      "about": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000026",
+      "confidence": "high",
+      "id": "K0086",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000015"
+      }
+    },
+    {
+      "belief": "Don manda duas frases sincronizadas, na voz jovem e na do Chanceler, e autoriza a mana; o Sábio não gasta mana, não crava o nome Gustav, não lê pensamento e põe as frases pela Comunicação por Pensamento; a voz jovem ri baixo e para sem repetir; a voz do Chanceler não abre a boca e repete que o caixa aguenta; a cabeceira não pergunta",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000027",
+      "confidence": "high",
+      "id": "K0092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "O herdeiro parou as criadas dos lençóis no corredor da ala do rei, olhou e disse que podiam procurá-lo",
+      "about": [
+        "pc_don",
+        "npc_edda",
+        "npc_hilda",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000029",
+      "confidence": "high",
+      "id": "K0097",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Don volta à antessala do gabinete e senta à vista da porta fechada, às dez e quarenta, com o conselho ainda lá dentro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000030",
+      "confidence": "high",
+      "id": "K0102",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000016"
+      }
+    },
+    {
+      "belief": "Don liga o Modo Automático para identificar a sala e repetir as frases até a boca soltar. O Sábio confirma que a voz jovem é Gustav, que ele quer o trono e o irmão morto ou desonrado e não quer duelo, que a frase do trono subiu como pensamento dele e a boca não repetiu, que Darius quer o herdeiro vivo e lhe devendo e que a frase da morte não é dele, que o rei não ouviu as frases e não escolhe lado, e que dois homens de mana pequena não são o Gustav. A boca não está ancorada. Rafael não evolui nesta manhã.",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000031",
+      "confidence": "high",
+      "id": "K0106",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Ao meio-dia a porta do conselho abriu e o herdeiro já estava sentado na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000032",
+      "confidence": "high",
+      "id": "K0108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000017"
+      }
+    },
+    {
+      "belief": "Na antessala do rei, o herdeiro pôs o príncipe Gustav de joelhos com uma pressão de mana e entrou no gabinete",
+      "about": [
+        "pc_don",
+        "npc_gustav",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000033",
+      "confidence": "high",
+      "id": "K0113",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000018"
+      }
+    },
+    {
+      "belief": "Viveu na alma do Don desde o primeiro choro: conhece a voz e a mana de todos com quem o Don cresceu no Palácio de Prata, o rei, a rainha, a consorte Cassandra, o irmão Gustav e o Chanceler Darius",
+      "about": [
+        "pc_don",
+        "npc_gustav",
+        "npc_rei_aldric",
+        "npc_rainha_isolde",
+        "npc_cassandra_redbat",
+        "npc_darius_purplebull"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0117",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000019"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro cumprimenta o rei e o príncipe Gustav se levanta sem falar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000034",
+      "confidence": "high",
+      "id": "K0119",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "Aldric Asura, agora: mana média, sem barreira, sem canto, de pé e sem ferida; emoção fria, mede os dois filhos e teme um filho maior que o trono; intenção imediata é medir se o herdeiro segura o reino ou toma antes da hora, sem escolher lado; a frase Estou não é mentira",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000020"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro senta e o rei pergunta do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000035",
+      "confidence": "high",
+      "id": "K0126",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "Depois da frase do fogo, Aldric continua frio e com medo de um filho maior que o trono; a intenção imediata é a pergunta que ele faz em voz alta: se o herdeiro segura Asura depois dele ou toma o trono com ele ainda vivo; não escolhe lado; a pergunta não é mentira",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0130",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000021"
+      }
+    },
+    {
+      "belief": "No gabinete, com a porta aberta, o herdeiro diz que não toma o trono com o rei vivo e nomeia as casas e os príncipes; o rei diz que ouviu a Voz e não sentencia",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000036",
+      "confidence": "high",
+      "id": "K0133",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "Na frase do dragão, Aldric não tem surpresa: já ouviu a Voz no outono. O medo de um filho maior que o trono continua. A frase não cai como mentira. A intenção imediata é aceitar que o filho saiu e não tomou, sem sentenciar as casas nem Gustav nesta sala",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0140",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000022"
+      }
+    },
+    {
+      "belief": "A porta do gabinete fecha; o chanceler e o príncipe Gustav ficam na antessala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000037",
+      "confidence": "high",
+      "id": "K0143",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Com a porta fechada, Don pergunta o que o rei quer dele e manda sentenciar. O rei diz que queria saber se o filho toma o trono enquanto ele vive, que essa resposta já veio, e que sentenciar seria declarar o irmão e as casas nobres culpados para a corte repetir como palavra do rei. Ele não declara. Não hoje.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000038",
+      "confidence": "high",
+      "id": "K0148",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Com a porta fechada, Aldric diz que queria só a medida, já recebida, e que não declara hoje culpa de Gustav nem das casas. A recusa não é mentira.",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0150",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000023"
+      }
+    },
+    {
+      "belief": "Com a porta fechada, Don diz que o rei sabe e não fez nada, que respeita o plano dele, que fica com a família e não pretende sair tão cedo, que está feliz com o rei no trono, pede para recusar a dança do chanceler e pergunta se está liberado. O rei diz que não declara a culpa deles, que o plano é o filho na casa e ele na cadeira até a hora, que a ala está pronta, que o trono fica com ele, que a dança é do filho e pode ser recusada com a corte vendo, e que desta sala ele está liberado. O baile segue à noite. Nada mais, hoje, da parte do rei.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000039",
+      "confidence": "high",
+      "id": "K0153",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Aldric não declara a culpa. O plano dito é o filho na casa e ele na cadeira até a hora. A dança do chanceler é do Don, e recusar é permitido. A sala está liberada. Nenhuma dessas frases é mentira.",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000024"
+      }
+    },
+    {
+      "belief": "Don aceita o acordo: fica, descansa e recusa as danças, e diz que o rei chame se precisar. Aldric aceita. Diz que ele fique, descanse, que as danças ele recusa, e que chama se precisar.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000041",
+      "confidence": "high",
+      "id": "K0160",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "O herdeiro sai do gabinete e atravessa a antessala sem parar",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000042",
+      "confidence": "high",
+      "id": "K0163",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, Mila recebe Don com a chave da ala. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000043",
+      "confidence": "high",
+      "id": "K0168",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "No corredor, sem pedido, o Grande Sábio entrega uma percepção passageira e muda: uma pessoa na porta da ala, sem arma.",
+      "about": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000044",
+      "confidence": "high",
+      "id": "K0171",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
+    },
+    {
+      "belief": "Mila quer ser do Don, inteira, e a casa está pronta. O que o corpo faz confirma o que a boca diz. Não é pose.",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0172",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000025"
+      }
     }
   ]
 }

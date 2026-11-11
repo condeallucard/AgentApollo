@@ -146,14 +146,19 @@
         "id": "grande_sabio",
         "kind": "supreme",
         "name": "Grande Sábio",
-        "effect": "o patrono vivendo na alma do Don como habilidade: Pensamento Acelerado (×1000), Análise e Avaliação, Processamento Paralelo, Anulação de Canto, memória de todo feitiço e técnica que vê, autodidata absoluto (treina qualquer coisa sem tutor); Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; a Voz do Mundo anuncia os marcos do Don; Modo Automático com objetivo dado pelo Don, ou sozinho com o Don desacordado. Evolui: Rafael, Senhor da Sabedoria, no primeiro marco maior da campanha (a Voz oferece, o Don aceita, a evolução acontece na noite de sono seguinte), e depois Manas, com corpo e o nome que o Don der",
+        "effect": "o patrono vivendo na alma do Don como habilidade: Pensamento Acelerado (×1000); Análise e Avaliação: mana, composição, força, condição, batimento, emoção, mentira e intenção imediata de quem ele percebe; Processamento Paralelo; Anulação de Canto; Todas as Coisas: entende todo fenômeno não oculto que o Don testemunhou; autodidata absoluto: o Don aprende na hora toda magia e técnica que vê ou analisa, e o Sábio soma habilidades que o Don tem numa melhor; Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; a Voz do Mundo anuncia os marcos do Don; Modo Automático com objetivo dado pelo Don, ou sozinho com o Don desacordado. Evolui: Rafael, Senhor da Sabedoria, no primeiro marco maior da campanha (a Voz oferece, o Don aceita, a evolução acontece na noite de sono seguinte), que lê o pensamento, separa e sintetiza; depois Manas, com corpo e o nome que o Don der, que cria e reescreve",
         "mechanics": {
           "self_taught": true,
           "memorize_on_sight": true,
           "memorize_unseen": true,
           "understood_control_immune": true,
           "alcance": "cidade",
-          "assinatura_conhecida": "acha sem dado, dentro do alcance, quem tem mana que ele já analisou"
+          "assinatura_conhecida": "acha sem dado, dentro do alcance, quem tem mana que ele já analisou",
+          "gift_limits": {
+            "pensamento_literal": "ler o pensamento palavra por palavra: entra no Rafael",
+            "separar_sintetizar": "separar e sintetizar o que o Don não tem: entra no Rafael",
+            "criar": "criar ou reescrever habilidade do nada: entra no Manas"
+          }
         },
         "aliases": [
           "Sábio",
@@ -161,7 +166,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000013"
+        "last_relevant_turn": "T000020"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -265,7 +270,7 @@
           "Haki do Lorde Demônio"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Demon Lord's Haki",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000018"
       }
     ],
     "heritage": [
@@ -441,6 +446,14 @@
         "stage": "total",
         "effect": "clones dele mesmo, com a força repartida entre eles",
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Body Double"
+      },
+      {
+        "name": "Magia Mental",
+        "discipline": "heranca",
+        "stage": "total",
+        "effect": "encanta e hipnotiza quem ele escolhe, implanta sugestão e altera memória pela sugestão",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel): Charm e a magia mental de Rimuru, aprendida pelo Grande Sábio",
+        "anchor": "grande_sabio"
       }
     ],
     "languages": [
@@ -481,7 +494,7 @@
   "money": {
     "copper": 2400000
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],
