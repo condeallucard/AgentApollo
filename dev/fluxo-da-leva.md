@@ -2,6 +2,17 @@
 
 Referência autoritativa do fluxo. O recado da leva define o escopo e as exceções de entrega.
 
+## Postura (pedido do autor, 2026-11-11)
+
+- **Otimizar para o Mestre:** o engine cobre a enorme maioria (decisão, conta, lembrete e recusa na saída
+  do comando); regra em prosa só onde o engine não alcança. Toda proposta diz quanto tira do Mestre.
+- **Proativo, crítico, perfeccionista:** no começo e no fim de cada leva, liste ao autor o que está parado
+  (`dev/session-handoff.md` §1, `dev/proximo_goal.md`, `dev/ooc-pendente.md`, abertos antigos de
+  `dev/achados.md`), cada item com a recomendação (fazer, mudar de estratégia ou encerrar). O autor não
+  precisa ir atrás.
+- Quando houver um caminho melhor ou mais barato para o mesmo resultado, diga antes de executar o pedido,
+  com custo e ganho medidos.
+
 1. Leia `dev/RETOMAR.md` (vence os outros documentos) e a seção Abertos de `dev/achados.md`.
    Todo achado tem etiqueta: [DEV] é do Dev; [Design] é do Designer. O Dev não resolve [Design].
 2. Ache a causa antes de corrigir. Todo conserto leva um teste que reprova no código antigo e passa no

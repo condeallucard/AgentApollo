@@ -8,10 +8,26 @@
 
 ## 1. Pendências vivas
 
+- **Suíte lenta (pedido do autor, 2026-11-11):** 891 testes; `tests/paralelo.py -j 4` levou 153 s no Dev e
+  272 s no Codex; em série, 5 a 6 min. Próximo passo: medir por arquivo e por teste (os mais lentos, o custo
+  do `setUp` que copia o workspace por teste, o que roda o CLI em subprocesso) e propor com o ganho medido.
+  A cópia por teste é pequena (~0,7 MB, cerca de 55 arquivos), então a causa provável é outra.
+- **Rascunhos do Mestre da don_asura no git:** 28 arquivos `_t*`/`_npc_*`/`_mk_*` (~167 KB) em
+  `campaigns/don_asura/gm/`, repetindo os turnos. O autor aprovou apagar, mas a mesa estava no meio de um turno
+  (2026-11-11): só depois desse turno, num commit de campanha separado, e com uma regra para o Mestre nomear
+  rascunho `.tmp-*` (o `.gitignore` já ignora).
+- **`dev/playtest` antigo (89 pastas, 2 MB):** o autor perguntou o ganho; é pequeno (menos ruído na busca do Dev,
+  nada para o Mestre). Fazer só junto com outra arrumação, por tag do git, guardando os scripts ainda usados.
+- **`dev/proximo_goal.md` está parado:** o /goal da rodada 3 virou o j3, e a parte "fica com o autor" já foi
+  decidida. Recomendação ao autor: encerrar o arquivo (fica no git) ou reescrevê-lo com o próximo objetivo.
+- **O ⏳ fica em 12 turnos:** o autor decidiu, em 2026-11-11, que ele mesmo acompanha o contexto.
+
 - **OOC da klein** (levas 97/98, 107, 114, 115, 117 e as que vierem): em `dev/ooc-pendente.md`, para colar quando a
   mesa abrir. Apagar a seção quando o autor confirmar que colou.
 - **j3 do jogador cego:** pausado pelo autor no T14 de 30 (o `T000018` da cópia; a narração `T018` não foi ao
-  jogador). Só volta quando o autor liberar. Procedimento no §2.
+  jogador). Só volta quando o autor liberar. Procedimento no §2. Parado desde 2026-11-05: o Dev lembra o autor
+  em toda leva. Recomendação: encerrar o episódio no T14, que já deu 12 atritos (`rodada3/relatorio.md`), porque
+  os 16 turnos que faltam custam muito uso. As mesas ao vivo (don_asura, dante) já servem de teste real.
 - **Raridade por rank:** fila do Designer, com pesquisa; o Dev não começa sozinho.
 - **[Design] abertos** em `dev/achados.md`: são do Designer; o Dev só confere a leva que vier do recado dele.
 
