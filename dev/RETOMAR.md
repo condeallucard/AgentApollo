@@ -5,7 +5,7 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 133 (pedido do autor): melhoria do Mestre — descrição melhor e conferir se ele funciona bem; só entra o que o deixa melhor, nunca pior. Abrir listando o parado (handoff §1). Medir pelos registros do Claude Code (~/.claude/projects/<projeto>/*.jsonl guardam a saída) e pelo próximo do Grok (estimador em handoff §1): quantas recusas por turno e quais, e se alguma ainda manda o Mestre ao código. Achados da simulação 132: comando para o mapa político; roll --campaign com erro claro. OOC da 132 em dev/ooc-pendente.md (don_asura e dante). Próximo recado do Designer: nº 41.
+- **Próximo passo:** Leva 133 (pedido do autor): melhoria do Mestre — descrição melhor e conferir se ele funciona bem; só entra o que o deixa melhor, nunca pior. Abrir listando o parado (handoff §1). Medir pelos registros do Claude Code (~/.claude/projects/<projeto>/*.jsonl guardam a saída) e pelo próximo do Grok (dev/playtest/contexto_registro.py): quantas recusas por turno e quais, e se alguma ainda manda o Mestre ao código. Achados da simulação 132: comando para o mapa político; roll --campaign com erro claro. OOC da 132 em dev/ooc-pendente.md (don_asura e dante). Próximo recado do Designer: nº 41.
 - **Escrito em:** 2026-11-11 21:37 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
