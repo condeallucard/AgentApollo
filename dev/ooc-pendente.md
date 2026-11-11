@@ -1,6 +1,6 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-## Mesas: leva 132 (don_asura e dante: por colar)
+## Mesas: leva 132 (dante: entregue ao autor em 11/11; don_asura: por colar)
 
 ```
 OOC: Leva 132 no engine. Em jogo, não leia engine/ nem tests/: a recusa e o --help dizem o que gravar; se não disserem, me avise em OOC. Peças por arquivo: grave em campaigns/<c>/gm/.tmp-pecas.txt (o git ignora .tmp-*) e passe com turn add <c> @campaigns/<c>/gm/.tmp-pecas.txt, sem python -c. Rascunho na gm/ com outro nome (_t26_narr.md, gen_npc.py) gera o aviso GM_SCRATCH. Para o que um NPC sabe, use knows <c> <npc> em texto (marca crença falsa e segredo); o --json saiu sem indentação. Nada a aplicar na campanha. Sirva o menu em aberto igual.
