@@ -1,5 +1,0 @@
-op create npc_edda --from campaigns/don_asura/gm/_npc_edda.json
-op create npc_nessa --from campaigns/don_asura/gm/_npc_nessa.json
-op set npc_hilda profile.fetish "que a peguem pelo nó do avental, por trás, sem uma palavra, com o linho ainda no braço"
-op set npc_hilda profile.build "1,66 m, corpo seco de quem carrega peso desde menina, ombros duros, cintura sem curva, quadril estreito; seios cheios e pesados para o tronco seco, que o corpete apertado achata e não esconde de todo"
-op set npc_hilda profile.chest --from campaigns/don_asura/gm/_hilda_chest.json
