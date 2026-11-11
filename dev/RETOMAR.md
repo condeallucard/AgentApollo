@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 130 pronta na branch codex/leva130, sem merge nem push (exceção expressa do autor). Implementação f972a88a; encerramento dos AP-01 a AP-06 na própria branch. Relatório dev/medicao-contexto.md e OOC da don em dev/ooc-pendente.md, para colar após integração. Revisar/integrar a branch antes de usar as mudanças na mesa. No main: leva 129 e commit ec08650b da auditoria. Preservados OOC anteriores (don 128; dante 129/126) e achado de integração, fora da leva. Próximo: recado nº 41.
-- **Escrito em:** 2026-11-11 19:54 UTC
+- **Próximo passo:** Leva 130 (Codex, revisada) no main: SKIP_REQUEST_TEXT, gm/limite_do_modelo.md, aviso WORKSPACE_DIRTY, medição de contexto em dev/medicao-contexto.md (o peso é o histórico da conversa: checkpoint e retomada). OOC das 129 e 130: entregue para a don_asura, por colar na dante (dev/ooc-pendente.md); seguem por entregar o OOC da don da leva 128 e o da dante da 126. Aberto: testes de integração (baixa). Próximo: recado nº 41.
+- **Escrito em:** 2026-11-11 20:04 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
