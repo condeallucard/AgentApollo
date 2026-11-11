@@ -1,6 +1,6 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-## Mesas: marca de pele com tamanho e cor (achado da Beatriz, no main em 11/11; por colar nas três mesas)
+## Mesas: marca de pele com tamanho e cor (achado da Beatriz, no main em 11/11; don_asura: entregue ao autor em 11/11; dante: por colar)
 
 ```
 OOC: o engine mudou (achado da Beatriz na IA de imagem: «uma pinta escura» virou borrão). Sem retcon de evento.
@@ -9,16 +9,7 @@ Exemplo: «uma pinta escura no alto do seio esquerdo» → «uma pinta castanha 
 Siga a mesa de onde está; sirva o menu em aberto igual.
 ```
 
-Fichas com aviso hoje: **don_asura** (10): Beatriz (body: a pinta do seio), Cassandra (marks: a pinta da boca; body: as
-estrias), Cordelia (body: sardas), Dora (marks: queimaduras), Flora (body: sardas), Mila (body: a pinta do pescoço), Nessa
-(marks e body: sardas), Rei Aldric (marks: a cicatriz da mão), Solange (body: a tatuagem), Vivienne (marks e body: sardas).
-**dante_silbern** (17) e **klein_caelwyn** (14): o aviso do apply lista cada uma quando ela aparece.
-
-## Mesas: leva 132 (dante: entregue ao autor em 11/11; don_asura: por colar)
-
-```
-OOC: Leva 132 no engine. Em jogo, não leia engine/ nem tests/: a recusa e o --help dizem o que gravar; se não disserem, me avise em OOC. Peças por arquivo: grave em campaigns/<c>/gm/.tmp-pecas.txt (o git ignora .tmp-*) e passe com turn add <c> @campaigns/<c>/gm/.tmp-pecas.txt, sem python -c. Rascunho na gm/ com outro nome (_t26_narr.md, gen_npc.py) gera o aviso GM_SCRATCH. Para o que um NPC sabe, use knows <c> <npc> em texto (marca crença falsa e segredo); o --json saiu sem indentação. Nada a aplicar na campanha. Sirva o menu em aberto igual.
-```
+Na dante, 17 fichas avisam: o aviso do apply lista cada uma quando ela aparece.
 
 ## Mesas: leva 130 (no main em 11/11; don_asura: entregue ao autor em 11/11; dante: por colar)
 
