@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 129 na branch dev/leva129, worktree .claude/worktrees/leva129; implementação ce038a2f. Aguardando revisão: NÃO fazer merge nem push sem autorização. Suíte 881 OK (1 ignorado, sem sh); validate dante/don sem erros, 7/11 avisos existentes. OOC proposto em dev/ooc-pendente.md, só usar após integração. Fluxo em dev/fluxo-da-leva.md. Integração com todas as travas permanece aberta em baixa prioridade. Preservadas pendências anteriores: OOC don da leva 128 e dante da 126; próximo recado nº 41.
-- **Escrito em:** 2026-11-11 18:22 UTC
+- **Próximo passo:** Leva 129 (Codex, revisada) no main: PATH_ESCAPE para drive Windows, cache da raiz, citação em 🔮/⚙/🎲 não é aparição, fluxo em dev/fluxo-da-leva.md. OOC da 129: entregue para a don_asura, por colar na dante (dev/ooc-pendente.md); seguem por entregar o OOC da don da leva 128 e o da dante da 126. Abertos: AP-01 a AP-06 da auditoria do Codex (ainda sem commit e sem revisão) e o de testes de integração. Próximo: recado nº 41.
+- **Escrito em:** 2026-11-11 18:58 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
