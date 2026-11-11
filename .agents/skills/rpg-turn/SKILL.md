@@ -66,8 +66,8 @@ serve igual, depois de um parágrafo de "anteriormente".
    desjejum") é `schedule +0|+1 … --at <período> --actors <id> --agenda`. Dormiu num turno composto? `set time.rest full_sleep`
    e a recuperação de PV/mana no mesmo turno. A `narrative` é tudo o que o jogador vê, com 🎲/⚙️
    e o menu 3-5 + 1.
-6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → nada foi gravado: leia os erros (o 📚 diz onde
-   está a regra), corrija e aplique de novo, ou `turn discard <c> T…`; narre só o que foi aplicado.
+6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → não aplica; dado fica no log, sem rerrolar.
+   Leia os erros (📚 aponta a regra), corrija e reaplique, ou `turn discard <c> T…`; narre só o aplicado.
 7. **Narrar** (`agents/narrator.md`, `policies/narration.md`): só o aplicado;
    registro certo (vida · tensão · épico com decupagem); linhas 🎲 e ⚙️;
    consequência mecânica numa linha discreta; atributo 16+ aparece no

@@ -245,6 +245,11 @@ def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> N
 
 def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     """Cena íntima roda em turnos (rules/narration.json#scene_altitude): o jogador age a cada beat; pular só a pedido dele."""
+    requested = turn.get("skip_requested")
+    if "skip_requested" in turn and (not isinstance(requested, str) or not requested.strip()):
+        rep.error("SKIP_REQUEST_TEXT", "skip_requested exige texto não vazio: ponha as palavras do jogador que pediu o pulo "
+                                      "(docs/state_format.md; gm/limite_do_modelo.md); não use true, número ou lista")
+        return  # valor recusado nunca serve como autorização para as exceções abaixo
     alt = c.universe.rules("narration").get("scene_altitude") or {}
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     beat_flags = set(alt.get("beat_flags", []))
@@ -258,14 +263,14 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
                 break
             scene_turns.append(t)
         # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23)
-        if (not earlier or not earlier[0].get("at_threshold")) and not turn.get("skip_requested"):
+        if (not earlier or not earlier[0].get("at_threshold")) and not requested:
             rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
                                        "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
         elif any(t.get("act_cut") for t in scene_turns):
             rep.error("ACT_CUT_TWICE", "a cena já teve o corte do ato: o depois roda em beats (content.md §1.1)")
         return
     if set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes) \
-            and not turn.get("skip_requested"):
+            and not requested:
         rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
                                   f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "
                                   f"pediu, com as palavras dele em 'skip_requested'")

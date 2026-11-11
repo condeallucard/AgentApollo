@@ -833,7 +833,8 @@ lista —, `BODY_UNDESCRIBED`) e `content_participants` (todos os
 envolvidos, além de actor/targets — o engine confere idade e corpo adultos).
 Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);
-`skip_requested` (as palavras do jogador pedindo para pular) libera a cena
+`skip_requested` (texto não vazio com as palavras do jogador pedindo para pular;
+outro tipo ou texto vazio recusa: `SKIP_REQUEST_TEXT`; paráfrase é aceita) libera a cena
 inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; o corte
 é escolha: `at_threshold: true` no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
 e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,

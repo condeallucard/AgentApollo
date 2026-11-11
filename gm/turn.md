@@ -23,8 +23,8 @@ python3 -m engine apply <c> T…
 
 O engine deduz arquivo, ator, local, `perceived`, PV e raça de ficha nova; `set`
 cobre o resto (`intent.*`, `resolution`, `memory.*`, `time.*`, `mentions`).
-Cada lote passa pelo `apply` sem gravar: com erro, nada é gravado e a
-mensagem dá a linha e a correção. O `apply` grava ledger, conhecimento das
+Cada lote passa pelo `apply` sem gravar: recusado, não grava no turno; dado já
+rolado fica no log e não se rerrola. A mensagem dá a linha. O `apply` grava ledger, conhecimento das
 testemunhas, memória, cena com o menu, contadores do mundo vivo e, se o dia
 mudou, o **tick do mundo** (as pendências `▶ pendente`).
 

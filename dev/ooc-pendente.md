@@ -2,6 +2,12 @@
 
 > 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
+## don_asura: leva 130 (na branch codex/leva130; colar depois da integração)
+
+```
+OOC: Leva 130. skip_requested só aceita texto não vazio com as palavras do jogador que pediu o pulo; não use true, número ou lista (SKIP_REQUEST_TEXT). Paráfrase continua válida. Se não conseguir conduzir uma cena, siga gm/limite_do_modelo.md: diga o limite em OOC; antes de escrever, o jogador escolhe outra ação ou outro agente/modelo; com proposto/dados, informe id e fase, preserve-os para quem continuar; depois de aplicado, informe o que já está aplicado e deixe a apresentação para quem continuar, sem reaplicar, resselar ou editar. Não use flags de corte/pulo, interrupção ou recusa de NPC para encobrir o limite. WORKSPACE_DIRTY avisa edição técnica sem commit no checkout: informe em OOC e deixe o conserto ao Dev em worktree; o aviso não bloqueia o turno. Sirva o menu em aberto igual.
+```
+
 ## Mesas: leva 129 (no main em 11/11; don_asura: entregue ao autor em 11/11; dante: por colar)
 
 ```

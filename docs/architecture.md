@@ -222,6 +222,14 @@ máquina com Python audita depois com `validate`.
 
 ## 6. Os papéis (sistema de agentes)
 
+**Garantias reais:** `by` declara o papel, não autentica quem escreve. O selo
+detecta adulteração posterior do turno, não impede edição direta nem atesta
+autoria. Impedir escrita de fato depende das permissões do host; esse controle
+é opcional e externo às regras. Sem `RPG_ROOT`, numa campanha do checkout Git,
+o apply avisa `WORKSPACE_DIRTY` se há mudanças sem commit em engine, agents,
+gm, policies ou nas políticas, regras e cânone do universo; não bloqueia.
+Sem Git não há aviso. Limite do modelo: `gm/limite_do_modelo.md`.
+
 Contratos em `agents/`. O agente de terminal executa os papéis em
 sequência; com subagentes, pode delegar entregando **só** os arquivos que o
 contrato permite (obrigatório preferir isso para o papel NPC). Turnos
