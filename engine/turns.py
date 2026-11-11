@@ -554,7 +554,8 @@ def interest_ops(c: Campaign, turn: dict) -> None:
         if (rel, "profile.pc_interest") in mine:
             continue  # a troca do autor vence o dado do log (achado dante_silbern T000262)
         roll = interest_roll(c, npc, ch)
-        if roll and (ch.get("profile") or {}).get("pc_interest") != roll["reading"]:
+        # o dado deste turno sai na op mesmo se a leitura fica (o 💞 o mostra: o interesse não desce)
+        if roll and ((ch.get("profile") or {}).get("pc_interest") != roll["reading"] or roll.get("rolled_in") == turn.get("turn")):
             ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.pc_interest", "value": roll["reading"],
                         "reason": f"dado do interesse pelo PC ({roll['id']}; rules/social.json#npc_interest)"})
 
@@ -572,10 +573,12 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
             o.get("op") == "create" or o.get("path") == "profile.pc_interest") else None
         if r:
             frac = f", fração {r['exceptional_fraction']}" if r.get("exceptional_fraction") else ""
-            out.append(f"💞 {npc}: interesse pelo PC (CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "
-                       f"{r['answer']} → {r['reading']}: {(rule.get('meaning') or {}).get(r['reading'], '')}"
+            again = f"o vínculo subiu a {r['bond']}, rola de novo (era {r['before']}); " if r.get("before") else ""
+            kept = f" (o dado deu {r['rolled']}; o interesse não desce)" if r.get("rolled", r["reading"]) != r["reading"] else ""
+            out.append(f"💞 {npc}: interesse pelo PC ({again}CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "
+                       f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}"
                        + ("; na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon"
-                          if o.get("op") != "create" else ""))
+                          if o.get("op") != "create" and not r.get("before") else ""))
     return out
 
 

@@ -142,10 +142,12 @@ def check_interest(c: Campaign, turn: dict, rep: Report) -> None:
                                                     f"o Mestre não o troca nem o grava")
     pc = c.meta.get("player_character")
     present = set(c.load("scene.json", {}).get("present") or []) | set((turn.get("scene") or {}).get("present") or [])
+    mine = author_overrides(c) if pc in present else set()
     for npc in sorted(present - touched) if pc in present else []:
         ch = c.character(npc)
-        if ch and interest_roll(c, npc, ch, draw=False) == {}:
-            rep.error("INTEREST_ROLL_OVERRIDE", f"{npc} está em cena com o PC e ainda não tem o dado do interesse: monte o turno {how}")
+        if ch and (f"entities/characters/{npc}.json", "profile.pc_interest") not in mine and interest_roll(c, npc, ch, draw=False) == {}:
+            rep.error("INTEREST_ROLL_OVERRIDE", f"{npc} está em cena com o PC e o dado do interesse ainda não rolou (ou o vínculo "
+                                                f"subiu desde o último): monte o turno {how}")
 
 
 TEMPER_PATHS = ("profile.temperament", "profile.guard")

@@ -41,6 +41,7 @@ class InterestTest(SandboxCase):
     def test_the_band_of_the_charisma_sets_the_chance_and_the_reading(self):
         """CAR 26: provável com fração 3 (age até 23); CAR 10: improvável (age até 6); CAR 5, sem faixa: quase impossível."""
         cases = [(26, 23, "quer"), (26, 24, "nota"), (26, 68, "segura"), (26, 95, "nem_nota"), (10, 6, "quer"), (10, 7, "nota"),
+                 (30, 35, "quer"), (30, 36, "nota"),  # a faixa 30, fração 2 (decisão do autor, 2026-11-11)
                  (5, 2, "quer"), (5, 3, "nota")]
         for n, (car, value, reading) in enumerate(cases):
             self.want(car)
@@ -100,6 +101,47 @@ class InterestTest(SandboxCase):
                                                                     "nota", reason="retcon:autor:como a mesa mostrou")])
         tid, _ = turns_mod.new_turn(self.reopen(), "de novo", "")
         self.assertFalse([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.pc_interest"])
+
+    def test_the_bond_that_rises_rolls_again_and_the_reading_never_drops(self):
+        """Decisões do autor (2026-11-11): a ficha antiga de vínculo 2 rola (na dante, 11 adultas nunca rolavam); o vínculo que
+        passa do último dado rola de novo até o quer; o dado menor deixa a leitura de antes («não descer sem motivo»)."""
+        self.play(state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": [
+            {"to": PC, "bond": 1, "attitude": "friendly", "romance": True, "history": []}]})])
+        self.want(alone=False)
+
+        def bond(n):  # o vínculo que as cenas construíram (preparação: o turno de vínculo tem os testes dele)
+            c = self.reopen()
+            rel = c.load_copy("relationships/npc_bruno.json")
+            next(e for e in rel["edges"] if e["to"] == PC)["bond"] = n
+            c.write_now("relationships/npc_bruno.json", rel)
+
+        bond(2)
+
+        def scene(value):  # CAR 12: improvável 30; 20 é SIM → nota, 40 e 90 são NÃO → nem nota
+            old = dice_mod.default_rng
+            try:
+                dice_mod.default_rng = lambda sides: value
+                tid, _ = turns_mod.new_turn(self.reopen(), "olho a praça", "")
+            finally:
+                dice_mod.default_rng = old
+            turn = self.reopen().load(f"turns/{tid}.json")
+            lines = turns_mod.interest_lines(self.reopen(), turn)
+            turns_mod.add_pieces(self.reopen(), [["set", "narrative", "\n".join(["Ação de teste.", *lines])],
+                                                 ["set", "intent.type", "explore.search"]])
+            self.apply_pending()
+            return [o["value"] for o in turn["state_changes"] if o.get("path") == "profile.pc_interest"], "\n".join(lines)
+
+        self.assertEqual(scene(40)[0], ["nem_nota"])  # vínculo 2 já rola
+        self.assertEqual(scene(20)[0], [])  # o vínculo não subiu: não rola de novo
+        bond(3)
+        got, line = scene(20)
+        self.assertEqual(got, ["nota"])
+        self.assertIn("o vínculo subiu a 3, rola de novo (era nem_nota)", line)
+        bond(4)
+        got, line = scene(90)
+        self.assertEqual(got, ["nota"])  # o dado deu nem nota: a leitura fica, e o 💞 mostra o dado
+        self.assertIn("(o dado deu nem_nota; o interesse não desce)", line)
+        self.assertEqual(self.char("npc_bruno")["profile"]["pc_interest"], "nota")
 
     def test_who_wants_the_pc_may_seek_him_without_a_bond(self):
         from engine.world import initiative_due, initiative_moves

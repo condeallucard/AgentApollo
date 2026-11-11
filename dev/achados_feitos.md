@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 135 (Dev, 2026-11-11) · pergunta do autor: «tirando as NPCs criadas, ninguém fica com desejo ou quer o PC, mesmo com
+30+ de carisma; o vínculo se constrói e isso não». Medido: o 💞 rolava uma vez, à primeira vista, e o «nota»/«nem nota»
+ficava para sempre (o vínculo subir não mudava nada); na dante, 11 adultas de vínculo antigo nunca rolaram (Marta com 5,
+Berta, Frida, Hilda com 2); o CAR 34 da don_asura valia o 26 (teto de 23% de quer). Decisões do autor (pop-up):
+- O vínculo que passa do que tinha no último dado rola de novo, até o quer, e **a leitura nunca desce** (o dado menor deixa a
+  de antes; o piso é o maior entre o dado e a ficha, então a troca do autor também fica: a Nora). O 💞 diz «o vínculo subiu a
+  N, rola de novo (era X)» e «o dado deu Y; o interesse não desce». O registro guarda `bond` e `rolled_in`.
+- A ficha antiga rola mesmo com vínculo ou wants; só não rola quem já tem romance com o PC ou cena íntima gravada (na dante,
+  16 rolam na próxima cena com o PC; na don_asura, nenhuma de cara, e as de «nota» rolam quando o vínculo chegar a 2).
+- Faixa CAR 30 (provável, fração 2: 35% de quer), no 30 que o autor escolheu e não no 31 da escala.
+- `engine/oracle.py#interest_roll`, `interest_unmarked`; `turns.interest_ops` (o dado do turno sai na op mesmo se a leitura
+  fica) e `interest_lines`; `apply_narrative.check_interest` (pula a troca do autor). Teste:
+  `test_npc_interest.py#test_the_bond_that_rises_rolls_again_and_the_reading_never_drops` e a faixa 30 no teste das faixas
+  (reprovam no código antigo).
+
 Leva 134 (Dev, 2026-11-11) · dois achados.
 - don_asura T000033 · **[DEV] «cabeça de alfinete» na pinta dava BODY_MISSING.** A frase do `profile.body` com «seio»
   entrava na checagem do peito, e o «do tamanho de uma cabeça» da pinta contava como peito comparado a objeto. Resolvido em

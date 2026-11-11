@@ -277,8 +277,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles; recusa na decisão em cena com o PC de quem tem vínculo ≥ 2,
   `desire_match` SIM ou `pc_interest` quer/segura), `profile.stance` (`{admira, nao_suporta, teme}`, até 3 linhas, cada
   uma uma coisa que alguém faz ou é; a NPC nova com ficha nasce com uma, `STANCE_MISSING`; `rules/social.json#npc_stance`),
-  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`; quem
-  quer ou segura e decide em cena com o PC 3 vezes seguidas sem `--motive desejo` ganha `DESIRE_UNSHOWN`),
+  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`; rola de
+  novo quando o vínculo com o PC sobe, e nunca desce; quem quer ou segura e decide em cena com o PC 3 vezes seguidas sem `--motive desejo` ganha `DESIRE_UNSHOWN`),
   `profile.desire_line` (toda NPC com temperamento: como ele aparece nela, concreto, pelo
   `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`; `TEMPERAMENT_LINE`),
   `profile.fetish_kind` (o tipo do fetiche, só do dado do engine: `npc_temperament.fetishes`, `FETISH_ROLL_OVERRIDE`;

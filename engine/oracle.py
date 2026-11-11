@@ -84,16 +84,13 @@ def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | Non
 
 
 def interest_unmarked(c: Campaign, npc: str) -> bool:
-    """Nada sobre o PC gravado na ficha antiga (rules/social.json#npc_interest): vínculo 0–1 nas duas arestas, a dela sem
-    wants, nenhuma com romance, nunca em content_participants de turno aplicado."""
-    from .world import bond_with_pc
-
+    """A ficha antiga rola sem o desejo pelo PC já mostrado (rules/social.json#npc_interest): nenhuma aresta com romance,
+    nunca em content_participants de turno aplicado. O vínculo e o wants não barram mais (decisão do autor, 2026-11-11: na
+    dante, 11 adultas de vínculo antigo nunca rolavam)."""
     pc = c.meta.get("player_character")
-    if (bond_with_pc(c, npc) or 0) >= 2:
-        return False
     mine = [e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == pc]
     back = [e for e in (c.load(f"relationships/{pc}.json", {}) or {}).get("edges", []) or [] if e.get("to") == npc]
-    if any(e.get("wants") for e in mine) or any(e.get("romance") for e in mine + back):
+    if any(e.get("romance") for e in mine + back):
         return False
     return not any(npc in (c.load(rel).get("content_participants") or []) for rel in c.listdir("turns")
                    if c.load(rel).get("status") == "applied")
@@ -102,29 +99,43 @@ def interest_unmarked(c: Campaign, npc: str) -> bool:
 def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True,
                   new: bool = False) -> dict | None:
     """O interesse da NPC pelo PC pelo CAR efetivo dele (rules/social.json#npc_interest; recado nº 35 do Designer). Como o
-    desire_roll: o dado é do engine, uma vez por NPC, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False).
-    ``new``: a ficha nasce no turno (a antiga só rola sem nada gravado sobre o PC)."""
+    desire_roll: o dado é do engine, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha
+    nasce no turno. Rola de novo quando o vínculo com o PC passa do que tinha no último dado, até o 'quer'; a leitura nunca
+    desce (decisão do autor, 2026-11-11: «não descer sem motivo»). O registro guarda o vínculo e o turno do dado (rolled_in: o campo turn é o do ROLL_HIDDEN)."""
+    from .turns import next_turn_id
+    from .world import bond_with_pc
+
     desire, pc = pc_desire(c), c.meta.get("player_character")
     if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
             or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
             or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
         return None
-    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "interest" and r.get("npc") == npc), None)
-    if done:
-        return done
-    if not new and ((ch.get("profile") or {}).get("pc_interest") or not interest_unmarked(c, npc)):
+    rule = c.universe.rules("social")["npc_interest"]
+    order = list(rule["meaning"])[::-1]  # do nem_nota ao quer: a ordem da regra
+    done = [r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "interest" and r.get("npc") == npc]
+    last, bond = (done[-1] if done else None), bond_with_pc(c, npc) or 0
+    sheet = (ch.get("profile") or {}).get("pc_interest")
+    if last:  # o piso é o maior entre o dado e a ficha: a troca do autor também não desce (a Nora da don_asura)
+        floor = max(last["reading"], sheet, key=lambda r: order.index(r) if r in order else -1)
+        last = {**last, "reading": floor} if floor != last["reading"] else last
+        # shortcut: o dado de antes da leva 135 não guardou o vínculo; conta como 1 (a primeira subida, para 2, rola de novo)
+        if floor == order[-1] or bond <= int(last.get("bond", 1)):
+            return last
+    elif not new and ((ch.get("profile") or {}).get("pc_interest") or not interest_unmarked(c, npc)):
         return None
     if not draw:
         return {}
-    rule = c.universe.rules("social")["npc_interest"]
     car = R.effective_attribute(c.universe, c.character(pc), "CAR")[0]
     band = [b for b in rule["chance"] if car >= int(b["min"])][-1]
     chance, frac = R.oracle_chance(c.universe, band["likelihood"]), band.get("exceptional_fraction")
     value = dice_mod.roll("1d100", rng=rng)["total"]
     answer = R.oracle_answer(c.universe, chance, value, frac)
+    rolled = rule["reading"][answer]
+    reading = max(rolled, last["reading"], key=order.index) if last else rolled
     return dice_mod.append_log(c.root, {"kind": "interest", "npc": npc, "expr": "1d100", "car": car, "likelihood": band["likelihood"],
                                         "chance": chance, "exceptional_fraction": frac, "total": value, "answer": answer,
-                                        "reading": rule["reading"][answer]})
+                                        "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c),
+                                        **({"before": last["reading"]} if last else {})})
 
 
 def intimate_history(c: Campaign, npc: str) -> bool:
