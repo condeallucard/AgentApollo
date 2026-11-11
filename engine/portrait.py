@@ -283,12 +283,72 @@ def check_taste(c: Campaign, turn: dict, rep: Report, originals: dict, words: li
                                        f"aqui, a forma dela (o peso, como se move, o que só ela tem) (rules/social.json#taste_repeat)")
 
 
+_MARK_FIELDS = ("marks", "body", "appearance", "build")
+_SEGMENT = re.compile(r";|\.(?!\d)")
+
+
+def vague_marks(c: Campaign, prof: dict) -> list[tuple[str, str, str]]:
+    """(campo, trecho, o que falta) de cada marca de pele sem tamanho pela régua ou sem cor com nome (portrait.mark_detail;
+    achado don_asura 2026-11-11: «uma pinta escura no alto do seio esquerdo» virou borrão na IA de imagem). O trecho vai
+    da marca até a próxima marca ou o fim da frase: a cor da pele antes dela não conta."""
+    spec = _portrait(c).get("mark_detail") or {}
+    if not spec.get("image"):
+        return []
+    img, neg, color = re.compile(spec["image"]), re.compile(spec["negated"]), re.compile(spec["color"])
+    sizes = [re.compile(rx) for rx in spec.get("size") or []]
+    out = []
+    for key in _MARK_FIELDS:
+        v = prof.get(key)
+        for text in (v if isinstance(v, list) else [v]):
+            for seg in _SEGMENT.split(R.fold(text or "")):
+                hits = []
+                for m in img.finditer(seg):
+                    if neg.search(seg[:m.start()]) or (hits and re.fullmatch(r"\w+\s+de\s+", seg[hits[-1].start():m.start()])):
+                        continue  # «nenhuma cicatriz»; «cicatriz de queimadura» é uma marca só
+                    hits.append(m)
+                for i, m in enumerate(hits):
+                    win = seg[m.start():hits[i + 1].start() if i + 1 < len(hits) else len(seg)]
+                    need = [w for w, ok in (("o tamanho", any(rx.search(win) for rx in sizes)), ("a cor com nome", color.search(win))) if not ok]
+                    if need:
+                        out.append((key, win.strip(" ,"), " e ".join(need)))
+    return out
+
+
+def check_mark_detail(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """MARK_VAGUE: a marca nova ou reescrita na ficha recusa; a antiga avisa quando a pessoa aparece no turno."""
+    from .validate import portrait_applies
+
+    def say(who, rows):
+        return f"{who}: " + "; ".join(f"profile.{k} «{w[:80]}» sem {n}" for k, w, n in rows) + \
+               ": cada marca com o tamanho em mm (ou «do tamanho de»), a cor com nome («escura» sozinha é só contraste) e o ponto " \
+               "exato (rules/narration.json#portrait.mark_detail)"
+    touched = set()
+    for rel, before in sorted(originals.items()):
+        if not rel.startswith("entities/characters/") or (before is not None and not isinstance(before, dict)):
+            continue
+        ch = c.load(rel, {}) or {}
+        if not portrait_applies(c, ch):
+            continue
+        who, old = rel.rsplit("/", 1)[-1].removesuffix(".json"), (before or {}).get("profile") or {}
+        if before is not None and all(old.get(k) == (ch.get("profile") or {}).get(k) for k in _MARK_FIELDS):
+            continue  # o turno grava a ficha por outro motivo: conta como antiga
+        touched.add(who)
+        stale = set(vague_marks(c, old))
+        if rows := [r for r in vague_marks(c, ch.get("profile") or {}) if r not in stale]:
+            rep.error("MARK_VAGUE", say(who, rows), rel)
+    for who in sorted(people_of(c, turn) - touched):
+        ch = c.character(who) or {}
+        if portrait_applies(c, ch) and (rows := vague_marks(c, ch.get("profile") or {})):
+            rep.warn("MARK_VAGUE", say(who, rows) + f" (op set {who} profile.<campo> \"…\" --by rules)", f"entities/characters/{who}.json")
+
+
 def check_portrait_touched(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """A ficha antiga que o lote toca (recado nº 38 B e C): o peito mexido passa pelas quatro perguntas (BODY_MISSING, erro) e as
     marcas mexidas pela família que domina a mesa (PORTRAIT_COMMON, aviso). A nova o _check_build já confere. Fora do turno meta,
     a ficha antiga com o peito comparado a objeto que aparece no turno também recusa: conserta-se no mesmo turno."""
     from .validate import body_missing, portrait_applies
 
+    check_mark_detail(c, turn, rep, originals)
     pc, refused = c.meta.get("player_character"), set()
     for rel, before in sorted(originals.items()):
         if not rel.startswith("entities/characters/") or rel.endswith(f"/{pc}.json") or not isinstance(before, dict):

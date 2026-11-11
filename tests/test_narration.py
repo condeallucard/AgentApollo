@@ -276,8 +276,8 @@ class NarrationAuditTest(SandboxCase):
         seen = GOOD.replace("A trilha", "Elsa, ruiva sardenta de tranças, uns 30 anos e 1,70 m, enxuga as mãos no avental. A trilha")
         new = dict(intent={"type": "creation.npc"}, narrative=seen, menu=MENU)
         self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", None), **new)
-        self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta na nuca"]), **new)
-        self.play(mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta na nuca", "dente da frente lascado"]), **new)
+        self.assert_refused("PORTRAIT_MARKS", mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta castanha de 3 mm na nuca"]), **new)
+        self.play(mentions=[PC, "npc_elsa"], state_changes=sheet("npc_elsa", ["pinta castanha de 3 mm na nuca", "dente da frente lascado"]), **new)
         self.play(intent={"type": "meta.ledger"}, state_changes=sheet("npc_menina", None, birth=(445, "primavera", 1)))  # criança fora
         stub = sheet("npc_otto", None)
         stub[0]["value"]["stub"] = True
@@ -435,7 +435,7 @@ class NarrationAuditTest(SandboxCase):
         confere a idade de quem fica exposto. A lista estreita (rules/narration.json#scene_altitude.exposure_words) achou nas
         duas mesas só o T000218; a larga (nu, nua, transparente) dava 10 falsos em 11 (pedra nua, cortina transparente)."""
         elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
-        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo até o ventre"
+        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas castanhas de 2 mm descendo pelo colo até o ventre"
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
         wet = GOOD.replace("A trilha some", "A blusa molhada de Elsa cola no peito, e os mamilos marcam o linho. A trilha some")
         scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", menu=MENU,
@@ -450,7 +450,7 @@ class NarrationAuditTest(SandboxCase):
         """O autor (don_asura T000009): «pontas grossas» não é descrição de mamilo. No corpo à mostra, a «ponta» junto do seio
         sem nomear mamilo ou bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo leva a cor (NIPPLE_UNDESCRIBED)."""
         elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
-        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo até o ventre"
+        elsa["profile"]["body"] = "seios fartos de aréolas largas e rosadas, mamilos grossos, sardas castanhas de 2 mm descendo pelo colo até o ventre"
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
         scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", menu=MENU,
                      mentions=[PC, "npc_elsa"], content_flags=["exposicao"])
@@ -468,8 +468,8 @@ class NarrationAuditTest(SandboxCase):
         """Recado nº 36: 'exposicao' cobra o piso de 3 palavras do profile.body de quem fica exposto, não os 50% da 'nudez'
         (a cena da blusa mostra a parte que aparece, e a parte sai da ficha; portrait.prose: nunca catálogo)."""
         elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
-        elsa["profile"]["body"] = ("seios fartos e pesados, aréolas largas e rosadas, mamilos grossos, sardas descendo pelo colo "
-                                   "até o ventre, quadris largos, cicatriz de queimadura no antebraço, pelos ruivos e curtos")
+        elsa["profile"]["body"] = ("seios fartos e pesados, aréolas largas e rosadas, mamilos grossos, sardas castanhas de 2 mm descendo pelo colo "
+                                   "até o ventre, quadris largos, cicatriz de queimadura rosada de 4 cm no antebraço, pelos ruivos e curtos")
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
         scene = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, player_input="espero", mentions=[PC, "npc_elsa"])
         part = GOOD.replace("A trilha some", "O linho molhado cola em Elsa: as aréolas largas e rosadas aparecem. A trilha some")
@@ -581,7 +581,7 @@ class NarrationAuditTest(SandboxCase):
         """Achado klein_caelwyn T000067 ('branca e comprida como uma vela'): em turno 'nudez', a prosa usa o corpo gravado
         em profile.body de cada NPC envolvido (policies/content.md §2), não um contorno genérico."""
         elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
-        elsa["profile"]["body"] = "seios fartos e pesados, sardas descendo pelo colo até o ventre, quadris largos, cicatriz de queimadura no antebraço"
+        elsa["profile"]["body"] = "seios fartos e pesados, sardas castanhas de 2 mm descendo pelo colo até o ventre, quadris largos, cicatriz de queimadura rosada de 4 cm no antebraço"
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_elsa"]}, content_flags=["nudez"], player_input="espero",
                      mentions=[PC, "npc_elsa"])
@@ -605,7 +605,7 @@ class NarrationAuditTest(SandboxCase):
         first = self.play(menu=MENU, narrative=early, player_input="olho a margem")["turn"]
         clean = self.play(menu=MENU, narrative=GOOD, player_input="sigo o rastro")["turn"]
         sig = character("npc_sigrun", name="Sigrun", location="loc_vila")
-        sig["profile"]["appearance"] = "alta, ombros largos de remadora, trança loira até a cintura, cicatriz no queixo"
+        sig["profile"]["appearance"] = "alta, ombros largos de remadora, trança loira até a cintura, cicatriz branca de 2 cm no queixo"
         feat = {"type": "world", "summary": "Ana segura o rio", "actors": [PC], "location": "loc_vila", "witnesses": ["npc_bruno"], "importance": 7}
         self.play(intent={"type": "creation.npc"}, events=[feat], menu=MENU, narrative=GOOD, state_changes=[
             create("rules", "entities/characters/npc_sigrun.json", sig),
@@ -719,6 +719,34 @@ class NarrationAuditTest(SandboxCase):
         self.assert_refused("PORTRAIT_FIRST_LOOK", narrative="Elsa entra e acena.\n\n" + MENU_TXT, **meet)
         self.play(narrative="Elsa entra, beirando os 30, quase da altura de Bruno, e acena.\n\n" + MENU_TXT, **meet)
         self.play(narrative="Elsa acena de novo.\n\n" + MENU_TXT, **meet)  # só a primeira aparição
+
+    def test_skin_mark_needs_size_and_named_color(self):
+        """Achado don_asura (2026-11-11): «uma pinta escura no alto do seio esquerdo» virou borrão na IA de imagem; com o
+        tamanho e a cor com nome leu como sinal. MARK_VAGUE recusa a marca nova sem eles, não cobra a antiga que o lote não
+        mexeu, e avisa a ficha antiga quando a pessoa aparece (rules/narration.json#portrait.mark_detail)."""
+        vague = "1,62 m, cheia; pele muito branca e lisa, com uma pinta escura no alto do seio esquerdo"
+        good = ("1,62 m, cheia; pele muito branca e lisa, com uma pinta castanha do tamanho de uma cabeça de alfinete no alto "
+                "do seio esquerdo; o rubor pinta de rosa o pescoço")
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila")
+        elsa["profile"]["build"] = vague
+        meta = {"intent": {"type": "meta.ledger"}}
+        self.assert_refused("MARK_VAGUE", state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)], **meta)
+        elsa["profile"]["build"] = good
+        self.play(state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)], **meta)
+        self.assert_refused("MARK_VAGUE", state_changes=[op("rules", "set", "entities/characters/npc_elsa.json", "profile.marks",
+                                                             ["sardas no nariz", "a voz rouca (teste)"])], **meta)
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_elsa.json", "profile.marks",
+                                    ["sardas castanho-claras de 1 a 2 mm no nariz", "a voz rouca (teste)"])], **meta)
+        path = self.c.path("entities/characters/npc_elsa.json")  # a ficha antiga, de antes da regra
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["profile"]["build"] = vague
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        self.c = self.reopen()
+        self.play(state_changes=[op("rules", "set", "entities/characters/npc_elsa.json", "profile.outfit", "vestido azul (teste)")], **meta)
+        res = self.play(intent={"type": "social.talk", "targets": ["npc_elsa"]}, menu=MENU, mentions=[PC, "npc_elsa"],
+                        narrative="Elsa, uns 29 anos e 1,62 m, acena.\n\n" + MENU_TXT)
+        warned = [w["message"] for w in res["warnings"] if w["code"] == "MARK_VAGUE"]
+        self.assertTrue(warned and "pinta escura" in warned[0] and "sem o tamanho e a cor com nome" in warned[0], warned)
 
     def test_homonym_introduced_as_someone_new(self):
         """Achado dante_silbern T000087: 'há um curtidor, Otto' com npc_otto (carroceiro) já em jogo; o NAME_UNREGISTERED

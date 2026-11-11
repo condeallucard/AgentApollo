@@ -690,7 +690,7 @@ class ContentPolicyTest(SandboxCase):
         self.add("npc_vestida", birth=(424, "verao", 3))
         self.play(intent={"type": "social.intimacy", "targets": ["npc_vestida"]}, content_flags=["intimidade", "nudez"],
                   npc_decisions=[self.yes("npc_vestida")], exposed=[])  # ninguém se despiu neste beat
-        body ="seios pequenos e altos, ventre liso com uma cicatriz fina de faca no flanco esquerdo, coxas longas e firmes"
+        body ="seios pequenos e altos, ventre liso com uma cicatriz branca de 5 cm, de faca, no flanco esquerdo, coxas longas e firmes"
         res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.body", body)], **scene)
         self.assertIn("INTIMATE_UNDEFINED", [w["code"] for w in res["warnings"]])  # como ela é no íntimo: ainda não escrito
         res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.intimate",
@@ -707,7 +707,7 @@ class ContentPolicyTest(SandboxCase):
         scene = dict(intent={"type": "social.talk", "targets": ["npc_adulta"]}, content_flags=["exposicao"])
         self.assert_refused("BODY_UNDESCRIBED", **scene)
         self.play(exposed=[], **scene)  # ninguém exposto neste beat
-        body = "seios pequenos e altos de aréolas claras e mamilos curtos, ventre liso, cicatriz fina no flanco"
+        body = "seios pequenos e altos de aréolas claras e mamilos curtos, ventre liso, cicatriz branca de 5 cm no flanco"
         res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.body", body)], **scene)
         self.assertFalse({"CONSENT_REQUIRED", "DESIRE_SILENT", "BOND_UNRECORDED"} & {w["code"] for w in res["warnings"]})
         self.add("npc_jovem", birth=(434, "primavera", 1))  # 16 anos

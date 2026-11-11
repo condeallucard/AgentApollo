@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Achado avulso (Dev, 2026-11-11, depois da leva 132) · don_asura, a Beatriz na IA de imagem · **[DEV] marca de pele
+sem tamanho nem cor** · o autor gerou a Beatriz no Grok: «uma pinta escura no alto do seio esquerdo» virou um borrão no
+decote; com «do tamanho de uma cabeça de alfinete, castanha» leu como sinal. Não era só ela: em don_asura, dante_silbern e
+klein_caelwyn, 41 de 98 fichas adultas têm marca vaga (pinta, sarda, cicatriz, queimadura, tatuagem, estria sem tamanho, ou
+com «escura»/«clara» no lugar da cor). Resolvido: `portrait.mark_detail` (rules/narration.json) e `MARK_VAGUE`
+(engine/portrait.py): a marca nova ou reescrita na ficha sem o tamanho pela régua (mm, cm ou «do tamanho de») ou sem a cor
+com nome é recusada; a antiga avisa quando a pessoa aparece, com o `op set` para consertar. A prosa continua livre para dizer
+só «uma pinta». A pergunta `pele` das famílias pede o mesmo. Teste: `test_narration.py#test_skin_mark_needs_size_and_named_color`
+(reprova sem a regra); 9 fichas de teste ganharam tamanho e cor. OOC das mesas em `dev/ooc-pendente.md`.
+
 Leva 132 (Dev) · contexto do Mestre medido num registro real do Grok, rascunhos da gm/ e suíte.
 - Medida: a sessão do Grok no Cursor (don_asura, 10/11; retomada, T14, T15) pôs ~416 KB nos dois turnos; ~38% era
   código do engine lido atrás da gramática e do sentido das recusas, ~20% regra lida aos pedaços, 40 KB um

@@ -62,7 +62,7 @@ class TraitFamiliesTest(SandboxCase):
             sheet["profile"]["marks"] = [f"uma cicatriz fina no braço {i}", f"a voz grave {i}"]
             c.write_now(f"entities/characters/npc_cic{i}.json", sheet)
         scar = character("npc_gerda", name="Gerda")
-        scar["profile"]["marks"] = ["uma cicatriz fina e branca no queixo", "um anel de latão no polegar"]
+        scar["profile"]["marks"] = ["uma cicatriz fina e branca de 2 cm no queixo", "um anel de latão no polegar"]
         warns = self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_gerda.json", scar)])["warnings"]
         common = [w["message"] for w in warns if w["code"] == "PORTRAIT_COMMON"]
         self.assertTrue(any("«cicatriz» já está em" in m for m in common), common)

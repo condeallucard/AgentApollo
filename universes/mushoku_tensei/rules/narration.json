@@ -164,7 +164,7 @@
       "corpo": "profile.build: a altura em metro e a silhueta (músculo e gordura; cintura contra ombros e quadris; 'forte de trabalho' não é 'de academia'), sem deformar por ofício; o grau em forma, metáfora só ao lado dela",
       "sob_a_roupa": "profile.body: pele, peito (seios ou peitoral; aréolas e mamilos: tamanho pela régua, cor com referência, forma e relevo, o que fazem), ventre e pelos; pele sem marca também é resposta; nada que caiba em qualquer pessoa",
       "roupa": "profile.outfit: o que veste agora (peças, material, cor, comprimento e calçado); muda no turno em que a roupa muda; a roupa vem só do outfit, o appearance e o build não vestem",
-      "marcas": "profile.marks: 2+ detalhes só dela, de famílias diferentes (trait_families), nenhum obrigatório; cicatriz e sarda com motivo, adorno pela cultura; família acima de 1/4 da mesa: recusa"
+      "marcas": "profile.marks: 2+ detalhes só dela, de famílias diferentes (trait_families), nenhum obrigatório; cicatriz e sarda com motivo, adorno pela cultura; a marca de pele com tamanho, cor com nome e ponto (mark_detail); família acima de 1/4 da mesa: recusa"
     },
     "grade_to_form": "todo grau (grande, enorme, extremamente) e o gosto do PC (profile.desire.taste) vêm com forma: o peso, o volume, como se move com o passo e a respiração, o que se vê dele; o rótulo do gosto pode estar na ficha ao lado da forma e na prosa de vez em quando, nunca no lugar dela",
     "reappearance": "a cada cena, o corpo pela luz, roupa, gesto e olhar, e uma marca; sem copiar a ficha nem a última cena, sem a régua (PORTRAIT_COPY)",
@@ -179,14 +179,22 @@
       "rule": "profile.chest {shape, size, areolae, nipples} na NPC do filtro do BODY_MISSING, ao lado do profile.body (prosa livre): o campo vazio e o tamanho sem régua são recusados na ficha nova e na tocada, e avisados na que aparece; nada de lista de palavras proibidas"
     },
     "comparison": ["\\b(?:d|n)[oa]s?\\s+(?:tamanho|largura|grossura|altura|comprimento|volume)\\s+d", "\\b(?:maior|menor|mais|menos)(?:es)?\\s+(?:\\w+\\s+)?(?:que|do que)\\b", "\\bcomo\\s+(?:um|uma|o|a|os|as|dois|duas|tres)\\b", "\\d+\\s*(?:cm|mm|dedos?|palmos?|polegadas?)\\b", "\\b(?:um|uma|dois|duas|tres|meio|meia)\\s+(?:dedos?|palmos?|maos?|polegadas?)\\b", "\\b(?:cabem?|enchem?|transbordam?|ultrapassam?|sobram?)\\b[^,;]{0,30}\\bmaos?\\b"],
-    "comparison_note": "a régua da ficha (recado nº 38 B), nunca na prosa; sem acento (o engine dobra o texto)",
+    "mark_detail": {
+      "source": "achado don_asura (2026-11-11; o autor testou a Beatriz numa IA de imagem: «uma pinta escura no alto do seio esquerdo» virou um borrão no decote; com «do tamanho de uma cabeça de alfinete, castanha» leu como sinal; nas quatro mesas, 50 de 72 marcas de pele sem cor com nome e 39 sem tamanho)",
+      "image": "\\b(?:pintas?(?!\\s+(?:de\\s+[a-z]+\\s+)?(?:o|a|os|as)\\s)|sinal|sinais|sardas?|verrugas?|cicatriz(?:es)?|queimaduras?|tatuage(?:m|ns)|estrias?|manchas? de nascenca)\\b",
+      "negated": "\\b(?:sem|nenhum\\w*|nada de)\\s+(?:\\w+\\s+){0,2}$",
+      "size": ["\\d+(?:[,.]\\d+)?\\s*(?:mm|cm)\\b", "\\b(?:milimetros?|centimetros?)\\b", "\\b(?:tamanho|largura|comprimento|grossura)\\s+d[aeo]s?\\s+\\w", "\\b(?:um|uma|meio|meia|dois|duas|tres)\\s+(?:dedos?|palmos?|unhas?)\\b"],
+      "color": "\\b(?:castanh\\w*|marro\\w*|pret\\w*|negr\\w*|vermelh\\w*|avermelhad\\w*|rosad\\w*|rosa|branc\\w*|esbranquicad\\w*|prate\\w*|azu\\w*|verde\\w*|esverdead\\w*|dourad\\w*|ocre|roxa?\\w*|arroxead\\w*|pard\\w*|cafe|canela|cobre|acobread\\w*|vinho|ferrugem|mel|amarelad\\w*|cinz\\w*|nacarad\\w*|perolad\\w*)\\b|\\b(?:cor|tom) d",
+      "rule": "cada marca de pele na ficha (pinta, sinal, sarda, verruga, cicatriz, queimadura, tatuagem, estria, mancha de nascença) diz o tamanho pela régua (mm ou cm; a cabeça de alfinete e o grão de arroz valem como «do tamanho de») e a cor com nome (castanha, rosada, branca, cor de vinho: «escura» e «clara» sozinhas dizem só o contraste e a IA de imagem faz borrão), além do ponto exato; a frase nova ou mexida sem eles é recusada (MARK_VAGUE), a antiga avisa quando a pessoa aparece; a prosa escolhe o que dizer"
+    },
+    "comparison_note":"a régua da ficha (recado nº 38 B), nunca na prosa; sem acento (o engine dobra o texto)",
     "copy": {"source": "recado nº 40 B do Designer (2026-11-09); medido nas duas mesas: 0–3 trechos iguais é a língua, a cópia vai de 5 a 10", "gram": 5, "refuse_at": 5, "window": 1500, "appearances": 3, "scan_turns": 80, "body": "\\b(seio|peito|areol|mamil|quadri|cintur|coxa|ventre)", "ruler": "\\d+\\s*(cm|mm)\\b|centimetro|milimetro"},
     "trait_families": {
       "source": "recado nº 38 C do Designer (2026-11-08; o autor: 'nem toda NPC tem um sinal ou pinta nos peitos'; na dante, cicatriz em 10 de 19 fichas com marcas, 5 'fina e branca', e sarda em 6, de onde a recusa do PORTRAIT_MARKS dava o exemplo)",
       "families": {
         "forma": {"ask": "o desenho do corpo, que só ela tem", "pattern": "\\b(?:ombros?|quadris?|cintura|coxas?|ancas?|pescoco|silhueta|costas)\\b"},
         "areola_mamilo": {"ask": "as quatro perguntas do profile.chest", "pattern": "\\b(?:areol\\w*|mamil\\w*)", "marks": false},
-        "pele": {"ask": "cor, textura, o que o sol ou a vida deixaram", "pattern": "\\b(?:sardas?|pintas?|verrugas?|sinal|sinais|manchas? de nascenca|pele|bronze\\w*|palid\\w*|estrias?)\\b"},
+        "pele": {"ask": "cor, textura, o que o sol ou a vida deixaram; cada marca com tamanho em mm, cor com nome e o ponto exato", "pattern": "\\b(?:sardas?|pintas?|verrugas?|sinal|sinais|manchas? de nascenca|pele|bronze\\w*|palid\\w*|estrias?)\\b"},
         "marca_da_vida": {"ask": "o que um acidente, um ofício ou uma história deixou no corpo", "pattern": "\\b(?:cicatriz\\w*|queimadura\\w*|calos?|corte|fratura|falta\\w*|rasgad\\w*|tort[oa]|inchad\\w*|tinta|po de pedra|dentes? de (?:ferro|ouro))\\b"},
         "adorno": {"ask": "o que ela põe no corpo e por quê", "pattern": "\\b(?:ane(?:l|is)|argolas?|alianca|pingente|colar|brincos?|tatua\\w*|oculos|diadema|piercing|pulseiras?|cordao)\\b"},
         "cabelo_rosto": {"ask": "o que só o rosto e o cabelo dela têm", "pattern": "\\b(?:cabelos?|barba|trancas?|grisalho|fios? brancos?|sobrancelhas?|olhos?|nariz|labios?|boca|dentes?|queixo|tempora\\w*|cilios)\\b"},

@@ -1,5 +1,19 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
+## Mesas: marca de pele com tamanho e cor (achado da Beatriz, no main em 11/11; por colar nas três mesas)
+
+```
+OOC: o engine mudou (achado da Beatriz na IA de imagem: «uma pinta escura» virou borrão). Sem retcon de evento.
+Toda marca de pele na ficha (pinta, sinal, sarda, verruga, cicatriz, queimadura, tatuagem, estria, mancha de nascença) diz o tamanho pela régua (mm ou cm, ou «do tamanho de uma cabeça de alfinete») e a cor com nome (castanha, rosada, branca, cor de vinho), além do ponto exato. «Escura» e «clara» sozinhas são só contraste. A marca nova ou reescrita sem isso é recusada (MARK_VAGUE); a ficha antiga só avisa quando a pessoa aparece, e o aviso traz o trecho e o op set. Conserte no turno em que o aviso vier, trocando só o trecho da marca (o resto da frase fica). A prosa continua escolhendo o que dizer: «uma pinta no seio» na cena está certo; o detalhe mora na ficha.
+Exemplo: «uma pinta escura no alto do seio esquerdo» → «uma pinta castanha do tamanho de uma cabeça de alfinete na curva de cima do seio esquerdo».
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
+Fichas com aviso hoje: **don_asura** (10): Beatriz (body: a pinta do seio), Cassandra (marks: a pinta da boca; body: as
+estrias), Cordelia (body: sardas), Dora (marks: queimaduras), Flora (body: sardas), Mila (body: a pinta do pescoço), Nessa
+(marks e body: sardas), Rei Aldric (marks: a cicatriz da mão), Solange (body: a tatuagem), Vivienne (marks e body: sardas).
+**dante_silbern** (17) e **klein_caelwyn** (14): o aviso do apply lista cada uma quando ela aparece.
+
 ## Mesas: leva 132 (dante: entregue ao autor em 11/11; don_asura: por colar)
 
 ```
