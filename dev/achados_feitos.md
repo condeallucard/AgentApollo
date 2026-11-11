@@ -4,6 +4,22 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 136 (Dev, 2026-11-11) · o autor: «a Mila nunca fez nada por iniciativa própria, e ela é fetiche, exibicionista e
+obcecada pelo PC». Medido: a ficha dela está forte (guarda nenhuma, quer, procura escrita), mas 10 de 11 decisões eram
+reação («recebe», «obedece», «mostra a casa»), 1 por iniciativa (T6), nenhuma com o desejo; sem `desire_line`; o tipo do
+fetiche ia sair do dado na próxima cena (1 de 16, podia ser pés); e o «só para ele» das fichas (Mila, Clara, Magda) era só
+prosa, o Mestre não o lia. Decisões do autor (pop-up):
+- `DESIRE_UNSHOWN` pela guarda (`npc_interest.desire_unshown_by_guard`): a sem guarda avisa já na 1ª decisão em cena com o
+  PC sem o desejo; as outras guardas na 3ª. Aviso, não recusa.
+- `profile.desire_only_pc` (`npc_temperament.only_pc`): o temperamento, o fetiche e o desejo dela são só com o PC; o 🫂 o diz
+  («só com ele, o PC: com os outros, a postura de sempre»). O «o PC não é fetiche» da 133 segue: o fetiche é a prática; a
+  obsessão mora no interesse, nos goals, na trajetória e na `desire_line`, e nada disso enfraquece.
+- `profile.fetish_kind` do autor (retcon:autor) ou da que já teve cena íntima pode ser lista (a Mila: cheiro e obediência).
+- O autor: «ficando na ficha o Mestre não aplica». O 💗 do 🫂 sai do meio do «com o PC:» (lia-se como descrição) para uma
+  linha própria, de direção: a que quer o PC sem guarda «age primeiro, sem esperar o PC pedir nem convidar».
+- Testes: `test_npc_interest.py#test_without_guard_the_first_decision_without_desire_warns`,
+  `#test_only_with_the_pc_and_two_fetish_kinds_from_the_author` (reprovam no código antigo).
+
 Leva 135 (Dev, 2026-11-11) · pergunta do autor: «tirando as NPCs criadas, ninguém fica com desejo ou quer o PC, mesmo com
 30+ de carisma; o vínculo se constrói e isso não». Medido: o 💞 rolava uma vez, à primeira vista, e o «nota»/«nem nota»
 ficava para sempre (o vínculo subir não mudava nada); na dante, 11 adultas de vínculo antigo nunca rolaram (Marta com 5,

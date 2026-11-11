@@ -149,13 +149,15 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                              f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
         if d.get("checked"):
             state["wants_checked"] = end_abs
-        after = int((c.universe.rules("social").get("npc_interest") or {}).get("desire_unshown_after") or 0)
-        prof = ch.get("profile") or {}
+        prof, ni = ch.get("profile") or {}, c.universe.rules("social").get("npc_interest") or {}
+        # pela guarda (decisão do autor, 2026-11-11, leva 136): a sem guarda avisa já na 1ª decisão sem o desejo
+        after = int((ni.get("desire_unshown_by_guard") or {}).get(prof.get("guard"), ni.get("desire_unshown_after") or 0))
         if (after and prof.get("pc_interest") in ("quer", "segura") and c.meta.get("player_character") in present
                 and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []]
                 and desire_silence(c, npc, after - 1) >= after - 1):
             line = str(prof.get("desire_line") or "").strip() or "sem profile.desire_line: grave como o temperamento aparece nela"
-            rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC e decidiu {after} vezes seguidas em cena com ele sem o desejo: "
+            rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC e decidiu em cena com ele sem o desejo ({after} seguida(s), "
+                                       f"guarda {prof.get('guard') or '—'}): "
                                        f"mostre-o nesta decisão, explícito (gesto, olhar, palavra, corpo), na medida da guarda, e "
                                        f"cite --motive desejo; {line} (rules/social.json#npc_interest)")
         if d.get("stance"):  # a linha da profile.stance que move a decisão (rules/social.json#npc_stance; recado nº 35)

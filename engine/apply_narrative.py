@@ -55,7 +55,9 @@ def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple)
                "profile.fetish_kind": list(social["npc_temperament"].get("fetishes") or {})}.get(o.get("path"))
     if allowed is None:
         return False
-    if o.get("value") not in allowed:
+    value = o.get("value")  # o fetish_kind do autor pode juntar tipos (a Mila: cheiro e obediência; leva 136)
+    if not (value in allowed or (o.get("path") == "profile.fetish_kind" and isinstance(value, list) and value
+                                 and all(v in allowed for v in value))):
         rep.error("AUTHOR_OVERRIDE_VALUE", f"{o.get('file')}: {o.get('path')} {o.get('value')!r} fora da regra ({', '.join(allowed)})")
     return True
 
@@ -185,7 +187,9 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
             from .oracle import fetish_roll
 
             r = fetish_roll(c, npc, draw=False)
-            shown = not r and intimate_history(c, npc) and value in ((rule.get("fetishes") or {}) if rule else {})
+            kinds = (rule.get("fetishes") or {}) if rule else {}
+            shown = not r and intimate_history(c, npc) and bool(value) and all(
+                isinstance(v, str) and v in kinds for v in (value if isinstance(value, list) else [value]))
             if (r or {}).get("fetish_kind") != value and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
                 rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
                                                   f"que o turn new ou o turn add rolam na cena com o PC; o detalhe dela vai em "

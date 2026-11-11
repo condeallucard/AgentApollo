@@ -156,14 +156,17 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             temper = temperament_bit(c, cid, ch, b["bond"] if b else None)  # a guarda no estado de agora (recado nº 38 D6)
             if temper:
                 bits.append(temper)
-            if prof.get("pc_interest") in ("quer", "segura"):  # rules/social.json#npc_interest (leva 133: o desejo em cena)
-                from .oracle import grammatical_gender
-
-                bits.append(f"💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} aparece nesta cena, explícito (gesto, olhar, palavra, corpo), na medida da guarda; "
-                            "a decisão que ele move leva --motive desejo")
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)
+            if prof.get("pc_interest") in ("quer", "segura"):  # rules/social.json#npc_interest (leva 133: o desejo em cena)
+                from .oracle import grammatical_gender
+
+                # linha própria e no imperativo: dentro do «com o PC» virava descrição que o Mestre não aplicava (leva 136)
+                lead = ("age primeiro, sem esperar o PC pedir nem convidar (sem guarda)" if prof.get("pc_interest") == "quer"
+                        and prof.get("guard") in (None, "nenhuma") else "na medida da guarda")
+                line += (f"\n      💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} aparece nesta cena, explícito "
+                         f"(gesto, olhar, palavra, corpo); {lead}; a decisão que ele move leva --motive desejo")
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]
@@ -357,8 +360,12 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
         return ("temperamento e guarda: grave pelo que a mesa já mostrou, sem dado (set profile.temperament e profile.guard; "
                 "rules/social.json#npc_temperament)") if intimate_history(c, cid) else None
     kind = prof.get("fetish_kind")
-    fetish = ": ".join(x for x in (((rule.get("fetishes") or {}).get(kind) if kind else None), prof.get("fetish")) if x)
+    kinds = "; ".join(filter(None, ((rule.get("fetishes") or {}).get(k) for k in (kind if isinstance(kind, list) else [kind] if kind else []))))
+    fetish = ": ".join(x for x in (kinds, prof.get("fetish")) if x)
     out = f"temperamento {temperament_form(c, prof, temper)}" + (f" ({fetish})" if temper == "fetiche" and fetish else "")
+    if prof.get("desire_only_pc"):  # rules/social.json#npc_temperament.only_pc (leva 136)
+        pcp = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
+        out += f" · só com {'ela' if grammatical_gender(pcp) == 'f' else 'ele'}, o PC: com os outros, a postura de sempre"
     if temper == "fetiche" and not kind and intimate_history(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
         out += f" · grave profile.fetish_kind pelo que a mesa mostrou ({', '.join(rule.get('fetishes') or {})})"
     if guard and guard != "nenhuma":

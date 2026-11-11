@@ -89,6 +89,8 @@
       "elogio": "o elogio no ato: ouvir que é linda, que é boa, que é dele, enquanto acontece",
       "seios": "os seios: que os olhem, apertem, beijem; é por eles que ela se acende"
     },
+    "only_pc": "profile.desire_only_pc true: o temperamento, o fetiche e o desejo dela são só com o PC; com os outros, a postura de sempre (educada, contida, o ofício). O 🫂 o diz. Decisão do autor, 2026-11-11 (leva 136: «como a ficha coloca que isso é só com o PC?»; a Mila da don_asura, a Clara, a Magda da dante tinham «só para ele» só na prosa do fetish)",
+    "fetish_kind_list": "o profile.fetish_kind do dado é um tipo; o do autor (meta.retcon, retcon:autor) e o da que já teve cena íntima podem juntar tipos numa lista, [\"cheiro\", \"obediencia\"] (leva 136)",
     "fetishes_note": "decisão do autor, 2026-11-11 (leva 133: 'tem uns fetiches nada a ver também, muito evitativos ou de modelo bonzinho; tem uma que tem fetiche em nó'): o tipo sai do dado do engine (profile.fetish_kind, no dice/log, kind fetish) e o Mestre grava em profile.fetish o detalhe dela dentro do tipo; o PC não é fetiche, é a pessoa que ela quer; régua: as práticas mais citadas em Lehmiller, Tell Me What You Want (2018)",
     "forms": {
       "note": "o rótulo na saída pelo gênero gramatical da ficha (profile.sex m|f, ou profile.grammatical_gender): o id fica o mesmo (decisão do autor, 2026-11-09: 'para homens não deveria sair tímida, e sim tímido')",
@@ -134,6 +136,8 @@
                 "nota": "nota o PC: colore a conversa, sem lance",
                 "nem_nota": "nem nota: o resto se conquista por cena, e o vínculo que sobe rola de novo (bond_rules)"},
     "desire_unshown_after": 3,
+    "desire_unshown_by_guard": {"nenhuma": 1},
+    "desire_unshown_by_guard_note": "decisão do autor, 2026-11-11 (pop-up, leva 136): pela guarda; a sem guarda avisa já na 1ª decisão em cena com o PC sem o desejo (na don_asura, a Mila: 10 de 11 decisões eram reação, «recebe», «obedece», «mostra a casa»); as outras guardas seguem no desire_unshown_after",
     "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo"
   },
   "npc_stance": {

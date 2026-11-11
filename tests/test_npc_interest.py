@@ -275,7 +275,14 @@ class DesireShownTest(SandboxCase):
         d = {"npc": "npc_bruno", "decision": "conversa", "uses_knowledge": [], "perceived": [], **({"motive": motive} if motive else {})}
         return [w["code"] for w in self.play(npc_decisions=[d])["warnings"]]
 
+    def guard(self, g):
+        c = self.reopen()
+        b = c.character("npc_bruno")
+        b["profile"]["guard"] = g
+        c.write_now("entities/characters/npc_bruno.json", b)
+
     def test_the_third_decision_without_desire_warns_and_the_desire_motive_resets(self):
+        self.guard("timida")  # a guarda que segura: a 3ª decisão (desire_unshown_after)
         self.assertNotIn("DESIRE_UNSHOWN", self.warns())
         self.assertNotIn("DESIRE_UNSHOWN", self.warns())
         self.assertIn("DESIRE_UNSHOWN", self.warns())
@@ -287,6 +294,28 @@ class DesireShownTest(SandboxCase):
         c.write_now("entities/characters/npc_bruno.json", b)
         self.assertEqual([self.warns().count("DESIRE_UNSHOWN") for _ in range(3)], [0, 0, 0])
 
+    def test_without_guard_the_first_decision_without_desire_warns(self):
+        """Leva 136 (decisão do autor, 2026-11-11): a Mila da don_asura, guarda nenhuma, 10 de 11 decisões de reação."""
+        self.assertEqual([self.warns().count("DESIRE_UNSHOWN") for _ in range(2)], [1, 1])
+        self.assertNotIn("DESIRE_UNSHOWN", self.warns(["desejo"]))
+
+    def test_only_with_the_pc_and_two_fetish_kinds_from_the_author(self):
+        """Leva 136: «como a ficha coloca que isso é só com o PC?» (profile.desire_only_pc) e o tipo do autor em lista."""
+        from engine.memory import npc_lines
+
+        rel = "entities/characters/npc_bruno.json"
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("gm", "set", rel, "profile.temperament", "fetiche", reason="retcon:autor:como a mesa mostrou"),
+            op("gm", "set", rel, "profile.fetish_kind", ["cheiro", "obediencia"], reason="retcon:autor:pela ficha"),
+            op("gm", "set", rel, "profile.desire_only_pc", True)])
+        self.assert_refused("AUTHOR_OVERRIDE_VALUE", intent={"type": "meta.retcon"}, state_changes=[
+            op("gm", "set", rel, "profile.fetish_kind", ["cheiro", "nó do avental"], reason="retcon:autor:x")])
+        self.assert_refused("SCHEMA", intent={"type": "meta.ledger"}, state_changes=[op("gm", "set", rel, "profile.desire_only_pc", "sim")])
+        block = "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"]))
+        fetishes = self.u.rules("social")["npc_temperament"]["fetishes"]
+        for part in (fetishes["cheiro"], fetishes["obediencia"], "só com ela, o PC: com os outros, a postura de sempre"):  # a Ana: o PC no gênero da ficha
+            self.assertIn(part, block)
+
     def test_the_card_says_what_the_desire_does_not_only_the_label(self):
         from engine.memory import npc_lines
 
@@ -294,6 +323,7 @@ class DesireShownTest(SandboxCase):
         block = "\n".join(npc_lines(c, [PC, "npc_bruno"]))
         self.assertIn("💗 o desejo", block)
         self.assertIn("--motive desejo", block)
+        self.assertIn("age primeiro, sem esperar o PC", block)  # sem guarda: direção, em linha própria (leva 136)
         shows = c.universe.rules("social")["npc_temperament"]["shows"]["libido_alta"]
         self.assertIn(shows, block)  # sem a linha dela, o que o temperamento faz e o pedido de gravá-la
         self.assertIn("grave profile.desire_line", block)
