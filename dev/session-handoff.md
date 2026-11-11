@@ -8,6 +8,13 @@
 
 ## 1. Pendências vivas
 
+- **Leva 133 (feita em 2026-11-11): melhoria do Mestre.** `fix`, `ooc`, selo do estado (`STATE_EDITED_OUTSIDE`) e o desejo
+  que aparece (`shows`, `desire_line`, `fetish_kind` do dado, `--motive desejo`, `DESIRE_UNSHOWN`, procura com peso 3);
+  registro em `dev/achados_feitos.md`. **Próximo:** remedir com a mesma régua (`dev/playtest/leva133/mestres.py` e
+  `roubo.py`, no git pelo commit da leva) depois de umas sessões: NPC contra o PC (Claude 12%, Grok Bot 18%, Codex 36%),
+  decisões com desejo (dante 5 de 46), sessões com escrita por fora (Claude 24 de 57). Ficaram de fora: o esqueleto do
+  turno no `turn new` (ideia 4; medir quais peças faltam nos registros novos) e a coerência com a stance (0 NPCs frias ou
+  hostis nas mesas: nada a disparar). O `engine/README.md` está no teto do orçamento: os comandos novos estão no `--help`.
 - **Contexto do Mestre por turno (prioridade do autor, 2026-11-11):** medido na leva 132 com uma sessão real do
   Grok no Cursor (retomada, T14, T15, OOC da don_asura, 10/11; o registro que o autor trouxe, fora da árvore).
   Cada chamada foi repetida sobre o estado de hoje: T14 263 KB, T15 153 KB. Peso: **código do engine ~38%** (o

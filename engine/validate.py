@@ -713,7 +713,7 @@ def _validate_agent_state(c: Campaign, rep: Report, chars: dict) -> None:
                 if s.get("status") != "pending":
                     continue
                 if s.get("event") and s["event"].get("type", "world") not in EVENT_TYPES:
-                    rep.error("SCHEMA", f"{s.get('id')}: evento agendado com tipo inválido {s['event'].get('type')} {EVENT_TYPES}", rel)
+                    rep.error("SCHEMA", f"{s.get('id')}: evento agendado com tipo inválido {s['event'].get('type')} (vale: {', '.join(EVENT_TYPES)})", rel)
                 if s.get("at") is not None and s["at"] not in cal.get("day_periods", {}):
                     rep.error("SCHEMA", f"{s.get('id')}: 'at' {s['at']!r} não é período de calendar.json#day_periods", rel)
                 said = cal_mod.period_in(cal, s.get("description"))
@@ -752,7 +752,7 @@ def _validate_quests(c: Campaign, rep: Report, chars: dict) -> None:
             if key not in q:
                 rep.error("SCHEMA", f"quest sem '{key}'", where)
         if q.get("status") not in QUEST_STATUS:
-            rep.error("SCHEMA", f"status de quest inválido: {q.get('status')}", where)
+            rep.error("SCHEMA", f"status de quest inválido: {q.get('status')} (vale: {', '.join(sorted(QUEST_STATUS))})", where)
         if q.get("giver") and not c.entity_exists(q["giver"]):
             rep.error("REF", f"quest de NPC inexistente: {q['giver']}", where)
         holder = q.get("accepted_by")
@@ -878,7 +878,7 @@ def _validate_events(c: Campaign, rep: Report) -> None:
                 rep.error("SCHEMA", f"evento sem id ou duplicado: {eid}", rel)
             seen.add(eid)
             if ev.get("type") not in EVENT_TYPES:
-                rep.error("SCHEMA", f"{eid}: tipo inválido {ev.get('type')}", rel)
+                rep.error("SCHEMA", f"{eid}: tipo inválido {ev.get('type')} (vale: {', '.join(EVENT_TYPES)})", rel)
             if int(ev.get("day", 0)) > today:
                 rep.error("EVENT_FUTURE", f"{eid}: evento depois do relógio", rel)
             for who in (ev.get("actors") or []) + (ev.get("witnesses") or []):
@@ -1047,6 +1047,32 @@ def _validate_facts_rumors(c: Campaign, rep: Report) -> None:
         for reach in r.get("reach", []):
             if c.location(reach.get("to")) is None:
                 rep.error("REF", f"rumor {r.get('id')}: local inexistente {reach.get('to')}", "world/rumors.json")
+
+
+STATE_SEAL = "state_seal.json"
+SEALED_DIRS = ("entities/", "world/", "relationships/", "quests/", "knowledge/", "agent_state/", "events/", "memory/")
+
+
+def body_hash(data) -> str:
+    """O hash do conteúdo (a formatação do arquivo não conta), o mesmo do selo do turno."""
+    return hashlib.sha256(json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def sealed_state(rel: str) -> bool:
+    return rel.endswith(".json") and (rel.startswith(SEALED_DIRS) or rel in ("threads.json", "scene.json"))
+
+
+def stage_state_seal(c, extra: tuple = ()) -> None:
+    """O apply guarda o hash de cada arquivo de estado que grava (leva 133: em 24 de 57 sessões de jogo o Mestre editou o
+    estado por fora do engine, e só o turno tinha selo). ``extra``: os arquivos que o fix --adopt aceita como estão."""
+    seal = dict(c.load(STATE_SEAL, {}) or {})
+    seal.update({rel: body_hash(c.load(rel)) for rel in [*c.staged_files(), *extra] if sealed_state(rel) and c.exists(rel)})
+    c.stage(STATE_SEAL, seal)
+
+
+def state_seal_issues(c) -> list[str]:
+    """Os arquivos de estado que mudaram depois do último apply que os gravou: edição por fora do engine (AGENTS.md §4)."""
+    return sorted(rel for rel, h in (c.load(STATE_SEAL, {}) or {}).items() if c.exists(rel) and body_hash(c.load(rel)) != h)
 
 
 def turn_seal(turn: dict) -> str:

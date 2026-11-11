@@ -4,6 +4,27 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 133 (Dev, 2026-11-11) · melhoria do Mestre: sem roubo, desejo que aparece. Medida antes (registros do Claude Code, do
+Codex e do Cursor; 806 turnos das quatro mesas): o Mestre gravou estado por fora do engine em 24 de 57 sessões de jogo do
+Claude e 19 de 46 do Codex (quase sempre a correção do OOC); NPC contra o PC em 12% das decisões do Claude, 18% do Grok Bot
+e 36% do Codex; na dante, 5 de 46 decisões das NPCs com temperamento traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3).
+- `engine fix <c> --ooc "<pedido>" <op>`: a correção do OOC num comando (um `meta.config` aberto, aplicado e selado; recusado,
+  descartado). `engine ooc <c> "<o que falta>"`: o achado [DEV] no fim de `dev/achados.md` e a linha de OOC para o jogador.
+- Selo do estado: o apply guarda o sha256 de cada JSON de estado que grava (`state_seal.json`); o `turn new` recusa o que
+  mudou por fora (`STATE_EDITED_OUTSIDE`), e o `fix` também (não lava); a edição do autor entra com `fix --adopt <arquivo>`.
+- Desejo (decisões do autor, pop-up): `npc_temperament.shows` (o que cada temperamento faz em cena: a exibicionista mostra o
+  corpo, não a roupa fina; a libido alta propõe e toca primeiro); `profile.desire_line` em toda NPC com temperamento
+  (`TEMPERAMENT_LINE`); o tipo do fetiche sai do dado (`npc_temperament.fetishes`, 16 práticas, `profile.fetish_kind`,
+  `FETISH_ROLL_OVERRIDE`; a que já teve cena íntima grava pelo que a mesa mostrou); o 🫂 diz o que o desejo faz na cena;
+  `--motive desejo` vale (também fora de cena); `DESIRE_UNSHOWN` (aviso) depois de 3 decisões seguidas em cena com o PC sem
+  ele, de quem quer ou segura; `npc_initiative.moves_if_wants_pc` (procura o PC com peso 3).
+- A recusa de sintaxe do `turn add` traz a gramática do pedaço; `SCHEMA` de tipo de evento e status de quest lista o que vale.
+- Fora: a ideia 6 (coerência com a stance) não entrou: 0 NPCs frias ou hostis nas duas mesas, o aviso não dispararia; o
+  esqueleto no `turn new` (ideia 4) fica para medir com os registros novos.
+- Testes (reprovam no código antigo, 7 de 7): `test_npc_interest.py#DesireShownTest`, `test_persistence.py#StateSealTest`,
+  `test_temperament_traits.py#test_the_guard_needs_the_line_and_the_fetish_says_which`. Suíte: 900 testes OK. Simulado numa
+  cópia da don_asura: o 🫂 da Beatriz, a decisão com `--motive desejo`, a edição à mão recusada, o `fix` e o `--adopt`.
+
 Achado avulso (Dev, 2026-11-11, depois da leva 132) · don_asura, a Beatriz na IA de imagem · **[DEV] marca de pele
 sem tamanho nem cor** · o autor gerou a Beatriz no Grok: «uma pinta escura no alto do seio esquerdo» virou um borrão no
 decote; com «do tamanho de uma cabeça de alfinete, castanha» leu como sinal. Não era só ela: em don_asura, dante_silbern e

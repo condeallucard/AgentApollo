@@ -156,6 +156,11 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             temper = temperament_bit(c, cid, ch, b["bond"] if b else None)  # a guarda no estado de agora (recado nº 38 D6)
             if temper:
                 bits.append(temper)
+            if prof.get("pc_interest") in ("quer", "segura"):  # rules/social.json#npc_interest (leva 133: o desejo em cena)
+                from .oracle import grammatical_gender
+
+                bits.append(f"💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} aparece nesta cena, explícito (gesto, olhar, palavra, corpo), na medida da guarda; "
+                            "a decisão que ele move leva --motive desejo")
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)
@@ -351,7 +356,11 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     if not temper:
         return ("temperamento e guarda: grave pelo que a mesa já mostrou, sem dado (set profile.temperament e profile.guard; "
                 "rules/social.json#npc_temperament)") if intimate_history(c, cid) else None
-    out = f"temperamento {temperament_form(c, prof, temper)}" + (f" ({prof['fetish']})" if temper == "fetiche" and prof.get("fetish") else "")
+    kind = prof.get("fetish_kind")
+    fetish = ": ".join(x for x in (((rule.get("fetishes") or {}).get(kind) if kind else None), prof.get("fetish")) if x)
+    out = f"temperamento {temperament_form(c, prof, temper)}" + (f" ({fetish})" if temper == "fetiche" and fetish else "")
+    if temper == "fetiche" and not kind and intimate_history(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
+        out += f" · grave profile.fetish_kind pelo que a mesa mostrou ({', '.join(rule.get('fetishes') or {})})"
     if guard and guard != "nenhuma":
         level = bond if isinstance(bond, int) else 0
         state = [o for o in rule.get("opens") or [] if level >= int(o["min"])][-1:]
@@ -360,6 +369,9 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
         them = "com ela" if grammatical_gender(pc) == "f" else "com ele"  # o PC (o rótulo no gênero da ficha: decisão de 2026-11-09)
         out += f" · guarda {temperament_form(c, prof, guard)}" + (f": {word} {them}, vínculo {level} ({state[0]['meaning']})" if state else "")
         out += f"; {prof['guard_line']}" if str(prof.get("guard_line") or "").strip() else ""
+    line, shows = str(prof.get("desire_line") or "").strip(), (rule.get("shows") or {}).get(temper)  # o dela, senão o shows (leva 133)
+    out += f" — {line}" if line else (f" — em cena: {shows} (grave profile.desire_line: como aparece "
+                                      f"{'nele' if grammatical_gender(prof) == 'm' else 'nela'})" if shows else "")
     return out
 
 

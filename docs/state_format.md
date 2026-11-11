@@ -277,7 +277,12 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `NPC_NO_TOPICS` quando está em cena com `unique` e sem eles; recusa na decisão em cena com o PC de quem tem vínculo ≥ 2,
   `desire_match` SIM ou `pc_interest` quer/segura), `profile.stance` (`{admira, nao_suporta, teme}`, até 3 linhas, cada
   uma uma coisa que alguém faz ou é; a NPC nova com ficha nasce com uma, `STANCE_MISSING`; `rules/social.json#npc_stance`),
-  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`),
+  `profile.pc_interest` (quer, segura, nota, nem_nota: só o dado do engine grava, `rules/social.json#npc_interest`; quem
+  quer ou segura e decide em cena com o PC 3 vezes seguidas sem `--motive desejo` ganha `DESIRE_UNSHOWN`),
+  `profile.desire_line` (toda NPC com temperamento: como ele aparece nela, concreto, pelo
+  `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`; `TEMPERAMENT_LINE`),
+  `profile.fetish_kind` (o tipo do fetiche, só do dado do engine: `npc_temperament.fetishes`, `FETISH_ROLL_OVERRIDE`;
+  o detalhe dela vai em `profile.fetish`),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso
   `INTIMATE_UNDEFINED` em cena íntima), `profile.build` (o corpo vestido do
   NPC adulto: compleição e proporção, uma linha, o grau em forma e sem a palavra do gosto; aviso `BUILD_MISSING` na
@@ -855,7 +860,10 @@ acrescenta ao aplicar: `status`, `applied`, `revision_after`,
 `clock_after`, `assigned` (ids gerados), `world_tick` (relatório do
 tick, se o dia mudou) e `seal` (sha256 do registro sem o selo; turno
 aplicado que muda depois é `TURN_TAMPERED`, e o primeiro turno selado fica
-em `campaign.json#sealed_from`). `resealed` (lista de `at`, `reason`,
+em `campaign.json#sealed_from`). O apply também sela cada arquivo de estado JSON que grava (`state_seal.json` na raiz
+da campanha: caminho → sha256 do conteúdo); o `turn new` recusa o que mudou por fora (`STATE_EDITED_OUTSIDE`): a
+correção do OOC vai pelo `fix <c> --ooc "<pedido>" <op>` (um `meta.config` aplicado num comando), e a edição do autor
+fica com `fix … --adopt <arquivo>` (a lista vai no campo `adopt` do turno). `resealed` (lista de `at`, `reason`,
 `seal_was`) é do `turn reseal`, para o registro reconstruído com /retcon.
 `amended` (lista de `turn`, `field`, `old`, `new`, `reason`, `seal_was`) é a
 errata de um `meta.retcon` (`event_amend` com `turn`): a narração, uma

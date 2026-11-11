@@ -25,7 +25,7 @@ from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
-from .validate import seal_issue, technique_issues, turn_seal, validate_campaign
+from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
@@ -355,6 +355,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if dry_run:
         c.discard()
         return ApplyResult(ok=True, dry_run=True, turn=turn["turn"], written=[], warnings=fresh)
+    stage_state_seal(c, tuple(turn.get("adopt") or ()))  # o selo do estado (leva 133: STATE_EDITED_OUTSIDE no turn new)
     written = c.commit()
     return ApplyResult(ok=True, already_applied=False, turn=turn["turn"], revision=new_rev, written=written,
                        assigned=turn["assigned"], world_tick=turn.get("world_tick"), warnings=fresh)

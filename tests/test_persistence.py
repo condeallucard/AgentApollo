@@ -283,6 +283,78 @@ class TurnSealTest(SandboxCase):
         self.assertEqual(self.load(f"turns/{tid}.json")["resealed"][0]["reason"], "/retcon aprovado: registro reconstruído")
 
 
+class StateSealTest(SandboxCase):
+    """Leva 133 (AGENTS.md §4, "nenhuma mudança só narrada"): medido em 2026-11-11, o Mestre gravou estado por fora do engine
+    em 24 de 57 sessões de jogo do Claude e 19 de 46 do Codex (a ficha da Frida, o gancho do fio), e só o turno tinha selo.
+    O apply sela cada arquivo de estado que grava; o turn new recusa o editado por fora (STATE_EDITED_OUTSIDE); o fix é a
+    correção do OOC num comando, e o --adopt aceita a edição do autor com o porquê no turno."""
+
+    BRUNO = "entities/characters/npc_bruno.json"
+
+    def cli(self, *argv) -> tuple[int, dict]:
+        import contextlib
+        import io
+
+        from engine import cli
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = cli.main([*argv, "--json"])
+        return code, json.loads(out.getvalue() or "{}")
+
+    def hand_edit(self) -> None:
+        sheet = self.c.load_copy(self.BRUNO)
+        sheet["profile"]["outfit"] = "camisa trocada à mão"
+        self.c.write_now(self.BRUNO, sheet)
+
+    def test_hand_edit_blocks_turn_new_until_fixed_or_adopted(self):
+        self.play(state_changes=[op("gm", "set", self.BRUNO, "profile.outfit", "camisa de linho")])
+        root = str(self.reopen().root)
+        self.assertEqual(self.cli("turn", "new", root, "--input", "olho", "--type", "explore.search")[0], 0)
+        turns_mod.discard_turn(self.reopen(), turns_mod.next_turn_id(self.c))
+        self.hand_edit()
+        code, env = self.cli("turn", "new", root, "--input", "olho", "--type", "explore.search")
+        self.assertEqual(code, 1)
+        self.assertIn("STATE_EDITED_OUTSIDE", json.dumps(env, ensure_ascii=False))
+        self.assertIn("npc_bruno.json", json.dumps(env, ensure_ascii=False))
+        code, env = self.cli("fix", root, "--ooc", "outra coisa", "set", "npc_bruno", "profile.voice", '"rouca"')
+        self.assertEqual(code, 1)  # o fix não lava a edição de fora
+        self.assertIn("STATE_EDITED_OUTSIDE", json.dumps(env, ensure_ascii=False))
+        code, env = self.cli("fix", root, "--ooc", "o autor trocou a camisa", "--adopt", self.BRUNO)
+        self.assertEqual((code, env["ok"]), (0, True), env)
+        self.assertEqual(self.cli("turn", "new", root, "--input", "olho", "--type", "explore.search")[0], 0)
+        tid = env["data"]["turn"]
+        self.assertIn(self.BRUNO, self.reopen().load(f"turns/{tid}.json")["adopt"])
+
+    def test_fix_applies_the_ooc_correction_in_one_command_or_nothing(self):
+        root = str(self.reopen().root)
+        code, env = self.cli("fix", root, "--ooc", "a camisa dele é azul", "set", "npc_bruno", "profile.outfit", '"camisa azul"')
+        self.assertEqual((code, env["ok"]), (0, True), env)
+        c = self.reopen()
+        self.assertEqual(c.character("npc_bruno")["profile"]["outfit"], "camisa azul")
+        turn = c.load(f"turns/{env['data']['turn']}.json")
+        self.assertEqual((turn["status"], turn["intent"]["type"], turn["player_input"]),
+                         ("applied", "meta.config", "OOC: a camisa dele é azul"))
+        before = snapshot(c.root / "entities")
+        code, env = self.cli("fix", root, "--ooc", "x", "set", "npc_ninguem", "profile.outfit", '"y"')
+        self.assertEqual(code, 1)
+        self.assertEqual(before, snapshot(self.reopen().root / "entities"))
+        self.assertNotIn(turns_mod.next_turn_id(self.reopen()), [r.split("/")[-1][:-5] for r in self.reopen().listdir("turns")
+                                                                   if self.reopen().load(r).get("status") == "proposed"])
+
+    def test_ooc_writes_the_finding_and_the_line_for_the_player(self):
+        from engine.paths import repo_root
+
+        path = repo_root() / "dev" / "achados.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Achados\n\n## Abertos\n", encoding="utf-8")
+        code, env = self.cli("ooc", str(self.reopen().root), "não há comando para o mapa político", "--expected", "um comando")
+        self.assertEqual(code, 0, env)
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("não há comando para o mapa político · esperado: um comando **[DEV]**", text)
+        self.assertTrue(env["data"]["ooc"].startswith("OOC: "))
+
+
 class SessionTest(SandboxCase):
     SUMMARY ="\n".join(f"{s}\n- algo\n" for s in memory.SUMMARY_SECTIONS)
 

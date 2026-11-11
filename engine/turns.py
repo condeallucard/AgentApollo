@@ -11,6 +11,7 @@ import argparse
 import contextlib
 import copy
 import difflib
+import itertools
 import json
 import os
 import re
@@ -184,12 +185,22 @@ def _flag_hint(parser: argparse.ArgumentParser, argv: list, message: str) -> str
     return f" ({argv[0]} aceita {' '.join(flags)}{'; ' + tips if tips else ''})"
 
 
+def piece_usage(piece: str) -> str:
+    """As linhas do PIECE_HELP do pedaço (a dele e as de continuação), para a recusa de sintaxe."""
+    lines = PIECE_HELP.splitlines()
+    k = next((i for i, line in enumerate(lines) if line.startswith(f"  {piece} ")), None)
+    if k is None:
+        return " (turn add --help)"
+    out = [lines[k], *itertools.takewhile(lambda x: x.startswith("      "), lines[k + 1:])]
+    return "\n   gramática:\n" + "\n".join(out)
+
+
 PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
-  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
+  npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_…|desejo --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
                                    --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
@@ -451,6 +462,12 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
             if isinstance(sheet, dict) and not c.exists(rel) else None
     if roll:
         sheet.setdefault("profile", {}).update(temperament=roll["temperament"], guard=roll["guard"])
+        if roll["temperament"] == "fetiche":
+            from .oracle import fetish_roll
+
+            kind = fetish_roll(c, rel.rsplit("/", 1)[-1].removesuffix(".json"))
+            if kind:
+                sheet["profile"]["fetish_kind"] = kind["fetish_kind"]
 
 
 def temperament_ops(c: Campaign, turn: dict) -> None:
@@ -478,6 +495,15 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
             why = f"dado do temperamento e da guarda ({roll['id']}; rules/social.json#npc_temperament)"
             ops += [{"by": "rules", "op": "set", "file": rel, "path": "profile.temperament", "value": roll["temperament"], "reason": why},
                     {"by": "rules", "op": "set", "file": rel, "path": "profile.guard", "value": roll["guard"], "reason": why}]
+        temper = (roll or {}).get("temperament") or prof.get("temperament")
+        if temper == "fetiche" and not prof.get("fetish_kind") and (rel, "profile.fetish_kind") not in mine \
+                and not any(o.get("file") == rel and o.get("path") == "profile.fetish_kind" for o in ops):
+            from .oracle import fetish_roll, intimate_history  # a de fetiche sem o tipo rola uma vez (leva 133)
+
+            kind = None if intimate_history(c, npc) else fetish_roll(c, npc)  # a que a mesa já mostrou: o Mestre grava
+            if kind:
+                ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.fetish_kind", "value": kind["fetish_kind"],
+                            "reason": f"dado do tipo de fetiche ({kind['id']}; rules/social.json#npc_temperament.fetishes)"})
 
 
 def temperament_lines(c: Campaign, turn: dict) -> list[str]:
@@ -1156,6 +1182,10 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         text = text if len(text) <= 80 else text[:77] + "…"
         try:
             a = parser.parse_args(argv)
+        except EngineError as exc:  # a gramática do pedaço vem junto: o Mestre ia ler o turns.py atrás dela (leva 133)
+            raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}{_flag_hint(parser, argv, exc.message)}; nada gravado"
+                                        f"{piece_usage(argv[0])}") from None
+        try:
             field, index, file = PIECES[a.piece](c, turn, a)
         except EngineError as exc:
             raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}{_flag_hint(parser, argv, exc.message)}; nada gravado") from None
@@ -1271,6 +1301,46 @@ def discard_turn(c: Campaign, ref: str) -> str:
     c.stage("campaign.json", meta)
     c.commit()
     return data.get("turn")
+
+
+def refuse_outside_edits(c: Campaign) -> None:
+    """O turn new recusa enquanto um arquivo de estado estiver diferente do que o último apply gravou (validate.STATE_SEAL)."""
+    from .validate import state_seal_issues
+
+    bad, cid = state_seal_issues(c), c.root.name
+    if bad:
+        raise EngineError("STATE_EDITED_OUTSIDE",
+                          f"{', '.join(bad)} mudou por fora do engine depois do último apply (AGENTS.md §4: o estado muda só pelo "
+                          f"engine). Restaure o arquivo (git checkout -- campaigns/{cid}/<arquivo>) e refaça a mudança com "
+                          f"`fix {cid} --ooc \"<pedido>\" <op>`; se a edição foi do autor, `fix {cid} --ooc \"<o que o autor "
+                          f"pediu>\" --adopt <arquivo>` a grava no ledger como está. O que o engine não sabe fazer vai ao "
+                          f"jogador como OOC (`ooc {cid} \"<o que falta>\"`), nunca no JSON à mão")
+
+
+def fix_now(c: Campaign, ooc: str, ops: list[list[str]], adopt: list[str] | None = None) -> dict:
+    """A correção pedida no OOC num comando só (leva 133): abre um meta.config, soma as ops, aplica e sela. Medido em 2026-11-11:
+    o Mestre gravou estado por fora do engine em 24 de 57 sessões de jogo do Claude e 19 de 46 do Codex, quase sempre a
+    correção do jogador (o corpo da ficha, o gancho do fio). Recusada, o turno é descartado e nada muda."""
+    from .apply import ValidationFailed, apply_turn
+
+    from .validate import state_seal_issues
+
+    if set(state_seal_issues(c)) - set(adopt or ()):  # o fix não lava a edição de fora: ela volta do git ou vai no --adopt
+        refuse_outside_edits(c)
+    if not ops and not adopt:
+        raise EngineError("BAD_PIECE", "fix sem op: fix <c> --ooc \"<pedido>\" set npc_x profile.build '\"…\"' (a gramática do op do turn add)")
+    tid, _ = new_turn(c, f"OOC: {ooc}", "meta.config")
+    try:
+        why = f"correção pedida no OOC: {ooc}" + (f"; adota como está a edição de fora em {', '.join(adopt)}" if adopt else "")
+        add_pieces(c, [["op", *o] + ([] if "--reason" in o else ["--reason", f"ooc: {ooc}"]) for o in ops]
+                   + [["set", "intent.summary", f"OOC: {ooc}"], ["set", "resolution", why]])
+        if adopt:  # o selo aceita o arquivo como está, e o porquê fica no registro selado do turno
+            rel = f"turns/{tid}.json"
+            c.write_now(rel, dict(c.load_copy(rel), adopt=list(adopt)))
+        return apply_turn(c, tid)
+    except (ValidationFailed, EngineError):
+        discard_turn(c, tid)
+        raise
 
 
 def reset_turn(c: Campaign, ref: str) -> str:

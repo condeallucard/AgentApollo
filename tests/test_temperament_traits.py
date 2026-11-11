@@ -146,15 +146,24 @@ class TemperamentTest(SandboxCase):
         sheet = character("npc_gerda", name="Gerda")
         sheet["profile"].pop("guard_line")
         sheet["profile"].pop("fetish")
-        res = self.born("npc_gerda", sheet, seq(3, 80))  # fetiche, reservada
+        sheet["profile"].pop("desire_line")
+        res = self.born("npc_gerda", sheet, seq(3, 80, 7))  # fetiche, reservada; o tipo 7 da lista (leva 133)
         self.assertIn("TEMPERAMENT_LINE", [e["code"] for e in res["pending"]])
+        kinds = list(self.reopen().universe.rules("social")["npc_temperament"]["fetishes"])
+        made = next(o for o in json.loads((self.reopen().root / "turns" / f"{next_turn_id(self.reopen())}.json").read_text(encoding="utf-8"))
+                    ["state_changes"] if o.get("op") == "create")
+        self.assertEqual(made["value"]["profile"]["fetish_kind"], kinds[6])  # o tipo é do dado, não do Mestre
         with self.assertRaises(ValidationFailed) as ctx:
             self.apply_pending()
-        self.assertIn("profile.guard_line", str(ctx.exception))
-        self.assertIn("profile.fetish", str(ctx.exception))
+        for need in ("profile.guard_line", "profile.fetish", "profile.desire_line"):
+            self.assertIn(need, str(ctx.exception))
         turns_mod.add_pieces(self.reopen(), [["op", "set", "npc_gerda", "profile.guard_line", json.dumps("reservada, guarda o fetiche até confiar")],
-                                             ["op", "set", "npc_gerda", "profile.fetish", json.dumps("ser vendada")]])
+                                             ["op", "set", "npc_gerda", "profile.fetish", json.dumps("a venda de linho do avental")],
+                                             ["op", "set", "npc_gerda", "profile.desire_line", json.dumps("pede a venda e espera")]])
         self.apply_pending()
+        self.assertIn(kinds[6], self.reopen().character("npc_gerda")["profile"]["fetish_kind"])
+        self.assert_refused("FETISH_ROLL_OVERRIDE", state_changes=[op("gm", "set", "entities/characters/npc_gerda.json",
+                                                                       "profile.fetish_kind", kinds[0])])
 
     def test_the_missing_line_is_charged_in_the_desire_scene_not_in_the_ooc(self):
         """O dado que saiu num turno meta (o OOC de mesa) não trava o OOC; a cena com desejo de quem ainda não tem a linha

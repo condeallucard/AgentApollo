@@ -387,9 +387,9 @@ def motive_refs(c: Campaign, npc: str) -> set[str]:
     linked = linked_npcs(c, npc)
     refs |= set(linked) | {f for f in linked.values() if f}
     pc = c.meta.get("player_character")
-    toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") \
-            or ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer"  # recado nº 35 do Designer
-    return refs | ({pc} if toward else set())
+    wants = ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") in WANTS_PC
+    toward = bond_with_pc(c, npc) is not None or st.get("stance_vs_pc") or wants  # recado nº 35 do Designer
+    return refs | ({pc} if toward else set()) | ({"desejo"} if wants else set())  # o desejo dela é motivo (leva 133)
 
 
 def scene_city(c: Campaign, near: str | None) -> str | None:
@@ -520,14 +520,24 @@ def ceiling_over(c: Campaign) -> tuple[list[int], int, int]:
     return loads, top, next((i for i, k in enumerate(loads) if k < top), len(loads))
 
 
+WANTS_PC = ("quer", "segura")  # rules/social.json#npc_interest.reading: as duas que querem o PC
 NOTHING = ("nada", "nada visível: o plano anda sem rastro que chegue ao PC agora")
+
+
+def move_weights(c: Campaign, npc: str) -> dict:
+    """Os pesos dos lances (rules/social.json#npc_initiative.moves); a NPC que quer o PC usa moves_if_wants_pc (leva 133)."""
+    ni = c.universe.rules("social").get("npc_initiative") or {}
+    weights = dict(ni.get("moves") or {})
+    if ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") == "quer":
+        weights.update(ni.get("moves_if_wants_pc") or {})
+    return weights
 
 
 def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str]:
     """O lance da iniciativa fora de cena, sorteado pelos pesos (rules/social.json#npc_initiative.moves) entre os que o estado
     do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)
     O lance que contraria o que o NPC quer cede ao próximo da lista (decisão do autor, 2026-10-23)."""
-    weights = (c.universe.rules("social").get("npc_initiative") or {}).get("moves") or {}
+    weights = move_weights(c, npc)
     moves = initiative_moves(c, npc, away)
     pool = [m for m in moves for _ in range(int(weights.get(m[0], 1)))]
     if not pool:

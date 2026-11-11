@@ -198,6 +198,19 @@ def temperament_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] 
                                         "guard": guard, "guard_table": table})
 
 
+def fetish_roll(c: Campaign, npc: str, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
+    """O tipo do fetiche pelo dado do engine (rules/social.json#npc_temperament.fetishes; leva 133), uma vez por NPC, no
+    dice/log (kind fetish). None: sem lista; {}: rolaria e não rolou (draw=False)."""
+    done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "fetish" and r.get("npc") == npc), None)
+    kinds = list((c.universe.rules("social").get("npc_temperament") or {}).get("fetishes") or {})
+    if done or not kinds:
+        return done
+    if not draw:
+        return {}
+    t = (dice_mod.roll(f"1d{len(kinds)}", rng=rng)["total"] - 1) % len(kinds) + 1
+    return dice_mod.append_log(c.root, {"kind": "fetish", "npc": npc, "expr": f"1d{len(kinds)}", "total": t, "fetish_kind": kinds[t - 1]})
+
+
 def demography_at(c: Campaign, lid: str | None) -> str | None:
     """O primeiro local da cadeia com pesos em rules/races.json#demography.weights, ou None."""
     weights = (c.universe.rules("races").get("demography") or {}).get("weights") or {}

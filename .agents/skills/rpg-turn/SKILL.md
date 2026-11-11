@@ -14,7 +14,7 @@ serve igual, depois de um parágrafo de "anteriormente".
 1. **Interpretar**: ator, alvo, método, objetivo. Comando de mesa (`/ficha`,
    `/skip`…) → `docs/player_guide.md`; consulta não gera turno. OOC
    (`/ooc`, `OOC:` ou inequívoco) → responda sem agir; correção muda só o
-   que cita. Ambiguidade que muda a consequência → uma pergunta só; senão, a
+   que cita, via `fix` (sem caminho: `ooc`). Ambiguidade que muda a consequência → uma pergunta só; senão, a
    leitura menos presunçosa da intenção declarada. Relevante (`AGENTS.md` §6)?
    Ação de cor → turno mínimo: `relevant: false`, só cena e menu.
 2. **Consultar** (só o necessário): `python3 -m engine status <c>`, as fichas

@@ -115,7 +115,7 @@ Os demais (`roll`, `oracle`, `cast`, `scale`, `train`, `attack`,
 `initiative`, `time advance`, `knows`, `domain`, `fame`, `narration`) estão
 na skill do assunto e em `python3 -m engine --help`. `--json` em qualquer
 comando devolve `{"ok","errors","warnings","data"}`. Com Python disponível,
-o estado muda só pelo engine, sem JSON editado à mão. Sem Python: siga
+o estado muda só pelo engine, nunca à mão. Sem Python: siga
 `gm/state_changes.md`, marque o turno `applied: manual` e rode `validate`
 quando houver Python.
 

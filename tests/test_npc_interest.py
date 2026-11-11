@@ -210,5 +210,71 @@ class TrajectoryAndTopicsTest(SandboxCase):
                   npc_decisions=[decide])
 
 
+class DesireShownTest(SandboxCase):
+    """Leva 133, decisão do autor de 2026-11-11 ('o desejo realmente não aparece, está muito comportado'): na dante, 5 das
+    46 decisões das NPCs com temperamento traziam o desejo. rules/social.json#npc_interest.desire_unshown_after (aviso),
+    #npc_temperament.shows (o 🫂) e #npc_initiative.moves_if_wants_pc (a procura)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"]["desire"] = {"attracted_to": ["m", "f"], "taste": "ruivas"}
+        c.write_now(PC_FILE, pc)
+        b = c.character("npc_bruno")
+        b["profile"].update(pc_interest="quer", temperament="libido_alta", guard="nenhuma", topics=["o moinho", "a colheita"])
+        b["profile"].pop("desire_line", None)
+        c.write_now("entities/characters/npc_bruno.json", b)
+        c.write_now("agent_state/npc_bruno.json", dict(c.load("agent_state/npc_bruno.json", {"npc": "npc_bruno"}),
+                                                       trajectory={"procura": "o PC no celeiro", "evita": "a mãe", "oferece": "o feno"}))
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_bruno"]))
+
+    def warns(self, motive=None) -> list[str]:
+        d = {"npc": "npc_bruno", "decision": "conversa", "uses_knowledge": [], "perceived": [], **({"motive": motive} if motive else {})}
+        return [w["code"] for w in self.play(npc_decisions=[d])["warnings"]]
+
+    def test_the_third_decision_without_desire_warns_and_the_desire_motive_resets(self):
+        self.assertNotIn("DESIRE_UNSHOWN", self.warns())
+        self.assertNotIn("DESIRE_UNSHOWN", self.warns())
+        self.assertIn("DESIRE_UNSHOWN", self.warns())
+        self.assertNotIn("DESIRE_UNSHOWN", self.warns(["desejo"]))
+        self.assertNotIn("DESIRE_UNSHOWN", self.warns())
+        c = self.reopen()  # quem só nota o PC não é cobrado
+        b = c.character("npc_bruno")
+        b["profile"]["pc_interest"] = "nota"
+        c.write_now("entities/characters/npc_bruno.json", b)
+        self.assertEqual([self.warns().count("DESIRE_UNSHOWN") for _ in range(3)], [0, 0, 0])
+
+    def test_the_card_says_what_the_desire_does_not_only_the_label(self):
+        from engine.memory import npc_lines
+
+        c = self.reopen()
+        block = "\n".join(npc_lines(c, [PC, "npc_bruno"]))
+        self.assertIn("💗 o desejo", block)
+        self.assertIn("--motive desejo", block)
+        shows = c.universe.rules("social")["npc_temperament"]["shows"]["libido_alta"]
+        self.assertIn(shows, block)  # sem a linha dela, o que o temperamento faz e o pedido de gravá-la
+        self.assertIn("grave profile.desire_line", block)
+        b = c.character("npc_bruno")
+        b["profile"]["desire_line"] = "chama o PC para o celeiro e diz por quê"
+        c.write_now("entities/characters/npc_bruno.json", b)
+        block = "\n".join(npc_lines(self.reopen(), [PC, "npc_bruno"]))
+        self.assertIn("chama o PC para o celeiro", block)
+        self.assertNotIn(shows, block)
+
+    def test_desire_is_a_motive_and_weights_the_seek(self):
+        from engine.world import motive_refs, move_weights
+
+        c = self.reopen()
+        self.assertIn("desejo", motive_refs(c, "npc_bruno"))
+        self.assertEqual(move_weights(c, "npc_bruno")["procura_pc"], 3)
+        b = c.character("npc_bruno")
+        b["profile"]["pc_interest"] = "nem_nota"
+        c.write_now("entities/characters/npc_bruno.json", b)
+        c = self.reopen()
+        self.assertNotIn("desejo", motive_refs(c, "npc_bruno"))
+        self.assertEqual(move_weights(c, "npc_bruno")["procura_pc"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

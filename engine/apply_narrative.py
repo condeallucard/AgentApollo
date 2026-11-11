@@ -51,7 +51,8 @@ def author_override(c: Campaign, turn: dict, o: dict, rep: Report, paths: tuple)
     allowed = {"profile.desire_match": list(social["pc_desire"]["bands"]),
                "profile.pc_interest": sorted(set(social["npc_interest"]["reading"].values())),
                "profile.temperament": list(social["npc_temperament"]["temperaments"]),
-               "profile.guard": list(social["npc_temperament"].get("guards") or {})}.get(o.get("path"))
+               "profile.guard": list(social["npc_temperament"].get("guards") or {}),
+               "profile.fetish_kind": list(social["npc_temperament"].get("fetishes") or {})}.get(o.get("path"))
     if allowed is None:
         return False
     if o.get("value") not in allowed:
@@ -176,8 +177,17 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: profile.temperament/guard {prof.get('temperament')!r}/{prof.get('guard')!r}, "
                                                        f"e o dado do engine deu {(r or {}).get('temperament')!r}/{(r or {}).get('guard')!r}: "
                                                        f"crie a ficha {how}")
-        elif author_override(c, turn, o, rep, TEMPER_PATHS):
+        elif author_override(c, turn, o, rep, TEMPER_PATHS + ("profile.fetish_kind",)):
             continue
+        elif o.get("path") == "profile.fetish_kind" and o.get("op") != "remove":
+            from .oracle import fetish_roll
+
+            r = fetish_roll(c, npc, draw=False)
+            shown = not r and intimate_history(c, npc) and value in ((rule.get("fetishes") or {}) if rule else {})
+            if (r or {}).get("fetish_kind") != value and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
+                rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
+                                                  f"que o turn new ou o turn add rolam na cena com o PC; o detalhe dela vai em "
+                                                  f"profile.fetish (rules/social.json#npc_temperament.fetishes)")
         elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
                 o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
             if not temperament_applies(c, c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
@@ -203,9 +213,12 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
     turno de jogo que grava os dois (recado nº 38 D4; o turn add deixa pendente o lote que acabou de rolar) e, no ponto de
     uso, na cena com desejo de quem ainda não os tem (o dado que saiu num turno meta, o OOC de mesa, não trava o OOC)."""
     def need(prof: dict) -> list[str]:
-        return (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
-                if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
-            + (["profile.fetish (qual)"] if prof.get("temperament") == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
+        return (["profile.desire_line (como o temperamento aparece nela, concreto, pelo shows, sem contradizer a personality)"]
+                if prof.get("temperament") and not str(prof.get("desire_line") or "").strip() else []) \
+            + (["profile.guard_line (como o temperamento aparece com a guarda: a tímida exibicionista)"]
+               if prof.get("guard") not in (None, "nenhuma") and not str(prof.get("guard_line") or "").strip() else []) \
+            + ([f"profile.fetish (o detalhe dela no tipo {prof.get('fetish_kind') or 'do dado'}, nunca o ofício nem o PC)"]
+               if prof.get("temperament") == "fetiche" and not str(prof.get("fetish") or "").strip() else [])
 
     intent = turn.get("intent") or {}
     rolled = [] if str(intent.get("type") or "").startswith("meta.") else [

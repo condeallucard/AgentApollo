@@ -1,5 +1,14 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
+## Mesas: leva 133 (desejo que aparece, sem JSON à mão; por colar na dante e na don_asura)
+
+```
+OOC: Leva 133 no engine. Sem retcon de evento. Pode travar: (1) o turn new recusa se um arquivo de estado foi mexido por fora do engine (STATE_EDITED_OUTSIDE); restaure do git e refaça com `fix`. (2) Toda NPC com temperamento precisa de profile.desire_line (como o temperamento aparece nela, concreto, sem contradizer a personalidade); a recusa TEMPERAMENT_LINE pede na cena com desejo: grave pelo `fix`.
+Correção pedida no OOC: `python3 -m engine fix <c> --ooc "<pedido>" set npc_x profile.campo '"valor"'`, um comando só, nunca o JSON à mão. O que o engine não sabe fazer: `python3 -m engine ooc <c> "<o que falta>"` e diga ao jogador a linha que ele devolve.
+Desejo: o 🫂 agora diz o que o temperamento faz em cena (a exibicionista mostra o corpo de propósito, não só a roupa fina; a libido alta propõe e toca primeiro). A NPC que quer o PC mostra o desejo, explícito, na medida da guarda, e a decisão movida por ele leva --motive desejo; 3 decisões seguidas em cena com o PC sem ele avisam DESIRE_UNSHOWN. O tipo do fetiche agora sai do dado (profile.fetish_kind, uma prática real); a NPC de fetiche que ainda não o tem rola na próxima cena com o PC, e profile.fetish passa a ser o detalhe dela dentro do tipo (reescreva pelo `fix`; o PC não é fetiche). A que já teve cena íntima não rola: grave o tipo pelo que a mesa mostrou.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## Mesas: marca de pele com tamanho e cor (achado da Beatriz, no main em 11/11; don_asura: entregue ao autor em 11/11; dante: por colar)
 
 ```

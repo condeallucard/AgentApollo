@@ -87,6 +87,7 @@ def _character(cid, kind, name, race, birth, base, hp, mana, location, disciplin
                     "stance": {"nao_suporta": f"quem mente para {cid} (teste)"},  # recado nº 35
                     # o dado do temperamento e da guarda pede a linha e o qual (TEMPERAMENT_LINE; recado nº 38 D)
                     "guard_line": f"como {cid} convive com a guarda (teste)", "fetish": f"o fetiche de {cid} (teste)",
+                    "desire_line": f"como o temperamento aparece em {cid} (teste)",
                     "earth_background": None, "wants": "", "wound": ""},
         "stats": {"attributes": base, "hp": {"current": hp, "max": hp},
                   "mana": {"current": mana[0], "max": mana[1], "category": "media"}, "ac": 10, "physical_milestones": 0},

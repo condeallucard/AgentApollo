@@ -59,6 +59,26 @@ def _check_gift_refusals(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                          f"'<limite:id|barreira:E…|resposta>|<o que negou>' (rules/origins.json#patron.gift.refused)")
 
 
+def desire_silence(c: Campaign, npc: str, upto: int) -> int:
+    """Quantas decisões seguidas, nos turnos aplicados mais novos, a NPC tomou em cena com o PC sem --motive desejo (para em
+    ``upto``; rules/social.json#npc_interest.desire_unshown_after, leva 133)."""
+    pc, n = c.meta.get("player_character"), 0
+    for rel in sorted(c.listdir("turns"), reverse=True):
+        t = c.load(rel)
+        present = (t.get("scene") or {}).get("present")  # sem a cena no registro, a decisão sem initiative é em cena
+        if t.get("status") != "applied" or (present is not None and pc not in present):
+            continue
+        for d in reversed(t.get("npc_decisions") or []):
+            if d.get("npc") != npc or (d.get("initiative") and present is not None and npc not in present):
+                continue
+            if "desejo" in [str(m) for m in d.get("motive") or []]:
+                return n
+            n += 1
+            if n >= upto:
+                return n
+    return n
+
+
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
@@ -129,6 +149,15 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                                              f"--checked na decisão (rules/social.json#npc_in_scene.review_days)")
         if d.get("checked"):
             state["wants_checked"] = end_abs
+        after = int((c.universe.rules("social").get("npc_interest") or {}).get("desire_unshown_after") or 0)
+        prof = ch.get("profile") or {}
+        if (after and prof.get("pc_interest") in ("quer", "segura") and c.meta.get("player_character") in present
+                and npc in present and "desejo" not in [str(m) for m in d.get("motive") or []]
+                and desire_silence(c, npc, after - 1) >= after - 1):
+            line = str(prof.get("desire_line") or "").strip() or "sem profile.desire_line: grave como o temperamento aparece nela"
+            rep.warn("DESIRE_UNSHOWN", f"{where}: {npc} quer o PC e decidiu {after} vezes seguidas em cena com ele sem o desejo: "
+                                       f"mostre-o nesta decisão, explícito (gesto, olhar, palavra, corpo), na medida da guarda, e "
+                                       f"cite --motive desejo; {line} (rules/social.json#npc_interest)")
         if d.get("stance"):  # a linha da profile.stance que move a decisão (rules/social.json#npc_stance; recado nº 35)
             line = ((c.load(f"entities/characters/{npc}.json", {}).get("profile") or {}).get("stance") or {}).get(d["stance"])
             if not line:

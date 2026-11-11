@@ -97,6 +97,7 @@ def cmd_validate(args) -> int:
 
 def cmd_turn_new(args) -> int:
     c = Campaign.open(args.campaign)
+    turns.refuse_outside_edits(c)
     if args.option is not None:
         args.input = turns.option_input(c, args.option, args.input or "")
     tid, existed = turns.new_turn(c, args.input or "", args.type or "")
@@ -252,6 +253,57 @@ def cmd_turn_add(args) -> int:
         text.append("🫂 Entram na cena (decida pelo que cada um quer e lembra; o K vai em --uses):")
         text += res["npcs_entering"]
     return _out(args, True, res, "\n".join(text), warnings=res["warnings"])
+
+
+def cmd_fix(args) -> int:
+    import shlex
+
+    c = Campaign.open(args.campaign)
+    rest, op = list(args.op), []
+    while rest:  # o REMAINDER engole as opções que vêm depois da campanha: --ooc, --adopt e --json saem daqui
+        x = rest.pop(0)
+        if x in ("--ooc", "--adopt") and rest:
+            value = rest.pop(0)
+            if x == "--ooc":
+                args.ooc = value
+            else:
+                args.adopt = (args.adopt or []) + [value]
+        elif x == "--json":
+            args.json = True
+        else:
+            op.append(x)
+    if not args.ooc:
+        raise EngineError("BAD_PIECE", "fix pede --ooc \"<o pedido do jogador, nas palavras dele>\"")
+    lines = [op] if op else [] if args.adopt else [shlex.split(line) for line in sys.stdin.read().splitlines()
+                                                    if line.strip() and not line.lstrip().startswith("#")]
+    try:
+        res = turns.fix_now(c, args.ooc, [x[1:] if x[:1] == ["op"] else x for x in lines], adopt=args.adopt)
+    except ValidationFailed as exc:
+        return _out(args, False, None, "❌ correção recusada; nada gravado (o turno meta foi descartado)", exc.report.errors, exc.report.warnings)
+    return _out(args, True, dict(res), f"✅ {res['turn']} (meta.config, OOC) aplicado → revisão {res['revision']}\n"
+                                       f"   arquivos: {', '.join(res['written'])}", warnings=res.get("warnings"))
+
+
+def cmd_ooc(args) -> int:
+    """O que o engine não sabe fazer: o achado [DEV] no fim de dev/achados.md e a linha de OOC para o jogador (leva 133: o
+    caminho curto no lugar do JSON à mão)."""
+    from datetime import date
+
+    from .paths import repo_root
+
+    c = Campaign.open(args.campaign)
+    rel = "dev/achados.md"
+    path = repo_root() / rel
+    if not path.exists():
+        raise EngineError("NO_FINDINGS_FILE", f"{rel} não existe: diga ao jogador em OOC e guarde o achado no fim da sessão")
+    turn = c.meta.get("current", {}).get("turn") or "—"
+    line = (f"- {date.today().isoformat()} · {c.root.name}/{turn} · {args.what.strip()}"
+            + (f" · esperado: {args.expected.strip()}" if args.expected else "") + " **[DEV]** (engine ooc)\n")
+    text = path.read_text(encoding="utf-8")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + ("" if text.endswith("\n") else "\n") + line)
+    ooc = f"OOC: o engine ainda não faz isto: {args.what.strip()}. Anotei para o Dev ({rel}); seguimos sem isso."
+    return _out(args, True, {"finding": line.strip(), "ooc": ooc}, f"📝 {rel}: achado anotado\n💬 diga ao jogador: {ooc}")
 
 
 def cmd_turn_discard(args) -> int:
@@ -691,6 +743,19 @@ def build_parser() -> argparse.ArgumentParser:
     trs.add_argument("--reason", required=True)
     trs.add_argument("--json", action="store_true")
     trs.set_defaults(func=cmd_turn_reseal)
+
+    sp = add("fix", cmd_fix, "correção pedida no OOC num comando só: abre, aplica e sela um meta.config (nunca o JSON à mão)")
+    sp.add_argument("campaign")
+    sp.add_argument("--ooc", help="o pedido do jogador, nas palavras dele (obrigatório)")
+    sp.add_argument("--adopt", action="append", help="arquivo de estado editado por fora pelo autor: o selo o aceita como está "
+                                                     "(STATE_EDITED_OUTSIDE), e o porquê fica no turno")
+    sp.add_argument("op", nargs=argparse.REMAINDER, help="<set|inc|append|merge|remove|create> <alvo> [caminho] [valor], a gramática "
+                                                         "do op do turn add; sem ele, uma op por linha da entrada")
+
+    sp = add("ooc", cmd_ooc, "o que o engine não sabe fazer: anota o achado [DEV] e dá a linha de OOC ao jogador (nunca o JSON à mão)")
+    sp.add_argument("campaign")
+    sp.add_argument("what", help="o que faltou, numa frase")
+    sp.add_argument("--expected", help="o que se esperava")
 
     sp = add("apply", cmd_apply, "validar e aplicar um turno")
     sp.add_argument("campaign")
