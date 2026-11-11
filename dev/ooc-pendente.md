@@ -2,6 +2,12 @@
 
 > 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
+## Mesas: leva 129 (proposto; só usar após revisão e integração da branch)
+
+```
+OOC: após a revisão e integração da leva 129, use caminhos relativos à campanha nas operações de estado: caminhos com drive Windows passam a ser recusados com PATH_ESCAPE. Citações de NPC somente nas linhas 🔮/⚙️/🎲, como nas opções do menu, deixam de contar como aparição; continue registrando aparições reais na prosa e nos eventos. Isso também vale para o patrono. A correção vale daqui em diante, sem alterar os registros anteriores. A resolução da raiz fica em cache, acompanhando RPG_ROOT e o diretório atual quando necessário, sem mudança de regras. O fluxo do Dev está em dev/fluxo-da-leva.md. Siga a cena de onde está e sirva o menu em aberto igual.
+```
+
 ## don_asura: leva 128 (para a Sessão-Don)
 
 ```

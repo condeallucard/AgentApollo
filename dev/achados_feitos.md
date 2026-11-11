@@ -4,6 +4,46 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 129 · implementação `ce038a2f`, branch `dev/leva129`, aguardando revisão; sem merge nem push.
+Suíte completa executada uma vez: 881 testes em 626,345 s, OK (1 ignorado: rolador POSIX, sem `sh`).
+Os três arquivos afetados passaram (109 testes); os arquivos antigos foram restaurados temporariamente para
+confirmar a regressão. `validate` das campanhas reais, com escrita bloqueada durante a consulta: dante e don
+sem erros, respectivamente 7 e 11 avisos existentes. Nenhum estado de campanha alterado.
+
+- 2026-11-11 · revisão Dev · **[DEV] P2, validação global repetida por lote — avaliado, não se faz agora (leva 129).**
+  A resolução repetida da raiz, parte barata, foi corrigida em `ce038a2f`. Compartilhar trabalho dentro da
+  transação é refatoração maior, perto da detecção de adulteração; fica fora do escopo autorizado.
+- 2026-11-11 · revisão Dev · **[DEV] P2, log de dados — avaliado, não se faz agora (leva 129).**
+  Cerca de 95 KiB na dante, milissegundos por leitura e sem evidência de gargalo dominante. Não se mudou
+  o formato, a leitura nem a gravação do log. Decisão de escopo do autor, fechamento da leva de `ce038a2f`.
+- 2026-11-11 · revisão Dev · **[DEV] P3, leitura estrita para auditoria — avaliado, não se faz agora (leva 129).**
+  Terminar o commit interrompido ao abrir a campanha é o comportamento correto por design. Nenhum modo
+  ou opção novos; recuperação preservada. Decisão de escopo do autor, fechamento da leva de `ce038a2f`.
+- 2026-11-11 · revisão Dev · **[DEV] P1, drive Windows escapava da campanha — resolvido na leva 129, `ce038a2f`.**
+  `safe_rel` recusa drive ou âncora Windows com `PATH_ESCAPE`, inclusive em host Unix. UNC segue recusado,
+  relativos com as duas barras seguem aceitos; links simbólicos ficaram fora. O teste
+  `PathSafetyTest.test_windows_drives_and_anchors_cannot_escape_the_campaign` falhou no código antigo
+  para os três drives do recado e passou no novo; o caso de relativos passou antes e depois.
+- 2026-11-11 · revisão Dev · **[DEV] P2, raiz resolvida em cada acesso — resolvido na leva 129, `ce038a2f`.**
+  Cache limitado por `RPG_ROOT` atual e, se relativo, pelo cwd. O teste
+  `WorkspaceIsolationTest.test_repo_root_resolves_once_for_the_same_environment` falhou antes
+  (3 resoluções em vez de 1) e passou depois. Os casos de troca/remoção de RPG_ROOT e troca de cwd
+  passaram nos dois códigos. Medição exploratória em cópias congeladas das campanhas (revisões 264 e 29),
+  Python 3.14/Windows: mediana de 3 validações após aquecimento, dante **1,0156 → 0,6233 s**;
+  don **0,2217 → 0,1292 s**. Erros e avisos foram comparados integralmente e são idênticos nas duas.
+  É medição da validação, não do turno inteiro; sem índices ou refatoração da transação.
+- 2026-11-11 · don_asura/T000026 · **[DEV] citação no oráculo virava aparição — resolvido na leva 129, `ce038a2f`.**
+  `_said` separa prosa de menu e linhas 🔮/⚙️/🎲, inclusive com marcação Markdown; `_menu_only` usa essa
+  separação e preserva o precedente dos eventos. A detecção implícita do patrono usa o mesmo filtro.
+  `BondPersonTest.test_roll_line_mention_is_not_an_appearance` e
+  `CreationStateTest.test_quiet_patron_named_in_prose_appears` falharam com os arquivos antigos restaurados
+  e passaram no novo. Os casos positivos de prosa e evento continuam registrando aparição. Uma frase
+  atualizou `docs/state_format.md`, no trecho de `mentions`. Sem retcon dos registros anteriores; OOC proposto guardado.
+- 2026-11-11 · revisão Dev · **[DEV] P3, fluxo em memória externa — resolvido na leva 129, `ce038a2f`.**
+  `dev/fluxo-da-leva.md` é a referência autoritativa, agnóstica, com os 14 passos do recado; o handoff aponta
+  para ela. Conferência documental: referência ausente no texto antigo, arquivo e ponteiro resolvidos no
+  novo; conteúdo revisado passo a passo. Não se criou teste unitário que só repetisse o texto.
+
 - 2026-11-10 · don_asura T000014–T000016 · **[DEV] o Grande Sábio mais negava do que fazia** · **leva 128**. Medido: 5 «Negativo»
   em 3 pedidos e nenhum dado rolado em 16 turnos, então não era sorte nem prosa. Três causas: o `turn new` entregava a voz dele
   e não os poderes (a ficha do PC ficava fora da saída); valiam as réguas de deus de fora (`intervention`, `knows`, «poder novo
