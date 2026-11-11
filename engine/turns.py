@@ -191,6 +191,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_… --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
+                                   --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)
   know <quem> <crença> --source …  --about --via --confidence --secret --false --fact --label <rótulo> (o npc cita @<rótulo>)
                                    --event E… (o que viu) --limit <portador>:<traço>:<limite> (o fato de UM limite de poder de outra obra)
                                    retirar (só meta.retcon): set knowledge_changes '{"holder": "npc_x", "retract": "K…", "reason": "retcon:<motivo>"}' --append
@@ -240,6 +241,7 @@ def piece_parser() -> argparse.ArgumentParser:
     for flag in ("--uses", "--perceived", "--agent-state", "--fulfills", "--motive", "--keeps"):
         n.add_argument(flag)
     n.add_argument("--stance", choices=("admira", "nao_suporta", "teme"))
+    n.add_argument("--refused", action="append")
     n.add_argument("--initiative", action="store_true")
     n.add_argument("--consent", action="store_true")
     n.add_argument("--checked", action="store_true")
@@ -667,6 +669,8 @@ def _npc(c: Campaign, turn: dict, a) -> tuple:
         d["fulfills"] = a.fulfills
     if a.agent_state:
         d["agent_state"] = _obj(a.agent_state, "--agent-state")
+    if a.refused:
+        d["refused"] = [dict(zip(("basis", "what"), (p.strip() for p in r.split("|", 1)))) for r in a.refused]
     turn.setdefault("npc_decisions", []).append(d)
     return "npc_decisions", len(turn["npc_decisions"]) - 1, None
 

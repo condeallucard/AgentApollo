@@ -210,6 +210,7 @@ class RecapTest(SandboxCase):
         meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
         meta["config"].update(checkpoint_turns=0, checkpoint_kb=1)
         (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self.play()  # depois da sessão zero, que não pesa
         self.play(intent={"type": "meta.config"}, player_input="", resolution="x" * 1500)
         line = memory.checkpoint_line(self.reopen()) or ""
         self.assertIn("KB de turno (teto 1, config.checkpoint_kb)", line)

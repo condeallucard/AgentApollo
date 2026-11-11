@@ -1,0 +1,100 @@
+"""Patrono que é Dádiva Suprema (rules/origins.json#patron.gift; achado don_asura T000014–T000016) e os três achados da leva."""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine import memory, rules as R, world
+
+PCF = "entities/characters/pc_ana.json" if PC == "pc_ana" else f"entities/characters/{PC}.json"
+PATRON = {"id": "npc_patrono", "name": "P", "domain": "d", "personality": "p", "why_this_soul": "w",
+          "presence": "presente", "counterpart": "graca_livre", "intervention": "i",
+          "gift": "dom", "refusal_words": ["Negativo"]}
+BG = {"previous_life": "x", "profile": "generalista", "domains": ["tudo"]}
+TRAIT = {"id": "dom", "kind": "supreme", "name": "Dom Vivo", "effect": "analisa tudo",
+         "mechanics": {"gift_limits": {"pensamento": "não lê pensamento literal"}}}
+
+
+class GiftTest(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "creation.patron"},
+                  config={"origin": "reincarnated_with_patron", "background": BG, "patron": PATRON, "supreme_gifts": ["dom"]},
+                  state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
+                                 op("rules", "set", PCF, "profile.origin", "reincarnated"),
+                                 op("rules", "append", PCF, "abilities.traits", TRAIT)])
+
+    def said(self, refused=None, narrative="— Negativo. Isso não."):
+        d = {"npc": "npc_patrono", "decision": "nega", "uses_knowledge": []}
+        return dict(intent={"type": "social.patron"}, narrative=narrative,
+                    npc_decisions=[dict(d, refused=refused) if refused else d])
+
+    def test_the_card_shows_powers_and_limits(self):
+        c = self.reopen()
+        card = R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC))
+        self.assertIn("analisa tudo", card)
+        self.assertIn("não lê pensamento literal", card)
+        self.assertIn("sem dado", card)
+
+    def test_refusal_without_basis_is_refused(self):
+        self.assert_refused("PATRON_GIFT_REFUSAL", **self.said())
+
+    def test_refusal_with_unknown_limit_is_refused(self):
+        self.assert_refused("PATRON_GIFT_REFUSAL", **self.said([{"basis": "limite:inventado", "what": "x"}]))
+
+    def test_refusal_on_written_limit_passes(self):
+        self.play(**self.said([{"basis": "limite:pensamento", "what": "ler o pensamento"}]))
+
+    def test_factual_no_passes(self):
+        self.play(**self.said([{"basis": "resposta", "what": "ela não está na sala"}]))
+
+    def test_it_knows_what_the_pc_knows(self):
+        self.play(intent={"type": "social.talk"}, knowledge_changes=[{"holder": PC, "item": {"belief": "Bruno é o irmão", "about": [PC], "source": "deduced"}}])
+        c = self.reopen()
+        kid = json.loads((c.root / f"knowledge/{PC}.json").read_text(encoding="utf-8"))["items"][-1]["id"]
+        self.play(intent={"type": "social.patron"}, npc_decisions=[{"npc": "npc_patrono", "decision": "reconhece", "uses_knowledge": [kid]}])
+
+    def test_what_it_learns_enters_ready(self):
+        power = {"name": "Magia Mental", "discipline": "heranca", "stage": "total", "effect": "e", "anchor": "dom"}
+        self.play(intent={"type": "social.patron"}, state_changes=[op("rules", "set", PCF, "abilities.heritage", [power])])
+        self.assertEqual(self.reopen().character(PC)["abilities"]["heritage"][-1]["stage"], "total")
+
+    def test_gift_must_be_a_supreme_gift_of_the_pc(self):
+        self.assert_refused("PATRON_GIFT", intent={"type": "meta.config"}, config={"patron": dict(PATRON, gift="outro")})
+
+
+class NoGiftTest(SandboxCase):
+    def test_without_gift_nothing_changes(self):
+        c = self.reopen()
+        self.assertIsNone(R.gift_ruler(c.universe, None, c.character(PC)))
+
+
+class FindingsTest(SandboxCase):
+    def test_session_zero_does_not_weigh(self):
+        meta = json.loads((self.c.root / "campaign.json").read_text(encoding="utf-8"))
+        meta["config"].update(checkpoint_turns=0, checkpoint_kb=1)
+        (self.c.root / "campaign.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        self.play(intent={"type": "creation.world"}, player_input="", resolution="x" * 3000)
+        self.play(intent={"type": "meta.retcon"}, player_input="", resolution="x" * 3000)
+        self.assertIsNone(memory.checkpoint_line(self.reopen()))
+
+    def test_voice_adjective_is_not_a_tie(self):
+        gus = character("npc_gus", name="Gus")
+        gus["profile"]["voice"] = "Clara e cortante"
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("gm", "entities/characters/npc_clara.json", character("npc_clara", name="Clara")),
+            create("gm", "entities/characters/npc_gus.json", gus)])
+        self.assertNotIn("npc_clara", world.unrecorded_ties(self.reopen(), "npc_gus"))
+
+    def test_moving_without_situation_does_not_keep_the_old_place(self):
+        self.play(scene={"location": "loc_mundo_seis_faces", "situation": "o banho de mármore"})
+        self.play(narrative="O corredor está frio.", scene={"location": "loc_outro"},
+                  state_changes=[create("gm", "world/locations/loc_outro.json", {"id": "loc_outro", "name": "Outro"})])
+        self.assertNotIn("banho", self.reopen().load("scene.json")["situation"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -367,7 +367,9 @@ def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
             if w[:1].isupper() and len(w) >= 3 and w.lower() not in hon:
                 owners.setdefault(w, set()).add(cid)
     st = c.load(f"agent_state/{npc}.json", {})
-    text = json.dumps([{k: v for k, v in ((chars.get(npc) or {}).get("profile") or {}).items() if k not in ("name", "aliases")},
+    # a voz descreve, não cita laço: «Clara e cortante» não é a NPC Clara (don_asura T000014)
+    text = json.dumps([{k: v for k, v in ((chars.get(npc) or {}).get("profile") or {}).items()
+                        if k not in ("name", "aliases", "voice")},
                        st.get("goals"), st.get("plan"), st.get("intentions")], ensure_ascii=False)
     cited = {cid for w, who in owners.items() if len(who) == 1 and re.search(rf"\b{re.escape(w)}\b", text) for cid in who}
     cited |= {cid for cid in chars if cid in text}

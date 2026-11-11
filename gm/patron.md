@@ -79,4 +79,9 @@ Registro (`campaign.json#config.patron`, conferido pelo engine):
 - Bênção **Proteção do Patrono** (XI-4): 1x por arco anula um golpe que
   mataria; o investidor silencia por meses, o de graça livre não.
 
+## Patrono que é Dádiva Suprema
+
+Com `config.patron.gift`, as réguas acima dão lugar à régua 🧠
+(`rules/origins.json#patron.gift`).
+
 Turno típico: skill `rpg-patron`, item 4.

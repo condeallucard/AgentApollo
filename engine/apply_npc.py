@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from . import rules as R
 from .campaign import Campaign
 from .errors import Report
 from .knowledge import knowledge_ids, knowledge_of, who_knows
@@ -38,12 +39,37 @@ def npc_moved(turn: dict, d: dict) -> bool:
         for o in turn.get("state_changes", []) or [])
 
 
+def _check_gift_refusals(c: Campaign, turn: dict, rep: Report, event_ids: list[str], patron: dict, gift: dict) -> None:
+    """A dádiva viva só nega por limite escrito, barreira gravada ou resposta de fato (rules/origins.json#patron.gift.refused).
+    shortcut: conta as palavras de patron.refusal_words na prosa toda, sem saber quem falou; basta para o rótulo próprio dele."""
+    if str((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+    limits = R.trait_mechanics(c.universe, gift).get("gift_limits") or {}
+    refused = [r for d in turn.get("npc_decisions") or [] if d.get("npc") == patron["id"] for r in d.get("refused") or []]
+    for r in refused:
+        kind, _, ref = str(r.get("basis") or "").partition(":")
+        if not r.get("what") or not (kind == "resposta" or kind == "limite" and ref in limits
+                                     or kind == "barreira" and _resolve_event(turn, ref, event_ids, c) is not None):
+            rep.error("PATRON_GIFT_REFUSAL", f"refused {r!r}: {{basis: limite:<id de gift_limits>|barreira:<E…|@n>|resposta, what: <o que negou>}} "
+                                             f"(rules/origins.json#patron.gift.refused)")
+    said = sum(len(re.findall(rf"(?<!\w){re.escape(w)}(?!\w)", turn.get("narrative") or "")) for w in patron.get("refusal_words") or [])
+    if said > len(refused):
+        rep.error("PATRON_GIFT_REFUSAL", f"{patron.get('name')} nega {said} vez(es) na prosa e {len(refused)} negativa(s) têm base: o que a ficha "
+                                         f"dá sai sem dado e sem marco; a que for de verdade vai em npc --refused "
+                                         f"'<limite:id|barreira:E…|resposta>|<o que negou>' (rules/origins.json#patron.gift.refused)")
+
+
 def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[str], end_abs: int,
                          k_index: dict[int, str]) -> None:
     static_after = int((c.universe.rules("social").get("npc_in_scene") or {}).get("static_after") or 0)
     present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
     seen = set(c.load("scene.json", {}).get("present") or [])  # a cena do turn new (o scene.json muda depois, no _apply_scene)
     remembered_by: dict[str, list[dict]] | None = None  # as lembranças do bloco 🫂, só se alguém em cena decidir sem citar
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = R.patron_gift(c.character(c.meta.get("player_character") or ""), patron)
+    gift_id = patron.get("id") if gift else None
+    if gift:
+        _check_gift_refusals(c, turn, rep, event_ids, patron, gift)
     for i, d in enumerate(turn.get("npc_decisions", []) or []):
         where = f"npc_decisions[{i}]"
         npc = d.get("npc")
@@ -60,6 +86,8 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             uses.append(k_index[int(m.group(1))] if m else kid)
         d["uses_knowledge"] = uses
         known = knowledge_ids(c, npc)
+        if npc == gift_id:  # a dádiva viva sabe o que o PC sabe (rules/origins.json#patron.gift)
+            known = set(known) | set(knowledge_ids(c, c.meta.get("player_character")))
         for kid in uses:
             if kid not in known:
                 # medido: o K era de outro ou era o id que o próprio turno ia dar

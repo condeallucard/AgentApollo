@@ -297,6 +297,26 @@ def patron_ruler(u: Universe, patron: dict | None) -> str | None:
     return f"patrono {patron.get('name')} ({patron.get('presence')}): {form}" if form else None
 
 
+def patron_gift(ch: dict | None, patron: dict | None) -> dict | None:
+    """O traço do PC que É o patrono (config.patron.gift; rules/origins.json#patron.gift)."""
+    gid = (patron or {}).get("gift") if isinstance(patron, dict) else None
+    traits = ((ch or {}).get("abilities") or {}).get("traits") or []
+    return next((t for t in traits if isinstance(t, dict) and t.get("id") == gid), None) if gid else None
+
+
+def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
+    """O que a dádiva viva faz, a cada turno: sem isto o Mestre só recebia a voz dela (don_asura T000014–T000016)."""
+    t = patron_gift(ch, patron)
+    if t is None:
+        return None
+    anchored = [p.get("name") for p in (ch.get("abilities") or {}).get("heritage") or [] if p.get("anchor") == t["id"]]
+    limits = trait_mechanics(u, t).get("gift_limits") or {}
+    return (f"{t.get('name')} (o patrono é este poder do PC): {t.get('effect')}"
+            + (f" · ancorados: {', '.join(anchored)}" if anchored else "")
+            + (" · ainda não faz: " + "; ".join(f"{k}: {v}" for k, v in limits.items()) if limits else "")
+            + f" — {u.rules('origins')['patron']['gift']['card']}")
+
+
 def soul_ruler(u: Universe, background: dict | None) -> str | None:
     """Voz do PC cuja alma era um personagem de outra obra (rules/origins.json#existing_character_paths.soul_echo)."""
     soul = (background or {}).get("soul")

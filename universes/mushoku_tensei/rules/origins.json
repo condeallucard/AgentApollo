@@ -203,6 +203,7 @@
       "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt", "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
       "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch", "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
       "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits",
+      "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift; a negativa cita limite:<id>)",
       "memorize_on_sight": "true: grimório (origins.json#grimoire)",
       "memorize_unseen": "true: o grimório guarda também o que foi rápido, escondido, interrompido ou ia sair (origins.json#grimoire.unseen)",
       "understood_control_immune": "true: controle já entendido não afeta (origins.json#grimoire.control)",
@@ -523,6 +524,12 @@
       "sees": "tudo o que tem mana dentro da atenção dele (onde o PC está e o que ele olhou), na hora, como os Seis Olhos: nada aparece depois",
       "never": "não mente; não lê mente que não escolheu ler (ler é escolha dele, com custo ou motivo); não conhece o futuro",
       "not_knowing": "'não sei' só como escolha de personalidade com motivo verdadeiro (provocar, ensinar, não interferir), nunca ignorância do que estava à vista dele"
+    },
+    "gift": {
+      "source": "rpg_adaptation, decisão do autor 2026-11-10 (achado don_asura T000014–T000016: o Grande Sábio, patrono e Dádiva Suprema, disse Negativo 5 vezes em 3 pedidos e não reconheceu o irmão do PC, sem nenhum dado rolado; o Mestre recebia a voz dele e não os poderes, e aplicava as réguas de deus de fora)",
+      "what": "config.patron.gift = id de um traço do PC listado em config.supreme_gifts: o patrono É esse poder, vive no PC e age com a mana dele (PATRON_GIFT). config.patron.refusal_words = as palavras com que ele nega, que o apply conta na prosa",
+      "card": "o que está aqui sai sem dado, sem marco e sem as réguas de deus de fora (intervention, knows, asked_blessings), e age com a mana do PC. Sabe tudo o que o PC viveu, antes da mesa também: reconhece pela voz e pela mana quem ele conheceu, e o K do PC vale em --uses. O que ele analisa o PC aprende na hora: grave em abilities.heritage com anchor neste traço, sem treino. Magia ou técnica que a vida do PC justifica não se nega por faltar na ficha: grave e entregue. Negativa só com npc --refused '<limite:id|barreira:E…|resposta>|<o que negou>'",
+      "refused": "npc_decisions[].refused = [{basis, what}]; basis: limite:<id de mechanics.gift_limits>, barreira:<E…|@n> (a barreira gravada no estado) ou resposta (o não é o fato perguntado, não uma falha). Cada palavra de refusal_words na prosa pede uma entrada, ou o apply recusa (PATRON_GIFT_REFUSAL)"
     },
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
     "knows_dragon_god": false,

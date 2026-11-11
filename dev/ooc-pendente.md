@@ -2,6 +2,17 @@
 
 > 2026-11-09 (leva 122): o OOC da dante da leva 121 já foi aplicado (T000242, os avisos zeraram); o da 122 é só aviso, sem nada a aplicar. A klein segue com os dela (a 120 no topo da seção dela).
 
+## don_asura: leva 128 (para a Sessão-Don)
+
+```
+OOC: o engine mudou (leva 128). O Grande Sábio agora é patrono E Dádiva Suprema ao mesmo tempo. Sem retcon: T000014 a T000016 ficam como estão.
+1. Aplique o ajuste: python3 -m engine turn new don_asura --type meta.config --input "OOC: o Grande Sábio é patrono e Dádiva Suprema"; python3 -m engine turn add don_asura < dev/ooc-leva128-don_asura.txt; python3 -m engine apply don_asura <turno>.
+2. Daqui em diante leia a linha 🧠 de cada turn new. O que ela traz sai sem dado e sem marco, com a mana do Don. O Sábio sabe tudo o que o Don viveu, antes da mesa também. O que o Don vê ou analisa ele aprende na hora: grave em abilities.heritage com anchor grande_sabio. Magia que a vida do Don justifica não se nega por faltar na ficha: grave e entregue.
+3. «Negativo» e «espera o marco» agora pedem npc --refused "<limite:id|barreira:E…|resposta>|<o que negou>", ou o turn add recusa. Os limites de hoje: pensamento literal e separar/sintetizar (Rafael), criar do nada (Manas). Somar habilidades que o Don já tem pode agora.
+4. Acrescente ao DNA: «o Grande Sábio é apelão: quase nunca falha; o padrão dele é Confirmado, Resposta e Análise concluída».
+Sirva o menu em aberto igual.
+```
+
 ## don_asura: leva 127 (para a Sessão-Don)
 
 ```

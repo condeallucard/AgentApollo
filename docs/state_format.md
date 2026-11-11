@@ -463,6 +463,10 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - **Patrono** (SM XI-3): o personagem de `config.patron.id` dispensa
   `profile.race` (o Deus Exterior não está em `rules/races.json`); se
   houver, é texto livre e não gera `UNKNOWN_RACE`.
+- **Dádiva viva** (`rules/origins.json#patron.gift`): `config.patron.gift` = id de um
+  traço do PC em `config.supreme_gifts` (`PATRON_GIFT`); `config.patron.refusal_words`;
+  no traço, `mechanics.gift_limits` = `{id: texto}`; `npc_decisions[].refused` =
+  `[{basis, what}]` (`PATRON_GIFT_REFUSAL`).
 - **Monstro** (SM §35, §45): bloco `monster` no lugar de `profile.race`
   (que pode ser `null`):
   `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`.

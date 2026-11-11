@@ -119,6 +119,9 @@ def cmd_turn_new(args) -> int:
     patron = None if offstage else R.patron_ruler(c.universe, cfg.get("patron"))
     if patron:  # a forma do patrono também a cada turno: o DNA só é lido no início da sessão (achado klein_caelwyn T000089)
         text += f"\n🌌 Régua do {patron}"
+    gift = None if offstage else R.gift_ruler(c.universe, cfg.get("patron"), pc)
+    if gift:
+        text += f"\n🧠 Dádiva viva: {gift}"
     soul = None if offstage else R.soul_ruler(c.universe, cfg.get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"

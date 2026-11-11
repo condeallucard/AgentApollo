@@ -116,9 +116,10 @@ def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, afte
     stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
     old = {p.get("name"): p.get("stage") for p in (before.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict)}
     tiers = {r.split(":")[1] for r in reasons if r.startswith("marco:") and r.count(":") >= 2 and r.split(":", 2)[2]}
+    gift = (R.patron_gift(after, (c.meta.get("config") or {}).get("patron")) or {}).get("id")
     for p in (after.get("abilities") or {}).get("heritage", []) or []:
         new = p.get("stage") if isinstance(p, dict) else None
-        if new not in RELEASES:
+        if new not in RELEASES or gift and p.get("anchor") == gift and p.get("name") not in old:  # o que a dádiva viva aprende entra pronto
             continue
         prev = old.get(p.get("name"), "contida")
         if RELEASES.index(new) > RELEASES.index(prev if prev in RELEASES else "contida"):

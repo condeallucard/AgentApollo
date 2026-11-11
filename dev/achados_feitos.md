@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+- 2026-11-10 · don_asura T000014–T000016 · **[DEV] o Grande Sábio mais negava do que fazia** · **leva 128**. Medido: 5 «Negativo»
+  em 3 pedidos e nenhum dado rolado em 16 turnos, então não era sorte nem prosa. Três causas: o `turn new` entregava a voz dele
+  e não os poderes (a ficha do PC ficava fora da saída); valiam as réguas de deus de fora (`intervention`, `knows`, «poder novo
+  espera o marco»), feitas para quem não é parte do PC; e, conduzido como NPC, ele só sabia o que testemunhou desde o T000001,
+  por isso não reconheceu o irmão com quem o Don cresceu. Agora, agnóstico: `config.patron.gift`, régua 🧠 no `turn new` e no
+  `recap`, o K do PC vale para ele, o que ele ensina entra em `abilities.heritage` sem `RELEASE_UNLOCK`, e negativa exige
+  `npc --refused` (`PATRON_GIFT_REFUSAL`). Decisões do autor: escada Sábio (analisa, aprende, soma) → Rafael (pensamento, separa e
+  sintetiza) → Ciel (cria e reescreve), sem retcon. Fontes: Great Sage e Raphael na wiki de Tensura, Rimuru na VS Battles (Power
+  Mimicry, Charm), core clues do GUMSHOE. Testes em `test_dadiva_viva.py`. Simulado numa cópia da don_asura. Suíte: 874.
+- 2026-11-10 · don_asura T000007 · **[DEV] o ⏳ pedia chat novo no primeiro turno** · **leva 128**. A sessão zero (a sequência inicial
+  de `creation.*` e `meta.*`) não pesa mais em `checkpoint_line`.
+- 2026-11-10 · don_asura T000014 · **[DEV] `unrecorded_ties` casava «Clara e cortante» com a NPC Clara** · **leva 128**. `profile.voice`
+  saiu do texto lido. Medido nas 3 mesas: de 14 laços citados para 13, e o único perdido é esse falso.
+- 2026-11-10 · don_asura T000013 · **[DEV] `scene.situation` ficava do lugar anterior** · **leva 128**. Troca de local sem `situation`
+  novo grava a última imagem do turno como situação, e o `recap` não apresenta mais o lugar velho como presente.
 - 2026-11-10 · don_asura T000011 · **[DEV] `retomar` quebrava com `op set relationships/<npc> edges <lista>`** · **leva
   127**. O `session_review` supunha que o `set` de `edges` trazia uma aresta só (dict); o T000011 gravou a lista inteira
   (Flora e Nora), o apply aceitou e o `retomar` caía em `AttributeError` depois de escrever o cursor. Agora a lista com a

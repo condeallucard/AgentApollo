@@ -25,4 +25,5 @@ Protocolo: `gm/patron.md` (SM XI-3). Dados: `campaign.json#config.patron`.
    `mentions` com o id dele (registra a aparição); bênção grande ou de
    marco → `append abilities.traits` do PC com `last_relevant_turn`; milagre do
    investidor → registre o custo no estado dele.
-5. Aplique (`engine apply`) e só então narre.
+5. **Dádiva viva**: vale a régua 🧠 (`gm/patron.md`).
+6. Aplique (`engine apply`) e só então narre.

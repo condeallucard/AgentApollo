@@ -62,7 +62,7 @@ PIECE_KEYS = {
                "fame_settled", "retract", "reason", "weight"),
     "knowledge_changes": ("holder", "item", "retract", "reason", "label", "group"),
     "npc_decisions": ("npc", "decision", "uses_knowledge", "perceived", "agent_state", "checked", "motive", "initiative", "keeps",
-                      "consent", "stance", "fulfills"),
+                      "consent", "stance", "fulfills", "refused"),
     "state_changes": ("by", "op", "file", "path", "value", "reason", "match"),
 }
 KNOWLEDGE_ITEM_KEYS = ("belief", "about", "source", "confidence", "via", "fact", "event", "limit", "secret", "accurate", "domain")
@@ -638,6 +638,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
 def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     scene = c.load_copy("scene.json", DEFAULT_SCENE)
     upd = turn.get("scene") or {}
+    before_location = scene.get("location")
     for key in ("location", "time_label", "present", "situation", "recent", "last_image", "pending_question"):
         if key in upd:
             scene[key] = upd[key]
@@ -658,6 +659,8 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
         told = [p for p in paras if not p.lstrip().startswith(("—", "–", '"', "“"))] or paras
         if told:
             scene["last_image"] = told[-1] if len(told[-1]) <= 300 else told[-1][:299] + "…"
+    if upd.get("location") not in (None, before_location) and "situation" not in upd:
+        scene["situation"] = scene.get("last_image") or ""  # o recap apresentava o lugar anterior como presente (don_asura T000013)
     if "recent" not in upd and relevant and not table_turn:  # turno de mesa (retcon, config) não vira lembrança de cena
         line = ((turn.get("memory") or {}).get("episodic") or (turn.get("intent") or {}).get("summary")
                 or next((e.get("summary") for e in turn.get("events") or [] if e.get("summary")), None))

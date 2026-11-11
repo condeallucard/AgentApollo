@@ -105,6 +105,10 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                 if not ok:
                     rep.error("PATRON_REVEAL", f"patron.revealed_to: {r!r} = {{id, marco: '<{'|'.join(tiers)}>:<o que aconteceu>'}}: "
                                                f"mostrar o patrono é marco a pedido do jogador (rules/origins.json#patron.dials.visibility)", where)
+            if patron.get("gift") and (patron["gift"] not in (cfg.get("supreme_gifts") or [])
+                                       or R.patron_gift(c.character(c.meta.get("player_character") or ""), patron) is None):
+                rep.error("PATRON_GIFT", f"patron.gift {patron['gift']!r}: id de um traço do PC listado em config.supreme_gifts "
+                                         f"(rules/origins.json#patron.gift)", where)
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
     if cfg.get("heritage") == "on":

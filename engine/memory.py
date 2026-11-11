@@ -296,7 +296,11 @@ def checkpoint_line(c: Campaign) -> str | None:
     after = [(rel, t) for rel, t in ((rel, c.load(rel)) for rel in c.listdir("turns")) if t.get("status") == "applied"
              and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
                   and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since)]
-    n = sum(1 for _, t in after if not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")))
+    kind = lambda t: str((t.get("intent") or {}).get("type") or "")  # noqa: E731
+    lead = next((i for i, (_, t) in enumerate(after) if not kind(t).startswith(("meta.", "creation."))), len(after))
+    if any(kind(t).startswith("creation.") for _, t in after[:lead]):  # a sessão zero não é peso do chat de jogo (don_asura T000007)
+        after = after[lead:]
+    n = sum(1 for _, t in after if not kind(t).startswith(("meta.", "creation.")))
     kb = round(sum(c.path(rel).stat().st_size for rel, _ in after if c.path(rel).exists()) / 1024)
     over = [f"{n} turnos de jogo (teto {limit}, config.checkpoint_turns)"] if limit and n > limit else []
     over += [f"{kb} KB de turno (teto {kb_limit}, config.checkpoint_kb)"] if kb_limit and kb > kb_limit else []
@@ -408,6 +412,7 @@ def recap(c: Campaign) -> dict:
         "date": cal_mod.label(cal, clock),
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
+        "gift_ruler": R.gift_ruler(u, patron, pc),
         "soul_ruler": R.soul_ruler(u, cfg.get("background")),
         "fixed": fixed_lines(c),
         "scheduled_due": [s for s in ws.get("scheduled", []) if s.get("status") == "due"],
@@ -460,6 +465,8 @@ def recap_text(data: dict) -> str:
         lines += [f"   {r}" for r in data["pc_ruler"]]
     if data.get("patron_ruler"):
         lines.append(f"🌌 Régua do {data['patron_ruler']}")
+    if data.get("gift_ruler"):
+        lines.append(f"🧠 Dádiva viva: {data['gift_ruler']}")
     if data.get("soul_ruler"):
         lines.append(f"🎭 {data['soul_ruler']}")
     lines += data.get("fixed") or []
