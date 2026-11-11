@@ -1,13 +1,15 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-## don_asura: levas 133 e 134 juntas (entregue ao autor em 11/11)
+## don_asura: levas 133 a 136 juntas (entregue ao autor em 11/11)
 
 ```
-OOC: Levas 133 e 134 no engine. Sem retcon de evento.
+OOC: Levas 133 a 136 no engine. Sem retcon de evento.
 Pode travar: (1) o turn new recusa se um arquivo de estado foi mexido por fora do engine (STATE_EDITED_OUTSIDE); restaure do git e refaça com `fix`. (2) Toda NPC com temperamento precisa de profile.desire_line (como o temperamento aparece nela, concreto, sem contradizer a personalidade); a recusa TEMPERAMENT_LINE pede na cena com desejo. A Beatriz está em cena (libido_alta, sem desire_line): grave a dela pelo `fix` antes do próximo lote.
 Correção pedida no OOC: `python3 -m engine fix don_asura --ooc "<pedido>" set npc_x profile.campo '"valor"'`, um comando só, nunca o JSON à mão. O que o engine não sabe fazer: `python3 -m engine ooc don_asura "<o que falta>"` e diga ao jogador a linha que ele devolve.
 Desejo: o 🫂 agora diz o que o temperamento faz em cena (a exibicionista mostra o corpo de propósito, não só a roupa fina; a libido alta propõe e toca primeiro). A NPC que quer o PC mostra o desejo, explícito, na medida da guarda, e a decisão movida por ele leva --motive desejo; 3 decisões seguidas em cena com o PC sem ele avisam DESIRE_UNSHOWN. O tipo do fetiche agora sai do dado (profile.fetish_kind, uma prática real); a NPC de fetiche que ainda não o tem rola na próxima cena com o PC, e profile.fetish passa a ser o detalhe dela dentro do tipo (reescreva pelo `fix`; o PC não é fetiche). A que já teve cena íntima não rola: grave o tipo pelo que a mesa mostrou.
-Leva 134: «do tamanho de uma cabeça de alfinete» numa marca de pele não conta mais como peito comparado a objeto (era o BODY_MISSING do T000033). A pinta da Beatriz ficou «de 2 mm» só para o lote passar: se o jogador quer a frase que pediu, `python3 -m engine fix don_asura --ooc "a pinta como pedi" set npc_beatriz profile.body '"<o body de agora, com a pinta «castanha do tamanho de uma cabeça de alfinete»>"'`, trocando só o trecho da pinta.
+Leva 134: «do tamanho de uma cabeça de alfinete» numa marca de pele não conta mais como peito comparado a objeto (era o BODY_MISSING do T000033).
+Levas 135 e 136: o 💞 rola de novo quando o vínculo com o PC sobe e nunca desce (as que só notam o Don rolam quando o vínculo chegar a 2); CAR 30+ dá 35% de quer. A NPC sem guarda que quer o PC recebe o aviso DESIRE_UNSHOWN já na 1ª decisão em cena com ele sem o desejo: o 🫂 traz a linha 💗 de direção, «age primeiro, sem esperar o PC», e é para seguir. profile.desire_only_pc: o desejo dela é só com o PC, com os outros a postura de sempre.
+Já aplicado pelo Dev no T000036, não refaça: a Mila com o fetiche cheiro e obediência, desire_only_pc e a desire_line dela (com o Don, e só com ele, obcecada e sem freio: toma a iniciativa, se mostra do que sabe que ele gosta, seduz e provoca, toca primeiro, pede para ficar trancada com ele; com os outros, extremamente bem-educada); a Clara com desire_only_pc; a pinta da Beatriz «do tamanho de uma cabeça de alfinete». Falta a desire_line da Beatriz e das outras com temperamento: o engine cobra na cena com desejo.
 Siga a mesa de onde está; sirva o menu em aberto igual.
 ```
 
