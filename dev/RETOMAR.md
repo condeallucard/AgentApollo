@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 130 (Codex, revisada) no main: SKIP_REQUEST_TEXT, gm/limite_do_modelo.md, aviso WORKSPACE_DIRTY, medição de contexto em dev/medicao-contexto.md (o peso é o histórico da conversa: checkpoint e retomada). OOC das 129 e 130: entregue para a don_asura, por colar na dante (dev/ooc-pendente.md); seguem por entregar o OOC da don da leva 128 e o da dante da 126. Aberto: testes de integração (baixa). Próximo: recado nº 41.
-- **Escrito em:** 2026-11-11 20:04 UTC
+- **Próximo passo:** Leva 131 no main: testes por assunto, relatório e lote OOC 128 fora da árvore, ooc-pendente só com o que falta (dante 126/129/130, klein), cache de safe_rel e trait_catalog. Propostas ao autor: arquivar dev/playtest antigo por tag; ⏳ checkpoint_turns 12 → 8; os rascunhos _tNN do Mestre da don_asura em gm/ fora do git. Aberto: testes de integração (baixa). Próximo: recado nº 41.
+- **Escrito em:** 2026-11-11 20:18 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
