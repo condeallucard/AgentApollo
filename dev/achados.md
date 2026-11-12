@@ -14,6 +14,24 @@
 
 ## Abertos
 
+> **Revisão do Dev (Claude, 2026-11-12) da série AM-20261111.** As quatro sondas de `reproduzir.py` rodaram de novo
+> no main `087071a3` e reproduzem (01, 02, 03, 04). 03, 08, 09 e 10 conferidos no código. Veredito e ordem:
+>
+> | Achado | Veredito | Custo | Ordem |
+> |---|---|---|---|
+> | 10 · `NAME_UNREGISTERED` em «🪙 Restituição» | confirmado: o emoji no começo da linha não conta como começo de frase (`narration.py#unregistered_names`, o `pre` sem letra) | 1 linha + teste | 1 |
+> | 08 · `NPC_NO_VECTOR` com o relato já entregue ao PC | confirmado: o `told` exclui o PC (`apply_npc.py:313`); vale o `knowledge_changes` com `holder` PC e `via` o NPC | 1 linha + teste | 1 |
+> | 03 · humor regravado igual conta como movimento | confirmado: `npc_moved` olha a chave, não o valor; comparar com o `agent_state` de antes | pequeno | 1 |
+> | 09 · furto em cena não zera o crime | confirmado: só a regex da prosa zera; `zero_by_events: ["crime"]` no tema, com o PC em actors ou witnesses (o crime fora de cena não conta) | pequeno | 1 |
+> | 02 · fio completo some do recap | reproduz; a consequência devida vira pendência quitável (o `due`/`fulfills` que já existe), sem side quest | médio | 2 |
+> | 01 · dado falho com desfecho de sucesso | lacuna real e a mais grave da série; pede desenho com o autor (ligar o grau do `check` ao que o turno estabelece, sem lista de palavras) | grande | 3, com o autor |
+> | 04 · cadência × conquista concreta | divergência de contrato; pela regra da casa (SM é norte, vale o engine), alinhar o texto do `gm_conduct.md` §3: o tempo avança o processo que já tem causa, a conquista vem de ação | texto | 2, decisão do autor |
+> | 05, 06 · método e diretriz de simulação | não são defeito: 06 é preferência fixa do autor e vai para `agents/author_profile.json`; 05 fica com o Designer | — | — |
+> | 07 · custódia na delegação | proposta sem caso que mostre falta; esperar a liquidação real numa mesa | — | espera |
+>
+> O arquivo grande da pasta (`registro_piloto.json`, 263 KB, e o `transcript_mestre.md`, 114 KB) é evidência do laudo, fora
+> do caminho quente: fica.
+
 ### AM-20261111-01 · [DEV] Resultado do teste sem ligação verificável com o desfecho
 
 2026-11-11 · auditoria DEV em sandbox, não ocorrência atribuída a uma campanha real.
