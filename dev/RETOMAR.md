@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 144 com o Codex: o recado está em dev/achados.md (bloco 'Leva 144 — recado ao Codex' no topo dos Abertos; AM-10, 08, 03, 09, 02, 04, nessa ordem, branch leva-144, sem merge nem push). Decidido com o autor em 12/11: AM-01 medir antes (próximo piloto com check de capacidade falho fora de combate); 06 vai para agents/author_profile.json (fora da leva, o Claude faz); 07 espera. QUANDO O CODEX ENTREGAR: o Claude revisa a branch leva-144 inteira (escopo exato, teste que reprova no antigo, OOC nenhum, LF, nomes, nada sumido de dev/achados.md além dos seis, registro curto no achados_feitos), diz ao autor o que ficou bom e ruim, ajusta, rebase no main e ff-only, suíte e push. AM-05 fechado e BIBLIA §1.3 alinhada pelo Claude como Designer (12/11). Ponto aberto: grau de equipamento sem escala (candidato a SISTEMA_RASO do AM-06). Pendências: pente fino do Mestre e 'NPC fala direto' com o autor; próximo recado do Designer nº 41.
-- **Escrito em:** 2026-11-12 16:30 UTC
+- **Próximo passo:** Leva 144 (auditoria AM-20261111) aplicada pelo Codex, revisada e juntada pelo Claude em 12/11 (28acf193; 949 testes OK). Abertos da série: AM-06 (a diretriz de simulação vai para agents/author_profile.json: o Claude faz, com o OK do autor no texto), AM-01 (medir num piloto com check de capacidade falho fora de combate) e AM-07 (espera uma liquidação real). Nenhuma mesa precisa de ajuste (o relógio do Walter, na dante, já foi materializado). Ponto aberto: grau de equipamento sem escala (candidato a SISTEMA_RASO do AM-06). Pendências: pente fino do Mestre e 'NPC fala direto' com o autor; próximo recado do Designer nº 41. A worktree .worktrees/leva-144 pode sair (git worktree remove).
+- **Escrito em:** 2026-11-12 17:27 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
