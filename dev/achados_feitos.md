@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 144 (Codex, 2026-11-12) · auditoria AM-20261111:
+- AM-10: emoji, marca combinante e ponto médio abrem frase sem ocultar nomes; `test_emoji_and_middle_dot_open_sentence_without_hiding_names` (`tests/test_narration.py`); `df12583a`.
+- AM-08: relato do próprio NPC ao PC conta como vetor; `test_offstage_report_to_pc_is_a_vector_only_via_the_acting_npc` (`tests/test_world_tick.py`); `a3b34e6f`.
+- AM-03: humor idêntico não conta como movimento no apply nem no depth; `test_repeated_mood_stays_static_but_changes_ops_and_keeps_reset`, `test_depth_counts_repeated_mood_once_within_the_window` (`tests/test_knowledge.py`); `4f38c043`.
+- AM-09: evento crime com o PC presente em cena zera o tema; `test_crime_event_resets_theme_only_with_pc_present_onscreen` (`tests/test_world_tick.py`); `56e86b97`.
+- AM-02: consequência de relógio cheio permanece devida no recap até fulfills; `test_thread_clock_consequence_survives_until_fulfilled`, `test_faction_clock_completion_leaves_due_consequence`, `test_political_clock_completion_leaves_due_consequence` (`tests/test_world_tick.py`); `8e7e0dc9`.
+- AM-04: condução alinhada à cadência do engine, com texto literal; sem teste novo (só texto); busca por «progresso concreto» sem outras ocorrências nos diretórios indicados; `951a56c0`.
+
 AM-20261111-05 · [Design] (Claude como Designer, 2026-11-12, autorização do autor só para a auditoria) · cobertura da
 avaliação da condução do Mestre. Fechado sem código e sem piloto novo (custo; o autor, 08/11): o piloto descartável não tem
 PC overpower nem histórico longo, e as duas mesas reais têm. Os casos sem cobertura viram medida no `design/MEMORIA.md`
