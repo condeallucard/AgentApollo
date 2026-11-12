@@ -45,17 +45,11 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
 - **Presença contínua:** a cada `config.npc_initiative_every_turns` (2–3)
   turnos, pelo menos um NPC estabelecido age por iniciativa própria.
 - **Rotação de elenco:** NPC de vínculo que sai de cena sai com razão narrada.
-- **Relógios de facção:** cada facção ativa tem uma agenda que avança com ou
-  sem o PC olhando; o jogador fica sabendo pelos efeitos.
-- **Cadência é o ritmo de um processo com causa:** o relógio de facção, de
-  poder ou de fio enche pelo calendário (`cadence_days`) porque o processo já
-  tem causa gravada e só falta o tempo (a sucessão, o prazo, a preparação que
-  ninguém impede). O que a facção precisa conquistar contra resistência (achar
-  a prova, recrutar quem não quer, derrubar alguém) é ação dela: entra pela
-  iniciativa, com `check` pela ficha de quem age; se falha, o Mestre segura o
-  relógio (op que adia o `next_tick_day`, com o porquê) em vez de deixá-lo
-  encher. Relógio que só teria por base suspeita, pergunta sem resposta ou
-  intenção não nasce com cadência: vira iniciativa de NPC até dar fruto.
+- **Relógios de facção:** a agenda avança com ou sem o PC olhando; o jogador
+  sabe pelos efeitos. Enche pelo calendário quando só falta o tempo (sucessão,
+  prazo); conquista contra resistência (prova, aliado, derrubar alguém) é
+  iniciativa com `check` pela ficha, e a falha adia o `next_tick_day`.
+  Suspeita ou intenção não têm cadência: viram iniciativa.
 - **Causa, não drama:** ação pública relevante do PC gera reação de
   facção ou NPC no turno ou na sessão seguinte; sem causa, nada vem atrás.
 - **Tamanho da iniciativa:** entra na altitude da cena e não abre arco

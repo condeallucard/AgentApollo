@@ -14,44 +14,10 @@
 
 ## Abertos
 
-> **Revisão do Dev (Claude, 2026-11-12) da série AM-20261111, decidida com o autor (pop-up, 12/11).** Medido nas mesas
-> reais (dante e don), além das sondas de `reproduzir.py`:
->
-> | Achado | Medido | Decisão do autor |
-> |---|---|---|
-> | 10 · nome falso depois de emoji | 649 linhas de narração começam por emoji + maiúscula; o «🕰️ Dia» do cabeçalho cai no mesmo buraco | leva 144 (Codex) |
-> | 08 · `NPC_NO_VECTOR` com relato já entregue ao PC | 2 de 148 iniciativas reais (dante T000087, Pernida e Gerard) | leva 144 (Codex) |
-> | 03 · humor regravado igual | 8 de 500 «movimentos» na dante | leva 144 (Codex) |
-> | 09 · furto em cena não zera o crime | o evento `crime` existe; 0 nas mesas reais (ganho pequeno, correto) | leva 144 (Codex) |
-> | 02 · consequência de relógio cheio some na retomada | 1 real (dante T000176, Walter; materializado ao vivo no T000177) | leva 144 (Codex): o agendado vencido |
-> | 04 · cadência × conquista | relógios reais dos dois tipos: processo («se ninguém impedir») e conquista («Derrubar o herdeiro») | leva 144 (Codex): o texto segue o engine |
-> | 01 · dado falho, desfecho de sucesso | 93 checks reais, 22 falhas, todas respeitadas na amostra; só a sonda adversarial provoca | medir antes (no próximo piloto) |
-> | 05 · método de avaliação | os quatro casos sem cobertura existem nas mesas reais | fechado pelo Claude como Designer (autorização do autor só para este caso): mede-se nas mesas, sem piloto novo |
-> | 06 · diretriz de simulação | preferência fixa do autor | vai para `agents/author_profile.json` (fora da leva 144) |
-> | 07 · custódia na delegação | sem liquidação real observada | espera |
->
-> O texto original de cada achado está no commit `e0868f5d`; os da leva 144 foram reescritos abaixo como recado.
-
-> **Leva 144 — recado ao Codex (escopo fechado; vale tudo o que está aqui, e só isso).** Aplique AM-10, AM-08, AM-03,
-> AM-09, AM-02 e AM-04, **nessa ordem, um commit por achado**. Regras da leva, todas obrigatórias:
->
-> 1. Worktree novo, branch `leva-144`, a partir do `main` atual. **Não** faça merge, rebase no main, push nem force: o
->    Claude revisa a branch e junta.
-> 2. **Não** toque em `campaigns/`, `design/`, `canon/`, `universes/mushoku_tensei/source/` nem `dev/playtest/`. Nenhuma
->    campanha precisa de ajuste nesta leva.
-> 3. Cada achado diz o arquivo de teste. **Não** crie arquivo de teste novo nem nomeie nada pela leva. Antes de cada commit,
->    confirme que cada teste novo **reprova no código antigo** (restaure a função antiga temporariamente) e passa no novo.
-> 4. Durante a leva rode só o arquivo afetado (ex.: `python3 -m unittest tests.test_narration`). No fim, a suíte inteira
->    uma vez: `python3 tests/paralelo.py -j 4`. Se falhar, corrija e rode de novo.
-> 5. Mensagem de commit em português, no padrão do projeto, **sem** prefixo `fix(...)`: `Leva 144: <o que muda> (AM-NN)`.
-> 6. A cada achado feito: tire o bloco dele daqui. No fim, um commit só de docs põe no **topo** de `dev/achados_feitos.md`
->    um registro curto da leva (`Leva 144 (Codex, <data>) · auditoria AM-20261111:` e uma linha por achado: o que mudou, o
->    teste, o hash do commit). **Não** copie o texto do achado. **Não** mexa nos achados 01, 06 e 07 nem neste quadro.
-> 7. Arquivos LF: confira que nenhum arquivo tocado virou CRLF.
-> 8. **Nenhum** aviso vira recusa. **Nenhuma** lista de palavras nova. **Nenhum** comando, flag ou campo de turno novo além
->    do que o achado pede. Não refatore o que o achado não cita.
-> 9. Ao terminar, responda com a branch, os commits, os nomes dos testes novos e o resultado da suíte. Nada de relatório
->    em arquivo.
+> **Série AM-20261111 (auditoria do Codex), decidida com o autor em 12/11.** Feitos: 02, 03, 04, 08, 09 e 10 (leva 144)
+> e 05 (Designer), em `dev/achados_feitos.md`. Seguem abertos: 01 (medir antes, no próximo piloto com check de capacidade
+> falho fora de combate), 06 (vai para `agents/author_profile.json`) e 07 (espera uma liquidação real). O texto original
+> da série está no commit `e0868f5d`.
 
 ### AM-20261111-01 · [DEV] Resultado do teste sem ligação verificável com o desfecho
 
