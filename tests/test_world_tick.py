@@ -383,6 +383,30 @@ class TickTest(SandboxCase):
         self.play(narrative="A vila dorme.", theme_skip={"slavery": "a cena é no solar, longe do moinho e do mercado"})
         self.assertEqual(self.load("agent_state/world.json")["turns_since_theme"]["slavery"], 3)
 
+    def test_crime_event_resets_theme_only_with_pc_present_onscreen(self):
+        """AM-20261111-09: crime estruturado com o PC em cena zera sem palavra na prosa; fora de cena não conta."""
+        rel = "agent_state/world.json"
+        crime = {"type": "crime", "summary": "A bolsa muda de mãos", "actors": [PC], "location": "loc_vila",
+                 "witnesses": [], "importance": 2}
+        for events, prose, expected in (
+            ([crime], "Ana recolhe a bolsa caída.", 0),
+            ([dict(crime, actors=["npc_bruno"], witnesses=[PC])], "A bolsa muda de mãos.", 0),
+            ([dict(crime, offscreen=True)], "A vila acorda.", 6),
+            ([dict(crime, actors=["npc_davi"], location="loc_ars")], "A vila acorda.", 6),
+            ([], "A vila comenta o roubo.", 0),
+        ):
+            with self.subTest(events=events, prose=prose):
+                self.play(intent={"type": "meta.config"}, state_changes=[
+                    op("world", "set", rel, "turns_since_theme.crime", 5),
+                    op("world", "set", rel, "theme_skips.crime", 2),
+                    op("world", "set", rel, "theme_due", ["crime"])])
+                self.play(events=events, narrative=prose)
+                ws = self.load(rel)
+                self.assertEqual(ws["turns_since_theme"]["crime"], expected)
+                if expected == 0:
+                    self.assertEqual(ws["theme_skips"]["crime"], 0)
+                    self.assertNotIn("crime", ws["theme_due"])
+
     def _only(self, theme: str) -> dict:
         """Um tema 'present' e o resto 'background': o tema fora do config vale 'present' (recado nº 37 C4)."""
         return {k: ("present" if k == theme else "background") for k in self.u.rules("narration")["clean_world"]["themes"]}

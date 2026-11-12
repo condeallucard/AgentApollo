@@ -227,24 +227,3 @@ testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudan�
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
-### AM-20261111-09 · [DEV] Contador de crime não reconhece furto mostrado em cena (leva 144, Codex)
-
-**Problema:** `engine/apply.py#_clean_world_lines` só zera o contador de um tema pela regex da prosa (ou pelas
-`content_flags`, no ecchi). O furto do piloto (T000008, evento `type: crime` com o PC, sem «furto/roubo» na prosa) deixou
-`turns_since_theme.crime` subindo. **Decisão:** evidência estruturada também zera, sem pedir palavra na prosa.
-
-**Mudança (só isto):**
-1. `universes/mushoku_tensei/rules/narration.json#clean_world.themes.crime`: acrescente `"zero_by_events": ["crime"]`.
-2. `_clean_world_lines`: o tema também zera quando algum evento do turno tem `type` em `spec.get("zero_by_events")`,
-   **não** é `offscreen` e tem o PC em `actors` ou `witnesses`. Junte essa condição com `or` à que já existe (prosa ou
-   flags); o resto do bloco (zerar `counts`/`streak`, tirar de `due`, `continue`) é o mesmo.
-3. Na `note` do `clean_world`, depois de «Narrar o tema é a única coisa que zera», acrescente: «(ou, no tema com
-   zero_by_events, o evento desse tipo com o PC presente: o furto mostrado sem a palavra)».
-
-**Testes** (em `tests/test_world_tick.py`, perto de `test_clean_world_points_to_who_carries_the_theme`):
-- cena com evento `crime` com o PC em `actors` e prosa sem palavra da regex: `turns_since_theme.crime` vai a 0;
-- evento `crime` `offscreen` ou sem o PC: o contador sobe;
-- prosa com «roubo» e nenhum evento: vai a 0, como hoje.
-
-**Não fazer:** não acrescentar `zero_by_events` a outros temas; não mudar diais, `after_scenes` nem a regex; não contar
-crime de NPC que o PC não viu.

@@ -815,8 +815,11 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
         th_limit = int(spec.get("after_scenes") or limit)
         if clear.get(th) not in (None, place):  # o NÃO vale enquanto a cena fica no lugar; a volta pede de novo
             clear.pop(th)
-        # o ecchi zera só pela flag (rubor e retrato não); o resto, pela prosa: narrar o tema é a única coisa que zera
-        if (set(spec.get("zero_by_flags") or []) & flags) if not rx else rx.search(turn["narrative"]):
+        # o ecchi zera pela flag; os demais, pela prosa ou pelo evento configurado com o PC presente
+        if ((set(spec.get("zero_by_flags") or []) & flags if not rx else rx.search(turn["narrative"]))
+                or any(e.get("type") in (spec.get("zero_by_events") or []) and not e.get("offscreen")
+                       and c.meta.get("player_character") in (e.get("actors") or []) + (e.get("witnesses") or [])
+                       for e in turn.get("events") or [])):
             counts[th], streak[th] = 0, 0
             due.discard(th)
             continue
