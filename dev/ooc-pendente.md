@@ -1,5 +1,16 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
+## don_asura: leva 141, nomear e a Genealogia da Alma (por entregar ao autor)
+
+```
+OOC: Leva 141 no engine. Sem retcon de evento. O Don agora nomeia, como no Tensura. O Dev já pôs o traço nomear na ficha dele no T000045; não refaça.
+Nomear: quem aceita o nome entra em world/genealogy.json (head pc_don; named com {id, name, by, event, bond}; groups com {id, leader, count, kind, form, bond, event}). O aceite é a decisão do nomeado, pelo que ele sabe e quer, com consent: true (sem ela: NAME_UNWANTED); quem já tem nome precisa querer o novo. No mesmo turno o nomeado ganha um traço com source nome:pc_don e o ganho em mechanics (a forma nova é o nome do traço; a raça da ficha não muda), ou é GENEALOGY_MISMATCH.
+Custo, laço pleno: 5 × o custo de feitiço do maior rank do nomeado (op inc pc_don stats.mana.current -N --reason nome:<id>). Passou da mana atual: o Don fica dormindo um dia (source nome:<id>). Passou da máxima: a parte que passou sai da máxima para sempre. Sem isso: NAME_COST. Em massa, pelas magículas do ar: bond ar, sem custo, laço fraco (sem fala à distância), grupo com o Don como líder.
+Grupos: nomear o líder leva o povo dele; o grupo entra ou cresce só num evento do turno com o líder em actors (GENEALOGY_UNSEEN), com líder na árvore (GENEALOGY_ORPHAN). Quem do grupo fala com o Don ganha ficha pela regra dos anéis.
+O laço é a lealdade: quem está na árvore discorda, opina e recusa, mas não age contra o Don; ficar hostil a ele é recusado (GENEALOGY_BETRAYAL). O turn new mostra 🌳 quem da árvore está em cena, e o recap a árvore resumida.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## don_asura: levas 138 a 140, o Sábio como no anime (entregue ao autor em 11/11)
 
 ```
