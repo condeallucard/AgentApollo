@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": true,
       "wants": "O príncipe de novo, e de novo, sem esperar muito",
@@ -14,6 +14,11 @@
           "turn": "T000011",
           "change": 1,
           "why": "no banho trancado, se deu a ele e contou o que nunca contou: que nunca tinha chegado ao prazer com ninguém; jurou pelo anel do marido que fica na água"
+        },
+        {
+          "turn": "T000029",
+          "change": 1,
+          "why": "no banho, foi olhada com fome, guiou as mãos dele e pediu mais"
         }
       ]
     }

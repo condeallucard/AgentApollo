@@ -19,7 +19,13 @@
       "wants": "Comprar o príncipe",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000028",
+          "change": 0,
+          "why": "a filha disse a ordem no salão e o príncipe recusou a dança; Darius não diz não e o vínculo fica em conhecido"
+        }
+      ]
     }
   ]
 }

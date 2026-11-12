@@ -135,6 +135,105 @@
         "day": 162000,
         "by": "event"
       }
+    },
+    {
+      "id": "F0010",
+      "statement": "Há alguém além da Mila no corredor de entrada da Ala do Herdeiro agora? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000026",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0011",
+      "statement": "Dora está na cozinha da ala agora, com o forno aceso? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000026",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0012",
+      "statement": "No meio-dia, não há ninguém além da Mila no corredor de entrada da Ala do Herdeiro.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000026",
+        "day": 162000,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0013",
+      "statement": "Não é o caso de Dora estar na cozinha da ala com o forno aceso neste meio-dia.",
+      "about": [
+        "npc_dora"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000026",
+        "day": 162000,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0014",
+      "statement": "Há nesta noite, no salão, uma crise, um chamado do rei ou um ataque já em curso que prenda o príncipe no baile? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000028",
+        "day": 162000,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0015",
+      "statement": "Algum amante já levou Beatriz Whitestag ao orgasmo? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000037",
+        "day": 162001,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0016",
+      "statement": "Algum amante já levou Beatriz Whitestag ao orgasmo.",
+      "about": [
+        "npc_beatriz"
+      ],
+      "tags": [
+        "intimidade"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000037",
+        "day": 162001,
+        "by": "gm"
+      }
     }
   ]
 }

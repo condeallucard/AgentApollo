@@ -1,0 +1,184 @@
+{
+  "turn": "T000042",
+  "session": "S0001",
+  "base_revision": 41,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: /rpg-end-session. A iniciativa pode ser dela, o agir primeiro, só que não faz sentido ela agir primeiro e ser literalmente o que eu escrevi. Ou ela passa por cima e faz do jeito dela, e em cena íntima tudo bem.",
+  "intent": {
+    "type": "meta.review",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão de fim de sessão: vínculos ficam, reflexões de quem viveu o dia."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Vínculos revisados ficam no nível que já tinham. O lado do PC não foi movido.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000042",
+        "change": 0,
+        "why": "o dia inteiro ao lado dele não muda o vínculo já declarado"
+      },
+      "reason": "revisão de sessão: fica em 4"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000042",
+        "change": 0,
+        "why": "a audiência e a recusa da dança confirmam a confiança; não chega a íntimo"
+      },
+      "reason": "revisão de sessão: fica em 2"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000042",
+        "change": 0,
+        "why": "ouviu que o irmão não toma o trono agora; a hostilidade fica"
+      },
+      "reason": "revisão de sessão: fica em 0"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000042",
+        "change": 0,
+        "why": "o plano contra o herdeiro não mudou com o que ela não viu esta noite"
+      },
+      "reason": "revisão de sessão: fica em 0"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000042",
+        "change": 0,
+        "why": "um encontro; continua conhecida, sem subir"
+      },
+      "reason": "revisão de sessão: fica em 0"
+    },
+    {
+      "by": "npc:npc_grande_sabio",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162001,
+          "text": "A noite no palacete foi dele. Eu contei e não decidi.",
+          "from_knowledge": [
+            "K0257"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim de sessão"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162001,
+          "text": "Ele recusou a dança, a cama e a mão, e saiu. Ainda não sei se segura o trono ou só recusa o que mandam.",
+          "from_knowledge": [
+            "K0191"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim de sessão"
+    },
+    {
+      "by": "npc:npc_gustav",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162001,
+          "text": "Ele disse que não toma o trono com o rei vivo. Isso não tira o caminho. Só adia.",
+          "from_knowledge": [
+            "K0135"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim de sessão"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162001,
+          "text": "A primeira foi minha, com a minha mão. A rapidinha foi dele. Quero a minha de novo, se ele ficar.",
+          "from_knowledge": [
+            "K0256"
+          ]
+        }
+      ],
+      "reason": "reflexão de fim de sessão"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Fim da sessão. Vínculos revisados ficam. A cena parou na cama da Beatriz, menu do T000041 em aberto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: a sessão fecha na cama da Beatriz, noite do dia 2. O menu do último turno continua o mesmo. Vínculos revisados não subiram.",
+  "revision_after": 42,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T01:40:46+00:00",
+  "seal": "10d923069e8c557f1f6e6d359cb2226d840c2562b0562004a18d3cbf51eb2a1d"
+}

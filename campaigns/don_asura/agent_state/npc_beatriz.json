@@ -9,8 +9,11 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "divertida e caçadora",
+  "intentions": [
+    "A dela de novo, se ele só olhar",
+    "Outra rapidinha, se ele quiser o mesmo jeito"
+  ],
+  "mood": "separou a dela da dele e gostou das três",
   "trajectory": {
     "procura": "o príncipe: convidá-lo à noite do palacete, insistir e criar a ocasião a sós",
     "evita": "tédio e rapaz que se intimida",
@@ -21,10 +24,22 @@
     "day": 162002
   },
   "last_decision": {
-    "turn": "T000006",
-    "decision": "Manda, ao nascer do sol, um pajem com o convite para o salão dela, antes de qualquer outra casa",
-    "uses_knowledge": []
+    "turn": "T000041",
+    "decision": "Antes da frase dele, segura o queixo, se toca e goza olhando: essa é dela, e não é o pedido dele. Ouve a rapidinha e que ele quer que ela goze mais. Aceita o jeito de agora, exige o olhar, puxa o rosto dele quando a boca esconde, e goza mais duas com ele dentro. Quando ele termina dentro, nomeia qual foi dela e quais foram dele, sem baixar a voz, e diz que gostou das três.",
+    "uses_knowledge": [
+      "K0035",
+      "K0253"
+    ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000006"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000041",
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "A primeira foi minha, com a minha mão. A rapidinha foi dele. Quero a minha de novo, se ele ficar.",
+      "from_knowledge": [
+        "K0256"
+      ]
+    }
+  ]
 }

@@ -40,5 +40,14 @@
   },
   "next_initiative": {
     "day": 162002
-  }
+  },
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "Ele disse que não toma o trono com o rei vivo. Isso não tira o caminho. Só adia.",
+      "from_knowledge": [
+        "K0135"
+      ]
+    }
+  ]
 }

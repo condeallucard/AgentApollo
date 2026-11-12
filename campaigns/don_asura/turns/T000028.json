@@ -1,0 +1,422 @@
+{
+  "turn": "T000028",
+  "session": "S0001",
+  "base_revision": 27,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1140
+  },
+  "player_input": "Cordelia você quer ou só está indo porque te mandaram? Usar carisma para isso. Se ela disser que só está indo por causa do Pai, ou Don sentir isso nem que seja por intuição que dá para rolar também, ele nega. E aí você passa esse baile. A não ser que tenha algo mais importante no baile e que pare o Don.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_cordelia_purplebull",
+      "npc_darius_purplebull"
+    ],
+    "summary": "Don pergunta a Cordelia se ela quer a dança ou se o pai mandou. Ela diz a ordem inteira. Ele recusa. Nada no baile o prende. Ele volta à ala."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 14,
+      "dc_basis": "CD 14 = passiva de quem resiste: npc_cordelia_purplebull Carisma 14 (CAR 15, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 16,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 32 +2 aura_do_soberano → mod +12 (ficha pc_don) · ofício elite_mortal +4 (ficha pc_don; rules/checks.json#forms.social_vs_sheet) · CD 14 = passiva de quem resiste: npc_cordelia_purplebull Carisma 14 (CAR 15, treino profissional +2) (rules/checks.json#forms) · faixa: CAR 34 (divindade encarnada) vs tarefa 'profissional treinado' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há nesta noite, no salão, uma crise, um chamado do rei ou um ataque já em curso que prenda o príncipe no baile?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "O rei já o liberou e a recusa das danças está de pé. O que mais se move no salão, a casa Redbat mandando Vivienne à cama do herdeiro, procura o príncipe e não o prende. Nenhum agendamento de crise ou ataque está gravado.",
+      "roll": 71,
+      "answer": "NÃO",
+      "log_id": "D000056"
+    }
+  ],
+  "resolution": "Persuasão em escala, sem dado: Cordelia larga o ensaio e diz que o pai mandou a dança, a cama e o casamento, e que ela não sabe se quer. Don recusa e não toma a mão. Darius não diz não. O rei não chama. O oráculo diz que não há crise, chamado nem ataque que o prenda. O baile segue sem ele. Na ala, a água e a toalha já estão quentes.",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Larga o sorriso ensaiado. A fita solta. Diz, rápido e baixo, que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Não estende a mão.",
+      "uses_knowledge": [
+        "K0186"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "a ordem dita, a fita solta, com medo do pai",
+        "intentions": [
+          "Aguentar o pai depois da frase",
+          "Ainda não sabe o que quer"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Para os anéis. Diz que a menina se atrapalhou com a palavra. Não diz não e não barra a porta.",
+      "uses_knowledge": [
+        "K0155",
+        "K0184"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "nao_suporta",
+      "agent_state": {
+        "mood": "a ordem dita no salão, a dança recusada",
+        "intentions": [
+          "Outro presente, noutra hora",
+          "Não dizer não hoje"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a recusa com a corte vendo. Não levanta a mão e não manda chamar.",
+      "uses_knowledge": [
+        "K0154"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "a recusa feita com a corte vendo, o acordo de pé",
+        "intentions": [
+          "O filho fica na casa e descansa",
+          "Chamar só se precisar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Fica calado. A resposta saiu da boca dela, e ninguém perguntou a ele.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "calado, a resposta já dita"
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe ele na porta, com as chaves e a gola aberta. Diz que a casa está como ele deixou e que as chaves continuam com ela.",
+      "uses_knowledge": [
+        "K0169",
+        "K0014"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ele voltou cedo, as chaves na mão",
+        "intentions": [
+          "Abrir a ala",
+          "Se exibir se ele olhar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Ri e diz que a água já está quente, que ele veio cedo, e que ela já ia buscar.",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "a água quente e ele na porta, cedo",
+        "intentions": [
+          "Levar ele para a água",
+          "Não perder a vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Aperta a toalha e diz que está quente. Espera ele entrar.",
+      "uses_knowledge": [
+        "K0068"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "a toalha quente, a promessa na porta",
+        "intentions": [
+          "Esperar ele entrar",
+          "Não apressar a palavra"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "sai do baile e volta para a ala"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "acompanha o Don de volta à ala"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "perguntou o que ela quer; ela disse a ordem; ele recusou"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000028",
+        "change": 1,
+        "why": "perguntou o que ela quer; ela disse que o pai mandou a dança, a cama e o casamento; ele recusou"
+      },
+      "reason": "vínculo sobe a afinidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Saber o que ela mesma quer, sem perder o pai",
+      "reason": "a ordem foi dita; o querer próprio ainda não tem nome"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000028",
+        "change": 0,
+        "why": "a filha disse a ordem no salão e o príncipe recusou a dança; Darius não diz não e o vínculo fica em conhecido"
+      },
+      "reason": "a dança cai; ele não rompe"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0004",
+        "day": 162001,
+        "at": "manhã",
+        "status": "pending",
+        "reward_of": "E000003",
+        "description": "De manhã, na Ala do Herdeiro, o Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião que já está no Estômago. O Don passa a ter o Sopro do Ancião: um sopro de fogo de dragão na escala deus, sem canto, uma vez por cena, pela boca. A carcaça continua no Estômago. Entrega garantida, sem pedido e sem gancho.",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "pc_don",
+            "npc_grande_sabio"
+          ],
+          "importance": 8
+        }
+      },
+      "reason": "recompensa S do dragão marcada para a manhã seguinte"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há nesta noite, no salão, uma crise, um chamado do rei ou um ataque já em curso que prenda o príncipe no baile? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "No baile de boas-vindas, a filha do chanceler disse que o pai a mandou à dança, à cama e ao casamento, e o príncipe recusou.",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta a Cordelia, na frente do pai, se ela quer a dança ou se só está ali porque mandaram. Ela larga o sorriso, a fita solta, e diz que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Don recusa e não toma a mão. Darius não diz não. O rei não chama. Don sai. O baile segue sem ele.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Don chega à porta da Ala do Herdeiro. Mila está com as chaves. Nora diz que a água já está quente e que ele veio cedo. Flora diz que a toalha está quente.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don pergunta a Cordelia se ela quer ou se o pai mandou. Ela diz a dança, a cama e o casamento, e que não sabe se quer. Ele recusa. Nada no baile o prende. Na ala, Nora e Flora esperam com a água e a toalha.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "situation": "Noite, porta da Ala do Herdeiro. Cordelia disse que o pai a mandou. Don recusou a dança. Ninguém o prendeu no salão. Nora e Flora estão com a água e a toalha. Mila está com as chaves.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_nora",
+      "npc_flora"
+    ],
+    "time_label": "anoitecer",
+    "last_image": "Nora com o vapor atrás, Flora com a toalha, Mila com as chaves. A fita da Cordelia ficou no salão.",
+    "recent": [
+      "Cordelia diz que o pai mandou a dança, a cama e o casamento.",
+      "Don recusa e sai. O baile segue sem ele.",
+      "Na ala, a água e a toalha já estão quentes."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— A água está quente. Eu entro. —",
+      "— Ainda não. Fiquem aqui comigo um pouco. —",
+      "Perguntar a Mila se alguém da casa veio atrás dele.",
+      "Deixar o banho para mais tarde e ir ao quarto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_cordelia_purplebull",
+    "npc_darius_purplebull",
+    "npc_rei_aldric",
+    "npc_mila",
+    "npc_nora",
+    "npc_flora"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, anoitecer · 📅 Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA harpa no fundo do Salão Grande não fecha a frase. Violeta na altura do peito. Os anéis de Darius saem de um dedo e voltam para o mesmo. A fita púrpura no pulso de Cordelia continua no nó.\n\n— Cordelia. Você quer, ou só está indo porque te mandaram?\n\nA palavra é baixa. O guarda da porta, que segurava a lança alta, encosta o ferro no mármore.\n\n🎲 CAR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 14 · escala (4 faixas acima)\n⚙️ Persuasão → CAR · CAR 32 +2 aura do soberano → mod +12 · ofício elite mortal +4 · CD 14 = passiva de Cordelia, Carisma 14 · CAR 34 contra profissional treinado → 4 faixas acima: feito casual, sem dado\n📐 escala: a pergunta leva a ordem inteira, e a troca da dança acaba\n\nO sorriso ensaiado desce. O dente a mais da esquerda some. O nó da fita abre, e a ponta púrpura fica pendurada no pulso. A voz sai rápida e baixa, sem o ensaio.\n\n— O pai mandou, Alteza. A dança. A cama. O casamento. Eu não sei se eu quero.\n\n🤝 Cordelia: conhecido → afinidade\n\n— Não.\n\nEle não toma a mão dela.\n\nDarius para os anéis no meio do dedo. A voz continua lenta.\n\n— Vejamos, Alteza. A menina se atrapalhou com a palavra.\n\nNão diz não. Não põe o corpo na frente da porta.\n\nNo fundo do salão, Aldric não levanta a mão e não manda chamar. As vozes mais próximas já estão baixas. Ninguém vem buscar o príncipe de volta.\n\n🔮 Oráculo (improvável, 30%): há nesta noite, no salão, uma crise, um chamado do rei ou um ataque já em curso que prenda o príncipe no baile? → d100 = 71 → NÃO\n\nO corredor do palácio fica para trás com a cera e a harpa. A porta da Ala do Herdeiro está aberta o bastante para sair vapor. Mila está no batente, a trança nas costas, a gola aberta um botão, as chaves na mão. Atrás dela, Nora, de azul e touca torta, o sorriso já aberto. Flora, de lã cinza, segura a toalha com as duas mãos.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido gira um quarto e fica. Não sai frase.\n\nMila desce a voz.\n\n— O senhor voltou. A casa está como o senhor deixou. As chaves continuam comigo.\n\nNora ri, alta, e aponta o vapor com o queixo.\n\n— A água já está quente, meu príncipe. O senhor veio cedo. Ainda bem. Eu já ia buscar.\n\nFlora não ri. Aperta a toalha e a voz falha no fim.\n\n— A toalha está quente, Alteza.\n\n1. — A água está quente. Eu entro. —\n2. — Ainda não. Fiquem aqui comigo um pouco. —\n3. Perguntar a Mila se alguém da casa veio atrás dele.\n4. Deixar o banho para mais tarde e ir ao quarto.\n5. Outra ação (descreva)",
+  "skip_requested": "passa esse baile. A não ser que tenha algo mais importante no baile e que pare o Don.",
+  "revision_after": 28,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1160,
+    "label": "K450 Primavera 1, 19:20"
+  },
+  "assigned": {
+    "events": [
+      "E000049",
+      "E000050"
+    ],
+    "knowledge": [
+      "K0187",
+      "K0188",
+      "K0189",
+      "K0190",
+      "K0191",
+      "K0192",
+      "K0193",
+      "K0194",
+      "K0195",
+      "K0196"
+    ],
+    "facts": [
+      "F0014"
+    ],
+    "rumors": [
+      "R0007"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T14:08:20+00:00",
+  "seal": "10ef96df0fc06fa769b775cbd0ce6fef212eb77b60d36b556e362e7e9c5312bb"
+}

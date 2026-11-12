@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
-      "wants": "O príncipe",
+      "wants": "A dela é gozar sendo olhada, com a própria mão. A rapidinha dele, dentro e com a boca no peito, ela também quer de novo.",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000030",
+          "change": 1,
+          "why": "sentou, olhou o decote para ela ver, e ela não cobriu"
+        }
+      ]
     }
   ]
 }

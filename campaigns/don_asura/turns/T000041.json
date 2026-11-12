@@ -1,0 +1,163 @@
+{
+  "turn": "T000041",
+  "session": "S0001",
+  "base_revision": 40,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1244
+  },
+  "player_input": "Então vamos fazer uma rapidinha, continuar do mesmo jeito que estava. E dizer que quer que ela goze mais. No fim, Don termina novamente. OOC: 37 linhas é bem pouco. Cena mais longa, com mais texto. A ação dela é dela, não sai da minha.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don pede uma rapidinha do mesmo jeito e que ela goze mais, e termina dentro. A iniciativa dela é outra: o olhar e a mão dela, antes."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ela, por ela, se toca olhando e goza uma vez. Ele faz a rapidinha como estava, dentro e com a boca no peito; ela goza mais duas e ele termina dentro. Sem teste.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Antes da frase dele, segura o queixo, se toca e goza olhando: essa é dela, e não é o pedido dele. Ouve a rapidinha e que ele quer que ela goze mais. Aceita o jeito de agora, exige o olhar, puxa o rosto dele quando a boca esconde, e goza mais duas com ele dentro. Quando ele termina dentro, nomeia qual foi dela e quais foram dele, sem baixar a voz, e diz que gostou das três.",
+      "uses_knowledge": [
+        "K0035",
+        "K0253"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "separou a dela da dele e gostou das três",
+        "intentions": [
+          "A dela de novo, se ele só olhar",
+          "Outra rapidinha, se ele quiser o mesmo jeito"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A dela é gozar sendo olhada, com a própria mão. A rapidinha dele, dentro e com a boca no peito, ela também quer de novo.",
+      "reason": "ela separou a iniciativa dela do que ele pediu, e gostou das duas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Beatriz, por ela, segura o queixo do Don, se toca e goza sendo olhada. Ele pede uma rapidinha do mesmo jeito e que ela goze mais. Entra nela, fica com a boca no peito, ela goza mais duas, e ele termina dentro. Ela separa a dela das dele e diz que gostou das três.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Beatriz se toca e goza olhando, por ela. Don pede a rapidinha do mesmo jeito e que ela goze mais. Ela goza mais duas com ele dentro, ele termina dentro, e ela diz que gostou.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 18
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada, noite. Os dois nus na cama. Ele terminou dentro. Ela separou a que foi dela das duas que foram dele.",
+    "time_label": "noite",
+    "last_image": "Ela descoberta, a marca castanha subindo com a respiração, olhando para ele, a mão ainda perto do queixo.",
+    "recent": [
+      "Ele termina na boca dela e ela diz que gostou.",
+      "Ela se toca e goza olhando, por ela.",
+      "A rapidinha: mais duas com ele dentro, e ele termina dentro."
+    ],
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— A sua, de novo. Eu só olho. —",
+      "— Outra rapidinha. Do mesmo jeito. —",
+      "Deitar com ela e ficar, sem continuar.",
+      "Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.",
+      "/salvar, sem fechar a sessão."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, noite\n\nO jardim, atrás do vidro, está sem vela e sem voz. Dentro, a cera come o pavio e solta um estalo. O lençol guarda o calor dos dois. Perto do ombro, o hexágono azul-pálido gira devagar e não se mete.\n\nEla senta sobre os calcanhares, nua, e não espera que ele escolha o próximo gesto. Uma mão sobe ao queixo dele. Os dedos firmes viram o rosto até não restar para onde olhar senão os olhos dela. A outra mão não vai nele. Desce no próprio corpo, abre os lábios com dois dedos e começa um círculo lento, molhado, no ritmo que ela escolhe.\n\n— O olhar fica em mim. Essa é minha. O senhor só olha.\n\n💗 Beatriz, pela vontade dela: segura o queixo, se toca e goza sendo olhada. Não é o pedido dele.\n\nO seio esquerdo acompanha o braço e bate de leve contra as costelas. No alto da curva, a marca castanha é miúda e sobe quando ela inspira. O bico rosado estufa no ar da janela, grosso, e fica duro sem boca nenhuma em cima. Em volta, a aréola no rosa da boca franze, junto, cada vez que o dedo acerta o ponto. A respiração dela sobe. As coxas fecham na própria mão e abrem de novo, porque ela quer que ele veja o que a mão faz. O ventre macio puxa. O pelo louro, aparado no triângulo, escurece de úmido. Ela ri com a garganta, a voz no mesmo tom de salão, e não cobre o rosto.\n\n— Meu caro. Assim. Devagar, e depois não. Olha a mão. Olha a cara. As duas.\n\nEla abre mais o joelho para a luz da cera pegar os dedos. O círculo é pequeno no começo, só o indicador no lugar que ela escolheu, e o resto da mão espalmada na coxa. O seio pesa para o lado quando ela se inclina para ver se ele está olhando o lugar certo, e volta quando ela se endireita. O bico duro risca o ar. Ela muda o dedo, usa dois, e o som fica molhado o bastante para o cômodo pequeno.\n\n— Aqui. Não no peito, agora. No peito foi o senhor. Isto é dedo meu, e olho seu. Fica.\n\nO círculo acelera. O pulso dela aparece na base do pescoço. O ombro dele, claro, sem marca, está parado porque ela segurou o queixo e não soltou. O ventre puxa em ondas curtas. Os pelos louros grudam num fio úmido na parte de dentro da coxa. Ela morde o lábio, solta, ri, e goza olhando dentro dos olhos dele. A coxa treme e fecha na mão, abre, fecha de novo. A mão não sai até o tremor passar por inteiro. Quando passa, ela ainda está rindo, a respiração alta, a voz sem descer um tom.\n\n— Essa foi minha. Inteira. O senhor não fez. Só viu.\n\nEla tira os dedos, brilhantes, e passa um deles na boca, achando graça. Não abaixa os olhos. A outra mão solta o queixo e fica aberta no joelho, à espera do que ele for dizer, sem adiantar o corpo para cima dele.\n\n— Então vamos fazer uma rapidinha. Continuar do mesmo jeito que estava.\n\n— Quero que você goze mais.\n\nEla inclina a cabeça. O sorriso não pede licença.\n\n— Rapidinha, então. Do jeito de agora. Eu gozo mais, já que o senhor quer. O olhar não sai de mim nem quando a boca descer.\n\nEla deita de costas e abre um joelho, o outro, sem puxar o quadril dele. Espera. Ele volta para dentro. A glande, larga, empurra a entrada já molhada, e o comprimento entra até o ventre dela encostar no dele. A palma na coxa segura o peso. Não fecha como fecha ferro. A boca desce ao peito e toma o bico rosado. A aréola enruga nos lábios. Ele se move fundo, curto, do ritmo de quem não veio para demorar, e a madeira da cama responde cada vez.\n\nEla cumpre o olhar. Quando a boca esconde a cara dele no peito, a mão sobe ao cabelo e traz os olhos de volta para os dela. Segura ali um instante, rindo, e só então deixa a boca tornar ao bico. As pernas sobem e cruzam atrás da cintura. O triângulo louro cola na pele dele. Ela fala perto do ouvido, sem baixar.\n\n— Mais fundo. A boca fica. E olha, quando eu disser.\n\nEle obedece o fundo e a boca. O seio pesa na mão que não está no cabelo. O bico, dentro da boca, fica rígido e puxa a aréola junto. Cada investida mexe os dois seios, e o da esquerda, com a marca, bate no queixo dele quando a boca troca de um para o outro e volta. Ela acompanha por baixo, curta, rápida, no tempo que ela escolhe, não no dele.\n\nA cama anda um palmo e volta. A cabeça dela encontra o travesseiro e ela empurra com o calcanhar para não subir demais, rindo do próprio cálculo. Uma mão desce entre os dois, não para tirar ele, para pôr dois dedos onde ela já estava antes, por cima de onde ele entra. É dela de novo, no meio da rapidinha dele, e ela avisa.\n\n— Isto ainda é meu. O resto é seu. Não confunde.\n\nOs dedos dela trabalham no mesmo curto da investida. O olhar cobra o dele cada vez que a boca ameaça fechar os olhos. Ela aperta por dentro, de propósito, e solta, e aperta outra vez, medindo o que a mão não fechou antes. A voz sai rindo, quebrada no meio da frase e refeita no fim.\n\n— Grosso. Continua. A boca no bico. Eu sinto os dois.\n\nEle continua. O mesmo encaixe, o mesmo curto, a boca que não muda de ofício. O seio que não está na boca escorrega na palma e volta, pesado, e ela olha esse movimento também, porque quer ser vista nos dois. Uma aresta do hexágono acende e se apaga sem frase. O trinco da porta continua corrido. O corredor não manda passo.\n\nEla vira o rosto e morde de leve o pulso da mão que segura a coxa, a mão dele, só para deixar marca de dente que amanhã some. Não é ordem do que fazer com o corpo. É dela, um recado na pele. Depois lambe o lugar e ri.\n\n— Amanhã o senhor acha isto e lembra que eu estava acordada. Agora goza comigo a que é sua.\n\nA primeira que ele pediu sobe devagar e quebra de uma vez. A respiração parte. A coxa trava na cintura. Ela não esconde a cara.\n\n— Estou. Essa é sua. Não para. Não sai.\n\nEle não sai. A boca continua no bico. O movimento não alarga nem vira outra coisa: o mesmo jeito, dentro, peito na boca, rápido. Ela ri no meio do que ainda está passando, e a risada empurra ele mais fundo. A mão que estava no cabelo desce e segura a própria coxa, abrindo mais, para ele ver onde entra.\n\n— Outra. Também sua. Olha a cara, não só o peito.\n\nEle levanta os olhos sem tirar a boca. A segunda vem antes da perna ceder. Ela crava os dedos no ombro claro, goza de novo com ele ainda dentro, a aréola franzida no lábio, os olhos nos olhos. A pele branca esquenta muito onde os ventres se encontram. O som é molhado e baixo, e ela não tapa. O joelho escorrega no lençol e ela recolhe, rindo do escorregão, sem sair do encaixe. Quando o tremor solta, ela ainda está sorrindo, a testa suada na têmpora dele, a voz inteira.\n\n— Essa também. Mais funda que a outra. Eu avisei que ia gozar mais. Não foi conversa. A primeira foi minha, com a minha mão. Estas duas são suas.\n\nEla trava a panturrilha e ele para no fundo. É o intervalo dela, curto. A mão dele continua no seio. O bico não amolece. Ela beija o canto da boca dele, rápido, e afasta o rosto para continuar vendo.\n\n— Agora o fim é seu. Dentro. Eu fico olhando a cara. A rapidinha é essa.\n\nEle termina dentro. O ritmo encurta, fica fundo, e para. Ela sente o jato, cruza os tornozelos nas costas dele e não deixa sair até acabar. A boca deixa o bico por último. O bico rosado fica duro no ar, a aréola ainda enrugada. Ela solta as pernas devagar, continua descoberta, a marca castanha subindo com a respiração, e olha.\n\n— Dentro, no fim. A primeira foi minha, e o senhor só olhou. As duas de depois foram porque o senhor pediu. Gostei das três. A rapidinha serviu. Se ficar, eu ainda tenho uma que é minha.\n\n1. — A sua, de novo. Eu só olho. —\n2. — Outra rapidinha. Do mesmo jeito. —\n3. Deitar com ela e ficar, sem continuar.\n4. Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.\n5. /salvar, sem fechar a sessão.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "poverty": "O cômodo é a cama da condessa. A Flora não está aqui, e uma frase de fome seria gancho solto."
+  },
+  "exposed": [
+    "npc_beatriz",
+    "pc_don"
+  ],
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 30 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 41,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [
+      "E000066"
+    ],
+    "knowledge": [
+      "K0255",
+      "K0256",
+      "K0257"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T01:25:20+00:00",
+  "seal": "3755c85c4f0ac7ecdb856c4161d8db295429473e672a66fbe575407d45a1ce59"
+}

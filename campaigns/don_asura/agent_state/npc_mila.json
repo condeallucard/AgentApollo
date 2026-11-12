@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Ser dele, dito baixinho; mostrar a casa se ele pedir"
+    "Guardar a ala",
+    "Se exibir se ele olhar de novo"
   ],
-  "mood": "ele chegou, a chave na mão, o botão aberto",
+  "mood": "as chaves com ela, o salão já vestido",
   "trajectory": {
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -29,12 +30,14 @@
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Recebe Don na porta com a chave. Diz que a casa está pronta, que esperou, e que quer ser dele, inteira, com as chaves",
+    "turn": "T000029",
+    "decision": "Abre o banho e fica com as chaves. Não pergunta se alguém veio: a porta é o ofício dela. De manhã veste Don para o salão e lembra que o convite pediu que ele viesse só.",
     "uses_knowledge": [
-      "K0073"
+      "K0169",
+      "K0024",
+      "K0027"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000025"
+  "last_appearance_turn": "T000029"
 }

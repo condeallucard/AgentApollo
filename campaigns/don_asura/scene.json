@@ -1,29 +1,29 @@
 {
-  "location": "loc_ala_herdeiro",
-  "time_label": "meio-dia",
+  "location": "loc_palacete_whitestag",
+  "time_label": "noite",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_mila"
+    "npc_beatriz"
   ],
-  "situation": "Meio-dia, porta da Ala do Herdeiro. O acordo com o rei está feito: Don fica, descansa, recusa as danças, e o rei chama se precisar. Mila o recebe com a chave e diz que a casa está pronta e que quer ser dele.",
+  "situation": "Cômodo da Beatriz, porta fechada, noite. Os dois nus na cama. Ele terminou dentro. Ela separou a que foi dela das duas que foram dele.",
   "recent": [
-    "Don devolve a medida ao rei, diz que Gustav se queimou sozinho e senta. O rei pergunta se ele segura Asura depois dele ou toma o trono com ele ainda vivo.",
-    "Don diz que não toma o trono com o rei vivo e prova com o dragão. O rei já tinha ouvido a Voz. Não sentencia as casas com Gustav na porta.",
-    "O rei tira Gustav e Darius da porta e fecha a audiência. Diz que queria a medida, já dada, e que não sentencia o irmão nem as casas hoje.",
-    "O rei não declara culpa, manda o filho ficar na ala, deixa a dança do chanceler nas mãos do Don e o libera da sala. O baile continua à noite.",
-    "Don aceita ficar, descansar e recusar danças. O rei chama se precisar. Na porta da ala, Mila diz que a casa está pronta e que quer ser dele."
+    "Ele termina na boca dela e ela diz que gostou.",
+    "Ela se toca e goza olhando, por ela.",
+    "A rapidinha: mais duas com ele dentro, e ele termina dentro."
   ],
-  "last_image": "Mila na porta da ala, a chave no cinto e a mão no peito. Don ainda não respondeu.",
+  "last_image": "Ela descoberta, a marca castanha subindo com a respiração, olhando para ele, a mão ainda perto do queixo.",
   "pending_menu": {
     "options": [
-      "— Mostra a casa. Fala enquanto anda. —",
-      "Entrar e ver os cômodos, sem responder ainda.",
-      "— As chaves ficam com você. A casa eu vejo sozinho. —"
+      "— A sua, de novo. Eu só olho. —",
+      "— Outra rapidinha. Do mesmo jeito. —",
+      "Deitar com ela e ficar, sem continuar.",
+      "Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.",
+      "/salvar, sem fechar a sessão."
     ],
-    "free": "4. Outra ação (descreva)",
-    "served_turn": "T000025"
+    "free": "6. Outra ação (descreva)",
+    "served_turn": "T000041"
   },
   "pending_question": null,
-  "updated_turn": "T000025"
+  "updated_turn": "T000042"
 }

@@ -16,26 +16,35 @@
   ],
   "plan": null,
   "intentions": [
-    "O filho fica na casa e descansa; se precisar, o rei chama; o baile é à noite"
+    "O filho fica na casa e descansa",
+    "Chamar só se precisar"
   ],
-  "mood": "frio, o acordo aceito, o filho saindo",
+  "mood": "a recusa feita com a corte vendo, o acordo de pé",
   "trajectory": {
     "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
     "evita": "escolher lado na sucessão antes da hora",
     "oferece": "audiência, o conselho e o peso da Coroa"
   },
-  "last_appearance_turn": "T000025",
+  "last_appearance_turn": "T000028",
   "wants_checked": 162000,
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Aceita em duas frases: o filho fica, descansa e recusa as danças; se o rei precisar, chama",
+    "turn": "T000028",
+    "decision": "Ouve a recusa com a corte vendo. Não levanta a mão e não manda chamar.",
     "uses_knowledge": [
-      "K0154",
-      "K0015"
+      "K0154"
     ]
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "Ele recusou a dança, a cama e a mão, e saiu. Ainda não sei se segura o trono ou só recusa o que mandam.",
+      "from_knowledge": [
+        "K0191"
+      ]
+    }
+  ]
 }

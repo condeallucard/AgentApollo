@@ -29,7 +29,13 @@
       "wants": "O irmão fora do caminho",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000042",
+          "change": 0,
+          "why": "ouviu que o irmão não toma o trono agora; a hostilidade fica"
+        }
+      ]
     }
   ]
 }

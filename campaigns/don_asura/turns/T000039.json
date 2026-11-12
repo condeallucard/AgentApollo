@@ -1,0 +1,170 @@
+{
+  "turn": "T000039",
+  "session": "S0001",
+  "base_revision": 38,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1198
+  },
+  "player_input": "A Boca onde? E ir para onde ela disse que a dá tesão. Depois, dizer, então vamos fazer você ter orgasmos várias vezes é varios logo em seguida. O Mestre pode meio que já fazer e adiantar um pouco só. Tipo, dê um 3 beats, invés de 1 que a regra pede, mas só agora.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don pergunta onde é a boca, vai ao peito que ela disse, e faz ela gozar várias vezes, uma logo após a outra. Três beats, a pedido dele, só neste turno."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ela já tinha dito que tesão é o olhar, a mão que mede e a boca no peito, e que quer de novo logo. Três beats neste turno, pelas palavras dele. Sem teste.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve onde é a boca. Não espera: leva a boca ao seio, manda olhar, e a mão dele mede. Ouve que ele vai fazê-la gozar várias vezes, logo em seguida. Goza três, uma sobre a outra, sem baixar a voz e sem cobrir. Pede de novo se ele ficar.",
+      "uses_knowledge": [
+        "K0035",
+        "K0247"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "gozou três vezes e quer outra",
+        "intentions": [
+          "De novo, se ele ficar",
+          "A cama, o resto, se ele quiser"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.intimate",
+      "value": "Nomeia o que a mão acha, sem baixar a voz e sem transformar o corpo em prova; acha graça no meio; gosta de ser olhada enquanto é tocada; chega com a boca no peito, o olhar e a mão que mede, um orgasmo atrás do outro, e pede o seguinte sem cobrir; depois fica descoberta, achando graça, e ainda quer a cama.",
+      "reason": "o que a mesa mostrou: a boca no peito, o olhar e a mão, um atrás do outro"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Gozou três vezes com a boca no peito. Quer de novo, se ele ficar, e o resto da cama.",
+      "reason": "ele fez o que ela disse que dá tesão, várias vezes seguidas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta onde é a boca. Beatriz leva a boca ao seio e manda ele olhar. Ele diz que vai fazê-la ter orgasmos várias vezes, logo em seguida. Ela goza três vezes, uma sobre a outra, sem cobrir, e pede de novo se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don pergunta onde é a boca. Beatriz leva ao peito. Ele a faz gozar três vezes, uma logo após a outra. Ela pede de novo se ele ficar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 22
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada. Os dois nus na beira da cama. Ela gozou três vezes com a boca no peito e pediu de novo, se ele ficar.",
+    "time_label": "noite",
+    "last_image": "Nua na beira da cama, a boca ainda no seio, a mão na nuca dele, descoberta, olhando.",
+    "recent": [
+      "Os dois ficam nus e ela responde o que gosta.",
+      "A boca fica no peito, onde ela disse.",
+      "Ela goza três vezes, uma sobre a outra, e pede de novo."
+    ],
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— De novo. —",
+      "Descer a boca do peito.",
+      "Vestir e voltar à Ala do Herdeiro. Nora e Flora esperam o banho. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.",
+      "— Fica comigo. O resto da cama. —"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio",
+    "npc_nora",
+    "npc_flora"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, noite\n\nA chama está menor. A porta segue fechada. No corredor, ninguém passa.\n\n— A boca, onde?\n\nEla ri com a garganta e não adoça. A mão sobe à nuca dele e traz a boca ao seio esquerdo, alta na curva, junto da marca castanha miúda.\n\n— Aí. No peito. O senhor já estava. Olha.\n\n💗 Beatriz age primeiro: boca no peito, olhar, mão.\n\nA palma mede o peso do seio e o quanto ele ainda se mexe. A boca fica no bico. Rosado, o bico engrossa na língua e fica rígido. Em volta, a aréola toma o rosa da boca dela e enruga, sem soltar. O ombro dele, claro, não tem marca. Os dedos dela, mais embaixo, não se juntam em volta do que é grosso e longo.\n\nO hexágono azul-pálido gira uma aresta e cala.\n\n— Então vamos fazer você ter orgasmos várias vezes, e vários logo em seguida.\n\nAs coxas travam. A respiração sobe e quebra. O ventre macio puxa. Os pelos louro, no corte aparado, fecham o triângulo. A pele muito branca esquenta na chama. Ela não cobre. A voz fica no mesmo tom.\n\n— Meu caro. Estou gozando.\n\nA mão na nuca não deixa a boca sair do bico. O bico segue rígido, rosado, e a aréola franze outra vez.\n\n— Logo. Outro. O senhor falou várias.\n\nO segundo chega em cima do primeiro. O terceiro, antes da coxa abrir. Ela ri no meio, sem baixar. Quando o terceiro passa, continua descoberta, a mão ainda nele, e olha.\n\n— De novo, se o senhor ficar.\n\n1. — De novo. —\n2. Descer a boca do peito.\n3. Vestir e voltar à Ala do Herdeiro. Nora e Flora esperam o banho. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.\n4. — Fica comigo. O resto da cama. —\n5. Outra ação (descreva)",
+  "skip_requested": "O Mestre pode meio que já fazer e adiantar um pouco só. Tipo, dê um 3 beats, invés de 1 que a regra pede, mas só agora.",
+  "exposed": [
+    "npc_beatriz",
+    "pc_don"
+  ],
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 39,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1220,
+    "label": "K450 Primavera 2, 20:20"
+  },
+  "assigned": {
+    "events": [
+      "E000064"
+    ],
+    "knowledge": [
+      "K0249",
+      "K0250",
+      "K0251"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T00:50:45+00:00",
+  "seal": "f716d5bd412c580f8e7743796d284193cab794dac6f1bdafbf16ccdda9e0c337"
+}

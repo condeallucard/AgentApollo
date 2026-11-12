@@ -36,7 +36,10 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
     },
     {
       "id": "R0002",
@@ -74,7 +77,15 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162001,
+        "turn": "T000030",
+        "reason": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+      }
     },
     {
       "id": "R0003",
@@ -112,7 +123,15 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162001,
+        "turn": "T000030",
+        "reason": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+      }
     },
     {
       "id": "R0004",
@@ -150,7 +169,15 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162001,
+        "turn": "T000030",
+        "reason": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+      }
     },
     {
       "id": "R0005",
@@ -188,7 +215,15 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162001,
+        "turn": "T000030",
+        "reason": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+      }
     },
     {
       "id": "R0006",
@@ -227,7 +262,58 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ],
+      "fame_settled": {
+        "day": 162001,
+        "turn": "T000030",
+        "reason": "renome 90 em loc_ars já ignora público de dezenas; o plano do chanceler não move o número"
+      }
+    },
+    {
+      "id": "R0007",
+      "about_event": "E000049",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull"
+      ],
+      "statement": "No baile de boas-vindas, a filha do chanceler disse que o pai a mandou à dança, à cama e ao casamento, e o príncipe recusou.",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162000,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162001
+        },
+        {
+          "to": "loc_ars",
+          "day": 162001
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162020
+        },
+        {
+          "to": "loc_asura",
+          "day": 162045
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162180
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
     }
   ]
 }

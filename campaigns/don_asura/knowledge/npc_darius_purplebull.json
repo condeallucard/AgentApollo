@@ -290,6 +290,50 @@
         "day": 162000,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Don entra no baile de boas-vindas no Salão Grande. As vozes próximas caem e os rostos viram. Darius oferece a primeira dança da filha. Cordelia fica ao lado do pai e não fala. O rei não o chama de volta.",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000048",
+      "confidence": "high",
+      "id": "K0184",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Don pergunta a Cordelia, na frente do pai, se ela quer a dança ou se só está ali porque mandaram. Ela larga o sorriso, a fita solta, e diz que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Don recusa e não toma a mão. Darius não diz não. O rei não chama. Don sai. O baile segue sem ele.",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0190",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000028"
+      }
     }
   ]
 }

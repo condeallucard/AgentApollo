@@ -1,0 +1,223 @@
+{
+  "turn": "T000026",
+  "session": "S0001",
+  "base_revision": 25,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 757
+  },
+  "player_input": "Dar um beijo no canto da boca. E dizer então me mostra a casa, fala enquanto anda. E gosto quando você se exibe. Vou olhar sem fingir.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila"
+    ],
+    "summary": "Don beija o canto da boca da Mila, manda que ela mostre a casa falando enquanto anda, e diz que gosta quando ela se exibe e que vai olhar sem fingir."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém além da Mila no corredor de entrada da Ala do Herdeiro agora?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "Minutos atrás a porta só tinha a Mila. Clara serve o quarto à noite, Dora é da cozinha, Flora e Nora esperam o banho da noite.",
+      "roll": 39,
+      "answer": "NÃO",
+      "log_id": "D000054"
+    },
+    {
+      "question": "Dora está na cozinha da ala agora, com o forno aceso?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "O humor gravado dela é de forno aceso e o ofício dela é a cozinha da ala.",
+      "roll": 80,
+      "answer": "NÃO",
+      "log_id": "D000055"
+    }
+  ],
+  "resolution": "Sem resistência e sem dado. Mila quer ser dele e obedece na hora: recebe o beijo no canto da boca, mostra a casa falando enquanto anda e se exibe, porque ele disse que vai olhar sem fingir. O corredor de entrada está vazio das outras. A mana conta quatro presenças mais para dentro. Não é o caso de Dora estar na cozinha com o forno aceso. O Grande Sábio fica calado. Ela para na divisão do corredor.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o beijo no canto da boca. Obedece: mostra a casa falando enquanto anda. Como ele disse que gosta quando ela se exibe e que vai olhar sem fingir, passa a mão no próprio peito em vez de procurar pó, não fecha o botão e não cobre o que o olhar endurece. Para na divisão do corredor.",
+      "uses_knowledge": [
+        "K0169"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "o beijo no canto, ele olhando, a casa na boca",
+        "intentions": [
+          "Mostrar o cômodo que ele escolher",
+          "Se exibir enquanto ele olha",
+          "As chaves continuam com ela"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000026",
+        "change": 0,
+        "why": "beijo no canto da boca e o olhar pedido; ela mostra a casa; sem promessa, o vínculo fica em afinidade"
+      },
+      "reason": "revisão da cena: o número não sobe"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há alguém além da Mila no corredor de entrada da Ala do Herdeiro agora? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Dora está na cozinha da ala agora, com o forno aceso? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No meio-dia, não há ninguém além da Mila no corredor de entrada da Ala do Herdeiro.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "gm"
+    },
+    {
+      "statement": "Não é o caso de Dora estar na cozinha da ala com o forno aceso neste meio-dia.",
+      "about": [
+        "npc_dora"
+      ],
+      "tags": [],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don beija o canto da boca da Mila e diz para ela mostrar a casa falando enquanto anda, e que gosta quando ela se exibe e que vai olhar sem fingir. Ela obedece, fala dos cômodos e para no corredor, com a mão no peito, sem cobrir o que o olhar endurece. O corredor de entrada está sem as outras mulheres.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "A mana da ala conta quatro presenças mais para dentro e nenhuma no corredor de entrada. Não é o caso de Dora estar na cozinha com o forno aceso.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Don beija o canto da boca da Mila, manda que ela mostre a casa falando enquanto anda, e diz que gosta quando ela se exibe e que vai olhar sem fingir. Ela obedece e para no corredor, com a mão no peito.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "situation": "Meio-dia, corredor da Ala do Herdeiro. Don beijou o canto da boca da Mila, mandou que ela mostrasse a casa falando enquanto anda, e disse que vai olhar sem fingir. Ela parou na divisão do corredor, com a mão no peito. Quatro pessoas estão mais para dentro; o corredor de entrada está vazio delas.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "time_label": "meio-dia",
+    "last_image": "Mila parada na divisão do corredor, a mão aberta no peito, a porta do quarto e o mármore do banho dos dois lados.",
+    "recent": [
+      "O rei libera Don e o baile continua à noite.",
+      "Don aceita ficar, descansar e recusar danças. Na porta, Mila diz que quer ser dele.",
+      "Don beija o canto da boca dela, manda mostrar a casa falando enquanto anda, e diz que vai olhar sem fingir."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Continua. O quarto primeiro. E não fecha o botão. —",
+      "Ir até a sala de banho, sem desviar o olhar.",
+      "— Onde estão as quatro? —",
+      "Deixar o passeio e descansar até o baile. O baile é hoje à noite; a Casa Redbat segue até o dia 6."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_mila",
+    "npc_dora"
+  ],
+  "content_flags": [
+    "romance",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 1 da primavera de K450, meio-dia · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA porta da ala segue entreaberta. A luz do meio-dia entra de lado, pega a lã no ombro e a goma da gola, e o cheiro de cera nova vem misturado com lavanda.\n\nA boca dele pousa no canto da dela. Não toma o meio do lábio. Fica na curva, onde a boca cheia encontra a pele. O sapato que ia ao chão fica no ar. A corrente de prata bate uma vez na fivela. A mão dela sobe ao batente e segura.\n\nPerto do ombro esquerdo, o hexágono azul-pálido gira um quarto e para. Não sai frase.\n\n— Então me mostra a casa. Fala enquanto anda.\n\nEla larga o batente. A voz desce e se demora em cada palavra, mais baixa do que a ordem.\n\n— A sala de estar é esta, Alteza.\n\nO corredor abre reto. No corrimão, a cera ainda toma a marca do dedo. O trecho está sem ninguém além dela.\n\n🔮 Oráculo (improvável, 30%): Há alguém além da Mila no corredor de entrada da Ala do Herdeiro agora? → d100 = 39 → NÃO\n⚙️ faixa improvavel: Minutos atrás a porta só tinha a Mila. Clara serve o quarto à noite, Dora é da cozinha, Flora e Nora esperam o banho da noite.\n\nA mana da casa chega sozinha, no passo, sem canto e sem pedido. Quatro vidas mais para dentro. Nenhuma neste corredor.\n\n🔮 Oráculo (provável, 70%): Dora está na cozinha da ala agora, com o forno aceso? → d100 = 80 → NÃO\n⚙️ faixa provavel: O humor gravado dela é de forno aceso e o ofício dela é a cozinha da ala.\n\n— O quarto fica no nascente. O banho está quente. O gabinete espera o que o senhor quiser pôr na estante.\n\nEla anda. O cabelo solto acompanha e bate nas costas. No tronco estreito, o peito é exagerado: o passo joga o peso para a frente, e a lã preta não alcança. O botão que falta na gola abre a curva do pescoço, e a pinta escura aparece quando ela vira o queixo.\n\n— Gosto quando você se exibe. Vou olhar sem fingir.\n\nA mão que iria ao corrimão, atrás de pó, sobe ao próprio peito e fica aberta. O olhar pega. O bico endurece e empurra a lã. O mamilo, grosso, da cor de canela torrada, marca o pano. A aréola, clara e larga, franze em volta. Ela sente. Não cobre. O passo seguinte é mais lento, para o peso ainda se mexer depois que o pé pousa.\n\n— Então olhe, Alteza. Eu gosto.\n\nEla para onde o corredor se divide. De um lado, a porta do quarto deixa ver a madeira azul do dossel e a janela alta. Do outro, o mármore da sala de banho claro, e o ar morno. A mão continua no peito. O verde dos olhos não baixa.\n\n1. — Continua. O quarto primeiro. E não fecha o botão. —\n2. Ir até a sala de banho, sem desviar o olhar.\n3. — Onde estão as quatro? —\n4. Deixar o passeio e descansar até o baile. O baile é hoje à noite; a Casa Redbat segue até o dia 6.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_mila"
+  ],
+  "revision_after": 26,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 769,
+    "label": "K450 Primavera 1, 12:49"
+  },
+  "assigned": {
+    "events": [
+      "E000045",
+      "E000046"
+    ],
+    "knowledge": [
+      "K0174",
+      "K0175",
+      "K0176",
+      "K0177",
+      "K0178"
+    ],
+    "facts": [
+      "F0010",
+      "F0011",
+      "F0012",
+      "F0013"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T03:37:38+00:00",
+  "seal": "a043986ac011a8989f12e35943a36ae91f4d7e8d20fe933078bb680cfe8dde4b"
+}

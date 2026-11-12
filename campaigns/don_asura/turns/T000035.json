@@ -1,0 +1,177 @@
+{
+  "turn": "T000035",
+  "session": "S0001",
+  "base_revision": 34,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1175
+  },
+  "player_input": "Pode me tocar, medir, como quiser chamar. E colocar a mão nos peitos dela. O Mestre pode adiantar ou melhor desenvolver mais a cena.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don manda tocar e medir como ela quiser chamar, e põe as mãos nos seios. Beatriz mede por cima da roupa e não abre o pano."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ele pôs a mão e deu licença para ela medir. Ela queria a mão e a medida. Sem dado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve que pode tocar e medir, como quiser chamar, e as mãos dele fecham nos seios. Não transforma isso em prova. Acha graça, a voz não desce. Mede ombro, peito, cintura e o volume sob a roupa. Não abre o pano. Diz que a roupa mente e espera o que ele faz.",
+      "uses_knowledge": [
+        "K0035",
+        "K0239"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "a mão dele no peito, a dela na roupa",
+        "intentions": [
+          "Medir sem o pano, se ele deixar",
+          "A cama, se ele ficar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A mão está no peito e a dela, na roupa. Quer medir sem o pano, se ele deixar, e a cama se ele ficar",
+      "reason": "ele pôs a mão e mandou ela tocar e medir"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.intimate",
+      "value": "Nomeia o que a mão acha, sem baixar a voz e sem transformar o corpo em prova; acha graça no meio; gosta de ser olhada enquanto é tocada; pede o que a roupa ainda esconde e espera o sim; depois do prazer fica descoberta, achando graça, e ainda quer a cama.",
+      "reason": "profile.intimate do Mestre (INTIMATE_UNDEFINED): como ela mede e pede, sem roteiro do Don"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que ela pode tocar e medir como quiser chamar, e põe as mãos nos seios. Beatriz mede ombro, peito, cintura e o volume sob a roupa. Não abre o pano.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio entrega, sem fala, o pulso sob o seio esquerdo, firme, e que o riso dela não é pose.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "a medida muda: o pulso sob o seio esquerdo, firme, e que o riso não é pose"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda tocar e medir como ela quiser chamar, e põe as mãos nos seios. Beatriz mede por cima da roupa e não abre o pano.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada. As mãos dele estão nos seios. A dela está na frente da roupa e não abriu o pano.",
+    "time_label": "anoitecer",
+    "last_image": "Os seios nas mãos dele, a pinta sob o polegar, a mão dela fechada no volume da calça, a seda na cintura.",
+    "recent": [
+      "Beatriz leva Don ao cômodo e a porta fecha.",
+      "Beatriz desce a seda até a cintura e o peito fica de fora.",
+      "As mãos dele ficam nos seios e a dela mede por cima da roupa."
+    ],
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Abre. Mede sem o pano. —",
+      "Levá-la à cama, as mãos no peito.",
+      "Segurar os seios e deixar a roupa onde está.",
+      "— Fala o que a mão achou. —"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA cera está baixa. A porta continua fechada. A luva fica na cômoda.\n\n— Pode me tocar, medir, como quiser chamar.\n\nA frase ocupa o cômodo sem subir. Perto do ombro esquerdo, o hexágono azul-pálido gira uma aresta e fica calado.\n\nAs mãos sobem. São mãos de quem fecha o punho e dobra ferro, e fecham devagar. O peito solto desce nelas de uma vez. Os seios pesados enchem as palmas e passam dos dedos. O peso assenta e ainda se move depois que a mão para. A pele é muito branca e lisa. A pinta castanha fica sob o polegar, no seio esquerdo. A aréola larga, rosa como a boca, franze. O bico rosado, grosso, endurece contra a palma.\n\nO hexágono solta uma linha fina e a linha apaga. O pulso dela chega na palma, sob o seio esquerdo, firme. O riso que vem em seguida não é pose.\n\nEla acha graça. A voz não desce.\n\n— Meu caro. Pode. Eu chamo de medida.\n\nAs mãos dela saem do lado do corpo. Uma pousa no ombro e não fecha: o ombro passa da mão. A outra desce pelo peito, por cima da roupa, acha o calor do músculo liso, segue a cintura e fecha no volume da frente. O calor passa o pano. Enche a palma e segue além dos dedos. A seda dela está na cintura. O ventre macio fica de fora, e ela não cobre. Não abre o pano dele.\n\n— Ombro. Peito. Cintura. E isto.\n\nO bico continua duro na mão dele. A aréola não solta. Ela espera, no mesmo tom.\n\n— A roupa ainda mente. Se o senhor quiser, eu meço sem ela.\n\n1. — Abre. Mede sem o pano. —\n2. Levá-la à cama, as mãos no peito.\n3. Segurar os seios e deixar a roupa onde está.\n4. — Fala o que a mão achou. —\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz"
+  ],
+  "revision_after": 35,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1183,
+    "label": "K450 Primavera 2, 19:43"
+  },
+  "assigned": {
+    "events": [
+      "E000061",
+      "E000062"
+    ],
+    "knowledge": [
+      "K0241",
+      "K0242",
+      "K0243",
+      "K0244",
+      "K0245"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T22:41:06+00:00",
+  "seal": "3011828ebbe05c748af7f1a2091ba8d4e2e2c6e55e566bd1fcad5bd0cb592882"
+}

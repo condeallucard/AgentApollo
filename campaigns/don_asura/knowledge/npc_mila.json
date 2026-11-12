@@ -253,6 +253,129 @@
         "day": 162000,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Don beija o canto da boca da Mila e diz para ela mostrar a casa falando enquanto anda, e que gosta quando ela se exibe e que vai olhar sem fingir. Ela obedece, fala dos cômodos e para no corredor, com a mão no peito, sem cobrir o que o olhar endurece. O corredor de entrada está sem as outras mulheres.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0176",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "Don pede sem pressa. Mila mostra a ala falando enquanto anda, manda vir um prato e o veste para o baile. Ninguém barra o corredor nem manda chamá-lo de volta. Ela fica na ala com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000047",
+      "confidence": "high",
+      "id": "K0181",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Don chega à porta da Ala do Herdeiro. Mila está com as chaves. Nora diz que a água já está quente e que ele veio cedo. Flora diz que a toalha está quente.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0194",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Don entra no banho. Nora fecha a porta por dentro, tira a roupa dele e a dela, escolhe a vez e goza alto. Flora, olhada, larga a lã, guia as mãos dele, monta e pede mais. As duas consentem. Mila fica com as chaves, do lado de fora.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0201",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Mila veste Don para o salão da Condessa Beatriz e diz que ele sai só, como o convite pediu.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000053",
+      "confidence": "high",
+      "id": "K0206",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Clara acende a vela a mais no quarto do príncipe, na ala, e espera ser olhada. Ele não está. Mila vê a vela e Clara no quarto.",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000059",
+      "confidence": "high",
+      "id": "K0237",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
     }
   ]
 }

@@ -1,0 +1,156 @@
+{
+  "turn": "T000031",
+  "session": "S0001",
+  "base_revision": 30,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1148
+  },
+  "player_input": "Bom saber que tenho permissão. Gostaria do Vinho e que você me disse o que quer medir em mim.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don aceita a permissão, pede o vinho e pede que Beatriz diga o que quer medir nele. Ela manda servir e diz, sem tocar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o vinho já está na mesa e ela mesma o ofereceu. Beatriz responde direto o que quer medir e espera o sim. Não toca. A sala não sai.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve a permissão, o pedido do vinho e a pergunta. Manda servir a garrafa que está na mesa. Fala direto, sem abaixar a voz: quer medir ombro, peito, cintura e o que a roupa guarda, com a mão, e cita a recusa da cama da filha do chanceler, que a copa contou. Não toca. A sala continua. Espera o sim.",
+      "uses_knowledge": [
+        "K0035",
+        "K0209",
+        "K0225",
+        "K0223"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "divertida, a mão à espera",
+        "intentions": [
+          "Medir o corpo dele com a mão, se ele disser sim",
+          "Mandar a sala sair e ouvir se ele fica"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Medir o corpo dele com a mão, se ele disser sim",
+      "reason": "ele pediu que ela dissesse o que quer medir"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que tem permissão, pede o vinho e pede que Beatriz diga o que quer medir nele. Ela manda servir a garrafa da mesa e diz, sem abaixar a voz, que quer medir ombro, peito, cintura e o que a roupa guarda, com a mão. Não toca. A sala ouve e continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão da condessa, o príncipe pede o vinho e ela diz em voz alta que quer medir o corpo dele com a mão.",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don aceita a permissão, pede o vinho e pede que Beatriz diga o que quer medir nele. Ela manda servir e diz que quer a mão no ombro, no peito, na cintura e no que a roupa guarda. Não toca. A sala ouve.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "situation": "Noite no salão da Beatriz. O vinho está na taça. Ela disse que quer medir o corpo dele com a mão e espera o sim. A sala ainda não saiu.",
+    "time_label": "anoitecer",
+    "last_image": "A luva branca aberta na toalha, a taça cheia, a seda cor de gelo marcada no bico.",
+    "recent": [
+      "O Sábio entregou o Sopro do Ancião.",
+      "Beatriz manda medir o decote e não cobre.",
+      "Beatriz diz o que quer medir nele e o vinho desce na taça."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Mede. Com a mão. —",
+      "— Manda a sala sair. —",
+      "Beber o vinho e deixar a mão dela na mesa, sem o sim.",
+      "Olhar quem mais está no salão, casa por casa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA cera estala no castiçal. A garrafa continua no ar, na mão do criado.\n\n— Bom saber que tenho permissão.\n\nA frase sai baixa, e mesmo assim o outro lado do salão perde o fio: a conversa cai e as cabeças se viram, sem que ninguém tenha chamado. A pele branca recebe a cera de lado. Lisa no ombro, onde a luva branca acaba. A pinta escura fica no seio esquerdo, acima do corte. Ele não levanta a voz.\n\n— Gostaria do Vinho e que você me disse o que quer medir em mim.\n\nO criado solta o gargalo. O vinho desce na taça, escuro, o mesmo que ela prometeu ao recebê-lo. O hexágono azul-pálido, no ombro esquerdo dele, gira uma aresta e fica quieto.\n\nEla se inclina sobre a taça. O peso exagerado dos seios desce com ela, e a seda cor de gelo trabalha. Na borda, a aréola rosa-pálido, da cor da boca, aparece. O bico, grosso e rosado, endurece e marca o pano. Ela acha graça. A voz não desce.\n\n— Meu caro. O senhor mediu isto com o olho.\n\nA luva pousa na toalha, aberta, sem encostar nele.\n\n— Eu quero medir o senhor com a mão. Ombro. Peito. A cintura. E o que a roupa guarda. O príncipe que recusou a cama da filha do chanceler. Quero saber se enche a minha.\n\nA sala ouve. Ela não manda ninguém sair. A taça fica cheia na frente dele, e a mão dela fica na mesa.\n\n1. — Mede. Com a mão. —\n2. — Manda a sala sair. —\n3. Beber o vinho e deixar a mão dela na mesa, sem o sim.\n4. Olhar quem mais está no salão, casa por casa.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz"
+  ],
+  "theme_skip": {
+    "desire_price": "O salão é o convite da condessa, desejo dela sem preço. A ala e a Dora não estão na sala, e não invento criado nem casa de prazer para carregar o tema."
+  },
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 22 cenas narradas — quem a carrega: Flora (npc_flora) «…s de casamento com um homem que nunca a olhou com fome · Aquece a toalha do príncipe contra o …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 31,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1154,
+    "label": "K450 Primavera 2, 19:14"
+  },
+  "assigned": {
+    "events": [
+      "E000056"
+    ],
+    "knowledge": [
+      "K0227",
+      "K0228",
+      "K0229"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T20:30:10+00:00",
+  "seal": "4d61d9194cc9ce0ac459313cbc1087e2736ea4070b559281598aaca537243b63"
+}

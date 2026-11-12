@@ -1,0 +1,226 @@
+{
+  "turn": "T000027",
+  "session": "S0001",
+  "base_revision": 26,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 769
+  },
+  "player_input": "ser amigável e gentil com Mila durante o passeio e você pode pular até o baile a noite. A não ser que alguém me pare",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila",
+      "npc_darius_purplebull"
+    ],
+    "summary": "Don é gentil com Mila no passeio da ala e segue até o baile. Ninguém o impede."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Passeio gentil, sem dado. Mila mostra a casa, não fecha o botão e o veste para o baile; fica na ala com as chaves. Ninguém barra o corredor nem manda chamá-lo: o rei não chama, e a dança que Darius guardou espera no salão. Don chega ao começo da noite. Darius oferece a primeira dança da filha. O rei não desfaz o acordo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe a gentileza. Mostra a casa sem pressa, não fecha o botão, manda vir comida e veste Don para o baile. Não o impede. Fica na ala com as chaves.",
+      "uses_knowledge": [
+        "K0169",
+        "K0014"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "ele foi gentil, as chaves continuam com ela",
+        "intentions": [
+          "Guardar a ala até ele voltar",
+          "Se exibir quando ele olhar de novo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Oferece a primeira dança da filha, como guardou desde a antessala. Não diz não.",
+      "uses_knowledge": [
+        "K0155"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "a dança oferecida, a filha ao lado",
+        "intentions": [
+          "A primeira dança da filha, esta noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Abre o baile e não chama o filho de volta. A recusa das danças continua de pé, sem frase nova.",
+      "uses_knowledge": [
+        "K0154"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "o baile aberto, o acordo de pé"
+      }
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Fica ao lado do pai, com o sorriso ensaiado, e não fala. Espera o que o príncipe fizer da dança.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nervosa por baixo do sorriso, a fita ainda no pulso",
+        "intentions": [
+          "Cumprir a dança se ele aceitar",
+          "Não decepcionar o pai"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "sai da ala e entra no baile"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pede sem pressa. Mila mostra a ala falando enquanto anda, manda vir um prato e o veste para o baile. Ninguém barra o corredor nem manda chamá-lo de volta. Ela fica na ala com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don entra no baile de boas-vindas no Salão Grande. As vozes próximas caem e os rostos viram. Darius oferece a primeira dança da filha. Cordelia fica ao lado do pai e não fala. O rei não o chama de volta.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0002",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don é gentil com Mila no passeio. Ela fica na ala com as chaves. Ninguém o impede. No baile, Darius oferece a primeira dança da filha.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 371
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "situation": "Anoitecer, Salão Grande. Don foi gentil com Mila no passeio; ela ficou na ala com as chaves. Ninguém o impediu. Darius oferece a primeira dança da filha. O rei não desfaz o acordo.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_darius_purplebull",
+      "npc_cordelia_purplebull"
+    ],
+    "time_label": "anoitecer",
+    "last_image": "Darius oferece a primeira dança. Cordelia ao lado dele, a fita púrpura ainda no pulso, sem falar.",
+    "recent": [
+      "Don beija o canto da boca da Mila e manda mostrar a casa.",
+      "Don é gentil no passeio. Mila fica na ala com as chaves.",
+      "No salão, Darius oferece a primeira dança da filha."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Não danço. Agradeço. —",
+      "— Uma dança. A primeira. —",
+      "Ficar ao lado do rei, sem dar a mão a ninguém.",
+      "Sair do salão e voltar para a ala. Nora e Flora esperam o banho depois do baile."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_mila",
+    "npc_darius_purplebull",
+    "npc_rei_aldric",
+    "npc_cordelia_purplebull"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 1 da primavera de K450, anoitecer · 📅 Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata (hoje, noite) · Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (amanhã, noite)\n\nA mão dela ainda está aberta sobre a lã. A divisão do corredor não mudou: dossel azul de um lado, mármore morno do outro. O hexágono azul-pálido gira um quarto junto do ombro e fica.\n\n— Sem pressa, Mila.\n\nA voz dela desce e se demora.\n\n— Então o senhor olha, e eu falo.\n\nEla anda meio passo à frente. A gola continua aberta. O quarto no nascente, a água quente, a estante vazia, a copa. Em cada porta ela diz o que está em ordem e o que espera a mão dele. Não pede pressa. Não fecha o botão. Quando a luz da janela fica laranja, ela manda vir um prato e fica de pé enquanto ele come. Ninguém entra para barrar o corredor. Ninguém manda chamá-lo de volta.\n\nÀ noitinha ela traz a roupa do salão, peça por peça, do jeito de quem já vestiu o príncipe uma vez e não vai perguntar de novo. As chaves batem na fivela quando ela recua.\n\n— Eu fico na ala. As chaves continuam comigo.\n\nO Salão Grande está aberto. Velas altas, cera, violeta, e um fundo de harpa que não chega a música inteira. As vozes mais próximas caem meio tom. Os rostos viram.\n\nDarius Purplebull chega antes do cheiro de violeta acabar. Sessenta e um anos, a coroa de cabelo branco, a barba em ponta, os anéis saindo e voltando. A túnica púrpura tem o touro em prata. A voz é lenta.\n\n— Alteza. Vejamos. A primeira dança é da minha menina.\n\nCordelia está ao lado dele. Vinte e dois anos, mais baixa que o pai e mais baixa que o príncipe. Seda lilás, pérolas em três voltas, cachos castanho-dourados presos de um lado. O sorriso sobe um dente a mais à esquerda. A fita púrpura no pulso não solta. Ela não fala.\n\n💗 Cordelia: d100 60 contra 30% → NÃO\n💞 Cordelia: d100 26 → nota\n🌹 Cordelia: entrega, guarda nenhuma\n\nNo fundo do salão, Aldric está de pé e não manda chamar. A recusa das danças, dita hoje, continua sem uma frase nova.\n\n1. — Não danço. Agradeço. —\n2. — Uma dança. A primeira. —\n3. Ficar ao lado do rei, sem dar a mão a ninguém.\n4. Sair do salão e voltar para a ala. Nora e Flora esperam o banho depois do baile.\n5. Outra ação (descreva)",
+  "skip_requested": "pular até o baile a noite. A não ser que alguém me pare",
+  "revision_after": 27,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1140,
+    "label": "K450 Primavera 1, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000047",
+      "E000048"
+    ],
+    "knowledge": [
+      "K0179",
+      "K0180",
+      "K0181",
+      "K0182",
+      "K0183",
+      "K0184",
+      "K0185",
+      "K0186"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T09:27:34+00:00",
+  "seal": "76f7c8462f2a18d62d3243a56934f1b5e00708061db4eec239582eb0076546a1"
+}

@@ -48,7 +48,8 @@
     "desire_match": "SIM (excepcional)",
     "pc_interest": "quer",
     "temperament": "fetiche",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "desire_only_pc": true
   },
   "stats": {
     "attributes": {

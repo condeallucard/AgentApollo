@@ -1,0 +1,197 @@
+{
+  "turn": "T000030",
+  "session": "S0001",
+  "base_revision": 29,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1140
+  },
+  "player_input": "Me sentar e esperar para ver o que ela vai fazer. Ela fala de forma bem direta para quem está falando com o principe herdeiro. E Don fica olhando o decote dela para ver de forma detalhada e deixa ela ver e perceber que ele está olhando.",
+  "intent": {
+    "type": "social.look",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don senta, olha o decote de propósito e espera. Beatriz vê, não cobre e fala direto."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Beatriz manda medir e diz que a sala sai quando ela mandar. A decisão de ficar é dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Vê o olhar e não cobre. Fala direto, sem abaixar a voz: manda medir o decote e diz que, quando mandar a sala sair, ele decide se fica.",
+      "uses_knowledge": [
+        "K0035",
+        "K0209"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "divertida e direta",
+        "intentions": [
+          "Que ele meça o decote",
+          "Mandar a sala sair e ouvir se ele fica"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ele sentou e olhou de propósito; ela mandou medir"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000030",
+        "change": 1,
+        "why": "sentou, olhou o decote para ela ver, e ela não cobriu"
+      },
+      "reason": "sobe a afinidade"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Que ele fique quando a sala sair",
+      "reason": "a noite sem os outros ainda depende do sim dele"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.renome",
+      "value": 8,
+      "reason": "R0007 chegou a loc_ars, centenas: a corte e a cidade ouviram a recusa no baile"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0002",
+      "fame_settled": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+    },
+    {
+      "rumor": "R0003",
+      "fame_settled": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+    },
+    {
+      "rumor": "R0004",
+      "fame_settled": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+    },
+    {
+      "rumor": "R0005",
+      "fame_settled": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+    },
+    {
+      "rumor": "R0006",
+      "fame_settled": "renome 90 em loc_ars já ignora público de dezenas; o plano do chanceler não move o número"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don senta no salão da Beatriz e olha o decote de propósito, para ela ver. Ela não cobre, manda medir e diz que a sala sai quando ela mandar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "importance": 4,
+      "location": "loc_palacete_whitestag"
+    }
+  ],
+  "memory": {
+    "episodic": "No salão, Don senta e olha o decote para Beatriz ver. Ela manda medir e deixa a saída da sala para a decisão dele. O renome em Ars sobe a 98 pela recusa no baile.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Noite no salão da Beatriz. Don sentou e olha o decote de propósito. Ela mandou medir e disse que a sala sai quando ela mandar.",
+    "time_label": "anoitecer",
+    "last_image": "Beatriz inclinada, a seda azul-gelo, o bico marcando o pano, o monóculo na corrente.",
+    "recent": [
+      "Nora e Flora fecharam o banho.",
+      "O Sábio entregou o Sopro do Ancião.",
+      "Beatriz manda medir o decote e não cobre."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Meça. Eu não desvio. —",
+      "— Manda a sala sair. —",
+      "Ficar sentado, olhando, sem responder.",
+      "Pedir o vinho do ano em que nasceu, sem tirar o olhar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA cera está alta. O vinho do ano do nascimento dele continua na mesa, sem ser servido. A cadeira em frente à dela está vazia. A seda azul-gelo abre os ombros, e o espartilho empurra o peito para cima.\n\nEle senta. O olhar desce e fica. Não é um relance: mede o que a seda não cobre, e não finge que os olhos estão no rosto. O monóculo desce na corrente. Ela vê.\n\nA pele é branca e lisa. Uma pinta escura marca o seio da esquerda, acima de onde a seda corta. Os dois sobem juntos, e a vela entra num vale fundo. O peso segue um instante depois que a respiração acaba. Na borda, a aréola larga, rosada e clara como a boca, escapa. O bico é grosso. Rosado. O olhar encosta, o bico endurece e marca a seda. Ela não puxa o vestido.\n\nPerto do ombro esquerdo, o hexágono azul-pálido gira uma vez e cala.\n\nUm criado para com a garrafa no ar. A sala sente o príncipe sentado. Ela não abaixa a voz.\n\n— Meu caro. O senhor é o príncipe herdeiro.\n\nEla se inclina. O vale abre. O bico marca mais.\n\n— E está me medindo o decote na minha casa, para eu ver. Meça. Eu não subo a seda.\n\nO criado ainda não solta a garrafa. Ela acha graça e não adoça.\n\n— Quando eu mandar essa sala sair, a noite fica sem os outros. Aí o senhor diz se fica.\n\n🤝 Beatriz: conhecido → afinidade\n\nRenome em Ars: 90 → 98. A recusa no baile chegou à cidade.\n\n1. — Meça. Eu não desvio. —\n2. — Manda a sala sair. —\n3. Ficar sentado, olhando, sem responder.\n4. Pedir o vinho do ano em que nasceu, sem tirar o olhar.\n5. Outra ação (descreva)",
+  "exposed": "[npc_beatriz]",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 21 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 30,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1148,
+    "label": "K450 Primavera 2, 19:08"
+  },
+  "assigned": {
+    "events": [
+      "E000055"
+    ],
+    "knowledge": [
+      "K0224",
+      "K0225",
+      "K0226"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T18:24:54+00:00",
+  "seal": "ba6d6d9fc8ba63f22ca1f9eeba47157db113b919221a9741135078dcccdd7039"
+}

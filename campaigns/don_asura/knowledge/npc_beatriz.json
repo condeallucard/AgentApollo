@@ -38,6 +38,226 @@
         "day": 162000,
         "turn": "T000008"
       }
+    },
+    {
+      "belief": "Don chega ao salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente. Ela o recebe, confirma os dezenove anos e manda entrar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000054",
+      "confidence": "high",
+      "id": "K0209",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Don senta no salão da Beatriz e olha o decote de propósito, para ela ver. Ela não cobre, manda medir e diz que a sala sai quando ela mandar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000055",
+      "confidence": "high",
+      "id": "K0225",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "No salão da condessa, o príncipe pede o vinho e ela diz em voz alta que quer medir o corpo dele com a mão.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0228",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "No salão, o príncipe pergunta por que o interesse, e a condessa responde em voz alta que escolhe rapaz novo e que o quer.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000057",
+      "confidence": "high",
+      "id": "K0231",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "No salão do palacete, o príncipe pede o cômodo e a condessa o leva. A porta de cima fecha.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0234",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
+    },
+    {
+      "belief": "Don diz que ela pode medir, que ela admira homem que não se intimida, e que antes da mão quer ver inteiro o que passa do vestido. Beatriz desce a seda e o espartilho até a cintura. O peito fica de fora. Ela não toca.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000060",
+      "confidence": "high",
+      "id": "K0239",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Don diz que ela pode tocar e medir como quiser chamar, e põe as mãos nos seios. Beatriz mede ombro, peito, cintura e o volume sob a roupa. Não abre o pano.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0242",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Don tira a própria roupa e a dela. Chupa os seios e pergunta o que ela gosta de fazer na cama, se alguém já a fez ter orgasmo e o que lhe dá tesão. Beatriz diz que gosta de ser olhada e de homem que não se intimida, que um rapaz que não desviou o olho já a fez gozar, e que tesão é o olhar, a mão e a boca. A mão dela não fecha nele. Ela senta na beira da cama.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000063",
+      "confidence": "high",
+      "id": "K0247",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Don pergunta onde é a boca. Beatriz leva a boca ao seio e manda ele olhar. Ele diz que vai fazê-la ter orgasmos várias vezes, logo em seguida. Ela goza três vezes, uma sobre a outra, sem cobrir, e pede de novo se ele ficar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000064",
+      "confidence": "high",
+      "id": "K0250",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000039"
+      }
+    },
+    {
+      "belief": "Don entra em Beatriz e mantém a boca no seio. Ela goza duas vezes com ele dentro. Ele termina na boca dela. Ela diz que agora começou, que gostou, e que quer outra se ele ficar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000065",
+      "confidence": "high",
+      "id": "K0253",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000040"
+      }
+    },
+    {
+      "belief": "Beatriz, por ela, segura o queixo do Don, se toca e goza sendo olhada. Ele pede uma rapidinha do mesmo jeito e que ela goze mais. Entra nela, fica com a boca no peito, ela goza mais duas, e ele termina dentro. Ela separa a dela das dele e diz que gostou das três.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000066",
+      "confidence": "high",
+      "id": "K0256",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000041"
+      }
     }
   ]
 }

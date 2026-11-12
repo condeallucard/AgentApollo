@@ -880,6 +880,433 @@
         "day": 162000,
         "turn": "T000025"
       }
+    },
+    {
+      "belief": "Don beija o canto da boca da Mila e diz para ela mostrar a casa falando enquanto anda, e que gosta quando ela se exibe e que vai olhar sem fingir. Ela obedece, fala dos cômodos e para no corredor, com a mão no peito, sem cobrir o que o olhar endurece. O corredor de entrada está sem as outras mulheres.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000045",
+      "confidence": "high",
+      "id": "K0174",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "A mana da ala conta quatro presenças mais para dentro e nenhuma no corredor de entrada. Não é o caso de Dora estar na cozinha com o forno aceso.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000046",
+      "confidence": "high",
+      "id": "K0177",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000026"
+      }
+    },
+    {
+      "belief": "Don pede sem pressa. Mila mostra a ala falando enquanto anda, manda vir um prato e o veste para o baile. Ninguém barra o corredor nem manda chamá-lo de volta. Ela fica na ala com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000047",
+      "confidence": "high",
+      "id": "K0179",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Don entra no baile de boas-vindas no Salão Grande. As vozes próximas caem e os rostos viram. Darius oferece a primeira dança da filha. Cordelia fica ao lado do pai e não fala. O rei não o chama de volta.",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000048",
+      "confidence": "high",
+      "id": "K0182",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000027"
+      }
+    },
+    {
+      "belief": "Don pergunta a Cordelia, na frente do pai, se ela quer a dança ou se só está ali porque mandaram. Ela larga o sorriso, a fita solta, e diz que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Don recusa e não toma a mão. Darius não diz não. O rei não chama. Don sai. O baile segue sem ele.",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000049",
+      "confidence": "high",
+      "id": "K0187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Don chega à porta da Ala do Herdeiro. Mila está com as chaves. Nora diz que a água já está quente e que ele veio cedo. Flora diz que a toalha está quente.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0192",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Don entra no banho. Nora fecha a porta por dentro, tira a roupa dele e a dela, escolhe a vez e goza alto. Flora, olhada, larga a lã, guia as mãos dele, monta e pede mais. As duas consentem. Mila fica com as chaves, do lado de fora.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0197",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "De manhã, na Ala do Herdeiro, o Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião. Don passa a ter o Sopro do Ancião: um sopro de fogo de dragão na escala deus, sem canto, uma vez por cena.",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000052",
+      "confidence": "high",
+      "id": "K0202",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Mila veste Don para o salão da Condessa Beatriz e diz que ele sai só, como o convite pediu.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000053",
+      "confidence": "high",
+      "id": "K0204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Don chega ao salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente. Ela o recebe, confirma os dezenove anos e manda entrar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000054",
+      "confidence": "high",
+      "id": "K0207",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Don senta no salão da Beatriz e olha o decote de propósito, para ela ver. Ela não cobre, manda medir e diz que a sala sai quando ela mandar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000055",
+      "confidence": "high",
+      "id": "K0224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000030"
+      }
+    },
+    {
+      "belief": "No salão da condessa, o príncipe pede o vinho e ela diz em voz alta que quer medir o corpo dele com a mão.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000056",
+      "confidence": "high",
+      "id": "K0227",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000031"
+      }
+    },
+    {
+      "belief": "No salão, o príncipe pergunta por que o interesse, e a condessa responde em voz alta que escolhe rapaz novo e que o quer.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000057",
+      "confidence": "high",
+      "id": "K0230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000032"
+      }
+    },
+    {
+      "belief": "No salão do palacete, o príncipe pede o cômodo e a condessa o leva. A porta de cima fecha.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000058",
+      "confidence": "high",
+      "id": "K0233",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
+    },
+    {
+      "belief": "Don diz que ela pode medir, que ela admira homem que não se intimida, e que antes da mão quer ver inteiro o que passa do vestido. Beatriz desce a seda e o espartilho até a cintura. O peito fica de fora. Ela não toca.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000060",
+      "confidence": "high",
+      "id": "K0238",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000034"
+      }
+    },
+    {
+      "belief": "Don diz que ela pode tocar e medir como quiser chamar, e põe as mãos nos seios. Beatriz mede ombro, peito, cintura e o volume sob a roupa. Não abre o pano.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000061",
+      "confidence": "high",
+      "id": "K0241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "O Grande Sábio entrega, sem fala, o pulso sob o seio esquerdo, firme, e que o riso dela não é pose.",
+      "about": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000062",
+      "confidence": "high",
+      "id": "K0244",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000035"
+      }
+    },
+    {
+      "belief": "Don tira a própria roupa e a dela. Chupa os seios e pergunta o que ela gosta de fazer na cama, se alguém já a fez ter orgasmo e o que lhe dá tesão. Beatriz diz que gosta de ser olhada e de homem que não se intimida, que um rapaz que não desviou o olho já a fez gozar, e que tesão é o olhar, a mão e a boca. A mão dela não fecha nele. Ela senta na beira da cama.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000063",
+      "confidence": "high",
+      "id": "K0246",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000037"
+      }
+    },
+    {
+      "belief": "Don pergunta onde é a boca. Beatriz leva a boca ao seio e manda ele olhar. Ele diz que vai fazê-la ter orgasmos várias vezes, logo em seguida. Ela goza três vezes, uma sobre a outra, sem cobrir, e pede de novo se ele ficar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000064",
+      "confidence": "high",
+      "id": "K0249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000039"
+      }
+    },
+    {
+      "belief": "Don entra em Beatriz e mantém a boca no seio. Ela goza duas vezes com ele dentro. Ele termina na boca dela. Ela diz que agora começou, que gostou, e que quer outra se ele ficar.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000065",
+      "confidence": "high",
+      "id": "K0252",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000040"
+      }
+    },
+    {
+      "belief": "Beatriz, por ela, segura o queixo do Don, se toca e goza sendo olhada. Ele pede uma rapidinha do mesmo jeito e que ela goze mais. Entra nela, fica com a boca no peito, ela goza mais duas, e ele termina dentro. Ela separa a dela das dele e diz que gostou das três.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000066",
+      "confidence": "high",
+      "id": "K0255",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000041"
+      }
     }
   ]
 }

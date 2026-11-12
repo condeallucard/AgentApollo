@@ -1,0 +1,204 @@
+{
+  "turn": "T000037",
+  "session": "S0001",
+  "base_revision": 36,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1183
+  },
+  "player_input": "Tirar a roupa e tirar a roupa dela. Chupar os peitos dela e pergunta se ela gosta de fazer o que na cama, e se alguém já fez ela ter orgasmos e o que dá tesão nela.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don tira a roupa dos dois, chupa os seios e pergunta o que ela gosta na cama, se alguém já a fez ter orgasmo e o que lhe dá tesão."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Algum amante já levou Beatriz Whitestag ao orgasmo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Coleciona rapazes e a libido é alta; a linha íntima já fala no depois do prazer. O marido era velho, e a ficha não diz se alguém a fez chegar lá.",
+      "roll": 35,
+      "answer": "SIM",
+      "log_id": "D000057"
+    }
+  ],
+  "resolution": "Sem resistência: ela queria medir sem o pano e a cama. Ele despe os dois e chupa os seios. Oráculo provável, d100 35, SIM: algum amante já a levou ao orgasmo. Sem teste.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "A roupa dele e a dela saem. Ela empurra a seda, não esconde a respiração nem as coxas, e põe a mão nele antes de ser pedida: a mão não fecha. Responde sem baixar a voz: gosta de ser olhada e de dizer o que quer, de homem que não se intimida, da cama e não da prova; um rapaz que não desviou o olho já a fez gozar; tesão é o olhar que fica, a mão que mede, a boca no peito, e querer de novo logo. Senta na beira da cama e não cobre.",
+      "uses_knowledge": [
+        "K0035",
+        "K0242"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "nua, a boca dele no peito, a mão nele",
+        "intentions": [
+          "A cama agora, se ele ficar",
+          "Querer de novo, logo depois"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.desire_line",
+      "value": "Pensa em sexo e deixa ver, sem baixar a voz: comenta, propõe, toca primeiro e acha graça; a respiração sobe, as coxas apertam, e ela não esconde; quer de novo logo depois.",
+      "reason": "libido alta sem guarda: como o desejo aparece nela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "profile.body",
+      "value": "pele clara e lisa, sem uma marca; peito e ventre definidos; pouco pelo no corpo, negro; pau grosso e longo, glande larga, ereto passa da palma e segue além dos dedos, e a mão dela não fecha na base",
+      "reason": "o corpo sob a roupa, neste beat"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "profile.current_clothing",
+      "value": "nu",
+      "reason": "a roupa ficou no chão do cômodo"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Nua, a boca dele no peito e a mão dela nele. Quer a cama agora, ser olhada, e de novo depois.",
+      "reason": "ele despiu os dois e ela respondeu o que gosta"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Algum amante já levou Beatriz Whitestag ao orgasmo? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Algum amante já levou Beatriz Whitestag ao orgasmo.",
+      "about": [
+        "npc_beatriz"
+      ],
+      "tags": [
+        "intimidade"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don tira a própria roupa e a dela. Chupa os seios e pergunta o que ela gosta de fazer na cama, se alguém já a fez ter orgasmo e o que lhe dá tesão. Beatriz diz que gosta de ser olhada e de homem que não se intimida, que um rapaz que não desviou o olho já a fez gozar, e que tesão é o olhar, a mão e a boca. A mão dela não fecha nele. Ela senta na beira da cama.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don despe os dois, chupa os seios e pergunta. Beatriz gosta de ser olhada e de homem que não se intimida; um rapaz que não desviou o olho já a fez gozar; tesão é o olhar, a mão e a boca.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada. Os dois nus. A boca dele num seio, a mão dela nele, ela sentada na beira da cama.",
+    "time_label": "anoitecer",
+    "last_image": "Os dois nus, a boca no seio, a pinta minúscula no esquerdo, a mão dela que não fecha, a beira da cama.",
+    "recent": [
+      "Beatriz desce a seda até a cintura e o peito fica de fora.",
+      "As mãos dele ficam nos seios e a dela mede por cima da roupa.",
+      "Os dois ficam nus, a boca no peito, e ela responde o que gosta."
+    ],
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Então eu olho. E fico. —",
+      "Descer a boca do peito para o ventre.",
+      "Deitar e deixar a mão dela medir, sem tirar o olhar.",
+      "— A cama é agora. —"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA chama encolhe. Do outro lado da porta, o palacete segue.\n\nEle tira a camisa e a calça sem rasgar o pano, com as mãos que dobram ferro. A pele clara pega a cera. A luz não acha marca. O peito abre, e o ventre, abaixo, está definido. O pelo negro é pouco e quase some no corpo.\n\nO hexágono azul-pálido gira uma aresta e fica calado.\n\nEla olha e a mão vai antes da frase. O que acha, ereto, é grosso, e é longo: a glande larga ultrapassa a palma, os dedos terminam, e ele segue. A mão tenta um círculo e não fecha. A respiração dela sobe. As coxas apertam. A voz não desce.\n\n— Meu caro. A mão não fecha.\n\nEla empurra a seda que restava na cintura. Na chama, a pele fica muito branca. Lisa, no ombro, onde a cera bate. O ventre macio arredonda pouco quando ela respira. Os pelos, louro e mel, aparados, desenham um triângulo, e as coxas não soltam. Os seios acompanham o passo e ainda se mexem quando o passo para. No esquerdo, alta na curva, a pinta castanha é miúda, uma cabeça de alfinete. A aréola, larga, toma o rosa da boca e enruga. O bico, grosso e rosado, endurece sob o olhar.\n\nA boca fecha nesse bico. A aréola enruga mais contra os lábios. O seio pesa na mão e não para de se mover.\n\n— O que você gosta de fazer na cama?\n\n— Gosto de ser olhada enquanto me tocam. Gosto de dizer o que eu quero, em voz alta. De homem que não se intimida. Da cama. Não de prova.\n\nA boca passa para o outro seio. O bico endurece do mesmo jeito, grosso, rosado, e a aréola acompanha.\n\n— Alguém já te fez ter orgasmo?\n\n🎲 Oráculo (provavel, 70%): Algum amante já levou Beatriz Whitestag ao orgasmo? d100 = 35 → SIM\n⚙️ faixa provavel: Coleciona rapazes e a libido é alta; a linha íntima já fala no depois do prazer. O marido era velho, e a ficha não diz se alguém a fez chegar lá.\n\n— Já. Rapaz que não desviou o olho.\n\n— O que te dá tesão?\n\n— O olhar que fica. A mão que mede. A boca, aí. E querer de novo, logo em seguida.\n\nEla senta na beira da cama. Não cobre o peito. A mão continua nele. As coxas não soltam. A voz fica no mesmo tom.\n\n1. — Então eu olho. E fico. —\n2. Descer a boca do peito para o ventre.\n3. Deitar e deixar a mão dela medir, sem tirar o olhar.\n4. — A cama é agora. —\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz",
+    "pc_don"
+  ],
+  "revision_after": 37,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1198,
+    "label": "K450 Primavera 2, 19:58"
+  },
+  "assigned": {
+    "events": [
+      "E000063"
+    ],
+    "knowledge": [
+      "K0246",
+      "K0247",
+      "K0248"
+    ],
+    "facts": [
+      "F0015",
+      "F0016"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T00:26:16+00:00",
+  "seal": "ce209a2acbe817aa46c14c348297e178fd48148e3b7a3d648a04af5d08d2e7a5"
+}

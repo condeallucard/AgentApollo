@@ -1,0 +1,111 @@
+{
+  "turn": "T000036",
+  "session": "S0001",
+  "base_revision": 35,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1183
+  },
+  "player_input": "OOC: leva 136, a Mila só com o príncipe, a Clara e a pinta da Beatriz",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.fetish_kind",
+      "value": [
+        "cheiro",
+        "obediencia"
+      ],
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.desire_only_pc",
+      "value": true,
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.fetish",
+      "value": "o cheiro dele nas camisas que ela recolhe e na cama que ela arruma; a voz dele dando ordem, que ela obedece na hora e pede de novo; e se mostrar para ele: o botão que fica aberto, o corpo que se curva devagar, a porta aberta quando troca de roupa",
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, obcecada e sem freio: toma a iniciativa sem esperar ordem nem convite; se mostra de propósito, sobretudo do que sabe que ele gosta, os seios à mostra, o decote que ela mesma abre, o vestido que cai devagar na frente dele; seduz e provoca até no meio do serviço; diz na cara dele, baixinho, o que quer; toca primeiro; pede para ficar trancada com ele no quarto. Com todos os outros, exata e extremamente bem-educada.",
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.desire_only_pc",
+      "value": true,
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.body",
+      "value": "Pele muito branca e lisa, com uma pinta castanha do tamanho de uma cabeça de alfinete na curva de cima do seio esquerdo; ventre macio e um pouco arredondado; pelos louro-mel, aparados em triângulo",
+      "reason": "retcon:autor:leva 136, pedido do autor no chat Dev"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: a Mila e a Clara só com o príncipe; o fetiche da Mila pela ficha; a pinta da Beatriz como o jogador pediu (leva 136).",
+  "revision_after": 36,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1183,
+    "label": "K450 Primavera 2, 19:43"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T23:57:17+00:00",
+  "seal": "dfa58fa1eb3c4f862fbc233b484a8a5f993734d74ee6bfdc3c61e1175ee51d6f"
+}

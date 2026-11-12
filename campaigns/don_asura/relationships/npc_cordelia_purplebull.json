@@ -13,13 +13,19 @@
     },
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "neutral",
       "romance": false,
-      "wants": "Cumprir a ordem do pai",
+      "wants": "Saber o que ela mesma quer, sem perder o pai",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000028",
+          "change": 1,
+          "why": "perguntou o que ela quer; ela disse que o pai mandou a dança, a cama e o casamento; ele recusou"
+        }
+      ]
     }
   ]
 }

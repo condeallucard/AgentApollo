@@ -1,0 +1,158 @@
+{
+  "turn": "T000032",
+  "session": "S0001",
+  "base_revision": 31,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1154
+  },
+  "player_input": "E porque esse interesse todo por mim?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don pergunta por que o interesse. Beatriz responde com a idade, a corte, a recusa e o casamento dela, e continua esperando o sim."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a pergunta não disputa nada. Beatriz responde direto, sem abaixar a voz e sem tocar. O sim da mão continua com ele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve a pergunta e acha graça. Fala direto, sem abaixar a voz: dezenove anos, quatro anos de corte olhando o Gustav, a recusa da cama que o pai da moça mandou, o decote medido de propósito, e o casamento dela aos dezessete com um homem de sessenta. Ela escolhe rapaz novo. Não toca. A sala continua. Espera o sim.",
+      "uses_knowledge": [
+        "K0035",
+        "K0211",
+        "K0223",
+        "K0225",
+        "K0228"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "divertida, sem adoçar",
+        "intentions": [
+          "Ouvir se o porquê basta para a mão",
+          "Mandar a sala sair e ouvir se ele fica"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Que ele responda ao porquê: a mão, ou a sala sair",
+      "reason": "ela disse por que o quer e espera a resposta"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta por que o interesse todo. Beatriz responde, sem abaixar a voz, que ele tem dezenove, que a corte olhou o Gustav por quatro anos, que ele recusou a cama mandada e mediu o decote dela de propósito, e que ela casou aos dezessete com um homem de sessenta e agora escolhe rapaz novo. Não toca. A sala ouve.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão, o príncipe pergunta por que o interesse, e a condessa responde em voz alta que escolhe rapaz novo e que o quer.",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don pergunta por que o interesse. Beatriz responde que ele tem dezenove, que a corte olhou o Gustav, que ele recusou a cama mandada, e que ela casou aos dezessete com um velho e agora escolhe rapaz novo. Não toca.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Noite no salão da Beatriz. Ela disse por que o quer: dezenove anos, a corte, a recusa e o casamento velho. A mão continua na toalha, sem tocar. A sala ainda não saiu.",
+    "time_label": "anoitecer",
+    "last_image": "A pinta sobe com a risada, a luva aberta na toalha, a taça cheia.",
+    "recent": [
+      "Beatriz manda medir o decote e não cobre.",
+      "Beatriz diz o que quer medir nele e o vinho desce na taça.",
+      "Beatriz diz por que o quer e a mão continua na toalha."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Então escolhe. Mede. —",
+      "— Manda a sala sair. —",
+      "Beber o vinho e não dar a mão.",
+      "Olhar quem mais está no salão, casa por casa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA luva branca continua aberta na toalha. A taça dele continua cheia.\n\n— E porque esse interesse todo por mim?\n\nNa mesa ao lado, uma risada corta no meio. A frase foi baixa, e chegou inteira. Perto do ombro esquerdo, o hexágono azul-pálido gira uma aresta e para.\n\nA risada dela mexe o peito. A pinta sobe, escura, no seio da esquerda. A pele, branca, pega a chama, e fica lisa no alto, onde a seda escorregou. O bico grosso, rosado, não amolece. A aréola rosa fica na beira do pano. Ela não puxa o vestido. A voz não desce.\n\n— Meu caro. Porque o senhor tem dezenove.\n\n— Quatro anos a corte olhou o Gustav. O senhor volta, recusa a cama que o pai da moça mandou, e senta aqui medindo o meu decote para eu ver.\n\nA mão de luva não sai da toalha. Não encosta nele.\n\n— Eu casei aos dezessete com um homem de sessenta. A juventude ficou nele. Rapaz novo eu escolho. O senhor perguntou o que eu quero medir, em vez de desviar.\n\nA sala ouviu. Ela não manda ninguém sair.\n\n1. — Então escolhe. Mede. —\n2. — Manda a sala sair. —\n3. Beber o vinho e não dar a mão.\n4. Olhar quem mais está no salão, casa por casa.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz"
+  ],
+  "theme_skip": {
+    "poverty": "O salão da condessa tem vinho e cera. A Flora não está na sala, e não invento fome na mesa para carregar o tema."
+  },
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Clara (npc_clara), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que o príncipe olhe, e depois que a chame (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: crime ('present') não aparece há 23 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui o batedor de carteira da feira; o ladrão de cavalos? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 32,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1159,
+    "label": "K450 Primavera 2, 19:19"
+  },
+  "assigned": {
+    "events": [
+      "E000057"
+    ],
+    "knowledge": [
+      "K0230",
+      "K0231",
+      "K0232"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T21:46:43+00:00",
+  "seal": "45a705ccebd098b4ce76480dff0d6bca33bab88977c49c6ad7fc8ce1a5e57988"
+}

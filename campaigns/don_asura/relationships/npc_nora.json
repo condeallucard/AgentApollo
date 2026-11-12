@@ -3,10 +3,10 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": true,
-      "wants": "O príncipe no banho hoje à noite, depois do baile, e amanhã",
+      "wants": "Chamar o príncipe amanhã, e não perder a vez",
       "wound": "O soldado que morreu na fronteira",
       "last_scene": "T000011",
       "history": [
@@ -14,6 +14,11 @@
           "turn": "T000011",
           "change": 1,
           "why": "no banho trancado, se deu a ele e contou que não estava com ninguém desde que o soldado morreu"
+        },
+        {
+          "turn": "T000029",
+          "change": 1,
+          "why": "o banho depois do baile, ela mandou a vez e pediu amanhã"
         }
       ]
     }

@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Meio-dia, porta da Ala do Herdeiro. Menu do T000025 em aberto: Mila disse que a casa está pronta e que quer ser dele; Don ainda não respondeu. Acordo com o rei feito: fica, descansa, recusa as danças, e o rei chama se precisar. Baile à noite. Recompensa do dragão E000003 ainda devida; o apply recusa em 4 turnos de cena.
-- **Escrito em:** 2026-11-11 03:19 UTC
+- **Próximo passo:** Noite, cômodo da Beatriz, os dois nus na cama. Menu do T000041: a dela só olhando; outra rapidinha do mesmo jeito; deitar sem continuar; vestir e voltar à Ala (banho prometido; Redbat até o dia 6); /salvar. OOC: iniciativa dela pode agir primeiro, mas não repetindo o verbo do PC; em cena íntima ela pode passar por cima e fazer do jeito dela.
+- **Escrito em:** 2026-11-12 01:41 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

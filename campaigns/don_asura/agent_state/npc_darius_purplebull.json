@@ -16,25 +16,33 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar Cordelia ao príncipe na primeira semana"
+    "Outro presente, noutra hora",
+    "Não dizer não hoje"
   ],
-  "mood": "a antessala, o herdeiro passou, a dança para a noite",
+  "mood": "a ordem dita no salão, a dança recusada",
   "trajectory": {
     "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000025",
+  "last_appearance_turn": "T000028",
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Vê o herdeiro atravessar a antessala e não o chama. A dança da filha continua para o baile, sem frase na porta",
+    "turn": "T000028",
+    "decision": "Para os anéis. Diz que a menina se atrapalhou com a palavra. Não diz não e não barra a porta.",
     "uses_knowledge": [
-      "K0155"
+      "K0155",
+      "K0184"
     ]
   },
   "static_decisions": 0,
   "next_initiative": {
     "day": 162004
+  },
+  "stance_vs_pc": {
+    "line": "nao_suporta",
+    "text": "quem mexe no que funciona",
+    "turn": "T000028",
+    "day": 162000
   }
 }

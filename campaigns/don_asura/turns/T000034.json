@@ -1,0 +1,154 @@
+{
+  "turn": "T000034",
+  "session": "S0001",
+  "base_revision": 33,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1169
+  },
+  "player_input": "Pode medir. Já vi que você admira homem que não se intimida por você. Por isso fica me testando. Vem e mede. Mas antes, me mostra mais do que só isso que passa do seu vestido. Quero ver inteiro.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don manda medir e, antes, ver o peito inteiro fora do vestido. Beatriz desce a seda até a cintura e não toca."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ele pediu para ver o peito inteiro antes da mão, e ela quer ser vista e medida. A seda desce até a cintura. A mão fica para o gesto seguinte. Sem dado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve que pode medir, que ele nomeou o que ela admira, e que antes da mão quer o peito inteiro fora do vestido. Não transforma isso em prova nem em cobrança. Acha graça, não abaixa a voz. Solta o espartilho e desce a seda até a cintura. Não põe a mão nele. Espera.",
+      "uses_knowledge": [
+        "K0035",
+        "K0234"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "divertida, o peito de fora",
+        "intentions": [
+          "A mão dele no peito, se ele disser",
+          "A cama, se ele ficar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A mão no peito, agora que ele viu, se ele disser; a cama se ele ficar",
+      "reason": "ele pediu para ver inteiro antes da mão, e ela mostrou"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que ela pode medir, que ela admira homem que não se intimida, e que antes da mão quer ver inteiro o que passa do vestido. Beatriz desce a seda e o espartilho até a cintura. O peito fica de fora. Ela não toca.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda medir e, antes, ver inteiro o que passa do vestido. Beatriz desce a seda até a cintura. O peito fica de fora. Ela não toca.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada. A seda está na cintura e o peito está de fora. Ela espera a mão, sem tocar.",
+    "time_label": "anoitecer",
+    "last_image": "A seda na cintura, o peito de fora, a pinta castanha no seio esquerdo, as mãos dela ao lado do corpo.",
+    "recent": [
+      "Beatriz diz por que o quer e a mão continua na toalha.",
+      "Beatriz leva Don ao cômodo e a porta fecha.",
+      "Beatriz desce a seda até a cintura e o peito fica de fora."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Agora a mão. Mede. —",
+      "Pedir o resto do corpo, ainda sem a mão.",
+      "Ficar olhando, sem tocar."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA porta continua fechada. A luva está na cômoda. A cera está baixa.\n\n— Pode medir. Já vi que você admira homem que não se intimida por você. Por isso fica me testando.\n\nA frase ocupa o cômodo sem subir. O hexágono azul-pálido gira uma aresta e fica. Ela acha graça. A voz não desce.\n\n— Meu caro. Admiro. E você não desviou.\n\n— Vem e mede. Mas antes, me mostra mais do que só isso que passa do seu vestido. Quero ver inteiro.\n\nEla não arma outra frase. As mãos vão à seda, não nele. O espartilho solta. A seda desce até a cintura.\n\nO peito sai inteiro. A pele branca, lisa, fica sem o pano. Os seios, exagerados, descem de uma vez e o movimento segue um instante. Uma pinta castanha marca o seio esquerdo. A aréola, larga e rosa como a boca, franze. O bico rosado fica duro, grosso.\n\nEla fica à frente dele, as mãos ao lado do corpo. Não toca.\n\n1. — Agora a mão. Mede. —\n2. Pedir o resto do corpo, ainda sem a mão.\n3. Ficar olhando, sem tocar.\n4. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz"
+  ],
+  "theme_skip": {
+    "sickness": "Doença é tema do mundo. Este cômodo não é leito, e o aviso não faz a Dora adoecer."
+  },
+  "blessing_deferred": "O beat é o peito que ele pediu para ver. A bênção pequena fica para a próxima aparição, sem cortar este gesto.",
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 34,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1175,
+    "label": "K450 Primavera 2, 19:35"
+  },
+  "assigned": {
+    "events": [
+      "E000060"
+    ],
+    "knowledge": [
+      "K0238",
+      "K0239",
+      "K0240"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T22:14:10+00:00",
+  "seal": "acb70f38a4ff7695bb91adb364d28b186228302b9f53a0c9214e91664b553a3d"
+}

@@ -1,0 +1,202 @@
+{
+  "turn": "T000033",
+  "session": "S0001",
+  "base_revision": 32,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1159
+  },
+  "player_input": "Entendi, então me leve até seu comodo, se é isso que quer, era só pedir.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don pede o cômodo. Beatriz leva, a porta fecha, e ela espera. Na ala, Clara acende a vela e ele não está."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ele pediu o cômodo e ela queria a ocasião a sós. Ela leva e a porta fecha. Não tira a roupa dele e não toca. Na ala, Clara prepara o quarto vazio; o olhar não tem teste porque ele não está lá.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ouve o pedido do cômodo. Acha graça, não adoça e não abaixa a voz. Levanta, leva, e a porta fecha. Tira a própria luva. Não tira a roupa dele e não toca. Espera o próximo gesto.",
+      "uses_knowledge": [
+        "K0035",
+        "K0231",
+        "K0225"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "divertida, a porta fechada",
+        "intentions": [
+          "Medir com a mão se ele disser",
+          "A cama, se ele ficar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "O quarto está vazio. Acende a vela a mais, de camisola, e espera o olhar. Ele não vem. Sem teste: o olhar é dele, e ele não está na ala. Mila vê. O que ela quer continua: ele ainda não olhou e não chamou.",
+      "uses_knowledge": [
+        "K0218",
+        "K0216"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quieta, a vela acesa",
+        "intentions": [
+          "Esperar no quarto com a vela a mais até ele voltar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.body",
+      "value": "Pele muito branca e lisa, com uma pinta castanha de 2 mm na curva de cima do seio esquerdo; ventre macio e um pouco arredondado; pelos louro-mel, aparados em triângulo",
+      "reason": "MARK_VAGUE: troca só o trecho da pinta; 2 mm no lugar de cabeça de alfinete, que o lote recusou como objeto"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Ele no cômodo; a mão se ele disser, e a cama se ele ficar",
+      "reason": "ele pediu o cômodo e ela levou"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pede para ser levado ao cômodo, se é isso que ela quer. Beatriz leva. A porta fecha. Ela tira a própria luva e espera. Não toca nele.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão do palacete, o príncipe pede o cômodo e a condessa o leva. A porta de cima fecha.",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Clara acende a vela a mais no quarto do príncipe, na ala, e espera ser olhada. Ele não está. Mila vê a vela e Clara no quarto.",
+      "witnesses": [
+        "npc_clara",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Don pede o cômodo. Beatriz leva, a porta fecha, a luva fica na cômoda, e ela espera sem tocar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada. Ela o trouxe porque ele pediu. A luva está na cômoda. Ela espera, sem tocar.",
+    "time_label": "anoitecer",
+    "last_image": "A porta fechada, a pinta acima da seda, a luva na cômoda.",
+    "recent": [
+      "Beatriz diz o que quer medir nele e o vinho desce na taça.",
+      "Beatriz diz por que o quer e a mão continua na toalha.",
+      "Beatriz leva Don ao cômodo e a porta fecha."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Pode medir. —",
+      "Sentar na beira da cama.",
+      "Olhar o cômodo antes de mais nada."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer\n\nA taça continua cheia. A luva dela continua aberta na toalha.\n\n— Entendi, então me leve até seu comodo, se é isso que quer, era só pedir.\n\nO criado encosta a garrafa na mesa e tira a mão. A frase sai baixa, e o salão fica sem conversa. O hexágono azul-pálido acompanha o ombro e não fala.\n\nEla se levanta. Acha graça. A voz não desce.\n\n— Meu caro. Era só pedir. Vem.\n\nO corredor é curto. O jardim de inverno passa no vidro, escuro. A pele branca esfria longe da cera do salão e fica lisa no braço, acima da luva. Uma pinta no seio esquerdo fica acima da seda quando ela empurra a porta.\n\nO cômodo é menor que o salão. Cera baixa, cama, a cômoda. Ela entra. A porta fecha atrás dos dois. A luva sai e fica na madeira. Ela não cobre o decote. Não toca nele.\n\n1. — Pode medir. —\n2. Sentar na beira da cama.\n3. Olhar o cômodo antes de mais nada.\n4. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz"
+  ],
+  "theme_skip": {
+    "crime": "O cômodo da condessa não é feira nem Kurasuma. Não há batedor na sala, e não invento contrabando no corredor."
+  },
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 24 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 33,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1169,
+    "label": "K450 Primavera 2, 19:29"
+  },
+  "assigned": {
+    "events": [
+      "E000058",
+      "E000059"
+    ],
+    "knowledge": [
+      "K0233",
+      "K0234",
+      "K0235",
+      "K0236",
+      "K0237"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T21:58:01+00:00",
+  "seal": "ba918a037f88715c86d8ede6bf761c196f773b7dc25a9d2e5390b971de68a7e1"
+}

@@ -1,0 +1,25 @@
+{
+  "holder": "npc_clara",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Clara acende a vela a mais no quarto do príncipe, na ala, e espera ser olhada. Ele não está. Mila vê a vela e Clara no quarto.",
+      "about": [
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000059",
+      "confidence": "high",
+      "id": "K0236",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000033"
+      }
+    }
+  ]
+}

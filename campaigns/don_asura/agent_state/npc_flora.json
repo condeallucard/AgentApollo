@@ -10,9 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Esquentar a toalha à noite e esperar o príncipe, contando com a palavra dele"
+    "Ser olhada de novo",
+    "Não ser a última vez"
   ],
-  "mood": "serena, guardando a promessa",
+  "mood": "olhada, e não foi uma vez só",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
@@ -20,10 +21,12 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000013",
-    "decision": "Solta a toalha dos ombros dele por último e diz que vai esquentar a toalha mesmo assim, que ouviu a promessa",
-    "uses_knowledge": []
+    "turn": "T000029",
+    "decision": "Aquece a toalha no corpo, entra de camisa, espera o olhar e então guia as mãos dele, monta e pede mais. Depois fica olhando.",
+    "uses_knowledge": [
+      "K0068"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000013"
+  "last_appearance_turn": "T000029"
 }

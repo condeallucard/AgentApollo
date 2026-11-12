@@ -39,7 +39,13 @@
       "wants": "O herdeiro morto ou desonrado",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000042",
+          "change": 0,
+          "why": "o plano contra o herdeiro não mudou com o que ela não viu esta noite"
+        }
+      ]
     }
   ]
 }

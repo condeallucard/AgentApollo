@@ -37,6 +37,9 @@
 - T000023 (o jogador, 2026-11-10): conversa é conversa, não bloco. Fala longa vai em batidas, com a reação de quem ouve no meio (narration.md §1). Não empilhar Sábio, rei e a porta na mesma tacada. Narrar o bastante para a sala existir, e a frase do rei tem de se entender sem rótulo: o que ele recusa, recusa em palavras claras.
 - T000025 (/salvar, rubrica 17/18 nos T000023–T000025): em cena de fala, um sinal concreto do rank da ficha chega à página (a sala, o passo, o olhar de quem está ali). Sem refazer a geografia e sem teste.
 - Sessão zero (decisões do jogador): as NPCs agem e o Don responde; sem travas de bonzinho; poligamia sem ciúme na casa dele.
+- T000029 (o jogador, 2026-11-11): não oferecer no menu uma pergunta cujo assunto já é o ofício de quem está ali. A Mila vigia a porta e a casa; se alguém veio, ela diz. O Don não precisa pedir o trabalho dela.
+- T000030 (o jogador, 2026-11-11): a Beatriz fala direto com o príncipe herdeiro. O título não adoça a frase nem abaixa a voz.
+- T000041 (OOC do jogador, 2026-11-11): a iniciativa dela pode ser agir primeiro. Agir primeiro e fazer literalmente o que o jogador escreveu não é iniciativa: aí é ela executando o verbo dele. Em cena íntima, ela pode passar por cima e fazer do jeito dela.
 
 ## Trechos-exemplo reais
 - "O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco." (T000006, Mila)

@@ -9,11 +9,26 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "quieta e acesa",
+  "intentions": [
+    "Esperar no quarto com a vela a mais até ele voltar"
+  ],
+  "mood": "quieta, a vela acesa",
   "trajectory": {
     "procura": "o olhar do príncipe: servir o quarto à noite de camisola fina, pôr a vela onde ele vai olhar, deixar o xale cair",
     "evita": "ser mandada embora por ser vista",
     "oferece": "o vinho da noite, as velas e o silêncio"
-  }
+  },
+  "wants_checked": 162001,
+  "next_initiative": {
+    "day": 162003
+  },
+  "last_decision": {
+    "turn": "T000033",
+    "decision": "O quarto está vazio. Acende a vela a mais, de camisola, e espera o olhar. Ele não vem. Sem teste: o olhar é dele, e ele não está na ala. Mila vê. O que ela quer continua: ele ainda não olhou e não chamou.",
+    "uses_knowledge": [
+      "K0218",
+      "K0216"
+    ]
+  },
+  "static_decisions": 0
 }

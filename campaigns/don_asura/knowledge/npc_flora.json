@@ -185,6 +185,50 @@
         "day": 162000,
         "turn": "T000013"
       }
+    },
+    {
+      "belief": "Don chega à porta da Ala do Herdeiro. Mila está com as chaves. Nora diz que a água já está quente e que ele veio cedo. Flora diz que a toalha está quente.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000050",
+      "confidence": "high",
+      "id": "K0196",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162000,
+        "turn": "T000028"
+      }
+    },
+    {
+      "belief": "Don entra no banho. Nora fecha a porta por dentro, tira a roupa dele e a dela, escolhe a vez e goza alto. Flora, olhada, larga a lã, guia as mãos dele, monta e pede mais. As duas consentem. Mila fica com as chaves, do lado de fora.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000051",
+      "confidence": "high",
+      "id": "K0200",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
     }
   ]
 }

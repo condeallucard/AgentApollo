@@ -1123,6 +1123,583 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don beija o canto da boca da Mila e diz para ela mostrar a casa falando enquanto anda, e que gosta quando ela se exibe e que vai olhar sem fingir. Ela obedece, fala dos cômodos e para no corredor, com a mão no peito, sem cobrir o que o olhar endurece. O corredor de entrada está sem as outras mulheres.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000045",
+      "turn": "T000026",
+      "day": 162000,
+      "minute": 769,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A mana da ala conta quatro presenças mais para dentro e nenhuma no corredor de entrada. Não é o caso de Dora estar na cozinha com o forno aceso.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "id": "E000046",
+      "turn": "T000026",
+      "day": 162000,
+      "minute": 769,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pede sem pressa. Mila mostra a ala falando enquanto anda, manda vir um prato e o veste para o baile. Ninguém barra o corredor nem manda chamá-lo de volta. Ela fica na ala com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000047",
+      "turn": "T000027",
+      "day": 162000,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don entra no baile de boas-vindas no Salão Grande. As vozes próximas caem e os rostos viram. Darius oferece a primeira dança da filha. Cordelia fica ao lado do pai e não fala. O rei não o chama de volta.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0002",
+      "importance": 5,
+      "id": "E000048",
+      "turn": "T000027",
+      "day": 162000,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta a Cordelia, na frente do pai, se ela quer a dança ou se só está ali porque mandaram. Ela larga o sorriso, a fita solta, e diz que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Don recusa e não toma a mão. Darius não diz não. O rei não chama. Don sai. O baile segue sem ele.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000049",
+      "turn": "T000028",
+      "day": 162000,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don chega à porta da Ala do Herdeiro. Mila está com as chaves. Nora diz que a água já está quente e que ele veio cedo. Flora diz que a toalha está quente.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000050",
+      "turn": "T000028",
+      "day": 162000,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don entra no banho. Nora fecha a porta por dentro, tira a roupa dele e a dela, escolhe a vez e goza alto. Flora, olhada, larga a lã, guia as mãos dele, monta e pede mais. As duas consentem. Mila fica com as chaves, do lado de fora.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000051",
+      "turn": "T000029",
+      "day": 162001,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "De manhã, na Ala do Herdeiro, o Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião. Don passa a ter o Sopro do Ancião: um sopro de fogo de dragão na escala deus, sem canto, uma vez por cena.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0004",
+      "importance": 8,
+      "reward_of": "E000003",
+      "reward": {
+        "category": "tecnica",
+        "rank": "S",
+        "item": "Sopro do Ancião",
+        "uso_hoje": "não usa no salão; o sopro fica com ele"
+      },
+      "id": "E000052",
+      "turn": "T000029",
+      "day": 162001,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mila veste Don para o salão da Condessa Beatriz e diz que ele sai só, como o convite pediu.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000053",
+      "turn": "T000029",
+      "day": 162001,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don chega ao salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente. Ela o recebe, confirma os dezenove anos e manda entrar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "fulfills": "SCH0003",
+      "importance": 5,
+      "id": "E000054",
+      "turn": "T000029",
+      "day": 162001,
+      "minute": 1140,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don senta no salão da Beatriz e olha o decote de propósito, para ela ver. Ela não cobre, manda medir e diz que a sala sai quando ela mandar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "importance": 4,
+      "location": "loc_palacete_whitestag",
+      "id": "E000055",
+      "turn": "T000030",
+      "day": 162001,
+      "minute": 1148,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que tem permissão, pede o vinho e pede que Beatriz diga o que quer medir nele. Ela manda servir a garrafa da mesa e diz, sem abaixar a voz, que quer medir ombro, peito, cintura e o que a roupa guarda, com a mão. Não toca. A sala ouve e continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão da condessa, o príncipe pede o vinho e ela diz em voz alta que quer medir o corpo dele com a mão.",
+      "importance": 4,
+      "id": "E000056",
+      "turn": "T000031",
+      "day": 162001,
+      "minute": 1154,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta por que o interesse todo. Beatriz responde, sem abaixar a voz, que ele tem dezenove, que a corte olhou o Gustav por quatro anos, que ele recusou a cama mandada e mediu o decote dela de propósito, e que ela casou aos dezessete com um homem de sessenta e agora escolhe rapaz novo. Não toca. A sala ouve.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão, o príncipe pergunta por que o interesse, e a condessa responde em voz alta que escolhe rapaz novo e que o quer.",
+      "importance": 4,
+      "id": "E000057",
+      "turn": "T000032",
+      "day": 162001,
+      "minute": 1159,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pede para ser levado ao cômodo, se é isso que ela quer. Beatriz leva. A porta fecha. Ela tira a própria luva e espera. Não toca nele.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "No salão do palacete, o príncipe pede o cômodo e a condessa o leva. A porta de cima fecha.",
+      "importance": 5,
+      "id": "E000058",
+      "turn": "T000033",
+      "day": 162001,
+      "minute": 1169,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Clara acende a vela a mais no quarto do príncipe, na ala, e espera ser olhada. Ele não está. Mila vê a vela e Clara no quarto.",
+      "witnesses": [
+        "npc_clara",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000059",
+      "turn": "T000033",
+      "day": 162001,
+      "minute": 1169,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que ela pode medir, que ela admira homem que não se intimida, e que antes da mão quer ver inteiro o que passa do vestido. Beatriz desce a seda e o espartilho até a cintura. O peito fica de fora. Ela não toca.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 5,
+      "id": "E000060",
+      "turn": "T000034",
+      "day": 162001,
+      "minute": 1175,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que ela pode tocar e medir como quiser chamar, e põe as mãos nos seios. Beatriz mede ombro, peito, cintura e o volume sob a roupa. Não abre o pano.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 5,
+      "id": "E000061",
+      "turn": "T000035",
+      "day": 162001,
+      "minute": 1183,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio entrega, sem fala, o pulso sob o seio esquerdo, firme, e que o riso dela não é pose.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "a medida muda: o pulso sob o seio esquerdo, firme, e que o riso não é pose"
+      },
+      "id": "E000062",
+      "turn": "T000035",
+      "day": 162001,
+      "minute": 1183,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don tira a própria roupa e a dela. Chupa os seios e pergunta o que ela gosta de fazer na cama, se alguém já a fez ter orgasmo e o que lhe dá tesão. Beatriz diz que gosta de ser olhada e de homem que não se intimida, que um rapaz que não desviou o olho já a fez gozar, e que tesão é o olhar, a mão e a boca. A mão dela não fecha nele. Ela senta na beira da cama.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6,
+      "id": "E000063",
+      "turn": "T000037",
+      "day": 162001,
+      "minute": 1198,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta onde é a boca. Beatriz leva a boca ao seio e manda ele olhar. Ele diz que vai fazê-la ter orgasmos várias vezes, logo em seguida. Ela goza três vezes, uma sobre a outra, sem cobrir, e pede de novo se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6,
+      "id": "E000064",
+      "turn": "T000039",
+      "day": 162001,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don entra em Beatriz e mantém a boca no seio. Ela goza duas vezes com ele dentro. Ele termina na boca dela. Ela diz que agora começou, que gostou, e que quer outra se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6,
+      "id": "E000065",
+      "turn": "T000040",
+      "day": 162001,
+      "minute": 1244,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Beatriz, por ela, segura o queixo do Don, se toca e goza sendo olhada. Ele pede uma rapidinha do mesmo jeito e que ela goze mais. Entra nela, fica com a boca no peito, ela goza mais duas, e ele termina dentro. Ela separa a dela das dele e diz que gostou das três.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6,
+      "id": "E000066",
+      "turn": "T000041",
+      "day": 162001,
+      "minute": 1262,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

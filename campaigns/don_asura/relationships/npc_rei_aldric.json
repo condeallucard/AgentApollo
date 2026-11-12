@@ -19,7 +19,13 @@
       "wants": "Saber se o filho vai segurar o trono ou tomá-lo antes da hora",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000042",
+          "change": 0,
+          "why": "a audiência e a recusa da dança confirmam a confiança; não chega a íntimo"
+        }
+      ]
     }
   ]
 }

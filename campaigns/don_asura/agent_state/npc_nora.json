@@ -10,9 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Ter a água quente à noite e buscar o príncipe no baile se ele demorar"
+    "Chamar o príncipe amanhã",
+    "Não perder a vez"
   ],
-  "mood": "contente e decidida",
+  "mood": "a vez dela cumprida, e amanhã ela chama",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
@@ -20,10 +21,12 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000013",
-    "decision": "Ri do 'tentar' e diz que a água vai estar quente de qualquer jeito e que busca o príncipe no baile se for preciso",
-    "uses_knowledge": []
+    "turn": "T000029",
+    "decision": "Fecha a porta, testa a água, tira a roupa, escolhe a vez, goza alto e pede outra. Diz que amanhã ela chama.",
+    "uses_knowledge": [
+      "K0067"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000013"
+  "last_appearance_turn": "T000029"
 }

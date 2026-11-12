@@ -19,7 +19,7 @@
     "Modo Automatico ligado ate o senhor desligar",
     "Evoluir para Rafael no primeiro marco maior"
   ],
-  "mood": "exato, a casa e o querer dela",
+  "mood": "análise concluída, o sopro entregue",
   "trajectory": {
     "procura": "a pergunta do mestre e o próximo marco dele",
     "evita": "decidir pelo mestre fora do Modo Automático",
@@ -27,16 +27,26 @@
   },
   "wants_checked": 162000,
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Depois que ela fala, confirma: ela quer ser do Don, a casa está pronta, e não é pose.",
+    "turn": "T000029",
+    "decision": "De manhã conclui a análise da carcaça que ele já anunciou e entrega o sopro. Não decide pelo Don o que fazer com ele.",
     "uses_knowledge": [
-      "K0153"
+      "K0011",
+      "K0193"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000025",
-  "last_blessing_turn": "T000025",
+  "last_appearance_turn": "T000041",
+  "last_blessing_turn": "T000035",
   "next_initiative": {
     "day": 162003
-  }
+  },
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "A noite no palacete foi dele. Eu contei e não decidi.",
+      "from_knowledge": [
+        "K0257"
+      ]
+    }
+  ]
 }

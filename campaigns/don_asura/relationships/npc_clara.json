@@ -9,7 +9,13 @@
       "wants": "O príncipe",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000042",
+          "change": 0,
+          "why": "um encontro; continua conhecida, sem subir"
+        }
+      ]
     }
   ]
 }

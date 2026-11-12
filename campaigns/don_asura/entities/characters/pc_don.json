@@ -20,7 +20,7 @@
     "origin": "reincarnated",
     "appearance": "19 anos, 1,92 m, ombros largos e cintura estreita, músculo longo e denso de espadachim forjado em luta, não em salão; divino e elegante: anda como quem não precisa se apressar. Cabelo negro com reflexo azul, extremamente liso, escorrido e macio, solto até o fim das costas. Olhos âmbar-dourados, o ouro dos Asura, que ganham um anel azul-pálido quando o Sábio calcula. Rosto de traços fortes e limpos, maxilar reto, boca de quem sorri de canto; uma beleza que vira a sala. Nenhuma cicatriz: a regeneração apaga todas",
     "build": "1,92 m, ombros largos, peito e costas de espadachim, cintura estreita, braços e pernas longos de músculo seco",
-    "body": "pele clara e lisa, sem uma marca; peito e ventre definidos; pouco pelo no corpo, negro",
+    "body": "pele clara e lisa, sem uma marca; peito e ventre definidos; pouco pelo no corpo, negro; pau grosso e longo, glande larga, ereto passa da palma e segue além dos dedos, e a mão dela não fecha na base",
     "outfit": "casaco longo de couro escuro de viagem sobre camisa branca de linho, calça escura, botas de cano gastas; espada longa simples sem brasão na cintura; o cartão Rank S preso por dentro do casaco",
     "personality": "Seguro, elegante e direto; olha o que gosta sem desviar os olhos (os peitos grandes, sobretudo); engenheiro na cabeça: vê o erro de fundação na muralha e o desperdício na cozinha; quer ser um bom Rei e ser amado; sem código moral imposto: a moral é a que o jogador jogar",
     "voice": "Calma e firme, com humor seco; fala pouco e direto; ao lutar, canta o feitiço e grita o nome do poder, como na light novel",
@@ -49,7 +49,8 @@
       "único Rank S individual do mundo",
       "poligâmico por filosofia: concubinato e consortes; quem se aproxima já sabe, sem drama nem ciúme"
     ],
-    "current_clothing": "camisola de linho do palácio, de dormir"
+    "current_clothing": "nu",
+    "spell_language": "inglês"
   },
   "stats": {
     "attributes": {
@@ -139,6 +140,15 @@
             "counter": "não reagir à primeira linha: aceitar o golpe ou sair do alcance"
           }
         }
+      },
+      {
+        "name": "Sopro do Ancião",
+        "rank": "deus",
+        "effect": "um sopro de fogo de dragão ancião na escala deus, sem canto, uma vez por cena, pela boca; a carcaça continua no Estômago",
+        "source": "recompensa:E000003",
+        "mechanics": {
+          "limit": "1x/cena, sem canto"
+        }
       }
     ],
     "traits": [
@@ -166,7 +176,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000020"
+        "last_relevant_turn": "T000029"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -196,7 +206,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000029"
       },
       {
         "id": "punho_do_soberano",
@@ -270,7 +280,7 @@
           "Haki do Lorde Demônio"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Demon Lord's Haki",
-        "last_relevant_turn": "T000018"
+        "last_relevant_turn": "T000028"
       }
     ],
     "heritage": [
@@ -494,7 +504,7 @@
   "money": {
     "copper": 2400000
   },
-  "location": "loc_ala_herdeiro",
+  "location": "loc_palacete_whitestag",
   "conditions": [],
   "injuries": [],
   "titles": [],

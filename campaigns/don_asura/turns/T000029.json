@@ -1,0 +1,420 @@
+{
+  "turn": "T000029",
+  "session": "S0001",
+  "base_revision": 28,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1160
+  },
+  "player_input": "Não faz sentido eu perguntar para a Mila porque literalmente esse é o trabalho dela. Cena: Tomar o banho e depois ir pro próximo item da agenda.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_nora",
+      "npc_flora"
+    ],
+    "summary": "Don toma o banho com Nora e Flora. De manhã o Sopro do Ancião fica na ficha. Ele sai só para o salão da Beatriz."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Banho com Nora e Flora, as duas adultas, que fecham a porta e consentem. Mila guarda a casa sem ser perguntada. De manhã o Grande Sábio entrega o Sopro do Ancião, recompensa do dragão. Don sai só para o salão da Condessa Beatriz.",
+  "npc_decisions": [
+    {
+      "npc": "npc_nora",
+      "decision": "Fecha a porta, testa a água, tira a roupa, escolhe a vez, goza alto e pede outra. Diz que amanhã ela chama.",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "a vez dela cumprida, e amanhã ela chama",
+        "intentions": [
+          "Chamar o príncipe amanhã",
+          "Não perder a vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Aquece a toalha no corpo, entra de camisa, espera o olhar e então guia as mãos dele, monta e pede mais. Depois fica olhando.",
+      "uses_knowledge": [
+        "K0068"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "olhada, e não foi uma vez só",
+        "intentions": [
+          "Ser olhada de novo",
+          "Não ser a última vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Abre o banho e fica com as chaves. Não pergunta se alguém veio: a porta é o ofício dela. De manhã veste Don para o salão e lembra que o convite pediu que ele viesse só.",
+      "uses_knowledge": [
+        "K0169",
+        "K0024",
+        "K0027"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "as chaves com ela, o salão já vestido",
+        "intentions": [
+          "Guardar a ala",
+          "Se exibir se ele olhar de novo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "De manhã conclui a análise da carcaça que ele já anunciou e entrega o sopro. Não decide pelo Don o que fazer com ele.",
+      "uses_knowledge": [
+        "K0011",
+        "K0193"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "análise concluída, o sopro entregue"
+      }
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Ergue o monóculo, confirma os dezenove e manda entrar. Diz que a noite é curta de propósito: quer ele no salão e depois sem os outros.",
+      "uses_knowledge": [
+        "K0019",
+        "K0035"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "divertida, a noite curta de propósito",
+        "intentions": [
+          "Tê-lo no salão",
+          "Criar a ocasião sem os outros"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.techniques",
+      "value": {
+        "name": "Sopro do Ancião",
+        "rank": "deus",
+        "effect": "um sopro de fogo de dragão ancião na escala deus, sem canto, uma vez por cena, pela boca; a carcaça continua no Estômago",
+        "source": "recompensa:E000003",
+        "mechanics": {
+          "limit": "1x/cena, sem canto"
+        }
+      },
+      "reason": "Sopro do Ancião, recompensa do dragão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacete_whitestag",
+      "reason": "sai só para o salão da Beatriz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_palacete_whitestag",
+      "reason": "acompanha o Don ao palacete"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "o banho prometido, e ela chama amanhã"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000029",
+        "change": 1,
+        "why": "o banho depois do baile, ela mandou a vez e pediu amanhã"
+      },
+      "reason": "sobe a confiança"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Chamar o príncipe amanhã, e não perder a vez",
+      "reason": "a noite de hoje foi cumprida"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "foi olhada de novo e não foi uma vez só"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000029",
+        "change": 1,
+        "why": "no banho, foi olhada com fome, guiou as mãos dele e pediu mais"
+      },
+      "reason": "sobe a confiança"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don entra no banho. Nora fecha a porta por dentro, tira a roupa dele e a dela, escolhe a vez e goza alto. Flora, olhada, larga a lã, guia as mãos dele, monta e pede mais. As duas consentem. Mila fica com as chaves, do lado de fora.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "De manhã, na Ala do Herdeiro, o Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião. Don passa a ter o Sopro do Ancião: um sopro de fogo de dragão na escala deus, sem canto, uma vez por cena.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0004",
+      "importance": 8,
+      "reward_of": "E000003",
+      "reward": {
+        "category": "tecnica",
+        "rank": "S",
+        "item": "Sopro do Ancião",
+        "uso_hoje": "não usa no salão; o sopro fica com ele"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Mila veste Don para o salão da Condessa Beatriz e diz que ele sai só, como o convite pediu.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don chega ao salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente. Ela o recebe, confirma os dezenove anos e manda entrar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "fulfills": "SCH0003",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don toma o banho com Nora e Flora. Mila guarda a casa. De manhã o Sopro do Ancião entra na ficha. À noite ele chega só ao salão da Beatriz.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1420
+  },
+  "scene": {
+    "location": "loc_palacete_whitestag",
+    "situation": "Noite, salão da Condessa Beatriz, pouca gente. Don tomou o banho com Nora e Flora. De manhã o Sopro do Ancião ficou com ele. Ele veio só, como o convite pediu.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "time_label": "anoitecer",
+    "last_image": "Beatriz com o monóculo erguido, o decote azul-gelo, o vinho do ano do nascimento dele na mesa.",
+    "recent": [
+      "Nora e Flora fecham o banho com ele.",
+      "De manhã o Sábio entrega o Sopro do Ancião.",
+      "Don chega só ao salão da Beatriz."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— O vinho do ano em que eu nasci. —",
+      "Deixar que ela olhe e diga o que a noite é.",
+      "Olhar quem mais está no salão, casa por casa.",
+      "Ficar perto da porta, sem sentar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_mila",
+    "npc_nora",
+    "npc_flora",
+    "npc_beatriz"
+  ],
+  "content_flags": [
+    "nudez",
+    "sexual",
+    "intimidade"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, anoitecer · 📅 Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente (hoje, noite)\n\nO vapor já ocupa o banho. Mila abre a porta, a gola ainda um botão abaixo, as chaves na mão, e fica no batente. O corredor atrás dela está vazio. Ela não pergunta nada. A porta é dela.\n\n— A água está pronta. Eu fico com as chaves.\n\nNora entra primeiro. A touca sai. As mangas já estavam no cotovelo. Ela testa a água com o cotovelo nu e depois se inclina, e o decote quadrado faz o resto do teste. Ri alto e não abafa.\n\n— Entra, meu príncipe. A porta fecha por dentro. Eu escolho a vez.\n\n— Eu tomo o banho.\n\nNora fecha o ferrolho, tira a espada do cinto e encosta na parede, abre o casaco e a camisa, e o vestido azul cai com o avental. O sol da aldeia ficou nos braços, a pele corada, e mais branca onde o vestido a cobre; os pelos castanho acobreados estão cheios, sem aparar, e o meio macio ficou arredondado. O peito é o que o decote quadrado já não resolvia: seios pesados, exagerados num corpo largo, que balançam quando ela vem e se abrem se ela se inclina. A aréola é larga, de um castanho rosado mais escuro que o colo. O mamilo é grosso, curto e castanho-escuro, estufado: mole enquanto o vapor não chega. O calor encosta, a aréola franze em volta, o mamilo fica de pé, e ela ri e prende o ar.\n\n— Aqui. Olha. Eu quero a boca primeiro, e quero que a Flora veja.\n\nFlora ainda está de lã cinza. Aperta a toalha contra o próprio corpo, do jeito que aquece as coisas dele, e só então a larga. Fica a camisa de linho. A água sobe e cola o pano. A pele é clara e fina, com sardas antigas nos ombros, rugas leves no pescoço, e abaixo do umbigo o que era liso ficou frouxo; os pelos louro escuros prateados estão cheios. No tronco magro, o peito é longo demais, exagerado, caído para os lados, e a veia aparece sob a pele. O olhar não pede desculpa. A aréola, cor de pele que o sol queimou por pouco, encolhe. O bico é comprido, rosa-bege, e estava deitado. Com o olhar e o linho molhado ele se ergue rígido e marca a camisa. A voz falha antes da palavra.\n\n— Olha.\n\nEla guia as mãos dele sem pedir licença. Nora manda a vez, alto, e goza rápido, rindo, sem baixar a voz, e pede outra antes de a primeira acabar. Flora, já olhada, monta e pede mais quase sem frase. A voz some quando chega perto. O anel de ferro continua no polegar, frio na pele dele. Depois ela fica olhando. Nora encosta a testa na dele um instante, quieta e curta, e volta a mandar.\n\n— Amanhã também, meu príncipe. Eu chamo.\n\n🤝 Nora: afinidade → confiança\n🤝 Flora: afinidade → confiança\n\nA noite passa na ala. De manhã a luz entra no mármore. Perto do ombro esquerdo, o hexágono azul-pálido gira e solta uma linha fina.\n\n— Análise concluída:\n— A carcaça do Dragão Vermelho ancião está no Estômago.\n— O sopro dele passa a ser do senhor. Escala deus. Sem canto. Uma vez por cena.\n\nSopro do Ancião: na ficha. Recusável, sem pena.\n\nMila já está com a roupa do salão no braço. A trança feita. A voz desce e se demora.\n\n— O senhor sai só. O convite pediu.\n\nO Palacete Whitestag está aceso para pouca gente. Vinho, cera, um jardim de inverno atrás do vidro. Beatriz Whitestag espera antes dos outros. Trinta e nove anos, mais baixa que o príncipe, loura, o penteado alto com fios soltos de propósito, o monóculo de ouro na corrente, o cervo de prata no broche. Seda azul-gelo, ombros de fora, espartilho. O decote largo não segura o peito: seios pesados, exagerados no corpo cheio, altos no espartilho, e ainda se mexem depois que ela para.\n\n💗 Beatriz: d100 13 contra 30% → SIM\n💞 Beatriz: d100 99 → nem_nota\n🌹 Beatriz: libido_alta, guarda nenhuma\n\nEla ergue o monóculo e olha de cima a baixo, devagar, e acha graça.\n\n— Meu caro. Dezenove, então. Entra. O vinho é do ano em que o senhor nasceu. A noite é curta de propósito: eu quero o senhor aqui, e depois sem os outros.\n\n1. — O vinho do ano em que eu nasci. —\n2. Deixar que ela olhe e diga o que a noite é.\n3. Olhar quem mais está no salão, casa por casa.\n4. Ficar perto da porta, sem sentar.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "skip_requested": "Tomar o banho e depois ir pro próximo item da agenda.",
+  "world_tick": {
+    "from_day": 162000,
+    "to_day": 162001,
+    "report": [
+      "🗣️ rumor R0001 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0001 chegou a loc_ars",
+      "🗣️ rumor R0002 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0002 chegou a loc_ars",
+      "🗣️ rumor R0003 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0003 chegou a loc_ars",
+      "🗣️ rumor R0004 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0004 chegou a loc_ars",
+      "🗣️ rumor R0005 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0005 chegou a loc_ars",
+      "🗣️ rumor R0006 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0006 chegou a loc_ars",
+      "🗣️ rumor R0007 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0007 chegou a loc_ars"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_clara age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_dora age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Uma noite com o Príncipe Anunciado, e que Ars inteira saiba (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 4",
+      "Reação à anomalia: org_igreja_milis sem fio ativo (renome alto: loc_ars, loc_asura, loc_continente_central) — Aceitação corteja e canoniza informalmente, Expulsão investiga e isola, ao mesmo tempo (L-ORG §3, §6; registre o fio com 'org_igreja_milis' em related)",
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 29,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1140,
+    "label": "K450 Primavera 2, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000051",
+      "E000052",
+      "E000053",
+      "E000054"
+    ],
+    "knowledge": [
+      "K0197",
+      "K0198",
+      "K0199",
+      "K0200",
+      "K0201",
+      "K0202",
+      "K0203",
+      "K0204",
+      "K0205",
+      "K0206",
+      "K0207",
+      "K0208",
+      "K0209",
+      "K0210",
+      "K0211",
+      "K0212",
+      "K0213",
+      "K0214",
+      "K0215",
+      "K0216",
+      "K0217",
+      "K0218",
+      "K0219",
+      "K0220",
+      "K0221",
+      "K0222",
+      "K0223"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-11T17:24:23+00:00",
+  "seal": "754bb36528f90b7abadef90e9079e9d00ec9b7f052015b49aef026b4fbf8e2b9"
+}

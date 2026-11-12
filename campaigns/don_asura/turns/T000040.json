@@ -1,0 +1,175 @@
+{
+  "turn": "T000040",
+  "session": "S0001",
+  "base_revision": 39,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1220
+  },
+  "player_input": "Mas nem começou direito, eu só chupei seu peito. Fazer melhor, colocar dentro dela e com ele dentro dela, chupar o peito dela até ela gozar mais vezes. E terminar dentro da boca dela, perguntar o que ela achou e se gostou.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz"
+    ],
+    "summary": "Don entra nela, chupa o peito enquanto está dentro até ela gozar de novo, termina na boca dela e pergunta o que ela achou e se gostou."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ela puxa ele para dentro, goza duas vezes com ele dentro e a boca no peito, toma ele na boca até ele terminar, e diz que gostou. Sem teste.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Puxa ele para dentro antes da frase. Pede a boca no peito enquanto ele está dentro. Goza duas vezes assim, sem baixar a voz e sem cobrir. Quando ele sai, abre a boca e toma até ele terminar. Diz que agora começou, que gostou, e que quer outra se ele ficar.",
+      "uses_knowledge": [
+        "K0035",
+        "K0250"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "agent_state": {
+        "mood": "gostou, quer outra se ele ficar",
+        "intentions": [
+          "Outra vez dentro, se ele ficar",
+          "Dormir na cama se ele ficar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.body",
+      "value": "Pele muito branca e lisa, com uma pinta castanha do tamanho de uma cabeça de alfinete na curva de cima do seio esquerdo; ventre macio e um pouco arredondado; pelos louro-mel, aparados em triângulo; vulva molhada, rosada, entre o triângulo",
+      "reason": "o que a cena mostrou ao entrar nela"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.intimate",
+      "value": "Nomeia o que a mão acha, sem baixar a voz e sem transformar o corpo em prova; acha graça no meio; puxa para dentro e pede a boca no peito enquanto ele está nela; goza assim, uma vez e outra, e toma na boca até ele terminar; depois fica descoberta, diz que gostou, e ainda quer outra.",
+      "reason": "o ato deste turno: dentro, a boca no peito, e terminar na boca dela"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Gostou dele dentro, com a boca no peito, e de terminar na boca. Quer outra, se ele ficar.",
+      "reason": "ela disse que gostou e pediu outra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don entra em Beatriz e mantém a boca no seio. Ela goza duas vezes com ele dentro. Ele termina na boca dela. Ela diz que agora começou, que gostou, e que quer outra se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don entra em Beatriz, chupa o peito enquanto está dentro, ela goza duas vezes, ele termina na boca dela. Ela gostou e quer outra se ele ficar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 24
+  },
+  "scene": {
+    "situation": "Cômodo da Beatriz, porta fechada, noite. Os dois nus na cama. Ele terminou na boca dela. Ela gostou e quer outra, se ele ficar.",
+    "time_label": "noite",
+    "last_image": "Ela descoberta na cama, a boca úmida, olhando para ele, o vestido da viúva no chão.",
+    "recent": [
+      "Ela goza três vezes com a boca no peito.",
+      "Don entra nela e ela goza mais duas, com a boca no seio.",
+      "Ele termina na boca dela e ela diz que gostou."
+    ],
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Então de novo. Dentro. —",
+      "Deitar ao lado dela, sem sair do cômodo.",
+      "Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.",
+      "— Dorme aqui. Eu fico. —"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, noite\n\nO vestido no chão guarda o cervo de prata da viúva. A cera desce. O lado vazio da cama continua vazio.\n\nEla deita e puxa o quadril dele para o meio das coxas. Não espera frase.\n\n💗 Beatriz age primeiro: abre as coxas e puxa ele para dentro.\n\nA glande larga encontra a vulva. Rosada, molhada, entre o triângulo dos pelos louro. O grosso entra. O longo some até a base, e a palma na coxa segura sem esmagar. O ventre macio encosta no dele. O ombro claro não tem marca. Ela respira fundo. A voz fica alta o bastante para o cômodo.\n\n— Meu caro. Assim. Até o fim. E a boca no peito.\n\nA boca vai ao seio esquerdo, na curva, na marca castanha. Fica no bico. O bico rosado fica rígido dentro da boca. A aréola, cor da boca dela, franze e não solta. Ele se move dentro dela, e a boca não sai.\n\nO hexágono azul-pálido gira e cala.\n\nEla goza com ele dentro. As pernas sobem e fecham na cintura. A respiração parte no meio. Ela ri.\n\n— Estou. Não tira. A boca fica.\n\nEle continua. A boca no mesmo bico. Antes da perna ceder, ela goza outra vez. A pele, branca, fica muito quente onde os dois se encostam. Ela não se cobre.\n\nEle sai. Ela desce o bastante, abre a boca e toma. A glande larga passa os lábios. Ele termina na boca dela.\n\nEla engole. Acha graça. Fica descoberta, olhando.\n\n— O que você achou?\n\n— Achei que agora começou. Dentro, com a boca no peito. As duas foram de verdade.\n\n— Gostou?\n\n— Gostei. Quero outra, se o senhor ficar.\n\n1. — Então de novo. Dentro. —\n2. Deitar ao lado dela, sem sair do cômodo.\n3. Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro.\n4. — Dorme aqui. Eu fico. —\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_beatriz",
+    "pc_don"
+  ],
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162001,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 21 cenas narradas — quem a carrega: Flora (npc_flora) «…s de casamento com um homem que nunca a olhou com fome · Aquece a toalha do príncipe contra o …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 40,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1244,
+    "label": "K450 Primavera 2, 20:44"
+  },
+  "assigned": {
+    "events": [
+      "E000065"
+    ],
+    "knowledge": [
+      "K0252",
+      "K0253",
+      "K0254"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T01:13:08+00:00",
+  "seal": "07506b909f1cf8756ee8aad68ea7b5f4d5143ef47d6fbe41569001c6a173ffca"
+}

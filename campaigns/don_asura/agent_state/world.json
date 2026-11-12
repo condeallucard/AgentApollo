@@ -1,6 +1,9 @@
 {
-  "last_tick": null,
-  "turns_since_npc_initiative": 1,
+  "last_tick": {
+    "day": 162001,
+    "minute": 1140
+  },
+  "turns_since_npc_initiative": 6,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -22,7 +25,7 @@
       "id": "SCH0002",
       "day": 162000,
       "description": "Baile de boas-vindas do herdeiro no Salão Grande do Palácio de Prata",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -33,13 +36,14 @@
         ]
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000048"
     },
     {
       "id": "SCH0003",
       "day": 162001,
       "description": "Noite no salão da Condessa Beatriz Whitestag, no Palacete Whitestag, para pouca gente",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacete_whitestag",
@@ -49,30 +53,63 @@
         "importance": 4
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000054"
+    },
+    {
+      "id": "SCH0004",
+      "day": 162001,
+      "at": "manhã",
+      "status": "done",
+      "reward_of": "E000003",
+      "description": "De manhã, na Ala do Herdeiro, o Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião que já está no Estômago. O Don passa a ter o Sopro do Ancião: um sopro de fogo de dragão na escala deus, sem canto, uma vez por cena, pela boca. A carcaça continua no Estômago. Entrega garantida, sem pedido e sem gancho.",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "pc_don",
+          "npc_grande_sabio"
+        ],
+        "importance": 8
+      },
+      "fulfilled_by": "E000052"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 6,
   "turns_since_theme": {
-    "slavery": 16,
-    "violence": 5,
-    "tragedy": 8,
-    "desire_price": 16,
-    "poverty": 16,
-    "crime": 16,
-    "prejudice": 8,
-    "sickness": 16,
+    "slavery": 30,
+    "violence": 11,
+    "tragedy": 1,
+    "desire_price": 3,
+    "poverty": 15,
+    "crime": 21,
+    "prejudice": 22,
+    "sickness": 20,
     "ecchi": 0
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 0
+    "prejudice": 0,
+    "desire_price": 0,
+    "poverty": 2,
+    "crime": 1,
+    "sickness": 1
   },
   "theme_clear": {},
-  "theme_due": [],
+  "theme_due": [
+    "prejudice",
+    "crime",
+    "sickness"
+  ],
   "theme_face": {
-    "ecchi": 1
+    "ecchi": 1,
+    "crime": 1
+  },
+  "fame_draw_last": {
+    "loc_ars": 162000,
+    "loc_asura": 162000,
+    "loc_continente_central": 162000
   }
 }

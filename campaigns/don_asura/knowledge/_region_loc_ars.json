@@ -1,0 +1,135 @@
+{
+  "holder": "_region_loc_ars",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Na copa do palácio: nos quatro anos da ausência do herdeiro, quem a corte viu foi o Príncipe Gustav; os criados dos salões o chamavam 'o príncipe', sem nome, e a nobreza velha vai toda semana aos aposentos da Consorte Cassandra, e a copa conta as carruagens",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "rumor",
+      "via": "R0001",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0211",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Na copa do palácio: a Igreja de Milis em Ars está dividida sobre o herdeiro; metade o quer santo, a outra metade quer saber de quem é a Voz",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0002",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0213",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "Na copa do palácio: a Lady Cordelia Purplebull mandou fazer três vestidos para o baile do herdeiro, e da Lady Vivienne Redbat se diz que não vem para dançar",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0003",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0215",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "O herdeiro parou no corredor da ala do rei e cumprimentou as criadas dos lençóis como quem cumprimenta gente",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0004",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0217",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "O herdeiro perguntou o nome de três criadas dos lençóis e disse que são bonitas",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0005",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0219",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "O chanceler mantém a primeira dança da filha com o herdeiro no baile de hoje à noite",
+      "about": [
+        "npc_darius_purplebull",
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0006",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0221",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    },
+    {
+      "belief": "No baile de boas-vindas, a filha do chanceler disse que o pai a mandou à dança, à cama e ao casamento, e o príncipe recusou.",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_darius_purplebull"
+      ],
+      "source": "rumor",
+      "via": "R0007",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0223",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162001,
+        "turn": "T000029"
+      }
+    }
+  ]
+}
