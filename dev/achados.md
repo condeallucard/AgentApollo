@@ -89,34 +89,6 @@ Arquivos: `engine/checks.py#run_check`, `engine/apply_rolls.py`, `engine/apply.p
 vê a linha 🎲. Fica aberto até um piloto com check de **capacidade** falho **fora de combate** (o laudo não cobriu esse
 caso). Só se aparecer na prática se desenha a ligação (o Claude a desenha, não vai a recado).
 
-### AM-20261111-04 · [DEV] Cadência de relógio × «segmento é conquista concreta» (leva 144, Codex: só texto)
-
-**Problema:** `universes/mushoku_tensei/policies/gm_conduct.md` §3 diz que o segmento enche só por conquista concreta,
-mas `engine/world.py#_advance` enche pela cadência (`cadence_days`), como documentam `gm/time_and_world.md` e
-`tests/test_world_tick.py`. **Decisão do autor:** o texto segue o engine (regra da casa: o SM é norte, vale o engine).
-
-**Mudança (só isto):** em `universes/mushoku_tensei/policies/gm_conduct.md` §3, troque o item inteiro
-«**Segmento é progresso concreto:** … até darem fruto.» por este texto, literal:
-
-```
-- **Cadência é o ritmo de um processo com causa:** o relógio de facção, de
-  poder ou de fio enche pelo calendário (`cadence_days`) porque o processo já
-  tem causa gravada e só falta o tempo (a sucessão, o prazo, a preparação que
-  ninguém impede). O que a facção precisa conquistar contra resistência (achar
-  a prova, recrutar quem não quer, derrubar alguém) é ação dela: entra pela
-  iniciativa, com `check` pela ficha de quem age; se falha, o Mestre segura o
-  relógio (op que adia o `next_tick_day`, com o porquê) em vez de deixá-lo
-  encher. Relógio que só teria por base suspeita, pergunta sem resposta ou
-  intenção não nasce com cadência: vira iniciativa de NPC até dar fruto.
-```
-
-Depois, `grep -rn "progresso concreto" gm/ agents/ .agents/skills/ universes/mushoku_tensei/policies/ docs/` e diga na
-resposta final se algum outro texto ainda contradiz o novo (**não** edite `design/`: o `design/BIBLIA.md` §1.3 já foi
-alinhado).
-
-**Testes:** nenhum (só texto). **Não fazer:** não mudar `world.py`, a cadência nem os testes do tick; não criar tipo de
-relógio.
-
 ### AM-20261111-06 · [DEV] Cobertura de simulação: identificar ação sem sistema ou com resolução insuficiente
 
 2026-11-11 · **diretriz explícita do autor nesta auditoria**, não alegação de defeito já reproduzido:
