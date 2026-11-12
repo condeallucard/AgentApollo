@@ -215,6 +215,33 @@ def check_sheet(c, rep, rel: str, before: dict | None, after: dict, ops: list[di
     if before is not None:
         _check_copy(c, rep, rel, before, after, reasons)
         _check_resisted(c, rep, rel, before, after, ops, reasons)
+        _check_form_and_analysis(c, rep, rel, cid, before, after)
+
+
+def _check_form_and_analysis(c, rep, rel: str, cid: str, before: dict, after: dict) -> None:
+    """A forma só de traço com mechanics.form (FORM_NO_TRAIT); o traço novo com source analise:<x> só do que o portador
+    guarda ou viu, e com quem analisa (FACTOR_UNSEEN) (rules/combat.json#outside_powers.form e from_analysis)."""
+    u = c.universe
+    old_c = {json_key(x) for x in before.get("conditions") or []}
+    traits = {t.get("id"): t for t in (after.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
+    for x in after.get("conditions") or []:
+        if isinstance(x, dict) and x.get("id") == "forma" and json_key(x) not in old_c:
+            t = traits.get(str(x.get("source") or "").removeprefix("forma:"))
+            if not t or not isinstance(R.trait_mechanics(u, t).get("form"), dict):
+                rep.error("FORM_NO_TRAIT", f"{rel}: condição forma com source {x.get('source')!r}: forma:<traço com mechanics.form> "
+                                           f"de {cid} (rules/combat.json#outside_powers.form)")
+    old_t = {t.get("id") for t in (before.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
+    for t in traits.values():
+        src = str(t.get("source") or "")
+        if t.get("id") in old_t or not src.startswith("analise:"):
+            continue
+        what = src.split(":", 1)[1].strip()
+        held = {i.get("id") for i in (after.get("inventory") or {}).get("carried") or [] if isinstance(i, dict)}
+        seen = {a for k in (c.load(f"knowledge/{cid}.json", {}) or {}).get("items") or [] for a in k.get("about") or []}
+        if not trait_with(u, after, "copies_on_sight")[0] or what not in held | seen:
+            rep.error("FACTOR_UNSEEN", f"{rel}: traço {t.get('name')} com source {src}: só da análise de quem tem traço com "
+                                       f"mechanics.copies_on_sight, do item que {cid} carrega (o Estômago conta) ou de quem está "
+                                       f"no knowledge dele (rules/combat.json#outside_powers.from_analysis)")
 
 
 def json_key(x) -> str:

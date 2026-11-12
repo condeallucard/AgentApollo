@@ -405,6 +405,17 @@ def training_advance(u: Universe, clock: dict | None, dice: list[int], mod: int,
     return {"progress": prog, "marcos": marcos, "pendentes": pend}
 
 
+def form_of(u: Universe, ch: dict | None) -> tuple[dict | None, dict]:
+    """(traço, mechanics.form) da forma em que ``ch`` está agora: a condição forma com source forma:<traço>
+    (rules/combat.json#outside_powers.form)."""
+    on = {str(x.get("source") or "").removeprefix("forma:") for x in (ch or {}).get("conditions") or []
+          if isinstance(x, dict) and x.get("id") == "forma"}
+    for t in ((ch or {}).get("abilities") or {}).get("traits") or []:
+        if isinstance(t, dict) and t.get("id") in on and isinstance(trait_mechanics(u, t).get("form"), dict):
+            return t, trait_mechanics(u, t)["form"]
+    return None, {}
+
+
 def speed(u: Universe, ch: dict) -> str | None:
     """Deslocamento pela faixa da AGI efetiva, subida pelo maior mechanics.speed_band de traço, técnica ou poder herdado
     (rules/attributes.json#speed_by_band); None para quem corre como gente comum."""
@@ -416,6 +427,9 @@ def speed(u: Universe, ch: dict) -> str | None:
     powers = [(t.get("name") or t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits") or [] if isinstance(t, dict)]
     powers += [(p.get("name"), technique_mechanics(u, p)) for p in ab.get("techniques") or [] if isinstance(p, dict)]
     powers += [(p.get("name"), p.get("mechanics") or {}) for p in ab.get("heritage") or [] if isinstance(p, dict)]
+    form_t, form = form_of(u, ch)
+    if form_t:  # as asas valem só na forma (rules/combat.json#outside_powers.form)
+        powers.append((f"{form_t.get('name')} ({form.get('name') or 'forma'})", form))
     up, by = max(((int(m.get("speed_band") or 0), name) for name, m in powers), default=(0, None), key=lambda x: x[0])
     mults = sb["multipliers"]
     mult = mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)]

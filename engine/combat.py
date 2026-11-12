@@ -386,6 +386,11 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         line, tmech = _style(u, att, attacker, tecnica)
         prov.append(line)
         mode = _with_adv(mode, tmech)
+    form_t, form = R.form_of(u, tgt)
+    if form_t and int(form.get("ac") or 0):  # as escamas valem só na forma (rules/combat.json#outside_powers.form)
+        ac += int(form["ac"])
+        prov.append(f"{form_t.get('name')}: {target} na {form.get('name') or 'forma'}, CA {int(form['ac']):+d} "
+                    f"(rules/combat.json#outside_powers.form)")
     if tmech.get("ignores_school_ac"):
         tschool, tsm = _school(u, tgt)
         cut = max(0, int(tsm.get("ac", 0)))

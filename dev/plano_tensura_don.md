@@ -12,7 +12,11 @@
 > **§2 feito na leva 141**: `engine/genealogy.py` (`names` em `combat.json#outside_powers`, custo 5 × `ranks.json#mana_cost`;
 > `NAME_UNWANTED`, `NAME_COST`, `NAME_NO_TRAIT`, `GENEALOGY_FORMAT/ORPHAN/MISMATCH/UNSEEN/BETRAYAL`; 🌳 no `turn new` e no recap);
 > o traço `nomear` do Don pelo `fix`. A evolução que desce pela árvore fica com o Festival (§3), e herdar e repassar
-> habilidade, com a Gula (§4). A fazer: §5, §3+§4.
+> habilidade, com a Gula (§4).
+> **§5 estágio 1 feito na leva 142**: `mechanics.form` com a condição `forma` (`FORM_NO_TRAIT`) e o traço que nasce da
+> análise (`source analise:<x>`, `FACTOR_UNSEEN`); o Fator do Don entra em jogo, no turno em que o Sábio conclui a análise da
+> carcaça (cartão no índice da mesa, `campaigns/don_asura/gm/index.json`). Os estágios 2 e 3 sobem com o Festival e o marco
+> supremo. A fazer: §3+§4.
 
 ## 0. O Grande Sábio como no anime (o ponto principal)
 

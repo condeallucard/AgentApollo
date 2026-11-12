@@ -458,7 +458,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `resistencia|anulacao`, reason `resiste:<traço>`; `RESIST_TYPE`, `RESIST_UNSEEN`, `RESIST_STAGE`),
   `copies_on_touch` (reason `copia:<id>`, `COPY_ABOVE`, `COPY_UNKNOWN`), `copies_on_sight` (a mesma cópia, de quem
   está no knowledge do portador: `COPY_UNSEEN`), `names` (nomeia: `world/genealogy.json`; `NAME_UNWANTED`, `NAME_COST`,
-  `NAME_NO_TRAIT`, `GENEALOGY_FORMAT`, `GENEALOGY_ORPHAN`, `GENEALOGY_MISMATCH`, `GENEALOGY_UNSEEN`, `GENEALOGY_BETRAYAL`) e
+  `NAME_NO_TRAIT`, `GENEALOGY_FORMAT`, `GENEALOGY_ORPHAN`, `GENEALOGY_MISMATCH`, `GENEALOGY_UNSEEN`, `GENEALOGY_BETRAYAL`), `form`
+  (`{name, ac?, speed_band?}`, só com a condição `{id: forma, source: forma:<traço>}`; `FORM_NO_TRAIT`), o traço novo com
+  `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`) e
   `limits[] = {id, means, condition|kills|touch, only?}`: a condição `contido` ou a morte só com reason
   `limite:<quem>:<traço>:<limite>`, e quem age tem o knowledge item com `limit:
   "<portador>:<traço>:<limite>"` (só `witnessed` com event, `told` de quem sabe ou `canon` no portador e

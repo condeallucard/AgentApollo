@@ -202,7 +202,7 @@
       "self_taught": "true: autodidata", "alcance": "texto: alcance da percepção", "assinatura_conhecida": "texto: o que a percepção acha sem dado",
       "grows_when_hurt": "true: combat.json#outside_powers.grows_when_hurt", "revives_at_zero": "true: combat.json#outside_powers.revives_at_zero",
       "wounds_on_touch": "<id do item-lâmina>: combat.json#outside_powers.wounds_on_touch", "adapts_to_sources": "true: combat.json#outside_powers.adapts_to_sources",
-      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "copies_on_sight": "true: combat.json#outside_powers.copies_on_sight", "names": "true: nomeia, e a árvore fica em world/genealogy.json (combat.json#outside_powers.names)",
+      "copies_on_touch": "true: combat.json#outside_powers.copies_on_touch", "copies_on_sight": "true: combat.json#outside_powers.copies_on_sight", "form": "{name, ac?, speed_band?}: só na forma, a condição forma com source forma:<traço> (combat.json#outside_powers.form)", "names": "true: nomeia, e a árvore fica em world/genealogy.json (combat.json#outside_powers.names)",
       "learns_resistance": "true: combat.json#outside_powers.learns_resistance", "limits": "[{id, means, condition|kills|touch, only?}]: combat.json#outside_powers.limits",
       "gift_limits": "{id: texto}: o que a dádiva viva ainda não faz (origins.json#patron.gift; a negativa cita limite:<id>)",
       "memorize_on_sight": "true: grimório (origins.json#grimoire)",
