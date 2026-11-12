@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Auditoria AM-20261111 encerrada (12/11): leva 144 juntada (28acf193), AM-05 e AM-06 fechados, dev/playtest arquivado na tag arquivo/playtest (8ef82cca; fica só o driver.py). Abertos em dev/achados.md: AM-01 (medir num piloto com check de capacidade falho fora de combate), AM-07 (espera uma liquidação real) e o SISTEMA_RASO do grau de equipamento (decidir com o autor, pesquisando antes a escala de itens de Tensura). Mesas paradas, tudo aplicado (don até T000050 com o menu do T000041 aberto; dante até T000269). Pendências: pente fino do Mestre e 'NPC fala direto' com o autor; próximo recado do Designer nº 41.
-- **Escrito em:** 2026-11-12 17:58 UTC
+- **Próximo passo:** Leva 145 juntada e no origin (7d925cc6): a linha 💗💞🌹 mostra a ficha e não o dado velho, o fetiche já escrito não rola o tipo, ser_vista na lista; Clara corrigida por retcon na don_asura (T000057: ser_vista, vai até o Don). Próximo: o autor traz o resultado do piloto cego do Codex (branch codex/piloto-cego-2, pasta dev/playtest/piloto_cego_2/): revisar laudo, atritos e achados novos no fim de dev/achados.md antes de qualquer coisa entrar (memória codex-como-dev-com-revisao). A don_asura tem T000051–T000057 sem commit (mesa do autor). Abertos: AM-01, AM-07, grau de equipamento.
+- **Escrito em:** 2026-11-12 20:29 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
