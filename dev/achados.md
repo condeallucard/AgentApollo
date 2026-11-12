@@ -111,3 +111,11 @@ pequena». Hoje o 💞 SIM (excepcional) cai no mesmo «quer» do SIM (`rules/so
 foi escrita à mão na `personality` da Ingrid e da Anna. Esperado: decidir com o autor se vira grau próprio (o «quer» com
 obsessão: procura o PC no turno do dado e a cada iniciativa) para toda mesa. Arquivo: `rules/social.json#npc_interest`,
 `engine/oracle.py#interest_roll`.
+
+### 2026-11-12 · dante_silbern · [DEV] A Espada de Reishi do Yhwach sai de um Sankt Bogen grande (correção do autor)
+
+Hoje a ficha diz que a Espada Larga de Reishi «nasce na mão quando ele quer» (`pc_dante.json`: `profile.combat_style` e a
+técnica «Espada Larga de Reishi», `assinatura`). O autor: «geralmente a arma de Reishi do Yhwach sai de um Sankt Bogen
+grande, e a flecha acaba virando a arma; é assim que a Espada de Reishi aparece». Esperado: pesquisar a cena no cânone de
+Bleach (memória: cânone se pesquisa) e corrigir a assinatura e o combat_style por retcon do autor na dante; ver se a regra
+de assinatura (`rules/origins.json#signature`) precisa de algo geral (arma que nasce de outra técnica).

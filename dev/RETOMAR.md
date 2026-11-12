@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 146 no origin (c9c4cdee): oracle --fame rola a chance exata da fama (a faixa arredondava 90% para 70%); iniciativa_de_verdade e npc_faz_o_oficio no agents/author_profile.json (escolhidas pelo autor da DNA da don_asura). Na don_asura, retcon T000063 (sem commit, mesa do autor): fama SIM → 1d6 = 5 pretendente/proposta de casa pelo R0007 (SCH0006, hoje à tarde) e a Beatriz vem em pessoa (SCH0005, hoje à tarde). As demais correções da DNA (interromper com história, adiantar a cena, passar dias, menu sem NSFW, desenvolver) ficam na mesa: vício do Grok. Próximo: o autor traz o piloto cego do Codex (branch codex/piloto-cego-2): revisar laudo e achados antes de entrar. Abertos: AM-01, AM-07, grau de equipamento.
-- **Escrito em:** 2026-11-12 21:58 UTC
+- **Próximo passo:** Leva 147 no origin (e7d25317, 4c0e9fbd, 779f0310): parentesco com o PC (profile.kin_of_pc, rules/social.json#kinship: parente próximo não rola gosto/interesse/temperamento, desejo com o PC recusa CONTENT_KIN, sem retrato íntimo); na don_asura (sem commit, mesa do autor) T000063–T000066: retcon do T62, casa Bluewolf criada (Isolde mãe, Roland nas terras, Erik e Lena primos aliados, Ingrid, Berta e Anna SIM excepcional e 'quer'; comitiva chega hoje à noite, SCH0007), Valeria meia_irma. Próximo, nesta ordem, com o autor: (1) o SIM excepcional do interesse como obsessão em toda mesa (achado no fim de dev/achados.md): MEDIR antes quantas NPCs das mesas já são obcecadas e quantas mudariam, e levar o número ao autor; (2) a correção da dante: a Espada de Reishi do Yhwach nasce de um Sankt Bogen grande cuja flecha vira a arma (achado no fim de dev/achados.md; pesquisar o cânone, retcon do autor na pc_dante); (3) o SISTEMA_RASO de itens (grau de equipamento). Depois, o piloto cego do Codex (branch codex/piloto-cego-2). Abertos: AM-01, AM-07.
+- **Escrito em:** 2026-11-12 22:49 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
