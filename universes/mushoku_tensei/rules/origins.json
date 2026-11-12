@@ -529,7 +529,21 @@
       "source": "rpg_adaptation, decisão do autor 2026-11-10 (achado don_asura T000014–T000016: o Grande Sábio, patrono e Dádiva Suprema, disse Negativo 5 vezes em 3 pedidos e não reconheceu o irmão do PC, sem nenhum dado rolado; o Mestre recebia a voz dele e não os poderes, e aplicava as réguas de deus de fora)",
       "what": "config.patron.gift = id de um traço do PC listado em config.supreme_gifts: o patrono É esse poder, vive no PC e age com a mana dele (PATRON_GIFT). config.patron.refusal_words = as palavras com que ele nega, que o apply conta na prosa",
       "card": "o que está aqui sai sem dado, sem marco e sem as réguas de deus de fora (intervention, knows, asked_blessings), e age com a mana do PC. Sabe tudo o que o PC viveu, antes da mesa também: reconhece pela voz e pela mana quem ele conheceu, e o K do PC vale em --uses. O que ele analisa o PC aprende na hora: grave em abilities.heritage com anchor neste traço, sem treino. Magia ou técnica que a vida do PC justifica não se nega por faltar na ficha: grave e entregue. Negativa só com npc --refused '<limite:id|barreira:E…|resposta>|<o que negou>'",
-      "refused": "npc_decisions[].refused = [{basis, what}]; basis: limite:<id de mechanics.gift_limits>, barreira:<E…|@n> (a barreira gravada no estado) ou resposta (o não é o fato perguntado, não uma falha). Cada palavra de refusal_words na prosa pede uma entrada, ou o apply recusa (PATRON_GIFT_REFUSAL)"
+      "refused": "npc_decisions[].refused = [{basis, what}]; basis: limite:<id de mechanics.gift_limits>, barreira:<E…|@n> (a barreira gravada no estado) ou resposta (o não é o fato perguntado, não uma falha). Cada palavra de refusal_words na prosa pede uma entrada, ou o apply recusa (PATRON_GIFT_REFUSAL)",
+      "voice": {
+        "source": "rpg_adaptation, decisão do autor 2026-11-11 (don_asura T000006–T000040: o Sábio tinha corpo em cena pela régua do 'presente' e falou em 1 de 18 turnos; o do cânone, wiki 'Great Sage', é voz interna e proativa)",
+        "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante",
+        "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo."],
+        "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; «Pergunta: … Sim / Não» quando há algo a adquirir, devorar ou integrar (vira opção do menu); «Sugestão:» o caminho mais eficiente, inclusive o frio; o menu não traz «Pedir ao Sábio» o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo («Energia insuficiente para a evolução»). Na cena íntima, cala",
+        "cues": {
+          "novo": "gente nova em cena, ainda não analisada: «Análise concluída:» mana, emoção e intenção",
+          "tecnica": "técnica ou magia vista: «Informe:» adquirida",
+          "dano": "o PC levou dano: «Informe:» o que o feriu",
+          "hostil": "intenção hostil de quem está em cena: «Informe:» o aviso",
+          "luta": "luta começando: previsão e o melhor caminho («Sugestão:»)"
+        },
+        "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\""
+      }
     },
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
     "knows_dragon_god": false,

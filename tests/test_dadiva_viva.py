@@ -18,20 +18,24 @@ TRAIT = {"id": "dom", "kind": "supreme", "name": "Dom Vivo", "effect": "analisa 
          "mechanics": {"gift_limits": {"pensamento": "não lê pensamento literal"}}}
 
 
-class GiftTest(SandboxCase):
+class GiftBase(SandboxCase):
     def setUp(self) -> None:
         super().setUp()
         self.play(intent={"type": "creation.patron"},
                   config={"origin": "reincarnated_with_patron", "background": BG, "patron": PATRON, "supreme_gifts": ["dom"]},
                   state_changes=[create("gm", "entities/characters/npc_patrono.json", character("npc_patrono", location="loc_mundo_seis_faces")),
                                  op("rules", "set", PCF, "profile.origin", "reincarnated"),
-                                 op("rules", "append", PCF, "abilities.traits", TRAIT)])
+                                 op("rules", "append", PCF, "abilities.traits", TRAIT)],
+                  knowledge_changes=[{"holder": "npc_patrono", "item": {"belief": "Bruno e Carla, já analisados",  # fora do 🧠
+                                                                        "about": ["npc_bruno", "npc_carla"], "source": "deduced"}}])
 
     def said(self, refused=None, narrative="— Negativo. Isso não."):
         d = {"npc": "npc_patrono", "decision": "nega", "uses_knowledge": []}
         return dict(intent={"type": "social.patron"}, narrative=narrative,
                     npc_decisions=[dict(d, refused=refused) if refused else d])
 
+
+class GiftTest(GiftBase):
     def test_the_card_shows_powers_and_limits(self):
         c = self.reopen()
         card = R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC))
@@ -64,6 +68,59 @@ class GiftTest(SandboxCase):
 
     def test_gift_must_be_a_supreme_gift_of_the_pc(self):
         self.assert_refused("PATRON_GIFT", intent={"type": "meta.config"}, config={"patron": dict(PATRON, gift="outro")})
+
+
+class SageVoiceTest(GiftBase):
+    """A dádiva viva fala de dentro e sem pedido (origins.json#patron.gift.voice; decisão do autor 2026-11-11, don_asura
+    T000006–T000040: corpo em cena pela régua do 'presente' e 1 fala em 18 turnos)."""
+
+    def meet(self):
+        self.play(intent={"type": "creation.npc"}, scene={"present": [PC, "npc_bruno", "npc_carla", "npc_dora"]},
+                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora"))])
+
+    def test_no_body_and_no_closing_rule(self):
+        c = self.reopen()
+        self.assertIsNone(R.patron_ruler(c.universe, c.meta["config"]["patron"]))
+        self.assertIn("Rótulos:", R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC)))
+
+    def test_closing_rule_is_not_his(self):
+        from engine import narration
+
+        tids = [self.play(narrative="O pátio esfria.\n\nP: «Informe: nada novo.»")["turn"] for _ in range(3)]
+        codes = {ch["code"] for ch in narration.audit(self.reopen(), tids[-1:])["turns"][0]["checks"]}
+        self.assertNotIn("PATRON_CLOSING", codes)
+
+    def test_new_person_without_his_voice_is_refused(self):
+        self.meet()
+        self.assert_refused("SAGE_SILENT", narrative="Dora entra na sala.")
+
+    def test_quiet_with_reason_passes_and_cue_stays(self):
+        self.meet()
+        self.play(narrative="Dora entra na sala.", sage_quiet="o Don pediu silêncio")
+        self.assert_refused("SAGE_SILENT", narrative="Dora senta.")
+
+    def test_analysis_is_said_once(self):
+        self.meet()
+        self.play(narrative="Dora entra.\n\n«Análise concluída: mana baixa, calma, sem intenção hostil.»")
+        self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["novo"], ["npc_dora"])
+        self.play(narrative="Dora senta.")
+
+    def test_intimate_scene_he_is_quiet(self):
+        from engine.apply_narrative import _sage_voice
+        from engine.errors import Report
+
+        rep, c = Report(), self.reopen()
+        _sage_voice(c, {"intent": {"type": "social.talk"}, "sage_cues": [{"cue": "novo", "who": ["npc_dora"]}],
+                        "narrative": "Dora o beija.", "content_flags": ["sexual"]}, rep)
+        self.assertEqual(rep.errors, [])
+        _sage_voice(c, {"intent": {"type": "social.talk"}, "sage_cues": [{"cue": "novo", "who": ["npc_dora"]}],
+                        "narrative": "Dora o beija.", "content_flags": ["romance"]}, rep)
+        self.assertEqual([e["code"] for e in rep.errors], ["SAGE_SILENT"])
+
+    def test_damage_is_a_cue(self):
+        self.play(state_changes=[op("rules", "inc", PCF, "stats.hp.current", -1)], narrative="O golpe passa.")
+        self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
+        self.play(narrative="Ele se levanta.\n\nInforme: corte raso, sem veneno.")
 
 
 class NoGiftTest(SandboxCase):

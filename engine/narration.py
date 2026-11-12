@@ -231,7 +231,7 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     patron = (c.meta.get("config") or {}).get("patron")
     closing = (c.universe.rules("origins").get("patron") or {}).get("closing") or {}
     pname = re.split(r"[,(]", patron.get("name") or "")[0].strip() if isinstance(patron, dict) else ""
-    if pname and patron.get("presence") in (closing.get("presences") or []):
+    if pname and patron.get("presence") in (closing.get("presences") or []) and not patron.get("gift"):  # a dádiva fala de dentro (patron.gift.voice)
         tail = int(closing.get("paragraphs", 2))
 
         def closes(t: dict) -> bool:

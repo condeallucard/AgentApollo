@@ -461,6 +461,31 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
               f". Como: {(rules.get('unasked_offer') or {}).get('how', '')} (rules/origins.json#patron.unasked_offer)")
 
 
+def _sage_voice(c: Campaign, turn: dict, rep: Report) -> None:
+    """A dádiva viva diz o que o 🧠 do turn new listou (turn.sage_cues), ou o turno cala com motivo (sage_quiet); o que ela
+    disse fica em agent_state/<patrono>.json#sage_told e não volta (origins.json#patron.gift.voice; decisão do autor
+    2026-11-11, don_asura T000023–T000040: 1 fala em 18 turnos). Na cena íntima, cala."""
+    cues = turn.get("sage_cues") or []
+    pid = _patron_id(c)
+    if not cues or not pid or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) \
+            or {"nudez", "sexual"} & set(turn.get("content_flags") or []):
+        return
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    prose = "\n".join(s for s in (turn.get("narrative") or "").splitlines() if not re.match(r"\s*\d\.\s", s))
+    if not (_said(c, turn, pid)[1] or any(lb in prose for lb in voice.get("labels") or [])):
+        if not str(turn.get("sage_quiet") or "").strip():
+            rep.error("SAGE_SILENT", "o 🧠 do turn new listou o que " + str(((c.meta.get("config") or {}).get("patron") or {}).get("name"))
+                      + " diz agora (" + ", ".join(q["cue"] for q in cues) + ") e a prosa não traz a fala dele: " + voice.get("quiet", ""))
+        return
+    rel = f"agent_state/{pid}.json"
+    state = c.load_copy(rel, {}) or {"npc": pid}
+    told = state.setdefault("sage_told", {})
+    for q in cues:
+        if q.get("who"):
+            told[q["cue"]] = list(dict.fromkeys((told.get(q["cue"]) or []) + q["who"]))
+    c.stage(rel, state)
+
+
 def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
     """NPC adulto que aparece pela primeira vez (criado no turno ou sem o 'stub') chega com o corpo vestido na ficha
     (profile.build; policies/content.md §2). Quem fica em scene.present o validate já cobra (BUILD_MISSING, uma vez, como o
@@ -620,6 +645,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             else:
                 _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
+    _sage_voice(c, turn, rep)
     _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
     _check_race_said(c, turn, rep, introduced)
     here = _in_scene(c, turn)  # quem aparece com o PC: apresentado e em cena com ele, não só citado (recado nº 39 A)

@@ -147,6 +147,11 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
     if not intent_type.startswith("meta."):
         interest_ops(c, turn)  # quem já está na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
         temperament_ops(c, turn)  # e o temperamento e a guarda (rules/social.json#npc_temperament)
+        from .grimoire import sage_cues
+
+        prev = f"turns/T{int(tid[1:]) - 1:06d}.json"
+        if cues := sage_cues(c, c.load(prev) if c.exists(prev) else None):  # o que a dádiva diz, o apply cobra (SAGE_SILENT)
+            turn["sage_cues"] = cues
     c.write_now(rel, turn)
     return tid, False
 

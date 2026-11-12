@@ -48,7 +48,7 @@ from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stag
 DEFAULT_WORLD_STATE = {"last_tick": None, "turns_since_npc_initiative": 0, "turns_since_offstage_event": 0, "scheduled": []}
 # campos que o engine escreve no registro (o turn add recusa; o teto de tamanho não os conta)
 ENGINE_FIELDS = {"turn", "session", "base_revision", "status", "applied", "clock_before", "revision_after", "clock_after",
-                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed", "amended"}
+                 "assigned", "world_tick", "applied_at", "rolls", "casts", "oracle", "seal", "resealed", "amended", "sage_cues"}
 # registro de estado que o GM escreve: fora do teto de tamanho no turno de cena (o que precisa ficar gravado não se corta)
 TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors", "npc_decisions", "memory")
 # as chaves que cada pedaço do turno pode ter (docs/state_format.md): a de fora ia solta ao ledger, ou sumia calada no fato

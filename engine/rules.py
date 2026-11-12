@@ -295,8 +295,11 @@ def attribute_band(u: Universe, value: int) -> tuple[str | None, str | None]:
 
 
 def patron_ruler(u: Universe, patron: dict | None) -> str | None:
-    """Forma da aparição do patrono pelo dial de presença (rules/origins.json#patron.dials.presence_form): a régua dele."""
-    form = (u.rules("origins").get("patron", {}).get("dials", {}).get("presence_form", {})).get((patron or {}).get("presence"))
+    """Forma da aparição do patrono pelo dial de presença (rules/origins.json#patron.dials.presence_form): a régua dele.
+    A dádiva viva sai dela: fala de dentro do PC (origins.json#patron.gift.voice; don_asura T000006–T000040)."""
+    if (patron or {}).get("gift"):
+        return None
+    form =(u.rules("origins").get("patron", {}).get("dials", {}).get("presence_form", {})).get((patron or {}).get("presence"))
     return f"patrono {patron.get('name')} ({patron.get('presence')}): {form}" if form else None
 
 
@@ -314,10 +317,13 @@ def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
         return None
     anchored = [p.get("name") for p in (ch.get("abilities") or {}).get("heritage") or [] if p.get("anchor") == t["id"]]
     limits = trait_mechanics(u, t).get("gift_limits") or {}
+    gift = u.rules("origins")["patron"]["gift"]
+    voice = gift.get("voice") or {}
     return (f"{t.get('name')} (o patrono é este poder do PC): {t.get('effect')}"
             + (f" · ancorados: {', '.join(anchored)}" if anchored else "")
             + (" · ainda não faz: " + "; ".join(f"{k}: {v}" for k, v in limits.items()) if limits else "")
-            + f" — {u.rules('origins')['patron']['gift']['card']}")
+            + f" — {gift['card']}"
+            + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')}" if voice else ""))
 
 
 def soul_ruler(u: Universe, background: dict | None) -> str | None:

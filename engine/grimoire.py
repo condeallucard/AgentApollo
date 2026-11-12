@@ -148,3 +148,45 @@ def hint(c, prev: dict | None, present: list[str]) -> list[str]:
                        f"entra em abilities.grimoire no mesmo turno ({{name, art, rank, from, event}}; controle: control true; "
                        f"rules/origins.json#grimoire)")
     return out
+
+
+def sage_cues(c, prev: dict | None) -> list[dict]:
+    """🧠 do turn new: o que a dádiva viva diz agora, tirado do estado (rules/origins.json#patron.gift.voice.cues). Cada coisa
+    é dita uma vez: quem ela já analisou fica em agent_state/<patrono>.json#sage_told (o apply grava; don_asura T000023–T000040,
+    1 fala em 18 turnos)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    pc_id = c.meta.get("player_character") or ""
+    present = c.load("scene.json", {}).get("present") or []
+    if not isinstance(patron, dict) or pc_id not in present or R.patron_gift(c.character(pc_id), patron) is None:
+        return []
+    pid = patron.get("id")
+    told = (c.load(f"agent_state/{pid}.json", {}) or {}).get("sage_told") or {}
+    known = {a for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or [] for a in k.get("about") or []}
+    others = [p for p in present if p not in (pc_id, pid) and (c.character(p) or {}).get("kind") == "npc"]
+    out = []
+    new = [p for p in others if p not in known and p not in (told.get("novo") or [])]
+    if new:
+        out.append({"cue": "novo", "who": new})
+    if hint(c, prev, [pc_id]):
+        out.append({"cue": "tecnica"})
+    pcf = f"entities/characters/{pc_id}.json"
+    if any(o.get("file") == pcf and o.get("path") == "stats.hp.current" and o.get("op") == "inc" and (o.get("value") or 0) < 0
+           for o in (prev or {}).get("state_changes") or []):
+        out.append({"cue": "dano"})
+    hostile = [p for p in others if p not in (told.get("hostil") or []) and any(
+        e.get("to") == pc_id and e.get("attitude") == "hostile" for e in (c.load(f"relationships/{p}.json", {}) or {}).get("edges") or [])]
+    if hostile:
+        out.append({"cue": "hostil", "who": hostile})
+    enc = c.load("world/encounter.json", {}) or {}
+    if enc.get("active") and enc.get("id") not in (told.get("luta") or []):
+        out.append({"cue": "luta", "who": [enc.get("id")]})
+    return out
+
+
+def sage_line(c, cues: list[dict]) -> str:
+    """A linha 🧠 do turn new a partir dos cues gravados no turno."""
+    patron = (c.meta.get("config") or {}).get("patron") or {}
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    said = " · ".join(f"{voice['cues'][q['cue']]}" + (f" ({', '.join(q['who'])})" if q.get("who") and q["cue"] != "luta" else "")
+                      for q in cues)
+    return f"🧠 {patron.get('name')} fala agora, sem pedido: {said}. {voice.get('quiet', '')}"

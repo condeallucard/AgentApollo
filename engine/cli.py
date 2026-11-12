@@ -124,6 +124,9 @@ def cmd_turn_new(args) -> int:
     gift = None if offstage else R.gift_ruler(c.universe, cfg.get("patron"), pc)
     if gift:
         text += f"\n🧠 Dádiva viva: {gift}"
+    if cues := c.load(f"turns/{tid}.json").get("sage_cues"):  # o que ela diz agora; o apply cobra (SAGE_SILENT)
+        from .grimoire import sage_line
+        text += "\n" + sage_line(c, cues)
     soul = None if offstage else R.soul_ruler(c.universe, cfg.get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"
