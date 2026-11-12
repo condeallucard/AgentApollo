@@ -41,7 +41,7 @@
 - **`dev/playtest` antigo (89 pastas, 2 MB):** o autor perguntou o ganho; é pequeno (menos ruído na busca do Dev,
   nada para o Mestre). Fazer só junto com outra arrumação, por tag do git, guardando os scripts ainda usados.
 - **O ⏳ fica em 12 turnos:** o autor decidiu, em 2026-11-11, que ele mesmo acompanha o contexto.
-- **OOC das mesas:** `dev/ooc-pendente.md` (don_asura e dante). A klein saiu em 2026-11-11: o autor recria se voltar.
+- **OOC das mesas:** nenhum (2026-11-12: o Dev aplicou tudo nas duas mesas paradas; mesa parada não recebe OOC). A klein saiu em 2026-11-11: o autor recria se voltar.
 - **j3 do jogador cego: encerrado no T14** pelo autor (2026-11-11), com os 12 atritos de `rodada3/relatorio.md`.
   As mesas ao vivo servem de teste real. O procedimento para retomar uma cópia está em
   `git show 25c79fb0:dev/session-handoff.md` §2; o `dev/proximo_goal.md` saiu da árvore

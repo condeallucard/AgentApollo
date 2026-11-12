@@ -267,7 +267,8 @@ Verdadeiro.
   (pista R1 do plano da sessão zero). A análise dá o Fator. **É de um dragão de MT, não de um Dragão Verdadeiro**: o
   Don não vira parente de ninguém nem toca no Deus Dragão do projeto.
 - **Engine**: o traço `fator_dragao`, supremo, com estágios:
-  1. **na análise** (o turno em que o Sábio conclui): corpo dracônico quando ele quer (escamas: `ac`; asas: `speed_band`
+  1. **na análise** (o turno em que o Sábio conclui): corpo dracônico quando ele quer (escamas: `ac` +6, que sobe a +8 no 2 e
+     +10 no 3, decisão do autor 2026-11-12; asas: `speed_band`
      +1) e o fogo do dragão no rank da disciplina;
   2. **no Festival**: a **Forma de Dragão** inteira e a Percepção Universal;
   3. **num marco supremo**: a escala do Dragão Verdadeiro (Transformação Universal; regra imposta não o afeta, pelo

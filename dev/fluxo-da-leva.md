@@ -7,7 +7,7 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
 - **Otimizar para o Mestre:** o engine cobre a enorme maioria (decisão, conta, lembrete e recusa na saída
   do comando); regra em prosa só onde o engine não alcança. Toda proposta diz quanto tira do Mestre.
 - **Proativo, crítico, perfeccionista:** no começo e no fim de cada leva, liste ao autor o que está parado
-  (`dev/session-handoff.md` §1, `dev/ooc-pendente.md`, abertos antigos de
+  (`dev/session-handoff.md` §1, abertos antigos de
   `dev/achados.md`), cada item com a recomendação (fazer, mudar de estratégia ou encerrar). O autor não
   precisa ir atrás.
 - Quando houver um caminho melhor ou mais barato para o mesmo resultado, diga antes de executar o pedido,
@@ -40,8 +40,9 @@ Referência autoritativa do fluxo. O recado da leva define o escopo e as exceç�
     Plano, relatório ou medição de uma leva sai da árvore no fim dela: fica no git, citado por `<hash>:<caminho>`.
 12. Commit só de arquivos de dev, nunca `campaigns/`.
     No fim da leva, faça push normal para o origin sem perguntar ao autor; force nunca.
-13. No fim da leva, se a mudança afeta o Mestre, escreva um único bloco `OOC: ...` para colar na mesa:
-    o que mudou, o que o Mestre faz ou deixa de fazer, e "sirva o menu em aberto igual". Guarde-o em
-    `dev/ooc-pendente.md`. Regra nova que pode travar o jogo vai no topo do OOC.
-14. Feche dizendo se o autor pode encerrar a conversa (commit feito, cursor do Dev gravado, OOC guardado,
+13. No fim da leva, se a mudança mexe na campanha: com a mesa parada, o Dev aplica pelo `fix` (conferindo
+    turno proposto antes) e não deixa nada fora, nem OOC: a próxima sessão começa com tudo aplicado, e o
+    engine (recusa, `--help`, 📎) diz ao Mestre o que mudou (decisão do autor, 2026-11-12). Com a mesa ao
+    vivo, um único bloco `OOC: ...` na resposta que fecha a leva; regra que pode travar o jogo vai no topo.
+14. Feche dizendo se o autor pode encerrar a conversa (commit feito, cursor do Dev gravado,
     nenhum processo em segundo plano vivo) ou o que ainda falta.
