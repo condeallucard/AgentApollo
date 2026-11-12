@@ -1,0 +1,235 @@
+{
+  "turn": "T000047",
+  "session": "S0001",
+  "base_revision": 45,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.marks",
+      "value": [
+        "um leque negro de varetas de osso que ela fecha de um golpe quando a conversa acaba",
+        "uma pinta castanho-escura do tamanho de uma lentilha no canto da boca, à esquerda"
+      ],
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "profile.body",
+      "value": "Pele muito branca, de quem nunca pega sol, com veias azuis finas nos pulsos; ventre liso, com as estrias branco-prateadas do parto de Gustav, finas, de 3 a 5 cm, dos lados do umbigo; pelos ruivo-escuros, depilados por inteiro à moda das consortes",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.body",
+      "value": "Pele clara e rosada, macia como a de quem nunca trabalhou, sardas cor de mel, de 1 a 2 mm, leves nos ombros; ventre liso e macio; pelos castanho-dourados, aparados curtos",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.desire_line",
+      "value": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e obedece sem o sorriso ensaiado; a sós com ele, oferece o corpo e espera a mão dele decidir.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.marks",
+      "value": [
+        "antebraços fortes salpicados de queimaduras de forno, rosadas e brancas, de 3 a 5 mm",
+        "prova a comida com o dedo e lambe devagar, olhando"
+      ],
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.desire_line",
+      "value": "O desejo vem pelo cuidado: dá de comer ao menino bonito dela com a mão, limpa o canto da boca dele com o polegar, ajeita a gola, puxa a cabeça dele para o colo farto; o toque é quente e demorado, e na cozinha vazia ela diz com todas as letras que o quer ali depois que todos dormirem.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.desire_line",
+      "value": "O corpo pede antes da cabeça e a boca fala antes dela: diz que o quer no meio do serviço e se arrepende no meio da frase, sem desdizer; cora, aperta as coxas, chega perto demais com a roupa lavada e toca primeiro; quer de novo logo depois.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.body",
+      "value": "Pele clara e fina, de sardas antigas cor de canela, de 2 a 3 mm, nos ombros, com rugas leves no pescoço e no colo; ventre liso e um pouco frouxo abaixo do umbigo; pelos louro-escuros com fios prateados, cheios",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.fetish_kind",
+      "value": "elogio",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.desire_line",
+      "value": "Calada e direta: olha o príncipe sem pressa e não desvia; demora as mãos no serviço dele (a toalha, o cabelo, a camisa) e diz, grave e baixo, o que quer; acende quando o olhar dele fica nela com fome, e então não se cobre nem pede desculpa.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.body",
+      "value": "Pele clara de quem vive dentro do palácio, uma pinta castanho-escura de uns 3 mm na base do pescoço; ventre liso e firme; pelos negros, aparados curtos",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas cor de canela, de 1 a 2 mm, no colo",
+        "um brinco de latão só na orelha esquerda"
+      ],
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.body",
+      "value": "Pele clara com sardas miúdas cor de canela, de 1 a 2 mm, no colo, quente; ventre macio; pelos castanho-avermelhados, macios",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.desire_line",
+      "value": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o príncipe para olhar e quer que outra veja; ri alto quando o olhar dele fica, e se mostra mais.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "path": "profile.marks",
+      "value": [
+        "um anel de sinete de ouro com o leão dos Asura que ele gira com o polegar quando decide",
+        "a cicatriz fina e branca, de uns 6 cm, de um corte de espada no dorso da mão esquerda, da juventude"
+      ],
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.body",
+      "value": "Pele morena-dourada do sul, lisa, com uma tatuagem de camélia de uns 4 cm, branca de contorno negro, no quadril esquerdo; ventre liso; pelos negros, depilados por inteiro",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.desire_line",
+      "value": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela; manda ele sentar, solta a fumaça na direção dele, se despe devagar e decide quando ele pode tocar.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.marks",
+      "value": [
+        "uma adaga fina de prata presa na liga, por baixo da saia",
+        "sardas cor de cobre, de 1 a 3 mm, no colo e nos ombros, que ela não cobre"
+      ],
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.body",
+      "value": "Pele clara cheia de sardas cor de cobre, de 1 a 3 mm, no colo, nos ombros e nas costas; ventre chato e duro de dança; pelos ruivo-vivos, num triângulo pequeno e bem aparado",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.desire_line",
+      "value": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure, que ele decida o resto.",
+      "reason": "ooc: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 46,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T03:02:08+00:00",
+  "seal": "f380b0e06c4dbbb3e252fc0318cc351535825d4bf641b867e8ff9396ffc96628"
+}

@@ -40,7 +40,7 @@
     "unique": "Tira a camélia do cabelo e a põe na mão de quem ela escolheu para a noite",
     "social_category": "profissional",
     "build": "1,70 m, corpo esguio de bailarina madura, ombros finos, cintura fina, quadris estreitos; seios grandes e exagerados para o corpo de dançarina, uns 21 cm de lado a lado cada um, altos e firmes, que a seda negra colada mostra sem cuidado",
-    "body": "Pele morena-dourada do sul, lisa, com uma tatuagem pequena de camélia no quadril esquerdo; ventre liso; pelos negros, depilados por inteiro",
+    "body": "Pele morena-dourada do sul, lisa, com uma tatuagem de camélia de uns 4 cm, branca de contorno negro, no quadril esquerdo; ventre liso; pelos negros, depilados por inteiro",
     "chest": {
       "shape": "altos e cheios, em gota, firmes ainda, separados por uns 3 cm de vale; soltos, descem pouco e balançam com o passo de dança",
       "size": "grandes para o corpo esguio dela: cada um com uns 21 cm de lado a lado e uns 13 cm de projeção; uma mão de homem aberta cobre pouco mais da metade de um",
@@ -50,7 +50,8 @@
     "desire_match": "SIM",
     "pc_interest": "quer",
     "temperament": "conduz",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "desire_line": "Conduz: escolhe o pretexto, a sala e a hora, fecha a porta ela mesma, diz o que vai acontecer antes de acontecer e faz no ritmo dela; manda ele sentar, solta a fumaça na direção dele, se despe devagar e decide quando ele pode tocar."
   },
   "stats": {
     "attributes": {

@@ -16,7 +16,7 @@
     "origin": "native",
     "appearance": "Quarenta anos, rosto redondo e corado do calor do forno, covinhas fundas, boca carnuda que ri fácil, olhos negros brilhantes; cabelo negro com mechas brancas, grosso e crespo, preso num lenço vermelho",
     "marks": [
-      "antebraços fortes salpicados de queimaduras pequenas de forno",
+      "antebraços fortes salpicados de queimaduras de forno, rosadas e brancas, de 3 a 5 mm",
       "prova a comida com o dedo e lambe devagar, olhando"
     ],
     "outfit": "vestido de algodão marrom de cozinheira com mangas presas, avental grande manchado de farinha, lenço vermelho na cabeça, chinelos de couro",
@@ -47,7 +47,8 @@
     "desire_match": "SIM",
     "pc_interest": "quer",
     "temperament": "carinhosa",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "desire_line": "O desejo vem pelo cuidado: dá de comer ao menino bonito dela com a mão, limpa o canto da boca dele com o polegar, ajeita a gola, puxa a cabeça dele para o colo farto; o toque é quente e demorado, e na cozinha vazia ela diz com todas as letras que o quer ali depois que todos dormirem."
   },
   "stats": {
     "attributes": {

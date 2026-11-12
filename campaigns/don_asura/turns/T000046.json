@@ -1,0 +1,44 @@
+{
+  "turn": "T000046",
+  "session": "S0001",
+  "base_revision": 45,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: aplicar os OOC das levas 133 a 137 e da marca de pele: desire_line de quem tem temperamento, o tipo do fetiche da Flora pelo que a mesa mostrou, e cada marca de pele com tamanho e cor",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

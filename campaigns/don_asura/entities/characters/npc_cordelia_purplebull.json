@@ -43,7 +43,7 @@
       "npc_darius_purplebull"
     ],
     "build": "1,62 m, corpo macio e miúdo de moça de corte, ombros redondos, cintura apertada pelo espartilho, quadris cheios, seios pequenos que o decote baixo tenta fazer parecer maiores",
-    "body": "Pele clara e rosada, macia como a de quem nunca trabalhou, sardas leves nos ombros; ventre liso e macio; pelos castanho-dourados, aparados curtos",
+    "body": "Pele clara e rosada, macia como a de quem nunca trabalhou, sardas cor de mel, de 1 a 2 mm, leves nos ombros; ventre liso e macio; pelos castanho-dourados, aparados curtos",
     "chest": {
       "shape": "pequenos e cônicos, altos, separados por um palmo; o espartilho os empurra juntos",
       "size": "pequenos para o corpo macio dela: cada um com uns 11 cm de lado a lado e cabe inteiro na palma",
@@ -53,7 +53,8 @@
     "desire_match": "NÃO",
     "pc_interest": "nota",
     "temperament": "entrega",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "desire_line": "Quer que o outro conduza e, quando ele conduz, esquece o ensaio: a fita do pulso sai, a respiração acelera, ela pede baixo e rápido que ele diga o que fazer e obedece sem o sorriso ensaiado; a sós com ele, oferece o corpo e espera a mão dele decidir."
   },
   "stats": {
     "attributes": {

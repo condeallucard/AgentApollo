@@ -20,7 +20,7 @@
     "appearance": "Vinte anos, rosto de raposa, bonito e atrevido: queixo fino, nariz arrebitado, olhos verdes de pálpebra pesada, boca larga pintada de carmim; cabelo ruivo-vivo, liso, solto até a cintura",
     "marks": [
       "uma adaga fina de prata presa na liga, por baixo da saia",
-      "sardas no colo e nos ombros, que ela não cobre"
+      "sardas castanho-avermelhadas, de 1 a 3 mm, no colo e nos ombros, que ela não cobre"
     ],
     "outfit": "vestido de seda verde-escura de alças finas e decote fundo, fenda na saia até o meio da coxa, braceletes de ouro, sapatilhas de dança",
     "personality": "Atrevida, sensual e sem medo; espiã da facção Redbat por gosto, não por dever; quer a cama do príncipe e faz de tudo para chegar lá: o corpo, a ocasião, a mentira e a insistência",
@@ -40,7 +40,7 @@
     "unique": "Lambe o polegar e apaga a vela com ele quando quer que a conversa fique séria",
     "social_category": "profissional",
     "build": "1,68 m, corpo de dançarina, longo e flexível, cintura fina, pernas longas e fortes, quadris estreitos, seios pequenos e firmes que o decote fundo mostra quase inteiros",
-    "body": "Pele clara cheia de sardas no colo, nos ombros e nas costas; ventre chato e duro de dança; pelos ruivo-vivos, num triângulo pequeno e bem aparado",
+    "body": "Pele clara cheia de sardas castanho-avermelhadas, de 1 a 3 mm, no colo, nos ombros e nas costas; ventre chato e duro de dança; pelos ruivo-vivos, num triângulo pequeno e bem aparado",
     "chest": {
       "shape": "pequenos, altos e muito firmes, quase sem queda, apontando para cima",
       "size": "pequenos para o corpo longo dela: cada um com uns 10 cm de lado a lado, menor que a mão dela",
@@ -50,7 +50,8 @@
     "desire_match": "NÃO",
     "pc_interest": "quer",
     "temperament": "entrega",
-    "guard": "nenhuma"
+    "guard": "nenhuma",
+    "desire_line": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure, que ele decida o resto."
   },
   "stats": {
     "attributes": {
