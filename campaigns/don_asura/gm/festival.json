@@ -1,0 +1,18 @@
+{
+  "source": "plano Tensura §3+§4 (Dev, leva 143); o engine recusa o que faltar: FESTIVAL_DOOR, FESTIVAL_EARLY, FESTIVAL_INCOMPLETE, FESTIVAL_GIFT_MISSING, SOULS_UNSEEN, PREDATION_RESISTED (rules/combat.json#outside_powers.festival, souls, steals_power)",
+  "almas": "quem morre num turno com o Don ou um nomeado dele em actors conta em stats.souls por op inc --reason almas:<E…>: ficha morta pelo rank (comum 1, iniciante 10 … santo 10.000, rei 100.000), morador a menos na population do lugar, 1",
+  "iniciacao": "a Voz confirma a intenção e anuncia em volta. op append pc_don conditions {\"id\": \"dormindo\", \"source\": \"festival:<E…>\"}, com reason marco:maior:<feito> no turno ou com as 10.000 almas consumidas (op inc pc_don stats.souls -10000 --reason festival:<E…>). Três dias de sono: a barreira, as escamas e as resistências não valem; a Proteção do Patrono vale. O mundo age pelo que sabe (o tick)",
+  "despertar": [
+    "op remove pc_don conditions[id=dormindo], depois dos 3 dias, tudo no mesmo turno",
+    "o Grande Sábio vira Rafael: set name Rafael e stage 2; saem de gift_limits pensamento_literal e separar_sintetizar",
+    "o Predador vira Gula: set name Gula; merge mechanics {steals_above: true, lends_power: true}",
+    "op append pc_don abilities.traits --from campaigns/don_asura/gm/festival_lorde.json, com o E… da Iniciação no source",
+    "op inc pc_don stats.mana.max +2× a máxima de então --reason trait:lorde_demonio_verdadeiro (×3; hoje 6000 → 18000)",
+    "toda resistência do Sábio vira anulacao",
+    "se o Fator Dragão já está na ficha, sobe ao estágio 2: stage 2, form.ac 8, a Forma de Dragão inteira e a Percepção Universal no effect",
+    "a espada equipada sobe um grau, na prosa e no effect do item",
+    "cada nomeado com ficha ganha o Presente (traço com source presente:<E…>, o desejo dele pelo profile.wants e a decisão do papel NPC); cada grupo da Genealogia sobe uma forma",
+    "a Voz do Mundo anuncia ao continente e a fama sobe no mesmo turno"
+  ],
+  "devorar": "o Sábio pergunta («Pergunta: devorar? Sim / Não») quando cai em cena quem pode ser devorado (o 🧠 lista). Com a Gula não há teto de rank, mas o vivo de pé resiste: só o morto, quem está a 0 PV, preso, dormindo ou controlado, ou quem consente. Receber e Fornecer: dá um poder dele a um nomeado (source fornece:pc_don) e o retoma por op remove"
+}

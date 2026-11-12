@@ -97,7 +97,8 @@
         "Quando ele entra, a conversa do salão cai meio tom e todas as cabeças se viram sem saber por quê",
         "Uma palavra baixa dele faz o guarda nervoso baixar a lança"
       ]
-    }
+    },
+    "souls": 0
   },
   "abilities": {
     "disciplines": {
@@ -201,7 +202,8 @@
         "effect": "Predação, Estômago (espaço sem fundo), Mimetismo e Isolamento; o devorado o Sábio analisa; o poder do devorado vem para o Don até o rank dele. Evolui em Gula (Belzebu: Receber e Fornecer) e depois em Deus do Vazio",
         "mechanics": {
           "dimensional_storage": true,
-          "steals_power": true
+          "steals_power": true,
+          "awakens": true
         },
         "aliases": [
           "Estômago",

@@ -15,6 +15,16 @@
       ],
       "card": "Quando o Grande Sábio concluir a análise da carcaça do Dragão Vermelho ancião (item_dragao_vermelho, no Estômago, E000003), no mesmo turno: op append pc_don abilities.traits --from campaigns/don_asura/gm/fator_dragao.json (Fator Dragão, estágio 1, source analise:item_dragao_vermelho). A mesma análise acha a pista R1 do thread_dragao (os fragmentos do cristal-isca). O Sábio informa sem pedido. Forma quando o Don quer: op append pc_don conditions {\"id\": \"forma\", \"source\": \"forma:fator_dragao\"} (escamas CA +6, que sobe a +8 e +10 nos estágios seguintes, asas +1 faixa; sai por op remove). O estágio 2 vem no Festival, o 3 num marco supremo.",
       "note": "plano Tensura §5 (Dev, leva 142); o estágio 1 entra no turno em que a análise conclui"
+    },
+    {
+      "when": "Festival da Colheita, despertar, Lorde Demônio Verdadeiro, almas, Semente, Iniciação, Rafael, Gula, Belzebu, Presente, devorar",
+      "see": [
+        "gm/festival.json",
+        "gm/festival_lorde.json",
+        "gm/fator_dragao.json"
+      ],
+      "card": "Só pelo Don (o Predador tem mechanics.awakens). Almas: as mortes de um turno com ele ou um nomeado em actors, op inc stats.souls --reason almas:<E…>. Iniciação: condição dormindo com source festival:<E…>, por marco:maior:<feito> no turno ou 10.000 almas consumidas; 3 dias sem defesas (a Proteção do Patrono vale). Despertar num turno só, tudo ou nada: Rafael, Gula, o traço de gm/festival_lorde.json, mana ×3, resistências em anulação, o Fator ao estágio 2, o Presente de cada nomeado e cada grupo uma forma acima, a Voz e a fama. Passo a passo em gm/festival.json.",
+      "note": "plano Tensura §3+§4 (Dev, leva 143)"
     }
   ]
 }

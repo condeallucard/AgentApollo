@@ -1,0 +1,78 @@
+{
+  "turn": "T000050",
+  "session": "S0001",
+  "base_revision": 47,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: OOC: plano Tensura §3+§4 aprovado pelo autor: o Don pode despertar no Festival da Colheita (marco maior ou 10.000 almas), e o Predador vira Gula no despertar",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: OOC: plano Tensura §3+§4 aprovado pelo autor: o Don pode despertar no Festival da Colheita (marco maior ou 10.000 almas), e o Predador vira Gula no despertar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: OOC: plano Tensura §3+§4 aprovado pelo autor: o Don pode despertar no Festival da Colheita (marco maior ou 10.000 almas), e o Predador vira Gula no despertar",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].mechanics",
+      "value": {
+        "awakens": true
+      },
+      "reason": "ooc: OOC: plano Tensura §3+§4 aprovado pelo autor: o Don pode despertar no Festival da Colheita (marco maior ou 10.000 almas), e o Predador vira Gula no despertar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.souls",
+      "value": 0,
+      "reason": "ooc: OOC: plano Tensura §3+§4 aprovado pelo autor: o Don pode despertar no Festival da Colheita (marco maior ou 10.000 almas), e o Predador vira Gula no despertar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 48,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T15:28:18+00:00",
+  "seal": "2cd4a60e5de58a78c0bc8cdf565f2ddcb145c66dc70cd2468e6aa79907cf42e2"
+}
