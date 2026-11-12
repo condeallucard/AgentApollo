@@ -542,7 +542,11 @@
           "hostil": "intenção hostil de quem está em cena: «Informe:» o aviso",
           "luta": "luta começando: previsão e o melhor caminho («Sugestão:»)"
         },
-        "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\""
+        "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\"",
+        "never_words": "\\b(ficha|marcos?|estágios?|ancorad\\w*)\\b",
+        "never_rule": "palavra de mesa no parágrafo da fala dele (o nome ou um rótulo) o apply recusa (SAGE_META; don_asura T000015–T000017, «não está ancorada»): diga o motivo no mundo",
+        "menu_asks": "\\b(anális\\w*|analis\\w*|cruz\\w*|lê|ler|leia|avali\\w*|medi[rd]\\w*|identifi\\w*|reconhe\\w*|examin\\w*|compar\\w*)\\b",
+        "menu_rule": "opção que se dirige a ele (pedir, perguntar, mandar ou deixar o nome dele; «Nome,» chamando) para analisar, ler, cruzar, avaliar, medir ou reconhecer o apply recusa (SAGE_MENU; don_asura T000011–T000016): ele já faz sozinho, então diga na prosa e tire do menu; perguntar o resto vale"
       }
     },
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",

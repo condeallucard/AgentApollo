@@ -486,6 +486,31 @@ def _sage_voice(c: Campaign, turn: dict, rep: Report) -> None:
     c.stage(rel, state)
 
 
+def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
+    """A dádiva viva fala do mundo, nunca da mesa (SAGE_META), e o menu não pede a ela o que ela já faz sozinha (SAGE_MENU)
+    (origins.json#patron.gift.voice; decisão do autor 2026-11-11, don_asura T000011–T000017)."""
+    pid = _patron_id(c)
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    if not pid or not ((c.meta.get("config") or {}).get("patron") or {}).get("gift") or not voice.get("never_words") \
+            or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):  # a mesa fala de ficha
+        return
+    p = (c.character(pid) or {}).get("profile") or {}
+    trait = R.patron_gift(c.character(c.meta.get("player_character") or ""), (c.meta.get("config") or {}).get("patron")) or {}
+    names = [n for n in dict.fromkeys([p.get("name"), *(p.get("aliases") or []), *(trait.get("aliases") or [])]) if n]  # don_asura: «Sábio» só no traço
+    named = "|".join(re.escape(n) for n in names)
+    lines = (turn.get("narrative") or "").splitlines()
+    menu = [s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []]
+    prose = "\n".join(s for s in lines if not re.match(r"\s*\d\.\s", s))
+    for para in re.split(r"\n\s*\n", prose):
+        if any(lb in para for lb in voice.get("labels") or []) or (named and re.search(rf"\b({named})\b", para)):
+            if hit := re.findall(voice["never_words"], para, re.I):
+                rep.error("SAGE_META", f"«{', '.join(dict.fromkeys(hit))}» na fala de {p.get('name')}: {voice.get('never_rule')}")
+    asks = rf"\b(pedir|pe[çc]a|perguntar|pergunte|mandar|mande|deixar|deixe)\b[^.]*\b({named})\b|\b({named}),"
+    for opt in dict.fromkeys(menu):
+        if named and re.search(asks, opt, re.I) and re.search(voice.get("menu_asks") or r"(?!)", opt, re.I):
+            rep.error("SAGE_MENU", f"opção «{opt.strip()[:90]}»: {voice.get('menu_rule')}")
+
+
 def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
     """NPC adulto que aparece pela primeira vez (criado no turno ou sem o 'stub') chega com o corpo vestido na ficha
     (profile.build; policies/content.md §2). Quem fica em scene.present o validate já cobra (BUILD_MISSING, uma vez, como o
@@ -646,6 +671,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
     _sage_voice(c, turn, rep)
+    _sage_words(c, turn, rep)
     _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
     _check_race_said(c, turn, rep, introduced)
     here = _in_scene(c, turn)  # quem aparece com o PC: apresentado e em cena com ele, não só citado (recado nº 39 A)

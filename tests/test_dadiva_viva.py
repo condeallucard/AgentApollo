@@ -122,6 +122,21 @@ class SageVoiceTest(GiftBase):
         self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
         self.play(narrative="Ele se levanta.\n\nInforme: corte raso, sem veneno.")
 
+    def test_he_speaks_of_the_world_not_the_sheet(self):
+        """don_asura T000015–T000017: «não está ancorada», «não é esse marco» (SAGE_META)."""
+        basis = [{"basis": "limite:pensamento", "what": "a evolução"}]
+        self.assert_refused("SAGE_META", **self.said(basis, "— Negativo. Ela não está ancorada."))
+        self.play(**self.said(basis, "— Negativo. Energia insuficiente para a evolução."))
+
+    def test_menu_does_not_ask_what_he_does_alone(self):
+        """don_asura T000011–T000016: «Pedir ao Sábio que cruze as vozes» (SAGE_MENU); perguntar o resto vale, e o PC que
+        lê o que ele abriu não é pedido (T000017)."""
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            op("gm", "set", PCF, "abilities.traits[id=dom].aliases", ["Sábio"])])  # na don_asura o apelido só está no traço
+        self.assert_refused("SAGE_MENU", menu={"options": ["Pedir ao Sábio que cruze as vozes com a fofoca.", "Sair.", "Ficar."]})
+        self.assert_refused("SAGE_MENU", menu={"options": ["— Sábio, lê a voz jovem.", "Sair.", "Ficar."]})
+        self.play(menu={"options": ["Perguntar ao Sábio como abrir o selo.", "Ler as casas no que o Sábio abriu.", "Sair."]})
+
 
 class NoGiftTest(SandboxCase):
     def test_without_gift_nothing_changes(self):
