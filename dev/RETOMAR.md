@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 145 juntada e no origin (7d925cc6): a linha 💗💞🌹 mostra a ficha e não o dado velho, o fetiche já escrito não rola o tipo, ser_vista na lista; Clara corrigida por retcon na don_asura (T000057: ser_vista, vai até o Don). Próximo: o autor traz o resultado do piloto cego do Codex (branch codex/piloto-cego-2, pasta dev/playtest/piloto_cego_2/): revisar laudo, atritos e achados novos no fim de dev/achados.md antes de qualquer coisa entrar (memória codex-como-dev-com-revisao). A don_asura tem T000051–T000057 sem commit (mesa do autor). Abertos: AM-01, AM-07, grau de equipamento.
-- **Escrito em:** 2026-11-12 20:29 UTC
+- **Próximo passo:** Leva 146 no origin (c9c4cdee): oracle --fame rola a chance exata da fama (a faixa arredondava 90% para 70%); iniciativa_de_verdade e npc_faz_o_oficio no agents/author_profile.json (escolhidas pelo autor da DNA da don_asura). Na don_asura, retcon T000063 (sem commit, mesa do autor): fama SIM → 1d6 = 5 pretendente/proposta de casa pelo R0007 (SCH0006, hoje à tarde) e a Beatriz vem em pessoa (SCH0005, hoje à tarde). As demais correções da DNA (interromper com história, adiantar a cena, passar dias, menu sem NSFW, desenvolver) ficam na mesa: vício do Grok. Próximo: o autor traz o piloto cego do Codex (branch codex/piloto-cego-2): revisar laudo e achados antes de entrar. Abertos: AM-01, AM-07, grau de equipamento.
+- **Escrito em:** 2026-11-12 21:58 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
