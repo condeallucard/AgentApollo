@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 133 no main (dfc48bd4): fix, ooc, selo do estado (STATE_EDITED_OUTSIDE) e o desejo que aparece (shows, desire_line, fetish_kind do dado, --motive desejo, DESIRE_UNSHOWN, procura peso 3). OOC da 133 por colar na dante e na don_asura (dev/ooc-pendente.md, no topo). Próximo: remedir com a régua da leva (handoff §1) depois de umas sessões; ideia 4 (esqueleto no turn new) a medir nos registros novos. OOC das marcas ainda por colar na dante. Próximo recado do Designer: nº 41.
-- **Escrito em:** 2026-11-11 23:02 UTC
+- **Próximo passo:** Levas 134–137 no main (61f85c29): pinta no seio não é peito; cenários com todas as travas; o 💞 sobe com o vínculo e nunca desce, antigas rolam, CAR 30 = 35%; desire_only_pc, fetish_kind em lista, DESIRE_UNSHOWN pela guarda, 💗 como direção; agents/author_profile.json no recap (17 diretrizes) e profile.spell_language. OOC da don_asura (133–137) em dev/ooc-pendente.md, no topo; a dante ainda sem o OOC da 133 em diante. Pendente com o autor: o pente fino do Mestre (agentes, skills, storytelling, dado → prosa interligado, causa antes de drama pelo engine) e reperguntar «NPC fala direto». Próximo recado do Designer: nº 41.
+- **Escrito em:** 2026-11-12 00:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
