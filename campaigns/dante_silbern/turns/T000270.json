@@ -1,0 +1,88 @@
+{
+  "turn": "T000270",
+  "session": "S0007",
+  "base_revision": 266,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1120
+  },
+  "player_input": "OOC: geralmente a arma de Reishi do Yhwach sai de um Sankt Bogen grande, e a flecha acaba virando a arma; é assim que a Espada de Reishi aparece",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC: geralmente a arma de Reishi do Yhwach sai de um Sankt Bogen grande, e a flecha acaba virando a arma; é assim que a Espada de Reishi aparece"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: geralmente a arma de Reishi do Yhwach sai de um Sankt Bogen grande, e a flecha acaba virando a arma; é assim que a Espada de Reishi aparece",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[13].effect",
+      "value": "espada larga que nasce da flecha de um Sankt Bogen grande: a flecha crava no chão à frente e ele a arranca já espada; sem arma física",
+      "reason": "retcon do autor: a Espada de Reishi do Yhwach sai do Sankt Bogen (Bleach cap. 511)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_dante.json",
+      "path": "abilities.heritage[13].assinatura",
+      "value": {
+        "som": "zumbido do arco → estrondo grave no golpe → eco curto",
+        "gesto": "corte horizontal rumo ao céu; arranca a espada do chão",
+        "antecipacao": "Sankt Bogen grande acima; a flecha crava e vira lâmina"
+      },
+      "reason": "retcon do autor: a Espada de Reishi do Yhwach sai do Sankt Bogen (Bleach cap. 511)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "profile.combat_style",
+      "value": "Não carrega arma. A Espada Larga de Reishi sai de um Sankt Bogen grande: corta o ar rumo ao céu, o arco abre acima dele, a flecha crava no chão à frente e ele a arranca já espada. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está",
+      "reason": "retcon do autor: a Espada de Reishi do Yhwach sai do Sankt Bogen (Bleach cap. 511)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 267,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1120,
+    "label": "K450 Primavera 24, 18:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T22:55:37+00:00",
+  "seal": "356ac49fdf740aa22d1d9b0599c3f94bf7666b052f16ffda2b546dbee09ff4af"
+}

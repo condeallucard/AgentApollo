@@ -21,7 +21,7 @@
     "earth_background": "Vida anterior (Bleach): Yhwach, o Rei Quincy que uniu os Quincy dando, não conquistando; quando o novo Auswählen foi exigido, recusou, repartiu a alma entre os seus e morreu vazio",
     "wants": "Fundar o próprio império: escondido primeiro (o Wandenreich) e, quando sair da sombra, real no mundo (o Lichtreich), com gente que se reúne em torno dele porque ele dá",
     "wound": "Na Noite das Colunas tomou dos mestiços pelo Auswählen para vencer uma guerra; nunca mais toma de quem confia nele sem consentimento",
-    "combat_style": "Não carrega arma. A Espada Larga de Reishi nasce na mão quando ele quer. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está",
+    "combat_style": "Não carrega arma. A Espada Larga de Reishi sai de um Sankt Bogen grande: corta o ar rumo ao céu, o arco abre acima dele, a flecha crava no chão à frente e ele a arranca já espada. A outra mão fica livre: apara com a palma em Blut Vene, prende, ou aponta o indicador e dispara. Blut Vene sempre ligado, Vislumbre sempre aberto. Some no Hirenkyaku e reaparece às costas. Não tem pressa: espera o inimigo chegar ao futuro onde o golpe já está",
     "aliases": [
       "Dan"
     ],
@@ -566,12 +566,14 @@
         "name": "Espada Larga de Reishi",
         "discipline": "heranca",
         "stage": "total",
-        "effect": "espada conjurada da mana, sem arma física",
+        "effect": "espada larga que nasce da flecha de um Sankt Bogen grande: a flecha crava no chão à frente e ele a arranca já espada; sem arma física",
         "anchor": "coleta_mana_pura",
         "assinatura": {
           "escala": "lâmina larga do tamanho de um homem",
           "cor": "azul-branco, luz de lua em gelo",
-          "som": "zumbido agudo na mão → estrondo grave no golpe → eco curto"
+          "som": "zumbido do arco → estrondo grave no golpe → eco curto",
+          "gesto": "corte horizontal rumo ao céu; arranca a espada do chão",
+          "antecipacao": "Sankt Bogen grande acima; a flecha crava e vira lâmina"
         }
       },
       {
