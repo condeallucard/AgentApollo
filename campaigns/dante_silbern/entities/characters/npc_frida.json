@@ -39,14 +39,14 @@
     "outfit": "o uniforme do Lichtreich ajustado ao corpo dela: casaco branco longo, trespassado, com alças nos ombros e peitilho branco abotoado, cortado largo no peito e fechado na cintura; botões com a cruz de cinco pontas, no lugar dos de osso; cinto preto de fivela trabalhada logo abaixo do peito, com as duas facas curtas; calça branca justa nas pernas musculosas; botas brancas de cano, de couro engraxado; sem manto, ainda sem posto; por baixo do casaco, uma camisa curta de linho branco fino, sem mangas",
     "marks": [
       "falta a ponta da orelha esquerda, um corte antigo e rosado no meio da pelagem",
-      "sardas escuras espalhadas nos ombros e no alto do peito",
+      "sardas castanho-escuras, de 1 a 3 mm, espalhadas nos ombros e no alto do peito",
       "calos grossos na base dos dedos, de quem aperta cabo de faca"
     ],
     "stance": {
       "admira": "quem conhece o próprio limite e treina para passar dele",
       "nao_suporta": "quem se diz graduado sem ser"
     },
-    "body": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas escuras espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios pesados e altos, que balançam pesados no passo de corredora; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
+    "body": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas castanho-escuras, de 1 a 3 mm, espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios pesados e altos, que balançam pesados no passo de corredora; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca, de uns 6 cm, na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
     "intimate": "Faz como faz tudo, direito: pergunta o que é para fazer, responde ela mesma antes de ouvir, cora das sardas do peito até a testa e não recua nem se cobre; quando gosta, as orelhas sobem sozinhas e ela não consegue fazê-las descer; a base da orelha esquerda, a da ponta cortada, é o ponto dela: ali ela perde a voz e o corpo se fecha em volta de quem toca (ninguém tinha tocado ali antes de Dante, T000220); as orelhas se sacodem sozinhas quando entra água",
     "unique": "as orelhas caídas sobem sozinhas quando ela fica contente ou atenta, antes de o rosto mostrar qualquer coisa",
     "chest": {
@@ -57,7 +57,8 @@
     },
     "temperament": "entrega",
     "guard": "timida",
-    "guard_line": "Cora das sardas do peito até a testa e as mãos ficam sem lugar, mas não recua nem se cobre: espera que o Rei conduza e vai aonde ele leva; o que ela quer, as orelhas dizem antes da boca"
+    "guard_line": "Cora das sardas do peito até a testa e as mãos ficam sem lugar, mas não recua nem se cobre: espera que o Rei conduza e vai aonde ele leva; o que ela quer, as orelhas dizem antes da boca",
+    "desire_line": "Quer que o Rei conduza e vai inteira: espera a mão dele, oferece o corpo sem se cobrir, as orelhas sobem antes de a boca dizer que sim, e segue o ritmo dele aonde ele levar."
   },
   "stats": {
     "attributes": {

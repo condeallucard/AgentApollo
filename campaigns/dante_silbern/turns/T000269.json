@@ -1,0 +1,404 @@
+{
+  "turn": "T000269",
+  "session": "S0007",
+  "base_revision": 265,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1120
+  },
+  "player_input": "OOC: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_albrecht_guilda.json",
+      "path": "profile.marks",
+      "value": [
+        "o nariz torto de uma fratura antiga, desviado para a esquerda",
+        "uma cicatriz fina e branca, de uns 5 cm, atravessando o dorso da mão esquerda",
+        "o grisalho só nas têmporas, o resto castanho"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "profile.marks",
+      "value": [
+        "a aliança do marido presa no dedo mínimo esquerdo",
+        "um calo grosso na base do polegar direito, de amassar pão",
+        "uma verruga castanho-clara de uns 3 mm acima da sobrancelha esquerda"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta_viuva.json",
+      "path": "profile.body",
+      "value": "Pele clara, curtida de sol só nos antebraços e no pescoço; seios grandes e baixos, de aréolas largas, rosado-pálidas, e mamilos pequenos; ventre redondo e macio, com estrias branco-prateadas de 3 a 6 cm dos lados; pelos grisalhos; uma pinta castanho-escura de uns 8 mm no ombro esquerdo",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "profile.marks",
+      "value": [
+        "a orelha esquerda rasgada na ponta",
+        "três cicatrizes finas, brancas e paralelas, de uns 7 cm, no antebraço direito",
+        "um anel de cobre de mercenário no polegar"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bram.json",
+      "path": "profile.build",
+      "value": "1,88 m, comprido e enxuto, ombros largos e cintura fina; pernas compridas de corredor; braços com cicatrizes finas e brancas de lâmina, de 3 a 8 cm; a cauda cinza, grossa, baixa quando ele está atento",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bruno_camareiro.json",
+      "path": "profile.marks",
+      "value": [
+        "os óculos de aro de latão, um pouco tortos para a esquerda",
+        "uma verruga castanho-escura de uns 4 mm no lóbulo da orelha direita",
+        "o dedo médio da mão direita com o calo roxo da pena"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.marks",
+      "value": [
+        "falta a ponta da orelha esquerda, um corte antigo e rosado no meio da pelagem",
+        "sardas castanho-escuras, de 1 a 3 mm, espalhadas nos ombros e no alto do peito",
+        "calos grossos na base dos dedos, de quem aperta cabo de faca"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.body",
+      "value": "Braços e pescoço morenos de estrada; onde a roupa cobre, pele mais clara, cor de pão cru; sardas castanho-escuras, de 1 a 3 mm, espalhadas pelos ombros e pelo alto do peito, rareando no vale entre os seios; seios pesados e altos, que balançam pesados no passo de corredora; barriga firme, com a linha dos músculos aparecendo quando ela se dobra; quadris largos e coxas grossas e musculosas de corredora, com uma cicatriz fina e branca de faca, de uns 6 cm, na coxa esquerda, acima do joelho; pelos castanhos e curtos entre as pernas, da cor do cabelo",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.desire_line",
+      "value": "Quer que o Rei conduza e vai inteira: espera a mão dele, oferece o corpo sem se cobrir, as orelhas sobem antes de a boca dizer que sim, e segue o ritmo dele aonde ele levar.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "profile.marks",
+      "value": [
+        "a barba loira trançada em duas tranças grossas abaixo do queixo, presas por argolas de ferro",
+        "os dentes da frente largos e muito brancos, que aparecem todos quando ele ri",
+        "uma pinta castanho-escura de uns 3 mm no lóbulo da orelha esquerda"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grete_criada.json",
+      "path": "profile.marks",
+      "value": [
+        "um calo fino no dedo indicador direito, de agulha",
+        "uma marca de queimadura rosada de uns 5 mm no dorso da mão esquerda, de vela"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grete_criada.json",
+      "path": "profile.appearance",
+      "value": "Mulher humana adulta de vinte e dois anos; rosto redondo de bochechas cheias, nariz pequeno que fica vermelho no frio, olhos castanhos miúdos e atentos; cabelo castanho-claro preso num coque baixo sob a touca de criada; pele clara com sardas castanho-claras de 1 a 2 mm nas mãos",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_helga_guilda.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas castanho-claras, de 1 a 2 mm, no nariz e nas maçãs do rosto",
+        "uma cicatriz branca de 1 cm no queixo, de uma queda de criança",
+        "um anel de latão no polegar esquerdo, que ela gira quando conta"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_hilda.json",
+      "path": "profile.marks",
+      "value": [
+        "sardas miúdas castanho-claras, de 1 a 2 mm, no dorso do nariz",
+        "a pinta castanha de uns 2 mm junto do canto esquerdo da boca",
+        "a cicatriz fina e branca atravessando os nós de dois dedos da mão esquerda",
+        "a mancha de tinta seca no dedo médio direito"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.body",
+      "value": "Pele clara e quente, com sardas finas castanho-avermelhadas, de 1 a 2 mm, no nariz e espalhadas pelos ombros; ventre macio, de curva leve abaixo do umbigo; costas largas para a altura; quadris largos e coxas fortes; a cauda de raposa nasce no alto das nádegas, de pelo cor de cobre grosso na base; pelos cor de cobre, curtos e macios, entre as pernas",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta do povo-fera de orelhas e cauda de raposa, pelo cor de cobre nas orelhas e na cauda, cabelo da mesma cor curto e repicado, olhos amarelos e sardas castanho-avermelhadas de 1 a 2 mm no nariz",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.chest.areolae",
+      "value": "uns 7 cm de largura, rosa-acobreadas, um tom mais escuras que a pele do colo dela, redondas, com granulinhos na borda",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_klara.json",
+      "path": "profile.marks",
+      "value": [
+        "uma pinta castanho-escura de uns 3 mm acima do lábio, à direita",
+        "manchas de tinta no dedo médio da mão direita",
+        "um anel de casamento de cobre pendurado num cordão no pescoço"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_klara.json",
+      "path": "profile.body",
+      "value": "Pele morena clara e lisa, mais clara onde o vestido cobre; seios grandes e pesados, macios, de aréolas largas e redondas, castanho-escuras, e mamilos grossos castanho-escuros; marcas finas de estria, prateadas, de 2 a 5 cm, nos lados dos seios e no quadril; barriga macia e redonda abaixo do umbigo; quadril largo e coxas cheias; pelos castanho-escuros, fartos, entre as pernas; uma mancha de nascença cor de café do tamanho de uma moeda na nádega esquerda",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_klara.json",
+      "path": "profile.appearance",
+      "value": "Humana de cabelo castanho-escuro, cacheado e cheio, preso num lenço azul com cachos escapando na nuca; pele morena clara, corada nas maçãs; rosto redondo, de queixo pequeno e nariz arrebitado; olhos castanho-mel, rápidos; uma pinta castanho-escura de uns 3 mm acima do lábio, à direita",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lene_elfa.json",
+      "path": "profile.marks",
+      "value": [
+        "três argolas de cobre na borda da orelha esquerda",
+        "uma cicatriz fina e branca, de uns 8 mm, na ponta do polegar direito, de corda arrebentada",
+        "uma trepadeira de folhas pequenas tatuada em tinta verde por dentro do pulso esquerdo"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira_candeeiro.json",
+      "path": "profile.appearance",
+      "value": "Mulher bestial adulta, pele dourada, olhos âmbar, cabelo castanho escuro ondulado até os ombros e orelhas castanhas de pontas escuras; rosto firme, nariz reto e pequena cicatriz esbranquiçada, de 1 cm, junto à sobrancelha esquerda. Corpo forte, cintura marcada, seios médios sob túnica de tecido, braços firmes e casaco de viagem.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.marks",
+      "value": [
+        "a cicatriz do queixo, uma linha branca de uns 4 cm que corta a barba ao meio",
+        "falta a ponta do dedo mínimo da mão esquerda",
+        "o grisalho só nas têmporas, em duas faixas largas"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "profile.appearance",
+      "value": "Homem adulto de cabelo preto com grisalho, barba curta e uma cicatriz branca de uns 4 cm no queixo; pele morena de estrada, rosto magro e anguloso, olhos castanhos fundos",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_udo_armeiro.json",
+      "path": "profile.marks",
+      "value": [
+        "uma queimadura rosada em meia-lua, de uns 5 cm, no antebraço esquerdo",
+        "anéis de ferro nas duas tranças da barba",
+        "o nariz colado torto para a esquerda"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_udo_armeiro.json",
+      "path": "profile.build",
+      "value": "1,35 m, largo como um barril, peito fundo e barriga dura; braços grossos e peludos, mãos enormes de dedos curtos, cheias de queimaduras pequenas, rosadas e brancas, de 2 a 5 mm",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.appearance",
+      "value": "Mulher adulta de um dos povos chamados demônio: pele cinza-azulada clara, cabelo branco liso até as costas, olhos violeta e duas pintas cor de vinho de uns 2 mm sob o olho esquerdo",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_wanda_ana.json",
+      "path": "profile.marks",
+      "value": [
+        "uma cicatriz de queimadura rosada, lisa e brilhante, de uns 25 cm, no antebraço esquerdo, do pulso ao cotovelo",
+        "um dente de ouro no canto esquerdo da boca",
+        "o nariz torto para a direita"
+      ],
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_wanda_ana.json",
+      "path": "profile.appearance",
+      "value": "Anã adulta de quarenta e seis anos; rosto largo e quadrado, bochechas vermelhas de forja, nariz quebrado uma vez e torto para a direita; olhos castanho-escuros pequenos e risonhos debaixo de sobrancelhas ruivas e grossas; cabelo ruivo-cobre muito grosso numa trança única enrolada em volta da cabeça; sardas castanho-avermelhadas de 1 a 3 mm por todo o rosto e pelos braços",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest.size",
+      "value": "extremamente grandes para o corpo magro de lavradora: cada um com uns 23 cm de largura, redondos e pesados; juntos, mais largos que a cintura fina dela e quase da largura dos ombros",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest.areolae",
+      "value": "uns 9 cm de largura, rosa-claras, um tom mais claras que a boca dela, lisas e redondas",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.desire_line",
+      "value": "Quando quer, decide como decide uma divisa: escolhe o lugar, a hora e o ritmo, diz em frase curta o que vai acontecer e não muda de ideia; seca e justa até ali, e então firme, sem pressa e sem pedir.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.desire_line",
+      "value": "Tímida até decidir, e então conduz como conduz o curtume: escolhe a hora e o lugar sem pedir licença, diz depressa e baixo o que vai ser, põe a mão dele onde quer e marca o ritmo; não volta atrás.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.desire_line",
+      "value": "Quer provar o que não conhece: pergunta sem vergonha como é, ri pelo nariz e pede para ver, para tocar, para tentar daquele jeito outra vez; manda como manda na cozinha até descobrir, e então quer mais.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.desire_line",
+      "value": "Conduz como martela: decide sem conversa comprida, puxa pelo pulso para onde quer, diz em duas palavras o que vai ser e marca o ritmo; não enfeita nada e não pede licença.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.desire_line",
+      "value": "O olhar a acende: solta o corpete na frente dele sem se virar, ri alto e se mostra devagar, quer ser vista pelo Rei e não se importa que a rua note; quanto mais olham, mais ela mostra.",
+      "reason": "ooc: aplicar os OOC pendentes das levas 126 e 133 e da marca de pele: o peito pela régua sem objeto, desire_line de quem tem temperamento e cada marca de pele com tamanho e cor"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 266,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1120,
+    "label": "K450 Primavera 24, 18:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T03:03:30+00:00",
+  "seal": "104aa4b24a76869dfb223566c09cc7b081919bcdb633426513ff15e2b8e85e17"
+}

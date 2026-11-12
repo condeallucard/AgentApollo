@@ -45,13 +45,14 @@
     "pc_interest": "quer",
     "chest": {
       "shape": "altos e pesados, de base larga, que tomam a frente inteira do corpete de couro amarrado e balançam no passo comprido dela pelo sulco",
-      "size": "extremamente grandes para o corpo magro de lavradora: cada um com uns 23 cm de largura, redondos e pesados; juntos, mais largos que a cintura fina dela, mais do que o corpete de couro foi feito para segurar",
-      "areolae": "uns 9 cm de largura, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas",
+      "size": "extremamente grandes para o corpo magro de lavradora: cada um com uns 23 cm de largura, redondos e pesados; juntos, mais largos que a cintura fina dela e quase da largura dos ombros",
+      "areolae": "uns 9 cm de largura, rosa-claras, um tom mais claras que a boca dela, lisas e redondas",
       "nipples": "rosados e grossos, curtos; endurecem logo com o frio da manhã ou com o couro áspero do corpete"
     },
     "temperament": "conduz",
     "guard": "pouco_interesse",
-    "guard_line": "Não dá o primeiro passo e não mostra que quer: chega com assunto de divisa e vai embora com ele resolvido. Quando o vínculo for alto e ele chegar, é ela quem escolhe o lugar, a hora e o ritmo, como escolhe onde a pedra fica"
+    "guard_line": "Não dá o primeiro passo e não mostra que quer: chega com assunto de divisa e vai embora com ele resolvido. Quando o vínculo for alto e ele chegar, é ela quem escolhe o lugar, a hora e o ritmo, como escolhe onde a pedra fica",
+    "desire_line": "Quando quer, decide como decide uma divisa: escolhe o lugar, a hora e o ritmo, diz em frase curta o que vai acontecer e não muda de ideia; seca e justa até ali, e então firme, sem pressa e sem pedir."
   },
   "stats": {
     "attributes": {

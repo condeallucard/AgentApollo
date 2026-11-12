@@ -14,7 +14,7 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Mulher humana adulta de vinte e dois anos; rosto redondo de bochechas cheias, nariz pequeno que fica vermelho no frio, olhos castanhos miúdos e atentos; cabelo castanho-claro preso num coque baixo sob a touca de criada; pele clara com sardas nas mãos",
+    "appearance": "Mulher humana adulta de vinte e dois anos; rosto redondo de bochechas cheias, nariz pequeno que fica vermelho no frio, olhos castanhos miúdos e atentos; cabelo castanho-claro preso num coque baixo sob a touca de criada; pele clara com sardas castanho-claras de 1 a 2 mm nas mãos",
     "build": "1,58 m, cheia de corpo e firme de quem sobe escada o dia inteiro: ombros redondos, braços fortes, cintura curta",
     "personality": "Discreta, rápida, leal à princesa a quem serve; fala pouco diante de nobre e ouve tudo",
     "voice": "Baixa e apressada, de quem fala andando",
@@ -24,7 +24,7 @@
     "outfit": "vestido de criada de lã marrom com avental branco e touca; xale de lã cinza; sapatos baixos de couro",
     "marks": [
       "um calo fino no dedo indicador direito, de agulha",
-      "uma marca pequena de queimadura no dorso da mão esquerda, de vela"
+      "uma marca de queimadura rosada de uns 5 mm no dorso da mão esquerda, de vela"
     ],
     "social_category": "comum",
     "desire_match": "NÃO"

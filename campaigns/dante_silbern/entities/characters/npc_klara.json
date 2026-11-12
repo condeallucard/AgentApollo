@@ -15,10 +15,10 @@
     },
     "physically_adult": true,
     "origin": "native",
-    "appearance": "Humana de cabelo castanho-escuro, cacheado e cheio, preso num lenço azul com cachos escapando na nuca; pele morena clara, corada nas maçãs; rosto redondo, de queixo pequeno e nariz arrebitado; olhos castanho-mel, rápidos; uma pinta escura acima do lábio, à direita",
+    "appearance": "Humana de cabelo castanho-escuro, cacheado e cheio, preso num lenço azul com cachos escapando na nuca; pele morena clara, corada nas maçãs; rosto redondo, de queixo pequeno e nariz arrebitado; olhos castanho-mel, rápidos; uma pinta castanho-escura de uns 3 mm acima do lábio, à direita",
     "build": "1,60 m, cheia de corpo e de cintura marcada; seios grandes e pesados, presos alto no corpete; quadril largo; braços roliços e fortes de carregar saco de farinha; mãos pequenas, com manchas de tinta no dedo médio direito",
     "marks": [
-      "uma pinta escura acima do lábio, à direita",
+      "uma pinta castanho-escura de uns 3 mm acima do lábio, à direita",
       "manchas de tinta no dedo médio da mão direita",
       "um anel de casamento de cobre pendurado num cordão no pescoço"
     ],
@@ -40,7 +40,7 @@
     },
     "social_category": "comum",
     "apparent_age": 34,
-    "body": "Pele morena clara e lisa, mais clara onde o vestido cobre; seios grandes e pesados, macios, de aréolas largas e redondas, castanho-escuras, e mamilos grossos castanho-escuros; marcas finas e prateadas de estria nos lados dos seios e no quadril; barriga macia e redonda abaixo do umbigo; quadril largo e coxas cheias; pelos castanho-escuros, fartos, entre as pernas; uma mancha de nascença cor de café do tamanho de uma moeda na nádega esquerda",
+    "body": "Pele morena clara e lisa, mais clara onde o vestido cobre; seios grandes e pesados, macios, de aréolas largas e redondas, castanho-escuras, e mamilos grossos castanho-escuros; marcas finas de estria, prateadas, de 2 a 5 cm, nos lados dos seios e no quadril; barriga macia e redonda abaixo do umbigo; quadril largo e coxas cheias; pelos castanho-escuros, fartos, entre as pernas; uma mancha de nascença cor de café do tamanho de uma moeda na nádega esquerda",
     "desire_match": "NÃO",
     "pc_interest": "quer"
   },
