@@ -256,25 +256,6 @@ testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudan�
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
-### AM-20261111-08 · [DEV] NPC_NO_VECTOR ignora o que o NPC contou direto ao PC (leva 144, Codex)
-
-**Problema:** em `engine/apply_npc.py#_check_offstage_initiative`, o predicado `told` só aceita `knowledge_changes` cujo
-`holder` não é nem o NPC nem o PC. Quando o próprio NPC conta ao PC (`holder` = PC, `item.source: told`, `item.via` = o
-NPC), o turno já entregou a notícia, mas o aviso sai mesmo assim (piloto T000005, Carla; real: dante T000087, Pernida e
-Gerard; 2 de 148 iniciativas).
-
-**Mudança (só isto):** no `told`, conte também o item com `holder == pc` **e** `(k.get("item") or {}).get("via") == npc`.
-O resto do predicado fica como está.
-
-**Testes** (em `tests/test_world_tick.py`, junto dos de `NPC_NO_VECTOR`, perto da linha 613):
-- iniciativa fora de cena + `know` do PC com `via` = o NPC: **sem** `NPC_NO_VECTOR`;
-- a mesma iniciativa + `know` do PC com `via` = outro NPC: **com** o aviso (contar ao PC algo por outra boca não é o
-  vetor desta ação);
-- sem `know` nenhum: **com** o aviso, como hoje.
-
-**Não fazer:** não calar o aviso por qualquer `know` do PC; não transformar em recusa; não mexer em `seen`, `scheduled`
-nem `rumors`.
-
 ### AM-20261111-09 · [DEV] Contador de crime não reconhece furto mostrado em cena (leva 144, Codex)
 
 **Problema:** `engine/apply.py#_clean_world_lines` só zera o contador de um tema pela regex da prosa (ou pelas

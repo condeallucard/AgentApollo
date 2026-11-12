@@ -310,7 +310,8 @@ def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str,
         return
     seen = any((set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {npc, pc} or e.get("public_summary")
                for e in turn.get("events") or [] if npc in (e.get("actors") or []))
-    told = any(k.get("holder") not in (npc, pc) for k in turn.get("knowledge_changes") or [])
+    told = any(k.get("holder") not in (npc, pc) or k.get("holder") == pc and (k.get("item") or {}).get("via") == npc
+               for k in turn.get("knowledge_changes") or [])
     scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
                     for o in turn.get("state_changes") or [])
     if not (seen or told or scheduled or turn.get("rumors")):

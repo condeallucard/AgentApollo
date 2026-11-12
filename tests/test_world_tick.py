@@ -619,6 +619,21 @@ class TickTest(SandboxCase):
         self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "chama Ana", "uses_knowledge": [], "perceived": [],
                                   "initiative": True}])  # em cena: sem motivo citado passa
 
+    def test_offstage_report_to_pc_is_a_vector_only_via_the_acting_npc(self):
+        """AM-20261111-08: relato entregue pelo próprio NPC ao PC já é vetor; outra boca não cala o aviso."""
+        from unittest import mock
+
+        self.play(state_changes=[create("world", "agent_state/npc_davi.json", self.DAVI)])
+        acts = {"npc": "npc_davi", "decision": "cava sob o carvalho", "uses_knowledge": [], "perceived": [],
+                "initiative": True, "motive": ["i1"]}
+        with mock.patch("engine.apply_npc.initiative_move", return_value=("avanco", "avança")):
+            for via, warned in (("npc_davi", False), ("npc_bruno", True), (None, True)):
+                with self.subTest(via=via):
+                    know = [{"holder": PC, "item": {"belief": "Davi cavou sob o carvalho", "source": "told",
+                                                   "via": via, "confidence": "high"}}] if via else []
+                    res = self.play(npc_decisions=[acts], knowledge_changes=know)
+                    self.assertEqual("NPC_NO_VECTOR" in [w["code"] for w in res["warnings"]], warned)
+
     def test_co_actor_is_a_vector(self):
         """Achado dante_silbern T000043: o coautor do evento fora de cena fica sabendo (o apply dá o conhecimento a atores e
         testemunhas) e o NPC_NO_VECTOR não o contava; só a testemunha além do NPC contava."""
