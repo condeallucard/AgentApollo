@@ -462,8 +462,9 @@ def cast_name_missing(c: Campaign, rec: dict) -> str | None:
     gravado escapavam da cobrança)."""
     if not _pc_voice(c, rec) or rec.get("heritage_power") or rec.get("nome") or rec.get("sem_nome"):
         return None
-    return ("o PC diz o nome da magia: passe --nome \"<nome>\" (o que o jogador escreveu, ou o do feitiço) ou "
-            "--sem-nome \"<motivo>\" (rules/magic.json#speaking.name_said)")
+    lang = ((c.character(rec.get("caster")) or {}).get("profile") or {}).get("spell_language") or "inglês"  # leva 137
+    return (f"o PC diz o nome da magia, em {lang} (profile.spell_language; padrão inglês, «Fireball»): passe --nome \"<nome>\" "
+            "(o que o jogador escreveu, ou o do feitiço) ou --sem-nome \"<motivo>\" (rules/magic.json#speaking.name_said)")
 
 
 def power_name_unsaid(c: Campaign, rec: dict, narrative: str) -> str | None:

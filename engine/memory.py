@@ -424,7 +424,12 @@ def recap(c: Campaign) -> dict:
     cfg = meta.get("config") or {}
     patron = cfg.get("patron") if isinstance(cfg.get("patron"), dict) else None
     dna = c.load_text("memory/narration_dna.md", "")
+    from .paths import agents_dir
+
+    prof_path = agents_dir() / "author_profile.json"  # o jeito do autor em toda mesa (leva 137)
+    profile = json.loads(prof_path.read_text(encoding="utf-8")).get("directives") or [] if prof_path.exists() else []
     return {
+        "author_profile": [f"{d['do']}" + (f" (de: {d['from']})" if d.get("from") else "") for d in profile],
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session, "last_turn": (meta.get("current") or {}).get("turn")},
         "session_long": session_long_line(c),
@@ -562,6 +567,9 @@ def recap_text(data: dict) -> str:
     if data.get("absent_bond_npcs"):
         lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} (" + (f"{a['days']} dias" if a["days"] is not None else "nunca apareceu")
                                                                                 + ")" for a in data["absent_bond_npcs"]))
+    if data.get("author_profile"):  # vale em toda mesa, sem o jogador ensinar de novo (decisão do autor, leva 137)
+        lines.append("🎯 Como o autor joga, em toda mesa (agents/author_profile.json; faça sem ele pedir):")
+        lines += [f"   - {d}" for d in data["author_profile"]]
     if data.get("narration_dna"):  # o estilo da mesa volta com a retomada, não só quando alguém lembra de abrir o arquivo
         # (decisão do autor, 2026-10-26)
         lines.append("🎬 DNA da narração (memory/narration_dna.md; estilo e correções desta mesa, leia antes de narrar):")

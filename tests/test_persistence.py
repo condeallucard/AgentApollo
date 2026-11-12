@@ -50,6 +50,14 @@ class SaveLoadTest(SandboxCase):
         self.assertIn("MENU EM ABERTO", text)
         self.assertIn("1. um", text)
 
+    def test_the_author_profile_comes_with_every_table(self):
+        """Leva 137 (o autor: «toda campanha eu tenho de ensinar o Mestre de novo»): agents/author_profile.json volta no
+        recap de toda mesa, com a fonte do dado de cada diretriz."""
+        text = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn("🎯 Como o autor joga, em toda mesa", text)
+        self.assertIn("3ª pessoa próxima do PC, sempre no presente", text)
+        self.assertIn("(de: profile.build, profile.body, profile.chest)", text)
+
     def test_only_a_narrated_turn_consumes_the_pending_menu(self):
         """Achado klein_caelwyn T000046: um ajuste 'meta' (relógio, fichas, sem narrativa) apagou o menu servido em
         T000045 e foi preciso outro turno para devolvê-lo. Só o turno que mostra algo ao jogador consome o menu."""

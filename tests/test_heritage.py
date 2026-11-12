@@ -671,6 +671,16 @@ class NamedPowerTest(SandboxCase):
         with self.assertRaises(EngineError) as ctx:
             magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="a mão no peito")
         self.assertEqual(ctx.exception.code, "CAST_NO_NAME")
+        self.assertIn("em inglês", str(ctx.exception))  # o padrão, sem profile.spell_language (leva 137)
+        turns_mod.discard_turn(self.reopen(), tid)
+        c = self.reopen()
+        pc = c.character(PC)
+        pc["profile"]["spell_language"] = "alemão"  # o Yhwach do Dante: a língua da obra do poder
+        c.write_now(f"entities/characters/{PC}.json", pc)
+        tid = self.propose(narrative="A água corre.\n\n💧 mana")
+        with self.assertRaises(EngineError) as ctx:
+            magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma="a mão no peito")
+        self.assertIn("em alemão", str(ctx.exception))
         turns_mod.discard_turn(self.reopen(), tid)
         name = "Kirchenlied: Relax and Healing"
         self.assertIn("POWER_NAME_UNSAID", self.outcome(heal("A água corre, e o verso acaba.", nome=name)))

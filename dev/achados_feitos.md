@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 137 (Dev, 2026-11-11) · o autor: «toda vez que crio uma campanha tenho de configurar o Mestre de novo; já falei umas
+500 vezes da terceira pessoa e da conversa». Medido: a DNA da campanha nova nascia quase vazia (`_template` só com «o PC
+conversa»); o resto do jeito dele estava espalhado nas DNAs da dante e da don_asura e na memória do agente Dev, fora do
+que o Mestre lê. Decisões do autor (pop-up):
+- `agents/author_profile.json`: 17 diretrizes fixas, cada uma com de onde sai o dado (`from`) e onde a regra mora (`rule`),
+  sem duplicar regra; o recap de toda mesa as mostra (🎯). A DNA fica com o que é só da mesa.
+- O nome da magia na língua da obra do poder (padrão inglês): `profile.spell_language` na ficha do PC, que o pedido do
+  `cast` (`CAST_NO_NAME`) repete. «Lugar vivo» ficou fora: a demografia e a política de narração §5 já o fazem.
+- Para perguntar de novo, melhor explicado: «NPC fala direto» (don T30). «Escala do PC» o autor dispensou.
+- Testes: `test_persistence.py#test_the_author_profile_comes_with_every_table`, `test_heritage.py#test_every_voiced_pc_cast_says_its_name`.
+
 Leva 136 (Dev, 2026-11-11) · o autor: «a Mila nunca fez nada por iniciativa própria, e ela é fetiche, exibicionista e
 obcecada pelo PC». Medido: a ficha dela está forte (guarda nenhuma, quer, procura escrita), mas 10 de 11 decisões eram
 reação («recebe», «obedece», «mostra a casa»), 1 por iniciativa (T6), nenhuma com o desejo; sem `desire_line`; o tipo do

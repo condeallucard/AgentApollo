@@ -262,6 +262,8 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         if stance is not None and not (isinstance(stance, dict) and stance and set(stance) <= {"admira", "nao_suporta", "teme"}
                                        and all(isinstance(t, str) and t.strip() for t in stance.values())):
             rep.error("SCHEMA", "profile.stance é {admira|nao_suporta|teme: \"uma coisa que alguém faz ou é\"}, até 3 linhas", where)
+        if prof.get("spell_language") is not None and not str(prof["spell_language"]).strip():
+            rep.error("SCHEMA", "profile.spell_language é a língua do nome das magias (inglês, japonês, alemão…)", where)
         if prof.get("desire_only_pc") not in (None, True, False):
             rep.error("SCHEMA", "profile.desire_only_pc é true ou false (rules/social.json#npc_temperament.only_pc)", where)
         if prof.get("pc_interest") not in (None, *u.rules("social").get("npc_interest", {}).get("meaning", {})):
