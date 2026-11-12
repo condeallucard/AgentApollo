@@ -503,9 +503,9 @@ def temperament_ops(c: Campaign, turn: dict) -> None:
         temper = (roll or {}).get("temperament") or prof.get("temperament")
         if temper == "fetiche" and not prof.get("fetish_kind") and (rel, "profile.fetish_kind") not in mine \
                 and not any(o.get("file") == rel and o.get("path") == "profile.fetish_kind" for o in ops):
-            from .oracle import fetish_roll, intimate_history  # a de fetiche sem o tipo rola uma vez (leva 133)
+            from .oracle import fetish_roll, fetish_shown  # a de fetiche sem o tipo rola uma vez (leva 133)
 
-            kind = None if intimate_history(c, npc) else fetish_roll(c, npc)  # a que a mesa já mostrou: o Mestre grava
+            kind = None if fetish_shown(c, npc) else fetish_roll(c, npc)  # a que a mesa já mostrou: o Mestre grava
             if kind:
                 ops.append({"by": "rules", "op": "set", "file": rel, "path": "profile.fetish_kind", "value": kind["fetish_kind"],
                             "reason": f"dado do tipo de fetiche ({kind['id']}; rules/social.json#npc_temperament.fetishes)"})

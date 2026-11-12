@@ -184,11 +184,11 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
         elif author_override(c, turn, o, rep, TEMPER_PATHS + ("profile.fetish_kind",)):
             continue
         elif o.get("path") == "profile.fetish_kind" and o.get("op") != "remove":
-            from .oracle import fetish_roll
+            from .oracle import fetish_roll, fetish_shown
 
             r = fetish_roll(c, npc, draw=False)
             kinds = (rule.get("fetishes") or {}) if rule else {}
-            shown = not r and intimate_history(c, npc) and bool(value) and all(
+            shown = not r and fetish_shown(c, npc) and bool(value) and all(
                 isinstance(v, str) and v in kinds for v in (value if isinstance(value, list) else [value]))
             if (r or {}).get("fetish_kind") != value and not shown:  # a que já teve cena íntima: pelo que a mesa mostrou
                 rep.error("FETISH_ROLL_OVERRIDE", f"{npc}: profile.fetish_kind é do dado do engine ({(r or {}).get('fetish_kind')!r}), "
@@ -966,18 +966,23 @@ def check_roll_lines(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
     lines = []
     for kind, emoji, field in ROLL_LINES:
         for npc in sorted(here):
-            r = logs[kind].get(npc)
-            if not r or ((c.character(npc) or {}).get("profile") or {}).get(field) is None or _shown(c, turn["narrative"], npc, emoji):
+            r, prof = logs[kind].get(npc), (c.character(npc) or {}).get("profile") or {}
+            if not r or prof.get(field) is None or _shown(c, turn["narrative"], npc, emoji):
                 continue
+            # a ficha vence o log: a troca do autor (meta.retcon) não volta como o dado velho (achado don_asura T000056)
+            rolled_value = {"desire": r.get("answer"), "interest": r.get("reading"),
+                            "temperament": f"{r.get('temperament')}, guarda {r.get('guard')}"}[kind]
+            sheet = f"{prof.get('temperament')}, guarda {prof.get('guard')}" if kind == "temperament" else prof.get(field)
+            moved = f"«{emoji} {npc}: {sheet} (da ficha; o dado {r.get('id')} deu {rolled_value})»" if sheet != rolled_value else None
             if kind == "desire":
                 if past is None:
                     past = [c.load(rel).get("narrative") for rel in c.listdir("turns") if c.load(rel).get("status") == "applied"]
                 if any(_shown(c, t, npc, emoji) for t in past):
                     continue
-                lines.append(f"«💗 {npc}: d100 {r['total']} contra {r['chance']}% → {r['answer']}»")
+                lines.append(moved or f"«💗 {npc}: d100 {r['total']} contra {r['chance']}% → {r['answer']}»")
             elif npc in rolled or npc in looks:
-                lines.append(f"«💞 {npc}: d100 {r['total']} → {r['reading']}»" if kind == "interest"
-                             else f"«🌹 {npc}: {r['temperament']}, guarda {r['guard']}»")
+                lines.append(moved or (f"«💞 {npc}: d100 {r['total']} → {r['reading']}»" if kind == "interest"
+                                       else f"«🌹 {npc}: {r['temperament']}, guarda {r['guard']}»"))
     if lines:  # numa recusa só: a cena com cinco pendentes dava cinco erros e cinco 📚 iguais (simulação da leva 123)
         rep.error("DESIRE_LINE_UNSHOWN", f"o jogador não viu o dado: ponha na narração, uma por linha (o turn add as imprime; o nome "
                                          f"no lugar do id, se quiser), {' '.join(lines)} (rules/social.json#pc_desire)")

@@ -351,7 +351,7 @@ def never_words(desire: dict) -> str:
 def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     """O temperamento e a guarda no estado de agora, pelo vínculo com o PC (rules/social.json#npc_temperament.opens), ou o
     pedido de gravá-los pela história na NPC que já teve cena íntima e nunca rolou (recado nº 38 D)."""
-    from .oracle import grammatical_gender, intimate_history, temperament_applies, temperament_form
+    from .oracle import fetish_shown, grammatical_gender, intimate_history, temperament_applies, temperament_form
 
     rule, prof = c.universe.rules("social").get("npc_temperament") or {}, ch.get("profile") or {}
     temper, guard = prof.get("temperament"), prof.get("guard")
@@ -367,7 +367,7 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     if prof.get("desire_only_pc"):  # rules/social.json#npc_temperament.only_pc (leva 136)
         pcp = (c.character(c.meta.get("player_character")) or {}).get("profile") or {}
         out += f" · só com {'ela' if grammatical_gender(pcp) == 'f' else 'ele'}, o PC: com os outros, a postura de sempre"
-    if temper == "fetiche" and not kind and intimate_history(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
+    if temper == "fetiche" and not kind and fetish_shown(c, cid):  # não rola: o tipo vem do que a mesa já mostrou
         out += f" · grave profile.fetish_kind pelo que a mesa mostrou ({', '.join(rule.get('fetishes') or {})})"
     if guard and guard != "nenhuma":
         level = bond if isinstance(bond, int) else 0

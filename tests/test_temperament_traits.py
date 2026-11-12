@@ -141,6 +141,24 @@ class TemperamentTest(SandboxCase):
         self.assertEqual([o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"]
                           if o.get("path") in ("profile.temperament", "profile.guard")], [])
 
+    def test_the_fetish_already_written_is_not_rolled(self):
+        """Achado don_asura T000056: a Clara, de fetiche com profile.fetish «ser vista pelo príncipe» e sem o tipo, entrou em
+        cena com o PC e o dado gravou obediência por cima. Com o fetiche já escrito, o tipo não rola: o Mestre o grava."""
+        c = self.reopen()
+        sheet = character("npc_gerda", name="Gerda")
+        sheet["profile"].update(temperament="fetiche", guard="nenhuma", fetish="a vela posta onde ele vai olhar")
+        sheet["profile"].pop("fetish_kind", None)
+        c.write_now("entities/characters/npc_gerda.json", sheet)
+        c.write_now("scene.json", dict(c.load("scene.json"), present=[PC, "npc_gerda"]))
+        with mock.patch.object(dice_mod, "default_rng", seq(3, 5, 7)):  # fetiche, guarda nenhuma; o 7 seria o tipo
+            tid, _ = turns_mod.new_turn(self.reopen(), "olho", "")
+        c = self.reopen()
+        self.assertEqual([o for o in c.load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.fetish_kind"], [])
+        self.assertFalse(any(r.get("kind") == "fetish" for r in dice_mod.read_log(c.root).values()))
+        turns_mod.discard_turn(c, tid)
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_gerda.json", "profile.fetish_kind", "ser_vista")])
+        self.assertEqual(self.reopen().character("npc_gerda")["profile"]["fetish_kind"], "ser_vista")
+
     def test_the_guard_needs_the_line_and_the_fetish_says_which(self):
         """D4: com guarda, a linha «como os dois convivem»; com fetiche, qual. O lote do dado fica pendente; o apply recusa."""
         sheet = character("npc_gerda", name="Gerda")

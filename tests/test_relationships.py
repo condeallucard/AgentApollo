@@ -180,6 +180,25 @@ class DesireTest(SandboxCase):
         self.play(intent={"type": "meta.config"}, resolution="mesa", scene={"present": [PC, "npc_anke"]})  # turno meta não cobra
         self.assert_refused("DESIRE_LINE_UNSHOWN", scene={"present": [PC, "npc_anke"]}, narrative="Anke passa.")
 
+    def test_the_line_shows_the_sheet_after_the_author_change(self):
+        """Achado don_asura T000056: a Dora, NÃO no dado e SIM pela troca do autor (meta.retcon), entrava em cena e a recusa
+        pedia ao Mestre o «NÃO» velho do log; ele passava a narrar contra a ficha."""
+        from engine import dice as dice_mod
+        from engine.apply import ValidationFailed, apply_turn
+
+        c = self.reopen()
+        vera = character("npc_vera", name="Vera", birth=(425, "verao", 3), body=BODY)
+        vera["profile"]["desire_match"] = "SIM"
+        c.write_now("entities/characters/npc_vera.json", vera)
+        dice_mod.append_log(c.root, {"kind": "desire", "npc": "npc_vera", "expr": "1d100", "likelihood": "improvavel", "chance": 30,
+                                     "total": 60, "answer": "NÃO"})
+        tid = self.propose(scene={"present": [PC, "npc_vera"]}, narrative="Vera serve o pão.")
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        msg = " ".join(e["message"] for e in ctx.exception.report.errors if e["code"] == "DESIRE_LINE_UNSHOWN")
+        self.assertIn("💗 npc_vera: SIM (da ficha; o dado", msg)
+        self.assertNotIn("→ NÃO»", msg)
+
     def test_new_woman_gets_the_body_roll_from_the_engine(self):
         """A chance é da raça (humana 30%, as outras 50%); a resposta inteira do oráculo vai para a ficha e o log."""
         import json

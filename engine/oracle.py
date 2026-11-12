@@ -148,6 +148,12 @@ def intimate_history(c: Campaign, npc: str) -> bool:
     return False
 
 
+def fetish_shown(c: Campaign, npc: str) -> bool:
+    """O fetiche que a mesa já mostrou: profile.fetish já escrito na ficha ou cena íntima gravada. Não rola o tipo: o Mestre o
+    grava pelo que está lá (achado don_asura T000056: a Clara «ser vista pelo príncipe» virou obediência pelo dado)."""
+    return bool(str(((c.character(npc) or {}).get("profile") or {}).get("fetish") or "").strip()) or intimate_history(c, npc)
+
+
 def temperament_applies(c: Campaign, ch: dict) -> bool:
     """A NPC adulta e romance_eligible de um sexo do profile.desire.attracted_to do PC, com ou sem o gosto dele
     (rules/social.json#npc_temperament). Decisão do autor, 2026-11-09 (achado dante_silbern T000241: Gerard, Rolf e Pernida

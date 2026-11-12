@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 145 (Dev, 2026-11-12) · don_asura T000056, achado do autor («o motor fica querendo mudar» Dora, Nora, Flora; a Clara
+«ser vista» virou obediência). Duas fugas do dado velho por cima da ficha: (1) a recusa `DESIRE_LINE_UNSHOWN` montava o 💗,
+o 💞 e o 🌹 do `dice/log` e pedia o «NÃO» que o autor tinha trocado por retcon (7 NPCs da don, 2 da dante); agora a linha
+diz a ficha e o dado que saiu (`test_the_line_shows_the_sheet_after_the_author_change`, `tests/test_relationships.py`).
+(2) A de fetiche sem `fetish_kind` rolava o tipo mesmo com `profile.fetish` já escrito; agora não rola (`oracle.fetish_shown`)
+e o Mestre grava o tipo pelo que a ficha diz (`test_the_fetish_already_written_is_not_rolled`, `tests/test_temperament_traits.py`).
+Tipo novo `ser_vista` na lista (decisão do autor). Na mesa, a Clara volta a `ser_vista` por retcon do autor.
+
 Limpeza (Dev, 2026-11-12) · AM-20261111-06 fechado sem código: a diretriz de simulação já está no AGENTS (§3, §4, §8,
 §12) e medida nas mesas (0 de 73 checks com número à mão); ficou só a etiqueta SEM_SISTEMA/SISTEMA_RASO no cabeçalho
 de `dev/achados.md`, e o grau de equipamento entrou como o primeiro SISTEMA_RASO. O autor: «projeto tem que ser
