@@ -1,0 +1,86 @@
+{
+  "turn": "T000045",
+  "session": "S0001",
+  "base_revision": 44,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: plano Tensura §2 aprovado pelo autor: o Don nomeia, e quem ele nomeia entra na Genealogia da Alma",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: plano Tensura §2 aprovado pelo autor: o Don nomeia, e quem ele nomeia entra na Genealogia da Alma"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: plano Tensura §2 aprovado pelo autor: o Don nomeia, e quem ele nomeia entra na Genealogia da Alma",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "nomear",
+        "kind": "supreme",
+        "name": "Nomear",
+        "effect": "dá nome de mestre a quem o aceita: o nomeado sobe (força, mana, a forma nova) e entra na Genealogia da Alma com laço de alma, que é a lealdade dele; custa mana pelo rank do nomeado, e em massa sai das magículas do ar, de graça e com laço fraco. Pelo laço pleno, o Don e cada nomeado se falam em pensamento a qualquer distância",
+        "mechanics": {
+          "names": true,
+          "blood_link": {
+            "members": "a Genealogia da Alma (world/genealogy.json), menos o laço ar",
+            "speech": "palavras em pensamento nos dois sentidos",
+            "range": "qualquer distância",
+            "mana_cost": 0,
+            "reads_thoughts": false,
+            "commands": false
+          }
+        },
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Name, vol. 2 e 11; Thought Communication",
+        "last_relevant_turn": null
+      },
+      "reason": "ooc: plano Tensura §2 aprovado pelo autor: o Don nomeia, e quem ele nomeia entra na Genealogia da Alma"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 45,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T02:55:25+00:00",
+  "seal": "d32238d6494e1673928e53ec19c7f65cc95947ef8c9f1f2f58649731f5e8b00c"
+}

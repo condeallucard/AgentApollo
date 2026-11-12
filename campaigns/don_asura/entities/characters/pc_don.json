@@ -283,6 +283,25 @@
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Demon Lord's Haki",
         "last_relevant_turn": "T000028"
+      },
+      {
+        "id": "nomear",
+        "kind": "supreme",
+        "name": "Nomear",
+        "effect": "dá nome de mestre a quem o aceita: o nomeado sobe (força, mana, a forma nova) e entra na Genealogia da Alma com laço de alma, que é a lealdade dele; custa mana pelo rank do nomeado, e em massa sai das magículas do ar, de graça e com laço fraco. Pelo laço pleno, o Don e cada nomeado se falam em pensamento a qualquer distância",
+        "mechanics": {
+          "names": true,
+          "blood_link": {
+            "members": "a Genealogia da Alma (world/genealogy.json), menos o laço ar",
+            "speech": "palavras em pensamento nos dois sentidos",
+            "range": "qualquer distância",
+            "mana_cost": 0,
+            "reads_thoughts": false,
+            "commands": false
+          }
+        },
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Name, vol. 2 e 11; Thought Communication",
+        "last_relevant_turn": null
       }
     ],
     "heritage": [
