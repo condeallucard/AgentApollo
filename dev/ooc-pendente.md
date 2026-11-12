@@ -7,6 +7,15 @@
 > PC, e então a desire_line dela. Os blocos ficam para o Mestre saber o que mudou; os comandos de conserto neles já não
 > precisam ser rodados.
 
+## don_asura: leva 142, o Fator Dragão no estágio 1 (por entregar ao autor; nada a aplicar)
+
+```
+OOC: Leva 142 no engine. Sem retcon de evento. Nada a aplicar agora.
+Quando o Grande Sábio concluir a análise da carcaça do Dragão Vermelho ancião (no Estômago), o Don ganha o Fator Dragão no mesmo turno; o 📎 do turn new traz o cartão com o comando (campaigns/don_asura/gm/index.json; o traço pronto em gm/fator_dragao.json). A mesma análise acha os fragmentos do cristal-isca (pista R1 do fio do dragão).
+Forma: o corpo dracônico quando ele quer, pela condição {"id": "forma", "source": "forma:fator_dragao"}; na forma, escamas (CA +4, o attack mostra a linha) e asas (+1 faixa de deslocamento); sai por op remove. Forma sem o traço: FORM_NO_TRAIT. Traço com source analise:<x> só do que o Don carrega ou viu: FACTOR_UNSEEN.
+Siga a mesa de onde está; sirva o menu em aberto igual.
+```
+
 ## don_asura: leva 141, nomear e a Genealogia da Alma (por entregar ao autor)
 
 ```
