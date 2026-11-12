@@ -92,3 +92,31 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
+
+### AC-20261112-01 · [DEV] A opinião do NPC sobre o PC não se move no contato (Vivienne e Cassandra)
+
+2026-11-12 · don_asura T000062–T000068 · achado do autor.
+
+**Observado:** a Vivienne entrou na ala, foi lida pelo Sábio, admitiu a espionagem e ouviu um não à cama "por espionagem,
+se fosse sincero ainda poderia pensar". A Cassandra recebeu, pela sobrinha, três perguntas diretas do herdeiro e um
+convite para falar com ele. Depois disso, nas fichas: `relationships/npc_vivienne_redbat` → Don continua em vínculo 0,
+`neutral`, sem nenhuma linha de history (o stance da decisão foi `admira`). A Cassandra → Don segue `hostile`, e a última
+linha é do T000042. O `agent_state` das duas não mudou: a Vivienne ainda tem G1 "a cama a qualquer custo" junto com G2
+"tirar dele para a tia", que o não do Don tornou incompatíveis. A trajetória dela ainda procura entrar "pela mentira",
+que o Sábio lê. A Cassandra tem a intenção "sem a mão dela à vista" e a trajetória "evita aparecer como a mão", e as duas
+quebraram no T000067.
+
+**Por que o engine não pediu:** o Mestre seguiu a regra. O `BOND_STALE` conta cenas como (dia, lugar), e 4 sem revisão
+levam à recusa: a Vivienne tem 2 e a Cassandra tem 1. Uma conversa decisiva num dia só não chega a isso, e o recado por
+emissário não conta como cena. O interesse só rola de novo quando o vínculo sobe. A `attitude` da aresta é lida pela
+iniciativa (`hostile` dá a elegibilidade de `dramatica`), mas nenhuma regra a revê. O check social vencido dá o sim e deixa
+a stance como estava. Com isso, a conduta, a persuasão ou o flerte do PC nunca mudam o que a NPC acha dele: quem odeia
+continua odiando, e quem espiona continua espionando.
+
+**Esperado (autor):** o contato direto, em cena ou por recado, pode mover a opinião da NPC sobre o PC, e com ela o
+objetivo que depende dele. Isso pode vir pela conduta ou por persuasão, carisma e flerte. Não precisa ser pelo vínculo,
+"talvez vínculo não seja o nome correto". Para decidir com o autor: o que se move (a atitude, separada do vínculo), o que
+a move e se ela faz o interesse rolar de novo.
+
+**Arquivos:** `universes/mushoku_tensei/rules/social.json` (`bond_review`, `attitudes`, `npc_interest`, `npc_stance`),
+`engine/apply_sheet.py#_check_bond_review`, `engine/world.py#bond_scenes`.
