@@ -533,7 +533,11 @@ def recap_text(data: dict) -> str:
                     lines.append(f"      ⋯ por achar: {', '.join(map(str, pend))} (só o GM vê o texto e os caminhos)")
                 lines.append(f"      🔒 verdade (só o GM, nunca na narração): {(m.get('truth') or {}).get('statement', '—')}")
     for s in data.get("scheduled_due") or []:  # vencido onde o PC está, à espera da cena (decisão do autor, 2026-10-19)
-        lines.append(f"📅 Vencido, à espera da cena: {s.get('description')} ({s.get('id')}) — quem a joga leva --fulfills {s.get('id')}")
+        if s.get("consequence_of"):
+            lines.append(f"⏳ Consequência devida: {s.get('description')} ({s.get('id')}) — o evento ou a decisão que a concretiza "
+                         f"leva --fulfills {s.get('id')}")
+        else:
+            lines.append(f"📅 Vencido, à espera da cena: {s.get('description')} ({s.get('id')}) — quem a joga leva --fulfills {s.get('id')}")
     if data["quests"]:
         lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
     if data["npc_initiative_due"]:

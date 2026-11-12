@@ -89,44 +89,6 @@ Arquivos: `engine/checks.py#run_check`, `engine/apply_rolls.py`, `engine/apply.p
 vê a linha 🎲. Fica aberto até um piloto com check de **capacidade** falho **fora de combate** (o laudo não cobriu esse
 caso). Só se aparecer na prática se desenha a ligação (o Claude a desenha, não vai a recado).
 
-### AM-20261111-02 · [DEV] Consequência de relógio cheio some do recap na retomada (leva 144, Codex)
-
-**Problema:** quando um relógio enche no tick, o engine grava o evento `type: clock` e põe a tarefa «decidir o que isso
-muda» só no `pending` daquele tick. Na retomada o recap não a mostra mais (sonda `reproduzir.py`, campo `thread`; caso
-real: dante T000176, o relógio do Walter). **Decisão do autor:** o relógio cheio cria um **agendado vencido que não
-expira**, que o recap mostra até um evento ou decisão o quitar com `--fulfills` (mecanismo que já existe).
-
-**Mudança (só isto):**
-1. `engine/world.py#compute_tick`, nos três lugares onde um relógio enche (relógio de facção, `clocks` da ficha da
-   facção; relógio de poder, `world/political_map.json`; relógio de fio, `threads.json`): além do evento e do `pending`
-   que já existem, junte numa lista local um agendado
-   `{"id": "CONSEQ_<ref>_<end_abs>", "day": end_abs, "status": "due", "reminder": True, "consequence_of": "<ref>",
-   "description": "Consequência devida — <nome>: <on_complete>"}`, com `<ref>` = id do fio, `<id da facção>_<id do
-   relógio>` ou id do poder, e `<nome>` = o título do fio, o nome da facção ou o do poder.
-2. Depois de carregar o `ws` (`agent_state/world.json`) e de chamar `_fire_scheduled`, acrescente esses agendados em
-   `ws["scheduled"]`, pulando id que já exista lá.
-3. `engine/world.py#_fire_scheduled`: primeira linha do laço, `if s.get("consequence_of"): continue`. A consequência
-   **nunca** vence, expira nem acontece sozinha pelo dia.
-4. As três frases do `pending` ganham, no fim: `; fica no recap como <id> até o evento ou a decisão que a concretiza levar
-   --fulfills <id> (sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)`.
-5. `engine/memory.py`, onde o recap escreve `📅 Vencido, à espera da cena: …` para `scheduled_due`: o agendado com
-   `consequence_of` sai como `⏳ Consequência devida: <description> (<id>) — o evento ou a decisão que a concretiza leva
-   --fulfills <id>`; os outros ficam iguais.
-6. Docs, uma frase cada: `docs/state_format.md`, na seção do `scheduled`, o campo `consequence_of` (criado pelo tick, não
-   expira, fecha com `fulfills`); `gm/time_and_world.md`, no item «⏰ relógios… cheios viram evento», acrescente que a
-   consequência fica no recap (⏳) até o `--fulfills`.
-
-**Testes** (em `tests/test_world_tick.py`, perto de `test_thread_completes_without_the_pc`):
-- fio que completa cria o agendado `due` com `consequence_of` = id do fio, e o texto do recap tem `Consequência devida`
-  e o id;
-- avançar mais 1 dia e depois mais 10: o agendado continua `due` (não vira `done` nem `missed`) e continua no recap;
-- um turno com evento `fulfills: <id>` fecha o agendado (`status: done`) e o recap deixa de mostrá-lo;
-- relógio de poder do mapa político que enche cria o seu agendado;
-- `validate` da campanha de teste continua sem erro depois do tick.
-
-**Não fazer:** não reabrir nem editar o evento `clock`; não mudar como o relógio enche; não bloquear a próxima ação nem
-criar recusa; não criar comando, side quest ou exigência de o PC testemunhar; não mexer nos agendados comuns.
-
 ### AM-20261111-04 · [DEV] Cadência de relógio × «segmento é conquista concreta» (leva 144, Codex: só texto)
 
 **Problema:** `universes/mushoku_tensei/policies/gm_conduct.md` §3 diz que o segmento enche só por conquista concreta,
@@ -226,4 +188,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-

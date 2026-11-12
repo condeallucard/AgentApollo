@@ -20,7 +20,7 @@ python3 -m engine time advance <c> --days 3 --kind time.travel --note "Viagem at
 
 O engine faz o determinístico e **lista** o que pede decisão:
 - ⏰ relógios de facção e 🧵 de fios avançam pela cadência; cheios viram
-  evento (`type: clock`) → **decida o que isso muda na ficção**;
+  evento (`type: clock`) → **decida o que isso muda na ficção**; a consequência fica no recap (⏳) até o `--fulfills`;
 - 📅 eventos agendados vencidos disparam (com `at`, só quando o relógio chega ao
   período; vencido hoje onde o PC está espera a cena: jogue-a);
 - 🗣️ rumores chegam às regiões (viram conhecimento regional);

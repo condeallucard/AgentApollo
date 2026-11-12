@@ -635,6 +635,7 @@ atrai gente (a linha da pendência do tick; `rules/social.json#fame.draw`).
 (`NPC_STATIC` a cada `rules/social.json#npc_in_scene.static_after`).
 A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "<período>"}` (`rules/calendar.json#day_periods`):
 no próprio dia ela só vence no começo do período, e o turno que anda horas a lista quando o relógio chega lá.
+Agendado com `consequence_of` é criado pelo tick para o relógio cheio, não expira e fecha com `fulfills`.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
 sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá

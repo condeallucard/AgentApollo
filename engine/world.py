@@ -838,6 +838,8 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
         return out
 
     for s in ws.get("scheduled", []):
+        if s.get("consequence_of"):
+            continue
         day = int(s.get("day", 10**9))
         if s.get("status") == "due" and s.get("contest") and s.get("stake"):
             continue  # espera o PC até a cena que a joga (--fulfills)
@@ -934,6 +936,7 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     knowledge: list[dict] = []
     report: list[str] = []
     pending: list[str] = []
+    consequences: list[dict] = []
 
     # relógios de facção
     for fid, fac in c.factions().items():
@@ -953,7 +956,13 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                     "actors": [fid], "witnesses": [], "location": fac.get("base"), "importance": 6,
                     "offscreen": True, "faction": fid, "auto_knowledge": False,
                 })
-                pending.append(f"Relógio cheio ({fid}/{clk.get('id')}): decidir o que isso muda na ficção (papel World)")
+                sid = f"CONSEQ_{fid}_{clk.get('id')}_{end_abs}"
+                consequences.append({"id": sid, "day": end_abs, "status": "due", "reminder": True,
+                                     "consequence_of": f"{fid}_{clk.get('id')}",
+                                     "description": f"Consequência devida — {fac.get('name', fid)}: {clk.get('on_complete', '')}"})
+                pending.append(f"Relógio cheio ({fid}/{clk.get('id')}): decidir o que isso muda na ficção (papel World)"
+                               f"; fica no recap como {sid} até o evento ou a decisão que a concretiza levar --fulfills {sid} "
+                               f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
         if changed:
             c.stage(f"entities/factions/{fid}.json", new)
 
@@ -975,7 +984,13 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                 "actors": [], "witnesses": [], "location": p.get("capital") if c.location(p.get("capital") or "") else None,
                 "importance": 6, "offscreen": True, "faction": p.get("id"), "auto_knowledge": False,
             })
-            pending.append(f"Relógio cheio ({p.get('id')}): o mundo muda sem o PC; decidir o que chega e por onde (papel World)")
+            sid = f"CONSEQ_{p.get('id')}_{end_abs}"
+            consequences.append({"id": sid, "day": end_abs, "status": "due", "reminder": True,
+                                 "consequence_of": p.get("id"),
+                                 "description": f"Consequência devida — {p.get('name')}: {clk.get('on_complete', '')}"})
+            pending.append(f"Relógio cheio ({p.get('id')}): o mundo muda sem o PC; decidir o que chega e por onde (papel World)"
+                           f"; fica no recap como {sid} até o evento ou a decisão que a concretiza levar --fulfills {sid} "
+                           f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
     if pchanged:
         c.stage("world/political_map.json", pm)
 
@@ -997,13 +1012,22 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
                 "type": "clock", "summary": f"Fio amadureceu sem o PC — {t.get('title')}: {t.get('on_complete', '')}".strip(),
                 "actors": [], "witnesses": [], "location": None, "importance": 6, "offscreen": True, "auto_knowledge": False,
             })
-            pending.append(f"Fio {t.get('id')} completou: consequência natural, nunca punição (SM §38)")
+            sid = f"CONSEQ_{t.get('id')}_{end_abs}"
+            consequences.append({"id": sid, "day": end_abs, "status": "due", "reminder": True,
+                                 "consequence_of": t.get("id"),
+                                 "description": f"Consequência devida — {t.get('title')}: {t.get('on_complete', '')}"})
+            pending.append(f"Fio {t.get('id')} completou: consequência natural, nunca punição (SM §38)"
+                           f"; fica no recap como {sid} até o evento ou a decisão que a concretiza levar --fulfills {sid} "
+                           f"(sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)")
     if tchanged:
         c.stage("threads.json", threads)
 
     # eventos agendados
     ws = c.load_copy("agent_state/world.json", {"last_tick": None, "turns_since_npc_initiative": 0, "scheduled": []})
     _fire_scheduled(c, ws, end_abs, int(end_clock.get("minute", 0)), events, report, pending)
+    for consequence in consequences:
+        if not any(s.get("id") == consequence["id"] for s in ws.setdefault("scheduled", [])):
+            ws["scheduled"].append(consequence)
     ws["last_tick"] = {"day": end_abs, "minute": end_clock.get("minute", 0)}
     c.stage("agent_state/world.json", ws)
 

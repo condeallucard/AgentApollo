@@ -57,6 +57,69 @@ class TickTest(SandboxCase):
         self.assertTrue(any("th_lobos" in p for p in pending))
         self.assertTrue(any("Prazo vencido: quest quest_ratos" in p for p in pending))
 
+    def test_thread_clock_consequence_survives_until_fulfilled(self):
+        """AM-20261111-02: consequência de fio cheio fica devida no recap, sem expirar, até fulfills."""
+        from engine import memory
+
+        res = self.advance(9)
+        sid = f"CONSEQ_th_lobos_{START_DAY + 9}"
+
+        def scheduled():
+            return next((s for s in self.load("agent_state/world.json")["scheduled"] if s["id"] == sid), None)
+
+        s = scheduled()
+        self.assertIsNotNone(s)
+        self.assertEqual(s, {"id": sid, "day": START_DAY + 9, "status": "due", "reminder": True,
+                             "consequence_of": "th_lobos", "description": "Consequência devida — Lobos na mata: Os lobos atacam a vila"})
+        self.assertTrue(any(sid in p and f"--fulfills {sid}" in p for p in res["world_tick"]["pending"]))
+        for days in (0, 1, 10):
+            with self.subTest(days=days):
+                if days:
+                    self.advance(days)
+                self.assertEqual(scheduled()["status"], "due")
+                self.assertNotIn("missed", scheduled())
+                text = memory.recap_text(memory.recap(self.reopen()))
+                self.assertIn(f"⏳ Consequência devida: {s['description']} ({sid})", text)
+                self.assertIn(f"--fulfills {sid}", text)
+                self.assertEqual(sum(x["id"] == sid for x in self.load("agent_state/world.json")["scheduled"]), 1)
+                self.assertFalse(validate_campaign(self.reopen()).errors)
+        self.play(events=[{"type": "world", "summary": "A vila fecha os portões após o ataque dos lobos",
+                           "actors": [], "importance": 3, "fulfills": sid}])
+        self.assertEqual(scheduled()["status"], "done")
+        recap = memory.recap(self.reopen())
+        self.assertNotIn(sid, [s["id"] for s in recap["scheduled_due"]])
+        self.assertNotIn(f"({sid}) — o evento", memory.recap_text(recap))
+        self.assertFalse(validate_campaign(self.reopen()).errors)
+
+    def test_faction_clock_completion_leaves_due_consequence(self):
+        """AM-20261111-02: relógio de facção cheio também cria consequência persistente, com ref composta."""
+        self.advance(20)
+        fac = self.reopen().faction("fac_guarda")
+        clk = fac["clocks"][0]
+        ref = f"fac_guarda_{clk['id']}"
+        scheduled = self.load("agent_state/world.json")["scheduled"]
+        s = next((s for s in scheduled if s.get("consequence_of") == ref), None)
+        self.assertIsNotNone(s)
+        self.assertEqual((s["id"], s["day"], s["status"], s["reminder"]),
+                         (f"CONSEQ_{ref}_{START_DAY + 20}", START_DAY + 20, "due", True))
+        self.assertEqual(s["description"], f"Consequência devida — {fac['name']}: {clk['on_complete']}")
+        self.assertFalse(validate_campaign(self.reopen()).errors)
+
+    def test_political_clock_completion_leaves_due_consequence(self):
+        """AM-20261111-02: o relógio de poder do mapa político usa o id e o nome do poder."""
+        power = self.load("world/political_map.json")["powers"][0]
+        base = f"powers[id={power['id']}].clock"
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("world", "set", "world/political_map.json", base + ".filled", power["clock"]["segments"] - 1),
+            op("world", "set", "world/political_map.json", base + ".next_tick_day", START_DAY + 1)])
+        self.advance(1)
+        s = next((s for s in self.load("agent_state/world.json")["scheduled"]
+                  if s.get("consequence_of") == power["id"]), None)
+        self.assertIsNotNone(s)
+        self.assertEqual((s["id"], s["status"]), (f"CONSEQ_{power['id']}_{START_DAY + 1}", "due"))
+        self.assertEqual(s["description"], f"Consequência devida — {power['name']}: {power['clock']['on_complete']}")
+        self.assertFalse(validate_campaign(self.reopen()).errors)
+
     def test_faction_clock_completion_is_an_offscreen_event(self):
         self.advance(20)
         c = self.reopen()
