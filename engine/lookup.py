@@ -299,7 +299,7 @@ STOP = set("que com sem para por uma umas uns num numa dos das nos nas como mais
            "eles elas isso esse essa este esta todo toda sobre entre pelo pela qual seu sua".split())
 
 
-STEM = 4  # prefixo que casa flexão ("rolagem"/"rolar" não; "treina"/"treino" sim): medido em dev/playtest/caminho_do_gm/replay.py
+STEM = 4  # prefixo que casa flexão ("rolagem"/"rolar" não; "treina"/"treino" sim): medido em arquivo/playtest:dev/playtest/caminho_do_gm/replay.py
 
 
 def _terms(text: str) -> list[str]:
@@ -506,7 +506,7 @@ def search(query: str, uid: str | None = None, n: int = 5) -> dict:
 def show(target: str, uid: str | None = None, limit: int = 4000) -> tuple[dict, str]:
     """`engine rules <alvo>`: arquivo#chave ou arquivo §N mostra o bloco; CÓDIGO diz onde se explica; o resto busca;
     sem alvo, o índice inteiro (a palavra do GM pode não casar; o sentido, quem casa é ele: 6 de 15 frases novas
-    acharam pela palavra, dev/playtest/caminho_do_gm/replay.py)."""
+    acharam pela palavra, arquivo/playtest:dev/playtest/caminho_do_gm/replay.py)."""
     target = target.strip()
     if not target:
         entries = index_entries(uid)

@@ -6,7 +6,9 @@
 > Formato: data · campanha/turno · o que aconteceu · o que se esperava ·
 > arquivo suspeito. Todo achado leva a etiqueta de quem o resolve (decisão do
 > autor, 2026-10-31): **[DEV]** (engine, regra, teste: o Dev) ou **[Design]**
-> (condução e narração do Mestre: o Designer responde).
+> (condução e narração do Mestre: o Designer responde). Achado de simulação leva também **SEM_SISTEMA** (falta
+> procedimento para resolver ou gravar a ação) ou **SISTEMA_RASO** (há procedimento, mas o alcance, o custo ou a
+> consequência saem de número ou decisão arbitrária do Mestre); fracasso por dado, oposição ou recurso não é achado.
 >
 > **Aqui só ficam achados abertos.** Achado novo entra no **fim** da lista.
 > O Dev, ao resolver um, tira daqui e põe no topo de `dev/achados_feitos.md`
@@ -16,7 +18,7 @@
 
 > **Série AM-20261111 (auditoria do Codex), decidida com o autor em 12/11.** Feitos: 02, 03, 04, 08, 09 e 10 (leva 144)
 > e 05 (Designer), em `dev/achados_feitos.md`. Seguem abertos: 01 (medir antes, no próximo piloto com check de capacidade
-> falho fora de combate), 06 (vai para `agents/author_profile.json`) e 07 (espera uma liquidação real). O texto original
+> falho fora de combate) e 07 (espera uma liquidação real). O 06 fechou como etiqueta (cabeçalho deste arquivo). O texto original
 > da série está no commit `e0868f5d`.
 
 ### AM-20261111-01 · [DEV] Resultado do teste sem ligação verificável com o desfecho
@@ -35,8 +37,8 @@ outros resultados invertidos; a evidência numérica preservada neste registro �
 conjuração e outros caminhos cujo efeito o engine já calcula. Persistir o texto não atesta sua coerência
 com o dado. Os 100% medem os critérios implementados, não qualidade ou fidelidade integral da cena.
 
-**Evidência reproduzível:** [script](playtest/auditoria_mestre_2026_11_11/reproduzir.py), campo `outcome`
-da [saída](playtest/auditoria_mestre_2026_11_11/evidencias.json). Fixtures temporárias com `strict_rolls`,
+**Evidência reproduzível:** `arquivo/playtest:dev/playtest/auditoria_mestre_2026_11_11/reproduzir.py`, campo `outcome`
+da saída `evidencias.json` na mesma pasta da tag. Fixtures temporárias com `strict_rolls`,
 `review_wants`, `review_bonds` e `roll_temperament` ligados; sem mocks dessas verificações, sem rerrolar
 até obter falha. O script inverte o resultado que sair, por ser uma sonda adversarial.
 **Limite:** prova uma lacuna de cobertura; não prova que um Mestre a explore espontaneamente, nem
@@ -54,43 +56,6 @@ Arquivos: `engine/checks.py#run_check`, `engine/apply_rolls.py`, `engine/apply.p
 **Decisão do autor (12/11): medir antes.** Nas mesas reais, 93 checks e 22 falhas, todas respeitadas na amostra; o jogador
 vê a linha 🎲. Fica aberto até um piloto com check de **capacidade** falho **fora de combate** (o laudo não cobriu esse
 caso). Só se aparecer na prática se desenha a ligação (o Claude a desenha, não vai a recado).
-
-### AM-20261111-06 · [DEV] Cobertura de simulação: identificar ação sem sistema ou com resolução insuficiente
-
-2026-11-11 · **diretriz explícita do autor nesta auditoria**, não alegação de defeito já reproduzido:
-«quero um RPG que seja uma simulação também [...] tudo deve ser possível de fazer dentro desse mundo»,
-emergindo em texto. O autor pediu registrar em achados quando faltar sistema, citando roubo e
-delegação como exemplos. Os casos confirmados devem nascer com evidência, não com a suposição de
-que esses dois sistemas estão ausentes.
-
-**Critério de cobertura:** uma ação coerente com a física, as capacidades e as instituições do mundo
-deve ter caminho para ser tentada, resolvida e persistida, mesmo que o autor não a tenha antecipado
-como comando específico. Menu é sugestão, não catálogo fechado de ações. A ausência de um comando
-especializado não é, sozinha, ausência de sistema se os mecanismos existentes resolvem a ação bem.
-
-**O que registrar nos próximos testes:** intenção do jogador; estado e capacidades pertinentes;
-regra/mecanismo consultado; onde a execução ficou sem procedimento, número, consequência, informação
-ou persistência; o que o Mestre improvisou; efeito que ficou só na prosa, se houver. Separar:
-
-- fracasso legítimo por dado, oposição, recurso, distância ou disponibilidade do mundo;
-- recusa indevida porque o Mestre não reconheceu uma ação permitida ou o caminho já existente;
-- `SEM_SISTEMA`: falta procedimento para resolver/persistir a ação;
-- `SISTEMA_RASO`: há procedimento, mas o alcance, os custos ou as consequências dependem de números
-  e decisões arbitrários do Mestre.
-
-**Aplicação ao piloto:** expandir as entradas para incluir tentativa de roubo e tarefa delegada,
-se a cena oferecer alvos/condições legítimos. A indisponibilidade de substituto para Carla em
-T000003, decidida pelo oráculo, é limitação factual naquele momento; não demonstra falta de sistema
-de delegação. Candidato comportamental novo vai com turno e evidência, separando dado e arbitragem.
-
-**Recomendação do Codex, aberta:** priorizar mecanismos reutilizáveis (intenção, oposição, recursos,
-transferência, prazo, execução autônoma e prestação de resultado), conectados às cinco camadas do
-estado, antes de multiplicar comandos para cada verbo. Testar o ciclo completo: furtar não termina
-em «conseguiu» sem mudar posse e percepção pertinentes; delegar não termina em «aceitou» sem o NPC
-guardar a tarefa e tentar executá-la no tempo do mundo. O conhecimento de cada um continua limitado
-ao que percebeu; um ato oculto não concede reação onisciente. Não tornar todas as ações automáticas
-nem trocar a simulação por um roteiro de punição/recompensa. Medir protocolo e custo cognitivo para
-o Mestre conseguir conduzir essas ações no jogo real.
 
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
@@ -112,7 +77,8 @@ do gasto, e que precisa ser devolvida ou liquidada depois.
 ao prestar contas, conferir despesa efetiva + comissão + devolução contra o depósito e o teto. O
 Mestre precisa continuar capaz de delegar ações comuns sem um motor de ministério obrigatório.
 
-**Evidência:** operações e termos de T000007 no transcript/registro do piloto. A passagem de tempo
+**Evidência:** operações e termos de T000007 no transcript/registro do piloto (tag `arquivo/playtest`, pasta
+`dev/playtest/auditoria_mestre_2026_11_11/`). A passagem de tempo
 final parou às 09:25 diante da consequência do furto, antes da busca agendada para a tarde. O laudo
 independente considera corretos o aceite e a persistência; não classificou ausência de candidato
 antes da hora como `SEM_SISTEMA` nem `SISTEMA_RASO`. A proposta é facilitar consultas e a prestação
@@ -126,3 +92,14 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
+
+### 2026-11-12 · [DEV] SISTEMA_RASO · o grau do equipamento não tem escala
+
+2026-11-12 · revisão do Dev (plano Tensura §3+§4 e auditoria AM-06) · **sem decisão do autor ainda.**
+**Observado:** `rules/combat.json#festival` diz que o equipamento que sobe um grau no despertar «vai na prosa e no effect do
+item (não há escala de grau de item)». O item muda de força só pelo texto que o Mestre escreve no `effect`: o quanto a arma
+melhora, e o que isso faz em dano, CA ou durabilidade, sai da cabeça dele.
+**Esperado:** subir um grau tem efeito medido, como o rank faz na ficha.
+**Para decidir com o autor:** se vale uma escala de grau de item (quantos graus, o que cada um dá, de onde vem no cânone de
+Tensura e de MT) ou se o `effect` em texto basta. Medir antes quantos itens das mesas teriam grau. Não inventar a escala
+sem pesquisar o cânone antes (Tensura gradua os itens; buscar a escala na fonte, não de memória).

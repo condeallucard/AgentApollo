@@ -63,7 +63,7 @@ class RaceTest(SandboxCase):
         self.play(intent={"type": "social.talk"}, mentions=["npc_suri"], narrative="Suri serve a cerveja.")
         # a raça mais comum da demografia do lugar fica sem nome (decisão do autor, 2026-11-03): humano na vila de Asura
         self.play(**dict(self.born("npc_hans"), intent={"type": "social.talk"}, mentions=["npc_hans"], narrative="Hans, uns 40 anos e 1,75 m, acena."))
-        # a ficha criada num turno e vista noutro, sem agent_state (o furo que a simulação jogada achou: dev/playtest/leva71)
+        # a ficha criada num turno e vista noutro, sem agent_state (o furo que a simulação jogada achou: arquivo/playtest:dev/playtest/leva71)
         self.play(**self.born("npc_nadia", race="race_mestico"))
         later = lambda text: dict(intent={"type": "social.talk"}, mentions=["npc_nadia"], narrative=text)  # noqa: E731
         self.assert_refused("RACE_NOT_NARRATED", **later("Nadia acena da porta."))

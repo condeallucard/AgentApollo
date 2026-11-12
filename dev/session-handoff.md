@@ -10,7 +10,7 @@
 
 - **Leva 133 (feita em 2026-11-11): melhoria do Mestre.** `fix`, `ooc`, selo do estado (`STATE_EDITED_OUTSIDE`) e o desejo
   que aparece (`shows`, `desire_line`, `fetish_kind` do dado, `--motive desejo`, `DESIRE_UNSHOWN`, procura com peso 3);
-  registro em `dev/achados_feitos.md`. **Próximo:** remedir com a mesma régua (`git show dfc48bd4:dev/playtest/leva133/mestres.py`
+  registro em `dev/achados_feitos.md`. **Próximo:** remedir com a mesma régua (`git show dfc48bd4:arquivo/playtest:dev/playtest/leva133/mestres.py`
   e `roubo.py`) depois de umas sessões: NPC contra o PC (Claude 12%, Grok Bot 18%, Codex 36%),
   decisões com desejo (dante 5 de 46), sessões com escrita por fora (Claude 24 de 57). Ficaram de fora: o esqueleto do
   turno no `turn new` (ideia 4; medir quais peças faltam nos registros novos) e a coerência com a stance (0 NPCs frias ou

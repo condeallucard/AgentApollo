@@ -91,7 +91,7 @@ class PointerTest(unittest.TestCase):
     def test_every_rule_the_gm_applies_has_a_way_in(self):
         """Leva 111 (recado do DEV DO MESTRE): 98 de 260 chaves de topo não tinham situação no índice nem leitura do engine;
         `engine rules` com "voar em combate", "batalha de exércitos", "contrafeitiço" e "ameaça legítima ao PC do topo"
-        não as achava (dev/playtest/leva111/replay.py: 21 de 50 antes, 50 depois; o controle B, 8 → 17 de 20)."""
+        não as achava (arquivo/playtest:dev/playtest/leva111/replay.py: 21 de 50 antes, 50 depois; o controle B, 8 → 17 de 20)."""
         rd = REPO / "universes/mushoku_tensei/rules"
         rules = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in rd.glob("*.json") if f.name != "index.json"}
         src = "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "engine").glob("*.py"))

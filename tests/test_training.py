@@ -1,4 +1,4 @@
-"""Relógio de treino (rules/progression.json#training_clock; dev/playtest/bench_escala.py P4).
+"""Relógio de treino (rules/progression.json#training_clock; arquivo/playtest:dev/playtest/bench_escala.py P4).
 
 Um teste por semana: d20 + mod (espada: maior de FOR/AGI; magia: INT) + bônus do rank contra CD 10 fixa; a
 folga enche o relógio (falha desconta, piso 0) e o marco fecha em 50·(n+1)². O marco vira +1 atributo ou

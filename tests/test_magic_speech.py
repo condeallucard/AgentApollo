@@ -1,6 +1,6 @@
 """Falar a magia (SM §14: forma, potência, velocidade): o jogador declara o efeito e o engine acha rank e sobrecarga.
 
-Decisões do autor de 2026-10-11 sobre o achado do encantamento (dev/achados_feitos.md; bench dev/playtest/magia_bench.py):
+Decisões do autor de 2026-10-11 sobre o achado do encantamento (dev/achados_feitos.md; bench arquivo/playtest:dev/playtest/magia_bench.py):
 1 rota pelo efeito (--escala) · 2 potência em mana (--mana, maior degrau que cabe) · 3 forma obrigatória · 4 velocidade
 só registro · 5 quem conjura em silêncio encanta por padrão, e encantar o que domina em silêncio é o canto pleno (SM §17)
 · 6 efeito do último rank só de conjurador desse rank (SM §17) · 7 magia mista com CON CD 15; falha = metade da mana.

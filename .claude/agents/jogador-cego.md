@@ -1,6 +1,6 @@
 ---
 name: jogador-cego
-description: Jogador cego do piloto da rodada 3 (dev/playtest/rodada3/programa.md §4). Só o GM de Dev o chama, com a narração e o menu do turno; ele responde como jogador. Nunca usar para outra tarefa.
+description: Jogador cego do piloto da rodada 3 (arquivo/playtest:dev/playtest/rodada3/programa.md §4). Só o GM de Dev o chama, com a narração e o menu do turno; ele responde como jogador. Nunca usar para outra tarefa.
 tools: ToolSearch
 model: opus
 omitClaudeMd: true

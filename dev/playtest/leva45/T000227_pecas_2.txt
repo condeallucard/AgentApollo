@@ -1,1 +1,0 @@
-npc npc_ulrich "Aponta com a bengala, baixo, o terceiro guarda da noite e pede ao Guardião que o leia na troca, antes de qualquer pergunta: o nome não sai alto na frente dos outros" --uses K1364 --perceived @1 --motive i1 --keeps "é o plano dele desde ontem à noite: revistar a porta norte com o Guardião, começando pelo homem que o Emil nomeou"

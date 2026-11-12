@@ -19,12 +19,12 @@
     "escala": "--escala <rank>: o efeito pedido, lido em ranks.json#impact_scale (dano e área), ranks.json#work_scale (obra), magic.json#healing_table (cura) ou o rank do que a barreira barra; o engine escolhe o feitiço no maior rank ≤ min(ficha, escala) e a menor sobrecarga que chega lá (SCALE_OUT_OF_REACH se o tanque não paga)",
     "power": "o cast na disciplina heranca diz qual poder herdado sai (--power \"<nome>\"; obrigatório quando ela tem mais de um, HERITAGE_AMBIGUOUS) e o grava em heritage_power; nas outras disciplinas, --power só quando o feitiço é o poder herdado dela",
     "name_said": {"source": "recado nº 34 do Designer (dante: 3 de 4 usos de poder herdado com o nome em jogo saíram sem ele na boca, T000186, T000189, T000191; o canto nome dava os +10% sem o nome dito); o autor, achado dante T000246 (o nome que o jogador escreveu saiu só com o verso; 31 de 32 casts do PC com voz sem poder gravado)", "rule": "todo cast do PC com voz sai com o nome na boca, como no anime: o nome vem do --nome (o que o jogador escreveu, ou o do feitiço) ou do --power, e sem os dois o cast pede --sem-nome com o motivo (CAST_NO_NAME). O poder herdado de NPC cobra o nome só quando o canto é nome ou a assinatura.gesto tem a palavra 'nome' (origins.json#origins.heritage.signature.gesto). O apply recusa POWER_NAME_UNSAID se o nome não está na narração fora das linhas de procedência (💧 🎲 ⚙️ 🎨 ✨…) e do menu; sem caixa e sem pontuação. Fora: o cast silencioso e o --sem-nome"},
-    "check": "dev/playtest/magia_bench.py: 17 de 20 conjurações reais da klein_caelwyn batem com a escada; os 3 erros eram para cima; a potência nunca era declarada (20 de 20 com ×1)"
+    "check": "arquivo/playtest:dev/playtest/magia_bench.py: 17 de 20 conjurações reais da klein_caelwyn batem com a escada; os 3 erros eram para cima; a potência nunca era declarada (20 de 20 com ×1)"
   },
   "effect_ceiling": {
     "source": "SM §17 ('só escala CONTINENTAL… toma dias reais a um conjurador de rank Deus') e §18 ('lenda regional numa tarde'); decisão do autor de 2026-10-11",
     "rule": "o último rank da escada só sai de conjurador desse rank na disciplina; sobrecarga, canto, método e liberação param no penúltimo",
-    "check": "dev/playtest/magia_bench.py M3: com canto ritual, Física Aplicada e ×5, o Klein chegava a efeito Deus por 100 de mana"
+    "check": "arquivo/playtest:dev/playtest/magia_bench.py M3: com canto ritual, Física Aplicada e ×5, o Klein chegava a efeito Deus por 100 de mana"
   },
   "mana_categories": {
     "source": "SM §18",
@@ -35,7 +35,7 @@
   "maturation_rule": "Adulto ganha eficiência e rank, nunca tanque. Treino precoce é a única expansão. Exceção só por bênção/dádiva registrada (origins.json)",
   "recovery": {"full_sleep": 1.0, "light_rest": 0.25, "source": "SM §18"},
   "depletion": "mana 0 = desmaio imediato, horas inconsciente; em combate, morte provável (SM §18)",
-  "applied_physics": {"source": "SM 5-A (vantagem 5: o MÉTODO — 'calibrar feitiço de fogo pela cor da chama é física aplicada'; erro 31)", "rule": "o Reencarnado declara o princípio físico (temperatura e cor, rotação e penetração, oxigênio e combustão) e o feitiço ganha +1 rank efetivo, como o canto ritual; 1×/cena; nativo nenhum tem", "check": "dev/playtest/bench_escala.py P7: com o tanque inteiro, a Bola de Fogo iniciante do Reencarnado chega a rei e não passa"},
+  "applied_physics": {"source": "SM 5-A (vantagem 5: o MÉTODO — 'calibrar feitiço de fogo pela cor da chama é física aplicada'; erro 31)", "rule": "o Reencarnado declara o princípio físico (temperatura e cor, rotação e penetração, oxigênio e combustão) e o feitiço ganha +1 rank efetivo, como o canto ritual; 1×/cena; nativo nenhum tem", "check": "arquivo/playtest:dev/playtest/bench_escala.py P7: com o tanque inteiro, a Bola de Fogo iniciante do Reencarnado chega a rei e não passa"},
   "overcharge": {
     "source": "SM §18, §34",
     "x2": {"cost_multiplier": 2, "effect": "+75% de dano/escala; a cor muda"},
@@ -43,7 +43,7 @@
     "x5": {"cost_multiplier": 5, "effect": "tratado como 1 rank acima"},
     "x10": {"cost_multiplier": 10, "effect": "evento narrativo, no mínimo 1 rank acima (nunca abaixo do ×5); só tanques Descomunal+; a fama viaja"},
     "effective_rank_scope": "o rank efetivo (sobrecarga, canto, liberação, método) vale em custo, dano e potência; a escala de combate é do rank da ficha, e o efetivo só sobe um degrau no choque de potência pura (ranks.json#scale_resolution.potency; decisão do autor, 2026-10-20)",
-    "beyond_x5": {"rule": "cada ×10 a mais sobre o ×5 = +1 rank (×50 = +2, ×500 = +3)", "source": "SM §35 ('cada rank é ~uma ordem de grandeza') + SM §18 ('sem limite além do próprio tanque')", "check": "dev/playtest/bench_escala.py P7: Bola de Fogo iniciante com tanque de Calamidade fica entre santo e rei ('quarteirões', SM §16)"}
+    "beyond_x5": {"rule": "cada ×10 a mais sobre o ×5 = +1 rank (×50 = +2, ×500 = +3)", "source": "SM §35 ('cada rank é ~uma ordem de grandeza') + SM §18 ('sem limite além do próprio tanque')", "check": "arquivo/playtest:dev/playtest/bench_escala.py P7: Bola de Fogo iniciante com tanque de Calamidade fica entre santo e rei ('quarteirões', SM §16)"}
   },
   "incantation": {
     "source": "SM §17",

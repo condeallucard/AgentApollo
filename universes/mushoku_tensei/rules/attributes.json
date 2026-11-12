@@ -29,7 +29,7 @@
   "derived": {
     "hp_max": {"formula": "10 + 2*mod(VIT efetiva) + 2*marcos_fisicos (o Touki entra pela VIT efetiva: rules/swordsmanship.json#touki)", "source": "SM §6",
                "rank_floor": {"santo": 160, "rei": 300},
-               "rank_floor_note": "rpg_adaptation — PV mínimo da ameaça equivalente (checks.json#threat_dc: A ↔ santo, S ↔ rei; ranks.json#guild_rank_to_rank) pelo maior rank da ficha (disciplina ou espada); acima do último rank listado vale o último. Sem piso, Santo de PV 10 cai com 1,6 feitiços de 2 ranks abaixo (SM §34; dev/playtest/bench_escala.py P6). O PV máximo é a fórmula ou o piso, o que for maior"},
+               "rank_floor_note": "rpg_adaptation — PV mínimo da ameaça equivalente (checks.json#threat_dc: A ↔ santo, S ↔ rei; ranks.json#guild_rank_to_rank) pelo maior rank da ficha (disciplina ou espada); acima do último rank listado vale o último. Sem piso, Santo de PV 10 cai com 1,6 feitiços de 2 ranks abaixo (SM §34; arquivo/playtest:dev/playtest/bench_escala.py P6). O PV máximo é a fórmula ou o piso, o que for maior"},
     "ac": {"formula": "10 + mod(AGI) + armadura + bonus_escola", "source": "SM §6", "traits": "ac de traço soma; ac_max (ver o golpe vindo: olhos, previsão) não soma entre traços, vale o maior (bônus do mesmo tipo não soma, vale o maior: o bônus tipado do Pathfinder 2e) (rpg_adaptation, decisão do autor 2026-10-17)"},
     "initiative": {"formula": "mod(AGI) + bonus_escola", "source": "SM §6"},
     "mana": "por categoria (magic.json), recurso separado",
@@ -53,18 +53,18 @@
   "task_bands": {
     "source": "rpg_interpretation — a CD da tarefa lida como faixa da escala (índice em scale_bands: 0 = gente comum … 6 = além); a mesma ordem da social_dc (SM §35)",
     "casual_if_gap_at_least": 2,
-    "rule": "ator 2+ faixas acima da tarefa = feito casual, sem dado (SM §6: 'teste contra tarefa de faixa inferior = narrativo'); medido em dev/playtest/bench_escala.py P3",
+    "rule": "ator 2+ faixas acima da tarefa = feito casual, sem dado (SM §6: 'teste contra tarefa de faixa inferior = narrativo'); medido em arquivo/playtest:dev/playtest/bench_escala.py P3",
     "social": {"comum": 0, "profissional": 1, "elite_mortal": 2, "santo_mente_treinada": 3, "rei_entidade_menor": 4, "divino": 5},
     "threat": {"F": 0, "E": 0, "D": 1, "C": 2, "B": 2, "A": 3, "S": 4}
   },
   "casual_feats": {
-    "source": "SM §6 — 'atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rpg_adaptation: as imagens ficam na ficha e o check as mostra no feito casual (dev/playtest/bench_escala.py P3)",
+    "source": "SM §6 — 'atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rpg_adaptation: as imagens ficam na ficha e o check as mostra no feito casual (arquivo/playtest:dev/playtest/bench_escala.py P3)",
     "from_band": 3,
     "images": [2, 3],
     "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa"
   },
   "speed_by_band": {
-    "source": "SM §6 — AGI 21–25 corre mais que cavalo; 26–30 o olho comum não acompanha; 31–40 deixa o som para trás. rpg_interpretation: pessoa comum correndo ≈ 7 m/s. Medido em dev/playtest/bench_escala.py P5 (30× reprovou: não deixa o som para trás; 50× passa)",
+    "source": "SM §6 — AGI 21–25 corre mais que cavalo; 26–30 o olho comum não acompanha; 31–40 deixa o som para trás. rpg_interpretation: pessoa comum correndo ≈ 7 m/s. Medido em arquivo/playtest:dev/playtest/bench_escala.py P5 (30× reprovou: não deixa o som para trás; 50× passa)",
     "base_run_m_s": 7,
     "multipliers": [1, 1.25, 1.5, 3, 10, 50, null],
     "beyond": "além da escala: narrar como fenômeno",

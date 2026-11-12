@@ -6,7 +6,7 @@
       "name": "Estilo Deus-Espada",
       "focus": "ofensa pura — velocidade, o primeiro golpe decisivo",
       "mechanics": {"initiative": 2, "damage": 2, "damage_dice_fraction": 0.25, "denies_parry_advantage": true, "ac": -1},
-      "mechanics_source": "rpg_adaptation (SM §19: '+iniciativa, +dano; penalidade defensiva'; SM §20 Golpe da Luz 'mais rápido que reação humana': quem apara um Deus-Espada nunca tem vantagem; o +dano soma 25% dos dados do golpe, porque +2 fixo é 5% de um golpe de Santo — dev/playtest/estilo_bench.py D3c+25%, decisão de 2026-10-12)"
+      "mechanics_source": "rpg_adaptation (SM §19: '+iniciativa, +dano; penalidade defensiva'; SM §20 Golpe da Luz 'mais rápido que reação humana': quem apara um Deus-Espada nunca tem vantagem; o +dano soma 25% dos dados do golpe, porque +2 fixo é 5% de um golpe de Santo — arquivo/playtest:dev/playtest/estilo_bench.py D3c+25%, decisão de 2026-10-12)"
     },
     "deus_agua": {
       "name": "Estilo Deus-Água",

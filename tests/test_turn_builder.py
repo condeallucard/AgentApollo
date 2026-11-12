@@ -74,7 +74,7 @@ class TurnBuilderTest(SandboxCase):
         self.assertIn("os lobos descem pelo vau ao anoitecer", json.dumps(self.load("world/facts.json"), ensure_ascii=False))
 
     def test_defaults_do_not_depend_on_piece_order(self):
-        """Achado do replay (dev/playtest/montador_replay.py): o evento escrito antes do `set scene.location` levava o
+        """Achado do replay (arquivo/playtest:dev/playtest/montador_replay.py): o evento escrito antes do `set scene.location` levava o
         local velho da cena. Os padrões saem no fim do lote: local = o da cena do turno, perceived = os eventos dele."""
         tid, rel = self.new("vou para a mata com Bruno")
         turns.add_pieces(self.c, ['npc npc_bruno "segue Ana até a mata"',

@@ -330,7 +330,7 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     Medido: um evento só, klein 5 e dante 3, quase todos reais; sem filtro nenhum, 63 e 31, quase todos montagem ou recado de
     longe; com o lugar da cena depois do turno nos turnos de vários eventos (a viagem não descarta: o evento da estrada fica
     fora pelo lugar), dante 9 de 144 turnos de cena (a Frida e o Konrad do T000176–T000180 e o Albrecht na guilda, todos em
-    corpo; o Elo do T000181 fica fora) e klein 24 de 161 (dev/playtest/leva102/transcript.md)."""
+    corpo; o Elo do T000181 fica fora) e klein 24 de 161 (arquivo/playtest:dev/playtest/leva102/transcript.md)."""
     events, pc = turn.get("events") or [], c.meta.get("player_character")
     if not events or (len(events) == 1 and any(o.get("file") == c.character_path(pc) and o.get("path") == "location"
                                                for o in turn.get("state_changes") or [])):

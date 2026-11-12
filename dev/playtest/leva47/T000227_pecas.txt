@@ -1,4 +1,0 @@
-set intent.summary "Fechamento da primavera na Casa Silverhawk"
-set resolution "Conta da estação pelo engine: renda menos despesa, e a mesada do herdeiro paga na virada"
-event domain "Na virada para o verão, o intendente do Solar fecha as contas da primavera, paga ao herdeiro os dois ouros da estação e registra a primeira entrega de imposto à Coroa" --actors npc_edric,pc_dante --location loc_solar_silverhawk --importance 3 --extra '{"domain": "dom_silverhawk"}'
-set memory.episodic "Fechamento da primavera na Casa Silverhawk: o intendente paga a Dante os dois ouros da estação."

@@ -1278,7 +1278,7 @@ def _entering_unread(c: Campaign, before: dict, turn: dict, origin: list) -> Non
 
 def entering_lines(c: Campaign, turn: dict) -> list[str]:
     """O 🫂 de quem entra na cena neste turno (scene.present novo): o turn new não o mostrou (achado da simulação,
-    dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
+    arquivo/playtest:dev/playtest/relacoes_sim.py, 2026-10-22). Só as linhas que falam dele; o aviso NPC_MEMORY_IGNORED não o cobra."""
     from .memory import dress_line, npc_head, npc_lines
 
     tscene, here = turn.get("scene") or {}, c.load("scene.json", {})

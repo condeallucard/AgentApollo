@@ -72,7 +72,7 @@ class TablesTest(SandboxCase):
     def test_degrees_of_success(self):
         """Crítico só no 20 natural (padrão d20, combat.json#critical; decisão do autor 2026-10-04, reafirmada 2026-10-10):
         a margem 10+ é a faixa 'com sobra' (checks.json#margin_bands), não crítico. Com vantagem e CA baixa, a margem fazia
-        o Klein critar ~58% contra o Lorenz (dev/playtest/escala_replay.py). Falha crítica simétrica, só no 1 natural
+        o Klein critar ~58% contra o Lorenz (arquivo/playtest:dev/playtest/escala_replay.py). Falha crítica simétrica, só no 1 natural
         (decisão do autor 2026-10-11): margem −10 é falha comum; 0 falhas críticas em 32 rolagens reais."""
         self.assertEqual(R.degree(self.u, 25, 15), "success")
         self.assertEqual(R.degree(self.u, 35, 15), "success")
@@ -305,7 +305,7 @@ class CheckProvenanceTest(SandboxCase):
         self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
 
     def test_margin_band_measures_the_scale(self):
-        """A folga mede a escala (rules/checks.json#margin_bands; dev/playtest/bench_escala.py P1): a margem diz quanto o
+        """A folga mede a escala (rules/checks.json#margin_bands; arquivo/playtest:dev/playtest/bench_escala.py P1): a margem diz quanto o
         sucesso entrega. Ana INT 14 (+2) contra CD 12 rola (mesma faixa da tarefa). Raspando é só 0–1 (decisão do autor,
         2026-10-24)."""
         for die, band in ((10, "raspando"), (11, "raspando"), (12, "limpo"), (20, "com sobra")):

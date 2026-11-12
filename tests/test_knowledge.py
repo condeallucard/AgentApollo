@@ -218,7 +218,7 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("⏳", "\n".join(npc_lines(self.reopen())).split("Bruno (npc_bruno, 20 anos, 1,64 m)")[1].split("\n")[0])
 
     def test_npc_entering_the_scene_is_shown_by_turn_add_and_not_charged(self):
-        """Achado da simulação jogada (2026-10-22, dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
+        """Achado da simulação jogada (2026-10-22, arquivo/playtest:dev/playtest/relacoes_sim.py): quem entra na cena no próprio turno não
         estava no 🫂 do turn new, e o apply cobrava a lembrança dele (NPC_MEMORY_IGNORED) com K que o GM nunca viu. Agora o
         turn add mostra o 🫂 de quem entra, e o aviso vale só para quem o turn new mostrou (o Bruno, no teste acima)."""
         self.play(knowledge_changes=[{"holder": "npc_davi", "item": {"belief": "Ana salvou o irmão de Davi no rio", "about": [PC],

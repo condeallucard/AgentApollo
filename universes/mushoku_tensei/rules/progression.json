@@ -52,7 +52,7 @@
     }
   },
   "training_clock": {
-    "source": "rpg_adaptation — relógio que enche com a folga do teste (Naruto RPG do autor, PROGRESSAO §34), medido em dev/playtest/bench_escala.py P4: a CD subindo por marco cria teto artificial (SM §6 'sem teto artificial'); CD fixa com limiar crescente passa nos 4 critérios (1º marco em ≤ 1 estação; skip de 1 mês dá no máximo 1; nativo de 14 a 21 em ~18 anos; ainda sobe depois de 40)",
+    "source": "rpg_adaptation — relógio que enche com a folga do teste (Naruto RPG do autor, PROGRESSAO §34), medido em arquivo/playtest:dev/playtest/bench_escala.py P4: a CD subindo por marco cria teto artificial (SM §6 'sem teto artificial'); CD fixa com limiar crescente passa nos 4 critérios (1º marco em ≤ 1 estação; skip de 1 mês dá no máximo 1; nativo de 14 a 21 em ~18 anos; ainda sobe depois de 40)",
     "rule": "1 teste por semana (engine train): d20 + mod do atributo da arte + bônus do rank nela (ranks.json#attack_bonus) contra CD fixa; a folga soma no progresso (falha desconta, piso 0); ao chegar ao limiar o marco fecha, o progresso zera e o marco fica pendente; sem teto de calendário",
     "dc": 10,
     "threshold_base": 50,
