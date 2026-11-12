@@ -269,6 +269,38 @@ class TemperamentTest(SandboxCase):
         self.apply_pending()
         self.assertNotIn("temperament", self.reopen().character("npc_gerda")["profile"])
 
+    def test_close_kin_of_the_pc_never_rolls_and_desire_with_him_is_refused(self):
+        """Leva 147 (a Rainha Isolde da don_asura, decisão do autor): mãe, irmã, prima de 1º grau não rolam gosto, interesse
+        nem temperamento; a prima de 2º grau rola. Cena de desejo do PC com a mãe recusa CONTENT_KIN; o autor libera por
+        profile.kin_romance."""
+        mae = character("npc_mae", name="Isolde")
+        mae["profile"]["kin_of_pc"] = "mae"
+        self.assertFalse([t for t in self.born("npc_mae", mae, seq(4, 70))["temperament"] if "npc_mae" in t])
+        self.apply_pending()
+        c = self.reopen()
+        ch = c.character("npc_mae")
+        self.assertNotIn("temperament", ch["profile"])
+        self.assertIsNone(oracle.desire_roll(c, "npc_mae", ch, draw=False))
+        self.assertIsNone(oracle.interest_roll(c, "npc_mae", ch, draw=False))
+        longe = character("npc_prima", name="Greta")
+        longe["profile"]["kin_of_pc"] = "prima_segunda"
+        self.assertTrue([t for t in self.born("npc_prima", longe, seq(4, 70))["temperament"] if "npc_prima" in t])
+        self.apply_pending()
+        from engine.apply_narrative import _check_mentions_and_content
+        from engine.errors import Report
+
+        def kin_errors():
+            rep = Report()
+            _check_mentions_and_content(self.reopen(), {"intent": {"actor": PC, "targets": ["npc_mae"]},
+                                                        "content_flags": ["intimidade"], "narrative": "", "events": []}, rep)
+            return [e for e in rep.errors if e["code"] == "CONTENT_KIN"]
+
+        self.assertEqual(len(kin_errors()), 1)
+        c = self.reopen()
+        ch = c.character("npc_mae")
+        ch["profile"]["kin_romance"] = True
+        c.write_now("entities/characters/npc_mae.json", ch)
+        self.assertEqual(kin_errors(), [])
     def test_the_man_who_rolls_gets_the_masculine_labels(self):
         """Decisão do autor, 2026-11-09: para homem sai tímido, e não tímida. Com o PC que deseja homens, o 🌹 e o 🫂 dizem o
         rótulo no gênero da ficha; o id gravado é o mesmo."""

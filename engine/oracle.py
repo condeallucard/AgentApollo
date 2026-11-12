@@ -70,7 +70,7 @@ def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | Non
     {}: rolaria e ainda não rolou (draw=False, o apply só confere: tudo ou nada)."""
     desire = pc_desire(c)
     if not desire or ch.get("kind") != "npc" or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
-            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
+            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
         return None
     done = next((r for r in dice_mod.read_log(c.root).values() if r.get("kind") == "desire" and r.get("npc") == npc), None)
     if done or not draw:
@@ -108,7 +108,7 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
     desire, pc = pc_desire(c), c.meta.get("player_character")
     if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
             or (ch.get("profile") or {}).get("sex") not in (desire.get("attracted_to") or []) \
-            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0]:
+            or not R.romance_eligible(c.universe, ch, c.age_of(ch))[0] or R.kin_of_pc(c.universe, ch):
         return None
     rule = c.universe.rules("social")["npc_interest"]
     order = list(rule["meaning"])[::-1]  # do nem_nota ao quer: a ordem da regra
@@ -161,7 +161,7 @@ def temperament_applies(c: Campaign, ch: dict) -> bool:
     desire = pc_desire(c) or {}
     return ch.get("kind") == "npc" and not ch.get("stub") and ch.get("monster") is None and not ch.get("clone_of") \
             and ch.get("status") != "dead" and (ch.get("profile") or {}).get("sex") in (desire.get("attracted_to") or []) \
-            and R.romance_eligible(c.universe, ch, c.age_of(ch))[0]
+            and R.romance_eligible(c.universe, ch, c.age_of(ch))[0] and not R.kin_of_pc(c.universe, ch)
 
 
 def grammatical_gender(prof: dict) -> str | None:

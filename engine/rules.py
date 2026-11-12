@@ -678,6 +678,15 @@ def race_said(u: Universe, race_id: str, text: str) -> bool:
     return any(re.search(rf"(?<![\w-]){re.escape(w)}(?![\w-])", prose, re.I) for w in race_words(u, race_id))
 
 
+def kin_of_pc(u: Universe, character: dict) -> str | None:
+    """O parentesco próximo com o PC (rules/social.json#kinship): mãe, irmã, tia, prima de 1º grau… não têm romance com ele,
+    nem dado de gosto ou interesse; com os outros, sim. None: não é parente próximo, ou o autor liberou (kin_romance)."""
+    prof = character.get("profile") or {}
+    kin = prof.get("kin_of_pc")
+    close = (u.rules("social").get("kinship") or {}).get("close") or []
+    return kin if kin in close and not prof.get("kin_romance") else None
+
+
 def romance_eligible(u: Universe, character: dict, age: int | None) -> tuple[bool, str]:
     """Política de conteúdo: só adultos, de corpo adulto, de raça sem aparência infantil."""
     profile = character.get("profile", {})

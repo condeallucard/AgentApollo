@@ -285,6 +285,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   novo quando o vínculo com o PC sobe, e nunca desce; quem quer ou segura e decide em cena com o PC sem `--motive desejo`
   ganha `DESIRE_UNSHOWN`, já na 1ª decisão sem guarda, na 3ª com guarda), `profile.desire_only_pc` (true: o temperamento,
   o fetiche e o desejo dela são só com o PC; o 🫂 o diz), `profile.fetish_kind` (o tipo do dado; o do autor pode ser lista),
+  `profile.kin_of_pc` (o parentesco com o PC: `mae`, `irma`, `prima`… da lista `rules/social.json#kinship.close` não rolam
+  gosto, interesse nem temperamento, e desejo com o PC recusa `CONTENT_KIN`; `prima_segunda`, `parente_afim` rolam;
+  `profile.kin_romance: true` é a liberação do autor, por meta.retcon),
   `profile.desire_line` (toda NPC com temperamento: como ele aparece nela, concreto, pelo
   `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`; `TEMPERAMENT_LINE`),
   `profile.fetish_kind` (o tipo do fetiche, só do dado do engine: `npc_temperament.fetishes`, `FETISH_ROLL_OVERRIDE`;

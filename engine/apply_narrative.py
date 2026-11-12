@@ -711,6 +711,11 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             if not ok:
                 rep.error("CONTENT_POLICY", f"{'conteúdo romântico' if desire else 'corpo exposto'} com {who}: {why} (policies/content.md)")
                 continue
+            kin = R.kin_of_pc(c.universe, ch)
+            if desire and kin and c.meta.get("player_character") in people:
+                rep.error("CONTENT_KIN", f"{who} é {kin} do PC: com ele, só família (rules/social.json#kinship; o autor libera "
+                                         f"por meta.retcon com profile.kin_romance)")
+                continue
             prof = ch.get("profile") or {}
             if ch.get("kind") != "npc":
                 continue

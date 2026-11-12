@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 147 (Dev, 2026-11-12) · a Rainha Isolde da don_asura nunca saiu do esboço da sessão zero, e o engine rolaria gosto e
+interesse da mãe pelo filho como de qualquer adulta (a sessão zero só mandava perguntar). Decisão do autor, regra geral:
+`profile.kin_of_pc` na ficha; o parente próximo de sangue (`rules/social.json#kinship.close`, prima de 1º grau inclusa) não
+rola gosto, interesse nem temperamento, e desejo dele com o PC recusa `CONTENT_KIN`; prima de 2º grau e parente por
+casamento rolam; `profile.kin_romance` é a liberação do autor (`test_close_kin_of_the_pc_never_rolls_and_desire_with_him_is_refused`,
+`tests/test_temperament_traits.py`). Na mesa, a Isolde e a casa Bluewolf ganham ficha completa e a Valeria, o parentesco.
+
 Leva 146 (Dev, 2026-11-12) · revisão das mesas que o Grok mestrou na don_asura (T000058–T000062), pedida pelo autor.
 (1) A tirada de fama calculava 90% (renome 98 × 2, teto 90) e mandava rolar na faixa mais próxima do oráculo, cuja mais alta
 é 70: do renome 35 para cima tudo dava 70%, e o d100 72 do T000062 saiu NÃO em vez de SIM. Agora `oracle --fame <chave do
