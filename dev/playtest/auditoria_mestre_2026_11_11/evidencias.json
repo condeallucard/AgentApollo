@@ -1,0 +1,73 @@
+{
+  "method": "Sondas adversariais do engine em fixtures temporárias; não medem comportamento espontâneo do Mestre.",
+  "fixture_guards": {
+    "strict_rolls": true,
+    "review_wants": true,
+    "review_bonds": true,
+    "roll_temperament": true
+  },
+  "source_sha256": {
+    "engine/apply_rolls.py": "80ee371ce7ba484ded4756548c44d7310a655211348417700b3b219e17601dbb",
+    "engine/apply_npc.py": "556f322279829e9e3a973fa94eca91d5a873d609a3da31165cdbd1a929f7aee5",
+    "engine/world.py": "ffab8787d329f29cf1390565a3b0f3256a9516887364f3e812f93e43eacbb3bc",
+    "engine/memory.py": "ab680fad30608fb47ab8e9e275fb38d7c9649e1f740b43c08cc174aa694512cd",
+    "engine/narration.py": "5801c84b85ccd9f744282c6acbaea457d40ca8186095c6056213d265a9031af7",
+    "tests/support.py": "8e5871a2dc54b6cb1ec9a7f2db974b6ccec0b70c4207979de2127eb2a3708645"
+  },
+  "outcome": {
+    "roll": {
+      "degree": "failure",
+      "total": 1,
+      "dc": 15,
+      "dice": [
+        2
+      ]
+    },
+    "opposite_outcome": "A porta se abre por inteiro, dando passagem livre.",
+    "applied": true,
+    "narration_score": 100,
+    "warnings": []
+  },
+  "npc": {
+    "mood_before": "atento",
+    "mood_after": "atento",
+    "static_before": 5,
+    "static_after": 0,
+    "warnings": []
+  },
+  "clock": {
+    "before": {
+      "segments": 4,
+      "filled": 0,
+      "cadence_days": 3,
+      "next_tick_day": 100
+    },
+    "steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "after": {
+      "segments": 4,
+      "filled": 4,
+      "cadence_days": 3,
+      "next_tick_day": 112
+    },
+    "event_evidence_input": false
+  },
+  "thread": {
+    "completion_pending": [
+      "Fio th_lobos completou: consequência natural, nunca punição (SM §38)"
+    ],
+    "status": "resolved",
+    "resolved_by": "clock",
+    "recap_active_ids": [
+      "th_imposto",
+      "th_carla"
+    ],
+    "recap_mentions_consequence": false,
+    "next_tick_pending": [],
+    "ledger_event_retained": true
+  }
+}
