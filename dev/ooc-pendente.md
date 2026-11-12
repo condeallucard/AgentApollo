@@ -1,13 +1,14 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
-## don_asura: levas 138 e 139, o Sábio como no anime (entregue ao autor em 11/11)
+## don_asura: levas 138 a 140, o Sábio como no anime (entregue ao autor em 11/11)
 
 ```
-OOC: Levas 138 e 139 no engine. Sem retcon de evento. O Grande Sábio agora é como no anime.
+OOC: Levas 138 a 140 no engine. Sem retcon de evento. O Grande Sábio agora é como no anime.
 Forma: voz dentro da cabeça do Don, sem corpo nem lugar na cena. A janela da análise (o hexágono) aparece só às vezes: na análise grande, na evolução e na Pergunta Sim/Não importante. O Dev já gravou isso no T000043 (profile.appearance); não refaça. O turn new não traz mais a régua 🌌 dele, e ele saiu do aviso de quem fecha a cena.
 Proativo: o turn new mostra «🧠 Grande Sábio fala agora, sem pedido» quando há gente nova que ele não analisou, técnica vista, dano no Don, alguém hostil em cena ou luta começando. Diga isso na prosa, com os rótulos dele: Informe:, Análise concluída:, Resposta:, Pergunta: … Sim / Não, Sugestão:, Confirmado., Negativo. Sem a fala dele, o apply recusa (SAGE_SILENT); para ele calar com motivo: set sage_quiet "<porquê>". Na cena íntima ele cala sozinho.
 Fala do mundo, nunca da mesa: ficha, marco, estágio ou ancorado na fala dele são recusados (SAGE_META). Negue pelo motivo no mundo («Energia insuficiente para a evolução»).
 Menu: não traga opção que pede a ele o que ele faz sozinho (analisar, ler, cruzar, avaliar, medir, reconhecer); é recusada (SAGE_MENU). Conversar com ele sobre outra coisa vale. Quando há algo a adquirir, a Pergunta Sim/Não dele vira opção.
+Aprende tudo (leva 140; o Dev já ligou no traço grande_sabio do Don no T000044, não refaça): magia ou técnica que o Don vê entra na hora em abilities.heritage com anchor grande_sabio e stage total, sem treino; o 📖 do turn new diz isso, e o grimório com treino não vale para ele. A arte de quem ele viu (rank de espada ou de disciplina) sobe até a do visto com reason copia:<id>; de quem ele nunca viu é recusada (COPY_UNSEEN), acima do visto também (COPY_ABOVE). Resistência: o tipo de dano que fere o Don (corte, impacto, perfuração, fogo, água, vento, terra…) o attack grava sozinho e, dali em diante, ele fere pela metade; o Sábio diz «Informe: resistência a <tipo> adquirida». Veneno, doença, dor e controle você grava à mão, no turno em que feriram (set pc_don abilities.traits[id=grande_sabio].resisted …, stage resistencia); a Anulação só vem no Festival.
 Siga a mesa de onde está; sirva o menu em aberto igual.
 ```
 
