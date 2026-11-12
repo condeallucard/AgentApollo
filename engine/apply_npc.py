@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import re
 
 from . import rules as R
@@ -31,10 +32,10 @@ def _appeared_before(c: Campaign, npc: str, turn_id: str) -> bool:
 NPC_WANT = ("mood", "intentions", "plan", "goals", "trajectory")  # o que o NPC quer (rules/social.json#npc_in_scene)
 
 
-def npc_moved(turn: dict, d: dict) -> bool:
+def npc_moved(turn: dict, d: dict, before: dict | None = None) -> bool:
     """A decisão mudou o que o NPC quer: na própria decisão (--agent-state) ou por op no agent state dele."""
     rel = f"agent_state/{d.get('npc')}.json"
-    return any(k in NPC_WANT for k in d.get("agent_state") or {}) or any(
+    return any(k in NPC_WANT and (before is None or v != before.get(k)) for k, v in (d.get("agent_state") or {}).items()) or any(
         o.get("file") == rel and (o.get("op") == "create" or re.split(r"[.\[]", str(o.get("path") or ""))[0] in NPC_WANT)
         for o in turn.get("state_changes", []) or [])
 
@@ -174,6 +175,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
                 state["stance_vs_pc"] = {"line": d["stance"], "text": line, "turn": turn["turn"], "day": end_abs}
             elif d["stance"] == "admira" and c.meta.get("player_character") in present:
                 state.pop("stance_vs_pc", None)  # a admiração voltada ao PC, depois, encerra a reação (recado nº 35)
+        prior = copy.deepcopy({k: state.get(k) for k in NPC_WANT})
         if isinstance(d.get("agent_state"), dict):
             upd = dict(d["agent_state"])
             if isinstance(upd.get("reflections"), list):  # reflexão é histórico: acrescenta
@@ -189,7 +191,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
         if static_after:
             before = int(state.get("static_decisions") or 0)
-            still = not npc_moved(turn, d)
+            still = not npc_moved(turn, d, prior)
             if still and not d.get("keeps") and before >= static_after:
                 # decisão do autor, 2026-10-23: aviso, não recusa; ficar parado é decisão do NPC, e a recusa
                 # convidava a inventar movimento para calar o apply (klein 75 de 79 paradas depois de 3; dante 0)

@@ -463,7 +463,7 @@ def depth(c: Campaign, last: int | None = None) -> dict:
     """Profundidade do mundo, a régua das duas mesas a cada leva:
     decisão de NPC que cita o que ele sabe e que muda o que ele quer, oráculo por turno, eventos sem o PC
     e a maior sequência de decisões paradas por NPC. Só turnos de cena (fora meta./creation.)."""
-    from .apply_npc import npc_moved
+    from .apply_npc import NPC_WANT, npc_moved
     from .knowledge import knowledge_ids
 
     scenes = sorted((t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"
@@ -474,17 +474,21 @@ def depth(c: Campaign, last: int | None = None) -> dict:
     decisions = cited = moved = 0
     run: dict[str, int] = {}
     longest: dict[str, int] = {}
+    wants: dict[str, dict] = {}
     for t in scenes:
         for d in t.get("npc_decisions") or []:
             npc = d.get("npc")
             decisions += 1
             known.setdefault(npc, knowledge_ids(c, npc))
             cited += any(k in known[npc] for k in d.get("uses_knowledge") or [])  # citação válida: o K é dele
-            if npc_moved(t, d):
+            if npc_moved(t, d, wants.get(npc)):
                 moved, run[npc] = moved + 1, 0
             else:
                 run[npc] = run.get(npc, 0) + 1
                 longest[npc] = max(longest.get(npc, 0), run[npc])
+            upd = {k: v for k, v in (d.get("agent_state") or {}).items() if k in NPC_WANT}
+            if upd:
+                wants.setdefault(npc, {}).update(upd)
     offstage = [e["turn"] for rel in c.listdir("events") for e in c.load(rel).get("events", [])
                 if e.get("turn") in ids and pc not in (e.get("actors") or []) + (e.get("witnesses") or [])]
     gap = widest = 0  # cadência: seis eventos num turno só não são um mundo que anda (klein T000213)

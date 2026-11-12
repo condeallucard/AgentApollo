@@ -333,6 +333,38 @@ class KnowledgeTest(SandboxCase):
         self.assertNotIn("NPC_STATIC", [w["code"] for w in res["warnings"]])  # a intenção mudou por op também conta
         self.assertEqual(self.load("agent_state/npc_bruno.json")["static_decisions"], 0)
 
+    def test_repeated_mood_stays_static_but_changes_ops_and_keeps_reset(self):
+        """AM-20261111-03: repetir valor não move o NPC; mudança exata, op e keeps preservam seus efeitos."""
+        rel = "agent_state/npc_bruno.json"
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": []}
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("world", "set", rel, "mood", "atento"), op("world", "set", rel, "static_decisions", 2)])
+        res = self.play(npc_decisions=[dict(dec, agent_state={"mood": "atento"})])
+        self.assertEqual(self.load(rel)["static_decisions"], 3)
+        self.assertIn("NPC_STATIC", [w["code"] for w in res["warnings"]])
+        self.play(npc_decisions=[dict(dec, agent_state={"mood": "desconfiado"})])
+        self.assertEqual(self.load(rel)["static_decisions"], 0)
+        self.play(npc_decisions=[dict(dec, agent_state={"mood": "calmo"}), dict(dec, agent_state={"mood": "calmo"})])
+        self.assertEqual(self.load(rel)["static_decisions"], 1)  # a segunda vê o estado já atualizado pela primeira
+        self.play(npc_decisions=[dict(dec, agent_state={"mood": "calmo"})],
+                  state_changes=[op("world", "set", rel, "mood", "calmo")])
+        self.assertEqual(self.load(rel)["static_decisions"], 0)  # op continua contando mesmo com valor igual
+        self.play(npc_decisions=[dec, dict(dec, keeps="continua calmo porque não viu ameaça")])
+        self.assertEqual(self.load(rel)["static_decisions"], 0)
+
+    def test_depth_counts_repeated_mood_once_within_the_window(self):
+        """AM-20261111-03: depth compara os valores vistos por NPC, só dentro da janela pedida."""
+        from engine.narration import depth
+
+        dec = {"npc": "npc_bruno", "decision": "acena para Ana", "uses_knowledge": [], "perceived": [],
+               "agent_state": {"mood": "atento"}}
+        self.play(npc_decisions=[dec])
+        self.play(npc_decisions=[dec])
+        report = depth(self.reopen())
+        self.assertEqual((report["decisions"], report["moved"]), (2, 1))
+        self.assertIn(("npc_bruno", 1), report["static_streaks"])
+        self.assertEqual(depth(self.reopen(), last=1)["moved"], 1)  # sem estado anterior na janela: comportamento legado
+
     def test_npc_reacts_only_to_what_it_perceived(self):
         event = {"type": "social", "summary": "Ana xinga o prefeito em voz baixa", "actors": [PC], "location": "loc_vila",
                  "witnesses": ["npc_bruno"], "importance": 2}

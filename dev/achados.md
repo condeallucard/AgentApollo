@@ -127,35 +127,6 @@ expira**, que o recap mostra até um evento ou decisão o quitar com `--fulfills
 **Não fazer:** não reabrir nem editar o evento `clock`; não mudar como o relógio enche; não bloquear a próxima ação nem
 criar recusa; não criar comando, side quest ou exigência de o PC testemunhar; não mexer nos agendados comuns.
 
-### AM-20261111-03 · [DEV] Regravar o mesmo humor conta como movimento de NPC (leva 144, Codex)
-
-**Problema:** `engine/apply_npc.py#npc_moved` conta como movimento qualquer chave de `NPC_WANT` (`mood`, `intentions`,
-`plan`, `goals`, `trajectory`) presente no `agent_state` da decisão, mesmo com o valor igual ao atual. Bruno com
-`mood: atento` e `static_decisions: 5` regrava `atento` e o contador vai a 0 sem aviso (sonda, campo `npc`). Na dante,
-8 de 500 movimentos eram regravação igual.
-
-**Mudança (só isto):**
-1. `npc_moved(turn, d, before=None)`: com `before` (um dict com o estado do NPC antes desta decisão), uma chave de
-   `NPC_WANT` no `d["agent_state"]` só conta se o valor for **diferente** de `before.get(chave)`. Sem `before`, o
-   comportamento de hoje. A parte das ops (`state_changes` no `agent_state/<npc>.json`) **não muda**: op continua
-   contando como movimento.
-2. No apply (o bloco das decisões em `apply_npc.py`, onde se faz `state = c.load_copy(rel, …)` e depois
-   `state.update(upd)`): guarde `prior = copy.deepcopy({k: state.get(k) for k in NPC_WANT})` **antes** do
-   `state.update(upd)` e chame `npc_moved(turn, d, prior)` no cálculo de `still`. Duas decisões do mesmo NPC no mesmo
-   turno: a segunda compara com o estado depois da primeira (é o que o `load_copy`/stage já dá; confira).
-3. `engine/narration.py#depth`: mantenha, por NPC, os últimos valores de `NPC_WANT` vistos nas decisões anteriores da
-   janela (do `agent_state` de cada decisão) e passe como `before`; NPC sem valor anterior na janela usa `before=None`.
-
-**Testes** (em `tests/test_knowledge.py`, perto de `test_npc_static_warns_until_mood_intention_or_plan_moves`):
-- repetir o mesmo `mood` não zera `static_decisions` e, no limite, dá `NPC_STATIC`;
-- mudar o `mood` zera;
-- op `set` no `agent_state/<npc>.json` (`mood`) no mesmo turno zera, como hoje;
-- `keeps` continua zerando como hoje;
-- `depth` não conta como `moved` a segunda decisão com o mesmo `mood`.
-
-**Não fazer:** não transformar o aviso em recusa; não exigir mudança a cada conversa; não comparar texto «parecido»
-(só igualdade exata); não mexer no `keeps`.
-
 ### AM-20261111-04 · [DEV] Cadência de relógio × «segmento é conquista concreta» (leva 144, Codex: só texto)
 
 **Problema:** `universes/mushoku_tensei/policies/gm_conduct.md` §3 diz que o segmento enche só por conquista concreta,
