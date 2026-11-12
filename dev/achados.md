@@ -178,8 +178,8 @@ mas `engine/world.py#_advance` enche pela cadência (`cadence_days`), como docum
 ```
 
 Depois, `grep -rn "progresso concreto" gm/ agents/ .agents/skills/ universes/mushoku_tensei/policies/ docs/` e diga na
-resposta final se algum outro texto ainda contradiz o novo (**não** edite `design/`: o `design/BIBLIA.md` §4 «enche quando
-o poder faz algo» é do Designer, e o Claude leva a ele).
+resposta final se algum outro texto ainda contradiz o novo (**não** edite `design/`: o `design/BIBLIA.md` §1.3 já foi
+alinhado).
 
 **Testes:** nenhum (só texto). **Não fazer:** não mudar `world.py`, a cadência nem os testes do tick; não criar tipo de
 relógio.
