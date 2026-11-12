@@ -38,6 +38,7 @@ def check(c, turn: dict, rep, originals: dict) -> None:
     after = c.load(GEN, None)
     before = originals.get(GEN) if GEN in originals else after
     sheets = [r for r in originals if r.startswith("entities/characters/")]
+    _lend(c, rep, originals, sheets, after)
     if after is None:
         for rel in sheets:  # o traço do nome sem a árvore
             _mismatch(c, rep, rel, set(), None)
@@ -93,6 +94,37 @@ def check(c, turn: dict, rep, originals: dict) -> None:
         if edge and edge.get("attitude") == "hostile":
             rep.error("GENEALOGY_BETRAYAL", f"{m} está na Genealogia de {head} e fica hostil a ele: o laço é a lealdade — discorda, "
                                             f"recusa e opina, mas não age contra {head}; para sair, {head} o tira de named ({RULE})")
+
+
+LEND = "fornece:"
+LEND_RULE = "rules/combat.json#outside_powers.steals_power.lends_power"
+KINDS = (("traits", "id"), ("techniques", "name"), ("heritage", "name"))
+
+
+def _lend(c, rep, originals: dict, sheets: list[str], tree) -> None:
+    """Receber e Fornecer: o que entra com source fornece:<quem dá> vem de quem tem traço com mechanics.lends_power, para um
+    nomeado da árvore dele, e é poder que ele tem (LEND_OUTSIDE, LEND_UNKNOWN; rules/combat.json#outside_powers.steals_power
+    .lends_power). Retomar é tirar por op."""
+    u = c.universe
+    for rel in sheets:
+        before = (originals.get(rel) or {}).get("abilities") or {}
+        after = (c.load(rel, {}) or {}).get("abilities") or {}
+        cid = rel.rsplit("/", 1)[-1][:-5]
+        for kind, key in KINDS:
+            old = {x.get(key) for x in before.get(kind) or [] if isinstance(x, dict)}
+            for x in after.get(kind) or []:
+                src = str(x.get("source") or "") if isinstance(x, dict) else ""
+                if not src.startswith(LEND) or x.get(key) in old:
+                    continue
+                giver = src[len(LEND):].strip()
+                gch = c.character(giver)
+                ok_tree = (tree or {}).get("head") == giver and cid in members(tree)
+                if not gch or not trait_with(u, gch, "lends_power")[0] or not ok_tree:
+                    rep.error("LEND_OUTSIDE", f"{rel}: {x.get(key)} com source {src}: só de quem tem traço com mechanics.lends_power "
+                                              f"(a Gula) para um nomeado da árvore dele ({GEN}#named; {LEND_RULE})")
+                elif x.get(key) not in {y.get(key) for y in (gch.get("abilities") or {}).get(kind) or [] if isinstance(y, dict)}:
+                    rep.error("LEND_UNKNOWN", f"{rel}: {x.get(key)} com source {src}: {giver} não tem esse poder em abilities.{kind} "
+                                              f"para dar ({LEND_RULE})")
 
 
 def _format(c, rep, head, named: dict, groups: dict) -> None:

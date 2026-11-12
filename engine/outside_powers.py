@@ -544,8 +544,26 @@ def check_steal(c, turn: dict, rep, originals: dict) -> None:
                                     f"{', '.join(sorted(taken)) or 'nada'}; posto (source {STEAL}{target}): {', '.join(sorted(given)) or 'nada'} "
                                     f"(rules/combat.json#outside_powers.steals_power)")
         mine = R.discipline_rank(u, h_before or {}, disc) if disc else top_rank(u, h_before)
+        if R.trait_mechanics(u, power).get("steals_above"):  # a Gula: sem teto de rank, mas o vivo resiste até vencido
+            _check_predation(c, turn, rep, power, holder, target, t_before)
+            continue
         for k in sorted(taken):
             label, rank = before_p[k]
             if rank and (not mine or u.rank_index(rank) > u.rank_index(mine)):
                 rep.error("STEAL_ABOVE", f"{power.get('name')}: {label} de {target} é {rank}, acima de {mine or 'nada'} de {holder} — "
                                          f"toma só o de rank igual ou menor (rules/combat.json#outside_powers.steals_power)")
+
+
+def _check_predation(c, turn: dict, rep, power: dict, holder: str, target: str, t_before: dict | None) -> None:
+    """Sem teto de rank, o vivo inteiro resiste: só morto, vencido (PV 0 ou uma condição de subdued) ou consentindo
+    (rules/combat.json#outside_powers.steals_power.steals_above; plano Tensura §4)."""
+    rule = rules(c.universe).get("steals_power") or {}
+    t = t_before or {}
+    held = {x.get("id") for x in t.get("conditions") or [] if isinstance(x, dict)}
+    down = t.get("status") == "dead" or int(((t.get("stats") or {}).get("hp") or {}).get("current", 1)) <= 0 or \
+        held & set(rule.get("subdued") or [])
+    agreed = any(d.get("npc") == target and d.get("consent") for d in turn.get("npc_decisions") or [])
+    if not down and not agreed:
+        rep.error("PREDATION_RESISTED", f"{power.get('name')}: {target} está de pé e resiste — {holder} devora o que já morreu, quem "
+                                        f"caiu (PV 0; {', '.join(rule.get('subdued') or [])}) ou quem consente (npc_decisions[] de "
+                                        f"{target} com consent: true) (rules/combat.json#outside_powers.steals_power.steals_above)")

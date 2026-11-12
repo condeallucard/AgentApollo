@@ -460,13 +460,17 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   está no knowledge do portador: `COPY_UNSEEN`), `names` (nomeia: `world/genealogy.json`; `NAME_UNWANTED`, `NAME_COST`,
   `NAME_NO_TRAIT`, `GENEALOGY_FORMAT`, `GENEALOGY_ORPHAN`, `GENEALOGY_MISMATCH`, `GENEALOGY_UNSEEN`, `GENEALOGY_BETRAYAL`), `form`
   (`{name, ac?, speed_band?}`, só com a condição `{id: forma, source: forma:<traço>}`; `FORM_NO_TRAIT`), o traço novo com
-  `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`) e
+  `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`), `awakens` (o
+  Festival: a condição `{id: dormindo, source: festival:<E…>}` com `since_day` do engine, por `marco:<maior|supremo>:` ou
+  `stats.souls` consumidas; o despertar tudo ou nada; `FESTIVAL_DOOR`, `FESTIVAL_EARLY`, `FESTIVAL_INCOMPLETE`,
+  `FESTIVAL_GIFT_MISSING`; `stats.souls` só pelas mortes do turno, reason `almas:<E…>`: `SOULS_UNSEEN`), `steals_above` e
+  `lends_power` (a Gula: `PREDATION_RESISTED`; source `fornece:<portador>` só na árvore: `LEND_OUTSIDE`, `LEND_UNKNOWN`) e
   `limits[] = {id, means, condition|kills|touch, only?}`: a condição `contido` ou a morte só com reason
   `limite:<quem>:<traço>:<limite>`, e quem age tem o knowledge item com `limit:
   "<portador>:<traço>:<limite>"` (só `witnessed` com event, `told` de quem sabe ou `canon` no portador e
   no PC: `LIMIT_FACT_SOURCE`, `LIMIT_UNKNOWN`, `LIMIT_ONLY`).
 - `abilities.traits[].stage` (bênção que cresce): sobe 1 por recompensa
-  `bencao_melhoria` com `item` = id do traço (`BLESSING_STAGE`).
+  `bencao_melhoria` com `item` = id do traço, ou 1 no despertar do Festival (`BLESSING_STAGE`).
 - `config.patron.revealed_to = [{id, marco: "<medio|…>:<o que aconteceu>"}]`:
   quem o jogador escolheu deixar ver o patrono (`PATRON_REVEAL`); fora dele,
   evento em que o patrono age com outra testemunha é `PATRON_HIDDEN`.

@@ -21,7 +21,7 @@ from .domain import check_seasons
 from .sm_rules import check_reward_overdue, check_rewards
 from .magic import check_casts
 from . import grimoire
-from . import genealogy
+from . import festival, genealogy
 from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
@@ -240,6 +240,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     outside.check_clones(c, turn, rep, original_docs)
     outside.check_steal(c, turn, rep, original_docs)
     genealogy.check(c, turn, rep, original_docs)
+    festival.check(c, turn, rep, original_docs)
     _check_file_invariants(c, turn, rep, original_docs)
 
     # tempo (o relógio do fim do turno data eventos e conhecimento)

@@ -10,6 +10,7 @@ import re
 from typing import Callable
 
 from . import dice as dice_mod
+from . import festival
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
@@ -387,7 +388,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         prov.append(line)
         mode = _with_adv(mode, tmech)
     form_t, form = R.form_of(u, tgt)
-    if form_t and int(form.get("ac") or 0):  # as escamas valem só na forma (rules/combat.json#outside_powers.form)
+    if form_t and int(form.get("ac") or 0) and not festival.sleep_of(tgt):  # as escamas valem só na forma (rules/combat.json#outside_powers.form)
         ac += int(form["ac"])
         prov.append(f"{form_t.get('name')}: {target} na {form.get('name') or 'forma'}, CA {int(form['ac']):+d} "
                     f"(rules/combat.json#outside_powers.form)")
@@ -580,6 +581,8 @@ def _barrier_of(u, target: str, tgt: dict, prov: list[str]) -> tuple[str | None,
     off = [(t.get("name"), sorted(held & set(R.trait_mechanics(u, t).get("barrier_off_when") or [])))
            for t in (tgt.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)]
     off = [(name, conds) for name, conds in off if conds]
+    if brank and festival.sleep_of(tgt):  # na Iniciação nem as defesas valem (rules/combat.json#outside_powers.festival)
+        off = [("o sono do Festival", ["dormindo"])]
     if brank and off:  # a maldição escolhida desliga a barreira numa situação definida (origins.json#…always_on_barrier.off_when)
         prov.append(f"barreira de {target} desligada: {off[0][0]} ({', '.join(off[0][1])}; mechanics.barrier_off_when)")
         brank = None
@@ -660,10 +663,11 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     Milagre volta) e o ☠️. ``factor`` (M, N): a potência do feitiço, ⌈dano × M/N⌉, o mesmo roll:<ids>*M/N do apply.
     Devolve os ids das rolagens de dano."""
     u = c.universe
-    adapt_t, _ = outside.trait_with(u, tgt, "adapts_to_sources")
+    bare = festival.sleep_of(tgt) is not None  # na Iniciação nem as defesas valem (rules/combat.json#outside_powers.festival)
+    adapt_t, _ = (None, None) if bare else outside.trait_with(u, tgt, "adapts_to_sources")
     halved = bool(adapt_t) and source in {a.get("source") for a in adapt_t.get("adapted") or [] if isinstance(a, dict)}
     den = int((outside.rules(u).get("adapts_to_sources") or {}).get("factor_den", 2)) if halved else 1
-    res_t, _ = outside.trait_with(u, tgt, "learns_resistance")  # o tipo que já feriu, o Sábio analisou (plano Tensura §1.1)
+    res_t, _ = (None, None) if bare else outside.trait_with(u, tgt, "learns_resistance")  # o tipo que já feriu, o Sábio analisou (plano Tensura §1.1)
     res_rule = outside.rules(u).get("learns_resistance") or {}
     rtype = outside.damage_type(u, source) if res_t else None
     stage = next((r.get("stage") for r in (res_t or {}).get("resisted") or [] if isinstance(r, dict) and r.get("type") == rtype), None)

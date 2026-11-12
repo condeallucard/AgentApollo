@@ -183,6 +183,12 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
         e.get("to") == pc_id and e.get("attitude") == "hostile" for e in (c.load(f"relationships/{p}.json", {}) or {}).get("edges") or [])]
     if hostile:
         out.append({"cue": "hostil", "who": hostile})
+    if trait_with(c.universe, c.character(pc_id), "steals_power")[0]:  # o que caiu em cena, o Predador pode devorar (plano Tensura §4)
+        # só o morto e o que caiu a 0 PV: quem dorme na cama ao lado não é presa (o subdued vale no apply, não no cue)
+        fallen = [p for p in present if p not in (pc_id, pid) and p not in (told.get("devoravel") or []) and (ch := c.character(p))
+                  and (ch.get("status") == "dead" or int(((ch.get("stats") or {}).get("hp") or {}).get("current", 1)) <= 0)]
+        if fallen:
+            out.append({"cue": "devoravel", "who": fallen})
     enc = c.load("world/encounter.json", {}) or {}
     if enc.get("active") and enc.get("id") not in (told.get("luta") or []):
         out.append({"cue": "luta", "who": [enc.get("id")]})

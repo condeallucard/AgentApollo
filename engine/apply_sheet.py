@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 
+from . import festival
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
@@ -164,11 +165,13 @@ def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict)
         if not rel.startswith("entities/characters/") or not isinstance(before, dict):
             continue
         old = {t.get("id"): t.get("stage") for t in (before.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
+        # o despertar conta como a recompensa de cada estágio que sobe (rules/combat.json#outside_powers.festival)
+        woke = int(festival.sleep_of(before) is not None and festival.sleep_of(c.load(rel, {})) is None)
         for t in (c.load(rel, {}).get("abilities") or {}).get("traits", []) or []:
             if not isinstance(t, dict) or t.get("id") not in old or not isinstance(t.get("stage"), int):
                 continue
             rise = t["stage"] - int(old[t["id"]] or 1)
-            if rise > grants.count(t["id"]):
+            if rise > grants.count(t["id"]) + woke:
                 rep.error("BLESSING_STAGE", f"{rel}: {t['id']} sobe {rise} estágio(s) com {grants.count(t['id'])} recompensa(s) "
                                             f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
 

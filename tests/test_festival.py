@@ -1,0 +1,207 @@
+"""O Festival da Colheita, as almas e a Gula (plano Tensura §3 e §4; decisões do autor 2026-11-11). Regra do sistema, opt-in
+da ficha (rules/combat.json#outside_powers.festival, souls e steals_power.steals_above/lends_power):
+
+- a Iniciação só por uma porta (FESTIVAL_DOOR), o despertar depois dos dias (FESTIVAL_EARLY), tudo ou nada
+  (FESTIVAL_INCOMPLETE), com o Presente pela árvore (FESTIVAL_GIFT_MISSING); no sono, nem as defesas valem;
+- as almas só pelas mortes do turno (SOULS_UNSEEN);
+- a Gula sem teto de rank, mas o vivo resiste (PREDATION_RESISTED); Receber e Fornecer só na árvore (LEND_OUTSIDE, LEND_UNKNOWN).
+"""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from support import PC, SandboxCase, character, create, op
+
+from engine import combat, grimoire
+from engine.genealogy import GEN
+from test_dadiva_viva import GiftBase
+
+F = lambda cid: f"entities/characters/{cid}.json"  # noqa: E731
+DAY = 1440
+PRED = {"id": "predador", "kind": "dom", "name": "Predador", "effect": "devora", "mechanics": {"steals_power": True, "awakens": True}}
+SABIO = {"id": "sabio", "kind": "dom", "name": "Sábio", "effect": "analisa",
+         "mechanics": {"learns_resistance": True}, "resisted": [{"type": "fogo", "stage": "resistencia", "turn": "T000001"}]}
+SLEEP = {"id": "dormindo", "source": "festival:E"}
+LORDE = {"id": "lorde", "kind": "supreme", "name": "Lorde Demônio Verdadeiro", "source": "festival:E",
+         "effect": "forma de vida espiritual", "mechanics": {"revives_at_zero": True}}
+DOM = {"id": "dom_do_alvo", "kind": "dom", "name": "Preto", "effect": "o poder dele", "narrative_only": True}
+RUI = "npc_rui_f"
+MARCO = "marco:maior:teste"
+
+
+def deep(x):
+    return json.loads(json.dumps(x))
+
+
+class FestivalBase(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("rules", "append", F(PC), "abilities.traits", deep(PRED), reason="retcon:teste"),
+            op("rules", "append", F(PC), "abilities.traits", deep(SABIO), reason="retcon:teste"),
+            op("rules", "set", F(PC), "stats.souls", 0, reason="retcon:teste")])
+
+    def initiate(self, **extra):
+        self.play(state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP), reason=MARCO)], **extra)
+
+    def awaken(self, *, gula=True, lorde=True, mana=True, anula=True, more=()):
+        mx = self.char()["stats"]["mana"]["max"]
+        ops = [op("rules", "remove", F(PC), "conditions[id=dormindo]", None, reason="festival:E")]
+        if gula:
+            ops.append(op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True},
+                          reason="festival:E"))
+        if lorde:
+            ops.append(op("rules", "append", F(PC), "abilities.traits", deep(LORDE), reason="festival:E"))
+        if mana:
+            ops.append(op("rules", "inc", F(PC), "stats.mana.max", 2 * mx, reason="trait:lorde"))
+        if anula:
+            ops.append(op("rules", "set", F(PC), "abilities.traits[id=sabio].resisted",
+                          [{"type": "fogo", "stage": "anulacao", "turn": "T000001"}], reason="festival:E"))
+        return ops + list(more)
+
+
+class FestivalTest(FestivalBase):
+    def test_initiation_needs_a_door(self):
+        self.assert_refused("FESTIVAL_DOOR", state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP))])
+        self.initiate()
+        sleep = next(x for x in self.char()["conditions"] if x["id"] == "dormindo")
+        self.assertEqual(sleep["since_day"], self.load("world/clock.json")["absolute_day"])
+
+    def test_souls_door_consumes_them(self):
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", F(PC), "stats.souls", 10000, reason="retcon:teste")])
+        enter = op("rules", "append", F(PC), "conditions", dict(SLEEP))
+        self.assert_refused("FESTIVAL_DOOR", state_changes=[enter])  # tem, mas não consome
+        self.play(state_changes=[enter, op("rules", "inc", F(PC), "stats.souls", -10000, reason="festival:E")])
+        self.assertEqual(self.char()["stats"]["souls"], 0)
+
+    def test_only_who_awakens(self):
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"awakens": False})])
+        self.assert_refused("FESTIVAL_DOOR", state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP), reason=MARCO)])
+
+    def test_awakening_after_the_days_and_whole(self):
+        self.initiate()
+        self.assert_refused("FESTIVAL_EARLY", state_changes=self.awaken())
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(gula=False))
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(anula=False))
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(lorde=False, mana=False))
+        mx = self.char()["stats"]["mana"]["max"]
+        self.play(time={"advance_minutes": 3 * DAY}, state_changes=self.awaken())
+        ch = self.char()
+        self.assertEqual(ch["stats"]["mana"]["max"], 3 * mx)
+        self.assertNotIn("dormindo", [x["id"] for x in ch["conditions"]])
+
+    def test_the_awakening_pays_one_stage(self):
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 1,
+                                                                     reason="retcon:teste")])
+        self.assert_refused("BLESSING_STAGE", state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2)])
+        self.initiate()
+        self.play(time={"advance_minutes": 3 * DAY},
+                  state_changes=self.awaken(more=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2, reason="festival:E")]))
+
+    def test_the_gift_goes_down_the_tree(self):
+        tree = {"head": PC, "named": [{"id": "npc_bruno", "name": "Rigur", "by": PC, "event": "E", "bond": "pleno"}],
+                "groups": [{"id": "g_lobos", "leader": "npc_bruno", "count": 30, "kind": "lobos", "form": "lobo", "bond": "pleno", "event": "E"}]}
+        nome = {"id": "nome", "kind": "dom", "name": "Rigur", "source": f"nome:{PC}", "effect": "o nome", "mechanics": {"FOR": 1}}
+        self.play(intent={"type": "meta.retcon"}, state_changes=[create("world", GEN, tree),
+                                                                 op("rules", "append", F("npc_bruno"), "abilities.traits", nome)])
+        self.initiate()
+        gift = op("rules", "append", F("npc_bruno"), "abilities.traits",
+                  {"id": "presente", "kind": "major", "name": "Presente", "source": "presente:E", "effect": "o que ele quis", "narrative_only": True})
+        form = op("world", "set", GEN, "groups[id=g_lobos].form", "lobo tempestade")
+        later = {"time": {"advance_minutes": 3 * DAY}}
+        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, state_changes=self.awaken(more=[form]))
+        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, state_changes=self.awaken(more=[gift]))
+        self.play(**later, state_changes=self.awaken(more=[gift, form]))
+
+    def test_asleep_no_defense_holds(self):
+        fator = {"id": "fator", "kind": "supreme", "name": "Fator", "effect": "escamas", "mechanics": {"form": {"name": "dracônico", "ac": 6}}}
+        rui = character(RUI, name="Rui", hp=60, attrs={"FOR": 18}, sword_rank="rei",
+                        carried=[{"id": "item_espada_rui", "name": "espada", "qty": 1, "weight_kg": 1, "value_copper": 100, "weapon": "espada"}])
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("world", F(RUI), rui),
+                                                                  op("rules", "append", F(PC), "abilities.traits", fator),
+                                                                  op("rules", "append", F(PC), "conditions", {"id": "forma", "source": "forma:fator"})])
+        enc = {"active": True, "round": 1, "order": [RUI, PC],
+               "participants": [{"id": RUI, "side": "rival", "initiative": 10}, {"id": PC, "side": "grupo", "initiative": 5}]}
+        self.play(intent={"type": "combat.start"}, state_changes=[create("world", "world/encounter.json", enc)])
+        line = combat.run_attack(self.reopen(), RUI, PC, weapon="espada", rng=lambda s: min(s, 10))["line"]
+        self.assertIn("dracônico, CA +6", line)
+        self.initiate()
+        line = combat.run_attack(self.reopen(), RUI, PC, weapon="espada", rng=lambda s: min(s, 10))["line"]
+        self.assertNotIn("dracônico, CA +6", line)
+
+
+class SoulsTest(FestivalBase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("world", F(RUI), character(RUI, name="Rui", sword_rank="santo"))])
+
+    def kill(self, souls, actors=(PC,)):
+        return dict(state_changes=[op("rules", "set", F(RUI), "status", "dead"),
+                                   op("rules", "inc", F(PC), "stats.souls", souls, reason="almas:E")],
+                    events=[{"type": "combat", "summary": "Ana mata Rui", "actors": list(actors), "witnesses": [], "importance": 4}])
+
+    def test_souls_only_from_the_dead_of_the_turn(self):
+        self.assert_refused("SOULS_UNSEEN", state_changes=[op("rules", "inc", F(PC), "stats.souls", 5, reason="almas:E")])
+        self.assert_refused("SOULS_UNSEEN", **self.kill(10001))  # santo, o 4º rank: 1 × 10⁴
+        self.assert_refused("SOULS_UNSEEN", **self.kill(10000, actors=("npc_carla",)))
+        self.play(**self.kill(10000))
+        self.assertEqual(self.char()["stats"]["souls"], 10000)
+
+
+class GulaTest(SandboxCase):
+    def setUp(self) -> None:
+        super().setUp()
+        gula = deep(PRED)
+        gula["mechanics"].update(steals_above=True, lends_power=True)
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            op("rules", "append", F(PC), "abilities.traits", gula),
+            create("world", F(RUI), character(RUI, name="Rui", hp=40, sword_rank="imperial", traits=[dict(DOM)]))])
+
+    def devour(self, **extra):
+        return dict(intent={"type": "combat.attack"}, state_changes=[
+            op("rules", "remove", F(RUI), "abilities.traits[id=dom_do_alvo]", None, reason=f"sankt_altar:{PC}"),
+            op("rules", "append", F(PC), "abilities.traits", dict(DOM, source=f"sankt_altar:{RUI}"), reason=f"sankt_altar:{RUI}")], **extra)
+
+    def test_above_rank_but_only_the_fallen(self):
+        self.assert_refused("PREDATION_RESISTED", **self.devour())
+        self.play(intent={"type": "combat.attack"}, state_changes=[op("rules", "set", F(RUI), "stats.hp.current", 0)])
+        self.play(**self.devour())  # imperial acima do PC sem rank: a Gula não tem teto
+        self.assertIn("dom_do_alvo", [t["id"] for t in self.char()["abilities"]["traits"]])
+
+    def test_consent_lets_it_devour(self):
+        self.play(**self.devour(npc_decisions=[{"npc": RUI, "decision": "se entrega", "consent": True, "uses_knowledge": []}]))
+
+
+    def test_lend_only_inside_the_tree(self):
+        mine = {"id": "golpe", "kind": "dom", "name": "Golpe", "effect": "o golpe do PC", "narrative_only": True}
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "append", F(PC), "abilities.traits", mine)])
+        lend = op("rules", "append", F("npc_bruno"), "abilities.traits", dict(mine, source=f"fornece:{PC}"))
+        self.assert_refused("LEND_OUTSIDE", state_changes=[lend])
+        nome = {"id": "nome", "kind": "dom", "name": "Rigur", "source": f"nome:{PC}", "effect": "o nome", "mechanics": {"FOR": 1}}
+        tree = {"head": PC, "named": [{"id": "npc_bruno", "name": "Rigur", "by": PC, "event": "E", "bond": "pleno"}], "groups": []}
+        self.play(intent={"type": "meta.retcon"}, state_changes=[create("world", GEN, tree),
+                                                                 op("rules", "append", F("npc_bruno"), "abilities.traits", nome)])
+        self.assert_refused("LEND_UNKNOWN", state_changes=[op("rules", "append", F("npc_bruno"), "abilities.traits",
+                                                              {**mine, "id": "outro", "source": f"fornece:{PC}"})])
+        self.play(state_changes=[lend])
+        self.play(state_changes=[op("rules", "remove", F("npc_bruno"), "abilities.traits[id=golpe]", None)])  # retoma quando quer
+
+
+class DevourCueTest(GiftBase):
+    def test_the_sage_asks_to_devour_only_the_fallen(self):
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            op("rules", "append", F(PC), "abilities.traits", deep(PRED)),
+            create("world", F(RUI), character(RUI, name="Rui", hp=40)),
+            op("rules", "append", F("npc_bruno"), "conditions", {"id": "dormindo", "source": "a noite"})])
+        self.play(scene={"present": [PC, RUI, "npc_bruno"]}, knowledge_changes=[
+            {"holder": "npc_patrono", "item": {"belief": "Rui, analisado", "about": [RUI], "source": "deduced"}}])
+        self.assertNotIn("devoravel", [q["cue"] for q in grimoire.sage_cues(self.reopen(), None)])  # quem dorme não é presa
+        self.play(intent={"type": "combat.attack"}, state_changes=[op("rules", "set", F(RUI), "stats.hp.current", 0)])
+        self.assertIn({"cue": "devoravel", "who": [RUI]}, grimoire.sage_cues(self.reopen(), None))
+
+
+if __name__ == "__main__":
+    unittest.main()
