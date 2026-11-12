@@ -4,11 +4,11 @@
   "name": "Fator Dragão",
   "source": "analise:item_dragao_vermelho",
   "stage": 1,
-  "effect": "o Grande Sábio analisou a carcaça do Dragão Vermelho ancião no Estômago e o corpo do Don guarda o que fazia dele dragão. Estágio 1: o corpo dracônico quando ele quer (escamas vermelho-escuras nos braços, no peito e nas costas; asas de couro vermelho que rasgam a camisa nas omoplatas), e na forma o fogo dele é o do dragão, no rank da disciplina fogo. É de um dragão deste mundo, não de um Dragão Verdadeiro: nenhum parentesco, nenhum laço com o Deus Dragão. Estágio 2, no Festival: a Forma de Dragão inteira e a Percepção Universal; estágio 3, num marco supremo: a escala do Dragão Verdadeiro (regra imposta não o afeta)",
+  "effect": "o Grande Sábio analisou a carcaça do Dragão Vermelho ancião no Estômago e o corpo do Don guarda o que fazia dele dragão. Estágio 1: o corpo dracônico quando ele quer (escamas vermelho-escuras nos braços, no peito e nas costas; asas de couro vermelho que rasgam a camisa nas omoplatas), e na forma o fogo dele é o do dragão, no rank da disciplina fogo. É de um dragão deste mundo, não de um Dragão Verdadeiro: nenhum parentesco, nenhum laço com o Deus Dragão. As escamas sobem com o Fator: CA +6 no estágio 1, +8 no estágio 2 (no Festival: a Forma de Dragão inteira e a Percepção Universal) e +10 no estágio 3 (num marco supremo: a escala do Dragão Verdadeiro, o topo do mundo de Tensura; regra imposta não o afeta)",
   "mechanics": {
     "form": {
       "name": "corpo dracônico",
-      "ac": 4,
+      "ac": 6,
       "speed_band": 1
     }
   },
