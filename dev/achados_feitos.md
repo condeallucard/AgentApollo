@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 148 (Dev, 2026-11-12) · três achados do fim da leva 147, decididos com o autor pelo pop-up.
+(1) don_asura T000065, o SIM excepcional do interesse como obsessão: a premissa «a chance é pequena» só vale no CAR baixo;
+no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das duas mesas). O autor escolheu a fatia do excepcional comum do oráculo
+(d100 ≤ chance/5, 14% no topo): obcecada, lida do dado enquanto a ficha diz 'quer', procura o PC em toda iniciativa (o lance
+é sempre `procura_pc`), e o 💞 e o cartão da cena dizem «obcecada» (`rules/social.json#npc_interest.obsession`,
+`test_the_exceptional_of_the_common_oracle_is_obsession`, `tests/test_npc_interest.py`). Nas mesas, sem retcon: 7 de 10
+(dante: Liesel, Klara, Gunda, Magda; don: Vivienne, Mila, Ingrid); Greta, Flora e Anna ficam 'quer' (o texto da ficha fica).
+(2) dante_silbern, a Espada de Reishi: o cânone (Bleach cap. 511, contra o Yamamoto) é o corte rumo ao céu, o Sankt Bogen
+acima, a flecha que crava no chão e vira a espada larga. Retcon do autor no T000270 (`f35894aa`: effect, assinatura e
+combat_style). A regra geral não precisou de nada: `gesto` e `antecipacao` da assinatura já dão a arma que nasce de outra técnica.
+(3) SISTEMA_RASO do grau de equipamento: fechado sem escala, decisão do autor. Medido: 25 itens nas mesas, 4 armas comuns,
+nenhum mágico; o cânone de Tensura gradua por EP (Normal → Deus), que o engine não tem. Volta quando uma mesa tiver item
+que suba de grau de verdade, com o caso real para medir.
+
 Leva 147 (Dev, 2026-11-12) · a Rainha Isolde da don_asura nunca saiu do esboço da sessão zero, e o engine rolaria gosto e
 interesse da mãe pelo filho como de qualquer adulta (a sessão zero só mandava perguntar). Decisão do autor, regra geral:
 `profile.kin_of_pc` na ficha; o parente próximo de sangue (`rules/social.json#kinship.close`, prima de 1º grau inclusa) não

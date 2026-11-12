@@ -143,7 +143,10 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             line += f"\n{worn}"
         prof, pc = ch.get("profile") or {}, c.meta.get("player_character")
         if pc in present:  # o que ela sente e pensa do PC (recado nº 35 do Designer; rules/social.json#npc_interest)
+            from .oracle import obsessed
+
             seen = {"quer": "quer o PC", "segura": "quer o PC, e algo a segura", "nota": "nota o PC"}.get(prof.get("pc_interest"))
+            seen = f"{seen}, obcecada" if obsessed(c, cid) else seen  # rules/social.json#npc_interest.obsession
             stance = prof.get("stance") if isinstance(prof.get("stance"), dict) else {}
             traj = st.get("trajectory") if isinstance(st.get("trajectory"), dict) else {}
             bits = ([seen] if seen else []) + [f"{w} {stance[k]}" for k, w in (("admira", "admira"), ("nao_suporta", "não suporta"),

@@ -154,6 +154,33 @@ class InterestTest(SandboxCase):
         self.assertIn("procura_pc", [m for m, _ in initiative_moves(c, "npc_lia")])
         self.assertIn("npc_lia", [n for n, _ in initiative_due(c, c.today() + 5, 0)])
 
+    def test_the_exceptional_of_the_common_oracle_is_obsession(self):
+        """Decisão do autor (2026-11-12, pop-up, leva 148): obcecada é o 'quer' na fatia do excepcional comum do oráculo
+        (d100 ≤ chance/checks.json#oracle.exceptional_fraction); a fatia a mais do CAR alto fica 'quer'. A obcecada procura
+        o PC em toda iniciativa. Medido: CAR 30+ dá 35% de 'quer' (10 de 24 nas mesas); na fatia comum, 7 de 10."""
+        from engine.oracle import obsessed
+        from engine.world import initiative_move
+
+        self.want(26)  # provável 70%, fração 3: 'quer' até 23; o excepcional comum, até 14
+        for cid, value in (("npc_lia", 14), ("npc_ana", 15)):
+            line = self.born(cid, value, more=[["op", "create", f"agent_state/{cid}", json.dumps(
+                {"npc": cid, "trajectory": {"procura": "cruzar com ele na fonte", "evita": "dizer", "oferece": "pão quente"}})]])
+            self.assertIn("→ quer", line)
+            self.assertEqual("obcecada" in line, cid == "npc_lia", line)
+            self.apply_pending()
+        c = self.reopen()
+        self.assertEqual((obsessed(c, "npc_lia"), obsessed(c, "npc_ana")), (True, False))
+        picks = {npc: set() for npc in ("npc_lia", "npc_ana")}
+        for day in range(1, 30):  # o sorteio é pelo md5 do dia: a obcecada não sorteia
+            for npc in picks:
+                self.play(state_changes=[op("gm", "set", f"agent_state/{npc}.json", "next_initiative", {"day": day})])
+                picks[npc].add(initiative_move(self.reopen(), npc)[0])
+        self.assertEqual(picks["npc_lia"], {"procura_pc"})
+        self.assertGreater(len(picks["npc_ana"]), 1)
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("gm", "set", "entities/characters/npc_lia.json", "profile.pc_interest",
+                                                                    "nota", reason="retcon:autor:como a mesa mostrou")])
+        self.assertFalse(obsessed(self.reopen(), "npc_lia"))  # a troca do autor vence o dado
+
 
 class StanceTest(SandboxCase):
     def test_new_sheet_needs_a_stance(self):

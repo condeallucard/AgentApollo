@@ -138,6 +138,20 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
                                         **({"before": last["reading"]} if last else {})})
 
 
+def obsession_roll(c: Campaign, r: dict | None) -> bool:
+    """O dado do interesse na fatia do excepcional comum do oráculo (rules/social.json#npc_interest.obsession)."""
+    frac = int(R.oracle_rules(c.universe).get("exceptional_fraction", 5))
+    return bool(r) and r.get("answer") == "SIM (excepcional)" and int(r["total"]) <= max(1, int(r["chance"]) // frac)
+
+
+def obsessed(c: Campaign, npc: str) -> bool:
+    """A obcecada: o último dado do interesse dela na fatia, e só enquanto a ficha diz 'quer' (a troca do autor vence o dado)."""
+    if ((c.character(npc) or {}).get("profile") or {}).get("pc_interest") != "quer":
+        return False
+    return obsession_roll(c, next((x for x in reversed(list(dice_mod.read_log(c.root).values()))
+                                   if x.get("kind") == "interest" and x.get("npc") == npc), None))
+
+
 def intimate_history(c: Campaign, npc: str) -> bool:
     """Já teve cena íntima gravada: content_participants de turno aplicado com intimidade ou sexual (recado nº 38 D9)."""
     for rel in c.listdir("turns"):

@@ -138,6 +138,7 @@
       {"min": 30, "likelihood": "provavel", "exceptional_fraction": 2}
     ],
     "chance_note": "pelo CAR efetivo do PC; os min são os de attributes.json#scale_bands (abaixo de 8, sem faixa: quase_impossivel, decisão do Designer, 2026-11-08). A fração do 'age' no topo (4 e 3) é só desta regra e não muda o oráculo. Sandbox do Designer (design/pesquisa/interesse-npc.md, 100 mil rolagens por faixa): age 2%, 6%, 10%, 14%, 17%, 23%. A faixa 30 (fração 2, 35% de quer) é decisão do autor, 2026-11-11 (pop-up: o CAR 34 da don_asura valia o mesmo que 26); fica no 30 que ele escolheu, não no 31 da escala",
+    "obsession": {"source": "decisão do autor, 2026-11-12 (pop-up, leva 148; don_asura T000065: «se os SIM excepcionais fossem mais obcecados»). Medido: no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das mesas); na fatia comum, 7 de 10", "rule": "o 'quer' cujo d100 cai no excepcional comum do oráculo (≤ chance/checks.json#oracle.exceptional_fraction) é obsessão; a fatia a mais do CAR alto fica 'quer'. Lido do dado, enquanto a ficha diz 'quer'", "line": "obcecada: pensa nele a toda hora e o procura em toda iniciativa (o lance é sempre procura_pc)"},
     "reading": {"SIM (excepcional)": "quer", "SIM, mas": "segura", "SIM": "nota", "NÃO, mas": "nem_nota", "NÃO": "nem_nota", "NÃO (excepcional)": "nem_nota"},
     "meaning": {"quer": "quer o PC: apaixonada ou quer a noite, e a personalidade decide qual e como; trajectory.procura no turno do dado",
                 "segura": "quer, e algo a segura: trajectory.evita diz o quê, pelo estado",

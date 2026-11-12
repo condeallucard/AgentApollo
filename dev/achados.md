@@ -92,30 +92,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### 2026-11-12 · [DEV] SISTEMA_RASO · o grau do equipamento não tem escala
-
-2026-11-12 · revisão do Dev (plano Tensura §3+§4 e auditoria AM-06) · **sem decisão do autor ainda.**
-**Observado:** `rules/combat.json#festival` diz que o equipamento que sobe um grau no despertar «vai na prosa e no effect do
-item (não há escala de grau de item)». O item muda de força só pelo texto que o Mestre escreve no `effect`: o quanto a arma
-melhora, e o que isso faz em dano, CA ou durabilidade, sai da cabeça dele.
-**Esperado:** subir um grau tem efeito medido, como o rank faz na ficha.
-**Para decidir com o autor:** se vale uma escala de grau de item (quantos graus, o que cada um dá, de onde vem no cânone de
-Tensura e de MT) ou se o `effect` em texto basta. Medir antes quantos itens das mesas teriam grau. Não inventar a escala
-sem pesquisar o cânone antes (Tensura gradua os itens; buscar a escala na fonte, não de memória).
-
-### 2026-11-12 · don_asura T000065 · [DEV] O SIM excepcional do interesse é obsessão (proposta do autor)
-
-O autor, na criação da casa Bluewolf: «seria interessante se os SIM excepcionais fossem mais obcecados, já que a chance é
-pequena». Hoje o 💞 SIM (excepcional) cai no mesmo «quer» do SIM (`rules/social.json#npc_interest`). Na mesa, a obsessão
-foi escrita à mão na `personality` da Ingrid e da Anna. Esperado: decidir com o autor se vira grau próprio (o «quer» com
-obsessão: procura o PC no turno do dado e a cada iniciativa) para toda mesa. Arquivo: `rules/social.json#npc_interest`,
-`engine/oracle.py#interest_roll`.
-
-### 2026-11-12 · dante_silbern · [DEV] A Espada de Reishi do Yhwach sai de um Sankt Bogen grande (correção do autor)
-
-Hoje a ficha diz que a Espada Larga de Reishi «nasce na mão quando ele quer» (`pc_dante.json`: `profile.combat_style` e a
-técnica «Espada Larga de Reishi», `assinatura`). O autor: «geralmente a arma de Reishi do Yhwach sai de um Sankt Bogen
-grande, e a flecha acaba virando a arma; é assim que a Espada de Reishi aparece». Esperado: pesquisar a cena no cânone de
-Bleach (memória: cânone se pesquisa) e corrigir a assinatura e o combat_style por retcon do autor na dante; ver se a regra
-de assinatura (`rules/origins.json#signature`) precisa de algo geral (arma que nasce de outra técnica).

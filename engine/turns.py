@@ -568,6 +568,7 @@ def interest_ops(c: Campaign, turn: dict) -> None:
 def interest_lines(c: Campaign, turn: dict) -> list[str]:
     """O 💞 do turno: o dado do interesse de cada NPC que o turno grava, com o que a leitura pede."""
     from .dice import read_log
+    from .oracle import obsession_roll
 
     rule = c.universe.rules("social").get("npc_interest") or {}
     log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "interest"}
@@ -580,8 +581,9 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
             frac = f", fração {r['exceptional_fraction']}" if r.get("exceptional_fraction") else ""
             again = f"o vínculo subiu a {r['bond']}, rola de novo (era {r['before']}); " if r.get("before") else ""
             kept = f" (o dado deu {r['rolled']}; o interesse não desce)" if r.get("rolled", r["reading"]) != r["reading"] else ""
+            obs = f"; {rule['obsession']['line']}" if r["reading"] == "quer" and obsession_roll(c, r) and rule.get("obsession") else ""
             out.append(f"💞 {npc}: interesse pelo PC ({again}CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "
-                       f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}"
+                       f"{r['answer']} → {r['reading']}{kept}: {(rule.get('meaning') or {}).get(r['reading'], '')}{obs}"
                        + ("; na ficha antiga, é o que já existia e não se mostrou: revela-se daqui em diante, sem retcon"
                           if o.get("op") != "create" and not r.get("before") else ""))
     return out

@@ -553,8 +553,13 @@ def initiative_move(c: Campaign, npc: str, away: bool = False) -> tuple[str, str
     """O lance da iniciativa fora de cena, sorteado pelos pesos (rules/social.json#npc_initiative.moves) entre os que o estado
     do NPC sustenta. Fixo por NPC e data da iniciativa (md5), como a fase: o mesmo lance até o GM agir. (lance, linha)
     O lance que contraria o que o NPC quer cede ao próximo da lista (decisão do autor, 2026-10-23)."""
+    from .oracle import obsessed
+
     weights = move_weights(c, npc)
     moves = initiative_moves(c, npc, away)
+    seek = next((m for m in moves if m[0] == "procura_pc"), None)
+    if seek and obsessed(c, npc):  # a obcecada não sorteia (rules/social.json#npc_interest.obsession)
+        return seek
     pool = [m for m in moves for _ in range(int(weights.get(m[0], 1)))]
     if not pool:
         return NOTHING
