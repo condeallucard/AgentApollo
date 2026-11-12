@@ -1,0 +1,68 @@
+{
+  "turn": "T000043",
+  "session": "S0001",
+  "base_revision": 42,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "OOC: decisão do autor (11/11, plano Tensura §0): o Sábio é quase só voz, e a forma aparece às vezes como o pop-up do anime",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: decisão do autor (11/11, plano Tensura §0): o Sábio é quase só voz, e a forma aparece às vezes como o pop-up do anime"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: decisão do autor (11/11, plano Tensura §0): o Sábio é quase só voz, e a forma aparece às vezes como o pop-up do anime",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.appearance",
+      "value": "Uma voz dentro da cabeça do Don, que só ele ouve; não tem corpo nem lugar na cena. Às vezes, como a janela do anime, a análise se abre diante dos olhos dele: um hexágono de luz azul-pálida com linhas finas e os números da mana. Isso acontece na análise grande, na evolução e na Pergunta Sim/Não importante, e some logo depois. Nunca fica parado na cena nem aparece em todo turno.",
+      "reason": "ooc: decisão do autor (11/11, plano Tensura §0): o Sábio é quase só voz, e a forma aparece às vezes como o pop-up do anime"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 43,
+  "clock_after": {
+    "absolute_day": 162001,
+    "minute": 1262,
+    "label": "K450 Primavera 2, 21:02"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T01:47:50+00:00",
+  "seal": "042b39f2daf33fb770bd0476be96003799b0674d059f8530fcadc4225d7b0fb2"
+}

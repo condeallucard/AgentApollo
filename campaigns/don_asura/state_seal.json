@@ -4,7 +4,7 @@
   "entities/characters/npc_clara.json": "f38d7bfeb06675173f8ba966c287166257fb2ec7470fa39b27339a976a876f27",
   "entities/characters/npc_mila.json": "200d07805bf9ea6d5c4cfb28507df22f4ed571c2757755282877270f6af6d6b5",
   "events/S0001.json": "abacf1f5568b56d70154ae818a4935b57f6c7ad050ad9c26206b160900856d72",
-  "scene.json": "7d7b4510ca8b085bc87c522787c25f38a3dac0802ad7d3735588b05a60152aea",
+  "scene.json": "6bc9c7f858a72c896fdcf0cb1660c5abdbc5c4bfb742e23621bc7f329475790a",
   "agent_state/npc_beatriz.json": "d5f946b17712f43791d548781a6c9ae4de6fd8ea015bea8e21c72d5eb68a3e4c",
   "agent_state/npc_grande_sabio.json": "56b9ecac005dbd2b7e045f9f0aac321bf282a4872e8bfee0652b27f7ac4b6b6c",
   "entities/characters/pc_don.json": "f96d25a3e19eb896e7cd296be77230fbd954c3a68623b988451b06884752cdbd",
@@ -20,5 +20,6 @@
   "relationships/npc_clara.json": "36b9be412f0254be866fc870d60e51f1d176d7075633e2bb9baa04fd8354fa86",
   "relationships/npc_grande_sabio.json": "0b942e700d8bb4c7a47435520391703536c9edbfc2eaec9603cc1480174d3353",
   "relationships/npc_gustav.json": "5cae7bd61f4e069f18b5fbedb67f26fedd66c8ae2cd61005cc3a1dd441334519",
-  "relationships/npc_rei_aldric.json": "c178bf49acd9e4e4781c9bf01fa9e997243cc63f8f1ca3bcc86b7e179d48c133"
+  "relationships/npc_rei_aldric.json": "c178bf49acd9e4e4781c9bf01fa9e997243cc63f8f1ca3bcc86b7e179d48c133",
+  "entities/characters/npc_grande_sabio.json": "8610b23f847f6bf1e9dbb16cc6913c004bc1c54337c4ac297b8699e6c8b9da98"
 }
