@@ -275,6 +275,7 @@ class TemperamentTest(SandboxCase):
         profile.kin_romance."""
         mae = character("npc_mae", name="Isolde")
         mae["profile"]["kin_of_pc"] = "mae"
+        mae["profile"]["chest"] = {"shape": "altos e cheios", "size": "uns 21 cm de lado a lado cada um"}  # sem aréola nem mamilo
         self.assertFalse([t for t in self.born("npc_mae", mae, seq(4, 70))["temperament"] if "npc_mae" in t])
         self.apply_pending()
         c = self.reopen()

@@ -82,6 +82,8 @@ def body_missing(c: Campaign, ch: dict) -> str:
         return ""
     if not str(prof.get("body") or "").strip():
         return "sem profile.body"
+    if R.kin_of_pc(c.universe, ch):  # a mãe do PC: o peito fica no build, sem o retrato íntimo (rules/social.json#kinship)
+        return ""
     return chest_missing(c, prof)
 
 
