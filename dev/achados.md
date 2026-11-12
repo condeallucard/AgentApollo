@@ -120,3 +120,10 @@ a move e se ela faz o interesse rolar de novo.
 
 **Arquivos:** `universes/mushoku_tensei/rules/social.json` (`bond_review`, `attitudes`, `npc_interest`, `npc_stance`),
 `engine/apply_sheet.py#_check_bond_review`, `engine/world.py#bond_scenes`.
+
+**Decisão do autor (12/11, pop-up):** (1) o que se move é a **atitude** da aresta (hostil → fria → neutra → amigável →
+devota), separada do vínculo. Ela é revista em todo contato decisivo com o PC, em cena ou por recado, com o porquê, e o
+vínculo continua subindo por cena. (2) A atitude muda pela **conduta** do PC, que o Mestre julga pela stance e pelo
+conhecimento da NPC, e por **check social vencido** contra ela, que move um degrau além do sim do momento. (3) Quando a
+**atitude sobe**, o interesse rola de novo, como já acontece com o vínculo, e a leitura nunca desce. Mesa: OOC ao Mestre
+da don_asura para rever as duas pelas regras de hoje. Falta medir nas mesas quantas revisões o gatilho do contato daria.
