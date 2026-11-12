@@ -35,6 +35,45 @@ def trait_with(u, ch: dict | None, key: str) -> tuple[dict | None, object]:
     return None, None
 
 
+def damage_type(u, source: str) -> str | None:
+    """O tipo do dano pela fonte '<quem>:<meio>' (a disciplina, ou a arma por by_means; combat.json#outside_powers.learns_resistance)."""
+    rule = rules(u).get("learns_resistance") or {}
+    means = str(source or "").split(":", 1)[-1]
+    return means if means in (rule.get("types") or []) else (rule.get("by_means") or {}).get(means)
+
+
+def _check_resisted(c, rep, rel: str, before: dict, after: dict, ops: list[dict], reasons: list[str]) -> None:
+    """resisted[] gravado à mão: tipo da lista, o golpe levado no turno e a Anulação só pelo Festival (RESIST_*)."""
+    u = c.universe
+    rule = rules(u).get("learns_resistance") or {}
+    old = {t.get("id"): {json_key(x) for x in t.get("resisted") or []} for t in (before.get("abilities") or {}).get("traits") or []
+           if isinstance(t, dict)}
+    hurt = any(o.get("path") == HP and o.get("op") == "inc" and int(o.get("value") or 0) < 0 for o in ops) or \
+        any(json_key(x) not in {json_key(y) for y in before.get("conditions") or []} for x in after.get("conditions") or [])
+    for t in (after.get("abilities") or {}).get("traits") or []:
+        if not isinstance(t, dict):
+            continue
+        had = {x.get("type"): x.get("stage") for x in next((b for b in (before.get("abilities") or {}).get("traits") or []
+                                                           if isinstance(b, dict) and b.get("id") == t.get("id")), {}).get("resisted") or []
+               if isinstance(x, dict)}
+        for x in t.get("resisted") or []:
+            if json_key(x) in old.get(t.get("id"), set()):
+                continue
+            x = x if isinstance(x, dict) else {}
+            where = f"{rel}: {t.get('name')} resisted {x.get('type')!r}"
+            if not R.trait_mechanics(u, t).get("learns_resistance"):
+                rep.error("RESIST_TYPE", f"{where}: o traço não tem mechanics.learns_resistance")
+            elif x.get("type") not in (rule.get("types") or []):
+                rep.error("RESIST_TYPE", f"{where}: tipo fora da lista ({', '.join(rule.get('types') or [])}; "
+                                         f"rules/combat.json#outside_powers.learns_resistance)")
+            elif x.get("stage") not in ("resistencia", "anulacao") or (
+                    x.get("stage") == "anulacao" and not any(r.startswith("festival:") for r in reasons)):
+                rep.error("RESIST_STAGE", f"{where}: stage resistencia; anulacao só no turno do Festival (reason festival:<E…>)")
+            elif not hurt and had.get(x.get("type")) != "resistencia":
+                rep.error("RESIST_UNSEEN", f"{where}: resistência só do que feriu o portador neste turno (dano ou condição nele; "
+                                           f"o attack grava sozinho)")
+
+
 def limits_of(u, ch: dict | None) -> list[tuple[dict, dict]]:
     """(traço, limite) de cada limite declarado nos traços de ``ch``."""
     out = []
@@ -175,6 +214,7 @@ def check_sheet(c, rep, rel: str, before: dict | None, after: dict, ops: list[di
             _check_limit_use(c, rep, rel, cid, lims, reasons, want="kills")
     if before is not None:
         _check_copy(c, rep, rel, before, after, reasons)
+        _check_resisted(c, rep, rel, before, after, ops, reasons)
 
 
 def json_key(x) -> str:
@@ -222,9 +262,17 @@ def _check_copy(c, rep, rel: str, before: dict, after: dict, reasons: list[str])
     if not copies and not new_tech:
         return
     if not trait_with(u, after, "copies_on_touch")[0]:
-        rep.error("COPY_NO_TRAIT", f"{rel}: cópia (copia:<id>) exige traço com mechanics.copies_on_touch "
-                                   f"(rules/combat.json#outside_powers.copies_on_touch)")
-        return
+        if not trait_with(u, after, "copies_on_sight")[0]:
+            rep.error("COPY_NO_TRAIT", f"{rel}: cópia (copia:<id>) exige traço com mechanics.copies_on_touch ou copies_on_sight "
+                                       f"(rules/combat.json#outside_powers.copies_on_touch)")
+            return
+        # pela análise: só de quem o portador viu (plano Tensura §1, a lição pelo que vê)
+        cid = after.get("id") or rel.rsplit("/", 1)[-1][:-5]
+        seen = {a for k in (c.load(f"knowledge/{cid}.json", {}) or {}).get("items") or [] for a in k.get("about") or []}
+        for src in dict.fromkeys(copies + [str(t["source"]).split(":", 1)[1].strip() for t in new_tech]):
+            if src not in seen:
+                rep.error("COPY_UNSEEN", f"{rel}: copia:{src} pela análise, e {cid} nunca viu {src} (knowledge com about {src}; "
+                                         f"rules/combat.json#outside_powers.copies_on_sight)")
     for src in copies:
         other = c.character(src)
         if other is None:

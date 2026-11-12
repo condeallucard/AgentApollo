@@ -6,8 +6,9 @@
 > Para cada peça: **onde entra na história**, **onde entra no engine**, **os furos e como fecham**.
 > Estado: **§0 no engine feito na leva 138** (`patron.gift.voice`, 🧠 no `turn new`, `SAGE_SILENT`/`sage_quiet`,
 > sem `presence_form` e `closing` para a dádiva) e na 139 (`SAGE_META`: palavra de mesa na fala dele; `SAGE_MENU`: opção
-> que pede a ele a análise que ele faz sozinho). Falta do §0: o `profile.appearance` do Sábio na don_asura e o OOC
-> (só com a mesa parada), e o cue «devorável» (entra com o §4). O resto do plano: a fazer, nada gravado na campanha.
+> que pede a ele a análise que ele faz sozinho); a ficha do Sábio no T000043. Do §0 falta só o cue «devorável» (com o §4).
+> **§1 feito na leva 140**: `learns_resistance` (`RESIST_TYPE`, `RESIST_UNSEEN`, `RESIST_STAGE`), `copies_on_sight`
+> (`COPY_UNSEEN`) e o 📖 da dádiva pelo heritage com anchor; as chaves entram no traço do Don pelo `fix`. A fazer: §2, §5, §3+§4.
 
 ## 0. O Grande Sábio como no anime (o ponto principal)
 

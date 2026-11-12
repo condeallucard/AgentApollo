@@ -143,7 +143,13 @@ def hint(c, prev: dict | None, present: list[str]) -> list[str]:
         others = sorted({r.get("actor") for r in prev.get("rolls") or [] if r.get("actor") not in (None, cid)
                          and (r.get("attack") or r.get("dc") is not None)
                          and not (c.character(r.get("actor")) or {}).get("monster")})  # fera não tem técnica nomeada
-        if others:
+        gift = R.patron_gift(ch, (c.meta.get("config") or {}).get("patron"))
+        if others and gift and gift.get("id") == t.get("id"):  # a dádiva viva aprende na hora, sem treino (plano Tensura §1)
+            out.append(f"📖 {t.get('name')} de {cid}: o que {', '.join(others[:4])} usou diante dele, o {cid} aprende na hora e "
+                       f"sem treino: abilities.heritage {{name, discipline: {R.ANCHOR_DISCIPLINE}, stage: total, effect, anchor: "
+                       f"{t.get('id')}}}; a arte de quem ele viu (rank de espada ou disciplina) sobe até a do visto com reason "
+                       f"copia:<id> (rules/origins.json#patron.gift.card; rules/combat.json#outside_powers.copies_on_sight)")
+        elif others:
             out.append(f"📖 {t.get('name')} de {cid}: técnica, feitiço ou forma de escola que {', '.join(others[:4])} usou diante dele "
                        f"entra em abilities.grimoire no mesmo turno ({{name, art, rank, from, event}}; controle: control true; "
                        f"rules/origins.json#grimoire)")

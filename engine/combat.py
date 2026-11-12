@@ -658,13 +658,20 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
     adapt_t, _ = outside.trait_with(u, tgt, "adapts_to_sources")
     halved = bool(adapt_t) and source in {a.get("source") for a in adapt_t.get("adapted") or [] if isinstance(a, dict)}
     den = int((outside.rules(u).get("adapts_to_sources") or {}).get("factor_den", 2)) if halved else 1
+    res_t, _ = outside.trait_with(u, tgt, "learns_resistance")  # o tipo que já feriu, o Sábio analisou (plano Tensura §1.1)
+    res_rule = outside.rules(u).get("learns_resistance") or {}
+    rtype = outside.damage_type(u, source) if res_t else None
+    stage = next((r.get("stage") for r in (res_t or {}).get("resisted") or [] if isinstance(r, dict) and r.get("type") == rtype), None)
+    den *= int(res_rule.get("factor_den", 2)) if stage == "resistencia" else 1
     mul, div = factor[0], factor[1] * den
-    taken = -(-damage * mul // div) if mul != 1 else damage // div
+    taken = 0 if stage == "anulacao" else -(-damage * mul // div) if mul != 1 else damage // div
     if mul != 1 and damage:
         lines.append(f"✨ potência ×{mul}/{factor[1]}: {damage} → {-(-damage * mul // factor[1])} (para cima; rules/magic.json#speaking)")
     if halved and damage:
         lines.append(f"🧬 {adapt_t.get('name')}: {source} já feriu {target} → metade, {damage} → {taken} "
                      f"(rules/combat.json#outside_powers.adapts_to_sources)")
+    if stage and damage:
+        lines.append(f"🧠 {res_t.get('name')}: {stage} a {rtype} → {damage} → {taken} (rules/combat.json#outside_powers.learns_resistance)")
     out["taken"] = taken
     ids: list[str] = []
     if not turn:
@@ -696,7 +703,21 @@ def _land(c: Campaign, turn: str | None, attacker: str, target: str, tgt: dict, 
                                                          "reason": f"adapta:{adapt_t.get('id')}"})
             c.write_now(rel, data)
         lines.append(f"🧬 {adapt_t.get('name')}: {source} gravada em {target}; da próxima vez fere à metade")
-    death = _death_line(c, turn, attacker, target, hp_now, after)
+    if res_t and rtype and not stage:  # o primeiro golpe daquele tipo ensina: «Informe: resistência adquirida»
+        data = c.load_copy(rel)
+        file = f"entities/characters/{target}.json"
+        path = f"abilities.traits[id={res_t.get('id')}].resisted"
+        mine = [o for o in data.get("state_changes", []) or [] if o.get("file") == file and o.get("path") == path]
+        vals = [v for o in mine for v in (o["value"] if isinstance(o.get("value"), list) else [o.get("value")])]
+        if not any(isinstance(v, dict) and v.get("type") == rtype for v in vals):
+            entry = {"type": rtype, "stage": "resistencia", "turn": turn}
+            first = "resisted" not in res_t and not mine
+            data.setdefault("state_changes", []).append({"by": "rules", "op": "set" if first else "append", "file": file, "path": path,
+                                                         "value": [entry] if first else entry, "reason": f"resiste:{res_t.get('id')}"})
+            c.write_now(rel, data)
+        lines.append(f"🧠 {res_t.get('name')}: {rtype} feriu {target} e foi analisado; da próxima vez fere à metade (o Sábio diz: "
+                     f"«Informe: resistência a {rtype} adquirida»)")
+    death =_death_line(c, turn, attacker, target, hp_now, after)
     if death:
         lines.append(death)
     return ids
