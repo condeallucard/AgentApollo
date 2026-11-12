@@ -296,24 +296,3 @@ nem `rumors`.
 
 **Não fazer:** não acrescentar `zero_by_events` a outros temas; não mudar diais, `after_scenes` nem a regex; não contar
 crime de NPC que o PC não viu.
-
-### AM-20261111-10 · [DEV] NAME_UNREGISTERED toma a palavra depois de emoji por nome próprio (leva 144, Codex)
-
-**Problema:** `engine/narration.py#unregistered_names` pula a palavra maiúscula que abre frase pelo caractere antes dela
-(`pre[-1] in ".!?—“\"«:…(*"`, ou linha que só tem `> -*+#|` antes). Emoji não está nessa lista: «🪙 Restituição: …»
-(piloto T000010) e o «· 🕰️ Dia 3» do cabeçalho do turno saem como nome sem ficha numa campanha nova (sem a palavra
-minúscula no vocabulário). Há 649 linhas de narração nas mesas que começam por emoji e maiúscula.
-
-**Mudança (só isto):** na condição que pula, trate também como começo de frase o `pre[-1]` que é símbolo ou marca
-combinante (`unicodedata.category(pre[-1])[0] in "SM"`: o emoji é `So`, o seletor de variação do 🕰️ é `Mn`) e o `·`.
-`pre` continua sendo `ln[:m.start()].rstrip()`.
-
-**Testes** (em `tests/test_narration.py`, junto dos de `unregistered_names`, perto da linha 783), numa campanha de teste
-cujo vocabulário não tenha «restituição» nem «dia»:
-- `"🪙 Restituição: 4 cobres a Bruno."` com Bruno registrado: `[]`;
-- `"📍 Praça · 🕰️ Dia 3, manhã"`: sem «Dia»;
-- `"🪙 Restituição de Zorvath."`: `["Zorvath"]` (o nome no meio da frase continua pego);
-- `"Ela fala com Zorvath."`: `["Zorvath"]`, como hoje.
-
-**Não fazer:** não acrescentar palavras ao vocabulário nem lista de exceções; não desligar a checagem; não mudar `NAME`
-nem `name_vocab`; não transformar em recusa.

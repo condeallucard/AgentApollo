@@ -793,6 +793,20 @@ class NarrationAuditTest(SandboxCase):
         text = "Na sala, a Viscondessa e o Barão esperam; Ana, a Maré Serena, vê pelo Vislumbre o Zorvath chegar."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
+    def test_emoji_and_middle_dot_open_sentence_without_hiding_names(self):
+        """AM-20261111-10: símbolo, marca combinante e · abrem frase; nome no meio continua sem registro."""
+        vocab = tuple(part - {"restituição", "dia"} for part in narration.name_vocab(self.reopen()))
+        self.assertTrue(all(word not in part for word in ("restituição", "dia") for part in vocab))
+        for text, expected in (
+            ("🪙 Restituição: 4 cobres a Bruno.", []),
+            ("📍 Praça · 🕰️ Dia 3, manhã", []),
+            ("· Restituição: 4 cobres a Bruno.", []),
+            ("🪙 Restituição de Zorvath.", ["Zorvath"]),
+            ("Ela fala com Zorvath.", ["Zorvath"]),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(narration.unregistered_names(text, vocab), expected)
+
     def test_markdown_line_start_is_sentence_start(self):
         """Achado dante_silbern T000093: carta em citação ('> Proponho recebê-los…') pôs o verbo no NAME_UNREGISTERED.
         Começo de linha depois da marcação (citação, lista, título) é começo de frase; nome no meio da linha segue cobrado."""
