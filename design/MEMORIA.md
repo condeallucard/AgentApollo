@@ -34,6 +34,10 @@ o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 
 ## Medir na dante (abertos de recados já aplicados)
 
+- Auditoria AM-05 (12/11), nas mesas reais e não em piloto novo: com PC overpower e histórico longo, o
+  NPC sustenta interesse próprio, resiste com fundamento e a consequência passa de uma cena a outra?
+  O check de capacidade falho fora de combate fica com o AM-01; a prestação de contas, com o AM-07.
+
 - nº 40 e 39: o `PORTRAIT_COPY` recusa demais na primeira cena da Magda ou da Liesel? a recompensa sai no turno
   do feito? as 11 fichas do OOC das levas 123 e 124 saem sem objeto?
 - nº 38: proporção do dado de temperamento e guarda nas NPCs novas; famílias das fichas novas; rótulo do gosto a cada
@@ -53,8 +57,8 @@ o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 
 1. Recap menor e em ordem (D12: 23,8 KB na klein e 17,5 KB na dante em 08/11) e `retcon.kind` (D11).
 2. Objetivos de NPC que fecham com o arco (D3).
-3. Os pedidos abertos da BIBLIA §1.8 (sorteio de fora de cena com os poderes, relógio de camada alta
-   por cena, aviso de órbita, porta declarada), o motivo de NPC fora do ⚙️ (D7) e duas falas reais por
+3. Os pedidos abertos da BIBLIA §1.8 (sorteio de fora de cena com os poderes, aviso de arco fechado sem
+   salto, aviso de órbita, porta declarada), o motivo de NPC fora do ⚙️ (D7) e duas falas reais por
    NPC na ficha (D4).
 4. A raridade por rank (pesquisa) e a auditoria do j3, quando o autor despausar o jogador cego (T14 de 30).
 5. Ler o `caminho_do_gm.md` (`git show cec4c92:docs/research/caminho_do_gm.md`) e levar o que valer.

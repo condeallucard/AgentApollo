@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+AM-20261111-05 · [Design] (Claude como Designer, 2026-11-12, autorização do autor só para a auditoria) · cobertura da
+avaliação da condução do Mestre. Fechado sem código e sem piloto novo (custo; o autor, 08/11): o piloto descartável não tem
+PC overpower nem histórico longo, e as duas mesas reais têm. Os casos sem cobertura viram medida no `design/MEMORIA.md`
+(«Medir»); o check de capacidade falho fora de combate fica com o AM-01, a prestação de contas com o AM-07. Junto, o
+`design/BIBLIA.md` §1.3 alinhado ao `gm_conduct.md` §3 novo (AM-04) e o «relógio por cena», recusado pelo autor em 08/11,
+tirado da BIBLIA §1.5 e §1.8 e da fila do Designer. O texto inteiro do achado está em `e0868f5d`.
+
 Leva 137 (Dev, 2026-11-11) · o autor: «toda vez que crio uma campanha tenho de configurar o Mestre de novo; já falei umas
 500 vezes da terceira pessoa e da conversa». Medido: a DNA da campanha nova nascia quase vazia (`_template` só com «o PC
 conversa»); o resto do jeito dele estava espalhado nas DNAs da dante e da don_asura e na memória do agente Dev, fora do

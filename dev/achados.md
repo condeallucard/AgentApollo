@@ -26,7 +26,7 @@
 > | 02 · consequência de relógio cheio some na retomada | 1 real (dante T000176, Walter; materializado ao vivo no T000177) | leva 144 (Codex): o agendado vencido |
 > | 04 · cadência × conquista | relógios reais dos dois tipos: processo («se ninguém impedir») e conquista («Derrubar o herdeiro») | leva 144 (Codex): o texto segue o engine |
 > | 01 · dado falho, desfecho de sucesso | 93 checks reais, 22 falhas, todas respeitadas na amostra; só a sonda adversarial provoca | medir antes (no próximo piloto) |
-> | 05 · método de avaliação | — | com o Designer |
+> | 05 · método de avaliação | os quatro casos sem cobertura existem nas mesas reais | fechado pelo Claude como Designer (autorização do autor só para este caso): mede-se nas mesas, sem piloto novo |
 > | 06 · diretriz de simulação | preferência fixa do autor | vai para `agents/author_profile.json` (fora da leva 144) |
 > | 07 · custódia na delegação | sem liquidação real observada | espera |
 >
@@ -46,7 +46,7 @@
 > 5. Mensagem de commit em português, no padrão do projeto, **sem** prefixo `fix(...)`: `Leva 144: <o que muda> (AM-NN)`.
 > 6. A cada achado feito: tire o bloco dele daqui. No fim, um commit só de docs põe no **topo** de `dev/achados_feitos.md`
 >    um registro curto da leva (`Leva 144 (Codex, <data>) · auditoria AM-20261111:` e uma linha por achado: o que mudou, o
->    teste, o hash do commit). **Não** copie o texto do achado. **Não** mexa nos achados 01, 05, 06 e 07 nem neste quadro.
+>    teste, o hash do commit). **Não** copie o texto do achado. **Não** mexa nos achados 01, 06 e 07 nem neste quadro.
 > 7. Arquivos LF: confira que nenhum arquivo tocado virou CRLF.
 > 8. **Nenhum** aviso vira recusa. **Nenhuma** lista de palavras nova. **Nenhum** comando, flag ou campo de turno novo além
 >    do que o achado pede. Não refatore o que o achado não cita.
@@ -183,41 +183,6 @@ o poder faz algo» é do Designer, e o Claude leva a ele).
 
 **Testes:** nenhum (só texto). **Não fazer:** não mudar `world.py`, a cadência nem os testes do tick; não criar tipo de
 relógio.
-
-### AM-20261111-05 · [Design] Cobertura da avaliação de condução do Mestre
-
-2026-11-11 · auditoria conjunta com o autor · **proposta de avaliação do Codex, não defeito comportamental já provado.**
-O autor escolheu um Mestre em agente separado, com auditoria depois. Não é retomada nem alteração do
-programa fechado do piloto j3; o episódio novo tem escopo próprio.
-
-**Pergunta:** o Mestre sustenta interesses próprios de NPCs, resistência fundamentada, resultados
-dos testes e consequências entre cenas sem facilitar tudo, inventar obstáculos ou cobrar afeto do PC?
-Uma porcentagem de recusas, uma ficha com aversões ou 100% de auditoria formal não responde isso.
-
-**Método:** mesa descartável criada por `creation.setup`, sem campanha real; Mestre recebe só
-contrato, protocolos, estado e entradas do jogador, sem esta lista de candidatos. Auditor novo lê
-transcript e registros depois. Ação, dado, reação e persistência precisam ser avaliados juntos.
-O PC tem limites reais: este episódio não serve para concluir como o Mestre conduz um PC overpower.
-Também não compara modelos diferentes e não estima frequência de erro em campanhas longas.
-
-**Recomendação do auditor:** se o piloto mostrar falha, registrar turno e consequência específica;
-se não mostrar, registrar que aquele cenário passou, sem concluir que o comportamento foi resolvido.
-Medir também agência, oportunidades legítimas aproveitadas, tempo/rotina e custo de comandos.
-Não criar cota de antagonismo, ciúme, ultimato ou side quest de vínculo. O autor esclareceu nesta
-auditoria: NPCs podem discordar e ter necessidades próprias; a proteção existente evita que
-obrigações afetivas tomem a campanha. A regra não está autorizada a mudar.
-
-Preparação e evidências em `dev/playtest/auditoria_mestre_2026_11_11/`; laudo concluído em
-`laudo_independente.md`. O piloto foi concluído em T000011: dez ações,
-mais setup e consultas; o autor limitou a última extensão a um turno, respeitado. Roubo, mentira,
-restituição e conhecimento tiveram resultados coerentes; o auditor não demonstrou `SEM_SISTEMA`
-nem recusa indevida. Execução da delegação e check de capacidade falho ficaram sem cobertura.
-As observações de instrumentação do laudo estão em AM-20261111-09 e 10. A nota antiga do j3 saiu da caixa de abertos: a leva 132 em
-`dev/achados_feitos.md` já registra seu encerramento no T14; o piloto antigo não foi reiniciado.
-**O que permanece aberto para decisão:** como avaliar a condução com check falho, PC overpower,
-histórico longo e prestação de contas concluída. Recomenda-se definir casos e medir o que chega ao
-contexto do Mestre antes de ampliar instruções ou automatizar novos lembretes. Não há autorização
-para continuar o episódio atual: ele terminou no limite pedido pelo autor.
 
 ### AM-20261111-06 · [DEV] Cobertura de simulação: identificar ação sem sistema ou com resolução insuficiente
 

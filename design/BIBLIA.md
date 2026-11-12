@@ -71,7 +71,10 @@ Todo poder, em qualquer camada, nasce com cinco coisas (a "frente" do Dungeon Wo
 1. **Rosto:** uma pessoa com nome curto. Poder sem rosto não entra na página.
 2. **Vontade:** uma coisa concreta e alcançável, nunca "o mal".
 3. **Ferida:** por que ele quer; é o que o leitor descobre na queda.
-4. **Relógio, na escala da camada:** enche quando o poder **faz** algo.
+4. **Relógio, na escala da camada:** enche com o tempo quando o processo já tem causa e ninguém o
+   impede (a cadência); o que o poder precisa conquistar contra resistência (achar, recrutar,
+   derrubar) é ato dele, com `check` pela ficha, e a falha segura o relógio (`gm_conduct.md` §3;
+   auditoria AM-04, 12/11).
 5. **Se ninguém impedir:** o que acontece quando o relógio enche.
 
 **Nenhum poder existe por causa do PC, e a maioria nem sabe que ele existe.** Um poder só cruza o
@@ -87,9 +90,8 @@ anda sozinho e só toca o PC por um caminho de causa.
 
 ### 1.5 O tempo
 
-Os relógios andam por dia, e o jogo anda devagar. Duas saídas: o **salto de capítulo** quando o arco
-fecha (o timeskip do mangá, o `/skip`) e o **relógio de camada alta também por cena** (§1.8, ainda
-pedido).
+Os relógios andam por dia, e o jogo anda devagar. A saída é o **salto de capítulo** quando o arco
+fecha (o timeskip do mangá, o `/skip`). O relógio por cena o autor recusou (08/11): não voltar.
 
 ### 1.6 O curador: a porta da página
 
@@ -122,7 +124,7 @@ não pela conveniência da cena.
 O mapa político por camada já foi feito (leva 52). Faltam:
 
 1. o sorteio de fora de cena inclui os poderes das camadas de cima;
-2. relógio de camada alta também por cena, ou aviso quando o arco fecha sem salto;
+2. aviso quando o arco fecha sem salto (o relógio por cena saiu: recusado, 08/11);
 3. aviso de órbita: nenhum fio fora do PC, ou nenhum evento de facção em 20 turnos;
 4. porta declarada: o evento de fora de cena diz por onde entrou (`via`).
 
