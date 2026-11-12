@@ -152,6 +152,10 @@ def cmd_turn_new(args) -> int:
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
     for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
         text += "\n" + line
+    from .genealogy import tree_line
+
+    if tree := tree_line(c, c.load("scene.json", {}).get("present") or []):  # o papel NPC decide com o laço (plano Tensura §2)
+        text += "\n" + tree
     from .world import domain_first_scene
 
     if first := domain_first_scene(c, c.load("scene.json", {}).get("location")):  # recado nº 37 B4

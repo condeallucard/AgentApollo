@@ -8,7 +8,11 @@
 > sem `presence_form` e `closing` para a dádiva) e na 139 (`SAGE_META`: palavra de mesa na fala dele; `SAGE_MENU`: opção
 > que pede a ele a análise que ele faz sozinho); a ficha do Sábio no T000043. Do §0 falta só o cue «devorável» (com o §4).
 > **§1 feito na leva 140**: `learns_resistance` (`RESIST_TYPE`, `RESIST_UNSEEN`, `RESIST_STAGE`), `copies_on_sight`
-> (`COPY_UNSEEN`) e o 📖 da dádiva pelo heritage com anchor; as chaves entram no traço do Don pelo `fix`. A fazer: §2, §5, §3+§4.
+> (`COPY_UNSEEN`) e o 📖 da dádiva pelo heritage com anchor; as chaves entram no traço do Don pelo `fix`.
+> **§2 feito na leva 141**: `engine/genealogy.py` (`names` em `combat.json#outside_powers`, custo 5 × `ranks.json#mana_cost`;
+> `NAME_UNWANTED`, `NAME_COST`, `NAME_NO_TRAIT`, `GENEALOGY_FORMAT/ORPHAN/MISMATCH/UNSEEN/BETRAYAL`; 🌳 no `turn new` e no recap);
+> o traço `nomear` do Don pelo `fix`. A evolução que desce pela árvore fica com o Festival (§3), e herdar e repassar
+> habilidade, com a Gula (§4). A fazer: §5, §3+§4.
 
 ## 0. O Grande Sábio como no anime (o ponto principal)
 

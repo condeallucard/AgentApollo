@@ -32,7 +32,7 @@
         "quests/*.json",
         "world/fame.json",
         "world/domains/*.json",
-        "world/table_rules.json"
+        "world/table_rules.json", "world/genealogy.json"
       ]
     },
     "npc": {

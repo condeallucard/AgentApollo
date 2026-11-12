@@ -14,6 +14,7 @@ from pathlib import Path
 from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
+from .genealogy import tree_line
 from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
 from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
                     theme_holders, wants_review)
@@ -439,6 +440,7 @@ def recap(c: Campaign) -> dict:
         "gift_ruler": R.gift_ruler(u, patron, pc),
         "soul_ruler": R.soul_ruler(u, cfg.get("background")),
         "fixed": fixed_lines(c),
+        "genealogy": tree_line(c),
         "scheduled_due": [s for s in ws.get("scheduled", []) if s.get("status") == "due"],
         "pc": {"id": pc_id, "name": pc.get("profile", {}).get("name"), "hp": pc.get("stats", {}).get("hp"),
                "mana": pc.get("stats", {}).get("mana"), "money_copper": pc.get("money", {}).get("copper"),
@@ -494,6 +496,8 @@ def recap_text(data: dict) -> str:
     if data.get("soul_ruler"):
         lines.append(f"🎭 {data['soul_ruler']}")
     lines += data.get("fixed") or []
+    if data.get("genealogy"):
+        lines.append(data["genealogy"])
     if sc.get("last_image"):
         lines.append(f"🎞️ Última imagem: {sc['last_image']}")
     menu = sc.get("pending_menu")

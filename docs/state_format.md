@@ -192,6 +192,10 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
  "fontes": [{"nome": "pedágio", "renda_estacao_copper": 0, "regiao": "loc_…"}],
  "instituicoes": [{"id": "inst_…", "nome": "…", "tipo": "arquivo", "dono": "npc_…", "custo_estacao_copper": 0, "ganha": [], "perde": ["npc_…"], "eixos": ["legitimidade"], "regra": "TR…", "maturacao": 2, "estado": "nova", "regioes": ["loc_…"], "fonte": "<nome da fonte>", "fundo": {"saldo_copper": 0, "entrada_estacao_copper": 0, "saidas": [], "garantidor": "tesouro"}}]}
 
+// world/genealogy.json — a Genealogia da Alma: quem o head nomeou (rules/combat.json#outside_powers.names)
+{"head": "pc_…", "named": [{"id": "npc_…", "name": "<o nome dado>", "by": "pc_…", "event": "E…", "bond": "pleno|ar"}],
+ "groups": [{"id": "grp_…", "leader": "npc_…", "count": 40, "kind": "lobos", "form": "lobo tempestade", "bond": "pleno", "event": "E…"}]}
+
 // world/encounter.json — só durante combate
 {"id": "enc_0001", "active": true, "round": 2, "order": ["pc_rudi", "npc_bandido_1"], "participants": [{"id": "pc_rudi", "side": "pc", "initiative": 17}], "log": []}
 ```
@@ -453,7 +457,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   dano `roll:<ids>/2`), `learns_resistance` (`abilities.traits[id=…].resisted[] = {type, stage, turn}`, stage
   `resistencia|anulacao`, reason `resiste:<traço>`; `RESIST_TYPE`, `RESIST_UNSEEN`, `RESIST_STAGE`),
   `copies_on_touch` (reason `copia:<id>`, `COPY_ABOVE`, `COPY_UNKNOWN`), `copies_on_sight` (a mesma cópia, de quem
-  está no knowledge do portador: `COPY_UNSEEN`) e
+  está no knowledge do portador: `COPY_UNSEEN`), `names` (nomeia: `world/genealogy.json`; `NAME_UNWANTED`, `NAME_COST`,
+  `NAME_NO_TRAIT`, `GENEALOGY_FORMAT`, `GENEALOGY_ORPHAN`, `GENEALOGY_MISMATCH`, `GENEALOGY_UNSEEN`, `GENEALOGY_BETRAYAL`) e
   `limits[] = {id, means, condition|kills|touch, only?}`: a condição `contido` ou a morte só com reason
   `limite:<quem>:<traço>:<limite>`, e quem age tem o knowledge item com `limit:
   "<portador>:<traço>:<limite>"` (só `witnessed` com event, `told` de quem sabe ou `canon` no portador e
