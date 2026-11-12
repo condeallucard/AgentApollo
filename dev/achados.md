@@ -103,3 +103,11 @@ melhora, e o que isso faz em dano, CA ou durabilidade, sai da cabeça dele.
 **Para decidir com o autor:** se vale uma escala de grau de item (quantos graus, o que cada um dá, de onde vem no cânone de
 Tensura e de MT) ou se o `effect` em texto basta. Medir antes quantos itens das mesas teriam grau. Não inventar a escala
 sem pesquisar o cânone antes (Tensura gradua os itens; buscar a escala na fonte, não de memória).
+
+### 2026-11-12 · don_asura T000065 · [DEV] O SIM excepcional do interesse é obsessão (proposta do autor)
+
+O autor, na criação da casa Bluewolf: «seria interessante se os SIM excepcionais fossem mais obcecados, já que a chance é
+pequena». Hoje o 💞 SIM (excepcional) cai no mesmo «quer» do SIM (`rules/social.json#npc_interest`). Na mesa, a obsessão
+foi escrita à mão na `personality` da Ingrid e da Anna. Esperado: decidir com o autor se vira grau próprio (o «quer» com
+obsessão: procura o PC no turno do dado e a cada iniciativa) para toda mesa. Arquivo: `rules/social.json#npc_interest`,
+`engine/oracle.py#interest_roll`.
