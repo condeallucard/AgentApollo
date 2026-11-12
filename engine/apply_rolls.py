@@ -62,8 +62,15 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
         if misuse:
             rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
-        try:  # o oráculo à mão (pool) também não rola o quase garantido
-            R.oracle_chance(c.universe, o.get("likelihood") or "")
+        try:  # o oráculo à mão (pool) também não rola o quase garantido; o da fama, com a chance da fama de agora
+            if o.get("fame"):
+                from .world import fame_draw_lookup
+
+                if int(o.get("chance", -1)) != fame_draw_lookup(c, o["fame"])[1]:
+                    rep.error("ORACLE_FAME", f"oracle[{i}]: chance {o.get('chance')}% não é a da fama de {o['fame']} "
+                                             f"({fame_draw_lookup(c, o['fame'])[1]}%, rules/social.json#fame.draw)")
+            else:
+                R.oracle_chance(c.universe, o.get("likelihood") or "")
         except EngineError as exc:
             rep.error(exc.code, f"oracle[{i}]: {exc.message}")
     log = log if log is not None else dice_mod.read_log(c.root)

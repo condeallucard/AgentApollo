@@ -145,17 +145,39 @@ class WorldMovesTest(SandboxCase):
                            "witnesses": ["npc_bruno"], "importance": 5}])
 
     def test_fame_draw_weekly_with_fresh_news(self):
-        """Renome 21 e um rumor entregue na região nos últimos 30 dias: a cada 7 dias, o tick lista FAME_DRAW com a faixa do
-        oráculo (21 × 2 = 42% → incerto) e a tabela de quem vem; a semana contada não se conta de novo."""
+        """Renome 21 e um rumor entregue na região nos últimos 30 dias: a cada 7 dias, o tick lista FAME_DRAW com o oráculo
+        --fame (21 × 2 = 42%) e a tabela de quem vem; a semana contada não se conta de novo."""
         self.fame()
         pending = self.advance(7)["world_tick"]["pending"]
         draw = [p for p in pending if p.startswith("FAME_DRAW loc_vila")]
         self.assertEqual(len(draw), 1, pending)
         self.assertIn("1 semana(s) com notícia nova (R0001)", draw[0])
-        self.assertIn("--likelihood incerto", draw[0])
+        self.assertIn("--fame loc_vila", draw[0])
+        self.assertIn("21 × 2 = 42%", draw[0])
         self.assertIn("rules/social.json#fame.draw.who", draw[0])
         self.assertEqual(self.load("agent_state/world.json")["fame_draw_last"]["loc_vila"], START_DAY + 7)
         self.assertFalse(any(p.startswith("FAME_DRAW") for p in self.advance(3)["world_tick"]["pending"]))
+
+    def test_fame_draw_rolls_the_exact_chance_not_a_band(self):
+        """Achado da don_asura (T000062): renome 98 dá 90% (teto), mas a faixa mais alta do oráculo é 70 e o d100 72 saiu NÃO.
+        Com --fame a chance é a da fama: 72 é SIM. O GM não passa número, e o apply recusa chance que não é a da fama."""
+        from engine import oracle
+        from engine.apply_rolls import _check_rolls
+        from engine.errors import EngineError, Report
+
+        self.fame(renome=98)
+        q, why = "alguém na vila procura Ana pelo que ouviu?", "fame.draw: renome 98 × 2 = 90%"
+        res = oracle.run_oracle(self.reopen(), None, q, why=why, seen=True, fame="loc_vila", rng=lambda sides: 72)
+        self.assertEqual((res["oracle"]["chance"], res["oracle"]["likelihood"], res["oracle"]["fame"]), (90, "fama", "loc_vila"))
+        self.assertTrue(res["oracle"]["answer"].startswith("SIM"), res["oracle"])
+        with self.assertRaises(EngineError):
+            oracle.run_oracle(self.reopen(), "provavel", q, why=why, seen=True, fame="loc_vila")
+        with self.assertRaises(EngineError):
+            oracle.run_oracle(self.reopen(), None, q, why=why, seen=True, fame="loc_mata")
+        for chance, codes in ((90, []), (99, ["ORACLE_FAME"])):
+            rep = Report()
+            _check_rolls(self.reopen(), {"turn": "T9", "oracle": [dict(res["oracle"], chance=chance)]}, rep)
+            self.assertEqual([e["code"] for e in rep.errors if e["code"].startswith("ORACLE")], codes, rep.errors)
 
     def test_fame_draw_needs_fresh_news_and_the_threshold(self):
         """Sem rumor novo na região a janela fica fechada (a klein só recebe visita quando volta a ser assunto); abaixo de

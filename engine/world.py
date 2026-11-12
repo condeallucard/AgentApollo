@@ -121,6 +121,24 @@ def anomaly_reaction_due(c: Campaign) -> list[str]:
             for org in rule.get("reactors", []) if not any(org in (t.get("related") or []) for t in threads)]
 
 
+def fame_draw_chance(rule: dict, renome: int) -> int:
+    """A chance exata da tirada de fama (renome × chance_per_renome, teto chance_cap): o oráculo --fame rola contra ela, sem
+    arredondar para faixa (renome 98 caía em provavel 70%; a faixa mais alta do oráculo é 70)."""
+    return min(int(rule.get("chance_cap", 90)), renome * int(rule.get("chance_per_renome", 2)))
+
+
+def fame_draw_lookup(c: Campaign, key: str) -> tuple[int, int]:
+    """(renome, chance) de '<região>' ou '<nome>@<região>', a chave que o FAME_DRAW imprime."""
+    rule = (c.universe.rules("social").get("fame") or {}).get("draw") or {}
+    for name, region, rec in fame_records(c.load("world/fame.json", {"regions": {}})):
+        if (f"{name}@{region}" if name else region) == key:
+            renome = int(rec.get("renome", 0) or 0)
+            if renome < int(rule.get("renome_from", 20)):
+                raise EngineError("ORACLE_FAME", f"{key}: renome {renome} abaixo de {rule.get('renome_from', 20)}, a fama não puxa ninguém")
+            return renome, fame_draw_chance(rule, renome)
+    raise EngineError("ORACLE_FAME", f"{key}: sem fama registrada (world/fame.json; a chave é a que o FAME_DRAW imprime)")
+
+
 def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end_abs: int) -> list[str]:
     """A fama atrai gente (rules/social.json#fame.draw; recado nº 26 do Designer, decisão do autor de 2026-11-06): uma tirada
     por semana de jogo, por região com renome ≥ renome_from, só com rumor sobre o PC por esse nome entregue ali nos últimos
@@ -131,7 +149,6 @@ def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end
     if not rule:
         return []
     every, window = int(rule.get("every_days", 7)), int((social.get("npc_initiative") or {}).get("discovery_days", 30))
-    bands = (c.universe.rules("checks").get("oracle") or {}).get("likelihoods") or {}
     pc, last, out = c.meta.get("player_character"), ws.setdefault("fame_draw_last", {}), []
     for name, region, rec in fame_records(c.load("world/fame.json", {"regions": {}})):
         renome = int(rec.get("renome", 0) or 0)
@@ -149,8 +166,7 @@ def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end
         weeks = [m for m in marks if fresh[m]]
         if not weeks:
             continue
-        chance = min(int(rule.get("chance_cap", 90)), renome * int(rule.get("chance_per_renome", 2)))
-        band = min(bands, key=lambda b: (abs(int(bands[b]) - chance), -int(bands[b]))) if bands else "incerto"
+        chance = fame_draw_chance(rule, renome)
         rep = int(rec.get("reputacao", 50) or 50)
         low = rule.get("low_reputation") or {}
         swap = (f"; reputação {rep}: o 1 vira {low.get('1')} e o 2, {low.get('2')}" if rep < int(low.get("below", 0)) else "")
@@ -158,8 +174,8 @@ def fame_draw_due(c: Campaign, rumors: list[dict], ws: dict, start_abs: int, end
         ids = ", ".join(sorted({i for m in weeks for i in fresh[m]}))
         place = (c.location(region) or {}).get("name") or region
         out.append(f"FAME_DRAW {region}{f' (como {name})' if name else ''}: {len(weeks)} semana(s) com notícia nova ({ids}). "
-                   f"Por semana: oracle --likelihood {band} --question \"alguém em {place} procura {who} pelo que ouviu?\" "
-                   f"--why \"fame.draw: renome {renome} × {rule.get('chance_per_renome', 2)} = {chance}%, faixa {band}\"; com SIM, "
+                   f"Por semana: oracle --fame {key} --question \"alguém em {place} procura {who} pelo que ouviu?\" "
+                   f"--why \"fame.draw: renome {renome} × {rule.get('chance_per_renome', 2)} = {chance}%\"; com SIM, "
                    f"roll 1d6 em rules/social.json#fame.draw.who{swap}. A linha cabe num rumor citado, senão a próxima; a pessoa "
                    f"nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita")
     return out

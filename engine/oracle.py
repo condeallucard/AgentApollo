@@ -280,10 +280,18 @@ def race_roll(c: Campaign, npc: str, lid: str | None, filters: list[str], rng: C
 
 def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None = None, turn: str | None = None,
                rng: Callable[[int], int] | None = None, seen: bool = False, thread: str | None = None,
-               serves: str | None = None) -> dict:
-    """Fato do mundo que o estado não responde (gm/oracle.md). Recusa ANTES de rolar: sem dado gasto nem log."""
+               serves: str | None = None, fame: str | None = None) -> dict:
+    """Fato do mundo que o estado não responde (gm/oracle.md). Recusa ANTES de rolar: sem dado gasto nem log. Com ``fame``
+    (a chave do FAME_DRAW), a chance é a da fama, calculada aqui: o GM não escolhe faixa (rules/social.json#fame.draw)."""
     u = c.universe
-    chance = R.oracle_chance(u, likelihood)
+    if fame and likelihood:
+        raise EngineError("ORACLE_FAME", "--fame já dá a chance: tire o --likelihood")
+    if fame:
+        from .world import fame_draw_lookup
+
+        likelihood, chance = "fama", fame_draw_lookup(c, fame)[1]
+    else:
+        chance = R.oracle_chance(u, likelihood or "")
     misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))
     if misuse:
         raise EngineError(*misuse)
@@ -335,6 +343,8 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
                                        "total": value, "source": "engine", "purpose": f"oráculo: {question}", "turn": turn})
     record = {"question": question, "likelihood": likelihood, "chance": chance, "why": why.strip(), "roll": value,
               "answer": answer, "log_id": log["id"]}
+    if fame:
+        record["fame"] = fame
     if fio is not None:
         record.update(thread=fio["id"], **({"serves": served.split(" ", 1)[0]} if served else {}))
     if data is not None:

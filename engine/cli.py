@@ -525,7 +525,7 @@ def cmd_crowd(args) -> int:
 def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
     res = oracle.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
-                            thread=args.thread, serves=args.serves)
+                            thread=args.thread, serves=args.serves, fame=args.fame)
     return _out(args, True, res, res["line"], warnings=res["warnings"] + _loose(c, args))
 
 
@@ -907,7 +907,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = add("oracle", cmd_oracle, "pergunta de oráculo")
     sp.add_argument("campaign")
-    sp.add_argument("--likelihood", required=True, help="provavel | incerto | improvavel | quase_impossivel (o quase garantido não vai ao dado: o GM decide)")
+    sp.add_argument("--likelihood", help="provavel | incerto | improvavel | quase_impossivel (o quase garantido não vai ao dado: o GM decide); obrigatório sem --fame")
+    sp.add_argument("--fame", help="tirada de fama: a chave que o FAME_DRAW imprime (<região> ou <nome>@<região>); a chance exata sai da fama, sem faixa")
     sp.add_argument("--question", required=True, help="fato do mundo ('há…?', 'existe…?'); capacidade de quem age é check")
     sp.add_argument("--why", help="o que puxa a faixa para cima ou para baixo (obrigatório; checks.json#oracle)")
     sp.add_argument("--turn")

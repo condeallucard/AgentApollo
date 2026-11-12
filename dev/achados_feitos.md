@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 146 (Dev, 2026-11-12) · revisão das mesas que o Grok mestrou na don_asura (T000058–T000062), pedida pelo autor.
+(1) A tirada de fama calculava 90% (renome 98 × 2, teto 90) e mandava rolar na faixa mais próxima do oráculo, cuja mais alta
+é 70: do renome 35 para cima tudo dava 70%, e o d100 72 do T000062 saiu NÃO em vez de SIM. Agora `oracle --fame <chave do
+FAME_DRAW>` rola contra a chance exata, que o engine calcula da fama (o GM não passa número nem faixa), e o apply recusa
+`ORACLE_FAME` quando a chance gravada não é a da fama (`test_fame_draw_rolls_the_exact_chance_not_a_band`,
+`tests/test_world_moves.py`). (2) O autor escolheu, entre as correções que o Mestre só gravava na DNA da mesa, duas que valem
+para toda mesa: `iniciativa_de_verdade` (T000041: executar o verbo do jogador não é iniciativa; ela passa por cima em qualquer
+cena, com consequência para ela e sem estragar a história) e `npc_faz_o_oficio` (T000029: quem está em cena trabalha e fala
+sem o PC pedir), em `agents/author_profile.json`. As outras da DNA (interromper com história, adiantar a cena, passar dias,
+menu sem NSFW, desenvolver) ficam na mesa: vício do Grok, não regra. Na mesa, retcon do T000062 (fama SIM e a Beatriz).
+
 Leva 145 (Dev, 2026-11-12) · don_asura T000056, achado do autor («o motor fica querendo mudar» Dora, Nora, Flora; a Clara
 «ser vista» virou obediência). Duas fugas do dado velho por cima da ficha: (1) a recusa `DESIRE_LINE_UNSHOWN` montava o 💗,
 o 💞 e o 🌹 do `dice/log` e pedia o «NÃO» que o autor tinha trocado por retcon (7 NPCs da don, 2 da dante); agora a linha
