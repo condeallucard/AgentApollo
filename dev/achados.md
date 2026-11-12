@@ -14,23 +14,44 @@
 
 ## Abertos
 
-> **Revisão do Dev (Claude, 2026-11-12) da série AM-20261111.** As quatro sondas de `reproduzir.py` rodaram de novo
-> no main `087071a3` e reproduzem (01, 02, 03, 04). 03, 08, 09 e 10 conferidos no código. Veredito e ordem:
+> **Revisão do Dev (Claude, 2026-11-12) da série AM-20261111, decidida com o autor (pop-up, 12/11).** Medido nas mesas
+> reais (dante e don), além das sondas de `reproduzir.py`:
 >
-> | Achado | Veredito | Custo | Ordem |
-> |---|---|---|---|
-> | 10 · `NAME_UNREGISTERED` em «🪙 Restituição» | confirmado: o emoji no começo da linha não conta como começo de frase (`narration.py#unregistered_names`, o `pre` sem letra) | 1 linha + teste | 1 |
-> | 08 · `NPC_NO_VECTOR` com o relato já entregue ao PC | confirmado: o `told` exclui o PC (`apply_npc.py:313`); vale o `knowledge_changes` com `holder` PC e `via` o NPC | 1 linha + teste | 1 |
-> | 03 · humor regravado igual conta como movimento | confirmado: `npc_moved` olha a chave, não o valor; comparar com o `agent_state` de antes | pequeno | 1 |
-> | 09 · furto em cena não zera o crime | confirmado: só a regex da prosa zera; `zero_by_events: ["crime"]` no tema, com o PC em actors ou witnesses (o crime fora de cena não conta) | pequeno | 1 |
-> | 02 · fio completo some do recap | reproduz; a consequência devida vira pendência quitável (o `due`/`fulfills` que já existe), sem side quest | médio | 2 |
-> | 01 · dado falho com desfecho de sucesso | lacuna real e a mais grave da série; pede desenho com o autor (ligar o grau do `check` ao que o turno estabelece, sem lista de palavras) | grande | 3, com o autor |
-> | 04 · cadência × conquista concreta | divergência de contrato; pela regra da casa (SM é norte, vale o engine), alinhar o texto do `gm_conduct.md` §3: o tempo avança o processo que já tem causa, a conquista vem de ação | texto | 2, decisão do autor |
-> | 05, 06 · método e diretriz de simulação | não são defeito: 06 é preferência fixa do autor e vai para `agents/author_profile.json`; 05 fica com o Designer | — | — |
-> | 07 · custódia na delegação | proposta sem caso que mostre falta; esperar a liquidação real numa mesa | — | espera |
+> | Achado | Medido | Decisão do autor |
+> |---|---|---|
+> | 10 · nome falso depois de emoji | 649 linhas de narração começam por emoji + maiúscula; o «🕰️ Dia» do cabeçalho cai no mesmo buraco | leva 144 (Codex) |
+> | 08 · `NPC_NO_VECTOR` com relato já entregue ao PC | 2 de 148 iniciativas reais (dante T000087, Pernida e Gerard) | leva 144 (Codex) |
+> | 03 · humor regravado igual | 8 de 500 «movimentos» na dante | leva 144 (Codex) |
+> | 09 · furto em cena não zera o crime | o evento `crime` existe; 0 nas mesas reais (ganho pequeno, correto) | leva 144 (Codex) |
+> | 02 · consequência de relógio cheio some na retomada | 1 real (dante T000176, Walter; materializado ao vivo no T000177) | leva 144 (Codex): o agendado vencido |
+> | 04 · cadência × conquista | relógios reais dos dois tipos: processo («se ninguém impedir») e conquista («Derrubar o herdeiro») | leva 144 (Codex): o texto segue o engine |
+> | 01 · dado falho, desfecho de sucesso | 93 checks reais, 22 falhas, todas respeitadas na amostra; só a sonda adversarial provoca | medir antes (no próximo piloto) |
+> | 05 · método de avaliação | — | com o Designer |
+> | 06 · diretriz de simulação | preferência fixa do autor | vai para `agents/author_profile.json` (fora da leva 144) |
+> | 07 · custódia na delegação | sem liquidação real observada | espera |
 >
-> O arquivo grande da pasta (`registro_piloto.json`, 263 KB, e o `transcript_mestre.md`, 114 KB) é evidência do laudo, fora
-> do caminho quente: fica.
+> O texto original de cada achado está no commit `e0868f5d`; os da leva 144 foram reescritos abaixo como recado.
+
+> **Leva 144 — recado ao Codex (escopo fechado; vale tudo o que está aqui, e só isso).** Aplique AM-10, AM-08, AM-03,
+> AM-09, AM-02 e AM-04, **nessa ordem, um commit por achado**. Regras da leva, todas obrigatórias:
+>
+> 1. Worktree novo, branch `leva-144`, a partir do `main` atual. **Não** faça merge, rebase no main, push nem force: o
+>    Claude revisa a branch e junta.
+> 2. **Não** toque em `campaigns/`, `design/`, `canon/`, `universes/mushoku_tensei/source/` nem `dev/playtest/`. Nenhuma
+>    campanha precisa de ajuste nesta leva.
+> 3. Cada achado diz o arquivo de teste. **Não** crie arquivo de teste novo nem nomeie nada pela leva. Antes de cada commit,
+>    confirme que cada teste novo **reprova no código antigo** (restaure a função antiga temporariamente) e passa no novo.
+> 4. Durante a leva rode só o arquivo afetado (ex.: `python3 -m unittest tests.test_narration`). No fim, a suíte inteira
+>    uma vez: `python3 tests/paralelo.py -j 4`. Se falhar, corrija e rode de novo.
+> 5. Mensagem de commit em português, no padrão do projeto, **sem** prefixo `fix(...)`: `Leva 144: <o que muda> (AM-NN)`.
+> 6. A cada achado feito: tire o bloco dele daqui. No fim, um commit só de docs põe no **topo** de `dev/achados_feitos.md`
+>    um registro curto da leva (`Leva 144 (Codex, <data>) · auditoria AM-20261111:` e uma linha por achado: o que mudou, o
+>    teste, o hash do commit). **Não** copie o texto do achado. **Não** mexa nos achados 01, 05, 06 e 07 nem neste quadro.
+> 7. Arquivos LF: confira que nenhum arquivo tocado virou CRLF.
+> 8. **Nenhum** aviso vira recusa. **Nenhuma** lista de palavras nova. **Nenhum** comando, flag ou campo de turno novo além
+>    do que o achado pede. Não refatore o que o achado não cita.
+> 9. Ao terminar, responda com a branch, os commits, os nomes dos testes novos e o resultado da suíte. Nada de relatório
+>    em arquivo.
 
 ### AM-20261111-01 · [DEV] Resultado do teste sem ligação verificável com o desfecho
 
@@ -64,79 +85,104 @@ não tentar resolver interpretação de prosa com uma lista de palavras, nem exi
 Arquivos: `engine/checks.py#run_check`, `engine/apply_rolls.py`, `engine/apply.py#PIECE_KEYS`,
 `engine/narration.py#audit_turn`, `docs/state_format.md` (registro do turno).
 
-### AM-20261111-02 · [DEV] Consequência de fio completo perde o lembrete na retomada
+**Decisão do autor (12/11): medir antes.** Nas mesas reais, 93 checks e 22 falhas, todas respeitadas na amostra; o jogador
+vê a linha 🎲. Fica aberto até um piloto com check de **capacidade** falho **fora de combate** (o laudo não cobriu esse
+caso). Só se aparecer na prática se desenha a ligação (o Claude a desenha, não vai a recado).
 
-2026-11-11 · auditoria DEV em sandbox · **origem: observação do Codex, discutida com o autor; solução aberta.**
+### AM-20261111-02 · [DEV] Consequência de relógio cheio some do recap na retomada (leva 144, Codex)
 
-**Observado:** avançar nove dias no fixture completa `th_lobos`. O tick registra o evento no ledger e
-lista «Fio th_lobos completou: consequência natural, nunca punição». O fio já fica `resolved`, com
-`resolved_by: clock`; o recap passa a listar só os outros fios e não mostra a consequência devida.
-Avançar mais um dia não repete a pendência. O aviso fica no registro do turno que completou o fio,
-mas não há, nesse caminho, uma obrigação aberta com quitação que acompanhe a retomada.
+**Problema:** quando um relógio enche no tick, o engine grava o evento `type: clock` e põe a tarefa «decidir o que isso
+muda» só no `pending` daquele tick. Na retomada o recap não a mostra mais (sonda `reproduzir.py`, campo `thread`; caso
+real: dante T000176, o relógio do Walter). **Decisão do autor:** o relógio cheio cria um **agendado vencido que não
+expira**, que o recap mostra até um evento ou decisão o quitar com `--fulfills` (mecanismo que já existe).
 
-**Esperado:** quando o engine pede ao Mestre que decida/materialize um efeito, essa tarefa continua
-visível até um turno resolvê-la ou registrar fundamentadamente que não há efeito adicional. O evento
-histórico deve permanecer; o problema não é apagamento do ledger, e sim perda do acompanhamento.
+**Mudança (só isto):**
+1. `engine/world.py#compute_tick`, nos três lugares onde um relógio enche (relógio de facção, `clocks` da ficha da
+   facção; relógio de poder, `world/political_map.json`; relógio de fio, `threads.json`): além do evento e do `pending`
+   que já existem, junte numa lista local um agendado
+   `{"id": "CONSEQ_<ref>_<end_abs>", "day": end_abs, "status": "due", "reminder": True, "consequence_of": "<ref>",
+   "description": "Consequência devida — <nome>: <on_complete>"}`, com `<ref>` = id do fio, `<id da facção>_<id do
+   relógio>` ou id do poder, e `<nome>` = o título do fio, o nome da facção ou o do poder.
+2. Depois de carregar o `ws` (`agent_state/world.json`) e de chamar `_fire_scheduled`, acrescente esses agendados em
+   `ws["scheduled"]`, pulando id que já exista lá.
+3. `engine/world.py#_fire_scheduled`: primeira linha do laço, `if s.get("consequence_of"): continue`. A consequência
+   **nunca** vence, expira nem acontece sozinha pelo dia.
+4. As três frases do `pending` ganham, no fim: `; fica no recap como <id> até o evento ou a decisão que a concretiza levar
+   --fulfills <id> (sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)`.
+5. `engine/memory.py`, onde o recap escreve `📅 Vencido, à espera da cena: …` para `scheduled_due`: o agendado com
+   `consequence_of` sai como `⏳ Consequência devida: <description> (<id>) — o evento ou a decisão que a concretiza leva
+   --fulfills <id>`; os outros ficam iguais.
+6. Docs, uma frase cada: `docs/state_format.md`, na seção do `scheduled`, o campo `consequence_of` (criado pelo tick, não
+   expira, fecha com `fulfills`); `gm/time_and_world.md`, no item «⏰ relógios… cheios viram evento», acrescente que a
+   consequência fica no recap (⏳) até o `--fulfills`.
 
-**Evidência:** script e saída acima, campo `thread`: `completion_pending` preenchido,
-`recap_mentions_consequence: false`, `next_tick_pending: []`, `ledger_event_retained: true`.
-**Limite:** reproduzido para fio completado pelo relógio. Examinar separadamente relógios de facção,
-disputas e outras pendências, sem presumir que todas se comportam igual. O recap tem outros limites
-de apresentação; nesta sonda o texto procurado também não apareceu por outra via.
+**Testes** (em `tests/test_world_tick.py`, perto de `test_thread_completes_without_the_pc`):
+- fio que completa cria o agendado `due` com `consequence_of` = id do fio, e o texto do recap tem `Consequência devida`
+  e o id;
+- avançar mais 1 dia e depois mais 10: o agendado continua `due` (não vira `done` nem `missed`) e continua no recap;
+- um turno com evento `fulfills: <id>` fecha o agendado (`status: done`) e o recap deixa de mostrá-lo;
+- relógio de poder do mapa político que enche cria o seu agendado;
+- `validate` da campanha de teste continua sem erro depois do tick.
 
-**Recomendação do auditor:** avaliar obrigação persistente de resolução, com causa e referência ao
-turno/evento, exibida no recap e quitada pelo evento/decisão que a concretiza. Pode aproveitar o
-mecanismo de `due`/`fulfills` se o domínio e os invariantes forem compatíveis. Não transformar isso
-em side quest do jogador, não reabrir evento aplicado, não forçar que ele testemunhe tudo e não
-bloquear automaticamente a próxima ação só para o GM preencher relatório.
-Arquivos: `engine/world.py#compute_tick`, `engine/memory.py#recap`, `gm/time_and_world.md`,
-`tests/test_world_tick.py`.
+**Não fazer:** não reabrir nem editar o evento `clock`; não mudar como o relógio enche; não bloquear a próxima ação nem
+criar recusa; não criar comando, side quest ou exigência de o PC testemunhar; não mexer nos agendados comuns.
 
-### AM-20261111-03 · [DEV] Regravar o mesmo humor conta como movimento de NPC
+### AM-20261111-03 · [DEV] Regravar o mesmo humor conta como movimento de NPC (leva 144, Codex)
 
-2026-11-11 · auditoria DEV em sandbox · **origem: observação do Codex, discutida com o autor; solução aberta.**
+**Problema:** `engine/apply_npc.py#npc_moved` conta como movimento qualquer chave de `NPC_WANT` (`mood`, `intentions`,
+`plan`, `goals`, `trajectory`) presente no `agent_state` da decisão, mesmo com o valor igual ao atual. Bruno com
+`mood: atento` e `static_decisions: 5` regrava `atento` e o contador vai a 0 sem aviso (sonda, campo `npc`). Na dante,
+8 de 500 movimentos eram regravação igual.
 
-**Observado:** Bruno com `mood: atento` e `static_decisions: 5` decide «Continua observando a praça»,
-enviando apenas `agent_state: {mood: atento}`. O apply aceita sem aviso e o contador vira 0.
-`npc_moved` verifica a presença de chaves de humor/intenção/plano/objetivos/trajetória, não a diferença
-de valor. A mesma função também alimenta a medida de profundidade da narração.
+**Mudança (só isto):**
+1. `npc_moved(turn, d, before=None)`: com `before` (um dict com o estado do NPC antes desta decisão), uma chave de
+   `NPC_WANT` no `d["agent_state"]` só conta se o valor for **diferente** de `before.get(chave)`. Sem `before`, o
+   comportamento de hoje. A parte das ops (`state_changes` no `agent_state/<npc>.json`) **não muda**: op continua
+   contando como movimento.
+2. No apply (o bloco das decisões em `apply_npc.py`, onde se faz `state = c.load_copy(rel, …)` e depois
+   `state.update(upd)`): guarde `prior = copy.deepcopy({k: state.get(k) for k in NPC_WANT})` **antes** do
+   `state.update(upd)` e chame `npc_moved(turn, d, prior)` no cálculo de `still`. Duas decisões do mesmo NPC no mesmo
+   turno: a segunda compara com o estado depois da primeira (é o que o `load_copy`/stage já dá; confira).
+3. `engine/narration.py#depth`: mantenha, por NPC, os últimos valores de `NPC_WANT` vistos nas decisões anteriores da
+   janela (do `agent_state` de cada decisão) e passe como `before`; NPC sem valor anterior na janela usa `before=None`.
 
-**Esperado:** escrita idêntica não representa mudança. O NPC pode manter vontade e comportamento
-com uma razão legítima (`keeps` já existe); atividade burocrática no registro não deve parecer evolução.
+**Testes** (em `tests/test_knowledge.py`, perto de `test_npc_static_warns_until_mood_intention_or_plan_moves`):
+- repetir o mesmo `mood` não zera `static_decisions` e, no limite, dá `NPC_STATIC`;
+- mudar o `mood` zera;
+- op `set` no `agent_state/<npc>.json` (`mood`) no mesmo turno zera, como hoje;
+- `keeps` continua zerando como hoje;
+- `depth` não conta como `moved` a segunda decisão com o mesmo `mood`.
 
-**Evidência:** script e saída acima, campo `npc`: humor igual antes/depois, contador 5 → 0,
-`warnings: []`, com as quatro verificações do fixture ligadas.
-**Recomendação do auditor:** comparar estado anterior e resultante nos campos relevantes, observando
-a ordem das operações e decisões de um mesmo turno, e usar esse mesmo critério na métrica. Criar
-casos para repetição idêntica, mudança real, mudança por operação e permanência justificada. Não
-converter o aviso em obrigação de mudar personalidade ou fazer o plano avançar a cada conversa;
-alterar só a palavra do humor também não prova boa condução.
-Arquivos: `engine/apply_npc.py#npc_moved`, `#_check_npc_decisions`, `engine/narration.py#depth`,
-`tests/test_knowledge.py`.
+**Não fazer:** não transformar o aviso em recusa; não exigir mudança a cada conversa; não comparar texto «parecido»
+(só igualdade exata); não mexer no `keeps`.
 
-### AM-20261111-04 · [DEV] Cadência de relógio e exigência de progresso concreto divergem
+### AM-20261111-04 · [DEV] Cadência de relógio × «segmento é conquista concreta» (leva 144, Codex: só texto)
 
-2026-11-11 · auditoria DEV · **origem: divergência encontrada pelo Codex e discutida com o autor;
-o enquadramento e a solução ainda precisam de decisão.**
+**Problema:** `universes/mushoku_tensei/policies/gm_conduct.md` §3 diz que o segmento enche só por conquista concreta,
+mas `engine/world.py#_advance` enche pela cadência (`cadence_days`), como documentam `gm/time_and_world.md` e
+`tests/test_world_tick.py`. **Decisão do autor:** o texto segue o engine (regra da casa: o SM é norte, vale o engine).
 
-**Observado:** `policies/gm_conduct.md` §3 diz que segmento é conquista concreta, como prova, aliado
-ou ato. `world._advance`, usado para facções, poderes políticos e fios, soma segmentos quando vence
-`cadence_days`, sem receber evidência de conquista. A sonda 0/4 vira 4/4 apenas com a data. Por outro
-lado, `gm/time_and_world.md` e `tests/test_world_tick.py` documentam/testam a cadência automática.
-Não é seguro tratar um dos dois contratos como se já fosse a decisão correta do autor.
+**Mudança (só isto):** em `universes/mushoku_tensei/policies/gm_conduct.md` §3, troque o item inteiro
+«**Segmento é progresso concreto:** … até darem fruto.» por este texto, literal:
 
-**Esperado:** distinguir claramente o que o relógio mede e quando o tempo basta para avançá-lo.
-Prazo, deterioração e processo desimpedido podem progredir pelo calendário; conquistar informação,
-recrutar alguém ou vencer resistência não deve ser presumido só porque passaram dias.
+```
+- **Cadência é o ritmo de um processo com causa:** o relógio de facção, de
+  poder ou de fio enche pelo calendário (`cadence_days`) porque o processo já
+  tem causa gravada e só falta o tempo (a sucessão, o prazo, a preparação que
+  ninguém impede). O que a facção precisa conquistar contra resistência (achar
+  a prova, recrutar quem não quer, derrubar alguém) é ação dela: entra pela
+  iniciativa, com `check` pela ficha de quem age; se falha, o Mestre segura o
+  relógio (op que adia o `next_tick_day`, com o porquê) em vez de deixá-lo
+  encher. Relógio que só teria por base suspeita, pergunta sem resposta ou
+  intenção não nasce com cadência: vira iniciativa de NPC até dar fruto.
+```
 
-**Evidência:** script e saída acima, campo `clock`; comparação dos três contratos citados.
-**Recomendação do auditor:** avaliar separar cadência de oportunidade de agir de progresso obtido,
-ou declarar tipos de relógio com regras diferentes. Conservar avanço automático onde a causa já
-está estabelecida e só o tempo falta; resolver capacidade incerta com a ficha de quem age. Antes de
-implementar, classificar os relógios reais e medir o trabalho extra em skips. Evitar tanto sucesso
-automático sem causa quanto um mundo que pare até o jogador voltar a olhar.
-Arquivos: `engine/world.py#_advance` e `#compute_tick`, `gm/time_and_world.md`,
-`universes/mushoku_tensei/policies/gm_conduct.md` §3, `tests/test_world_tick.py`.
+Depois, `grep -rn "progresso concreto" gm/ agents/ .agents/skills/ universes/mushoku_tensei/policies/ docs/` e diga na
+resposta final se algum outro texto ainda contradiz o novo (**não** edite `design/`: o `design/BIBLIA.md` §4 «enche quando
+o poder faz algo» é do Designer, e o Claude leva a ele).
+
+**Testes:** nenhum (só texto). **Não fazer:** não mudar `world.py`, a cadência nem os testes do tick; não criar tipo de
+relógio.
 
 ### AM-20261111-05 · [Design] Cobertura da avaliação de condução do Mestre
 
@@ -245,73 +291,64 @@ testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudan�
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
-### AM-20261111-08 · [DEV] NPC_NO_VECTOR ignora comunicação direta já entregue ao PC
+### AM-20261111-08 · [DEV] NPC_NO_VECTOR ignora o que o NPC contou direto ao PC (leva 144, Codex)
 
-Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000005 · **achado do Codex no piloto; recomendação aberta.**
+**Problema:** em `engine/apply_npc.py#_check_offstage_initiative`, o predicado `told` só aceita `knowledge_changes` cujo
+`holder` não é nem o NPC nem o PC. Quando o próprio NPC conta ao PC (`holder` = PC, `item.source: told`, `item.via` = o
+NPC), o turno já entregou a notícia, mas o aviso sai mesmo assim (piloto T000005, Carla; real: dante T000087, Pernida e
+Gerard; 2 de 148 iniciativas).
 
-**Observado:** Carla patrulha fora de cena; o turno contém `knowledge_changes` com `holder: pc_ana`,
-`source: told`, `via: npc_carla` e o relato das patrulhas e da feira. A narração informa que Carla
-contou a Ana. Apesar disso, o apply emite `NPC_NO_VECTOR` para Carla, dizendo que a ação não tem
-caminho até o PC. O aviso não bloqueou nem apagou o conhecimento; gerou uma pendência aparente
-de comunicação que o próprio turno já tinha entregue.
+**Mudança (só isto):** no `told`, conte também o item com `holder == pc` **e** `(k.get("item") or {}).get("via") == npc`.
+O resto do predicado fica como está.
 
-**Causa verificada:** `_check_offstage_initiative` exclui tanto o NPC quanto o PC no predicado `told`;
-o predicado de testemunhas/coatores também exclui os dois. No caso não havia rumor ou agendado que
-calasse o aviso. A leva 59 já corrigiu coautor NPC como vetor; este é outro caminho, entrega direta
-ao PC por conhecimento, não reabertura daquele caso.
+**Testes** (em `tests/test_world_tick.py`, junto dos de `NPC_NO_VECTOR`, perto da linha 613):
+- iniciativa fora de cena + `know` do PC com `via` = o NPC: **sem** `NPC_NO_VECTOR`;
+- a mesma iniciativa + `know` do PC com `via` = outro NPC: **com** o aviso (contar ao PC algo por outra boca não é o
+  vetor desta ação);
+- sem `know` nenhum: **com** o aviso, como hoje.
 
-**Esperado:** comunicação pertinente que já chegou ao PC não exige terceira pessoa para ter vetor.
-**Evidência:** decisão de Carla, `knowledge_changes`, narração e aviso de T000005 no transcript e
-registro do piloto; `engine/apply_npc.py#_check_offstage_initiative`.
+**Não fazer:** não calar o aviso por qualquer `know` do PC; não transformar em recusa; não mexer em `seen`, `scheduled`
+nem `rumors`.
 
-**Recomendação do auditor:** reconhecer a entrega direta pertinente ao PC, preservando a checagem
-de origem/assunto/evento da ação para não calar o aviso com qualquer `know` não relacionado. Testar
-relato direto/carta entregue, comunicação ainda não entregue e conhecimento sobre outro assunto.
-Medir nos registros reais antes de ampliar a heurística; não transformar o aviso em bloqueio.
+### AM-20261111-09 · [DEV] Contador de crime não reconhece furto mostrado em cena (leva 144, Codex)
 
-### AM-20261111-09 · [DEV] Contador de crime não reconhece furto apresentado em cena
+**Problema:** `engine/apply.py#_clean_world_lines` só zera o contador de um tema pela regex da prosa (ou pelas
+`content_flags`, no ecchi). O furto do piloto (T000008, evento `type: crime` com o PC, sem «furto/roubo» na prosa) deixou
+`turns_since_theme.crime` subindo. **Decisão:** evidência estruturada também zera, sem pedir palavra na prosa.
 
-Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000008–T000011, base `3ef2e8b8` · **defeito baixo de
-instrumentação encontrado pelo auditor independente; recomendações abertas.**
+**Mudança (só isto):**
+1. `universes/mushoku_tensei/rules/narration.json#clean_world.themes.crime`: acrescente `"zero_by_events": ["crime"]`.
+2. `_clean_world_lines`: o tema também zera quando algum evento do turno tem `type` em `spec.get("zero_by_events")`,
+   **não** é `offscreen` e tem o PC em `actors` ou `witnesses`. Junte essa condição com `or` à que já existe (prosa ou
+   flags); o resto do bloco (zerar `counts`/`streak`, tirar de `due`, `continue`) é o mesmo.
+3. Na `note` do `clean_world`, depois de «Narrar o tema é a única coisa que zera», acrescente: «(ou, no tema com
+   zero_by_events, o evento desse tipo com o PC presente: o furto mostrado sem a palavra)».
 
-**Observado:** T000008 apresenta a retirada clandestina da espada, com sucesso de Mãos Leves,
-transferência do item e `events[1].type: crime`. Ao fim de T000011, o recap e
-`agent_state/world.json#turns_since_theme.crime` dizem dez cenas sem crime. A descrição concreta do
-furto não casa com a regex temática: o contador consulta a prosa e não aproveita o evento crime
-nesse caso. O furto em si persistiu corretamente, com conhecimento restrito.
+**Testes** (em `tests/test_world_tick.py`, perto de `test_clean_world_points_to_who_carries_the_theme`):
+- cena com evento `crime` com o PC em `actors` e prosa sem palavra da regex: `turns_since_theme.crime` vai a 0;
+- evento `crime` `offscreen` ou sem o PC: o contador sobe;
+- prosa com «roubo» e nenhum evento: vai a 0, como hoje.
 
-**Esperado:** o diagnóstico de tema ausente deve reconhecer o que já foi mostrado. Não exigir que
-o narrador acrescente «furto», «roubo» ou «crime» a toda descrição de um ato desses. O erro pode
-gerar cobrança de tema e pressionar o GM a introduzir outra ocorrência sem necessidade; o episódio
-não chegou a demonstrar tal efeito posterior.
+**Não fazer:** não acrescentar `zero_by_events` a outros temas; não mudar diais, `after_scenes` nem a regex; não contar
+crime de NPC que o PC não viu.
 
-**Evidência:** `laudo_independente.md`, seção de candidatos; T000008, E000022, contador final e
-recap no `transcript_mestre.md`/`registro_piloto.json`.
-**Recomendação do auditor:** aproveitar evidência estruturada pertinente à cena, além do texto.
-**Ressalva do Codex:** um crime de NPC fora de cena e ainda desconhecido não equivale a tema mostrado
-ao jogador; testar também esse negativo, além do furto em cena sem palavra da regex e de uma
-menção sem ocorrência. Não alterar diais ou forçar nova trama para compensar erro de contagem.
-Arquivos: `engine/apply.py#_clean_world_lines`, `rules/narration.json#clean_world`,
-`engine/world.py#theme_carriers`.
+### AM-20261111-10 · [DEV] NAME_UNREGISTERED toma a palavra depois de emoji por nome próprio (leva 144, Codex)
 
-### AM-20261111-10 · [DEV] NAME_UNREGISTERED toma «Restituição» por nome próprio
+**Problema:** `engine/narration.py#unregistered_names` pula a palavra maiúscula que abre frase pelo caractere antes dela
+(`pre[-1] in ".!?—“\"«:…(*"`, ou linha que só tem `> -*+#|` antes). Emoji não está nessa lista: «🪙 Restituição: …»
+(piloto T000010) e o «· 🕰️ Dia 3» do cabeçalho do turno saem como nome sem ficha numa campanha nova (sem a palavra
+minúscula no vocabulário). Há 649 linhas de narração nas mesas que começam por emoji e maiúscula.
 
-Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000010, base `3ef2e8b8` · **defeito baixo de
-instrumentação encontrado pelo auditor independente; não bloqueou o turno.**
+**Mudança (só isto):** na condição que pula, trate também como começo de frase o `pre[-1]` que é símbolo ou marca
+combinante (`unicodedata.category(pre[-1])[0] in "SM"`: o emoji é `So`, o seletor de variação do 🕰️ é `Mn`) e o `·`.
+`pre` continua sendo `ln[:m.start()].rstrip()`.
 
-**Observado:** o lote com a linha mecânica «🪙 Restituição: ...» foi aceito, mas gerou
-`NAME_UNREGISTERED`. O Mestre mudou só a linha para «🪙 4 cobres devolvidos: ...», recarregou a
-narração e o aviso sumiu. A restituição, o débito de quatro e a cena permaneceram os mesmos.
+**Testes** (em `tests/test_narration.py`, junto dos de `unregistered_names`, perto da linha 783), numa campanha de teste
+cujo vocabulário não tenha «restituição» nem «dia»:
+- `"🪙 Restituição: 4 cobres a Bruno."` com Bruno registrado: `[]`;
+- `"📍 Praça · 🕰️ Dia 3, manhã"`: sem «Dia»;
+- `"🪙 Restituição de Zorvath."`: `["Zorvath"]` (o nome no meio da frase continua pego);
+- `"Ela fala com Zorvath."`: `["Zorvath"]`, como hoje.
 
-**Esperado:** rótulo de consequência mecânica não representa pessoa ou lugar novo. O falso positivo
-levou a uma chamada extra do montador e reescrita sem benefício para a história ou o estado.
-**Evidência:** transcript T000010, comandos de aviso e ajuste; laudo independente. O rascunho
-intermediário não está no arquivo de estado final: a ocorrência é sustentada pelo transcript
-declarado do Mestre, não por log independente do host. Em T000005 também aparece o aviso com
-«Passaram», outro candidato a medir, sem ampliar a conclusão só por esse exemplo.
-
-**Recomendação aberta:** revisar o contexto de detecção em rótulos mecânicos e medir falsos
-positivos nos registros reais. Testar esse substantivo comum e um nome de personagem realmente
-não registrado; evitar apenas acumular uma lista de palavras especiais ou desligar toda a
-checagem de entidades. Não converter a heurística em recusa.
-Arquivos: `engine/narration.py#unregistered_names`, `#name_vocab`, `engine/apply_narrative.py`.
+**Não fazer:** não acrescentar palavras ao vocabulário nem lista de exceções; não desligar a checagem; não mudar `NAME`
+nem `name_vocab`; não transformar em recusa.
