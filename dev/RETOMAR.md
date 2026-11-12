@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 134–137 no main (61f85c29): pinta no seio não é peito; cenários com todas as travas; o 💞 sobe com o vínculo e nunca desce, antigas rolam, CAR 30 = 35%; desire_only_pc, fetish_kind em lista, DESIRE_UNSHOWN pela guarda, 💗 como direção; agents/author_profile.json no recap (17 diretrizes) e profile.spell_language. OOC da don_asura (133–137) em dev/ooc-pendente.md, no topo; a dante ainda sem o OOC da 133 em diante. Pendente com o autor: o pente fino do Mestre (agentes, skills, storytelling, dado → prosa interligado, causa antes de drama pelo engine) e reperguntar «NPC fala direto». Próximo recado do Designer: nº 41.
-- **Escrito em:** 2026-11-12 00:23 UTC
+- **Próximo passo:** Leva Tensura do Don a fazer: plano aprovado em dev/plano_tensura_don.md (ler inteiro antes; decisões do autor já gravadas nele). Começar pelo §0 (o Grande Sábio como no anime: a dádiva viva sai de patron.presence_form/closing, fala de dentro e por proatividade, pop-up só às vezes; 🧠 no turn new; SAGE_SILENT recusa com a válvula sage_quiet; voz com Pergunta Sim/Não e Sugestão, nunca fala de ficha; menu sem 'Pedir ao Sábio'), depois §1 aprender tudo e resistência, §2 nomear e Genealogia (world/genealogy.json, grupos em número), §5 Fator Dragão estágio 1, §3+§4 Festival e Gula. Engine sempre em worktree (a don_asura joga ao vivo no Grok); ficha do Don e OOC só com a mesa parada. Apagar o plano quando tudo estiver feito. Pendências antigas: OOC 133–137 da don_asura em dev/ooc-pendente.md; a dante sem o OOC da 133 em diante; pente fino do Mestre e «NPC fala direto» com o autor; próximo recado do Designer nº 41.
+- **Escrito em:** 2026-11-12 01:23 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
