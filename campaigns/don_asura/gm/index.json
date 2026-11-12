@@ -6,6 +6,15 @@
         "gm/fora_da_mesa/LEIA-ME.md"
       ],
       "note": "Cena jogada fora da mesa: um resumo por cena em gm/fora_da_mesa/<assunto>-<turno>.md; o do turno igual ao último aplicado vira UM turno act_cut, sem os turnos de lá"
+    },
+    {
+      "when": "Fator Dragão, carcaça do dragão, Dragão Vermelho, Estômago, analisar a carcaça, forma dracônica, escamas, asas, cristal-isca",
+      "see": [
+        "gm/fator_dragao.json",
+        "gm/sessao_zero_plano.md"
+      ],
+      "card": "Quando o Grande Sábio concluir a análise da carcaça do Dragão Vermelho ancião (item_dragao_vermelho, no Estômago, E000003), no mesmo turno: op append pc_don abilities.traits --from campaigns/don_asura/gm/fator_dragao.json (Fator Dragão, estágio 1, source analise:item_dragao_vermelho). A mesma análise acha a pista R1 do thread_dragao (os fragmentos do cristal-isca). O Sábio informa sem pedido. Forma quando o Don quer: op append pc_don conditions {\"id\": \"forma\", \"source\": \"forma:fator_dragao\"} (escamas CA +4, asas +1 faixa; sai por op remove). O estágio 2 vem no Festival, o 3 num marco supremo.",
+      "note": "plano Tensura §5 (Dev, leva 142); o estágio 1 entra no turno em que a análise conclui"
     }
   ]
 }
