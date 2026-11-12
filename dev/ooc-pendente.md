@@ -1,5 +1,12 @@
 # OOC pendente do Dev (apagar quando o autor confirmar que colou)
 
+> **12/11: a parte de campanha de todos os blocos abaixo o Dev já aplicou** (as mesas estavam paradas; pedido do autor).
+> don_asura: T000045 (nomear), T000047–T000048 (desire_line, o tipo do fetiche da Flora pelo que a mesa mostrou, as marcas).
+> dante_silbern: T000269 (o peito de Liesel e Irma pela régua, desire_line, as marcas). Falta só o dado do fetiche de quem
+> nunca teve cena íntima (don: Cassandra, Clara, Hilda, Nessa; dante: Elin, Magda), que o engine rola na próxima cena com o
+> PC, e então a desire_line dela. Os blocos ficam para o Mestre saber o que mudou; os comandos de conserto neles já não
+> precisam ser rodados.
+
 ## don_asura: leva 141, nomear e a Genealogia da Alma (por entregar ao autor)
 
 ```
