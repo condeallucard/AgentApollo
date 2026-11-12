@@ -46,6 +46,11 @@ class FestivalBase(SandboxCase):
     def initiate(self, **extra):
         self.play(state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP), reason=MARCO)], **extra)
 
+    VOZ = [{"type": "world", "summary": "A Voz do Mundo anuncia o despertar de Ana", "public_summary": "uma voz sem dono anuncia um Lorde",
+            "actors": [PC], "witnesses": ["npc_bruno"], "importance": 9, "feat": True, "feat_rank": "S",
+            "reward_of": "@0", "reward": {"category": "corpo", "rank": "S", "item": "lorde",
+                                                  "uso_hoje": "acorda com a mana triplicada"}}]
+
     def awaken(self, *, gula=True, lorde=True, mana=True, anula=True, more=()):
         mx = self.char()["stats"]["mana"]["max"]
         ops = [op("rules", "remove", F(PC), "conditions[id=dormindo]", None, reason="festival:E")]
@@ -83,12 +88,13 @@ class FestivalTest(FestivalBase):
 
     def test_awakening_after_the_days_and_whole(self):
         self.initiate()
-        self.assert_refused("FESTIVAL_EARLY", state_changes=self.awaken())
-        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(gula=False))
-        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(anula=False))
-        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken(lorde=False, mana=False))
+        self.assert_refused("FESTIVAL_EARLY", events=self.VOZ, state_changes=self.awaken())
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, state_changes=self.awaken())  # sem a Voz
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken(gula=False))
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken(anula=False))
+        self.assert_refused("FESTIVAL_INCOMPLETE", time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken(lorde=False, mana=False))
         mx = self.char()["stats"]["mana"]["max"]
-        self.play(time={"advance_minutes": 3 * DAY}, state_changes=self.awaken())
+        self.play(time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken())
         ch = self.char()
         self.assertEqual(ch["stats"]["mana"]["max"], 3 * mx)
         self.assertNotIn("dormindo", [x["id"] for x in ch["conditions"]])
@@ -99,7 +105,7 @@ class FestivalTest(FestivalBase):
         self.assert_refused("BLESSING_STAGE", state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2)])
         self.initiate()
         self.play(time={"advance_minutes": 3 * DAY},
-                  state_changes=self.awaken(more=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2, reason="festival:E")]))
+                  events=self.VOZ, state_changes=self.awaken(more=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2, reason="festival:E")]))
 
     def test_the_gift_goes_down_the_tree(self):
         tree = {"head": PC, "named": [{"id": "npc_bruno", "name": "Rigur", "by": PC, "event": "E", "bond": "pleno"}],
@@ -112,9 +118,9 @@ class FestivalTest(FestivalBase):
                   {"id": "presente", "kind": "major", "name": "Presente", "source": "presente:E", "effect": "o que ele quis", "narrative_only": True})
         form = op("world", "set", GEN, "groups[id=g_lobos].form", "lobo tempestade")
         later = {"time": {"advance_minutes": 3 * DAY}}
-        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, state_changes=self.awaken(more=[form]))
-        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, state_changes=self.awaken(more=[gift]))
-        self.play(**later, state_changes=self.awaken(more=[gift, form]))
+        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, events=self.VOZ, state_changes=self.awaken(more=[form]))
+        self.assert_refused("FESTIVAL_GIFT_MISSING", **later, events=self.VOZ, state_changes=self.awaken(more=[gift]))
+        self.play(**later, events=self.VOZ, state_changes=self.awaken(more=[gift, form]))
 
     def test_asleep_no_defense_holds(self):
         fator = {"id": "fator", "kind": "supreme", "name": "Fator", "effect": "escamas", "mechanics": {"form": {"name": "dracônico", "ac": 6}}}

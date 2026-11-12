@@ -101,6 +101,11 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
     top0 = int(((before.get("stats") or {}).get("mana") or {}).get("max") or 0)
     if int(((after.get("stats") or {}).get("mana") or {}).get("max") or 0) < factor * top0:
         miss.append(f"mana máxima ×{factor} ({factor * top0}; op inc stats.mana.max --reason trait:<o traço do despertar>)")
+    if not any(isinstance(e, dict) and e.get("feat") and e.get("feat_rank") and cid in (e.get("actors") or [])
+               for e in turn.get("events") or []):  # a Voz do Mundo anuncia: o feito liga o eco e a fama que já existem
+        miss.append(f"o evento do despertar como feito (feat: true, feat_rank, {cid} em actors, testemunhas e public_summary: "
+                    f"a Voz do Mundo; a fama corre pelo feito, rules/social.json#victory_echo.feat; o despertar é a recompensa dele: "
+                    f"reward_of @<o próprio evento>, reward {{category: corpo, item: <o traço do despertar>, uso_hoje}})")
     if miss:
         rep.error("FESTIVAL_INCOMPLETE", f"{rel}: o despertar é num turno só, tudo ou nada — falta: {'; '.join(miss)} ({RULE})")
     tree = c.load(GEN, None) or {}
