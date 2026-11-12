@@ -168,7 +168,9 @@
             "pensamento_literal": "ler o pensamento palavra por palavra: entra no Rafael",
             "separar_sintetizar": "separar e sintetizar o que o Don não tem: entra no Rafael",
             "criar": "criar ou reescrever habilidade do nada: entra no Manas"
-          }
+          },
+          "learns_resistance": true,
+          "copies_on_sight": true
         },
         "aliases": [
           "Sábio",
