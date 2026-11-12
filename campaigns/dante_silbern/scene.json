@@ -1,43 +1,29 @@
 {
-  "location": "loc_vila_freixo",
-  "time_label": "primeira luz do dia 24, no salão do Silbern",
+  "location": "loc_palacio_silbern",
+  "time_label": "noite do dia 24, nos aposentos do Rei no Silbern",
   "present": [
     "pc_dante",
-    "npc_gerard",
-    "npc_pernida",
-    "npc_rolf",
-    "npc_frida",
-    "npc_aden",
-    "npc_kurt",
-    "npc_willi",
-    "npc_greta",
-    "npc_otto_soldado",
-    "npc_gunda",
-    "npc_anke",
-    "npc_rudi",
-    "npc_lotte",
-    "npc_magda",
-    "npc_liesel"
+    "npc_magda"
   ],
-  "situation": "Silbern, primeira luz do dia 24: Dante acorda depois do sonho em que aceitou o arco (Distribuição da Alma estágio 3: todo portador do Fragmento com a flecha de luz). Gerard ronca, Frida dorme com a mão fechada, Rolf vigiou a noite no batente, Pernida conta salas. Em Freixo, os oito chamaram gente a noite inteira, e cerca de 300 adultos vêm à praça de manhã pedir o vinho.",
+  "situation": "Silbern, noite do dia 24: Dorn aceitou a obra para a Pedreira e sobe amanhã à tarde com os mestres. Dante chamou Magda aos aposentos do Rei, no alto da ala leste; a porta está fechada, e ela espera de pé junto à cama, a sós com ele, que ele diga para que a chamou.",
   "recent": [
-    "Dante aceita o desafio da elfa: tira dela o arco e a aljava (bons velhos tempos), pega a flecha dela na mesa, vai até a ponta do banco de onde ela saiu e, puxando a corda, diz que hoje vão entender por que matou cinco monstros rank S sozinho; declara o alvo, o pico da serra, e atira. Depois devolve o arco: só não fez mais porque quebraria o arco dela, bom para quem caça na floresta",
-    "Dante refaz com terra o pico da serra (não era para deformar assim); diz à elfa que, se quiser, é só virar Quincy, ou aparecer no Silbern quando quiser; manda os oito para casa, cidadãos como antes e agora Quincy, e diz que podem trazer mais gente; leva os quatro ao Silbern pela sombra e vai dormir: Aden vem ao sonho com a oferta do marco da fundação",
-    "No sonho, Dante pergunta a Aden qual das duas ofertas o Lichtreich precisa primeiro e aceita a resposta: o arco (Distribuição da Alma, estágio 3: todo portador do Fragmento com a flecha de luz). Dorme até a primeira luz no Silbern",
     "Na primeira luz, Dante desce a pé do Silbern pela encosta com Gerard, Pernida, Rolf e Frida; Freixo vê o Rei de branco descer a serra",
-    "Dante responde a Liesel diante da praça: não sabe que juiz é esse; tudo ali é do Lichtreich, e eles governam bem para todos; vão fazer o melhor para a população"
+    "Dante responde a Liesel diante da praça: não sabe que juiz é esse; tudo ali é do Lichtreich, e eles governam bem para todos; vão fazer o melhor para a população",
+    "Dar as chaves a Magda; mandar Pernida, Frida e Magda a Ars pelo pano, pelas sementes de café e fumo e com a carta da guilda a Albrecht",
+    "Dante leva Dorn pela sombra da praça de Freixo ao pátio do Silbern; Dorn passa o dia medindo a pedra com o prumo, o ouvido e a mão, coluna por coluna, sem achar junta nem marca de cinzel; Gerard segue os dois rindo",
+    "No salão do Silbern, Dante diz a Dorn: sobra muito; o que ele faz, faz para ele e para o Vale, mas a magia não alcança o povo inteiro e há coisas que ela não resolve, e para isso é preciso muita gente; tirando o urgente para se assentarem, o resto é obra da Pedreira. Dorn diz que então a Pedreira tem obra e que amanhã à tarde sobe com os mestres para verem a pedra do Silbern antes de cortar a deles"
   ],
-  "last_image": "Na trilha da serra, entre as urzes, um vulto baixo e largo desce aos saltos curtos de quem não sabe correr e corre assim mesmo, com a poeira branca da pedra levantando dos pés.",
+  "last_image": "Ela não se senta. Fica de pé junto à cama, as mãos juntas sobre o avental preto, as chaves quietas no quadril. A luz fria dos círculos vem de baixo e corta o rosto oval dela em azul, as maçãs altas acesas, a boca cheia sem o aperto que ela usa na praça. Debaixo da lã cinzenta abotoada, o peito sobe…",
   "pending_menu": {
     "options": [
-      "— As chaves são suas, Magda. O Silbern é a sua casa a partir de hoje. (dar a ela o posto de governanta)",
-      "— Suba primeiro e veja a casa. Depois me diga o que falta. (levar Magda ao Silbern antes de decidir)",
-      "Mandar Pernida e Gerard a Ars pela sombra, com Magda, comprar o pano do palácio: colchões, roupa de cama, cortinas e tapetes.",
-      "Esperar na praça o homem baixo que desce da serra."
+      "— A casa ficou como eu queria, Magda. Agora quero saber de você. Quem é a mulher por trás das chaves?",
+      "— Sente-se. Conte-me da casa do conde, e por que a mandaram embora.",
+      "— Diga o que você quer. Não da casa. De mim.",
+      "Ficar em silêncio um momento e ver o que ela faz quando o Rei não diz nada."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000260"
+    "served_turn": "T000267"
   },
   "pending_question": null,
-  "updated_turn": "T000261"
+  "updated_turn": "T000268"
 }

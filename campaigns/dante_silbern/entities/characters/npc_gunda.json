@@ -16,7 +16,7 @@
     "physically_adult": true,
     "origin": "native",
     "appearance": "Anã de cabelo cor de cobre grosso, em duas tranças curtas presas com argolas de ferro; rosto largo e quadrado, liso e sem barba, de bochechas vermelhas de forja; nariz curto e largo; sobrancelhas grossas; olhos verde-escuros pequenos e duros; parece ter uns quarenta anos",
-    "build": "1,30 m, atarracada e forte, de ombros largos e quadrados e braços grossos de martelar lâmina; seios pesados e firmes, altos para o corpo baixo, cada um do tamanho de um melão pequeno, apertados sob o avental de couro; cintura grossa, quadris largos, pernas curtas e fortes",
+    "build": "1,30 m, atarracada e forte, de ombros largos e quadrados e braços grossos de martelar lâmina; seios pesados e firmes, altos para o corpo baixo, cada um mais largo que a palma aberta dela, apertados sob o avental de couro; cintura grossa, quadris largos, pernas curtas e fortes",
     "marks": [
       "argolas de ferro nas tranças, forjadas por ela",
       "não esconde o corpo nem o enfeita: o avental de couro cobre o peito porque a faísca queima, não por vergonha",
@@ -42,9 +42,9 @@
     "body": "Pele avermelhada de forja no rosto, no pescoço e nos braços, clara e firme no resto; ventre firme e um pouco cheio; costas largas e fortes; coxas grossas e curtas; pelos cor de cobre, grossos e crespos, entre as pernas",
     "chest": {
       "shape": "redondos, firmes e pesados para o corpo baixo, juntos sob o avental; quase não se mexem no passo curto dela, e balançam de uma vez quando ela desce o martelo",
-      "size": "cada um do tamanho de um melão pequeno, grandes para o corpo baixo; o avental de couro os aperta e achata quando ela se debruça",
-      "areolae": "do tamanho de uma moeda grande de prata, castanho-avermelhadas como o cabelo dela, crespas de grãozinhos",
-      "nipples": "curtos e grossos, cor de cobre escuro, firmes como a ponta de um polegar"
+      "size": "grandes para o corpo baixo: cada um com uns 18 cm de largura, mais largo que a palma aberta dela; juntos ocupam o peito de um ombro ao outro, e o avental de couro os aperta e achata quando ela se debruça",
+      "areolae": "uns 4 cm de largura, castanho-avermelhadas como o cabelo dela, crespas de grãozinhos",
+      "nipples": "curtos e grossos, de um castanho-avermelhado escuro, firmes como a ponta de um polegar"
     },
     "unique": "cruza os braços para tudo, e só os olhos dizem se é sim ou não",
     "desire_match": "NÃO, mas",

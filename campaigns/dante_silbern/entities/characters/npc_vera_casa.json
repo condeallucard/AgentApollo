@@ -22,7 +22,14 @@
     "build": "1,70 m. Alta e de corpo cheio e macio: ombros arredondados, braços fortes, cintura marcada, quadris largos; seios muito grandes e pesados, que o roupão cruzado não fecha por cima.",
     "current_clothing": "Roupão de algodão cru cruzado e amarrado para o desjejum; descalça.",
     "intimate": "Gosta de rir, comer e conversar na cama e de ser tocada sem pressa; toma a iniciativa com carinho e pergunta do que a companhia gosta.",
-    "apparent_age": 21
+    "apparent_age": 21,
+    "body": "Pele cinza-azulada clara, macia, mais escura nos cotovelos e nos joelhos e puxando para o lilás nas dobras; ventre macio e cheio, de curva funda no umbigo; quadris largos e coxas macias; pelos brancos, finos e aparados, entre as pernas",
+    "chest": {
+      "shape": "pesados, baixos e macios, encostados um no outro; soltos, descem e se abrem para os lados, e balançam devagar no passo",
+      "size": "extremamente grandes: cada um com uns 26 cm de largura; juntos, passam da largura das costelas dela, e o roupão cruzado não fecha por cima",
+      "areolae": "largas, uns 10 cm de largura, cinza-arroxeadas como a pele mais escura dos cotovelos dela, de borda difusa",
+      "nipples": "grossos, macios e escuros, cor de ameixa madura; endurecem devagar"
+    }
   },
   "stats": {
     "attributes": {

@@ -25,7 +25,14 @@
     "fixed": [
       "superd escondida: cabelo tingido, joia vermelha da testa no diadema; só Celine sabe na casa"
     ],
-    "apparent_age": 21
+    "apparent_age": 21,
+    "body": "Pele muito pálida, quase sem cor, lisa e fresca ao toque, com as veias finas e azuladas à vista no colo e na dobra dos braços; ventre liso, de curva leve abaixo do umbigo; quadris largos e coxas cheias, que a fenda da saia mostra até o quadril; pelos verde-esmeralda, finos e curtos, entre as pernas, da cor que a tinta esconde na cabeça",
+    "chest": {
+      "shape": "firmes e cheios, altos, de base larga, juntos e erguidos pelo corpete de seda; soltos, quase não descem, e se movem inteiros quando ela gira",
+      "size": "extremamente grandes: cada um com uns 22 cm de largura; juntos, mais largos que as costelas finas dela, enchem o decote fundo do corpete até a borda",
+      "areolae": "uns 6 cm de largura, rosa muito pálido, um tom só acima da pele, como pétala de rosa-chá, de borda pouco nítida e lisas",
+      "nipples": "rosa-pálidos, finos e compridos; endurecem fácil com o ar frio e apontam sob a seda"
+    }
   },
   "stats": {
     "attributes": {

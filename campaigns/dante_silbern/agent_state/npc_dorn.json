@@ -16,19 +16,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver de perto quem fez a pedra do Silbern por dentro"
+    "Subir amanhã à tarde ao Silbern com os mestres da Pedreira",
+    "Saber do Rei qual é a primeira obra"
   ],
-  "mood": "abalado e com fome de obra",
+  "mood": "aliviado e com obra à vista",
   "wants_checked": 162023,
   "next_initiative": {
     "day": 162025
   },
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Sente a pedra correr à volta dele sem tocá-lo, ajoelha e põe as mãos no piso até a fonte jorrar; depois desce a trilha da serra para Freixo, depressa, para ver quem fez aquilo",
+    "turn": "T000267",
+    "decision": "Aceita a palavra do Rei como encomenda: a Pedreira tem obra; marca subir amanhã à tarde com os mestres para verem a pedra do Silbern, e volta para casa",
     "uses_knowledge": [
-      "K2143"
+      "K2300"
     ]
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "last_appearance_turn": "T000267"
 }

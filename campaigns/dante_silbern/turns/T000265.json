@@ -1,0 +1,491 @@
+{
+  "turn": "T000265",
+  "session": "S0007",
+  "base_revision": 261,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 620
+  },
+  "player_input": "Dar as chaves a Magda e dizer seja bem vinda. Mandar Pernida e Frida com Magda a Ars pela sombra para comprar o pano do palácio, colchões, roupa de cama, cortinas e tapetes. Pedir a Frida para mandar uma carta para Albrecht dizendo que precisamos de uma guilda urgente. Pedir para Pernida comprar sementes para fazer uma grande agricultura para venda aqui, grãos de café e tabaco, para ter imensas lavouras e campos com isso plantado. (OOC: já dei o dinheiro; Pernida compra e pronto, já tem plantado; nada pela metade, sem turnos para terminar o castelo nem para pôr a lavoura a rodar)",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "Dar as chaves a Magda; mandar Pernida, Frida e Magda a Ars pelo pano, pelas sementes de café e fumo e com a carta da guilda a Albrecht"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há tabaco (a folha de fumar e a semente) à venda em Ars?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Ars é a capital do reino mais rico do mundo e recebe carga de todos os continentes; o projeto e a obra não falam de fumo, e a camada 3 (outros RPGs de fantasia medieval) tem o fumo de cachimbo como coisa de mercado; planta de clima temperado, que cresce em Asura",
+      "roll": 62,
+      "answer": "SIM",
+      "log_id": "D000351"
+    },
+    {
+      "question": "Há café (o grão da bebida, com semente que germina) à venda em Ars?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a obra não mostra café em lugar nenhum, e Rudeus, reencarnado da Terra, nunca o acha; planta de lugar quente sem geada, que só chegaria por mercador do sul (Begaritt, Continente Demônio); Ars é o maior mercado do mundo, o que puxa para cima",
+      "roll": 80,
+      "answer": "NÃO",
+      "log_id": "D000352"
+    }
+  ],
+  "resolution": "Sem resistência. Dante faz as chaves e as fechaduras do Silbern com terra (Schlüssel des Silbern, 40 de mana) e as dá a Magda, que vira a governanta. Manda Pernida, Frida e Magda a Ars pela sombra com 320.000 cobres para o pano do palácio, a semente de café e de fumo e a carta a Albrecht (o Vale precisa de uma guilda com urgência). Oráculo: fumo em Ars, SIM (folha e semente); café, NÃO. A volta é hoje à tarde (SCH0034), com o pano, a semente e a resposta de Albrecht. Os cinco nomes das obras do Silbern ficam no registro do palácio. Dorn chega à praça e pergunta ao Rei se foi ele: o turno para aqui.",
+  "npc_decisions": [
+    {
+      "npc": "npc_magda",
+      "decision": "Recebe as chaves do Silbern, tira do cinto as onze de ferro da casa do conde e prende no lugar as de prata; diz que a casa terá pano e gente antes de o Rei dormir nela de novo, e vai com Pernida e Frida a Ars, ao armazém de pano que servia à casa do conde na rua alta",
+      "uses_knowledge": [
+        "K2183"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Vai a Ars pela sombra com a bolsa e as duas; deixa Magda e Frida no armazém de pano e corre o mercado de especiarias atrás do fumo e do café, perguntando de onde vem cada coisa",
+      "uses_knowledge": [
+        "K2177"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Leva a carta do Rei para Albrecht na guilda, depois do pano; fala com o Rei pelo Elo o que Pernida achou",
+      "uses_knowledge": [
+        "K1647"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_dorn",
+      "decision": "Desce a trilha e chega à praça para ver quem fez a pedra do Silbern por dentro; para diante do Rei e pergunta, sem cerimônia, se foi ele",
+      "uses_knowledge": [
+        "K2204"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_magda.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "chaves_silbern",
+        "name": "Molho de chaves de prata branca do Silbern, uma por porta que tranca, com a cruz de cinco pontas na cabeça e o nome da porta no cabo",
+        "qty": 1,
+        "weight_kg": 0.6,
+        "value_copper": 0
+      },
+      "reason": "Dante dá a Magda as chaves do Silbern (cast Schlüssel des Silbern, T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_palacio_silbern.json",
+      "path": "obras",
+      "value": [
+        {
+          "name": "Silberne Hallen",
+          "discipline": "terra",
+          "what": "a pedra que Dante ergueu se abre por dentro em portas, móveis, banheiras, cozinha e trono (o interior do Silbern, T000260)"
+        },
+        {
+          "name": "Gläserner Blick",
+          "discipline": "terra+fogo",
+          "what": "areia do rio fundida no ar em vidro claro e cristal: janelas, vitrais e lustres (T000260)"
+        },
+        {
+          "name": "Quelle des Königs",
+          "discipline": "agua",
+          "what": "a nascente aberta em aqueduto, cisternas, canais, fonte e esgoto fechado (T000260)"
+        },
+        {
+          "name": "Lichtkreis",
+          "discipline": "invocacao",
+          "what": "círculos de prata que bebem a mana do ar e dão luz fria, calor no piso e na água e limpeza nas cisternas (T000260)"
+        },
+        {
+          "name": "Schlüssel des Silbern",
+          "discipline": "terra",
+          "what": "a prata dos veios do piso sobe em fechaduras nas portas que trancam e num molho de chaves com o nome de cada porta (T000265)"
+        }
+      ],
+      "reason": "os nomes que Dante deu às obras do Silbern (NAME_UNREGISTERED do T000260; as chaves do T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": -320000,
+      "reason": "bolsa entregue a Pernida para as compras de Ars: o pano do Silbern e as sementes (T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": 320000,
+      "reason": "bolsa de Dante para as compras de Ars: o pano do Silbern e as sementes (T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "vai a Ars pela sombra, com Frida e Magda (T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "vai a Ars pela sombra, com Pernida e Magda (T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "vai a Ars pela sombra, com Pernida e Frida (T000265)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "problemas_abertos",
+      "value": [
+        "pôr guarda própria antes de saírem os 40 guardas da Coroa (no máximo uma estação)",
+        "ponte de Freixo à espera do conserto pela Coroa",
+        "o povo dos cinco povoados ainda não sabe que mudou de senhor",
+        "neutralidade na sucessão enquanto Konrad viver: sem armas, ouro nem voz no conselho por herdeiro",
+        "o Silbern está montado por dentro (pedra, vidro, água, luz, fechaduras e chaves); faltam os panos, que Pernida, Frida e Magda compram em Ars no dia 24, e a gente da casa (governanta: Magda)"
+      ],
+      "reason": "o interior do Silbern montado no T000260 e as chaves no T000265; os panos em compra"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0034",
+        "day": 162023,
+        "description": "Pernida, Frida e Magda voltam de Ars pela sombra ao Silbern com o pano do palácio (colchões, roupa de cama, cortinas e tapetes), a semente e a folha de fumo e a resposta de Albrecht à carta",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_silbern",
+          "actors": [
+            "npc_pernida",
+            "npc_frida",
+            "npc_magda"
+          ],
+          "importance": 6
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há tabaco (a folha de fumar e a semente) à venda em Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há café (o grão da bebida, com semente que germina) à venda em Ars? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na praça de Freixo, Dante diz Schlüssel des Silbern: a prata dos veios do piso do Silbern sobe em fechaduras nas portas que trancam e num molho de chaves de prata branca na mão dele, com a cruz de cinco pontas na cabeça e o nome da porta no cabo; ele o dá a Magda e diz: Seja bem-vinda. Magda tira do cinto as onze chaves de ferro de Ars e prende no lugar as do Silbern: é a governanta do palácio",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco fez nascer na mão um molho de chaves de prata e o deu à mulher de Ars, que agora é a governanta do palácio da serra",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda Pernida, Frida e Magda a Ars pela sombra, com uma bolsa de 320.000 cobres: o pano do Silbern inteiro (colchões, roupa de cama, cortinas e tapetes), semente de café e de fumo para grandes lavouras de venda no Vale, e uma carta de Dante que Frida leva a Albrecht, na guilda: o Vale precisa de uma guilda, com urgência",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6
+    },
+    {
+      "type": "discovery",
+      "summary": "Em Ars, minutos depois, Frida fala ao Rei pelo Elo: Magda já tem aberto o armazém de pano que servia à casa do conde, na rua alta; Pernida achou no mercado de especiarias fumo em folha e a semente no mesmo banco; grão de café ninguém vende, em três bancas de carga do sul",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_magda"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "encounter",
+      "summary": "Dorn, o mestre da guilda dos pedreiros da Pedreira, anão de oitenta e nove anos e um metro e trinta, chega à praça de Freixo sem fôlego, coberto do pó branco da trilha, e pergunta aos da praça quem fez a pedra do Silbern por dentro; apontam o Rei, e ele vai direto até ele",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_rolf",
+      "npc_aden",
+      "npc_kurt",
+      "npc_willi",
+      "npc_greta",
+      "npc_otto_soldado",
+      "npc_gunda",
+      "npc_anke",
+      "npc_rudi",
+      "npc_lotte",
+      "npc_dorn"
+    ],
+    "location": "loc_vila_freixo",
+    "time_label": "manhã do dia 24, na praça de Freixo",
+    "situation": "Praça de Freixo, manhã do dia 24: Magda é a governanta do Silbern, com as chaves de prata; Pernida, Frida e Magda foram a Ars pela sombra comprar o pano do palácio e a semente de fumo (café não há em Ars) e levar a carta da guilda a Albrecht; voltam à tarde. Dorn, mestre dos pedreiros da Pedreira, acaba de chegar da serra e pergunta ao Rei se foi ele quem fez a pedra do Silbern por dentro."
+  },
+  "menu": {
+    "options": [
+      "— Fui. A pedra é minha. A obra que vem depois dela pode ser da sua guilda.",
+      "Levar Dorn ao Silbern agora e mostrar a pedra de perto, por dentro.",
+      "— Quantos são na sua guilda, mestre, e o que sabem fazer com a pedra?",
+      "Mandar Pernida, pelo Elo de Frida, perguntar aos mercadores do sul, em Ars, por um grão de terra quente que se torra e se bebe preto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_magda",
+    "npc_pernida",
+    "npc_frida",
+    "npc_dorn",
+    "npc_albrecht_guilda",
+    "npc_gunda",
+    "npc_anke",
+    "npc_greta",
+    "npc_lotte"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Freixo · 🕰️ Dia 24 da primavera de K450, manhã · 📅 Pernida, Frida e Magda voltam de Ars com o pano do Silbern, a semente de fumo e a resposta de Albrecht (hoje, à tarde) · Gerard busca a ombreira na forja de Udo, em Ars (dia 26, tarde) · O arauto da Coroa chega a Freixo (dia 43, manhã) · Vence o segundo mês da cozinha de Berta (dia 52, manhã)\n\nA praça ainda tem cheiro de vinho derramado na pedra. Os que beberam de manhã não foram embora: ficam em rodas, olhando a palma da mão, abrindo e fechando os dedos sobre a brasa azul que agora é deles. Um carroceiro mostra a dele ao filho, que tenta pegar a luz e ri quando ela não queima.\n\nGreta já pôs a gamela de pães na beira do poço e grita para a rua de baixo que tem pão para quem carregou banco ontem. O sol de lado pega a farinha nos braços dela até o cotovelo, e o avental, que ela amarrou apertado para correr, junta e empurra o peito farto para cima cada vez que ela se curva para dar um pão.\n💗 Greta: d100 99 contra 30% → NÃO (excepcional) (trocado pelo autor: SIM)\n\nLotte ri de alguma coisa que Kurt disse, alto, com a cabeça para trás, e a camisa de linho sobe e desce com o riso por cima do corpete apertado.\n💗 Lotte: d100 60 contra 30% → NÃO\n\nEncostada na parede da forja, Gunda limpa uma lâmina na perna da calça e não olha para ninguém. O avental de couro está aberto em cima, solto do pescoço por causa do calor, e o que ele cobre na forja aqui fica só meio coberto, sem que ela se importe.\n💗 Gunda: d100 54 contra 50% → NÃO, mas\n\nAnke está de mãos à mostra, como sempre, as palmas manchadas de casca de curtume viradas para cima, a contar para duas mulheres do rio a mesma história do vinho. Quando ela ergue os braços para mostrar a altura da taça, o vestido de lã parda repuxa nas costuras dos lados, e uma das mulheres desvia o olho.\n💗 Anke: d100 31 contra 50% → SIM\n\nMagda espera de pé, no lugar exato onde Pernida a deixou, as mãos juntas na frente do avental preto. Não se mexe desde que pediu as chaves. Os olhos cinzentos não saem do Rei.\n\nDante estende a mão aberta, de palma para cima, sem pressa.\n\n— Schlüssel des Silbern.\n\nLá em cima, no ombro da serra, a prata dos veios do piso corre pelas portas de pedra do Silbern e se fecha em fechaduras no portão, nos cofres, nas despensas, na adega, nos quartos e na porta da torre. Na palma de Dante, o mesmo metal sobe do nada com um tilintar fino de cristal e se arruma num molho de chaves de prata branca, presas num aro, cada uma com a cruz de cinco pontas na cabeça e o nome da porta gravado no cabo.\n💧 mana 2650 → 2610\n\nEle o estende a ela.\n\n— Seja bem-vinda.\n\nMagda recebe as chaves com as duas mãos, como quem recebe pão quente. Depois solta do cinto o molho velho de onze chaves de ferro, as da ala que derrubaram em Ars, e o segura um instante, pesando o ferro. Põe-no no bolso do avental. No lugar dele prende as de prata, e o aro bate no quadril dela com um som limpo.\n\nPara prender, ela se curva devagar, mais devagar do que precisa, e o sol baixo entra de lado e recorta sob a lã cinzenta o peso alto dos seios, cheios contra o pano. Um botão do alto do vestido, que ela abotoou até o pescoço a manhã inteira, está aberto agora. Ela não o fecha. Ninguém na praça está perto o bastante para ver, só ele.\n\n— A casa terá pano e gente antes de o senhor dormir nela de novo — diz Magda, meio tom abaixo da voz com que fala com os outros. — Isso eu prometo.\n\n— MILAGRE! — troveja Gerard, e três crianças pulam de susto. — O Rei dá as chaves do palácio com a mão, e a mão fecha sozinha as portas lá em cima! Mulher, você guarda agora a casa do Rei, e eu guardo o Rei dentro dela!\n\nMagda olha para Gerard de baixo para cima, como quem mede se o homem cabe no batente, e não responde.\n\nDante olha para Pernida, para Frida e para Magda.\n\n— Vocês três vão a Ars pela sombra. Comprem o pano do palácio: colchões, roupa de cama, cortinas e tapetes, para o Silbern inteiro. — A bolsa passa da mão dele à de Pernida, pesada de ouro. — Pernida, compre também sementes. Grãos de café e de fumo, para uma grande lavoura aqui no Vale, para vender. Quero campos imensos disso plantados. — Ele se vira para Frida. — E você leva uma carta a Albrecht. Diga a ele que precisamos de uma guilda. Com urgência.\n\n— Café? — pergunta Pernida, de cabeça inclinada. — Que planta é essa? De onde ela vem? Como se bebe uma semente?\n\nNão espera a resposta: já guardou a palavra para perguntar a quem vende. Frida bate os calcanhares, com as orelhas em pé, e guarda no casaco a carta que o Rei dita em duas linhas. Magda ajeita as chaves no cinto e diz só:\n\n— O armazém que servia à casa do conde, na rua alta. Sei onde fica cada fardo.\n\nA sombra deles se adensa no chão da praça, preta como água funda, e os três afundam nela. A pedra fica lisa onde estavam. Willi engole em seco. Kurt bate palmas uma vez, sozinho.\n\nNo degrau do poço, Aden passa o polegar devagar pela borda da água, de olhos fechados, como quem confere se ela está fria.\n\nNão são nem dez minutos. A voz de Frida chega pelo Elo, do jeito que o sangue a traz, por dentro, firme, com o barulho de uma rua cheia atrás:\n\n— Majestade. A Magda já tem o armazém aberto: o mercador conhece ela pelo nome, mandou descer os fardos de lã fina e de linho, e ela está escolhendo pelo tato, sem olhar o preço. O Pernida voltou do mercado de especiarias.\n\n🔮 Há tabaco à venda em Ars, a folha e a semente? (provável, 70%) → d100 62 → SIM\n🔮 Há café à venda em Ars, o grão que germina? (incerto, 50%) → d100 80 → NÃO\n\n— O fumo, ele achou: folha seca em rolo, de cachimbo, e a semente no mesmo banco, num saquinho que cabe na mão e dá para um campo. Café, não. Ele perguntou em três bancas de carga do sul, e ninguém vende grão nenhum com esse nome. Depois do pano eu levo a carta à guilda.\n\nA voz some. Na praça, Rolf, de braços cruzados no batente da taverna, levanta o queixo para a boca da trilha.\n\nO homem que vinha descendo a serra entra na praça sem fôlego e sem diminuir o passo. É Dorn, o mestre dos pedreiros da Pedreira, um anão de oitenta e nove anos que aparenta uns cinquenta, de 1,30 m, largo como uma porta, de braços curtos e enormes e mãos de dedos tortos de martelo. O pó branco da trilha cobriu a cabeça raspada, a barba cinza-chumbo cortada em quadrado e as sobrancelhas, e mora nas rugas do rosto como se tivesse nascido nelas. O prumo de chumbo bate no cinto a cada passo curto.\n\nEle para na primeira roda e pergunta, com uma palavra só, quem. Três mãos apontam o Rei ao mesmo tempo.\n\nDorn atravessa a praça direto, sem desviar de banco nem de gente, e para diante de Dante, a dois passos. Levanta a cabeça até o rosto dele, e os dois dentes de ferro aparecem quando ele respira pela boca. A mão esquerda, a do mínimo cortado, ainda está branca do piso do Silbern, onde ela ficou espalmada até a fonte jorrar.\n\n— Foi o senhor?\n\n1. — Fui. A pedra é minha. A obra que vem depois dela pode ser da sua guilda.\n2. Levar Dorn ao Silbern agora e mostrar a pedra de perto, por dentro.\n3. — Quantos são na sua guilda, mestre, e o que sabem fazer com a pedra?\n4. Mandar Pernida, pelo Elo de Frida, perguntar aos mercadores do sul, em Ars, por um grão de terra quente que se torra e se bebe preto.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_dante",
+      "discipline": "terra",
+      "spell_rank": "avancado",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 2650,
+      "mana_after": 2610,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.1,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "a prata dos veios do piso do Silbern sobe e se fecha em fechaduras nas portas de pedra que trancam (portão, cofres, despensas, adega, quartos e a torre de menagem), e na mão de Dante, um molho de chaves de prata branca, cada uma com a cruz de cinco pontas na cabeça e o nome da porta no cabo, preso a um aro de prata",
+      "velocidade": null,
+      "verso": null,
+      "nome": "Schlüssel des Silbern",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 262,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 640,
+    "label": "K450 Primavera 24, 10:40"
+  },
+  "assigned": {
+    "events": [
+      "E000491",
+      "E000492",
+      "E000493",
+      "E000494"
+    ],
+    "knowledge": [
+      "K2227",
+      "K2228",
+      "K2229",
+      "K2230",
+      "K2231",
+      "K2232",
+      "K2233",
+      "K2234",
+      "K2235",
+      "K2236",
+      "K2237",
+      "K2238",
+      "K2239",
+      "K2240",
+      "K2241",
+      "K2242",
+      "K2243",
+      "K2244",
+      "K2245",
+      "K2246",
+      "K2247",
+      "K2248",
+      "K2249",
+      "K2250",
+      "K2251",
+      "K2252",
+      "K2253",
+      "K2254",
+      "K2255",
+      "K2256",
+      "K2257",
+      "K2258",
+      "K2259",
+      "K2260",
+      "K2261",
+      "K2262",
+      "K2263",
+      "K2264",
+      "K2265",
+      "K2266",
+      "K2267",
+      "K2268",
+      "K2269",
+      "K2270",
+      "K2271",
+      "K2272",
+      "K2273"
+    ],
+    "facts": [
+      "F0120",
+      "F0121"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T01:20:11+00:00",
+  "seal": "81a2fcdd07f768b4f1b82fc3a686e8fbdfefdb0a816564cfbc911e6e84e8f47b"
+}

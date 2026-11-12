@@ -1866,6 +1866,58 @@
         "day": 162023,
         "by": "event"
       }
+    },
+    {
+      "id": "F0120",
+      "statement": "Há tabaco (a folha de fumar e a semente) à venda em Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000265",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0121",
+      "statement": "Há café (o grão da bebida, com semente que germina) à venda em Ars? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000265",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0122",
+      "statement": "Há, entre os mercadores de carga do sul em Ars, quem conheça um grão de terra quente que se torra e se bebe preto, e saiba de onde ele vem? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000266",
+        "day": 162023,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0123",
+      "statement": "Há arroz em grão para semear à venda em Ars? → SIM, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000266",
+        "day": 162023,
+        "by": "oracle"
+      }
     }
   ]
 }

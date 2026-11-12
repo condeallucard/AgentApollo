@@ -5,6 +5,33 @@
   "size": "fortaleza",
   "parent": "loc_vale_freixo",
   "canon_ref": null,
-  "state": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, com a cruz de cinco pontas cortada em cima. Por dentro, desde a manhã do dia 24 (T000260): portas de pedra lavrada sobre eixos de pedra, que giram com um dedo; vidro claro em todas as janelas, com a cruz de cinco pontas em fosco nos vitrais altos do salão, e lustres de cristal nos corredores; mesas, bancos, estantes, armações de cama, banheiras, pias e latrinas de pedra branca polida, com a cruz em veios de prata no piso; no salão de colunas, o trono de pedra branca no alto de sete degraus; cozinha com fornos, chaminés e fornalhas de círculo de fogo que acendem sem lenha. Água: aqueduto de pedra da nascente da serra até três cisternas sob o pátio, canais dentro das paredes até cada pia, banheira e latrina, fonte em cruz de cinco pontas no meio do pátio de armas, esgoto em canal fechado até um poço de decantação longe do rio. Círculos de prata em cada sala, corredor e escada bebem a mana do ar e dão luz azul-branca fria ao toque ou ao passo; outros aquecem o piso dos quartos e a água dos banhos e mantêm limpas as cisternas. Falta o que não é pedra, vidro, água nem luz: colchões, roupa de cama, cortinas, tapetes e panos; e gente que more e trabalhe nele.",
-  "source": "T000231 (cast terra imperial, ranks.json#work_scale.imperial: fortaleza)"
+  "state": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, com a cruz de cinco pontas cortada em cima. Por dentro, desde a manhã do dia 24 (T000260): portas de pedra lavrada sobre eixos de pedra, que giram com um dedo; vidro claro em todas as janelas, com a cruz de cinco pontas em fosco nos vitrais altos do salão, e lustres de cristal nos corredores; mesas, bancos, estantes, armações de cama, banheiras, pias e latrinas de pedra branca polida, com a cruz em veios de prata no piso; no salão de colunas, o trono de pedra branca no alto de sete degraus; cozinha com fornos, chaminés e fornalhas de círculo de fogo que acendem sem lenha. Água: aqueduto de pedra da nascente da serra até três cisternas sob o pátio, canais dentro das paredes até cada pia, banheira e latrina, fonte em cruz de cinco pontas no meio do pátio de armas, esgoto em canal fechado até um poço de decantação longe do rio. Círculos de prata em cada sala, corredor e escada bebem a mana do ar e dão luz azul-branca fria ao toque ou ao passo; outros aquecem o piso dos quartos e a água dos banhos e mantêm limpas as cisternas. Desde a tarde do dia 24 (T000266), pronto por inteiro: colchões de lã e de pena em todas as camas, roupa de linho branco e cobertores de lã fina, cortinas de lã pesada nos quartos e de veludo azul-noite no salão e nos aposentos do Rei, tapetes de lã nos corredores e um tapete longo de lã branca com a cruz de cinco pontas bordada em prata do portão do salão aos sete degraus do trono, toalhas, toalhas de mesa e panos de cozinha; Magda é a governanta, com as chaves de prata, e chamou pelo Elo vinte portadores de Freixo para a casa (cozinha, quartos, lavanderia, estrebaria e portão). Ao pé da muralha sul, os canteiros de fumo, de chicória e o canteiro de arroz junto ao ladrão do aqueduto; na encosta abaixo da muralha, as fileiras novas de videira e de lúpulo; no celeiro, a semente de cevada.",
+  "source": "T000231 (cast terra imperial, ranks.json#work_scale.imperial: fortaleza)",
+  "obras": [
+    {
+      "name": "Silberne Hallen",
+      "discipline": "terra",
+      "what": "a pedra que Dante ergueu se abre por dentro em portas, móveis, banheiras, cozinha e trono (o interior do Silbern, T000260)"
+    },
+    {
+      "name": "Gläserner Blick",
+      "discipline": "terra+fogo",
+      "what": "areia do rio fundida no ar em vidro claro e cristal: janelas, vitrais e lustres (T000260)"
+    },
+    {
+      "name": "Quelle des Königs",
+      "discipline": "agua",
+      "what": "a nascente aberta em aqueduto, cisternas, canais, fonte e esgoto fechado (T000260)"
+    },
+    {
+      "name": "Lichtkreis",
+      "discipline": "invocacao",
+      "what": "círculos de prata que bebem a mana do ar e dão luz fria, calor no piso e na água e limpeza nas cisternas (T000260)"
+    },
+    {
+      "name": "Schlüssel des Silbern",
+      "discipline": "terra",
+      "what": "a prata dos veios do piso sobe em fechaduras nas portas que trancam e num molho de chaves com o nome de cada porta (T000265)"
+    }
+  ]
 }

@@ -1,0 +1,76 @@
+{
+  "turn": "T000264",
+  "session": "S0007",
+  "base_revision": 260,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 620
+  },
+  "player_input": "OOC: leva 125, alcance do R0011",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "mesa",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0011",
+      "reach": "refazer",
+      "weight": "comum"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: o R0011 chega a Freixo pela rota de 22 dias (leva 125).",
+  "world_tick": {
+    "from_day": 162023,
+    "to_day": 162023,
+    "report": [
+      "🗣️ rumor R0011 chegou a loc_guilda_ars"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 261,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 620,
+    "label": "K450 Primavera 24, 10:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K2226"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T00:25:03+00:00",
+  "seal": "403ec2d224f37a340896bb3e47060c71cf3e65af1cd83ade12c17369c6de53db"
+}

@@ -1,0 +1,192 @@
+{
+  "turn": "T000267",
+  "session": "S0007",
+  "base_revision": 263,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1080
+  },
+  "player_input": "Dizer a Dorn: Dorn, sobra muita coisa. Eu tou fazendo coisas para mim e para o Vale. Mas não consigo ajudar toda a população com magia. Ainda assim é preciso de vários. E tem coisas que magia não consegue resolver. Mas tirando as coisas urgentes para a gente se assentar o resto é com obra de vocês. Depois chamar Magda aos aposentos do Rei para os dois conversarem.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Dante responde a Dorn com as palavras do jogador; Dorn aceita a obra e sobe amanhã à tarde com os mestres (SCH). Dante chama Magda aos aposentos do Rei; ela entra, fecha a porta e espera. O turno para antes da conversa, que é do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dorn",
+      "decision": "Aceita a palavra do Rei como encomenda: a Pedreira tem obra; marca subir amanhã à tarde com os mestres para verem a pedra do Silbern, e volta para casa",
+      "uses_knowledge": [
+        "K2300"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "aliviado e com obra à vista",
+        "intentions": [
+          "Subir amanhã à tarde ao Silbern com os mestres da Pedreira",
+          "Saber do Rei qual é a primeira obra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_magda",
+      "decision": "Vem quando o Rei a chama, abre os aposentos com a chave dele, fecha a porta e espera de pé, perto dele, sem mais ninguém em volta",
+      "uses_knowledge": [
+        "K2297"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acesa, a sós com o Rei",
+        "intentions": [
+          "Ficar perto do Rei",
+          "Ouvir o que o Rei quer dela"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dorn.json",
+      "path": "location",
+      "value": "loc_aldeia_pedreira",
+      "reason": "desce do Silbern para a Pedreira à noite (T000267)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0041",
+        "day": 162024,
+        "description": "Dorn sobe ao Silbern com os mestres da Pedreira para verem a pedra e saberem do Rei a primeira obra",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_silbern",
+          "actors": [
+            "npc_dorn"
+          ],
+          "importance": 5
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No salão do Silbern, Dante diz a Dorn: sobra muito; o que ele faz, faz para ele e para o Vale, mas a magia não alcança o povo inteiro e há coisas que ela não resolve, e para isso é preciso muita gente; tirando o urgente para se assentarem, o resto é obra da Pedreira. Dorn diz que então a Pedreira tem obra e que amanhã à tarde sobe com os mestres para verem a pedra do Silbern antes de cortar a deles",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Dante chama Magda aos aposentos do Rei, no alto da ala leste do Silbern; ela abre com a chave comprida do aro, entra atrás dele, fecha a porta e espera de pé junto à cama que ela mesma arrumou",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_palacio_silbern",
+    "present": [
+      "pc_dante",
+      "npc_magda"
+    ],
+    "time_label": "noite do dia 24, nos aposentos do Rei no Silbern",
+    "situation": "Silbern, noite do dia 24: Dorn aceitou a obra para a Pedreira e sobe amanhã à tarde com os mestres. Dante chamou Magda aos aposentos do Rei, no alto da ala leste; a porta está fechada, e ela espera de pé junto à cama, a sós com ele, que ele diga para que a chamou."
+  },
+  "menu": {
+    "options": [
+      "— A casa ficou como eu queria, Magda. Agora quero saber de você. Quem é a mulher por trás das chaves?",
+      "— Sente-se. Conte-me da casa do conde, e por que a mandaram embora.",
+      "— Diga o que você quer. Não da casa. De mim.",
+      "Ficar em silêncio um momento e ver o que ela faz quando o Rei não diz nada."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dorn",
+    "npc_magda",
+    "npc_gerard",
+    "npc_aden"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Silbern · 🕰️ Dia 24 da primavera de K450, noite · 📅 Os portadores de Freixo semeiam a cevada nos pousios (amanhã, manhã) · Dorn traz ao Silbern os mestres da Pedreira (amanhã, tarde) · Gerard busca a ombreira na forja de Udo, em Ars (dia 26, tarde) · Albrecht traz a resposta do mestre regional sobre a filial (dia 27, manhã) · O arauto da Coroa chega a Freixo (dia 43, manhã)\n\nDante não sai do lugar. A voz dele desce baixa pelo salão, e as cortinas novas a engolem nas bordas.\n\n— Sobra muito, Dorn. O que eu faço, faço para mim e para o Vale. Mas a magia não alcança o povo inteiro, e há coisas que ela não resolve. Para isso é preciso muita gente. Tirando o que é urgente para nos assentarmos, o resto é obra de vocês.\n\nDorn fica um tempo calado, com o prumo fechado na mão. Depois o pendura de volta no cinto, devagar, como quem guarda uma ferramenta depois do serviço.\n\n— Então a Pedreira tem obra. — A barba quadrada se mexe; pode ser um sorriso. — Amanhã à tarde eu subo com os mestres. Quero que eles vejam esta pedra antes de cortar a deles.\n\nEle olha uma última vez a linha do piso sob o tapete branco, sem pisar nele, e sai pelo portão a passo curto. Gerard vai atrás até a muralha, proclamando para a noite que a Pedreira agora serve ao Rei. Na escada do salão, Aden continua sentado no primeiro dos sete degraus, a mão direita aberta no joelho, de olhos fechados, virado para onde o anão foi.\n\nMagda está junto à última janela, alisando com a palma a dobra de um veludo que já está lisa.\n\n— Magda. Venha aos meus aposentos.\n\nEla não responde com palavra. Solta o veludo e vem.\n\nOs aposentos do Rei ficam no alto da ala leste, depois de um corredor em que a luz dos círculos acende sob os passos dos dois e se apaga atrás deles. A porta é de pedra lavrada e gira com um dedo; a chave dela é a mais comprida do aro, e Magda não precisa procurá-la. Lá dentro, a pedra branca agora tem pano: o veludo azul-noite nas janelas altas, um tapete de lã cinza-prata no chão, a cama larga de pedra com o colchão de pena que ela mesma escolheu no armazém e a roupa de linho que ela mesma esticou à tarde, dobrada numa linha reta como o piso de Dorn. Por baixo da pedra, os círculos aquecem o chão. O quarto cheira a lã nova e a linho lavado.\n\nMagda entra atrás dele e fecha a porta. A fechadura de prata estala uma vez, baixinho.\n\nEla não se senta. Fica de pé junto à cama, as mãos juntas sobre o avental preto, as chaves quietas no quadril. A luz fria dos círculos vem de baixo e corta o rosto oval dela em azul, as maçãs altas acesas, a boca cheia sem o aperto que ela usa na praça. Debaixo da lã cinzenta abotoada, o peito sobe e desce mais depressa do que a voz dela deixa ouvir. Os olhos cinzentos estão nele, como estiveram o dia inteiro, e agora não têm mais ninguém em volta para medir.\n\n— O senhor chamou — diz ela, meio tom abaixo. — Estou aqui.\n\n1. — A casa ficou como eu queria, Magda. Agora quero saber de você. Quem é a mulher por trás das chaves?\n2. — Sente-se. Conte-me da casa do conde, e por que a mandaram embora.\n3. — Diga o que você quer. Não da casa. De mim.\n4. Ficar em silêncio um momento e ver o que ela faz quando o Rei não diz nada.\n5. Outra ação (descreva)",
+  "revision_after": 264,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1120,
+    "label": "K450 Primavera 24, 18:40"
+  },
+  "assigned": {
+    "events": [
+      "E000501",
+      "E000502"
+    ],
+    "knowledge": [
+      "K2301",
+      "K2302",
+      "K2303",
+      "K2304",
+      "K2305",
+      "K2306",
+      "K2307"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T02:22:59+00:00",
+  "seal": "d73fc26a1a5fc2ce3768830d20ef95bae79c35c61cd1e9d10bf4f4e7b1097ecc"
+}

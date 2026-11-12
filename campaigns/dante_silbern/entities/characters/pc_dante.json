@@ -46,7 +46,8 @@
     },
     "leisure": "Gosta muito da vida noturna e de pessoas carinhosas; está conhecendo Ars.",
     "current_clothing": "Camisa clara, calça e botas de estrada; colete escuro novamente com os pertences após retornar à guilda.",
-    "outfit": "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao pescoço, preso à esquerda por um botão grande"
+    "outfit": "casaco branco longo, trespassado, com a cruz de cinco pontas no meio, punhos e lapelas largos abotoados; calça branca e botas de cano; manto preto-bordô até o tornozelo, gasto na barra, com fita vermelha junto ao pescoço, preso à esquerda por um botão grande",
+    "spell_language": "alemão"
   },
   "stats": {
     "attributes": {
@@ -58,7 +59,7 @@
       "CAR": 26
     },
     "mana": {
-      "current": 2650,
+      "current": 2610,
       "max": 4000,
       "category": "calamidade"
     },
@@ -732,9 +733,9 @@
     }
   },
   "money": {
-    "copper": 1335985
+    "copper": 1024985
   },
-  "location": "loc_vila_freixo",
+  "location": "loc_palacio_silbern",
   "conditions": [],
   "injuries": [],
   "titles": [],

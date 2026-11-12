@@ -5239,6 +5239,147 @@
         "day": 162023,
         "turn": "T000261"
       }
+    },
+    {
+      "belief": "O Rei de branco fez nascer na mão um molho de chaves de prata e o deu à mulher de Ars, que agora é a governanta do palácio da serra",
+      "about": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000491",
+      "confidence": "high",
+      "id": "K2227",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dante manda Pernida, Frida e Magda a Ars pela sombra, com uma bolsa de 320.000 cobres: o pano do Silbern inteiro (colchões, roupa de cama, cortinas e tapetes), semente de café e de fumo para grandes lavouras de venda no Vale, e uma carta de Dante que Frida leva a Albrecht, na guilda: o Vale precisa de uma guilda, com urgência",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000492",
+      "confidence": "high",
+      "id": "K2242",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dorn, o mestre da guilda dos pedreiros da Pedreira, anão de oitenta e nove anos e um metro e trinta, chega à praça de Freixo sem fôlego, coberto do pó branco da trilha, e pergunta aos da praça quem fez a pedra do Silbern por dentro; apontam o Rei, e ele vai direto até ele",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000494",
+      "confidence": "high",
+      "id": "K2262",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dante leva Dorn pela sombra da praça de Freixo ao pátio do Silbern; Dorn passa o dia medindo a pedra com o prumo, o ouvido e a mão, coluna por coluna, sem achar junta nem marca de cinzel; Gerard segue os dois rindo",
+      "about": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000495",
+      "confidence": "high",
+      "id": "K2274",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Pernida, Frida e Magda voltam pela sombra ao pátio do Silbern com o pano e as sementes; Magda chama pelo Elo vinte portadores de Freixo para a casa e, até o fim da tarde, o Silbern fica vestido: colchões, roupa de cama, cortinas de lã e de veludo azul-noite, tapetes e o tapete branco com a cruz de prata até o trono; Pernida faz com os nervos os canteiros de fumo e de chicória ao pé da muralha sul e o de arroz junto ao ladrão do aqueduto, e com Kurt, Willi e mais seis assenta as videiras e o lúpulo na encosta; a cevada fica no celeiro para os pousios; Pernida devolve ao Rei o troco",
+      "about": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000499",
+      "confidence": "high",
+      "id": "K2288",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "No portão do salão do Silbern, ao fim do dia, Dorn diz ao Rei que a pedra não tem uma junta e que nunca ninguém assentou pedra assim; lembra que a Pedreira come de obra e que o Vale nunca teve senhor que encomendasse obra grande, e pergunta o que sobra para a mão de um pedreiro fazer no Vale",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000500",
+      "confidence": "high",
+      "id": "K2295",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "No salão do Silbern, Dante diz a Dorn: sobra muito; o que ele faz, faz para ele e para o Vale, mas a magia não alcança o povo inteiro e há coisas que ela não resolve, e para isso é preciso muita gente; tirando o urgente para se assentarem, o resto é obra da Pedreira. Dorn diz que então a Pedreira tem obra e que amanhã à tarde sobe com os mestres para verem a pedra do Silbern antes de cortar a deles",
+      "about": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000501",
+      "confidence": "high",
+      "id": "K2301",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000267"
+      }
     }
   ]
 }

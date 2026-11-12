@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Ter as chaves do Silbern",
-    "Pôr pano e gente no palácio"
+    "Ficar perto do Rei",
+    "Ouvir o que o Rei quer dela"
   ],
-  "mood": "acesa quando o Rei está perto, murcha quando ele não a chama",
+  "mood": "acesa, a sós com o Rei",
   "trajectory": {
     "procura": "o Rei, sempre: ficar perto dele a qualquer pretexto (entra no quarto para trocar a roupa de cama já trocada, levar água que ninguém pediu, conferir a lareira acesa), servir antes do pedido e se mostrar só para ele; quer a noite com ele e já não esconde isso dele",
     "evita": "que outro homem a veja como ela se mostra ao Rei, e servir de novo uma casa que a mande embora",
@@ -27,12 +27,12 @@
   },
   "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Diz ao Rei o que quer: as chaves do Silbern e uma casa que não a mande embora; quando as janelas acendem lá em cima, diz baixo o que a pedra não dá: colchão, lençol, cortina, tapete e gente",
+    "turn": "T000267",
+    "decision": "Vem quando o Rei a chama, abre os aposentos com a chave dele, fecha a porta e espera de pé, perto dele, sem mais ninguém em volta",
     "uses_knowledge": [
-      "K2142"
+      "K2297"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000260"
+  "last_appearance_turn": "T000267"
 }

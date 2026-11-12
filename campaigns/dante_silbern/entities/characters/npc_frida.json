@@ -26,7 +26,7 @@
       "combate com facas",
       "trabalho de estrada"
     ],
-    "build": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios pesados e altos, extremamente grandes, pesados como uma moringa cheia, que a fazem andar com os ombros um pouco para trás",
+    "build": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios pesados e altos, extremamente grandes, cada um com uma mão e meia de largura, que a fazem andar com os ombros um pouco para trás",
     "desire_match": "SIM",
     "loyalty": {
       "to": "pc_dante",
@@ -51,8 +51,8 @@
     "unique": "as orelhas caídas sobem sozinhas quando ela fica contente ou atenta, antes de o rosto mostrar qualquer coisa",
     "chest": {
       "shape": "altos e redondos, pesados embaixo, com o vale fundo entre os dois; puxam os ombros dela um pouco para trás quando anda",
-      "size": "extremamente grandes: cada um com mão e meia de largura e pesado como uma moringa cheia d'água; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela",
-      "areolae": "largas como a boca de uma caneca de taverna, castanho-rosadas como casca de avelã clara, redondas e quase planas, com uns poucos grãos em volta",
+      "size": "extremamente grandes: cada um com uma mão e meia de largura, uns 25 cm; juntos, mais largos que as costelas dela; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela",
+      "areolae": "uns 9 cm de largura, castanho-rosadas como casca de avelã clara, redondas e quase planas, com uns poucos grãos em volta",
       "nipples": "grossos e salientes como a ponta do polegar, de um castanho mais escuro que a aréola; endurecem com o frio da água e quando as orelhas sobem"
     },
     "temperament": "entrega",
@@ -166,7 +166,7 @@
   "money": {
     "copper": 59226
   },
-  "location": "loc_vila_freixo",
+  "location": "loc_palacio_silbern",
   "conditions": [],
   "injuries": [],
   "titles": [

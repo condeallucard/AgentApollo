@@ -2899,6 +2899,150 @@
         "day": 162023,
         "turn": "T000261"
       }
+    },
+    {
+      "belief": "O Rei de branco fez nascer na mão um molho de chaves de prata e o deu à mulher de Ars, que agora é a governanta do palácio da serra",
+      "about": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000491",
+      "confidence": "high",
+      "id": "K2230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dante manda Pernida, Frida e Magda a Ars pela sombra, com uma bolsa de 320.000 cobres: o pano do Silbern inteiro (colchões, roupa de cama, cortinas e tapetes), semente de café e de fumo para grandes lavouras de venda no Vale, e uma carta de Dante que Frida leva a Albrecht, na guilda: o Vale precisa de uma guilda, com urgência",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000492",
+      "confidence": "high",
+      "id": "K2255",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Em Ars, minutos depois, Frida fala ao Rei pelo Elo: Magda já tem aberto o armazém de pano que servia à casa do conde, na rua alta; Pernida achou no mercado de especiarias fumo em folha e a semente no mesmo banco; grão de café ninguém vende, em três bancas de carga do sul",
+      "about": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000493",
+      "confidence": "high",
+      "id": "K2258",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Em Ars, Pernida pergunta no cais a sete mercadores de carga de além-mar e nenhum conhece grão que se torra e se bebe; compra chicória (a raiz torrada) e cevada para torrar no lugar do café, cevada para cerveja, lúpulo em raiz, mudas de videira enraizadas e o único saco de arroz com casca que achou, de um mercador que o guardava para semente (o resto é arroz branco de cozinha, que não nasce); Magda compra no armazém da rua alta todo o pano do Silbern; os dois gastam 311.000 cobres",
+      "about": [
+        "npc_pernida",
+        "npc_magda",
+        "npc_frida"
+      ],
+      "source": "witnessed",
+      "event": "E000497",
+      "confidence": "high",
+      "id": "K2284",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Na guilda de Ars, Frida entrega a Albrecht a carta de Dante (o Vale precisa de uma guilda com urgência); Albrecht a lê duas vezes, diz que a filial é do mestre regional, que tem o pedido desde o dia 22 com a palavra dele a favor, e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000498",
+      "confidence": "high",
+      "id": "K2285",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Pernida, Frida e Magda voltam pela sombra ao pátio do Silbern com o pano e as sementes; Magda chama pelo Elo vinte portadores de Freixo para a casa e, até o fim da tarde, o Silbern fica vestido: colchões, roupa de cama, cortinas de lã e de veludo azul-noite, tapetes e o tapete branco com a cruz de prata até o trono; Pernida faz com os nervos os canteiros de fumo e de chicória ao pé da muralha sul e o de arroz junto ao ladrão do aqueduto, e com Kurt, Willi e mais seis assenta as videiras e o lúpulo na encosta; a cevada fica no celeiro para os pousios; Pernida devolve ao Rei o troco",
+      "about": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000499",
+      "confidence": "high",
+      "id": "K2292",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "No portão do salão do Silbern, ao fim do dia, Dorn diz ao Rei que a pedra não tem uma junta e que nunca ninguém assentou pedra assim; lembra que a Pedreira come de obra e que o Vale nunca teve senhor que encomendasse obra grande, e pergunta o que sobra para a mão de um pedreiro fazer no Vale",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000500",
+      "confidence": "high",
+      "id": "K2299",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
     }
   ]
 }

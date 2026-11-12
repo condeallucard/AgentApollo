@@ -436,21 +436,35 @@
         },
         {
           "to": "loc_regiao_do_rei",
-          "day": 162050
+          "day": 162040
         },
         {
           "to": "loc_asura",
-          "day": 162110
+          "day": 162065
         },
         {
           "to": "loc_continente_central",
-          "day": 162385
+          "day": 162200
+        },
+        {
+          "to": "loc_guilda_ars",
+          "day": 162022
+        },
+        {
+          "to": "loc_vila_freixo",
+          "day": 162043
+        },
+        {
+          "to": "loc_roa",
+          "day": 162033
         }
       ],
       "delivered": [
         "loc_palacio_prata",
-        "loc_ars"
-      ]
+        "loc_ars",
+        "loc_guilda_ars"
+      ],
+      "weight": "comum"
     },
     {
       "id": "R0012",
@@ -503,15 +517,35 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162112
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162024
         },
         {
           "to": "loc_asura",
-          "day": 162112
+          "day": 162067
         },
         {
           "to": "loc_continente_central",
-          "day": 162387
+          "day": 162202
+        },
+        {
+          "to": "loc_ars",
+          "day": 162045
         }
       ],
       "delivered": [
@@ -521,7 +555,8 @@
         "day": 162023,
         "turn": "T000258",
         "reason": "os forasteiros de branco no mercado entraram no renome 10 do Vale pago no T000241"
-      }
+      },
+      "weight": "comum"
     },
     {
       "id": "R0014",
@@ -540,25 +575,51 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162112
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162023
         },
         {
           "to": "loc_asura",
-          "day": 162112
+          "day": 162034
         },
         {
           "to": "loc_continente_central",
-          "day": 162387
+          "day": 162067
+        },
+        {
+          "to": "loc_ars",
+          "day": 162028
         }
       ],
       "delivered": [
-        "loc_vila_freixo"
+        "loc_vila_freixo",
+        "loc_vale_freixo",
+        "loc_aldeia_moinho",
+        "loc_aldeia_pedreira",
+        "loc_vila_ponte_alta",
+        "loc_vila_salgueiro"
       ],
       "fame_settled": {
         "day": 162023,
         "turn": "T000258",
         "reason": "o Silbern subindo entrou no renome 10 do Vale pago no T000241"
-      }
+      },
+      "weight": "extraordinario"
     },
     {
       "id": "R0015",
@@ -577,20 +638,46 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162112
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162023
         },
         {
           "to": "loc_asura",
-          "day": 162112
+          "day": 162034
         },
         {
           "to": "loc_continente_central",
-          "day": 162387
+          "day": 162067
+        },
+        {
+          "to": "loc_ars",
+          "day": 162028
         }
       ],
       "delivered": [
-        "loc_vila_freixo"
-      ]
+        "loc_vila_freixo",
+        "loc_vale_freixo",
+        "loc_aldeia_moinho",
+        "loc_aldeia_pedreira",
+        "loc_vila_ponte_alta",
+        "loc_vila_salgueiro"
+      ],
+      "weight": "extraordinario"
     },
     {
       "id": "R0016",
@@ -609,20 +696,46 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162112
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162023
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162023
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162023
         },
         {
           "to": "loc_asura",
-          "day": 162112
+          "day": 162045
         },
         {
           "to": "loc_continente_central",
-          "day": 162387
+          "day": 162112
+        },
+        {
+          "to": "loc_ars",
+          "day": 162034
         }
       ],
       "delivered": [
-        "loc_vila_freixo"
-      ]
+        "loc_vila_freixo",
+        "loc_vale_freixo",
+        "loc_aldeia_moinho",
+        "loc_aldeia_pedreira",
+        "loc_vila_ponte_alta",
+        "loc_vila_salgueiro"
+      ],
+      "weight": "notavel"
     },
     {
       "id": "R0017",
@@ -641,18 +754,39 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162113
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162024
         },
         {
           "to": "loc_asura",
-          "day": 162113
+          "day": 162046
         },
         {
           "to": "loc_continente_central",
-          "day": 162388
+          "day": 162113
+        },
+        {
+          "to": "loc_ars",
+          "day": 162035
         }
       ],
-      "delivered": []
+      "delivered": [],
+      "weight": "notavel"
     },
     {
       "id": "R0018",
@@ -671,18 +805,39 @@
         },
         {
           "to": "loc_vale_freixo",
-          "day": 162113
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_moinho",
+          "day": 162024
+        },
+        {
+          "to": "loc_aldeia_pedreira",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_ponte_alta",
+          "day": 162024
+        },
+        {
+          "to": "loc_vila_salgueiro",
+          "day": 162024
         },
         {
           "to": "loc_asura",
-          "day": 162113
+          "day": 162046
         },
         {
           "to": "loc_continente_central",
-          "day": 162388
+          "day": 162113
+        },
+        {
+          "to": "loc_ars",
+          "day": 162035
         }
       ],
-      "delivered": []
+      "delivered": [],
+      "weight": "notavel"
     }
   ]
 }

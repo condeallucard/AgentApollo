@@ -1,0 +1,567 @@
+{
+  "turn": "T000266",
+  "session": "S0007",
+  "base_revision": 262,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 640
+  },
+  "player_input": "Opção 2: Levar Dorn ao Silbern agora e mostrar a pedra de perto, por dentro. — Mandar Pernida, pelo Elo (todos têm o Elo), perguntar aos mercadores do sul, em Ars, por um grão de terra quente que se torra e se bebe preto: café, Coffea, ou similares para criar algo bem parecido se não existir no mundo. Trazer também grãos de cevada e o necessário para cerveja (malte, lúpulo), uvas para vinho e arroz para saquê. (OOC: quem é o Dorn? apareceu do nada?)",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, entre os mercadores de carga do sul em Ars, quem conheça um grão de terra quente que se torra e se bebe preto, e saiba de onde ele vem?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "nenhum banco de Ars o vende (oráculo do T000265), o que puxa para baixo; Ars é o maior mercado do mundo e os mercadores do sul trazem carga de terras quentes além do mar, o que puxa para cima; a obra não mostra café",
+      "roll": 90,
+      "answer": "NÃO",
+      "log_id": "D000353"
+    },
+    {
+      "question": "Há arroz em grão para semear à venda em Ars?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a obra não mostra arroz em Asura, de lavoura de trigo e cevada; Ars é o maior mercado do mundo e recebe grão de todos os continentes, o que puxa para cima",
+      "roll": 50,
+      "answer": "SIM, mas",
+      "log_id": "D000354"
+    }
+  ],
+  "resolution": "Sem resistência. Dante leva Dorn ao Silbern pela sombra; Dorn mede a pedra o dia inteiro. Pelo Elo (Pernida é portador), Dante manda Pernida procurar o café e comprar cevada, malte, lúpulo, uva e arroz. Oráculo: nenhum mercador do sul conhece o grão (NÃO); arroz para semear em Ars, SIM, mas (só um saco com casca). Chicória e cevada torrada são o que existe para fazer algo parecido com café (comuns, sem dado). Compras de 311.000 cobres; troco de 9.000 ao Rei. Os três voltam (SCH0034): Magda veste o Silbern inteiro com vinte portadores; Pernida planta os canteiros de fumo, chicória e arroz, e as videiras e o lúpulo; a cevada vai aos pousios amanhã. Albrecht leva a carta ao mestre regional e responde em três dias. Dorn pergunta que obra sobra para a Pedreira: o turno para aqui.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dorn",
+      "decision": "Vai com o Rei ao Silbern e passa o dia medindo a pedra; no fim, diz que não há junta e pergunta ao Rei que obra sobra para a guilda da Pedreira no Vale",
+      "uses_knowledge": [
+        "K2121"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@4",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_albrecht_guilda",
+      "decision": "Lê a carta do rei dos Quincy, diz a Frida que a filial é do mestre regional e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
+      "uses_knowledge": [
+        "K1648"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "metódico, com pressa pela palavra urgência",
+        "intentions": [
+          "Levar em mão ao mestre regional a carta do rei dos Quincy, hoje",
+          "Dar a Frida a resposta do mestre em três dias"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_pernida",
+      "decision": "Pergunta no cais de Ars pelo grão e, sem achá-lo, compra o que se torra no lugar e o resto da lista; volta e planta os canteiros com os nervos, perguntando a cada um o que acha que a planta vai virar",
+      "uses_knowledge": [
+        "K2254"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "intrigado com plantas que não conhece",
+        "intentions": [
+          "Saber por que o arroz precisa de casca para nascer",
+          "Ver o que vira cada planta do canteiro"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2",
+        "@4",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_magda",
+      "decision": "Compra todo o pano do Silbern no armazém que servia à casa do conde, chama pelo Elo vinte portadores para a casa e veste o palácio até o fim da tarde, conferindo tudo",
+      "uses_knowledge": [
+        "K2256"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@2",
+        "@4",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_frida",
+      "decision": "Entrega a carta a Albrecht e espera a resposta dele antes de voltar",
+      "uses_knowledge": [
+        "K2255"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "cansada e satisfeita com o recado dado",
+        "intentions": [
+          "Buscar a resposta de Albrecht em três dias",
+          "Dormir perto do Rei no Silbern"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@3",
+        "@4",
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_dante.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "leva Dorn ao Silbern pela sombra (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dorn.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "vai com o Rei ao Silbern pela sombra (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerard.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "segue o Rei ao Silbern (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "volta de Ars pela sombra (SCH0034)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "volta de Ars pela sombra (SCH0034)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "location",
+      "value": "loc_palacio_silbern",
+      "reason": "volta de Ars pela sombra (SCH0034)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": -311000,
+      "reason": "compras em Ars: pano do Silbern 270.000 (Magda, armazém da rua alta); semente de fumo 2.000; cevada 4.000; lúpulo em raiz 3.000; mudas de videira 30.000; chicória 500; um saco de arroz com casca 1.500 (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_pernida.json",
+      "path": "money.copper",
+      "value": -9000,
+      "reason": "devolve a Dante o troco da bolsa das compras de Ars (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_dante.json",
+      "path": "money.copper",
+      "value": 9000,
+      "reason": "troco da bolsa das compras de Ars, devolvido por Pernida (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_palacio_silbern.json",
+      "path": "state",
+      "value": "Palácio da casa Silbern, erguido por Dante com magia de terra imperial na manhã do dia 23 da primavera de K450, no ombro de pedra da serra ao norte de Freixo, acima das últimas casas e visível do rio. Pedra branca lisa, do tamanho de uma fortaleza: muralha de três homens de altura com ameias e cinco torres de vigia; pátio de armas onde o mercado de Freixo cabe três vezes; salão comprido de colunas, duas alas de dois andares e uma torre de menagem alta e estreita de onde se vê o rio inteiro; portão em arco virado para o sul, com a cruz de cinco pontas cortada em cima. Por dentro, desde a manhã do dia 24 (T000260): portas de pedra lavrada sobre eixos de pedra, que giram com um dedo; vidro claro em todas as janelas, com a cruz de cinco pontas em fosco nos vitrais altos do salão, e lustres de cristal nos corredores; mesas, bancos, estantes, armações de cama, banheiras, pias e latrinas de pedra branca polida, com a cruz em veios de prata no piso; no salão de colunas, o trono de pedra branca no alto de sete degraus; cozinha com fornos, chaminés e fornalhas de círculo de fogo que acendem sem lenha. Água: aqueduto de pedra da nascente da serra até três cisternas sob o pátio, canais dentro das paredes até cada pia, banheira e latrina, fonte em cruz de cinco pontas no meio do pátio de armas, esgoto em canal fechado até um poço de decantação longe do rio. Círculos de prata em cada sala, corredor e escada bebem a mana do ar e dão luz azul-branca fria ao toque ou ao passo; outros aquecem o piso dos quartos e a água dos banhos e mantêm limpas as cisternas. Desde a tarde do dia 24 (T000266), pronto por inteiro: colchões de lã e de pena em todas as camas, roupa de linho branco e cobertores de lã fina, cortinas de lã pesada nos quartos e de veludo azul-noite no salão e nos aposentos do Rei, tapetes de lã nos corredores e um tapete longo de lã branca com a cruz de cinco pontas bordada em prata do portão do salão aos sete degraus do trono, toalhas, toalhas de mesa e panos de cozinha; Magda é a governanta, com as chaves de prata, e chamou pelo Elo vinte portadores de Freixo para a casa (cozinha, quartos, lavanderia, estrebaria e portão). Ao pé da muralha sul, os canteiros de fumo, de chicória e o canteiro de arroz junto ao ladrão do aqueduto; na encosta abaixo da muralha, as fileiras novas de videira e de lúpulo; no celeiro, a semente de cevada.",
+      "reason": "o Silbern pronto por dentro com o pano de Ars e a casa de Magda; os canteiros e as mudas (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/domains/dom_vale_freixo.json",
+      "path": "problemas_abertos",
+      "value": [
+        "pôr guarda própria antes de saírem os 40 guardas da Coroa (no máximo uma estação)",
+        "ponte de Freixo à espera do conserto pela Coroa",
+        "o povo dos cinco povoados ainda não sabe que mudou de senhor",
+        "neutralidade na sucessão enquanto Konrad viver: sem armas, ouro nem voz no conselho por herdeiro"
+      ],
+      "reason": "o Silbern pronto por inteiro (T000266)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_wandenreich].hook",
+      "value": "A Casa Imperial Silbern, soberana e independente, é o núcleo dos Quincy; o Lichtreich é o Império da Luz a construir. No dia 21 da primavera de K450, por tratado com o rei Konrad, o Vale do Freixo virou território soberano da casa (dom_vale_freixo): a Coroa conserta a ponte, perdoou os atrasados, com efeito desde o dia 21 (as nove famílias em servidão por essa dívida estão livres de direito desde então; o arauto só anuncia, em Freixo, no dia 43), e deixa 40 guardas no máximo uma estação; o núcleo foi para a Coroa; o ninho das cinco wyverns foi limpo e pago na mesma noite (1.200.000 cobres, reservados ao Vale); neutralidade na sucessão enquanto Konrad viver; porta aberta no palácio e Foro Silbern. Os Quincy são donos da casa de pedra da rua dos Tanoeiros, em Ars, fechada aos cuidados de Berta desde o dia 23. No dia 23 de manhã, os cinco chegaram pela sombra a Freixo; no mercado, o povo ainda guardava moeda para os atrasados perdoados. Dante ergueu com terra imperial o Silbern, palácio branco do tamanho de uma fortaleza, no ombro da serra ao norte de Freixo, proclamou na praça o Lichtreich (dia 23) e deu o vinho a 299 adultos de Freixo (dia 24): o Elo do Sangue tem 308 portadores. No dia 24, o Silbern ficou pronto por dentro (pedra, vidro, água, luz, fechaduras e o pano de Ars), com Magda de governanta; começaram as lavouras de venda do Vale (fumo, cevada, lúpulo, videira, chicória e um canteiro de arroz); café não se achou em Ars. Quem mora no Vale é cidadão do Lichtreich, não súdito (TR0005); o sangue Quincy segue a TR0002. Pernida é a inteligência e Rolf a defesa do Vale (temporário); Marta regente e Hans fazenda, por carta. Rolf jura ou não no fim da primavera; Frida é a primeira portadora do sangue. Gerard busca a ombreira de Udo no dia 26. Gerard e Pernida buscam adultos voluntários com potencial (G3).",
+      "reason": "o gancho do fio desatualizado (cursor): Silbern pronto, Elo com 308 portadores, lavouras começadas"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0035",
+        "day": 162024,
+        "description": "Os portadores de Freixo semeiam a cevada do Silbern nos pousios de Freixo",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_vila_freixo",
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0036",
+        "day": 162026,
+        "description": "Albrecht dá a Frida, na guilda de Ars, a resposta do mestre regional ao pedido da filial da guilda no Vale",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_guilda_ars",
+          "actors": [
+            "npc_albrecht_guilda",
+            "npc_frida"
+          ],
+          "importance": 6
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0037",
+        "day": 162068,
+        "description": "Transplante das mudas de fumo dos canteiros do Silbern para os campos",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_silbern",
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0038",
+        "day": 162123,
+        "description": "Colheita da cevada semeada nos pousios de Freixo",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_vila_freixo",
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0039",
+        "day": 162160,
+        "description": "Colheita do fumo e do primeiro lúpulo",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_silbern",
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0040",
+        "day": 162180,
+        "description": "Colheita da chicória e do canteiro de arroz do Silbern",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_silbern",
+          "importance": 3
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_albrecht_guilda.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_frida",
+        "bond": 1,
+        "attitude": "friendly",
+        "wants": "Que a mensageira dos Quincy traga e leve a palavra certa entre o rei deles e a guilda"
+      },
+      "reason": "Frida é quem leva e traz a palavra do rei dos Quincy na guilda de Ars (T000198, T000217, T000266)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "travel",
+      "summary": "Dante leva Dorn pela sombra da praça de Freixo ao pátio do Silbern; Dorn passa o dia medindo a pedra com o prumo, o ouvido e a mão, coluna por coluna, sem achar junta nem marca de cinzel; Gerard segue os dois rindo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Do alto da torre do Silbern, Dante manda Pernida pelo Elo perguntar aos mercadores do sul em Ars por um grão de terra quente que se torra e se bebe preto (café, ou o que der para fazer algo bem parecido), e comprar cevada, malte e lúpulo para cerveja, uva para vinho e arroz para uma bebida de arroz",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Em Ars, Pernida pergunta no cais a sete mercadores de carga de além-mar e nenhum conhece grão que se torra e se bebe; compra chicória (a raiz torrada) e cevada para torrar no lugar do café, cevada para cerveja, lúpulo em raiz, mudas de videira enraizadas e o único saco de arroz com casca que achou, de um mercador que o guardava para semente (o resto é arroz branco de cozinha, que não nasce); Magda compra no armazém da rua alta todo o pano do Silbern; os dois gastam 311.000 cobres",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_magda",
+        "npc_frida"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "trade",
+      "summary": "Na guilda de Ars, Frida entrega a Albrecht a carta de Dante (o Vale precisa de uma guilda com urgência); Albrecht a lê duas vezes, diz que a filial é do mestre regional, que tem o pedido desde o dia 22 com a palavra dele a favor, e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Pernida, Frida e Magda voltam pela sombra ao pátio do Silbern com o pano e as sementes; Magda chama pelo Elo vinte portadores de Freixo para a casa e, até o fim da tarde, o Silbern fica vestido: colchões, roupa de cama, cortinas de lã e de veludo azul-noite, tapetes e o tapete branco com a cruz de prata até o trono; Pernida faz com os nervos os canteiros de fumo e de chicória ao pé da muralha sul e o de arroz junto ao ladrão do aqueduto, e com Kurt, Willi e mais seis assenta as videiras e o lúpulo na encosta; a cevada fica no celeiro para os pousios; Pernida devolve ao Rei o troco",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_aden",
+        "npc_dorn"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "location": "loc_palacio_silbern",
+      "fulfills": "SCH0034",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No portão do salão do Silbern, ao fim do dia, Dorn diz ao Rei que a pedra não tem uma junta e que nunca ninguém assentou pedra assim; lembra que a Pedreira come de obra e que o Vale nunca teve senhor que encomendasse obra grande, e pergunta o que sobra para a mão de um pedreiro fazer no Vale",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_aden",
+        "npc_magda",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 440
+  },
+  "scene": {
+    "location": "loc_palacio_silbern",
+    "present": [
+      "pc_dante",
+      "npc_gerard",
+      "npc_aden",
+      "npc_dorn",
+      "npc_pernida",
+      "npc_frida",
+      "npc_magda"
+    ],
+    "time_label": "fim da tarde do dia 24, no salão do Silbern",
+    "situation": "Silbern, fim da tarde do dia 24: o palácio está pronto por inteiro, com o pano de Ars e vinte portadores na casa de Magda; os canteiros de fumo, chicória e arroz e as videiras e o lúpulo estão plantados, a cevada vai aos pousios amanhã; café não há (nenhum mercador o conhece). Albrecht leva a carta da guilda ao mestre regional e responde em três dias. No portão do salão, Dorn pergunta ao Rei que obra sobra para a guilda da Pedreira."
+  },
+  "menu": {
+    "options": [
+      "— Sobra o Vale inteiro. Casas para quem vem, adegas para o vinho, a casa da cerveja e a casa da guilda. A pedra grande eu faço. O resto é da Pedreira, e paga.",
+      "Pedir a Dorn que diga, ele mesmo, a obra que a Pedreira sabe fazer melhor que magia.",
+      "— Venha comigo amanhã aos pousios. Quero ver onde o Vale vai precisar de muro, de adega e de caminho.",
+      "Ir ao canteiro de arroz com Pernida e responder por que o arroz precisa de casca para nascer."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dorn",
+    "npc_pernida",
+    "npc_frida",
+    "npc_magda",
+    "npc_albrecht_guilda",
+    "npc_kurt",
+    "npc_willi",
+    "npc_gerard"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Silbern · 🕰️ Dia 24 da primavera de K450, fim da tarde · 📅 Os portadores de Freixo semeiam a cevada nos pousios (amanhã, manhã) · Gerard busca a ombreira na forja de Udo, em Ars (dia 26, tarde) · Albrecht traz a resposta do mestre regional sobre a filial (dia 27, manhã) · O arauto da Coroa chega a Freixo (dia 43, manhã)\n\nDorn não pergunta duas vezes. Quando o Rei faz sinal com a mão, ele vem atrás, e a sombra de Dante se abre debaixo dos dois.\n\nSaem dela no pátio de armas do Silbern, ao lado da fonte em cruz. O anão cambaleia um passo, segura-se na borda da pedra e fica um tempo olhando a própria bota, como quem confere se o pé ainda está no corpo. Depois cospe de lado e endireita as costas.\n\n— Sombra — diz, só isso.\n\nO resto da manhã é dele. Dorn não fala: mede. Tira o prumo de chumbo do cinto e o deixa cair rente a cada coluna do salão, e o fio para quieto, colado à pedra, em todas. Bate com o nó do dedo nas paredes das duas alas, encosta o ouvido, bate de novo. Deita no chão do corredor e olha a linha do piso de lado, de olho fechado, como quem mira uma flecha. Na escada da torre conta os degraus em voz baixa e para no meio para passar a mão aberta na face de um, devagar, procurando a marca do cinzel que não está ali.\n\nGerard segue os dois a dez passos, de braços cruzados, deliciado.\n\n— Ele procura o defeito, Majestade! O homem procura o defeito no milagre! — e ri tão alto que a torre devolve o riso.\n\nDorn não olha para trás.\n\nNo meio da manhã, ainda no alto da torre, Dante fala para dentro, pelo Elo, e Pernida responde de Ars na hora, sem Frida no meio:\n\n— Estou ouvindo. Grão de terra quente, torrado, bebido preto. Vou perguntar. E se não tiver? O que se torra no lugar dele?\n\nDante diz o que quer: café, ou o que der para fazer algo bem parecido com ele. E mais: cevada e o que é preciso para cerveja, malte e lúpulo; uva para vinho; arroz para fazer uma bebida de arroz.\n\nPernida demora uma hora inteira. Quando a voz volta, vem com o barulho do cais atrás:\n\n🔮 Há, entre os mercadores de carga do sul em Ars, quem conheça um grão de terra quente que se torra e se bebe preto, e saiba de onde ele vem? (incerto, 50%) → d100 90 → NÃO\n🔮 Há arroz em grão para semear à venda em Ars? (incerto, 50%) → d100 50 → SIM, mas\n\n— Ninguém conhece. Perguntei no cais aos que trazem carga de além-mar, a sete. Nenhum já viu um grão que se torra e se bebe. Comprei o que o senhor disse que dá no lugar: chicória, a raiz se torra e fica amarga e preta, e a cevada também se torra. Cevada para cerveja, muita, no saco. Lúpulo em raiz, em fardo. Videira em muda, enraizada, três carroças. — Uma pausa curta. — Arroz tem. Mas é de cozinha de nobre, branco, descascado, e não nasce. Achei um só saco com casca, de um mercador que guardava para semente dele. Ele vendeu caro. Dá para um canteiro, não para um campo. Por que o arroz precisa de casca para nascer?\n\nA comitiva volta no começo da tarde. A sombra se abre no pátio de armas maior do que nunca, e por ela sobem os três e, atrás, o que Magda comprou: fardos de linho branco, rolos de lã fina, colchões de lã e de pena, de pé e amarrados em pilhas da altura de um homem, cortinas dobradas, tapetes enrolados como troncos, e por cima de tudo um tapete comprido de lã branca com a cruz de cinco pontas bordada em fio de prata, que Magda mandou bordar no armazém enquanto escolhia o resto. Depois vêm os sacos de Pernida: cevada, raiz de lúpulo, a chicória, o saquinho da semente de fumo, as mudas de videira com a terra ainda nas raízes, e o saco único de arroz com casca, que ele carrega no colo.\n\nPernida devolve ao Rei o que sobrou da bolsa, contado.\n\nMagda não descansa. Fica no meio do pátio, de chaves no cinto, e chama pelo Elo. Em meia hora sobem a trilha vinte portadores de Freixo, mulheres e homens que beberam de manhã: uma cozinheira com as duas filhas, três lavadeiras do rio, dois moços de estrebaria, um velho que era porteiro na casa do moinho. Ela os põe em fila e manda baixo, sem repetir nada, e eles obedecem.\n\nA tarde inteira o Silbern se veste. Os colchões sobem as escadas nas costas dos homens e caem nas armações de pedra dos quartos, um por um. O linho é esticado e dobrado nas camas pelas mãos das lavadeiras, com o cobertor de lã por cima. Nas janelas de vidro das alas sobem cortinas de lã pesada. No salão de colunas e nos aposentos do Rei, veludo azul-noite, que bebe a luz fria dos círculos e a devolve mais escura. Nos corredores, os tapetes se desenrolam com um baque surdo. Por último, quatro homens carregam o tapete branco até o portão do salão e o estendem dali até o pé dos sete degraus do trono, e a cruz de prata fica no meio, onde a luz cai.\n\nMagda passa na frente de tudo, conferindo. No salão, sobe numa cadeira para prender ela mesma o último pano de veludo no alto de uma janela. Estica o corpo todo para alcançar o gancho, na ponta dos pés, e a lã cinzenta se cola nela de cima a baixo, da curva das costas aos quadris largos. Quando desce, encontra o Rei olhando e não se apressa em se recompor. Só passa o polegar na borda da mesa mais perto, procurando pó.\n\nNão acha.\n\nAo pé da muralha sul, onde o sol bate a tarde inteira, Pernida faz os canteiros sozinho. Os nervos dele descem da ponta dos dedos como fios de luz e reviram a terra em linhas tão retas quanto o piso de Dorn. A semente de fumo vai misturada em areia fina, porque é pó de tão pequena; a chicória ao lado. O arroz ele planta num canteiro baixo junto ao ladrão do aqueduto, onde a água que sobra da fonte escorre sem parar, e fica um tempo de cócoras olhando a água cobrir os grãos. Na encosta abaixo da muralha, com Kurt, Willi e mais seis, assenta as mudas de videira e as raízes de lúpulo em fileiras, e diz a cada um o que vem a ser cada planta, e pergunta a cada um o que acha que vai virar.\n\nA cevada fica no celeiro, em sacos até o teto. Amanhã cedo os de Freixo a semeiam nos pousios, nos campos que descansam este ano.\n\nFrida chega por último, das ruas de Ars, de casaco abotoado e orelhas baixas de cansaço. Correu a cidade a pé o dia inteiro: o peitilho do casaco largo sobe e desce pesado com o fôlego curto, e as sardas do colo estão escuras de suor. Ela para diante do Rei e diz, de pé, como quem dá parte:\n💗 Frida: d100 26 contra 50% → SIM\n\n— Entreguei a carta na mão de Albrecht. Ele leu duas vezes. Disse que a filial do Vale não é dele para dar, é do mestre regional, que já tem o pedido desde antes de ontem, com a palavra dele a favor. Mas que, com a palavra \"urgência\" na carta do rei dos Quincy, ele leva a carta hoje mesmo ao mestre, em mão, e me dá a resposta daqui a três dias.\n\nO sol desce atrás da serra. A luz dos círculos acende sozinha nos corredores, azul-branca, sobre os tapetes novos.\n\nDorn aparece no portão do salão quando a última cortina sobe. Passou o dia inteiro na pedra. Tem o pó branco da serra e agora o pó de pedra polida também, e a mão do dedo cortado está vermelha de tanto bater em parede. Para na ponta do tapete branco, sem pisar nele, e olha o salão inteiro de uma vez, do piso ao teto.\n\nDepois olha o Rei.\n\n— Não tem junta. Nem uma. — Os dentes de ferro aparecem. — Meu pai fez a ponte de Freixo e a capela. Eu corto pedra desde que tenho mão. Nunca assentei uma pedra assim. Ninguém assentou.\n\nEle tira o prumo do cinto e o segura na mão fechada, como quem segura um juramento.\n\n— A Pedreira come de obra. E o Vale nunca teve senhor que encomendasse obra grande. Agora tem um, e ele faz palácio de pedra cantando. — Respira fundo pelo nariz. — Então me diga, Rei. O que sobra para a mão de um pedreiro fazer no seu Vale?\n\n1. — Sobra o Vale inteiro. Casas para quem vem, adegas para o vinho, a casa da cerveja e a casa da guilda. A pedra grande eu faço. O resto é da Pedreira, e paga.\n2. Pedir a Dorn que diga, ele mesmo, a obra que a Pedreira sabe fazer melhor que magia.\n3. — Venha comigo amanhã aos pousios. Quero ver onde o Vale vai precisar de muro, de adega e de caminho.\n4. Ir ao canteiro de arroz com Pernida e responder por que o arroz precisa de casca para nascer.\n5. Outra ação (descreva)",
+  "revision_after": 263,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1080,
+    "label": "K450 Primavera 24, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000495",
+      "E000496",
+      "E000497",
+      "E000498",
+      "E000499",
+      "E000500"
+    ],
+    "knowledge": [
+      "K2274",
+      "K2275",
+      "K2276",
+      "K2277",
+      "K2278",
+      "K2279",
+      "K2280",
+      "K2281",
+      "K2282",
+      "K2283",
+      "K2284",
+      "K2285",
+      "K2286",
+      "K2287",
+      "K2288",
+      "K2289",
+      "K2290",
+      "K2291",
+      "K2292",
+      "K2293",
+      "K2294",
+      "K2295",
+      "K2296",
+      "K2297",
+      "K2298",
+      "K2299",
+      "K2300"
+    ],
+    "facts": [
+      "F0122",
+      "F0123"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-10T02:03:31+00:00",
+  "seal": "6837d33444077ad014b3da0ac6c112a1925b1ec342b1334fbac55f536c0f9eb3"
+}

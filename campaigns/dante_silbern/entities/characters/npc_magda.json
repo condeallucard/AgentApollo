@@ -16,7 +16,7 @@
     "physically_adult": true,
     "origin": "native",
     "appearance": "Humana de vinte e oito anos, de cabelo castanho-escuro, liso e grosso, preso num coque baixo e apertado na nuca, sem um fio fora; pele morena-clara, de quem passou anos dentro de casa; rosto oval de maçãs altas e queixo fino; sobrancelhas escuras e retas; olhos cinzentos, claros, que medem a sala inteira e, quando o Rei está nela, não saem dele; boca cheia, que ela aperta para parecer séria",
-    "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; seios extremamente grandes, altos e pesados, que o vestido de lã abotoado até o pescoço não consegue tornar modestos: os botões do peito repuxam, e a praça inteira nota; cintura fina; quadris largos sob o avental; mãos compridas e limpas, de unhas aparadas rente",
+    "build": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; seios extremamente grandes, altos e pesados, juntos mais largos que os ombros estreitos dela, que o vestido de lã abotoado até o pescoço não consegue tornar modestos: os botões do peito repuxam, e a praça inteira nota; cintura fina; quadris largos sob o avental; mãos compridas e limpas, de unhas aparadas rente",
     "marks": [
       "um molho de onze chaves de ferro, velhas, preso ao cinto, que não abrem porta nenhuma em Freixo",
       "passa o polegar na borda de qualquer mesa para ver se tem pó",
@@ -42,8 +42,8 @@
     "body": "Pele morena-clara, mais clara onde o vestido cobre; ventre liso e firme; costas retas; quadris largos e coxas cheias sob a saia comprida; pelos castanho-escuros, aparados curtos entre as pernas, como manda a casa grande",
     "chest": {
       "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o vestido; soltos, descem pesados, se abrem para os lados e balançam ainda um instante depois que ela para",
-      "size": "cada um com uns 25 cm de lado a lado e pesado como um odre de vinho cheio; os botões do peito do vestido repuxam, e ela já alargou a costura duas vezes",
-      "areolae": "largas, uns 8 cm, cor de canela, lisas e de borda nítida",
+      "size": "cada um com uns 25 cm de lado a lado; juntos, mais largos que os ombros estreitos dela; os botões do peito do vestido repuxam, e ela já alargou a costura duas vezes",
+      "areolae": "largas, uns 8 cm de largura, cor de canela, lisas e de borda nítida",
       "nipples": "grossos e escuros, cor de canela torrada; endurecem quando o Rei olha, e o vestido abotoado não esconde"
     },
     "desire_match": "SIM (excepcional)",
@@ -114,11 +114,18 @@
         "qty": 1,
         "weight_kg": 0.4,
         "value_copper": 0
+      },
+      {
+        "id": "chaves_silbern",
+        "name": "Molho de chaves de prata branca do Silbern, uma por porta que tranca, com a cruz de cinco pontas na cabeça e o nome da porta no cabo",
+        "qty": 1,
+        "weight_kg": 0.6,
+        "value_copper": 0
       }
     ],
     "equipped": {}
   },
-  "location": "loc_vila_freixo",
+  "location": "loc_palacio_silbern",
   "conditions": [],
   "injuries": [],
   "titles": [],

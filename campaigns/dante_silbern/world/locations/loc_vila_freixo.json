@@ -6,5 +6,12 @@
   "population": 2100,
   "parent": "loc_vale_freixo",
   "state": "Capital do Vale do Freixo, território soberano da casa Silbern desde o tratado do dia 21 da primavera de K450; o povo ainda não sabe (arauto da Coroa no dia 43). Praça do mercado em volta de um poço, torre do sino encostada numa capela pequena; dia de feira.",
-  "canon_ref": null
+  "canon_ref": null,
+  "routes": [
+    {
+      "to": "loc_ars",
+      "days": 22,
+      "mode": "terra"
+    }
+  ]
 }

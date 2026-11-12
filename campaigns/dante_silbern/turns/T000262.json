@@ -1,0 +1,283 @@
+{
+  "turn": "T000262",
+  "session": "S0007",
+  "base_revision": 258,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 620
+  },
+  "player_input": "OOC do autor (2026-11-09, levas 123 e 124): o peito de Anke, Elin, Frida, Greta, Gunda, Liesel, Lotte e Magda pela régua e pela proporção, sem objeto nem peso; body e chest de Irma, Tália e Vera; a forma ao lado do rótulo no build da Magda",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.temperament",
+      "value": "fetiche",
+      "reason": "o dado do log (1d7 → 3: fetiche), gravado de novo para o sorteio não devolver a guarda antiga (1d100 → 93) contra a troca do autor do T000261 (achado [DEV] do T000262)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e pesados, de base larga para o tronco estreito, juntos sob o avental; soltos, descem um pouco, se abrem para os lados e balançam devagar quando ela se curva",
+        "size": "extremamente grandes para o corpo fino de meia-elfa: cada um com uns 22 cm de largura na base; juntos, mais largos que as costelas estreitas dela, parecem de outra mulher, e o vestido de lã repuxa nas costuras dos lados quando ela ergue os braços",
+        "areolae": "uns 8 cm de largura, marrom-escuras como café forte, franzidas e em relevo",
+        "nipples": "escuros, grossos e compridos, sempre um pouco salientes sob o pano do vestido; ela cruza os braços quando percebe que se veem"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anke.json",
+      "path": "profile.build",
+      "value": "1,68 m, magra e de membros longos, de braços finos e fortes de raspar couro; seios altos e pesados, extremamente grandes para o corpo fino de meia-elfa, juntos mais largos que o tronco fino dela, que o vestido de lã parda não disfarça e o avental de couro aperta por baixo; cintura estreita, quadris estreitos, pernas compridas",
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_elin.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e juntos, de base larga, achatados pela faixa de linho; soltos, descem um pouco e se abrem para os lados",
+        "size": "cada um com uns 24 cm de largura, mais largo que um palmo aberto; com a faixa, ocupam o gibão de couro inteiro até os cordões; soltos, juntos passam da largura dos quadris estreitos de elfa e sobem e descem com a respiração lenta dela",
+        "areolae": "uns 7 cm de largura, cor de pêssego maduro do lado que não pega sol, lisas, de borda macia, sem linha marcada",
+        "nipples": "rosados como a parte de dentro do lábio, grossos como a ponta do mindinho e curtos; com o vento da serra ou o frio da faixa solta, endurecem e apontam"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e redondos, pesados embaixo, com o vale fundo entre os dois; puxam os ombros dela um pouco para trás quando anda",
+        "size": "extremamente grandes: cada um com uma mão e meia de largura, uns 25 cm; juntos, mais largos que as costelas dela; no casaco cortado largo, enchem o peitilho até os botões repuxarem, e balançam no trote dela",
+        "areolae": "uns 9 cm de largura, castanho-rosadas como casca de avelã clara, redondas e quase planas, com uns poucos grãos em volta",
+        "nipples": "grossos e salientes como a ponta do polegar, de um castanho mais escuro que a aréola; endurecem com o frio da água e quando as orelhas sobem"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_frida.json",
+      "path": "profile.build",
+      "value": "Adulta de 26 anos, 1,72 m: ombros e braços firmes de quem carregou carga, cintura marcada, quadris largos e pernas musculosas de corredora; seios pesados e altos, extremamente grandes, cada um com uma mão e meia de largura, que a fazem andar com os ombros um pouco para trás",
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "fartos, baixos e macios, encostando um no outro; descansam sobre o ventre quando ela se curva sobre a masseira, e no passo sobem e descem atrasados, como água num balde",
+        "size": "extremamente grandes: cada um com uns 30 cm de largura na base; juntos, mais largos que o tronco largo dela, sobram pelos lados do peitilho do avental",
+        "areolae": "uns 11 cm de largura, castanho-claras como chá fraco, de borda difusa e com grãozinhos em volta",
+        "nipples": "grossos e castanho-escuros, curtos e macios; endurecem com o frio da madrugada"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "redondos, firmes e pesados para o corpo baixo, juntos sob o avental; quase não se mexem no passo curto dela, e balançam de uma vez quando ela desce o martelo",
+        "size": "grandes para o corpo baixo: cada um com uns 18 cm de largura, mais largo que a palma aberta dela; juntos ocupam o peito de um ombro ao outro, e o avental de couro os aperta e achata quando ela se debruça",
+        "areolae": "uns 4 cm de largura, castanho-avermelhadas como o cabelo dela, crespas de grãozinhos",
+        "nipples": "curtos e grossos, de um castanho-avermelhado escuro, firmes como a ponta de um polegar"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gunda.json",
+      "path": "profile.build",
+      "value": "1,30 m, atarracada e forte, de ombros largos e quadrados e braços grossos de martelar lâmina; seios pesados e firmes, altos para o corpo baixo, cada um mais largo que a palma aberta dela, apertados sob o avental de couro; cintura grossa, quadris largos, pernas curtas e fortes",
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos e pesados, de base larga, que tomam a frente inteira do corpete de couro amarrado e balançam no passo comprido dela pelo sulco",
+        "size": "extremamente grandes para o corpo magro de lavradora: cada um com uns 23 cm de largura, redondos e pesados; juntos, mais largos que a cintura fina dela, mais do que o corpete de couro foi feito para segurar",
+        "areolae": "uns 9 cm de largura, rosa-claras como o lado de dentro de uma concha de rio, lisas e redondas",
+        "nipples": "rosados e grossos, curtos; endurecem logo com o frio da manhã ou com o couro áspero do corpete"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "redondos e cheios, de peso macio, juntos e empurrados para cima pelo corpete; soltos, descem um pouco e se abrem para os lados; tremem de leve quando ela ri",
+        "size": "médios para cheios: cada um com uns 14 cm de largura, firmes, cabem quase inteiros na mão aberta dela; o corpete junta e empurra os dois para cima",
+        "areolae": "uns 5 cm de largura, rosa-escuras como framboesa madura, lisas",
+        "nipples": "rosados e gordos, curtos; endurecem com o vento da manhã na feira"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lotte.json",
+      "path": "profile.build",
+      "value": "1,63 m, robusta e cheia, de ombros redondos e braços fortes de carregar réstia; seios cheios e redondos, cada um quase inteiro na mão aberta dela, que arredondam a camisa de linho por cima do corpete apertado; cintura marcada pelo corpete; quadris largos e coxas grossas; mãos curtas e fortes, de unhas curtas",
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o vestido; soltos, descem pesados, se abrem para os lados e balançam ainda um instante depois que ela para",
+        "size": "cada um com uns 25 cm de lado a lado; juntos, mais largos que os ombros estreitos dela; os botões do peito do vestido repuxam, e ela já alargou a costura duas vezes",
+        "areolae": "largas, uns 8 cm de largura, cor de canela, lisas e de borda nítida",
+        "nipples": "grossos e escuros, cor de canela torrada; endurecem quando o Rei olha, e o vestido abotoado não esconde"
+      },
+      "reason": "regra nova do peito (OOC do autor, 2026-11-09; leva 124, recado nº 40): a régua (cm ou mãos) e a proporção no corpo dela, sem objeto nem peso; o corpo e o 💗 ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.build",
+      "value": "1,68 m, de costas retas como cabo de vassoura e ombros estreitos; seios extremamente grandes, altos e pesados, juntos mais largos que os ombros estreitos dela, que o vestido de lã abotoado até o pescoço não consegue tornar modestos: os botões do peito repuxam, e a praça inteira nota; cintura fina; quadris largos sob o avental; mãos compridas e limpas, de unhas aparadas rente",
+      "reason": "TASTE_WORD_BARE (OOC do autor, 2026-11-09): o rótulo do gosto ganha a forma ao lado, pela proporção no corpo dela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.body",
+      "value": "Pele clara e quente, com sardas finas no nariz e espalhadas pelos ombros; ventre macio, de curva leve abaixo do umbigo; costas largas para a altura; quadris largos e coxas fortes; a cauda de raposa nasce no alto das nádegas, de pelo cor de cobre grosso na base; pelos cor de cobre, curtos e macios, entre as pernas",
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_irma_lirio.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "redondos e pesados, altos para o corpo baixo, juntos sob o colete; soltos, descem um pouco e se abrem para os lados, e balançam no passo, no ritmo dos sininhos do tornozelo",
+        "size": "extremamente grandes para o corpo baixo: cada um com uns 22 cm de largura na base; juntos, mais largos que o tronco dela; o colete curto, abotoado só no meio, deixa a curva de baixo de fora",
+        "areolae": "uns 7 cm de largura, rosa-acobreadas como o pelo das orelhas dela contra a luz, redondas, com granulinhos na borda",
+        "nipples": "curtos e grossos, rosa-escuros; endurecem com qualquer vento e marcam o veludo do colete"
+      },
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.body",
+      "value": "Pele muito pálida, quase sem cor, lisa e fresca ao toque, com as veias finas e azuladas à vista no colo e na dobra dos braços; ventre liso, de curva leve abaixo do umbigo; quadris largos e coxas cheias, que a fenda da saia mostra até o quadril; pelos verde-esmeralda, finos e curtos, entre as pernas, da cor que a tinta esconde na cabeça",
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_talia_lirio.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "firmes e cheios, altos, de base larga, juntos e erguidos pelo corpete de seda; soltos, quase não descem, e se movem inteiros quando ela gira",
+        "size": "extremamente grandes: cada um com uns 22 cm de largura; juntos, mais largos que as costelas finas dela, enchem o decote fundo do corpete até a borda",
+        "areolae": "uns 6 cm de largura, rosa muito pálido, um tom só acima da pele, como pétala de rosa-chá, de borda pouco nítida e lisas",
+        "nipples": "rosa-pálidos, finos e compridos; endurecem fácil com o ar frio e apontam sob a seda"
+      },
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.body",
+      "value": "Pele cinza-azulada clara, macia, mais escura nos cotovelos e nos joelhos e puxando para o lilás nas dobras; ventre macio e cheio, de curva funda no umbigo; quadris largos e coxas macias; pelos brancos, finos e aparados, entre as pernas",
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vera_casa.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "pesados, baixos e macios, encostados um no outro; soltos, descem e se abrem para os lados, e balançam devagar no passo",
+        "size": "extremamente grandes: cada um com uns 26 cm de largura; juntos, passam da largura das costelas dela, e o roupão cruzado não fecha por cima",
+        "areolae": "largas, uns 10 cm de largura, cinza-arroxeadas como a pele mais escura dos cotovelos dela, de borda difusa",
+        "nipples": "grossos, macios e escuros, cor de ameixa madura; endurecem devagar"
+      },
+      "reason": "Irma, Tália e Vera são SIM sem profile.body nem profile.chest (OOC do autor, 2026-11-09): os dois pela regra nova, com a palavra do gosto ao lado da forma; o build fica"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_liesel.json",
+      "path": "profile.body",
+      "value": "Rosto, braços e colo queimados de sol até a linha do corpete; abaixo, pele muito clara, quase branca; ventre liso e seco, com a marca rosada do corpete na cintura; costas magras de ombros largos, com as escápulas aparecendo; pelos louro-claros, da cor da trança, ralos, entre as pernas",
+      "reason": "PORTRAIT_OFFICE: a palavra das marcas (palha) sai da comparação do corpo; a cor fica"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 259,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 620,
+    "label": "K450 Primavera 24, 10:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T23:21:37+00:00",
+  "seal": "cd0ab30d08de70d16c73c4137b307db90a46d0ed979fb55141624b9bee28a514"
+}

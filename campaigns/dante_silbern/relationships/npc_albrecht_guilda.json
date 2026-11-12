@@ -65,6 +65,12 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_frida",
+      "bond": 1,
+      "attitude": "friendly",
+      "wants": "Que a mensageira dos Quincy traga e leve a palavra certa entre o rei deles e a guilda"
     }
   ]
 }

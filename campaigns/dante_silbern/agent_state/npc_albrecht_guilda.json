@@ -3,19 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Levar ao mestre regional o pedido da filial no Vale, a favor",
-    "Comprar as carcaças das wyverns se os Quincy as trouxerem"
+    "Levar em mão ao mestre regional a carta do rei dos Quincy, hoje",
+    "Dar a Frida a resposta do mestre em três dias"
   ],
-  "mood": "metódico, interessado",
+  "mood": "metódico, com pressa pela palavra urgência",
   "next_initiative": {
     "day": 162022
   },
   "last_decision": {
-    "turn": "T000198",
-    "decision": "Não pode dar filial: leva amanhã de manhã o pedido ao mestre regional em Ars, com a palavra dele a favor, para reter os Quincy na guilda; diz o que a filial precisa e que responde à guilda, não à casa; pergunta se o Vale dá a casa",
+    "turn": "T000266",
+    "decision": "Lê a carta do rei dos Quincy, diz a Frida que a filial é do mestre regional e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
     "uses_knowledge": [
-      "K1433",
-      "K1484"
+      "K1648"
     ]
   },
   "reflections": [
@@ -34,9 +33,9 @@
       ]
     }
   ],
-  "wants_checked": 162020,
+  "wants_checked": 162023,
   "static_decisions": 0,
-  "last_appearance_turn": "T000191",
+  "last_appearance_turn": "T000266",
   "offers": [
     {
       "id": "compra_lote_aranha",

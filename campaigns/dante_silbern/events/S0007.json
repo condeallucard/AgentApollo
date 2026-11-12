@@ -506,6 +506,327 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na praça de Freixo, Dante diz Schlüssel des Silbern: a prata dos veios do piso do Silbern sobe em fechaduras nas portas que trancam e num molho de chaves de prata branca na mão dele, com a cruz de cinco pontas na cabeça e o nome da porta no cabo; ele o dá a Magda e diz: Seja bem-vinda. Magda tira do cinto as onze chaves de ferro de Ars e prende no lugar as do Silbern: é a governanta do palácio",
+      "witnesses": [
+        "npc_gerard",
+        "npc_pernida",
+        "npc_rolf",
+        "npc_frida",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "public_summary": "O Rei de branco fez nascer na mão um molho de chaves de prata e o deu à mulher de Ars, que agora é a governanta do palácio da serra",
+      "importance": 6,
+      "id": "E000491",
+      "turn": "T000265",
+      "day": 162023,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante manda Pernida, Frida e Magda a Ars pela sombra, com uma bolsa de 320.000 cobres: o pano do Silbern inteiro (colchões, roupa de cama, cortinas e tapetes), semente de café e de fumo para grandes lavouras de venda no Vale, e uma carta de Dante que Frida leva a Albrecht, na guilda: o Vale precisa de uma guilda, com urgência",
+      "witnesses": [
+        "npc_gerard",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 6,
+      "id": "E000492",
+      "turn": "T000265",
+      "day": 162023,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Em Ars, minutos depois, Frida fala ao Rei pelo Elo: Magda já tem aberto o armazém de pano que servia à casa do conde, na rua alta; Pernida achou no mercado de especiarias fumo em folha e a semente no mesmo banco; grão de café ninguém vende, em três bancas de carga do sul",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_frida",
+        "npc_pernida",
+        "npc_magda"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000493",
+      "turn": "T000265",
+      "day": 162023,
+      "minute": 640,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Dorn, o mestre da guilda dos pedreiros da Pedreira, anão de oitenta e nove anos e um metro e trinta, chega à praça de Freixo sem fôlego, coberto do pó branco da trilha, e pergunta aos da praça quem fez a pedra do Silbern por dentro; apontam o Rei, e ele vai direto até ele",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_rolf",
+        "npc_aden",
+        "npc_kurt",
+        "npc_willi",
+        "npc_greta",
+        "npc_otto_soldado",
+        "npc_gunda",
+        "npc_anke",
+        "npc_rudi",
+        "npc_lotte"
+      ],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_vila_freixo",
+      "importance": 4,
+      "id": "E000494",
+      "turn": "T000265",
+      "day": 162023,
+      "minute": 640,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Dante leva Dorn pela sombra da praça de Freixo ao pátio do Silbern; Dorn passa o dia medindo a pedra com o prumo, o ouvido e a mão, coluna por coluna, sem achar junta nem marca de cinzel; Gerard segue os dois rindo",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4,
+      "id": "E000495",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Do alto da torre do Silbern, Dante manda Pernida pelo Elo perguntar aos mercadores do sul em Ars por um grão de terra quente que se torra e se bebe preto (café, ou o que der para fazer algo bem parecido), e comprar cevada, malte e lúpulo para cerveja, uva para vinho e arroz para uma bebida de arroz",
+      "witnesses": [
+        "npc_aden"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_pernida"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5,
+      "id": "E000496",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Em Ars, Pernida pergunta no cais a sete mercadores de carga de além-mar e nenhum conhece grão que se torra e se bebe; compra chicória (a raiz torrada) e cevada para torrar no lugar do café, cevada para cerveja, lúpulo em raiz, mudas de videira enraizadas e o único saco de arroz com casca que achou, de um mercador que o guardava para semente (o resto é arroz branco de cozinha, que não nasce); Magda compra no armazém da rua alta todo o pano do Silbern; os dois gastam 311.000 cobres",
+      "witnesses": [
+        "pc_dante"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_magda",
+        "npc_frida"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000497",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "Na guilda de Ars, Frida entrega a Albrecht a carta de Dante (o Vale precisa de uma guilda com urgência); Albrecht a lê duas vezes, diz que a filial é do mestre regional, que tem o pedido desde o dia 22 com a palavra dele a favor, e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
+      "witnesses": [],
+      "actors": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "location": "loc_guilda_ars",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000498",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Pernida, Frida e Magda voltam pela sombra ao pátio do Silbern com o pano e as sementes; Magda chama pelo Elo vinte portadores de Freixo para a casa e, até o fim da tarde, o Silbern fica vestido: colchões, roupa de cama, cortinas de lã e de veludo azul-noite, tapetes e o tapete branco com a cruz de prata até o trono; Pernida faz com os nervos os canteiros de fumo e de chicória ao pé da muralha sul e o de arroz junto ao ladrão do aqueduto, e com Kurt, Willi e mais seis assenta as videiras e o lúpulo na encosta; a cevada fica no celeiro para os pousios; Pernida devolve ao Rei o troco",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_aden",
+        "npc_dorn"
+      ],
+      "actors": [
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "location": "loc_palacio_silbern",
+      "fulfills": "SCH0034",
+      "importance": 6,
+      "id": "E000499",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No portão do salão do Silbern, ao fim do dia, Dorn diz ao Rei que a pedra não tem uma junta e que nunca ninguém assentou pedra assim; lembra que a Pedreira come de obra e que o Vale nunca teve senhor que encomendasse obra grande, e pergunta o que sobra para a mão de um pedreiro fazer no Vale",
+      "witnesses": [
+        "pc_dante",
+        "npc_gerard",
+        "npc_aden",
+        "npc_magda",
+        "npc_pernida",
+        "npc_frida"
+      ],
+      "actors": [
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5,
+      "id": "E000500",
+      "turn": "T000266",
+      "day": 162023,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No salão do Silbern, Dante diz a Dorn: sobra muito; o que ele faz, faz para ele e para o Vale, mas a magia não alcança o povo inteiro e há coisas que ela não resolve, e para isso é preciso muita gente; tirando o urgente para se assentarem, o resto é obra da Pedreira. Dorn diz que então a Pedreira tem obra e que amanhã à tarde sobe com os mestres para verem a pedra do Silbern antes de cortar a deles",
+      "witnesses": [
+        "npc_gerard",
+        "npc_aden",
+        "npc_magda"
+      ],
+      "actors": [
+        "pc_dante",
+        "npc_dorn"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 5,
+      "id": "E000501",
+      "turn": "T000267",
+      "day": 162023,
+      "minute": 1120,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dante chama Magda aos aposentos do Rei, no alto da ala leste do Silbern; ela abre com a chave comprida do aro, entra atrás dele, fecha a porta e espera de pé junto à cama que ela mesma arrumou",
+      "witnesses": [],
+      "actors": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "location": "loc_palacio_silbern",
+      "importance": 4,
+      "id": "E000502",
+      "turn": "T000267",
+      "day": 162023,
+      "minute": 1120,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -539,6 +539,67 @@
         "day": 162023,
         "turn": "T000260"
       }
+    },
+    {
+      "belief": "O Rei de branco fez nascer na mão um molho de chaves de prata e o deu à mulher de Ars, que agora é a governanta do palácio da serra",
+      "about": [
+        "pc_dante",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000491",
+      "confidence": "high",
+      "id": "K2236",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dante manda Pernida, Frida e Magda a Ars pela sombra, com uma bolsa de 320.000 cobres: o pano do Silbern inteiro (colchões, roupa de cama, cortinas e tapetes), semente de café e de fumo para grandes lavouras de venda no Vale, e uma carta de Dante que Frida leva a Albrecht, na guilda: o Vale precisa de uma guilda, com urgência",
+      "about": [
+        "pc_dante",
+        "npc_pernida",
+        "npc_frida",
+        "npc_magda"
+      ],
+      "source": "witnessed",
+      "event": "E000492",
+      "confidence": "high",
+      "id": "K2249",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Dorn, o mestre da guilda dos pedreiros da Pedreira, anão de oitenta e nove anos e um metro e trinta, chega à praça de Freixo sem fôlego, coberto do pó branco da trilha, e pergunta aos da praça quem fez a pedra do Silbern por dentro; apontam o Rei, e ele vai direto até ele",
+      "about": [
+        "npc_dorn"
+      ],
+      "source": "witnessed",
+      "event": "E000494",
+      "confidence": "high",
+      "id": "K2269",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000265"
+      }
     }
   ]
 }

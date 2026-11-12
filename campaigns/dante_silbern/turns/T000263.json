@@ -1,0 +1,166 @@
+{
+  "turn": "T000263",
+  "session": "S0007",
+  "base_revision": 259,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 620
+  },
+  "player_input": "OOC do autor (2026-11-09, levas 123 e 124): tirar do T000259 a régua na prosa ('cada um com uns 25 cm de lado a lado'); refazer o alcance dos rumores R0011–R0018 com peso; gravar a rota Freixo–Ars",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Errata do T000259: a régua do peito da Magda sai da prosa, a proporção no corpo dela fica. Alcance de R0011 e R0013–R0018 refeito pela regra da leva 123 (R0012 foi retirado no T000229): R0011 e R0013 comum (conversa de palácio e de feira), R0014 e R0015 extraordinário (palácio que sobe, império proclamado), R0016–R0018 notável (o pico, o vinho e as luzes do Silbern, que Freixo inteira viu). Rota Freixo–Ars de 22 dias (F0084). A guarda da Magda regravada como o autor trocou no T000261.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_vila_freixo.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ars",
+          "days": 22,
+          "mode": "terra"
+        }
+      ],
+      "reason": "rota Freixo–Ars pelo F0084 (de Ars ao Vale, vinte e dois dias de estrada a cavalo no ritmo do mundo; OOC do autor, 2026-11-09, leva 123: o rumor anda pela rota gravada)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "retcon:autor:recado nº 39 G1 (T000261): Magda sem guarda; o dado antigo do log não volta (achado [DEV] do T000262)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0011",
+      "reach": "refazer",
+      "weight": "comum"
+    },
+    {
+      "rumor": "R0013",
+      "reach": "refazer",
+      "weight": "comum"
+    },
+    {
+      "rumor": "R0014",
+      "reach": "refazer",
+      "weight": "extraordinario"
+    },
+    {
+      "rumor": "R0015",
+      "reach": "refazer",
+      "weight": "extraordinario"
+    },
+    {
+      "rumor": "R0016",
+      "reach": "refazer",
+      "weight": "notavel"
+    },
+    {
+      "rumor": "R0017",
+      "reach": "refazer",
+      "weight": "notavel"
+    },
+    {
+      "rumor": "R0018",
+      "reach": "refazer",
+      "weight": "notavel"
+    }
+  ],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000259",
+      "field": "narrative",
+      "old": "de base larga, cada um com uns 25 cm de lado a lado, juntos e erguidos pelo corpete sob a lã.",
+      "new": "de base larga e, juntos, mais largos que os ombros estreitos dela, erguidos pelo corpete sob a lã.",
+      "reason": "OOC do autor (2026-11-09, leva 124): a régua fica na ficha, nunca na prosa (PORTRAIT_COPY); a proporção no corpo dela fica"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162023,
+    "to_day": 162023,
+    "report": [
+      "🗣️ rumor R0014 chegou a loc_vale_freixo",
+      "🗣️ rumor R0014 chegou a loc_aldeia_moinho",
+      "🗣️ rumor R0014 chegou a loc_aldeia_pedreira",
+      "🗣️ rumor R0014 chegou a loc_vila_ponte_alta",
+      "🗣️ rumor R0014 chegou a loc_vila_salgueiro",
+      "🗣️ rumor R0015 chegou a loc_vale_freixo",
+      "🗣️ rumor R0015 chegou a loc_aldeia_moinho",
+      "🗣️ rumor R0015 chegou a loc_aldeia_pedreira",
+      "🗣️ rumor R0015 chegou a loc_vila_ponte_alta",
+      "🗣️ rumor R0015 chegou a loc_vila_salgueiro",
+      "🗣️ rumor R0016 chegou a loc_vale_freixo",
+      "🗣️ rumor R0016 chegou a loc_aldeia_moinho",
+      "🗣️ rumor R0016 chegou a loc_aldeia_pedreira",
+      "🗣️ rumor R0016 chegou a loc_vila_ponte_alta",
+      "🗣️ rumor R0016 chegou a loc_vila_salgueiro"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 260,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 620,
+    "label": "K450 Primavera 24, 10:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K2211",
+      "K2212",
+      "K2213",
+      "K2214",
+      "K2215",
+      "K2216",
+      "K2217",
+      "K2218",
+      "K2219",
+      "K2220",
+      "K2221",
+      "K2222",
+      "K2223",
+      "K2224",
+      "K2225"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-09T23:22:45+00:00",
+  "seal": "a8ae042165b55fe01a4185899cac99b3683adb2f71a8b13fe60d27d9166e79c3"
+}

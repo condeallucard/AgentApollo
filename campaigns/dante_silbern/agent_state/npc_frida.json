@@ -21,9 +21,10 @@
     }
   ],
   "intentions": [
+    "Buscar a resposta de Albrecht em três dias",
     "Dormir perto do Rei no Silbern"
   ],
-  "mood": "perto do Rei",
+  "mood": "cansada e satisfeita com o recado dado",
   "trajectory": {
     "procura": "um lugar no Lichtreich pelo próprio trabalho, perto do Rei, sem pedir dele mais do que ele dá",
     "evita": "graduação que não tem e parecer mais do que é",
@@ -31,14 +32,14 @@
   },
   "wants_checked": 162023,
   "last_decision": {
-    "turn": "T000259",
-    "decision": "Enche os jarros no barril, um atrás do outro, sem olhar a mão do Rei sobre a boca deles, e entrega cada jarro com as duas mãos",
+    "turn": "T000266",
+    "decision": "Entrega a carta a Albrecht e espera a resposta dele antes de voltar",
     "uses_knowledge": [
-      "K1740"
+      "K2255"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000260",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000266",
   "next_initiative": {
     "day": 162025
   },

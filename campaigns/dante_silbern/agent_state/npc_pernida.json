@@ -26,18 +26,18 @@
   ],
   "plan": null,
   "intentions": [
-    "Contar quantos ofícios o Silbern ganhou na fila",
-    "Saber se a governanta serve ao Rei"
+    "Saber por que o arroz precisa de casca para nascer",
+    "Ver o que vira cada planta do canteiro"
   ],
-  "mood": "curioso e ocupado",
+  "mood": "intrigado com plantas que não conhece",
   "next_initiative": {
     "day": 162023
   },
   "last_decision": {
-    "turn": "T000260",
-    "decision": "Olha as janelas acesas uma a uma e pergunta ao Rei se agora pode contar as salas de novo, e se a luz apaga quando ninguém está",
+    "turn": "T000266",
+    "decision": "Pergunta no cais de Ars pelo grão e, sem achá-lo, compra o que se torra no lugar e o resto da lista; volta e planta os canteiros com os nervos, perguntando a cada um o que acha que a planta vai virar",
     "uses_knowledge": [
-      "K2127"
+      "K2254"
     ]
   },
   "reflections": [
@@ -78,7 +78,7 @@
     "oferece": "a mão do Rei: o que toca, aprende e devolve a ele"
   },
   "wants_checked": 162023,
-  "static_decisions": 1,
-  "last_appearance_turn": "T000260",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000266",
   "observacao_oficio": "Viu raspagem, mudança de ângulo da faca e separação das placas para secar; ainda não é profissional."
 }

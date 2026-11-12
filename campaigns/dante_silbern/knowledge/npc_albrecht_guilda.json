@@ -1285,6 +1285,26 @@
         "day": 162022,
         "turn": "T000225"
       }
+    },
+    {
+      "belief": "Na guilda de Ars, Frida entrega a Albrecht a carta de Dante (o Vale precisa de uma guilda com urgência); Albrecht a lê duas vezes, diz que a filial é do mestre regional, que tem o pedido desde o dia 22 com a palavra dele a favor, e leva a carta em mão ao mestre no mesmo dia; promete a resposta em três dias",
+      "about": [
+        "npc_frida",
+        "npc_albrecht_guilda"
+      ],
+      "source": "witnessed",
+      "event": "E000498",
+      "confidence": "high",
+      "id": "K2286",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000266"
+      }
     }
   ]
 }

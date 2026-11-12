@@ -1,0 +1,60 @@
+{
+  "holder": "_region_loc_vale_freixo",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Em Freixo, um palácio branco do tamanho de uma fortaleza subiu da serra em poucos minutos, enquanto o sino batia, com uma cruz de cinco pontas sobre o portão; um gigante gritou da torre que o Rei ia falar à praça",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0014",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K2211",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "Em Freixo, o Rei de branco do palácio da serra, Dante Silbern, proclamou o Império da Luz no Vale, disse que a Coroa perdoou as dívidas por pedido dos Quincy e que ali ninguém é escravo",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0015",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K2216",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "O Rei de branco dos Quincy arrancou com uma flecha só, do arco de uma elfa, a ponta do pico da serra de Freixo; e diz que matou sozinho cinco monstros rank S",
+      "about": [
+        "pc_dante"
+      ],
+      "source": "rumor",
+      "via": "R0016",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K2221",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162023,
+        "turn": "T000263"
+      }
+    }
+  ]
+}
