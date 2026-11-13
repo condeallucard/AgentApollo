@@ -1,0 +1,76 @@
+{
+  "turn": "T000071",
+  "session": "S0002",
+  "base_revision": 67,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 740
+  },
+  "player_input": "OOC: Então para mim cor de canela fica abstrato, troque para a cor concreta e que cabe na descrição no lugar de tons de canela, por favor. (a Mila)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Então para mim cor de canela fica abstrato, troque para a cor concreta e que cabe na descrição no lugar de tons de canela, por favor. (a Mila)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Então para mim cor de canela fica abstrato, troque para a cor concreta e que cabe na descrição no lugar de tons de canela, por favor. (a Mila)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.chest.areolae",
+      "value": "largas, uns 8 cm, de um marrom-claro rosado, lisas e de borda nítida",
+      "reason": "ooc: Então para mim cor de canela fica abstrato, troque para a cor concreta e que cabe na descrição no lugar de tons de canela, por favor. (a Mila)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.chest.nipples",
+      "value": "grossos, uns 1,5 cm, marrom-escuros, bem mais escuros que as aréolas; bico comum e cheio, que em repouso fica arredondado e liso; endurecem quando o príncipe olha: a aréola lisa se contrai e enruga em volta e o bico salta, duro, e o uniforme não esconde; sensíveis ao toque e ao olhar dele, e ela não disfarça",
+      "reason": "ooc: Então para mim cor de canela fica abstrato, troque para a cor concreta e que cabe na descrição no lugar de tons de canela, por favor. (a Mila)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 68,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 740,
+    "label": "K450 Primavera 8, 12:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T00:43:27+00:00",
+  "seal": "a8a6892883e7ff4dca83b44890efe8718d81f93aaea7e1132796728c4b7fea20"
+}
