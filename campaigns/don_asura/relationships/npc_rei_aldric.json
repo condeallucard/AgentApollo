@@ -29,6 +29,13 @@
           "turn": "T000058",
           "change": 0,
           "why": "vê o filho treinar no terraço e manda descansar; a confiança fica"
+        },
+        {
+          "turn": "T000070",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "fica: a conversa do dia 7 não mudou o que o rei acha do filho"
         }
       ]
     }

@@ -44,6 +44,13 @@
           "turn": "T000042",
           "change": 0,
           "why": "o plano contra o herdeiro não mudou com o que ela não viu esta noite"
+        },
+        {
+          "turn": "T000070",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "fica: o herdeiro nomeou a mão dela e a chamou para falar na cara, o contrário de jogar longo sem rastro, e segue à frente do filho (não suporta); ele não mostrou medo dela"
         }
       ]
     }

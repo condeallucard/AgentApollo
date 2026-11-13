@@ -1,0 +1,230 @@
+{
+  "turn": "T000070",
+  "session": "S0002",
+  "base_revision": 66,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 740
+  },
+  "player_input": "OOC: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A cama dele de verdade: sem a mentira e sem a tia no meio, do jeito que ele disse que aceitaria",
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "ele a deixou entrar sabendo da mentira, disse na cara o que ela queria e não a humilhou; o não foi à espionagem, não a ela, e a porta ficou aberta se for sincero (admira quem não se faz de santo; vulnerabilidade: ela admitiu a tia)"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=npc_cassandra_redbat].wants",
+      "value": "Servir a tia, menos na cama dele",
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "goals[id=G2].status",
+      "value": "dropped",
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
+        "evita": "levar à tia o que sair da cama dele, e que a tia saiba que ela largou o anzol",
+        "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "intentions",
+      "value": [
+        "Levar as três perguntas e o convite à tia, e nada mais",
+        "Voltar à ala sem a tia no meio"
+      ],
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "fica: o herdeiro nomeou a mão dela e a chamou para falar na cara, o contrário de jogar longo sem rastro, e segue à frente do filho (não suporta); ele não mostrou medo dela"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "intentions",
+      "value": [
+        "Saber da sobrinha o que o herdeiro viu e o que ela deixou ver",
+        "Responder ao convite no tempo dela, sem dar prova da mão"
+      ],
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
+        "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
+        "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000070",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "fica: a conversa do dia 7 não mudou o que o rei acha do filho"
+      },
+      "reason": "ooc: Pode aplicar porque está parada a mesa (autor, 2026-11-12: rever a Vivienne e a Cassandra depois do T000068; leva 149, a atitude revista no contato)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 67,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 740,
+    "label": "K450 Primavera 8, 12:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T00:37:01+00:00",
+  "seal": "dbdfdeaf3761e2dd97b5c05df27c91b1ad59437d519076872dfb7c63c0944c40"
+}

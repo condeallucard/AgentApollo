@@ -6,7 +6,7 @@
       "bond": 2,
       "attitude": "friendly",
       "romance": false,
-      "wants": "Servir a tia",
+      "wants": "Servir a tia, menos na cama dele",
       "wound": "",
       "last_scene": null,
       "history": []
@@ -23,13 +23,21 @@
     },
     {
       "to": "pc_don",
-      "bond": 0,
-      "attitude": "neutral",
+      "bond": 1,
+      "attitude": "friendly",
       "romance": false,
-      "wants": "A cama dele",
+      "wants": "A cama dele de verdade: sem a mentira e sem a tia no meio, do jeito que ele disse que aceitaria",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000070",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "ele a deixou entrar sabendo da mentira, disse na cara o que ela queria e não a humilhou; o não foi à espionagem, não a ela, e a porta ficou aberta se for sincero (admira quem não se faz de santo; vulnerabilidade: ela admitiu a tia)"
+        }
+      ]
     }
   ]
 }

@@ -19,6 +19,13 @@
           "turn": "T000056",
           "change": 0,
           "why": "o aceno a para no corredor e ela não vem atrás; continua conhecida"
+        },
+        {
+          "turn": "T000070",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
         }
       ]
     }

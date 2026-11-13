@@ -19,6 +19,13 @@
           "turn": "T000055",
           "change": 0,
           "why": "ficou no corredor, avisou do banho e não entrou"
+        },
+        {
+          "turn": "T000070",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
         }
       ]
     }
