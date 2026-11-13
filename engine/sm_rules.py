@@ -274,11 +274,15 @@ def _investments(c: Campaign, d: dict, rep: Report, rel: str, rules: dict) -> No
             continue
         pracas = x.get("pracas")
         if x.get("natureza") not in natures or not isinstance(x.get("margem"), (int, float)) or x["margem"] <= 0 \
-                or not isinstance(x.get("concorrentes", 0), int) or x.get("concorrentes", 0) < 0 or not pracas or not isinstance(pracas, list) \
+                or not pracas or not isinstance(pracas, list) \
                 or any(not isinstance((c.location(p) or {}).get("population"), int) for p in pracas):
-            rep.error("SCHEMA", f"inovação {x['id']}: natureza ∈ {list(natures)}, margem > 0, concorrentes inteiro ≥ 0 e pracas "
+            rep.error("SCHEMA", f"inovação {x['id']}: natureza ∈ {list(natures)}, margem > 0 e pracas "
                                 f"(locais com population) (rules/domain.json#investment.inovacao)", rel)
             continue
+        if "concorrentes" in x:
+            rep.error("INNOVATION_COPIED", f"inovação {x['id']}: o que o reencarnado trouxe ninguém replica nem abre concorrência; quem viu, "
+                                           f"roubou ou trabalhou com ele faz no máximo uma imitação pior, que não divide a procura "
+                                           f"(rules/domain.json#investment.inovacao.copy)", rel)
         if (pc.get("profile") or {}).get("origin") != "reincarnated":
             rep.error("INNOVATION_NATIVE", f"inovação {x['id']}: o que o mundo não tem só o PC reencarnado traz; o nativo investe como "
                                            f"comum (rules/domain.json#investment.inovacao)", rel)

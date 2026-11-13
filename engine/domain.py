@@ -58,7 +58,7 @@ def place_gdp_copper(c: Campaign, lid: str, band: str) -> int:
 
 def investment_income(c: Campaign, d: dict, days: int) -> list[dict]:
     """O que cada investimento rende em `days` dias (rules/domain.json#investment). Comum: o retorno do mundo sobre o capital,
-    até o teto anti-inflação do domínio. Inovação: mín(capital × giro, procura das praças ÷ (1 + concorrentes)) × margem, sem
+    até o teto anti-inflação do domínio. Inovação: mín(capital × giro, procura das praças) × margem, sem
     faixa: o teto é a praça (decisão do autor, 2026-11-13: o primeiro banco do mundo enriquece)."""
     rules = c.universe.rules("domain")
     inv = rules["investment"]
@@ -77,8 +77,7 @@ def investment_income(c: Campaign, d: dict, days: int) -> list[dict]:
             out.append({"id": x.get("id"), "nome": x.get("nome"), "copper": round(got)})
             continue
         nat = (inv["inovacao"]["natures"] or {}).get(x.get("natureza")) or {}
-        demand = sum(place_gdp_copper(c, lid, band) for lid in x.get("pracas") or []) * float(nat.get("share", 0)) \
-            / (1 + int(x.get("concorrentes", 0) or 0))
+        demand = sum(place_gdp_copper(c, lid, band) for lid in x.get("pracas") or []) * float(nat.get("share", 0))
         volume = min(cap * float(nat.get("turns", 1)), demand)
         out.append({"id": x.get("id"), "nome": x.get("nome"), "copper": round(volume * float(x.get("margem", 0) or 0) * days / 360),
                     "procura_ano": round(demand), "volume_ano": round(volume)})

@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 156 (Dev, 2026-11-13) · a cópia do que o reencarnado trouxe (pedido do autor): `economy.json#business.copies` e o
+ciclo de invenção diziam «cópia é evento garantido», e o Mestre deixava o nativo copiar invenção do PC, contra o
+`earth_teaching`. Agora vale só no que o mundo já sabe fazer; o que o reencarnado trouxe ninguém replica nem abre
+concorrência, nem quem viu, roubou ou trabalhou com ele: no máximo uma imitação pior, que não divide a procura
+(`domain.json#investment.inovacao.copy`, `INNOVATION_COPIED`; o campo `concorrentes` da leva 155 saiu). A taxa do
+negócio do SM §26 (2–5%/mês) e a da melhoria comum (10%/ano) ficam as duas, decisão do autor
+(`test_innovation_is_never_copied`).
+
 Leva 155 (Dev, 2026-11-13) · Fama e Domínio instantâneos (pedido do autor, decidido pelo pop-up). Medido: as mesas vivem
 ~1 dia de jogo a cada 10 turnos (dante 267 turnos em 24 dias), o rumor levava 45–180 dias entre regiões e continentes e o
 domínio fechava a cada 90 dias (a dante nunca fechou um). (1) **Ritmo do mundo** por mesa, `config.world_pace`

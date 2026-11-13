@@ -493,7 +493,7 @@
       0.05
     ],
     "absent_owner": "negócio sem dono definha; gestor é NPC com vontade própria",
-    "copies": "patente não existe; concorrente copiando é evento garantido"
+    "copies": "patente não existe; concorrente copiando é evento garantido no que o mundo já sabe fazer; o que o reencarnado trouxe ninguém replica, só imita pior (domain.json#investment.inovacao.copy)"
   },
   "soldo": {
     "source": "rpg_adaptation",
@@ -524,7 +524,7 @@
       "porta": "a porta canônica para o mundo nobre"
     },
     "comercio": "comprar onde sobra, vender onde falta; rotas, caravanas, sociedade",
-    "criacao_invencao": "ciclo: ideia → protótipo (anões são sócios ideais) → sociedade (contrato!) → produção → renda passiva; patente não existe: cópia é evento garantido",
+    "criacao_invencao": "ciclo: ideia → protótipo (anões são sócios ideais) → sociedade (contrato!) → produção → renda passiva; patente não existe: cópia é evento garantido no que o mundo já sabe fazer; o que o reencarnado trouxe só se imita pior (domain.json#investment.inovacao.copy)",
     "construcao_magica": "mago de Terra em obra civil corta o custo pela metade ou mais (muralha, ponte, moradia pós-desastre)",
     "escrita_arte": "livros copiados à mão são caros; escultura e ilustração têm mercado nobre e religioso; bardo vive de palco e mecenas",
     "arena_duelos": "coliseus com bolsa; apostas da guilda",

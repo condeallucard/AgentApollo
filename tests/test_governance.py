@@ -241,6 +241,14 @@ class InvestmentTest(GovernanceCase):
         got = dom_mod.investment_income(self.reopen(), {**self.load(DOM), "investimentos": [huge]}, 90)[0]["copper"]
         self.assertLess(got, 10**8 // 4)  # a concorrência segura a melhoria comum no teto anti-inflação
 
+    def test_innovation_is_never_copied(self):
+        """domain.json#investment.inovacao.copy (decisão do autor, 2026-11-13): quem viu, roubou ou trabalhou com o
+        reencarnado imita pior, sem dividir a procura; o Mestre não abre concorrência para o que ele trouxe."""
+        self.play(intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))
+        self.assert_refused("INNOVATION_COPIED", intent={"type": "world.domain"},
+                            state_changes=[op("rules", "set", DOM, "investimentos[id=inv_banco].concorrentes", 1,
+                                              reason="o cozinheiro do PC abriu a dele")])
+
     def test_innovation_is_the_reincarnated_and_sells_where_it_reaches(self):
         self.origin("native")
         self.assert_refused("INNOVATION_NATIVE", intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))
