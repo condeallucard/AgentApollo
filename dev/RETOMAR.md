@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 154 no origin: a cena íntima pede a linha íntima e a do vínculo e recusa já o turno que sai dela (INTIMATE_STALE; o turn new avisa com a cena aberta); a iniciativa só rola o incerto no mundo, nunca a vontade do NPC; PC_ITEM reconhece NPC pela cena; 🧠 na dado_no_ponto. Próximo: discutir com o autor os dois achados novos dele em dev/achados.md: Fama e Domínio instantâneos na sessão zero (referência: o Naruto RPG local dele, pedir o caminho) e o Grande Sábio preso à gramática do patrono (fraco contra o cânone). O autor está levantando mais achados com o Codex. Seguem abertos: AM-07 (espera uma liquidação jogada) e o prompt do piloto cego 3 do Codex.
-- **Escrito em:** 2026-11-13 21:50 UTC
+- **Próximo passo:** Leva 155 no origin: ritmo do mundo por mesa (config.world_pace; as três mesas e o preset no instantâneo: rumor e migração ÷12, domínio fecha toda semana), investimento numa linha (rules/domain.json#investment: comum ~10%/ano, inovação do reencarnado pela praça × margem, sem faixa) e Posição no mundo na criação (origins.json#starting_position; creation.posicao). Dante e Don com o meta.config aplicado e sem commit (vai no commit da mesa). Próximo: discutir com o autor o Grande Sábio; o Codex deixou os achados TNS-20261113-04 a -14 e SIM-01 a -03 em dev/achados.md (sem commit, com dev/pesquisa/ e design/pesquisa/). Decidir também a taxa do investimento comum (10%/ano) contra o negócio do SM §26 (2–5%/mês). Seguem abertos: AM-07 e o prompt do piloto cego 3 do Codex.
+- **Escrito em:** 2026-11-13 23:14 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
