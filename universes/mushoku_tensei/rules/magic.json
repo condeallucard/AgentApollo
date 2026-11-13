@@ -33,7 +33,7 @@
   "maturation_age": 12,
   "maturation_source": "rpg_interpretation (SM §18: a capacidade trava na maturação, ~10–12 anos)",
   "maturation_rule": "Adulto ganha eficiência e rank, nunca tanque. Treino precoce é a única expansão. Exceção só por bênção/dádiva registrada (origins.json)",
-  "recovery": {"full_sleep": 1.0, "light_rest": 0.25, "source": "SM §18"},
+  "recovery": {"full_sleep": 1.0, "light_rest": 0.25, "light_rest_minutes": 60, "source": "SM §18 (as frações); light_rest_minutes: rpg_adaptation, decisão do autor 2026-11-13 (piloto cego 2, PC2-20261112-01), modelo o descanso curto de 1 hora do D&D 5e, o mesmo ritmo de origins.json#origins.heritage.absorption"},
   "depletion": "mana 0 = desmaio imediato, horas inconsciente; em combate, morte provável (SM §18)",
   "applied_physics": {"source": "SM 5-A (vantagem 5: o MÉTODO — 'calibrar feitiço de fogo pela cor da chama é física aplicada'; erro 31)", "rule": "o Reencarnado declara o princípio físico (temperatura e cor, rotação e penetração, oxigênio e combustão) e o feitiço ganha +1 rank efetivo, como o canto ritual; 1×/cena; nativo nenhum tem", "check": "arquivo/playtest:dev/playtest/bench_escala.py P7: com o tanque inteiro, a Bola de Fogo iniciante do Reencarnado chega a rei e não passa"},
   "overcharge": {

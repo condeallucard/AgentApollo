@@ -112,6 +112,9 @@ def cmd_turn_new(args) -> int:
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") and not offstage else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
     text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
+    if (args.type or "").startswith("creation.npc"):  # o 1º lote do elenco caía inteiro nisto (piloto cego 2, PC2-20261112-03)
+        text += ("\n👥 NPC adulto nasce com profile.marks (2+, de famílias diferentes), profile.outfit, altura e o corpo "
+                 "(rules/narration.json#portrait); money só em quem divide a bolsa do PC (rules/economy.json#npc_money)")
     n = 0 if offstage else turns.actions_in(args.input or "")
     if n > 1:
         text += (f"\n✂️ {n} ações na fala do jogador: a rolagem fica presa ao turno, então dividir (um turno por decisão) é "

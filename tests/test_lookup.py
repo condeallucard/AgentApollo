@@ -274,6 +274,16 @@ class TablePointerTest(SandboxCase):
         self.assertEqual(len(bad), 1, bad)
         self.assertEqual(bad[0]["where"], "gm/research/cura.md:3")
 
+
+    def test_the_cast_turn_lists_what_an_adult_npc_is_born_with(self):
+        """Piloto cego 2 (PC2-20261112-03): o 1º lote do elenco caía inteiro em PORTRAIT_MARKS, OUTFIT_MISSING e NPC_NO_PURSE."""
+        other = cli("turn", "new", "demo_roa", "--input", "olhar o mercado", "--type", "social.talk", root=self.root).stdout
+        self.assertIn("📝", other)
+        self.assertNotIn("👥", other)
+        cli("turn", "discard", "demo_roa", re.search(r"📝 (T\d+)", other).group(1), root=self.root)
+        out = cli("turn", "new", "demo_roa", "--type", "creation.npc", root=self.root).stdout
+        self.assertIn("👥 NPC adulto nasce com profile.marks", out)
+        self.assertIn("rules/economy.json#npc_money", out)
     def test_table_material_is_pointed_when_the_subject_comes_up(self):
         """Achado dante_silbern T000110: o Mestre inventou a Schrift O e misturou virar Quincy com ganhar Letra; a
         pesquisa com capítulo existia, e o material de gm/ foi aberto 3 vezes em 31 sessões (o caderno o listava).

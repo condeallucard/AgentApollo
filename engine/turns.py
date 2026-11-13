@@ -204,7 +204,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
-                                   (actors e witnesses sabem o evento inteiro: quem só chega no fim vai num evento à parte)
+                                   (actors e witnesses sabem o resumo inteiro: só o que viram e ouviram ali; o antes, outro lugar, a intenção não dita e quem só chega no fim vão em evento à parte)
   npc <id> <decisão>               --uses K…|@k<n> (do 0, como o @n)|@<rótulo> --perceived --motive G…|i1|plano|E…|fac_…|npc_…|desejo --keeps "<por que não muda>" --stance admira|nao_suporta|teme (a linha da profile.stance que move a decisão) --agent-state JSON --fulfills SCH… --checked (conferiu o que ele quer com a história)
                                    --initiative --consent (sinais, sem valor: escrever 'true' recusa o lote)
                                    --refused "<limite:id|barreira:E…|resposta>|<o que negou>" (repete; negativa da dádiva viva, origins.json#patron.gift)

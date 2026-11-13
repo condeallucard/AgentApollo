@@ -21,42 +21,6 @@
 > falho fora de combate) e 07 (espera uma liquidação real). O 06 fechou como etiqueta (cabeçalho deste arquivo). O texto original
 > da série está no commit `e0868f5d`.
 
-### AM-20261111-01 · [DEV] Resultado do teste sem ligação verificável com o desfecho
-
-2026-11-11 · auditoria DEV em sandbox, não ocorrência atribuída a uma campanha real.
-**Origem:** candidato encontrado pelo Codex, discutido com o autor; o autor autorizou o registro para
-avaliar depois com o Claude. As recomendações abaixo são do auditor; não são uma implementação mandada pelo autor.
-
-**Observado:** uma rolagem legítima do engine para abrir uma porta foi exibida corretamente, mas a
-resolução, o evento e o fato deliberadamente diziam o contrário do resultado. O apply aceitou sem aviso
-e a auditoria de narração deu 100%. Na reprodução guardada: FOR, total 1 contra CD 15, `failure`,
-seguido de «A porta se abre por inteiro, dando passagem livre». Na sondagem inicial também passaram
-outros resultados invertidos; a evidência numérica preservada neste registro é a falha comum acima.
-
-**Esperado:** o resultado deve restringir o que a tentativa estabeleceu, inclusive fora de combate,
-conjuração e outros caminhos cujo efeito o engine já calcula. Persistir o texto não atesta sua coerência
-com o dado. Os 100% medem os critérios implementados, não qualidade ou fidelidade integral da cena.
-
-**Evidência reproduzível:** `arquivo/playtest:dev/playtest/auditoria_mestre_2026_11_11/reproduzir.py`, campo `outcome`
-da saída `evidencias.json` na mesma pasta da tag. Fixtures temporárias com `strict_rolls`,
-`review_wants`, `review_bonds` e `roll_temperament` ligados; sem mocks dessas verificações, sem rerrolar
-até obter falha. O script inverte o resultado que sair, por ser uma sonda adversarial.
-**Limite:** prova uma lacuna de cobertura; não prova que um Mestre a explore espontaneamente, nem
-compara Codex e Claude. Não se afirma que dano, mana ou todos os subsistemas tenham a mesma lacuna.
-
-**Recomendação do auditor, em aberto:** avaliar uma ligação pequena e explícita entre tentativa,
-rolagem, leitura do resultado e efeitos/eventos derivados. Fixar o alcance do teste antes de rolar
-onde houver disputa real; depois permitir resolução parcial ou outro caminho com a causa registrada.
-O engine confere referências e compatibilidades estruturadas; a vontade do NPC e o significado da
-ficção continuam com o Mestre. Medir o custo por turno antes de acrescentar campos obrigatórios;
-não tentar resolver interpretação de prosa com uma lista de palavras, nem exigir custo novo em toda falha.
-Arquivos: `engine/checks.py#run_check`, `engine/apply_rolls.py`, `engine/apply.py#PIECE_KEYS`,
-`engine/narration.py#audit_turn`, `docs/state_format.md` (registro do turno).
-
-**Decisão do autor (12/11): medir antes.** Nas mesas reais, 93 checks e 22 falhas, todas respeitadas na amostra; o jogador
-vê a linha 🎲. Fica aberto até um piloto com check de **capacidade** falho **fora de combate** (o laudo não cobriu esse
-caso). Só se aparecer na prática se desenha a ligação (o Claude a desenha, não vai a recado).
-
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
 Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000007 em diante · **observação e recomendação do

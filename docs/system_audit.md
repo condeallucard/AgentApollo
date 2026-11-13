@@ -129,7 +129,7 @@ diretriz narrativa · **AUS** = ausente.
 | Mana trava na maturação (~10–12 anos) | SM §18, §39 erro 1 | IMPL (invariante) | `mana_max` só sobe com idade < maturação ou por evento de bênção explícito |
 | Custo por rank 5/15/40/100/250/600/1500 | SM §18 | IMPL | |
 | Sobrecarga ×2/×3/×5/×10 | SM §18 | IMPL | Multiplicador de escala de efeito |
-| Esgotamento: 0 mana = desmaio; sono = 100%, descanso leve = 25% | SM §18 | IMPL | |
+| Esgotamento: 0 mana = desmaio; sono = 100%, descanso leve = 25% em 1 h (a hora: rpg_adaptation) | SM §18 | IMPL | |
 | Encantamento / silenciosa / círculos | SM §17 | IMPL | Flag `silent_casting` por disciplina |
 | Canto de amplificação (+10%/+50%/×3/+1 rank) | SM §17 | IMPL | |
 | Magia mista: Avançado+ nos dois + CON CD 15 | SM §14 | IMPL | |

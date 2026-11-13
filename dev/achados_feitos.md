@@ -4,6 +4,21 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 151 (Dev, 2026-11-13) · revisão do Claude do piloto cego 2 do Codex (base `2d55c179`, 13 mensagens, Mestre trocado
+depois da 10, auditor independente; evidência na tag `arquivo/piloto-cego-2`). Dos três registros PC2-20261112, decididos
+com o autor pelo pop-up: **01** (o repouso leve sem duração) ganha `light_rest_minutes: 60` em `magic.json#recovery`
+(rpg_adaptation, o descanso curto de 1 hora do D&D 5e, o mesmo ritmo que a absorção de `origins.json` já usava). **02** (a
+testemunha aprende o antes e a intenção: Marta K0099, Bram K0231): é condução, e a frase vai para o ponto de uso, a gramática
+do `event` no `turn add --help` (o summary é só o que as testemunhas viram e ouviram ali). O `SUMMARY_MAY_LEAK` não cobre o
+caso porque só compara com dedução e segredo gravados, e um detector da intenção daria falso positivo. **03** (o custo da
+criação): o limiar de 2× é do piloto, e 40 comandos para o PC, 4 NPCs e o mundo não é defeito. A parte evitável era o 1º lote
+do elenco cair inteiro em `PORTRAIT_MARKS`, `OUTFIT_MISSING` e `NPC_NO_PURSE`, e o `turn new --type creation.npc` agora diz
+com o que o NPC adulto nasce (👥, `test_the_cast_turn_lists_what_an_adult_npc_is_born_with` em `tests/test_lookup.py`). As
+duas frases foram para o engine porque o orçamento das regras estava cheio (o rpg-turn tinha 1 byte livre). As etiquetas
+[Design] do 02 e do 03 eram do Dev: são `gm/` e engine. **AM-20261111-01** fecha pela condição do autor (12/11): o piloto
+teve o check de capacidade falho fora de combate (Hugo, INT 14 contra 15, T000010) e a falha foi respeitada, então não se
+desenha a ligação. AM-07 segue aberto: os 10 cobres de custódia passaram pela retomada, mas a conferência não foi jogada.
+
 Leva 150 (Dev, 2026-11-12) · pedido do autor, don_asura T000075–T000077: a Beatriz disse que foi a primeira vez assim com
 o Don, e só o K0421 e o vínculo guardaram. O `profile.intimate` ficou o de antes, e nenhum código o mostrava (só o
 `INTIMATE_UNDEFINED` via se estava vazio). Medido: 11 cenas íntimas com o PC fechadas nas duas mesas e 42 escritas de
