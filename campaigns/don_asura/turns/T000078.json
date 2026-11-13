@@ -1,0 +1,169 @@
+{
+  "turn": "T000078",
+  "session": "S0002",
+  "base_revision": 74,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1079
+  },
+  "player_input": "Fico dentro. Duas regras novas: ela geme do jeito que ficar confortável e diz quando está gozando; e goza forte, várias vezes. Ela conduz, sem a mão, olhando.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don fica dentro e pede que ela gema, avise o gozo e goze forte várias vezes. Ela conduz: três, sem a mão, olhando."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Ela aceita e conduz. Três gozos, avisados, sem a mão, os olhos nele, a boca dele no peito.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Aceita as duas regras e conduz. Geme aberto, sem sussurro. Avisa cada gozo. Goza três vezes, forte, sem a mão, olhando para ele, com a boca dele no peito. Pede outra do mesmo jeito.",
+      "uses_knowledge": [
+        "K0256",
+        "K0421"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "três vezes, conduzindo, e ainda quer outra",
+        "intentions": [
+          "Outra do mesmo jeito, sem a mão, olhando",
+          "A noite no palacete, se ele quiser"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0257",
+        "K0422"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Com ele dentro, ela conduz: geme aberto, avisa quando goza, e quer várias, forte, sem a mão, olhando. A boca no peito no meio. A noite no palacete continua.",
+      "reason": "as regras novas, e o que ela fez com elas"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don fica dentro e pede que Beatriz gema como ficar confortável, diga quando está gozando, e goze forte várias vezes. Ela conduz: três orgasmos, avisados, sem usar a mão, olhando para ele, com a boca dele no peito.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don fica dentro e pede que Beatriz gema, avise e goze forte várias vezes. Ela conduz três, sem a mão, olhando, e pede outra.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Quarto da Ala do Herdeiro, começo da noite do dia 8, porta fechada. Don ficou dentro. Beatriz conduziu e gozou três vezes, forte, avisando, sem a mão, olhando. Ela pediu outra.",
+    "time_label": "anoitecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "Beatriz sentada nele, aberta, os olhos no rosto dele, o quarto ainda fechado."
+  },
+  "menu": {
+    "options": [
+      "— Outra. Do mesmo jeito. Olha. —",
+      "— Na sua boca, quando você quiser. Os olhos aqui. —",
+      "Deixar ela escolher a próxima, sem a mão e olhando.",
+      "Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA porta continua fechada. Ele está dentro dela. Ela olha o rosto dele. O hexágono não fala.\n\nDon diz.\n\n— Fico dentro. Geme do jeito que ficar confortável, e diz quando estiver gozando. Goza forte, e várias vezes.\n\nBeatriz ri, curto, e mexe o quadril, no ritmo dela.\n\n— Meu caro. Eu conduzo. Eu gemo. Eu aviso.\n\nAs mãos ficam no linho. Ela põe a boca dele de volta no seio, o suor deixando a pele branca mais lisa, a pinta castanha na curva de cima encostando na língua, e não solta o olhar. O gemido sai aberto, sem virar sussurro. O quadril desce e sobe como ela quer. O ventre macio, arredondado, começa a subir. Entre o triângulo louro-mel aparado, ela está rosada e molhada. A primeira chega rápido.\n\n— Estou gozando.\n\nO corpo inteiro aperta nele. Ela não cobre, não tira a mão do linho, e não para o movimento. A respiração volta rindo.\n\n— Outra.\n\nEla muda o ângulo, mais fundo, os olhos nele. O gemido quebra no meio e volta inteiro. A coxa treme. Ela avisa de novo, a voz clara.\n\n— Estou gozando.\n\nEssa fica mais tempo. Ela morde o próprio lábio e solta, porque prefere o som. Quando passa, ela ainda está em cima, olhando, e empurra de novo, devagar, depois forte, do jeito dela. A terceira sobe da barriga. Os dedos torcem o linho. O seio balança contra a boca dele.\n\n— Estou gozando.\n\nEssa é a mais forte. Ela não desvia. O ventre contrai uma vez, e outra, e ela molha os dois. O gemido enche o quarto e morre na porta. Quando o tremor baixa, ela continua sentada nele, aberta, os olhos no rosto dele.\n\n— Eu gostei. Eu quero outra. Do mesmo jeito.\n\n💗 Beatriz, pela vontade dela: conduz o ritmo, geme aberto, avisa as três, e não usa a mão.\n\n1. — Outra. Do mesmo jeito. Olha. —\n2. — Na sua boca, quando você quiser. Os olhos aqui. —\n3. Deixar ela escolher a próxima, sem a mão e olhando.\n4. Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "desire_price": "A cama é dos dois, com regra dita e aceite. Desejo com preço não é esta cena."
+  },
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [
+      "📅 venceu sem quem o faz no lugar (npc_rainha_isolde em loc_terras_bluewolf, longe de loc_ala_rainha): A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o filho à ala da rainha; a corte inteira vê a casa do lobo voltar — espera a volta: o evento ou a decisão que o joga leva --fulfills SCH0007; o dia virando com ele longe, não aconteceu"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 75,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1094,
+    "label": "K450 Primavera 8, 18:14"
+  },
+  "assigned": {
+    "events": [
+      "E000118"
+    ],
+    "knowledge": [
+      "K0423",
+      "K0424",
+      "K0425"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T02:04:48+00:00",
+  "seal": "afbe3c3b24aab5eaa9a3af4aaf4ba098fed5275f1c92b0ab21778ab1c4c5f4a1"
+}

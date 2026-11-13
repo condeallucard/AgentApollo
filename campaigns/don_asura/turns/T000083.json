@@ -1,0 +1,381 @@
+{
+  "turn": "T000083",
+  "session": "S0002",
+  "base_revision": 79,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1119
+  },
+  "player_input": "Então outra é comigo dentro. A boca no peito. Você olha. Sem a mão. Quando você quiser. Ela conduz até ficar satisfeita, vai embora, e Don se arruma porque alguém importante como a rainha pode chegar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don oferece a outra do jeito que Beatriz nomeou. Ela conduz até ficar satisfeita e vai embora. Ele se arruma. A comitiva Bluewolf chega esta noite e a rainha manda chamá-lo."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Beatriz conduz, ele dentro, a boca no peito, olhando, sem a mão, até dizer que está satisfeita, e volta ao palacete. Don se arruma. A Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna entram no Palácio de Prata. A rainha manda chamar o filho à ala dela. A Mila traz o chamado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Sobe nele na hora. Conduz com ele dentro, a boca dele no peito, os olhos no rosto dele, sem usar a mão. Pede mais fundo e que não acelere. Goza duas vezes, a frase quebrando no meio. Diz que está satisfeita, que esta bastou. Veste, deixa o palacete se ele quiser a noite, e vai.",
+      "uses_knowledge": [
+        "K0430"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita, a caminho do palacete",
+        "intentions": [
+          "A noite no palacete, se ele quiser, aparte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala no quarto e cala quando a porta abre.",
+      "uses_knowledge": [
+        "K0431"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "na cena íntima e no depois ele cala; humor, intenção e plano não mudam"
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Entra com a casa e manda chamar o filho à ala da rainha. Não vai ao quarto dele.",
+      "uses_knowledge": [
+        "K0354"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "chegou, o chamado saiu, ela espera na ala dela",
+        "intentions": [
+          "Falar com o filho a sós na ala da rainha",
+          "Pôr na mesa dele a lista dos votos"
+        ]
+      }
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Chega com a rainha, vestida para ser vista, e fica na ala dela. Não vai ao quarto do príncipe.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "chegou com a casa e ainda não foi vista por ele",
+        "intentions": [
+          "Ser apresentada ao príncipe e se mostrar para ele"
+        ],
+        "next_initiative": {
+          "day": 162009
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica no corredor e não escuta o quarto. Vê Beatriz sair. Recebe o pajem da rainha e não o deixa passar da sala. Diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna. Acerta o colarinho e não pede o quarto agora.",
+      "uses_knowledge": [
+        "K0419",
+        "K0343"
+      ],
+      "perceived": [
+        "@1",
+        "@3"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o chamado da rainha na mão, o quarto ainda dito",
+        "intentions": [
+          "Ficar com ele no quarto",
+          "Ter as chaves da casa dele para sempre"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000083",
+        "line": "Teve a outra que pediu: ele dentro, a boca no peito, ela olhando, sem a mão, no ritmo dela, até dizer que está satisfeita. Vestiu e foi embora. O palacete ficou aparte"
+      },
+      "reason": "a outra que ela pediu, até dizer que está satisfeita"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A outra do quarto ela teve: ele dentro, a boca no peito, ela olhando, sem a mão, até ficar satisfeita e ir embora. O palacete continua, se ele quiser a noite, aparte.",
+      "reason": "ela sai satisfeita e deixa o palacete aparte"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "location",
+      "value": "loc_palacete_whitestag",
+      "reason": "ela veste e volta ao palacete, satisfeita"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "a comitiva chega a Ars esta noite, como o autor mandou, e ela entra na ala dela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "vem na comitiva que chega esta noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lena_bluewolf.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "vem na comitiva que chega esta noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "vem na comitiva que chega esta noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "vem na comitiva que chega esta noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "vem na comitiva que chega esta noite"
+    },
+    {
+      "by": "npc:npc_rainha_isolde",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_gustav",
+        "bond": 0,
+        "attitude": "hostile",
+        "romance": false,
+        "wants": "O trono do filho longe da corte que se juntou em volta dele",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "a ficha dela já cita o Gustav; o laço estava por gravar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don oferece a outra: ele dentro, a boca no peito, ela olhando, sem a mão. Beatriz conduz até dizer que está satisfeita. Veste e sai para o palacete.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Beatriz sai da ala. Don se arruma. A Mila fica no corredor e não entra no quarto.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "world",
+      "summary": "A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A corte vê. A rainha manda chamar o filho à ala dela.",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "location": "loc_ala_rainha",
+      "public_summary": "A corte vê a casa Bluewolf entrar no Palácio de Prata.",
+      "offscreen": true,
+      "fulfills": "SCH0007",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "O pajem da rainha chega à Ala do Herdeiro. A Mila não o deixa passar da sala e diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Beatriz conduz a outra até dizer que está satisfeita e volta ao palacete. A comitiva Bluewolf chega: Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o Don. A Mila traz o chamado.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, anoitecer do dia 8. Beatriz saiu satisfeita para o palacete. Don está vestido. A Rainha Isolde chegou com Erik, Lena, Ingrid, Berta e Anna, e mandou chamá-lo à ala dela. A Mila trouxe o chamado.",
+    "time_label": "anoitecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "last_image": "Don vestido na porta da sala, a Mila com as chaves e o chamado da rainha, o quarto aberto atrás."
+  },
+  "menu": {
+    "options": [
+      "— Vou à ala da rainha. —",
+      "— Diz à rainha que eu já vou. —",
+      "— O palacete. Eu vou hoje. —",
+      "Ficar na sala. A rainha espera na ala dela; a Casa Redbat segue até o dia 11; a noite no palacete continua de pé; a Mila está na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio",
+    "npc_mila",
+    "npc_rainha_isolde",
+    "npc_erik_bluewolf",
+    "npc_lena_bluewolf",
+    "npc_ingrid",
+    "npc_berta",
+    "npc_anna"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA porta segue fechada. A vela está mais baixa, e o linho guarda o calor dos dois. Ela continua descoberta, o joelho na coxa dele, os olhos no rosto dele. O seio solto pesa para o lado da cama. A aréola larga, rosa-pálido, acompanha a respiração. O mamilo grosso, rosado, ainda não amoleceu de todo. A pinta castanha, mínima, marca a curva de cima do seio esquerdo. A pele muito branca esfriou nos ombros e ficou quente no ventre macio, um pouco arredondado. Entre o triângulo louro-mel, aparado, ela está úmida e rosada. O hexágono, perto do ombro esquerdo, não fala.\n\nDon diz.\n\n— Então outra é comigo dentro. A boca no peito. Você olha. Sem a mão. Quando você quiser.\n\nBeatriz ri. A risada desce para a garganta e vira ar. Ela não pergunta se é agora. Sobe nele, os joelhos no colchão, as duas mãos fechadas no linho ao lado da cabeça dele. Não leva a mão a si. Encaixa devagar, olhando o rosto dele o tempo inteiro, e só solta o ar quando ele está inteiro dentro.\n\n— Meu caro. Agora.\n\nEla fica parada um instante, só sentindo, a testa quase na dele e os olhos abertos. Depois começa a conduzir. O quadril desce fundo e sobe pouco, no tempo dela. Pega a nuca dele e traz a boca ao seio. O peso quente cobre o rosto. A aréola franze em volta do mamilo quando a língua acha o meio.\n\n— Assim. Mais fundo. Isso.\n\nA voz não baixa. Sai arrastada, entre um riso curto e um gemido que ela não segura. O ventre macio contrai contra o peito dele a cada descida. Ela molha os dois. As mãos continuam no linho, e o ritmo é só o quadril.\n\n— Não. Não acelera. Fica. Assim… assim.\n\nEla olha. Quando a frase ia fechar, quebra. A boca abre, o gemido sai sem palavra, o corpo aperta e treme, e ela não cobre, não tira a mão do linho, não desvia os olhos. O seio balança contra a boca dele e ainda se mexe depois que o quadril para. Ela respira rindo, a testa suada na dele.\n\n— Eu senti. Espera. Eu ainda não acabei.\n\nEla não sai de cima. Recomeça mais devagar, quase parando na descida.\n\n— Aí. Não muda. Mais fundo, e não corre. Eu estou olhando para você.\n\nO segundo sobe da barriga, demora, e ela morde o riso até não dar. As coxas fecham na cintura dele. O gemido enche o quarto e morre na porta. Ela diz o começo e não termina.\n\n— Vou… meu caro, eu vou…\n\nO resto é som. O ventre contrai uma vez, e outra, e ela fica em cima, aberta, os olhos no rosto dele, até o tremor baixar de verdade. A mão não foi a ela. Quando consegue falar, a voz está rouca e clara, e ela ri de estar rouca.\n\n— Chega. Eu estou satisfeita. Eu gostei. Não é outra. É esta, e esta bastou.\n\nEla sobe devagar, separa os dois, e não puxa o lençol para se esconder. Senta na beira, o seio ainda descendo pesado, a pinta à mostra, e veste o que tinha tirado, peça por peça. O espartilho aperta a cintura. O decote volta a segurar mal. Ela acha o grampo no chão e ri para o escuro da janela.\n\n— O palacete fica, se você quiser a noite. Eu, agora, vou. Eu estou bem.\n\nBeatriz abre a porta. O corredor está quieto. A Mila está do outro lado, as chaves na mão, e não entrou. A condessa passa por ela sem explicar, o passo leve, e a ala fica sem o perfume dela.\n\nDon se levanta. A bacia ainda tem água. Ele lava o rosto, o peito, o que ela deixou, e veste a roupa da ala: camisa, colete, o corte de quem pode ser chamado. O cabelo ele ajeita com a mão molhada. O hexágono continua calado.\n\nDon diz.\n\n— A rainha pode chegar. Eu me arrumo.\n\nA noite, no pátio do Palácio de Prata, já chegou com ela.\n\nOs cavalos param no cascalho. A casa Bluewolf desce junta, e a corte que está nas janelas vê. A Rainha Isolde vem na frente, loiro-prateado preso em tranças, o veludo escuro sem pressa, os olhos azul-gelo lendo o pátio antes de pousar em alguém. Atrás, Erik, loiro curto, a espada no quadril, o sorriso largo demais para o silêncio do palácio. Lena, a trança única e os óculos de aro de prata, conta os degraus sem dizer o número. Ingrid, o fio branco na têmpora, caminha como quem já escolheu o que veio fazer. Berta, touca e coque, olha as portas como quem vai pôr a casa em ordem. Anna de Velmar fecha o grupo, vestido verde-claro, o xale no braço, os olhos procurando um príncipe que não está no pátio.\n\nIsolde não levanta a voz. Para um pajem, e a frase cabe inteira.\n\n— Chamem o Don. A ala da rainha.\n\nO pajem sobe. A rainha entra na ala dela, fechada há quatro anos, e a comitiva entra com ela. A corte fica olhando a porta.\n\nNa ala do herdeiro, a Mila recebe o pajem no corredor. Não deixa ele passar da sala. Entra só até a porta, a voz meio tom abaixo, demorando nas palavras, e acerta o colarinho dele com dois dedos.\n\n— A rainha entrou, senhor. Mandou chamar o senhor à ala dela. Erik, Lena, Ingrid, Berta e a Anna vieram com ela.\n\nAs chaves batem de leve no punho. Ela não pede o quarto. O vão da sala está na luz baixa. A ala da rainha espera.\n\n💗 Beatriz, pela vontade dela: conduz até dizer que está satisfeita, veste e vai embora. O palacete fica aparte.\n💗 Mila, pela vontade dela: não entra no que não ouviu, traz o chamado e acerta o colarinho.\n\n1. — Vou à ala da rainha. —\n2. — Diz à rainha que eu já vou. —\n3. — O palacete. Eu vou hoje. —\n4. Ficar na sala. A rainha espera na ala dela; a Casa Redbat segue até o dia 11; a noite no palacete continua de pé; a Mila está na ala.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "revision_after": 80,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1149,
+    "label": "K450 Primavera 8, 19:09"
+  },
+  "assigned": {
+    "events": [
+      "E000121",
+      "E000122",
+      "E000123",
+      "E000124"
+    ],
+    "knowledge": [
+      "K0432",
+      "K0433",
+      "K0434",
+      "K0435",
+      "K0436",
+      "K0437",
+      "K0438",
+      "K0439",
+      "K0440",
+      "K0441",
+      "K0442",
+      "K0443",
+      "K0444",
+      "K0445",
+      "K0446",
+      "K0447"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T03:22:11+00:00",
+  "seal": "3130badf80029c4755a7ce04753656fd12667f1a725e7070461feabac8dab5e4"
+}

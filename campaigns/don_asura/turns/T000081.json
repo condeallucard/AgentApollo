@@ -1,0 +1,166 @@
+{
+  "turn": "T000081",
+  "session": "S0002",
+  "base_revision": 77,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1094
+  },
+  "player_input": "Deixar ela escolher a próxima, sem a mão, olhando, gozando forte e gemendo. Dizer que ela escolhe onde Don termina: na boca, nos peitos, ou se quer continuar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don deixa a próxima com ela, sem a mão, olhando, gozando forte e gemendo, e diz que ela escolhe onde ele termina: na boca, nos peitos, ou se quer continuar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Ela fica no mesmo jeito, goza mais uma avisando, escolhe a própria boca e toma até ele terminar. Fica descoberta e ainda quer outra.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Escolhe a próxima do mesmo jeito: sem a mão, olhando, gemendo, avisando. Goza forte com ele dentro e a boca dele no peito. Para ele, escolhe a própria boca, porque já gostou. Toma até ele terminar, fica descoberta, diz que gostou e que ainda quer outra.",
+      "uses_knowledge": [
+        "K0424",
+        "K0253"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "gostou, descoberta, e ainda quer outra",
+        "intentions": [
+          "Outra sem a mão, olhando, quando ele puder",
+          "A noite no palacete, se ele quiser"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0425"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Outra do mesmo jeito, sem a mão, olhando, gemendo e avisando. Ele termina na boca dela, como da vez em que ela gostou. Ela fica descoberta e ainda quer outra. A noite no palacete continua.",
+      "reason": "ela escolhe a boca para ele terminar e ainda quer outra"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000081",
+        "line": "Pede outra sem a mão, olhando e avisando, e escolhe a própria boca para ele terminar, como da vez em que gostou disso (K0253); fica descoberta e ainda quer outra"
+      },
+      "reason": "o que ela passou a pedir nesta cama"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don deixa a próxima com Beatriz e oferece a boca, os peitos ou continuar. Ela goza mais uma sem a mão, olhando e avisando, com a boca dele no peito, e escolhe a própria boca para ele terminar. Toma até o fim, fica descoberta e diz que ainda quer outra.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don deixa a próxima com Beatriz e a escolha de onde ele termina. Ela goza mais uma sem a mão, escolhe a própria boca, toma até o fim e ainda quer outra.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Quarto da Ala do Herdeiro, anoitecer do dia 8, porta fechada. Beatriz gozou mais uma sem a mão, olhando e avisando. Don terminou na boca dela, como ela escolheu. Ela está descoberta e ainda quer outra.",
+    "time_label": "anoitecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "Beatriz descoberta ao lado dele, os olhos no rosto dele, o quarto ainda fechado."
+  },
+  "menu": {
+    "options": [
+      "— Outra, quando você quiser. Eu olho. —",
+      "Ficar com ela, descoberta, e deixar a próxima ser dela de novo.",
+      "— A noite no palacete continua. —",
+      "Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA porta segue fechada. Ela continua sentada nele, aberta, os olhos no rosto dele. O hexágono, perto do ombro esquerdo, não fala.\n\nDon diz.\n\n— A próxima é sua. Sem a mão, olhando, gozando forte e gemendo. E você escolhe onde eu termino: na sua boca, nos seus peitos, ou se quer que eu continue.\n\nBeatriz ri. O quadril não para.\n\n— Meu caro. A próxima é do mesmo jeito. Eu olho, eu gemo, eu aviso. E você termina na minha boca. Eu já gostei disso.\n\nAs mãos ficam no linho. Ela traz a boca dele de volta ao seio solto, que pesa e balança quando o quadril desce. A aréola larga, rosa-pálido, franze em volta do mamilo grosso e rosado, endurecido. A pinta castanha, mínima, fica na curva de cima, fora da boca. A pele muito branca escorrega de suor. O ventre macio, um pouco arredondado, começa a subir. Entre o triângulo louro-mel aparado, ela está molhada e rosada. O gemido sai aberto. Ela não desvia os olhos.\n\n— Estou gozando.\n\nO corpo aperta nele e não cobre. O gemido enche o quarto e para na porta. Quando o tremor baixa, ela sobe, ainda olhando, e o toma na boca. Uma mão fica no linho. A outra não vai a ela. Os olhos sobem para o rosto dele e ficam.\n\nEle termina na boca dela. Ela não recua e não fecha os olhos. Quando passa, ela se senta ao lado, descoberta, o seio ainda descendo pesado, e ri curto.\n\n— Eu gostei. Eu ainda quero outra.\n\n💗 Beatriz, pela vontade dela: escolhe a própria boca para ele terminar, goza mais uma sem a mão, avisando, e toma até o fim.\n\n1. — Outra, quando você quiser. Eu olho. —\n2. Ficar com ela, descoberta, e deixar a próxima ser dela de novo.\n3. — A noite no palacete continua. —\n4. Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "revision_after": 78,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1109,
+    "label": "K450 Primavera 8, 18:29"
+  },
+  "assigned": {
+    "events": [
+      "E000119"
+    ],
+    "knowledge": [
+      "K0426",
+      "K0427",
+      "K0428"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T02:26:01+00:00",
+  "seal": "3442136b56498e1faeb53d3a745a0979d4ae0bac83b2b72aa257314ac8137197"
+}

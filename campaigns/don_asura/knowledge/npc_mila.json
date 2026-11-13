@@ -901,6 +901,127 @@
         "day": 162007,
         "turn": "T000069"
       }
+    },
+    {
+      "belief": "Don diz à Greta que, se o pai mandar a mão dela, ele recusa. Ela acredita, não entra, volta para a casa do pai e não conta a ele que veio.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0394",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "No entardecer, Beatriz chega à Ala do Herdeiro porque ele escreveu que ela podia vir. Para na porta, não entra no quarto, e diz que a noite no palacete continua.",
+      "about": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0398",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Don manda a Beatriz entrar na sala. A Mila fecha a porta por fora, não escuta, e diz a ele que o quarto continua.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000112",
+      "confidence": "high",
+      "id": "K0404",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Don e Beatriz saem da sala, entram no quarto e fecham a porta. Ela fica no corredor e não entra.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "via": "pc_don",
+      "id": "K0419",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000076"
+      }
+    },
+    {
+      "belief": "Beatriz sai da ala. Don se arruma. A Mila fica no corredor e não entra no quarto.",
+      "about": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0437",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "O pajem da rainha chega à Ala do Herdeiro. A Mila não o deixa passar da sala e diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0446",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
     }
   ]
 }

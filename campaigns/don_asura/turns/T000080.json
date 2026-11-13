@@ -1,0 +1,73 @@
+{
+  "turn": "T000080",
+  "session": "S0002",
+  "base_revision": 76,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1094
+  },
+  "player_input": "OOC: O da Dora, tira o dá o melhor pedaço na boca dele, porque isso não é muito íntimo...",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: O da Dora, tira o dá o melhor pedaço na boca dele, porque isso não é muito íntimo..."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: O da Dora, tira o dá o melhor pedaço na boca dele, porque isso não é muito íntimo...",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000053",
+          "line": "Na cozinha dela, com o Don no colo, gosta de mandar: limpa o canto da boca dele com o polegar, ri no pescoço dele e decide quando o nó do avental abre (K0283, K0292)"
+        }
+      ],
+      "reason": "ooc: O da Dora, tira o dá o melhor pedaço na boca dele, porque isso não é muito íntimo..."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 77,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1094,
+    "label": "K450 Primavera 8, 18:14"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T02:16:13+00:00",
+  "seal": "53249d4e29f9f90f990eddaa39d173970c79ed5e62a93560df66d5a765a9d996"
+}

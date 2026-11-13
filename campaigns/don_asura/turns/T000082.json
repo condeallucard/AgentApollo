@@ -1,0 +1,172 @@
+{
+  "turn": "T000082",
+  "session": "S0002",
+  "base_revision": 78,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1109
+  },
+  "player_input": "Perguntar a Beatriz se ela gostou, qual parte gostou mais, e o que ela quer dizer com outra.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pergunta se Beatriz gostou, qual parte gostou mais, e o que ela quer dizer com outra."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Ela diz que gostou. A parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim. Outra é ele dentro de novo, a boca no peito, ela olhando, sem a mão, quando ele puder. O palacete fica aparte.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Responde sem baixar a voz. Gostou. A parte que mais gostou foi a boca dele, ela olhando o rosto, porque nunca tinha gozado assim. A boca em que ele terminou ela já conhecia e gosta, e não é essa a outra. Outra é ele dentro de novo, a boca no peito, ela olhando, sem a mão, no ritmo dela, quando ele puder. O palacete é a noite, se ele quiser, e fica aparte.",
+      "uses_knowledge": [
+        "K0421",
+        "K0427"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "disse o que gostou e o que outra é, e espera",
+        "intentions": [
+          "Outra com ele dentro, a boca no peito, ela olhando, sem a mão, quando ele puder",
+          "A noite no palacete, se ele quiser, aparte"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. A conversa não é pergunta para ele.",
+      "uses_knowledge": [
+        "K0428"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "keeps": "na cena íntima ele cala; humor, intenção e plano não mudam com o que ela nomeou"
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Outra, dito por ela, é ele dentro de novo, a boca no peito, ela olhando, sem a mão, no ritmo dela, quando ele puder. A parte que mais gostou foi a boca dele com ela olhando o rosto. A boca em que ele terminou ela já conhecia. O palacete é a noite, aparte.",
+      "reason": "ela diz o que gostou e o que outra quer dizer"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000082",
+        "line": "Gostou. A parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim (K0421). Outra, dito por ela, é ele dentro de novo, a boca no peito, ela olhando, sem a mão, quando ele puder. O palacete fica aparte"
+      },
+      "reason": "ela nomeia a parte e o objeto de outra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta se Beatriz gostou, qual parte gostou mais, e o que outra quer dizer. Ela diz que gostou; a parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim. Outra é ele dentro de novo, a boca no peito, sem a mão, no ritmo dela, quando ele puder. O palacete é a noite, aparte.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don pergunta se Beatriz gostou e o que outra quer dizer. Ela gostou mais da boca dele, olhando o rosto. Outra é ele dentro de novo, a boca no peito, sem a mão, quando ele puder. O palacete fica aparte.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Quarto da Ala do Herdeiro, anoitecer do dia 8, porta fechada. Beatriz disse que gostou, que a parte que mais gostou foi a boca dele com ela olhando o rosto, e que outra é ele dentro de novo, a boca no peito, sem a mão, quando ele puder. O palacete fica aparte. Ela está descoberta, esperando.",
+    "time_label": "anoitecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "Beatriz descoberta no linho, o joelho encostado na coxa dele, os olhos no rosto dele, o quarto fechado."
+  },
+  "menu": {
+    "options": [
+      "— Então outra é comigo dentro. A boca no peito. Você olha. Sem a mão. Quando você quiser. —",
+      "— A boca, de novo. Você olha para mim. —",
+      "— A noite no palacete continua, se você ainda quiser. —",
+      "Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA porta continua fechada. Do corredor chega um passo, para antes da sala, e volta. Ninguém chama. A cera da vela desceu um dedo desde que eles entraram, e a luz pega no suor que ainda não secou. Ela está sentada no linho, descoberta, um joelho dobrado e o outro caído para o lado. O seio solto desce pesado até perto da cintura e se mexe quando ela respira. A aréola larga, rosa-pálido, ainda franze um pouco em volta do mamilo grosso, rosado, que vai amolecendo. A pinta castanha, mínima, fica na curva de cima do seio esquerdo. A pele muito branca brilha no ventre macio, um pouco arredondado. O triângulo louro-mel, aparado, está úmido, e entre ele a pele rosada não fechou de todo. Ela não puxa o lençol.\n\nO hexágono, perto do ombro esquerdo dele, fica parado. Sem frase.\n\nDon diz.\n\n— Você gostou? Qual parte você gostou mais? E quando você diz outra, outra o quê?\n\nBeatriz ri, curto, do jeito de quem acha graça. A risada acaba no meio, porque a pergunta ficou. Ela passa a língua no lábio de baixo, prova o que ainda está ali, e não baixa a voz.\n\n— Gostei. Meu caro, eu ainda estou sentindo. A coxa treme se eu aperto. Não foi uma palavra que eu soltei para você ouvir. Foi o corpo.\n\nEla encosta dois dedos no próprio ventre, onde a contração já passou, e deixa a mão cair no linho. Os olhos ficam no rosto dele. O porte dele, mesmo deitado, não é o de um rapaz que desvia. Ela não desvia também.\n\n— A parte que mais gostei foi a sua boca. Eu em cima, olhando para o seu rosto, e você em mim, sem a minha mão. Eu nunca tinha gozado assim. As outras, com você dentro, eu já conhecia. Essa não. Eu olhei e veio. Eu gostei mais dessa do que de todo o resto.\n\nEla respira. O seio sobe e desce, e o mamilo roça o ar da vela. A voz sai arrastada, divertida por um instante, e depois limpa.\n\n— A boca em que você terminou eu já conhecia. Eu gosto. Não é essa a outra.\n\nEla chega um pouco para perto. O joelho encosta na coxa dele. Não sobe em cima. Não pede com o quadril. Fala.\n\n— Outra é você dentro de mim de novo. A sua boca no peito. Eu olhando para você. Sem a minha mão. Do jeito em que eu conduzo, gemendo, e você não acelera quando eu peço para não acelerar. Quando você puder. Não é o palacete. O palacete é a noite, se você quiser ir. Outra, aqui, é isso.\n\nEla fica descoberta, esperando, os olhos no rosto dele.\n\n💗 Beatriz, pela vontade dela: a parte que mais gostou foi a boca dele, olhando o rosto; outra é ele dentro de novo, a boca no peito, sem a mão, quando ele puder.\n\n1. — Então outra é comigo dentro. A boca no peito. Você olha. Sem a mão. Quando você quiser. —\n2. — A boca, de novo. Você olha para mim. —\n3. — A noite no palacete continua, se você ainda quiser. —\n4. Vestir e sair do quarto. A noite no palacete continua de pé; a Casa Redbat segue até o dia 11; a Mila está na ala.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Anna (npc_anna), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que o príncipe a olhe, e muito (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Lorde Roland Bluewolf (npc_roland_bluewolf), ligado pela fac_casa_bluewolf: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_roland_bluewolf); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 79,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1119,
+    "label": "K450 Primavera 8, 18:39"
+  },
+  "assigned": {
+    "events": [
+      "E000120"
+    ],
+    "knowledge": [
+      "K0429",
+      "K0430",
+      "K0431"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T03:03:02+00:00",
+  "seal": "6ed81cd06bec13a5132bbe7284d6bd6a8e0c9b5eaf6fffb3cbbec739e5138887"
+}

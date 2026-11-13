@@ -1,0 +1,30 @@
+{
+  "from": "npc_greta",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a palavra se cumpra se o pai mandar a mão dela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000073",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "ele disse na porta a recusa que ela veio pedir; ela acredita, não entra e volta para casa; quem recusa o que mandaram fazer é o que ela admira"
+        },
+        {
+          "turn": "T000084",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ela voltou para casa com a palavra dele; não houve contato novo"
+        }
+      ]
+    }
+  ]
+}

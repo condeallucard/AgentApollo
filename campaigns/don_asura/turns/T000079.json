@@ -1,0 +1,99 @@
+{
+  "turn": "T000079",
+  "session": "S0002",
+  "base_revision": 75,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1094
+  },
+  "player_input": "OOC: Prefiro que você coloque, do que o Grok.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Prefiro que você coloque, do que o Grok."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Prefiro que você coloque, do que o Grok.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000053",
+          "line": "Na cozinha dela, com o Don no colo, gosta de mandar: dá o melhor pedaço na boca dele, limpa o canto da boca com o polegar e decide quando o nó do avental abre (K0283, K0292)"
+        }
+      ],
+      "reason": "ooc: Prefiro que você coloque, do que o Grok."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000069",
+          "line": "Com o Don, entrega o peito na mão dele e pede o quarto baixinho; interrompida, não fecha a gola e diz que o quarto continua (K0386)"
+        }
+      ],
+      "reason": "ooc: Prefiro que você coloque, do que o Grok."
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000078",
+          "line": "Descobriu com o Don gozar sem a mão: primeiro com a boca dele, olhando o rosto dele, a primeira vez assim (K0421); depois com ele dentro e a boca dele no peito, gemendo aberto, avisando cada gozo, e pede outra do mesmo jeito (K0424)"
+        }
+      ],
+      "reason": "ooc: Prefiro que você coloque, do que o Grok."
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 76,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1094,
+    "label": "K450 Primavera 8, 18:14"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T02:13:54+00:00",
+  "seal": "8b0cdeb5d537bb7c70d71288ab106fd656188fdc5b1f7e929ab69d10d718479d"
+}

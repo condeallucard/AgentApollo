@@ -1842,6 +1842,308 @@
         "day": 162007,
         "turn": "T000069"
       }
+    },
+    {
+      "belief": "Don diz à Greta que, se o pai mandar a mão dela, ele recusa. Ela acredita, não entra, volta para a casa do pai e não conta a ele que veio.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0395",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "No entardecer, Beatriz chega à Ala do Herdeiro porque ele escreveu que ela podia vir. Para na porta, não entra no quarto, e diz que a noite no palacete continua.",
+      "about": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000110",
+      "confidence": "high",
+      "id": "K0399",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "No meio da tarde, o olhar do Don cai na lousa da loja de panos sem ele procurar: o preço dobrado para mestiço de demônio fica nítido um instante.",
+      "about": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000111",
+      "confidence": "high",
+      "id": "K0402",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
+    },
+    {
+      "belief": "Don manda a Beatriz entrar na sala. A Mila fecha a porta por fora, não escuta, e diz a ele que o quarto continua.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000112",
+      "confidence": "high",
+      "id": "K0405",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "A sós na sala, Beatriz senta, mostra o seio e diz que quer a noite no palacete, gozar olhada com a própria mão, e a boca dele no peito, nesta sala se ele ficar.",
+      "about": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000113",
+      "confidence": "high",
+      "id": "K0409",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000074"
+      }
+    },
+    {
+      "belief": "Don diz que, na sala, é do jeito dele: Beatriz goza olhando para ele, sem usar as mãos, ou com ele dentro ou com a boca dele. Aperta o seio de fora, solta e espera. Ela aceita, tira a própria mão e escolhe a boca primeiro; se a boca não a levar, ele entra.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000114",
+      "confidence": "high",
+      "id": "K0412",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000075"
+      }
+    },
+    {
+      "belief": "Don confere a ala. A sala está contra a porta da Mila, o banho ecoa, e o quarto é o que fecha de verdade. Leva Beatriz para lá.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000115",
+      "confidence": "high",
+      "id": "K0415",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000076"
+      }
+    },
+    {
+      "belief": "No quarto, de porta fechada, Don diz que da outra vez Beatriz teve orgasmo sem usar a mão. Faz oral nela. Ela olha para ele, as mãos no linho, e goza.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000116",
+      "confidence": "high",
+      "id": "K0418",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000076"
+      }
+    },
+    {
+      "belief": "Don pergunta se Beatriz gostou do oral e se já gozou assim. Ela diz que gostou e que esta foi a primeira: a boca dele, ela olhando o rosto. Puxa ele para dentro, pede a boca no peito, não usa a mão e goza de novo.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000117",
+      "confidence": "high",
+      "id": "K0422",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000077"
+      }
+    },
+    {
+      "belief": "Don fica dentro e pede que Beatriz gema como ficar confortável, diga quando está gozando, e goze forte várias vezes. Ela conduz: três orgasmos, avisados, sem usar a mão, olhando para ele, com a boca dele no peito.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000118",
+      "confidence": "high",
+      "id": "K0425",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000078"
+      }
+    },
+    {
+      "belief": "Don deixa a próxima com Beatriz e oferece a boca, os peitos ou continuar. Ela goza mais uma sem a mão, olhando e avisando, com a boca dele no peito, e escolhe a própria boca para ele terminar. Toma até o fim, fica descoberta e diz que ainda quer outra.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000119",
+      "confidence": "high",
+      "id": "K0428",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000081"
+      }
+    },
+    {
+      "belief": "Don pergunta se Beatriz gostou, qual parte gostou mais, e o que outra quer dizer. Ela diz que gostou; a parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim. Outra é ele dentro de novo, a boca no peito, sem a mão, no ritmo dela, quando ele puder. O palacete é a noite, aparte.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000120",
+      "confidence": "high",
+      "id": "K0431",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000082"
+      }
+    },
+    {
+      "belief": "Don oferece a outra: ele dentro, a boca no peito, ela olhando, sem a mão. Beatriz conduz até dizer que está satisfeita. Veste e sai para o palacete.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000121",
+      "confidence": "high",
+      "id": "K0434",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "Beatriz sai da ala. Don se arruma. A Mila fica no corredor e não entra no quarto.",
+      "about": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000122",
+      "confidence": "high",
+      "id": "K0438",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
+    },
+    {
+      "belief": "O pajem da rainha chega à Ala do Herdeiro. A Mila não o deixa passar da sala e diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000124",
+      "confidence": "high",
+      "id": "K0447",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
     }
   ]
 }

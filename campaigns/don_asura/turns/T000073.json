@@ -1,0 +1,319 @@
+{
+  "turn": "T000073",
+  "session": "S0002",
+  "base_revision": 69,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 740
+  },
+  "player_input": "Se o seu pai mandar, eu recuso. Mestre pode avançar para o próximo acontecimento.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz à Greta que, se o pai mandar, ele recusa. Ela volta para casa sem contar ao pai. No entardecer, Beatriz chega à ala e não entra no quarto."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A palavra é a que a Greta pediu, e ela acredita. A tarde passa na ala. A Beatriz cumpre o que marcou: vem no fim da tarde e para na porta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve a recusa, acredita e não entra. Diz que volta para casa, que não conta ao pai que veio, e que se ele mandar mesmo assim o príncipe já disse. Sai.",
+      "uses_knowledge": [
+        "K0392"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "ouviu a recusa e volta para casa",
+        "intentions": [
+          "Voltar para a casa do pai sem contar que veio",
+          "Se o pai mandar, a palavra do príncipe já está dita"
+        ],
+        "next_initiative": {
+          "day": 162014
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Depois que a Greta sai, deixa o botão aberto e diz que o quarto continua. Guarda a ala a tarde inteira. No entardecer anuncia a condessa e não a deixa passar da porta.",
+      "uses_knowledge": [
+        "K0382",
+        "K0389",
+        "K0379"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "o quarto dito, a porta da condessa segurada",
+        "intentions": [
+          "Ficar com ele no quarto",
+          "Ter as chaves da casa dele para sempre"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Na recusa, confirma só para o Don que a frase da Greta não é mentira e que o desejo continua nenhum. No entardecer, quando a Beatriz para na porta, conclui a análise: vontade, desejo presente, intenção de ser recebida e de manter a noite no palacete, frase sem mentira.",
+      "uses_knowledge": [
+        "K0390",
+        "K0383"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "a moça da porta ouviu; a condessa quer ser recebida"
+      }
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Sai do palacete no fim da tarde porque ele escreveu que ela podia vir. Para na porta, põe a luva no pulso dele e não entra no quarto. Diz que a noite no palacete continua e que o quer.",
+      "uses_knowledge": [
+        "K0384",
+        "K0259",
+        "K0035"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "veio porque ele abriu a porta, tocou o pulso e parou no vão",
+        "intentions": [
+          "Ser recebida",
+          "A noite no palacete, se ele quiser, continua de pé"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_casa_tomas.json",
+      "value": {
+        "id": "loc_casa_tomas",
+        "canon_ref": null,
+        "name": "Casa do cavaleiro Tomas",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa de pedra do cavaleiro Tomas na cidade de Ars, pátio pequeno e estábulo perto da porta; as terras da família ficam fora do muro",
+        "changes": []
+      },
+      "reason": "a Greta volta para a casa do pai na cidade"
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "create",
+      "file": "relationships/npc_greta.json",
+      "value": {
+        "from": "npc_greta",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a palavra se cumpra se o pai mandar a mão dela",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000073",
+                "change": 0,
+                "from": "neutral",
+                "attitude": "friendly",
+                "why": "ele disse na porta a recusa que ela veio pedir; ela acredita, não entra e volta para casa; quem recusa o que mandaram fazer é o que ela admira"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "ela ouviu a recusa que veio pedir"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "location",
+      "value": "loc_casa_tomas",
+      "reason": "saiu da ala e voltou para a casa do pai"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "veio à ala no entardecer e parou na porta"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dobrado.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz à Greta que, se o pai mandar a mão dela, ele recusa. Ela acredita, não entra, volta para a casa do pai e não conta a ele que veio.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_greta"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No entardecer, Beatriz chega à Ala do Herdeiro porque ele escreveu que ela podia vir. Para na porta, não entra no quarto, e diz que a noite no palacete continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0008",
+      "importance": 4
+    },
+    {
+      "type": "world",
+      "summary": "No meio da tarde, o olhar do Don cai na lousa da loja de panos sem ele procurar: o preço dobrado para mestiço de demônio fica nítido um instante.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda: a lousa da loja de panos, o preço dobrado para mestiço de demônio"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz à Greta que, se o pai mandar, ele recusa. Ela volta para casa sem contar ao pai. No entardecer, Beatriz chega à ala, para na porta e não entra no quarto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 290
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, entardecer do dia 8. Greta ouviu a recusa e foi para casa. Beatriz está na porta: veio porque ele disse que podia, e não entra no quarto sem ser recebida.",
+    "time_label": "entardecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_beatriz"
+    ],
+    "last_image": "A Beatriz no vão, seda azul-gelo e monóculo erguido, a Mila no batente com o botão fechado e as chaves."
+  },
+  "menu": {
+    "options": [
+      "— Entra. A sala, não o quarto. —",
+      "Recebê-la de pé na sala e ouvir o que ela veio dizer.",
+      "Perguntar quais casas ainda entram no salão dela.",
+      "Mandar a Mila acompanhar a condessa de volta ao portão."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_greta",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_beatriz"
+  ],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, entardecer\n\nA luz do meio-dia ainda está no vão. A Greta não entrou. A capa curta, a bota, o calo cor de mel fechado na alça. Do lado de dentro, o botão da Mila segue aberto e as chaves batem no quadril quando ela muda o peso. O hexágono azul-pálido, perto do ombro esquerdo dele, gira uma aresta e espera.\n\nDon diz.\n\n— Se o seu pai mandar, eu recuso.\n\nA frase não sobe. Do outro lado da parede, uma colher para no meio da copa. A Greta fica com a mão no próprio colo, em cima da lã cor de aveia. A voz sai curta, rouca, couro de cela e sabão de cinza.\n\n— Então eu ouvi. Eu vou para casa. Não conto a ele que eu vim. Se ele mandar mesmo assim, o senhor já disse.\n\nEla não olha a gola aberta. Inclina a cabeça uma vez, sem jeito de corte, e a trança castanho-mel acompanha. A bota desce o degrau. O vão fica vazio.\n\nA voz sai só para ele.\n\n— Confirmado: a frase dela não é mentira. Desejo: nenhum. Ela volta para a casa do pai.\n\n💗 Greta, pela vontade dela: ouve a recusa, não entra, e vai embora com a palavra.\n\nA Mila não fecha o botão. A voz desce meio tom e se demora.\n\n— O quarto continua, senhor.\n\nO sol anda na pedra da ala. O cheiro de pão sobe da cozinha e fica no corredor. O hexágono pulsa uma vez, sem frase. No meio do corredor, a lousa da loja de panos, na rua embaixo, fica nítida um instante: a dona não vende a mestiço de demônio, e o preço está dobrado. Depois a rua volta ao que era. As chaves continuam na mão dela. Quando a luz baixa e fica dourada na janela do nascente, o botão sobe. Do portão chega roda de carruagem e um passo de cetim que não pede licença para o corredor saber quem é.\n\nA Mila está no batente, gola fechada, chaves à mostra.\n\n— A Condessa Beatriz Whitestag, senhor. Ela não passou da porta.\n\nBeatriz para no vão. A seda azul-gelo pega o sol baixo no ombro branco. O decote largo não segura o peso: os seios, exagerados para o corpo cheio, sobem no espartilho e ainda se movem quando ela para. O cervo de prata fica no meio do corte. Uma pinta castanha marca a curva de cima do seio esquerdo. O monóculo sobe na corrente de ouro, e ela olha o príncipe de cima a baixo. A luva branca fecha no pulso dele, por cima do punho, e não puxa para dentro. A respiração sobe. Ela acha graça. A voz não desce.\n\n— Meu caro. Você escreveu que eu podia vir. Eu vim. A noite no palacete continua de pé: o salão, e a cama, se você quiser. Eu não entro neste quarto sem você me receber.\n\nO hexágono solta uma linha fina de luz.\n\n— Análise concluída: mana pequena. Emoção: vontade. Desejo: presente. Intenção imediata: ser recebida, e a noite no palacete. A frase não é mentira.\n\n💗 Mila, pela vontade dela: diz que o quarto continua, guarda a ala, e no entardecer segura a porta.\n\n💗 Beatriz, pela vontade dela: vem porque ele disse que podia, para no vão e diz o que quer.\n\nA condessa espera no vão. A Mila não sai do batente.\n\n1. — Entra. A sala, não o quarto. —\n2. Recebê-la de pé na sala e ouvir o que ela veio dizer.\n3. Perguntar quais casas ainda entram no salão dela.\n4. Mandar a Mila acompanhar a condessa de volta ao portão.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_mila"
+  ],
+  "revision_after": 70,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1030,
+    "label": "K450 Primavera 8, 17:10"
+  },
+  "assigned": {
+    "events": [
+      "E000109",
+      "E000110",
+      "E000111"
+    ],
+    "knowledge": [
+      "K0393",
+      "K0394",
+      "K0395",
+      "K0396",
+      "K0397",
+      "K0398",
+      "K0399",
+      "K0400",
+      "K0401",
+      "K0402"
+    ],
+    "facts": [
+      "F0022"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T01:01:43+00:00",
+  "seal": "de711b31d701b2a53ce9ebbc330c60ce4c19106c016f0c82d464048209df715a"
+}

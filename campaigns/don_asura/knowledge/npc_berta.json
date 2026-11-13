@@ -1,0 +1,30 @@
+{
+  "holder": "npc_berta",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "A corte vê a casa Bluewolf entrar no Palácio de Prata.",
+      "about": [
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000123",
+      "confidence": "high",
+      "id": "K0443",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000083"
+      }
+    }
+  ]
+}

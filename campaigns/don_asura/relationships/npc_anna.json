@@ -19,7 +19,15 @@
       "wants": "Que ele a olhe, e muito",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000084",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: chegou com a casa e ele não a viu; o vínculo não nasce de longe"
+        }
+      ]
     }
   ]
 }

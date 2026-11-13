@@ -12,14 +12,21 @@
   "intentions": [
     "Ser apresentada ao príncipe e se mostrar para ele"
   ],
-  "mood": "Ars, o baile que perdeu, o príncipe",
+  "mood": "chegou com a casa e ainda não foi vista por ele",
   "trajectory": {
     "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
     "evita": "ser tratada como menina",
     "oferece": "o atrevimento e a juventude"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162009
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "wants_checked": 162007,
+  "last_decision": {
+    "turn": "T000083",
+    "decision": "Chega com a rainha, vestida para ser vista, e fica na ala dela. Não vai ao quarto do príncipe.",
+    "uses_knowledge": []
+  },
+  "last_appearance_turn": "T000083"
 }

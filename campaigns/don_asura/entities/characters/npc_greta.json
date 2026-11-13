@@ -45,7 +45,7 @@
       "nipples": "curtos, castanho-claro, que mal marcam a lã"
     },
     "desire_match": "NÃO",
-    "pc_interest": "nem_nota",
+    "pc_interest": "quer",
     "temperament": "carinhosa",
     "guard": "nenhuma",
     "desire_line": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo."
@@ -90,7 +90,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_ala_herdeiro",
+  "location": "loc_casa_tomas",
   "conditions": [],
   "injuries": [],
   "titles": [],

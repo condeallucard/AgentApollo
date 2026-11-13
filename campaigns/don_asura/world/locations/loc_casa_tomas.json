@@ -1,0 +1,10 @@
+{
+  "id": "loc_casa_tomas",
+  "canon_ref": null,
+  "name": "Casa do cavaleiro Tomas",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Casa de pedra do cavaleiro Tomas na cidade de Ars, pátio pequeno e estábulo perto da porta; as terras da família ficam fora do muro",
+  "changes": []
+}

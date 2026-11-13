@@ -19,7 +19,7 @@
     "Ficar com ele no quarto",
     "Ter as chaves da casa dele para sempre"
   ],
-  "mood": "o beijo devolvido, o quarto pedido, a porta avisada",
+  "mood": "o chamado da rainha na mão, o quarto ainda dito",
   "trajectory": {
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -30,12 +30,13 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000069",
-    "decision": "Escreve a carta como ele dita e manda o menino. Devolve o beijo, entrega o peito na mão dele e pede o quarto, baixinho. Quando batem, avisa quem é e não fecha a gola.",
+    "turn": "T000083",
+    "decision": "Fica no corredor e não escuta o quarto. Vê Beatriz sair. Recebe o pajem da rainha e não o deixa passar da sala. Diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna. Acerta o colarinho e não pede o quarto agora.",
     "uses_knowledge": [
-      "K0004"
+      "K0419",
+      "K0343"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000069"
+  "last_appearance_turn": "T000083"
 }

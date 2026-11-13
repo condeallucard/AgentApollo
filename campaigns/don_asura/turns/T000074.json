@@ -1,0 +1,252 @@
+{
+  "turn": "T000074",
+  "session": "S0002",
+  "base_revision": 70,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1030
+  },
+  "player_input": "Entra. A sala. Receber ela, sentar na sala com ele e ouvir o que ela veio dizer. Ao Mestre: receber ela quer dizer lugar que ninguém escuta, e a Mila dá privacidade.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz para entrar na sala. Os dois sentam e ele ouve. A Mila fecha a porta e não escuta. Beatriz diz o que quer."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A sala fecha. A Mila fica no corredor. A Beatriz senta, mostra e diz a noite no palacete, a mão dela e a dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Abre a sala, fecha a porta por fora e fica no corredor sem escutar. No ouvido dele, diz que o quarto continua.",
+      "uses_knowledge": [
+        "K0379",
+        "K0382"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "a porta fechada, o quarto dito, ela no corredor",
+        "intentions": [
+          "Ficar com ele no quarto",
+          "Ter as chaves da casa dele para sempre"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala quando a porta fecha. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0399",
+        "K0257"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "calado na sala fechada"
+      }
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Entra, senta, tira a luva e segura o pulso dele. Diz que não veio pelo vinho. Quer a noite no palacete, o salão e a cama, gozar olhada com a própria mão, e a boca dele no peito, nesta sala se ele ficar.",
+      "uses_knowledge": [
+        "K0384",
+        "K0256",
+        "K0035"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "recebida, sentada, o peito de fora, esperando ele",
+        "intentions": [
+          "A noite no palacete, se ele quiser",
+          "Esta sala, se ele ficar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.pc_interest",
+      "value": "quer",
+      "reason": "dado do interesse pelo PC (D000079; rules/social.json#npc_interest)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.pc_interest",
+      "value": "quer",
+      "reason": "dado do turno: atitude subiu, d100 19, SIM excepcional, a leitura fica quer"
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "trajectory.procura",
+      "value": "Voltar à ala por conta própria, sem o pai, porque quer a noite com ele: a mão que cuida, devagar, pedida por ela e não mandada",
+      "reason": "o quer do dado: a noite, não o altar"
+    },
+    {
+      "by": "npc:npc_greta",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "next_initiative",
+      "value": {
+        "day": 162008
+      },
+      "reason": "entra no ciclo; não volta na mesma hora"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "inc",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "a sós, ela diz o que quer e mostra"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000074",
+        "change": 1,
+        "why": "a sós, ela diz o que quer e mostra o peito; o tempo junto e a vulnerabilidade sobem de afinidade a confiança"
+      },
+      "reason": "revisão da cena"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don manda a Beatriz entrar na sala. A Mila fecha a porta por fora, não escuta, e diz a ele que o quarto continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "A sós na sala, Beatriz senta, mostra o seio e diz que quer a noite no palacete, gozar olhada com a própria mão, e a boca dele no peito, nesta sala se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda a Beatriz entrar na sala e senta com ela. A Mila fecha a porta e não escuta. Beatriz diz que quer a noite no palacete, a própria mão olhada, e a boca dele no peito, nesta sala se ele ficar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, entardecer do dia 8. A sala de estar está fechada. Beatriz sentou ao lado do Don, mostrou o seio e disse o que quer. A Mila está no corredor e não escuta.",
+    "time_label": "entardecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "A Beatriz sentada ao lado dele, o seio esquerdo na própria mão, a porta da sala fechada."
+  },
+  "menu": {
+    "options": [
+      "— Olha. A sua mão. Depois a minha boca. —",
+      "— A noite no palacete eu vou. Esta sala fica assim. —",
+      "Ficar sentado e deixar a mão dela seguir.",
+      "Perguntar quais casas ainda entram no salão dela."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_greta"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, entardecer\n\nO vão ainda está dourado. A luva dela continua no pulso dele.\n\nDon diz.\n\n— Entra. A sala.\n\nA Mila abre a porta da sala de estar e não entra. A luz baixa vem da janela do nascente e para na cera do chão. Ela espera os dois passarem, a gola fechada, as chaves na mão. A voz, com a condessa ali, sai no tom da casa.\n\n— A sala está vazia, senhora.\n\nNo ouvido dele, meio tom abaixo, só uma frase.\n\n— O quarto continua, senhor.\n\nA porta fecha por fora. A lingueta cai, e o corredor do outro lado fica sem colher, sem passo, sem voz. Ela não encosta o ouvido.\n\n💞 Greta: interesse pelo PC (a atitude subiu, rola de novo (era nem_nota); CAR 34, provavel 70%, fração 2), d100 19 → SIM (excepcional) → quer\n\n💗 Mila, pela vontade dela: fecha a porta, não escuta, e a frase do quarto fica só para ele.\n\nO hexágono azul-pálido, perto do ombro esquerdo, para. Não sai frase.\n\nBeatriz senta ao lado dele. A luva branca sai do pulso, dedo por dedo, e a mão nua fecha de novo onde a luva estava, devagar. Ela acha graça. A voz não desce.\n\n— Meu caro. Eu não vim beber o seu vinho.\n\nO espartilho cede de um lado quando ela se inclina. A seda azul-gelo deixa o seio esquerdo sair: pesado, largo, e o peso assenta na mão dela. A pinta castanha fica entre os dedos. A aréola rosa-pálido franze. O bico rosado endurece, grosso. A respiração sobe. As coxas apertam uma na outra, e ela não cobre.\n\n— A noite no palacete continua. O salão é meu, e eu quero você nele. Depois a cama. Eu gozo olhada, com a minha mão. Quero a sua também: a boca aqui, e você dentro. Se ficar, é nesta sala. Se vier, é lá.\n\n🤝 Beatriz: afinidade → confiança\n\n💗 Beatriz, pela vontade dela: senta, mostra, e diz o que quer, sem esperar convite.\n\nA mão dela fica no pulso dele. A porta segue fechada.\n\n1. — Olha. A sua mão. Depois a minha boca. —\n2. — A noite no palacete eu vou. Esta sala fica assim. —\n3. Ficar sentado e deixar a mão dela seguir.\n4. Perguntar quais casas ainda entram no salão dela.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "revision_after": 71,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1050,
+    "label": "K450 Primavera 8, 17:30"
+  },
+  "assigned": {
+    "events": [
+      "E000112",
+      "E000113"
+    ],
+    "knowledge": [
+      "K0403",
+      "K0404",
+      "K0405",
+      "K0406",
+      "K0407",
+      "K0408",
+      "K0409"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T01:23:53+00:00",
+  "seal": "5cf9c8af5575eb1b6c2e05d917ac0f469a5e3f8ae3e0af499065b91a8510dd8c"
+}

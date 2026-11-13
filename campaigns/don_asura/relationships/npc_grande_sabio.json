@@ -14,6 +14,13 @@
           "turn": "T000042",
           "change": 0,
           "why": "o dia inteiro ao lado dele não muda o vínculo já declarado"
+        },
+        {
+          "turn": "T000084",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o dia ao lado dele, calado no quarto, não move o vínculo já declarado"
         }
       ]
     }

@@ -40,6 +40,26 @@
         "day": 162007,
         "turn": "T000069"
       }
+    },
+    {
+      "belief": "Don diz à Greta que, se o pai mandar a mão dela, ele recusa. Ela acredita, não entra, volta para a casa do pai e não conta a ele que veio.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000109",
+      "confidence": "high",
+      "id": "K0396",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000073"
+      }
     }
   ]
 }

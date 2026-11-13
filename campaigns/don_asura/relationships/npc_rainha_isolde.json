@@ -9,7 +9,15 @@
       "wants": "Que o filho seja rei, e que pense três lances antes de usar a espada",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000084",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ela chegou e chamou; ele ainda não foi; o vínculo de mãe já está no teto"
+        }
+      ]
     },
     {
       "to": "npc_rei_aldric",
@@ -87,6 +95,16 @@
       "attitude": "friendly",
       "romance": false,
       "wants": "Que a pupila chegue bem à corte, perto do filho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "O trono do filho longe da corte que se juntou em volta dele",
       "wound": "",
       "last_scene": null,
       "history": []

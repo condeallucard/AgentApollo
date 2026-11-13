@@ -3,10 +3,10 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
-      "wants": "A dela é gozar sendo olhada, com a própria mão. A rapidinha dele, dentro e com a boca no peito, ela também quer de novo.",
+      "wants": "A outra do quarto ela teve: ele dentro, a boca no peito, ela olhando, sem a mão, até ficar satisfeita e ir embora. O palacete continua, se ele quiser a noite, aparte.",
       "wound": "",
       "last_scene": null,
       "history": [
@@ -14,6 +14,34 @@
           "turn": "T000030",
           "change": 1,
           "why": "sentou, olhou o decote para ela ver, e ela não cobriu"
+        },
+        {
+          "turn": "T000074",
+          "change": 1,
+          "why": "a sós, ela diz o que quer e mostra o peito; o tempo junto e a vulnerabilidade sobem de afinidade a confiança"
+        },
+        {
+          "turn": "T000077",
+          "change": 1,
+          "why": "ela diz que nunca gozou assim: a boca dele e os olhos no rosto dele; a descoberta sobe de confiança a íntimo"
+        }
+      ],
+      "intimate": [
+        {
+          "turn": "T000078",
+          "line": "Descobriu com o Don gozar sem a mão: primeiro com a boca dele, olhando o rosto dele, a primeira vez assim (K0421); depois com ele dentro e a boca dele no peito, gemendo aberto, avisando cada gozo, e pede outra do mesmo jeito (K0424)"
+        },
+        {
+          "turn": "T000081",
+          "line": "Pede outra sem a mão, olhando e avisando, e escolhe a própria boca para ele terminar, como da vez em que gostou disso (K0253); fica descoberta e ainda quer outra"
+        },
+        {
+          "turn": "T000082",
+          "line": "Gostou. A parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim (K0421). Outra, dito por ela, é ele dentro de novo, a boca no peito, ela olhando, sem a mão, quando ele puder. O palacete fica aparte"
+        },
+        {
+          "turn": "T000083",
+          "line": "Teve a outra que pediu: ele dentro, a boca no peito, ela olhando, sem a mão, no ritmo dela, até dizer que está satisfeita. Vestiu e foi embora. O palacete ficou aparte"
         }
       ]
     }

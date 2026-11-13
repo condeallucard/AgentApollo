@@ -3,7 +3,7 @@
     "day": 162007,
     "minute": 587
   },
-  "turns_since_npc_initiative": 2,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -108,7 +108,7 @@
       "id": "SCH0007",
       "day": 162007,
       "description": "A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o filho à ala da rainha; a corte inteira vê a casa do lobo voltar",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_rainha",
@@ -122,13 +122,15 @@
         ],
         "importance": 6
       },
-      "at": "noite"
+      "at": "noite",
+      "reminder": true,
+      "fulfilled_by": "E000123"
     },
     {
       "id": "SCH0008",
       "day": 162007,
       "description": "Beatriz vai à Ala do Herdeiro no fim da tarde: ele escreveu que, se ela quiser, pode ir. Ela não entra no quarto sem ser recebida.",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -137,36 +139,38 @@
         ],
         "importance": 4
       },
-      "at": "entardecer"
+      "at": "entardecer",
+      "fulfilled_by": "E000110"
     }
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 42,
-    "violence": 1,
-    "tragedy": 8,
-    "desire_price": 15,
-    "poverty": 5,
-    "crime": 22,
-    "prejudice": 25,
-    "sickness": 8,
+    "slavery": 5,
+    "violence": 10,
+    "tragedy": 17,
+    "desire_price": 18,
+    "poverty": 14,
+    "crime": 4,
+    "prejudice": 8,
+    "sickness": 17,
     "ecchi": 0
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 1,
-    "desire_price": 0,
+    "prejudice": 0,
+    "desire_price": 1,
     "poverty": 0,
-    "crime": 2,
-    "sickness": 0
+    "crime": 0,
+    "sickness": 0,
+    "slavery": 0
   },
   "theme_clear": {},
   "theme_due": [],
   "theme_face": {
     "ecchi": 2,
-    "crime": 4,
+    "crime": 5,
     "prejudice": 3
   },
   "fame_draw_last": {

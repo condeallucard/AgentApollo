@@ -1,0 +1,124 @@
+{
+  "turn": "T000084",
+  "session": "S0002",
+  "base_revision": 80,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1149
+  },
+  "player_input": "OOC: /salvar sem fechar a sessão. Revisão dos vínculos listados: ficam.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Salvar sem fechar a sessão. Os vínculos listados ficam."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Grande Sábio, Greta, Isolde e Anna: vínculo fica, change 0. Fama sem mudança. O fio da sucessão segue verdadeiro. Menu do T000083 permanece.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000084",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o dia ao lado dele, calado no quarto, não move o vínculo já declarado"
+      },
+      "reason": "salvar: o vínculo declarado fica"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000084",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ela voltou para casa com a palavra dele; não houve contato novo"
+      },
+      "reason": "salvar: sem contato novo, fica"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000084",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ela chegou e chamou; ele ainda não foi; o vínculo de mãe já está no teto"
+      },
+      "reason": "salvar: o chamado não muda o vínculo de mãe"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000084",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: chegou com a casa e ele não a viu; o vínculo não nasce de longe"
+      },
+      "reason": "salvar: ela chegou e ele não a viu"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Vou à ala da rainha. —",
+      "— Diz à rainha que eu já vou. —",
+      "— O palacete. Eu vou hoje. —",
+      "Ficar na sala. A rainha espera na ala dela; a Casa Redbat segue até o dia 11; a noite no palacete continua de pé; a Mila está na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC. Revisão de salvar, sem fechar a sessão. Os vínculos listados ficam: Grande Sábio, Greta, Rainha Isolde e Anna. Nenhum sobe. A fama não muda. O menu da ala continua o do T000083.\n\n1. — Vou à ala da rainha. —\n2. — Diz à rainha que eu já vou. —\n3. — O palacete. Eu vou hoje. —\n4. Ficar na sala. A rainha espera na ala dela; a Casa Redbat segue até o dia 11; a noite no palacete continua de pé; a Mila está na ala.\n5. Outra ação (descreva)",
+  "revision_after": 81,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1149,
+    "label": "K450 Primavera 8, 19:09"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T04:19:33+00:00",
+  "seal": "5b93114bc874479e0be8badd2c9308bc9f69e4b394bfd27cad0181a3e6aabea4"
+}

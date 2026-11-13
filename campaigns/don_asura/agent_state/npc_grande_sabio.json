@@ -19,7 +19,7 @@
     "Servir a resposta certa",
     "Evoluir para Rafael no primeiro marco maior"
   ],
-  "mood": "calado no beijo; a moça da porta não deseja",
+  "mood": "calado no quarto",
   "trajectory": {
     "procura": "a pergunta do mestre e o próximo marco dele",
     "evita": "decidir pelo mestre fora do Modo Automático",
@@ -27,15 +27,15 @@
   },
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000069",
-    "decision": "Cala durante o beijo. Quando a Greta está no vão, análise concluída só para o Don: mana pequena, emoção firme, sem desejo, intenção de pedir a recusa se o pai a mandar, e a frase não é mentira.",
+    "turn": "T000083",
+    "decision": "Cala no quarto e cala quando a porta abre.",
     "uses_knowledge": [
-      "K0352"
+      "K0431"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000069",
-  "last_blessing_turn": "T000056",
+  "last_appearance_turn": "T000084",
+  "last_blessing_turn": "T000073",
   "next_initiative": {
     "day": 162009
   },

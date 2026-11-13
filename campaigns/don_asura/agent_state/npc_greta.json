@@ -3,23 +3,27 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Ouvir se ele recusa um pai que manda a filha"
+    "Voltar para a casa do pai sem contar que veio",
+    "Se o pai mandar, a palavra do príncipe já está dita"
   ],
-  "mood": "na porta, o pedido dito",
-  "next_initiative": null,
+  "mood": "ouviu a recusa e volta para casa",
+  "next_initiative": {
+    "day": 162008
+  },
   "last_decision": {
-    "turn": "T000069",
-    "decision": "Para na porta e não entra. Diz quem é, cita o baile e pede que ele a recuse se o pai oferecer a mão dela. Não oferece a cama.",
+    "turn": "T000073",
+    "decision": "Ouve a recusa, acredita e não entra. Diz que volta para casa, que não conta ao pai que veio, e que se ele mandar mesmo assim o príncipe já disse. Sai.",
     "uses_knowledge": [
       "K0392"
     ]
   },
   "reflections": [],
   "trajectory": {
-    "procura": "falar uma vez com o príncipe, sem o pai, sobre a mão que ele oferece",
+    "procura": "Voltar à ala por conta própria, sem o pai, porque quer a noite com ele: a mão que cuida, devagar, pedida por ela e não mandada",
     "evita": "ser mandada a uma cama ou a um altar",
     "oferece": "a palavra dela, sem dote e sem o pai"
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000069"
+  "last_appearance_turn": "T000074",
+  "wants_checked": 162007
 }

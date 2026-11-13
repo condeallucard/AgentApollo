@@ -22,5 +22,6 @@
   "next_initiative": {
     "day": 162008
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "last_appearance_turn": "T000083"
 }

@@ -10,10 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Ir à ala no fim da tarde",
-    "A noite, se ele quiser, continua de pé"
+    "A noite no palacete, se ele quiser, aparte"
   ],
-  "mood": "ele abriu a porta e disse que hoje está ocupado",
+  "mood": "satisfeita, a caminho do palacete",
   "trajectory": {
     "procura": "o príncipe: convidá-lo à noite do palacete, insistir e criar a ocasião a sós",
     "evita": "tédio e rapaz que se intimida",
@@ -24,15 +23,14 @@
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000069",
-    "decision": "Lê que ele está ocupado hoje e que ela pode ir se quiser. Não atravessa a cidade nesta hora. Guarda a noite e vai à ala no fim da tarde, sem segundo bilhete.",
+    "turn": "T000083",
+    "decision": "Sobe nele na hora. Conduz com ele dentro, a boca dele no peito, os olhos no rosto dele, sem usar a mão. Pede mais fundo e que não acelere. Goza duas vezes, a frase quebrando no meio. Diz que está satisfeita, que esta bastou. Veste, deixa o palacete se ele quiser a noite, e vai.",
     "uses_knowledge": [
-      "K0035",
-      "K0259"
+      "K0430"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000069",
+  "last_appearance_turn": "T000083",
   "reflections": [
     {
       "day": 162001,

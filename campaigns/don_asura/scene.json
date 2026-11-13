@@ -1,31 +1,30 @@
 {
   "location": "loc_ala_herdeiro",
-  "time_label": "tarde",
+  "time_label": "anoitecer",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_mila",
-    "npc_greta"
+    "npc_mila"
   ],
-  "situation": "Ala do Herdeiro, pouco depois do meio-dia. A carta para Beatriz já saiu. Don beijou a Mila e apertou os seios dela; ela pediu o quarto e a batida cortou. Greta está na porta: pede que ele a recuse se o pai mandar a mão dela. Não veio para a cama.",
+  "situation": "Ala do Herdeiro, anoitecer do dia 8. Beatriz saiu satisfeita para o palacete. Don está vestido. A Rainha Isolde chegou com Erik, Lena, Ingrid, Berta e Anna, e mandou chamá-lo à ala dela. A Mila trouxe o chamado.",
   "recent": [
-    "A Vivienne mente na porta de serviço, e o Sábio lê.",
-    "A casa Bluewolf ganha ficha: a Rainha Isolde (mãe do Don) estava nas terras juntando os votos e chega a Ars esta noite com Erik e Lena (primos), Ingrid, Berta e Anna; Roland, o tio, fica nas terras.",
-    "Don deixa Vivienne entrar, manda lembranças à Cassandra e ela admite o anzol: quer saber se ele recebe a Redbat e se a cama continua. Mila guarda o quarto.",
-    "Don recusa a cama da Vivienne por espionagem e manda perguntar à Cassandra se ela o receberia, mataria ou exilaria, e se quer vir falar. A Vivienne leva. Cassandra não responde hoje. Ao meio-dia a Beatriz não entra: manda bilhete para a noite no palacete.",
-    "Don manda dizer à Beatriz que hoje está ocupado e que ela pode vir. Beija a Mila e aperta os seios dela. Greta, filha de um cavaleiro da cidade, pede na porta que ele a recuse se o pai oferecer a mão dela."
+    "Don pergunta se o oral foi novidade. Beatriz diz que nunca gozou assim, olhando o rosto dele. O vínculo sobe. Ela o puxa para dentro e goza de novo sem a mão.",
+    "Don fica dentro e pede que Beatriz gema, avise e goze forte várias vezes. Ela conduz três, sem a mão, olhando, e pede outra.",
+    "Don deixa a próxima com Beatriz e a escolha de onde ele termina. Ela goza mais uma sem a mão, escolhe a própria boca, toma até o fim e ainda quer outra.",
+    "Don pergunta se Beatriz gostou e o que outra quer dizer. Ela gostou mais da boca dele, olhando o rosto. Outra é ele dentro de novo, a boca no peito, sem a mão, quando ele puder. O palacete fica aparte.",
+    "Beatriz conduz a outra até dizer que está satisfeita e volta ao palacete. A comitiva Bluewolf chega: Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o Don. A Mila traz o chamado."
   ],
-  "last_image": "A Mila com a gola aberta e o beijo ainda na boca, a Greta no vão da porta da frente, de capa e bota.",
+  "last_image": "Don vestido na porta da sala, a Mila com as chaves e o chamado da rainha, o quarto aberto atrás.",
   "pending_menu": {
     "options": [
-      "— Entra. Fala. —",
-      "— Se o seu pai mandar, eu recuso. —",
-      "Mandar a Greta voltar outro dia.",
-      "Voltar para a Mila e deixar a Greta na porta."
+      "— Vou à ala da rainha. —",
+      "— Diz à rainha que eu já vou. —",
+      "— O palacete. Eu vou hoje. —",
+      "Ficar na sala. A rainha espera na ala dela; a Casa Redbat segue até o dia 11; a noite no palacete continua de pé; a Mila está na ala."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000069"
+    "served_turn": "T000084"
   },
   "pending_question": null,
-  "updated_turn": "T000072"
+  "updated_turn": "T000084"
 }

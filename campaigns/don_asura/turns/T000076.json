@@ -1,0 +1,218 @@
+{
+  "turn": "T000076",
+  "session": "S0002",
+  "base_revision": 72,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1058
+  },
+  "player_input": "Ver onde ficaria bom para fazer, sem ninguém ouvir. Dizer que na outra vez ela teve orgasmo sim, sem usar a mão, e que os melhores são os sem a mão, porque sem a mão quer dizer que você realmente gostou da pessoa, com a mão todo mundo tem. Começar pela boca, ela olhando, Don fazendo oral nela.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don escolhe o quarto, onde a Mila não ouve. Diz que da outra vez Beatriz gozou sem a mão. Faz oral nela, e ela olha até gozar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. O quarto é o lugar. Ela lembra as duas da outra noite, olha para ele, não usa a mão e goza.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Vai ao quarto. Lembra que gozou duas vezes com ele dentro, sem a mão. Senta na beira, olha para o rosto dele, deixa as mãos no linho e goza com a boca dele. Diz que gostou.",
+      "uses_knowledge": [
+        "K0256",
+        "K0411"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "gozou olhando, sem a mão, e ainda quer",
+        "intentions": [
+          "Ele dentro, se ele ficar",
+          "A noite no palacete, se ele quiser",
+          "Outra, logo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0257",
+        "K0412"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Nesta sala e no quarto ela gozou sem a mão, olhando para ele, com a boca dele. Ainda quer ele dentro, e a noite no palacete. A dela de sempre continua sendo gozar olhada com a própria mão.",
+      "reason": "a boca chegou, olhando, sem a mão; o resto do que ela quer continua"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Don e Beatriz saem da sala, entram no quarto e fecham a porta. Ela fica no corredor e não entra.",
+        "about": [
+          "pc_don",
+          "npc_beatriz"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "via": "pc_don"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na copa da Ala do Herdeiro, o quadro de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "slavery"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don confere a ala. A sala está contra a porta da Mila, o banho ecoa, e o quarto é o que fecha de verdade. Leva Beatriz para lá.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No quarto, de porta fechada, Don diz que da outra vez Beatriz teve orgasmo sem usar a mão. Faz oral nela. Ela olha para ele, as mãos no linho, e goza.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don escolhe o quarto para ninguém ouvir. Diz que da outra vez Beatriz gozou sem a mão. Faz oral nela. Ela olha, não usa a mão e goza.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Quarto da Ala do Herdeiro, entardecer do dia 8, porta fechada. Don fez oral em Beatriz. Ela olhou para ele, não usou a mão e gozou. A Mila ficou no corredor e não escutou.",
+    "time_label": "entardecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "Beatriz na beira da cama, aberta, olhando para ele, as mãos no linho."
+  },
+  "menu": {
+    "options": [
+      "— Dentro. Continua olhando. —",
+      "— De novo. A boca. Os olhos em mim. —",
+      "— A noite no palacete continua. Aqui, a boca chegou. —",
+      "Ficar ajoelhado e deixar ela pedir o que vem."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio",
+    "npc_mila"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, entardecer\n\nA sala está quieta, e quieta não basta: do outro lado da porta está a Mila, com as chaves. Don abre. O banho de mármore devolve um passo, alto demais. No corredor de serviço, o quadro de giz da copa tem um nome e, ao lado, a dívida impagável que o palácio não fecha. O quarto fica depois, cama de dossel azul, lavanda na fronha, e a porta de dentro ainda por fechar.\n\nEle leva a Beatriz. A Mila vê os dois passarem, fica onde está e não vem atrás. A porta do quarto fecha. O corredor some inteiro.\n\nO hexágono, perto do ombro esquerdo dele, continua parado. Sem frase.\n\nDon diz.\n\n— Na outra vez você teve orgasmo sim, sem usar a mão. Os melhores são os sem a mão, porque sem a mão quer dizer que você realmente gostou da pessoa. Com a mão todo mundo tem.\n\nBeatriz senta na beira da cama. A seda sobe. Ela acha graça. A voz não desce.\n\n— Meu caro. As duas, com você dentro. Eu lembro.\n\nEla abre os joelhos e olha para baixo, para o rosto dele, não para o teto. As mãos vão para o linho, dos dois lados do corpo, e ficam lá. O triângulo louro-mel está aparado. Entre ele, ela está molhada, rosada. Ele se ajoelha. A boca encontra ela.\n\nEla não desvia. O queixo quase toca o peito, o seio esquerdo ainda de fora, a pinta castanha subindo com a respiração, e os olhos ficam na boca dele. A língua abre, sobe, fica no ponto que faz a coxa dela tremer. Ela aperta o linho. Não desce a mão. A respiração sobe e não vira risada. As coxas querem fechar e ela as deixa abertas, porque senão perde o rosto dele.\n\nO gozo chega com ela olhando. A boca abre, sem palavra no meio. O ventre macio contrai. Ela molha o queixo dele e não cobre.\n\nQuando o tremor passa, a voz volta no mesmo tom.\n\n— Foi sem a mão. Eu olhei. Eu gostei.\n\n💗 Beatriz, pela vontade dela: olha para ele o tempo todo, não usa a mão, e goza.\n\nEla continua na beira, aberta, olhando.\n\n1. — Dentro. Continua olhando. —\n2. — De novo. A boca. Os olhos em mim. —\n3. — A noite no palacete continua. Aqui, a boca chegou. —\n4. Ficar ajoelhado e deixar ela pedir o que vem.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 26 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui a gangue que cobra proteção das bancas e põe fogo na que não paga? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 73,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1073,
+    "label": "K450 Primavera 8, 17:53"
+  },
+  "assigned": {
+    "events": [
+      "E000115",
+      "E000116"
+    ],
+    "knowledge": [
+      "K0413",
+      "K0414",
+      "K0415",
+      "K0416",
+      "K0417",
+      "K0418",
+      "K0419"
+    ],
+    "facts": [
+      "F0023"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T01:41:08+00:00",
+  "seal": "e5618cd4950b511074c968bf7b2914008c0de6e0ba78e1460a12b03667f91f75"
+}

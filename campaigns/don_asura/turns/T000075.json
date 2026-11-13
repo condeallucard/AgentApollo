@@ -1,0 +1,167 @@
+{
+  "turn": "T000075",
+  "session": "S0002",
+  "base_revision": 71,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1050
+  },
+  "player_input": "Vamos fazer diferente. Se você quiser aqui, aqui é do meu jeito. Aqui eu quero que você goze olhando para mim, sem usar mãos. Ou é comigo dentro, ou é com minha boca fazendo oral. O resto pode ser como você gosta. O que acha? Pegar o peito dela que está para fora, apertar e massagear com a mão e depois tirar a mão e esperar a resposta dela.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don propõe o jeito dele na sala: ela goza olhando, sem as mãos, ou com ele dentro ou com a boca dele. Aperta o seio de fora, solta e espera. Beatriz aceita e escolhe a boca primeiro."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. Ela topa. Sem a mão ela não promete o gozo de sempre. A boca primeiro; se não chegar, ele entra. Ela olha o tempo todo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Aceita o jeito dele nesta sala. Tira a mão do peito e não põe de volta. Diz que o gozo que ela conhece é com a mão, olhada, e que este ela quer ver sem a mão. Escolhe a boca primeiro; se a boca não chegar, ele entra. Olha para ele e não se cobre.",
+      "uses_knowledge": [
+        "K0256",
+        "K0408"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "aceitou sem a mão, a boca primeiro, olhando",
+        "intentions": [
+          "A boca dele, sem as mãos",
+          "Ele dentro, se a boca não chegar",
+          "A noite no palacete, se ele quiser"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0257",
+        "K0409"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado na sala fechada"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Nesta sala ela topa sem a mão: a boca dele primeiro, ele dentro se a boca não chegar, olhando para ele. A dela, de sempre, continua sendo gozar olhada com a própria mão.",
+      "reason": "ela aceita o jeito dele aqui e guarda o gozo que já conhece"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que, na sala, é do jeito dele: Beatriz goza olhando para ele, sem usar as mãos, ou com ele dentro ou com a boca dele. Aperta o seio de fora, solta e espera. Ela aceita, tira a própria mão e escolhe a boca primeiro; se a boca não a levar, ele entra.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don propõe que, na sala, Beatriz goze olhando para ele, sem as mãos: ou com ele dentro, ou com a boca dele. Aperta o seio e solta. Ela aceita, tira a mão e escolhe a boca primeiro.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, entardecer do dia 8. A sala segue fechada. Don propôs o jeito dele: ela goza olhando, sem as mãos, com ele dentro ou com a boca dele. Beatriz aceitou, tirou a mão e escolheu a boca primeiro.",
+    "time_label": "entardecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "O seio esquerdo dela de fora, as duas mãos fora dele, ela olhando para o rosto dele."
+  },
+  "menu": {
+    "options": [
+      "— A boca. Olha para mim. —",
+      "— Dentro. E a boca fica no peito. —",
+      "— Então usa a mão. Eu olho. —",
+      "Ficar com as mãos fora e deixar ela chegar mais perto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, entardecer\n\nA porta continua fechada. A luz dourada está no joelho dela e no seio que a seda já deixou de fora. O hexágono, perto do ombro esquerdo dele, não se mexe e não fala.\n\nDon diz.\n\n— Vamos fazer diferente. Se você quiser aqui, aqui é do meu jeito. Aqui eu quero que você goze olhando para mim, sem usar mãos. Ou é comigo dentro, ou é com minha boca fazendo oral. O resto pode ser como você gosta. O que acha?\n\nA mão dele fecha no seio esquerdo. O peso sobe na palma. A pinta castanha passa debaixo do polegar. A aréola rosa-pálido se junta. O bico rosado encosta no meio da palma, duro. Ele massageia, solta, aperta de novo. Quando a mão sai, o seio desce e balança uma vez. A marca dos dedos fica um instante na pele branca e some. Ela não cobre.\n\nBeatriz olha para o rosto dele. A mão dela, que estava no peito, desce até o assento e fica aberta, vazia. A respiração sobe. As coxas apertam e depois se afastam. Ela acha graça. A voz não desce.\n\n— Meu caro. Aqui, do seu jeito.\n\nEla não põe a mão de volta.\n\n— Sem a mão eu não conheço esse gozo. O meu é com a mão, você olhando. Este eu quero ver. A boca primeiro. Se ela não me levar, você entra. Eu olho você o tempo todo. Não cobre. Não para no meio.\n\n💗 Beatriz, pela vontade dela: aceita o quarto sem a mão, escolhe a boca, e não se cobre.\n\nA mão dele está fora. A dela também. Ela continua olhando.\n\n1. — A boca. Olha para mim. —\n2. — Dentro. E a boca fica no peito. —\n3. — Então usa a mão. Eu olho. —\n4. Ficar com as mãos fora e deixar ela chegar mais perto.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 45 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 72,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1058,
+    "label": "K450 Primavera 8, 17:38"
+  },
+  "assigned": {
+    "events": [
+      "E000114"
+    ],
+    "knowledge": [
+      "K0410",
+      "K0411",
+      "K0412"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T01:32:00+00:00",
+  "seal": "416eeab35f505b906b318e224c4dee9b556b6255f9ce313bc845216afa3c2c77"
+}

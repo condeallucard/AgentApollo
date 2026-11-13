@@ -1,0 +1,207 @@
+{
+  "turn": "T000077",
+  "session": "S0002",
+  "base_revision": 73,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1073
+  },
+  "player_input": "Perguntar se ela gostou do oral, se tinha tempo que ela não gozava assim, ou se já gozou assim. O vínculo muda um pouco porque para ela foi descoberta. Seguir as regras: sem as mãos dela, ela olha; ou ele dentro, ou a boca dele; o resto como ela gosta.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pergunta se ela gostou do oral e se já gozou assim. Ela diz que esta foi a primeira. O vínculo sobe. Ela puxa ele para dentro, olha, e goza de novo sem a mão."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fogo na que não paga?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "terceiro aviso de crime: o cânone aponta o contrabando do Rei Demônio de Kurasuma, e a pergunta é se essa gangue está neste quarto",
+      "roll": 56,
+      "answer": "NÃO",
+      "log_id": "D000080"
+    }
+  ],
+  "resolution": "Sem teste. Nunca tinha sido a boca dele com ela olhando. Confiança vira íntimo. Ela conduz: ele dentro, a boca no peito, as mãos no linho, e ela goza outra vez.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Diz que gostou e que nunca gozou com a boca dele enquanto olhava o rosto. As sem a mão que ela conhecia foram com ele dentro. Puxa ele para a cama, olha, pede a boca no peito, deixa as mãos no linho e goza outra vez.",
+      "uses_knowledge": [
+        "K0256",
+        "K0417"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a primeira com a boca, e outra com ele dentro, olhando",
+        "intentions": [
+          "Outra do mesmo jeito",
+          "A noite no palacete, se ele quiser"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0257",
+        "K0418"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "inc",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "a boca nele olhando foi a primeira vez dela"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000077",
+        "change": 1,
+        "why": "ela diz que nunca gozou assim: a boca dele e os olhos no rosto dele; a descoberta sobe de confiança a íntimo"
+      },
+      "reason": "a descoberta mexe no vínculo"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "set",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A boca dele com ela olhando foi a primeira. Ela gozou assim e, em seguida, com ele dentro e a boca no peito, sem a mão. Quer outra do mesmo jeito, e a noite no palacete.",
+      "reason": "o que ela passou a querer depois da primeira"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fogo na que não paga? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pergunta se Beatriz gostou do oral e se já gozou assim. Ela diz que gostou e que esta foi a primeira: a boca dele, ela olhando o rosto. Puxa ele para dentro, pede a boca no peito, não usa a mão e goza de novo.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don pergunta se o oral foi novidade. Beatriz diz que nunca gozou assim, olhando o rosto dele. O vínculo sobe. Ela o puxa para dentro e goza de novo sem a mão.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "situation": "Quarto da Ala do Herdeiro, entardecer do dia 8, porta fechada. Beatriz disse que o oral olhando foi a primeira vez. Puxou Don para dentro, olhou, e gozou de novo sem a mão, com a boca dele no peito.",
+    "time_label": "entardecer",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_beatriz"
+    ],
+    "last_image": "Beatriz de costas na cama, ele dentro, a boca no seio, os olhos dela no rosto dele."
+  },
+  "menu": {
+    "options": [
+      "— Fico dentro. Olha. —",
+      "— Na sua boca. Os olhos aqui. —",
+      "Deixar ela conduzir o que vem, sem a mão e olhando.",
+      "Vestir e sair do quarto. A noite no palacete dela continua de pé; a Casa Redbat segue no relógio até o dia 11, e a Mila fica na ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, entardecer\n\nA porta do quarto segue fechada. Ela está na beira, aberta, os olhos nele. O hexágono não fala.\n\nDon diz.\n\n— Você gostou do oral? Tinha tempo que você não gozava assim, ou já gozou assim?\n\nBeatriz ri, curto, e não fecha os joelhos.\n\n— Gostei. Assim, não. Nunca. A sua boca em mim, e eu olhando o seu rosto. As sem a mão que eu conhecia foram com você dentro. Esta é a primeira.\n\n🤝 Beatriz: confiança → íntimo\n\nEla não espera. Pega o pulso dele e puxa para cima da cama. As mãos dela soltam logo em seguida e ficam no linho, uma de cada lado. Ela olha o rosto dele o tempo todo. Ele entra. Ela pede, no mesmo tom de sempre.\n\n— A boca no peito. E não para.\n\nA boca vai ao seio que já estava de fora. A pinta castanha fica na borda dos lábios dele. O bico rosado endurece contra a língua. Ela não desvia o olhar. A respiração sobe. O ventre macio contrai de novo, com ele dentro e a boca no peito, e as mãos continuam no linho. Ela goza olhando. Não cobre.\n\n— Outra. Do mesmo jeito.\n\n💗 Beatriz, pela vontade dela: diz que esta foi a primeira, puxa ele para dentro e goza de novo sem a mão, olhando.\n\nEla fica aberta, os olhos nele.\n\n🔮 Oráculo (improvavel, 30%): Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fogo na que não paga? → d100 = 56 → NÃO\n\n1. — Fico dentro. Olha. —\n2. — Na sua boca. Os olhos aqui. —\n3. Deixar ela conduzir o que vem, sem a mão e olhando.\n4. Vestir e sair do quarto. A noite no palacete dela continua de pé; a Casa Redbat segue no relógio até o dia 11, e a Mila fica na ala.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "crime": "D000080: o quarto fechado não tem a gangue das bancas"
+  },
+  "content_participants": [
+    "npc_beatriz"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 74,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1079,
+    "label": "K450 Primavera 8, 17:59"
+  },
+  "assigned": {
+    "events": [
+      "E000117"
+    ],
+    "knowledge": [
+      "K0420",
+      "K0421",
+      "K0422"
+    ],
+    "facts": [
+      "F0024"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T01:49:03+00:00",
+  "seal": "7f2b4cc903a561688d55bcf74eb8ae7addcea61da4b34d226c745a9e24933865"
+}

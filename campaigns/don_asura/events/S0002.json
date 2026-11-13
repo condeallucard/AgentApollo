@@ -297,6 +297,425 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz à Greta que, se o pai mandar a mão dela, ele recusa. Ela acredita, não entra, volta para a casa do pai e não conta a ele que veio.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_greta"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000109",
+      "turn": "T000073",
+      "day": 162007,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No entardecer, Beatriz chega à Ala do Herdeiro porque ele escreveu que ela podia vir. Para na porta, não entra no quarto, e diz que a noite no palacete continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0008",
+      "importance": 4,
+      "id": "E000110",
+      "turn": "T000073",
+      "day": 162007,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No meio da tarde, o olhar do Don cai na lousa da loja de panos sem ele procurar: o preço dobrado para mestiço de demônio fica nítido um instante.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda: a lousa da loja de panos, o preço dobrado para mestiço de demônio"
+      },
+      "id": "E000111",
+      "turn": "T000073",
+      "day": 162007,
+      "minute": 1030,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don manda a Beatriz entrar na sala. A Mila fecha a porta por fora, não escuta, e diz a ele que o quarto continua.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_beatriz"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000112",
+      "turn": "T000074",
+      "day": 162007,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A sós na sala, Beatriz senta, mostra o seio e diz que quer a noite no palacete, gozar olhada com a própria mão, e a boca dele no peito, nesta sala se ele ficar.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000113",
+      "turn": "T000074",
+      "day": 162007,
+      "minute": 1050,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que, na sala, é do jeito dele: Beatriz goza olhando para ele, sem usar as mãos, ou com ele dentro ou com a boca dele. Aperta o seio de fora, solta e espera. Ela aceita, tira a própria mão e escolhe a boca primeiro; se a boca não a levar, ele entra.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000114",
+      "turn": "T000075",
+      "day": 162007,
+      "minute": 1058,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don confere a ala. A sala está contra a porta da Mila, o banho ecoa, e o quarto é o que fecha de verdade. Leva Beatriz para lá.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000115",
+      "turn": "T000076",
+      "day": 162007,
+      "minute": 1073,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto, de porta fechada, Don diz que da outra vez Beatriz teve orgasmo sem usar a mão. Faz oral nela. Ela olha para ele, as mãos no linho, e goza.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000116",
+      "turn": "T000076",
+      "day": 162007,
+      "minute": 1073,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta se Beatriz gostou do oral e se já gozou assim. Ela diz que gostou e que esta foi a primeira: a boca dele, ela olhando o rosto. Puxa ele para dentro, pede a boca no peito, não usa a mão e goza de novo.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000117",
+      "turn": "T000077",
+      "day": 162007,
+      "minute": 1079,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don fica dentro e pede que Beatriz gema como ficar confortável, diga quando está gozando, e goze forte várias vezes. Ela conduz: três orgasmos, avisados, sem usar a mão, olhando para ele, com a boca dele no peito.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000118",
+      "turn": "T000078",
+      "day": 162007,
+      "minute": 1094,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don deixa a próxima com Beatriz e oferece a boca, os peitos ou continuar. Ela goza mais uma sem a mão, olhando e avisando, com a boca dele no peito, e escolhe a própria boca para ele terminar. Toma até o fim, fica descoberta e diz que ainda quer outra.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000119",
+      "turn": "T000081",
+      "day": 162007,
+      "minute": 1109,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don pergunta se Beatriz gostou, qual parte gostou mais, e o que outra quer dizer. Ela diz que gostou; a parte que mais gostou foi a boca dele, ela olhando o rosto, a primeira vez assim. Outra é ele dentro de novo, a boca no peito, sem a mão, no ritmo dela, quando ele puder. O palacete é a noite, aparte.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000120",
+      "turn": "T000082",
+      "day": 162007,
+      "minute": 1119,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don oferece a outra: ele dentro, a boca no peito, ela olhando, sem a mão. Beatriz conduz até dizer que está satisfeita. Veste e sai para o palacete.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000121",
+      "turn": "T000083",
+      "day": 162007,
+      "minute": 1149,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Beatriz sai da ala. Don se arruma. A Mila fica no corredor e não entra no quarto.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000122",
+      "turn": "T000083",
+      "day": 162007,
+      "minute": 1149,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A corte vê. A rainha manda chamar o filho à ala dela.",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "location": "loc_ala_rainha",
+      "public_summary": "A corte vê a casa Bluewolf entrar no Palácio de Prata.",
+      "offscreen": true,
+      "fulfills": "SCH0007",
+      "importance": 6,
+      "id": "E000123",
+      "turn": "T000083",
+      "day": 162007,
+      "minute": 1149,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O pajem da rainha chega à Ala do Herdeiro. A Mila não o deixa passar da sala e diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000124",
+      "turn": "T000083",
+      "day": 162007,
+      "minute": 1149,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

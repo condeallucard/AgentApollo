@@ -306,6 +306,53 @@
         "day": 162007,
         "by": "event"
       }
+    },
+    {
+      "id": "F0022",
+      "statement": "Na rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dobrado.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000073",
+        "day": 162007,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0023",
+      "statement": "Na copa da Ala do Herdeiro, o quadro de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "slavery"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000076",
+        "day": 162007,
+        "by": "gm"
+      }
+    },
+    {
+      "id": "F0024",
+      "statement": "Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fogo na que não paga? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000077",
+        "day": 162007,
+        "by": "oracle"
+      }
     }
   ]
 }
