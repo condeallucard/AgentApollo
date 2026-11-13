@@ -56,18 +56,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### AC-20261112-02 · [DEV] O corpo copiado da ficha com uma palavra trocada escapa do PORTRAIT_COPY (Mila)
-
-2026-11-12 · don_asura T000069 · achado do autor («canela clara e canela torrada… era para estar diferente?»).
-
-**Observado:** a prosa diz «O mamilo, cor de canela torrada, mais escuro que a aréola», e a ficha diz «cor de canela
-torrada, mais escuros que as aréolas de canela clara». É a oração da ficha com o número mudado. O `copy_hits`
-(`engine/portrait.py`) compara trechos de 5 palavras iguais, e o plural já quebra a igualdade, então nenhum trecho bate.
-A cor em si está certa e fica: a ficha fixa o corpo, e uma cena não muda a cor dele.
-
-**Esperado:** a cor sai pela cena (a luz, o contraste com a pele, o que o Don vê), não pela oração da ficha. O
-`PORTRAIT_COPY` pega a quase cópia.
-
-**Para medir antes:** normalizar os trechos (plural, artigo) aumenta os acertos sem acusar a língua? O laudo da leva do
-recado nº 40 media de 0 a 4 trechos na língua comum, e de 6 a 15 na cópia.

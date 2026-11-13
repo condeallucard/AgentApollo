@@ -188,7 +188,7 @@
       "rule": "cada marca de pele na ficha (pinta, sinal, sarda, verruga, cicatriz, queimadura, tatuagem, estria, mancha de nascença) diz o tamanho pela régua (mm ou cm; a cabeça de alfinete e o grão de arroz valem como «do tamanho de») e a cor com nome (castanha, rosada, branca, cor de vinho: «escura» e «clara» sozinhas dizem só o contraste e a IA de imagem faz borrão), além do ponto exato; a frase nova ou mexida sem eles é recusada (MARK_VAGUE), a antiga avisa quando a pessoa aparece; a prosa escolhe o que dizer"
     },
     "comparison_note":"a régua da ficha (recado nº 38 B), nunca na prosa; sem acento (o engine dobra o texto)",
-    "copy": {"source": "recado nº 40 B do Designer (2026-11-09); medido nas duas mesas: 0–3 trechos iguais é a língua, a cópia vai de 5 a 10", "gram": 5, "refuse_at": 5, "window": 1500, "appearances": 3, "scan_turns": 80, "body": "\\b(seio|peito|areol|mamil|quadri|cintur|coxa|ventre)", "ruler": "\\d+\\s*(cm|mm)\\b|centimetro|milimetro"},
+    "copy": {"source": "recado nº 40 B do Designer (2026-11-09); medido nas duas mesas: 0–3 trechos iguais é a língua, a cópia vai de 5 a 10; leva 153: o plural se dobra (s final) dos dois lados, AC-20261112-02", "gram": 5, "refuse_at": 5, "window": 1500, "appearances": 3, "scan_turns": 80, "body": "\\b(seio|peito|areol|mamil|quadri|cintur|coxa|ventre)", "ruler": "\\d+\\s*(cm|mm)\\b|centimetro|milimetro"},
     "trait_families": {
       "source": "recado nº 38 C do Designer (2026-11-08; o autor: 'nem toda NPC tem um sinal ou pinta nos peitos'; na dante, cicatriz em 10 de 19 fichas com marcas, 5 'fina e branca', e sarda em 6, de onde a recusa do PORTRAIT_MARKS dava o exemplo)",
       "families": {

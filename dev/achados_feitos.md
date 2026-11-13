@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 153 (Dev, 2026-11-13) · AC-20261112-02, don_asura T000069: a prosa da Mila («O mamilo, cor de canela torrada, mais
+escuro que a aréola») era a oração da ficha com o número trocado, e o `PORTRAIT_COPY` achava 1 trecho de 5 palavras, porque
+o plural quebrava a igualdade. O `_grams` (`engine/portrait.py`) agora dobra o plural (o «s» final) dos dois lados antes de
+comparar. Medido nos 240 turnos de jogo das duas mesas: a Mila do T000069, com a ficha da época, dá 5 e é recusada; surge 1
+recusa nova, a Anke do dante T000249 («alto e pesado, extremamente grandes para o corpo fino», «repuxa na costura do lado»),
+cópia de verdade, num turno já recusado pela Elin e pela Greta; nenhuma na língua comum. Artigo não precisou: com o plural
+dobrado, «as aréolas» e «a aréola» já batem (teste em `test_portrait_copy_refuses_the_sheet_the_last_scene_and_the_ruler`).
+
 Leva 152 (Dev, 2026-11-13) · AC-20261112-03, don_asura: o autor mandou a comitiva da rainha chegar a Ars na noite do dia 8,
 e o mesmo turno (T000064, Mestre Grok) agendou a chegada (SCH0007) e deixou a ficha da Isolde nas Terras Bluewolf, a 4 dias
 de estrada. O apply aceitou as duas coisas, e na virada do dia o `_fire_scheduled` daria a chegada por «não aconteceu».

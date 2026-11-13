@@ -392,7 +392,9 @@ def check_portrait_touched(c: Campaign, turn: dict, rep: Report, originals: dict
 
 # ---------------------------------------------------------------- a prosa reescreve a cada cena (recado nº 40 B)
 def _grams(text: str, n: int) -> set[tuple]:
-    w = re.findall(r"[a-z0-9]+", R.fold(text or ""))
+    # o plural dobrado dos dois lados: «mais escuros que as aréolas» da ficha pegava 1 trecho na prosa da Mila (don T000069).
+    # Medido em 240 turnos das duas mesas: +1 recusa, a Anke do dante T000249, cópia de verdade; nenhuma da língua comum
+    w = [x[:-1] if x.endswith("s") and len(x) > 1 else x for x in re.findall(r"[a-z0-9]+", R.fold(text or ""))]
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 

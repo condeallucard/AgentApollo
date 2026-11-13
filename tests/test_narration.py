@@ -693,6 +693,9 @@ class NarrationAuditTest(SandboxCase):
         end = "\n\n" + MENU_TXT
         self.assert_refused("PORTRAIT_FIRST_LOOK", narrative="Liesel, de uns 40 anos e 1,72 m, não sorri." + end, **meet)
         self.assert_refused("PORTRAIT_COPY", narrative=t259 + end, **meet)
+        plural = ("Liesel, de uns 40 anos e 1,72 m, para junto da capela. Os seios, extremamente grande para os corpos magros de lavradoras, cada um passa "
+                  "das mãos abertas de uns homens.")  # a ficha com o número trocado (AC-20261112-02, a Mila do don T000069)
+        self.assert_refused("PORTRAIT_COPY", narrative=plural + end, **meet)
         self.assert_refused("PORTRAIT_COPY", narrative=sun.replace("tomam o peito", "uns 25 cm cada, tomam o peito") + end, **meet)
         self.play(narrative=sun + end, **meet)
         self.assert_refused("PORTRAIT_COPY", narrative="Liesel volta. " + sun.split(". ", 1)[1] + end, **meet)
