@@ -992,6 +992,7 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
         self.play(state_changes=[create("world", "agent_state/npc_davi.json", davi)])
         avanco = lambda: dict(initiative_moves(self.reopen(), "npc_davi"))["avanco"]  # noqa: E731
         self.assertIn("(motivo: G1)", avanco())  # a intenção é do momento: o objetivo vem antes, pela prioridade
+        self.assertIn("é do papel NPC, sem dado", avanco())  # don_asura T000093: o que ele decide não se rola
         self.play(npc_decisions=[{"npc": "npc_davi", "decision": "dobra a ronda no muro", "uses_knowledge": [],
                                   "perceived": [], "initiative": True, "motive": ["G1"]}])
         self.assertIn("(motivo: G2)", avanco())  # a ordem, parada há mais tempo: G1 acabou de andar

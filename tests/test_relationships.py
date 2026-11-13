@@ -177,17 +177,25 @@ class IntimateReviewTest(SandboxCase):
         value = {"turn": "T", **value}
         return op("npc:npc_bruno", how, BRUNO_REL, f"edges[to={PC}].intimate", [value] if how == "set" else value)
 
+    @staticmethod
+    def bond():
+        return op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "fica: já confiava"})
+
+    LEAVE = dict(scene={"location": "loc_mata", "present": [PC]})
+
     def test_closed_intimate_scene_refuses_until_reviewed(self):
+        """Achado don_asura T000093 (2026-11-13): o turno que tirou o Don do quarto da Ingrid passou sem a revisão, que só
+        valia no seguinte, e o vínculo dela ficou em 1. O turno que sai da cena já a revê, com a linha e o vínculo."""
         from engine.world import intimate_due
 
         self.play(**self.INTIMATE)
         self.play()  # a mesma cena: o depois ainda é dela
         self.assertEqual(intimate_due(self.reopen()), {})
-        self.play(scene={"location": "loc_mata", "present": [PC]})  # o PC sai: a cena fecha neste turno
-        self.assertEqual(list(intimate_due(self.reopen())), ["npc_bruno"])
-        self.assert_refused("INTIMATE_STALE")
-        self.assert_refused("INTIMATE_LINE", state_changes=[self.entry()])  # sem linha nem fica
-        self.play(state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo")])
+        self.assert_refused("INTIMATE_STALE", **self.LEAVE)  # o PC sai: a cena fecha neste turno
+        self.assert_refused("INTIMATE_LINE", state_changes=[self.entry(), self.bond()], **self.LEAVE)  # sem linha nem fica
+        self.assert_refused("INTIMATE_STALE", state_changes=[self.entry(line="pede de novo")], **self.LEAVE)  # sem o vínculo
+        self.assert_refused("INTIMATE_STALE", state_changes=[self.bond()], **self.LEAVE)  # sem a linha
+        self.play(state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo"), self.bond()], **self.LEAVE)
         self.play()
         self.assertEqual(bond_of(self)["intimate"][-1]["line"], "gostou de ser olhado no rosto o tempo todo, e pede de novo")
 
@@ -195,9 +203,23 @@ class IntimateReviewTest(SandboxCase):
         from engine.world import intimate_due
 
         self.play(**self.INTIMATE)
-        self.play(state_changes=[self.entry(fica=True)])  # o depois da mesma cena: nada mudou, e vale
-        self.play(scene={"location": "loc_mata", "present": [PC]})
+        self.play(state_changes=[self.entry(fica=True), self.bond()])  # o depois da mesma cena: nada mudou, e vale
+        self.play(**self.LEAVE)
         self.assertEqual(intimate_due(self.reopen()), {})
+
+    def test_turn_new_warns_while_the_scene_is_open(self):
+        """O 🫂 do turn new avisa, com a cena íntima aberta, que o turno que sai dela traz a revisão (don T000093)."""
+        import contextlib
+        import io
+
+        from engine import cli
+
+        self.play(**self.INTIMATE)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            cli.main(["turn", "new", str(self.c.root), "--input", "me visto e saio"])
+        self.assertIn("A cena íntima com o PC está aberta", buf.getvalue())
+        self.assertIn(f"edges[to={PC}].history", buf.getvalue())  # o vínculo junto
 
     def test_the_line_is_kept_and_only_new_beats_are_asked(self):
         """Pedido do autor (2026-11-12): o Dev gravou as linhas da don no T000079; o Mestre da mesa não pode escrevê-las por
@@ -205,13 +227,12 @@ class IntimateReviewTest(SandboxCase):
         from engine.world import intimate_due
 
         self.play(**self.INTIMATE)
-        self.play(state_changes=[self.entry(line="pede a boca dele")])
+        self.play(state_changes=[self.entry(line="pede a boca dele"), self.bond()])
         self.play(**self.INTIMATE)  # mais um beat depois da revisão
-        self.play(scene={"location": "loc_mata", "present": [PC]})
-        due = intimate_due(self.reopen())["npc_bruno"]
-        self.assertEqual(len(due), 1)  # só o beat novo
-        self.assert_refused("INTIMATE_REWRITE", state_changes=[self.entry(line="outra coisa")])  # set por cima
-        self.play(state_changes=[self.entry("append", line="quer de novo, mais devagar")])
+        due = intimate_due(self.reopen(), now=("?", None))["npc_bruno"]  # a cena aberta, se fechasse agora
+        self.assertEqual(due, {"turns": [due["turns"][-1]], "intimate": True, "bond": True})  # só o beat novo
+        self.assert_refused("INTIMATE_REWRITE", state_changes=[self.entry(line="outra coisa"), self.bond()], **self.LEAVE)  # set por cima
+        self.play(state_changes=[self.entry("append", line="quer de novo, mais devagar"), self.bond()], **self.LEAVE)
         self.assertEqual([e["line"] for e in bond_of(self)["intimate"]], ["pede a boca dele", "quer de novo, mais devagar"])
         self.play(intent={"type": "meta.config"}, player_input="",  # a correção do autor pelo fix passa
                   state_changes=[self.entry(line="pede a boca dele, devagar")])

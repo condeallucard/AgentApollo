@@ -334,16 +334,17 @@ def intimate_reviewed(turn: dict, npc: str, pc: str) -> bool:
     return False
 
 
-def intimate_due(c: Campaign, skip: str | None = None) -> dict[str, list[str]]:
-    """Quem teve cena íntima com o PC na cena anterior dele e não teve o íntimo revisto depois: npc → turnos da cena
-    (rules/social.json#intimate_review). Cena = (dia, lugar) de turno de jogo aplicado, como no attitude_due; só NPC com
-    aresta própria para o PC. ``skip``: o turno que se aplica agora."""
+def intimate_due(c: Campaign, skip: str | None = None, now: tuple | None = None) -> dict[str, dict]:
+    """Quem teve cena íntima com o PC na cena anterior dele sem a revisão depois: npc → {turns: turnos da cena,
+    intimate/bond: True se ainda falta a linha íntima / a do vínculo} (rules/social.json#intimate_review). Cena = (dia,
+    lugar) de turno de jogo aplicado, como no attitude_due; só NPC com aresta própria para o PC. ``skip``: o turno que se
+    aplica agora; ``now``: o (dia, lugar) dele (lugar None = o mesmo), e a cena íntima que ele deixa já fecha nele."""
     pc = c.meta.get("player_character")
     rule = c.universe.rules("social").get("intimate_review") or {}
     flags = set(rule.get("flags") or [])
     if not rule or not flags:
         return {}
-    loc, present, spans, close, reviewed = None, [], [], {}, {}
+    loc, present, spans, close, reviewed, bonded = None, [], [], {}, {}, {}
     for rel in c.listdir("turns"):
         t = c.load(rel)
         if t.get("status") != "applied" or t.get("turn") == skip:
@@ -354,6 +355,8 @@ def intimate_due(c: Campaign, skip: str | None = None) -> dict[str, list[str]]:
             npc = str(s.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
             if str(s.get("file") or "").startswith("relationships/") and intimate_reviewed(t, npc, pc):
                 reviewed[npc] = t["turn"]
+            if str(s.get("file") or "").startswith("relationships/") and bond_reviewed(t, npc, pc):
+                bonded[npc] = t["turn"]
         if ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) or pc not in present:
             continue
         span = ((t.get("clock_after") or {}).get("absolute_day"), loc)
@@ -364,15 +367,18 @@ def intimate_due(c: Campaign, skip: str | None = None) -> dict[str, list[str]]:
             who = set(t.get("content_participants") or []) | set(intent.get("targets") or []) | {intent.get("actor")}
             for npc in who - {pc, None} if pc in who else ():
                 close.setdefault(npc, []).append((span, t["turn"]))
+    if now is not None and spans and spans[-1] != (now[0], now[1] or loc):  # o turno que se aplica sai da cena
+        spans.append((now[0], now[1] or loc))
     if len(spans) < 2:
         return {}
     out = {}
     for npc, seen in close.items():
-        turns = [tid for span, tid in seen if span == spans[-2] and tid > reviewed.get(npc, "")]  # só o que veio depois da revisão
+        last = min(reviewed.get(npc, ""), bonded.get(npc, ""))
+        turns = [tid for span, tid in seen if span == spans[-2] and tid > last]  # só o que veio depois da revisão
         if not turns or (c.character(npc) or {}).get("kind") != "npc":
             continue
         if any(e.get("to") == pc for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or []):
-            out[npc] = turns
+            out[npc] = {"turns": turns, "intimate": reviewed.get(npc, "") < turns[-1], "bond": bonded.get(npc, "") < turns[-1]}
     return out
 
 
@@ -754,7 +760,10 @@ def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[st
     eligible: list[tuple[str, str]] = []
     adv = advance_text(c, npc, st)
     if adv:
-        eligible.append(("avanco", f"avança o próprio plano: {adv}; desfecho incerto = check com a ficha dele, e a falha é revés"))
+        # o que ele decide não se rola (don_asura T000093: o Roland rolou INT para contar os próprios homens)
+        eligible.append(("avanco", f"avança o próprio plano: {adv}; só o incerto no mundo (estrada, gente de fora, prazo) é "
+                                   f"check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria "
+                                   f"gente, a bolsa) é do papel NPC, sem dado"))
     linked = linked_npcs(c, npc)
     if linked:  # quem agiu por último no mundo: o assunto que está andando
         last = {a: e.get("id") or "" for e in ledger for a in e.get("actors") or [] if a in linked}

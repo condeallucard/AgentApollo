@@ -199,12 +199,16 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     pc = c.character(c.meta.get("player_character")) or {}
     inv = pc.get("inventory") or {}
     worn = set((inv.get("equipped") or {}).values())
-    nouns = {i["name"].split()[0].lower() for i in inv.get("carried", []) or []
-             if i.get("name") and ("vestuario" in (i.get("tags") or []) or i.get("id") in worn)}
+    # o substantivo é a 1ª palavra que não é artigo nem número (dante T000159: 'Três conjuntos brancos' casava 'tira três garrafas')
+    lead = {"o", "a", "os", "as", "um", "uma", "uns", "umas", "dois", "duas", "três", "quatro", "cinco", "par", "meia", "meio"}
+    nouns = {next((w for w in i["name"].lower().split() if w not in lead), "") for i in inv.get("carried", []) or []
+             if i.get("name") and ("vestuario" in (i.get("tags") or []) or i.get("id") in worn)} - {""}
     if nouns and text:
         # item que o PC usa por escolha só sai pela ação dele; NPC que tira é evento (NARUTO RPG 53-5)
+        # quem está na cena também é sujeito, com ou sem mentions (don_asura T000101: 'O Erik tira a espada')
+        cast = (turn.get("mentions") or []) + ((turn.get("scene") or {}).get("present") or []) + ((turn.get("intent") or {}).get("targets") or [])
         npcs = {((c.character(m) or {}).get("profile") or {}).get("name", "").split(" ")[0]
-                for m in turn.get("mentions") or [] if m != c.meta.get("player_character")} - {""}
+                for m in cast if m != c.meta.get("player_character")} - {""}
         said = (turn.get("player_input") or "").lower()
         taken = []
         for sent in re.split(r"(?<=[.!?])\s+", prose_lines):

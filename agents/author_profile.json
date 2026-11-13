@@ -7,7 +7,7 @@
     {"id": "pc_conversa", "do": "a fala que o jogador dá sai na boca do PC, em travessão, ao pé da letra, um parágrafo por fala, e a NPC responde; nunca «ele diz que…»", "rule": "policies/narration.md §1"},
     {"id": "npcs_conversam", "do": "os NPCs falam e reagem uns aos outros; fala longa em batidas, com a reação de quem ouve no meio, nunca em bloco", "from": "a voz (profile.voice) e o 🫂 de cada um", "rule": "policies/narration.md §1"},
     {"id": "cabecalho", "do": "o cabeçalho 📍 lugar · 🕰️ dia e período · 📅 agenda no topo de cada turno", "from": "o 🧭 que o turn new e o turn add imprimem", "rule": "policies/narration.md §6"},
-    {"id": "dado_no_ponto", "do": "cada linha do engine (🎲, ⚙️, 💗, 💞, 🌹) entra na narração no ponto da cena em que acontece, uma por linha", "from": "a saída do check, do roll e do turn add"},
+    {"id": "dado_no_ponto", "do": "cada linha do engine (🎲, ⚙️, 💗, 💞, 🌹, 🧠) entra na narração no ponto da cena em que acontece, uma por linha", "from": "a saída do check, do roll e do turn add"},
     {"id": "nome_da_magia", "do": "todo feitiço do PC sai com o nome dito na prosa, estilo anime, no idioma da ficha do PC (padrão inglês, «Fireball»; poder de outra obra, a língua dela: Jujutsu em japonês, o Yhwach em alemão); a sessão zero grava profile.spell_language pela obra do poder", "from": "profile.spell_language do PC e o --nome do cast", "rule": "rules/magic.json#speaking.name_said"},
     {"id": "quilo_e_metro", "do": "medidas em quilo, grama e metro; nunca libra, pé ou polegada"},
     {"id": "nomes_simples", "do": "NPC novo com nome curto, no estilo de Mushoku Tensei e medieval (Paul, Hans, Lisa); nada de sobrenome difícil"},

@@ -169,8 +169,11 @@ def cmd_turn_new(args) -> int:
     from .world import intimate_due
 
     if due := intimate_due(c, skip=tid):  # a cena íntima com o PC fechou: o apply recusa sem a revisão (rules/social.json#intimate_review)
-        text += (f"\n🫂 A cena íntima com o PC fechou: grave neste turno o que cada NPC descobriu com ele; {INTIMATE_HOW} (INTIMATE_STALE):"
-                 + "".join(f"\n   {intimate_hint(c, n, t, tid)}" for n, t in sorted(due.items())))
+        text += (f"\n🫂 A cena íntima com o PC fechou: grave neste turno o que cada NPC descobriu com ele e o vínculo; {INTIMATE_HOW} (INTIMATE_STALE):"
+                 + "".join(f"\n   {intimate_hint(c, n, d, tid)}" for n, d in sorted(due.items())))
+    elif due := intimate_due(c, skip=tid, now=("?", None)):  # aberta: o turno que sai do dia ou do lugar já a revê (don T000093)
+        text += ("\n🫂 A cena íntima com o PC está aberta: se este turno sai do dia ou do lugar, a revisão vai nele (INTIMATE_STALE):"
+                 + "".join(f"\n   {intimate_hint(c, n, d, tid)}" for n, d in sorted(due.items())))
 
     if first := domain_first_scene(c, c.load("scene.json", {}).get("location")):  # recado nº 37 B4
         text += "\n" + first

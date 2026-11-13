@@ -4,6 +4,19 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 154 (Dev, 2026-11-13) · dois achados da don_asura, decididos com o autor pelo pop-up. **T000093/T000094:** (1) o GM
+rolou INT para o Roland contar os próprios homens e decidir se mandava as espadas; a linha `avanco` da iniciativa
+(`engine/world.py`, `social.json#npc_initiative.moves_note`) agora diz que só o incerto no mundo (estrada, gente de fora,
+prazo) é check, e o que o NPC decide e sabe de si é do papel NPC, sem dado. (2) A cena íntima com a Ingrid fechou com o
+vínculo em 1, e o turno que saiu da cena (T000093) não foi cobrado. O `INTIMATE_STALE` agora pede a linha íntima **e** a do
+vínculo (history, change 0 ou ±1), e recusa já o turno que leva o PC a outro dia ou lugar (`intimate_due(now=...)`); o
+`turn new` avisa enquanto a cena está aberta. Nas duas mesas, nada fica pendente. (3) O 🧠 entrou na `dado_no_ponto` do
+`agents/author_profile.json`. **T000101:** o `PC_ITEM` só reconhecia NPC pelos `mentions` (vazios ali); agora soma
+`scene.present` e `intent.targets`, e o substantivo do item pula artigo e número (o falso positivo «Três conjuntos» da
+dante T000159). Medido nos 366 turnos das duas mesas: de 2 disparos para 0, os 2 falsos
+(`IntimateReviewTest` em `test_relationships.py`, `test_pc_worn_item_is_the_players_to_remove`,
+`test_accepted_order_becomes_the_initiative_move`).
+
 Leva 153 (Dev, 2026-11-13) · AC-20261112-02, don_asura T000069: a prosa da Mila («O mamilo, cor de canela torrada, mais
 escuro que a aréola») era a oração da ficha com o número trocado, e o `PORTRAIT_COPY` achava 1 trecho de 5 palavras, porque
 o plural quebrava a igualdade. O `_grams` (`engine/portrait.py`) agora dobra o plural (o «s» final) dos dois lados antes de

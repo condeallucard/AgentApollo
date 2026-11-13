@@ -582,6 +582,14 @@ class NarrationAuditTest(SandboxCase):
         self.assertTrue(self.audit(narrative=took, player_input="tiro a faixa e sigo", mentions=[PC, "npc_bruno"])["PC_ITEM"])
         npc = GOOD.replace("A trilha some", "Bruno desamarrou a faixa dela sem pedir. A trilha some")
         self.assertTrue(self.audit(narrative=npc, player_input="sigo o rastro até a cerca", mentions=[PC, "npc_bruno"])["PC_ITEM"])
+        # don_asura T000101: mentions vazio, o Erik só na cena, e quem tira a espada é ele
+        self.assertTrue(self.audit(narrative=npc, player_input="sigo o rastro até a cerca", mentions=[],
+                                   scene={"present": [PC, "npc_bruno"]})["PC_ITEM"])
+        # dante T000159: o item 'Três conjuntos…' não é 'três', e o vinhateiro que tira três garrafas não tira roupa do PC
+        suits = {"id": "item_trajes", "name": "Três conjuntos brancos", "qty": 1, "weight_kg": 3, "value_copper": 40, "tags": ["vestuario"]}
+        self.play(state_changes=[op("rules", "append", f"entities/characters/{PC}.json", "inventory.carried", suits)])
+        wine = GOOD.replace("A trilha some", "Um velho tira três garrafas do caixote. A trilha some")
+        self.assertTrue(self.audit(narrative=wine, player_input="sigo o rastro até a cerca", mentions=[PC])["PC_ITEM"])
 
     def test_exposed_body_is_narrated_from_the_sheet(self):
         """Achado klein_caelwyn T000067 ('branca e comprida como uma vela'): em turno 'nudez', a prosa usa o corpo gravado

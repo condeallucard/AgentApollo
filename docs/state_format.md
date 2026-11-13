@@ -554,7 +554,7 @@ turno de jogo seguinte, a linha `{"turn", "change", "from", "attitude", "why"}` 
 a traz pronta), com o `set` na `attitude`, subindo um degrau por vez e caindo sem limite (`ATTITUDE_MISMATCH`, `ATTITUDE_JUMP`); persuasão vencida contra ele sobe um
 degrau (`ATTITUDE_CHECK`). A linha vale também como revisão do vínculo, e a atitude que sobe rola o interesse de novo.
 `intimate` (lista `{"turn", "line"}` ou `{"turn", "fica": true}`): o que ela descobriu, passou a pedir ou deixou de gostar com o
-PC; a cena íntima com ele que fecha pede a entrada no turno de jogo seguinte (`INTIMATE_STALE`, sem linha nem fica
+PC; o turno que fecha a cena íntima com ele pede a entrada e a linha do vínculo (`INTIMATE_STALE`, sem linha nem fica
 `INTIMATE_LINE`; o `turn new` a traz pronta; só cresce, `INTIMATE_REWRITE`), e o 🫂 mostra o `profile.intimate` e as últimas (`rules/social.json#intimate_review`).
 `romance: true` e `conjuge` exigem os dois lados adultos (política de
 conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
