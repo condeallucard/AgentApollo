@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import unittest
+from unittest import mock
 
 from support import PC, START_DAY, SandboxCase, character, create, op
 
@@ -971,6 +972,21 @@ class ScheduledHourTest(SandboxCase):
         self.reopen().write_now("agent_state/world.json", ws)
         self.play(time={"advance_minutes": DAY})  # a vila fica em Roa: Bruno está lá
         self.assertEqual(len(self.council_events()), 1)
+
+    def test_the_scheduled_that_the_road_cannot_bring_in_time_is_refused(self):
+        """Achado don_asura AC-20261112-03: a comitiva da rainha marcada para esta noite em Ars, e o mesmo turno deixou a
+        ficha dela a 4 dias de estrada. Bruno (vila, em Roa) a 12 dias de Ars: amanhã é recusado; daqui a 12 dias, vale."""
+        envoy = {"type": "social", "summary": "Bruno chega a Ars", "location": "loc_ars", "importance": 4, "actors": ["npc_bruno"]}
+        self.assert_refused("SCHEDULE_UNREACHABLE", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
+            {"id": "SCH0009", "day": self.reopen().today() + 1, "status": "pending", "description": "Bruno em Ars", "event": envoy})])
+        self.schedule(day=self.reopen().today() + 12, event=envoy)
+        self.assertEqual(self.sched()["status"], "pending")
+        ws = self.load("agent_state/world.json")  # meia hora de caminho no mesmo dia não é recusa
+        ws["scheduled"] = [x for x in ws["scheduled"] if x["id"] != "SCH0009"]
+        self.reopen().write_now("agent_state/world.json", ws)
+        with mock.patch("engine.turns._route", return_value={"days": 0.02}):
+            self.schedule(day=self.reopen().today(), event=envoy)
+        self.assertEqual(self.sched()["status"], "pending")
 
     def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
         self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",

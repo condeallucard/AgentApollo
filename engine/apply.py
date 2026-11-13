@@ -36,7 +36,7 @@ from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_
 from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_consequence_lines,
                                check_desire, check_desire_body, check_interest, check_taste_word, check_temperament, check_temperament_lines)
-from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
+from .apply_npc import (_appeared_before, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
@@ -273,6 +273,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_fame_due(c, turn, rep, original_docs)  # antes do tick: o rumor que chega neste turno ainda não deve nada
     _check_event_scene(c, turn, rep)  # antes do _apply_scene: compara com a cena de antes do turno
     _check_arrivals(c, turn, rep)
+    _check_schedule_reach(c, turn, rep)
     _check_private_scene(c, turn, rep)  # antes do _apply_scene: quem entra é o que não estava na cena de antes
     relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     _check_bond_review(c, turn, rep)  # depois da cena: quem está nela no fim do turno (rules/social.json#bond_review)

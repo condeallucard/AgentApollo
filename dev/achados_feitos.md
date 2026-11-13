@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 152 (Dev, 2026-11-13) · AC-20261112-03, don_asura: o autor mandou a comitiva da rainha chegar a Ars na noite do dia 8,
+e o mesmo turno (T000064, Mestre Grok) agendou a chegada (SCH0007) e deixou a ficha da Isolde nas Terras Bluewolf, a 4 dias
+de estrada. O apply aceitou as duas coisas, e na virada do dia o `_fire_scheduled` daria a chegada por «não aconteceu».
+O Mestre ao vivo pôs a comitiva na ala no T000083 (E000123 cumpre o SCH0007). Agora o turno que grava um agendado ou muda
+de lugar a ficha de um ator dele é recusado quando a rota (`routes` dos locais da cadeia ou `rules/travel.json#routes`)
+leva mais dias inteiros do que faltam (`SCHEDULE_UNREACHABLE`, `_check_schedule_reach` em `engine/apply_npc.py`). A
+recusa diz as duas saídas: a ficha vai para onde a pessoa está, ou o agendado vai para o dia em que a rota a traz. Fração
+de dia no mesmo dia vale (a Beatriz está a 0,02 dia da ala). Medido nas mesas: nenhum agendado pendente cai na regra
+(`test_the_scheduled_that_the_road_cannot_bring_in_time_is_refused`).
+
 Leva 151 (Dev, 2026-11-13) · revisão do Claude do piloto cego 2 do Codex (base `2d55c179`, 13 mensagens, Mestre trocado
 depois da 10, auditor independente; evidência na tag `arquivo/piloto-cego-2`). Dos três registros PC2-20261112, decididos
 com o autor pelo pop-up: **01** (o repouso leve sem duração) ganha `light_rest_minutes: 60` em `magic.json#recovery`

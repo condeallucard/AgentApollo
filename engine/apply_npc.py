@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import math
 import re
 
 from . import rules as R
@@ -397,6 +398,39 @@ def _check_arrivals(c: Campaign, turn: dict, rep: Report) -> None:
                                             f"carrega: o mundo só o traz com schedule <dia|+N> \"…\" --at <período> --actors … "
                                             f"(o PC sabendo: --agenda)")
             return
+
+
+def _check_schedule_reach(c: Campaign, turn: dict, rep: Report) -> None:
+    """Agendado com quem a rota não traz a tempo: a ficha longe do local do evento, a mais dias de estrada do que faltam
+    (achado don_asura AC-20261112-03: a comitiva da rainha marcada para esta noite em Ars, e o mesmo turno pôs a ficha
+    dela nas Terras Bluewolf, a 4 dias; na virada o _fire_scheduled a daria por 'não aconteceu'). Só o que o turno toca:
+    o agendado gravado ou a ficha que muda de lugar."""
+    from .turns import _route
+
+    ops = turn.get("state_changes") or []
+    scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled") for o in ops)
+    moved = {o.get("file") for o in ops if o.get("path") == "location" or o.get("op") == "create"}
+    today = int((turn.get("clock_before") or {}).get("absolute_day") or c.load("world/clock.json", {}).get("absolute_day") or 0)
+    pc = c.meta.get("player_character")
+    for s in c.load("agent_state/world.json", {}).get("scheduled") or []:
+        ev = s.get("event") or {}
+        loc = ev.get("location")
+        if s.get("status") not in ("pending", "due") or not loc or ev.get("type") == "travel":
+            continue
+        for a in ev.get("actors") or []:
+            where = (c.character(a) or {}).get("location") if a != pc else None
+            if not where or not (scheduled or c.character_path(a) in moved):
+                continue
+            here, there = c.location_chain(where), c.location_chain(loc)
+            if loc in here or where in there:
+                continue
+            legs = [float(r["days"]) for x in here for y in there if (r := _route(c, x, y)) and r.get("days") is not None]
+            left = int(s.get("day", today)) - today
+            if legs and math.floor(min(legs)) > left:  # dia inteiro de estrada além do que falta: meia hora no mesmo dia vale (Beatriz, 0,02)
+                rep.error("SCHEDULE_UNREACHABLE", f"{s.get('id')} ({(s.get('description') or '')[:80]}) é em {left} dia(s) em "
+                          f"{loc}, e {a} está em {where}, a {min(legs):g} dia(s) de estrada: se já vem a caminho, a ficha vai "
+                          f"para onde está agora (op set {c.character_path(a)} location <local no caminho ou o do evento>); "
+                          f"se ainda não saiu, o agendado vai para o dia em que a rota o traz (dia {today + math.ceil(min(legs))})")
 
 
 def _offstage_line(c: Campaign, n: int, limit: int) -> str:
