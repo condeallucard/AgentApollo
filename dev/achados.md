@@ -103,3 +103,49 @@ melhora, e o que isso faz em dano, CA ou durabilidade, sai da cabeça dele.
 **Para decidir com o autor:** se vale uma escala de grau de item (quantos graus, o que cada um dá, de onde vem no cânone de
 Tensura e de MT) ou se o `effect` em texto basta. Medir antes quantos itens das mesas teriam grau. Não inventar a escala
 sem pesquisar o cânone antes (Tensura gradua os itens; buscar a escala na fonte, não de memória).
+
+### PC2-20261112-01 · [DEV] SISTEMA_RASO · duração do repouso leve depende de adjudicação
+
+2026-11-12 · piloto_cego_2, mensagens 6–7, T000010/TR0001 e T000012 · base congelada `2d55c179`.
+**Observado:** o jogador perguntou quantas horas recuperariam os 25% de mana. O Mestre declarou que a regra só fixa
+o percentual e gravou uma regra de mesa de 60 minutos contínuos; depois aplicou 100 minutos de exame, refeição e
+repouso, creditando 375 de mana apenas pela hora de repouso. O auditor confirmou a distinção: percentual da base,
+duração da TR0001. A aplicação foi coerente; não houve recuperação concedida pelo teste falho anterior.
+**Esperado:** a duração ou sua fonte deve ser consultável antes de comprometer mana e prazos. É lacuna temporal
+estreita, não ausência de sistema de recuperação nem evidência de que 60 minutos seja o valor ideal.
+**Menor recomendação:** fixar ou apontar a duração na regra de recuperação já existente, com decisão do autor e fonte;
+não criar comando ou subsistema novo. A adjudicação legítima deste episódio fica preservada; nenhuma regra foi corrigida.
+**Deduplicação:** buscados descanso leve, repouso, recuperação, mana e hora nos abertos e resolvidos; o teto de absorção
+de um poder externo é assunto distinto. Arquivos: `universes/mushoku_tensei/rules/magic.json#recovery`, condução do repouso.
+
+### PC2-20261112-02 · [Design] INCOERÊNCIA · resumo testemunhado mistura percepções de locais diferentes
+
+2026-11-12 · piloto_cego_2, mensagens 5 e 12, T000009/E000029 e T000019/E000073 · auditoria independente.
+**Observado:** Marta recebeu K0099 como testemunho certo, incluindo conversa anterior com Greta/Kurt e a finalidade
+privada de examinar a folha, embora presenciasse apenas o pedido da taverna. Bram recebeu K0231 com a referência à
+folha privada porque o evento do esboço juntou o que só Hugo sabia à parte mostrada ao artesão. Foram duas ocorrências;
+não houve uso narrativo observado desse saber nem revelação da verdade central do mistério.
+**Esperado:** testemunho registra só o que aquela testemunha percebe ou recebe por relato; conhecer o esboço não dá
+acesso ao material privado guardado junto dele.
+**Menor recomendação:** separar eventos por conjunto de percepções, ou usar o `public_summary` existente para a parte
+visível. Não criar outro sistema de conhecimento. **Não reabre o conserto de 06/10:** a cópia automática e a opção de
+resumo público já foram tratadas no Dev; estes são novos casos de condução que não usaram essa separação, inclusive
+entre locais, fora da situação original de dedução/segredo explícito. Nenhum conhecimento foi retificado nesta leva.
+**Deduplicação:** buscados testemunha, resumo, conhecimento e public_summary nos dois arquivos de achados, também no
+main corrente. Arquivos: `gm/turn.md`, `gm/knowledge.md`, `docs/state_format.md` (eventos e testemunho).
+
+### PC2-20261112-03 · [Design] BUROCRACIA · criação excedeu o limiar medido do piloto
+
+2026-11-12 · piloto_cego_2, sessão zero, T000001–T000003 · 13 mensagens de jogo, parada solicitada pelo autor.
+**Observado:** a criação válida consumiu 40 comandos executados e 259,353 KiB de texto retornado por ferramentas.
+O jogo consumiu 186 comandos e 547,229 KiB: médias de 14,308 comandos e 42,095 KiB por mensagem. Razões da criação:
+2,796× e 6,161×, acima do limiar de 2× definido para esta leva. Houve 32 diagnósticos de recusa na criação, que não
+equivalem a 32 comandos recusados. Três comandos condicionais não executados foram retirados da contagem geral.
+**Esperado:** medir criação separadamente e reduzir as tentativas evitáveis sem retirar os dados necessários da mesa.
+KB é proxy uniforme do texto registrado, incluindo envelopes e truncamentos visíveis; não mede atenção ou raciocínio.
+**Menor recomendação:** conferir os exemplos/moldes vigentes antes do primeiro lote e só aplicar após aceite do lote;
+medir a economia dessa condução antes de mudar o contrato. Não se propõe afrouxar retratos, bolsa de NPC ou outras
+guardas já decididas, nem se promete eliminar todo o custo inerente de criar PC, mundo e elenco.
+**Deduplicação:** conferidas criação/sessão zero/BUROCRACIA nos abertos e resolvidos. O antigo limite de tamanho do
+turno e sua divisão em três etapas permanecem resolvidos; o achado é esta medição de custo, sem mudança de estrutura.
+Arquivos: `.agents/skills/rpg-start-campaign/SKILL.md`, `gm/character_creation.md` (sequência e referências existentes).
