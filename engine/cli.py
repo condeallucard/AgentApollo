@@ -156,7 +156,12 @@ def cmd_turn_new(args) -> int:
 
     if tree := tree_line(c, c.load("scene.json", {}).get("present") or []):  # o papel NPC decide com o laço (plano Tensura §2)
         text += "\n" + tree
-    from .world import domain_first_scene
+    from .apply_sheet import ATTITUDE_HOW, attitude_hint
+    from .world import attitude_due, domain_first_scene
+
+    if due := attitude_due(c, skip=tid):  # a cena do contato fechou: o apply recusa sem a revisão (rules/social.json#attitude_review)
+        text += (f"\n🫂 A cena do contato fechou: reveja neste turno o que cada NPC acha do PC; {ATTITUDE_HOW} (ATTITUDE_STALE):"
+                 + "".join(f"\n   {attitude_hint(c, n, d, tid)}" for n, d in sorted(due.items())))
 
     if first := domain_first_scene(c, c.load("scene.json", {}).get("location")):  # recado nº 37 B4
         text += "\n" + first

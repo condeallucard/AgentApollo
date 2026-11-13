@@ -37,7 +37,8 @@ class RelationshipTest(SandboxCase):
         self.play(intent={"type": "social.talk", "targets": ["npc_bruno"]}, state_changes=[
             op("npc:npc_bruno", "inc", BRUNO_REL, f"edges[to={PC}].bond", 1),
             op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "friendly"),
-            op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T000002", "change": 1, "why": "ela ajudou"})],
+            op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T000002", "change": 1, "from": "neutral", "attitude": "friendly",
+                                                                                 "why": "ela ajudou"})],
                   narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
         self.reopen()
         edge = bond_of(self)
@@ -81,6 +82,84 @@ class RelationshipTest(SandboxCase):
         self.play(state_changes=[op("npc:npc_bruno", "append", BRUNO_REL, "edges",  # outra pessoa, mesma ficha: passa
                                     {"to": "npc_carla", "bond": 1, "attitude": "neutral", "romance": False, "history": []})])
         self.assertEqual(bond_of(self, to="npc_carla")["bond"], 1)
+
+
+class AttitudeReviewTest(SandboxCase):
+    """rules/social.json#attitude_review (decisão do autor, 2026-11-12; achado don_asura T000068): o que a NPC acha do PC é
+    revisto quando a cena do contato fecha, pela conduta dele ou pelo check social vencido. A Vivienne admitiu a espionagem e a
+    Cassandra recebeu as perguntas do herdeiro, e as duas arestas ficaram onde estavam (4 cenas de dia e lugar nunca chegavam)."""
+
+    review_attitudes = True
+    REACT = {"npc": "npc_bruno", "decision": "ouve o recado do PC e responde amanhã", "uses_knowledge": []}
+
+    def contact(self):  # o recado: Bruno fora da cena reage ao que o PC fez, sem ser por iniciativa
+        self.play(intent={"type": "social.talk"}, scene={"location": "loc_vila", "present": [PC]}, npc_decisions=[self.REACT])
+
+    def line(self, was, now, change=0):
+        return op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history",
+                  {"turn": "T", "change": change, "from": was, "attitude": now, "why": "o recado foi franco"})
+
+    def test_closed_contact_refuses_until_reviewed(self):
+        self.contact()
+        self.play()  # a mesma cena: o contato segue aberto
+        self.play(scene={"location": "loc_mata", "present": [PC]})  # o PC sai: a cena fecha neste turno
+        from engine.world import attitude_due
+
+        self.assertEqual(sorted(attitude_due(self.reopen())), ["npc_bruno"])
+        codes = self.assert_refused("ATTITUDE_STALE")
+        self.play(state_changes=[self.line("neutral", "neutral")])  # fica, com o porquê: vale também como revisão do vínculo
+        self.play()
+        self.assertIn("ATTITUDE_STALE", codes)
+        self.assertEqual(bond_of(self)["history"][-1]["attitude"], "neutral")
+
+    def test_presence_alone_is_not_contact(self):
+        from engine.world import attitude_due
+
+        self.play(intent={"type": "social.talk"}, scene={"location": "loc_vila", "present": [PC, "npc_bruno"]},
+                  npc_decisions=[dict(self.REACT, decision="serve a mesa", initiative=True)])
+        self.play(scene={"location": "loc_mata", "present": [PC]})
+        self.assertEqual(attitude_due(self.reopen()), {})
+
+    def test_the_line_matches_the_edge_and_moves_one_step(self):
+        self.contact()
+        self.play(scene={"location": "loc_mata", "present": [PC]})
+        self.assert_refused("ATTITUDE_MISMATCH", state_changes=[self.line("neutral", "friendly")])  # sem o set
+        self.assert_refused("ATTITUDE_MISMATCH", state_changes=[  # o set sem a linha com from e attitude
+            op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "friendly"),
+            op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "x"})])
+        self.assert_refused("ATTITUDE_JUMP", state_changes=[
+            op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "devoted"), self.line("neutral", "devoted")])
+        self.play(state_changes=[op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "friendly"),
+                                 self.line("neutral", "friendly")])
+        self.assertEqual(bond_of(self)["attitude"], "friendly")
+        self.play(state_changes=[op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].attitude", "hostile"),  # a traição: cai de uma vez
+                                 self.line("friendly", "hostile")])
+        self.assertEqual(bond_of(self)["attitude"], "hostile")
+
+    def test_a_won_persuasion_moves_one_step_up(self):
+        from engine.errors import Report
+        from engine.apply_sheet import _check_attitude_steps
+
+        before = self.load(BRUNO_REL)
+        won = {"actor": PC, "vs": "npc_bruno", "skill": "persuasao", "degree": "success"}
+        turn = {"turn": "T999999", "rolls": [won]}
+
+        def codes(now, roll=won):
+            after = __import__("copy").deepcopy(before)
+            edge = next(e for e in after["edges"] if e["to"] == PC)
+            edge["attitude"] = now
+            edge["history"].append({"turn": "T999999", "change": 0, "from": "neutral", "attitude": now, "why": "x"})
+            rep = Report()
+            _check_attitude_steps(self.reopen(), rep, BRUNO_REL, before, after, dict(turn, rolls=[roll]))
+            return [e["code"] for e in rep.errors]
+
+        self.assertEqual(codes("neutral"), ["ATTITUDE_CHECK"])  # venceu e ficou: recusa
+        self.assertEqual(codes("cold"), ["ATTITUDE_CHECK"])
+        self.assertEqual(codes("friendly"), [])
+        self.assertEqual(codes("neutral", dict(won, degree="failure")), [])  # perdeu: a conduta decide
+        self.assertEqual(codes("neutral", dict(won, skill="enganacao")), [])  # a mentira acreditada não é opinião
+        self.assertEqual(codes("neutral", dict(won, skill="intimidacao")), ["ATTITUDE_CHECK"])  # move, para onde a ficha disser
+        self.assertEqual(codes("cold", dict(won, skill="intimidacao")), [])
 
 
 class RomancePolicyTest(SandboxCase):

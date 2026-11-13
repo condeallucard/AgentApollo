@@ -264,6 +264,81 @@ def bond_scenes(c: Campaign, npcs: set[str] | None = None) -> dict[str, dict]:
     return {npc: dict(b, scenes=len(b["scenes"])) for npc, b in out.items()}
 
 
+def attitude_reviewed(turn: dict, npc: str, pc: str) -> bool:
+    """O turno revê a atitude do NPC com o PC: linha em history da aresta dele para o PC com 'attitude'
+    (rules/social.json#attitude_review)."""
+    return any(s.get("file") == f"relationships/{npc}.json" and f"to={pc}]" in str(s.get("path") or "")
+               and str(s.get("path")).endswith(".history") and isinstance(s.get("value"), dict) and "attitude" in s["value"]
+               for s in turn.get("state_changes") or [])
+
+
+def attitude_due(c: Campaign, skip: str | None = None) -> dict[str, dict]:
+    """Quem teve contato com o PC na cena anterior dele e não teve a atitude revista depois (rules/social.json#attitude_review).
+    Cena = (dia, lugar) de turno de jogo aplicado, como o bond_scenes; contato = decidir na cena com o PC pela stance ou sob
+    check social do PC, ou reagir de fora ao que ele fez, sem ser por iniciativa (o recado que chega). A cena anterior fecha quando o PC está noutro dia ou lugar: a revisão vem no turno de
+    jogo seguinte. Só NPC com aresta própria para o PC, fora o patrono. ``skip``: o turno que se aplica agora."""
+    pc = c.meta.get("player_character")
+    patron = ((c.meta.get("config") or {}).get("patron") or {}).get("id")
+    moves = (c.universe.rules("social").get("attitude_review") or {}).get("check_moves") or {}
+    loc, present, spans, contact, reviewed = None, [], [], {}, {}
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") != "applied" or t.get("turn") == skip:
+            continue
+        scene = t.get("scene") or {}
+        loc, present = scene.get("location", loc), scene.get("present", present) or []
+        for s in t.get("state_changes") or []:
+            npc = str(s.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+            if str(s.get("file") or "").startswith("relationships/") and attitude_reviewed(t, npc, pc):
+                reviewed[npc] = t["turn"]
+        if ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) or pc not in present:
+            continue
+        span = ((t.get("clock_after") or {}).get("absolute_day"), loc)
+        if not spans or spans[-1] != span:
+            spans.append(span)
+        # contato: na cena, a decisão movida pela stance ou o check social do PC contra ela; de fora, a reação ao que ele fez
+        # (o recado). Só decidir na sala não conta: na dante, 207 revisões em 166 turnos, 16 numa assembleia (leva 149)
+        checked = {r.get("vs") for r in t.get("rolls") or [] if r.get("actor") == pc and r.get("skill") in moves}
+        here = {d.get("npc") for d in t.get("npc_decisions") or []
+                if (d.get("npc") in present and (d.get("stance") or d.get("npc") in checked))
+                or (d.get("npc") not in present and not d.get("initiative"))}
+        for npc in here - {pc, patron, None}:
+            contact.setdefault(npc, []).append((span, t["turn"]))
+    if len(spans) < 2:
+        return {}
+    prev, out = spans[-2], {}
+    for npc, seen in contact.items():
+        turns = [tid for span, tid in seen if span == prev]
+        if not turns or reviewed.get(npc, "") > turns[-1] or (c.character(npc) or {}).get("kind") != "npc":
+            continue
+        edge = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), None)
+        if edge is not None:
+            out[npc] = {"attitude": edge.get("attitude") or "neutral", "turns": turns, "since": reviewed.get(npc)}
+    return out
+
+
+def attitude_checks(c: Campaign, npc: str, since: str | None, turn: dict | None = None, only: set | None = None) -> list[dict]:
+    """Os checks sociais vencidos pelo PC contra o NPC depois da última revisão da atitude (ou, sem revisão ainda, só nos
+    turnos ``only``: o contato da cena que fechou), contando o turno que se aplica (rules/social.json#attitude_review)."""
+    pc, moves = c.meta.get("player_character"), (c.universe.rules("social").get("attitude_review") or {}).get("check_moves") or {}
+    won = ("success", "critical_success", "auto_success")
+    tid = (turn or {}).get("turn")
+    turns = [t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied" and t.get("turn") != tid]
+    turns += [turn] if turn else []
+    keep = (lambda x: x in only) if only is not None else (lambda x: str(x or "") > str(since or ""))
+    return [dict(r, turn=t.get("turn")) for t in turns if keep(t.get("turn")) for r in t.get("rolls") or []
+            if r.get("actor") == pc and r.get("vs") == npc and r.get("skill") in moves and r.get("degree") in won]
+
+
+def attitude_rose_since(c: Campaign, npc: str, since: str | None) -> bool:
+    """A atitude do NPC com o PC subiu numa revisão depois do turno ``since`` (o do último dado do interesse)."""
+    pc, order = c.meta.get("player_character"), list(c.universe.rules("social").get("attitudes") or [])
+    edge = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), None)
+    return any(isinstance(h, dict) and str(h.get("turn") or "") > str(since or "") and h.get("attitude") in order
+               and h.get("from") in order and order.index(h["attitude"]) > order.index(h["from"])
+               for h in (edge or {}).get("history") or [])
+
+
 def bond_label(c: Campaign, bond) -> str:
     """O nível com o nome (rules/social.json#bond_levels)."""
     name = (c.universe.rules("social").get("bond_levels") or {}).get(str(bond))

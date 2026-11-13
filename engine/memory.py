@@ -152,6 +152,10 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             bits = ([seen] if seen else []) + [f"{w} {stance[k]}" for k, w in (("admira", "admira"), ("nao_suporta", "não suporta"),
                                                                               ("teme", "teme")) if stance.get(k)]
             bits += [f"{k} {traj[k]}" for k in ("procura", "evita", "oferece") if str(traj.get(k) or "").strip()]
+            att = next((e.get("attitude") for e in (c.load(f"relationships/{cid}.json", {}) or {}).get("edges") or []
+                        if e.get("to") == pc and e.get("attitude")), None)
+            if att:  # o que ela acha dele, revisto no contato (rules/social.json#attitude_review)
+                bits.insert(0, f"atitude {att}")
             b = bonds.get(cid)
             if b:  # o nível e a idade da revisão (rules/social.json#bond_review; achado dante T000225: o 🫂 só dava os laços entre eles)
                 due = review_at and b["scenes"] >= review_at

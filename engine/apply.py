@@ -40,7 +40,7 @@ from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_bond_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -276,6 +276,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_private_scene(c, turn, rep)  # antes do _apply_scene: quem entra é o que não estava na cena de antes
     relabeled = _apply_scene(c, turn, relevant, rep)  # antes do tick: quem está em cena decide "em cena" × "fora de cena"
     _check_bond_review(c, turn, rep)  # depois da cena: quem está nela no fim do turno (rules/social.json#bond_review)
+    _check_attitude_review(c, turn, rep)  # a cena do contato que fechou (rules/social.json#attitude_review)
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
@@ -642,6 +643,7 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
         if rel.startswith("relationships/") and before is not None and isinstance(after, dict) \
                 and not intent_type.startswith(("creation.", "time.", "meta.retcon")):
             _check_bond_steps(c, rep, rel, before, after)
+            _check_attitude_steps(c, rep, rel, before, after, turn)
         if rel.startswith("relationships/") and intent_type.startswith("time.") and isinstance(after, dict):
             old_edges = {e.get("to"): e.get("bond", 0) for e in (before or {}).get("edges", [])}
             for e in after.get("edges", []):

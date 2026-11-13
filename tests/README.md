@@ -30,7 +30,7 @@ essa pasta, nunca o `%TEMP%` inteiro.
 | Dados verificáveis | `test_dice_integrity.py` | `ROLL_UNVERIFIED`, `ROLL_MATH`, `ROLL_DEGREE`, pool conferido, `tools/roll` |
 | Inventário e dinheiro | `test_inventory.py` | compra atômica, quantidade, equipar, remover, sobrecarga, dinheiro ≥ 0 |
 | Só o grupo tem saldo | `test_npc_purse.py` | money só no PC e em quem divide a bolsa (`economy.json#npc_money`); crédito em NPC sem money recusado (`NPC_NO_PURSE`); entrar e sair da bolsa por `bolsa:` |
-| Relações | `test_relationships.py` | vínculo 0–5, `BOND_IN_SKIP`, NPC só nas próprias relações, política de romance |
+| Relações | `test_relationships.py` | vínculo 0–5, `BOND_IN_SKIP`, NPC só nas próprias relações, política de romance; a atitude revista quando a cena do contato fecha (`ATTITUDE_STALE`, a linha com from e attitude, sobe um por vez, persuasão vencida sobe um) |
 | Interesse, stance e trajetória | `test_npc_interest.py` | o dado do interesse pelo CAR do PC e a leitura (`social.json#npc_interest`), `INTEREST_ROLL_OVERRIDE`, `INTEREST_NO_TRAJECTORY`, `STANCE_*`, `dramatica` com o PC, `TRAJECTORY_SHAPE`, `TRAJECTORY_DUE`, `NPC_NO_TOPICS` no uso |
 | Raça pela demografia | `test_races.py` | raça concreta (`RACE_NOT_CONCRETE`), dita na prosa da apresentação (`RACE_NOT_NARRATED`), o dado da demografia do lugar com filtros, `adult_venue` (`CHILDLIKE_IN_ADULT_VENUE`) |
 | Conhecimento individual | `test_knowledge.py` | próprio ∪ região ∪ facção; segue o local; testemunhas aprendem; `NPC_UNKNOWN_KNOWLEDGE`, `NPC_DID_NOT_PERCEIVE`, `EARTH_KNOWLEDGE`, `RETRACT_RETCON_ONLY`, 1 reencarnado |

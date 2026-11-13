@@ -546,10 +546,16 @@ def interest_ops(c: Campaign, turn: dict) -> None:
     from .apply_narrative import author_overrides
     from .oracle import interest_roll
 
+    from .dice import read_log
+    from .world import attitude_rose_since
+
     pc = c.meta.get("player_character")
     present = list(dict.fromkeys((c.load("scene.json", {}).get("present") or []) + ((turn.get("scene") or {}).get("present") or [])))
     if pc not in present:
         return
+    # a de fora da cena cuja atitude subiu depois do último dado (o recado; rules/social.json#attitude_review, leva 149)
+    log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "interest"}
+    present += [n for n, r in log.items() if n not in present and attitude_rose_since(c, n, r.get("rolled_in"))]
     ops, mine = turn.setdefault("state_changes", []), None
     for npc in present:
         ch, rel = c.character(npc), f"entities/characters/{npc}.json"
@@ -579,7 +585,8 @@ def interest_lines(c: Campaign, turn: dict) -> list[str]:
             o.get("op") == "create" or o.get("path") == "profile.pc_interest") else None
         if r:
             frac = f", fração {r['exceptional_fraction']}" if r.get("exceptional_fraction") else ""
-            again = f"o vínculo subiu a {r['bond']}, rola de novo (era {r['before']}); " if r.get("before") else ""
+            again = (f"a atitude subiu, rola de novo (era {r['before']}); " if r.get("by") == "atitude" else
+                     f"o vínculo subiu a {r['bond']}, rola de novo (era {r['before']}); ") if r.get("before") else ""
             kept = f" (o dado deu {r['rolled']}; o interesse não desce)" if r.get("rolled", r["reading"]) != r["reading"] else ""
             obs = f"; {rule['obsession']['line']}" if r["reading"] == "quer" and obsession_roll(c, r) and rule.get("obsession") else ""
             out.append(f"💞 {npc}: interesse pelo PC ({again}CAR {r['car']}, {r['likelihood']} {r['chance']}%{frac}), d100 {r['total']} → "

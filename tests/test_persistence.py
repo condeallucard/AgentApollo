@@ -402,7 +402,7 @@ class SessionTest(SandboxCase):
         `retomar` caía com AttributeError no session_review. A lista com a aresta para o PC é revisão como o append."""
         rel = "relationships/npc_bruno.json"
         edge = {"to": PC, "bond": 1, "attitude": "friendly", "romance": False, "wants": "o poço limpo", "wound": "", "last_scene": None,
-                "history": [{"turn": "T", "change": 1, "why": "o poço"}]}
+                "history": [{"turn": "T", "change": 1, "from": "neutral", "attitude": "friendly", "why": "o poço"}]}
         self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "ajuda Ana no poço", "uses_knowledge": [], "perceived": []}],
                   state_changes=[op("npc:npc_bruno", "set", rel, "edges", [edge])])
         self.assertEqual(memory.session_review(self.reopen())["bonds"], [])

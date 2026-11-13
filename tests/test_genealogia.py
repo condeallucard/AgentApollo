@@ -92,10 +92,13 @@ class NameTest(SandboxCase):
 
     def test_the_bond_is_loyalty(self):
         self.play(state_changes=self.name_bruno(), npc_decisions=[yes("npc_bruno")])
-        hostile = op("npc:npc_bruno", "set", "relationships/npc_bruno.json", f"edges[to={PC}].attitude", "hostile")
-        self.assert_refused("GENEALOGY_BETRAYAL", state_changes=[hostile])
+        rel = "relationships/npc_bruno.json"
+        hostile = op("npc:npc_bruno", "set", rel, f"edges[to={PC}].attitude", "hostile")
+        why = op("npc:npc_bruno", "append", rel, f"edges[to={PC}].history",  # rules/social.json#attitude_review (leva 149)
+                 {"turn": "T", "change": 0, "from": "neutral", "attitude": "hostile", "why": "traição"})
+        self.assert_refused("GENEALOGY_BETRAYAL", state_changes=[hostile, why])
         self.play(state_changes=[op("world", "set", GEN, "named", []),
-                                 op("rules", "remove", F("npc_bruno"), "abilities.traits", match={"id": "nome_de_ana"}), hostile])
+                                 op("rules", "remove", F("npc_bruno"), "abilities.traits", match={"id": "nome_de_ana"}), hostile, why])
 
 
 if __name__ == "__main__":

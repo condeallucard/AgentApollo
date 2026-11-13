@@ -214,6 +214,7 @@ class SandboxCase(unittest.TestCase):
     strict_rolls = False  # o fixture narra "Ação de teste." antes de rolar: só o teste do ROLLS_UNSHOWN liga a recusa
     review_wants = False  # os NPCs do fixture decidem sem --checked: só o teste do NPC_WANTS_UNCHECKED liga a recusa
     review_bonds = False  # o Bruno do fixture anda com a Ana sem revisão de vínculo: só o teste do BOND_STALE liga a recusa
+    review_attitudes = False  # e sem revisão de atitude: só o teste do ATTITUDE_STALE liga a recusa (e a linha do turn new)
     # o dado do temperamento soma ops ao turn new e gasta o rng fixo dos testes: só os testes dele o ligam (recado nº 38 D)
     roll_temperament = False
 
@@ -225,6 +226,7 @@ class SandboxCase(unittest.TestCase):
         patches = ([] if self.strict_rolls else [("engine.apply.unseen_rolls", [])]) + \
             ([] if self.review_wants else [("engine.apply_npc.wants_review", None), ("engine.memory.wants_review", None)]) + \
             ([] if self.review_bonds else [("engine.apply._check_bond_review", None)]) + \
+            ([] if self.review_attitudes else [("engine.world.attitude_due", {})]) + \
             ([] if self.roll_temperament else [("engine.turns.temperament_ops", None), ("engine.turns._temperament_new", None)])
         for target, value in patches:
             patcher = mock.patch(target, return_value=value)

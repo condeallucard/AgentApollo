@@ -4,6 +4,17 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 149 (Dev, 2026-11-12) · AC-20261112-01, achado do autor na don_asura (T000062–T000068): a Vivienne admitiu a
+espionagem e a Cassandra recebeu as perguntas do herdeiro, e as duas arestas ficaram onde estavam, porque o `BOND_STALE` pede
+4 cenas de dia e lugar e nada revia a atitude. Decisão do autor (pop-up): a atitude da aresta (hostile → devoted), separada do
+vínculo, é revista quando a cena do contato fecha. Contato é a decisão pela stance, o check social do PC contra ela ou a
+reação de fora ao que ele fez. A revisão vem no turno de jogo seguinte (`ATTITUDE_STALE`, e o `turn new` traz a linha
+pronta): `{turn, change, from, attitude, why}` em history, com o set, subindo um degrau por vez e caindo sem limite (`ATTITUDE_MISMATCH`, `ATTITUDE_JUMP`). Persuasão
+vencida sobe um degrau, intimidação move um (`ATTITUDE_CHECK`). A linha vale também como revisão do vínculo, e a atitude
+que sobe rola o interesse de novo, também de quem está fora da cena (`rules/social.json#attitude_review`, `AttitudeReviewTest`
+em `tests/test_relationships.py`, `test_the_attitude_that_rises_rolls_again_even_off_scene`). Medido cumprindo a regra: dante
+80 revisões em 166 turnos de jogo, don 28 em 40. Contar toda decisão em cena dava 207 na dante, 16 numa assembleia.
+
 Leva 148 (Dev, 2026-11-12) · três achados do fim da leva 147, decididos com o autor pelo pop-up.
 (1) don_asura T000065, o SIM excepcional do interesse como obsessão: a premissa «a chance é pequena» só vale no CAR baixo;
 no CAR 30+ o 'quer' sai em 35% (10 de 24 NPCs das duas mesas). O autor escolheu a fatia do excepcional comum do oráculo

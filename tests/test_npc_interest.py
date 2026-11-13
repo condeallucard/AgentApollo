@@ -143,6 +143,49 @@ class InterestTest(SandboxCase):
         self.assertIn("(o dado deu nem_nota; o interesse não desce)", line)
         self.assertEqual(self.char("npc_bruno")["profile"]["pc_interest"], "nota")
 
+    def test_the_attitude_that_rises_rolls_again_even_off_scene(self):
+        """rules/social.json#attitude_review (leva 149): a atitude que sobe numa revisão rola o interesse de novo, também da que
+        está fora da cena (a Cassandra da don_asura, pelo recado), e a leitura nunca desce."""
+        self.play(state_changes=[create("npc:npc_carla", "relationships/npc_carla.json", {"from": "npc_carla", "edges": [
+            {"to": PC, "bond": 1, "attitude": "friendly", "romance": True, "history": []}]})])
+        self.want(alone=False)
+        c = self.reopen()
+        rel = c.load_copy("relationships/npc_bruno.json")
+        next(e for e in rel["edges"] if e["to"] == PC)["bond"] = 2  # preparação: a ficha antiga que já rola
+        c.write_now("relationships/npc_bruno.json", rel)
+
+        def scene(value, present=None):
+            old = dice_mod.default_rng
+            try:
+                dice_mod.default_rng = lambda sides: value
+                if present is not None:
+                    c = self.reopen()
+                    sc = c.load_copy("scene.json")
+                    sc["present"] = present
+                    c.write_now("scene.json", sc)
+                tid, _ = turns_mod.new_turn(self.reopen(), "olho a praça", "")
+            finally:
+                dice_mod.default_rng = old
+            turn = self.reopen().load(f"turns/{tid}.json")
+            lines = turns_mod.interest_lines(self.reopen(), turn)
+            turns_mod.add_pieces(self.reopen(), [["set", "narrative", "\n".join(["Ação de teste.", *lines])],
+                                                 ["set", "intent.type", "explore.search"]])
+            self.apply_pending()
+            return [o["value"] for o in turn["state_changes"] if o.get("path") == "profile.pc_interest"], "\n".join(lines)
+
+        self.assertEqual(scene(40)[0], ["nem_nota"])
+        self.assertEqual(scene(20, present=[PC])[0], [])  # fora da cena e sem subir: não rola
+        c = self.reopen()
+        rel = c.load_copy("relationships/npc_bruno.json")
+        edge = next(e for e in rel["edges"] if e["to"] == PC)
+        edge["attitude"] = "friendly"  # preparação: a revisão que subiu (o turno dela tem os testes dele)
+        edge["history"].append({"turn": next_turn_id(c), "change": 0, "from": "neutral", "attitude": "friendly", "why": "x"})
+        c.write_now("relationships/npc_bruno.json", rel)
+        got, line = scene(20, present=[PC])
+        self.assertEqual(got, ["nota"])
+        self.assertIn("a atitude subiu, rola de novo (era nem_nota)", line)
+        self.assertEqual(scene(20, present=[PC])[0], [])  # o dado novo já viu a subida
+
     def test_who_wants_the_pc_may_seek_him_without_a_bond(self):
         from engine.world import initiative_due, initiative_moves
 

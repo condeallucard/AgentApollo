@@ -548,6 +548,11 @@ contato e a situação dramática da iniciativa e a linha "entre eles" do bloco 
 A revisão é por cena (`rules/social.json#bond_review`): o 🫂 mostra o nível, a última revisão e as cenas
 desde ela; com `scenes` cenas sem revisão, o turno com ele na cena recusa (`BOND_STALE`) até uma linha em
 `history` (change 0 = fica). A última cena sai dos turnos: `last_scene` é legado e nenhum código o lê.
+`attitude` (hostile → devoted) é o que ele acha do PC e anda separado do vínculo (`rules/social.json#attitude_review`):
+a cena do contato (decisão pela stance, check social do PC contra ele ou reação de fora ao que o PC fez) que fecha pede, no
+turno de jogo seguinte, a linha `{"turn", "change", "from", "attitude", "why"}` em `history` (`ATTITUDE_STALE`; o `turn new`
+a traz pronta), com o `set` na `attitude`, subindo um degrau por vez e caindo sem limite (`ATTITUDE_MISMATCH`, `ATTITUDE_JUMP`); persuasão vencida contra ele sobe um
+degrau (`ATTITUDE_CHECK`). A linha vale também como revisão do vínculo, e a atitude que sobe rola o interesse de novo.
 `romance: true` e `conjuge` exigem os dois lados adultos (política de
 conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
 ou uma noite sem promessa não é romance (`rules/social.json#romance`). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",

@@ -277,6 +277,81 @@ def _check_bond_review(c: Campaign, turn: dict, rep: Report) -> None:
                                     f"rules/social.json#bond_review)", f"relationships/{npc}.json")
 
 
+def attitude_hint(c: Campaign, npc: str, due: dict, tid: str) -> str:
+    """A revisão pronta para copiar: a linha em history com from e attitude, e o set quando muda (rules/social.json#attitude_review)."""
+    from .world import attitude_checks
+
+    pc, att = c.meta.get("player_character"), due["attitude"]
+    moves = (c.universe.rules("social").get("attitude_review") or {}).get("check_moves") or {}
+    won = attitude_checks(c, npc, due.get("since"), only=None if due.get("since") else set(due["turns"]))
+    forced = "; ".join(f"{r['skill']} vencido em {r['turn']} → move um degrau "
+                       f"({'para cima' if moves.get(r['skill']) == 'up' else 'para onde a ficha dela disser'}, nunca 0)" for r in won)
+    return (f"{npc} (atitude {att}; contato em {', '.join(due['turns'])}{'; ' + forced if forced else ''}): op append "
+            f"relationships/{npc} 'edges[to={pc}].history' '{{\"turn\": \"{tid}\", \"change\": 0, \"from\": \"{att}\", "
+            f"\"attitude\": \"{att}\", \"why\": \"<o que a conduta do PC mostrou>\"}}'")
+
+
+ATTITUDE_HOW = ("a decisão é da NPC (papel NPC), pela conduta do PC contra a stance e o que ela sabe; sobe 1 (ou cai) com o op set "
+                "'edges[to=<pc>].attitude' <nova> e a nova no attitude da linha (rules/social.json#attitude_review)")
+
+
+def _check_attitude_review(c: Campaign, turn: dict, rep: Report) -> None:
+    """A cena do contato fechou: a atitude de quem teve contato com o PC nela é revista no turno de jogo seguinte
+    (rules/social.json#attitude_review; achado don_asura T000068: a Vivienne e a Cassandra ficaram onde estavam)."""
+    from .world import attitude_due, attitude_reviewed
+
+    kind = (turn.get("intent") or {}).get("type") or ""
+    if not turn.get("relevant", True) or kind.startswith(("meta.", "creation.", "world.", "time.")):
+        return
+    pc = c.meta.get("player_character")
+    for npc, due in sorted(attitude_due(c, skip=turn.get("turn")).items()):
+        if not attitude_reviewed(turn, npc, pc):
+            rep.error("ATTITUDE_STALE", f"a cena do contato fechou sem rever o que a NPC acha do PC ({ATTITUDE_HOW}): "
+                                        f"{attitude_hint(c, npc, due, turn.get('turn'))}",
+                      f"relationships/{npc}.json")
+
+
+def _check_attitude_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict, turn: dict) -> None:
+    """A linha da revisão confere com a aresta: from = a atitude de antes, attitude = a de agora (com o set), no máximo max_step
+    degrau, e o check social vencido move um (rules/social.json#attitude_review)."""
+    from .world import attitude_checks, attitude_due
+
+    rules = c.universe.rules("social")
+    order, review = list(rules.get("attitudes") or []), rules.get("attitude_review") or {}
+    pc, npc = c.meta.get("player_character"), rel.rsplit("/", 1)[-1].removesuffix(".json")
+    old = next((e for e in before.get("edges") or [] if e.get("to") == pc), None)
+    new = next((e for e in after.get("edges") or [] if e.get("to") == pc), None)
+    if not review or not order or old is None or new is None:
+        return
+    was, now = old.get("attitude") or "neutral", new.get("attitude") or "neutral"
+    lines = [h for h in (new.get("history") or [])[len(old.get("history") or []):] if isinstance(h, dict) and "attitude" in h]
+    if was != now and not lines:
+        rep.error("ATTITUDE_MISMATCH", f"{rel}: atitude com o PC {was} → {now} sem linha em history com from e attitude "
+                                       f"(turn, change, from, attitude, why; rules/social.json#attitude_review)")
+    for h in lines:
+        if h.get("attitude") not in order or h.get("from") not in order:
+            rep.error("ATTITUDE_MISMATCH", f"{rel}: from e attitude da linha são de {', '.join(order)} (veio {h.get('from')!r} → "
+                                           f"{h.get('attitude')!r})")
+            continue
+        if h["from"] != was or h["attitude"] != now:
+            rep.error("ATTITUDE_MISMATCH", f"{rel}: a linha diz {h['from']} → {h['attitude']} e a aresta foi de {was} a {now}: from é a "
+                                           f"de antes do turno, e a mudança vai também no op set 'edges[to={pc}].attitude'")
+            continue
+        step, most = order.index(now) - order.index(was), int(review.get("max_up") or 1)
+        if step > most:  # a confiança cai de uma vez (a traição); sobe um degrau por revisão
+            rep.error("ATTITUDE_JUMP", f"{rel}: atitude {was} → {now} ({step:+d}) numa revisão; sobe no máximo {most} (cai sem limite, "
+                                       f"com o porquê)")
+        since = max((str(x.get("turn") or "") for x in old.get("history") or [] if isinstance(x, dict) and "attitude" in x), default="")
+        only = None if since else set((attitude_due(c, skip=turn.get("turn")).get(npc) or {}).get("turns") or []) | {turn.get("turn")}
+        for r in attitude_checks(c, npc, since or None, turn, only=only):
+            up = (review.get("check_moves") or {}).get(r["skill"]) == "up"
+            if (up and step <= 0 and was != order[-1]) or (not up and step == 0):
+                rep.error("ATTITUDE_CHECK", f"{rel}: {r['skill']} do PC vencido contra {npc} em {r['turn']} move a atitude um degrau "
+                                            f"({'para cima' if up else 'para onde a ficha dela disser'}), além do sim do momento; "
+                                            f"veio {was} → {now}")
+                break
+
+
 def trait_names(traits: list) -> dict[str, str]:
     """Nome em minúsculas → id do traço: o nome, o de antes de '(' ou ':', o que está nos parênteses e os aliases; o nome
     que serve a dois traços fica de fora ('Sorte de Apeiron' de três bênçãos)."""

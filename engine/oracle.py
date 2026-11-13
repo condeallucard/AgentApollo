@@ -101,9 +101,10 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
     """O interesse da NPC pelo PC pelo CAR efetivo dele (rules/social.json#npc_interest; recado nº 35 do Designer). Como o
     desire_roll: o dado é do engine, no dice/log. None: não rola; {}: rolaria e não rolou (draw=False). ``new``: a ficha
     nasce no turno. Rola de novo quando o vínculo com o PC passa do que tinha no último dado, até o 'quer'; a leitura nunca
-    desce (decisão do autor, 2026-11-11: «não descer sem motivo»). O registro guarda o vínculo e o turno do dado (rolled_in: o campo turn é o do ROLL_HIDDEN)."""
+    desce (decisão do autor, 2026-11-11: «não descer sem motivo»); a atitude que sobe numa revisão também rola (leva 149). O
+    registro guarda o vínculo e o turno do dado (rolled_in: o campo turn é o do ROLL_HIDDEN)."""
     from .turns import next_turn_id
-    from .world import bond_with_pc
+    from .world import attitude_rose_since, bond_with_pc
 
     desire, pc = pc_desire(c), c.meta.get("player_character")
     if not desire or ch.get("kind") != "npc" or ch.get("stub") or ch.get("monster") is not None or ch.get("status") == "dead" \
@@ -119,7 +120,8 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
         floor = max(last["reading"], sheet, key=lambda r: order.index(r) if r in order else -1)
         last = {**last, "reading": floor} if floor != last["reading"] else last
         # shortcut: o dado de antes da leva 135 não guardou o vínculo; conta como 1 (a primeira subida, para 2, rola de novo)
-        if floor == order[-1] or bond <= int(last.get("bond", 1)):
+        # a atitude que subiu numa revisão depois do dado também rola (rules/social.json#attitude_review, leva 149)
+        if floor == order[-1] or (bond <= int(last.get("bond", 1)) and not attitude_rose_since(c, npc, last.get("rolled_in"))):
             return last
     elif not new and ((ch.get("profile") or {}).get("pc_interest") or not interest_unmarked(c, npc)):
         return None
@@ -135,7 +137,8 @@ def interest_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | N
     return dice_mod.append_log(c.root, {"kind": "interest", "npc": npc, "expr": "1d100", "car": car, "likelihood": band["likelihood"],
                                         "chance": chance, "exceptional_fraction": frac, "total": value, "answer": answer,
                                         "rolled": rolled, "reading": reading, "bond": bond, "rolled_in": next_turn_id(c),
-                                        **({"before": last["reading"]} if last else {})})
+                                        **({"before": last["reading"], "by": "vínculo" if bond > int(last.get("bond", 1)) else "atitude"}
+                                           if last else {})})
 
 
 def obsession_roll(c: Campaign, r: dict | None) -> bool:

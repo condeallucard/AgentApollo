@@ -93,37 +93,17 @@ testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudan�
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
-### AC-20261112-01 · [DEV] A opinião do NPC sobre o PC não se move no contato (Vivienne e Cassandra)
+### AC-20261112-02 · [DEV] O corpo copiado da ficha com uma palavra trocada escapa do PORTRAIT_COPY (Mila)
 
-2026-11-12 · don_asura T000062–T000068 · achado do autor.
+2026-11-12 · don_asura T000069 · achado do autor («canela clara e canela torrada… era para estar diferente?»).
 
-**Observado:** a Vivienne entrou na ala, foi lida pelo Sábio, admitiu a espionagem e ouviu um não à cama "por espionagem,
-se fosse sincero ainda poderia pensar". A Cassandra recebeu, pela sobrinha, três perguntas diretas do herdeiro e um
-convite para falar com ele. Depois disso, nas fichas: `relationships/npc_vivienne_redbat` → Don continua em vínculo 0,
-`neutral`, sem nenhuma linha de history (o stance da decisão foi `admira`). A Cassandra → Don segue `hostile`, e a última
-linha é do T000042. O `agent_state` das duas não mudou: a Vivienne ainda tem G1 "a cama a qualquer custo" junto com G2
-"tirar dele para a tia", que o não do Don tornou incompatíveis. A trajetória dela ainda procura entrar "pela mentira",
-que o Sábio lê. A Cassandra tem a intenção "sem a mão dela à vista" e a trajetória "evita aparecer como a mão", e as duas
-quebraram no T000067.
+**Observado:** a prosa diz «O mamilo, cor de canela torrada, mais escuro que a aréola», e a ficha diz «cor de canela
+torrada, mais escuros que as aréolas de canela clara». É a oração da ficha com o número mudado. O `copy_hits`
+(`engine/portrait.py`) compara trechos de 5 palavras iguais, e o plural já quebra a igualdade, então nenhum trecho bate.
+A cor em si está certa e fica: a ficha fixa o corpo, e uma cena não muda a cor dele.
 
-**Por que o engine não pediu:** o Mestre seguiu a regra. O `BOND_STALE` conta cenas como (dia, lugar), e 4 sem revisão
-levam à recusa: a Vivienne tem 2 e a Cassandra tem 1. Uma conversa decisiva num dia só não chega a isso, e o recado por
-emissário não conta como cena. O interesse só rola de novo quando o vínculo sobe. A `attitude` da aresta é lida pela
-iniciativa (`hostile` dá a elegibilidade de `dramatica`), mas nenhuma regra a revê. O check social vencido dá o sim e deixa
-a stance como estava. Com isso, a conduta, a persuasão ou o flerte do PC nunca mudam o que a NPC acha dele: quem odeia
-continua odiando, e quem espiona continua espionando.
+**Esperado:** a cor sai pela cena (a luz, o contraste com a pele, o que o Don vê), não pela oração da ficha. O
+`PORTRAIT_COPY` pega a quase cópia.
 
-**Esperado (autor):** o contato direto, em cena ou por recado, pode mover a opinião da NPC sobre o PC, e com ela o
-objetivo que depende dele. Isso pode vir pela conduta ou por persuasão, carisma e flerte. Não precisa ser pelo vínculo,
-"talvez vínculo não seja o nome correto". Para decidir com o autor: o que se move (a atitude, separada do vínculo), o que
-a move e se ela faz o interesse rolar de novo.
-
-**Arquivos:** `universes/mushoku_tensei/rules/social.json` (`bond_review`, `attitudes`, `npc_interest`, `npc_stance`),
-`engine/apply_sheet.py#_check_bond_review`, `engine/world.py#bond_scenes`.
-
-**Decisão do autor (12/11, pop-up):** (1) o que se move é a **atitude** da aresta (hostil → fria → neutra → amigável →
-devota), separada do vínculo. Ela é revista em todo contato decisivo com o PC, em cena ou por recado, com o porquê, e o
-vínculo continua subindo por cena. (2) A atitude muda pela **conduta** do PC, que o Mestre julga pela stance e pelo
-conhecimento da NPC, e por **check social vencido** contra ela, que move um degrau além do sim do momento. (3) Quando a
-**atitude sobe**, o interesse rola de novo, como já acontece com o vínculo, e a leitura nunca desce. Mesa: OOC ao Mestre
-da don_asura para rever as duas pelas regras de hoje. Falta medir nas mesas quantas revisões o gatilho do contato daria.
+**Para medir antes:** normalizar os trechos (plural, artigo) aumenta os acertos sem acusar a língua? O laudo da leva do
+recado nº 40 media de 0 a 4 trechos na língua comum, e de 6 a 15 na cópia.

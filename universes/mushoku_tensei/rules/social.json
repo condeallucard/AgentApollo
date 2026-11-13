@@ -30,6 +30,17 @@
     "friendly",
     "devoted"
   ],
+  "attitude_review": {
+    "source": "decisão do autor, 2026-11-12 (pop-up, leva 149; achado AC-20261112-01, don_asura T000062–T000068: a Vivienne admitiu a espionagem e a Cassandra recebeu as perguntas do herdeiro, e as duas arestas ficaram onde estavam); régua: a escada de atitude do D&D 5e (hostil, indiferente, amigável) e a influência do Pathfinder 2e",
+    "rule": "A atitude da aresta da NPC para o PC (attitudes: hostile → cold → neutral → friendly → devoted) diz o que ela acha dele e anda separada do vínculo, que sobe só por cena (bond_rules). Contato = turno de jogo em que ela decide na cena com o PC movida pela stance (--stance) ou sob check social do PC contra ela (check_moves), ou reage de fora ao que ele fez, sem ser por iniciativa (o recado que chega). Quando a cena do contato fecha (o PC está noutro dia ou lugar), o turno de jogo seguinte recusa (ATTITUDE_STALE) até a revisão: linha em history da aresta dela para o PC com from (a atitude de antes), attitude (a de agora), change (o do vínculo, 0 = fica) e why, julgada pela conduta do PC contra a stance e o conhecimento dela; a decisão é dela, papel NPC. Sobe no máximo max_up degrau por revisão e cai sem limite (a traição), com o set na attitude no mesmo turno (ATTITUDE_MISMATCH, ATTITUDE_JUMP). O check social vencido contra ela depois da última revisão move um degrau além do sim do momento: para cima ('up') ou para onde o Mestre julgar ('any'), nunca 0 (ATTITUDE_CHECK). A linha também revê o vínculo (bond_review). Atitude que sobe faz o interesse rolar de novo (npc_interest), e a leitura nunca desce",
+    "max_up": 1,
+    "check_moves": {
+      "persuasao": "up",
+      "intimidacao": "any"
+    },
+    "check_moves_note": "Persuasão cobre o flerte e a sedução (checks.json). Intimidação vencida move um degrau para onde a ficha dela disser (ceder com raiva esfria, ceder com admiração aquece), nunca 0. Enganação e intuição não movem: a mentira acreditada não é opinião sobre ele, e ler a pessoa não a muda",
+    "measured": "leva 149, nas duas mesas cumprindo a regra: dante 80 revisões em 166 turnos de jogo (mediana 2 por cena fechada, máx. 11); don_asura 28 em 40 (cenas de um dia inteiro, mediana 5). Contar toda decisão na cena dava 207 na dante, 16 numa assembleia"
+  },
   "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático; 'não' é 'não' (SM §32, §33). Na criação, o vínculo que o jogador declarou e viu na proposta (consorte, pretendente) entra com o nível declarado, até 4 (declarado), e o NPC continua pessoa: o passado não obriga o presente (rpg_adaptation, decisão do autor 2026-10-17). A aresta 'romance: true' é interesse romântico dito ou mostrado em cena (paixão, namoro, promessa, pretendente); desejo, beijo ou uma noite sem promessa não é romance: o consentimento vai na decisão do NPC (consent) e o que ele quer, em 'wants' (correção do jogador, dante_silbern T000203)",
   "pc_desire": {
     "source": "projeto (decisão do autor, 2026-11-02; recado nº 18 do Designer, v4)",
