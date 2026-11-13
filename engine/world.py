@@ -368,8 +368,8 @@ def intimate_due(c: Campaign, skip: str | None = None) -> dict[str, list[str]]:
         return {}
     out = {}
     for npc, seen in close.items():
-        turns = [tid for span, tid in seen if span == spans[-2]]
-        if not turns or reviewed.get(npc, "") >= turns[-1] or (c.character(npc) or {}).get("kind") != "npc":
+        turns = [tid for span, tid in seen if span == spans[-2] and tid > reviewed.get(npc, "")]  # só o que veio depois da revisão
+        if not turns or (c.character(npc) or {}).get("kind") != "npc":
             continue
         if any(e.get("to") == pc for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or []):
             out[npc] = turns

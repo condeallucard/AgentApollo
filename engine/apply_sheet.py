@@ -346,6 +346,17 @@ def _check_intimate_review(c: Campaign, turn: dict, rep: Report) -> None:
                                         f"{intimate_hint(c, npc, turns, turn.get('turn'))}", f"relationships/{npc}.json")
 
 
+def _check_intimate_kept(c: Campaign, rep: Report, rel: str, before: dict, after: dict) -> None:
+    """O que ela descobriu com o PC é história: a lista edges[to=<pc>].intimate só cresce (append); set que apaga ou troca
+    uma linha gravada recusa, salvo turno meta. (fix, retcon) (rules/social.json#intimate_review)."""
+    pc = c.meta.get("player_character")
+    old = next((e for e in before.get("edges") or [] if e.get("to") == pc), {}).get("intimate") or []
+    new = next((e for e in after.get("edges") or [] if e.get("to") == pc), {}).get("intimate") or []
+    if isinstance(old, list) and old and (not isinstance(new, list) or new[:len(old)] != old):
+        rep.error("INTIMATE_REWRITE", f"{rel}: edges[to={pc}].intimate perdeu ou trocou linha já gravada ({len(old)} antes): "
+                                      f"a nova entra com op append, e a de antes fica (correção só pelo autor: fix ou retcon)")
+
+
 def _check_attitude_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict, turn: dict) -> None:
     """A linha da revisão confere com a aresta: from = a atitude de antes, attitude = a de agora (com o set), no máximo max_step
     degrau, e o check social vencido move um (rules/social.json#attitude_review)."""

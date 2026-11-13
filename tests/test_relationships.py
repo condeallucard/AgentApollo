@@ -199,6 +199,24 @@ class IntimateReviewTest(SandboxCase):
         self.play(scene={"location": "loc_mata", "present": [PC]})
         self.assertEqual(intimate_due(self.reopen()), {})
 
+    def test_the_line_is_kept_and_only_new_beats_are_asked(self):
+        """Pedido do autor (2026-11-12): o Dev gravou as linhas da don no T000079; o Mestre da mesa não pode escrevê-las por
+        cima, e a cena que segue íntima depois da revisão pede só os beats novos."""
+        from engine.world import intimate_due
+
+        self.play(**self.INTIMATE)
+        self.play(state_changes=[self.entry(line="pede a boca dele")])
+        self.play(**self.INTIMATE)  # mais um beat depois da revisão
+        self.play(scene={"location": "loc_mata", "present": [PC]})
+        due = intimate_due(self.reopen())["npc_bruno"]
+        self.assertEqual(len(due), 1)  # só o beat novo
+        self.assert_refused("INTIMATE_REWRITE", state_changes=[self.entry(line="outra coisa")])  # set por cima
+        self.play(state_changes=[self.entry("append", line="quer de novo, mais devagar")])
+        self.assertEqual([e["line"] for e in bond_of(self)["intimate"]], ["pede a boca dele", "quer de novo, mais devagar"])
+        self.play(intent={"type": "meta.config"}, player_input="",  # a correção do autor pelo fix passa
+                  state_changes=[self.entry(line="pede a boca dele, devagar")])
+        self.assertEqual([e["line"] for e in bond_of(self)["intimate"]], ["pede a boca dele, devagar"])
+
     def test_the_scene_shows_what_they_already_have(self):
         from engine.memory import intimate_bit
 

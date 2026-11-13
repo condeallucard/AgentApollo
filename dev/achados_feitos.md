@@ -12,7 +12,9 @@ T000039–40. Decisão do autor (pop-up): a aresta da NPC para o PC ganha `intim
 A cena íntima com o PC que fecha recusa o turno de jogo seguinte sem a entrada (`INTIMATE_STALE`; sem linha nem fica,
 `INTIMATE_LINE`; o `turn new` traz a op pronta), e o 🫂 mostra o `profile.intimate` e as 3 últimas descobertas de quem já
 teve cena íntima com o PC (`rules/social.json#intimate_review`, `IntimateReviewTest` em `tests/test_relationships.py`). Só
-cena íntima: o gosto fora dela fica para quando uma mesa mostrar o caso.
+cena íntima: o gosto fora dela fica para quando uma mesa mostrar o caso. Depois, pedido do autor: a lista só cresce (`INTIMATE_REWRITE`;
+o turno `meta.` do fix e do retcon corrige), e a cena que segue íntima depois da revisão pede só os beats novos
+(`test_the_line_is_kept_and_only_new_beats_are_asked`). As linhas da Dora, da Mila e da Beatriz, o Dev gravou pelo fix (T000079–80).
 
 Leva 149 (Dev, 2026-11-12) · AC-20261112-01, achado do autor na don_asura (T000062–T000068): a Vivienne admitiu a
 espionagem e a Cassandra recebeu as perguntas do herdeiro, e as duas arestas ficaram onde estavam, porque o `BOND_STALE` pede

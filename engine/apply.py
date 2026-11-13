@@ -40,7 +40,7 @@ from .apply_npc import (_appeared_before, _check_arrivals, _check_event_scene, _
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -645,6 +645,8 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 and not intent_type.startswith(("creation.", "time.", "meta.retcon")):
             _check_bond_steps(c, rep, rel, before, after)
             _check_attitude_steps(c, rep, rel, before, after, turn)
+            if not intent_type.startswith("meta."):  # a correção do autor (fix, retcon) reescreve
+                _check_intimate_kept(c, rep, rel, before, after)
         if rel.startswith("relationships/") and intent_type.startswith("time.") and isinstance(after, dict):
             old_edges = {e.get("to"): e.get("bond", 0) for e in (before or {}).get("edges", [])}
             for e in after.get("edges", []):
