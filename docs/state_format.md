@@ -53,6 +53,7 @@
     "blessings": [],
     "heritage": "off",
     "pace": "acelerado_total",
+    "world_pace": "instantaneo",
     "difficulty": "narrativa",
     "content": {"themes": {"slavery": "present", "violence": "present", "tragedy": "present"}},
     "language": "pt-BR",
@@ -187,6 +188,13 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // world/domains/<id>.json  (SM §29–30-C) — ficha de domínio; campos de governo e ciclo da estação em gm/domain.md; mesadas da casa: rules/domain.json#household
 // turno de fechamento: "domain_seasons" (escrito por `domain --season --turn`) + "domain_reports": [{"domain", "pasta", "ministro", "relatorio"}] e, por instituição, [{"domain", "instituicao", "dono", "resultado": "produziu|falhou|nada", "relatorio"}] (rules/domain.json#institutions)
 // a aprovação muda com reason "alcance:local|regiao|reino" no op (APPROVAL_STEP); a legitimidade sai do trono (#legitimacy)
+// o fechamento segue config.world_pace (realista|rapido|instantaneo; rules/calendar.json#world_pace): estação, mês ou semana; os
+// campos *_estacao ficam na unidade da estação e o fechamento cobra a fração; projeto e maturação contam fechamentos
+// "investimentos": [{id, nome, tipo: comum|inovacao, capital_copper, natureza, margem, pracas, concorrentes}] (rules/domain.json#investment):
+// o capital se paga no mesmo turno com reason "investimento:<id>" (INVESTMENT_UNPAID); inovação só do PC reencarnado (INNOVATION_NATIVE),
+// praça no domínio, com rota da capital ou com renome do PC (INVESTMENT_REACH); rende no fechamento
+// creation.posicao: fama e domínio iniciais numa mesa já começada; só world/fame, rumors, domains, political_map, locations,
+// knowledge e os títulos do PC (POSITION_SCOPE; rules/origins.json#starting_position)
 {"id": "dom_vale", "nome": "…", "escala": "condado", "escala_populacao": "cidade_media", "populacao": 30000, "capital": "loc_…", "prosperidade": "prospero", "tesouro_copper": 0, "renda_estacao": 0, "despesa_estacao": 0, "ministros": [], "sentimento": {}, "mesadas": [{"para": "pc_…", "copper": 400, "decidido": "T… pelo chefe: …"}],
  "trono": {"desde_ano": 449, "direito": "conquista|aclamacao|eleicao|sangue", "milis": "hostil|neutra|uncao", "dinastia": false},
  "fontes": [{"nome": "pedágio", "renda_estacao_copper": 0, "regiao": "loc_…"}],

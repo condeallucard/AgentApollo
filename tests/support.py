@@ -218,6 +218,8 @@ class SandboxCase(unittest.TestCase):
     review_intimate = False  # nem do íntimo: só o teste do INTIMATE_STALE liga a recusa (e a linha do turn new)
     # o dado do temperamento soma ops ao turn new e gasta o rng fixo dos testes: só os testes dele o ligam (recado nº 38 D)
     roll_temperament = False
+    # os prazos da tabela (rumor, migração, estação) no realista; o preset é instantâneo: só os testes do ritmo o ligam
+    world_pace = "realista"
 
     def setUp(self) -> None:
         SANDBOXES.mkdir(exist_ok=True)
@@ -241,6 +243,15 @@ class SandboxCase(unittest.TestCase):
         clear_cache()
         if self.with_campaign:
             self.c = Campaign.open(CID)
+            if self.world_pace != "realista":
+                self.set_pace(self.world_pace)
+
+    def set_pace(self, pace: str) -> None:
+        """config.world_pace da campanha de teste (rules/calendar.json#world_pace)."""
+        meta = self.reopen().load_copy("campaign.json")
+        meta["config"]["world_pace"] = pace
+        self.c.write_now("campaign.json", meta)
+        self.reopen()
 
     def _golden(self) -> Path:
         """O workspace é montado UMA vez por processo e cada teste copia a pasta pronta: refazer cópia, campanha e turno
@@ -257,6 +268,10 @@ class SandboxCase(unittest.TestCase):
                 os.environ["RPG_ROOT"] = str(root)
                 clear_cache()
                 new_campaign(CID, pc=PC, title="Teste", pool_lines=50)
+                c = Campaign.open(CID)
+                meta = c.load_copy("campaign.json")
+                meta["config"]["world_pace"] = "realista"
+                c.write_now("campaign.json", meta)
                 self.play(Campaign.open(CID), **setup_fields())
             _GOLDEN[self.with_campaign] = root
         return _GOLDEN[self.with_campaign]

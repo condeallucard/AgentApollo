@@ -170,9 +170,8 @@ def _last_fame_day(c: Campaign) -> dict:
 
 def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Renome e reputação mudam por feito no lugar ou rumor que chegou (SM §28); devoção sobe devagar e por cena
-    pública, lenda ou estação (SM §30-C) — rules/social.json#fame.sourcing, rules/domain.json#popular_sentiment.devotion."""
-    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
-        return
+    pública, lenda ou estação (SM §30-C) — rules/social.json#fame.sourcing, rules/domain.json#popular_sentiment.devotion.
+    A fama da criação também nasce de feito (evento com happened) ou de rumor (decisão do autor, 2026-11-13)."""
     if "world/fame.json" in originals and not any(r.startswith("sete_potencias:") for r in _reasons_for(turn, "world/fame.json")):
         before = {(n, loc): rec for n, loc, rec in fame_records(originals["world/fame.json"] or {})}
         for name, region, rec in fame_records(c.load("world/fame.json", {})):
@@ -182,6 +181,8 @@ def _check_fame_and_devotion(c: Campaign, turn: dict, rep: Report, originals: di
                 rep.error("FAME_UNSOURCED", f"fama em {region}{f' (como {name})' if name else ''} muda sem feito ali nem rumor que tenha "
                                             f"chegado: fama viaja por boca, local em dias, regional em meses (SM §28; exceção: reason "
                                             f"sete_potencias:<assento>)")
+    if ((turn.get("intent") or {}).get("type") or "").startswith("creation."):
+        return
     dev = c.universe.rules("domain").get("popular_sentiment", {}).get("devotion", {})
     step = int(dev.get("max_step_per_turn", 100))
     steps = c.universe.rules("domain").get("popular_sentiment", {}).get("approval", {}).get("steps") or {}
@@ -249,6 +250,15 @@ def _check_treasury(c: Campaign, turn: dict, rep: Report, originals: dict) -> No
         if moved and not reasons:
             rep.error("TREASURY_UNSOURCED", f"{rel}: {', '.join(moved)} muda sem reason (domain_season:, banco:, causa:, tributo:…) — "
                                             f"ouro não nasce de decreto (SM §24, §30-A-2)")
+        paid = [str(o.get("reason") or "") for o in turn.get("state_changes") or []]
+        b_cap = {x.get("id"): int(x.get("capital_copper", 0) or 0) for x in before.get("investimentos") or [] if isinstance(x, dict)}
+        for x in after.get("investimentos") or []:
+            key = f"investimento:{x.get('id')}" if isinstance(x, dict) else ""
+            if key and int(x.get("capital_copper", 0) or 0) > b_cap.get(x.get("id"), 0) \
+                    and not any(re.match(rf"{re.escape(key)}(?!\w)", r) for r in paid):
+                rep.error("INVESTMENT_UNPAID", f"{rel}: o capital de {x.get('id')} sobe sem quem pague: no mesmo turno, inc "
+                                               f"tesouro_copper (ou money.copper do PC) negativo com reason '{key}' "
+                                               f"(rules/domain.json#investment)")
         if not isinstance(a_bank, dict) or not a_bank:
             continue
         b_out = int((b_bank.get("moeda") or {}).get("emitido_copper", 0) or 0) + int(b_bank.get("depositos_copper", 0) or 0)
@@ -368,10 +378,11 @@ def _check_population(c: Campaign, turn: dict, rep: Report, originals: dict) -> 
                 rep.error("REF", f"{rel}: reason migracao:{migr[0]} sem campanha em campanhas_atracao")
                 continue
             elapsed = c.today() - int(camp.get("inicio_day", c.today()))
-            if elapsed < int(rules.get("first_migrants_days", 14)) or (share > float(rules.get("wave_share", 0.1))
-                                                                      and elapsed < int(rules.get("wave_days", 60))):
-                rep.error("ATTRACTION_TOO_FAST", f"{rel}: +{share:.0%} de gente {elapsed} dia(s) após a campanha {migr[0]}: primeiros migrantes em "
-                                                 f"semanas, onda em meses — nunca instantâneo (SM §30)")
+            div = float(R.world_pace(c.universe, c.meta.get("config"))["divide"])  # rules/calendar.json#world_pace
+            first, wave = (max(1, round(int(rules.get(k, d)) / div)) for k, d in (("first_migrants_days", 14), ("wave_days", 60)))
+            if elapsed < first or (share > float(rules.get("wave_share", 0.1)) and elapsed < wave):
+                rep.error("ATTRACTION_TOO_FAST", f"{rel}: +{share:.0%} de gente {elapsed} dia(s) após a campanha {migr[0]}: primeiros migrantes "
+                                                 f"em {first} dias, onda em {wave} (SM §30; ritmo do mundo, rules/calendar.json#world_pace)")
         elif not any(":" in r for r in reasons) and share > float(rules.get("organic_share_per_turn", 0.02)):
             rep.error("POPULATION_JUMP", f"{rel}: população {old}→{new} (+{share:.0%}) sem causa (migracao:, conquista:, crescimento:) — "
                                          f"crescimento orgânico é lento (SM §30)")
@@ -389,6 +400,20 @@ def _check_treaties(c: Campaign, rep: Report, originals: dict) -> None:
                 rep.error("TREATY_OBLIGATIONS", f"{rel}: tratado novo com {t.get('com')} sem 'obrigacoes' [{{quem, o_que, schedule | "
                                                 f"sem_prazo}}]: a obrigação com prazo vira agendamento neste turno, e [] se não há "
                                                 f"(rules/domain.json#treaty_obligations)")
+
+
+def _check_position_scope(c: Campaign, turn: dict, rep: Report) -> None:
+    """creation.posicao liga fama e domínio iniciais numa mesa que já começou: só toca os arquivos da posição e os títulos do
+    PC; o resto da criação (ficha, rank, treino) não se reescreve por ele (rules/origins.json#starting_position)."""
+    if ((turn.get("intent") or {}).get("type") or "") != "creation.posicao":
+        return
+    files = tuple(c.universe.rules("origins")["starting_position"]["files"])
+    pc = c.character_path(c.meta.get("player_character") or "")
+    for o in turn.get("state_changes") or []:
+        f, path = str(o.get("file") or ""), str(o.get("path") or "")
+        if not f.startswith(files) and not (f == pc and re.match(r"titles(?![\w])", path)):
+            rep.error("POSITION_SCOPE", f"creation.posicao toca {f}{'#' + path if path else ''}: só {', '.join(files)} e os títulos do PC "
+                                        f"(rules/origins.json#starting_position)")
 
 
 def _check_world_layers(c: Campaign, turn: dict, rep: Report) -> None:

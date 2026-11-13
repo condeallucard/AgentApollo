@@ -294,6 +294,14 @@ def attribute_band(u: Universe, value: int) -> tuple[str | None, str | None]:
     return band, impact
 
 
+def world_pace(u: Universe, cfg: dict | None) -> dict:
+    """O ritmo do mundo da mesa (config.world_pace; rules/calendar.json#world_pace): divide, close_days, close_name."""
+    wp = u.calendar().get("world_pace") or {}
+    levels = wp.get("levels") or {}
+    name = (cfg or {}).get("world_pace") or wp.get("default")
+    return {"name": name, **(levels.get(name) or {"divide": 1, "close_days": int(u.calendar()["days_per_season"]), "close_name": "estação"})}
+
+
 def patron_ruler(u: Universe, patron: dict | None) -> str | None:
     """Forma da aparição do patrono pelo dial de presença (rules/origins.json#patron.dials.presence_form): a régua dele.
     A dádiva viva sai dela: fala de dentro do PC (origins.json#patron.gift.voice; don_asura T000006–T000040)."""

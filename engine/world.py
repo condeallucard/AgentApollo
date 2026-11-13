@@ -16,6 +16,7 @@ import json
 import re
 
 from . import calendar as cal_mod
+from . import rules as R
 from .campaign import Campaign
 from .domain import fame_records
 from .errors import EngineError
@@ -49,6 +50,7 @@ def rumor_reach(c: Campaign, origin: str, start_day: int, weight: str | None = N
     o peso (rules/social.json#rumor_propagation; achado dante T000259: o Vale de 350 km² ouvia Freixo em 90 dias)."""
     prop = c.universe.rules("social")["rumor_propagation"]
     div = float((prop.get("weight") or {}).get(weight or "comum", 1))
+    div *= float(R.world_pace(c.universe, c.meta.get("config"))["divide"])  # o ritmo do mundo (rules/calendar.json#world_pace)
     days: dict[str, float] = {}
 
     def at(lid: str, delay: float) -> None:
@@ -1226,9 +1228,12 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     s_end = cal_mod.from_absolute(cal, end_abs)[1]
     if s_start != s_end or end_abs - start_abs >= int(cal["days_per_season"]):
         pending.append("Troca de estação: ciclo de domínio/economia (rules/domain.json#season_cycle)")
+    pace = R.world_pace(c.universe, c.meta.get("config"))
+    per = int(pace["close_days"])
+    if start_abs // per != end_abs // per:  # o fechamento do domínio no ritmo do mundo (rules/calendar.json#world_pace)
         for rel in c.listdir("world/domains"):
             dom = c.load(rel)
-            pending.append(f"Estação nova em {dom.get('id')}: fechar a estação que terminou "
+            pending.append(f"Período novo em {dom.get('id')} ({pace['close_name']}): fechar o que terminou "
                            f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
 
     return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}

@@ -60,6 +60,9 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
     if pc is None or revision == 0:
         return
     where = "campaign.json#config"
+    paces = (u.calendar().get("world_pace") or {}).get("levels") or {}
+    if cfg.get("world_pace") is not None and cfg["world_pace"] not in paces:
+        rep.error("WORLD_PACE", f"config.world_pace {cfg['world_pace']!r}: um de {', '.join(paces)} (rules/calendar.json#world_pace)", where)
     origin = cfg.get("origin")
     pc_origin = (pc.get("profile") or {}).get("origin")
     reincarnated = origin in ("reincarnated_with_patron", "reincarnated_no_patron") or pc_origin == "reincarnated"
@@ -243,6 +246,48 @@ def _fame(c: Campaign, rep: Report) -> None:
 
 
 # ---------------------------------------------------------------- instituição do domínio (rules/domain.json#institutions)
+def _investments(c: Campaign, d: dict, rep: Report, rel: str, rules: dict) -> None:
+    """investimentos[] da ficha (rules/domain.json#investment): forma; a inovação é do PC reencarnado e vende onde o domínio,
+    a rota ou a fama dele alcançam."""
+    from .domain import fame_records
+    from .world import CONTINENT_KINDS, REALM_KINDS
+
+    inv = rules.get("investment") or {}
+    natures = (inv.get("inovacao") or {}).get("natures") or {}
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    famed = {loc for _, loc, r in fame_records(c.load("world/fame.json", {}) or {}) if int((r or {}).get("renome", 0) or 0) > 0}
+    home: set = set()
+    for x in c.location_chain(d.get("capital")):  # a cadeia da capital até o reino, sem ele: o domínio e a região dele
+        if (c.location(x) or {}).get("kind") in REALM_KINDS | CONTINENT_KINDS:
+            break
+        home.add(x)
+    roads = {r.get("to") for r in (c.location(d.get("capital")) or {}).get("routes") or [] if isinstance(r, dict)}
+    seen: set = set()
+    for x in d.get("investimentos") or []:
+        if not (isinstance(x, dict) and x.get("id") and x["id"] not in seen and x.get("nome") and x.get("tipo") in ("comum", "inovacao")
+                and isinstance(x.get("capital_copper"), int) and x["capital_copper"] >= 0):
+            rep.error("SCHEMA", "investimento exige id único, nome, tipo comum|inovacao e capital_copper inteiro ≥ 0 "
+                                "(rules/domain.json#investment)", rel)
+            continue
+        seen.add(x["id"])
+        if x["tipo"] == "comum":
+            continue
+        pracas = x.get("pracas")
+        if x.get("natureza") not in natures or not isinstance(x.get("margem"), (int, float)) or x["margem"] <= 0 \
+                or not isinstance(x.get("concorrentes", 0), int) or x.get("concorrentes", 0) < 0 or not pracas or not isinstance(pracas, list) \
+                or any(not isinstance((c.location(p) or {}).get("population"), int) for p in pracas):
+            rep.error("SCHEMA", f"inovação {x['id']}: natureza ∈ {list(natures)}, margem > 0, concorrentes inteiro ≥ 0 e pracas "
+                                f"(locais com population) (rules/domain.json#investment.inovacao)", rel)
+            continue
+        if (pc.get("profile") or {}).get("origin") != "reincarnated":
+            rep.error("INNOVATION_NATIVE", f"inovação {x['id']}: o que o mundo não tem só o PC reencarnado traz; o nativo investe como "
+                                           f"comum (rules/domain.json#investment.inovacao)", rel)
+        far = [p for p in pracas if p not in roads and not (set(c.location_chain(p)) & (home | famed))]
+        if far:
+            rep.error("INVESTMENT_REACH", f"inovação {x['id']}: {', '.join(far)} fora do alcance — praça no domínio, com rota da capital "
+                                          f"ou com renome do PC (rules/domain.json#investment.inovacao)", rel)
+
+
 def _institutions(c: Campaign, d: dict, rep: Report, rel: str, rules: dict) -> None:
     from .domain import face_ids, faced
 
@@ -329,6 +374,7 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
                 or not isinstance(p.get("custo_estacao_copper", 0), int) or p.get("status", "andamento") not in ("andamento", "concluido", "suspenso"):
             rep.error("SCHEMA", "projeto exige nome, custo_estacao_copper e estacoes_restantes inteiros ≥ 0, status andamento|concluido|suspenso (SM §30)", rel)
     _institutions(c, d, rep, rel, rules)
+    _investments(c, d, rep, rel, rules)
     lg = rules.get("legitimacy") or {}
     trono = d.get("trono")
     if trono is not None and not (isinstance(trono, dict) and isinstance(trono.get("desde_ano"), int)
@@ -385,7 +431,7 @@ def _domain_governance(c: Campaign, d: dict, rep: Report, rel: str, chars: dict)
 
         idx, label = season_index(c)
         if idx - int(d["estacao_processada"]) >= 2:
-            rep.warn("DOMAIN_SEASON_OPEN", f"estação anterior a {label} não foi fechada: renda, projetos e pastas pararam (SM §30)", rel)
+            rep.warn("DOMAIN_SEASON_OPEN", f"o fechamento anterior a {label} não foi feito: renda, projetos e pastas pararam (SM §30; domain --season)", rel)
 
 
 # ---------------------------------------------------------------- domínio (SM §30–30-C)

@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 155 (Dev, 2026-11-13) · Fama e Domínio instantâneos (pedido do autor, decidido pelo pop-up). Medido: as mesas vivem
+~1 dia de jogo a cada 10 turnos (dante 267 turnos em 24 dias), o rumor levava 45–180 dias entre regiões e continentes e o
+domínio fechava a cada 90 dias (a dante nunca fechou um). (1) **Ritmo do mundo** por mesa, `config.world_pace`
+(`rules/calendar.json#world_pace`): realista, rápido ou instantâneo (o padrão do preset; as três mesas ligadas). No
+instantâneo, rumor e migração ÷12 e o domínio fecha toda semana, o fluxo na fração do período, projeto e maturação contando
+fechamentos (`engine/domain.py#close_period`, `world.py#rumor_reach`). (2) **Investimento numa linha**
+(`rules/domain.json#investment`, `investimentos[]` da ficha): comum rende ~10%/ano até o teto anti-inflação; inovação do
+reencarnado rende mín(capital × giro, procura das praças) × margem do jogador, sem faixa (o primeiro banco enriquece); a
+procura pela cesta de Phelps Brown–Hopkins e o crédito a 1/4 do PIB. Recusas: `INVESTMENT_UNPAID`, `INNOVATION_NATIVE`,
+`INVESTMENT_REACH`. (3) **Posição no mundo** na sessão zero (`origins.json#starting_position`): a fama de criação nasce de
+feito ou rumor (`FAME_UNSOURCED` vale na criação) e a mesa já começada liga pelo `creation.posicao` (`POSITION_SCOPE`)
+(`WorldPaceTest`, `InvestmentTest` em `test_governance.py`; `test_starting_fame_is_born_of_a_feat`,
+`test_position_mid_campaign_touches_only_fame_and_domain`).
+
 Leva 154 (Dev, 2026-11-13) · dois achados da don_asura, decididos com o autor pelo pop-up. **T000093/T000094:** (1) o GM
 rolou INT para o Roland contar os próprios homens e decidir se mandava as espadas; a linha `avanco` da iniciativa
 (`engine/world.py`, `social.json#npc_initiative.moves_note`) agora diz que só o incerto no mundo (estrada, gente de fora,

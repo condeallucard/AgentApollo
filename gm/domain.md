@@ -29,24 +29,23 @@
   proporcional à população (exceção com `reason`); `regente` é NPC vivo;
   vassalo tem `suserano` e `tributo`; `tratados[].com` está no mapa político.
 
-## Ciclo da estação (4x por ano)
+## Ciclo de fechamento
 
-Num turno `world.domain` por estação (a troca de estação aparece nas
-pendências do tick como "Estação nova em <domínio>"):
+Num turno `world.domain` por período do ritmo do mundo (semana, mês ou
+estação; o tick avisa "Período novo em <domínio>"):
 
 ```bash
 python3 -m engine turn new <c> --input "" --type world.domain
 python3 -m engine domain <c> <domínio> --season --turn T…   # conta + operações no turno
 ```
 
-O engine fecha a estação **aberta mais antiga** (skip não apaga estação:
-uma por vez, em ordem), recalcula a conta no `apply` e exige ≥ 1 evento com
+O engine fecha o período **aberto mais antigo** (skip não o apaga: um
+por vez, em ordem), recalcula a conta no `apply` e exige ≥ 1 evento com
 `"domain": "<id>"` e, por pasta com verba, a linha em `domain_reports`
 (`{"domain", "pasta", "ministro", "relatorio"}`); instituição:
 `rules/domain.json#institutions`. Passos:
-1. renda − (despesa declarada + juros da dívida + tributo + custo dos
-   projetos) = saldo do tesouro; projetos avançam e os concluídos viram
-   evento;
+1. a conta, os projetos e os investimentos são do engine; o projeto
+   concluído vira evento;
 2. **um evento de domínio** no mínimo (colheita, disputa, proposta de
    vizinho, bandidos, oportunidade);
 3. o **conselho age com personalidade**; pasta com verba aprovada

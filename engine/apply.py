@@ -30,7 +30,7 @@ from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal,
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
-                           _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
+                           _check_position_scope, _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
@@ -227,6 +227,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_population(c, turn, rep, original_docs)
     _check_treaties(c, rep, original_docs)
     _check_world_layers(c, turn, rep)
+    _check_position_scope(c, turn, rep)
     _check_quest_card(c, rep, original_docs)
     _check_quest_scale(c, turn, rep, original_docs)
     _check_feat_marked(c, turn, rep, original_docs)

@@ -99,7 +99,7 @@ class SeasonCloseTest(GovernanceCase):
         self.assertEqual(ctx.exception.code, "DOMAIN_SEASON_TWICE")
         res = turns_mod.advance_time(self.reopen(), 180 * DAY)
         self.assertIn("DOMAIN_SEASON_OPEN", [w["code"] for w in res["warnings"]])
-        self.assertTrue(any("Estação nova em dom_vale" in p for p in res["world_tick"]["pending"]))
+        self.assertTrue(any("Período novo em dom_vale" in p for p in res["world_tick"]["pending"]))
         first = dom_mod.season_plan(self.reopen(), "dom_vale")
         self.assertEqual(first["record"]["label"], "Verão de 450")
         self.assertTrue(first["pending"][0].startswith("atraso"))
@@ -141,6 +141,115 @@ class SeasonCloseTest(GovernanceCase):
         report = dom_mod.domain_report(self.reopen(), "dom_vale")["estacao"]
         self.assertEqual(report["saldo_copper"], plan["record"]["saldo"])
         self.assertEqual(report["juros_copper"], 5000)
+
+
+class WorldPaceTest(GovernanceCase):
+    """Ritmo do mundo (rules/calendar.json#world_pace; decisão do autor, 2026-11-13: a dante nunca fechou uma estação em
+    267 turnos): no instantâneo o domínio fecha toda semana, com o fluxo na fração do período e o projeto inteiro por fechamento."""
+    world_pace = "instantaneo"
+
+    def test_instant_close_is_weekly_with_the_fraction(self):
+        self.found(tributo=0.1)
+        plan = dom_mod.season_plan(self.reopen(), "dom_vale")
+        r = plan["record"]
+        self.assertTrue(r["label"].startswith("semana de "), r["label"])
+        self.assertEqual(r["renda"], round(250000 * 7 / 90))
+        self.assertEqual(r["despesa"], round(180000 * 7 / 90) + round(25000 * 7 / 90) + 40000)  # o projeto cobra a parcela inteira
+        tid = self.season_turn()
+        self.assertTrue(apply_turn(self.reopen(), tid)["ok"])
+        self.assertEqual(self.load(DOM)["projetos"][0]["estacoes_restantes"], 1)
+        with self.assertRaises(EngineError):
+            dom_mod.season_plan(self.reopen(), "dom_vale")
+        res = turns_mod.advance_time(self.reopen(), 7 * DAY)
+        self.assertTrue(any("Período novo em dom_vale (semana)" in p for p in res["world_tick"]["pending"]))
+        self.assertTrue(dom_mod.season_plan(self.reopen(), "dom_vale")["record"]["label"].startswith("semana de "))
+
+    def test_rumor_and_migration_follow_the_pace(self):
+        from engine.world import rumor_reach
+
+        c = self.reopen()
+        fast = {x["to"]: x["day"] for x in rumor_reach(c, "loc_vila", START_DAY)}
+        self.set_pace("realista")
+        slow = {x["to"]: x["day"] for x in rumor_reach(self.reopen(), "loc_vila", START_DAY)}
+        far = max(slow, key=slow.get)
+        self.assertLess(fast[far] - START_DAY, slow[far] - START_DAY)
+        self.assertEqual(fast[far] - START_DAY, max(1, -(-(slow[far] - START_DAY) // 12)))
+
+    def test_bad_pace_is_refused(self):
+        self.set_pace("relampago")
+        from engine.validate import validate_campaign
+
+        self.assertIn("WORLD_PACE", validate_campaign(self.reopen()).codes())
+
+
+INV_BANK = {"id": "inv_banco", "nome": "Banco do Vale", "tipo": "inovacao", "natureza": "credito", "capital_copper": 4000000,
+            "margem": 0.2, "pracas": ["loc_vila"]}
+
+
+class InvestmentTest(GovernanceCase):
+    """rules/domain.json#investment (decisão do autor, 2026-11-13): investir é uma linha; a melhoria comum rende o retorno do
+    mundo; a inovação do reencarnado rende pela praça, sem faixa."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        c = self.reopen()
+        loc = c.load_copy("world/locations/loc_vila.json")
+        loc.update(population=2500, size="vila_grande")
+        c.write_now("world/locations/loc_vila.json", loc)
+        self.origin("reincarnated")
+        self.found(investimentos=[], tesouro_copper=10**7)
+
+    def origin(self, origin):
+        c = self.reopen()
+        pc = c.load_copy(f"entities/characters/{PC}.json")
+        pc["profile"]["origin"] = origin
+        c.write_now(f"entities/characters/{PC}.json", pc)
+        meta = c.load_copy("campaign.json")
+        meta["config"]["background"] = {"previous_life": "contador", "profile": "especialista", "domains": ["finanças"]}
+        c.write_now("campaign.json", meta)
+        self.reopen()
+
+    def invest(self, inv, paid=True):
+        ops = [op("rules", "append", DOM, "investimentos", inv)]
+        if paid:
+            ops.append(op("rules", "inc", DOM, "tesouro_copper", -inv["capital_copper"], reason=f"investimento:{inv['id']}"))
+        return ops
+
+    def test_capital_must_be_paid(self):
+        ops = self.invest(dict(INV_BANK), paid=False)
+        self.assert_refused("INVESTMENT_UNPAID", intent={"type": "world.domain"}, state_changes=ops)
+        self.assertTrue(self.play(intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))["ok"])
+
+    def test_innovation_income_is_the_market_not_a_band(self):
+        """O banco empresta até 25% do PIB da praça e cobra o juro do jogador: 2500 × 1,4 Ouro × 25% = 875 Ouros/ano."""
+        self.play(intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))
+        x = dom_mod.investment_income(self.reopen(), self.load(DOM), 360)[0]
+        self.assertEqual(x["procura_ano"], round(2500 * 1.4 * 2000 * 0.25))
+        self.assertEqual(x["copper"], round(x["procura_ano"] * 0.2))  # o capital passa da procura: o teto é a praça
+        rich = dict(INV_BANK, margem=0.9)  # juro alto não tem teto de regra
+        self.assertEqual(dom_mod.investment_income(self.reopen(), {**self.load(DOM), "investimentos": [rich]}, 360)[0]["copper"],
+                         round(x["procura_ano"] * 0.9))
+        plan = dom_mod.season_plan(self.reopen(), "dom_vale")
+        self.assertEqual(plan["record"]["investimentos"][0]["copper"], round(x["procura_ano"] * 0.2 * 90 / 360))
+        self.assertEqual(plan["record"]["renda"], 250000 + plan["record"]["investimentos"][0]["copper"])
+
+    def test_common_improvement_pays_the_world_return_under_the_ceiling(self):
+        mill = {"id": "inv_moinho", "nome": "Moinho", "tipo": "comum", "capital_copper": 400000}
+        self.play(intent={"type": "world.domain"}, state_changes=self.invest(mill))
+        self.assertEqual(dom_mod.investment_income(self.reopen(), self.load(DOM), 360)[0]["copper"], 40000)
+        huge = dict(mill, capital_copper=10**9)
+        got = dom_mod.investment_income(self.reopen(), {**self.load(DOM), "investimentos": [huge]}, 90)[0]["copper"]
+        self.assertLess(got, 10**8 // 4)  # a concorrência segura a melhoria comum no teto anti-inflação
+
+    def test_innovation_is_the_reincarnated_and_sells_where_it_reaches(self):
+        self.origin("native")
+        self.assert_refused("INNOVATION_NATIVE", intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))
+        self.origin("reincarnated")
+        far = dict(INV_BANK, pracas=["loc_ars"])
+        c = self.reopen()
+        ars = {**c.location("loc_ars"), "population": 200000, "size": "cidade_grande"}
+        c.write_now("world/locations/loc_ars.json", ars)
+        self.assert_refused("INVESTMENT_REACH", intent={"type": "world.domain"}, state_changes=self.invest(far))
 
 
 INST = {"id": "inst_arquivo", "nome": "Arquivo da Inteligência", "tipo": "arquivo", "dono": "npc_bruno",

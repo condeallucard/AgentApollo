@@ -433,6 +433,26 @@
       "slot_rule": "para REENCARNADOS, dádiva cujo efeito é só capacidade de mana é redundante com o Fator Laplace e NUNCA ocupa Suprema (é calibragem do dial de poder, de graça); Manancial segue legítima para nativos"
     }
   },
+  "starting_position": {
+    "source": "rpg_adaptation, decisão do autor 2026-11-13 (achado Fama e Domínio instantâneos; régua: o menu visível da criação do Naruto RPG do autor, com o patamar até Lenda, a herança política e o patrimônio inicial, e a fama como registro de testemunho)",
+    "fame": [
+      "anônimo: ninguém fora da casa sabe o nome",
+      "conhecido na cidade (renome ~15): a gente da praça reconhece; a partir de 20, quem precisa vem procurar (social.json#fame.draw)",
+      "nome da região (~40): o rumor chega antes dele nas vilas",
+      "nome do reino (~70): a corte e a Igreja reagem a partir de 60 (social.json#fame.anomaly_reaction)",
+      "lenda do continente (90+ em várias regiões): epíteto em boca de estranhos, rival e pretendente vêm de longe"
+    ],
+    "domain": [
+      "nenhum",
+      "casa sem terra: nome, criados e mesada (domain.json#household)",
+      "feudo ou vila",
+      "condado ou cidade",
+      "ducado ou região",
+      "reino (soberano: legitimidade pela régua, domain.json#legitimacy)"
+    ],
+    "rule": "o jogador escolhe um degrau de cada. A fama nasce de 1 a 3 feitos de antes: evento com happened (a data narrada), no lugar, com o público, e o rumor dele com started_day no passado (já entregue: quem mora lá sabe); o renome por região sai de social.json#fame.gain pelo público que ouviu, e o epíteto é do mundo (FAME_UNSOURCED vale na criação). O domínio nasce com a ficha inteira (gm/domain.md): população no piso da escala, renda pelo PIB, soberania no mapa político e trono pela régua. Mesa que já começou liga isto por um turno creation.posicao, que só toca os arquivos em files e os títulos do PC (POSITION_SCOPE): nada do que foi jogado se reescreve",
+    "files": ["world/fame.json", "world/rumors.json", "world/domains/", "world/political_map.json", "world/locations/", "knowledge/"]
+  },
   "character_creation_steps": {
     "source": "SM §8 e XI-2 (Criação Express)",
     "steps": [
@@ -448,7 +468,8 @@
       "9. Dons/maldições",
       "10. Idiomas",
       "11. Registro na guilda (opcional)",
-      "12. Motivação e arrependimento"
+      "12. Motivação e arrependimento",
+      "13. Posição no mundo: fama e domínio iniciais, com a escada inteira à vista (origins.json#starting_position)"
     ],
     "rule": "um passo por mensagem, proposta pronta que erra para cima (autor 2026-11-01): 1 conceito (origins.json#mundo_pleno_dials, partida, temas: content.md §2); 2 alma, poder e patrono; 3 berço e ficha; 4 elenco; 5 mundo e abertura",
     "flow": [

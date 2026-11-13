@@ -14,6 +14,16 @@
                   "meia-noite": [23, 25], "tarde da noite": [22, 26]},
   "day_periods_source": "rpg_adaptation: horas do relógio para os rótulos de cena (scene.time_label); 'começo de' = primeira metade, 'fim de' = segunda; o engine avisa TIME_LABEL_CLOCK fora da faixa com 1 h de folga",
   "absolute_day_formula": "year*360 + season_index*90 + (day-1)",
+  "world_pace": {
+    "source": "rpg_adaptation, decisão do autor 2026-11-13 (achado Fama e Domínio instantâneos: as mesas vivem ~1 dia de jogo a cada 10 turnos — dante 267 turnos em 24 dias, don 101 em 9 —, o rumor de Ars ao Continente Demoníaco levava 45 a 180 dias e o domínio só fechava a cada 90; régua: a renda semanal do Naruto RPG do autor)",
+    "default": "realista",
+    "levels": {
+      "realista": {"divide": 1, "close_days": 90, "close_name": "estação"},
+      "rapido": {"divide": 3, "close_days": 30, "close_name": "mês"},
+      "instantaneo": {"divide": 12, "close_days": 7, "close_name": "semana"}
+    },
+    "rule": "config.world_pace: os prazos do mundo (rumor, migração) ÷ divide; o domínio fecha a cada close_days (domain --season), com renda, despesa, juros, mesadas e custo de instituição na fração close_days ÷ days_per_season; projeto e maturação contam fechamentos, com o custo por fechamento (o mesmo total, mais depressa)"
+  },
   "suggested_campaign_start": {"min_year": 440, "max_year": 470, "source": "L-CRON ('qualquer ponto entre K440 e K470 funciona bem')"},
   "regional_seasons": {
     "grande_floresta": "três meses de chuva torrencial por ano (L-GEO §2.2); temporada de contrabandistas (L-CULT §4)"

@@ -61,7 +61,8 @@ sempre em profundidade total. Só o **personagem** tem diais.
      personalidade, motivo de ter escolhido esta alma, três diais
      (`gm/patron.md`);
    - **descrição física concreta** do PC (SM §6: obrigatória);
-   - motivação e arrependimento (o que quer; o que se recusa a repetir).
+   - motivação e arrependimento (o que quer; o que se recusa a repetir);
+   - **posição no mundo**: fama e domínio (`origins.json#starting_position`).
 4. **O jogador ajusta por cima.** O que não comentar está aceito.
 5. O GM decide sozinho só a **ficha** que sai das decisões (números pelas
    fórmulas, contornos, retrato no molde dito). Lore, mecânica, limite,

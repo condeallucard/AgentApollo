@@ -78,6 +78,23 @@ class CreationGapsTest(SandboxCase):
         self.creation(intent={"type": "creation.backstory"}, events=[FEAT], state_changes=[unlock, fame])
         self.assertEqual(self.char()["abilities"]["heritage"][0]["stage"], "inicial")
 
+    def test_starting_fame_is_born_of_a_feat(self):
+        """origins.json#starting_position (decisão do autor, 2026-11-13): a fama de criação nasce de feito de antes ou de
+        rumor, como em jogo (FAME_UNSOURCED vale na criação); o número solto é recusado."""
+        fame = op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 40, "reputacao": 60, "epithets": []}})
+        self.assert_refused("FAME_UNSOURCED", intent={"type": "creation.backstory"}, state_changes=[fame])
+        self.creation(intent={"type": "creation.backstory"}, events=[FEAT], state_changes=[fame])
+        self.assertEqual(self.load("world/fame.json")["regions"]["loc_vila"]["renome"], 40)
+
+    def test_position_mid_campaign_touches_only_fame_and_domain(self):
+        """creation.posicao liga a posição numa mesa que já começou: fama, rumor, domínio e títulos, nunca a ficha
+        (POSITION_SCOPE; rules/origins.json#starting_position)."""
+        fame = op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": 40, "reputacao": 60, "epithets": []}})
+        self.assert_refused("POSITION_SCOPE", intent={"type": "creation.posicao"}, events=[FEAT],
+                            state_changes=[fame, op("rules", "set", PCF, "stats.attributes.FOR", 20)])
+        self.creation(intent={"type": "creation.posicao"}, events=[FEAT], state_changes=[fame])
+        self.assertEqual(self.load("world/fame.json")["regions"]["loc_vila"]["renome"], 40)
+
     def test_turn_size_cap(self):
         """Teto do turno (manifest.json#turn_size_cap): 16 KB no turno comum (2× a mediana da klein_caelwyn), 32 KB por
         etapa da criação; acima, TURN_LARGE (aviso)."""

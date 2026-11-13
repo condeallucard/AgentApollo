@@ -10,31 +10,79 @@ from __future__ import annotations
 
 import re
 
+from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError
 
 COPPER_PER_GOLD = 2000  # SM §24: 1 Ouro = 20 pratas = ~2.000 cobres
 
 
-def fund_after(f: dict) -> int:
-    """Saldo do fundo de uma instituição depois da estação, antes do garantidor (rules/domain.json#institutions)."""
-    return int(f.get("saldo_copper", 0)) + int(f.get("entrada_estacao_copper", 0)) \
-        - sum(int(s.get("copper_estacao", 0)) for s in f.get("saidas") or [] if isinstance(s, dict))
+def fund_after(f: dict, frac: float = 1.0) -> int:
+    """Saldo do fundo de uma instituição depois do fechamento, antes do garantidor (rules/domain.json#institutions); o fluxo
+    vem na fração do período (rules/calendar.json#world_pace)."""
+    return int(f.get("saldo_copper", 0)) + round(int(f.get("entrada_estacao_copper", 0)) * frac) \
+        - sum(round(int(s.get("copper_estacao", 0)) * frac) for s in f.get("saidas") or [] if isinstance(s, dict))
 
 
-def season_charges(d: dict) -> dict:
-    """O que a estação cobra além da despesa declarada. O relatório e o fechamento fazem a mesma conta (piloto j3, T000011:
-    o `domain` dava 149 Ouros de sobra, sem os juros de Shirone, e o fechamento daria 89)."""
+def season_charges(d: dict, frac: float = 1.0) -> dict:
+    """O que o fechamento cobra além da despesa declarada. O relatório e o fechamento fazem a mesma conta (piloto j3, T000011:
+    o `domain` dava 149 Ouros de sobra, sem os juros de Shirone, e o fechamento daria 89). O fluxo (juros, tributo, mesada,
+    custo de instituição) vem na fração do período; o projeto cobra a parcela inteira por fechamento (rules/calendar.json#world_pace)."""
     insts = [i for i in d.get("instituicoes", []) or [] if isinstance(i, dict)]
     funds = [i["fundo"] for i in insts if isinstance(i.get("fundo"), dict) and i["fundo"].get("garantidor") == "tesouro"]
-    return {"juros": sum(round(int(x.get("principal_copper", 0)) * float(x.get("juros_estacao", 0))) for x in d.get("divida", []) or []),
-            "tributo": round(int(d.get("renda_estacao", 0)) * float(d.get("tributo", 0) or 0)),
+    return {"juros": sum(round(int(x.get("principal_copper", 0)) * float(x.get("juros_estacao", 0)) * frac) for x in d.get("divida", []) or []),
+            "tributo": round(int(d.get("renda_estacao", 0)) * float(d.get("tributo", 0) or 0) * frac),
             "projetos": sum(int(p.get("custo_estacao_copper", 0)) for p in d.get("projetos", []) or []
                             if int(p.get("estacoes_restantes", 0)) > 0 and p.get("status", "andamento") == "andamento"),
-            "mesadas": sum(m["copper"] for m in d.get("mesadas", []) or []
+            "mesadas": sum(round(m["copper"] * frac) for m in d.get("mesadas", []) or []
                            if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0),
-            "instituicoes": sum(int(i.get("custo_estacao_copper", 0)) for i in insts),
-            "garantia": sum(max(0, -fund_after(f)) for f in funds)}  # o rombo do fundo sai do tesouro que o garante
+            "instituicoes": sum(round(int(i.get("custo_estacao_copper", 0)) * frac) for i in insts),
+            "garantia": sum(max(0, -fund_after(f, frac)) for f in funds)}  # o rombo do fundo sai do tesouro que o garante
+
+
+def close_period(c: Campaign) -> dict:
+    """O fechamento do domínio no ritmo do mundo: dias, nome e a fração da estação (rules/calendar.json#world_pace)."""
+    pace = R.world_pace(c.universe, c.meta.get("config"))
+    days = int(pace["close_days"])
+    return {"days": days, "name": pace["close_name"], "frac": days / int(c.universe.calendar()["days_per_season"])}
+
+
+def place_gdp_copper(c: Campaign, lid: str, band: str) -> int:
+    """PIB anual de uma praça, em cobres: população × o meio da faixa per capita (rules/domain.json#gdp; a prosperidade do
+    lugar, se gravada, senão a do domínio)."""
+    loc = c.location(lid) or {}
+    per = c.universe.rules("domain")["gdp"]["per_capita_gold_per_year"]
+    lo, hi = per.get(loc.get("prosperidade") or band) or per["mediano"]
+    return round(int(loc.get("population") or 0) * (lo + hi) / 2 * COPPER_PER_GOLD)
+
+
+def investment_income(c: Campaign, d: dict, days: int) -> list[dict]:
+    """O que cada investimento rende em `days` dias (rules/domain.json#investment). Comum: o retorno do mundo sobre o capital,
+    até o teto anti-inflação do domínio. Inovação: mín(capital × giro, procura das praças ÷ (1 + concorrentes)) × margem, sem
+    faixa: o teto é a praça (decisão do autor, 2026-11-13: o primeiro banco do mundo enriquece)."""
+    rules = c.universe.rules("domain")
+    inv = rules["investment"]
+    band = d.get("prosperidade", "mediano")
+    lo_hi = rules["gdp"]["per_capita_gold_per_year"].get(band, [0, 0])
+    ceiling = round(int(d.get("populacao", 0)) * lo_hi[1] * rules["gdp"]["tax_share"][1] * 1.5 * COPPER_PER_GOLD / 4)
+    room = max(0, ceiling - int(d.get("renda_estacao", 0))) * 4 / 360 * days  # o que o teto ainda deixa à melhoria comum
+    out = []
+    for x in d.get("investimentos") or []:
+        if not isinstance(x, dict):
+            continue
+        cap = int(x.get("capital_copper", 0) or 0)
+        if x.get("tipo") == "comum":
+            got = min(cap * float(inv["comum"]["return_per_year"]) * days / 360, room)
+            room -= got
+            out.append({"id": x.get("id"), "nome": x.get("nome"), "copper": round(got)})
+            continue
+        nat = (inv["inovacao"]["natures"] or {}).get(x.get("natureza")) or {}
+        demand = sum(place_gdp_copper(c, lid, band) for lid in x.get("pracas") or []) * float(nat.get("share", 0)) \
+            / (1 + int(x.get("concorrentes", 0) or 0))
+        volume = min(cap * float(nat.get("turns", 1)), demand)
+        out.append({"id": x.get("id"), "nome": x.get("nome"), "copper": round(volume * float(x.get("margem", 0) or 0) * days / 360),
+                    "procura_ano": round(demand), "volume_ano": round(volume)})
+    return out
 
 
 def faced(c: Campaign, ids) -> bool:
@@ -112,11 +160,14 @@ def domain_report(c: Campaign, domain_id: str) -> dict:
     if d.get("capital") and d["capital"] not in c.location_chain(pc.get("location")) and not d.get("regente"):
         out["alertas"].append("o governante está fora do domínio e não há regente: quem governa? (SM §30 — regente é NPC com vontade)")
     out["divida_copper"] = sum(int(x.get("principal_copper", 0)) for x in d.get("divida", []) or [])
-    out["projetos"] = [f"{p.get('nome')}: {p.get('estacoes_restantes')} estação(ões), {p.get('status', 'andamento')}" for p in d.get("projetos", []) or []]
+    out["projetos"] = [f"{p.get('nome')}: {p.get('estacoes_restantes')} fechamento(s), {p.get('status', 'andamento')}" for p in d.get("projetos", []) or []]
     out["instituicoes"] = [f"{i.get('nome')} ({i.get('tipo')}, {i.get('dono')}): {i.get('estado', 'nova')}"
-                           + (f", vale em {i['maturacao']} estação(ões)" if i.get("maturacao") else "")
+                           + (f", vale em {i['maturacao']} fechamento(s)" if i.get("maturacao") else "")
                            + (f", fundo {i['fundo'].get('saldo_copper', 0)} c" if isinstance(i.get("fundo"), dict) else "")
                            for i in d.get("instituicoes", []) or [] if isinstance(i, dict)]
+    per = close_period(c)
+    out["fechamento"] = {"nome": per["name"], "dias": per["days"]}
+    out["investimentos"] = investment_income(c, d, int(c.universe.calendar()["days_per_season"]))
     out["legitimidade"] = legitimacy(c, d.get("trono"), d.get("tratados") or [])
     out["tronos"] = [f"{p.get('name') or p.get('id')} {lg['pontos']}/{lg['de']}" for p in c.load("world/political_map.json", {"powers": []})
                      .get("powers", []) if (lg := legitimacy(c, p.get("trono")))]
@@ -157,6 +208,13 @@ def domain_text(r: dict) -> str:
     for region, s in r["sentimento"].items():
         lines.append(f"   {region}: aprovação {s.get('aprovacao')} · devoção {s.get('devocao')}")
     lines += [f"   instituição {i}" for i in r["instituicoes"]]
+    lines += [f"   investimento {x['nome']}: +{x['copper']} c/estação" + (f" (procura {x['procura_ano']} c/ano)" if "procura_ano" in x else "")
+              for x in r.get("investimentos") or []] or         ["   investir numa linha: investimentos[] na ficha e o capital pago com reason investimento:<id>; a pasta executa em "
+         "montagem (rules/domain.json#investment)"]
+    if r.get("fechamento"):
+        f = r["fechamento"]
+        lines.append(f"   fecha a cada {f['nome']} ({f['dias']} dias): renda e despesa na fração do período "
+                     f"(domain --season; rules/calendar.json#world_pace)")
     lg = r.get("legitimidade")
     if lg:
         lines.append(f"   legitimidade {lg['pontos']} de {lg['de']} (" + " · ".join(f"{k} {v}" for k, v in lg["insumos"].items())
@@ -211,18 +269,23 @@ def fame_text(c: Campaign) -> str:
 
 # ---------------------------------------------------------------- fechamento da estação (SM §30, §30-A-2)
 def season_index(c: Campaign) -> tuple[int, str]:
-    """Índice absoluto da estação corrente (ano × estações + posição) e o rótulo."""
-    cal = c.universe.calendar()
-    clock = c.clock
-    idx = int(clock["year"]) * len(cal["seasons"]) + cal["seasons"].index(clock["season"])
+    """Índice absoluto do período de fechamento corrente (dia absoluto ÷ dias do período; no realista, ano × estações +
+    posição) e o rótulo (rules/calendar.json#world_pace)."""
+    idx = c.today() // close_period(c)["days"]
     return idx, season_label(c, idx)
 
 
 def season_label(c: Campaign, idx: int) -> str:
     cal = c.universe.calendar()
+    per = close_period(c)
     n = len(cal["seasons"])
-    season = cal["seasons"][idx % n]
-    return f"{(cal.get('season_labels') or {}).get(season, season)} de {idx // n}"
+    if per["days"] == int(cal["days_per_season"]):
+        season = cal["seasons"][idx % n]
+        return f"{(cal.get('season_labels') or {}).get(season, season)} de {idx // n}"
+    from .calendar import from_absolute
+
+    year, season, day = from_absolute(cal, idx * per["days"])
+    return f"{per['name']} de {day} de {(cal.get('season_labels') or {}).get(season, season)} de {year}"
 
 
 def season_plan(c: Campaign, domain_id: str) -> dict:
@@ -237,11 +300,14 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     done = d.get("estacao_processada")
     idx = current if done is None else int(done) + 1  # fecha a mais antiga em aberto: skip não apaga estação (SM §30)
     if idx > current:
-        raise EngineError("DOMAIN_SEASON_TWICE", f"{domain_id}: a estação {label} já foi fechada (SM §30: uma vez por estação)")
+        raise EngineError("DOMAIN_SEASON_TWICE", f"{domain_id}: {label} já foi fechada (SM §30: um fechamento por período, "
+                                                 f"rules/calendar.json#world_pace)")
     label = season_label(c, idx)
-    renda = int(d.get("renda_estacao", 0))
-    declared = int(d.get("despesa_estacao", 0))
-    charges = season_charges(d)
+    per = close_period(c)
+    frac = per["frac"]
+    renda = round(int(d.get("renda_estacao", 0)) * frac)
+    declared = round(int(d.get("despesa_estacao", 0)) * frac)
+    charges = season_charges(d, frac)
     juros, tributo = charges["juros"], charges["tributo"]
     projetos, custo_proj, concluidos = [], 0, []
     for p in d.get("projetos", []) or []:
@@ -264,16 +330,18 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
             inst["estado"] = "funcionando"
         inst.setdefault("estado", "nova")
         if isinstance(inst.get("fundo"), dict):
-            fundo, after = dict(inst["fundo"]), fund_after(inst["fundo"])
+            fundo, after = dict(inst["fundo"]), fund_after(inst["fundo"], frac)
             if after < 0 and fundo.get("garantidor") != "tesouro":
                 faltas.append(f"{inst.get('nome')}: faltaram {-after} c")
             fundo["saldo_copper"] = max(0, after)
             inst["fundo"] = fundo
         instituicoes.append(inst)
     # mesada de quem é da casa, decidida pelo chefe (rules/domain.json#household)
-    mesadas = [(m.get("para"), m["copper"]) for m in d.get("mesadas", []) or []
+    mesadas = [(m.get("para"), round(m["copper"] * frac)) for m in d.get("mesadas", []) or []
                if isinstance(m, dict) and isinstance(m.get("copper"), int) and m["copper"] > 0]
     despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas) + charges["instituicoes"] + charges["garantia"]
+    invest = investment_income(c, d, per["days"])
+    renda += sum(x["copper"] for x in invest)
     saldo = renda - despesa
     tesouro = int(d.get("tesouro_copper", 0))
     delegados = [{"pasta": m.get("pasta"), "ministro": m.get("npc"), "verba_copper": int(m.get("verba_estacao_copper", 0)),
@@ -286,6 +354,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
               "despesa": despesa, "saldo": saldo,
               "tesouro_antes": tesouro, "tesouro_depois": tesouro + saldo, "concluidos": concluidos, "delegados": delegados,
               "instituicoes": [{"id": i.get("id"), "dono": i.get("dono")} for i in instituicoes]}
+    if invest:
+        record["investimentos"] = invest
     reason = f"domain_season:{domain_id}"
     ops = [{"by": "rules", "op": "set", "file": rel, "path": "tesouro_copper", "value": tesouro + saldo, "reason": reason},
            {"by": "rules", "op": "set", "file": rel, "path": "estacao_processada", "value": idx, "reason": reason},
@@ -309,7 +379,7 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     pending += [f"mesada de {who} ({v} c), fora da bolsa: o que faz com ela é decisão dele no agent_state (economy.json#npc_money)"
                 for who, v in mesadas if who not in purse and v >= weighs]
     pending += [f"instituição {i.get('nome')} ({i.get('dono')}, {i['estado']}"
-                + (f", vale em {i['maturacao']} estação(ões)" if i["maturacao"] else "")
+                + (f", vale em {i['maturacao']} fechamento(s)" if i["maturacao"] else "")
                 + f"): produziu, falhou ou nada? domain_reports {{domain, instituicao: {i.get('id')}, dono, resultado, relatorio}};"
                   f" com risco, o resultado sai do check do dono" for i in instituicoes]
     pending += [f"instituição madura: {n} passa a valer → evento e consequência" for n in maduras]
@@ -319,8 +389,10 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     if tesouro + saldo < 0:
         pending.append("tesouro negativo: registrar dívida que o cubra (Fazenda, SM §30-A-2) ou cortar despesa")
     pending += c.universe.rules("domain").get("season_close", {}).get("reminders", [])
+    pending += [f"investimento {x['nome']}: +{x['copper']} c" + (f" (procura {x['procura_ano']} c/ano, volume {x['volume_ano']} c/ano)"
+                                                                if "procura_ano" in x else "") for x in invest]
     if behind:
-        pending.insert(0, f"atraso: esta é a {label}; ainda faltam {behind} estação(ões) até a atual — feche uma por vez, em ordem")
+        pending.insert(0, f"atraso: esta é a {label}; ainda faltam {behind} fechamento(s) até o atual — feche um por vez, em ordem")
     return {"record": record, "ops": ops, "pending": pending}
 
 
@@ -353,7 +425,7 @@ def treasury_line(d: dict, treasury: int | None = None) -> str:
 
 def season_text(plan: dict) -> str:
     r = plan["record"]
-    lines = [f"🏛️ Fechamento da estação — {r['domain']} · {r['label']}",
+    lines = [f"🏛️ Fechamento — {r['domain']} · {r['label']}",
              f"   renda {r['renda']} − despesa {r['despesa']} (declarada {r['despesa_declarada']} + juros {r['juros']} + tributo {r['tributo']}"
              f" + projetos {r['projetos_custo']} + mesadas {r['mesadas']} + instituições {r['instituicoes_custo']} + garantia {r['garantia']})"
              f" = saldo {r['saldo']:+d} · tesouro {r['tesouro_antes']} → {r['tesouro_depois']} cobres"]

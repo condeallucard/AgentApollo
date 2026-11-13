@@ -23,6 +23,7 @@
     "blessings": [],
     "heritage": "off",
     "pace": "acelerado_total",
+    "world_pace": "instantaneo",
     "difficulty": "narrativa",
     "content": {
       "themes": {

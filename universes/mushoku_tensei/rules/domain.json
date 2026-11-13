@@ -107,6 +107,23 @@
     "source_step": 0.05,
     "note": "decisão do autor, 2026-11-02 (plano do motor de instituição): no j3, a divisão do pedágio (300/400/200 Ouros) saiu de cabeça para responder a uma petição"
   },
+  "investment": {
+    "source": "rpg_adaptation, decisão do autor 2026-11-13 (achado Fama e Domínio instantâneos: na dante, comprar os grãos custou um monte de turnos). Régua: o Naruto RPG do autor ('sem teto do DM — o teto é estrutura': praça × volume × margem); a melhoria comum na faixa do Pendragon (vinha £30 → £1–3/ano) e do moinho medieval, que só rendia muito com o monopólio (Langdon, Mills in the Medieval Economy); a procura pela cesta de Phelps Brown–Hopkins (comida 57,5%, bebida 22,5%, combustível e luz 7,5%, tecido 12,5%) e o crédito pela moeda em circulação na Inglaterra de 1300 (~1/4 do PIB, Mayhew)",
+    "rule": "investimento numa linha: o turno grava em investimentos[] da ficha {id, nome, tipo: comum|inovacao, capital_copper} e paga o capital do tesouro ou da bolsa do PC com reason 'investimento:<id>' (INVESTMENT_UNPAID); comprar, contratar, plantar é montagem da pasta, sem turno no meio. Rende a cada fechamento (domain --season), no ritmo do mundo",
+    "comum": {"return_per_year": 0.10, "rule": "o que os nativos também fazem (lavoura, moinho, estrada, oficina): o retorno do mundo sobre o capital, até o teto anti-inflação do domínio, porque há concorrência"},
+    "inovacao": {
+      "rule": "o que o mundo não tem e só o PC reencarnado traz (banco, imprensa, destilado, rotação de culturas; INNOVATION_NATIVE): {natureza, margem (0–1 do volume por ano: o juro do banco, o lucro da venda; do jogador), pracas: [locais com population, alcançados pelo domínio, por rota ou pela fama do PC], concorrentes (0 = o primeiro do mundo, leva a fatia inteira)}. Renda por ano = mín(capital × giro, procura ÷ (1 + concorrentes)) × margem; procura = Σ PIB das praças × a fatia da natureza. Sem faixa: o teto é a praça. O preço que o mundo já cobra (o agiota a ~40% ao ano, Turim) é âncora da reação do povo, nunca teto. A cópia do produto (economy.json#business.copies) entra como concorrentes +1, com evento; o banco nunca se copia (fazenda.monopoly). O negócio próprio do PC fora do domínio segue economy.json#business (SM §26)",
+      "natures": {
+        "credito": {"share": 0.25, "turns": 1, "example": "banco: o capital emprestado, a margem é o juro ao ano"},
+        "comida": {"share": 0.575, "turns": 4, "example": "moinho novo, conserva, açúcar"},
+        "bebida": {"share": 0.225, "turns": 4, "example": "destilado, cerveja de lúpulo"},
+        "tecido": {"share": 0.125, "turns": 2, "example": "tear, tinta nova"},
+        "combustivel_luz": {"share": 0.075, "turns": 4, "example": "vela, lampião, carvão"},
+        "ferramenta": {"share": 0.05, "turns": 2, "example": "arado de ferro, adubo"},
+        "luxo_servico": {"share": 0.05, "turns": 4, "example": "imprensa, correio, seguro, vidro"}
+      }
+    }
+  },
   "institutions": {
     "source": "rpg_adaptation",
     "note": "SM §30 pede projetos com custo e estações e o conselho com personalidade, sem motor para o que o governante funda. Desenho do Designer (laudo do j3) e decisão do autor de 2026-11-02 (5ed7e34e:dev/plano_motor_instituicao.md, opção A): maturação fixa por tipo, régua de mesa; o dado fica para quando há risco",
