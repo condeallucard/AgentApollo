@@ -107,3 +107,13 @@ A cor em si está certa e fica: a ficha fixa o corpo, e uma cena não muda a cor
 
 **Para medir antes:** normalizar os trechos (plural, artigo) aumenta os acertos sem acusar a língua? O laudo da leva do
 recado nº 40 media de 0 a 4 trechos na língua comum, e de 6 a 15 na cópia.
+
+### AC-20261112-03 · [Design] Comitiva da rainha marcada para esta noite e ainda a quatro dias da estrada
+
+2026-11-12 · don_asura, SCH0007 vencido no T000078 e ainda due no T000081 · achado durante o jogo.
+
+**Observado:** o fato e o SCH0007 dizem que Isolde, Erik, Lena, Ingrid, Berta e Anna entram no Palácio de Prata ao anoitecer do dia 8. O humor dela é «a estrada acabando». A ficha continua em `loc_terras_bluewolf`, e a rota até `loc_ars` está em 4 dias. O apply não cumpriu o prazo: o dia virou com ela longe, e o evento espera quem a traga.
+
+**Esperado:** ou a viagem já tinha consumido os dias (ela perto de Ars quando a noite cai), ou o prazo é o dia da chegada real. As duas coisas juntas não fecham.
+
+**Etiqueta:** SISTEMA_RASO no sentido de que o prazo existe e a rota existe, e a condução teria de escolher um dos dois sem um procedimento que reconcilie «chega esta noite» com «4 dias». Não é falha de dado.
