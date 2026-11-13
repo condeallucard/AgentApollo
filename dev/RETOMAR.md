@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 148 no origin (7e0873a4; dante f35894aa): obsessão = o 'quer' com d100 ≤ chance/5 (rules/social.json#npc_interest.obsession; 7 obcecadas nas mesas, sem retcon), lance sempre procura_pc; Espada de Reishi da dante por retcon T000270 (Bleach cap. 511); grau de item fechado sem escala. A don_asura segue com T000063–T000066 sem commit (mesa do autor). Próximo: revisar o piloto cego do Codex (branch codex/piloto-cego-2). Abertos: AM-01 (medir num piloto com check de capacidade falho fora de combate), AM-07 (espera liquidação real).
-- **Escrito em:** 2026-11-12 23:09 UTC
+- **Próximo passo:** Leva 149 no origin (0f1be695; don T000070): a atitude da aresta (hostile → devoted), separada do vínculo, é revista quando a cena do contato fecha (decisão pela stance, check social do PC contra ela, ou reação de fora ao recado): ATTITUDE_STALE no turno de jogo seguinte, a linha {turn, change, from, attitude, why}; persuasão vencida sobe um, intimidação move um; sobe um por vez, cai sem limite; a que sobe rola o interesse de novo (rules/social.json#attitude_review). Na don, a Vivienne foi a amigável e largou o G2; a Cassandra fica hostil com o plano refeito. Próximo: medir o ATTITUDE_STALE na próxima sessão das mesas (quantas revisões por cena, quantas mudam); AC-20261112-02 (PORTRAIT_COPY deixa a quase cópia, a Mila do T000069) a medir; revisar o piloto cego do Codex (codex/piloto-cego-2). Abertos: AM-01, AM-07.
+- **Escrito em:** 2026-11-13 00:37 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
