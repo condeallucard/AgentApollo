@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 4,
+  "revision": 5,
   "player_character": "pc_rudi",
   "config": {
     "origin": "native",
@@ -27,17 +27,18 @@
     },
     "language": "pt-BR",
     "offline_time": "none",
-    "npc_initiative_every_turns": 3
+    "npc_initiative_every_turns": 3,
+    "world_pace": "instantaneo"
   },
   "session": {
     "current": "S0001",
     "open": true
   },
   "current": {
-    "turn": "T000004"
+    "turn": "T000005"
   },
   "counters": {
-    "turn": 5,
+    "turn": 6,
     "event": 3,
     "knowledge": 12,
     "fact": 2,
