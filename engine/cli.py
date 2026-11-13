@@ -162,6 +162,12 @@ def cmd_turn_new(args) -> int:
     if due := attitude_due(c, skip=tid):  # a cena do contato fechou: o apply recusa sem a revisão (rules/social.json#attitude_review)
         text += (f"\n🫂 A cena do contato fechou: reveja neste turno o que cada NPC acha do PC; {ATTITUDE_HOW} (ATTITUDE_STALE):"
                  + "".join(f"\n   {attitude_hint(c, n, d, tid)}" for n, d in sorted(due.items())))
+    from .apply_sheet import INTIMATE_HOW, intimate_hint
+    from .world import intimate_due
+
+    if due := intimate_due(c, skip=tid):  # a cena íntima com o PC fechou: o apply recusa sem a revisão (rules/social.json#intimate_review)
+        text += (f"\n🫂 A cena íntima com o PC fechou: grave neste turno o que cada NPC descobriu com ele; {INTIMATE_HOW} (INTIMATE_STALE):"
+                 + "".join(f"\n   {intimate_hint(c, n, t, tid)}" for n, t in sorted(due.items())))
 
     if first := domain_first_scene(c, c.load("scene.json", {}).get("location")):  # recado nº 37 B4
         text += "\n" + first

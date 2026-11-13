@@ -311,6 +311,41 @@ def _check_attitude_review(c: Campaign, turn: dict, rep: Report) -> None:
                       f"relationships/{npc}.json")
 
 
+INTIMATE_HOW = ("uma linha concreta do que ela descobriu, passou a pedir ou deixou de gostar com o PC, pelo que a cena mostrou "
+                "e ela sabe; nada mudou é {\"turn\", \"fica\": true}; gosto não é consentimento (rules/social.json#intimate_review)")
+
+
+def intimate_hint(c: Campaign, npc: str, turns: list[str], tid: str) -> str:
+    """A revisão pronta para copiar: o append na lista da aresta, ou o set quando ela ainda não existe."""
+    pc = c.meta.get("player_character")
+    edge = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), {})
+    entry = f'{{"turn": "{tid}", "line": "<o que ela descobriu com o PC>"}}'
+    how = "append" if isinstance(edge.get("intimate"), list) else "set"
+    return (f"{npc} (cena íntima em {', '.join(turns)}): op {how} relationships/{npc} 'edges[to={pc}].intimate' "
+            f"'{entry if how == 'append' else '[' + entry + ']'}'")
+
+
+def _check_intimate_review(c: Campaign, turn: dict, rep: Report) -> None:
+    """A cena íntima com o PC fechou: o que a NPC descobriu com ele é revisto no turno de jogo seguinte
+    (rules/social.json#intimate_review; don_asura T000077: a descoberta da Beatriz ficou só no K0421)."""
+    from .world import intimate_due, intimate_entry, intimate_reviewed
+
+    pc = c.meta.get("player_character")
+    for s in turn.get("state_changes") or []:  # a entrada sem linha nem fica não revê nada
+        if str(s.get("file") or "").startswith("relationships/") and str(s.get("path") or "").endswith(".intimate"):
+            value = s.get("value")
+            if not all(intimate_entry(v) for v in (value if isinstance(value, list) else [value])):
+                rep.error("INTIMATE_LINE", f"{s.get('file')}: entrada de {s.get('path')} sem line nem fica: true ({INTIMATE_HOW})",
+                          s.get("file"))
+    kind = (turn.get("intent") or {}).get("type") or ""
+    if not turn.get("relevant", True) or kind.startswith(("meta.", "creation.", "world.", "time.")):
+        return
+    for npc, turns in sorted(intimate_due(c, skip=turn.get("turn")).items()):
+        if not intimate_reviewed(turn, npc, pc):
+            rep.error("INTIMATE_STALE", f"a cena íntima com o PC fechou sem rever o que a NPC descobriu com ele ({INTIMATE_HOW}): "
+                                        f"{intimate_hint(c, npc, turns, turn.get('turn'))}", f"relationships/{npc}.json")
+
+
 def _check_attitude_steps(c: Campaign, rep: Report, rel: str, before: dict, after: dict, turn: dict) -> None:
     """A linha da revisão confere com a aresta: from = a atitude de antes, attitude = a de agora (com o set), no máximo max_step
     degrau, e o check social vencido move um (rules/social.json#attitude_review)."""

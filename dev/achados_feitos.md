@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 150 (Dev, 2026-11-12) · pedido do autor, don_asura T000075–T000077: a Beatriz disse que foi a primeira vez assim com
+o Don, e só o K0421 e o vínculo guardaram. O `profile.intimate` ficou o de antes, e nenhum código o mostrava (só o
+`INTIMATE_UNDEFINED` via se estava vazio). Medido: 11 cenas íntimas com o PC fechadas nas duas mesas e 42 escritas de
+intimate/fetish/desire_line; só 4 mudam uma linha que já existia, quase todas retcon, e evolução de verdade só a Beatriz no
+T000039–40. Decisão do autor (pop-up): a aresta da NPC para o PC ganha `intimate` (`{turn, line}` ou `{turn, fica: true}`).
+A cena íntima com o PC que fecha recusa o turno de jogo seguinte sem a entrada (`INTIMATE_STALE`; sem linha nem fica,
+`INTIMATE_LINE`; o `turn new` traz a op pronta), e o 🫂 mostra o `profile.intimate` e as 3 últimas descobertas de quem já
+teve cena íntima com o PC (`rules/social.json#intimate_review`, `IntimateReviewTest` em `tests/test_relationships.py`). Só
+cena íntima: o gosto fora dela fica para quando uma mesa mostrar o caso.
+
 Leva 149 (Dev, 2026-11-12) · AC-20261112-01, achado do autor na don_asura (T000062–T000068): a Vivienne admitiu a
 espionagem e a Cassandra recebeu as perguntas do herdeiro, e as duas arestas ficaram onde estavam, porque o `BOND_STALE` pede
 4 cenas de dia e lugar e nada revia a atitude. Decisão do autor (pop-up): a atitude da aresta (hostile → devoted), separada do

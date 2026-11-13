@@ -162,6 +162,55 @@ class AttitudeReviewTest(SandboxCase):
         self.assertEqual(codes("cold", dict(won, skill="intimidacao")), [])
 
 
+class IntimateReviewTest(SandboxCase):
+    """rules/social.json#intimate_review (decisão do autor, 2026-11-12, leva 150; don_asura T000075–T000077): a Beatriz
+    descobriu com o Don um jeito de que gostou, e só o K0421 guardou; o profile.intimate ficou o de antes e o 🫂 não o
+    mostrava. A cena íntima com o PC que fecha pede a linha na aresta dela, e o 🫂 a traz na próxima cena."""
+
+    review_intimate = True
+    INTIMATE = dict(intent={"type": "social.intimacy", "targets": ["npc_bruno"]}, content_flags=["intimidade"], exposed=[],
+                    content_participants=["npc_bruno"],
+                    npc_decisions=[{"npc": "npc_bruno", "decision": "quer, e diz que quer", "consent": True, "uses_knowledge": [],
+                                    "perceived": []}])
+
+    def entry(self, how="set", **value):
+        value = {"turn": "T", **value}
+        return op("npc:npc_bruno", how, BRUNO_REL, f"edges[to={PC}].intimate", [value] if how == "set" else value)
+
+    def test_closed_intimate_scene_refuses_until_reviewed(self):
+        from engine.world import intimate_due
+
+        self.play(**self.INTIMATE)
+        self.play()  # a mesma cena: o depois ainda é dela
+        self.assertEqual(intimate_due(self.reopen()), {})
+        self.play(scene={"location": "loc_mata", "present": [PC]})  # o PC sai: a cena fecha neste turno
+        self.assertEqual(list(intimate_due(self.reopen())), ["npc_bruno"])
+        self.assert_refused("INTIMATE_STALE")
+        self.assert_refused("INTIMATE_LINE", state_changes=[self.entry()])  # sem linha nem fica
+        self.play(state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo")])
+        self.play()
+        self.assertEqual(bond_of(self)["intimate"][-1]["line"], "gostou de ser olhado no rosto o tempo todo, e pede de novo")
+
+    def test_review_in_the_same_scene_and_fica(self):
+        from engine.world import intimate_due
+
+        self.play(**self.INTIMATE)
+        self.play(state_changes=[self.entry(fica=True)])  # o depois da mesma cena: nada mudou, e vale
+        self.play(scene={"location": "loc_mata", "present": [PC]})
+        self.assertEqual(intimate_due(self.reopen()), {})
+
+    def test_the_scene_shows_what_they_already_have(self):
+        from engine.memory import intimate_bit
+
+        prof = {"intimate": "ri quando fica sem jeito"}
+        self.assertIsNone(intimate_bit(self.reopen(), "npc_bruno", prof))  # sem cena íntima com o PC, nada
+        self.play(**self.INTIMATE)
+        self.assertEqual(intimate_bit(self.reopen(), "npc_bruno", prof), "ri quando fica sem jeito")
+        self.play(state_changes=[self.entry(line="pede a boca dele"), self.entry("append", fica=True)])
+        self.assertIn("com o PC (T", intimate_bit(self.reopen(), "npc_bruno", prof))
+        self.assertNotIn("True", intimate_bit(self.reopen(), "npc_bruno", prof))  # o fica não aparece
+
+
 class RomancePolicyTest(SandboxCase):
     def add(self, cid, **kw):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])

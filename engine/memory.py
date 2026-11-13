@@ -167,6 +167,8 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
             if bits:
                 line += "\n      com o PC: " + " · ".join(bits)
                 stanced = stanced or bool(stance)
+            if close := intimate_bit(c, cid, prof):
+                line += f"\n      no íntimo: {close}"
             if prof.get("pc_interest") in ("quer", "segura"):  # rules/social.json#npc_interest (leva 133: o desejo em cena)
                 from .oracle import grammatical_gender
 
@@ -353,6 +355,20 @@ def never_words(desire: dict) -> str:
     words = desire.get("taste_words") or []
     return (f" (o rótulo {', '.join(f'«{w}»' for w in words)}: só ao lado da forma, uma vez por pessoa no trecho; a forma "
             f"e o que só ela tem)") if words else ""
+
+
+def intimate_bit(c: Campaign, cid: str, prof: dict) -> str | None:
+    """De quem já teve cena íntima com o PC: como é no íntimo e as últimas descobertas com ele, da aresta
+    (rules/social.json#intimate_review; don_asura T000077: a descoberta da Beatriz não chegava à cena seguinte)."""
+    from .oracle import intimate_history
+
+    pc, show = c.meta.get("player_character"), int((c.universe.rules("social").get("intimate_review") or {}).get("show") or 0)
+    edge = next((e for e in (c.load(f"relationships/{cid}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), {})
+    found = [e for e in edge.get("intimate") or [] if isinstance(e, dict) and str(e.get("line") or "").strip()][-show:] if show else []
+    if not found and not (str(prof.get("intimate") or "").strip() and intimate_history(c, cid)):
+        return None
+    head = str(prof.get("intimate") or "").strip() or "profile.intimate não escrito"
+    return head + "".join(f" · com o PC ({e.get('turn')}): {e['line']}" for e in found)
 
 
 def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:

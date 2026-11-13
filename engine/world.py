@@ -317,6 +317,65 @@ def attitude_due(c: Campaign, skip: str | None = None) -> dict[str, dict]:
     return out
 
 
+def intimate_entry(value) -> bool:
+    """Uma entrada válida de edges[to=<pc>].intimate: {turn, line} com a linha, ou {turn, fica: true}."""
+    return isinstance(value, dict) and bool(str(value.get("line") or "").strip() or value.get("fica") is True)
+
+
+def intimate_reviewed(turn: dict, npc: str, pc: str) -> bool:
+    """O turno revê o íntimo da NPC com o PC: append de entrada válida em edges[to=<pc>].intimate, ou o set da lista
+    (a primeira) terminando numa (rules/social.json#intimate_review)."""
+    for s in turn.get("state_changes") or []:
+        if s.get("file") != f"relationships/{npc}.json" or str(s.get("path") or "") != f"edges[to={pc}].intimate":
+            continue
+        value = s.get("value")
+        if intimate_entry(value[-1] if isinstance(value, list) and value else value):
+            return True
+    return False
+
+
+def intimate_due(c: Campaign, skip: str | None = None) -> dict[str, list[str]]:
+    """Quem teve cena íntima com o PC na cena anterior dele e não teve o íntimo revisto depois: npc → turnos da cena
+    (rules/social.json#intimate_review). Cena = (dia, lugar) de turno de jogo aplicado, como no attitude_due; só NPC com
+    aresta própria para o PC. ``skip``: o turno que se aplica agora."""
+    pc = c.meta.get("player_character")
+    rule = c.universe.rules("social").get("intimate_review") or {}
+    flags = set(rule.get("flags") or [])
+    if not rule or not flags:
+        return {}
+    loc, present, spans, close, reviewed = None, [], [], {}, {}
+    for rel in c.listdir("turns"):
+        t = c.load(rel)
+        if t.get("status") != "applied" or t.get("turn") == skip:
+            continue
+        scene = t.get("scene") or {}
+        loc, present = scene.get("location", loc), scene.get("present", present) or []
+        for s in t.get("state_changes") or []:
+            npc = str(s.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
+            if str(s.get("file") or "").startswith("relationships/") and intimate_reviewed(t, npc, pc):
+                reviewed[npc] = t["turn"]
+        if ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) or pc not in present:
+            continue
+        span = ((t.get("clock_after") or {}).get("absolute_day"), loc)
+        if not spans or spans[-1] != span:
+            spans.append(span)
+        if set(t.get("content_flags") or []) & flags:
+            intent = t.get("intent") or {}
+            who = set(t.get("content_participants") or []) | set(intent.get("targets") or []) | {intent.get("actor")}
+            for npc in who - {pc, None} if pc in who else ():
+                close.setdefault(npc, []).append((span, t["turn"]))
+    if len(spans) < 2:
+        return {}
+    out = {}
+    for npc, seen in close.items():
+        turns = [tid for span, tid in seen if span == spans[-2]]
+        if not turns or reviewed.get(npc, "") >= turns[-1] or (c.character(npc) or {}).get("kind") != "npc":
+            continue
+        if any(e.get("to") == pc for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or []):
+            out[npc] = turns
+    return out
+
+
 def attitude_checks(c: Campaign, npc: str, since: str | None, turn: dict | None = None, only: set | None = None) -> list[dict]:
     """Os checks sociais vencidos pelo PC contra o NPC depois da última revisão da atitude (ou, sem revisão ainda, só nos
     turnos ``only``: o contato da cena que fechou), contando o turno que se aplica (rules/social.json#attitude_review)."""
