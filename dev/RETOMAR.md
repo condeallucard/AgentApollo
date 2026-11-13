@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 150 no origin (21bbeecf): a aresta da NPC para o PC ganha intimate ({turn, line} ou {turn, fica: true}); a cena íntima com o PC que fecha recusa o turno de jogo seguinte sem a entrada (INTIMATE_STALE, INTIMATE_LINE; o turn new traz a op), e o 🫂 mostra o profile.intimate e as 3 últimas descobertas (rules/social.json#intimate_review). Na don, a Dora (T000052–53) dispara no próximo turno de jogo; a Beatriz e a Mila quando a cena da ala fechar. Próximo: medir o INTIMATE_STALE e o ATTITUDE_STALE na próxima sessão das mesas (as linhas saem concretas? quantas são fica?); gosto fora da cena íntima só com caso de mesa; AC-20261112-02 (PORTRAIT_COPY) a medir; revisar o piloto cego do Codex (codex/piloto-cego-2). Abertos: AM-01, AM-07.
-- **Escrito em:** 2026-11-13 02:10 UTC
+- **Próximo passo:** Leva 151 no origin: revisão do piloto cego 2 do Codex (tag arquivo/piloto-cego-2). PC2-01: magic.json#recovery.light_rest_minutes 60 (autor); PC2-02: a gramática do event no turn add --help (o summary é só o que as testemunhas viram ali); PC2-03: o turn new --type creation.npc lista com o que o NPC adulto nasce (👥). AM-01 fechado pela condição do autor (falha de capacidade fora de combate respeitada no piloto). Próximo: medir o INTIMATE_STALE e o ATTITUDE_STALE na próxima sessão das mesas; AC-20261112-02 (PORTRAIT_COPY) a medir; a branch codex/piloto-cego-2 e a worktree dela podem sair (a evidência fica na tag). Abertos: AM-07, AC-20261112-02.
+- **Escrito em:** 2026-11-13 03:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
