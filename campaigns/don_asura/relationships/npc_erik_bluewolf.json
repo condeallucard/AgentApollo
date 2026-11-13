@@ -1,0 +1,45 @@
+{
+  "from": "npc_erik_bluewolf",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser o cavaleiro dele, jurado diante da corte",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_roland_bluewolf",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Orgulhar o pai",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Servir à tia",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_lena_bluewolf",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a irmã pare de corrigir as contas dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

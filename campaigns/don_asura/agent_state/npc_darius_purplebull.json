@@ -19,25 +19,25 @@
     "Outro presente, noutra hora",
     "Não dizer não hoje"
   ],
-  "mood": "a ordem dita no salão, a dança recusada",
+  "mood": "o noivado apertado, o herdeiro na ala",
   "trajectory": {
     "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
   "last_appearance_turn": "T000028",
-  "wants_checked": 162000,
+  "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000028",
-    "decision": "Para os anéis. Diz que a menina se atrapalhou com a palavra. Não diz não e não barra a porta.",
+    "turn": "T000062",
+    "decision": "Conta a recusa do trono à filha e aperta o noivado. Não vai ao herdeiro hoje.",
     "uses_knowledge": [
-      "K0155",
-      "K0184"
+      "K0136",
+      "K0190"
     ]
   },
   "static_decisions": 0,
   "next_initiative": {
-    "day": 162004
+    "day": 162010
   },
   "stance_vs_pc": {
     "line": "nao_suporta",

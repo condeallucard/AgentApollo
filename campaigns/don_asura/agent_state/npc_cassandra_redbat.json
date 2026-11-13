@@ -16,24 +16,25 @@
   ],
   "plan": null,
   "intentions": [
-    "Mandar Vivienne à cama do herdeiro esta noite, no baile"
+    "A falha do herdeiro, sem a mão dela à vista"
   ],
-  "mood": "paciente, de leque fechado",
+  "mood": "ouviu as três perguntas e não responde hoje",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno",
     "evita": "aparecer como a mão por trás de nada",
     "oferece": "a sobrinha Vivienne, a Igreja e a nobreza velha"
   },
-  "last_appearance_turn": "T000006",
-  "wants_checked": 162000,
+  "last_appearance_turn": "T000068",
+  "wants_checked": 162007,
   "next_initiative": {
-    "day": 162001
+    "day": 162011
   },
   "last_decision": {
-    "turn": "T000011",
-    "decision": "Manda chamar a sobrinha Vivienne aos aposentos dela e a instrui para o baile de hoje: a primeira dança do herdeiro é dela, e a noite acaba com ele na cama dela ou ela na dele; o resto, a Consorte acerta com quem lhe deve",
+    "turn": "T000068",
+    "decision": "Ouve as três perguntas, a recusa da cama por espionagem e o convite para ir ela mesma. Não responde hoje. Não sai dos aposentos e não manda a sobrinha de volta com sim nem com não.",
     "uses_knowledge": [
-      "K0063"
+      "K0007",
+      "K0289"
     ]
   },
   "static_decisions": 0

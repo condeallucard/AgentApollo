@@ -1,0 +1,154 @@
+{
+  "turn": "T000063",
+  "session": "S0001",
+  "base_revision": 59,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "OOC (autor, pop-up de 2026-11-12, leva 146): retcon do T000062 — a tirada de fama rolou em 70% (faixa provavel) em vez de 90% (renome 98 × 2, teto 90): o d100 72 é SIM; e a iniciativa da Beatriz era procurar o PC, não ficar sem recado na ala",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 0,
+      "total": 5,
+      "source": "engine",
+      "purpose": "fame.draw.who: quem em Ars procura o Don (retcon do T000062: o d100 72 contra 90% é SIM)",
+      "why": "rules/social.json#fame.draw.who; reputação 80, sem troca",
+      "log_id": "D000063",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0006",
+        "day": 162007,
+        "description": "Pela fama (R0007: o príncipe recusou a filha do chanceler no baile), uma pretendente ou uma proposta de casa de Ars procura o Don na Ala do Herdeiro. Adulta; nasce com ficha mínima, cita o R0007 e decide por si",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "importance": 4
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0005]",
+      "value": {
+        "day": 162007,
+        "at": "tarde",
+        "description": "A Beatriz vem à Ala do Herdeiro em pessoa: o bilhete ficou cinco dias sem resposta, e ela insiste no convite para a noite no palacete, a sós.",
+        "event": {
+          "type": "social",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_beatriz"
+          ],
+          "importance": 4
+        }
+      },
+      "reason": "retcon:autor (leva 146): a iniciativa do T000061 era procurar o PC pelo que quer dele; o T000062 a deixou sem recado na ala"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "intentions",
+      "value": [
+        "Ir à ala em pessoa e convidar o príncipe para a noite no palacete",
+        "Insistir e criar a ocasião a sós"
+      ],
+      "reason": "retcon:autor (leva 146): ela procura o PC, como a iniciativa pedia (trajectory.procura)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "mood",
+      "value": "cinco dias sem resposta ao bilhete: vai ela",
+      "reason": "retcon:autor (leva 146)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "retract": "F0018",
+      "reason": "retcon:autor (leva 146): a tirada de fama do T000062 rolou na faixa provavel (70%) em vez de 90%, defeito do engine"
+    },
+    {
+      "statement": "alguém em Ars procura Don Aurel Asura pelo que ouviu? → SIM (d100 72 do D000062 contra 90%, renome 98 × 2, teto 90; retcon do T000062)",
+      "about": [],
+      "tags": [],
+      "secret": false,
+      "by": "oracle"
+    },
+    {
+      "statement": "Quem vem a Ars pela fama: pretendente ou proposta de casa (1d6 = 5, rules/social.json#fame.draw.who), pelo R0007: o príncipe recusou a filha do chanceler",
+      "about": [],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Retcon do autor: a fama de Ars traz uma pretendente ou proposta de casa à ala à tarde (R0007), e a Beatriz, sem resposta ao bilhete, vem em pessoa convidar o Don para a noite no palacete.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 60,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0019",
+      "F0020"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T21:58:15+00:00",
+  "seal": "0dbd2ff69f90e54e329a915ae51b6d0c1ddc725aef2535f4e9cba4513a3c3cab"
+}

@@ -1,0 +1,95 @@
+{
+  "from": "npc_rainha_isolde",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o filho seja rei, e que pense três lances antes de usar a espada",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rei_aldric",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o rei escolha o filho dela diante da corte",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "Tirar dela os votos que comprou",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_roland_bluewolf",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "As espadas da casa prontas quando ela pedir",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_erik_bluewolf",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o sobrinho sirva ao primo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_lena_bluewolf",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a sobrinha seja a cabeça ao lado do filho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_ingrid",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "A dama de companhia leal ao lado dela",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_berta",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "A casa dela em ordem em Ars",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_anna",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a pupila chegue bem à corte, perto do filho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "npc_roland_bluewolf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lorde Roland Bluewolf",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 405,
+      "season": "inverno",
+      "day": 14
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "kin_of_pc": "tio",
+    "aliases": [
+      "Roland",
+      "o Lobo Velho"
+    ],
+    "appearance": "Quarenta e cinco anos, rosto largo e curtido de sol e vento, barba loiro-prateada curta, os olhos azul-gelo da casa sob sobrancelhas grossas; nariz quebrado duas vezes; um sorriso raro e inteiro",
+    "marks": [
+      "três cicatrizes paralelas de garra, de uns 12 cm, brancas e rosadas, no antebraço esquerdo, de um lobo de inverno, que ele mostra para fazer os sobrinhos calarem",
+      "fala com a mão no punho da espada, mesmo à mesa"
+    ],
+    "outfit": "gibão de couro azul-escuro com o lobo de prata no peito, cota curta por baixo, capa de pele cinzenta, botas de montaria",
+    "personality": "Soldado franco e leal, de poucas palavras; obedece à irmã na política e manda nas espadas sem perguntar a ninguém; acha a corte de Ars mole e não esconde",
+    "voice": "Grossa e alta, de quem grita ordens em pátio; ri pouco e alto",
+    "background": "Senhor das terras Bluewolf desde a morte do pai; segura a fronteira norte e as espadas da casa. Deixou a irmã cuidar da corte e dos votos; manda os filhos Erik e Lena com ela, e fica nas terras",
+    "wants": "Que o sobrinho seja rei e que a casa nunca mais se curve a uma Redbat",
+    "wound": "Perdeu a esposa num inverno de febre; criou os filhos sozinho",
+    "topics": [
+      "as espadas da casa",
+      "a fronteira norte",
+      "os filhos"
+    ],
+    "stance": {
+      "admira": "quem luta na frente dos seus",
+      "nao_suporta": "covarde de salão"
+    },
+    "unique": "Conta os soldados pelo nome, e nunca erra um",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "chefe da casa Bluewolf",
+      "irmão da Rainha Isolde",
+      "pai de Erik e Lena"
+    ],
+    "build": "1,90 m, largo e pesado de quem passou a vida a cavalo, braços grossos, barriga dura"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 16,
+      "AGI": 12,
+      "VIT": 15,
+      "INT": 12,
+      "CON": 15,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 14,
+      "max": 14
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_terras_bluewolf",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ]
+}

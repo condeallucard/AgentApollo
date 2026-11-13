@@ -9,12 +9,27 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "calorosa, de forno aceso",
+  "intentions": [
+    "Chamar quando quiser",
+    "Não perder a cozinha"
+  ],
+  "mood": "pode chamar quando quiser, a cozinha no fogo",
   "trajectory": {
     "procura": "o príncipe à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
     "evita": "que ele recuse comida",
     "oferece": "comida, a melhor de Ars, e o calor da cozinha"
   },
-  "last_appearance_turn": "T000026"
+  "last_appearance_turn": "T000056",
+  "wants_checked": 162002,
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": {
+    "turn": "T000056",
+    "decision": "Ouve que pode chamar quando quiser. Aceita, ri, ajeita a gola dele e fica na cozinha. Não vai atrás.",
+    "uses_knowledge": [
+      "K0297"
+    ]
+  },
+  "static_decisions": 0
 }

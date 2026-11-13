@@ -1,0 +1,44 @@
+{
+  "turn": "T000054",
+  "session": "S0001",
+  "base_revision": 51,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 456
+  },
+  "player_input": "Já que Dora quer, Don faz com ela. Pode adiantar a cena com Dora.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

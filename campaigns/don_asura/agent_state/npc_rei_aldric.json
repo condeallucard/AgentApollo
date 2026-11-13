@@ -19,22 +19,22 @@
     "O filho fica na casa e descansa",
     "Chamar só se precisar"
   ],
-  "mood": "a recusa feita com a corte vendo, o acordo de pé",
+  "mood": "cinco dias de ala, sem chamada",
   "trajectory": {
     "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
     "evita": "escolher lado na sucessão antes da hora",
     "oferece": "audiência, o conselho e o peso da Coroa"
   },
-  "last_appearance_turn": "T000028",
-  "wants_checked": 162000,
+  "last_appearance_turn": "T000062",
+  "wants_checked": 162002,
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000028",
-    "decision": "Ouve a recusa com a corte vendo. Não levanta a mão e não manda chamar.",
+    "turn": "T000060",
+    "decision": "Ouve a casa quieta. Não acrescenta ordem sobre a espada. Segue o terraço.",
     "uses_knowledge": [
-      "K0154"
+      "K0338"
     ]
   },
   "static_decisions": 0,
@@ -46,5 +46,11 @@
         "K0191"
       ]
     }
-  ]
+  ],
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "um filho mais forte que o trono",
+    "turn": "T000059",
+    "day": 162002
+  }
 }

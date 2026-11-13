@@ -1,0 +1,431 @@
+{
+  "turn": "T000056",
+  "session": "S0001",
+  "base_revision": 52,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 501
+  },
+  "player_input": "Dizer a Dora que ela pode chamar quando quiser. No corredor, beijar a Mila na boca e agradecer o recado do banho. Andar pela ala, acenar para as criadas que ainda nao conhece, sem conversa. Parar na sala de estar e ver quem se aproxima e por que.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dora",
+      "npc_mila",
+      "npc_clara",
+      "npc_nora",
+      "npc_flora"
+    ],
+    "summary": "Don diz a Dora que ela pode chamá-lo quando quiser. Beija Mila no corredor e agradece o recado. Acena, sem conversa, para quem na ala ainda não conhecia acordado. Para na sala de estar. Nora e Flora chegam e dizem por quê."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Dora aceita o chamado e fica na cozinha. Mila devolve o beijo e segue. Na ala, a criada que ele ainda não tinha visto acordado é a Clara: o aceno a para e ela não vem atrás. A sala de estar é a área comum da ala. Nora vem porque a água está quente e ela chamou. Flora vem com a toalha porque a cozinha não abriu. O bilhete da Beatriz fica no mundo e ele não vai atrás dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dora",
+      "decision": "Ouve que pode chamar quando quiser. Aceita, ri, ajeita a gola dele e fica na cozinha. Não vai atrás.",
+      "uses_knowledge": [
+        "K0297"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "pode chamar quando quiser, a cozinha no fogo",
+        "intentions": [
+          "Chamar quando quiser",
+          "Não perder a cozinha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Devolve o beijo na boca, agradece sendo seguida, e anda com as chaves. Não puxa para um quarto.",
+      "uses_knowledge": [
+        "K0301",
+        "K0206"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "o beijo na boca, as chaves na mão",
+        "intentions": [
+          "Seguir pela ala",
+          "Se mostrar se ele olhar de novo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Vê o aceno no corredor de serviço, de vestido de dia. Para, olha e não vem atrás. Não fala. A noite com a vela continua para depois.",
+      "uses_knowledge": [
+        "K0271"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o aceno, sem chamada",
+        "intentions": [
+          "Esperar outra noite com a vela",
+          "Não ser mandada embora"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Sai do banho até a sala de estar, diz que a água está quente e que veio porque chamou. Espera a resposta.",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "achou ele na sala, a água quente",
+        "intentions": [
+          "Levar o príncipe ao banho hoje",
+          "Não perder a vez"
+        ],
+        "next_initiative": {
+          "day": 162003
+        }
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Vem com a toalha porque a cozinha não abriu. Para onde ele pode olhar e pede o olhar. Não passa da Nora.",
+      "uses_knowledge": [
+        "K0284"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a toalha no braço, ele na sala",
+        "intentions": [
+          "Ser olhada de novo",
+          "Não ser a última vez"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_dora",
+      "op": "inc",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ele abre o chamado depois da manhã na cozinha"
+    },
+    {
+      "by": "npc:npc_dora",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000056",
+        "change": 1,
+        "why": "a manhã na cozinha e o convite para chamar quando quiser"
+      },
+      "reason": "sobe um, de conhecido a afinidade"
+    },
+    {
+      "by": "npc:npc_dora",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Chamá-lo quando quiser, e tê-lo de novo na cozinha se ele ficar.",
+      "reason": "ele disse que ela pode chamar quando quiser"
+    },
+    {
+      "by": "npc:npc_nora",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000056",
+        "change": 0,
+        "why": "vem à sala dizer que a água está quente; o vínculo fica"
+      },
+      "reason": "revisão: ela chega, o nível não muda"
+    },
+    {
+      "by": "npc:npc_flora",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000056",
+        "change": 0,
+        "why": "vem com a toalha porque a cozinha não abriu; o vínculo fica"
+      },
+      "reason": "revisão: ela chega, o nível não muda"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000056",
+        "change": 0,
+        "why": "o aceno a para no corredor e ela não vem atrás; continua conhecida"
+      },
+      "reason": "revisão: um aceno, sem chamada"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.intimate",
+      "value": "Devolve o beijo no meio da boca e segue com as chaves. O botão da gola fica aberto. Não puxa para um quarto: diz baixinho o que guardou e espera ele parar.",
+      "reason": "o beijo no corredor mostra como ela é no íntimo, e a ficha ainda não tinha a linha"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.fetish_kind",
+      "value": "obediencia",
+      "reason": "dado do tipo de fetiche (D000060; rules/social.json#npc_temperament.fetishes)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.desire_line",
+      "value": "O olhar dele a para no meio do serviço. Ela não fala e não segue de dia: mostra o linho e guarda a vela para a noite.",
+      "reason": "a linha do que já está na ficha: ela quer ser vista, e de dia só o olhar"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz a Dora que ela pode chamá-lo quando quiser. Ela aceita e fica na cozinha.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da ala, Don beija Mila na boca e agradece o recado do banho. Ela devolve o beijo e segue com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Don acena no corredor de serviço, sem conversa. Clara para, olha e não vem atrás.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio entrega, sem fala, a percepção de quem se move na ala nesta cena.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda de quem se move na ala, só nesta cena: a Nora saindo do banho e a Flora no corredor de serviço"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de estar da ala, Nora vem dizer que a água está quente e que ela chamou. Flora vem com a toalha porque a cozinha não abriu e ela quer ser olhada.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz a Dora que ela pode chamá-lo quando quiser. Beija Mila e agradece o recado. Acena para a Clara, sem conversa. Na sala de estar, Nora vem pela água quente e Flora vem com a toalha. O bilhete da Beatriz fica sem ele ir.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_clara",
+      "npc_nora",
+      "npc_flora"
+    ],
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "situation": "Sala de estar da ala, manhã. Dora ficou na cozinha, com licença para chamar quando quiser. Mila está com as chaves, depois do beijo. Clara ficou no corredor de serviço, sem vir atrás. Nora e Flora chegaram e disseram por quê. O bilhete da Beatriz não é caminho desta manhã.",
+    "last_image": "A Nora no vão do banho, a Flora com a toalha no braço, a Mila na parede com as chaves.",
+    "recent": [
+      "Dora pode chamar quando quiser e fica na cozinha.",
+      "Don beija Mila e agradece o recado.",
+      "Nora e Flora chegam à sala e dizem por quê."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Pode falar, Nora. —",
+      "— Pode falar, Flora. —",
+      "Acenar e não responder.",
+      "Ir ao gabinete do rei.",
+      "Voltar para a cozinha da Dora."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dora",
+    "npc_mila",
+    "npc_clara",
+    "npc_nora",
+    "npc_flora",
+    "npc_grande_sabio",
+    "npc_rei_aldric"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 3 da primavera de K450, manhã\n\nA chapa ainda estala. O avental da Dora está amarrado. A porta da cozinha está aberta para o corredor.\n\n— Pode me chamar quando quiser.\n\nEla não larga a panela. O riso sai cheio, e a mão com farinha sobe só o bastante para ajeitar a gola dele.\n\n— Quando eu quiser, eu chamo, meu menino bonito. A cozinha fica. O senhor pode ir.\n\n🤝 Dora: conhecido → afinidade\n\n💗 Dora, pela vontade dela: aceita o chamado aberto e fica no fogo. Não vai atrás.\n\nNo corredor, a Mila está no batente, as chaves na mão, a gola branca aberta um botão. A boca dele encontra a dela no meio do lábio, andando, sem parar o passo por inteiro. Ela sobe a mão à nuca e devolve o beijo, devagar, o corpo de lã negra acompanhando um passo e depois outro. O botão aberto encosta no casaco.\n\n— Obrigado pelo recado do banho.\n\nA voz dela desce meio tom e se demora.\n\n— Eu guardo a porta, senhor. E eu guardo isto. Vou com o senhor.\n\nEla não pede para entrar num quarto. As chaves ficam na mão. Ela anda meio passo atrás.\n\n💗 Mila, pela vontade dela: devolve o beijo e segue com as chaves. Não puxa para um quarto.\n\nO corredor de serviço cheira a linho e a cera. Duas mulheres com lençol no braço param no meio do gesto. O pano não volta ao cesto. Ninguém fala. O aceno basta para o serviço inteiro esquecer o que estava fazendo.\n\nA Clara está junto de um aparador, jarro na mão, vestido de linho cinza de copeira. Trinta e um anos, mais baixa que a Dora, o cabelo fino preso atrás da orelha. O aceno chega e o jarro fica no ar. Os olhos sobem e não descem. Os seios pesam o linho quando ela prende a respiração, e o pano afrouxa quando ela pousa o jarro sem barulho. Ela já quer o olhar. Não vem atrás. Não abre a boca.\n\n💗 Clara: 1d25 5 → SIM (excepcional)\n\nA sala de estar da ala está com a luz da manhã nas janelas e o cheiro de lavanda na madeira. Não há pátio dentro da ala. Ele para ali. Perto do ombro, o hexágono azul-pálido gira um quarto e para, sem frase. Antes do passo no corredor, fica nítido quem vem: uma da sala de banho, outra do lado de serviço.\n\nA Nora entra pela porta do banho, mangas arregaçadas, o riso alto que a mão não segura até o fim. O decote quadrado do vestido azul acompanha o passo.\n\n— Meu príncipe. A água está quente. Eu chamei. Por isso eu vim.\n\nA Flora vem do corredor com a toalha no braço. A lã não esconde o que ela quer que seja visto. Ela para onde o olhar alcança, e não passa da Nora.\n\n— A cozinha não abriu. Eu fiquei com a toalha. Olha.\n\nA Mila fica na parede, as chaves quietas. As duas esperam.\n\n1. — Pode falar, Nora. —\n2. — Pode falar, Flora. —\n3. Acenar e não responder.\n4. Ir ao gabinete do rei.\n5. Voltar para a cozinha da Dora.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "crime": "A manhã é a ala do herdeiro, cozinha, corredor e sala de estar. Não há rua, guarda nem juiz aqui."
+  },
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 35 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 53,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 521,
+    "label": "K450 Primavera 3, 08:41"
+  },
+  "assigned": {
+    "events": [
+      "E000082",
+      "E000083",
+      "E000084",
+      "E000085",
+      "E000086"
+    ],
+    "knowledge": [
+      "K0303",
+      "K0304",
+      "K0305",
+      "K0306",
+      "K0307",
+      "K0308",
+      "K0309",
+      "K0310",
+      "K0311",
+      "K0312",
+      "K0313",
+      "K0314",
+      "K0315",
+      "K0316",
+      "K0317",
+      "K0318",
+      "K0319",
+      "K0320",
+      "K0321"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T20:14:31+00:00",
+  "seal": "d4e95c961df735249486ccd5800b6941421c06e87f5dcbec0c6a1dafdf6c717f"
+}

@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162001,
-    "minute": 1140
+    "day": 162007,
+    "minute": 587
   },
-  "turns_since_npc_initiative": 6,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -73,43 +73,105 @@
         "importance": 8
       },
       "fulfilled_by": "E000052"
+    },
+    {
+      "id": "SCH0005",
+      "day": 162007,
+      "description": "A Beatriz vem à Ala do Herdeiro em pessoa: o bilhete ficou cinco dias sem resposta, e ela insiste no convite para a noite no palacete, a sós.",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_beatriz"
+        ],
+        "importance": 4
+      },
+      "at": "tarde",
+      "fulfilled_by": "E000104"
+    },
+    {
+      "id": "SCH0006",
+      "day": 162007,
+      "description": "Pela fama (R0007: o príncipe recusou a filha do chanceler no baile), uma pretendente ou uma proposta de casa de Ars procura o Don na Ala do Herdeiro. Adulta; nasce com ficha mínima, cita o R0007 e decide por si",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "importance": 4
+      },
+      "at": "tarde",
+      "reminder": true,
+      "fulfilled_by": "E000108"
+    },
+    {
+      "id": "SCH0007",
+      "day": 162007,
+      "description": "A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o filho à ala da rainha; a corte inteira vê a casa do lobo voltar",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_rainha",
+        "actors": [
+          "npc_rainha_isolde",
+          "npc_erik_bluewolf",
+          "npc_lena_bluewolf",
+          "npc_ingrid",
+          "npc_berta",
+          "npc_anna"
+        ],
+        "importance": 6
+      },
+      "at": "noite"
+    },
+    {
+      "id": "SCH0008",
+      "day": 162007,
+      "description": "Beatriz vai à Ala do Herdeiro no fim da tarde: ele escreveu que, se ela quiser, pode ir. Ela não entra no quarto sem ser recebida.",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_beatriz"
+        ],
+        "importance": 4
+      },
+      "at": "entardecer"
     }
   ],
-  "turns_since_offstage_event": 6,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 30,
-    "violence": 11,
-    "tragedy": 1,
-    "desire_price": 3,
-    "poverty": 15,
-    "crime": 21,
-    "prejudice": 22,
-    "sickness": 20,
+    "slavery": 42,
+    "violence": 1,
+    "tragedy": 8,
+    "desire_price": 15,
+    "poverty": 5,
+    "crime": 22,
+    "prejudice": 25,
+    "sickness": 8,
     "ecchi": 0
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 0,
+    "prejudice": 1,
     "desire_price": 0,
-    "poverty": 2,
-    "crime": 1,
-    "sickness": 1
+    "poverty": 0,
+    "crime": 2,
+    "sickness": 0
   },
   "theme_clear": {},
-  "theme_due": [
-    "prejudice",
-    "crime",
-    "sickness"
-  ],
+  "theme_due": [],
   "theme_face": {
-    "ecchi": 1,
-    "crime": 1
+    "ecchi": 2,
+    "crime": 4,
+    "prejudice": 3
   },
   "fame_draw_last": {
-    "loc_ars": 162000,
-    "loc_asura": 162000,
-    "loc_continente_central": 162000
+    "loc_ars": 162007,
+    "loc_asura": 162007,
+    "loc_continente_central": 162007
   }
 }

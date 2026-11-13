@@ -1,0 +1,149 @@
+{
+  "holder": "npc_dora",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Don acorda. Mila diz que uma Redbat bateu de noite e não entrou, e lê o bilhete da condessa. Dora está na porta com a panela de cobre, chama ele de menino bonito e pede que coma da mão dela na cozinha vazia.",
+      "about": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000074",
+      "confidence": "high",
+      "id": "K0279",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Na cozinha da ala, Dora dá ao Don o melhor pedaço com a mão, limpa a boca dele e diz que o quer ali depois do prato. Flora pede que ele olhe e Dora não cede a cozinha. Mila fecha a porta por fora e fica no corredor.",
+      "about": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0283",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Na cozinha fechada da ala, Dora senta, puxa o Don para o colo, ri no pescoço dele, oferece pão e segura o nó do avental sem abrir.",
+      "about": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000078",
+      "confidence": "high",
+      "id": "K0292",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Na cozinha, Don e Dora têm relação. Ela veste o avental de novo, diz que o padeiro morreu de febre e abre a porta.",
+      "about": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000080",
+      "confidence": "high",
+      "id": "K0297",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "Mila, no corredor, diz ao Don que a Nora chamou do banho, que a água está quente e que ela não abriu a cozinha enquanto a porta esteve fechada.",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000081",
+      "confidence": "high",
+      "id": "K0300",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "Don diz a Dora que ela pode chamá-lo quando quiser. Ela aceita e fica na cozinha.",
+      "about": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0304",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "No corredor da ala, Don beija Mila na boca e agradece o recado do banho. Ela devolve o beijo e segue com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000083",
+      "confidence": "high",
+      "id": "K0309",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    }
+  ]
+}

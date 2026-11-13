@@ -1,0 +1,388 @@
+{
+  "turn": "T000062",
+  "session": "S0001",
+  "base_revision": 58,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "Cinco dias de casa quieta e treino na ala. Alguém da história para o Don. O Grande Sábio analisa sem falhar o que a ficha cobre.",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "summary": "Cinco dias de casa quieta e treino na ala. A fama não traz gente nova. A Vivienne chega pela porta de serviço, e o Grande Sábio lê a mentira e a intenção imediata."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "alguém em Ars procura Don Aurel Asura pelo que ouviu?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "fame.draw: renome 98 × 2 = 90%, faixa provavel",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000062"
+    }
+  ],
+  "resolution": "O rei não vetou a espada: cinco dias de treino na ala, quinze horas, sem espetáculo no terraço. A casa da coroa paga a vida; o cobre não muda. A corte vê o Gustav e as carruagens na Cassandra. O oráculo da fama dá NÃO, mas: o caminho que já existe é a Vivienne. O Sábio acha a mana dela na cidade, sem dado, e na porta lê mentira e intenção imediata. Não lê pensamento palavra por palavra.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Mexe no plano de chegar ao príncipe, na casa dela. Não manda recado à ala.",
+      "uses_knowledge": [
+        "K0276"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "pc_don"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o plano anda, sem recado na ala",
+        "intentions": [
+          "Chegar ao príncipe por outro caminho",
+          "Não aparecer na ala sem porta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Ouve do pai que o herdeiro não toma o trono com o rei vivo. Não sai de onde está. Ainda não sabe se quer o noivado.",
+      "uses_knowledge": [
+        "K0186"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "E000036"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o pai contou a recusa do trono",
+        "intentions": [
+          "Aguentar o pai",
+          "Ainda não sabe o que quer"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Conta a recusa do trono à filha e aperta o noivado. Não vai ao herdeiro hoje.",
+      "uses_knowledge": [
+        "K0136",
+        "K0190"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_cordelia_purplebull"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o noivado apertado, o herdeiro na ala",
+        "intentions": [
+          "Outro presente, noutra hora",
+          "Não dizer não hoje"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Ache sem dado a mana da Vivienne dentro de Ars, a mesma do baile. Na porta, conclui a mentira e a intenção imediata. Não lê o pensamento palavra por palavra. Não decide pelo mestre.",
+      "uses_knowledge": [
+        "K0040",
+        "K0344"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a análise da porta entregue",
+        "intentions": [
+          "Servir a resposta certa",
+          "Evoluir para Rafael no primeiro marco maior"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Segurou a porta da frente a semana inteira. Chega à porta de serviço com as chaves, o botão aberto para ele, e diz que esta porta a Vivienne achou sem ela.",
+      "uses_knowledge": [
+        "K0343"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta de serviço, as chaves tarde",
+        "intentions": [
+          "Ter as chaves da casa dele para sempre",
+          "Não se mostrar na frente de outro homem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Chega pela porta de serviço, sem dizer o nome da casa. Diz que veio sozinha, oferece a cama e um segredo da corte, e espera entrar.",
+      "uses_knowledge": [
+        "K0273",
+        "K0064"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta de serviço, a mentira dita",
+        "intentions": [
+          "Entrar e chegar à cama",
+          "Levar à tia o que sair daqui"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0005",
+        "day": 162010,
+        "description": "O plano da Beatriz segue na casa Whitestag, sem recado para a ala.",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacete_whitestag",
+          "actors": [
+            "npc_beatriz"
+          ],
+          "importance": 3
+        }
+      }
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "mood",
+      "value": "cinco dias de ala, sem chamada",
+      "reason": "a casa ficou quieta e ele não precisou chamar"
+    },
+    {
+      "by": "npc:npc_nora",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "mood",
+      "value": "cinco dias, o banho sem vez",
+      "reason": "a casa quieta passou e ela não perdeu o banho para outra, só para o tempo"
+    },
+    {
+      "by": "npc:npc_flora",
+      "op": "set",
+      "file": "agent_state/npc_flora.json",
+      "path": "mood",
+      "value": "cinco dias, a toalha sem o olhar",
+      "reason": "a casa quieta a deixou na ala, sem o olhar"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "ela chega à porta de serviço da ala"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "alguém em Ars procura Don Aurel Asura pelo que ouviu? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na casa Whitestag, Beatriz mexe no plano de chegar ao príncipe. Nenhum recado sai para a ala.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Darius conta a Cordelia que o herdeiro disse não tomar o trono com o rei vivo, e aperta o noivado. Ela ouve. Nenhum dos dois vem à ala.",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_cordelia_purplebull"
+      ],
+      "actors": [
+        "npc_darius_purplebull",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na porta de serviço da ala, Vivienne diz que veio sozinha e oferece a cama e um segredo da corte.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio conclui, só para o Don: a mana é a da Vivienne no baile, a frase é mentira, a intenção imediata é a cama e levar à tia o que a conversa render.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Cinco dias de casa quieta e treino na ala. A fama não traz gente nova. Vivienne chega pela porta de serviço dizendo que veio sozinha. O Sábio conclui a mentira e a intenção: a cama, e a tia.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Ala do Herdeiro, manhã do dia 8. Cinco dias de treino quieto. Vivienne está na porta de serviço, mentindo que veio sozinha. O Sábio já leu a mana, a mentira e a intenção imediata. Mila chegou com as chaves.",
+    "last_image": "A Vivienne na porta de serviço, a Mila com as chaves, o hexágono parado depois da análise.",
+    "recent": [
+      "Cinco dias de treino na ala.",
+      "A corte vê o Gustav.",
+      "A Vivienne mente na porta de serviço, e o Sábio lê."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Pode falar. —",
+      "— A porta fecha. —",
+      "— Mila, fica. —",
+      "Ir à Cassandra com o que o Sábio leu."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_vivienne_redbat",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_cassandra_redbat",
+    "npc_gustav",
+    "npc_rei_aldric"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, manhã\n\nCinco manhãs cabem na ala sem o terraço. A espada longa sai no gabinete vazio, a finta para antes da estante, e o cascalho do jardim do rei não entra na conta. Quinze horas. A porta da ala abre e fecha para a copa, para a lenha, para o pão. Quem cruza o corredor com lençol no braço para no meio do gesto e só volta ao cesto quando ele já entrou. A coroa paga a mesa, a cama e a lenha. O cobre da bolsa não se mexe.\n\nA corte, do lado de fora, vê outro príncipe. Gustav atravessa a capela e os salões. As carruagens da nobreza velha continuam a parar na porta da Consorte Cassandra. Na copa, a Igreja segue dividida: metade quer um santo, a outra metade pergunta de quem é a Voz. O rei não chama.\n\n🔮 d100 72 → NÃO, mas. Ninguém novo em Ars bate à porta por causa do que ouviu.\n⚙️ faixa provavel: o renome já está alto o bastante para puxar gente; o que vem é um caminho que a casa já tinha.\n\nPerto do ombro, o hexágono gira uma volta inteira. A voz sai só para ele, sem corpo.\n\n— Informe: a mana da Vivienne Redbat está na cidade. É a mesma do baile. Ela se move para a porta de serviço da ala.\n\nA porta de serviço não é a da frente. A madeira de serviço range. Do outro lado, seda verde-escura, cabelo ruivo solto até a cintura, vinte anos, o decote fundo e a fenda da saia no meio da coxa. Sardas no colo, que ela não cobre. A adaga na liga não aparece. O sorriso é de quem já escolheu a frase.\n\n— A porta da frente não abre para mim. Eu vim sozinha.\n\n— Análise concluída: mentira. Intenção imediata: a cama do senhor, e levar à tia o que esta conversa render. Emoção: vontade. Medo: nenhum. A mana não mudou desde o baile.\n\nEle não lê o pensamento palavra por palavra. A resposta que a ficha cobre, ele entrega.\n\nEla ri rouca, como se a frase ainda fosse dela.\n\n— Eu sei o que os homens querem. E eu sei uma coisa da corte que o senhor não ouviu nesta ala. Se me deixar entrar, eu conto. E eu fico.\n\nA Mila chega pelo corredor com as chaves, o botão branco aberto, a voz no meio tom. Na frente da outra, a postura volta a ser a da casa.\n\n— A porta da frente eu segurei a semana inteira, senhor. Esta aqui ela achou sem mim.\n\n💗 Mila, pela vontade dela: o botão está aberto para ele. A porta, ela ainda quer na mão.\n\n💗 Vivienne, pela vontade dela: vem sem o nome da casa, mente, e oferece a cama e um segredo.\n\nA Vivienne não entra. A Mila não fecha. O hexágono espera, a análise já feita.\n\n1. — Pode falar. —\n2. — A porta fecha. —\n3. — Mila, fica. —\n4. Ir à Cassandra com o que o Sábio leu.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_cassandra_redbat age fora de cena — lance: avança o próprio plano: Gustav no trono (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Vivienne Redbat (npc_vivienne_redbat), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vivienne_redbat) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, dramatica); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: avança o próprio plano: Uma noite com o Príncipe Anunciado, e que Ars inteira saiba (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5",
+      "🌑 Mundo limpo: violência ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «… e anota numa caderneta de capa de marfim · elite_mortal · 1,72 m, corpo cheio e aristocrático,…»; Cassandra Redbat (npc_cassandra_redbat) «…streitos e pacientes; cabelo ruivo-escuro, cor de sangue seco, preso alto com pentes de ouro · v…»; Darius Purplebull (npc_darius_purplebull) «…, e conta depois quantos anéis lhe faltam · elite_mortal · Outro presente, noutra hora · Não di…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.violence \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 59,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [
+      "E000093",
+      "E000094",
+      "E000095",
+      "E000096"
+    ],
+    "knowledge": [
+      "K0345",
+      "K0346",
+      "K0347",
+      "K0348",
+      "K0349",
+      "K0350",
+      "K0351",
+      "K0352"
+    ],
+    "facts": [
+      "F0018"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T21:34:54+00:00",
+  "seal": "e55663a857c254f84f4b803e4505809726d271966c4fcfbb2cba7cd57665eafa"
+}

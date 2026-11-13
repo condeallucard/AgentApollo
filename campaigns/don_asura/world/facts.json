@@ -234,6 +234,78 @@
         "day": 162001,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0017",
+      "statement": "Há alguém da casa real, além do Don, nos jardins em terraço do Palácio de Prata nesta manhã? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000058",
+        "day": 162002,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0018",
+      "statement": "alguém em Ars procura Don Aurel Asura pelo que ouviu? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000062",
+        "day": 162007,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000063",
+        "reason": "retcon:autor (leva 146): a tirada de fama do T000062 rolou na faixa provavel (70%) em vez de 90%, defeito do engine"
+      }
+    },
+    {
+      "id": "F0019",
+      "statement": "alguém em Ars procura Don Aurel Asura pelo que ouviu? → SIM (d100 72 do D000062 contra 90%, renome 98 × 2, teto 90; retcon do T000062)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000063",
+        "day": 162007,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0020",
+      "statement": "Quem vem a Ars pela fama: pretendente ou proposta de casa (1d6 = 5, rules/social.json#fame.draw.who), pelo R0007: o príncipe recusou a filha do chanceler",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000063",
+        "day": 162007,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0021",
+      "statement": "Nos quatro anos em que o Don andou pela guilda, a Rainha Isolde foi às terras Bluewolf e às casas vassalas buscar de volta os votos que a Redbat comprou; estava lá quando ele voltou, e chega a Ars esta noite com a comitiva da casa",
+      "about": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000064",
+        "day": 162007,
+        "by": "event"
+      }
     }
   ]
 }

@@ -179,7 +179,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000029"
+        "last_relevant_turn": "T000067"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -494,7 +494,11 @@
     ],
     "grimoire": []
   },
-  "training": {},
+  "training": {
+    "espada": {
+      "hours": 15
+    }
+  },
   "inventory": {
     "carried": [
       {
@@ -527,7 +531,7 @@
   "money": {
     "copper": 2400000
   },
-  "location": "loc_palacete_whitestag",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],

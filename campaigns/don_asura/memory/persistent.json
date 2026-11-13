@@ -89,7 +89,7 @@
       "kind": "promise",
       "text": "Don prometeu a Nora e Flora tentar ir ao banho com elas hoje à noite, depois do baile, e que não vão esperar muito",
       "importance": 5,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "npc_nora",
         "npc_flora"
@@ -101,7 +101,7 @@
         "E000021"
       ],
       "created_turn": "T000013",
-      "resolved_turn": null
+      "resolved_turn": "T000051"
     }
   ]
 }

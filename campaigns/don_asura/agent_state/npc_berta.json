@@ -1,0 +1,31 @@
+{
+  "npc": "npc_berta",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser mandada pelo príncipe, só por ele",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Cuidar da casa dele",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Pôr a ala da rainha em ordem e passar onde ele passa"
+  ],
+  "mood": "as chaves da casa da rainha, Ars nova",
+  "trajectory": {
+    "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
+    "evita": "que as criadas a vejam fraca",
+    "oferece": "a casa inteira em ordem e a obediência a ele"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

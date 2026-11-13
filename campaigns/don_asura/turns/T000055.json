@@ -1,0 +1,218 @@
+{
+  "turn": "T000055",
+  "session": "S0001",
+  "base_revision": 51,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 456
+  },
+  "player_input": "Don faz com a Dora ja que ela quer. A intimidade ja aconteceu e ele fica livre para outra coisa.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dora"
+    ],
+    "summary": "A intimidade com a Dora já aconteceu, a pedido dele. A página abre no depois. Ela volta ao fogo, diz que o padeiro morreu de febre e abre a porta. Mila diz que a Nora chamou do banho."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A relação com a Dora fica feita e não é cena: ele pediu para adiantar, e adiantar é já ter acontecido. Ela veste o avental, diz que o padeiro morreu de febre e abre a porta. Mila, no corredor, diz que a Nora chamou e que a água está quente.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dora",
+      "decision": "A relação fica feita do jeito dela. Veste o avental, diz que o padeiro morreu de febre e abre a porta para a cozinha voltar ao fogo.",
+      "uses_knowledge": [
+        "K0292"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "o resto feito, a cozinha no fogo",
+        "intentions": [
+          "De novo, se ele voltar a ficar",
+          "Não perder a cozinha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Não entra na cozinha. Olha do batente, com a gola aberta um botão, e diz que a Nora chamou do banho, que a água está quente e que a porta ficou fechada até a Dora abrir.",
+      "uses_knowledge": [
+        "K0295",
+        "K0206"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "no corredor, a porta aberta, as chaves na mão",
+        "intentions": [
+          "Guardar a ala",
+          "Se mostrar se ele olhar de novo"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_dora",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O príncipe de novo na cozinha, se ele voltar a ficar. O resto desta manhã já foi.",
+      "reason": "a relação desta manhã ficou feita e ela voltou ao fogo"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000055",
+        "change": 0,
+        "why": "ficou no corredor, avisou do banho e não entrou"
+      },
+      "reason": "as cenas mostram a governanta na porta, sem subir o vínculo"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha, Don e Dora têm relação. Ela veste o avental de novo, diz que o padeiro morreu de febre e abre a porta.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Mila, no corredor, diz ao Don que a Nora chamou do banho, que a água está quente e que ela não abriu a cozinha enquanto a porta esteve fechada.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don e Dora têm relação na cozinha. Ela volta ao fogo, diz que o padeiro morreu de febre e abre a porta. Mila diz que a Nora chamou do banho.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "situation": "Cozinha da ala, porta aberta, manhã. A relação com a Dora já aconteceu. Ela está de avental, no fogo. Mila está no corredor e avisou que a Nora chamou do banho.",
+    "last_image": "A porta aberta, a Dora de avental junto da chapa, a Mila no batente com as chaves.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_dora",
+      "npc_mila"
+    ],
+    "recent": [
+      "Don e Dora têm relação e ela volta ao fogo.",
+      "Ela diz que o padeiro morreu de febre e abre a porta.",
+      "Mila avisa que a Nora chamou do banho."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Depois eu volto. —",
+      "Ir ao Palacete Whitestag, como o bilhete da Beatriz pede.",
+      "Sair e ir ao gabinete do rei.",
+      "Ficar, comer, e ouvir a Dora. Sem continuar.",
+      "Ir ao banho. A Nora chamou e a água está quente."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dora",
+    "npc_mila",
+    "npc_nora",
+    "npc_beatriz",
+    "npc_rei_aldric",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 3 da primavera de K450, manhã\n\nO avental está amarrado de novo. O casaco de couro está fechado. A chapa estala no azul de sempre. Cheiro de pão e de cobre. Perto do ombro esquerdo, o hexágono azul-pálido não gira e não fala.\n\n💗 Dora, pela vontade dela: o que ela queria fica feito, no colo, do jeito dela. A manhã abre no depois.\n\nEla está de costas, o nó do avental entre os dedos, os antebraços salpicados de queimadura voltados para a panela.\n\n— O padeiro morreu de febre. A panela ficou anos sem homem. Agora tem o senhor, e a cozinha volta ao fogo.\n\nEla abre a porta.\n\nNo batente, a Mila tem as chaves na mão. A gola branca está aberta um botão, como ela anda na ala. Ela olha e não passa da porta. A voz desce meio tom e se demora.\n\n💗 Mila, pela vontade dela: avisa do banho e fica no batente. Não entra.\n\n— A Nora chamou do banho, senhor. A água está quente. Eu não abri enquanto a cozinha estava fechada.\n\nO corredor está claro. A Dora não sai de junto da chapa. A panela recebe lenha. A manhã está solta.\n\n1. — Depois eu volto. —\n2. Ir ao Palacete Whitestag, como o bilhete da Beatriz pede.\n3. Sair e ir ao gabinete do rei.\n4. Ficar, comer, e ouvir a Dora. Sem continuar.\n5. Ir ao banho. A Nora chamou e a água está quente.\n6. Outra ação (descreva)",
+  "skip_requested": "Adiantar a cena é ja ter feito intimidade com ela e ficar livre para algo sem ser NSFW de preferência, a não ser que seja iniciativa de NPC, depois que já aconteceu com Dora.",
+  "content_participants": [],
+  "sage_quiet": "A relação já passou e o Grande Sábio cala. Ninguém usou técnica nem magia diante dele.",
+  "blessing_deferred": "A manhã abre no depois da cozinha e o Grande Sábio fica calado. A bênção pequena espera a próxima cena em que ele sirva.",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui o guarda subornado; o juiz comprado? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 52,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 501,
+    "label": "K450 Primavera 3, 08:21"
+  },
+  "assigned": {
+    "events": [
+      "E000080",
+      "E000081"
+    ],
+    "knowledge": [
+      "K0296",
+      "K0297",
+      "K0298",
+      "K0299",
+      "K0300",
+      "K0301",
+      "K0302"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T20:00:36+00:00",
+  "seal": "1e928c0093246e24f98fcdc89f3307bb240ccf8ef1dae7a8dea14be36e116c28"
+}

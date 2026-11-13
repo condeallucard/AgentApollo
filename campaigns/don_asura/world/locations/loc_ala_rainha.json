@@ -1,0 +1,16 @@
+{
+  "id": "loc_ala_rainha",
+  "canon_ref": null,
+  "name": "Ala da Rainha",
+  "kind": "edificio",
+  "parent": "loc_palacio_de_prata",
+  "fauna_band": null,
+  "state": "A ala da rainha no Palácio de Prata, fechada nos quatro anos em que ela esteve fora: salas de azul e prata, a mesa dos mapas, a janela para os jardins em terraço",
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_ala_herdeiro",
+      "days": 0.01
+    }
+  ]
+}

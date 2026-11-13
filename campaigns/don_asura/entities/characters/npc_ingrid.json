@@ -1,0 +1,111 @@
+{
+  "id": "npc_ingrid",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Ingrid",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 414,
+      "season": "outono",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Lady Ingrid",
+      "a viúva de Harl"
+    ],
+    "appearance": "Trinta e seis anos, rosto de beleza madura e quente, olhos castanho-mel de pálpebras pesadas, boca cheia pintada de rosa escuro, sobrancelhas grossas; cabelo castanho-avermelhado ondulado, solto até as omoplatas, com um fio branco na têmpora que ela não arranca",
+    "marks": [
+      "uma pinta castanho-escura de uns 4 mm no alto do seio esquerdo, à mostra no decote",
+      "molha o lábio de baixo com a ponta da língua antes de dizer o que quer"
+    ],
+    "outfit": "vestido de luto aliviado, cinza-pomba de seda fina, decote fundo e redondo de dama de companhia que não é donzela, mangas justas, um xale que ela nunca põe nos ombros",
+    "personality": "Viúva quente e sem pressa de casar de novo, sabe o que quer e diz; o desejo dela é por homem mais novo, e é o Don que ela quer, não qualquer um: obcecada por ele desde que ouviu a Voz, pensa nele a toda hora; age primeiro, sem esperar convite; leal à rainha, que a tirou do luto",
+    "voice": "Grave e lenta, um riso baixo no fim das frases",
+    "background": "Viúva há dois anos de um cavaleiro vassalo Bluewolf, Harl, vinte anos mais velho; entrou para o serviço da rainha nas terras e é a dama de companhia dela há dois anos. Nunca viu o príncipe adulto: ouviu a Voz e as histórias, e veio a Ars sabendo o que queria",
+    "wants": "O príncipe, mais novo que ela, na cama dela, e ficar na casa dele",
+    "wound": "Casou aos dezesseis com um homem que tinha a idade do pai dela e nunca a olhou",
+    "topics": [
+      "a rainha",
+      "a vida na corte de Ars",
+      "o luto que acabou"
+    ],
+    "stance": {
+      "admira": "homem jovem que sabe o que quer",
+      "nao_suporta": "velho que manda em moça"
+    },
+    "unique": "Tira um anel de luto do dedo cada vez que decide uma coisa; já tirou três dos cinco",
+    "social_category": "elite_mortal",
+    "build": "1,70 m, corpo cheio e macio de mulher feita, cintura marcada, quadris largos e coxas grossas; seios exagerados para o corpo dela, uns 27 cm de lado a lado cada um, pesados, que balançam a cada passo e que o decote redondo mal segura",
+    "body": "Pele morena-clara, quente, cor de mel, com um sinal castanho de uns 5 mm no quadril direito; ventre macio e redondo; pelos castanho-avermelhados, aparados curtos",
+    "fetish": "homem mais novo que ela: o rapaz que ela conduz e que a pega; o Don, que tem dezessete anos a menos, é o desejo dela, dito e explícito",
+    "desire_only_pc": true,
+    "chest": {
+      "shape": "cheios e pesados, de base larga, juntos e altos no decote redondo; soltos, caem macios e se abrem para os lados quando ela se deita",
+      "size": "extremos para o corpo dela: cada um com uns 27 cm de lado a lado e uns 16 cm de projeção; duas mãos de homem abertas não cobrem um só; vestida, o peito passa da linha dos ombros vista de frente",
+      "areolae": "largas, uns 7 cm, cor de caramelo escuro, de borda macia",
+      "nipples": "grossos e compridos, uns 1,5 cm, cor de chocolate claro, mais escuros que as aréolas de caramelo; endurecem rápido e a aréola franze em volta; muito sensíveis"
+    },
+    "desire_match": "SIM (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "conduz",
+    "guard": "nenhuma",
+    "desire_line": "Com ele, e só com ele, não espera: vai até onde ele está, pega a mão dele e o leva; diz no ouvido o que vai fazer com o rapaz mais novo antes de fazer, e faz. Desde a Voz pensa nele a toda hora, e não esconde a fome: os olhos voltam para ele em qualquer sala, e ela inventa razão para estar perto. Com os outros, a dama de companhia correta da rainha."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 12,
+      "CON": 13,
+      "CAR": 15
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ]
+}

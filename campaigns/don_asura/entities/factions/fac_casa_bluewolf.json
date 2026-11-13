@@ -10,7 +10,13 @@
   "agenda": "O filho da rainha no trono e a casa Bluewolf de volta ao peso que a Redbat tomou na ausência dele",
   "resources": [],
   "members": [
-    "npc_rainha_isolde"
+    "npc_rainha_isolde",
+    "npc_roland_bluewolf",
+    "npc_erik_bluewolf",
+    "npc_lena_bluewolf",
+    "npc_ingrid",
+    "npc_berta",
+    "npc_anna"
   ],
   "clocks": [],
   "leader": "npc_rainha_isolde"

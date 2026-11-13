@@ -1,0 +1,43 @@
+{
+  "holder": "npc_rainha_isolde",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "O filho voltou a Ars na noite do dia 1 da primavera de K450, Rank S da guilda, e a Voz anunciou o dragão que ele matou sozinho",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:o mensageiro da casa em Ars",
+      "id": "K0354",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000064"
+      }
+    },
+    {
+      "belief": "A Consorte Cassandra juntou a nobreza velha e a Igreja em volta do Gustav nos quatro anos sem o herdeiro",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "source": "deduced",
+      "confidence": "high",
+      "id": "K0355",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000064"
+      }
+    }
+  ]
+}

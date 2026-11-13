@@ -1,0 +1,25 @@
+{
+  "npc": "npc_anna",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o príncipe a olhe, e muito",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ser apresentada ao príncipe e se mostrar para ele"
+  ],
+  "mood": "Ars, o baile que perdeu, o príncipe",
+  "trajectory": {
+    "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
+    "evita": "ser tratada como menina",
+    "oferece": "o atrevimento e a juventude"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

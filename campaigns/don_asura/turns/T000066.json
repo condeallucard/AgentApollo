@@ -1,0 +1,84 @@
+{
+  "turn": "T000066",
+  "session": "S0001",
+  "base_revision": 62,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "OOC (autor, leva 147): o build das três com a régua ao lado da palavra do gosto",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.build",
+      "value": "1,70 m, corpo cheio e macio de mulher feita, cintura marcada, quadris largos e coxas grossas; seios exagerados para o corpo dela, uns 27 cm de lado a lado cada um, pesados, que balançam a cada passo e que o decote redondo mal segura",
+      "reason": "retcon:autor: o corpo no SIM excepcional, pela régua (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.build",
+      "value": "1,74 m, corpo forte e cheio de mulher do norte, ombros retos, cintura apertada pelo uniforme, quadris largos; seios exagerados, uns 28 cm de lado a lado cada um, altos e pesados, que o uniforme fechado até o pescoço desenha inteiros e repuxa nos botões a cada respiração",
+      "reason": "retcon:autor: o corpo no SIM excepcional, pela régua (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.build",
+      "value": "1,64 m, corpo jovem e cheio, cintura fina, quadris redondos; seios exagerados para o corpo pequeno dela, uns 25 cm de lado a lado cada um, mais largos que as costelas, firmes e altos, que balançam quando ela ri e que o decote quadrado mostra de propósito",
+      "reason": "retcon:autor: o corpo no SIM excepcional, pela régua (leva 147)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 63,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T22:35:39+00:00",
+  "seal": "61c064670c05832c595b61744990f9e10c161def32be2307af82d55796106214"
+}

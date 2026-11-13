@@ -16,29 +16,28 @@
   ],
   "plan": null,
   "intentions": [
-    "Modo Automatico ligado ate o senhor desligar",
+    "Servir a resposta certa",
     "Evoluir para Rafael no primeiro marco maior"
   ],
-  "mood": "análise concluída, o sopro entregue",
+  "mood": "calado no beijo; a moça da porta não deseja",
   "trajectory": {
     "procura": "a pergunta do mestre e o próximo marco dele",
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162000,
+  "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000029",
-    "decision": "De manhã conclui a análise da carcaça que ele já anunciou e entrega o sopro. Não decide pelo Don o que fazer com ele.",
+    "turn": "T000069",
+    "decision": "Cala durante o beijo. Quando a Greta está no vão, análise concluída só para o Don: mana pequena, emoção firme, sem desejo, intenção de pedir a recusa se o pai a mandar, e a frase não é mentira.",
     "uses_knowledge": [
-      "K0011",
-      "K0193"
+      "K0352"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000041",
-  "last_blessing_turn": "T000035",
+  "last_appearance_turn": "T000069",
+  "last_blessing_turn": "T000056",
   "next_initiative": {
-    "day": 162003
+    "day": 162009
   },
   "reflections": [
     {

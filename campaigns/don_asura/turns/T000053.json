@@ -1,0 +1,226 @@
+{
+  "turn": "T000053",
+  "session": "S0001",
+  "base_revision": 50,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 450
+  },
+  "player_input": "Já que Dora quer, Don faz com ela.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dora"
+    ],
+    "summary": "Don fica com a Dora. Ela puxa para o colo, oferece pão e segura o nó do avental sem abrir. Nora esquenta o banho e não chega à cozinha."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ele fica. Dora, por ela, puxa para o colo, oferece pão e segura o nó sem abrir. Nora esquenta a água e chama em voz alta. Mila ouve no corredor e não abre a cozinha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dora",
+      "decision": "Senta, puxa ele para o colo, ri no pescoço, oferece pão e segura o nó do avental sem puxar. O corpo fica no avental. Diz que ela manda e que, se ele levantar, guarda o pão.",
+      "uses_knowledge": [
+        "K0283"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "ele no colo, a mão no nó",
+        "intentions": [
+          "Puxar o nó, se ele ficar",
+          "Não perder a cozinha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Esquenta a água do banho, prova com o cotovelo e diz em voz alta que chama o príncipe quando o achar. Não abre a cozinha.",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a água esquentando, a Mila ouviu",
+        "intentions": [
+          "Chamar o príncipe ao banho hoje",
+          "Não perder a vez"
+        ],
+        "next_initiative": {
+          "day": 162002
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve a Nora no banho. As chaves ficam na mão. Não abre a porta da cozinha.",
+      "uses_knowledge": [
+        "K0285",
+        "K0060"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "no corredor, a Nora no banho, a cozinha fechada",
+        "intentions": [
+          "Guardar a ala",
+          "Se mostrar se ele olhar de novo"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_dora",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O príncipe no colo dela na cozinha, o nó do avental na mão dela, e o resto se ele não levantar.",
+      "reason": "ele ficou e ela puxou para o colo sem abrir o avental"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha fechada da ala, Dora senta, puxa o Don para o colo, ri no pescoço dele, oferece pão e segura o nó do avental sem abrir.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Nora esquenta a água do banho da ala, prova com o cotovelo e diz em voz alta que chama o príncipe quando o achar. Mila, no corredor, ouve e não abre a cozinha.",
+      "witnesses": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dora puxa o Don para o colo na cozinha fechada, ri no pescoço e segura o nó do avental sem abrir. Nora esquenta o banho e chama. Mila ouve e não abre.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "situation": "Cozinha da ala, porta fechada, manhã. Don está no colo da Dora. A mão dela segura o nó do avental e não puxa. Nora esquenta o banho sem chegar à porta.",
+    "last_image": "O pão no lábio dele, a mão da Dora fechada no nó do avental, o colo quente.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_dora"
+    ],
+    "recent": [
+      "Dora o puxa para o colo.",
+      "A mão dela fica no nó do avental.",
+      "Nora esquenta o banho e não vem à cozinha."
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ficar no colo e deixar o nó com ela.",
+      "— Abre. —",
+      "Comer o pedaço e ficar no colo, sem o resto.",
+      "Levantar e ir ao banho. A Nora já esquentou a água.",
+      "Ir ao Palacete Whitestag, como o bilhete da Beatriz pede."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dora",
+    "npc_nora",
+    "npc_mila",
+    "npc_beatriz",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 3 da primavera de K450, manhã\n\nA chapa estala. O cristal de fogo por baixo dela queima no azul de sempre e, com ele tão perto, a borda da chama sobe um dedo e clareia. Cheiro de pão, de gordura e de cobre quente. A panela no meio da mesa está sem tampa. A porta da cozinha continua fechada. Perto do ombro esquerdo dele, o hexágono azul-pálido não gira e não fala.\n\nDora não espera frase. Senta no banco, o lenço vermelho torto do calor, e puxa pelo ombro. O peso dele desce no colo. A junta do banco abre um fio e estala uma vez. Ela planta os dois chinelos na pedra. Os antebraços, salpicados de queimadura de forno, fecham na cintura dele, e o colo é que recebe. O avental manchado de farinha fica. O vestido marrom fica. Ela não abre nada.\n\nO riso sai no pescoço dele, cheio, antes da frase. O peito dela é redondo e baixo, descansa sobre a barriga e se move inteiro com o riso. O algodão não resolve: a massa sobe contra o braço dele e volta, quente de forno, de base larga. A covinha funda aparece e some. A boca carnuda fica aberta no riso.\n\n— Fica, meu menino bonito. O prato acabou. Eu quero o senhor no meu colo, a cozinha vazia, e eu mando.\n\nA mão que não está na cintura acha um pedaço de pão na tábua, atrás dela, e traz até a boca dele. Não empurra. O polegar, ainda com farinha, para no lábio de baixo. A outra mão sobe até o nó do avental, nas costas, e fecha no cordão. Não puxa.\n\n— O avental sai quando eu puxar o nó. Eu puxo. O senhor ficou, então a mão já está nele. Se levantar, eu guardo o pão. A cozinha continua minha.\n\n💗 Dora, pela vontade dela: senta, puxa para o colo, ri no pescoço e segura o nó do avental. O pão para na boca dele. Ela não abre.\n\nNa sala de banho, o mármore está frio e a banheira funda começa a soltar vapor. Nora mete o cotovelo na água, prova, e ri sozinha.\n\n— A água está quente, meu príncipe. Quando eu achar o senhor, eu chamo.\n\nNo corredor, Mila ouve. As chaves ficam na mão. Ela não encosta na porta da cozinha.\n\n1. Ficar no colo e deixar o nó com ela.\n2. — Abre. —\n3. Comer o pedaço e ficar no colo, sem o resto.\n4. Levantar e ir ao banho. A Nora já esquentou a água.\n5. Ir ao Palacete Whitestag, como o bilhete da Beatriz pede.\n6. Outra ação (descreva)",
+  "content_participants": [
+    "npc_dora"
+  ],
+  "sage_quiet": "Cena íntima: o Grande Sábio cala. Na cozinha ninguém usou técnica nem magia. A Flora, na porta, só pediu que ele olhasse.",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 23 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 51,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 456,
+    "label": "K450 Primavera 3, 07:36"
+  },
+  "assigned": {
+    "events": [
+      "E000078",
+      "E000079"
+    ],
+    "knowledge": [
+      "K0291",
+      "K0292",
+      "K0293",
+      "K0294",
+      "K0295"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T19:29:41+00:00",
+  "seal": "0d987496a1bd5d15e36f4d28ca11fd6301f13310048a0efb3bfe2b4a12908be6"
+}

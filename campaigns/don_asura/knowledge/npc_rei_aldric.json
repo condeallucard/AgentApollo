@@ -394,6 +394,66 @@
         "day": 162000,
         "turn": "T000028"
       }
+    },
+    {
+      "belief": "O rei Aldric já está nos jardins em terraço. Vê o treino e diz que a casa basta e que o filho descansa.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0334",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "Don guarda a espada, diz que é sempre bom ficar em forma e pergunta se pode ser útil. O rei responde que a forma ele tem e que útil, hoje, é a casa quieta.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000091",
+      "confidence": "high",
+      "id": "K0338",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000059"
+      }
+    },
+    {
+      "belief": "Don diz que a casa fica quieta. O rei responde que então fica, e não fala da espada. Don volta à ala.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0342",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000060"
+      }
     }
   ]
 }

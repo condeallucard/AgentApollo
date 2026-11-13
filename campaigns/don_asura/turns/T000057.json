@@ -1,0 +1,118 @@
+{
+  "turn": "T000057",
+  "session": "S0001",
+  "base_revision": 53,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 521
+  },
+  "player_input": "OOC (autor): o fetiche da Clara é ser vista pelo príncipe, não obediência; e a Clara não tem caminho até o Don, fica aparecendo e sumindo: que ela chegue nele como as outras",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.fetish_kind",
+      "value": "ser_vista",
+      "reason": "retcon:autor:o fetiche dela é ser vista pelo príncipe; o dado D000060 (obediência) rolou por cima da ficha (achado T000056)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, não espera ser chamada: escolhe onde vai estar quando ele passar, leva o vinho da noite ao quarto dele de camisola fina, põe a vela onde ele vai olhar, deixa o xale cair devagar e fica até ele dizer o que quer. Fala pouco: mostra, e chega perto. Com todos os outros, a criada calada de sempre.",
+      "reason": "retcon:autor:a Clara vai até o príncipe, como as outras; ela só esperava e nunca chegava nele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.stance.teme",
+      "value": "ser vista por outro homem que não o príncipe",
+      "reason": "retcon:autor:o medo não é dele: o aceno do príncipe já mostrou que ele quer olhar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "goals[id=G1].text",
+      "value": "Ser vista pelo príncipe de perto: ir ao quarto dele à noite com o vinho e a vela, e ficar até ele a chamar para junto",
+      "reason": "retcon:autor:o objetivo era esperar ser chamada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "intentions",
+      "value": [
+        "Levar o vinho da noite ao quarto do príncipe, de camisola fina",
+        "Pôr a vela onde ele vai olhar e deixar o xale cair"
+      ],
+      "reason": "retcon:autor:as intenções eram de espera"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "trajectory.evita",
+      "value": "ser vista por outro que não ele",
+      "reason": "retcon:autor:alinhado à stance nova"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "agent_state/npc_clara.json",
+      "path": "stance_vs_pc",
+      "reason": "retcon:autor:o temor contra o PC saiu da stance"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 54,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 521,
+    "label": "K450 Primavera 3, 08:41"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T20:26:46+00:00",
+  "seal": "feed60a9cbf1fd83c97096842bc2284d69eb56bae75ec822d4b54951db2567c8"
+}

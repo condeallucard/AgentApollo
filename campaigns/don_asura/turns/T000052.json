@@ -1,0 +1,367 @@
+{
+  "turn": "T000052",
+  "session": "S0001",
+  "base_revision": 49,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 420
+  },
+  "player_input": "Don vai comer já que Dora veio chamar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dora"
+    ],
+    "summary": "Don come da mão da Dora na cozinha. Flora não entra. Mila fica no corredor. Gustav e Cassandra agem longe, sem chegar à mesa."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_flora",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 11,
+      "dc_basis": "CD 11 = passiva de quem resiste: npc_dora Carisma 11 (CAR 12) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+1",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 1,
+      "total": 4,
+      "margin": -7,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000059",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_flora) · CD 11 = passiva de quem resiste: npc_dora Carisma 11 (CAR 12) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Sem resistência: ela chamou e ele foi comer. Dora dá o prato na mão e pede o resto. Flora tenta a porta e falha. Mila sai. Gustav não chega à ala. Cassandra manda a Vivienne tentar de novo sem o nome dela.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dora",
+      "decision": "Dá o melhor pedaço na boca dele, limpa o canto da boca com o polegar e diz que o quer na cozinha vazia depois do prato, na mão dela e no colo. Não cede a porta à Flora.",
+      "uses_knowledge": [
+        "K0279"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "o prato dado, a cozinha fechada",
+        "intentions": [
+          "O resto, se ele ficar",
+          "Não perder a cozinha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Vem à porta da cozinha, pede que ele olhe e não passa da Dora. Volta com a toalha. O banho continua esperando.",
+      "uses_knowledge": [
+        "K0068"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta não abriu, a toalha no braço",
+        "intentions": [
+          "Ser olhada de novo",
+          "Não ser a última vez"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica no batente com o botão aberto, diz que guarda o corredor e fecha a porta da cozinha por fora quando a Dora toma a cozinha.",
+      "uses_knowledge": [
+        "K0280",
+        "K0194"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "no corredor, as chaves com ela",
+        "intentions": [
+          "Guardar a ala",
+          "Se mostrar se ele olhar de novo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Não sobe à ala e não puxa a espada. No corredor da rouparia diz que a recusa do trono não torna o irmão inofensivo. A Edda ouve.",
+      "uses_knowledge": [
+        "K0135"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1",
+        "pc_don"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "a mão longe da espada, a frase no corredor",
+        "next_initiative": {
+          "day": 162005
+        }
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve que a porta da ala não abriu. Não sai dos aposentos. Manda a Vivienne tentar de novo sem o nome dela e sem o da casa.",
+      "uses_knowledge": [
+        "K0007"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o leque fechado, o nome fora",
+        "intentions": [
+          "A falha do herdeiro, sem a mão dela à vista"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Conta à tia que a governanta não abriu. Aceita tentar de novo sem o nome da casa.",
+      "uses_knowledge": [
+        "K0273",
+        "K0064"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a tia ouviu, e a porta continua fechada",
+        "intentions": [
+          "Outra porta, sem o nome da casa"
+        ],
+        "next_initiative": {
+          "day": 162003
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_voz].related",
+      "value": "org_igreja_milis",
+      "reason": "a reação à anomalia pede a Igreja de Milis no fio da Voz"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.intimate",
+      "value": "Manda com cuidado: dá de comer na boca, limpa com o polegar, puxa para o colo e diz o que quer sem baixar a voz. O corpo fica no avental até ele ficar. Ri no pescoço dele e ainda oferece outro pedaço.",
+      "reason": "a cozinha íntima pede como a Dora é no ato"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha da ala, Dora dá ao Don o melhor pedaço com a mão, limpa a boca dele e diz que o quer ali depois do prato. Flora pede que ele olhe e Dora não cede a cozinha. Mila fecha a porta por fora e fica no corredor.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "No corredor da rouparia, Gustav diz que o irmão recusou o trono em palavras e que isso não o torna inofensivo. Não puxa a espada e não sobe à ala. Edda ouve.",
+      "witnesses": [
+        "npc_gustav",
+        "npc_edda"
+      ],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O príncipe Gustav fala do irmão num corredor da rouparia, sem puxar a espada.",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Vivienne conta à Cassandra que a governanta não abriu a porta da ala. Cassandra manda tentar de novo, sem o nome dela e sem o da casa.",
+      "witnesses": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don come da mão da Dora. Flora não entra na cozinha. Gustav fala na rouparia sem chegar à ala. Cassandra manda a Vivienne tentar de novo sem o nome dela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "situation": "Cozinha da ala, porta fechada. Dora deu o prato na mão e espera o resto. Mila está no corredor.",
+    "last_image": "A mão da Dora no ombro dele, a panela vazia, a porta da cozinha fechada.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_dora"
+    ],
+    "recent": [
+      "Dora deu o prato na mão.",
+      "Flora não entrou.",
+      "Cassandra mandou tentar de novo sem o nome dela."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— O resto é você. —",
+      "Terminar o prato e ficar, sem o resto.",
+      "Ir ao banho. A Nora disse que hoje quem chama é ela.",
+      "Ir ao Palacete Whitestag, como o bilhete da Beatriz pede."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_dora",
+    "npc_flora",
+    "npc_mila",
+    "npc_gustav",
+    "npc_edda",
+    "npc_cassandra_redbat",
+    "npc_vivienne_redbat",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 3 da primavera de K450, manhã\n\nA cozinha da ala está quente. O cristal de fogo sob a chapa estala baixo. Cheiro de pão, de gordura e de cobre. A panela que a Dora guardou está no meio da mesa, tampada. O hexágono azul-pálido fica perto do ombro dele, arestas paradas, calado.\n\nDora tira a tampa. O melhor pedaço, dourado, ainda solta vapor. Ela não entrega o garfo. Senta ele no banco, fica de pé entre a mesa e o forno, e leva a comida à boca dele com os dedos. O peito pesa no avental quando ela se inclina. O polegar limpa o canto da boca dele e demora.\n\n— Come, meu menino bonito. Eu guardei este para você.\n\nEla não sai de perto. A outra mão achata a gola dele, quente de forno.\n\n— O resto é aqui. A cozinha está vazia. Eu quero você depois do prato, na minha mão e no meu colo.\n\nFlora aparece na porta, de lã, a toalha no braço. A voz sai grave e falha no meio.\n\n— Olha.\n\nDora não tira a mão da gola. Não abre caminho.\n\n— A cozinha está ocupada. A água espera.\n\n🎲 CAR 1d20+1 = [3]+1 = 4 vs CD 11 → FALHA (margem -7)\n⚙️ Persuasão → CAR (rules/checks.json#skills) · CAR 12 → mod +1 (ficha npc_flora) · CD 11 = passiva de quem resiste: npc_dora Carisma 11 (CAR 12) (rules/checks.json#forms)\n\nFlora fica um instante, olha ele, e volta pelo corredor. A toalha continua no braço.\n\nMila está no batente, o botão da gola aberto, as chaves na mão. Dora olha para ela. Mila desce meio tom.\n\n— Eu fico no corredor, senhor. A porta da cozinha fecha por dentro, se a Dora quiser.\n\nEla puxa a porta e fica do lado de fora.\n\nNo corredor da rouparia, longe da cozinha, Gustav fala baixo para ninguém em especial, a mão longe da espada. Diz que o irmão recusou o trono em palavras e que isso não o torna inofensivo. A Edda, com o linho no braço, ouve. Ele não sobe à ala.\n\nNos aposentos da consorte, Vivienne conta que a governanta não abriu a porta. Cassandra não levanta. Fecha o leque.\n\n— De novo. Sem o meu nome. Sem o da casa.\n\nA cozinha fica só com os dois e o fogo. O prato acaba. A mão da Dora não sai do ombro dele.\n\n1. — O resto é você. —\n2. Terminar o prato e ficar, sem o resto.\n3. Ir ao banho. A Nora disse que hoje quem chama é ela.\n4. Ir ao Palacete Whitestag, como o bilhete da Beatriz pede.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "content_participants": [
+    "npc_dora"
+  ],
+  "sage_quiet": "A Vivienne não usou técnica nem magia diante dele. Mentiu na porta enquanto ele dormia, e a Mila não abriu. Não há o que adquirir.",
+  "theme_skip": {
+    "prejudice": "A cena é a cozinha da ala, o prato que a Dora guardou. Não há rua, loja nem estranho nesta manhã."
+  },
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 23 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui o agiota que quebra dedos, e a dívida que passa ao filho? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 50,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 450,
+    "label": "K450 Primavera 3, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000075",
+      "E000076",
+      "E000077"
+    ],
+    "knowledge": [
+      "K0282",
+      "K0283",
+      "K0284",
+      "K0285",
+      "K0286",
+      "K0287",
+      "K0288",
+      "K0289",
+      "K0290"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T18:59:21+00:00",
+  "seal": "0905d6d578b396afe3f592fc242cd77b33b2e836115fb2c4dbc04f374c35bc3f"
+}

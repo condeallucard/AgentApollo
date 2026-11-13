@@ -1,0 +1,25 @@
+{
+  "from": "npc_anna",
+  "edges": [
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Fazer jus à rainha que a criou",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele a olhe, e muito",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

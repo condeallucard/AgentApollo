@@ -1,0 +1,101 @@
+{
+  "id": "npc_erik_bluewolf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Erik Bluewolf",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 428,
+      "season": "verao",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "kin_of_pc": "primo",
+    "aliases": [
+      "Erik"
+    ],
+    "appearance": "Vinte e dois anos, rosto aberto e queixo forte, cabelo loiro-prateado curto e arrepiado, os olhos azul-gelo da casa, um sorriso largo que aparece antes da frase",
+    "marks": [
+      "os ombros largos demais para o gibão de corte, que repuxa nas costuras quando ele cruza os braços",
+      "um brinco pequeno de prata, um lobo de uns 8 mm, na orelha esquerda, presente do pai no primeiro torneio"
+    ],
+    "outfit": "gibão azul de corte de cavaleiro, espada longa no quadril, luvas de couro gasto",
+    "personality": "Leal, ansioso por provar valor, admira o primo desde menino e quer ser o cavaleiro dele; fala antes de pensar e pede desculpa depois",
+    "voice": "Clara e rápida, de quem fala alto demais em sala fechada",
+    "background": "Filho de Roland; treinou espada no norte desde os seis anos; brincava de guarda do primo quando os dois eram meninos no palácio, antes de o Don ir para a guilda",
+    "wants": "Ser o cavaleiro do primo, jurado diante da corte",
+    "wound": "Ficou no norte quando o primo saiu para o mundo, e se acha pequeno perto dele",
+    "topics": [
+      "espada",
+      "o primo",
+      "os torneios de Ars"
+    ],
+    "stance": {
+      "admira": "o primo e quem luta limpo",
+      "nao_suporta": "quem fala mal do primo pelas costas"
+    },
+    "unique": "Treina a mesma finta mil vezes antes de dormir, contando em voz baixa",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "filho de Roland Bluewolf",
+      "primo do Príncipe Don"
+    ],
+    "build": "1,84 m, ombros largos e cintura estreita de espadachim do norte, mãos calejadas"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 14,
+      "VIT": 13,
+      "INT": 11,
+      "CON": 12,
+      "CAR": 13
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 12,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ]
+}

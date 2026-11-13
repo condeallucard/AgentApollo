@@ -1,0 +1,25 @@
+{
+  "npc": "npc_lena_bluewolf",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser a conselheira do primo",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Mostrar ao primo as listas da corte"
+  ],
+  "mood": "o caderno cheio, a corte para ler",
+  "trajectory": {
+    "procura": "o primo: que leia as listas e a ouça",
+    "evita": "gente que decide sem os números",
+    "oferece": "as listas das casas e a magia de água"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

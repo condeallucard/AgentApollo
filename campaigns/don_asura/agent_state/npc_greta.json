@@ -1,0 +1,25 @@
+{
+  "npc": "npc_greta",
+  "goals": [],
+  "plan": null,
+  "intentions": [
+    "Ouvir se ele recusa um pai que manda a filha"
+  ],
+  "mood": "na porta, o pedido dito",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000069",
+    "decision": "Para na porta e não entra. Diz quem é, cita o baile e pede que ele a recuse se o pai oferecer a mão dela. Não oferece a cama.",
+    "uses_knowledge": [
+      "K0392"
+    ]
+  },
+  "reflections": [],
+  "trajectory": {
+    "procura": "falar uma vez com o príncipe, sem o pai, sobre a mão que ele oferece",
+    "evita": "ser mandada a uma cama ou a um altar",
+    "oferece": "a palavra dela, sem dote e sem o pai"
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000069"
+}

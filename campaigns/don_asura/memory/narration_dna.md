@@ -40,6 +40,9 @@
 - T000029 (o jogador, 2026-11-11): não oferecer no menu uma pergunta cujo assunto já é o ofício de quem está ali. A Mila vigia a porta e a casa; se alguém veio, ela diz. O Don não precisa pedir o trabalho dela.
 - T000030 (o jogador, 2026-11-11): a Beatriz fala direto com o príncipe herdeiro. O título não adoça a frase nem abaixa a voz.
 - T000041 (OOC do jogador, 2026-11-11): a iniciativa dela pode ser agir primeiro. Agir primeiro e fazer literalmente o que o jogador escreveu não é iniciativa: aí é ela executando o verbo dele. Em cena íntima, ela pode passar por cima e fazer do jeito dela.
+- T000053 (OOC do jogador, 2026-11-12): o GM pode interromper a cena íntima com história (alguém chama para conversar, treino, paquera, ou outra criada que se aproxima). A interrupção não serve para cobrir corte: se a cena segue, segue em beats.
+- T000054 (o jogador, 2026-11-12): adiantar a cena com alguém é a intimidade já ter acontecido. A página abre no depois e segue, de preferência, para algo que não é NSFW. Iniciativa de NPC depois disso pode ser o que ela quiser. Parar para história, conversa, treino, paquera ou outra criada que se aproxima continua valendo.
+- T000060 (o jogador, 2026-11-12): o rei não entrou para impedir o treino. Ele já estava no terraço. «Descansa» e «a casa quieta» não são veto da espada. Passar o tempo é passar dias, não uma hora. O menu não empurra NSFW. A história para o Don quando alguém ou algo o para de verdade. Iniciativa de NPC que o quer muito pode parar; o corte mais interessante é alguém da história. Desenvolver a cena, não resumir. O Sábio sem nerf não se reescreve aqui: já é a diretriz geral poder_sem_nerf.
 
 ## Trechos-exemplo reais
 - "O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco." (T000006, Mila)

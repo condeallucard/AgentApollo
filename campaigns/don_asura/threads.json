@@ -8,9 +8,9 @@
       "hook": "Cassandra e Gustav querem o herdeiro morto ou desonrado antes da coroação de maioridade, no verão; nos quatro anos da ausência dele, compraram a nobreza velha e metade da Igreja",
       "clock": {
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 7,
-        "next_tick_day": 162007
+        "next_tick_day": 162014
       },
       "on_complete": "Gustav é apresentado às casas como herdeiro no lugar do irmão",
       "related": [
@@ -90,13 +90,14 @@
       "hook": "Metade da Igreja de Milis em Ars quer santificar o Príncipe Anunciado; a outra metade mandou chamar um inquisidor da Ordem do Templo para julgar de onde vem a Voz",
       "clock": {
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 7,
-        "next_tick_day": 162007
+        "next_tick_day": 162014
       },
       "on_complete": "O inquisidor chega a Ars e abre o processo contra a Voz",
       "related": [
-        "fac_igreja_milis_ars"
+        "fac_igreja_milis_ars",
+        "org_igreja_milis"
       ]
     }
   ]

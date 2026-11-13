@@ -9,11 +9,26 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "segura e paciente",
+  "intentions": [
+    "Esperar sem pressa"
+  ],
+  "mood": "a sala de cima pronta, e ninguém levou o nome",
   "trajectory": {
     "procura": "o príncipe: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
     "evita": "pressa: quem corre paga mais",
     "oferece": "o salão, o vinho e os segredos da nobreza"
-  }
+  },
+  "wants_checked": 162002,
+  "next_initiative": {
+    "day": 162006
+  },
+  "last_decision": {
+    "turn": "T000051",
+    "decision": "Manda preparar a sala de cima do salão e não manda recado ao palácio. Nada disso chega ao príncipe.",
+    "uses_knowledge": [
+      "K0211"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000051"
 }

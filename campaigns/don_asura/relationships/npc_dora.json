@@ -3,13 +3,19 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
-      "wants": "O príncipe",
+      "wants": "Chamá-lo quando quiser, e tê-lo de novo na cozinha se ele ficar.",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000056",
+          "change": 1,
+          "why": "a manhã na cozinha e o convite para chamar quando quiser"
+        }
+      ]
     }
   ]
 }

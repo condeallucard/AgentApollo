@@ -1,0 +1,93 @@
+{
+  "turn": "T000061",
+  "session": "S0001",
+  "base_revision": 57,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 587
+  },
+  "player_input": "",
+  "intent": {
+    "type": "time.skip",
+    "actor": null,
+    "targets": [],
+    "summary": "A casa fica quieta. Don treina a espada na ala, sem espetáculo no terraço."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "training.espada.hours",
+      "value": 15,
+      "reason": "treino:espada fora de cena (5 dia(s) × 3 h)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "A casa fica quieta. Don treina a espada na ala, sem espetáculo no terraço.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 7200
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162007,
+    "report": [
+      "⏰ Coroa de Asura: 'A coroação de maioridade' 2/6",
+      "⏰ Igreja de Milis em Ars: 'Santo ou herege' 2/6",
+      "⏰ Companhias de Comércio de Asura: 'A passagem' 2/4",
+      "⏰ Casa Redbat: 'Derrubar o herdeiro' 3/6",
+      "⏰ Casa Purplebull: 'O noivado' 1/4",
+      "⏰ Casa Bluewolf: 'Retomar a corte' 1/4",
+      "🧵 fio 'A sucessão' 3/6",
+      "🧵 fio 'A Voz do Mundo' 2/6"
+    ],
+    "pending": [
+      "FAME_DRAW loc_ars: 1 semana(s) com notícia nova (R0002, R0003, R0004, R0005, R0006, R0007). Por semana: oracle --likelihood provavel --question \"alguém em Ars procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 98 × 2 = 90%, faixa provavel\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "Iniciativa vencida: npc_beatriz age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_cordelia_purplebull age fora de cena — lance: descobre o que não viu: E000036 «Don diz que não toma o trono com o rei vivo, que saiu para respeitar a vida dele, que derrotou o Dra…» (motivo: E000036); grave como ele soube — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_darius_purplebull age fora de cena — lance: mexe com Cordelia Purplebull (npc_cordelia_purplebull), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_cordelia_purplebull) — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (nao_suporta: quem mexe no que funciona, T000028): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_grande_sabio age em cena (está presente) — pelo que quer: Aprender com o Don o que é não estar sozinho (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) — pelo que quer: Ter as chaves da casa dele para sempre (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 9",
+      "Mundo vivo: 6 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_mila (T000060): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 58,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T21:27:51+00:00",
+  "seal": "dcc914ee7a087a7cf348f646eeda2f37ea5f91561ebf2bb70818c3e9ff8f0d01"
+}

@@ -1,0 +1,25 @@
+{
+  "from": "npc_ingrid",
+  "edges": [
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Servir à rainha que a tirou do luto",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O príncipe, mais novo que ela, na cama dela",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

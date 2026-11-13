@@ -1,0 +1,302 @@
+{
+  "session": "S0002",
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don deixa Vivienne entrar pela porta de serviço, diz que ela quer espionar, manda lembranças à Lady Cassandra e pergunta o que ela quer saber.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000097",
+      "turn": "T000067",
+      "day": 162007,
+      "minute": 597,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne admite que a tia a mandou voltar sem o nome da casa, que o segredo era anzol, que leva as lembranças, e pergunta se ele recebe a casa Redbat e se a cama continua de pé.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000098",
+      "turn": "T000067",
+      "day": 162007,
+      "minute": 597,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos da consorte, Cassandra não manda segundo recado: o passo do dia segue sendo a sobrinha que ela já mandou à ala sem o nome da casa.",
+      "witnesses": [
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000099",
+      "turn": "T000067",
+      "day": 162007,
+      "minute": 597,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don manda a Vivienne perguntar à Cassandra se ela o receberia, se quer matá-lo ou exilá-lo. Diz que não tem problema com a casa Redbat e sim com quem tem problema com ele. Recusa a cama se o motivo for espionagem. Manda lembranças e diz que Cassandra pode vir falar com ele diretamente.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000100",
+      "turn": "T000068",
+      "day": 162007,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne aceita levar as três perguntas, a recusa da cama por espionagem e o convite para Cassandra vir falar. Ela sai da ala para a tia e não inventa a resposta.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000101",
+      "turn": "T000068",
+      "day": 162007,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne repete à Cassandra as três perguntas, a recusa da cama por espionagem, as lembranças e o convite para vir falar em pessoa. Cassandra não responde e não sai dos aposentos.",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000102",
+      "turn": "T000068",
+      "day": 162007,
+      "minute": 720,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No palacete, Beatriz escreve um bilhete e manda o menino. Ela não vai à ala.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000103",
+      "turn": "T000068",
+      "day": 162007,
+      "minute": 720,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O menino do palacete deixa na porta da ala o bilhete da Beatriz: a noite no palacete continua, a sós, salão e depois a cama, se ele vier porque quer. O menino não entra. Beatriz não vem.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0005",
+      "importance": 5,
+      "id": "E000104",
+      "turn": "T000068",
+      "day": 162007,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don dita à Mila a carta para Beatriz: hoje está ocupado, mas se ela quiser vir, pode vir. O menino leva o papel ao palacete.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000105",
+      "turn": "T000069",
+      "day": 162007,
+      "minute": 740,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No palacete, Beatriz lê que ele está ocupado hoje e que ela pode ir à ala se quiser. Ela não sai nesta hora.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000106",
+      "turn": "T000069",
+      "day": 162007,
+      "minute": 740,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don beija a Mila na boca e aperta os seios dela, em agradecimento por cuidar da ala. Ela devolve o beijo, pede o quarto, e a batida na porta corta.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000107",
+      "turn": "T000069",
+      "day": 162007,
+      "minute": 740,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Greta, filha de um cavaleiro da cidade, chega à porta da ala. Cita o baile e a filha do chanceler. Pede que Don a recuse se o pai mandar a mão dela. Diz que não veio para a cama.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_greta"
+      ],
+      "actors": [
+        "npc_greta",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0006",
+      "importance": 5,
+      "id": "E000108",
+      "turn": "T000069",
+      "day": 162007,
+      "minute": 740,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "turn": "T000051",
+  "session": "S0001",
+  "base_revision": 48,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162001,
+    "minute": 1262
+  },
+  "player_input": "Opção 4: Vestir e ir à Ala do Herdeiro. O banho prometido espera. Até o dia 6, a Casa Redbat segue no plano de derrubar o herdeiro. — Tomar banho e ir dormir. No outro dia você vê quem fala com Don.",
+  "intent": {
+    "type": "time.rest",
+    "actor": "pc_don",
+    "targets": [
+      "npc_beatriz",
+      "npc_nora",
+      "npc_flora"
+    ],
+    "summary": "Don veste, volta à ala, toma o banho prometido e dorme. De manhã Dora fala com ele; Mila diz a Redbat e o bilhete."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_vivienne_redbat",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: npc_mila Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "formula": "1d20+5",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 5,
+      "total": 10,
+      "margin": -3,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000058",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 16 → mod +3 (ficha npc_vivienne_redbat) · ofício profissional +2 (ficha npc_vivienne_redbat; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_mila Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Sem resistência para sair, atravessar Ars e entrar na ala. Nora e Flora tomam o banho que pediram e consentem. Clara espera no quarto e não é chamada. Vivienne mente na porta e Mila não abre. Solange não manda recado. De manhã Dora o chama à cozinha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_beatriz",
+      "decision": "Deixa ele vestir e ir. Diz, sem adoçar, que a próxima que ela olhar é a dela. De manhã manda o bilhete à ala: quer ele no palacete de novo.",
+      "uses_knowledge": [
+        "K0256"
+      ],
+      "perceived": [
+        "@0",
+        "@6"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a próxima é a dela",
+        "intentions": [
+          "A próxima vez, se ele olhar",
+          "O bilhete já foi"
+        ],
+        "next_initiative": {
+          "day": 162005
+        }
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "A água está quente. Fecha a porta, tira a roupa, escolhe a vez, senta nele, goza alto e pede outra. Diz que amanhã chama.",
+      "uses_knowledge": [
+        "K0067"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a vez cumprida, e hoje ela chama de novo",
+        "intentions": [
+          "Chamar o príncipe ao banho hoje",
+          "Não perder a vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Pede que ele olhe. Quando o olhar fica, larga a lã, guia as mãos, monta, pede mais e goza. Depois fica olhando.",
+      "uses_knowledge": [
+        "K0068"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "olhada de novo, e não foi a última",
+        "intentions": [
+          "Ser olhada de novo",
+          "Não ser a última vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Espera no quarto com a vela a mais. Sussurra o nome dele. Ele dorme e não chama. Ela apaga a vela e volta ao corredor antes do dia.",
+      "uses_knowledge": [
+        "K0236"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vista, e não chamada",
+        "intentions": [
+          "Esperar outra noite com a vela",
+          "Não ser mandada embora"
+        ]
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Mente que o príncipe a chamou para entrar na ala. Mila não abre. Ela ri e vai embora, e não desiste: procura outra porta.",
+      "uses_knowledge": [
+        "K0064"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta não abriu, e ela ri mesmo assim",
+        "intentions": [
+          "Outra porta, sem a governanta na frente"
+        ],
+        "next_initiative": {
+          "day": 162003
+        }
+      }
+    },
+    {
+      "npc": "npc_solange",
+      "decision": "Manda preparar a sala de cima do salão e não manda recado ao palácio. Nada disso chega ao príncipe.",
+      "uses_knowledge": [
+        "K0211"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a sala de cima pronta, e ninguém levou o nome",
+        "intentions": [
+          "Esperar sem pressa"
+        ],
+        "next_initiative": {
+          "day": 162006
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Abre a ala, fica com as chaves do lado de fora do banho, e de madrugada não acredita na Redbat. De manhã diz o que a porta viu, entrega o bilhete, deixa o botão aberto e diz que esperou a noite inteira.",
+      "uses_knowledge": [
+        "K0194",
+        "K0169",
+        "K0206"
+      ],
+      "perceived": [
+        "@1",
+        "@4",
+        "@6",
+        "@7"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta fechada para a Redbat, as chaves com ela",
+        "intentions": [
+          "Guardar a ala",
+          "Dizer o que a porta viu",
+          "Se mostrar se ele olhar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Vem de manhã com a panela de cobre, o melhor pedaço, chama ele de menino bonito e pede que coma da mão dela na cozinha vazia, e que o resto seja lá. A história não cumpriu esse querer e não o tornou impossível: ele está na ala, de manhã, e ela é a cozinha.",
+      "uses_knowledge": [
+        "K0216"
+      ],
+      "perceived": [
+        "@7"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o prato na porta, a cozinha vazia",
+        "intentions": [
+          "Ele na cozinha, comendo da mão dela",
+          "O resto, se ele for"
+        ],
+        "next_initiative": {
+          "day": 162004
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_palacete_whitestag.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ala_herdeiro",
+          "days": 0.02
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don veste e sai do cômodo. Beatriz, ainda na cama, diz que a próxima que ela olhar é a dela.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "O príncipe sai do Palacete Whitestag de noite, vestido.",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don chega à Ala do Herdeiro. Mila abre com as chaves. Nora diz que a água está quente, que a vez é dela e que amanhã chama. Flora pede que ele olhe. Nora fecha a porta do banho por dentro.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "O herdeiro volta à ala de noite e a porta do banho fecha.",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Nora tira a roupa, senta nele e goza alto, e pede outra. Flora, olhada, monta, pede mais e goza. As duas consentem. Ele termina na água. Nora diz que amanhã chama e que a água vai estar quente. Mila fica do lado de fora, com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "A porta do banho da ala só abre de madrugada.",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No quarto, Clara espera de camisola, com a vela a mais, e sussurra o nome dele. Ele deita e dorme. Ela não é chamada e, antes do dia, volta ao corredor de serviço.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "A vela do quarto do herdeiro se apaga antes do dia.",
+      "importance": 4
+    },
+    {
+      "type": "world",
+      "summary": "Vivienne Redbat pede a porta da ala de madrugada e mente que o príncipe a chamou. Mila não acredita e não abre. Vivienne ri e vai embora sem entrar.",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Uma ruiva da casa Redbat tenta a porta da ala de madrugada e a governanta não abre.",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "No Salão das Camélias, Solange manda preparar a sala de cima e não manda recado nenhum ao palácio.",
+      "witnesses": [
+        "npc_solange"
+      ],
+      "actors": [
+        "npc_solange"
+      ],
+      "location": "loc_salao_camelias",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "De manhã, um menino do Palacete Whitestag deixa com Mila o bilhete da Beatriz: a próxima é dela, e ela quer o príncipe no palacete de novo.",
+      "witnesses": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Um menino do palacete deixa um bilhete na ala do herdeiro, de manhã.",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don acorda. Mila diz que uma Redbat bateu de noite e não entrou, e lê o bilhete da condessa. Dora está na porta com a panela de cobre, chama ele de menino bonito e pede que coma da mão dela na cozinha vazia.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don volta à ala, toma o banho com Nora e Flora e dorme. Vivienne não entra. De manhã Dora o chama à cozinha, e Mila traz a Redbat e o bilhete da Beatriz.",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0005"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 598,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_dora"
+    ],
+    "time_label": "manhã",
+    "situation": "Manhã na Ala do Herdeiro. Don acordou. Dora está na porta com a panela e chama ele à cozinha. Mila já disse que uma Redbat não entrou de noite e que a Beatriz mandou bilhete.",
+    "last_image": "Dora na porta, a panela de cobre, Mila com o bilhete na mão.",
+    "recent": [
+      "O banho com Nora e Flora, e ele dormiu.",
+      "Vivienne não entrou.",
+      "Dora chama ele à cozinha, e o bilhete da Beatriz está com a Mila."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Dora, eu vou. O que você guardou, eu como da sua mão. —",
+      "Ficar no quarto e mandar a cozinha esperar.",
+      "Ir ao banho. A Nora disse que hoje quem chama é ela.",
+      "Ir ao Palacete Whitestag, como o bilhete da Beatriz pede."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_beatriz",
+    "npc_mila",
+    "npc_nora",
+    "npc_flora",
+    "npc_clara",
+    "npc_vivienne_redbat",
+    "npc_solange",
+    "npc_dora",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "sexual",
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Palacete Whitestag · 🕰️ Dia 2 da primavera de K450, noite\n\nO quarto ainda está quente. A vela baixa. Beatriz fica no lençol, descoberta da cintura para cima, a pinta no seio esquerdo à mostra, e olha ele vestir sem cobrir o corpo.\n\n— Vai, meu caro. A próxima que eu olhar é a minha.\n\nO corredor do palacete está vazio. Lá fora, a cidade alta de Ars dorme com cheiro de pedra fria e de fumaça de lareira. No portão do Palácio de Prata, a guarda abre a ala leste antes de ele chegar perto o bastante para dizer o nome. Ninguém pergunta.\n\nMila está na porta, com as chaves na mão e a gola aberta um botão abaixo do que a casa manda. Nora vem do banho com o vapor atrás dela. Flora vem com a toalha no braço.\n\n— A água está quente, meu príncipe. Entra. Hoje a vez é minha, e amanhã eu chamo.\n\n— Olha.\n\nNora fecha a porta por dentro. O vestido cai no banco. A pele corada de aldeia nos braços fica branca onde o vestido cobre, da cintura para baixo. O ventre macio, arredondado, mexe quando ela ri. Os pelos, cheios, sem aparar, escurecem na água. Os seios grandes e baixos, largos no corpo largo, abrem para os lados quando ela se inclina e puxa a roupa dele. Os mamilos castanho-escuros, grossos e curtos, estufados, sobem quando a aréola franze. Ela ri, prende o fôlego, e senta nele dentro da água.\n\n— Assim. E não para.\n\nEla goza alto, ri no meio, e pede outra sem sair de cima.\n\nFlora larga a lã. A camisa fica no mármore. Sardas cor de canela, antigas, nos ombros. Rugas leves no pescoço. O ventre, um pouco frouxo abaixo do umbigo. Pelos com fios prateados, cheios. Os seios, exagerados na magreza, descem e se separam quando ela entra. O olhar fica nela. Aí ela guia as mãos, monta, e o bico longo, claro, rosa-bege, alonga quando a aréola encolhe. A voz falha e some. Ela pede mais, goza quase sem som, e fica olhando.\n\nNora não entrega a vez. As duas ficam. Ele termina na água, entre elas. Nora ri baixo, curta, e volta a mandar.\n\n— Amanhã eu chamo. A água vai estar quente.\n\nMila não entra. As chaves ficam com ela, do lado de fora.\n\nNo quarto, a janela alta está escura. Clara está junto da cama, de camisola fina e xale no cotovelo, com uma vela a mais acesa onde ele vai olhar. Ela não explica. Sussurra o nome dele. Ele deita. O sono vem. Ela não é chamada. Antes do dia clarear, apaga a vela e volta ao corredor de serviço.\n\nDe madrugada, na porta da ala, uma ruiva de seda verde pede para entrar. Diz que o príncipe mandou chamá-la. Mila olha a boca, a pressa, a casa no vestido, e não abre.\n\n🎲 CAR 1d20+5 = [5]+5 = 10 vs CD 13 → FALHA (margem -3)\n⚙️ Enganação → CAR (rules/checks.json#skills) · CAR 16 → mod +3 (ficha npc_vivienne_redbat) · ofício profissional +2 (ficha npc_vivienne_redbat; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: npc_mila Intuição 13 (CON 12, treino profissional +2) (rules/checks.json#forms)\n\nVivienne ri mesmo assim, rouca, e desce o corredor sem a cama. A porta fica fechada.\n\n📍 Ala do Herdeiro · 🕰️ Dia 3 da primavera de K450, manhã\n\nA luz do nascente entra pelas janelas altas. O hexágono azul-pálido paira perto do ombro dele, arestas quietas, calado. Mila já está no quarto, as chaves no avental, o botão da gola ainda aberto. Ela não fecha. Dora ocupa a porta, farinha no punho, uma panela de cobre na outra, o avental subindo quando ela ri. O cheiro é de pão e de gordura quente.\n\n💗 Dora: d100 68 contra 30% → NÃO\n\n— Uma Redbat bateu de noite. Eu não abri. O menino do palacete deixou isto. A condessa escreveu que a próxima é dela, e que quer o senhor no palacete de novo. Eu esperei a noite inteira.\n\n— Meu menino bonito. Eu guardei o melhor. Come da minha mão. A cozinha está vazia, e o resto é lá.\n\n1. — Dora, eu vou. O que você guardou, eu como da sua mão. —\n2. Ficar no quarto e mandar a cozinha esperar.\n3. Ir ao banho. A Nora disse que hoje quem chama é ela.\n4. Ir ao Palacete Whitestag, como o bilhete da Beatriz pede.\n5. Outra ação (descreva)",
+  "skip_requested": "No outro dia você vê quem fala com Don.",
+  "content_participants": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "exposed": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "world_tick": {
+    "from_day": 162001,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_cassandra_redbat age fora de cena — lance: situação dramática com o PC (pc_don) por a aresta hostile: confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_flora age fora de cena — lance: avança o próprio plano: Ser desejada pelo príncipe de novo, e de novo, sem ficar esperando (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: um poder que ele não consegue medir, T000023): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1",
+      "Reação à anomalia: org_igreja_milis sem fio ativo (renome alto: loc_ars, loc_asura, loc_continente_central) — Aceitação corteja e canoniza informalmente, Expulsão investiga e isola, ao mesmo tempo (L-ORG §3, §6; registre o fio com 'org_igreja_milis' em related)",
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 23 cenas narradas — quem a carrega: ninguém no estado nem no cânone: estabeleça quem, pela região. O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui a loja que não vende ao mestiço de demônio, ou vende pelo dobro? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 49,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 420,
+    "label": "K450 Primavera 3, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000067",
+      "E000068",
+      "E000069",
+      "E000070",
+      "E000071",
+      "E000072",
+      "E000073",
+      "E000074"
+    ],
+    "knowledge": [
+      "K0258",
+      "K0259",
+      "K0260",
+      "K0261",
+      "K0262",
+      "K0263",
+      "K0264",
+      "K0265",
+      "K0266",
+      "K0267",
+      "K0268",
+      "K0269",
+      "K0270",
+      "K0271",
+      "K0272",
+      "K0273",
+      "K0274",
+      "K0275",
+      "K0276",
+      "K0277",
+      "K0278",
+      "K0279",
+      "K0280",
+      "K0281"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T18:26:30+00:00",
+  "seal": "244f969b1b039ea73c90520b730519c4edd3702281059bc07aa31bb46c118e22"
+}

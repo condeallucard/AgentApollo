@@ -1700,6 +1700,776 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don veste e sai do cômodo. Beatriz, ainda na cama, diz que a próxima que ela olhar é a dela.",
+      "witnesses": [
+        "pc_don",
+        "npc_beatriz",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "public_summary": "O príncipe sai do Palacete Whitestag de noite, vestido.",
+      "importance": 4,
+      "id": "E000067",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don chega à Ala do Herdeiro. Mila abre com as chaves. Nora diz que a água está quente, que a vez é dela e que amanhã chama. Flora pede que ele olhe. Nora fecha a porta do banho por dentro.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "O herdeiro volta à ala de noite e a porta do banho fecha.",
+      "importance": 5,
+      "id": "E000068",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho, Nora tira a roupa, senta nele e goza alto, e pede outra. Flora, olhada, monta, pede mais e goza. As duas consentem. Ele termina na água. Nora diz que amanhã chama e que a água vai estar quente. Mila fica do lado de fora, com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "A porta do banho da ala só abre de madrugada.",
+      "importance": 5,
+      "id": "E000069",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto, Clara espera de camisola, com a vela a mais, e sussurra o nome dele. Ele deita e dorme. Ela não é chamada e, antes do dia, volta ao corredor de serviço.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "A vela do quarto do herdeiro se apaga antes do dia.",
+      "importance": 4,
+      "id": "E000070",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Vivienne Redbat pede a porta da ala de madrugada e mente que o príncipe a chamou. Mila não acredita e não abre. Vivienne ri e vai embora sem entrar.",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Uma ruiva da casa Redbat tenta a porta da ala de madrugada e a governanta não abre.",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000071",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No Salão das Camélias, Solange manda preparar a sala de cima e não manda recado nenhum ao palácio.",
+      "witnesses": [
+        "npc_solange"
+      ],
+      "actors": [
+        "npc_solange"
+      ],
+      "location": "loc_salao_camelias",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000072",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "De manhã, um menino do Palacete Whitestag deixa com Mila o bilhete da Beatriz: a próxima é dela, e ela quer o príncipe no palacete de novo.",
+      "witnesses": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Um menino do palacete deixa um bilhete na ala do herdeiro, de manhã.",
+      "importance": 4,
+      "id": "E000073",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don acorda. Mila diz que uma Redbat bateu de noite e não entrou, e lê o bilhete da condessa. Dora está na porta com a panela de cobre, chama ele de menino bonito e pede que coma da mão dela na cozinha vazia.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000074",
+      "turn": "T000051",
+      "day": 162002,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha da ala, Dora dá ao Don o melhor pedaço com a mão, limpa a boca dele e diz que o quer ali depois do prato. Flora pede que ele olhe e Dora não cede a cozinha. Mila fecha a porta por fora e fica no corredor.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000075",
+      "turn": "T000052",
+      "day": 162002,
+      "minute": 450,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No corredor da rouparia, Gustav diz que o irmão recusou o trono em palavras e que isso não o torna inofensivo. Não puxa a espada e não sobe à ala. Edda ouve.",
+      "witnesses": [
+        "npc_gustav",
+        "npc_edda"
+      ],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O príncipe Gustav fala do irmão num corredor da rouparia, sem puxar a espada.",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000076",
+      "turn": "T000052",
+      "day": 162002,
+      "minute": 450,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Vivienne conta à Cassandra que a governanta não abriu a porta da ala. Cassandra manda tentar de novo, sem o nome dela e sem o da casa.",
+      "witnesses": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000077",
+      "turn": "T000052",
+      "day": 162002,
+      "minute": 450,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha fechada da ala, Dora senta, puxa o Don para o colo, ri no pescoço dele, oferece pão e segura o nó do avental sem abrir.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000078",
+      "turn": "T000053",
+      "day": 162002,
+      "minute": 456,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Nora esquenta a água do banho da ala, prova com o cotovelo e diz em voz alta que chama o príncipe quando o achar. Mila, no corredor, ouve e não abre a cozinha.",
+      "witnesses": [
+        "npc_nora",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000079",
+      "turn": "T000053",
+      "day": 162002,
+      "minute": 456,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha, Don e Dora têm relação. Ela veste o avental de novo, diz que o padeiro morreu de febre e abre a porta.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000080",
+      "turn": "T000055",
+      "day": 162002,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Mila, no corredor, diz ao Don que a Nora chamou do banho, que a água está quente e que ela não abriu a cozinha enquanto a porta esteve fechada.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000081",
+      "turn": "T000055",
+      "day": 162002,
+      "minute": 501,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz a Dora que ela pode chamá-lo quando quiser. Ela aceita e fica na cozinha.",
+      "witnesses": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000082",
+      "turn": "T000056",
+      "day": 162002,
+      "minute": 521,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da ala, Don beija Mila na boca e agradece o recado do banho. Ela devolve o beijo e segue com as chaves.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000083",
+      "turn": "T000056",
+      "day": 162002,
+      "minute": 521,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don acena no corredor de serviço, sem conversa. Clara para, olha e não vem atrás.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000084",
+      "turn": "T000056",
+      "day": 162002,
+      "minute": 521,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio entrega, sem fala, a percepção de quem se move na ala nesta cena.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "percepção muda de quem se move na ala, só nesta cena: a Nora saindo do banho e a Flora no corredor de serviço"
+      },
+      "id": "E000085",
+      "turn": "T000056",
+      "day": 162002,
+      "minute": 521,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de estar da ala, Nora vem dizer que a água está quente e que ela chamou. Flora vem com a toalha porque a cozinha não abriu e ela quer ser olhada.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_nora",
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000086",
+      "turn": "T000056",
+      "day": 162002,
+      "minute": 521,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don acena e diz que está ocupado agora. Nora guarda o banho quente. Flora pede o olhar e fica.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000087",
+      "turn": "T000058",
+      "day": 162002,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor, Don diz às criadas que podem vir falar depois. Clara se põe no caminho, mostra e não fala. Não segue ao jardim.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000088",
+      "turn": "T000058",
+      "day": 162002,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don treina a espada, contido, nos jardins em terraço. O Grande Sábio informa, só para ele, que a prática cabe no terraço.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000089",
+      "turn": "T000058",
+      "day": 162002,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O rei Aldric já está nos jardins em terraço. Vê o treino e diz que a casa basta e que o filho descansa.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000090",
+      "turn": "T000058",
+      "day": 162002,
+      "minute": 561,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don guarda a espada, diz que é sempre bom ficar em forma e pergunta se pode ser útil. O rei responde que a forma ele tem e que útil, hoje, é a casa quieta.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000091",
+      "turn": "T000059",
+      "day": 162002,
+      "minute": 567,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Don diz que a casa fica quieta. O rei responde que então fica, e não fala da espada. Don volta à ala.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000092",
+      "turn": "T000060",
+      "day": 162002,
+      "minute": 587,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na casa Whitestag, Beatriz mexe no plano de chegar ao príncipe. Nenhum recado sai para a ala.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000093",
+      "turn": "T000062",
+      "day": 162007,
+      "minute": 587,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Darius conta a Cordelia que o herdeiro disse não tomar o trono com o rei vivo, e aperta o noivado. Ela ouve. Nenhum dos dois vem à ala.",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_cordelia_purplebull"
+      ],
+      "actors": [
+        "npc_darius_purplebull",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000094",
+      "turn": "T000062",
+      "day": 162007,
+      "minute": 587,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta de serviço da ala, Vivienne diz que veio sozinha e oferece a cama e um segredo da corte.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000095",
+      "turn": "T000062",
+      "day": 162007,
+      "minute": 587,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Grande Sábio conclui, só para o Don: a mana é a da Vivienne no baile, a frase é mentira, a intenção imediata é a cama e levar à tia o que a conversa render.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000096",
+      "turn": "T000062",
+      "day": 162007,
+      "minute": 587,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

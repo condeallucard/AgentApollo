@@ -1,0 +1,45 @@
+{
+  "from": "npc_lena_bluewolf",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser a conselheira dele, e que ele leia as listas",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_roland_bluewolf",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o pai aceite os livros",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Aprender tudo com a tia",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_erik_bluewolf",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o irmão não faça besteira em Ars",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

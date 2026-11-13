@@ -45,6 +45,26 @@
         "day": 162000,
         "turn": "T000028"
       }
+    },
+    {
+      "belief": "Darius conta a Cordelia que o herdeiro disse não tomar o trono com o rei vivo, e aperta o noivado. Ela ouve. Nenhum dos dois vem à ala.",
+      "about": [
+        "npc_darius_purplebull",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000094",
+      "confidence": "high",
+      "id": "K0347",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000062"
+      }
     }
   ]
 }

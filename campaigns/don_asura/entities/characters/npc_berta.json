@@ -1,0 +1,112 @@
+{
+  "id": "npc_berta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Berta",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 406,
+      "season": "inverno",
+      "day": 27
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Dona Berta",
+      "a governanta da rainha"
+    ],
+    "appearance": "Quarenta e quatro anos, rosto severo e bonito de mulher do norte, maçãs largas, olhos cinza-claros que não piscam, boca fina que ela aperta; cabelo castanho-escuro com fios grisalhos, preso num coque apertado sob a touca",
+    "marks": [
+      "o molho de chaves da casa da rainha, de ferro, preso ao cinto por uma corrente curta",
+      "uma cicatriz fina e branca de uns 3 cm no queixo, de uma queda na neve"
+    ],
+    "outfit": "uniforme de governanta de lã cinza-escura, gola alta fechada até o pescoço, botões de osso até a cintura, avental branco",
+    "personality": "Severa em público, manda nas criadas Bluewolf com uma palavra; por dentro, o desejo por um homem mais novo que mande nela, e esse homem é o Don; não diz a ninguém, mas não esconde dele",
+    "voice": "Seca e firme, sem uma palavra a mais; com o príncipe, baixa e mais lenta",
+    "background": "Governanta do castelo Bluewolf, no norte, há quinze anos; veio com a rainha para cuidar da casa dela em Ars. Nunca serviu no Palácio de Prata, e não conhece o príncipe a não ser pela Voz e pelas histórias",
+    "wants": "Ser mandada pelo príncipe, só por ele, e cuidar da casa dele",
+    "wound": "Mandou a vida inteira e nunca ninguém mandou nela",
+    "topics": [
+      "a casa da rainha",
+      "as criadas Bluewolf",
+      "a ordem"
+    ],
+    "stance": {
+      "admira": "quem dá uma ordem uma vez",
+      "nao_suporta": "criada preguiçosa e homem indeciso"
+    },
+    "unique": "Abre um botão da gola quando ninguém olha, e fecha antes de alguém olhar; com o príncipe, esquece de fechar",
+    "social_category": "profissional",
+    "build": "1,74 m, corpo forte e cheio de mulher do norte, ombros retos, cintura apertada pelo uniforme, quadris largos; seios exagerados, uns 28 cm de lado a lado cada um, altos e pesados, que o uniforme fechado até o pescoço desenha inteiros e repuxa nos botões a cada respiração",
+    "body": "Pele clara, avermelhada nas maçãs pelo frio; ventre firme; pelos castanho-escuros",
+    "fetish": "homem mais novo que manda nela: a ordem dita uma vez, ela obedece; o Don, vinte e cinco anos mais novo, é o único a quem ela quer obedecer",
+    "desire_only_pc": true,
+    "chest": {
+      "shape": "altos e firmes para a idade, apertados pela gola alta e pelo corpete do uniforme; soltos, pesados e cheios, descem até o meio do ventre e se juntam no centro",
+      "size": "extremos: cada um com uns 28 cm de lado a lado, bem mais largos que a caixa das costelas; duas mãos de homem abertas não cobrem um só; a lã do uniforme repuxa em todos os botões do peito, e ela já mandou refazer o corpete duas vezes",
+      "areolae": "médias, uns 5 cm, cor de rosa-velho, lisas e de borda nítida",
+      "nipples": "curtos e grossos, cor de rosa-escuro, mais fortes que as aréolas de rosa-velho; endurecem e esticam a lã quando ele fala com ela; sensíveis"
+    },
+    "desire_match": "SIM (excepcional)",
+    "pc_interest": "quer",
+    "temperament": "entrega",
+    "guard": "nenhuma",
+    "desire_line": "Com ele, e só com ele, espera a ordem e a cumpre na hora, de olhos baixos e a gola aberta; a voz de governanta some e sobra a mulher que quer ser mandada; se ele não manda, ela fica perto até ele mandar. Com os outros, a governanta severa de sempre.",
+    "fetish_kind": "obediencia"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 10,
+      "VIT": 13,
+      "INT": 13,
+      "CON": 15,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "holder": "npc_solange",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No Salão das Camélias, Solange manda preparar a sala de cima e não manda recado nenhum ao palácio.",
+      "about": [
+        "npc_solange"
+      ],
+      "source": "witnessed",
+      "event": "E000072",
+      "confidence": "high",
+      "id": "K0275",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    }
+  ]
+}

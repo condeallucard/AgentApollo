@@ -1,0 +1,260 @@
+{
+  "turn": "T000067",
+  "session": "S0002",
+  "base_revision": 63,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "Que bom que você sabe o que os homens querem, e não o que eu quero. Pode entrar, não vou expulsar. Mas queria saber porque tanta insistência em vim me ver. Ainda mais quando o que você quer é me espionar. Diga que mandei lembranças à Lady Cassandra. Se é só isso, me diz o que você quer saber.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don deixa a Vivienne entrar, nomeia a espionagem, manda lembranças à Cassandra e pergunta o que ela quer saber. Ela admite a tia e o anzol, e pergunta se ele recebe a Redbat e se a cama continua."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência e sem teste. A entrada ele concedeu. A Vivienne diz a verdade que o Sábio já tinha lido, e larga o segredo-anzol. A Mila fecha o botão e guarda o quarto. A Cassandra, fora de cena, não manda segundo recado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Entra, ri e larga a mentira. Admite que a tia a mandou voltar sem o nome da casa depois que a governanta fechou a porta. Leva as lembranças. Pergunta se ele recebe a Redbat e se a cama continua. O segredo era anzol.",
+      "uses_knowledge": [
+        "K0290",
+        "K0273",
+        "K0064"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "dentro da ala, a mentira largada",
+        "intentions": [
+          "Levar as lembranças à tia",
+          "Saber se ele recebe a Redbat e se a cama continua"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fecha o botão na frente da outra. Não barra a porta que ele abriu. Guarda o quarto, fica com as chaves e diz a ele que ninguém mais veio da consorte: só a Vivienne.",
+      "uses_knowledge": [
+        "K0349",
+        "K0004"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "o botão fechado, as chaves na mão",
+        "intentions": [
+          "Ter as chaves da casa dele para sempre",
+          "Não se mostrar enquanto a outra estiver na sala"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Análise concluída, só para o Don: a mana é a mesma do baile; a frase de agora não é mentira; emoção vontade; intenção imediata a cama e levar à tia o que for dito, inclusive as lembranças.",
+      "uses_knowledge": [
+        "K0352"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "a frase dela confirma a análise"
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Não sai dos aposentos e não manda segundo recado. O passo do dia continua a sobrinha que ela já mandou à ala sem o nome da casa. Espera o que a menina trouxer.",
+      "uses_knowledge": [
+        "K0289",
+        "K0007"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "espera o que a sobrinha trouxer",
+        "intentions": [
+          "A falha do herdeiro, sem a mão dela à vista"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Nesta manhã ninguém mais veio da consorte à ala: só a Vivienne, pela porta de serviço.",
+        "about": [
+          "npc_vivienne_redbat",
+          "npc_cassandra_redbat"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Ninguém mais veio da consorte nesta manhã: só a Vivienne.",
+        "about": [
+          "npc_vivienne_redbat",
+          "npc_cassandra_redbat"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don deixa Vivienne entrar pela porta de serviço, diz que ela quer espionar, manda lembranças à Lady Cassandra e pergunta o que ela quer saber.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne admite que a tia a mandou voltar sem o nome da casa, que o segredo era anzol, que leva as lembranças, e pergunta se ele recebe a casa Redbat e se a cama continua de pé.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos da consorte, Cassandra não manda segundo recado: o passo do dia segue sendo a sobrinha que ela já mandou à ala sem o nome da casa.",
+      "witnesses": [
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Don deixa Vivienne entrar, manda lembranças à Cassandra e ela admite o anzol: quer saber se ele recebe a Redbat e se a cama continua. Mila guarda o quarto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, manhã do dia 8. Vivienne entrou pela porta de serviço. Don nomeou a espionagem e mandou lembranças à Cassandra. Ela admite a tia, larga o anzol e pergunta se ele recebe a Redbat e se a cama continua. Mila fechou o botão, guardou o quarto e ficou com as chaves.",
+    "last_image": "A Vivienne dentro da sala, a Mila no batente com o botão fechado e as chaves, o hexágono parado depois da análise."
+  },
+  "menu": {
+    "options": [
+      "— Leva as lembranças. A casa Redbat eu não recebo. A cama, não. Pode ir. —",
+      "Ouvir de pé o que ela leva à tia, sem abrir o quarto.",
+      "Ir aos aposentos da Cassandra, com a Vivienne atrás.",
+      "Voltar ao gabinete e deixar a porta como está."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_vivienne_redbat",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_cassandra_redbat"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, manhã\n\nA porta de serviço continua no batente, aberta para o corredor de linho e cera. Uma criada com lençol no braço para no meio do passo e o pano não volta ao cesto. No vão, a seda verde da Vivienne pega a luz no ombro: sardas à mostra, cabelo ruivo caindo na frente de um olho, a boca carmim já pronta para rir. Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar e ainda não fala.\n\n— Que bom que você sabe o que os homens querem, e não o que eu quero.\n\nO riso dela sai rouco e chega meio tempo atrasado, como se o ar da ala pesasse na garganta antes da graça. Ela não recua. Ele segue, sem sair do vão.\n\n— Pode entrar, não vou expulsar.\n\nEla entra. A saia abre na coxa no passo, a adaga da liga não aparece, e o corpo longo de dançarina ocupa a sala sem pedir licença. Os seios pequenos marcam a seda quando ela solta o ar. Ela não cobre o colo.\n\nA Mila está no batente, as chaves na mão. Na frente da outra, a gola branca sobe e o botão fecha. A voz desce meio tom, só na direção dele, e se demora.\n\n— O quarto eu guardo, senhor. Ela fica nesta sala. Ninguém mais veio da consorte. Só ela.\n\nDon diz, no mesmo vão.\n\n— Mas queria saber porque tanta insistência em vim me ver. Ainda mais quando o que você quer é me espionar.\n\nDon completa, sem sair do lugar.\n\n— Diga que mandei lembranças à Lady Cassandra. Se é só isso, me diz o que você quer saber.\n\nA Vivienne umedece o lábio inferior e não baixa os olhos. O salto bate no chão, leve.\n\n— A da frente a governanta segurou. A tia mandou eu voltar sem o nome dela e sem o da casa. Eu voltei. As lembranças eu levo. A Lady Cassandra ouve isso de mim.\n\nEla inclina a cabeça. A seda acompanha. O sorriso fica.\n\n— O que eu quero saber é se o senhor recebe a casa Redbat. E se a cama que eu ofereci continua de pé. O segredo da corte era anzol. Eu não trouxe outro.\n\nO hexágono solta uma linha fina de luz. A voz sai só para ele.\n\n— Análise concluída: a mana é a mesma do baile. A frase de agora não é mentira. Emoção: vontade. Intenção imediata: a cama, e levar à tia o que for dito, inclusive as lembranças.\n\n💗 Vivienne, pela vontade dela: entra, larga o anzol e insiste na cama e na casa. Não espera convite.\n\n💗 Mila, pela vontade dela: fecha o botão na frente da outra, guarda o quarto e fica com as chaves.\n\nA Vivienne espera na sala. A Mila não sai do batente. A porta de serviço continua aberta.\n\n1. — Leva as lembranças. A casa Redbat eu não recebo. A cama, não. Pode ir. —\n2. Ouvir de pé o que ela leva à tia, sem abrir o quarto.\n3. Ir aos aposentos da Cassandra, com a Vivienne atrás.\n4. Voltar ao gabinete e deixar a porta como está.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "violence": "A cena é conversa na porta de serviço. A adaga não sai da liga e ninguém ameaça."
+  },
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 40 cenas narradas — quem a carrega: ninguém no estado em Ars; pelo cânone da região (cult_escravidao), «Asura: serviçal com dívida impagável.». Grave quem o carrega em Ars (um NPC do lugar ou um fato do lugar, rpg-npc-act/fact) e deixe-o agir pela vontade dele quando a cena cruzar com ele; entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; sem quem o carregue, o theme_skip é recusado (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 64,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 597,
+    "label": "K450 Primavera 8, 09:57"
+  },
+  "assigned": {
+    "events": [
+      "E000097",
+      "E000098",
+      "E000099"
+    ],
+    "knowledge": [
+      "K0356",
+      "K0357",
+      "K0358",
+      "K0359",
+      "K0360",
+      "K0361",
+      "K0362",
+      "K0363",
+      "K0364",
+      "K0365",
+      "K0366"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T22:59:54+00:00",
+  "seal": "bfaa7ebd94f34de9051595364c3184ee33591a40e49fe9e59c1312a806027d92"
+}

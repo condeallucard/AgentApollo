@@ -258,6 +258,103 @@
         "day": 162001,
         "turn": "T000041"
       }
+    },
+    {
+      "belief": "O príncipe sai do Palacete Whitestag de noite, vestido.",
+      "about": [
+        "pc_don",
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000067",
+      "confidence": "high",
+      "id": "K0259",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Um menino do palacete deixa um bilhete na ala do herdeiro, de manhã.",
+      "about": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000073",
+      "confidence": "high",
+      "id": "K0276",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Na casa Whitestag, Beatriz mexe no plano de chegar ao príncipe. Nenhum recado sai para a ala.",
+      "about": [
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000093",
+      "confidence": "high",
+      "id": "K0345",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "No palacete, Beatriz escreve um bilhete e manda o menino. Ela não vai à ala.",
+      "about": [
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000103",
+      "confidence": "high",
+      "id": "K0377",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "No palacete, Beatriz lê que ele está ocupado hoje e que ela pode ir à ala se quiser. Ela não sai nesta hora.",
+      "about": [
+        "npc_beatriz"
+      ],
+      "source": "witnessed",
+      "event": "E000106",
+      "confidence": "high",
+      "id": "K0384",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000069"
+      }
     }
   ]
 }

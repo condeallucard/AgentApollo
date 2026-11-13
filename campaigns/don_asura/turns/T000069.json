@@ -1,0 +1,410 @@
+{
+  "turn": "T000069",
+  "session": "S0002",
+  "base_revision": 65,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 720
+  },
+  "player_input": "Escrever que hoje estou ocupado, mas que se ela quiser vim, ela pode vim. Dar um beijo na boca de Mila, e apertar os peitos dela como forma de agradecimento por cuidar bem de Don. E aí você passa para a pretendente ou o que vim depois, isso cabe ao mestre decidir. Só não precisa tudo ser em beat assim. Em beat é só literalmente intimidade.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don escreve à Beatriz que hoje está ocupado e que ela pode vir se quiser. Beija a Mila e aperta os peitos dela. A Greta, filha de um cavaleiro da cidade, chega à porta por causa do baile e pede que ele a recuse se o pai a mandar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A carta sai. A Mila devolve o beijo e pede o quarto. A batida corta. A Greta não deseja o Don: veio pedir a recusa, se o pai oferecer a mão dela. A Beatriz lê e não vem nesta hora.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Escreve a carta como ele dita e manda o menino. Devolve o beijo, entrega o peito na mão dele e pede o quarto, baixinho. Quando batem, avisa quem é e não fecha a gola.",
+      "uses_knowledge": [
+        "K0004"
+      ],
+      "perceived": [
+        "@0",
+        "@2",
+        "@3"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "consent": true,
+      "agent_state": {
+        "mood": "o beijo devolvido, o quarto pedido, a porta avisada",
+        "intentions": [
+          "Ficar com ele no quarto",
+          "Ter as chaves da casa dele para sempre"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala durante o beijo. Quando a Greta está no vão, análise concluída só para o Don: mana pequena, emoção firme, sem desejo, intenção de pedir a recusa se o pai a mandar, e a frase não é mentira.",
+      "uses_knowledge": [
+        "K0352"
+      ],
+      "perceived": [
+        "@2",
+        "@3"
+      ],
+      "agent_state": {
+        "mood": "calado no beijo; a moça da porta não deseja"
+      }
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Lê que ele está ocupado hoje e que ela pode ir se quiser. Não atravessa a cidade nesta hora. Guarda a noite e vai à ala no fim da tarde, sem segundo bilhete.",
+      "uses_knowledge": [
+        "K0035",
+        "K0259"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "ele abriu a porta e disse que hoje está ocupado",
+        "intentions": [
+          "Ir à ala no fim da tarde",
+          "A noite, se ele quiser, continua de pé"
+        ]
+      }
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Para na porta e não entra. Diz quem é, cita o baile e pede que ele a recuse se o pai oferecer a mão dela. Não oferece a cama.",
+      "uses_knowledge": [
+        "K0392"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "agent_state": {
+        "mood": "na porta, o pedido dito",
+        "intentions": [
+          "Ouvir se ele recusa um pai que manda a filha"
+        ],
+        "trajectory": {
+          "procura": "falar uma vez com o príncipe, sem o pai, sobre a mão que ele oferece",
+          "evita": "ser mandada a uma cama ou a um altar",
+          "oferece": "a palavra dela, sem dote e sem o pai"
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_greta.json",
+      "value": {
+        "id": "npc_greta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Greta",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 427,
+            "season": "verao",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [],
+          "appearance": "Vinte e três anos, rosto redondo de bochecha cheia, olhos castanho-mel, boca pequena; cabelo castanho-mel, grosso, preso numa trança que acaba no meio das costas",
+          "marks": [
+            "calo redondo de uns 8 mm na base do polegar direito, cor de mel, de rédea",
+            "a voz sai curta e um pouco rouca, e de perto se sente cheiro de couro de cela e de sabão de cinza"
+          ],
+          "outfit": "vestido de viagem de lã cor de aveia, gola fechada, capa curta marrom, botas de montar",
+          "personality": "Direta e orgulhosa, sem jeito de corte; veio porque ouviu que o príncipe recusou uma noiva mandada pelo pai, e não aceita ser mandada do mesmo jeito",
+          "voice": "Clara e seca, sem rodeio; trata o príncipe de senhor e não adoça o pedido",
+          "background": "Filha do cavaleiro Tomas, que tem uma casa na cidade e terras pequenas fora do muro. Ouviu na copa e na rua o que aconteceu no baile com a filha do chanceler. Veio sozinha à ala, sem o pai.",
+          "wants": "Falar com o príncipe por conta própria, sem ser enviada como a filha do chanceler",
+          "wound": "O pai já ofereceu a mão dela duas vezes a homens que ela não escolheu; as duas caíram, e a casa ficou com o nome de quem não consegue casar a filha",
+          "topics": [
+            "a casa do pai",
+            "o baile",
+            "o que ela quer de verdade"
+          ],
+          "stance": {
+            "admira": "quem recusa o que mandaram fazer",
+            "nao_suporta": "ser mandada a uma cama ou a um altar"
+          },
+          "social_category": "elite_mortal",
+          "build": "1,67 m, corpo magro de quem anda a cidade a pé, ombros estreitos, cintura fina, quadris discretos; seios pequenos e altos, que a lã fechada cobre sem marcar",
+          "body": "Pele clara; ventre liso; pelos castanho-mel, aparados curtos",
+          "chest": {
+            "shape": "pequenos, altos e firmes, com pouca queda",
+            "size": "pequenos para o tronco: cada um cabe numa mão e não passa da linha das costelas",
+            "areolae": "pequenas, uns 3 cm, castanho-claro",
+            "nipples": "curtos, castanho-claro, que mal marcam a lã"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nem_nota",
+          "temperament": "carinhosa",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.desire_line",
+      "value": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo.",
+      "reason": "temperamento carinhosa, guarda nenhuma, dado do turno"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0008",
+        "day": 162007,
+        "description": "Beatriz vai à Ala do Herdeiro no fim da tarde: ele escreveu que, se ela quiser, pode ir. Ela não entra no quarto sem ser recebida.",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_beatriz"
+          ],
+          "importance": 4
+        },
+        "at": "entardecer"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "No baile de boas-vindas, a filha do chanceler disse que o pai a mandou à dança, à cama e ao casamento, e o príncipe recusou.",
+        "about": [
+          "pc_don",
+          "npc_cordelia_purplebull"
+        ],
+        "source": "rumor",
+        "confidence": "low",
+        "via": "R0007"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don dita à Mila a carta para Beatriz: hoje está ocupado, mas se ela quiser vir, pode vir. O menino leva o papel ao palacete.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No palacete, Beatriz lê que ele está ocupado hoje e que ela pode ir à ala se quiser. Ela não sai nesta hora.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don beija a Mila na boca e aperta os seios dela, em agradecimento por cuidar da ala. Ela devolve o beijo, pede o quarto, e a batida na porta corta.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Greta, filha de um cavaleiro da cidade, chega à porta da ala. Cita o baile e a filha do chanceler. Pede que Don a recuse se o pai mandar a mão dela. Diz que não veio para a cama.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_greta"
+      ],
+      "actors": [
+        "npc_greta",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0006",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda dizer à Beatriz que hoje está ocupado e que ela pode vir. Beija a Mila e aperta os seios dela. Greta, filha de um cavaleiro da cidade, pede na porta que ele a recuse se o pai oferecer a mão dela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, pouco depois do meio-dia. A carta para Beatriz já saiu. Don beijou a Mila e apertou os seios dela; ela pediu o quarto e a batida cortou. Greta está na porta: pede que ele a recuse se o pai mandar a mão dela. Não veio para a cama.",
+    "time_label": "tarde",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_greta"
+    ],
+    "last_image": "A Mila com a gola aberta e o beijo ainda na boca, a Greta no vão da porta da frente, de capa e bota."
+  },
+  "menu": {
+    "options": [
+      "— Entra. Fala. —",
+      "— Se o seu pai mandar, eu recuso. —",
+      "Mandar a Greta voltar outro dia.",
+      "Voltar para a Mila e deixar a Greta na porta."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_mila",
+    "npc_beatriz",
+    "npc_grande_sabio",
+    "npc_greta"
+  ],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, meio-dia\n\nO bilhete da condessa ainda está na mão da Mila. A gola segue aberta um botão. O hexágono azul-pálido fica parado, sem frase.\n\nDon diz.\n\n— Hoje estou ocupado, mas se quiser vim, pode vim.\n\nEla escreve as palavras dele, o lápis seco no papel, e fecha com o sinete da ala. Um menino espera na porta da frente, recebe o papel e desce. Do palacete, nesta hora, não volta ninguém.\n\nA Mila ainda está com as chaves. Ele a puxa pela cintura e beija na boca. Ela devolve no meio do lábio, devagar, a mão livre subindo à nuca, as chaves batendo no quadril. A lã negra cede. O botão que já estava aberto não segura o resto: os seios altos e pesados, mais largos que as costelas, enchem as mãos dele e pesam para a frente quando ela se encosta. A aréola, cor de canela clara, enruga em volta. O mamilo, cor de canela torrada, mais escuro que a aréola, endurece e o bico salta, grosso, na palma. Ela não disfarça. A respiração desce meio tom.\n\n— Eu guardo a casa, senhor. Eu quero o quarto. Fica.\n\nA batida na porta da frente corta a frase. Ela não fecha a gola. A voz, ainda baixa, volta ao ofício.\n\n— Uma moça na porta, senhor. O menino da condessa já foi.\n\nGreta está no vão. Humana, 23 anos, 1,67 m, a cabeça abaixo do ombro dele. Trança castanho-mel nas costas, vestido de lã cor de aveia e capa curta, botas de montar. A voz sai curta, rouca. De perto, couro de cela e sabão de cinza. O calo cor de mel na base do polegar direito fecha na alça da capa. O peito, sob a gola fechada, não marca a lã.\n\n⚙️ Greta: raça escolhida pelo Mestre, sem dado (humana); a prosa diz a raça\n💗 Greta: o corpo do gosto do PC, d100 38 contra 30% (improvavel) → NÃO: sem o gosto no grau dele; o corpo é o dela, e o traço pode estar em grau comum; o NÃO não é o contrário do gosto\n💞 Greta: interesse pelo PC (CAR 34, provavel 70%, fração 2), d100 82 → NÃO → nem nota\n🌹 Greta: temperamento 1d7 → 1: carinhosa; guarda 1d100 → 48: nenhuma\n\nO hexágono gira uma vez. A voz sai só para ele.\n\n— Análise concluída: mana pequena. Emoção firme. Desejo: nenhum. Intenção imediata: pedir que o senhor a recuse, se o pai a mandar. A frase que ela vai dizer não é mentira.\n\nGreta não entra. Olha para o rosto dele, não para a Mila aberta, e fala seco.\n\n— Eu sou a Greta, filha de um cavaleiro da cidade. No baile, a filha do chanceler disse que o pai a mandou à dança, à cama e ao casamento, e o senhor recusou. O meu pai já ofereceu a minha mão duas vezes. Eu vim sozinha. Se ele mandar de novo, eu peço que o senhor recuse. Eu não vim para a cama.\n\n💗 Mila, pela vontade dela: devolve o beijo, entrega o peito na mão dele e pede o quarto. A porta ela ainda avisa.\n\nA Greta espera no vão. A Mila não fecha o botão.\n\n1. — Entra. Fala. —\n2. — Se o seu pai mandar, eu recuso. —\n3. Mandar a Greta voltar outro dia.\n4. Voltar para a Mila e deixar a Greta na porta.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_mila"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado nem no cânone: estabeleça quem, pela região. O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui o templário de Milis que pede o selo de quem tem traço de demônio? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 66,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 740,
+    "label": "K450 Primavera 8, 12:20"
+  },
+  "assigned": {
+    "events": [
+      "E000105",
+      "E000106",
+      "E000107",
+      "E000108"
+    ],
+    "knowledge": [
+      "K0381",
+      "K0382",
+      "K0383",
+      "K0384",
+      "K0385",
+      "K0386",
+      "K0387",
+      "K0388",
+      "K0389",
+      "K0390",
+      "K0391",
+      "K0392"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T00:04:19+00:00",
+  "seal": "d8cb16ce6a63cfdf03113791c0cc28d0eee615b64ff9b1e5353a3f1cb1774c64"
+}

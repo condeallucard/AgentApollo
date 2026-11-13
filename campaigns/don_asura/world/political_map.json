@@ -12,9 +12,9 @@
       "clock": {
         "name": "A coroação de maioridade",
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 7,
-        "next_tick_day": 162007,
+        "next_tick_day": 162014,
         "on_complete": "se ninguém impedir: no verão, o rei apresenta o herdeiro maior de idade às casas e ao conselho, e quem não se dobrou até lá vira inimigo da coroa"
       }
     },
@@ -29,9 +29,9 @@
       "clock": {
         "name": "Santo ou herege",
         "segments": 6,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 7,
-        "next_tick_day": 162007,
+        "next_tick_day": 162014,
         "on_complete": "se ninguém impedir: o inquisidor da Ordem do Templo chega a Ars e abre o processo contra a Voz, com metade da Igreja de Ars contra a outra"
       }
     },
@@ -47,9 +47,9 @@
       "clock": {
         "name": "A passagem",
         "segments": 4,
-        "filled": 1,
+        "filled": 2,
         "cadence_days": 7,
-        "next_tick_day": 162007,
+        "next_tick_day": 162014,
         "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas"
       }
     },
@@ -69,9 +69,9 @@
       "clock": {
         "name": "Derrubar o herdeiro",
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 5,
-        "next_tick_day": 162005,
+        "next_tick_day": 162010,
         "on_complete": "se ninguém impedir: um escândalo ou um atentado tira o herdeiro da linha antes do verão, e Gustav é apresentado no lugar dele"
       }
     },
@@ -91,9 +91,9 @@
       "clock": {
         "name": "O noivado",
         "segments": 4,
-        "filled": 0,
+        "filled": 1,
         "cadence_days": 7,
-        "next_tick_day": 162007,
+        "next_tick_day": 162014,
         "on_complete": "se ninguém impedir: Darius propõe ao rei, no conselho, o noivado de Cordelia com o herdeiro e cobra o voto das casas velhas"
       }
     },
@@ -113,9 +113,9 @@
       "clock": {
         "name": "Retomar a corte",
         "segments": 4,
-        "filled": 0,
+        "filled": 1,
         "cadence_days": 7,
-        "next_tick_day": 162007,
+        "next_tick_day": 162014,
         "on_complete": "se ninguém impedir: os Bluewolf recolhem os votos que a Redbat comprou, e a rainha volta a decidir quem entra na corte"
       }
     }

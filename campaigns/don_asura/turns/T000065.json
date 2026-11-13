@@ -1,0 +1,249 @@
+{
+  "turn": "T000065",
+  "session": "S0001",
+  "base_revision": 61,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "OOC (autor, pop-up de 2026-11-12, leva 147): Ingrid, Berta e Anna com o gosto do Don em SIM ou SIM excepcional (1d2 do engine entre os dois), interesse 'quer' nas três; Ingrid conduz sem guarda, Anna exibicionista; o SIM excepcional no interesse é obsessão",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "gosto do PC em npc_ingrid, troca do autor: 1 = SIM, 2 = SIM (excepcional)",
+      "why": "decisão do autor (leva 147): SIM ou SIM excepcional, rolado entre os dois",
+      "log_id": "D000073",
+      "id": "r1"
+    },
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "gosto do PC em npc_berta, troca do autor: 1 = SIM, 2 = SIM (excepcional)",
+      "why": "decisão do autor (leva 147): SIM ou SIM excepcional, rolado entre os dois",
+      "log_id": "D000074",
+      "id": "r2"
+    },
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "gosto do PC em npc_anna, troca do autor: 1 = SIM, 2 = SIM (excepcional)",
+      "why": "decisão do autor (leva 147): SIM ou SIM excepcional, rolado entre os dois",
+      "log_id": "D000075",
+      "id": "r3"
+    }
+  ],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor: SIM ou SIM excepcional pelo 1d2 (saiu 2), leva 147"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor: SIM ou SIM excepcional pelo 1d2 (saiu 2), leva 147"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor: SIM ou SIM excepcional pelo 1d2 (saiu 2), leva 147"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.pc_interest",
+      "value": "quer",
+      "reason": "retcon:autor: as três de fora do sangue querem o Don (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.temperament",
+      "value": "conduz",
+      "reason": "retcon:autor: a viúva que age primeiro conduz o rapaz mais novo (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.guard",
+      "value": "nenhuma",
+      "reason": "retcon:autor: sem guarda (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.guard_line",
+      "reason": "retcon:autor: sem guarda, sem a linha dela (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.temperament",
+      "value": "exibicionista",
+      "reason": "retcon:autor: ela se exibe para o Don (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.fetish_kind",
+      "value": "ser_vista",
+      "reason": "retcon:autor: o fetiche escrito é ser vista pelo príncipe (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.fetish_kind",
+      "value": "obediencia",
+      "reason": "retcon:autor: o fetiche escrito é ser mandada por ele (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.personality",
+      "value": "Viúva quente e sem pressa de casar de novo, sabe o que quer e diz; o desejo dela é por homem mais novo, e é o Don que ela quer, não qualquer um: obcecada por ele desde que ouviu a Voz, pensa nele a toda hora; age primeiro, sem esperar convite; leal à rainha, que a tirou do luto",
+      "reason": "retcon:autor: o SIM excepcional no interesse é obsessão (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.personality",
+      "value": "Curiosa, direta e atrevida, a mais nova da comitiva; gosta de ser vista e se mostra para o príncipe de propósito, e só para ele; obcecada por ele desde que ouviu a Voz, procura onde ele vai passar; ri de quem fica sem graça",
+      "reason": "retcon:autor: o SIM excepcional no interesse é obsessão (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.build",
+      "value": "1,70 m, corpo cheio e macio de mulher feita, cintura marcada, quadris largos e coxas grossas; seios exagerados para o corpo dela, que o decote redondo mal segura e que a rua inteira nota vestida",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.chest.size",
+      "value": "extremos para o corpo dela: cada um com uns 27 cm de lado a lado e uns 16 cm de projeção; duas mãos de homem abertas não cobrem um só; vestida, o peito passa da linha dos ombros vista de frente",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.build",
+      "value": "1,74 m, corpo forte e cheio de mulher do norte, ombros retos, cintura apertada pelo uniforme, quadris largos; seios exagerados que o uniforme fechado até o pescoço desenha inteiros e que nenhuma lã deixa modestos",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.chest.size",
+      "value": "extremos: cada um com uns 28 cm de lado a lado, bem mais largos que a caixa das costelas; duas mãos de homem abertas não cobrem um só; a lã do uniforme repuxa em todos os botões do peito, e ela já mandou refazer o corpete duas vezes",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.build",
+      "value": "1,64 m, corpo jovem e cheio, cintura fina, quadris redondos; seios exagerados para o corpo pequeno dela, que o decote quadrado mostra de propósito e que a rua inteira nota",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.chest.size",
+      "value": "extremos para o corpo pequeno dela: cada um com uns 25 cm de lado a lado e uns 15 cm de projeção, mais largos que as costelas; duas mãos de homem abertas não cobrem um só",
+      "reason": "retcon:autor: o corpo no SIM excepcional (leva 147)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "Troca do autor: Ingrid, Berta e Anna com o gosto do Don em SIM excepcional (1d2 = 2 nas três), as três querem o Don; Ingrid conduz sem guarda, Anna exibicionista; Ingrid e Anna obcecadas por ele.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 62,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T22:35:22+00:00",
+  "seal": "22900f18077c8a8dd2f6d58c202072ddd23de5a0dfb33f436a772c4786dfa797"
+}

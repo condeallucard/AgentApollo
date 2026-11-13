@@ -1,0 +1,309 @@
+{
+  "turn": "T000068",
+  "session": "S0002",
+  "base_revision": 64,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 597
+  },
+  "player_input": "Pergunte se ela me receberia, ou se ela quer me matar ou me exilar. Eu não tenho nenhum problema com a sua casa, mas tenho um problema com quem tem problema comigo. A cama não, não por esse motivo. Se fosse sincero ainda poderia pensar, mas só por espionagem, não vale a pena. Leve as lembranças e diga que se ela quiser, ela pode vim conversar comigo diretamente. Aí o Mestre pode fazer um composto, passar pro próximo appointment, que seria Beatriz e depois uma pretendente. Não coloque as duas juntas, e a Beatriz pode agir por cartas também, porque não sei se ela viria até o quarto do príncipe até porque eu não liberei também.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don manda a Vivienne perguntar se a Cassandra o receberia, se quer matá-lo ou exilá-lo, recusa a cama por espionagem e convida a tia a vir falar. A Vivienne leva o recado. À tarde a Beatriz não entra: manda bilhete chamando para a noite no palacete."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem teste. A Vivienne aceita levar as perguntas e sai. A Cassandra ouve e não responde hoje. A Beatriz não entra na ala: o compromisso da tarde é um bilhete. A pretendente da fama não entra neste turno.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Aceita o não da cama por espionagem, ri, e leva as três perguntas e o convite para a tia vir falar. Não inventa se a Cassandra receberia, mataria ou exilaria. Sai da ala.",
+      "uses_knowledge": [
+        "K0273",
+        "K0290",
+        "K0064"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "a caminho da tia, com as três perguntas",
+        "intentions": [
+          "Levar as três perguntas e o convite",
+          "A cama, se for de verdade, fica para outra hora"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Vê a Vivienne sair. Não abre a ala para a condessa. À tarde traz o bilhete, diz que o menino ficou fora, abre o botão com a outra já fora e fica.",
+      "uses_knowledge": [
+        "K0004",
+        "K0349"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@4"
+      ],
+      "motive": [
+        "desejo",
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "o bilhete na mão, o botão aberto de novo",
+        "intentions": [
+          "Ter as chaves da casa dele para sempre",
+          "Ficar com ele depois que a outra sair"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confirmado, só para o Don: a Vivienne leva o recado, a frase não é mentira, a intenção imediata é a tia e a cama que ele recusou.",
+      "uses_knowledge": [
+        "K0352"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "ela leva o recado; a frase não é mentira"
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve as três perguntas, a recusa da cama por espionagem e o convite para ir ela mesma. Não responde hoje. Não sai dos aposentos e não manda a sobrinha de volta com sim nem com não.",
+      "uses_knowledge": [
+        "K0007",
+        "K0289"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "ouviu as três perguntas e não responde hoje",
+        "intentions": [
+          "A falha do herdeiro, sem a mão dela à vista"
+        ]
+      }
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Não vai à ala: a porta não foi aberta para ela. Manda outro bilhete pelo menino, no tom de sempre: a noite no palacete, a sós, o salão e depois a cama, se ele vier porque quer.",
+      "uses_knowledge": [
+        "K0259",
+        "K0276",
+        "K0035"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "o segundo bilhete saiu; ela não vai à ala",
+        "intentions": [
+          "Esperar a resposta escrita",
+          "A noite no palacete, a sós, se ele vier"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "sai da ala para levar o recado à Cassandra"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don manda a Vivienne perguntar à Cassandra se ela o receberia, se quer matá-lo ou exilá-lo. Diz que não tem problema com a casa Redbat e sim com quem tem problema com ele. Recusa a cama se o motivo for espionagem. Manda lembranças e diz que Cassandra pode vir falar com ele diretamente.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne aceita levar as três perguntas, a recusa da cama por espionagem e o convite para Cassandra vir falar. Ela sai da ala para a tia e não inventa a resposta.",
+      "witnesses": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Vivienne repete à Cassandra as três perguntas, a recusa da cama por espionagem, as lembranças e o convite para vir falar em pessoa. Cassandra não responde e não sai dos aposentos.",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No palacete, Beatriz escreve um bilhete e manda o menino. Ela não vai à ala.",
+      "witnesses": [
+        "npc_beatriz"
+      ],
+      "actors": [
+        "npc_beatriz"
+      ],
+      "location": "loc_palacete_whitestag",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O menino do palacete deixa na porta da ala o bilhete da Beatriz: a noite no palacete continua, a sós, salão e depois a cama, se ele vier porque quer. O menino não entra. Beatriz não vem.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0005",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don recusa a cama da Vivienne por espionagem e manda perguntar à Cassandra se ela o receberia, mataria ou exilaria, e se quer vir falar. A Vivienne leva. Cassandra não responde hoje. Ao meio-dia a Beatriz não entra: manda bilhete para a noite no palacete.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 123
+  },
+  "scene": {
+    "situation": "Ala do Herdeiro, meio-dia do dia 8. Vivienne saiu com as três perguntas e o convite para Cassandra vir falar. Cassandra ouviu e não respondeu. Beatriz não entrou: o bilhete pede a noite no palacete, a sós. Mila ficou com as chaves e o botão aberto. A pretendente da fama ainda não chegou.",
+    "time_label": "tarde",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "last_image": "O bilhete da Beatriz aberto na mão da Mila, a porta da frente fechada, o botão da gola de novo aberto."
+  },
+  "menu": {
+    "options": [
+      "— Vou. De noite, no palacete. —",
+      "Deixar o bilhete sem resposta.",
+      "Escrever que não vai.",
+      "Ir ao palacete antes da noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_vivienne_redbat",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_cassandra_redbat",
+    "npc_beatriz"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 8 da primavera de K450, meio-dia\n\nA manhã ainda está na sala. A porta de serviço continua aberta. No corredor, o lençol parado no braço de uma criada não volta ao cesto. A Vivienne está dentro da sala, o salto quieto, o sorriso no lugar. A Mila segura as chaves no batente. O hexágono azul-pálido gira uma vez perto do ombro esquerdo dele.\n\nDon diz.\n\n— Pergunte se ela me receberia, ou se ela quer me matar ou me exilar.\n\nNo corredor, o passo que ainda andava para. A frase fica no vão, maior que a porta. A Vivienne não perde o sorriso. O riso demora um pouco, rouco, e sai mesmo assim.\n\nDon segue.\n\n— Eu não tenho nenhum problema com a sua casa, mas tenho um problema com quem tem problema comigo.\n\nDon completa.\n\n— A cama não, não por esse motivo. Se fosse sincero ainda poderia pensar, mas só por espionagem, não vale a pena.\n\nEla apoia o ombro no batente, a seda acompanhando o gesto, e não dá o passo para o quarto. A boca carmim abre.\n\nDon diz, sem sair do vão.\n\n— Leve as lembranças e diga que se ela quiser, ela pode vim conversar comigo diretamente.\n\n— Eu pergunto. — A Vivienne bate o salto, leve. — Receber, matar ou exilar. Isso a tia não me disse. Eu não invento a resposta.\n\nEla ri de novo, mais baixa.\n\n— A cama eu queria de verdade, e também para ela. O senhor separou as duas. Eu levo as duas coisas. Se ela quiser falar na cara do senhor, eu digo que a porta é dela.\n\nEla passa pela Mila sem pedir a chave, o cabelo ruivo nas costas, e some no corredor de serviço.\n\nO hexágono solta uma linha fina.\n\n— Confirmado: ela leva o recado. A frase não é mentira. Intenção imediata: a tia, e a cama que o senhor recusou.\n\n💗 Vivienne, pela vontade dela: aceita o não da espionagem, nomeia a cama de verdade e vai levar as perguntas. Não entra no quarto.\n\nA gola da Mila desce um botão. A lã negra repuxa no peito quando ela respira. A voz sai baixa, demorada, só para ele. Com a outra fora, a postura de casa fica para o corredor.\n\n— Ela saiu, senhor. Eu fico.\n\nAté o meio-dia, ninguém volta da consorte com resposta.\n\nO meio-dia clareia a sala. Um menino do Palacete Whitestag para na porta da frente e não pede para entrar. A Mila traz o bilhete fechado, as chaves na outra mão, e o abre na frente dele porque é o recado da casa.\n\n— Da condessa Beatriz, senhor. Ela não veio. O menino ficou do lado de fora.\n\nO papel é curto, a letra larga e divertida.\n\n«Meu caro. Eu não vou a uma porta que o senhor não abriu. A noite no palacete continua, a sós: primeiro o salão, depois a cama, se o senhor vier porque quer. Dezenove eu já anotei. Manda uma linha, ou vem. Beatriz.»\n\n💗 Mila, pela vontade dela: abre o botão com a outra fora, traz o bilhete e fica. Não entrega a porta.\n\n💗 Beatriz, pela vontade dela: não entra na ala. O bilhete pede a noite e a cama, no tom de sempre, sem baixar a voz.\n\nO papel fica na mão da Mila, esperando. A porta da frente continua fechada para quem não foi chamado.\n\n1. — Vou. De noite, no palacete. —\n2. Deixar o bilhete sem resposta.\n3. Escrever que não vai.\n4. Ir ao palacete antes da noite.\n5. Outra ação (descreva)",
+  "skip_requested": "passar pro próximo appointment, que seria Beatriz e depois uma pretendente. Não coloque as duas juntas, e a Beatriz pode agir por cartas também, porque não sei se ela viria até o quarto do príncipe até porque eu não liberei também.",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [
+      "📅 venceu, com o PC no lugar: Pela fama (R0007: o príncipe recusou a filha do chanceler no baile), uma pretendente ou uma proposta de casa de Ars procura o Don na Ala do Herdeiro. Adulta; nasce com ficha mínima, cita o R0007 e decide por si — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0006 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 21 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui o contrabando na ponte ou no porto? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o banho: a casa de banhos de horário misto, a porta errada, a fonte termal sem divisória): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 65,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 720,
+    "label": "K450 Primavera 8, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000100",
+      "E000101",
+      "E000102",
+      "E000103",
+      "E000104"
+    ],
+    "knowledge": [
+      "K0367",
+      "K0368",
+      "K0369",
+      "K0370",
+      "K0371",
+      "K0372",
+      "K0373",
+      "K0374",
+      "K0375",
+      "K0376",
+      "K0377",
+      "K0378",
+      "K0379",
+      "K0380"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T23:39:19+00:00",
+  "seal": "9ad7dc7fbb982889190d8a9b624ce7c7e880a76a4d3a049a55037e2168f68294"
+}

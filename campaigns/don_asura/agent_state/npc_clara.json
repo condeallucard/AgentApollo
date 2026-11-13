@@ -3,32 +3,39 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Que o príncipe olhe, e depois que a chame",
+      "text": "Ser vista pelo príncipe de perto: ir ao quarto dele à noite com o vinho e a vela, e ficar até ele a chamar para junto",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Esperar no quarto com a vela a mais até ele voltar"
+    "Levar o vinho da noite ao quarto do príncipe, de camisola fina",
+    "Pôr a vela onde ele vai olhar e deixar o xale cair"
   ],
-  "mood": "quieta, a vela acesa",
+  "mood": "no caminho dele, calada",
   "trajectory": {
     "procura": "o olhar do príncipe: servir o quarto à noite de camisola fina, pôr a vela onde ele vai olhar, deixar o xale cair",
-    "evita": "ser mandada embora por ser vista",
+    "evita": "ser vista por outro que não ele",
     "oferece": "o vinho da noite, as velas e o silêncio"
   },
-  "wants_checked": 162001,
+  "wants_checked": 162002,
   "next_initiative": {
     "day": 162003
   },
   "last_decision": {
-    "turn": "T000033",
-    "decision": "O quarto está vazio. Acende a vela a mais, de camisola, e espera o olhar. Ele não vem. Sem teste: o olhar é dele, e ele não está na ala. Mila vê. O que ela quer continua: ele ainda não olhou e não chamou.",
+    "turn": "T000058",
+    "decision": "Escolhe o corredor por onde ele passa. Chega perto, mostra o linho e não fala. Não segue ao jardim, onde outro homem vê.",
     "uses_knowledge": [
-      "K0218",
-      "K0216"
+      "K0312"
     ]
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "last_appearance_turn": "T000058",
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "ser vista por outro homem que não o príncipe",
+    "turn": "T000058",
+    "day": 162002
+  }
 }

@@ -15,11 +15,29 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "acesa, de caça",
+  "intentions": [
+    "Levar as três perguntas e o convite",
+    "A cama, se for de verdade, fica para outra hora"
+  ],
+  "mood": "a caminho da tia, com as três perguntas",
   "trajectory": {
     "procura": "o príncipe: entrar na ala dele de qualquer jeito, a sós, e chegar à cama; o corpo, a ocasião, a mentira e a insistência, sem desistir no primeiro não",
     "evita": "nada; só ser pega pela guarda antes da hora",
     "oferece": "o corpo, a ousadia e os segredos da corte"
-  }
+  },
+  "wants_checked": 162007,
+  "next_initiative": {
+    "day": 162009
+  },
+  "last_decision": {
+    "turn": "T000068",
+    "decision": "Aceita o não da cama por espionagem, ri, e leva as três perguntas e o convite para a tia vir falar. Não inventa se a Cassandra receberia, mataria ou exilaria. Sai da ala.",
+    "uses_knowledge": [
+      "K0273",
+      "K0290",
+      "K0064"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000068"
 }

@@ -1,0 +1,32 @@
+{
+  "npc": "npc_rainha_isolde",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "O filho no trono, a coroação de maioridade segura no verão",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Os votos que a Redbat comprou de volta à casa Bluewolf",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Chegar a Ars e chamar o filho à ala da rainha esta noite",
+    "Pôr na mesa do filho a lista dos votos"
+  ],
+  "mood": "a estrada acabando, a lista pronta",
+  "trajectory": {
+    "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
+    "evita": "brigar com a Cassandra em público",
+    "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

@@ -1,0 +1,26 @@
+{
+  "npc": "npc_erik_bluewolf",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser o cavaleiro do primo, jurado diante da corte",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Ver o primo assim que chegar",
+    "Pedir para treinar com ele"
+  ],
+  "mood": "a estrada, a espada no quadril",
+  "trajectory": {
+    "procura": "o primo: o treino lado a lado, a chance de jurar",
+    "evita": "parecer pequeno perto do primo",
+    "oferece": "a espada e a lealdade inteira"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

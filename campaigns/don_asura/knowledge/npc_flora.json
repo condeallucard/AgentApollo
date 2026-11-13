@@ -229,6 +229,113 @@
         "day": 162001,
         "turn": "T000029"
       }
+    },
+    {
+      "belief": "O herdeiro volta à ala de noite e a porta do banho fecha.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000068",
+      "confidence": "high",
+      "id": "K0263",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "A porta do banho da ala só abre de madrugada.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000069",
+      "confidence": "high",
+      "id": "K0268",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Na cozinha da ala, Dora dá ao Don o melhor pedaço com a mão, limpa a boca dele e diz que o quer ali depois do prato. Flora pede que ele olhe e Dora não cede a cozinha. Mila fecha a porta por fora e fica no corredor.",
+      "about": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0284",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Na sala de estar da ala, Nora vem dizer que a água está quente e que ela chamou. Flora vem com a toalha porque a cozinha não abriu e ela quer ser olhada.",
+      "about": [
+        "npc_nora",
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000086",
+      "confidence": "high",
+      "id": "K0319",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Don acena e diz que está ocupado agora. Nora guarda o banho quente. Flora pede o olhar e fica.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0324",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
     }
   ]
 }

@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "Aguentar o pai depois da frase",
+    "Aguentar o pai",
     "Ainda não sabe o que quer"
   ],
-  "mood": "a ordem dita, a fita solta, com medo do pai",
+  "mood": "o pai contou a recusa do trono",
   "trajectory": {
     "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
     "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
   },
-  "wants_checked": 162000,
+  "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000028",
-    "decision": "Larga o sorriso ensaiado. A fita solta. Diz, rápido e baixo, que o pai a mandou à dança, à cama e ao casamento, e que ela mesma não sabe se quer. Não estende a mão.",
+    "turn": "T000062",
+    "decision": "Ouve do pai que o herdeiro não toma o trono com o rei vivo. Não sai de onde está. Ainda não sabe se quer o noivado.",
     "uses_knowledge": [
       "K0186"
     ]
@@ -36,6 +36,6 @@
   "static_decisions": 0,
   "last_appearance_turn": "T000028",
   "next_initiative": {
-    "day": 162003
+    "day": 162009
   }
 }

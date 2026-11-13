@@ -16,30 +16,30 @@
   ],
   "plan": null,
   "intentions": [],
-  "mood": "o irmão saiu sem uma palavra, a mão longe da espada",
+  "mood": "a mão longe da espada, a frase no corredor",
   "trajectory": {
     "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
     "evita": "duelar com o irmão de verdade",
     "oferece": "a Igreja de Milis e a nobreza velha"
   },
-  "last_appearance_turn": "T000025",
-  "wants_checked": 162000,
+  "last_appearance_turn": "T000062",
+  "wants_checked": 162002,
   "last_decision": {
-    "turn": "T000025",
-    "decision": "Recua um passo, a mão longe da espada, e não diz frase. Deixa o corredor",
+    "turn": "T000052",
+    "decision": "Não sobe à ala e não puxa a espada. No corredor da rouparia diz que a recusa do trono não torna o irmão inofensivo. A Edda ouve.",
     "uses_knowledge": [
-      "K0156"
+      "K0135"
     ]
   },
   "static_decisions": 0,
   "stance_vs_pc": {
     "line": "teme",
     "text": "um poder que ele não consegue medir",
-    "turn": "T000023",
-    "day": 162000
+    "turn": "T000052",
+    "day": 162002
   },
   "next_initiative": {
-    "day": 162002
+    "day": 162005
   },
   "reflections": [
     {

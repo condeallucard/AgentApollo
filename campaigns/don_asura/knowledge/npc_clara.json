@@ -20,6 +20,66 @@
         "day": 162001,
         "turn": "T000033"
       }
+    },
+    {
+      "belief": "A vela do quarto do herdeiro se apaga antes do dia.",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000070",
+      "confidence": "high",
+      "id": "K0271",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Don acena no corredor de serviço, sem conversa. Clara para, olha e não vem atrás.",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0312",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "No corredor, Don diz às criadas que podem vir falar depois. Clara se põe no caminho, mostra e não fala. Não segue ao jardim.",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000088",
+      "confidence": "high",
+      "id": "K0328",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
     }
   ]
 }

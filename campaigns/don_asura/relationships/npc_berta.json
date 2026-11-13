@@ -1,0 +1,25 @@
+{
+  "from": "npc_berta",
+  "edges": [
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "A casa da rainha em ordem",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ele mande nela",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

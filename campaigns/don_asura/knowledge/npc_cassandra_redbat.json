@@ -56,6 +56,65 @@
         "day": 162000,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "Vivienne conta à Cassandra que a governanta não abriu a porta da ala. Cassandra manda tentar de novo, sem o nome dela e sem o da casa.",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000077",
+      "confidence": "high",
+      "id": "K0289",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Nos aposentos da consorte, Cassandra não manda segundo recado: o passo do dia segue sendo a sobrinha que ela já mandou à ala sem o nome da casa.",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000099",
+      "confidence": "high",
+      "id": "K0364",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Vivienne repete à Cassandra as três perguntas, a recusa da cama por espionagem, as lembranças e o convite para vir falar em pessoa. Cassandra não responde e não sai dos aposentos.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0376",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
     }
   ]
 }

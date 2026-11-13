@@ -17,6 +17,166 @@
         "day": 162000,
         "turn": "T000011"
       }
+    },
+    {
+      "belief": "Uma ruiva da casa Redbat tenta a porta da ala de madrugada e a governanta não abre.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0273",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Vivienne conta à Cassandra que a governanta não abriu a porta da ala. Cassandra manda tentar de novo, sem o nome dela e sem o da casa.",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000077",
+      "confidence": "high",
+      "id": "K0290",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Na porta de serviço da ala, Vivienne diz que veio sozinha e oferece a cama e um segredo da corte.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000095",
+      "confidence": "high",
+      "id": "K0350",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Don deixa Vivienne entrar pela porta de serviço, diz que ela quer espionar, manda lembranças à Lady Cassandra e pergunta o que ela quer saber.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0357",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Vivienne admite que a tia a mandou voltar sem o nome da casa, que o segredo era anzol, que leva as lembranças, e pergunta se ele recebe a casa Redbat e se a cama continua de pé.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0361",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Don manda a Vivienne perguntar à Cassandra se ela o receberia, se quer matá-lo ou exilá-lo. Diz que não tem problema com a casa Redbat e sim com quem tem problema com ele. Recusa a cama se o motivo for espionagem. Manda lembranças e diz que Cassandra pode vir falar com ele diretamente.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0368",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Vivienne aceita levar as três perguntas, a recusa da cama por espionagem e o convite para Cassandra vir falar. Ela sai da ala para a tia e não inventa a resposta.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0372",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Vivienne repete à Cassandra as três perguntas, a recusa da cama por espionagem, as lembranças e o convite para vir falar em pessoa. Cassandra não responde e não sai dos aposentos.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000102",
+      "confidence": "high",
+      "id": "K0375",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
     }
   ]
 }

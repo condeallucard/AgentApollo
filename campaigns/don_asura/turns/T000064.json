@@ -1,0 +1,1697 @@
+{
+  "turn": "T000064",
+  "session": "S0001",
+  "base_revision": 60,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 587
+  },
+  "player_input": "OOC (autor, pop-up de 2026-11-12, leva 147): a Rainha Isolde nunca saiu do esboço da sessão zero; criar a ficha dela e a casa Bluewolf (Roland nas terras; Erik, Lena, Ingrid, Berta e Anna na comitiva, que chega hoje à noite)",
+  "intent": {
+    "type": "creation.npc",
+    "actor": null,
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "profile",
+      "value": {
+        "name": "Rainha Isolde Asura, nascida Bluewolf",
+        "race": "race_humano",
+        "sex": "f",
+        "birth": {
+          "year": 409,
+          "season": "primavera",
+          "day": 3
+        },
+        "physically_adult": true,
+        "origin": "native",
+        "kin_of_pc": "mae",
+        "aliases": [
+          "Isolde",
+          "a Rainha"
+        ],
+        "appearance": "Quarenta e um anos, aparenta menos; rosto oval de maçãs altas e queixo firme, nariz reto e fino, boca larga de lábios cheios que ela quase nunca colore; olhos azul-gelo da casa Bluewolf, tão claros que parecem prata à luz de vela, e que leem a sala inteira antes de pousar em alguém; cabelo loiro-prateado, liso e pesado, longo até a cintura, preso em tranças coroadas com fios soltos na nuca. Uma beleza serena e severa: a corte a chama de a lua de Asura",
+        "marks": [
+          "uma cicatriz fina e branca de uns 2 cm na têmpora esquerda, da queda de cavalo aos dezesseis, que ela não cobre com pó",
+          "o pescoço longo e as clavículas altas e muito marcadas, que o decote em barco mostra inteiros e que ela ergue quando decide"
+        ],
+        "outfit": "vestido de veludo azul-noite com lobos de fio de prata correndo na barra, corpete justo de decote em barco que deixa à vista os ombros e o colo, mangas longas abertas, a coroa fina de prata com safiras sobre as tranças; na estrada, manto curto de pele de lobo branco",
+        "personality": "Estrategista fria, de inteligência altíssima: conta votos, dívidas e casamentos como quem joga com o reino inteiro e já viu dez lances adiante; nunca levanta a voz e nunca se apressa; ama o filho sem mimo e cobra dele que seja rei; despreza a Cassandra sem gastar tempo com ódio",
+        "voice": "Clara e baixa, frases medidas, sem adjetivo sobrando; faz a pergunta certa e espera; é a única do palácio que diz «Don» sem título",
+        "background": "Filha mais nova do velho Lorde Bluewolf, já morto, e irmã de Roland, o senhor das terras. Casou com Aldric aos dezenove e é rainha há vinte e dois anos, mãe do herdeiro. Nos quatro anos em que o filho andou pela guilda, a corte se curvou à Cassandra; a rainha não brigou dentro do palácio: foi às terras Bluewolf e às casas vassalas buscar os votos de volta, um a um. Estava lá quando a Voz anunciou o dragão e quando o filho voltou; vem agora a Ars com a comitiva da casa",
+        "wants": "O filho no trono, a coroação de maioridade segura no verão e a casa Bluewolf de volta ao peso que a Redbat tomou",
+        "wound": "Viu a corte se curvar à Cassandra e ao Gustav enquanto o filho estava longe, e não pôde impedir de dentro do palácio",
+        "topics": [
+          "os votos das casas",
+          "a coroação de maioridade",
+          "a casa Bluewolf",
+          "o que a Cassandra trama"
+        ],
+        "stance": {
+          "admira": "quem pensa três lances adiante e cala o que sabe",
+          "nao_suporta": "quem confunde barulho com poder"
+        },
+        "unique": "Escreve de memória, toda noite, a lista dos votos de cada casa numa tira de pergaminho, e queima a tira de manhã",
+        "social_category": "elite_mortal",
+        "fixed": [
+          "Rainha de Asura, esposa do Rei Aldric",
+          "mãe do Príncipe Don",
+          "nascida Bluewolf, irmã de Roland Bluewolf"
+        ],
+        "build": "1,78 m, alta e reta, de ombros finos e pescoço longo; cintura marcada e quadris largos e cheios; seios fartos, altos e cheios, mais largos que a caixa das costelas e bem maiores que os da Consorte Cassandra, que o corpete de veludo ergue e o decote em barco mostra no colo: é o corpo que a corte olha quando a rainha entra",
+        "body": "Pele muito clara, branca de leite, lisa e sem sinal; ventre firme, com as estrias finas e prateadas do parto do Don, de 3 a 4 cm, dos lados do umbigo; mãos longas de dedos finos, unhas curtas e limpas",
+        "chest": {
+          "shape": "altos, redondos e cheios, juntos e erguidos pelo corpete; pesam para a frente quando ela se inclina sobre a mesa dos mapas",
+          "size": "grandes para o corpo esguio dela: cada um com uns 21 cm de lado a lado, e uma mão de homem aberta não cobre um só"
+        }
+      },
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "stats",
+      "value": {
+        "attributes": {
+          "FOR": 9,
+          "AGI": 11,
+          "VIT": 11,
+          "INT": 20,
+          "CON": 16,
+          "CAR": 18
+        },
+        "hp": {
+          "current": 10,
+          "max": 10
+        },
+        "mana": {
+          "current": 30,
+          "max": 30,
+          "category": "pequena"
+        },
+        "ac": 10,
+        "physical_milestones": 0
+      },
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "abilities",
+      "value": {
+        "disciplines": {},
+        "silent_casting": [],
+        "sword": {
+          "school": null,
+          "rank": null
+        },
+        "touki": null,
+        "techniques": [],
+        "traits": [],
+        "languages": [
+          "lingua_humana"
+        ]
+      },
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "training",
+      "value": {},
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "inventory",
+      "value": {
+        "carried": [],
+        "equipped": {}
+      },
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "conditions",
+      "value": [],
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "injuries",
+      "value": [],
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "titles",
+      "value": [],
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "guild",
+      "value": {
+        "rank": null,
+        "completed": {},
+        "consecutive": 0
+      },
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "faction_ids",
+      "value": [
+        "fac_casa_bluewolf"
+      ],
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "canon_ref",
+      "value": null,
+      "reason": "a ficha do esboço da sessão zero, completa pelo autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "location",
+      "value": "loc_terras_bluewolf",
+      "reason": "estava nas terras Bluewolf juntando os votos (decisão do autor)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rainha_isolde.json",
+      "path": "stub",
+      "value": false,
+      "reason": "ficha completa (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_terras_bluewolf.json",
+      "value": {
+        "id": "loc_terras_bluewolf",
+        "canon_ref": null,
+        "name": "Terras Bluewolf",
+        "kind": "regiao",
+        "parent": "loc_asura",
+        "fauna_band": null,
+        "state": "As terras da casa Bluewolf no norte de Asura: florestas de pinho, invernos de neve funda, o castelo de pedra cinzenta do lobo sobre o rio; as casas vassalas em volta (Velmar, Harl)",
+        "changes": [],
+        "routes": [
+          {
+            "to": "loc_ars",
+            "days": 4
+          }
+        ]
+      },
+      "reason": "a casa Bluewolf ganha as terras (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_ala_rainha.json",
+      "value": {
+        "id": "loc_ala_rainha",
+        "canon_ref": null,
+        "name": "Ala da Rainha",
+        "kind": "edificio",
+        "parent": "loc_palacio_de_prata",
+        "fauna_band": null,
+        "state": "A ala da rainha no Palácio de Prata, fechada nos quatro anos em que ela esteve fora: salas de azul e prata, a mesa dos mapas, a janela para os jardins em terraço",
+        "changes": [],
+        "routes": [
+          {
+            "to": "loc_ala_herdeiro",
+            "days": 0.01
+          }
+        ]
+      },
+      "reason": "a ala da rainha (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_roland_bluewolf.json",
+      "value": {
+        "id": "npc_roland_bluewolf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lorde Roland Bluewolf",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 405,
+            "season": "inverno",
+            "day": 14
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "kin_of_pc": "tio",
+          "aliases": [
+            "Roland",
+            "o Lobo Velho"
+          ],
+          "appearance": "Quarenta e cinco anos, rosto largo e curtido de sol e vento, barba loiro-prateada curta, os olhos azul-gelo da casa sob sobrancelhas grossas; nariz quebrado duas vezes; um sorriso raro e inteiro",
+          "marks": [
+            "três cicatrizes paralelas de garra, de uns 12 cm, brancas e rosadas, no antebraço esquerdo, de um lobo de inverno, que ele mostra para fazer os sobrinhos calarem",
+            "fala com a mão no punho da espada, mesmo à mesa"
+          ],
+          "outfit": "gibão de couro azul-escuro com o lobo de prata no peito, cota curta por baixo, capa de pele cinzenta, botas de montaria",
+          "personality": "Soldado franco e leal, de poucas palavras; obedece à irmã na política e manda nas espadas sem perguntar a ninguém; acha a corte de Ars mole e não esconde",
+          "voice": "Grossa e alta, de quem grita ordens em pátio; ri pouco e alto",
+          "background": "Senhor das terras Bluewolf desde a morte do pai; segura a fronteira norte e as espadas da casa. Deixou a irmã cuidar da corte e dos votos; manda os filhos Erik e Lena com ela, e fica nas terras",
+          "wants": "Que o sobrinho seja rei e que a casa nunca mais se curve a uma Redbat",
+          "wound": "Perdeu a esposa num inverno de febre; criou os filhos sozinho",
+          "topics": [
+            "as espadas da casa",
+            "a fronteira norte",
+            "os filhos"
+          ],
+          "stance": {
+            "admira": "quem luta na frente dos seus",
+            "nao_suporta": "covarde de salão"
+          },
+          "unique": "Conta os soldados pelo nome, e nunca erra um",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "chefe da casa Bluewolf",
+            "irmão da Rainha Isolde",
+            "pai de Erik e Lena"
+          ],
+          "build": "1,90 m, largo e pesado de quem passou a vida a cavalo, braços grossos, barriga dura"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 16,
+            "AGI": 12,
+            "VIT": 15,
+            "INT": 12,
+            "CON": 15,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 14,
+            "max": 14
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "avancado"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_terras_bluewolf",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "value": {
+        "id": "npc_erik_bluewolf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Erik Bluewolf",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 428,
+            "season": "verao",
+            "day": 9
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "kin_of_pc": "primo",
+          "aliases": [
+            "Erik"
+          ],
+          "appearance": "Vinte e dois anos, rosto aberto e queixo forte, cabelo loiro-prateado curto e arrepiado, os olhos azul-gelo da casa, um sorriso largo que aparece antes da frase",
+          "marks": [
+            "os ombros largos demais para o gibão de corte, que repuxa nas costuras quando ele cruza os braços",
+            "um brinco pequeno de prata, um lobo de uns 8 mm, na orelha esquerda, presente do pai no primeiro torneio"
+          ],
+          "outfit": "gibão azul de corte de cavaleiro, espada longa no quadril, luvas de couro gasto",
+          "personality": "Leal, ansioso por provar valor, admira o primo desde menino e quer ser o cavaleiro dele; fala antes de pensar e pede desculpa depois",
+          "voice": "Clara e rápida, de quem fala alto demais em sala fechada",
+          "background": "Filho de Roland; treinou espada no norte desde os seis anos; brincava de guarda do primo quando os dois eram meninos no palácio, antes de o Don ir para a guilda",
+          "wants": "Ser o cavaleiro do primo, jurado diante da corte",
+          "wound": "Ficou no norte quando o primo saiu para o mundo, e se acha pequeno perto dele",
+          "topics": [
+            "espada",
+            "o primo",
+            "os torneios de Ars"
+          ],
+          "stance": {
+            "admira": "o primo e quem luta limpo",
+            "nao_suporta": "quem fala mal do primo pelas costas"
+          },
+          "unique": "Treina a mesma finta mil vezes antes de dormir, contando em voz baixa",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "filho de Roland Bluewolf",
+            "primo do Príncipe Don"
+          ],
+          "build": "1,84 m, ombros largos e cintura estreita de espadachim do norte, mãos calejadas"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 14,
+            "VIT": 13,
+            "INT": 11,
+            "CON": 12,
+            "CAR": 13
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 12,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lena_bluewolf.json",
+      "value": {
+        "id": "npc_lena_bluewolf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lena Bluewolf",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 426,
+            "season": "outono",
+            "day": 22
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "kin_of_pc": "prima",
+          "aliases": [
+            "Lena"
+          ],
+          "appearance": "Vinte e quatro anos, rosto fino e sério, óculos redondos de aro de prata, cabelo loiro-prateado preso numa trança única até o meio das costas, os olhos azul-gelo da casa, atentos",
+          "marks": [
+            "os óculos redondos de aro de prata, que ela empurra para cima com o nó do dedo antes de corrigir alguém",
+            "as costas retas como régua mesmo curvada sobre o livro, que a tia lhe ensinou a manter"
+          ],
+          "outfit": "vestido azul-cinza de corte simples, cinto de livros, capa curta de maga",
+          "personality": "Inteligente e direta, a cabeça mais fria da casa depois da tia; quer ser a conselheira do primo e já trouxe as listas; não tem paciência para gente lenta",
+          "voice": "Baixa e rápida, cheia de números",
+          "background": "Filha de Roland; estudou magia de água em Ars, na Universidade, e aprendeu política com a tia nos quatro anos fora",
+          "wants": "Ser a conselheira do primo, e que ele leia as listas dela",
+          "wound": "O pai queria um filho só de espada; ela escolheu os livros",
+          "topics": [
+            "as casas da corte",
+            "magia de água",
+            "as listas de votos"
+          ],
+          "stance": {
+            "admira": "quem lê antes de falar",
+            "nao_suporta": "quem decide sem saber os números"
+          },
+          "unique": "Corrige o número que alguém erra na conversa, mesmo o do rei",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "filha de Roland Bluewolf",
+            "prima do Príncipe Don"
+          ],
+          "build": "1,68 m, esguia, de ombros estreitos e postura de quem passa o dia curvada sobre livros",
+          "body": "Pele clara e fosca de quem vive na biblioteca; mãos finas, com manchas de tinta azul nos dedos médio e indicador da mão direita"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 11,
+            "VIT": 10,
+            "INT": 16,
+            "CON": 14,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 80,
+            "max": 80,
+            "category": "media"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "agua": "avancado"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ingrid.json",
+      "value": {
+        "id": "npc_ingrid",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Ingrid",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 414,
+            "season": "outono",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Lady Ingrid",
+            "a viúva de Harl"
+          ],
+          "appearance": "Trinta e seis anos, rosto de beleza madura e quente, olhos castanho-mel de pálpebras pesadas, boca cheia pintada de rosa escuro, sobrancelhas grossas; cabelo castanho-avermelhado ondulado, solto até as omoplatas, com um fio branco na têmpora que ela não arranca",
+          "marks": [
+            "uma pinta castanho-escura de uns 4 mm no alto do seio esquerdo, à mostra no decote",
+            "molha o lábio de baixo com a ponta da língua antes de dizer o que quer"
+          ],
+          "outfit": "vestido de luto aliviado, cinza-pomba de seda fina, decote fundo e redondo de dama de companhia que não é donzela, mangas justas, um xale que ela nunca põe nos ombros",
+          "personality": "Viúva quente e sem pressa de casar de novo, sabe o que quer e diz; o desejo dela é por homem mais novo, e é o Don que ela quer, não qualquer um; age primeiro, sem esperar convite; leal à rainha, que a tirou do luto",
+          "voice": "Grave e lenta, um riso baixo no fim das frases",
+          "background": "Viúva há dois anos de um cavaleiro vassalo Bluewolf, Harl, vinte anos mais velho; entrou para o serviço da rainha nas terras e é a dama de companhia dela há dois anos. Nunca viu o príncipe adulto: ouviu a Voz e as histórias, e veio a Ars sabendo o que queria",
+          "wants": "O príncipe, mais novo que ela, na cama dela, e ficar na casa dele",
+          "wound": "Casou aos dezesseis com um homem que tinha a idade do pai dela e nunca a olhou",
+          "topics": [
+            "a rainha",
+            "a vida na corte de Ars",
+            "o luto que acabou"
+          ],
+          "stance": {
+            "admira": "homem jovem que sabe o que quer",
+            "nao_suporta": "velho que manda em moça"
+          },
+          "unique": "Tira um anel de luto do dedo cada vez que decide uma coisa; já tirou três dos cinco",
+          "social_category": "elite_mortal",
+          "build": "1,70 m, corpo cheio e macio de mulher feita, cintura marcada, quadris largos e coxas grossas",
+          "body": "Pele morena-clara, quente, cor de mel, com um sinal castanho de uns 5 mm no quadril direito; ventre macio e redondo; pelos castanho-avermelhados, aparados curtos",
+          "fetish": "homem mais novo que ela: o rapaz que ela conduz e que a pega; o Don, que tem dezessete anos a menos, é o desejo dela, dito e explícito",
+          "desire_only_pc": true,
+          "chest": {
+            "shape": "cheios e pesados, de base larga, juntos e altos no decote redondo; soltos, caem macios e se abrem para os lados quando ela se deita",
+            "size": "grandes para o corpo dela: cada um com uns 22 cm de lado a lado, e uma mão de homem aberta não cobre um só",
+            "areolae": "largas, uns 7 cm, cor de caramelo escuro, de borda macia",
+            "nipples": "grossos e compridos, uns 1,5 cm, cor de chocolate claro, mais escuros que as aréolas de caramelo; endurecem rápido e a aréola franze em volta; muito sensíveis"
+          },
+          "desire_match": "NÃO, mas",
+          "pc_interest": "quer",
+          "temperament": "curiosa",
+          "guard": "pouco_interesse"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 12,
+            "CON": 13,
+            "CAR": 15
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_berta.json",
+      "value": {
+        "id": "npc_berta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Berta",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 406,
+            "season": "inverno",
+            "day": 27
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Dona Berta",
+            "a governanta da rainha"
+          ],
+          "appearance": "Quarenta e quatro anos, rosto severo e bonito de mulher do norte, maçãs largas, olhos cinza-claros que não piscam, boca fina que ela aperta; cabelo castanho-escuro com fios grisalhos, preso num coque apertado sob a touca",
+          "marks": [
+            "o molho de chaves da casa da rainha, de ferro, preso ao cinto por uma corrente curta",
+            "uma cicatriz fina e branca de uns 3 cm no queixo, de uma queda na neve"
+          ],
+          "outfit": "uniforme de governanta de lã cinza-escura, gola alta fechada até o pescoço, botões de osso até a cintura, avental branco",
+          "personality": "Severa em público, manda nas criadas Bluewolf com uma palavra; por dentro, o desejo por um homem mais novo que mande nela, e esse homem é o Don; não diz a ninguém, mas não esconde dele",
+          "voice": "Seca e firme, sem uma palavra a mais; com o príncipe, baixa e mais lenta",
+          "background": "Governanta do castelo Bluewolf, no norte, há quinze anos; veio com a rainha para cuidar da casa dela em Ars. Nunca serviu no Palácio de Prata, e não conhece o príncipe a não ser pela Voz e pelas histórias",
+          "wants": "Ser mandada pelo príncipe, só por ele, e cuidar da casa dele",
+          "wound": "Mandou a vida inteira e nunca ninguém mandou nela",
+          "topics": [
+            "a casa da rainha",
+            "as criadas Bluewolf",
+            "a ordem"
+          ],
+          "stance": {
+            "admira": "quem dá uma ordem uma vez",
+            "nao_suporta": "criada preguiçosa e homem indeciso"
+          },
+          "unique": "Abre um botão da gola quando ninguém olha, e fecha antes de alguém olhar; com o príncipe, esquece de fechar",
+          "social_category": "profissional",
+          "build": "1,74 m, corpo forte e cheio de mulher do norte, ombros retos, cintura apertada pelo uniforme, quadris largos",
+          "body": "Pele clara, avermelhada nas maçãs pelo frio; ventre firme; pelos castanho-escuros",
+          "fetish": "homem mais novo que manda nela: a ordem dita uma vez, ela obedece; o Don, vinte e cinco anos mais novo, é o único a quem ela quer obedecer",
+          "desire_only_pc": true,
+          "chest": {
+            "shape": "altos e firmes para a idade, apertados pela gola alta e pelo corpete do uniforme; soltos, pesados e cheios, descem até o meio do ventre e se juntam no centro",
+            "size": "grandes: cada um com uns 23 cm de lado a lado, mais largos que a caixa das costelas; o uniforme fechado até o pescoço os desenha inteiros",
+            "areolae": "médias, uns 5 cm, cor de rosa-velho, lisas e de borda nítida",
+            "nipples": "curtos e grossos, cor de rosa-escuro, mais fortes que as aréolas de rosa-velho; endurecem e esticam a lã quando ele fala com ela; sensíveis"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nem_nota",
+          "temperament": "entrega",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 10,
+            "VIT": 13,
+            "INT": 13,
+            "CON": 15,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_anna.json",
+      "value": {
+        "id": "npc_anna",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Anna",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 429,
+            "season": "inverno",
+            "day": 4
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Anna de Velmar"
+          ],
+          "appearance": "Vinte anos, rosto em coração de olhos grandes e verdes, cílios longos, nariz pequeno e arrebitado, boca cheia que sorri torta; cabelo ruivo-claro, cor de cobre novo, em cachos soltos até o meio das costas",
+          "marks": [
+            "um sinal de nascença cor de café com leite, do tamanho de uma unha, na base da nuca, que o cabelo preso para o lado mostra",
+            "os quadris redondos que ela balança de propósito quando passa perto dele"
+          ],
+          "outfit": "vestido verde-claro de pupila da corte, de seda leve, decote quadrado mais fundo do que a rainha aprovaria, cinto fino de prata",
+          "personality": "Curiosa, direta e atrevida, a mais nova da comitiva; gosta de ser vista e se mostra para o príncipe de propósito, e só para ele; ri de quem fica sem graça",
+          "voice": "Clara e risonha, fala rápido quando está nervosa",
+          "background": "Filha da casa Velmar, vassala Bluewolf; a rainha a tomou como pupila aos dezesseis, nas terras, para a preparar para a corte. Nunca viu o príncipe; a rainha a traz para perto dele",
+          "wants": "Que o príncipe a olhe, a ela, e que a olhe muito",
+          "wound": "Quarta filha de uma casa pequena: em casa, ninguém a via",
+          "topics": [
+            "Ars",
+            "os vestidos da corte",
+            "o príncipe"
+          ],
+          "stance": {
+            "admira": "quem não desvia o olhar",
+            "nao_suporta": "ser tratada como menina"
+          },
+          "unique": "Deixa o xale cair no chão perto dele e espera que ele veja, não que ele pegue",
+          "social_category": "elite_mortal",
+          "build": "1,64 m, corpo jovem e cheio, cintura fina, quadris redondos",
+          "body": "Pele clara e rosada de ruiva, que cora do colo para cima; ventre liso; pelos ruivo-claros, cor de cobre novo",
+          "fetish": "ser vista pelo príncipe: o decote fundo de propósito, o pano que cai, a luz onde ele vai olhar; é o olhar dele que a acende",
+          "desire_only_pc": true,
+          "chest": {
+            "shape": "redondos, altos e firmes, de pele esticada, juntos no decote quadrado; soltos, ficam no lugar e balançam quando ela ri",
+            "size": "grandes para o corpo pequeno dela: cada um com uns 20 cm de lado a lado, mais largos que as costelas, e uma mão de homem aberta não cobre um só",
+            "areolae": "claras, uns 5 cm, cor de pêssego, com pequenos relevos na borda",
+            "nipples": "pequenos e empinados, cor de rosa-coral, mais vivos que as aréolas de pêssego; saltam duros ao primeiro olhar dele e marcam a seda; sensíveis"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "quer",
+          "temperament": "curiosa",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 12,
+            "VIT": 10,
+            "INT": 11,
+            "CON": 11,
+            "CAR": 15
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_bluewolf"
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_valeria.json",
+      "path": "profile.kin_of_pc",
+      "value": "meia_irma",
+      "reason": "parentesco com o PC (rules/social.json#kinship; decisão do autor, leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_rainha_isolde.json",
+      "value": {
+        "from": "npc_rainha_isolde",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o filho seja rei, e que pense três lances antes de usar a espada",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rei_aldric",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o rei escolha o filho dela diante da corte",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_cassandra_redbat",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "Tirar dela os votos que comprou",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_roland_bluewolf",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "As espadas da casa prontas quando ela pedir",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_erik_bluewolf",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o sobrinho sirva ao primo",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_lena_bluewolf",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a sobrinha seja a cabeça ao lado do filho",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_ingrid",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "A dama de companhia leal ao lado dela",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_berta",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "A casa dela em ordem em Ars",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_anna",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a pupila chegue bem à corte, perto do filho",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_roland_bluewolf.json",
+      "value": {
+        "from": "npc_roland_bluewolf",
+        "edges": [
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a irmã ganhe a corte",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_erik_bluewolf",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o filho seja o cavaleiro do primo",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_lena_bluewolf",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a filha volte inteira de Ars",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O sobrinho rei",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "value": {
+        "from": "npc_erik_bluewolf",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ser o cavaleiro dele, jurado diante da corte",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_roland_bluewolf",
+            "bond": 5,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Orgulhar o pai",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Servir à tia",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_lena_bluewolf",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a irmã pare de corrigir as contas dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "value": {
+        "from": "npc_lena_bluewolf",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 3,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ser a conselheira dele, e que ele leia as listas",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_roland_bluewolf",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o pai aceite os livros",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Aprender tudo com a tia",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_erik_bluewolf",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o irmão não faça besteira em Ars",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ingrid.json",
+      "value": {
+        "from": "npc_ingrid",
+        "edges": [
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Servir à rainha que a tirou do luto",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "O príncipe, mais novo que ela, na cama dela",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_berta.json",
+      "value": {
+        "from": "npc_berta",
+        "edges": [
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "A casa da rainha em ordem",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que ele mande nela",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_anna.json",
+      "value": {
+        "from": "npc_anna",
+        "edges": [
+          {
+            "to": "npc_rainha_isolde",
+            "bond": 4,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Fazer jus à rainha que a criou",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que ele a olhe, e muito",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "value": {
+        "npc": "npc_rainha_isolde",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O filho no trono, a coroação de maioridade segura no verão",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Os votos que a Redbat comprou de volta à casa Bluewolf",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Chegar a Ars e chamar o filho à ala da rainha esta noite",
+          "Pôr na mesa do filho a lista dos votos"
+        ],
+        "mood": "a estrada acabando, a lista pronta",
+        "trajectory": {
+          "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
+          "evita": "brigar com a Cassandra em público",
+          "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_roland_bluewolf.json",
+      "value": {
+        "npc": "npc_roland_bluewolf",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o sobrinho seja rei",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "A fronteira norte segura",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Segurar as terras e mandar as espadas quando a irmã pedir"
+        ],
+        "mood": "as terras quietas, a irmã longe",
+        "trajectory": {
+          "procura": "notícia da irmã e dos filhos",
+          "evita": "ir a Ars sem ser chamado",
+          "oferece": "as espadas da casa"
+        },
+        "next_initiative": {
+          "day": 162014
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "value": {
+        "npc": "npc_erik_bluewolf",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser o cavaleiro do primo, jurado diante da corte",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Ver o primo assim que chegar",
+          "Pedir para treinar com ele"
+        ],
+        "mood": "a estrada, a espada no quadril",
+        "trajectory": {
+          "procura": "o primo: o treino lado a lado, a chance de jurar",
+          "evita": "parecer pequeno perto do primo",
+          "oferece": "a espada e a lealdade inteira"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "value": {
+        "npc": "npc_lena_bluewolf",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser a conselheira do primo",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Mostrar ao primo as listas da corte"
+        ],
+        "mood": "o caderno cheio, a corte para ler",
+        "trajectory": {
+          "procura": "o primo: que leia as listas e a ouça",
+          "evita": "gente que decide sem os números",
+          "oferece": "as listas das casas e a magia de água"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_ingrid.json",
+      "value": {
+        "npc": "npc_ingrid",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "O príncipe na cama dela",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ficar na casa dele",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Chegar a Ars e ir até o príncipe, primeiro"
+        ],
+        "mood": "o luto acabou, Ars na frente",
+        "trajectory": {
+          "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
+          "evita": "que a rainha a veja deixar o serviço",
+          "oferece": "a experiência de mulher feita, sem pedir nada em troca"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_berta.json",
+      "value": {
+        "npc": "npc_berta",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser mandada pelo príncipe, só por ele",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Cuidar da casa dele",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Pôr a ala da rainha em ordem e passar onde ele passa"
+        ],
+        "mood": "as chaves da casa da rainha, Ars nova",
+        "trajectory": {
+          "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
+          "evita": "que as criadas a vejam fraca",
+          "oferece": "a casa inteira em ordem e a obediência a ele"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_anna.json",
+      "value": {
+        "npc": "npc_anna",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que o príncipe a olhe, e muito",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "Ser apresentada ao príncipe e se mostrar para ele"
+        ],
+        "mood": "Ars, o baile que perdeu, o príncipe",
+        "trajectory": {
+          "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
+          "evita": "ser tratada como menina",
+          "oferece": "o atrevimento e a juventude"
+        },
+        "next_initiative": {
+          "day": 162008
+        },
+        "static_decisions": 0
+      },
+      "reason": "casa Bluewolf, decisão do autor (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/factions/fac_casa_bluewolf.json",
+      "path": "members",
+      "value": [
+        "npc_rainha_isolde",
+        "npc_roland_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid",
+        "npc_berta",
+        "npc_anna"
+      ],
+      "reason": "a casa Bluewolf inteira (leva 147)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0007",
+        "day": 162007,
+        "description": "A comitiva Bluewolf entra no Palácio de Prata ao anoitecer: a Rainha Isolde, Erik, Lena, Ingrid, Berta e Anna. A rainha manda chamar o filho à ala da rainha; a corte inteira vê a casa do lobo voltar",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_rainha",
+          "actors": [
+            "npc_rainha_isolde",
+            "npc_erik_bluewolf",
+            "npc_lena_bluewolf",
+            "npc_ingrid",
+            "npc_berta",
+            "npc_anna"
+          ],
+          "importance": 6
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, não espera: vai até onde ele está, pega a mão dele e o leva; diz no ouvido o que vai fazer com o rapaz mais novo antes de fazer, e faz. Desde a Voz pensa nele a toda hora, e não esconde a fome: os olhos voltam para ele em qualquer sala, e ela inventa razão para estar perto. Com os outros, a dama de companhia correta da rainha.",
+      "reason": "o temperamento dela, concreto (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.guard_line",
+      "value": "Com pouco interesse, o desejo demora a acender: precisa que ele chegue perto primeiro.",
+      "reason": "a guarda do dado (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, espera a ordem e a cumpre na hora, de olhos baixos e a gola aberta; a voz de governanta some e sobra a mulher que quer ser mandada; se ele não manda, ela fica perto até ele mandar. Com os outros, a governanta severa de sempre.",
+      "reason": "o temperamento dela, concreto (leva 147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, se mostra de propósito: o decote fundo, o xale que cai, a seda que gruda, a luz posta onde ele vai olhar, e fica parada para ser vista. Desde que ouviu falar dele pensa nele o tempo todo e procura onde ele vai passar. Com os outros, a pupila atrevida e risonha.",
+      "reason": "o temperamento dela, concreto (leva 147)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "A mãe, a Rainha Isolde, está nas terras Bluewolf desde antes da volta dele, juntando os votos da casa; mandou dizer por carta que chega a Ars",
+        "about": [
+          "npc_rainha_isolde"
+        ],
+        "source": "document",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "O filho voltou a Ars na noite do dia 1 da primavera de K450, Rank S da guilda, e a Voz anunciou o dragão que ele matou sozinho",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o mensageiro da casa em Ars"
+      }
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "A Consorte Cassandra juntou a nobreza velha e a Igreja em volta do Gustav nos quatro anos sem o herdeiro",
+        "about": [
+          "npc_cassandra_redbat",
+          "npc_gustav"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Nos quatro anos em que o Don andou pela guilda, a Rainha Isolde foi às terras Bluewolf e às casas vassalas buscar de volta os votos que a Redbat comprou; estava lá quando ele voltou, e chega a Ars esta noite com a comitiva da casa",
+      "about": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "A casa Bluewolf ganha ficha: a Rainha Isolde (mãe do Don) estava nas terras juntando os votos e chega a Ars esta noite com Erik e Lena (primos), Ingrid, Berta e Anna; Roland, o tio, fica nas terras.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 61,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 587,
+    "label": "K450 Primavera 8, 09:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0353",
+      "K0354",
+      "K0355"
+    ],
+    "facts": [
+      "F0021"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T22:33:57+00:00",
+  "seal": "436c2e9e0485eab629562d7c0481201a90537efea7ef31ef430c5eeb3955d6f8"
+}

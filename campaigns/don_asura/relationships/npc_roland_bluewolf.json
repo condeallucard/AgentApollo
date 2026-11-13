@@ -1,0 +1,45 @@
+{
+  "from": "npc_roland_bluewolf",
+  "edges": [
+    {
+      "to": "npc_rainha_isolde",
+      "bond": 4,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a irmã ganhe a corte",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_erik_bluewolf",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o filho seja o cavaleiro do primo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_lena_bluewolf",
+      "bond": 5,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a filha volte inteira de Ars",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 3,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O sobrinho rei",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

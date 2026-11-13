@@ -1,0 +1,162 @@
+{
+  "turn": "T000060",
+  "session": "S0001",
+  "base_revision": 56,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 567
+  },
+  "player_input": "A casa quieta, então. Os dias passam de verdade na ala, com treino, até alguém da história parar Don.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don aceita a casa quieta. O rei não fala da espada. Don volta para a ala."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O rei já estava no terraço. A frase dele era a casa quieta, não um veto ao treino. Don aceita. O rei segue o jardim. Don volta à ala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a casa quieta. Não acrescenta ordem sobre a espada. Segue o terraço.",
+      "uses_knowledge": [
+        "K0338"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a casa quieta, o filho na ala",
+        "intentions": [
+          "O filho fica na casa e descansa",
+          "Chamar só se precisar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Volta com ele para a ala. Na frente do rei não se mostrou. Com a porta fechada, abre o botão e não puxa para o quarto.",
+      "uses_knowledge": [
+        "K0339"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de volta à ala, as chaves na mão",
+        "intentions": [
+          "Guardar a ala",
+          "Não se mostrar na frente de outro homem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "ele volta do terraço para a ala"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "ela volta com as chaves"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz que a casa fica quieta. O rei responde que então fica, e não fala da espada. Don volta à ala.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz que a casa fica quieta. O rei não transforma isso em veto da espada. Don volta à ala.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "manhã",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "situation": "Ala do Herdeiro, manhã. Don aceitou a casa quieta e voltou do terraço. O rei seguiu o jardim e não falou da espada.",
+    "last_image": "A porta da ala, a Mila com as chaves, a espada na bainha.",
+    "recent": [
+      "Don aceita a casa quieta.",
+      "O rei não fala da espada.",
+      "Os dois voltam à ala."
+    ]
+  },
+  "menu": null,
+  "mentions": [
+    "npc_rei_aldric",
+    "npc_mila",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 3 da primavera de K450, manhã\n\nO rei continua no caminho de pedra, onde já estava quando a espada saiu. O anel ficou quieto. A lâmina está na bainha, e ele não olha para ela.\n\n— A casa quieta, então.\n\n— Então fica.\n\nA frase acaba aí. Não vem ordem sobre treino, nem serviço, nem chamada. Ele segue entre o buxo, o manto curto de arminho pegando o sol da manhã, e os guardas de azul e prata abrem o passo sem perguntar.\n\nA Mila espera na borda até ele passar. O botão do uniforme continua fechado. As chaves batem uma vez contra a coxa quando ela vira para a ala. O corredor de serviço está em trabalho: linho, cera, ninguém para a conversa. A porta da ala fecha atrás dos dois. No corredor de dentro, sem o rei, o botão branco abre de novo. Ela não puxa para o quarto. A chapa da cozinha estala longe. Perto do ombro, o hexágono não gira.\n\n💗 Mila, pela vontade dela: o botão abre quando a porta fecha. Ela guarda a ala e não toma a manhã.",
+  "revision_after": 57,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 587,
+    "label": "K450 Primavera 3, 09:47"
+  },
+  "assigned": {
+    "events": [
+      "E000092"
+    ],
+    "knowledge": [
+      "K0341",
+      "K0342",
+      "K0343",
+      "K0344"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T21:27:46+00:00",
+  "seal": "03cae1696e09fdcbde25640e6efe241b84fe8ac6e8863a5b4c76b9bb68093ea6"
+}

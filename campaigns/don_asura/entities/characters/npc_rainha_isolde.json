@@ -2,8 +2,109 @@
   "id": "npc_rainha_isolde",
   "kind": "npc",
   "status": "alive",
-  "stub": true,
+  "stub": false,
   "profile": {
-    "name": "Rainha Isolde Asura, nascida Bluewolf"
-  }
+    "name": "Rainha Isolde Asura, nascida Bluewolf",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 409,
+      "season": "primavera",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "kin_of_pc": "mae",
+    "aliases": [
+      "Isolde",
+      "a Rainha"
+    ],
+    "appearance": "Quarenta e um anos, aparenta menos; rosto oval de maçãs altas e queixo firme, nariz reto e fino, boca larga de lábios cheios que ela quase nunca colore; olhos azul-gelo da casa Bluewolf, tão claros que parecem prata à luz de vela, e que leem a sala inteira antes de pousar em alguém; cabelo loiro-prateado, liso e pesado, longo até a cintura, preso em tranças coroadas com fios soltos na nuca. Uma beleza serena e severa: a corte a chama de a lua de Asura",
+    "marks": [
+      "uma cicatriz fina e branca de uns 2 cm na têmpora esquerda, da queda de cavalo aos dezesseis, que ela não cobre com pó",
+      "o pescoço longo e as clavículas altas e muito marcadas, que o decote em barco mostra inteiros e que ela ergue quando decide"
+    ],
+    "outfit": "vestido de veludo azul-noite com lobos de fio de prata correndo na barra, corpete justo de decote em barco que deixa à vista os ombros e o colo, mangas longas abertas, a coroa fina de prata com safiras sobre as tranças; na estrada, manto curto de pele de lobo branco",
+    "personality": "Estrategista fria, de inteligência altíssima: conta votos, dívidas e casamentos como quem joga com o reino inteiro e já viu dez lances adiante; nunca levanta a voz e nunca se apressa; ama o filho sem mimo e cobra dele que seja rei; despreza a Cassandra sem gastar tempo com ódio",
+    "voice": "Clara e baixa, frases medidas, sem adjetivo sobrando; faz a pergunta certa e espera; é a única do palácio que diz «Don» sem título",
+    "background": "Filha mais nova do velho Lorde Bluewolf, já morto, e irmã de Roland, o senhor das terras. Casou com Aldric aos dezenove e é rainha há vinte e dois anos, mãe do herdeiro. Nos quatro anos em que o filho andou pela guilda, a corte se curvou à Cassandra; a rainha não brigou dentro do palácio: foi às terras Bluewolf e às casas vassalas buscar os votos de volta, um a um. Estava lá quando a Voz anunciou o dragão e quando o filho voltou; vem agora a Ars com a comitiva da casa",
+    "wants": "O filho no trono, a coroação de maioridade segura no verão e a casa Bluewolf de volta ao peso que a Redbat tomou",
+    "wound": "Viu a corte se curvar à Cassandra e ao Gustav enquanto o filho estava longe, e não pôde impedir de dentro do palácio",
+    "topics": [
+      "os votos das casas",
+      "a coroação de maioridade",
+      "a casa Bluewolf",
+      "o que a Cassandra trama"
+    ],
+    "stance": {
+      "admira": "quem pensa três lances adiante e cala o que sabe",
+      "nao_suporta": "quem confunde barulho com poder"
+    },
+    "unique": "Escreve de memória, toda noite, a lista dos votos de cada casa numa tira de pergaminho, e queima a tira de manhã",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "Rainha de Asura, esposa do Rei Aldric",
+      "mãe do Príncipe Don",
+      "nascida Bluewolf, irmã de Roland Bluewolf"
+    ],
+    "build": "1,78 m, alta e reta, de ombros finos e pescoço longo; cintura marcada e quadris largos e cheios; seios fartos, altos e cheios, mais largos que a caixa das costelas e bem maiores que os da Consorte Cassandra, que o corpete de veludo ergue e o decote em barco mostra no colo: é o corpo que a corte olha quando a rainha entra",
+    "body": "Pele muito clara, branca de leite, lisa e sem sinal; ventre firme, com as estrias finas e prateadas do parto do Don, de 3 a 4 cm, dos lados do umbigo; mãos longas de dedos finos, unhas curtas e limpas",
+    "chest": {
+      "shape": "altos, redondos e cheios, juntos e erguidos pelo corpete; pesam para a frente quando ela se inclina sobre a mesa dos mapas",
+      "size": "grandes para o corpo esguio dela: cada um com uns 21 cm de lado a lado, e uma mão de homem aberta não cobre um só"
+    }
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 20,
+      "CON": 16,
+      "CAR": 18
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ],
+  "canon_ref": null,
+  "location": "loc_terras_bluewolf"
 }

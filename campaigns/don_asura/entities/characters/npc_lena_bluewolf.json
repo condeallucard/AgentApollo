@@ -1,0 +1,104 @@
+{
+  "id": "npc_lena_bluewolf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lena Bluewolf",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 426,
+      "season": "outono",
+      "day": 22
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "kin_of_pc": "prima",
+    "aliases": [
+      "Lena"
+    ],
+    "appearance": "Vinte e quatro anos, rosto fino e sério, óculos redondos de aro de prata, cabelo loiro-prateado preso numa trança única até o meio das costas, os olhos azul-gelo da casa, atentos",
+    "marks": [
+      "os óculos redondos de aro de prata, que ela empurra para cima com o nó do dedo antes de corrigir alguém",
+      "as costas retas como régua mesmo curvada sobre o livro, que a tia lhe ensinou a manter"
+    ],
+    "outfit": "vestido azul-cinza de corte simples, cinto de livros, capa curta de maga",
+    "personality": "Inteligente e direta, a cabeça mais fria da casa depois da tia; quer ser a conselheira do primo e já trouxe as listas; não tem paciência para gente lenta",
+    "voice": "Baixa e rápida, cheia de números",
+    "background": "Filha de Roland; estudou magia de água em Ars, na Universidade, e aprendeu política com a tia nos quatro anos fora",
+    "wants": "Ser a conselheira do primo, e que ele leia as listas dela",
+    "wound": "O pai queria um filho só de espada; ela escolheu os livros",
+    "topics": [
+      "as casas da corte",
+      "magia de água",
+      "as listas de votos"
+    ],
+    "stance": {
+      "admira": "quem lê antes de falar",
+      "nao_suporta": "quem decide sem saber os números"
+    },
+    "unique": "Corrige o número que alguém erra na conversa, mesmo o do rei",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "filha de Roland Bluewolf",
+      "prima do Príncipe Don"
+    ],
+    "build": "1,68 m, esguia, de ombros estreitos e postura de quem passa o dia curvada sobre livros",
+    "body": "Pele clara e fosca de quem vive na biblioteca; mãos finas, com manchas de tinta azul nos dedos médio e indicador da mão direita"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 8,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 16,
+      "CON": 14,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 80,
+      "max": 80,
+      "category": "media"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "agua": "avancado"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_bluewolf"
+  ]
+}

@@ -13,20 +13,23 @@
     "Ser olhada de novo",
     "Não ser a última vez"
   ],
-  "mood": "olhada, e não foi uma vez só",
+  "mood": "cinco dias, a toalha sem o olhar",
   "trajectory": {
     "procura": "o príncipe nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
     "evita": "que ele a veja como velha",
     "oferece": "os óleos, a toalha quente e o corpo dela"
   },
-  "wants_checked": 162000,
+  "wants_checked": 162002,
   "last_decision": {
-    "turn": "T000029",
-    "decision": "Aquece a toalha no corpo, entra de camisa, espera o olhar e então guia as mãos dele, monta e pede mais. Depois fica olhando.",
+    "turn": "T000058",
+    "decision": "Pede o olhar com a toalha no braço. Ele sai. Ela não atravessa para o terraço do rei.",
     "uses_knowledge": [
-      "K0068"
+      "K0319"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000058",
+  "next_initiative": {
+    "day": 162004
+  }
 }

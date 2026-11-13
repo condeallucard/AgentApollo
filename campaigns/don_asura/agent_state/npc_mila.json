@@ -16,28 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "Guardar a ala",
-    "Se exibir se ele olhar de novo"
+    "Ficar com ele no quarto",
+    "Ter as chaves da casa dele para sempre"
   ],
-  "mood": "as chaves com ela, o salão já vestido",
+  "mood": "o beijo devolvido, o quarto pedido, a porta avisada",
   "trajectory": {
     "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162000,
+  "wants_checked": 162007,
   "next_initiative": {
-    "day": 162003
+    "day": 162009
   },
   "last_decision": {
-    "turn": "T000029",
-    "decision": "Abre o banho e fica com as chaves. Não pergunta se alguém veio: a porta é o ofício dela. De manhã veste Don para o salão e lembra que o convite pediu que ele viesse só.",
+    "turn": "T000069",
+    "decision": "Escreve a carta como ele dita e manda o menino. Devolve o beijo, entrega o peito na mão dele e pede o quarto, baixinho. Quando batem, avisa quem é e não fecha a gola.",
     "uses_knowledge": [
-      "K0169",
-      "K0024",
-      "K0027"
+      "K0004"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000029"
+  "last_appearance_turn": "T000069"
 }

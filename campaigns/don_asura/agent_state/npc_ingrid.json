@@ -1,0 +1,31 @@
+{
+  "npc": "npc_ingrid",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "O príncipe na cama dela",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ficar na casa dele",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "Chegar a Ars e ir até o príncipe, primeiro"
+  ],
+  "mood": "o luto acabou, Ars na frente",
+  "trajectory": {
+    "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
+    "evita": "que a rainha a veja deixar o serviço",
+    "oferece": "a experiência de mulher feita, sem pedir nada em troca"
+  },
+  "next_initiative": {
+    "day": 162008
+  },
+  "static_decisions": 0
+}

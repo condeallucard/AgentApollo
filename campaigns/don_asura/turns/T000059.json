@@ -1,0 +1,165 @@
+{
+  "turn": "T000059",
+  "session": "S0001",
+  "base_revision": 55,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 561
+  },
+  "player_input": "Majestade, é sempre bom ficar em forma. Guardar a espada. Posso ser útil em alguma coisa?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "Don guarda a espada, diz que é bom ficar em forma e pergunta se pode ser útil. O rei não lhe dá serviço: hoje, útil é a casa quieta."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A espada volta à bainha. O rei, que já mandou descansar e só chama se precisar, não inventa tarefa. A forma o filho já tem. O que ele quer esta manhã é a casa quieta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a forma e a oferta. Vê a espada entrar na bainha. Não dá serviço: a forma o filho já tem, e o que ele precisa hoje é a casa quieta. Espera.",
+      "uses_knowledge": [
+        "K0334",
+        "K0149"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "a espada guardada, a casa quieta",
+        "intentions": [
+          "O filho fica na casa e descansa",
+          "Chamar só se precisar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica na borda, o botão fechado. Olha o príncipe e baixa o olhar antes que o rei leia. Não fala.",
+      "uses_knowledge": [
+        "K0335"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o botão fechado, o rei na frente",
+        "intentions": [
+          "Seguir o príncipe",
+          "Não se mostrar na frente de outro homem"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don guarda a espada, diz que é sempre bom ficar em forma e pergunta se pode ser útil. O rei responde que a forma ele tem e que útil, hoje, é a casa quieta.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don guarda a espada e oferece serviço. O rei diz que a forma ele já tem e que útil, hoje, é a casa quieta. Não entrega tarefa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "time_label": "manhã",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_rei_aldric"
+    ],
+    "situation": "Jardins em terraço, manhã. A espada está na bainha. O rei disse que a forma Don já tem e que útil, hoje, é a casa quieta. Ele espera. Mila está na borda, sem se mostrar.",
+    "last_image": "O rei em silêncio no caminho de pedra, a espada na bainha, a Mila na borda com as chaves.",
+    "recent": [
+      "Don guarda a espada.",
+      "O rei não dá serviço.",
+      "Útil, hoje, é a casa quieta."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— A casa quieta, então. —",
+      "Voltar para a ala.",
+      "Ficar e esperar.",
+      "Ir ao banho. A água ficou quente."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_rei_aldric",
+    "npc_mila",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 3 da primavera de K450, manhã\n\nEmbaixo, na escadaria da capela de Milis, um mendigo espera sentado. Ninguém desce até ele.\n\nO rei continua no caminho de pedra. O anel de sinete ainda está no polegar. A espada longa segue fora.\n\n— Majestade, é sempre bom ficar em forma.\n\nA lâmina volta à bainha. O couro assenta no cinto. Os guardas de azul e prata lembram as mãos.\n\n— Posso ser útil em alguma coisa?\n\nO polegar para o leão no lugar. A boca fina quase não se mexe.\n\n— A forma você tem. Útil, hoje, é a casa quieta.\n\nEle não entrega serviço. Não chama ninguém. Espera.\n\nNa borda do terraço, a Mila mantém o botão fechado. As chaves não tilintam. O olhar verde fica nele um instante e desce para o cascalho, antes que o rei o leia.\n\n💗 Mila, pela vontade dela: o olhar vai e volta. Na frente do rei, ela não se mostra.\n\nO hexágono azul-pálido não gira e não fala.\n\n1. — A casa quieta, então. —\n2. Voltar para a ala.\n3. Ficar e esperar.\n4. Ir ao banho. A água ficou quente.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 20 cenas narradas — quem a carrega: ninguém no estado nem no cânone: estabeleça quem, pela região. O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui a mãe que puxa o filho para longe do cabelo verde ou da lança de três pontas? O oráculo diz se existe; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 56,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 567,
+    "label": "K450 Primavera 3, 09:27"
+  },
+  "assigned": {
+    "events": [
+      "E000091"
+    ],
+    "knowledge": [
+      "K0337",
+      "K0338",
+      "K0339",
+      "K0340"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T21:13:39+00:00",
+  "seal": "48e00491314dd2328b47b07ee1c12e466e298c2b1699d180bdcc9f4725416de6"
+}

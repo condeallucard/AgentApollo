@@ -376,6 +376,531 @@
         "day": 162001,
         "turn": "T000033"
       }
+    },
+    {
+      "belief": "O herdeiro volta à ala de noite e a porta do banho fecha.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000068",
+      "confidence": "high",
+      "id": "K0264",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Uma ruiva da casa Redbat tenta a porta da ala de madrugada e a governanta não abre.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000071",
+      "confidence": "high",
+      "id": "K0274",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Um menino do palacete deixa um bilhete na ala do herdeiro, de manhã.",
+      "about": [
+        "npc_beatriz",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000073",
+      "confidence": "high",
+      "id": "K0277",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Don acorda. Mila diz que uma Redbat bateu de noite e não entrou, e lê o bilhete da condessa. Dora está na porta com a panela de cobre, chama ele de menino bonito e pede que coma da mão dela na cozinha vazia.",
+      "about": [
+        "pc_don",
+        "npc_dora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000074",
+      "confidence": "high",
+      "id": "K0280",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000051"
+      }
+    },
+    {
+      "belief": "Na cozinha da ala, Dora dá ao Don o melhor pedaço com a mão, limpa a boca dele e diz que o quer ali depois do prato. Flora pede que ele olhe e Dora não cede a cozinha. Mila fecha a porta por fora e fica no corredor.",
+      "about": [
+        "pc_don",
+        "npc_dora",
+        "npc_flora",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000075",
+      "confidence": "high",
+      "id": "K0285",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
+    },
+    {
+      "belief": "Nora esquenta a água do banho da ala, prova com o cotovelo e diz em voz alta que chama o príncipe quando o achar. Mila, no corredor, ouve e não abre a cozinha.",
+      "about": [
+        "npc_nora"
+      ],
+      "source": "witnessed",
+      "event": "E000079",
+      "confidence": "high",
+      "id": "K0295",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000053"
+      }
+    },
+    {
+      "belief": "Mila, no corredor, diz ao Don que a Nora chamou do banho, que a água está quente e que ela não abriu a cozinha enquanto a porta esteve fechada.",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000081",
+      "confidence": "high",
+      "id": "K0301",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000055"
+      }
+    },
+    {
+      "belief": "Don diz a Dora que ela pode chamá-lo quando quiser. Ela aceita e fica na cozinha.",
+      "about": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000082",
+      "confidence": "high",
+      "id": "K0305",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "No corredor da ala, Don beija Mila na boca e agradece o recado do banho. Ela devolve o beijo e segue com as chaves.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000083",
+      "confidence": "high",
+      "id": "K0308",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Don acena no corredor de serviço, sem conversa. Clara para, olha e não vem atrás.",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000084",
+      "confidence": "high",
+      "id": "K0313",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Na sala de estar da ala, Nora vem dizer que a água está quente e que ela chamou. Flora vem com a toalha porque a cozinha não abriu e ela quer ser olhada.",
+      "about": [
+        "npc_nora",
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000086",
+      "confidence": "high",
+      "id": "K0320",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000056"
+      }
+    },
+    {
+      "belief": "Don acena e diz que está ocupado agora. Nora guarda o banho quente. Flora pede o olhar e fica.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000087",
+      "confidence": "high",
+      "id": "K0325",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "No corredor, Don diz às criadas que podem vir falar depois. Clara se põe no caminho, mostra e não fala. Não segue ao jardim.",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000088",
+      "confidence": "high",
+      "id": "K0329",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "O rei Aldric já está nos jardins em terraço. Vê o treino e diz que a casa basta e que o filho descansa.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000090",
+      "confidence": "high",
+      "id": "K0335",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000058"
+      }
+    },
+    {
+      "belief": "Don guarda a espada, diz que é sempre bom ficar em forma e pergunta se pode ser útil. O rei responde que a forma ele tem e que útil, hoje, é a casa quieta.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000091",
+      "confidence": "high",
+      "id": "K0339",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000059"
+      }
+    },
+    {
+      "belief": "Don diz que a casa fica quieta. O rei responde que então fica, e não fala da espada. Don volta à ala.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000092",
+      "confidence": "high",
+      "id": "K0343",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000060"
+      }
+    },
+    {
+      "belief": "Na porta de serviço da ala, Vivienne diz que veio sozinha e oferece a cama e um segredo da corte.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000095",
+      "confidence": "high",
+      "id": "K0349",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000062"
+      }
+    },
+    {
+      "belief": "Don deixa Vivienne entrar pela porta de serviço, diz que ela quer espionar, manda lembranças à Lady Cassandra e pergunta o que ela quer saber.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000097",
+      "confidence": "high",
+      "id": "K0358",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Vivienne admite que a tia a mandou voltar sem o nome da casa, que o segredo era anzol, que leva as lembranças, e pergunta se ele recebe a casa Redbat e se a cama continua de pé.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000098",
+      "confidence": "high",
+      "id": "K0362",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Nesta manhã ninguém mais veio da consorte à ala: só a Vivienne, pela porta de serviço.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000067"
+      }
+    },
+    {
+      "belief": "Don manda a Vivienne perguntar à Cassandra se ela o receberia, se quer matá-lo ou exilá-lo. Diz que não tem problema com a casa Redbat e sim com quem tem problema com ele. Recusa a cama se o motivo for espionagem. Manda lembranças e diz que Cassandra pode vir falar com ele diretamente.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000100",
+      "confidence": "high",
+      "id": "K0369",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Vivienne aceita levar as três perguntas, a recusa da cama por espionagem e o convite para Cassandra vir falar. Ela sai da ala para a tia e não inventa a resposta.",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000101",
+      "confidence": "high",
+      "id": "K0373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "O menino do palacete deixa na porta da ala o bilhete da Beatriz: a noite no palacete continua, a sós, salão e depois a cama, se ele vier porque quer. O menino não entra. Beatriz não vem.",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000104",
+      "confidence": "high",
+      "id": "K0379",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000068"
+      }
+    },
+    {
+      "belief": "Don dita à Mila a carta para Beatriz: hoje está ocupado, mas se ela quiser vir, pode vir. O menino leva o papel ao palacete.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000105",
+      "confidence": "high",
+      "id": "K0382",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000069"
+      }
+    },
+    {
+      "belief": "Don beija a Mila na boca e aperta os seios dela, em agradecimento por cuidar da ala. Ela devolve o beijo, pede o quarto, e a batida na porta corta.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000107",
+      "confidence": "high",
+      "id": "K0386",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000069"
+      }
+    },
+    {
+      "belief": "Greta, filha de um cavaleiro da cidade, chega à porta da ala. Cita o baile e a filha do chanceler. Pede que Don a recuse se o pai mandar a mão dela. Diz que não veio para a cama.",
+      "about": [
+        "npc_greta",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000108",
+      "confidence": "high",
+      "id": "K0389",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000069"
+      }
     }
   ]
 }

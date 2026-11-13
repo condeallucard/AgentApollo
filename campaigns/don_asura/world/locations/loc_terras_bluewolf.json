@@ -1,0 +1,16 @@
+{
+  "id": "loc_terras_bluewolf",
+  "canon_ref": null,
+  "name": "Terras Bluewolf",
+  "kind": "regiao",
+  "parent": "loc_asura",
+  "fauna_band": null,
+  "state": "As terras da casa Bluewolf no norte de Asura: florestas de pinho, invernos de neve funda, o castelo de pedra cinzenta do lobo sobre o rio; as casas vassalas em volta (Velmar, Harl)",
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_ars",
+      "days": 4
+    }
+  ]
+}

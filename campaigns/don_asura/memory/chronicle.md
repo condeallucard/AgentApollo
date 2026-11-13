@@ -15,3 +15,7 @@
 - K450 Primavera 2: Don pergunta onde é a boca. Beatriz leva a boca ao seio e manda ele olhar. Ele diz que vai fazê-la ter orgasmos várias vezes, logo em seguida. Ela goza três vezes, uma sobre a outra, sem cobrir, e pede de novo se ele ficar. (E000064)
 - K450 Primavera 2: Don entra em Beatriz e mantém a boca no seio. Ela goza duas vezes com ele dentro. Ele termina na boca dela. Ela diz que agora começou, que gostou, e que quer outra se ele ficar. (E000065)
 - K450 Primavera 2: Beatriz, por ela, segura o queixo do Don, se toca e goza sendo olhada. Ele pede uma rapidinha do mesmo jeito e que ela goze mais. Entra nela, fica com a boca no peito, ela goza mais duas, e ele termina dentro. Ela separa a dela das dele e diz que gostou das três. (E000066)
+- K450 Primavera 3: Na cozinha, Don e Dora têm relação. Ela veste o avental de novo, diz que o padeiro morreu de febre e abre a porta. (E000080)
+- K450 Primavera 3: O rei Aldric já está nos jardins em terraço. Vê o treino e diz que a casa basta e que o filho descansa. (E000090)
+- K450 Primavera 8: Na porta de serviço da ala, Vivienne diz que veio sozinha e oferece a cama e um segredo da corte. (E000095)
+- K450 Primavera 8: Don manda a Vivienne perguntar à Cassandra se ela o receberia, se quer matá-lo ou exilá-lo. Diz que não tem problema com a casa Redbat e sim com quem tem problema com ele. Recusa a cama se o motivo for espionagem. Manda lembranças e diz que Cassandra pode vir falar com ele diretamente. (E000100)

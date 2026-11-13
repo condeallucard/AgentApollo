@@ -1,0 +1,366 @@
+{
+  "turn": "T000058",
+  "session": "S0001",
+  "base_revision": 54,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162002,
+    "minute": 521
+  },
+  "player_input": "Don acena e diz que está ocupado agora. Sai para treinar habilidades com o Grande Sábio um pouco nos jardins em terraço do palácio, onde pode haver gente da casa real. No caminho fala e acena de novo para as criadas, na esperança de que quem teve interesse venha falar depois. Treina até algo ou alguém interromper.",
+  "intent": {
+    "type": "training.practice",
+    "actor": "pc_don",
+    "targets": [
+      "npc_nora",
+      "npc_flora",
+      "npc_clara",
+      "npc_mila",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ],
+    "summary": "Don diz que está ocupado, acena para as criadas e treina um pouco nos jardins em terraço. O rei já está lá e manda descansar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém da casa real, além do Don, nos jardins em terraço do Palácio de Prata nesta manhã?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "O palácio tem a ala do rei, as alas das consortes e jardins em terraço, e a manhã é hora de o palácio usar o jardim. O rei só chama se precisar, e o Gustav evita a espada do irmão. Não está decidido se algum deles está no terraço.",
+      "roll": 33,
+      "answer": "SIM",
+      "log_id": "D000061"
+    }
+  ],
+  "resolution": "Sem resistência. Nora guarda o banho. Flora pede o olhar e fica. Clara se põe no caminho, mostra e não fala, e não segue para o jardim. O oráculo deu que há alguém da casa real nos terraços: é o rei, que já caminhava. Ele vê o treino contido e manda descansar. O treino para na frase dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_nora",
+      "decision": "Ouve que ele está ocupado agora. Guarda a água quente, mostra o decote no riso e não segue a espada. Não perde a vez.",
+      "uses_knowledge": [
+        "K0318"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a água fica quente, ele disse agora",
+        "intentions": [
+          "Levar o príncipe ao banho hoje",
+          "Não perder a vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Pede o olhar com a toalha no braço. Ele sai. Ela não atravessa para o terraço do rei.",
+      "uses_knowledge": [
+        "K0319"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele passou, a toalha no braço",
+        "intentions": [
+          "Ser olhada de novo",
+          "Não ser a última vez"
+        ]
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Escolhe o corredor por onde ele passa. Chega perto, mostra o linho e não fala. Não segue ao jardim, onde outro homem vê.",
+      "uses_knowledge": [
+        "K0312"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "no caminho dele, calada",
+        "intentions": [
+          "Levar o vinho da noite ao quarto do príncipe, de camisola fina",
+          "Pôr a vela onde ele vai olhar e deixar o xale cair"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Segue com as chaves até a borda do terraço. Na frente do rei, fecha a postura e não se mostra.",
+      "uses_knowledge": [
+        "K0320"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "desejo",
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "as chaves, o terraço, o rei na frente",
+        "intentions": [
+          "Seguir o príncipe",
+          "Não se mostrar na frente de outro homem"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Acompanha o treino contido e informa, só para o Don, que a prática cabe no terraço. Não fala para o rei.",
+      "uses_knowledge": [
+        "K0316"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a prática cabe no terraço",
+        "intentions": [
+          "Modo Automatico ligado ate o senhor desligar",
+          "Evoluir para Rafael no primeiro marco maior"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Já estava no terraço. Vê o treino contido, gira o anel e manda o filho descansar. Não chama a guarda e não puxa espada.",
+      "uses_knowledge": [
+        "K0149"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho treina, a casa basta",
+        "intentions": [
+          "O filho fica na casa e descansa",
+          "Chamar só se precisar"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000058",
+        "change": 0,
+        "why": "vê o filho treinar no terraço e manda descansar; a confiança fica"
+      },
+      "reason": "revisão: ele fala, o nível não muda"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "ele treina nos jardins em terraço"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "ela segue com as chaves até a borda do terraço"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há alguém da casa real, além do Don, nos jardins em terraço do Palácio de Prata nesta manhã? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don acena e diz que está ocupado agora. Nora guarda o banho quente. Flora pede o olhar e fica.",
+      "witnesses": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No corredor, Don diz às criadas que podem vir falar depois. Clara se põe no caminho, mostra e não fala. Não segue ao jardim.",
+      "witnesses": [
+        "pc_don",
+        "npc_clara",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Don treina a espada, contido, nos jardins em terraço. O Grande Sábio informa, só para ele, que a prática cabe no terraço.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O rei Aldric já está nos jardins em terraço. Vê o treino e diz que a casa basta e que o filho descansa.",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz que está ocupado. Nora guarda o banho. Flora pede o olhar. Clara se põe no caminho, mostra e cala. Nos jardins em terraço ele treina contido, e o rei, que já estava lá, manda descansar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_rei_aldric"
+    ],
+    "location": "loc_palacio_de_prata",
+    "time_label": "manhã",
+    "situation": "Jardins em terraço do Palácio de Prata, manhã. Don treinou a espada, contido. O rei, que já estava no jardim, mandou descansar. Nora ficou com o banho. Flora ficou com a toalha. Clara ficou no corredor da ala, calada.",
+    "last_image": "O rei no caminho de pedra, sem coroa, e a espada ainda fora da bainha.",
+    "recent": [
+      "Don diz que está ocupado agora.",
+      "Clara fica no caminho e não fala.",
+      "O rei manda descansar no terraço."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Ainda não. —",
+      "Guardar a espada.",
+      "— Pode falar. —",
+      "Voltar para a ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "npc_nora",
+    "npc_flora",
+    "npc_clara",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_rei_aldric"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 3 da primavera de K450, manhã\n\nNa sala, a Nora ainda está no vão do banho e a Flora ainda tem a toalha no braço. O aceno chega antes da frase.\n\n— Estou ocupado agora.\n\nA Nora ri, e a mão sobe tarde demais para segurar o riso. O decote quadrado acompanha o passo que ela não dá.\n\n— A água fica quente, meu príncipe. Eu não perco a vez.\n\n💗 Nora, pela vontade dela: guarda o banho e não vai atrás da espada.\n\nA Flora não desvia. A toalha continua no braço.\n\n— Olha.\n\nEle já está de saída. Ela fica.\n\n💗 Flora, pela vontade dela: pede o olhar e não atravessa atrás dele.\n\nNo corredor de serviço, duas mulheres com lençol no braço param de novo. O pano não volta ao cesto.\n\n— Podem vir falar comigo depois.\n\nA Clara já está no caminho, jarro deixado no aparador, o linho cinza preso no passo curto. Não espera chamada. Os seios pesam o pano quando ela chega perto, e ela não fala. O aceno passa por ela. Ela não vem para o jardim. Ali tem outros homens.\n\n💗 Clara, pela vontade dela: fica no caminho dele, mostra e cala. Não segue para onde outro homem vê.\n\n🔮 d100 33 → SIM. Alguém da casa real já está nos jardins.\n⚙️ faixa incerto: o palácio tem a ala do rei e os terraços, e a manhã é hora de o jardim ser usado. O rei só chama se precisar, e o Gustav evita a espada do irmão.\n\nOs jardins em terraço do palácio estão abertos para a manhã. Cascalho claro, buxo, guarda da coroa em azul e prata nas pontas. Um serviçal de dívida varre o terraço e não levanta a cabeça.\n\nA espada longa sai quieta. O treino fica na mão: a finta, o passo, o corte que para antes do arbusto. O cascalho não pula. Os guardas esquecem o que seguravam.\n\nPerto do ombro, a voz que só ele ouve, sem corpo:\n\n— Informe: a prática cabe no terraço.\n\nNo meio do caminho de pedra, o rei já estava. Cinquenta e quatro anos, alto, gibão azul-escuro, sem a coroa. O anel de sinete gira no polegar. A boca fina quase não se mexe.\n\n— A casa basta. Descansa.\n\nA Mila fica na borda do terraço, as chaves quietas, o botão do uniforme fechado na frente dele. A espada ainda está fora. O rei espera.\n\n1. — Ainda não. —\n2. Guardar a espada.\n3. — Pode falar. —\n4. Voltar para a ala.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162002,
+    "to_day": 162002,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 21 cenas narradas — quem a carrega: Flora (npc_flora) «…s de casamento com um homem que nunca a olhou com fome · Aquece a toalha do príncipe contra o …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 55,
+  "clock_after": {
+    "absolute_day": 162002,
+    "minute": 561,
+    "label": "K450 Primavera 3, 09:21"
+  },
+  "assigned": {
+    "events": [
+      "E000087",
+      "E000088",
+      "E000089",
+      "E000090"
+    ],
+    "knowledge": [
+      "K0322",
+      "K0323",
+      "K0324",
+      "K0325",
+      "K0326",
+      "K0327",
+      "K0328",
+      "K0329",
+      "K0330",
+      "K0331",
+      "K0332",
+      "K0333",
+      "K0334",
+      "K0335",
+      "K0336"
+    ],
+    "facts": [
+      "F0017"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-12T20:37:14+00:00",
+  "seal": "3912dcb5b8c82a98021141bf3933061269204e1f6dc98230149ba316d8e3452d"
+}

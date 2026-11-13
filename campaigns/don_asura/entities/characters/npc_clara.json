@@ -32,7 +32,7 @@
     ],
     "stance": {
       "admira": "quem nota o que ninguém nota",
-      "teme": "ser mandada embora por ser vista"
+      "teme": "ser vista por outro homem que não o príncipe"
     },
     "unique": "Deixa sempre uma vela a mais acesa, perto de onde ela vai ficar",
     "social_category": "comum",
@@ -49,7 +49,9 @@
     "pc_interest": "quer",
     "temperament": "fetiche",
     "guard": "nenhuma",
-    "desire_only_pc": true
+    "desire_only_pc": true,
+    "fetish_kind": "ser_vista",
+    "desire_line": "Com ele, e só com ele, não espera ser chamada: escolhe onde vai estar quando ele passar, leva o vinho da noite ao quarto dele de camisola fina, põe a vela onde ele vai olhar, deixa o xale cair devagar e fica até ele dizer o que quer. Fala pouco: mostra, e chega perto. Com todos os outros, a criada calada de sempre."
   },
   "stats": {
     "attributes": {

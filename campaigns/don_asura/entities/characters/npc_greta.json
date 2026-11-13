@@ -1,0 +1,103 @@
+{
+  "id": "npc_greta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Greta",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 427,
+      "season": "verao",
+      "day": 9
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [],
+    "appearance": "Vinte e três anos, rosto redondo de bochecha cheia, olhos castanho-mel, boca pequena; cabelo castanho-mel, grosso, preso numa trança que acaba no meio das costas",
+    "marks": [
+      "calo redondo de uns 8 mm na base do polegar direito, cor de mel, de rédea",
+      "a voz sai curta e um pouco rouca, e de perto se sente cheiro de couro de cela e de sabão de cinza"
+    ],
+    "outfit": "vestido de viagem de lã cor de aveia, gola fechada, capa curta marrom, botas de montar",
+    "personality": "Direta e orgulhosa, sem jeito de corte; veio porque ouviu que o príncipe recusou uma noiva mandada pelo pai, e não aceita ser mandada do mesmo jeito",
+    "voice": "Clara e seca, sem rodeio; trata o príncipe de senhor e não adoça o pedido",
+    "background": "Filha do cavaleiro Tomas, que tem uma casa na cidade e terras pequenas fora do muro. Ouviu na copa e na rua o que aconteceu no baile com a filha do chanceler. Veio sozinha à ala, sem o pai.",
+    "wants": "Falar com o príncipe por conta própria, sem ser enviada como a filha do chanceler",
+    "wound": "O pai já ofereceu a mão dela duas vezes a homens que ela não escolheu; as duas caíram, e a casa ficou com o nome de quem não consegue casar a filha",
+    "topics": [
+      "a casa do pai",
+      "o baile",
+      "o que ela quer de verdade"
+    ],
+    "stance": {
+      "admira": "quem recusa o que mandaram fazer",
+      "nao_suporta": "ser mandada a uma cama ou a um altar"
+    },
+    "social_category": "elite_mortal",
+    "build": "1,67 m, corpo magro de quem anda a cidade a pé, ombros estreitos, cintura fina, quadris discretos; seios pequenos e altos, que a lã fechada cobre sem marcar",
+    "body": "Pele clara; ventre liso; pelos castanho-mel, aparados curtos",
+    "chest": {
+      "shape": "pequenos, altos e firmes, com pouca queda",
+      "size": "pequenos para o tronco: cada um cabe numa mão e não passa da linha das costelas",
+      "areolae": "pequenas, uns 3 cm, castanho-claro",
+      "nipples": "curtos, castanho-claro, que mal marcam a lã"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "nem_nota",
+    "temperament": "carinhosa",
+    "guard": "nenhuma",
+    "desire_line": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo."
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 11,
+      "VIT": 10,
+      "INT": 12,
+      "CON": 13,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_ala_herdeiro",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

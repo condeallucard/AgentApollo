@@ -4,6 +4,7 @@
   "status": "alive",
   "stub": true,
   "profile": {
-    "name": "Princesa Valeria Asura"
+    "name": "Princesa Valeria Asura",
+    "kin_of_pc": "meia_irma"
   }
 }

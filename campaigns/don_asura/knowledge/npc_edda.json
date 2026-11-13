@@ -45,6 +45,25 @@
         "day": 162000,
         "turn": "T000016"
       }
+    },
+    {
+      "belief": "O príncipe Gustav fala do irmão num corredor da rouparia, sem puxar a espada.",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000076",
+      "confidence": "high",
+      "id": "K0288",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162002,
+        "turn": "T000052"
+      }
     }
   ]
 }
