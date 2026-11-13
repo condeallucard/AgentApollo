@@ -1,0 +1,76 @@
+{
+  "turn": "T000271",
+  "session": "S0007",
+  "base_revision": 267,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1120
+  },
+  "player_input": "OOC: pode trocar as duas e registrar no perfil (autor, 2026-11-12: cor de canela fica abstrato; a cor concreta que cabe na descrição)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": "OOC: pode trocar as duas e registrar no perfil (autor, 2026-11-12: cor de canela fica abstrato; a cor concreta que cabe na descrição)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: pode trocar as duas e registrar no perfil (autor, 2026-11-12: cor de canela fica abstrato; a cor concreta que cabe na descrição)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.chest.areolae",
+      "value": "largas, uns 8 cm de largura, marrom-claras, lisas e de borda nítida",
+      "reason": "ooc: pode trocar as duas e registrar no perfil (autor, 2026-11-12: cor de canela fica abstrato; a cor concreta que cabe na descrição)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_magda.json",
+      "path": "profile.chest.nipples",
+      "value": "grossos, marrom-escuros; endurecem quando o Rei olha, e o vestido abotoado não esconde",
+      "reason": "ooc: pode trocar as duas e registrar no perfil (autor, 2026-11-12: cor de canela fica abstrato; a cor concreta que cabe na descrição)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 268,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1120,
+    "label": "K450 Primavera 24, 18:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T00:44:57+00:00",
+  "seal": "2a9706659c92199e3d884be3ac4650c9e5262a6e88d01c5673d1451c81dd1d6c"
+}

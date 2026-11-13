@@ -2,7 +2,7 @@
   "agent_state/world.json": "b87a6612e9ac979f2448a60bbec5a50f1e8d86ee6236ccdb0e9ad37f8f129640",
   "entities/characters/pc_dante.json": "ffe15476042f9b3d0e5948d964b7581acaaf6553401e5185330642e136edd8d9",
   "events/S0007.json": "b8de5ff3e628e82ea91d04e45bc73791cd210c1a672d7c7bf3cc2d8198f04246",
-  "scene.json": "845306d214e206d633493a7d989761299fa8d60ef39d43bd76312a7fe104926f",
+  "scene.json": "29706584518824f1cf2e1aedcce59b9855454960873bce822d56e123a1bedd3f",
   "entities/characters/npc_albrecht_guilda.json": "4d4491317b76fd877af02263a6f291b90ab962681e9a70449ed5e2015f44a52b",
   "entities/characters/npc_anke.json": "bdfe62d7b3caaf741f1fa20b679edede84bd79979230a36c521a1450e249d008",
   "entities/characters/npc_berta_viuva.json": "5ac21b1fac0af5ae96fcff2373b972b39c977b3ca093b5a0527c9bad819b6894",
@@ -24,5 +24,6 @@
   "entities/characters/npc_rolf.json": "c2bf45c377bd5977dfdf86616d780eb59f4def8e8bf7b832a094b4021e51cb57",
   "entities/characters/npc_udo_armeiro.json": "2fd759cbca596c35b35aa050e3723ef84d2b5107adbb3eeda0d658dd73efd46d",
   "entities/characters/npc_vera_casa.json": "7790a41b6340592ad26b2d064c8648a81bf74fa719230721f82c972d6068d74d",
-  "entities/characters/npc_wanda_ana.json": "15495028c897a185a79c83a1b0c8e17d2ebfb44a120b952388979ec045db9fcc"
+  "entities/characters/npc_wanda_ana.json": "15495028c897a185a79c83a1b0c8e17d2ebfb44a120b952388979ec045db9fcc",
+  "entities/characters/npc_magda.json": "5db84b3a1747666d9494de18dc335ad1a8e5d44626d012383111fb842e4ff6af"
 }
