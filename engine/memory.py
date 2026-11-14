@@ -36,6 +36,12 @@ def fixed_lines(c: Campaign) -> list[str]:
         fixed = [prof["fixed"]] if isinstance(prof.get("fixed"), str) else prof.get("fixed") or []
         if fixed:
             out.append(f"📌 Fixo de {prof.get('name') or cid} ({cid}), a narração nunca contradiz: {' · '.join(fixed)}")
+        # a decisão que o mundo entregou ao PC e ele ainda não tomou (achado don_asura T000101: «onde ela fica, o Don decide»)
+        open_ = [prof["pc_decides"]] if isinstance(prof.get("pc_decides"), str) else prof.get("pc_decides") or []
+        if open_:
+            out.append(f"⏳ Em aberto com o PC sobre {prof.get('name') or cid} ({cid}): {' · '.join(open_)} — só ele decide; a "
+                       f"narração, os NPCs e o menu não a dão por tomada (quem está em cena reage ao que ainda está solto); "
+                       f"quando ele decidir, op remove {cid} profile.pc_decides no mesmo turno")
     # a regra de mesa também, pela cabeça: a linha é índice (recado nº 16 do Designer: o texto inteiro dava 3.068 caracteres no j3)
     def head(r: dict) -> str:
         if r.get("name"):

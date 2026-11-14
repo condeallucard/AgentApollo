@@ -321,7 +321,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   contradiz: "sem mãos", "olhos sempre fechados"; também a posição, gravada
   no mesmo turno do fato que a muda (herdeiro, título, cargo, casamento) no
   `fixed` de quem ela toca: "herdeiro da casa: Hans (F0092)"; o `turn new` e o recap a
-  mostram numa linha 📌 para quem está em cena e para o patrono). No agent state: `trajectory` (`{procura, evita, oferece}`,
+  mostram numa linha 📌 para quem está em cena e para o patrono), `profile.pc_decides` (lista do que o mundo entregou
+  ao PC sobre ela e ele ainda não decidiu: "onde ela fica e se é da casa (K0537)"; gravada no turno em que a decisão é
+  entregue, sai com `op remove` no turno em que ele decide; o `turn new` e o recap a mostram numa linha ⏳ com ela em cena). No agent state: `trajectory` (`{procura, evita, oferece}`,
   uma linha cada, ou "não definida"; o texto solto novo é recusado, `TRAJECTORY_SHAPE`, e o antigo avisa; `TRAJECTORY_MISSING`
   com vínculo ≥ 2, e a decisão dele recusa sem ela, `TRAJECTORY_DUE`) e `stance_vs_pc` (`{line, text, turn}`: a última decisão por `nao_suporta`/`teme` contra o PC, gravada
   pelo engine; abre o lance `dramatica` com o PC).

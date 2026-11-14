@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 166 (Dev, 2026-11-14) · **DA-20261114-01, parte [Design]: a Vivienne tratada como da casa sem o jogador decidir**
+(K0537: «onde ela fica, o Don decide»). Causa: a decisão entregue ao PC só existia como crença no conhecimento dela; nada no
+estado a mostrava ao Mestre, e o Erik, a casa e o menu a deram por tomada. Opção B do autor, feita pelo Dev a pedido dele:
+`profile.pc_decides` (lista do que o PC ainda não decidiu sobre ela), numa linha ⏳ do `turn new` e do recap com ela em cena,
+até `op remove` no turno da decisão; diretriz `decisao_do_pc_em_aberto` no `agents/author_profile.json`; `docs/state_format.md`.
+Medido: «o <PC> decide» aparece 1 vez na don_asura (T000099, este) e 1 na dante (T000090, decisão já tomada), então não há
+aviso que detecte a entrega pela prosa. Teste `test_turn_builder.BatchGapsTest.test_decision_handed_to_the_pc_shows_while_she_is_in_scene`
+(reprova no engine antigo). Na don_asura (ao vivo), o Mestre grava o da Vivienne pelo OOC.
+
 Leva 165 (Dev, 2026-11-14) · **DA-20261114-01, parte [DEV]: o pulo de horas passava por cima de quem quer o PC** (don_asura
 T000101: a Vivienne pediu a cama e o turno andou 4h30 até o treino). Causa: a regra geral (`narration.json#skip_request`,
 `SKIP_SHORT`) mandava a iniciativa de NPC no meio do pulo virar evento da montagem; só a DNA da don_asura (T000060) dizia o

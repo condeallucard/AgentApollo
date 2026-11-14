@@ -602,6 +602,22 @@ class BatchGapsTest(SandboxCase):
         self.assertIn("(npc_bruno), a narração nunca contradiz: sem a mão esquerda · manca da perna direita", out.getvalue())
         self.assertIn("📌", memory.recap_text(memory.recap(self.reopen())))
 
+    def test_decision_handed_to_the_pc_shows_while_she_is_in_scene(self):
+        """Achado don_asura T000101: o rei disse «onde ela fica, o Don decide» (K0537), e a narração tratou a Vivienne como
+        da casa. Decisão do autor (2026-11-14, opção B): profile.pc_decides, numa linha ⏳ do turn new e do recap com quem
+        está em cena, até o PC decidir."""
+        from engine import memory
+        from support import op
+
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_bruno.json", "profile.pc_decides",
+                                    ["onde ele fica e se é da casa (K0001)"])])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            cli.main(["turn", "new", str(self.c.root), "--input", "olho Bruno", "--type", "social.talk"])
+        self.assertIn("⏳ Em aberto com o PC sobre", out.getvalue())
+        self.assertIn("onde ele fica e se é da casa (K0001)", out.getvalue())
+        self.assertIn("⏳", memory.recap_text(memory.recap(self.reopen())))
+
 
 class NarrationRequiredTest(SandboxCase):
     """
