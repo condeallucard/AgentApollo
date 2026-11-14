@@ -994,7 +994,8 @@ em `campaigns/<c>/gm/`. Para o Mestre ler na hora do assunto, cada peça ganha u
 O `turn new` mostra 📎 (até 2 entradas) quando a fala do jogador tem um nome próprio do `when` (a frase escrita com
 maiúscula, com ou sem espaço: "Qual Kreis" = "Qualkreis") ou 2+ frases ou palavras dele. Com `"card": "<o que vale na
 mesa, até 700 caracteres>"`, o 📎 traz o cartão inteiro, e o arquivo do `see` fica para o detalhe; se a fala do turno
-anterior já o trouxe, sai só o ponteiro. O `engine find` procura também no material de `gm/` (índice, seções dos .md
+anterior já o trouxe, sai só o ponteiro. Com `"delivers": [{"target": "<id>", "path": "abilities.traits", "id": "<item>"}]`, o turno que
+toca o assunto na resolução, nas decisões ou nos eventos sem a entrega avisa `TABLE_DUE` com o cartão. O `engine find` procura também no material de `gm/` (índice, seções dos .md
 e chaves dos .json, sem os rascunhos), nas fichas, em `world/table_rules.json` e no DNA. O
 `validate` confere os ponteiros (`POINTER_BROKEN`) e o cartão (`TABLE_CARD`). O `see` é relativo à pasta da campanha.
 Rascunho de turno (peças, narração, script) se chama `gm/.tmp-<nome>`, que o git ignora; com outro nome de rascunho

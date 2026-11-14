@@ -216,5 +216,13 @@
     },
     "applies_to": "NPC adulto sem stub e sem monster (o filtro do BUILD_MISSING), de qualquer sexo",
     "rule": "o turn add que cria NPC dentro do applies_to sem 2 profile.marks recusa (PORTRAIT_MARKS); quem já tem ficha e entra na prosa ou em cena sem elas ganha aviso no apply e no validate, e o Mestre grava as marcas no turno em que a pessoa aparece (a ficha cresce, policies/narration.md §5); o mesmo vale para profile.outfit (OUTFIT_MISSING, a recusa na mesma volta das marcas) e, na raça com lifespan_years diferente do humano ou em quem passou do tempo de vida da raça, profile.apparent_age (aviso APPARENT_AGE_MISSING); e profile.body com o profile.chest (portrait.chest) na NPC de um sexo do profile.desire.attracted_to do PC (BODY_MISSING); a linha do NPC mostra 'aparenta ~N' e a roupa ('veste:') de quem entra em cena e de todos os presentes quando o local muda"
+  },
+  "prose_tics": {
+    "source": "Dev, leva 171 (auditoria don_asura T000106–T000130): «devagar» em 20 das últimas 20 narrações da don_asura (49 vezes, 6 no T000119) e em 18 de 20 da dante; «veias azuis» em 5 seguidas. Gosto: variar, não proibir (a palavra pode, só não sempre)",
+    "rule": "muleta da prosa: a frase da lista que já saiu em in dos window turnos de jogo anteriores, ou mais de per_turn vezes nesta narração, avisa PROSE_TIC; troque o gesto, mostre a coisa ou corte a palavra. A mesa soma as dela em memory/narration_dna.md sob '## Muletas' (uma por linha, '- frase')",
+    "phrases": ["devagar", "sem pressa", "um instante", "veias azuis", "a voz sai", "baixinho"],
+    "window": 4,
+    "in": 3,
+    "per_turn": 2
   }
 }

@@ -942,6 +942,40 @@ def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
     check_taste(c, turn, rep, originals, words, desire.get("attracted_to") or [])
 
 
+def tic_phrases(c: Campaign) -> list[str]:
+    """As muletas da prosa (rules/narration.json#prose_tics) e as da mesa (memory/narration_dna.md, '## Muletas')."""
+    rule = c.universe.rules("narration").get("prose_tics") or {}
+    dna = c.root / "memory/narration_dna.md"
+    own = []
+    if dna.exists():
+        part = re.split(r"(?im)^##\s*muletas\s*$", dna.read_text(encoding="utf-8"), maxsplit=1)
+        if len(part) == 2:
+            own = [m.strip().lower() for m in re.findall(r"(?m)^-\s*(.+)$", re.split(r"(?m)^##\s", part[1], maxsplit=1)[0])]
+    return list(dict.fromkeys([str(p).lower() for p in rule.get("phrases") or []] + own))
+
+
+def check_prose_tics(c: Campaign, turn: dict, rep: Report) -> None:
+    """A frase de sempre na prosa (rules/narration.json#prose_tics; auditoria don_asura T000106–T000130: «devagar» em todas)."""
+    from .world import scene_turns
+
+    rule = c.universe.rules("narration").get("prose_tics") or {}
+    text = str(turn.get("narrative") or "").lower()
+    kind = str((turn.get("intent") or {}).get("type") or "")
+    if not rule or not text or kind.startswith(("meta.", "creation.", "world.")):
+        return
+    window = int(rule.get("window", 4))
+    before = [str(t.get("narrative") or "").lower() for t in scene_turns(c)[:window]]
+    hits = []
+    for p in tic_phrases(c):
+        n = len(re.findall(rf"\b{re.escape(p)}\b", text))
+        seen = sum(bool(re.search(rf"\b{re.escape(p)}\b", b)) for b in before)
+        if n and (seen >= int(rule.get("in", 3)) or n > int(rule.get("per_turn", 2))):
+            hits.append(f"«{p}» {n}× aqui e em {seen} dos {len(before)} turnos antes")
+    if hits:
+        rep.warn("PROSE_TIC", "muleta da prosa: " + "; ".join(hits) + ": troque o gesto, mostre a coisa ou corte "
+                                                                      "(rules/narration.json#prose_tics)")
+
+
 BODY_TEXT = ("build", "body", "outfit")
 
 

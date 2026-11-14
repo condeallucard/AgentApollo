@@ -401,6 +401,26 @@ def table_hits(c, text: str, n: int = 2) -> list[dict]:
     return [e for k, e in sorted(hits, key=lambda x: -x[0]) if k >= 2][:n]
 
 
+def table_due(c, turn: dict) -> list[str]:
+    """A entrega que o material da mesa promete (situations[].delivers: [{"target": <id>, "path": <lista>, "id": <item>}]) e
+    que o turno não deu, quando o próprio turno (resolução, decisões, eventos) toca o assunto. O 📎 só lia a fala do jogador, e
+    a análise da carcaça veio da iniciativa do Sábio (don_asura T000108, TNS-20261114-01)."""
+    text = " ".join([str(turn.get("resolution") or "")] + [str(d.get("decision") or "") for d in turn.get("npc_decisions") or []]
+                    + [str(e.get("summary") or "") for e in turn.get("events") or []])
+    out = []
+    for e in table_entries(c):
+        if not e.get("delivers") or table_score(e, text) < 2:
+            continue
+        for d in e["delivers"]:
+            doc = c.load(c.character_path(d["target"]), {}) if d.get("target") else {}
+            node = doc
+            for key in str(d.get("path") or "").split("."):
+                node = node.get(key) if isinstance(node, dict) else None
+            if not any(isinstance(x, dict) and x.get("id") == d.get("id") for x in node or []):
+                out.append(f"{d.get('target')} {d.get('path')} sem '{d.get('id')}': {e.get('card') or e.get('note') or e.get('see')}")
+    return out
+
+
 def seed_hit(c, text: str, pc: dict | None) -> dict | None:
     """A semente de atividade que a fala toca (rules/seeds.json; leva E, SIM-20261113-01): 2+ frases do when, e só com os
     meios do PC (needs_mechanic num traço dele). Uma por turno, a mais forte."""

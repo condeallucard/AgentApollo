@@ -405,5 +405,29 @@ class TablePointerTest(SandboxCase):
         return [w for w in out["warnings"] if w["code"] == "TABLE_CARD"]
 
 
+class TableDueTest(SandboxCase):
+    """don_asura T000108 (TNS-20261114-01): a análise da carcaça concluiu por iniciativa do Sábio, sem estar na fala do jogador,
+    e o Fator Dragão que o cartão manda dar no mesmo turno não entrou."""
+
+    def setUp(self):
+        super().setUp()
+        (self.c.root / "gm").mkdir(exist_ok=True)
+        (self.c.root / "gm/index.json").write_text(json.dumps({"situations": [
+            {"when": "carcaça do lobo, analisar a carcaça, Estômago", "see": ["gm/x.md"], "card": "dar a pelagem",
+             "delivers": [{"target": "pc_ana", "path": "abilities.traits", "id": "pelagem"}]}]}), encoding="utf-8")
+
+    def due(self, **fields):
+        return [w for w in self.play(**fields)["warnings"] if w["code"] == "TABLE_DUE"]
+
+    def test_the_turn_that_touches_the_subject_checks_the_delivery(self):
+        self.assertEqual(self.due(resolution="Ana conversa na praça."), [])
+        hit = self.due(resolution="Ana conversa; o Sábio conclui por conta própria: analisar a carcaça do lobo no Estômago.")
+        self.assertEqual(len(hit), 1)
+        self.assertIn("dar a pelagem", hit[0]["message"])
+        given = {"by": "gm", "op": "append", "file": "entities/characters/pc_ana.json", "path": "abilities.traits",
+                 "value": {"id": "pelagem", "name": "Pelagem", "kind": "minor", "effect": "pelo de lobo", "narrative_only": True}}
+        self.assertEqual(self.due(resolution="analisar a carcaça do lobo no Estômago", state_changes=[given]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

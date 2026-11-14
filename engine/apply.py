@@ -36,12 +36,12 @@ from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_
                            _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
 from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_tags, _patron_id, check_consequence_lines,
-                               check_desire, check_desire_body, check_interest, check_taste_word, check_temperament, check_temperament_lines)
+                               check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_asleep, _check_sealed, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -213,10 +213,12 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     check_rewards(c, turn, rep)
     _apply_config(c, turn, rep)
     _routine_training(c, turn, rep)
+    _check_scene_training(c, turn, rep)
     original_docs = _apply_ops(c, turn, rep, perms)
     _check_roll_refs(c, turn, rep)
     _check_death_saves(c, turn, rep, original_docs)
     _check_asleep(c, turn, rep, original_docs)
+    _check_sealed(c, turn, rep, original_docs)
     _check_laws(c, turn, rep, original_docs)
     _check_seal_transfers(c, turn, rep, original_docs)
     _check_heritage_release(c, turn, rep, original_docs)
@@ -235,6 +237,11 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_feat_marked(c, turn, rep, original_docs)
     check_consequence_lines(c, turn, rep, original_docs)  # 🤝 e 💧 na prosa (recado nº 37 A)
     check_desire_body(c, turn, rep, original_docs)  # o corpo segue o 💗 (achado dante T000249)
+    check_prose_tics(c, turn, rep)  # a frase de sempre (auditoria don_asura T000106–T000130)
+    from .lookup import table_due
+
+    for line in table_due(c, turn):  # o material da mesa que o turno tocou e a entrega que ele promete (TNS-20261114-01)
+        rep.warn("TABLE_DUE", f"📎 o turno toca o material da mesa, e a entrega dele falta ({line}); se o momento dele não chegou, siga")
     check_taste_word(c, turn, rep, original_docs)  # o rótulo do gosto ao lado da forma e uma vez por pessoa no trecho (recado nº 38 A)
     check_temperament_lines(c, turn, rep, original_docs)  # a guarda com a linha, o fetiche com o qual (recado nº 38 D4)
     check_portrait_touched(c, turn, rep, original_docs)  # a ficha tocada: o peito e as famílias (recado nº 38 B e C)
@@ -699,11 +706,29 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
     scene["updated_turn"] = turn["turn"]
     c.stage("scene.json", scene)
     # quem está na cena está no lugar dela: a ficha esquecida em outro lugar tirava o NPC do 🏠 do turn new (decisão do autor,
-    # 2026-10-26); o PC anda pelo travel
+    # 2026-10-26); o PC anda pelo travel entre povoados, e dentro do mesmo segue a cena (don_asura T000111: subiu do jardim à
+    # Ala do Herdeiro e a ficha só mudou no T000112)
     patron = _patron_id(c)
+    pc = c.meta.get("player_character")
+    from .world import RUMOR_TOWNS
+
+    def town(lid):
+        return next((x for x in c.location_chain(lid) if (c.location(x) or {}).get("kind") in RUMOR_TOWNS), None)
+
     for who in scene.get("present") or []:
         ch = c.character(who) if scene.get("location") and who != patron else None
-        if ch and ch.get("kind") == "npc" and ch.get("status") != "dead" and ch.get("location") != scene["location"]:
+        if ch and who == pc and ch.get("location") != scene["location"]:
+            if town(ch.get("location")) and town(ch.get("location")) == town(scene["location"]):
+                rel = c.character_path(who)
+                doc = c.load_copy(rel)
+                rep.warn("SCENE_MOVED", f"{who} estava em {doc.get('location')}: a cena foi a {scene['location']}, no mesmo "
+                                        f"povoado, e o apply o leva junto")
+                doc["location"] = scene["location"]
+                c.stage(rel, doc)
+            else:
+                rep.warn("PC_LEFT_BEHIND", f"a cena está em {scene['location']} e {who} na ficha em {ch.get('location')}, outro "
+                                           f"povoado: o PC viaja pelo pedaço travel (ou scene.location volta a onde ele está)")
+        elif ch and ch.get("kind") == "npc" and ch.get("status") != "dead" and ch.get("location") != scene["location"]:
             rel = f"entities/characters/{who}.json"
             doc = c.load_copy(rel)
             rep.warn("SCENE_MOVED", f"{who} estava na ficha em {doc.get('location')}: o apply o põe em {scene['location']}, onde "
@@ -711,6 +736,21 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
             doc["location"] = scene["location"]
             c.stage(rel, doc)
     return relabeled
+
+
+def _check_scene_training(c: Campaign, turn: dict, rep: Report) -> None:
+    """Treino jogado em cena sem as horas gravadas (rules/progression.json#training_clock.scene_unrecorded)."""
+    rule = c.universe.rules("progression")["training_clock"].get("scene_unrecorded") or {}
+    summary = str((turn.get("intent") or {}).get("summary") or "")
+    if not rule or not (re.search(rule["verb"], summary, re.I) and re.search(rule["span"], summary, re.I)):
+        return
+    if any(str(o.get("path") or "").startswith("training.") for o in turn.get("state_changes") or []) or any(
+            isinstance(r.get("training"), dict) for r in turn.get("rolls") or []):
+        return
+    rep.warn("TRAINING_SCENE_UNRECORDED", "o resumo diz treino com duração e nenhuma hora foi gravada: op inc <aluno> "
+                                          "training.<arte>.hours <h> --reason treino:<arte> (20 h de cena = 1 semana do relógio) e, "
+                                          "para quem ensina, metade corrigindo ou inteiro praticando junto, --reason ensino:<aluno> "
+                                          "(rules/progression.json#training_clock.hours_rule, #tutor.teaching_hours)")
 
 
 def _routine_training(c: Campaign, turn: dict, rep: Report) -> None:

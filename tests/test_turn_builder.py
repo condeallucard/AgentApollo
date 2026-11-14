@@ -1045,6 +1045,18 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
         self.assertEqual(len(self.warns(res, "SCENE_MOVED")), 1)
         self.assertEqual(self.warns(self.play(), "SCENE_MOVED"), [])
 
+    def test_pc_follows_the_scene_inside_the_same_town(self):
+        """don_asura T000111: a cena subiu do jardim à Ala do Herdeiro, no mesmo palácio, e a ficha do Don só mudou no T000112;
+        para outro povoado o PC segue pelo travel e o apply só avisa."""
+        self.c.write_now("world/locations/loc_taverna.json", {"id": "loc_taverna", "name": "Taverna", "kind": "taverna", "parent": "loc_vila"})
+        self.c.write_now("world/locations/loc_longe.json", {"id": "loc_longe", "name": "Longe", "kind": "vila", "parent": "loc_roa"})
+        res = self.play(scene={"location": "loc_taverna", "present": [PC, "npc_bruno"]})
+        self.assertEqual(self.char()["location"], "loc_taverna")
+        self.assertTrue(any(PC in w for w in self.warns(res, "SCENE_MOVED")))
+        res = self.play(scene={"location": "loc_longe", "present": [PC]})
+        self.assertEqual(self.char()["location"], "loc_taverna")
+        self.assertEqual(len(self.warns(res, "PC_LEFT_BEHIND")), 1)
+
     def test_event_actor_outside_the_scene_warns(self):
         """T000190: Clara, no pátio, entrou como actor do evento da sala de costura e ganhou o segredo dele."""
         ev = {"type": "social", "summary": "Ana conta a Bruno o segredo do poço", "actors": [PC, "npc_bruno"], "location": "loc_vila",

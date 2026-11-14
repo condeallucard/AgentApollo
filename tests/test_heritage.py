@@ -691,3 +691,28 @@ class NamedPowerTest(SandboxCase):
         rec = magic.plan_cast(self.reopen(), PC, "agua", "iniciante", forma="a mão no peito")["cast"]
         magic.attach_cast(self.reopen(), tid, rec)
         self.assertIn("CAST_NO_NAME", self.outcome(tid))
+
+
+class SealedBeingTest(SandboxCase):
+    """TNS-20261114-02 (decisão do autor 14/11): o True Dragon dentro do PC é ficha própria, selada por dentro dele; pensa e
+    decide, mas não age nem vê fora do selo até a libertação (rules/combat.json#conditions.selado)."""
+
+    DRAGON = "npc_dragao"
+    SEAL = {"id": "selado", "source": "selo:prisao_infinita", "inside": PC}
+
+    def setUp(self) -> None:
+        super().setUp()
+        ficha = character(self.DRAGON, name="Dragão")
+        ficha["location"] = None
+        ficha["conditions"] = [dict(self.SEAL)]
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("gm", f"entities/characters/{self.DRAGON}.json", ficha)])
+
+    def event(self):
+        return [{"type": "social", "summary": "o dragão ruge", "actors": [self.DRAGON], "location": "loc_vila", "importance": 3}]
+
+    def test_sealed_thinks_but_does_not_act_until_freed(self):
+        self.play(npc_decisions=[{"npc": self.DRAGON, "decision": "analisa o selo por dentro", "uses_knowledge": []}])
+        self.assert_refused("SEALED_ACTS", events=self.event())
+        free = [op("gm", "remove", f"entities/characters/{self.DRAGON}.json", "conditions[id=selado]", None, reason="libertacao:teste"),
+                op("gm", "set", f"entities/characters/{self.DRAGON}.json", "location", "loc_vila", reason="libertacao:teste")]
+        self.play(events=self.event(), state_changes=free)

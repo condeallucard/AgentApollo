@@ -22,8 +22,8 @@
 > da série está no commit `e0868f5d`.
 
 > **Estado dos abertos (14/11, leva 163).** O playtest P01–P12 do Codex (leva E, tag `arquivo/playtest-leva-e`) fechou
-> TNS-08, 10, 11, 12 e SIM-03; a leva 163 corrigiu os LE-01 a 04 e fechou o 07; a 164, os LE-05 e 06. Seguem: AM-07 (espera uma liquidação real)
-> e MED-01 (o que medir no próximo piloto).
+> TNS-08, 10, 11, 12 e SIM-03; a leva 163 corrigiu os LE-01 a 04 e fechou o 07; a 164, os LE-05 e 06. Segue o AM-07 (espera uma liquidação real); MED-01, TNS-20261114-01 e 02
+> fecharam na leva 171.
 
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
@@ -60,13 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-### MED-20261114-01 · [DEV] O que o próximo piloto mede (o playtest E rodou sem a leva 162)
-
-**Tipo:** pendência de medição, não defeito. O playtest E usou o engine de antes da leva 162, então não mediu: o Grande Sábio
-pelo anime (`SAGE_ALOUD`, `voice.thought`, cartão 🎭 por estágio; o autor achou que ainda não chega perto), o modo automático
-(`conditions.automatico`), a Voz no sono com `world_voice.of` (LE-03) a dádiva fora do `BOND_STALE` (LE-04) e a sugestão que para na escolha (LE-05/06: a dádiva oferece a leitura de
-pensamento e não a usa sem o Sim). Ficaram sem
-exercício também: o negativo do TNS-08 (executor sem a capacidade), Presentes e ressurreição (Genealogia vazia), o alcance anônimo
-da Voz e o AM-01 (check de capacidade falho fora de combate). **Método** (lições do E, `LE-07` no relatório): fichas, menus e quadro
-prontos antes da cena; adiamento de compromisso reagendado; conferir a saída do `turn add` antes do `apply`; um log por executor;
-`turn new --json` agora traz o `briefing` inteiro (🌱, 🫂, 🧠). Comparar o Sábio com o anime, cena a cena.

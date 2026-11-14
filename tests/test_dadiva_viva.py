@@ -345,6 +345,18 @@ class WorldVoiceTest(GiftBase):
         beliefs = [k["belief"] for k in self.reopen().load(f"knowledge/{PC}.json")["items"]]
         self.assertIn("A Voz do Mundo anunciou: «Confirmado. Magia Mental adquirida.»", beliefs)
 
+    def test_the_voice_is_not_the_gift_and_a_growth_is_announced(self):
+        """TNS-20261114-01 (sondas do Codex): o anúncio numa linha 🧠 passava como fala do assistente, e o limite que cai sem nome
+        novo não pedia anúncio."""
+        self.bring_the_voice()
+        self.assert_refused("WORLD_VOICE_AS_GIFT", **self.learn(events=[self.voice()], narrative="🧠 Confirmado. Magia Mental adquirida."))
+        self.assert_refused("WORLD_VOICE_AS_GIFT", **self.learn(events=[self.voice()], narrative="Dom Vivo: Confirmado. Magia Mental adquirida."))
+        grow = [op("rules", "remove", PCF, "abilities.traits[id=dom].mechanics.gift_limits.pensamento", None, reason="marco:maior:x")]
+        self.assert_refused("WORLD_VOICE_MISSING", intent={"type": "social.patron"}, state_changes=grow, narrative="Ele lê.")
+        says = "Confirmado. Dom Vivo lê o pensamento."
+        self.play(intent={"type": "social.patron"}, state_changes=grow, narrative=f"{says}\n\n🧠 Informe: agora palavra por palavra.",
+                  events=[dict(self.voice(says), summary="Ana: o Dom Vivo lê o pensamento")])
+
     def test_who_hears_learns_the_announcement_only(self):
         self.bring_the_voice()
         self.play(**self.learn(events=[self.voice(heard=(PC, "npc_bruno"))],

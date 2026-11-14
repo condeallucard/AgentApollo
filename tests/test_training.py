@@ -208,6 +208,17 @@ class TrainingRoutineTest(SandboxCase):
         self.play(time={"advance_minutes": 1440})
         self.assertEqual(self.hours(), 2)
 
+    def test_scene_training_without_hours_warns(self):
+        """don_asura T000111: «treina o Erik por uma hora», sem hora gravada; o Mestre achou que o relógio era só de semanas."""
+        def codes(res):
+            return [w["code"] for w in res["warnings"]]
+
+        intent = {"summary": "Ana treina o Bruno por uma hora na praça"}
+        self.assertIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent=intent)))
+        self.assertNotIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent=intent, state_changes=[
+            op("rules", "inc", PCF, "training.agua.hours", 1, reason="treino:agua")])))
+        self.assertNotIn("TRAINING_SCENE_UNRECORDED", codes(self.play(intent={"summary": "Ana marca o treino com o Bruno"})))
+
     def test_routine_above_the_offscreen_cap_is_refused(self):
         self.assert_refused("TRAINING_ROUTINE", state_changes=[op("rules", "set", PCF, "training.agua.routine", 5)])
 

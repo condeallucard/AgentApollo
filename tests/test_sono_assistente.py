@@ -78,6 +78,13 @@ class AutoModeTest(SleepingBodyWorkingSageTest):
         self.play(**dict(self.work([SAGE]), state_changes=[op("rules", "remove", PCF, "conditions[id=automatico]", reason="o dono retoma")]))
         self.assert_refused("ASLEEP_ACTS", **self.work([SAGE, PC]))
 
+    def test_the_body_acts_but_the_sleeper_does_not_witness(self):
+        """TNS-20261114-01 (sonda do Codex): no automático o corpo dormindo em actors virava 'witnessed' do dono, e em witnesses
+        passava; a regra diz que ele sabe depois, pelo assistente."""
+        self.play(**self.take())
+        self.assertNotIn("o assistente analisa o cristal com o dono dormindo", [i["belief"] for i in self.knowledge(PC)])
+        self.assert_refused("ASLEEP_ACTS", **dict(self.work([SAGE], witnesses=[PC])))
+
     def test_it_needs_the_gift_and_a_goal(self):
         self.assert_refused("AUTO_GOAL", **self.take({"id": "automatico", "source": "automatico:dom"}))
         self.assert_refused("AUTO_NO_TRAIT", **self.take(dict(AUTO, source="automatico:predador")))

@@ -880,6 +880,27 @@ class DepthTest(SandboxCase):
         self.assertEqual(narration.depth(self.reopen(), last=1)["decisions"], 1)
 
 
+class ProseTicTest(SandboxCase):
+    """Auditoria don_asura T000106–T000130: «devagar» em todas as narrações (6 no T000119). Variar, não proibir."""
+
+    def codes(self, narrative):
+        return [w["code"] for w in self.play(narrative=narrative)["warnings"]]
+
+    def test_phrase_of_every_turn_warns(self):
+        for _ in range(3):
+            self.assertNotIn("PROSE_TIC", self.codes("Ela se vira devagar."))
+        self.assertIn("PROSE_TIC", self.codes("Ela anda devagar."))
+        self.assertNotIn("PROSE_TIC", self.codes("Ela anda."))
+
+    def test_many_in_one_turn_and_the_table_list(self):
+        self.assertIn("PROSE_TIC", self.codes("Devagar, devagar, ela anda devagar."))
+        (self.c.root / "memory").mkdir(exist_ok=True)
+        (self.c.root / "memory/narration_dna.md").write_text("# DNA\n\n## Muletas\n- mordendo o lábio\n\n## Vozes\n- x\n",
+                                                             encoding="utf-8")
+        self.assertIn("PROSE_TIC", self.codes("Mordendo o lábio, mordendo o lábio, mordendo o lábio."))
+        self.assertNotIn("PROSE_TIC", self.codes("Ela ri."))
+
+
 if __name__ == "__main__":
     unittest.main()
 

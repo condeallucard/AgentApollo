@@ -41,6 +41,18 @@ def _world_voice(c: Campaign, turn: dict, rep: Report, i: int, ev: dict) -> list
     if vo["says"].strip() not in (turn.get("narrative") or ""):
         rep.error("WORLD_VOICE_UNSAID", f"evento {i}: o anúncio «{vo['says'].strip()}» vai na prosa como está, impessoal, sem o "
                                         f"nome nem os rótulos do assistente ({rule})")
+    # na linha do assistente (🧠 ou o nome dele na frente) o anúncio vira fala dele; o comentário dele vem em outra linha
+    # (TNS-20261114-01, sonda do Codex)
+    from .rules import patron_gift
+
+    patron = (c.meta.get("config") or {}).get("patron")
+    trait = patron_gift(c.character(c.meta.get("player_character") or ""), patron) or {}
+    names = [n for n in [(patron or {}).get("name") if trait else None, trait.get("name"), *(trait.get("aliases") or [])] if n]
+    for line in (turn.get("narrative") or "").splitlines():
+        head = line.strip().lstrip("*_ ")
+        if vo["says"].strip() in line and (head.startswith("🧠") or any(re.match(rf"{re.escape(n)}\s*[:—–]", head) for n in names)):
+            rep.error("WORLD_VOICE_AS_GIFT", f"evento {i}: «{line.strip()[:90]}»: a Voz do Mundo é outro canal, impessoal; o "
+                                             f"anúncio vai numa linha só dele, sem o 🧠 nem o nome do assistente ({rule})")
     if bad := [h for h in heard if c.character(h) is None]:
         rep.error("REF", f"evento {i}: world_voice.heard_by sem ficha: {', '.join(bad)}")
         return []
@@ -102,7 +114,8 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
                 "holder": who, "item": {"belief": f"A Voz do Mundo anunciou: «{ev['world_voice']['says']}»", "about": ev["actors"],
                                         "source": "magic", "event": eid, "confidence": "high"}})  # ouviu por dentro, não viu
         if auto:
-            present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
+            present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None
+                       and not _slept_through(c, turn, w)]
             if ev.get("type") == "retcon":
                 # o summary do retcon é da mesa ("Retcon do T…"): vira saber só a linha do mundo, de quem o lote não regrava
                 # (klein: 15 K vivos com "Retcon do…"/"Correção do…")
@@ -148,6 +161,17 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         c.stage("agent_state/world.json", ws)
     c.stage(rel, data)
     return ids
+
+
+def _slept_through(c: Campaign, turn: dict, who: str) -> bool:
+    """Dormia desde antes do turno: no automático o corpo age pelo assistente, mas o dono não vê nem ouve; sabe depois, pelo
+    relato (knowledge told; rules/combat.json#outside_powers.auto_mode; TNS-20261114-01). Quem adormece no turno viu antes."""
+    conds = (c.character(who) or {}).get("conditions") or []
+    if not any(isinstance(x, dict) and x.get("id") == "dormindo" for x in conds):
+        return False
+    rel = c.character_path(who)
+    return not any(o.get("file") == rel and str(o.get("path") or "").startswith("conditions") and o.get("op") == "append"
+                   and isinstance(o.get("value"), dict) and o["value"].get("id") == "dormindo" for o in turn.get("state_changes") or [])
 
 
 def _apply_events(c: Campaign, turn: dict, rep: Report, end_abs: int, clock: dict) -> tuple[list[str], list[str]]:

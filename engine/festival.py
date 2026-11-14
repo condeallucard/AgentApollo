@@ -50,10 +50,18 @@ def has_piece(u, ch: dict | None, needs) -> bool:
                             for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict))
 
 
-def evolved(u, t: dict | None, ev: dict) -> bool:
-    """O traço virou o que declarou: o nome e as mechanics que a evolução pede."""
+def evolved(u, t: dict | None, ev: dict, ch: dict | None = None) -> bool:
+    """O traço virou o que declarou: o nome, as mechanics que a evolução pede e, quando declarados, o estágio, os limites que
+    caem (drops_limits) e a peça sacrificada (consumes). O nome sozinho passava com o Degenerado e o limite de antes
+    (TNS-20261114-01, sonda do Codex); a evolução sem sacrifício declarado segue valendo só pelo nome."""
     m = R.trait_mechanics(u, t or {})
-    return (t or {}).get("name") == ev.get("into") and all(m.get(k) for k in ev.get("mechanics") or {})
+    if (t or {}).get("name") != ev.get("into") or not all(m.get(k) for k in ev.get("mechanics") or {}):
+        return False
+    if ev.get("stage") is not None and int((t or {}).get("stage") or 1) != int(ev["stage"]):
+        return False
+    if any(k in (m.get("gift_limits") or {}) for k in ev.get("drops_limits") or []):
+        return False
+    return not (ev.get("consumes") and ch is not None and has_piece(u, ch, ev.get("needs")))
 
 
 def snapshot(c, ch: dict) -> dict:
@@ -133,10 +141,12 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
     miss = []
     by_id = {t.get("id"): t for t in new_t}
     for tid, ev in (snap.get("evolves") or {}).items():  # só o que a ficha declarou, e só com a peça
-        if (ev.get("ready") or has_piece(u, after, ev.get("needs"))) and not evolved(u, by_id.get(tid), ev):
+        if (ev.get("ready") or has_piece(u, after, ev.get("needs"))) and not evolved(u, by_id.get(tid), ev, after):
             need = ", ".join(ev.get("mechanics") or {})
             miss.append(f"{tid} evolui em {ev.get('into')} (set name {ev.get('into')}{'; mechanics ' + need if need else ''}"
-                        f"{'; a peça ' + str(ev.get('needs')) + ' entra nele' if ev.get('needs') else ''})")
+                        f"{'; stage ' + str(ev['stage']) if ev.get('stage') is not None else ''}"
+                        f"{'; sai de gift_limits: ' + ', '.join(ev['drops_limits']) if ev.get('drops_limits') else ''}"
+                        f"{'; a peça ' + str(ev.get('needs')) + (' é sacrificada (op remove o traço dela)' if ev.get('consumes') else ' entra nele') if ev.get('needs') else ''})")
     for t in new_t:
         m = R.trait_mechanics(u, t)
         if m.get("learns_resistance") and t.get("id") in snap["resisted"] and \
@@ -180,7 +190,7 @@ def _on_piece(u, rep, rel: str, before: dict, after: dict) -> None:
     for t, ev in evolutions(u, before, "peca"):
         if not has_piece(u, before, ev.get("needs")) and has_piece(u, after, ev.get("needs")):
             now = next((x for x in (after.get("abilities") or {}).get("traits") or [] if isinstance(x, dict) and x.get("id") == t.get("id")), None)
-            if not evolved(u, now, ev):
+            if not evolved(u, now, ev, after):
                 need = ", ".join(ev.get("mechanics") or {})
                 rep.error("EVOLVE_ON_PIECE", f"{rel}: a peça {ev.get('needs')} chegou: {t.get('name')} evolui em {ev.get('into')} neste "
                                              f"turno (set name {ev.get('into')}{'; mechanics ' + need if need else ''}; a próxima "

@@ -261,6 +261,22 @@ class FestivalEvolvesTest(FestivalBase):
         self.play(**self.wake(more=[op("rules", "set", F(PC), "abilities.traits[id=sabio].name", "Rafael", reason="festival:E"),
                                     op("rules", "remove", F(PC), "abilities.traits[id=degenerado]", None, reason="festival:E")]))
 
+    def test_the_name_alone_is_not_the_evolution(self):
+        """TNS-20261114-01 (sonda do Codex): o nome certo passava com o Degenerado e o limite de antes na ficha."""
+        self.declare("predador", None)
+        self.declare("sabio", dict(self.RAFAEL, stage=2, consumes=True, drops_limits=["pensamento_literal"]))
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("rules", "append", F(PC), "abilities.traits", deep(self.PECA), reason="retcon:teste"),
+            op("rules", "set", F(PC), "abilities.traits[id=sabio].mechanics.gift_limits", {"pensamento_literal": "no Rafael"},
+               reason="retcon:teste")])
+        self.initiate()
+        name = op("rules", "set", F(PC), "abilities.traits[id=sabio].name", "Rafael", reason="festival:E")
+        self.assert_refused("FESTIVAL_INCOMPLETE", **self.wake(more=[name]))
+        self.play(**self.wake(more=[name, op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2, reason="festival:E"),
+                                    op("rules", "remove", F(PC), "abilities.traits[id=sabio].mechanics.gift_limits.pensamento_literal",
+                                       None, reason="festival:E"),
+                                    op("rules", "remove", F(PC), "abilities.traits[id=degenerado]", None, reason="festival:E")]))
+
     def test_gula_comes_with_the_piece(self):
         self.declare("predador", {"into": "Gula", "at": "peca", "needs": "fome", "mechanics": {"steals_above": True, "lends_power": True}})
         fome = {"id": "faminto", "kind": "dom", "name": "Faminto", "effect": "a fome", "mechanics": {"piece": "fome"}}

@@ -72,5 +72,5 @@ serve igual, depois de um parágrafo de "anteriormente".
    registro certo (vida · tensão · épico com decupagem); linhas 🎲 e ⚙️;
    consequência mecânica numa linha discreta; atributo 16+ aparece no
    cotidiano; feito NO rank da ficha; parar antes da decisão, fala ou
-   sentimento do PC; menu 3-5 + "Outra ação (descreva)".
+   sentimento do PC; menu 3-5 + 1 sem desmentir o gravado.
 8. Pendências `▶` do tick que o `apply` listar: no turno seguinte ou num turno `world.tick` (skill `rpg-world-tick`).

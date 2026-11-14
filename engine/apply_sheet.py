@@ -59,15 +59,31 @@ def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
 
     acting = [d.get("npc") for d in turn.get("npc_decisions") or []]
     acting += [w for e in turn.get("events") or [] for w in (e.get("actors") or []) + (e.get("witnesses") or [])]
+    seeing = {w for e in turn.get("events") or [] for w in e.get("witnesses") or [] if w not in (e.get("actors") or [])}
     for who in dict.fromkeys(filter(None, acting)):
         rel = f"entities/characters/{who}.json"
         was = asleep(originals.get(rel) if rel in originals else c.load(rel, {}))
         now = c.load(rel, {})
         auto = any(isinstance(x, dict) and x.get("id") == "automatico" for x in now.get("conditions") or [])
-        if was and asleep(now) and not auto:  # quem adormece neste turno age antes de dormir; no automático, o corpo age pelo assistente
+        # quem adormece neste turno age antes de dormir; no automático o corpo age pelo assistente, mas não assiste: o dono
+        # dormindo não vê nem ouve (TNS-20261114-01; o saber vem do relato, apply_memory._slept_through)
+        if was and asleep(now) and (not auto or who in seeing):
             rep.error("ASLEEP_ACTS", f"{who} dorme desde '{was.get('source') or '?'}' e age, vê ou decide neste turno: acorde-o no "
                                      f"lote (op remove {who} conditions[id=dormindo] --reason \"<o que o acordou>\") ou tire-o de "
                                      f"actors, witnesses e npc_decisions (rules/combat.json#conditions.dormindo)")
+
+
+def _check_sealed(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O ser preso num selo pensa e decide por dentro, mas não age nem assiste fora dele (rules/combat.json#conditions.selado;
+    o Veldora no Estômago, TNS-20261114-02). O turno que o liberta (op remove) o deixa agir."""
+    for who in dict.fromkeys(w for e in turn.get("events") or [] for w in (e.get("actors") or []) + (e.get("witnesses") or [])):
+        rel = c.character_path(who)
+        held = [x for x in (c.load(rel, {}) or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"]
+        if held:
+            rep.error("SEALED_ACTS", f"{who} está selado ('{held[0].get('source') or '?'}'{', dentro de ' + held[0]['inside'] if held[0].get('inside') else ''}): "
+                                     f"pensa e decide por dentro (npc), não age nem vê fora; liberte-o no lote (op remove {who} "
+                                     f"conditions[id=selado] --reason libertacao:<o que abriu>) ou tire-o de actors e witnesses "
+                                     f"(rules/combat.json#conditions.selado)")
 
 
 def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:
@@ -198,7 +214,13 @@ def _check_world_voice(c: Campaign, turn: dict, rep: Report, originals: dict) ->
         return {str(p.get("name")) for k in ("traits", "heritage") for p in ab.get(k) or [] if isinstance(p, dict) and p.get("name")}
 
     said = " ".join(str((e.get("world_voice") or {}).get("says") or "") for e in turn.get("events") or []).lower()
-    if miss := sorted(n for n in names(after) - names(before) if n.lower() not in said):
+    # a evolução sem nome novo também é aquisição: estágio que sobe ou limite da dádiva que cai (sonda do Codex,
+    # TNS-20261114-01); número que muda não é
+    old = {t.get("id"): t for t in (before.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
+    grown = {str(t.get("name")) for t in (after.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)
+             and t.get("id") in old and t.get("name") and (int(t.get("stage") or 1) > int(old[t["id"]].get("stage") or 1) or set(
+                 (old[t["id"]].get("mechanics") or {}).get("gift_limits") or {}) - set((t.get("mechanics") or {}).get("gift_limits") or {}))}
+    if miss := sorted(n for n in (names(after) - names(before)) | grown if n.lower() not in said):
         rep.error("WORLD_VOICE_MISSING", f"{rel}: {', '.join(miss)} adquirido sem o anúncio da Voz do Mundo: event … --extra "
                                          f"'{{\"world_voice\": {{\"says\": \"Confirmado. {miss[0]} adquirido.\", \"heard_by\": "
                                          f"[\"{c.meta.get('player_character')}\"]}}}}', com o says na prosa "
