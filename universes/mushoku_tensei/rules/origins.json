@@ -554,14 +554,14 @@
       "refused": "npc_decisions[].refused = [{basis, what}]; basis: limite:<id de mechanics.gift_limits>, barreira:<E…|@n> (a barreira gravada no estado) ou resposta (o não é o fato perguntado, não uma falha). Cada palavra de refusal_words na prosa pede uma entrada, ou o apply recusa (PATRON_GIFT_REFUSAL)",
       "voice": {
         "source": "rpg_adaptation, decisão do autor 2026-11-11 (don_asura T000006–T000040: o Sábio tinha corpo em cena pela régua do 'presente' e falou em 1 de 18 turnos; o do cânone, wiki 'Great Sage', é voz interna e proativa)",
-        "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante, e nunca num lugar (SAGE_BODY)",
+        "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante, e nunca num lugar (SAGE_BODY); a Voz do Mundo não é ele: é o anúncio impessoal do que ele terminou",
         "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo."],
         "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; «Pergunta: … Sim / Não» quando há algo a adquirir, devorar ou integrar (vira opção do menu); «Sugestão:» o caminho mais eficiente, inclusive o frio; o menu não traz «Pedir ao Sábio» o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo («Energia insuficiente para a evolução»). Na cena íntima, cala",
         "cues": {
           "novo": "gente nova em cena, ainda não analisada: «Análise concluída:» mana, emoção e intenção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
           "objeto": "objeto novo com o PC: «Análise concluída:» material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
           "pista": "pista de mistério que a análise dele cobre e ninguém achou: «Análise concluída:» a revelação (grave found no quadro do fio)",
-          "tecnica": "técnica ou magia vista: «Informe:» adquirida",
+          "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois («Informe:» o que agora dá para fazer); sem ela, «Informe:» adquirida",
           "dano": "o PC levou dano: «Informe:» o que o feriu",
           "hostil": "intenção hostil de quem está em cena: «Informe:» o aviso",
           "luta": "luta começando: previsão e o melhor caminho («Sugestão:»)", "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: «Pergunta: devorar? Sim / Não» (vira opção do menu)"

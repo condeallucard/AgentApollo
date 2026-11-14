@@ -176,6 +176,30 @@ def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict)
                                             f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
 
 
+def _check_world_voice(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
+    """O PC com o poder que traz a Voz do Mundo (mechanics.world_voice): o que ele adquire (traço ou heritage novo) a Voz
+    anuncia no mesmo turno, no instante em que o trabalho do assistente termina (rules/combat.json#outside_powers.world_voice;
+    glossário oficial de Tensura, 世界の言葉; decisão do autor de 13/11)."""
+    from .outside_powers import trait_with
+
+    rel = f"entities/characters/{c.meta.get('player_character') or ''}.json"
+    before, after = originals.get(rel), c.load(rel, {}) or {}
+    if not isinstance(before, dict) or not trait_with(c.universe, after, "world_voice")[0] \
+            or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
+        return
+
+    def names(ch: dict) -> set:
+        ab = ch.get("abilities") or {}
+        return {str(p.get("name")) for k in ("traits", "heritage") for p in ab.get(k) or [] if isinstance(p, dict) and p.get("name")}
+
+    said = " ".join(str((e.get("world_voice") or {}).get("says") or "") for e in turn.get("events") or []).lower()
+    if miss := sorted(n for n in names(after) - names(before) if n.lower() not in said):
+        rep.error("WORLD_VOICE_MISSING", f"{rel}: {', '.join(miss)} adquirido sem o anúncio da Voz do Mundo: event … --extra "
+                                         f"'{{\"world_voice\": {{\"says\": \"Confirmado. {miss[0]} adquirido.\", \"heard_by\": "
+                                         f"[\"{c.meta.get('player_character')}\"]}}}}', com o says na prosa "
+                                         f"(rules/combat.json#outside_powers.world_voice)")
+
+
 def _check_absorption(c: Campaign, turn: dict, rep: Report) -> None:
     """Absorção (rules/origins.json#origins.heritage.absorption): inc em stats.mana.current com reason 'absorcao:<traço>',
     só com traço mana_absorb; o dia (relógio) não passa de um descanso leve × mana máxima."""

@@ -18,6 +18,32 @@ MEMORY_KEYS = ("kind", "text", "importance", "status", "related", "events", "tag
 
 
 # ---------------------------------------------------------------- eventos
+def _world_voice(c: Campaign, turn: dict, rep: Report, i: int, ev: dict) -> list[str]:
+    """Anúncio da Voz do Mundo no evento (rules/combat.json#outside_powers.world_voice): só com o poder que a traz, dito
+    na prosa como está, e quem a ouve (heard_by) ganha o saber do anúncio. Devolve os ouvintes."""
+    from .outside_powers import trait_with
+
+    vo = ev.get("world_voice")
+    if vo is None:
+        return []
+    rule = "rules/combat.json#outside_powers.world_voice"
+    heard = vo.get("heard_by") if isinstance(vo, dict) else None
+    if not isinstance(vo, dict) or not str(vo.get("says") or "").strip() or not isinstance(heard, list) or not heard:
+        rep.error("SCHEMA", f"evento {i}: world_voice = {{\"says\": \"<o anúncio>\", \"heard_by\": [ids]}} ({rule})")
+        return []
+    if not any(trait_with(c.universe, c.character(a), "world_voice")[0] for a in ev.get("actors") or []):
+        rep.error("WORLD_VOICE_NONE", f"evento {i}: a Voz do Mundo não existe neste mundo (SM §39 erro 20); só anuncia o feito de "
+                                      f"quem tem o poder que a traz (traço com mechanics.world_voice em actors) ({rule})")
+        return []
+    if vo["says"].strip() not in (turn.get("narrative") or ""):
+        rep.error("WORLD_VOICE_UNSAID", f"evento {i}: o anúncio «{vo['says'].strip()}» vai na prosa como está, impessoal, sem o "
+                                        f"nome nem os rótulos do assistente ({rule})")
+    if bad := [h for h in heard if c.character(h) is None]:
+        rep.error("REF", f"evento {i}: world_voice.heard_by sem ficha: {', '.join(bad)}")
+        return []
+    return heard
+
+
 def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
     ids = []
     rel = f"events/{turn['session']}.json"
@@ -68,6 +94,10 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         auto = ev.pop("auto_knowledge", True)
         data["events"].append(ev)
         ids.append(eid)
+        for who in _world_voice(c, turn, rep, i, ev):  # quem ouviu a Voz sabe o anúncio, não o cálculo de quem o pediu
+            turn.setdefault("_auto_knowledge", []).append({
+                "holder": who, "item": {"belief": f"A Voz do Mundo anunciou: «{ev['world_voice']['says']}»", "about": ev["actors"],
+                                        "source": "magic", "event": eid, "confidence": "high"}})  # ouviu por dentro, não viu
         if auto:
             present = [w for w in dict.fromkeys(ev["witnesses"] + ev["actors"]) if c.character(w) is not None]
             if ev.get("type") == "retcon":

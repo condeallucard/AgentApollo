@@ -40,7 +40,7 @@ from .apply_npc import (_appeared_before, _check_arrivals, _check_schedule_reach
                         _last_unmarked_npc, check_npc_shape,
                         _offstage_line)
 from .apply_rolls import _check_roll_refs, _check_rolls
-from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
+from .apply_sheet import (_check_absorption, _check_asleep, _check_blessing_stage, _check_world_voice, _check_attitude_review, _check_attitude_steps, _check_bond_review, _check_intimate_kept, _check_intimate_review, _check_bond_steps, _mark_traits, _check_death_saves, _check_guild_promotion,
                           _check_heritage_release, _check_marriages, _check_patron_hidden, _check_place_names, _check_promotion,
                           _check_race_and_venue,
                           _check_release_unlock, _check_training, _rank_or_none)
@@ -57,7 +57,7 @@ TURN_RECORD = ("state_changes", "knowledge_changes", "events", "facts", "rumors"
 PIECE_KEYS = {
     "events": ("type", "summary", "public_summary", "actors", "witnesses", "location", "importance", "offscreen", "faction",
                "hostile_to", "cause", "creature_rank", "domain", "fulfills", "feat", "feat_rank", "arc_milestone", "echo_of",
-               "echo_kind", "reward_of", "reward", "blessing", "happened", "auto_knowledge", "day", "minute"),
+               "echo_kind", "reward_of", "reward", "blessing", "world_voice", "happened", "auto_knowledge", "day", "minute"),
     "facts": ("statement", "about", "tags", "secret", "by", "domain", "retract", "reason", "oracle_of"),
     "rumors": ("statement", "origin", "about", "accurate", "about_event", "started_day", "reach", "rumor", "as", "as_why",
                "fame_settled", "retract", "reason", "weight"),
@@ -222,6 +222,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_absorption(c, turn, rep)
     _check_patron_hidden(c, turn, rep)
     _check_blessing_stage(c, turn, rep, original_docs)
+    _check_world_voice(c, turn, rep, original_docs)
     _check_fame_and_devotion(c, turn, rep, original_docs)
     _check_treasury(c, turn, rep, original_docs)
     _check_population(c, turn, rep, original_docs)

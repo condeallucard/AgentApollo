@@ -770,6 +770,12 @@ só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 testemunhas aprendem), ou `"auto_knowledge": false`. No evento `retcon` o
 `summary` é da mesa: só o `public_summary` vira saber, e só de quem o lote não
 regrava com `know`; sem ele, ninguém aprende (`RETCON_KNOWLEDGE`).
+Voz do Mundo (só com traço `mechanics.world_voice` em `actors`, senão
+`WORLD_VOICE_NONE`; `rules/combat.json#outside_powers.world_voice`):
+`"world_voice": {"says": "Confirmado. … adquirido.", "heard_by": [ids]}`; o
+`says` vai na prosa como está (`WORLD_VOICE_UNSAID`) e cada `heard_by` aprende
+o anúncio (`magic`, com o evento). Traço ou heritage novo do portador sem esse
+anúncio no turno: `WORLD_VOICE_MISSING`.
 Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). Evento
 com `public_summary` do PC, importância ≥ 7 e `feat` em branco dá `FEAT_UNMARKED`
 (`apply`, `validate`) até a resposta: `true` com `feat_rank`, ou `false` (não foi

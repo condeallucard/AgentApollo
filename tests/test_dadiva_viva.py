@@ -203,6 +203,49 @@ class SageAnalysisTest(SageVoiceTest):
         self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["pista"], ["thread_poco:R1"])
 
 
+class WorldVoiceTest(GiftBase):
+    """Leva C (decisão do autor de 13/11): o assistente trabalha, a Voz do Mundo anuncia quando ele termina, e ele explica.
+    Canal próprio, só com o poder que a traz (rules/combat.json#outside_powers.world_voice)."""
+
+    POWER = {"name": "Magia Mental", "discipline": "heranca", "stage": "total", "effect": "e", "anchor": "dom"}
+
+    def voice(self, says="Confirmado. Magia Mental adquirida.", heard=(PC,)):
+        return {"type": "social", "summary": "Ana adquire Magia Mental", "actors": [PC], "location": "loc_vila",
+                "importance": 4, "world_voice": {"says": says, "heard_by": list(heard)}}
+
+    def bring_the_voice(self):
+        self.play(intent={"type": "creation.npc"},
+                  state_changes=[op("gm", "set", PCF, "abilities.traits[id=dom].mechanics.world_voice", True)])
+
+    def learn(self, **fields):
+        return dict(intent={"type": "social.patron"}, state_changes=[op("rules", "set", PCF, "abilities.heritage", [self.POWER])],
+                    **fields)
+
+    def test_no_voice_without_the_power(self):
+        """gm/canon_and_sources.md: nunca Voz do Mundo de outro cenário (SM §39 erro 20)."""
+        self.assert_refused("WORLD_VOICE_NONE", events=[self.voice()], narrative="«Confirmado. Magia Mental adquirida.»")
+        self.play(**self.learn(narrative="Informe: Magia Mental adquirida."))  # sem a Voz, o assistente anuncia
+
+    def test_what_he_learns_the_voice_announces(self):
+        self.bring_the_voice()
+        self.assert_refused("WORLD_VOICE_MISSING", **self.learn(narrative="Informe: Magia Mental adquirida."))
+        self.assert_refused("WORLD_VOICE_UNSAID", **self.learn(events=[self.voice()], narrative="Ele aprende."))
+        self.play(**self.learn(events=[self.voice()], narrative="«Confirmado. Magia Mental adquirida.»\n\n"
+                                                                "Informe: agora dá para falar mente a mente com quem ele vê."))
+        beliefs = [k["belief"] for k in self.reopen().load(f"knowledge/{PC}.json")["items"]]
+        self.assertIn("A Voz do Mundo anunciou: «Confirmado. Magia Mental adquirida.»", beliefs)
+
+    def test_who_hears_learns_the_announcement_only(self):
+        self.bring_the_voice()
+        self.play(**self.learn(events=[self.voice(heard=(PC, "npc_bruno"))],
+                               narrative="«Confirmado. Magia Mental adquirida.»"))
+        c = self.reopen()
+        bruno = [k["belief"] for k in c.load("knowledge/npc_bruno.json")["items"]]
+        self.assertIn("A Voz do Mundo anunciou: «Confirmado. Magia Mental adquirida.»", bruno)
+        carla = [k["belief"] for k in (c.load("knowledge/npc_carla.json", {}) or {}).get("items") or []]
+        self.assertFalse([b for b in carla if "Voz do Mundo" in b])
+
+
 class NoGiftTest(SandboxCase):
     def test_without_gift_nothing_changes(self):
         c = self.reopen()
