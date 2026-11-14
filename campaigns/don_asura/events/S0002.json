@@ -2396,6 +2396,136 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes do sino, a Mila acorda o príncipe do jeito dela: cheira o corpo dele, usa a boca, monta sobre ele de uniforme aberto ao lado da Clara adormecida e diz baixinho que dormiu na cama dele antes de ele voltar, que cheira as camisas dele e que quer ficar trancada com ele; chega duas vezes, mordendo o pulso",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000194",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao sino, a Clara acorda, beija o príncipe e vai à copa quando a Mila manda. A Mila veste o príncipe e traz o desjejum da Dora com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela, o cartão da Solange e a notícia de que o arauto leu o édito na copa",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000195",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_dora"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "offscreen": true,
+      "fulfills": "SCH0013",
+      "importance": 6,
+      "id": "E000196",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A Dora manda ao príncipe o desjejum pela Mila, com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela",
+      "witnesses": [],
+      "actors": [
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000197",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A Solange manda do Salão das Camélias um cartão à porta da ala: a sala de cima pronta, vinho, banho e o que a nobreza conta quando bebe, sem pressa. O mensageiro não espera resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_solange"
+      ],
+      "location": "loc_salao_camelias",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000198",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da sala do conselho, a Lady Cordelia Purplebull espera o herdeiro por ordem do pai, faz a reverência ensaiada e diz que o pai já está lá dentro; os olhos demoram nele mais do que o ensaio pede",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000199",
+      "turn": "T000130",
+      "day": 162009,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

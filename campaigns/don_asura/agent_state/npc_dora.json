@@ -10,26 +10,23 @@
   ],
   "plan": null,
   "intentions": [
-    "Chamar quando quiser",
-    "Não perder a cozinha"
+    "acender a cozinha antes do sino, para quando ele vier"
   ],
-  "mood": "pode chamar quando quiser, a cozinha no fogo",
+  "mood": "mandou o pão quente e o recado; a cozinha acesa antes do sino",
   "trajectory": {
     "procura": "o príncipe à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
     "evita": "que ele recuse comida",
     "oferece": "comida, a melhor de Ars, e o calor da cozinha"
   },
   "last_appearance_turn": "T000056",
-  "wants_checked": 162002,
+  "wants_checked": 162009,
   "next_initiative": {
-    "day": 162004
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000056",
-    "decision": "Ouve que pode chamar quando quiser. Aceita, ri, ajeita a gola dele e fica na cozinha. Não vai atrás.",
-    "uses_knowledge": [
-      "K0297"
-    ]
+    "turn": "T000130",
+    "decision": "Manda o desjejum do príncipe pela Mila e o recado: a cozinha acende antes do sino, quando ele quiser comer da mão dela",
+    "uses_knowledge": []
   },
   "static_decisions": 0
 }

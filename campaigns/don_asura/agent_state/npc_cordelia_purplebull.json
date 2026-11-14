@@ -16,26 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "Aguentar o pai",
-    "Ainda não sabe o que quer"
+    "aparecer onde o herdeiro está, por ordem do pai",
+    "descobrir o que ela mesma quer"
   ],
-  "mood": "o pai contou a recusa do trono",
+  "mood": "à porta do conselho por ordem do pai; olhou mais do que devia e não sabe por quê",
   "trajectory": {
     "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
     "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
   },
-  "wants_checked": 162007,
+  "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Ouve do pai que o herdeiro não toma o trono com o rei vivo. Não sai de onde está. Ainda não sabe se quer o noivado.",
-    "uses_knowledge": [
-      "K0186"
-    ]
+    "turn": "T000130",
+    "decision": "Por ordem do pai, espera o herdeiro à porta do conselho, vestida e ensaiada; faz a reverência e diz que o pai está lá dentro; o olhar demora nele mais do que o ensaio",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000028",
+  "last_appearance_turn": "T000130",
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   }
 }

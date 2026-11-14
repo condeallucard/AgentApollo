@@ -20,6 +20,25 @@
         "day": 162002,
         "turn": "T000051"
       }
+    },
+    {
+      "belief": "A Solange manda do Salão das Camélias um cartão à porta da ala: a sala de cima pronta, vinho, banho e o que a nobreza conta quando bebe, sem pressa. O mensageiro não espera resposta",
+      "about": [
+        "npc_solange"
+      ],
+      "source": "witnessed",
+      "event": "E000198",
+      "confidence": "high",
+      "id": "K0674",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
     }
   ]
 }

@@ -260,6 +260,27 @@
         "day": 162009,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Ao sino, a Clara acorda, beija o príncipe e vai à copa quando a Mila manda. A Mila veste o príncipe e traz o desjejum da Dora com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela, o cartão da Solange e a notícia de que o arauto leu o édito na copa",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0668",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
     }
   ]
 }

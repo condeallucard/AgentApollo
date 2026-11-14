@@ -65,6 +65,26 @@
         "day": 162007,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "No corredor da sala do conselho, a Lady Cordelia Purplebull espera o herdeiro por ordem do pai, faz a reverência ensaiada e diz que o pai já está lá dentro; os olhos demoram nele mais do que o ensaio pede",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000199",
+      "confidence": "high",
+      "id": "K0676",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
     }
   ]
 }

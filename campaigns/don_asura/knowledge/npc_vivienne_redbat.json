@@ -501,6 +501,25 @@
         "day": 162008,
         "turn": "T000122"
       }
+    },
+    {
+      "belief": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000196",
+      "confidence": "high",
+      "id": "K0669",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
     }
   ]
 }

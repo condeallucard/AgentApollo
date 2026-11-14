@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "ficar na cama dele até o sino"
+    "a vela da noite onde ele vai olhar"
   ],
-  "mood": "dormindo no peito dele; ficou até o sino, como pediu",
+  "mood": "ficou até o sino; a boca dele ainda na dela; à copa",
   "trajectory": {
     "procura": "o olhar do príncipe e as noites dele: a vela posta onde ele a vê, na cama dele",
     "evita": "ser vista por outro que não ele",
@@ -29,14 +29,14 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000129",
-    "decision": "Dorme no peito dele a noite inteira, a mão sobre o coração dele",
+    "turn": "T000130",
+    "decision": "Acorda ao sino, cora ao ver a Mila, beija o príncipe e vai à copa sem barulho",
     "uses_knowledge": [
-      "K0650"
+      "K0656"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000129",
+  "last_appearance_turn": "T000130",
   "stance_vs_pc": {
     "line": "teme",
     "text": "ser vista por outro homem que não o príncipe",

@@ -358,7 +358,12 @@
       "delivered": [
         "loc_palacio_de_prata",
         "loc_ars"
-      ]
+      ],
+      "fame_settled": {
+        "day": 162009,
+        "turn": "T000130",
+        "reason": "renome 98 em Ars: o corredor que parou diante da aura confirma a fama que ele já tem, sem subir a escala"
+      }
     },
     {
       "id": "R0009",

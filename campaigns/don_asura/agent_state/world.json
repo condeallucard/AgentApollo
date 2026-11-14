@@ -198,7 +198,7 @@
       "id": "SCH0012",
       "day": 162009,
       "description": "O Erik volta aos jardins em terraço para treinar com o primo, como disse",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -209,13 +209,14 @@
         "importance": 4
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     },
     {
       "id": "SCH0013",
       "day": 162009,
       "description": "Édito do rei: quem puser a mão em criada da Ala do Herdeiro responde à Coroa",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "faction",
         "location": "loc_palacio_de_prata",
@@ -224,13 +225,14 @@
         ],
         "importance": 5
       },
-      "at": "manhã"
+      "at": "manhã",
+      "fulfilled_by": "E000196"
     },
     {
       "id": "SCH0014",
       "day": 162009,
       "description": "Conselho do rei; a cadeira à direita do rei, a do herdeiro, oferecida ao Don",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -241,7 +243,8 @@
         "importance": 6
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     },
     {
       "id": "SCH0015",
@@ -311,14 +314,14 @@
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 23,
-    "violence": 8,
-    "tragedy": 15,
-    "desire_price": 12,
-    "poverty": 10,
-    "crime": 24,
-    "prejudice": 20,
-    "sickness": 16,
+    "slavery": 24,
+    "violence": 9,
+    "tragedy": 16,
+    "desire_price": 13,
+    "poverty": 11,
+    "crime": 25,
+    "prejudice": 21,
+    "sickness": 17,
     "ecchi": 0
   },
   "theme_skips": {
@@ -336,7 +339,7 @@
   "theme_due": [],
   "theme_face": {
     "ecchi": 3,
-    "crime": 7,
+    "crime": 1,
     "prejudice": 3
   },
   "fame_draw_last": {

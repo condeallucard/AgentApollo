@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "acordar o príncipe do jeito que ele mandar"
+    "pôr a ala em ordem para o príncipe e para quem ele levar"
   ],
-  "mood": "de cabelo solto e o uniforme aberto sobre ele, a Clara dormindo ao lado; esperando a ordem dele",
+  "mood": "acordou o príncipe do jeito dela; vestiu-o ela mesma; o último botão aberto",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -29,12 +29,12 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000129",
-    "decision": "Entra antes do sino como disse; vê a Clara e não a acorda; solta o cabelo, cheira o pescoço dele, abre o uniforme e mostra o peito; põe a mão nele e pergunta como ele quer ser acordado, para obedecer",
+    "turn": "T000130",
+    "decision": "Faz do jeito dela: o cheiro dele primeiro, a boca, depois por cima, calada para não acordar a Clara, dizendo o que guardou e que quer ficar trancada com ele; ao sino, põe a ala em ordem, veste o príncipe e entrega o que chegou",
     "uses_knowledge": [
-      "K0638"
+      "K0658"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000129"
+  "last_appearance_turn": "T000130"
 }

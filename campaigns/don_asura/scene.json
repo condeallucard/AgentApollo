@@ -1,31 +1,30 @@
 {
-  "location": "loc_ala_herdeiro",
-  "time_label": "madrugada do dia 10",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 10",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_clara",
-    "npc_mila"
+    "npc_cordelia_purplebull"
   ],
-  "situation": "Madrugada do dia 10, quarto do príncipe, antes do sino. A Clara dorme nua no peito do Don. A Mila entrou com a lamparina, de cabelo solto, o uniforme aberto até a cintura, ajoelhada na beira da cama com a mão no peito dele; perguntou como ele quer ser acordado.",
+  "situation": "Manhã do dia 10, corredor da sala do conselho, à porta. A Cordelia Purplebull, posta ali pelo pai, fez a reverência ensaiada e disse que o pai já está lá dentro; os olhos ficaram nele mais do que o ensaio pede. Atrás da porta, anunciam que o rei vai entrar. A cadeira à direita espera o Don.",
   "recent": [
-    "Don leva a Clara para a cama, promete descobrir com ela o que ninguém viu, e chupa os seios dela para ver se ela chega só com isso",
     "Don devolve o beijo, diz que gosta de mulheres carinhosas e obcecadas por ele; desce do peito ao ventre e faz oral olhando nos olhos dela, dizendo que gosta quando a mulher tem vários orgasmos com ele",
     "Don deixa a Clara conduzir, sentada sobre ele, para vê-la inteira à luz",
     "Don segura a Clara pelo peito e pelos quadris e leva o ritmo para ver quantas mais ela tem; pergunta se ela quer que ele termine nos seios ou na boca, e termina onde ela escolhe",
-    "Don deixa a Clara dormir com ele e o tempo passa para o outro dia"
+    "Don deixa a Clara dormir com ele e o tempo passa para o outro dia",
+    "Don deixa a Mila acordá-lo do jeito dela e o tempo pula até o conselho"
   ],
-  "last_image": "Ao lado, a Clara continua dormindo.",
+  "last_image": "Atrás da porta, uma voz anuncia que o rei vai entrar.",
   "pending_menu": {
     "options": [
-      "Puxar a Mila para a cama, ali mesmo, sem acordar a Clara.",
-      "Mandar a Mila fazer como ela quiser, do jeito dela, e ver o que ela faz.",
-      "Acordar a Clara com um beijo e deixar as duas à luz da lamparina.",
-      "Agradecer à Mila, mandá-la fechar o uniforme e se aprontar para o conselho."
+      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+      "Perguntar à Cordelia, antes de entrar, o que ela faz ali sem o pai mandar.",
+      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
+      "Entrar no conselho sem parar e deixar a Cordelia para depois."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000129"
+    "served_turn": "T000130"
   },
   "pending_question": null,
-  "updated_turn": "T000129"
+  "updated_turn": "T000130"
 }

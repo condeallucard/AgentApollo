@@ -10,24 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "Esperar sem pressa"
+    "esperar o príncipe no salão sem correr atrás dele"
   ],
-  "mood": "a sala de cima pronta, e ninguém levou o nome",
+  "mood": "o cartão foi; agora espera, sem pressa",
   "trajectory": {
     "procura": "o príncipe: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
     "evita": "pressa: quem corre paga mais",
     "oferece": "o salão, o vinho e os segredos da nobreza"
   },
-  "wants_checked": 162002,
+  "wants_checked": 162009,
   "next_initiative": {
-    "day": 162006
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000051",
-    "decision": "Manda preparar a sala de cima do salão e não manda recado ao palácio. Nada disso chega ao príncipe.",
-    "uses_knowledge": [
-      "K0211"
-    ]
+    "turn": "T000130",
+    "decision": "Manda um cartão à Ala do Herdeiro: a sala de cima pronta, vinho, banho e os segredos da nobreza, sem pressa e sem esperar resposta",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000051"

@@ -1182,6 +1182,66 @@
         "day": 162009,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Antes do sino, a Mila acorda o príncipe do jeito dela: cheira o corpo dele, usa a boca, monta sobre ele de uniforme aberto ao lado da Clara adormecida e diz baixinho que dormiu na cama dele antes de ele voltar, que cheira as camisas dele e que quer ficar trancada com ele; chega duas vezes, mordendo o pulso",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000194",
+      "confidence": "high",
+      "id": "K0665",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "Ao sino, a Clara acorda, beija o príncipe e vai à copa quando a Mila manda. A Mila veste o príncipe e traz o desjejum da Dora com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela, o cartão da Solange e a notícia de que o arauto leu o édito na copa",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000195",
+      "confidence": "high",
+      "id": "K0667",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
+    },
+    {
+      "belief": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000196",
+      "confidence": "high",
+      "id": "K0670",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000130"
+      }
     }
   ]
 }

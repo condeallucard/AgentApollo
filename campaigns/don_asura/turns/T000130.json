@@ -1,0 +1,314 @@
+{
+  "turn": "T000130",
+  "session": "S0002",
+  "base_revision": 125,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 270
+  },
+  "player_input": "Opção 2: Mandar a Mila fazer como ela quiser, do jeito dela, e ver o que ela faz. — Deixar Mila fazer do jeito que ela quer. O GM pode dar skip até o conselho.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don deixa a Mila acordá-lo do jeito dela e o tempo pula até o conselho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Mila o acorda pelo cheiro e pela boca e o toma por cima, calada ao lado da Clara, dizendo o que guardou; chega duas vezes. Ao sino, manda a Clara à copa, veste o príncipe e traz o desjejum da Dora com o recado dela, o cartão da Solange e a notícia do édito. No corredor do conselho, a Cordelia espera por ordem do pai",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Faz do jeito dela: o cheiro dele primeiro, a boca, depois por cima, calada para não acordar a Clara, dizendo o que guardou e que quer ficar trancada com ele; ao sino, põe a ala em ordem, veste o príncipe e entrega o que chegou",
+      "uses_knowledge": [
+        "K0658"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acordou o príncipe do jeito dela; vestiu-o ela mesma; o último botão aberto",
+        "intentions": [
+          "pôr a ala em ordem para o príncipe e para quem ele levar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Acorda ao sino, cora ao ver a Mila, beija o príncipe e vai à copa sem barulho",
+      "uses_knowledge": [
+        "K0656"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ficou até o sino; a boca dele ainda na dela; à copa",
+        "intentions": [
+          "a vela da noite onde ele vai olhar"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Manda o desjejum do príncipe pela Mila e o recado: a cozinha acende antes do sino, quando ele quiser comer da mão dela",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "mandou o pão quente e o recado; a cozinha acesa antes do sino",
+        "intentions": [
+          "acender a cozinha antes do sino, para quando ele vier"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_solange",
+      "decision": "Manda um cartão à Ala do Herdeiro: a sala de cima pronta, vinho, banho e os segredos da nobreza, sem pressa e sem esperar resposta",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o cartão foi; agora espera, sem pressa",
+        "intentions": [
+          "esperar o príncipe no salão sem correr atrás dele"
+        ]
+      },
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Por ordem do pai, espera o herdeiro à porta do conselho, vestida e ensaiada; faz a reverência e diz que o pai está lá dentro; o olhar demora nele mais do que o ensaio",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "à porta do conselho por ordem do pai; olhou mais do que devia e não sabe por quê",
+        "intentions": [
+          "aparecer onde o herdeiro está, por ordem do pai",
+          "descobrir o que ela mesma quer"
+        ]
+      },
+      "perceived": [
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 6000,
+      "reason": "descanso da noite: mana cheia"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "vai ao conselho"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0008",
+      "fame_settled": "renome 98 em Ars: o corredor que parou diante da aura confirma a fama que ele já tem, sem subir a escala"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Antes do sino, a Mila acorda o príncipe do jeito dela: cheira o corpo dele, usa a boca, monta sobre ele de uniforme aberto ao lado da Clara adormecida e diz baixinho que dormiu na cama dele antes de ele voltar, que cheira as camisas dele e que quer ficar trancada com ele; chega duas vezes, mordendo o pulso",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Ao sino, a Clara acorda, beija o príncipe e vai à copa quando a Mila manda. A Mila veste o príncipe e traz o desjejum da Dora com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela, o cartão da Solange e a notícia de que o arauto leu o édito na copa",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "faction",
+      "summary": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_mila",
+        "npc_dora"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "Ao sino, o arauto do rei lê o édito na copa da Ala do Herdeiro e nos pátios do palácio: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A Vivienne ouve de uniforme e ri",
+      "offscreen": true,
+      "fulfills": "SCH0013",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "A Dora manda ao príncipe o desjejum pela Mila, com o recado de que a cozinha acende antes do sino quando ele quiser comer da mão dela",
+      "witnesses": [],
+      "actors": [
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "A Solange manda do Salão das Camélias um cartão à porta da ala: a sala de cima pronta, vinho, banho e o que a nobreza conta quando bebe, sem pressa. O mensageiro não espera resposta",
+      "witnesses": [],
+      "actors": [
+        "npc_solange"
+      ],
+      "location": "loc_salao_camelias",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da sala do conselho, a Lady Cordelia Purplebull espera o herdeiro por ordem do pai, faz a reverência ensaiada e diz que o pai já está lá dentro; os olhos demoram nele mais do que o ensaio pede",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_cordelia_purplebull"
+    ],
+    "location": "loc_palacio_de_prata",
+    "situation": "Manhã do dia 10, corredor da sala do conselho, à porta. A Cordelia Purplebull, posta ali pelo pai, fez a reverência ensaiada e disse que o pai já está lá dentro; os olhos ficaram nele mais do que o ensaio pede. Atrás da porta, anunciam que o rei vai entrar. A cadeira à direita espera o Don."
+  },
+  "menu": {
+    "options": [
+      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+      "Perguntar à Cordelia, antes de entrar, o que ela faz ali sem o pai mandar.",
+      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
+      "Entrar no conselho sem parar e deixar a Cordelia para depois."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palácio de Prata, corredor da sala do conselho · 🕰️ Dia 10 da primavera de K450, manhã · 📅 Conselho do rei, a cadeira à direita do Don (agora) · O Erik nos jardins em terraço (manhã)\n\n— Do seu jeito — diz o Don.\n\nA Mila sorri pela primeira vez desde que entrou. Não diz obrigado. Puxa o lençol do lado dele, devagar, para não mexer na Clara, e desce.\n\nO jeito dela começa pelo cheiro. Percorre o corpo dele com o rosto antes da boca: o pescoço, o peito, a barriga, respirando fundo em cada lugar, de olhos fechados, como quem confere a roupa que recolheu. Só depois vem a boca, quente e sem pressa, até ele estar acordado de todo. Então ela sobe, ajoelhada sobre ele, o uniforme aberto caindo dos ombros, o peito pesado balançando à luz baixa da lamparina, a pele clara do ventre firme aparecendo entre as abas da lã, e o toma inteiro de uma vez, sem som. A Clara dorme a um palmo dos dois.\n\nA Mila não fecha os olhos. Move-se devagar, firme, as mãos espalmadas no peito dele, e diz baixinho, rente ao rosto dele, o que guardou desde o inverno: que dormiu na cama dele antes de ele voltar, que cheira as camisas dele antes de lavar, que quer ficar trancada com ele num quarto sem chave nenhuma além da dela. Quando chega, morde o próprio pulso para não acordar ninguém, o corpo inteiro tremendo, o cabelo negro solto cobrindo os dois. Chega mais uma vez antes de ele chegar também, e só então para, a testa encostada na dele, ofegante.\n\n— Bom dia, Alteza — diz, no ouvido dele.\n\nO sino da primeira hora toca longe. A Clara acorda com ele, vê a Mila, cora até as orelhas e esconde o rosto no peito do príncipe. A Mila já está de pé, abotoando o uniforme até a gola, menos o último botão.\n\n— A copa precisa de você ao sino — diz à Clara, exata, sem nenhuma dureza.\n\nA Clara beija o Don na boca, rápido, recolhe a camisola do chão e sai sem barulho, como entrou.\n\nA Mila veste o príncipe ela mesma. Escolhe a roupa, as cores da casa para o conselho, e antes de passar a camisa pela cabeça dele a aperta contra o rosto um instante. Pela janela, lá embaixo, a rua da ala acorda: a loja de panos abre as portas, e na lousa da entrada o preço vem escrito duas vezes, o de todo mundo e o dobro, para mestiço de demônio. Depois a Mila entra com a bandeja.\n\n— A Dora mandou. — Pão quente, mel, ovos, a carne fria da véspera. — Disse que a cozinha acende antes do sino, quando o senhor quiser comer da mão dela.\n\nAo lado do prato, um cartão dobrado, cheirando a flor branca, com uma camélia desenhada em tinta.\n\n— Chegou na porta da ala com o dia — diz a Mila. — Do Salão das Camélias. O mensageiro não esperou resposta.\n\nNo cartão, uma letra bonita, inclinada: *A sala de cima está pronta, Alteza. Tem vinho, tem banho e tem o que a nobreza conta quando bebe. Sem pressa. — Solange.*\n\n— E o arauto leu o édito na copa, ao sino — continua a Mila, recolhendo o prato. — Quem puser a mão em criada da Ala do Herdeiro responde à Coroa. A ruiva estava lá, de uniforme. Riu.\n\nNo pátio, os sinos do conselho chamam. O Don atravessa a ala, os corredores, a escadaria da ala do rei. A guarda da porta do conselho se endireita quando ele aparece, e ninguém respira alto.\n\nNo corredor, a poucos passos da porta, está a Lady Cordelia Purplebull. Vestido rosa-pálido, os cachos castanho-dourados arrumados um a um, a boca pequena pintada. Faz a reverência ensaiada, perfeita, o decote baixo na medida que o pai mandou.\n\n— Alteza. — O sorriso também é o ensaiado. — Meu pai já está lá dentro.\n\nMas os olhos castanho-mel, quando sobem, demoram nele um instante a mais do que o ensaio pede, e ela não sabe o que fazer com as mãos.\n\nAtrás da porta, uma voz anuncia que o rei vai entrar.\n\n1. Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.\n2. Perguntar à Cordelia, antes de entrar, o que ela faz ali sem o pai mandar.\n3. Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.\n4. Entrar no conselho sem parar e deixar a Cordelia para depois.\n5. Outra ação (descreva)",
+  "skip_requested": "Deixar Mila fazer do jeito que ela quer. O GM pode dar skip até o conselho.",
+  "exposed": [
+    "npc_mila"
+  ],
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [
+      "📅 venceu, com o PC no lugar: O Erik volta aos jardins em terraço para treinar com o primo, como disse — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0012 (fica no recap até lá; o dia virando, acontece sem o PC)",
+      "📅 venceu, com o PC no lugar: Conselho do rei; a cadeira à direita do rei, a do herdeiro, oferecida ao Don — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0014 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o batedor de carteira da feira; o ladrão de cavalos? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 126,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 420,
+    "label": "K450 Primavera 10, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000194",
+      "E000195",
+      "E000196",
+      "E000197",
+      "E000198",
+      "E000199"
+    ],
+    "knowledge": [
+      "K0664",
+      "K0665",
+      "K0666",
+      "K0667",
+      "K0668",
+      "K0669",
+      "K0670",
+      "K0671",
+      "K0672",
+      "K0673",
+      "K0674",
+      "K0675",
+      "K0676"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T21:56:20+00:00",
+  "seal": "12c8b6b8b7a9c406a898567c173e918cb7119051213f3a7e48dfec20a3f1fe76"
+}
