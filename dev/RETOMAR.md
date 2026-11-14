@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 160 no origin: TNS-04 (mechanics.evolves {into, at: festival|peca, needs, mechanics} + mechanics.piece; FESTIVAL_PIECE_MISSING com waits, EVOLVE_ON_PIECE; sem o pacote fixo do Rimuru) e TNS-05 (o assistente trabalha no sono, test_sono_assistente). Don T000105: Degenerado na ficha, o Sábio declara Rafael no Festival, o Predador declara Gula pela fome. Próximo: leva E — C01–C12 (dev/pesquisa/2026-11-13-assistentes-conteudo.md §5) em JSON; o lugar natural é um índice de situações no universo no formato do campaigns/<c>/gm/index.json (when/card/see, engine/lookup.py ~397), para o turn new apontar no 📎; depois o prompt do playtest P01–P12 (§7) para o Codex. Abertos: AM-07.
-- **Escrito em:** 2026-11-14 02:13 UTC
+- **Próximo passo:** Leva 161 no origin: sementes de atividade C01–C12 em rules/seeds.json (o 🌱 do turn new) e o prompt do playtest P01–P12 em dev/playtest/prompt-leva-e-codex.md (o autor roda no Codex; o Dev revisa dev/playtest/leva-e/relatorio.md e os achados novos). O autor vai voltar a jogar a don_asura para ver as levas 157–161 (Voz do Mundo, Festival por fases, Degenerado e evolução pela peça, sementes). Abertos: AM-07, TNS-07/08/09…14, SIM-02/03. O test_agent_limits falhou 1 vez na suíte paralela e passou sozinho e na rodada seguinte: instável, olhar se repetir.
+- **Escrito em:** 2026-11-14 03:08 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
