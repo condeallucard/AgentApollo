@@ -276,31 +276,6 @@ o fenômeno: a Voz não depende da presença de um conselheiro interno.
 **Locais:** conhecimento/eventos/rumores; perfil opcional da fonte importada. Não introduzir
 a Voz em toda campanha nativa de Mushoku como alteração global da cosmologia.
 
-### SIM-20261113-01 [DEV] Biblioteca de situações com resultado reutilizável além de combate
-
-**Tipo:** conteúdo criado, inspirado por fontes identificadas, não falha demonstrada.
-A variedade da obra inclui pesquisa, produção, contratação e vida pública (T06).
-O projeto já oferece economia, progressão, mundo vivo e instituições; falta avaliada
-aqui não é ausência automática desses sistemas, e sim oportunidade de abastecê-los.
-
-**Entrega pronta para seleção:** doze sementes em
-`dev/pesquisa/2026-11-13-assistentes-conteudo.md` §5:
-C01 lotes; C02 desenho reproduzível; C03 nova aplicação; C04 ensaio;
-C05 vestígio; C06 encomenda delegada; C07 ensino; C08 estudo paralelo;
-C09 anúncio; C10 transformação; C11 feira de soluções; C12 objetivos simultâneos.
-
-Cada uma contém circunstância, escolhas, resultado, persistência e continuidade,
-sem nome fixo de personagem/local. Só inserir quando houver meios e contexto na mesa;
-não criar complicação obrigatória, obrigação de governo ou patrono universal.
-C01–C08/C11/C12 também funcionam sem poderes importados, com os meios adequados.
-
-**Verificação futura:** ao menos uma atividade produz algo que volta a servir em
-outra cena: item, procedimento, acordo, aprendiz, descoberta ou relação.
-Uma cena agradável sem mudança relevante também pode existir; não exigir custo e
-conflito em toda atividade. Material criado permanece identificado, sem promover a cânone.
-**Locais de integração a avaliar pelo implementador:** referências de conteúdo, fios,
-`rules/economy.json#income_sources`, aprendizado, planos e relações existentes.
-
 ### SIM-20261113-02 [DEV] Situações com objetivos distintos preservando a facilidade do personagem
 
 **Tipo:** oportunidade de conteúdo e proposta de avaliação. Justiça Absoluta já impede
@@ -320,6 +295,8 @@ Registrar diferenças de solução e consequências, sem forçar a mesma quantid
 `gm/dice.md` e resolução por escala. Não propõe importar os dados de Fate.
 
 ### SIM-20261113-03 [DEV] Avaliar utilidade e continuidade no playtest, além de integridade e Mestre
+
+> Leva 161: o prompt do playtest P01–P12 está em `dev/playtest/prompt-leva-e-codex.md`; o autor roda, o Dev revisa.
 
 **Tipo:** proposta de avaliação motivada pelo relato do autor sobre o piloto anterior;
 não é um novo laudo desse piloto. A necessidade é saber se o RPG entrega capacidades,

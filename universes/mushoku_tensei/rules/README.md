@@ -35,6 +35,7 @@ Nada aqui é afirmação sobre o cânone da obra: são as regras **do RPG**.
 | `guild.json` | ranks F–S, quests, promoção, labirintos |
 | `fauna.json` | faixas de fauna por região, ecologia, caça |
 | `social.json` | vínculos, fama e rumor, nobreza, Sete Potências |
+| `seeds.json` | sementes de atividade fora de combate (análise, fabricação, ensino, encomenda, feira): o `turn new` mostra 🌱 quando a fala toca o assunto |
 | `travel.json` | tempos de viagem, dial de deslocamento do PC, rotas |
 | `calendar.json` | calendário K, estações, cálculo do dia absoluto |
 | `domain.json` | régua de população, governo, PIB de domínio, aprovação/devoção |

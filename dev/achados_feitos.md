@@ -4,6 +4,14 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 161 (Dev, 2026-11-14) · **Sementes de atividade (SIM-20261113-01, leva E):** as doze situações C01–C12 da pesquisa
+(§5) viraram `rules/seeds.json` (situação, escolhas, entrega, persistir, abre; o §6 na `rule`), e o `turn new` mostra uma
+(🌱, até 700 caracteres) quando a fala do jogador toca o assunto (2+ frases do `when`, a régua do índice da mesa), só com
+os meios do PC (`needs_mechanic`: C09 a Voz, C10 o Festival) e sem repetir a do turno anterior. Medido nas mesas: 0 de 270
+falas reais acendem (o assunto quase não apareceu nelas, a lacuna que a pesquisa apontou), e as frases de teste acendem a
+semente certa. No índice do `engine rules` e no README das regras (`test_activity_seeds`). O playtest P01–P12 ficou
+escrito para o autor rodar (`dev/playtest/prompt-leva-e-codex.md`).
+
 Leva 160 (Dev, 2026-11-14) · **Evolução pela peça da obra (TNS-20261113-04)**, decisões do autor pelo pop-up. Na obra
 (wiki Raphael/Gluttony): Rafael = Grande Sábio + Degenerate (da Shizu, sacrificado no Festival, dá Fundir e Separar); Gula =
 Predador + Faminto (do Orc Lord, antes do Festival); Belzebu = Gula + Impiedoso. O engine deixou o pacote fixo do Rimuru

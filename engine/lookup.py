@@ -401,6 +401,24 @@ def table_hits(c, text: str, n: int = 2) -> list[dict]:
     return [e for k, e in sorted(hits, key=lambda x: -x[0]) if k >= 2][:n]
 
 
+def seed_hit(c, text: str, pc: dict | None) -> dict | None:
+    """A semente de atividade que a fala toca (rules/seeds.json; leva E, SIM-20261113-01): 2+ frases do when, e só com os
+    meios do PC (needs_mechanic num traço dele). Uma por turno, a mais forte."""
+    from .outside_powers import trait_with
+
+    try:
+        seeds = c.universe.rules("seeds").get("seeds") or []
+    except (OSError, ValueError):
+        return None
+    hits = [(table_score(e, text), e) for e in seeds if not e.get("needs_mechanic") or trait_with(c.universe, pc, e["needs_mechanic"])[0]]
+    return next((e for k, e in sorted(hits, key=lambda x: -x[0]) if k >= 2), None)
+
+
+def seed_card(e: dict) -> str:
+    return (f"🌱 Semente {e['id']} · {e['title']} (opcional, rules/seeds.json; o mundo da mesa preenche nomes, preços e prazos): "
+            f"{e['situacao']}. Escolhas: {e['escolhas']}. Entrega: {e['entrega']}. Persistir: {e['persistir']}. Abre: {e['abre']}")
+
+
 CARD_MAX = 700  # o cartão do gm/index.json sai inteiro no turn new: dois por turno, no máximo ~1,4 KB
 # rascunho de turno na gm/: o find o pula e o apply avisa (GM_SCRATCH); `.tmp-*` é o nome certo (o git ignora)
 SCRATCH = re.compile(r"^(T\d{6}_|turno\d+_|_|\.tmp-)|_tmp\b|^(diagnostico|preparar_|fechamento_)|\.py$")

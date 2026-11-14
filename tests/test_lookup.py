@@ -368,6 +368,34 @@ class TablePointerTest(SandboxCase):
         ooc = cli("turn", "add", "demo_roa", "set", "narrative", "OOC: nota.", root=self.root)
         self.assertNotIn("NARRATION", ooc.stdout + ooc.stderr)  # o OOC de uma linha não é narração de cena
 
+    def test_activity_seeds(self):
+        """Leva E (SIM-20261113-01): as doze sementes de atividade (rules/seeds.json) chegam no turn new quando a fala do jogador
+        está no assunto, uma por turno, só com os meios do PC, e não se repetem no turno seguinte."""
+        from engine.campaign import Campaign
+
+        c = Campaign(self.root / "campaigns/demo_roa")
+        seeds = c.universe.rules("seeds")["seeds"]
+        self.assertEqual([e["id"] for e in seeds], [f"C{i:02d}" for i in range(1, 13)])
+        for e in seeds:
+            for k in ("title", "when", "situacao", "escolhas", "entrega", "persistir", "abre"):
+                self.assertTrue(str(e.get(k) or "").strip(), (e["id"], k))
+            self.assertLessEqual(len(lookup.seed_card(e)), lookup.CARD_MAX, e["id"])
+        pc = c.character(c.meta["player_character"])
+        hit = lambda t: (lookup.seed_hit(c, t, pc) or {}).get("id")  # noqa: E731
+        self.assertEqual(hit("Analiso o material do lote: a composição parece diferente"), "C01")
+        self.assertEqual(hit("Vou ensinar o aprendiz, mostrar como se faz"), "C07")
+        self.assertEqual(hit("A ponte caiu! Salvar a carga e a menina ao mesmo tempo"), "C12")
+        self.assertIsNone(hit("Peço uma cerveja e olho a praça"))
+        self.assertIsNone(hit("O Festival da Colheita começa: o despertar"))  # C10 só com mechanics.awakens
+        first = cli("turn", "new", "demo_roa", "--input", "Vou ensinar o aprendiz, mostrar como se faz", root=self.root).stdout
+        self.assertIn("🌱 Semente C07", first)
+        tid = re.search(r"📝 (T\d+)", first).group(1)
+        cli("turn", "add", "demo_roa", "set", "intent.type", "meta.config", root=self.root)
+        cli("turn", "add", "demo_roa", "set", "narrative", "OOC: nota.", root=self.root)
+        self.assertIn("aplicado", cli("apply", "demo_roa", tid, root=self.root).stdout)
+        again = cli("turn", "new", "demo_roa", "--input", "Sigo a ensinar o aprendiz, mostrar como se faz", root=self.root).stdout
+        self.assertNotIn("🌱", again)
+
     def card_warnings(self) -> list:
         out = json.loads(cli("validate", "demo_roa", "--json", root=self.root).stdout)
         return [w for w in out["warnings"] if w["code"] == "TABLE_CARD"]

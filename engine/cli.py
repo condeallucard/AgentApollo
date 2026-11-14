@@ -153,6 +153,9 @@ def cmd_turn_new(args) -> int:
     if offstage:  # o 📎 fica: o ajuste pode tocar o material da mesa
         text += "\n🗂️ Turno de mesa (meta.*): sem régua, NPCs, lugar nem dívidas de cena; o próximo turno de jogo os traz"
         return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "offstage": True}, text)
+    seed = lookup.seed_hit(c, args.input or "", pc)  # a atividade com resultado que volta a servir (leva E)
+    if seed and (lookup.seed_hit(c, (prev or {}).get("player_input") or "", pc) or {}).get("id") != seed["id"]:
+        text += "\n" + lookup.seed_card(seed)
     for line in grimoire.hint(c, prev, c.load("scene.json", {}).get("present") or []):  # o que se viu entra no mesmo turno
         text += "\n" + line
     from .genealogy import tree_line
