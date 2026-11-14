@@ -4,6 +4,15 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Fechados na revisão de 14/11 (resolvidos pelas levas 157, 158 e 161, que não os tinham tirado de `dev/achados.md`):
+**don_asura leva 154, o Sábio como patrono fraco** → leva 157 (a dádiva viva sai das réguas de patrono:
+sem PATRON_STINGY/SILENT nem iniciativa no tick; GIFT_BLESSING; cues objeto e pista; SAGE_BODY, SAGE_FUTURE) e leva 158 (a
+Voz do Mundo canal próprio, TR0001 revisto, TR0004). **TNS-07** (análise, fabricação e investigação) → leva 157 (o cue
+objeto reproduz, o cue pista entrega a revelação que a análise cobre, T000029/R1) e leva 161 (sementes C01–C05). **TNS-14**
+(entregar a Voz do Mundo) → leva 158 (`world_voice {says, heard_by}`, WORLD_VOICE_NONE/UNSAID/MISSING; quem ouve sabe o
+anúncio, não o cálculo) e leva 159 (a Voz em cada fase do Festival). **SIM-02** (objetivos distintos, facilidade
+preservada) → leva 161 (sementes C11 e C12). A verificação jogável de todos vai no playtest P03, P07 e P12.
+
 Leva 161 (Dev, 2026-11-14) · **Sementes de atividade (SIM-20261113-01, leva E):** as doze situações C01–C12 da pesquisa
 (§5) viraram `rules/seeds.json` (situação, escolhas, entrega, persistir, abre; o §6 na `rule`), e o `turn new` mostra uma
 (🌱, até 700 caracteres) quando a fala do jogador toca o assunto (2+ frases do `when`, a régua do índice da mesa), só com

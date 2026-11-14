@@ -21,6 +21,12 @@
 > falho fora de combate) e 07 (espera uma liquidação real). O 06 fechou como etiqueta (cabeçalho deste arquivo). O texto original
 > da série está no commit `e0868f5d`.
 
+> **Estado dos abertos (14/11, leva 161).** Esperam o playtest P01–P12 (`dev/playtest/prompt-leva-e-codex.md`), que
+> mede se o que foi feito nas levas 157–161 basta: TNS-08 (delegação, P05), TNS-10 e TNS-11 (consulta, aviso, anúncio e a
+> cadeia percebe → conclui → executa, P01/P02/P07), TNS-12 (trabalho paralelo, P04/P10) e SIM-03 (o próprio playtest).
+> Esperam o autor ou a mesa: AM-07 (uma liquidação real de verba confiada) e TNS-09 (Ciel, quando o Don chegar lá).
+> Trabalho do Dev ainda por fazer: TNS-13 (referência de atuação do Sábio e do Rafael por estágio).
+
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
 Auditoria iniciada em 2026-11-11 · `piloto_mestre`, T000007 em diante · **observação e recomendação do
@@ -56,78 +62,6 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-- 2026-11-13 · don_asura (autor, no Dev, leva 154) · O Grande Sábio como patrono e Dádiva Suprema está fraco: as regras do patrono (aparecer pelo dial de presença, contrapartida, PATRON_SILENT/PATRON_STINGY, o 🧠 que obriga a falar ou calar com motivo) moldam o Sábio como um deus que visita, e isso quebra o jeito do Sábio no cânone (Tensura: a habilidade que analisa, responde e calcula na hora em que o dono precisa, sem agenda própria nem cena de aparição) · esperado: a Dádiva viva segue o cânone dela, não a gramática do patrono; separar o que é regra de patrono (Deus Exterior) do que é dádiva viva, sem regra moldada num patrono só (ver o pedido de 10/11: sem dado, aprende tudo, negativa com base; escada Sábio → Rafael → Ciel) · arquivos: skill `rpg-patron`, `engine/apply_narrative.py` (SAGE_SILENT, sage_cues), `engine/cli.py` (🧠 Dádiva viva), `rules` do patrono **[DEV]** (autor) · medido pelo Dev (13/11, para a discussão): o `PATRON_STINGY` (apply) e o `PATRON_SILENT` (validate) ainda contam a dádiva, e daí as 8 «bênçãos pequenas» da mesa (T000086 e T000097: decorar listas virou bênção); o `agent_state` dele roda como NPC (iniciativa no tick, «responder ao que o mestre perguntar», contra o proativo da voz); o 🧠 tem 6 gatilhos e nenhum para analisar objeto e reproduzir, pista pela análise ou Modo Automático com escopo. A pesquisa do Codex está em `dev/pesquisa/don-asura-grande-sabio-2026-11-13.md`.
-
-  **Decisões do autor (13/11, revisão do Dev sobre a pesquisa do Codex):**
-  (1) **«aprende tudo» fica** (decisão de 10/11): do TNS-11 entram só a divisão percebe →
-  conclui → executa e a proibição de a análise afirmar o futuro (T000097/98: «não mente em
-  nada do que vai dizer»); a frase «reconhecer não é ganhar o repertório» **não** vira limite.
-  (2) **Voz do Mundo separada também na Don**: o Sábio é só a habilidade; a Voz anuncia a quem
-  ouve; o Deus Exterior à parte; revisar o TR0001 sem tocar evento aplicado.
-  (3) **Ordem:** leva A (Dádiva fora das réguas de patrono: STINGY/SILENT, rotina não é bênção,
-  agent_state fora da iniciativa de NPC) + leva B (🧠: reproduzir objeto, pista pela análise,
-  delegação com escopo; percebe/conclui/executa; recusa do Sábio com corpo/lugar na cena —
-  29 turnos com «ombro», contra `gift.voice.form`; o hexágono pode, só não sempre) agora;
-  depois C (Voz do Mundo) e D (Festival por fases); E (C01–C12 em JSON) com o playtest.
-  (4) **Ciel:** o autor pede ao Codex a pesquisa da LN 15; o perfil espera por ela.
-
-
-  **Complemento de engenharia — pesquisa de 13/11/2026:** referências e cenas em
-  `dev/pesquisa/tensura-assistentes-voz-festival.md` (A01/A09/A14/A35/A36) e
-  `dev/pesquisa/don-asura-grande-sabio-2026-11-13.md`.
-
-  - **Diferença confirmada, com origem na adaptação:** `campaign.json#config.patron`,
-    a ficha do Sábio e TR0001 associam habilidade, Deus Exterior e Voz do Mundo.
-    A35 mostra o Sábio solicitando a evolução e a Voz respondendo: entregar ambos
-    como funções distintas. TR0001 foi escolha aprovada; não atribuir só ao Mestre
-    a divergência. O pedido atual do autor abre sua revisão, preservando eventos aplicados.
-  - **Impacto observado:** memorizar uma lista (T000086) e uma conversa (T000097) foi
-    registrado como bênção. O contrato de presença/dádivas interfere em trabalho
-    cotidiano da habilidade. Separar o assistente do contador de favores e permitir
-    iniciativa útil em favor do dono; “sem agenda própria” não deve significar passividade.
-  - **Voz e apresentação:** após a correção T000043, 32 de 39 registros com narrativa
-    ainda mencionam hexágono. O vídeo fornecido sustenta uma montagem interna de
-    processamento na evolução, não um acompanhante visual obrigatório. A09/A36 também
-    sustentam variação de resposta e maior desenvoltura em Rafael. Revisar perfil e
-    exemplos de condução por estágio, sem impor bordão ou visual em toda fala.
-  - **Verificação jogável:** análise cotidiana com resultado útil sem bênção;
-    anúncio distinto com destinatários e conhecimento persistidos; resposta de Rafael
-    que demonstre a evolução; retomada por outro GM usando os arquivos. Preservar a
-    diferença entre informação privada do assistente e informação anunciada ao público.
-    A entrega à campanha exige o fluxo próprio do projeto, sem edição manual do estado no Dev.
-
-### TNS-20261113-07 [DEV] Conteúdo funcional: análise, fabricação e investigação em qualquer campanha
-
-**Tipo:** oportunidade de conteúdo + integração de descoberta; não classificado como
-`SEM_SISTEMA`. A01/A04 mostram análise de materiais e produção com os recursos adequados.
-Don é um exemplo observado, com engenharia e Predador/Estômago. O conteúdo proposto
-atende qualquer personagem com meios pertinentes: ofício, magia, ferramenta ou habilidade
-analítica. Nenhuma dessas origens é requisito universal.
-
-**Proposta:** preparar situações com objeto/modelo, insumos, processo e produto utilizável:
-analisar um material, reproduzir um objeto e melhorar uma solução a partir do conhecimento
-real do personagem. Custos e resultados vêm das capacidades e regras existentes;
-não criar um minijogo obrigatório nem exigir dificuldade artificial para uma função garantida.
-
-**Descoberta já preparada:** T000029/K0202 conclui a análise da carcaça e entrega
-Sopro do Ancião; o planejamento inicial do mistério também previa uma pista material
-acessível por essa análise, ausente do conhecimento consultado. Conferir a cobertura do
-resultado frente ao objeto real, sem revelar automaticamente o culpado. O plano posterior
-do Fator Dragão não serve como cobrança retroativa de T000029.
-
-**Verificação:** produto utilizável com consumo persistente; pista adquirida quando
-coberta pela análise, com sua procedência, sem conhecimento indevido do restante do mistério.
-Priorizar operações genéricas existentes e só propor suporte novo se o piloto demonstrar falta.
-Fontes: pesquisa da Don; pesquisa Tensura A01/A04 e TNS-07.
-
-**Conteúdo já preparado:** C01–C05 e C07, em
-`dev/pesquisa/2026-11-13-assistentes-conteudo.md` §5: lotes de procedências distintas,
-peça e desenho reproduzível, extensão de conhecimento, ensaio comparativo, vestígio
-material e ensino por erro concreto. Cada semente traz escolhas, entrega, persistência
-e continuidade. O ciclo de invenção já existe em `rules/economy.json#income_sources`;
-a proposta o abastece de conteúdo. Fabricação/invenção de Blades foi consultada como
-referência adicional, sem importar seus custos ou limitar capacidades garantidas.
-
 ### TNS-20261113-08 [DEV] Ação delegada ao assistente deve executar trabalho e permitir retomada
 
 **Tipo:** proposta de condução e simulação. A14 mostra ordem, combate automático,
@@ -254,45 +188,6 @@ sustentada pela obra. Sem nomes/rótulos como única distinção; Ciel conserva 
 de versão. O critério não é repetir falas protegidas do anime.
 **Locais:** perfis/referências de poderes, `rules/origins.json#origins.heritage.signature`,
 `docs/state_format.md`; eventual suporte deve permanecer agnóstico de campanha.
-
-### TNS-20261113-14 [DEV] Entregar positivamente a Voz do Mundo e o efeito público do anúncio
-
-**Tipo:** conteúdo e conhecimento, desdobramento funcional do achado de separação.
-Não basta retirar a identidade da Voz do Sábio: a campanha que adota essa manifestação
-precisa recebê-la nos acontecimentos pertinentes. T01 e A35 sustentam a diferença.
-O mod é referência de apresentação, sem certificar destinatários do anime.
-
-**Proposta:** exemplos de anúncio de aquisição, transformação e conclusão, sempre
-vinculados ao acontecimento resolvido e ao público correto. Depois, o assistente
-explica aplicações ao dono quando couber. O anúncio reconhece o efeito; a fala não
-cria habilidade ou fato por conta própria. Destinatário individual, grupo e outros
-alcances precisam de fonte ou adaptação explícita, não tabela geográfica inventada.
-
-**Conteúdo:** C09/C10 e tabela de manifestações (§4.2 do dossiê).
-**Verificação futura:** dois ouvintes com conhecimentos prévios diferentes interpretam
-a mesma mensagem sem descobrir o conteúdo privado. A notícia pode gerar ação ou rumor
-pelos meios já disponíveis. Testar também personagem sem Sábio numa mesa que admite
-o fenômeno: a Voz não depende da presença de um conselheiro interno.
-**Locais:** conhecimento/eventos/rumores; perfil opcional da fonte importada. Não introduzir
-a Voz em toda campanha nativa de Mushoku como alteração global da cosmologia.
-
-### SIM-20261113-02 [DEV] Situações com objetivos distintos preservando a facilidade do personagem
-
-**Tipo:** oportunidade de conteúdo e proposta de avaliação. Justiça Absoluta já impede
-escalar desafios contra o mérito do PC. Fonte externa R03 ajuda a escrever situações
-com componentes de interesse próprio, em vez de multiplicar inimigos/CDs ou rolagens.
-
-**Conteúdo:** C12 propõe travessia, carga e pessoa num mesmo incidente; C11 permite
-encontro profissional com vários interesses sem antagonista obrigatório.
-A escolha é método, cooperação ou prioridade quando a situação realmente exige;
-capacidade suficiente pode resolver tudo. A dificuldade vem do mundo, não do autor
-querer uma cena difícil. Não introduzir escassez artificial para derrotar o poder.
-
-**Verificação futura:** personagem comum e personagem acima da tarefa enfrentam a
-mesma circunstância. O segundo tem a facilidade e os resultados que sua ficha garante.
-Registrar diferenças de solução e consequências, sem forçar a mesma quantidade de turnos.
-**Locais:** conteúdo de situações, `policies/gm_conduct.md#Justiça Absoluta`,
-`gm/dice.md` e resolução por escala. Não propõe importar os dados de Fate.
 
 ### SIM-20261113-03 [DEV] Avaliar utilidade e continuidade no playtest, além de integridade e Mestre
 
