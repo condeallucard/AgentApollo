@@ -121,6 +121,22 @@
       ],
       "created_turn": "T000108",
       "resolved_turn": null
+    },
+    {
+      "id": "M0007",
+      "kind": "decision",
+      "text": "Don não ensina a Finta do Céu (a técnica dele) ao Erik; treina o Erik para subir no Deus-Norte da escola",
+      "importance": 5,
+      "status": "open",
+      "related": [
+        "npc_erik_bluewolf"
+      ],
+      "tags": [],
+      "events": [
+        "E000166"
+      ],
+      "created_turn": "T000110",
+      "resolved_turn": null
     }
   ]
 }

@@ -2810,6 +2810,26 @@
         "day": 162008,
         "turn": "T000109"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don pergunta à Vivienne de que lado ela está e o que sabe da tia que não disse. Ela diz que está do lado dela, que hoje é o dele; que não está apaixonada, quer a cama dele sem a tia e sem anzol. Conta que nos quatro anos da ausência dele a nobreza velha subia toda semana aos aposentos da tia, que ela abria a porta e era mandada para fora antes de alguém sentar, e que a tia diz no jantar ao Gustav que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia. A alça do vestido escorrega e o seio esquerdo fica de fora durante a fala; o Erik vira de costas.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000166",
+      "confidence": "high",
+      "id": "K0577",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000110"
+      }
     }
   ]
 }

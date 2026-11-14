@@ -1,0 +1,174 @@
+{
+  "turn": "T000110",
+  "session": "S0002",
+  "base_revision": 106,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 865
+  },
+  "player_input": "Opção 3: Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.",
+  "intent": {
+    "type": "social.interrogar",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pergunta à Vivienne, com o Grande Sábio lendo, de que lado ela está agora e o que sabe da tia que ainda não disse. Fora da cena, o jogador decide: o Don não ensina a Finta do Céu ao Erik; treina o Erik no Deus-Norte da escola.",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a Vivienne não resiste, quer ser sincera, e a Análise do Grande Sábio lê mentira, emoção e batimento de quem ele percebe. Ela diz a verdade: do lado dela, que hoje é o do Don; não está apaixonada, quer a cama dele sem a tia; a nobreza velha subia toda semana aos aposentos da tia nos quatro anos, ela abria a porta e era mandada para fora; a tia diz que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia. A alça do vestido escorrega e o seio fica de fora; ela não corrige até o fim da fala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Responde sem rir: está do lado dela, que hoje é o do Don; não está apaixonada, quer a cama dele sem a tia e sem anzol. Conta que nos quatro anos a nobreza velha subia toda semana aos aposentos da tia, que ela abria a porta e era mandada para fora antes de alguém sentar, e que a tia diz no jantar ao Gustav que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia, porque ela não esquece quem larga o anzol. Deixa o seio de fora quando a alça escorrega e só puxa a alça no fim.",
+      "uses_knowledge": [
+        "K0210",
+        "K0537"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Lê a Vivienne batida por batida: confirma que ela não mente em nada; informa desejo forte e constante, e medo quando ela fala da tia, não do Don.",
+      "uses_knowledge": [
+        "K0569"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Sem ninguém pedir, se afasta três passos e repete sozinho a primeira linha da finta, errando o pulso; quando o seio da Vivienne fica de fora, erra o giro de propósito para ficar de costas.",
+      "uses_knowledge": [
+        "K0574"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "viu a esgrima do primo e quer chegar perto dela; treina sozinho para não atrapalhar a conversa",
+        "intentions": [
+          "subir no Deus-Norte com o primo",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "A Vivienne não está apaixonada; quer a cama dele sem a tia, e tem medo da tia por ter largado o anzol",
+        "about": [
+          "npc_vivienne_redbat"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "npc_grande_sabio"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos jardins em terraço, o Don pergunta à Vivienne de que lado ela está e o que sabe da tia que não disse. Ela diz que está do lado dela, que hoje é o dele; que não está apaixonada, quer a cama dele sem a tia e sem anzol. Conta que nos quatro anos da ausência dele a nobreza velha subia toda semana aos aposentos da tia, que ela abria a porta e era mandada para fora antes de alguém sentar, e que a tia diz no jantar ao Gustav que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia. A alça do vestido escorrega e o seio esquerdo fica de fora durante a fala; o Erik vira de costas.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Don não ensina a Finta do Céu (a técnica dele) ao Erik; treina o Erik para subir no Deus-Norte da escola",
+        "importance": 5,
+        "related": [
+          "npc_erik_bluewolf"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. A Vivienne disse, com o Sábio confirmando, que está do lado do Don, que não está apaixonada e quer a cama dele, contou da nobreza velha nos aposentos da tia e da Igreja, e pediu para não voltar à tia. O Erik treina sozinho a três passos. O rei tem a transcrição.",
+    "last_image": "A Vivienne puxando a alça verde de volta ao ombro sardento, devagar, os olhos no Don; o Erik de costas, vermelho até a nuca, errando o giro."
+  },
+  "menu": {
+    "options": [
+      "Treinar o Erik no Deus-Norte da escola, sem a Finta do Céu: a base, o peso, a defesa, golpe por golpe até ele errar menos.",
+      "Marcar com o Erik um treino de semanas, todo dia nos jardins, para ele subir na escola de verdade; a corte e a casa Redbat seguem andando enquanto isso.",
+      "Levar a Vivienne à ala da rainha e deixá-la lá, sob os olhos dos Bluewolf, longe da tia e longe da ala dele.",
+      "Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois disseram.",
+      "— Você não volta para a sua tia. Mas também não é da minha casa, Vivienne. Fica longe da ala até eu decidir o que fazer com você."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palácio de Prata, jardins em terraço · 🕰️ Dia 9 da primavera de K450, tarde\n\nO vento da tarde vira e traz o cheiro das cozinhas do palácio, pão saindo do forno em algum pátio de baixo. O Erik se afasta três passos sem ninguém pedir, de costas para a mureta, e começa a repetir sozinho a primeira linha que viu, devagar, errando o pulso.\n\nO Don se vira para a Vivienne.\n\n— Vivienne. De que lado você está agora? E o que você sabe da sua tia que ainda não me disse?\n\nEla não ri desta vez. Fica olhando para ele um instante, como quem mede a distância de um salto, e se inclina para a frente na mureta, os cotovelos nos joelhos.\n\nA alça fina do vestido escorrega do ombro sardento com o movimento. A seda verde desce junto e larga o seio esquerdo inteiro ao sol: pequeno, alto, firme como o resto dela, a aréola rosa-escuro salpicada de sardas em volta e o bico escuro já duro no vento. Ela vê. Não corrige.\n\n— Do meu lado, Alteza. — A voz sai rouca e sem brincadeira. — E o meu lado, hoje, é o seu. Não estou apaixonada, se é isso que o senhor quer ouvir. Eu quero a sua cama. Sem a tia no meio, sem anzol. Só isso já é mais do que eu quis de qualquer homem.\n\n🧠 Confirmado. Sem mentira. Desejo, forte e constante; o batimento não muda na palavra cama.\n\nLá atrás, o Erik errou o giro de propósito para ficar de costas, vermelho até a nuca.\n\n— O que eu sei da tia. — A Vivienne enrola uma mecha ruiva no dedo e solta. — Nos quatro anos em que o senhor esteve fora, a nobreza velha subia aos aposentos dela toda semana. Eu abria a porta, e ela me mandava para fora antes de alguém sentar. O que se compra lá dentro eu nunca ouvi. Eu era a isca da casa, não a conselheira.\n\n🧠 Confirmado. Sem mentira.\n\n— E a Igreja de Ars — ela continua, mais baixo. — A tia diz que metade dela come na mão dela. Nunca vi o padre. Ouvi a frase muitas vezes, no jantar, para o Gustav.\n\nEla para. O seio continua de fora, esquecido. Os dedos dela apertam a pedra da mureta.\n\n🧠 Informe: medo, quando ela fala da tia. Não é do senhor.\n\n— E uma coisa eu peço, Alteza, já que o senhor perguntou do meu lado. — Ela olha para ele de frente. — Não me devolve para ela. Eu disse ao rei o que ela fez. Ela não esquece quem larga o anzol.\n\nSó então ela puxa a alça de volta ao ombro, devagar, e a seda cobre o peito de novo.\n\n1. Treinar o Erik no Deus-Norte da escola, sem a Finta do Céu: a base, o peso, a defesa, golpe por golpe até ele errar menos.\n2. Marcar com o Erik um treino de semanas, todo dia nos jardins, para ele subir na escola de verdade; a corte e a casa Redbat seguem andando enquanto isso.\n3. Levar a Vivienne à ala da rainha e deixá-la lá, sob os olhos dos Bluewolf, longe da tia e longe da ala dele.\n4. Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois disseram.\n5. — Você não volta para a sua tia. Mas também não é da minha casa, Vivienne. Fica longe da ala até eu decidir o que fazer com você.\n6. Outra ação (descreva)",
+  "exposed": [
+    "npc_vivienne_redbat"
+  ],
+  "theme_skip": {
+    "prejudice": "conversa a sós nos jardins altos do palácio; o fato F0022 é da rua embaixo da Ala do Herdeiro, fora da vista daqui"
+  },
+  "revision_after": 107,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 875,
+    "label": "K450 Primavera 9, 14:35"
+  },
+  "assigned": {
+    "events": [
+      "E000166"
+    ],
+    "knowledge": [
+      "K0576",
+      "K0577",
+      "K0578",
+      "K0579",
+      "K0580"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0007"
+    ]
+  },
+  "applied_at": "2026-11-14T14:21:08+00:00",
+  "seal": "44e9b8a9bd5fb279784e7e32ce91ee9a3d34b069539c028fee38867cfab43aed"
+}

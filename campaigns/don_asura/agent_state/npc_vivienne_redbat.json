@@ -30,12 +30,13 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000109",
-    "decision": "Quando o príncipe some e volta, senta na mureta rindo e diz ao Erik que ele piscou. Na demonstração, para de rir e acompanha o pé, o giro e o pulso com olhos de dançarina; diz que aquilo não é esgrima, é dança das boas, e que sabe reconhecer um homem que sabe onde pôr o peso.",
+    "turn": "T000110",
+    "decision": "Responde sem rir: está do lado dela, que hoje é o do Don; não está apaixonada, quer a cama dele sem a tia e sem anzol. Conta que nos quatro anos a nobreza velha subia toda semana aos aposentos da tia, que ela abria a porta e era mandada para fora antes de alguém sentar, e que a tia diz no jantar ao Gustav que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia, porque ela não esquece quem larga o anzol. Deixa o seio de fora quando a alça escorrega e só puxa a alça no fim.",
     "uses_knowledge": [
-      "K0566"
+      "K0210",
+      "K0537"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000109"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000110"
 }

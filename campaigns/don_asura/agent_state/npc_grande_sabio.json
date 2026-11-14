@@ -28,14 +28,14 @@
   },
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000108",
-    "decision": "Responde em pensamento que a conversa do gabinete acabou e o som não volta; pela Percepção Mágica acha a consorte com o Gustav, sozinhos, ela contando a ele agora; confirma que ela repete o gabinete sem mentir e lê o medo dela e a raiva dele; depois, sem pedido, dá a análise da carcaça do dragão: fragmentos de cristal-isca no estômago.",
+    "turn": "T000110",
+    "decision": "Lê a Vivienne batida por batida: confirma que ela não mente em nada; informa desejo forte e constante, e medo quando ela fala da tia, não do Don.",
     "uses_knowledge": [
-      "K0553"
+      "K0569"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000109",
+  "last_appearance_turn": "T000110",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

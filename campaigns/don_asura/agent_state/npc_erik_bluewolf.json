@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "treinar com o primo agora",
+    "subir no Deus-Norte com o primo",
     "jurar diante da corte"
   ],
-  "mood": "o treino com o primo, enfim; e a consorte entre os guardas do rei",
+  "mood": "viu a esgrima do primo e quer chegar perto dela; treina sozinho para não atrapalhar a conversa",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162012
   },
-  "static_decisions": 2,
-  "last_appearance_turn": "T000109",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000110",
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000109",
-    "decision": "Procura o primo quando ele some; na demonstração vê o começo e o fim e não o meio; ri de nervoso e diz que o pai o ensinou a bater onde dói, e o primo faz a pessoa querer olhar para o lugar errado.",
+    "turn": "T000110",
+    "decision": "Sem ninguém pedir, se afasta três passos e repete sozinho a primeira linha da finta, errando o pulso; quando o seio da Vivienne fica de fora, erra o giro de propósito para ficar de costas.",
     "uses_knowledge": [
-      "K0567"
+      "K0574"
     ]
   }
 }
