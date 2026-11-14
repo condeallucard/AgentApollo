@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 159–161 no origin (Festival por fases, evolução pela peça e Degenerado na Don, sementes C01–C12 no 🌱); achados limpos (resumo no topo de Abertos em dev/achados.md). O Codex está rodando o playtest P01–P12 (dev/playtest/prompt-leva-e-codex.md; começou 14/11 00:21, dev/playtest/leva-e/baseline.json, cópias isoladas A/B/C; não mexer na pasta nem commitar enquanto roda). Próximo: (1) TNS-13: referência de atuação do Sábio e do Rafael por estágio, em JSON no caminho do Mestre (dev/achados.md#TNS-20261113-13, dev/pesquisa/tensura-assistentes-voz-festival.md §3.1–3.2 e §4, rules/origins.json#patron.gift.voice, a ficha do Sábio na don_asura); agnóstico, sem bordão nem fala protegida do anime. (2) Quando sair dev/playtest/leva-e/relatorio.md: revisar, fechar TNS-08/10/11/12 e SIM-03 que passaram e corrigir os achados novos com teste. AM-07 e TNS-09 seguem esperando a mesa.
-- **Escrito em:** 2026-11-14 03:21 UTC
+- **Próximo passo:** Leva 162 pronta no branch refs/heads/dev/leva-162 (worktree .claude/worktrees/leva-162), 2 commits, suíte 1020 OK: TNS-13 (cartão 🎭 de atuação por estágio, origins.json#patron.gift.acting) e TNS-09 (Manas com corpo por clone da Existência Paralela; condição automatico: o assistente toma o corpo do dono, E14/E35; nomes Raphael, o Senhor da Sabedoria / Beelzebuth, o Senhor da Gula / Azathoth, o Deus do Vazio; don_asura T000106). O autor decidiu juntar só depois do playtest. O Codex roda o P01–P12 (dev/playtest/leva-e/, não mexer). Próximo: (1) quando sair dev/playtest/leva-e/relatorio.md, revisar, fechar TNS-08/10/11/12 e SIM-03 que passaram e corrigir os achados novos com teste; (2) rebase de dev/leva-162 no main, merge --ff-only, push, remover o worktree; (3) o modo automático (TNS-08) não estava no engine do playtest: medir no próximo. AM-07 segue esperando uma liquidação real.
+- **Escrito em:** 2026-11-14 03:57 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
