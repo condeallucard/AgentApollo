@@ -12,14 +12,20 @@
       "text": "Tirar dele o que der para a tia",
       "priority": 4,
       "status": "dropped"
+    },
+    {
+      "id": "G3",
+      "text": "Ser criada da Ala do Herdeiro e leal ao príncipe",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "ir aonde o príncipe for",
-    "chegar à cama dele sem a tia no meio"
+    "receber da Mila o lugar de criada da ala",
+    "a primeira ordem dele"
   ],
-  "mood": "sentiu a aura dele e quer mais; foi atrás dele aos jardins",
+  "mood": "escolheu o avental e a porta dele; pediu a primeira ordem",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -30,13 +36,13 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000110",
-    "decision": "Responde sem rir: está do lado dela, que hoje é o do Don; não está apaixonada, quer a cama dele sem a tia e sem anzol. Conta que nos quatro anos a nobreza velha subia toda semana aos aposentos da tia, que ela abria a porta e era mandada para fora antes de alguém sentar, e que a tia diz no jantar ao Gustav que metade da Igreja de Ars come na mão dela. Pede que ele não a devolva à tia, porque ela não esquece quem larga o anzol. Deixa o seio de fora quando a alça escorrega e só puxa a alça no fim.",
+    "turn": "T000111",
+    "decision": "Passa a hora do treino na mureta sem descer, os olhos nele, e sobe descalça atrás dele. Diz à Mila que as duas frases são verdade. No gabinete, escolhe ser criada da ala: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém, porque só a usaram, e que ao príncipe dá. Com a porta fechada, tira a alça ela mesma, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
     "uses_knowledge": [
-      "K0210",
-      "K0537"
+      "K0537",
+      "K0532"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000110"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000111"
 }

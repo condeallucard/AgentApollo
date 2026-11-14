@@ -51,7 +51,8 @@
     "pc_interest": "quer",
     "temperament": "entrega",
     "guard": "nenhuma",
-    "desire_line": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure, que ele decida o resto."
+    "desire_line": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure, que ele decida o resto.",
+    "intimate": "Provoca até a porta fechar; depois para de conduzir: pede ordem, quer ser segurada e mandada, ri rouca no meio do ato e não finge pudor nenhum"
   },
   "stats": {
     "attributes": {
@@ -93,7 +94,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],

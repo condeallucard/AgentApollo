@@ -16,10 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "pôr a ala em ordem para o príncipe e para quem ele levar",
-    "contar a ele o que a consorte disse à sobrinha na porta"
+    "pôr a ala em ordem para o príncipe e para quem ele levar"
   ],
-  "mood": "sentiu a aura dele na antessala; a ala pronta para ele e para quem ele levar",
+  "mood": "contou a frase da consorte; a ruiva que ela não deixou entrar está no gabinete com ele",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -30,13 +29,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Colada à parede da antessala quando a aura passa, sem ar, e não é só medo: é a ordem dele no corpo inteiro, a que ela obedece antes de ouvir. Quando passa, solta o ar devagar, os olhos verde-escuros nele, a mão no botão aberto da gola sem fechá-lo, e diz baixinho que a ala estará pronta para ele e para quem ele levar. Volta à ala para pô-la em ordem.",
+    "turn": "T000111",
+    "decision": "Espera na porta da ala; diz que a ala está pronta e conta o que não disse de manhã: a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. Não responde à Vivienne; abre o gabinete para o príncipe e fica do lado de fora.",
     "uses_knowledge": [
-      "K0533",
-      "K0386"
+      "K0533"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000101"
+  "last_appearance_turn": "T000111"
 }

@@ -2830,6 +2830,67 @@
         "day": 162008,
         "turn": "T000110"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don treina o Erik por uma hora na base do Deus-Norte da escola, sem a Finta do Céu: o peso, o cotovelo que avisa o golpe, a defesa de ângulo. O Erik perde a espada duas vezes no buxo e no fim apara de ângulo e segura o segundo golpe. Pergunta se volta amanhã. A Vivienne assiste da mureta.",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0582",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Mila diz ao príncipe que a ala está pronta e conta que a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. A Vivienne diz que as duas frases são verdade. A Mila abre o gabinete e fica do lado de fora.",
+      "about": [
+        "npc_mila",
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0586",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000111"
+      }
+    },
+    {
+      "belief": "No gabinete da Ala do Herdeiro, a sós, o Don oferece à Vivienne virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; diz que ela está do lado dela e que para ficar do lado dele é preciso lealdade. Ela escolhe ser criada: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém porque só a usaram, e que ao príncipe dá. O Sábio confirma: sem mentira. Ela tira a alça, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000169",
+      "confidence": "high",
+      "id": "K0590",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000111"
+      }
     }
   ]
 }

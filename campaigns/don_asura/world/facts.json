@@ -453,6 +453,24 @@
         "day": 162008,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0032",
+      "statement": "A Vivienne Redbat escolheu ser criada da Ala do Herdeiro, sob a governanta Mila, e disse ao príncipe que a lealdade dela é dele",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "tags": [
+        "loc_ala_herdeiro"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000111",
+        "day": 162008,
+        "by": "event"
+      }
     }
   ]
 }

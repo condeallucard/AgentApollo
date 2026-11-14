@@ -28,14 +28,14 @@
   },
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000110",
-    "decision": "Lê a Vivienne batida por batida: confirma que ela não mente em nada; informa desejo forte e constante, e medo quando ela fala da tia, não do Don.",
+    "turn": "T000111",
+    "decision": "Lê a Vivienne na escolha: confirma que não mente e que ela acredita no que diz, agora.",
     "uses_knowledge": [
-      "K0569"
+      "K0573"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000110",
+  "last_appearance_turn": "T000111",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

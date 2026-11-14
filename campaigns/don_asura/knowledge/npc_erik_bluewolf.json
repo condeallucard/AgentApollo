@@ -192,6 +192,26 @@
         "day": 162008,
         "turn": "T000110"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don treina o Erik por uma hora na base do Deus-Norte da escola, sem a Finta do Céu: o peso, o cotovelo que avisa o golpe, a defesa de ângulo. O Erik perde a espada duas vezes no buxo e no fim apara de ângulo e segura o segundo golpe. Pergunta se volta amanhã. A Vivienne assiste da mureta.",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000167",
+      "confidence": "high",
+      "id": "K0583",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000111"
+      }
     }
   ]
 }

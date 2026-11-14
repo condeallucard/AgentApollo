@@ -31,7 +31,7 @@
     },
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "A cama dele de verdade: sem a mentira e sem a tia no meio, do jeito que ele disse que aceitaria",
@@ -44,8 +44,23 @@
           "from": "neutral",
           "attitude": "friendly",
           "why": "ele a deixou entrar sabendo da mentira, disse na cara o que ela queria e não a humilhou; o não foi à espionagem, não a ela, e a porta ficou aberta se for sincero (admira quem não se faz de santo; vulnerabilidade: ela admitiu a tia)"
+        },
+        {
+          "turn": "T000111",
+          "change": 1,
+          "why": "escolheu o avental na ala dele, longe da tia, e disse ao príncipe que lealdade é dele; o Sábio leu sem mentira"
         }
       ]
+    },
+    {
+      "to": "npc_mila",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "O lugar de criada na ala sem a governanta no caminho",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

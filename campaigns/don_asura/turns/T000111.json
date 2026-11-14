@@ -1,0 +1,303 @@
+{
+  "turn": "T000111",
+  "session": "S0002",
+  "base_revision": 107,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 875
+  },
+  "player_input": "Treinar o Erik no Deus-Norte da escola, depois subir com a Vivienne até um lugar reservado na Ala do Herdeiro, só os dois. Lá: O que posso te oferecer é, vire criada e fale com a Mila e vá para minha ala, ou vá para a ala dos Bluewolf. Você está do seu lado, não sei quanto tempo o seu lado será do meu lado. Mas você tem a escolha, para ficar do meu lado é preciso lealdade.",
+  "intent": {
+    "type": "social.oferecer",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don treina o Erik por uma hora no Deus-Norte da escola, sem a Finta do Céu; depois sobe com a Vivienne à Ala do Herdeiro, ao gabinete, só os dois, e oferece: virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; para ficar do lado dele é preciso lealdade.",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Treino de uma tarde, sem dado nem marco: o Don só corrige o que o Erik já tem (peso, cotovelo, defesa de ângulo); o relógio de treino é de semanas (engine train). Na ala, a Mila faz o ofício e conta a frase da consorte. A Vivienne escolhe pelo que quer: criada da ala, perto da porta dele e longe da tia e dos Bluewolf; o Sábio confirma que ela não mente e acredita no que diz agora (não afirma o futuro). Pela linha do desejo dela, com a porta fechada, ela para de conduzir e se entrega: tira a alça e pede a primeira ordem. O pulo para no pedido dela.",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Treina uma hora com o primo na base da escola: perde a espada duas vezes no buxo, vai buscar rindo, e no fim apara de ângulo e segura o segundo golpe. Pergunta se volta amanhã.",
+      "uses_knowledge": [
+        "K0574"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "uma hora com o primo e já apara de ângulo; quer voltar amanhã",
+        "intentions": [
+          "treinar com o primo amanhã",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Espera na porta da ala; diz que a ala está pronta e conta o que não disse de manhã: a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. Não responde à Vivienne; abre o gabinete para o príncipe e fica do lado de fora.",
+      "uses_knowledge": [
+        "K0533"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "intentions": [
+          "pôr a ala em ordem para o príncipe e para quem ele levar"
+        ],
+        "mood": "contou a frase da consorte; a ruiva que ela não deixou entrar está no gabinete com ele"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Passa a hora do treino na mureta sem descer, os olhos nele, e sobe descalça atrás dele. Diz à Mila que as duas frases são verdade. No gabinete, escolhe ser criada da ala: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém, porque só a usaram, e que ao príncipe dá. Com a porta fechada, tira a alça ela mesma, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+      "uses_knowledge": [
+        "K0537",
+        "K0532"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "A cama do príncipe herdeiro, a qualquer custo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Tirar dele o que der para a tia",
+            "priority": 4,
+            "status": "dropped"
+          },
+          {
+            "id": "G3",
+            "text": "Ser criada da Ala do Herdeiro e leal ao príncipe",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "receber da Mila o lugar de criada da ala",
+          "a primeira ordem dele"
+        ],
+        "mood": "escolheu o avental e a porta dele; pediu a primeira ordem"
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Lê a Vivienne na escolha: confirma que não mente e que ela acredita no que diz, agora.",
+      "uses_knowledge": [
+        "K0573"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "escolheu ser criada da ala dele e deu lealdade, sem mentira (T000111)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000111",
+        "change": 1,
+        "why": "escolheu o avental na ala dele, longe da tia, e disse ao príncipe que lealdade é dele; o Sábio leu sem mentira"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "O lugar de criada na ala sem a governanta no caminho",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço da Vivienne com a governanta que não lhe abriu a porta e agora será a chefe dela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.intimate",
+      "value": "Provoca até a porta fechar; depois para de conduzir: pede ordem, quer ser segurada e mandada, ri rouca no meio do ato e não finge pudor nenhum",
+      "reason": "linha do íntimo, da desire_line dela"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A Vivienne Redbat escolheu ser criada da Ala do Herdeiro, sob a governanta Mila, e disse ao príncipe que a lealdade dela é dele",
+      "about": [
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "tags": [
+        "loc_ala_herdeiro"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "training",
+      "summary": "Nos jardins em terraço, o Don treina o Erik por uma hora na base do Deus-Norte da escola, sem a Finta do Céu: o peso, o cotovelo que avisa o golpe, a defesa de ângulo. O Erik perde a espada duas vezes no buxo e no fim apara de ângulo e segura o segundo golpe. Pergunta se volta amanhã. A Vivienne assiste da mureta.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_erik_bluewolf",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, a Mila diz ao príncipe que a ala está pronta e conta que a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. A Vivienne diz que as duas frases são verdade. A Mila abre o gabinete e fica do lado de fora.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete da Ala do Herdeiro, a sós, o Don oferece à Vivienne virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; diz que ela está do lado dela e que para ficar do lado dele é preciso lealdade. Ela escolhe ser criada: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém porque só a usaram, e que ao príncipe dá. O Sábio confirma: sem mentira. Ela tira a alça, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 80
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "location": "loc_ala_herdeiro",
+    "situation": "Fim da tarde do dia 9, gabinete da Ala do Herdeiro, porta fechada. O Don treinou o Erik uma hora (ele volta amanhã). A Vivienne escolheu ser criada da ala, sob a Mila, e deu lealdade (o Sábio: sem mentira). Ela desceu a seda até a cintura e pediu a primeira ordem. A Mila está do lado de fora.",
+    "last_image": "A Vivienne descalça no meio do gabinete vazio, a seda verde presa nos quadris, a mão dele na cintura dela, pedindo a primeira ordem."
+  },
+  "menu": {
+    "options": [
+      "Dar a ordem que ela pede e levá-la ao quarto de dossel azul, do outro lado da sala de estar.",
+      "Tomá-la ali mesmo, no gabinete, contra a mesa sem papel.",
+      "Mandar a Vivienne se vestir e ir agora à Mila, receber o uniforme e o lugar dela no corredor de serviço; a cama fica para quando ela tiver provado a lealdade.",
+      "— Primeira ordem: você conta à Mila tudo o que me contou nos jardins. Depois você volta aqui."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Palácio de Prata, jardins em terraço → Ala do Herdeiro · 🕰️ Dia 9 da primavera de K450, tarde\n\nO Don chama o Erik de volta com dois dedos, e o primo vem quase correndo, a espada já erguida.\n\n— A Finta não. A escola. Mostra a guarda.\n\nA primeira hora passa no barulho do aço e na grama pisada. O Don não ensina nada que seja dele: corrige o que o Erik já tem. O peso que fica no pé da frente tempo demais. O cotovelo que abre antes do corte, avisando o golpe meio palmo antes. A defesa alta, de quem aprendeu a aparar com força e não com o ângulo. O Don ataca devagar e o Erik apara; ataca um pouco menos devagar e a espada do Erik voa duas vezes para dentro do canteiro de buxo, e ele vai buscá-la rindo, os cabelos loiro-prateados grudados na testa.\n\n— De novo. O pé de trás, Erik. É ele que te salva, não o braço.\n\n— De novo — o Erik repete, ofegante, e volta.\n\nNo fim, a camisa do primo está ensopada e as mãos calejadas tremem no punho. Mas o último ataque, o mesmo do começo, ele apara de ângulo e não de força, e ainda segura o segundo, que no começo da tarde o teria derrubado. Ele fica um instante olhando a própria lâmina, sem acreditar.\n\n— Amanhã, primo? — A voz sai alta como sempre, rouca do esforço. — Eu volto amanhã.\n\nNa mureta, a Vivienne passou a hora inteira sem descer, as sapatilhas na mão, os olhos no Don.\n\nA subida até a ala leste é por um corredor fresco depois do sol, cheiro de cera nova e de lavanda. A Vivienne vai descalça um passo atrás dele, as sapatilhas penduradas nos dedos, os pés sem som na pedra.\n\nNa porta da Ala do Herdeiro, a Mila já está esperando, como quem ouviu o passo dele no fim do corredor. O uniforme de lã negra ajustado ao corpo, a gola branca aberta um botão abaixo do que a casa manda; o peito grande e pesado para o corpo esguio levanta a fila de botões quando ela respira e se inclina. Os olhos dela passam pela Vivienne, descalça, uma vez só, e voltam para ele.\n\n— Alteza. A ala está pronta. — A voz desce meio tom. — Uma coisa que eu não disse de manhã: quando eu levei o recado do rei, a consorte disse à moça, na minha frente, que dissesse ao rei que foi ver o primo porque quis.\n\nA Vivienne ri, baixo e sem graça nenhuma.\n\n— E eu disse ao rei que fui porque ela mandou. Os dois são verdade, governanta.\n\nA Mila não responde a ela. Abre a porta do gabinete para o príncipe e fica do lado de fora.\n\nO gabinete ainda cheira a madeira nova. A estante está vazia, a mesa sem papel, a luz da tarde entra enviesada pela janela alta. A porta fecha. Estão só os dois.\n\n— O que eu posso te oferecer é isto: vira criada, fala com a Mila e fica na minha ala. Ou vai para a ala dos Bluewolf. Você está do seu lado, e eu não sei quanto tempo o seu lado vai ser o meu. Mas a escolha é sua. Para ficar do meu lado, é preciso lealdade.\n\nA Vivienne fica parada no meio do gabinete, as sapatilhas na mão. Depois ri, de verdade desta vez, a cabeça um pouco para trás.\n\n— Criada. — Ela repete a palavra como quem prova um vinho. — A sobrinha da consorte de avental, na ala do herdeiro, debaixo da governanta que não me abriu a porta. A tia vai engasgar no chá.\n\nEla deixa as sapatilhas caírem no chão, uma de cada vez.\n\n— A ala dos Bluewolf é cheia de gente que odeia o meu nome. Aqui é a sua porta. — O riso some. — Lealdade eu nunca dei a ninguém, Alteza. Ninguém nunca me pediu. Só me usaram. Ao senhor eu dou. Criada.\n\n🧠 Confirmado. Sem mentira. Ela acredita no que diz, agora.\n\n🤝 Vivienne: afinidade → confiança\n\nEla atravessa o gabinete descalça até ficar perto o bastante para ele sentir o cheiro do sol no cabelo ruivo. Desta vez ela mesma tira a alça do ombro, devagar, sem pressa nenhuma. A seda verde desce até a cintura e para ali, presa só nos quadris estreitos: os dois seios pequenos e altos ao ar do gabinete, as sardas castanho-avermelhadas descendo do colo até as aréolas rosa-escuro, os bicos duros e escuros. Ela pega a mão dele e põe na própria cintura, fina e quente.\n\n— Então a criada nova pede a primeira ordem. — A voz sai rouca e baixa, sem provocação nenhuma, só pedido. — Manda, Alteza. Eu faço.\n\n1. Dar a ordem que ela pede e levá-la ao quarto de dossel azul, do outro lado da sala de estar.\n2. Tomá-la ali mesmo, no gabinete, contra a mesa sem papel.\n3. Mandar a Vivienne se vestir e ir agora à Mila, receber o uniforme e o lugar dela no corredor de serviço; a cama fica para quando ela tiver provado a lealdade.\n4. — Primeira ordem: você conta à Mila tudo o que me contou nos jardins. Depois você volta aqui.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_vivienne_redbat"
+  ],
+  "revision_after": 108,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 955,
+    "label": "K450 Primavera 9, 15:55"
+  },
+  "assigned": {
+    "events": [
+      "E000167",
+      "E000168",
+      "E000169"
+    ],
+    "knowledge": [
+      "K0581",
+      "K0582",
+      "K0583",
+      "K0584",
+      "K0585",
+      "K0586",
+      "K0587",
+      "K0588",
+      "K0589",
+      "K0590",
+      "K0591"
+    ],
+    "facts": [
+      "F0032"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T14:36:08+00:00",
+  "seal": "5432bf59685e635a7570594667dce1fa61eca0bfcbecb528b44a3704a6d11fa0"
+}

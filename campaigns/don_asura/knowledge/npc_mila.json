@@ -1102,6 +1102,27 @@
         "day": 162008,
         "turn": "T000101"
       }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Mila diz ao príncipe que a ala está pronta e conta que a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. A Vivienne diz que as duas frases são verdade. A Mila abre o gabinete e fica do lado de fora.",
+      "about": [
+        "npc_mila",
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000168",
+      "confidence": "high",
+      "id": "K0587",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000111"
+      }
     }
   ]
 }
