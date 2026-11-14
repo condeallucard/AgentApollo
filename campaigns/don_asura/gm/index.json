@@ -23,7 +23,7 @@
         "gm/festival_lorde.json",
         "gm/fator_dragao.json"
       ],
-      "card": "Só pelo Don (o Predador tem mechanics.awakens). Almas: as mortes de um turno com ele ou um nomeado em actors, op inc stats.souls --reason almas:<E…>. Iniciação: condição dormindo com source festival:<E…>, por marco:maior:<feito> no turno ou 10.000 almas consumidas; 3 dias sem defesas (a Proteção do Patrono vale). Despertar num turno só, tudo ou nada: Rafael, Gula, o traço de gm/festival_lorde.json, mana ×3, resistências em anulação, o Fator ao estágio 2, o Presente de cada nomeado e cada grupo uma forma acima, a Voz e a fama. Passo a passo em gm/festival.json.",
+      "card": "Só pelo Don (o Predador tem mechanics.awakens). Almas: as mortes de um turno com ele ou um nomeado em actors, op inc stats.souls --reason almas:<E…>. Iniciação: condição dormindo com source festival:<E…>, por marco:maior:<feito> no turno ou 10.000 almas consumidas; 3 dias sem defesas (a Proteção do Patrono vale). Fases no sono ou no despertar, conferidas contra o retrato do começo: Rafael, Gula, o traço de gm/festival_lorde.json, mana ×10, resistência por efeito (ao menos uma), o Fator ao estágio 2, o Presente de cada nomeado e cada grupo uma forma acima, a Voz do Mundo dizendo cada uma e a fama; ressurreição opcional de quem teve a alma guardada. Passo a passo em gm/festival.json.",
       "note": "plano Tensura §3+§4 (Dev, leva 143)"
     }
   ]

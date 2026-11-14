@@ -1,18 +1,20 @@
 {
-  "source": "plano Tensura §3+§4 (Dev, leva 143); o engine recusa o que faltar: FESTIVAL_DOOR, FESTIVAL_EARLY, FESTIVAL_INCOMPLETE, FESTIVAL_GIFT_MISSING (e o feito, no INCOMPLETE), SOULS_UNSEEN, PREDATION_RESISTED (rules/combat.json#outside_powers.festival, souls, steals_power)",
+  "source": "plano Tensura §3+§4 (Dev, leva 143); fases, resistência por efeito, ×10 e ressurreição: leva D, decisão do autor 13/11 (E35/E36); o engine recusa o que faltar: FESTIVAL_DOOR, FESTIVAL_EARLY, FESTIVAL_INCOMPLETE, FESTIVAL_GIFT_MISSING (e o feito, no INCOMPLETE), FESTIVAL_REVIVE, RESIST_UNSAID, WORLD_VOICE_MISSING, SOULS_UNSEEN, PREDATION_RESISTED (rules/combat.json#outside_powers.festival, souls, steals_power)",
   "almas": "quem morre num turno com o Don ou um nomeado dele em actors conta em stats.souls por op inc --reason almas:<E…>: ficha morta pelo rank (comum 1, iniciante 10 … santo 10.000, rei 100.000), morador a menos na population do lugar, 1",
-  "iniciacao": "a Voz confirma a intenção e anuncia em volta. op append pc_don conditions {\"id\": \"dormindo\", \"source\": \"festival:<E…>\"}, com reason marco:maior:<feito> no turno ou com as 10.000 almas consumidas (op inc pc_don stats.souls -10000 --reason festival:<E…>). Três dias de sono: a barreira, as escamas e as resistências não valem; a Proteção do Patrono vale. O mundo age pelo que sabe (o tick)",
+  "iniciacao": "a Voz do Mundo anuncia o começo (event … world_voice {says, heard_by}, o says na prosa). op append pc_don conditions {\"id\": \"dormindo\", \"source\": \"festival:<E…>\"}, com reason marco:maior:<feito> no turno ou com as 10.000 almas consumidas (op inc pc_don stats.souls -10000 --reason festival:<E…>). O engine carimba o dia e o retrato da ficha. Três dias de sono: a barreira, as escamas e as resistências não valem; a Proteção do Patrono vale. O mundo age pelo que sabe (o tick)",
+  "fases": "o que segue pode vir de uma vez no despertar ou em turnos do sono (a reconstrução do corpo, a evolução do Sábio e do Predador, o Presente), cada um com reason festival:<E…> e dito pela Voz do Mundo: o que é nome novo na ficha (Rafael, Gula, Lorde Demônio Verdadeiro) vai no says do turno em que entra (WORLD_VOICE_MISSING). O mundo age entre as fases; o turno que tira o sono confere tudo contra o retrato",
   "despertar": [
-    "op remove pc_don conditions[id=dormindo], depois dos 3 dias, tudo no mesmo turno",
+    "op remove pc_don conditions[id=dormindo], depois dos 3 dias; o que não veio numa fase vem neste turno, e a Voz anuncia a conclusão",
     "o Grande Sábio vira Rafael: set name Rafael e stage 2; saem de gift_limits pensamento_literal e separar_sintetizar",
     "o Predador vira Gula: set name Gula; merge mechanics {steals_above: true, lends_power: true}",
     "op append pc_don abilities.traits --from campaigns/don_asura/gm/festival_lorde.json, com o E… da Iniciação no source",
-    "op inc pc_don stats.mana.max +2× a máxima de então --reason trait:lorde_demonio_verdadeiro (×3; hoje 6000 → 18000)",
-    "toda resistência do Sábio vira anulacao",
+    "op inc pc_don stats.mana.max +9× a máxima do começo do sono --reason trait:lorde_demonio_verdadeiro (mana_factor 10 do traço; hoje 6000 → 60000)",
+    "resistência por efeito: ao menos uma sobe a anulacao ou um tipo novo entra (o que o corpo novo e o Sábio explicam), as outras ficam; cada tipo pelo nome no says da Voz (RESIST_UNSAID)",
     "se o Fator Dragão já está na ficha, sobe ao estágio 2: stage 2, form.ac 8, a Forma de Dragão inteira e a Percepção Universal no effect",
     "a espada equipada sobe um grau, na prosa e no effect do item",
     "cada nomeado com ficha ganha o Presente (traço com source presente:<E…>, o desejo dele pelo profile.wants e a decisão do papel NPC); cada grupo da Genealogia sobe uma forma",
     "o evento do despertar é feito: feat: true, feat_rank S, pc_don em actors, testemunhas e public_summary (a Voz do Mundo anuncia ao continente); ele mesmo é a recompensa: reward_of @<o próprio evento>, reward {category: corpo, rank: S, item: lorde_demonio_verdadeiro, uso_hoje}. O eco e a fama correm pelo feito"
   ],
+  "ressurreicao": "fase opcional, não é a regeneração do Lorde: o morto cuja alma o Don guardou (op set <morto> soul_kept_by pc_don no turno da morte, com o Estômago ou o Sábio guardando em cena) volta no sono ou no despertar: op set <morto> status alive --reason ressurreicao:festival:<E…> e op inc pc_don stats.souls -<o peso do morto> --reason ressurreicao:<morto> (FESTIVAL_REVIVE)",
   "devorar": "o Sábio pergunta («Pergunta: devorar? Sim / Não») quando cai em cena quem pode ser devorado (o 🧠 lista). Com a Gula não há teto de rank, mas o vivo de pé resiste: só o morto, quem está a 0 PV, preso, dormindo ou controlado, ou quem consente. Receber e Fornecer: dá um poder dele a um nomeado (source fornece:pc_don) e o retoma por op remove"
 }

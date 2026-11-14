@@ -3,10 +3,11 @@
   "kind": "supreme",
   "name": "Lorde Demônio Verdadeiro",
   "source": "festival:<E… da Iniciação>",
-  "effect": "o Don despertou no Festival da Colheita: o corpo se refez e virou forma de vida espiritual. Enquanto a alma está inteira, o golpe que o levaria a zero o refaz inteiro; a mana dele triplicou. O mundo inteiro ouviu a Voz anunciar",
+  "effect": "o Don despertou no Festival da Colheita: o corpo se refez e virou forma de vida espiritual. A regeneração: enquanto a alma está inteira, o golpe que o levaria a zero o refaz inteiro (não traz morto de volta); a mana dele decuplicou",
   "mechanics": {
-    "revives_at_zero": true
+    "revives_at_zero": true,
+    "mana_factor": 10
   },
-  "canon": "Tensei Shitara Slime Datta Ken (light novel, vol. 6): o Rimuru desperta como Lorde Demônio Verdadeiro no Festival da Colheita; wiki Awakening",
+  "canon": "Tensei Shitara Slime Datta Ken (light novel, vol. 6): o Rimuru desperta como Lorde Demônio Verdadeiro no Festival da Colheita; wiki Awakening; ×10 a energia de antes (anime E36, 17:17); decisão do autor 13/11: o Don segue o caso do Rimuru",
   "last_relevant_turn": null
 }
