@@ -331,7 +331,7 @@ def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
             + (f" · ancorados: {', '.join(anchored)}" if anchored else "")
             + (" · ainda não faz: " + "; ".join(f"{k}: {v}" for k, v in limits.items()) if limits else "")
             + f" — {gift['card']}"
-            + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')}" if voice else ""))
+            + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')} {voice.get('thought', '')}" if voice else ""))
 
 
 def soul_ruler(u: Universe, background: dict | None) -> str | None:

@@ -496,7 +496,8 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
         return
     p = (c.character(pid) or {}).get("profile") or {}
     trait = R.patron_gift(c.character(c.meta.get("player_character") or ""), (c.meta.get("config") or {}).get("patron")) or {}
-    names = [n for n in dict.fromkeys([p.get("name"), *(p.get("aliases") or []), *(trait.get("aliases") or [])]) if n]  # don_asura: «Sábio» só no traço
+    names = [n for n in dict.fromkeys([p.get("name"), *(p.get("aliases") or []), *(trait.get("aliases") or []),  # don_asura: «Sábio» só no traço
+                                       str(trait.get("name") or "").split(",")[0].strip()]) if n]  # «Raphael, o Senhor…» → Raphael
     named = "|".join(re.escape(n) for n in names)
     lines = (turn.get("narrative") or "").splitlines()
     menu = [s for s in lines if re.match(r"\s*\d\.\s", s)] + [str(o) for o in (turn.get("menu") or {}).get("options") or []]
@@ -507,6 +508,12 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("SAGE_META", f"«{', '.join(dict.fromkeys(hit))}» na fala de {p.get('name')}: {voice.get('never_rule')}")
             if voice.get("never_future") and (m := re.search(voice["never_future"], para, re.I)):
                 rep.error("SAGE_FUTURE", f"«{m.group(0)}» na fala de {p.get('name')}: {voice.get('future_rule')}")
+    aloud = voice.get("aloud") or {}
+    others = _in_scene(c, turn) - {pid, c.meta.get("player_character")}  # sozinho, o PC fala com ela em voz alta à vontade
+    if named and aloud and others and not re.search(aloud.get("allowed", r"(?!)"), str(turn.get("player_input") or ""), re.I):
+        for para in re.split(r"\n\s*\n", prose):
+            if para.strip().startswith("—") and re.search(rf"\b({named})\b\s*[,?!]", para):
+                rep.error("SAGE_ALOUD", f"«{para.strip()[:90]}»: {aloud.get('rule')}")
     body = voice.get("never_body") or {}
     thing = "|".join(x for x in (body.get("thing"), named and rf"\b({named})\b") if x)
     for sent in re.split(r"(?<=[.!?…])\s+|\n", prose) if thing and body.get("place") else []:
@@ -689,6 +696,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
     check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
     check_pc_speech(c, turn, rep)  # a fala que o jogador deu vai em travessão (don_asura T000008)
+    check_angle_quotes(c, turn, rep)
     if _play_turn(turn):
         check_copy(c, turn, rep)  # o corpo reescrito a cada cena, sem a ficha nem a última cena (recado nº 40 B)
     from .narration import name_vocab, unregistered_names
@@ -897,7 +905,9 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
     said_text = str(turn.get("player_input") or "")
     if not _play_turn(turn) or not said_text.strip():
         return
-    names = {w for ch in c.characters().values() for w in re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))}
+    pid = _patron_id(c) if ((c.meta.get("config") or {}).get("patron") or {}).get("gift") else None
+    names = {w for cid, ch in c.characters().items() if cid != pid  # falar com a dádiva viva é pensamento, não fala (SAGE_ALOUD)
+             for w in re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))}
     vocative = any(re.search(rf"(,\s*{re.escape(n)}\b|\b{re.escape(n)}\s*[,?])", said_text) for n in names)
     if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
         return
@@ -908,6 +918,23 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("PC_SPEECH_INDIRECT", "o jogador deu fala ao PC e a prosa não a traz em travessão: o PC diz, em parágrafo próprio "
                                         "(— …), as palavras do jogador, nunca em resumo («ele agradece», «ele faz a piada») "
                                         "(policies/narration.md §1)")
+
+
+ANGLE = re.compile(r"[«»]")
+PROCEDURE = re.compile(r"^\s*`?(💧|🎲|🔮|⚙️|⚖️|✨|🎨|💥|📐|🔁|📎|🕰️|🗡️|🌋|⚔️|💗|\d+\.\s)")
+
+
+def check_angle_quotes(c: Campaign, turn: dict, rep: Report) -> None:
+    """Aspas angulares não entram na prosa: são hábito de outro modelo (o autor, don_asura T000100 e leva 162). Fala com
+    travessão; a da dádiva viva na linha 🧠, com o rótulo e sem aspas; pensamento do PC em itálico. As linhas de
+    procedência e o menu ficam de fora."""
+    if not _play_turn(turn):
+        return
+    hits = [s.strip() for s in str(turn.get("narrative") or "").splitlines() if ANGLE.search(s) and not PROCEDURE.match(s)]
+    if hits:
+        rep.error("ANGLE_QUOTES", f"aspas angulares na prosa ({hits[0][:80]}…): fala com travessão, a da dádiva na linha 🧠 com o "
+                                  f"rótulo e sem aspas, pensamento do PC em itálico; título ou nome citado vai sem aspas "
+                                  f"(policies/narration.md §1)")
 
 
 def _play_turn(turn: dict) -> bool:

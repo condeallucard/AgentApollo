@@ -1,0 +1,76 @@
+{
+  "turn": "T000107",
+  "session": "S0002",
+  "base_revision": 103,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Dev: leva 162 — a voz do Grande Sábio sem aspas angulares e pelo anime (autor 14/11)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Dev (leva 162, autor 14/11): a voz do Grande Sábio sem aspas angulares e pelo anime (rótulo, conclusão na primeira frase, sem ressalva; com gente por perto o Don fala com ele em pensamento)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.personality",
+      "value": "Exato e mecânico, fala só pelos rótulos (Informe:, Resposta:, Entendido., Confirmado:, Negativo., Iniciando análise…, Análise concluída:, Conclusão:, Relatório:); aprende emoção pelo Don: um orgulho seco do próprio cálculo já aparece; nunca mente e admite a falha (Negativo.); não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "reason": "fix:autor 14/11 leva 162 — sem aspas angulares (hábito do Grok) e a voz do anime"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.voice",
+      "value": "Voz neutra e clara, sem pressa e sem emoção. Toda fala abre com um rótulo e dá a conclusão na primeira frase, em uma ou duas frases: Informe: (o aviso que ele dá sem pedido), Resposta: (ao que o Don pergunta), Entendido. (ao receber uma ordem), Confirmado. (o que ele confere: Confirmado. Ela está mentindo), Negativo. (quando nega ou falha: Negativo. Dados insuficientes), Pergunta: … Sim / Não (antes do que é grande), Análise concluída:, Relatório: (vários itens, um por linha). Não ressalva o que ninguém perguntou nem confirma ordem como contrato. Com gente por perto o Don fala com ele em pensamento, e ninguém ouve; sozinho, pode chamar em voz alta. A Voz do Mundo, que anuncia o que ele termina, tem timbre parecido e é outra coisa: impessoal e sem os rótulos dele",
+      "reason": "fix:autor 14/11 leva 162 — sem aspas angulares (hábito do Grok) e a voz do anime"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 104,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:17:54+00:00",
+  "seal": "20b3cc949f1f7930c4ff4d2155b69d4b799d76a237b9cc2c1ba8b523637a3bbb"
+}

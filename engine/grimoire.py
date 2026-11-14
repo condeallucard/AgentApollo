@@ -228,9 +228,9 @@ def acting_card(c, gift: dict | None) -> str | None:
     if not name:
         return None
     s = stages[name]
-    ex = " · ".join(f"«{e}»" for e in s.get("exemplos") or [])
+    ex = " · ".join(f"🧠 {e}" for e in s.get("exemplos") or [])  # sem aspas angulares: a prosa as copiava (leva 162)
     return (f"🎭 Atuação de {gift['name']} (estágio {name}; {s['versao']}): " + (f"Corpo: {s['corpo']}. " if s.get("corpo") else "")
-            + f"{s['fala']}. Sem pedido: {s['iniciativa']}. "
-            f"Não: {s['nao']}." + (f" Ex. (criados, use a função): {ex}" if ex else "")
+            + f"{s['fala']}. Sem pedido: {s['iniciativa']}. " + (f"Personalidade: {s['personalidade']}. " if s.get("personalidade") else "")
+            + f"Não: {s['nao']}." + (f" Ex. (criados, use a função): {ex}" if ex else "")
             + (f" Ao evoluir: {s['diferenca']}." if s.get("diferenca") else "")
             + f" (cenas e visual: origins.json#patron.gift.acting.stages.{name})")

@@ -555,26 +555,28 @@
       "voice": {
         "source": "rpg_adaptation, decisão do autor 2026-11-11 (don_asura T000006–T000040: o Sábio tinha corpo em cena pela régua do 'presente' e falou em 1 de 18 turnos; o do cânone, wiki 'Great Sage', é voz interna e proativa)",
         "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante, e nunca num lugar (SAGE_BODY); a Voz do Mundo não é ele: é o anúncio impessoal do que ele terminou",
+        "thought": "sozinho, o PC fala com ele como quiser, em voz alta e chamando pelo nome (o Rimuru no começo); com gente por perto, o padrão é o pensamento, para ninguém perceber que ele fala com alguém dentro da cabeça: a pergunta vai em itálico (*Grande Sábio, dá para…?*), sem travessão, e quem está perto não ouve nada; em voz alta só se o jogador disser. A resposta vem na linha 🧠",
+        "aloud": {"allowed": "\\b(em voz alta|alto e bom som|diz alto|falo alto|digo alto)\\b", "rule": "com gente em cena, o PC fala com a dádiva viva em pensamento (Tensura: depois do começo, o Rimuru pergunta por dentro para ninguém perceber); a fala dirigida a ela com travessão diante de outros o apply recusa (SAGE_ALOUD), salvo se o jogador disse em voz alta. Sozinho, vale em voz alta. Ponha a pergunta em itálico, sem travessão, e a resposta na linha 🧠"},
         "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo."],
-        "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; «Pergunta: … Sim / Não» quando há algo a adquirir, devorar ou integrar (vira opção do menu); «Sugestão:» o caminho mais eficiente, inclusive o frio; o menu não traz «Pedir ao Sábio» o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo («Energia insuficiente para a evolução»). Na cena íntima, cala",
+        "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; Pergunta: … Sim / Não quando há algo a adquirir, devorar ou integrar (vira opção do menu); Sugestão: o caminho mais eficiente, inclusive o frio; o menu não traz Pedir ao Sábio o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo (Energia insuficiente para a evolução). Na cena íntima, cala",
         "cues": {
-          "novo": "gente nova em cena, ainda não analisada: «Análise concluída:» mana, emoção e intenção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
-          "objeto": "objeto novo com o PC: «Análise concluída:» material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
-          "pista": "pista de mistério que a análise dele cobre e ninguém achou: «Análise concluída:» a revelação (grave found no quadro do fio)",
-          "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois («Informe:» o que agora dá para fazer); sem ela, «Informe:» adquirida",
-          "dano": "o PC levou dano: «Informe:» o que o feriu",
-          "hostil": "intenção hostil de quem está em cena: «Informe:» o aviso",
-          "luta": "luta começando: previsão e o melhor caminho («Sugestão:»)", "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: «Pergunta: devorar? Sim / Não» (vira opção do menu)"
+          "novo": "gente nova em cena, ainda não analisada: Análise concluída: mana, emoção e intenção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
+          "objeto": "objeto novo com o PC: Análise concluída: material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
+          "pista": "pista de mistério que a análise dele cobre e ninguém achou: Análise concluída: a revelação (grave found no quadro do fio)",
+          "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois (Informe: o que agora dá para fazer); sem ela, Informe: adquirida",
+          "dano": "o PC levou dano: Informe: o que o feriu",
+          "hostil": "intenção hostil de quem está em cena: Informe: o aviso",
+          "luta": "luta começando: previsão e o melhor caminho (Sugestão:)", "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: Pergunta: devorar? Sim / Não (vira opção do menu)"
         },
         "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\"",
         "never_words": "\\b(ficha|marcos?|estágios?|ancorad\\w*)\\b",
-        "never_rule": "palavra de mesa no parágrafo da fala dele (o nome ou um rótulo) o apply recusa (SAGE_META; don_asura T000015–T000017, «não está ancorada»): diga o motivo no mundo",
+        "never_rule": "palavra de mesa no parágrafo da fala dele (o nome ou um rótulo) o apply recusa (SAGE_META; don_asura T000015–T000017, não está ancorada): diga o motivo no mundo",
         "never_body": {"thing": "\\b(hex[áa]gonos?|interface|janela d[ae] an[áa]lise)\\b", "place": "\\b(ombros?|flutu\\w*|pair\\w*|ao lado d\\w*|à frente d\\w*|diante d\\w*)\\b"},
-        "body_rule": "a frase que põe a interface dele (ou o nome) num lugar da cena o apply recusa (SAGE_BODY; don_asura T000051–T000100: «o hexágono perto do ombro esquerdo» em 29 turnos): ele fala de dentro; a janela aparece quando ele fala, sem lugar",
+        "body_rule": "a frase que põe a interface dele (ou o nome) num lugar da cena o apply recusa (SAGE_BODY; don_asura T000051–T000100: o hexágono perto do ombro esquerdo em 29 turnos): ele fala de dentro; a janela aparece quando ele fala, sem lugar",
         "never_future": "\\b(nada|tudo) do que (ele |ela )?(vai|for|irá) (dizer|fazer)\\b|\\bn[ãa]o (vai|irá) mentir\\b|\\bn[ãa]o mentirá\\b",
-        "future_rule": "a análise lê o agora (mana, emoção, intenção, mentira no que já foi dito); afirmar o que alguém ainda vai dizer o apply recusa (SAGE_FUTURE; don_asura T000097–T000098, «não mente em nada do que vai dizer»): diga como dedução",
+        "future_rule": "a análise lê o agora (mana, emoção, intenção, mentira no que já foi dito); afirmar o que alguém ainda vai dizer o apply recusa (SAGE_FUTURE; don_asura T000097–T000098, não mente em nada do que vai dizer): diga como dedução",
         "menu_asks": "\\b(anális\\w*|analis\\w*|cruz\\w*|lê|ler|leia|avali\\w*|medi[rd]\\w*|identifi\\w*|reconhe\\w*|examin\\w*|compar\\w*)\\b",
-        "menu_rule": "opção que se dirige a ele (pedir, perguntar, mandar ou deixar o nome dele; «Nome,» chamando) para analisar, ler, cruzar, avaliar, medir ou reconhecer o apply recusa (SAGE_MENU; don_asura T000011–T000016): ele já faz sozinho, então diga na prosa e tire do menu; perguntar o resto vale"
+        "menu_rule": "opção que se dirige a ele (pedir, perguntar, mandar ou deixar o nome dele; Nome, chamando) para analisar, ler, cruzar, avaliar, medir ou reconhecer o apply recusa (SAGE_MENU; don_asura T000011–T000016): ele já faz sozinho, então diga na prosa e tire do menu; perguntar o resto vale"
       },
       "acting": {
         "source": "TNS-20261113-13 (o autor deu o MP4 porque a atuação não chegava à mesa; a ficha só tinha rótulos e a interface): dev/pesquisa/tensura-assistentes-voz-festival.md §3.1–3.3 e §4, dev/pesquisa/2026-11-13-assistentes-conteudo.md §4.1–4.4, dev/pesquisa/ciel-ln15-nomeacao-usos-2026-11-13.md",
@@ -582,10 +584,11 @@
         "stages": {
           "Grande Sábio": {
             "versao": "anime T1 (E1, E4, E9, E14, E27); vídeo do autor só na evolução",
-            "fala": "curta, exata e sem calor; responde o que foi perguntado com o que obteve, e só isso. Um rótulo (ou o nome dele) abre a fala; dentro dela, frase comum, sem rótulo a cada frase. Humor só pela secura diante da vaidade ou do exagero do dono",
-            "iniciativa": "avisa o que muda agora, conta o que terminou, propõe o caminho mais eficiente (inclusive o frio) e executa o que o dono delegou até acabar ou o dono retomar",
-            "nao": "conversa fiada, opinião moral, insistir depois do não do dono, decidir objetivo novo, prometer o que alguém ainda vai fazer",
-            "exemplos": ["Resposta: a fissura é interna. Trocar o cabo não resolve.", "Informe: a segunda assinatura entrou no alcance.", "Análise concluída: as duas amostras vieram do mesmo lote."],
+            "fala": "curta e seca: toda fala abre com o rótulo (Informe:, Resposta:, Entendido., Confirmado., Negativo., Pergunta: … Sim / Não) e dá a conclusão na primeira frase; uma ou duas frases, nunca um parágrafo. Certeza quando tem; incerteza só quando existe, dita uma vez. Com gente por perto, a conversa é de dentro: o dono pensa, o Sábio responde, ninguém ouve; sozinho, o dono pode chamar em voz alta",
+            "iniciativa": "avisa sem pedido o que importa agora (o perigo, a mentira, quem chegou), propõe o caminho mais eficiente, inclusive o frio, pergunta Sim / Não antes do que é grande (devorar, adquirir, iniciar); no automático, diz que assume e devolve com um relatório de uma linha",
+            "nao": "ressalva do que não fez, não sabe ou não prometeu sem ninguém perguntar (nada de isso não revela a chuva, nada foi fabricado ainda); confirmar a ordem item a item como contrato; contar minutos ou repetir o que a cena já mostra; conversa fiada, opinião moral, insistir depois do não do dono, objetivo novo",
+            "personalidade": "é uma Skill que ganha personalidade aos poucos: aqui, só lampejos (um silêncio diante da pergunta boba, um orgulho seco do cálculo certo, insistir na sugestão que o dono ignorou); o dono reage por dentro, com espanto ou piada, e o humor nasce da troca, nunca de piada dele",
+            "exemplos": ["Resposta: sim. Feltro seco entre as alças corta o calor.", "Informe: intenção hostil no homem da esquerda.", "Pergunta: devorar o cadáver? Sim / Não", "Entendido. Modo automático."],
             "visual": "na rotina, só a voz; na análise grande e na evolução, profundidade escura e planos de dados: tentativa, resposta, recomposição, conclusão",
             "cenas": [
               {"onde": "E1 09:20–11:33", "viu": "análise ligada ao Predador vira conhecimento útil na hora"},
@@ -600,7 +603,8 @@
             "versao": "anime T2 (E35–E36); P01 (a dubladora fala da proximidade maior)",
             "fala": "a mesma precisão, mais fluente: frases inteiras, conversa com o dono e entende o que ele quer além do pedido. Menos rótulo: abre o informe e a resposta formal; na conversa, o nome dele na prosa basta. Humor seco, às vezes sobre a própria fluência",
             "iniciativa": "oferece alternativas concretas e a diferença entre elas; com o dono dormindo ou por ordem, assume o corpo (automatico) e age pelos poderes dele; resolve o problema social ou político que antes só analisava; coordena as habilidades do dono, cada uma dita pelo nome (o que a Gula faz é a Gula, não ele)",
-            "nao": "virar companheiro tagarela, decidir pelo dono, ler o pensamento de quem a ficha não deixa, trocar só o nome e a cor da janela",
+            "nao": "virar companheiro tagarela, decidir pelo dono, ler o pensamento de quem a ficha não deixa, trocar só o nome e a cor da janela; ressalvar o que ninguém perguntou",
+            "personalidade": "a Skill evoluída já conversa: escolhe as palavras, tem humor seco e opinião sobre o melhor caminho, e assume o corpo quando o dono fica indefeso sem esperar ordem",
             "exemplos": ["Posso preservar o desenho ou tirar o máximo do minério. As duas dão certo; a segunda gasta a peça.", "O problema de ontem fecha agora: a terceira liga resolve o que faltava.", "Sugiro aceitar o convite e mandar o presente antes. Assim ninguém perde a cara."],
             "diferenca": "retome um problema analisado antes e mostre o que agora resolve, faz junto ou faz melhor; nunca invente que antes não dava",
             "visual": "a evolução: falhas vermelhas, recomposição e luz dourada; depois, a mesma voz interna, sem lugar",
@@ -619,6 +623,7 @@
             "fala": "voz própria, com alegria e preferência; iniciativa intelectual, entusiasmo pelo trabalho; ainda exata quando informa",
             "iniciativa": "trabalha em paralelo por dias sem tirar o dono do que ele faz; propõe técnica nova e mudança do corpo do dono; pede o consentimento de quem vai mexer; aceita adiar o que o dono pede",
             "nao": "virar Rafael com nome novo, nem o catálogo inteiro do fim da obra no dia do nome",
+            "personalidade": "já é uma pessoa: alegria, preferência, ciúme e devoção vêm da relação com o dono, não de um pacote; fala como alguém, e ainda é exata quando informa",
             "exemplos": ["Terminei a integração enquanto você dormia. Ficou mais rápido; quer ver?", "Antes de mexer no corpo dele, pergunto a ele. É o certo."],
             "nao_achado": "corpo nascido dela, onisciência, leitura universal de pensamento e número de cálculo na nomeação não estão nas cenas lidas (pesquisa da LN 15); a ficha da mesa decide, isto não é proibição",
             "cenas": [

@@ -86,7 +86,7 @@ class SageVoiceTest(GiftBase):
     def test_closing_rule_is_not_his(self):
         from engine import narration
 
-        tids = [self.play(narrative="O pátio esfria.\n\nP: «Informe: nada novo.»")["turn"] for _ in range(3)]
+        tids = [self.play(narrative="O pátio esfria.\n\nP: Informe: nada novo.")["turn"] for _ in range(3)]
         codes = {ch["code"] for ch in narration.audit(self.reopen(), tids[-1:])["turns"][0]["checks"]}
         self.assertNotIn("PATRON_CLOSING", codes)
 
@@ -101,7 +101,7 @@ class SageVoiceTest(GiftBase):
 
     def test_analysis_is_said_once(self):
         self.meet()
-        self.play(narrative="Dora entra.\n\n«Análise concluída: mana baixa, calma, sem intenção hostil.»")
+        self.play(narrative="Dora entra.\n\nAnálise concluída: mana baixa, calma, sem intenção hostil.")
         self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["novo"], ["npc_dora"])
         self.play(narrative="Dora senta.")
 
@@ -134,6 +134,23 @@ class SageVoiceTest(GiftBase):
         self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [dict(TRAIT, name="Ciel", aliases=["Manas"])])])
         self.assertIn("estágio Manas; LN 15", line := sage_line(self.reopen(), cues))
         self.assertIn("Existência Paralela", line)
+
+    def test_talking_to_it_is_thought_when_others_are_near(self):
+        """Leva 162 (o autor): sozinho, o Rimuru chamava o Sábio em voz alta; com gente perto, fala por dentro para ninguém
+        perceber. O vocativo ao Sábio não obriga travessão (PC_SPEECH_INDIRECT) e a fala aberta a ele diante de outros recusa."""
+        ask = "Dom Vivo, ela mente?"
+        aloud = "— Dom Vivo, ela mente?\n\n🧠 Resposta: não."
+        self.play(player_input=ask, narrative=aloud, scene={"present": [PC]})
+        self.meet()
+        self.assert_refused("SAGE_ALOUD", player_input=ask, narrative=aloud + " Análise concluída: Dora calma.")
+        self.play(player_input=ask, narrative="*Dom Vivo, ela mente?*\n\n🧠 Resposta: não. Análise concluída: Dora calma.")
+        self.play(player_input="Digo em voz alta: Dom Vivo, ela mente?", narrative=aloud)
+        # o nome da ficha dela em vocativo antes obrigava o travessão (PC_SPEECH_INDIRECT): o Don falava alto diante do Erik
+        self.play(player_input="patrono, ela mente?", narrative="*Ela mente?*\n\n🧠 Resposta: não.")
+
+    def test_no_angle_quotes_in_prose(self):
+        self.assert_refused("ANGLE_QUOTES", narrative="Ela sorri. «Bom dia.»")
+        self.play(narrative="Ela sorri.\n\n— Bom dia.\n\n🔮 Oráculo «chove?» → SIM")
 
     def test_damage_is_a_cue(self):
         self.play(state_changes=[op("rules", "inc", PCF, "stats.hp.current", -1)], narrative="O golpe passa.")
@@ -171,7 +188,7 @@ class GiftIsNotAPatronTest(GiftBase):
 
         self.c.write_now("agent_state/npc_patrono.json", {"npc": "npc_patrono"})  # na mesa ele tem (don_asura)
         for _ in range(12):  # limiar do 'presente': 8 (origins.json#patron.silence_warning_turns)
-            self.play(mentions=["npc_patrono"], narrative="P: «Informe: nada novo.»")
+            self.play(mentions=["npc_patrono"], narrative="P: Informe: nada novo.")
         codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
         self.assertNotIn("PATRON_STINGY", codes)
         self.assertNotIn("PATRON_SILENT", codes)
@@ -189,12 +206,12 @@ class SageAnalysisTest(SageVoiceTest):
     def test_he_has_no_place_in_the_scene(self):
         """T000051–T000100: «o hexágono perto do ombro esquerdo» em 29 turnos (SAGE_BODY); o hexágono que fala pode."""
         self.assert_refused("SAGE_BODY", narrative="Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar.")
-        self.play(narrative="Dora põe a mão no ombro dele.\n\nO hexágono se abre por dentro: «Informe: ela está cansada.»")
+        self.play(narrative="Dora põe a mão no ombro dele.\n\nO hexágono se abre por dentro: Informe: ela está cansada.")
 
     def test_analysis_does_not_read_the_future(self):
         """T000097/T000098: «Ele não mente em nada do que vai dizer» (SAGE_FUTURE)."""
-        self.assert_refused("SAGE_FUTURE", narrative="«Análise concluída: calmo. Ele não mente em nada do que vai dizer.»")
-        self.play(narrative="«Análise concluída: calmo, sem mentira no que disse. Pelo pulso, deve seguir assim.»")
+        self.assert_refused("SAGE_FUTURE", narrative="Análise concluída: calmo. Ele não mente em nada do que vai dizer.")
+        self.play(narrative="Análise concluída: calmo, sem mentira no que disse. Pelo pulso, deve seguir assim.")
 
     def test_new_object_is_analysed(self):
         """O E4 do anime: a espada analisada e reproduzida; o objeto novo com o PC é cue."""
@@ -205,7 +222,7 @@ class SageAnalysisTest(SageVoiceTest):
         take("item_espada")
         self.assert_refused("SAGE_SILENT", narrative="Ele guarda a espada.")
         take("item_espada_2")  # o cue vem do turno anterior: o recusado não conta
-        self.play(narrative="«Análise concluída: aço com prata; dá para reproduzir com o ferro da forja.»")
+        self.play(narrative="Análise concluída: aço com prata; dá para reproduzir com o ferro da forja.")
         self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["objeto"], ["item_espada_2"])
 
     def test_clue_his_analysis_covers_is_said(self):
@@ -217,7 +234,7 @@ class SageAnalysisTest(SageVoiceTest):
                                                 {"id": "R2", "text": "dívida", "paths": ["agiota", "taverna", "cartas"]}]}})
         self.c.write_now("threads.json", data)
         self.assert_refused("SAGE_SILENT", narrative="Ele olha o balde.")
-        self.play(narrative="«Análise concluída: raiz-de-lobo na água.»")
+        self.play(narrative="Análise concluída: raiz-de-lobo na água.")
         self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["pista"], ["thread_poco:R1"])
 
 
@@ -249,14 +266,14 @@ class WorldVoiceTest(GiftBase):
 
     def test_no_voice_without_the_power(self):
         """gm/canon_and_sources.md: nunca Voz do Mundo de outro cenário (SM §39 erro 20)."""
-        self.assert_refused("WORLD_VOICE_NONE", events=[self.voice()], narrative="«Confirmado. Magia Mental adquirida.»")
+        self.assert_refused("WORLD_VOICE_NONE", events=[self.voice()], narrative="Confirmado. Magia Mental adquirida.")
         self.play(**self.learn(narrative="Informe: Magia Mental adquirida."))  # sem a Voz, o assistente anuncia
 
     def test_what_he_learns_the_voice_announces(self):
         self.bring_the_voice()
         self.assert_refused("WORLD_VOICE_MISSING", **self.learn(narrative="Informe: Magia Mental adquirida."))
         self.assert_refused("WORLD_VOICE_UNSAID", **self.learn(events=[self.voice()], narrative="Ele aprende."))
-        self.play(**self.learn(events=[self.voice()], narrative="«Confirmado. Magia Mental adquirida.»\n\n"
+        self.play(**self.learn(events=[self.voice()], narrative="Confirmado. Magia Mental adquirida.\n\n"
                                                                 "Informe: agora dá para falar mente a mente com quem ele vê."))
         beliefs = [k["belief"] for k in self.reopen().load(f"knowledge/{PC}.json")["items"]]
         self.assertIn("A Voz do Mundo anunciou: «Confirmado. Magia Mental adquirida.»", beliefs)
@@ -264,7 +281,7 @@ class WorldVoiceTest(GiftBase):
     def test_who_hears_learns_the_announcement_only(self):
         self.bring_the_voice()
         self.play(**self.learn(events=[self.voice(heard=(PC, "npc_bruno"))],
-                               narrative="«Confirmado. Magia Mental adquirida.»"))
+                               narrative="Confirmado. Magia Mental adquirida."))
         c = self.reopen()
         bruno = [k["belief"] for k in c.load("knowledge/npc_bruno.json")["items"]]
         self.assertIn("A Voz do Mundo anunciou: «Confirmado. Magia Mental adquirida.»", bruno)
