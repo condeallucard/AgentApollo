@@ -383,3 +383,5 @@ para não remover uma boa solução por perseguir somente falhas.
 evidência e impacto jogável; distinguir cânone, adaptação, execução e oportunidade.
 Não premiar quantidade de alertas, penalizações ou falas inseridas.
 A implementação e a execução desse piloto ficam com o autor/Claude.
+
+- 2026-11-13 · don_asura (Dev, leva 158, T000103) · regra de mesa com id repetido passa no apply e no validate: o `op append world/table_rules.json rules` do Dev gravou um segundo TR0002 (o primeiro é a poligamia) e a campanha deu válida; corrigido no T000104 (vira TR0004) · esperado: o id da regra de mesa sai do engine, ou o apply recusa id repetido · arquivos: `engine/apply*.py` (table_rules), `engine/validate.py` **[DEV]**
