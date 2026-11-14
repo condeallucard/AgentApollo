@@ -175,7 +175,12 @@
           "evolves": {
             "into": "Raphael, o Senhor da Sabedoria",
             "at": "festival",
-            "needs": "fundir_separar"
+            "needs": "fundir_separar",
+            "stage": 2,
+            "consumes": true,
+            "drops_limits": [
+              "pensamento_literal"
+            ]
           }
         },
         "aliases": [
@@ -331,6 +336,23 @@
           "piece": "fundir_separar"
         },
         "canon": "Tensei Shitara Slime Datta Ken: Degenerate (変質者), a habilidade única da Shizu que o Rimuru ganhou ao devorá-la; Fundir e Separar passam ao Raphael no Festival (wiki Raphael); entra na ficha do Don a pedido do autor (14/11), a peça do estágio em que ele está",
+        "last_relevant_turn": null
+      },
+      {
+        "id": "fator_dragao",
+        "kind": "supreme",
+        "name": "Fator Dragão",
+        "source": "selo:npc_veldora",
+        "stage": 1,
+        "effect": "o Veldora, o Dragão da Tempestade, Dragão Verdadeiro de outro mundo, dorme selado no Estômago do Don desde a reencarnação, e a aura dele vaza pelo selo para o corpo do Don, que guarda o que faz de alguém dragão. Estágio 1: o corpo dracônico quando ele quer (escamas negras como breu nos braços, no peito e nas costas; asas de couro negro que rasgam a camisa nas omoplatas; os olhos ganham a fenda dourada), e na forma o vento e o trovão dele são os da tempestade, no rank da disciplina vento. Nenhum parentesco nem laço com o Deus Dragão ou com os dragões deste mundo. As escamas sobem com o Fator: CA +6 no estágio 1, +8 no estágio 2 (no Festival, quando o Veldora sai do selo: a Forma de Dragão inteira e a Percepção Universal) e +10 no estágio 3 (num marco supremo: a escala do Dragão Verdadeiro, o topo do mundo de Tensura; regra imposta não o afeta)",
+        "mechanics": {
+          "form": {
+            "name": "corpo dracônico",
+            "ac": 6,
+            "speed_band": 1
+          }
+        },
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): o Veldora selado pela Prisão Infinita, a aura que vaza do selo, o Estômago do Rimuru e a análise do Grande Sábio; perfil oficial ten-sura.com/character/veldora",
         "last_relevant_turn": null
       }
     ],
@@ -524,7 +546,7 @@
   },
   "training": {
     "espada": {
-      "hours": 15
+      "hours": 15.5
     }
   },
   "inventory": {

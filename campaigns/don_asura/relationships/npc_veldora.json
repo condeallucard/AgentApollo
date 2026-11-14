@@ -1,0 +1,25 @@
+{
+  "from": "npc_veldora",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o menino em volta do selo fale com ele e não fuja",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_grande_sabio",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Abrir o selo junto, um de cada lado",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

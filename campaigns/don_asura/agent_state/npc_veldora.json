@@ -1,0 +1,22 @@
+{
+  "npc": "npc_veldora",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Sair do selo e ver o mundo de novo",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Ter alguém com quem falar que não fuja dele",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "analisar a Prisão Infinita por dentro, junto com quem a analisa por fora"
+  ],
+  "mood": "trezentos anos de escuro e agora uma alma nova em volta; curioso e sozinho"
+}

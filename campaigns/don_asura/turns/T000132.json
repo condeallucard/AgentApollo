@@ -1,0 +1,349 @@
+{
+  "turn": "T000132",
+  "session": "S0002",
+  "base_revision": 127,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 420
+  },
+  "player_input": "OOC: Dev, leva 171 (decisão do autor 14/11): o True Dragon dentro do Don é o Veldora, selado desde a reencarnação, e o Festival o liberta; o Fator Dragão devido no T000108; as horas do treino do Erik; o menu do T000130 sem desmentir o estado. A mesa está parada.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado pelo autor (Dev, leva 171, 14/11): o Veldora, Dragão Verdadeiro, selado no Estômago do Don desde a reencarnação; o Fator Dragão estágio 1, devido no T000108, vem da aura dele; a evolução do Sábio declara o resultado; as horas do treino do Erik no T000111; o menu do T000130 sem desmentir o estado (a Cordelia veio por ordem do pai). A mesa está parada; nada narrado.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0018].event.actors",
+      "value": [
+        "npc_erik_bluewolf"
+      ],
+      "reason": "leva 171: quem chega é o cavaleiro com a carta; o Lorde Roland fica nas Terras Bluewolf (SCHEDULE_UNREACHABLE)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_veldora.json",
+      "value": {
+        "id": "npc_veldora",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Veldora",
+          "aliases": [
+            "Dragão da Tempestade"
+          ],
+          "sex": "m",
+          "birth": null,
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "Preso no Estômago do Don, não tem corpo nem lugar em cena: é uma presença enorme, uma tempestade fechada num punho, que o Grande Sábio sente por dentro. Na forma própria, de antes do selo, é um dragão negro como breu, de dezenas de metros, escamas que engolem a luz, olhos dourados de pupila em fenda e uma aura de vento e trovão que dobra a mata ao redor. Liberto, mora num vaso: um homem alto, de uns 2 m, ombros largos e musculoso, pele morena, cabelo loiro desgrenhado na altura das orelhas e os mesmos olhos dourados.",
+          "personality": "Barulhento, vaidoso e infantil: gaba-se da própria força em voz alta e ri alto (Kuhahaha!) para esconder a timidez; odeia ser subestimado; trezentos anos de selo o deixaram faminto de conversa e de alguém que não fuja dele; quando confia, entrega tudo e de uma vez; curioso como criança com o que nunca viu",
+          "voice": "Voz grave e trovejante, de quem nunca precisou baixar o tom; fala de si como Eu, o grande Veldora; interrompe, exagera, ri no meio da frase; fica sem jeito e mais baixo quando alguém é gentil com ele",
+          "background": "Um dos Dragões Verdadeiros de outro mundo, o Dragão da Tempestade, de classe catástrofe. Depois de devastar uma cidade, um Herói o selou pela Prisão Infinita numa caverna, onde passou trezentos anos sozinho, a aura vazando e chamando monstros. O Deus Exterior que reencarnou o Don pôs esse selo, com ele dentro, no Estômago da alma do menino (retcon aprovado pelo autor em 14/11). Desde então analisa o selo por dentro, como o Grande Sábio o analisa por fora. Não tem parentesco nem laço com o Deus Dragão nem com os dragões deste mundo",
+          "earth_background": null,
+          "wants": "Sair do selo e ver o mundo de novo; ter enfim alguém com quem falar que não fuja dele",
+          "wound": "Trezentos anos sozinho no escuro, temido por todos; ninguém jamais quis ser amigo dele",
+          "unique": "Quando gosta de alguém, quer dividir um nome com ele, como selo de irmandade",
+          "visible_to": [],
+          "fixed": [
+            "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 40,
+            "AGI": 34,
+            "VIT": 42,
+            "INT": 30,
+            "CON": 36,
+            "CAR": 30
+          },
+          "hp": {
+            "current": 3000,
+            "max": 3000
+          },
+          "mana": {
+            "current": 80000,
+            "max": 80000,
+            "category": "calamidade"
+          },
+          "ac": 30,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "vento": "deus"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [
+            {
+              "id": "dragao_da_tempestade",
+              "kind": "supreme",
+              "name": "Dragão da Tempestade",
+              "narrative_only": true,
+              "effect": "corpo e aura de Dragão Verdadeiro: vento, chuva e trovão que obedecem ao humor dele; a aura vaza até pelo selo, e é dela que vem o Fator Dragão do Don; numa forma morta, um Dragão Verdadeiro se refaz a partir da energia (o que o selo não deixa)"
+            }
+          ],
+          "languages": []
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": null,
+        "conditions": [
+          {
+            "id": "selado",
+            "source": "selo:prisao_infinita",
+            "inside": "pc_don"
+          }
+        ],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [],
+        "monster": {
+          "species": "Dragão Verdadeiro (outra obra)",
+          "guild_rank": "S",
+          "boss": true,
+          "stats_reason": "Dragão Verdadeiro de Tensei Shitara Slime, acima de toda escala deste mundo; números do RPG (AGENTS §10), decisão do autor 14/11"
+        }
+      },
+      "reason": "retcon:true_dragon (decisão do autor 14/11: o Veldora selado no Don desde a reencarnação)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_veldora.json",
+      "value": {
+        "from": "npc_veldora",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que o menino em volta do selo fale com ele e não fuja",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "npc_grande_sabio",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Abrir o selo junto, um de cada lado",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "retcon:true_dragon"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_veldora.json",
+      "value": {
+        "npc": "npc_veldora",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Sair do selo e ver o mundo de novo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Ter alguém com quem falar que não fuja dele",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "analisar a Prisão Infinita por dentro, junto com quem a analisa por fora"
+        ],
+        "mood": "trezentos anos de escuro e agora uma alma nova em volta; curioso e sozinho"
+      },
+      "reason": "retcon:true_dragon"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "fator_dragao",
+        "kind": "supreme",
+        "name": "Fator Dragão",
+        "source": "selo:npc_veldora",
+        "stage": 1,
+        "effect": "o Veldora, o Dragão da Tempestade, Dragão Verdadeiro de outro mundo, dorme selado no Estômago do Don desde a reencarnação, e a aura dele vaza pelo selo para o corpo do Don, que guarda o que faz de alguém dragão. Estágio 1: o corpo dracônico quando ele quer (escamas negras como breu nos braços, no peito e nas costas; asas de couro negro que rasgam a camisa nas omoplatas; os olhos ganham a fenda dourada), e na forma o vento e o trovão dele são os da tempestade, no rank da disciplina vento. Nenhum parentesco nem laço com o Deus Dragão ou com os dragões deste mundo. As escamas sobem com o Fator: CA +6 no estágio 1, +8 no estágio 2 (no Festival, quando o Veldora sai do selo: a Forma de Dragão inteira e a Percepção Universal) e +10 no estágio 3 (num marco supremo: a escala do Dragão Verdadeiro, o topo do mundo de Tensura; regra imposta não o afeta)",
+        "mechanics": {
+          "form": {
+            "name": "corpo dracônico",
+            "ac": 6,
+            "speed_band": 1
+          }
+        },
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): o Veldora selado pela Prisão Infinita, a aura que vaza do selo, o Estômago do Rimuru e a análise do Grande Sábio; perfil oficial ten-sura.com/character/veldora",
+        "last_relevant_turn": null
+      },
+      "reason": "retcon:true_dragon (o Fator estágio 1 era devido no T000108; agora vem da aura do Veldora)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.evolves",
+      "value": {
+        "into": "Raphael, o Senhor da Sabedoria",
+        "at": "festival",
+        "needs": "fundir_separar",
+        "stage": 2,
+        "consumes": true,
+        "drops_limits": [
+          "pensamento_literal"
+        ]
+      },
+      "reason": "leva 171: a evolução confere o resultado, não só o nome (TNS-20261114-01)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "intentions",
+      "value": "contar ao Don, sem pedido, na primeira cena: no Estômago, preso pela Prisão Infinita, dorme o Veldora, o Dragão da Tempestade, e o Fator Dragão que o corpo dele acabou de guardar vem da aura que vaza do selo",
+      "reason": "retcon:true_dragon"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "training.espada",
+      "value": {
+        "hours": 1
+      },
+      "reason": "treino:espada (T000111, uma hora com o Don no Deus-Norte; leva 171)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "training.espada.hours",
+      "value": 0.5,
+      "reason": "ensino:npc_erik_bluewolf (T000111, corrigindo; rules/progression.json#tutor.teaching_hours)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "No Estômago do Don, preso pela Prisão Infinita de um Herói de outro mundo, dorme o Veldora, o Dragão da Tempestade, um Dragão Verdadeiro: veio com a alma do Don na reencarnação, pelo Deus Exterior. A aura dele vaza pelo selo, e o corpo do Don guarda dela o Fator Dragão. O selo só cede com a evolução: no Festival dá para libertá-lo.",
+        "about": [
+          "pc_don",
+          "npc_veldora"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "Sou o Veldora, o Dragão da Tempestade. Um Herói me selou pela Prisão Infinita numa caverna do meu mundo, e fiquei trezentos anos sozinho no escuro. Agora o selo está dentro da alma de alguém deste outro mundo, que nasceu com ele; sinto uma habilidade analisando o selo por fora, como eu o analiso por dentro.",
+        "about": [
+          "npc_veldora",
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O Deus Exterior selou o Veldora, Dragão Verdadeiro de Tensei Shitara Slime, dentro do Estômago da alma do Don na reencarnação; o Fator Dragão do Don vem da aura dele, não da carcaça do Dragão Vermelho (retcon aprovado pelo autor em 14/11; E000003 fica como está)",
+      "about": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "tags": [],
+      "secret": true,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+      "Perguntar à Cordelia, antes de entrar, o que ela mesma quer, fora o que o pai mandou.",
+      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
+      "Entrar no conselho sem parar e deixar a Cordelia para depois."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 128,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 420,
+    "label": "K450 Primavera 10, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0677",
+      "K0678"
+    ],
+    "facts": [
+      "F0036"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T23:54:49+00:00",
+  "seal": "37777a3ef18ac4b7da3138c227f56e431a7af1c5137d07d8a4e7f2c1ccb86ed1"
+}

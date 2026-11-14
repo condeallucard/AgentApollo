@@ -1,0 +1,25 @@
+{
+  "holder": "npc_veldora",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Sou o Veldora, o Dragão da Tempestade. Um Herói me selou pela Prisão Infinita numa caverna do meu mundo, e fiquei trezentos anos sozinho no escuro. Agora o selo está dentro da alma de alguém deste outro mundo, que nasceu com ele; sinto uma habilidade analisando o selo por fora, como eu o analiso por dentro.",
+      "about": [
+        "npc_veldora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0678",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000132"
+      }
+    }
+  ]
+}

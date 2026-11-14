@@ -515,6 +515,22 @@
         "day": 162008,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0036",
+      "statement": "O Deus Exterior selou o Veldora, Dragão Verdadeiro de Tensei Shitara Slime, dentro do Estômago da alma do Don na reencarnação; o Fator Dragão do Don vem da aura dele, não da carcaça do Dragão Vermelho (retcon aprovado pelo autor em 14/11; E000003 fica como está)",
+      "about": [
+        "pc_don",
+        "npc_veldora"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000132",
+        "day": 162009,
+        "by": "gm"
+      }
     }
   ]
 }

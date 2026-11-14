@@ -305,8 +305,7 @@
         "type": "npc_offscreen",
         "location": "loc_palacio_de_prata",
         "actors": [
-          "npc_erik_bluewolf",
-          "npc_roland_bluewolf"
+          "npc_erik_bluewolf"
         ],
         "importance": 4
       }

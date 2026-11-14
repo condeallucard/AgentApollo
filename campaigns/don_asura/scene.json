@@ -18,13 +18,13 @@
   "pending_menu": {
     "options": [
       "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
-      "Perguntar à Cordelia, antes de entrar, o que ela faz ali sem o pai mandar.",
+      "Perguntar à Cordelia, antes de entrar, o que ela mesma quer, fora o que o pai mandou.",
       "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
       "Entrar no conselho sem parar e deixar a Cordelia para depois."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000130"
+    "served_turn": "T000132"
   },
   "pending_question": null,
-  "updated_turn": "T000131"
+  "updated_turn": "T000132"
 }

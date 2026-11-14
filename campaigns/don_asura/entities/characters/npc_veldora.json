@@ -1,0 +1,98 @@
+{
+  "id": "npc_veldora",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Veldora",
+    "aliases": [
+      "Dragão da Tempestade"
+    ],
+    "sex": "m",
+    "birth": null,
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "Preso no Estômago do Don, não tem corpo nem lugar em cena: é uma presença enorme, uma tempestade fechada num punho, que o Grande Sábio sente por dentro. Na forma própria, de antes do selo, é um dragão negro como breu, de dezenas de metros, escamas que engolem a luz, olhos dourados de pupila em fenda e uma aura de vento e trovão que dobra a mata ao redor. Liberto, mora num vaso: um homem alto, de uns 2 m, ombros largos e musculoso, pele morena, cabelo loiro desgrenhado na altura das orelhas e os mesmos olhos dourados.",
+    "personality": "Barulhento, vaidoso e infantil: gaba-se da própria força em voz alta e ri alto (Kuhahaha!) para esconder a timidez; odeia ser subestimado; trezentos anos de selo o deixaram faminto de conversa e de alguém que não fuja dele; quando confia, entrega tudo e de uma vez; curioso como criança com o que nunca viu",
+    "voice": "Voz grave e trovejante, de quem nunca precisou baixar o tom; fala de si como Eu, o grande Veldora; interrompe, exagera, ri no meio da frase; fica sem jeito e mais baixo quando alguém é gentil com ele",
+    "background": "Um dos Dragões Verdadeiros de outro mundo, o Dragão da Tempestade, de classe catástrofe. Depois de devastar uma cidade, um Herói o selou pela Prisão Infinita numa caverna, onde passou trezentos anos sozinho, a aura vazando e chamando monstros. O Deus Exterior que reencarnou o Don pôs esse selo, com ele dentro, no Estômago da alma do menino (retcon aprovado pelo autor em 14/11). Desde então analisa o selo por dentro, como o Grande Sábio o analisa por fora. Não tem parentesco nem laço com o Deus Dragão nem com os dragões deste mundo",
+    "earth_background": null,
+    "wants": "Sair do selo e ver o mundo de novo; ter enfim alguém com quem falar que não fuja dele",
+    "wound": "Trezentos anos sozinho no escuro, temido por todos; ninguém jamais quis ser amigo dele",
+    "unique": "Quando gosta de alguém, quer dividir um nome com ele, como selo de irmandade",
+    "visible_to": [],
+    "fixed": [
+      "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 40,
+      "AGI": 34,
+      "VIT": 42,
+      "INT": 30,
+      "CON": 36,
+      "CAR": 30
+    },
+    "hp": {
+      "current": 3000,
+      "max": 3000
+    },
+    "mana": {
+      "current": 80000,
+      "max": 80000,
+      "category": "calamidade"
+    },
+    "ac": 30,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "vento": "deus"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [
+      {
+        "id": "dragao_da_tempestade",
+        "kind": "supreme",
+        "name": "Dragão da Tempestade",
+        "narrative_only": true,
+        "effect": "corpo e aura de Dragão Verdadeiro: vento, chuva e trovão que obedecem ao humor dele; a aura vaza até pelo selo, e é dela que vem o Fator Dragão do Don; numa forma morta, um Dragão Verdadeiro se refaz a partir da energia (o que o selo não deixa)"
+      }
+    ],
+    "languages": []
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": null,
+  "conditions": [
+    {
+      "id": "selado",
+      "source": "selo:prisao_infinita",
+      "inside": "pc_don"
+    }
+  ],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [],
+  "monster": {
+    "species": "Dragão Verdadeiro (outra obra)",
+    "guild_rank": "S",
+    "boss": true,
+    "stats_reason": "Dragão Verdadeiro de Tensei Shitara Slime, acima de toda escala deste mundo; números do RPG (AGENTS §10), decisão do autor 14/11"
+  }
+}
