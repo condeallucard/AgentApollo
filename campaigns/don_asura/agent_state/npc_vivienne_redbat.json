@@ -22,10 +22,9 @@
   ],
   "plan": null,
   "intentions": [
-    "receber da Mila o lugar de criada da ala",
-    "a primeira ordem dele"
+    "ser segurada e mandada por ele"
   ],
-  "mood": "escolheu o avental e a porta dele; pediu a primeira ordem",
+  "mood": "na cama dele, enfim, sem a tia e sem anzol; deixou a adaga com o cabo para ele",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -36,13 +35,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000111",
-    "decision": "Passa a hora do treino na mureta sem descer, os olhos nele, e sobe descalça atrás dele. Diz à Mila que as duas frases são verdade. No gabinete, escolhe ser criada da ala: a ala dos Bluewolf odeia o nome dela, ali é a porta dele; diz que nunca deu lealdade a ninguém, porque só a usaram, e que ao príncipe dá. Com a porta fechada, tira a alça ela mesma, desce a seda até a cintura, põe a mão dele na cintura dela e pede a primeira ordem.",
+    "turn": "T000112",
+    "decision": "Segue o príncipe nua da cintura para cima até o quarto e espera de frente para ele, sem conduzir. Quando o vestido cai, solta ela mesma a liga com a adaga de prata e a põe na mesa de cabeceira com o cabo virado para ele: era para a casa da tia, ali não precisa. Na cama, ri rouca com o peso dele, beija de olhos abertos e estende os pulsos juntos acima da cabeça: pede que ele segure e mande.",
     "uses_knowledge": [
-      "K0537",
-      "K0532"
+      "K0575"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000111"
+  "last_appearance_turn": "T000112"
 }

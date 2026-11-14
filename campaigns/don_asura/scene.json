@@ -4,28 +4,26 @@
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_vivienne_redbat",
-    "npc_mila"
+    "npc_vivienne_redbat"
   ],
-  "situation": "Fim da tarde do dia 9, gabinete da Ala do Herdeiro, porta fechada. O Don treinou o Erik uma hora (ele volta amanhã). A Vivienne escolheu ser criada da ala, sob a Mila, e deu lealdade (o Sábio: sem mentira). Ela desceu a seda até a cintura e pediu a primeira ordem. A Mila está do lado de fora.",
+  "situation": "Fim da tarde do dia 9, quarto de dossel azul da Ala do Herdeiro, porta fechada. A Vivienne nua na cama, a adaga de prata na mesa de cabeceira com o cabo para ele, os pulsos estendidos acima da cabeça, pedindo que o Don segure e mande. A Mila na ala, do lado de fora.",
   "recent": [
-    "Don sai do gabinete com a aura vazando: o corredor da ala do rei para, o guarda larga a alabarda, os cães fogem. O rei chama a Cassandra antes do meio-dia e lhe diz que a sobrinha falou e que só a paciência do herdeiro a separa da cova; ela não nega nem confirma. À tarde, nos jardins em terraço, o Erik conta ao Don que viu a consorte entre dois guardas do rei e pede a espada primeiro. A Vivienne assiste da mureta.",
     "Don pergunta ao Grande Sábio, em pensamento, que magia serve para saber o que o rei disse à Cassandra; o Sábio diz que o som passado não volta e que ela conta ao Gustav agora; Don lança Wind Whisper em silêncio e ouve. Diz à Vivienne que fique à vontade e pergunta ao Erik como e o que ele quer treinar.",
     "Don pede licença ao Erik, vai num estalo ao gabinete do rei, transcreve a conversa da Cassandra com o Gustav na mesa do rei e deixa a nota dele no fim; volta num estalo e mostra ao Erik a Finta do Céu, a esgrima elegante do Deus-Norte.",
     "Don pergunta à Vivienne, com o Grande Sábio lendo, de que lado ela está agora e o que sabe da tia que ainda não disse. Fora da cena, o jogador decide: o Don não ensina a Finta do Céu ao Erik; treina o Erik no Deus-Norte da escola.",
-    "Don treina o Erik por uma hora no Deus-Norte da escola, sem a Finta do Céu; depois sobe com a Vivienne à Ala do Herdeiro, ao gabinete, só os dois, e oferece: virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; para ficar do lado dele é preciso lealdade."
+    "Don treina o Erik por uma hora no Deus-Norte da escola, sem a Finta do Céu; depois sobe com a Vivienne à Ala do Herdeiro, ao gabinete, só os dois, e oferece: virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; para ficar do lado dele é preciso lealdade.",
+    "Don dá à Vivienne a primeira ordem, vem comigo, leva-a ao quarto de dossel azul e começa: tira o resto do vestido, deita-a na cama e a beija."
   ],
-  "last_image": "A Vivienne descalça no meio do gabinete vazio, a seda verde presa nos quadris, a mão dele na cintura dela, pedindo a primeira ordem.",
+  "last_image": "O cabelo ruivo espalhado no lençol azul, os pulsos dela juntos no travesseiro, oferecidos.",
   "pending_menu": {
     "options": [
-      "Dar a ordem que ela pede e levá-la ao quarto de dossel azul, do outro lado da sala de estar.",
-      "Tomá-la ali mesmo, no gabinete, contra a mesa sem papel.",
-      "Mandar a Vivienne se vestir e ir agora à Mila, receber o uniforme e o lugar dela no corredor de serviço; a cama fica para quando ela tiver provado a lealdade.",
-      "— Primeira ordem: você conta à Mila tudo o que me contou nos jardins. Depois você volta aqui."
+      "Prender os pulsos dela com uma mão só e descer a boca pelo corpo sardento, sem pressa, até ela pedir.",
+      "Tirar a roupa devagar, de pé ao lado da cama, e mandar que ela olhe sem se mexer.",
+      "Virá-la de bruços no lençol azul, os pulsos ainda presos, e tomá-la assim."
     ],
-    "free": "5. Outra ação (descreva)",
-    "served_turn": "T000111"
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000112"
   },
   "pending_question": null,
-  "updated_turn": "T000111"
+  "updated_turn": "T000112"
 }

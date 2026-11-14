@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 3,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "Ser o cavaleiro dele, jurado diante da corte",
       "wound": "",
@@ -23,6 +23,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o primo marcou o treino para hoje, como ele pediu; falta o juramento"
+        },
+        {
+          "turn": "T000112",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "viu a esgrima do primo e treinou uma hora com ele, sem ser poupado; quer voltar amanhã e jurar"
         }
       ]
     },

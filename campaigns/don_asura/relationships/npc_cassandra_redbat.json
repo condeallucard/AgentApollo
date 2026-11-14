@@ -51,6 +51,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "fica: o herdeiro nomeou a mão dela e a chamou para falar na cara, o contrário de jogar longo sem rastro, e segue à frente do filho (não suporta); ele não mostrou medo dela"
+        },
+        {
+          "turn": "T000112",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "o herdeiro mostrou a mão no corredor e a sobrinha falou; ela não muda: ver não é provar"
         }
       ]
     }

@@ -34,6 +34,13 @@
           "turn": "T000042",
           "change": 0,
           "why": "ouviu que o irmão não toma o trono agora; a hostilidade fica"
+        },
+        {
+          "turn": "T000112",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "a mãe com medo da cova; ele quer a Igreja na Voz do irmão"
         }
       ]
     }

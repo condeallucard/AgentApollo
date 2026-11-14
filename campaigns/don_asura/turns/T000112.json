@@ -2,8 +2,8 @@
   "turn": "T000112",
   "session": "S0002",
   "base_revision": 108,
-  "status": "proposed",
-  "applied": null,
+  "status": "applied",
+  "applied": "tool",
   "clock_before": {
     "absolute_day": 162008,
     "minute": 955
@@ -49,6 +49,106 @@
       "path": "location",
       "value": "loc_ala_herdeiro",
       "reason": "o Don subiu dos jardins à Ala do Herdeiro no T000111"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "o herdeiro mostrou a mão no corredor e a sobrinha falou; ela não muda: ver não é provar"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "a mãe com medo da cova; ele quer a Igreja na Voz do irmão"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "o filho ouviu através das paredes e escreveu que a paciência acabou; ele teme e mede, não escolhe lado"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "a ala pronta para ele e para quem ele levar; a ruiva no quarto dele é da casa, sem ciúme"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "a esgrima do primo e uma hora de treino de verdade"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "viu a esgrima do primo e treinou uma hora com ele, sem ser poupado; quer voltar amanhã e jurar"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "escolheu o avental e a porta dele, e deu lealdade"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000112",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "ele não a devolveu à tia e lhe deu a escolha; ela escolheu ser criada dele e deixou a adaga com o cabo para ele"
+      },
+      "reason": "revisão de atitude"
     }
   ],
   "knowledge_changes": [],
@@ -107,5 +207,35 @@
   "sage_quiet": "cena íntima: o Grande Sábio cala sozinho (voz da dádiva)",
   "exposed": [
     "npc_vivienne_redbat"
-  ]
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0024 «…Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fog…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 109,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 965,
+    "label": "K450 Primavera 9, 16:05"
+  },
+  "assigned": {
+    "events": [
+      "E000170"
+    ],
+    "knowledge": [
+      "K0592",
+      "K0593",
+      "K0594"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T14:48:40+00:00",
+  "seal": "c5abe5c36b9963d81724343f77caf75cdf9af9df60cd01ad67a4251f3e57775c"
 }

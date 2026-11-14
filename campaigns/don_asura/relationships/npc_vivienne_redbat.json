@@ -32,7 +32,7 @@
     {
       "to": "pc_don",
       "bond": 2,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "A cama dele de verdade: sem a mentira e sem a tia no meio, do jeito que ele disse que aceitaria",
       "wound": "",
@@ -49,6 +49,13 @@
           "turn": "T000111",
           "change": 1,
           "why": "escolheu o avental na ala dele, longe da tia, e disse ao príncipe que lealdade é dele; o Sábio leu sem mentira"
+        },
+        {
+          "turn": "T000112",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "ele não a devolveu à tia e lhe deu a escolha; ela escolheu ser criada dele e deixou a adaga com o cabo para ele"
         }
       ]
     },

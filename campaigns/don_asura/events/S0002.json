@@ -1837,6 +1837,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul da Ala do Herdeiro, o Don dá à Vivienne a primeira ordem, vem comigo. Tira o resto do vestido dela; ela solta a liga com a adaga de prata e a deixa na mesa de cabeceira com o cabo virado para ele, dizendo que era para a casa da tia e ali não precisa. Ele a deita na cama e a beija; ela estende os pulsos juntos acima da cabeça e pede que ele segure e mande.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000170",
+      "turn": "T000112",
+      "day": 162008,
+      "minute": 965,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -36,6 +36,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "fica: a conversa do dia 7 não mudou o que o rei acha do filho"
+        },
+        {
+          "turn": "T000112",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "o filho ouviu através das paredes e escreveu que a paciência acabou; ele teme e mede, não escolhe lado"
         }
       ]
     },
