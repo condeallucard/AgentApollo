@@ -471,6 +471,19 @@ class TickTest(SandboxCase):
                     self.assertEqual(ws["theme_skips"]["crime"], 0)
                     self.assertNotIn("crime", ws["theme_due"])
 
+    def test_background_that_paraphrases_the_carrier_fact_counts(self):
+        """Achado don_asura T000122 (rules/narration.json#clean_world.note_echo): o quadro de fundo citou o F0023 sem a palavra
+        do pattern e o 🌑 voltou; a prosa que repete fact_echo_words palavras seguidas do trecho do fato portador zera o contador,
+        e o lugar ou o objeto citado sem o tema não zera (na dante, «casa da rua dos Tanoeiros» e a data casavam)."""
+        self.play(intent={"type": "meta.ledger"}, facts=[{"statement": "No moinho, o quadro de giz traz o nome de um ajudante "
+                                                                       "e a dívida impagável que o moleiro não fecha.",
+                                                          "about": ["loc_vila"], "tags": ["slavery"]}])
+        for prose, expected in (("Na parede do moinho, o quadro de giz traz o nome de um ajudante; ninguém apaga.", 0),
+                                ("Na taverna, o quadro de giz traz o preço da cerveja.", 8)):
+            with self.subTest(prose=prose):
+                _, ws = self._clean({"slavery": 7}, narrative=prose)
+                self.assertEqual(ws["turns_since_theme"]["slavery"], expected)
+
     def _only(self, theme: str) -> dict:
         """Um tema 'present' e o resto 'background': o tema fora do config vale 'present' (recado nº 37 C4)."""
         return {k: ("present" if k == theme else "background") for k in self.u.rules("narration")["clean_world"]["themes"]}

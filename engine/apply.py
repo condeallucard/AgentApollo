@@ -28,7 +28,7 @@ from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
 from . import external
 from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
-from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_holders
+from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_fact_echo, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
 from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_feat_marked, _check_laws, _check_population, _check_quest_card, _check_quest_scale,
                            _check_position_scope, _check_seal_transfers, _check_treasury, _check_treaties, _check_world_layers)
@@ -829,7 +829,8 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
         if clear.get(th) not in (None, place):  # o NÃO vale enquanto a cena fica no lugar; a volta pede de novo
             clear.pop(th)
         # o ecchi zera pela flag; os demais, pela prosa ou pelo evento configurado com o PC presente
-        if ((set(spec.get("zero_by_flags") or []) & flags if not rx else rx.search(turn["narrative"]))
+        if ((set(spec.get("zero_by_flags") or []) & flags if not rx else
+             rx.search(turn["narrative"]) or theme_fact_echo(c, rx, turn["narrative"], int(cw.get("fact_echo_words") or 0), int(cw.get("fact_echo_letters") or 0)))
                 or any(e.get("type") in (spec.get("zero_by_events") or []) and not e.get("offscreen")
                        and c.meta.get("player_character") in (e.get("actors") or []) + (e.get("witnesses") or [])
                        for e in turn.get("events") or [])):

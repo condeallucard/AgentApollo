@@ -596,7 +596,7 @@ def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[b
     def add(where: str | None, label: str, text: str) -> None:
         m = rx.search(text or "")
         if m:
-            found.append((bool(region & set(c.location_chain(where))), f"{label} «…{text[max(0, m.start() - 50):m.end() + 40]}…»"))
+            found.append((bool(region & set(c.location_chain(where))), f"{label} «…{theme_snippet(text, m)}…»"))
 
     for rel in c.listdir("world/locations"):
         loc = c.load(rel)
@@ -617,6 +617,27 @@ def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[b
         where = [a if c.location(a) else (c.character(a) or {}).get("location") for a in f.get("about") or []]
         add(next(filter(None, where), None), f"fato {f.get('id')}", f.get("statement") or "")
     return sorted(found, key=lambda x: not x[0])
+
+
+def theme_snippet(text: str, m: re.Match) -> str:
+    """O trecho de quem carrega o tema que o 🌑 mostra, em volta da palavra do pattern."""
+    return text[max(0, m.start() - 50):m.end() + 40]
+
+
+def theme_fact_echo(c: Campaign, rx: re.Pattern, text: str, run: int, letters: int) -> str | None:
+    """O fato portador que a prosa parafraseia: `run` palavras seguidas de `letters` letras ou mais iguais às do trecho do
+    fato que o 🌑 mostra (rules/narration.json#clean_world.note_echo; achado don_asura T000122)."""
+    if run <= 0:
+        return None
+    grams = lambda s: (lambda w: {tuple(w[i:i + run]) for i in range(len(w) - run + 1)})(  # noqa: E731
+        [w for w in re.findall(r"\w+", R.fold(s)) if len(w) >= letters])
+    said = grams(text)
+    for f in c.load("world/facts.json", {"facts": []}).get("facts", []):
+        statement = f.get("statement") or ""
+        m = rx.search(statement)
+        if m and not f.get("retracted") and not ORACLE_NO.search(statement) and said & grams(theme_snippet(statement, m)):
+            return f.get("id")
+    return None
 
 
 def theme_canon(c: Campaign, rx: re.Pattern, near: str | None) -> tuple[str, str, bool] | None:
