@@ -204,6 +204,15 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
     enc = c.load("world/encounter.json", {}) or {}
     if enc.get("active") and enc.get("id") not in (told.get("luta") or []):
         out.append({"cue": "luta", "who": [enc.get("id")]})
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    if "agenda" in (voice.get("cues") or {}):  # o compromisso grande de hoje pede a Sugestão (don_asura T000121, o conselho)
+        least, today = int(voice.get("agenda_importance") or 0), c.today()
+        due = [s["id"] for s in (c.load("agent_state/world.json", {}) or {}).get("scheduled") or []
+               if s.get("agenda") and s.get("status") in ("pending", "due") and int(s.get("day", -1)) == today and s.get("id")
+               and pc_id in ((s.get("event") or {}).get("actors") or []) and int((s.get("event") or {}).get("importance") or 0) >= least
+               and s["id"] not in (told.get("agenda") or [])]
+        if due:
+            out.append({"cue": "agenda", "who": due})
     return out
 
 
@@ -211,7 +220,9 @@ def sage_line(c, cues: list[dict]) -> str:
     """A linha 🧠 do turn new a partir dos cues gravados no turno."""
     patron = (c.meta.get("config") or {}).get("patron") or {}
     voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
-    said = " · ".join(f"{voice['cues'][q['cue']]}" + (f" ({', '.join(q['who'])})" if q.get("who") and q["cue"] != "luta" else "")
+    agenda = {s.get("id"): s.get("description") for s in (c.load("agent_state/world.json", {}) or {}).get("scheduled") or []}
+    said = " · ".join(f"{voice['cues'][q['cue']]}" + (f" ({', '.join(str(agenda.get(w) or w) if q['cue'] == 'agenda' else w for w in q['who'])})"
+                                                     if q.get("who") and q["cue"] != "luta" else "")
                       for q in cues)
     line = f"🧠 {patron.get('name')} fala agora, sem pedido: {said}. {voice.get('quiet', '')}"
     act = acting_card(c, R.patron_gift(c.character(c.meta.get("player_character") or ""), patron))
@@ -221,16 +232,15 @@ def sage_line(c, cues: list[dict]) -> str:
 def acting_card(c, gift: dict | None) -> str | None:
     """🎭 a atuação do estágio em que a dádiva está (o name do traço ou um alias; origins.json#patron.gift.acting): o GM que não
     vê o vídeo recebia só os rótulos (TNS-20261113-13)."""
-    stages = (c.universe.rules("origins")["patron"]["gift"].get("acting") or {}).get("stages") or {}
-    gift = gift or {}
-    mine = {gift.get("name"), *(gift.get("aliases") or [])}
-    name = next((k for k, s in stages.items() if mine & {k, *(s.get("names") or [])}), None)
-    if not name:
+    st = R.gift_stage(c.universe, gift)
+    if not st:
         return None
-    s = stages[name]
+    name, s = st
+    address = R.gift_address(c.universe, c.character(c.meta.get("player_character") or ""), gift)
     ex = " · ".join(f"🧠 {e}" for e in s.get("exemplos") or [])  # sem aspas angulares: a prosa as copiava (leva 162)
     return (f"🎭 Atuação de {gift['name']} (estágio {name}; {s['versao']}): " + (f"Corpo: {s['corpo']}. " if s.get("corpo") else "")
             + f"{s['fala']}. Sem pedido: {s['iniciativa']}. " + (f"Personalidade: {s['personalidade']}. " if s.get("personalidade") else "")
+            + (f"Tratamento: {address}. " if address else "")
             + f"Não: {s['nao']}." + (f" Ex. (criados, use a função): {ex}" if ex else "")
             + (f" Ao evoluir: {s['diferenca']}." if s.get("diferenca") else "")
             + f" (cenas e visual: origins.json#patron.gift.acting.stages.{name})")

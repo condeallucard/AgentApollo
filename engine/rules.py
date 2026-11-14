@@ -318,8 +318,31 @@ def patron_gift(ch: dict | None, patron: dict | None) -> dict | None:
     return next((t for t in traits if isinstance(t, dict) and t.get("id") == gid), None) if gid else None
 
 
+def gift_stage(u: Universe, gift: dict | None) -> tuple[str, dict] | None:
+    """O estágio de atuação da dádiva: o name do traço ou um alias, a chave do stage ou um dos names dele
+    (rules/origins.json#patron.gift.acting)."""
+    stages = (u.rules("origins")["patron"]["gift"].get("acting") or {}).get("stages") or {}
+    mine = {(gift or {}).get("name"), *((gift or {}).get("aliases") or [])}
+    name = next((k for k, s in stages.items() if mine & {k, *(s.get("names") or [])}), None)
+    return (name, stages[name]) if name else None
+
+
+def gift_address(u: Universe, ch: dict | None, gift: dict | None) -> str | None:
+    """O tratamento ao dono no estágio de agora: o de longe, ou o de perto quando a evolução está à vista
+    (mechanics.evolves.near, ou as almas na metade do Festival; decisão do autor 14/11)."""
+    st = gift_stage(u, gift)
+    if not st or not st[1].get("tratamento"):
+        return None
+    ev = trait_mechanics(u, gift).get("evolves") or {}
+    need = int(((u.rules("combat").get("outside_powers") or {}).get("festival") or {}).get("souls") or 0)
+    souls = int(((ch or {}).get("stats") or {}).get("souls") or 0)
+    near = isinstance(ev, dict) and ev.get("at") == "festival" and (ev.get("near") is True or bool(need and souls * 2 >= need))
+    return st[1]["tratamento_perto"] if near and st[1].get("tratamento_perto") else st[1]["tratamento"]
+
+
 def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
-    """O que a dádiva viva faz, a cada turno: sem isto o Mestre só recebia a voz dela (don_asura T000014–T000016)."""
+    """O que a dádiva viva faz, a cada turno: sem isto o Mestre só recebia a voz dela (don_asura T000014–T000016). A fala do
+    estágio vai junto: o 🎭 inteiro só saía com gatilho, 1 turno em 20 (don_asura T000106–T000129, leva 170)."""
     t = patron_gift(ch, patron)
     if t is None:
         return None
@@ -327,11 +350,14 @@ def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
     limits = trait_mechanics(u, t).get("gift_limits") or {}
     gift = u.rules("origins")["patron"]["gift"]
     voice = gift.get("voice") or {}
+    st, address = gift_stage(u, t), gift_address(u, ch, t)
     return (f"{t.get('name')} (o patrono é este poder do PC): {t.get('effect')}"
             + (f" · ancorados: {', '.join(anchored)}" if anchored else "")
             + (" · ainda não faz: " + "; ".join(f"{k}: {v}" for k, v in limits.items()) if limits else "")
             + f" — {gift['card']}"
-            + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')} {voice.get('thought', '')}" if voice else ""))
+            + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')} {voice.get('thought', '')}" if voice else "")
+            + (f" · Fala ({st[0]}): {st[1]['resumo']}" if st and st[1].get("resumo") else "")
+            + (f". Tratamento: {address}" if address else ""))
 
 
 def soul_ruler(u: Universe, background: dict | None) -> str | None:

@@ -636,11 +636,13 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
  "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
 
-Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta: [ids]}` (`pista`: `<fio>:R<n>`) é do engine, o que ela já disse; o `turn new`
+Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta|agenda: [ids]}` (`pista`: `<fio>:R<n>`; `agenda`: o `SCH…` grande de hoje com o PC) é do engine, o que ela já disse; o `turn new`
 grava no turno `sage_cues` (o 🧠 do que ela diz agora) e o apply recusa a prosa sem a fala dela (`SAGE_SILENT`; turno
 `sage_quiet: "<porquê>"` cala; `rules/origins.json#patron.gift.voice`); ela não tem lugar na cena (`SAGE_BODY`) e não
 afirma o futuro (`SAGE_FUTURE`). Com o 🧠 sai a 🎭, a atuação do estágio em que ela está (o `name` do traço ou um
 alias, `rules/origins.json#patron.gift.acting.stages`; TNS-20261113-13): o GM que não vê o vídeo atua por ela, não pelos rótulos.
+A fala, o não e o tratamento do estágio vão em todo turno na 🧠 Dádiva viva (leva 170); o tratamento de perto vale com
+`mechanics.evolves.near: true` no traço ou as almas na metade do Festival. Avisos: `SAGE_LONG`, `SAGE_ADDRESS`, `SAGE_SURPRISE`.
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
 O passo atual é o `active` ou o primeiro `pending`; objetivo que a história cumpriu fecha no turno
 (`goals[id=G…].status` `done`) e leva o plano junto (o 🫂 e o lance deixam de citá-lo).

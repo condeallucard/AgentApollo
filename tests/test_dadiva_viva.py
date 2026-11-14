@@ -234,8 +234,75 @@ class SageAnalysisTest(SageVoiceTest):
                                                 {"id": "R2", "text": "dívida", "paths": ["agiota", "taverna", "cartas"]}]}})
         self.c.write_now("threads.json", data)
         self.assert_refused("SAGE_SILENT", narrative="Ele olha o balde.")
-        self.play(narrative="Análise concluída: raiz-de-lobo na água.")
+        self.assert_refused("SAGE_CLUE_UNFOUND", narrative="Análise concluída: raiz-de-lobo na água.")  # leva 170: no quadro
+        self.play(narrative="Análise concluída: raiz-de-lobo na água.", state_changes=[
+            op("gm", "set", "threads.json", "threads[id=thread_poco].mystery.revelations[id=R1].found", "T000099")])
         self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["pista"], ["thread_poco:R1"])
+
+
+class SageStageTest(GiftBase):
+    """Leva 170 (auditoria da don_asura T000106–T000129): o 🎭 só saía com gatilho (1 turno em 20), e sem ele o Mestre falava
+    pelo Sábio em parágrafo, com «senhor» e com o Don surpreendido na própria porta."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.stage(name="Grande Sábio", aliases=["Sábio"])
+
+    def stage(self, **trait):
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [dict(TRAIT, **trait)])])
+
+    def warns(self, narrative, **fields):
+        return [w["code"] for w in self.play(narrative=narrative, **fields)["warnings"]]
+
+    def test_the_stage_speech_goes_every_turn(self):
+        c = self.reopen()
+        card = R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC))
+        self.assertIn("Fala (Grande Sábio): rótulo e conclusão", card)
+        self.assertIn("Tratamento: nenhum", card)
+        self.stage(name="Grande Sábio", mechanics={"evolves": {"into": "Raphael, o Senhor da Sabedoria", "at": "festival", "near": True}})
+        c = self.reopen()
+        self.assertIn("aos poucos", R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC)))
+
+    def test_long_speech_and_early_address_warn(self):
+        long = ("🧠 Informe: há uma omissão, não uma mentira. A cadeira à direita também o põe onde o rei o vê e onde a corte "
+                "o vê ao lado da Coroa. Intenção imediata: prender o herdeiro ao trono em público, antes que a casa o pinte de monstro.")
+        self.assertIn("SAGE_LONG", self.warns("O rei fala.\n\n" + long))
+        self.assertNotIn("SAGE_LONG", self.warns("🧠 Confirmado. Sem mentira. Ela acredita no que diz, agora."))
+        sir = "🧠 Informe: medo, quando ela fala da tia. Não é do senhor."
+        self.assertIn("SAGE_ADDRESS", self.warns(sir))
+        self.stage(name="Grande Sábio", mechanics={"evolves": {"into": "Raphael", "at": "festival", "near": True}})
+        self.assertNotIn("SAGE_ADDRESS", self.warns(sir))  # perto da evolução, o tratamento entra aos poucos
+
+    def test_the_pc_is_not_surprised_at_his_door(self):
+        who = self.reopen().character(PC)["profile"]["name"].split(" ")[0]
+        self.assertIn("SAGE_SURPRISE", self.warns(f"No quarto, o fogo está baixo. O {who} não ouve a porta."))
+        self.assertNotIn("SAGE_SURPRISE", self.warns("A Clara não ouve a porta abrir."))
+
+    def test_menu_with_him_reading_is_what_he_does_alone(self):
+        self.assert_refused("SAGE_MENU", menu={"options": [
+            "Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está.", "Sair.", "Ficar."]})
+
+    def test_his_name_alone_is_not_his_speech(self):
+        """Codex na revisão da leva 170: «O Grande Sábio permanece calado.» passava no SAGE_SILENT e marcava o gatilho."""
+        self.play(intent={"type": "creation.npc"}, scene={"present": [PC, "npc_dora"]},
+                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora")),
+                                 op("gm", "set", "entities/characters/npc_patrono.json", "profile.name", "Grande Sábio")])
+        self.assert_refused("SAGE_SILENT", narrative="Dora entra. O Grande Sábio permanece calado.")
+        self.play(narrative="Dora entra.\n\n🧠 Análise concluída: mana baixa, calma.")
+
+    def test_big_appointment_today_asks_for_a_suggestion(self):
+        """T000121: o conselho do rei no dia seguinte e o menu oferecendo «pedir ao Grande Sábio um plano»."""
+        c = self.reopen()
+        ws = c.load("agent_state/world.json", {}) or {}
+        ev = {"type": "world", "location": "loc_vila", "actors": [PC], "importance": 6}
+        ws["scheduled"] = [*(ws.get("scheduled") or []),
+                           {"id": "SCH0901", "day": c.today(), "description": "Conselho do rei", "status": "pending", "event": ev, "agenda": True},
+                           {"id": "SCH0902", "day": c.today(), "description": "Chá", "status": "pending", "event": dict(ev, importance=3), "agenda": True}]
+        c.write_now("agent_state/world.json", ws)
+        self.assert_refused("SAGE_SILENT", narrative="Ele se veste.")
+        self.play(narrative="Ele se veste.\n\n🧠 Sugestão: sentar calado e deixar o rei abrir.")
+        self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["agenda"], ["SCH0901"])
+        self.play(narrative="Ele desce a escada.")
 
 
 class WorldVoiceTest(GiftBase):
@@ -364,6 +431,13 @@ class GiftSuggestionIsNotAnOrderTest(GiftBase):
         self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes(ask, []))  # a proposta, sem o cast, é o turno certo
         self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes(ask + " e já lanço a que ele sugerir", cast))
         self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes("Ergo a barreira em cúpula", cast))
+
+    def test_the_asked_suggestion_is_hers(self):
+        """Leva 170 (Codex): T000108 perguntou ao Sábio qual magia fazer e o Mestre escolheu o Wind Whisper sem ela propor."""
+        self.play(intent={"type": "creation.npc"}, state_changes=[op("gm", "set", PCF, "abilities.traits[id=dom].aliases", ["Sábio"])])
+        ask = "Don vai fazer uma magia, silenciosa, perguntando pro Sábio qual fazer para ouvir o rei."
+        self.assert_refused("GIFT_SUGGESTION_MISSING", player_input=ask, narrative="*Wind Whisper.* O fio de vento sai.")
+        self.play(player_input=ask, narrative="🧠 Sugestão: um fio de vento até a ala da rainha.\n\n*Wind Whisper.*")
 
 
 if __name__ == "__main__":

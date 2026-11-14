@@ -493,11 +493,19 @@ def _sage_voice(c: Campaign, turn: dict, rep: Report) -> None:
         return
     voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
     prose = "\n".join(s for s in (turn.get("narrative") or "").splitlines() if not re.match(r"\s*\d\.\s", s))
-    if not (_said(c, turn, pid)[1] or any(lb in prose for lb in voice.get("labels") or [])):
+    st = R.gift_stage(c.universe, R.patron_gift(c.character(c.meta.get("player_character") or ""), (c.meta.get("config") or {}).get("patron")))
+    by_name = not (st and st[1].get("rotulo"))  # «O Grande Sábio permanece calado» contava como fala (Codex, leva 170)
+    if not ((by_name and _said(c, turn, pid)[1]) or any(lb in prose for lb in voice.get("labels") or [])):
         if not str(turn.get("sage_quiet") or "").strip():
             rep.error("SAGE_SILENT", "o 🧠 do turn new listou o que " + str(((c.meta.get("config") or {}).get("patron") or {}).get("name"))
                       + " diz agora (" + ", ".join(q["cue"] for q in cues) + ") e a prosa não traz a fala dele: " + voice.get("quiet", ""))
         return
+    found = {str(o.get("path")) for o in turn.get("state_changes") or [] if o.get("file") == "threads.json" and o.get("op") == "set"}
+    for clue in (w for q in cues if q["cue"] == "pista" for w in q.get("who") or []):
+        fio, rid = clue.split(":", 1)
+        if f"threads[id={fio}].mystery.revelations[id={rid}].found" not in found:  # a pista dita fica no quadro (GS-08)
+            rep.error("SAGE_CLUE_UNFOUND", f"{clue}: a fala que entrega a pista grava no turno op set threads.json "
+                                           f"threads[id={fio}].mystery.revelations[id={rid}].found <turno>; sem ela a pista some do 🧠 sem ter saído")
     rel = f"agent_state/{pid}.json"
     state = c.load_copy(rel, {}) or {"npc": pid}
     told = state.setdefault("sage_told", {})
@@ -534,6 +542,9 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
     if sug and re.search(sug["asks"], said, re.I) and not re.search(sug["orders"], said, re.I) \
             and any(x.get("caster") == pc for x in turn.get("casts") or []):  # pediu a proposta, não a execução (leva E LE-06)
         rep.error("GIFT_SUGGESTION_RUN", sug.get("rule") or "sugestão pedida não é ordem de executar")
+    if sug.get("missing") and named and re.search(rf"\b({named})\b", said) and re.search(sug["asks"], said, re.I) \
+            and "Sugestão:" not in prose:  # pediu a ela a proposta: a proposta é dela, não do Mestre (don_asura T000108)
+        rep.error("GIFT_SUGGESTION_MISSING", sug["missing"])
     aloud = voice.get("aloud") or {}
     others = _in_scene(c, turn) - {pid, c.meta.get("player_character")}  # sozinho, o PC fala com ela em voz alta à vontade
     if named and aloud and others and not re.search(aloud.get("allowed", r"(?!)"), str(turn.get("player_input") or ""), re.I):
@@ -549,6 +560,32 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
     for opt in dict.fromkeys(menu):
         if named and re.search(asks, opt, re.I) and re.search(voice.get("menu_asks") or r"(?!)", opt, re.I):
             rep.error("SAGE_MENU", f"opção «{opt.strip()[:90]}»: {voice.get('menu_rule')}")
+    _sage_style(c, trait, voice, prose, rep)
+
+
+def _sage_style(c: Campaign, trait: dict, voice: dict, prose: str, rep: Report) -> None:
+    """Avisos da atuação do estágio, na linha da fala dele (🧠 ou rótulo no começo): a fala longa (SAGE_LONG), o tratamento
+    antes da hora (SAGE_ADDRESS) e o PC surpreendido por quem a dádiva sente (SAGE_SURPRISE). Leva 170, auditoria da
+    don_asura T000106–T000129."""
+    labels = voice.get("labels") or []
+    said = [s.strip().lstrip("🧠").strip() for s in prose.splitlines()
+            if s.strip().startswith("🧠") or any(s.strip().startswith(lb) for lb in labels)]
+    st = R.gift_stage(c.universe, trait)
+    short = (st[1].get("curta") if st else None) or {}
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    far = st and st[1].get("tratamento_perto") and R.gift_address(c.universe, pc, trait) == st[1].get("tratamento")
+    for line in said:
+        body = next((line[len(lb):].strip() for lb in labels if line.startswith(lb)), line)
+        n = len([x for x in re.split(r"(?<=[.!?…])\s+", body) if x.strip()])
+        if short and n > int(short.get("frases") or 99) and len(body) > int(short.get("chars") or 0):
+            rep.warn("SAGE_LONG", f"«{line[:90]}…» ({n} frases): {(voice.get('long') or {}).get('rule')}")
+        if far and voice.get("address_words") and (m := re.search(voice["address_words"], line)):
+            rep.warn("SAGE_ADDRESS", f"«{m.group(0)}» em «{line[:80]}»: {voice.get('address_rule')}")
+    who = str((pc.get("profile") or {}).get("name") or "").split(" ")[0]
+    if who and voice.get("never_surprise"):
+        for sent in re.split(r"(?<=[.!?…])\s+|\n", prose):
+            if re.search(rf"\b{re.escape(who)}\b\s+(\w+\s+){{0,2}}{voice['never_surprise']}", sent):
+                rep.warn("SAGE_SURPRISE", f"«{sent.strip()[:90]}»: {voice.get('surprise_rule')}")
 
 
 def _check_build(c: Campaign, turn: dict, rep: Report, in_scene: set) -> None:
