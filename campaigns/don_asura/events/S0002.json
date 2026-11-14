@@ -1659,6 +1659,80 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Don pede licença ao Erik e some dos jardins; atravessa o palácio num estalo até o gabinete do rei, que está sozinho. Na mesa do rei, com a folha e a pena dele, transcreve em segundos a conversa da Cassandra com o Gustav e escreve no fim: mesmo com o rei avisando, ela quer deixar a Igreja se mexer e que a Coroa caia para ter o que quer; está provado que a Vivienne espionava, e espionar o rei ou o herdeiro é traição; a Vivienne não é apaixonada por ele, quer levá-lo para a cama pelos motivos dela; a Cassandra mentiu bem; a paciência dele acabou. Empurra as três folhas até o rei e sai antes de ele ler.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000163",
+      "turn": "T000109",
+      "day": 162008,
+      "minute": 865,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Sozinho no gabinete, o rei lê as três folhas, relê a linha do Gustav sobre a Igreja e a Voz, guarda as folhas na gaveta do sinete e manda o guarda da porta buscar o Príncipe Gustav, sozinho, agora.",
+      "witnesses": [
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000164",
+      "turn": "T000109",
+      "day": 162008,
+      "minute": 865,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Nos jardins em terraço, o Don volta num estalo e mostra ao Erik a Finta do Céu: primeiro devagar, a linha do ombro que é mentira e o corte que chega pela costela, parado a um dedo; depois a sério, que o Erik só vê no começo e no fim, abrindo ao comprido uma folha que caía. A Vivienne, dançarina, diz que aquilo é dança das boas.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_erik_bluewolf",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0011",
+      "importance": 5,
+      "id": "E000165",
+      "turn": "T000109",
+      "day": 162008,
+      "minute": 865,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

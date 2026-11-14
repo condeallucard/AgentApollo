@@ -3,7 +3,7 @@
     "day": 162008,
     "minute": 420
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -179,7 +179,7 @@
       "id": "SCH0011",
       "day": 162008,
       "description": "Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -191,38 +191,37 @@
       },
       "at": "tarde",
       "agenda": true,
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000165"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 16,
-    "violence": 2,
-    "tragedy": 13,
-    "desire_price": 35,
-    "poverty": 11,
-    "crime": 21,
-    "prejudice": 25,
-    "sickness": 12,
-    "ecchi": 9
+    "slavery": 17,
+    "violence": 3,
+    "tragedy": 14,
+    "desire_price": 15,
+    "poverty": 12,
+    "crime": 22,
+    "prejudice": 26,
+    "sickness": 13,
+    "ecchi": 10
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
     "prejudice": 0,
-    "desire_price": 1,
+    "desire_price": 2,
     "poverty": 0,
     "crime": 0,
     "sickness": 0,
     "slavery": 1
   },
   "theme_clear": {},
-  "theme_due": [
-    "prejudice"
-  ],
+  "theme_due": [],
   "theme_face": {
-    "ecchi": 2,
+    "ecchi": 3,
     "crime": 5,
     "prejudice": 3
   },

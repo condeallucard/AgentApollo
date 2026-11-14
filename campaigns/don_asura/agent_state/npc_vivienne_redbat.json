@@ -22,7 +22,7 @@
   "mood": "sentiu a aura dele e quer mais; foi atrás dele aos jardins",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
-    "evita": "levar à tia o que sair da cama dele, e que a tia saiba que ela largou o anzol",
+    "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
   "wants_checked": 162008,
@@ -30,12 +30,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000108",
-    "decision": "Ao fique à vontade, tira as sapatilhas, se deita ao comprido da mureta quente apoiada no cotovelo, com a fenda aberta até a liga e a adaga à vista, e diz que à vontade ficaria deitada na cama dele; a pedra serve até lá. Fica olhando para ele, não para o treino.",
+    "turn": "T000109",
+    "decision": "Quando o príncipe some e volta, senta na mureta rindo e diz ao Erik que ele piscou. Na demonstração, para de rir e acompanha o pé, o giro e o pulso com olhos de dançarina; diz que aquilo não é esgrima, é dança das boas, e que sabe reconhecer um homem que sabe onde pôr o peso.",
     "uses_knowledge": [
-      "K0546"
+      "K0566"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000108"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000109"
 }

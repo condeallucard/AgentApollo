@@ -440,6 +440,19 @@
         "day": 162008,
         "by": "event"
       }
+    },
+    {
+      "id": "F0031",
+      "statement": "O rei está sozinho no gabinete agora, no começo da tarde do dia 9? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000109",
+        "day": 162008,
+        "by": "oracle"
+      }
     }
   ]
 }

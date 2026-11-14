@@ -299,6 +299,26 @@
         "day": 162008,
         "turn": "T000108"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don volta num estalo e mostra ao Erik a Finta do Céu: primeiro devagar, a linha do ombro que é mentira e o corte que chega pela costela, parado a um dedo; depois a sério, que o Erik só vê no começo e no fim, abrindo ao comprido uma folha que caía. A Vivienne, dançarina, diz que aquilo é dança das boas.",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0575",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000109"
+      }
     }
   ]
 }

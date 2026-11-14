@@ -2880,6 +2880,46 @@
         "day": 162008,
         "turn": "T000108"
       }
+    },
+    {
+      "belief": "O Don pede licença ao Erik e some dos jardins; atravessa o palácio num estalo até o gabinete do rei, que está sozinho. Na mesa do rei, com a folha e a pena dele, transcreve em segundos a conversa da Cassandra com o Gustav e escreve no fim: mesmo com o rei avisando, ela quer deixar a Igreja se mexer e que a Coroa caia para ter o que quer; está provado que a Vivienne espionava, e espionar o rei ou o herdeiro é traição; a Vivienne não é apaixonada por ele, quer levá-lo para a cama pelos motivos dela; a Cassandra mentiu bem; a paciência dele acabou. Empurra as três folhas até o rei e sai antes de ele ler.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000163",
+      "confidence": "high",
+      "id": "K0568",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000109"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don volta num estalo e mostra ao Erik a Finta do Céu: primeiro devagar, a linha do ombro que é mentira e o corte que chega pela costela, parado a um dedo; depois a sério, que o Erik só vê no começo e no fim, abrindo ao comprido uma folha que caía. A Vivienne, dançarina, diz que aquilo é dança das boas.",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000165",
+      "confidence": "high",
+      "id": "K0572",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000109"
+      }
     }
   ]
 }

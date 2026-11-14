@@ -3,13 +3,21 @@
   "edges": [
     {
       "to": "npc_cassandra_redbat",
-      "bond": 2,
-      "attitude": "friendly",
+      "bond": 1,
+      "attitude": "neutral",
       "romance": false,
-      "wants": "Servir a tia, menos na cama dele",
+      "wants": "Não voltar a ser a isca da tia",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000109",
+          "change": -1,
+          "from": "friendly",
+          "attitude": "neutral",
+          "why": "disse ao rei, diante do herdeiro, a verdade inteira contra a tia (T000099), e a tia mandou dizer que ela foi por querer"
+        }
+      ]
     },
     {
       "to": "npc_gustav",

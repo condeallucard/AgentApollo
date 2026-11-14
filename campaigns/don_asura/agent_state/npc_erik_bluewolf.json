@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162012
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000108",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000109",
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000108",
-    "decision": "Responde que quer treinar de verdade, sem ser poupado: aprender a segurar a defesa, porque quem vier pelas costas do primo passa por ele primeiro; o primo ataca e ele defende até não aguentar. Depois quer ver a esgrima bonita do Deus-Norte do primo. Fica vermelho com a fenda da Vivienne e volta os olhos ao primo.",
+    "turn": "T000109",
+    "decision": "Procura o primo quando ele some; na demonstração vê o começo e o fim e não o meio; ri de nervoso e diz que o pai o ensinou a bater onde dói, e o primo faz a pessoa querer olhar para o lugar errado.",
     "uses_knowledge": [
-      "K0449"
+      "K0567"
     ]
   }
 }

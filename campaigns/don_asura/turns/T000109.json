@@ -1,0 +1,277 @@
+{
+  "turn": "T000109",
+  "session": "S0002",
+  "base_revision": 105,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 850
+  },
+  "player_input": "Antes de treinar, pedir licença ao Erik; ir num estalo ao rei, transcrever a conversa da Cassandra com o Gustav e entregar, com a nota no fim (ela quer deixar a Igreja se mover para a Coroa cair; há prova de que a Vivienne espionava, e espionar o rei ou o herdeiro é traição; a Vivienne não é apaixonada, Cassandra mentiu bem; a paciência está esgotada). Voltar num estalo e mostrar ao Erik a elegância do Deus-Norte: Erik meu primo, vou te mostrar uns movimentos de como ser elegante e gracioso usando Deus-Norte. Veja.",
+  "intent": {
+    "type": "social.denunciar",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pede licença ao Erik, vai num estalo ao gabinete do rei, transcreve a conversa da Cassandra com o Gustav na mesa do rei e deixa a nota dele no fim; volta num estalo e mostra ao Erik a Finta do Céu, a esgrima elegante do Deus-Norte.",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O rei está sozinho no gabinete agora, no começo da tarde do dia 9?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "ele chamou a consorte a sós antes do meio-dia e ficou no gabinete; a tarde é de despacho, mas nada grava gente com ele",
+      "roll": 55,
+      "answer": "SIM",
+      "log_id": "D000085",
+      "thread": "thread_sucessao"
+    }
+  ],
+  "resolution": "Deslocamento pela AGI 34 (≈ 350 m/s) e Percepção Mágica, sem dado: ninguém resiste. Oráculo (provável, d100 55, SIM): o rei está sozinho no gabinete. A transcrição sai pelo que o Don e o Sábio ouviram no Wind Whisper (E000160), na folha e na pena da mesa do rei, em segundos pelo Pensamento Acelerado. O Don entrega e sai antes de o rei ler. Demonstração da Finta do Céu (técnica deus da ficha) sem oposição, sem dado: narrada no rank deus da espada. Cumpre o treino agendado (SCH0011).",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Fora da vista do filho, lê as três folhas inteiras, depois de novo a linha do Gustav sobre deixar a Igreja perguntar de quem é a Voz, e a nota do fim. Não queima nada: guarda as folhas na gaveta do sinete. A Voz que o anunciou é o nome do herdeiro, e quem chama a Igreja para julgá-la chama a Igreja para julgar a Coroa. Manda o guarda da porta buscar o Príncipe Gustav, sozinho, agora.",
+      "uses_knowledge": [
+        "K0550",
+        "K0540"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "intentions": [
+          "ouvir o Príncipe Gustav a sós sobre a Igreja e a Voz, hoje",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ],
+        "mood": "o filho ouviu através das paredes e escreveu que a paciência acabou; o outro filho quer a Igreja na Voz",
+        "last_appearance_turn": "T000109"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Quando o príncipe some e volta, senta na mureta rindo e diz ao Erik que ele piscou. Na demonstração, para de rir e acompanha o pé, o giro e o pulso com olhos de dançarina; diz que aquilo não é esgrima, é dança das boas, e que sabe reconhecer um homem que sabe onde pôr o peso.",
+      "uses_knowledge": [
+        "K0566"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "trajectory": {
+          "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
+          "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
+          "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
+        }
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Procura o primo quando ele some; na demonstração vê o começo e o fim e não o meio; ri de nervoso e diz que o pai o ensinou a bater onde dói, e o primo faz a pessoa querer olhar para o lugar errado.",
+      "uses_knowledge": [
+        "K0567"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=npc_cassandra_redbat].bond",
+      "value": 1,
+      "reason": "disse ao rei, diante do herdeiro, que a tia a mandou duas vezes à cama dele (T000099)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=npc_cassandra_redbat].attitude",
+      "value": "neutral",
+      "reason": "largou o anzol diante do rei"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=npc_cassandra_redbat].wants",
+      "value": "Não voltar a ser a isca da tia",
+      "reason": "G2 largado no T000099"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=npc_cassandra_redbat].history",
+      "value": {
+        "turn": "T000109",
+        "change": -1,
+        "from": "friendly",
+        "attitude": "neutral",
+        "why": "disse ao rei, diante do herdeiro, a verdade inteira contra a tia (T000099), e a tia mandou dizer que ela foi por querer"
+      },
+      "reason": "revisão do vínculo com a tia"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_gustav",
+        "bond": 2,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que o filho que ficou se prove sem pôr a Coroa em jogo",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "laço do rei com o filho Gustav, do ponto de vista dele"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O rei está sozinho no gabinete agora, no começo da tarde do dia 9? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don pede licença ao Erik e some dos jardins; atravessa o palácio num estalo até o gabinete do rei, que está sozinho. Na mesa do rei, com a folha e a pena dele, transcreve em segundos a conversa da Cassandra com o Gustav e escreve no fim: mesmo com o rei avisando, ela quer deixar a Igreja se mexer e que a Coroa caia para ter o que quer; está provado que a Vivienne espionava, e espionar o rei ou o herdeiro é traição; a Vivienne não é apaixonada por ele, quer levá-lo para a cama pelos motivos dela; a Cassandra mentiu bem; a paciência dele acabou. Empurra as três folhas até o rei e sai antes de ele ler.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Sozinho no gabinete, o rei lê as três folhas, relê a linha do Gustav sobre a Igreja e a Voz, guarda as folhas na gaveta do sinete e manda o guarda da porta buscar o Príncipe Gustav, sozinho, agora.",
+      "witnesses": [
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "training",
+      "summary": "Nos jardins em terraço, o Don volta num estalo e mostra ao Erik a Finta do Céu: primeiro devagar, a linha do ombro que é mentira e o corte que chega pela costela, parado a um dedo; depois a sério, que o Erik só vê no começo e no fim, abrindo ao comprido uma folha que caía. A Vivienne, dançarina, diz que aquilo é dança das boas.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_erik_bluewolf",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0011",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. O Don deixou com o rei a transcrição da Cassandra com o Gustav e a nota de que a paciência acabou; voltou e mostrou ao Erik a Finta do Céu. O Erik quer aprender; a Vivienne, na mureta, viu dança na esgrima. A Mila arruma a ala.",
+    "last_image": "A folha de buxo aberta em duas na grama; o Erik olhando a própria espada como se fosse de outro; a Vivienne de pernas cruzadas na mureta, sem rir."
+  },
+  "menu": {
+    "options": [
+      "Pôr o Erik para repetir a Finta do Céu devagar, corrigindo o pulso dele golpe por golpe, até a primeira linha enganar alguém.",
+      "Atacar como o Erik pediu, a sério até onde ele aguenta, e ver quanto tempo a defesa dele segura.",
+      "Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.",
+      "Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois disseram.",
+      "— Vivienne, o rei te deixou comigo, mas você não é da minha casa. Fica longe da ala até eu saber se posso confiar em você."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, jardins em terraço · 🕰️ Dia 9 da primavera de K450, tarde · 📅 Treino com o Erik (agora)\n\nO Erik ainda está com a espada erguida, esperando o primeiro golpe, quando o primo levanta uma mão.\n\n— Me dá licença um instante, Erik.\n\n🔮 O rei está sozinho no gabinete agora? · provável (70%) · d100 55 · SIM\n\n🧠 Informe: o rei está no gabinete. Sozinho.\n\nDepois não há mais Don nos jardins. A grama onde ele pisava se deita num círculo, as folhas cortadas dos canteiros sobem num redemoinho baixo e voltam a cair, e uma das sapatilhas da Vivienne rola meio palmo na grama.\n\nPela galeria, pelos dois lances da escada, pelo corredor da ala do rei, as tapeçarias balançam atrás dele uma depois da outra, como se alguém tivesse aberto uma janela ao longo do palácio inteiro. Na porta do gabinete, o guarda da alabarda sente o vento na cara e a porta abrir e fechar, e não vê ninguém passar.\n\nLá dentro, o Rei Aldric levanta os olhos de um despacho. O filho está do outro lado da mesa, de pé, sem fôlego nenhum.\n\nO Don pega uma folha da pilha do rei e a pena do tinteiro. A pena corre, e o som é de chuva fina no papel; a tinta não chega a secar entre uma linha e outra. Uma folha, a segunda, a terceira. Cada palavra da consorte e do Gustav, a xícara no pires, o riso que morre no meio da frase, e a última ordem dela ao filho: não diga isso de novo dentro destas paredes. Na última folha, embaixo, com a mesma letra firme:\n\n*Mesmo com o senhor avisando, ela quer deixar a Igreja se mexer. Quer que a Coroa caia para ter o que quer. E está provado que a Vivienne espionava: espionar o rei ou o herdeiro é traição, na cara dura. A Vivienne não é apaixonada por mim; quer me levar para a cama pelos motivos dela. A Cassandra mentiu bem. A minha paciência acabou.*\n\nEle sopra a tinta uma vez e empurra as três folhas pela mesa até a mão do rei. O rei ainda está pondo o dedo na primeira linha quando o filho já não está mais na sala.\n\nNos jardins, a sapatilha ainda não parou de rolar.\n\n— Primo?! — O Erik gira no lugar, a espada meio erguida, procurando. — O senhor… foi aonde? O senhor nem…\n\nA Vivienne se senta na mureta, rindo rouca, o cabelo ruivo caindo para um lado só, e cata a sapatilha com o pé descalço sem tirar os olhos do Don.\n\n— Ele foi e voltou, Erik. Você piscou.\n\n— Erik, meu primo, vou te mostrar uns movimentos de como ser elegante e gracioso usando o Deus-Norte. Veja.\n\nA espada longa sai da bainha sem raspar: aço de Ars, simples, sem brasão. O Don não assume guarda nenhuma. O peso vai ao pé de trás, os ombros soltos, a ponta baixa como a do Erik estava, e por um instante ele parece um homem parado num jardim.\n\nPrimeiro, devagar.\n\nA lâmina desenha uma linha limpa na direção do ombro esquerdo do Erik, tão clara que o corpo do primo já se arma para aparar ali. A linha é mentira. No meio dela, o pulso do Don gira o que um dedo gira, a ponta passa por baixo da própria sombra e chega pelo outro lado, junto da costela direita, parada a um dedo do gibão. O Erik não chegou a mexer a espada.\n\n— Isso é a Finta do Céu — diz o Don. — A primeira linha é bonita para você acreditar nela. O corte vem pela outra.\n\nEntão ele repete a sério.\n\nO Erik vê o começo e vê o fim. O meio não existe. Uma folha de buxo que caía entre os dois se abre ao comprido, em duas metades iguais, e continua caindo como se nada tivesse passado por ela; o assobio do aço chega depois, e a copa da sebe, a cinco metros, farfalha inteira. A lâmina não para em momento nenhum. Cada finta acaba onde a próxima começa: a ponta sobe, desce, vira no pulso e volta, o corpo do Don girando em cima de um pé, leve, sem esforço, a seda da camisa mal se mexendo. É a esgrima mais bonita que já passou por aquele terraço, e cada golpe dela teria matado um homem.\n\nEle para. A espada volta à bainha com um clique só.\n\nO Erik fica de boca aberta. Depois ri, alto demais, de nervoso.\n\n— Eu vi o começo e o fim, primo. O meio, não. — Ele olha a própria espada como se fosse de outra pessoa. — Meu pai me ensinou a bater onde dói. O senhor… o senhor faz a pessoa *querer* olhar para o lugar errado.\n\nNa mureta, a Vivienne não está mais rindo. Ela acompanhou o pé, o giro, a volta do pulso, com os olhos de quem dança desde menina.\n\n— Isso não é esgrima, Alteza. — A voz sai mais baixa e rouca. — É dança. E das boas. — Ela cruza as pernas devagar, a fenda caindo para o lado. — Eu sei reconhecer um homem que sabe onde pôr o peso.\n\n1. Pôr o Erik para repetir a Finta do Céu devagar, corrigindo o pulso dele golpe por golpe, até a primeira linha enganar alguém.\n2. Atacar como o Erik pediu, a sério até onde ele aguenta, e ver quanto tempo a defesa dele segura.\n3. Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.\n4. Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois disseram.\n5. — Vivienne, o rei te deixou comigo, mas você não é da minha casa. Fica longe da ala até eu saber se posso confiar em você.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "desire_price": "treino nos jardins e recado ao rei; ninguém que carrega o tema (Dora, Solange, a Ala do Herdeiro) está em cena, e nenhuma frase de fundo cabe aqui sem forçar"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 26 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a queda: a escada ou o tropeço que derruba alguém por cima, com a roupa fora do lugar): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 106,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 865,
+    "label": "K450 Primavera 9, 14:25"
+  },
+  "assigned": {
+    "events": [
+      "E000163",
+      "E000164",
+      "E000165"
+    ],
+    "knowledge": [
+      "K0568",
+      "K0569",
+      "K0570",
+      "K0571",
+      "K0572",
+      "K0573",
+      "K0574",
+      "K0575"
+    ],
+    "facts": [
+      "F0031"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T13:30:10+00:00",
+  "seal": "858ef399cbbf4f129380c0157ed985f78618da8e05ac9efca6cbe3a3cc562ae8"
+}

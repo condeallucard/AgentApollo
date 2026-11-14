@@ -47,6 +47,16 @@
       "wants": "Que a consorte segure a casa Redbat ao lado da Coroa sem derramar sangue da casa real",
       "wound": "",
       "history": []
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 2,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o filho que ficou se prove sem pôr a Coroa em jogo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

@@ -16,27 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "dizer à Cassandra, a sós, o que a sobrinha disse e o que a paciência do filho segura",
+    "ouvir o Príncipe Gustav a sós sobre a Igreja e a Voz, hoje",
     "segurar as grandes casas em equilíbrio até o verão"
   ],
-  "mood": "o filho mostrou o que pode no corredor dele; o tempo do rei acabou de encurtar",
+  "mood": "o filho ouviu através das paredes e escreveu que a paciência acabou; o outro filho quer a Igreja na Voz",
   "trajectory": {
     "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
     "evita": "escolher lado na sucessão antes da hora",
     "oferece": "audiência, o conselho e o peso da Coroa"
   },
-  "last_appearance_turn": "T000101",
+  "last_appearance_turn": "T000109",
   "wants_checked": 162008,
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Sente a aura do filho passar por cima da mesa e ouve a alabarda do guarda cair no corredor. Não manda ninguém atrás dele. Entende o recado: o filho mostrou o que pode, sem sangue. Quem perde mais se ele agir é a casa inteira, e a consorte primeiro. Muda o tempo dele: manda a guarda da porta buscar a Cassandra ao gabinete, hoje, antes do meio-dia.",
+    "turn": "T000109",
+    "decision": "Fora da vista do filho, lê as três folhas inteiras, depois de novo a linha do Gustav sobre deixar a Igreja perguntar de quem é a Voz, e a nota do fim. Não queima nada: guarda as folhas na gaveta do sinete. A Voz que o anunciou é o nome do herdeiro, e quem chama a Igreja para julgá-la chama a Igreja para julgar a Coroa. Manda o guarda da porta buscar o Príncipe Gustav, sozinho, agora.",
     "uses_knowledge": [
-      "K0540",
-      "K0137",
-      "K0536"
+      "K0550",
+      "K0540"
     ]
   },
   "static_decisions": 0,
@@ -52,7 +51,7 @@
   "stance_vs_pc": {
     "line": "teme",
     "text": "um filho mais forte que o trono",
-    "turn": "T000101",
+    "turn": "T000109",
     "day": 162008
   }
 }
