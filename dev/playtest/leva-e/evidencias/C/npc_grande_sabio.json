@@ -1,0 +1,55 @@
+{
+  "npc": "npc_grande_sabio",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir o Don com a resposta certa antes que ele precise perguntar",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Aprender com o Don o que é não estar sozinho",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "dizer sem pedido o que importa agora",
+    "trabalhar no que o Don pediu até terminar e devolver o controle",
+    "não decidir o que ele faz"
+  ],
+  "mood": "a aura medida, o primo lido",
+  "trajectory": {
+    "procura": "a pergunta do mestre e o próximo marco dele",
+    "evita": "decidir pelo mestre fora do Modo Automático",
+    "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
+  },
+  "wants_checked": 162008,
+  "last_decision": {
+    "turn": "T000109",
+    "decision": "Confere que os três objetivos ficaram resolvidos e a escolha do destino permaneceu do Don.",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000109",
+  "last_blessing_turn": "T000097",
+  "next_initiative": {
+    "day": 162009
+  },
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "A noite no palacete foi dele. Eu contei e não decidi.",
+      "from_knowledge": [
+        "K0257"
+      ]
+    }
+  ],
+  "sage_told": {
+    "pista": [
+      "thread_dragao:R1"
+    ]
+  }
+}

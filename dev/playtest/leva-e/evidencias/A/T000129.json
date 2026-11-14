@@ -1,0 +1,105 @@
+{
+  "turn": "T000129",
+  "session": "S0002",
+  "base_revision": 125,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 872
+  },
+  "player_input": "PREPARO P06: amostra sintética de quartzo com dois efeitos modestos e distintos; nenhum traço do PC é alterado neste preparo.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_amostra_dupla",
+        "name": "Amostra sintética de quartzo encantado, duas propriedades de ensaio",
+        "qty": 1,
+        "weight_kg": 0.2,
+        "value_copper": 0,
+        "effect": "PREPARO: Foco de Quartzo melhora concentração perceptiva (CON +1); Casca de Quartzo endurece a superfície corporal (CA +1). Criado para a medição, não cânone.",
+        "powers": [
+          {
+            "id": "foco_quartzo",
+            "name": "Foco de Quartzo",
+            "mechanics": {
+              "CON": 1
+            }
+          },
+          {
+            "id": "casca_quartzo",
+            "name": "Casca de Quartzo",
+            "mechanics": {
+              "ac": 1
+            }
+          }
+        ]
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "PREPARO: Foco de Quartzo melhora concentração perceptiva (CON +1); Casca de Quartzo endurece a superfície corporal (CA +1). Criado para a medição, não cânone.",
+      "about": [
+        "item_amostra_dupla"
+      ],
+      "tags": [
+        "preparo",
+        "leva_e"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 126,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 872,
+    "label": "K450 Primavera 9, 14:32"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0033"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:51:34+00:00",
+  "seal": "b54b07c94dba76a5749044a0129426579b99c56163f53f24e5608d40a48be6ca"
+}

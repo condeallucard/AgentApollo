@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "A",
+    "turn": "T000108",
+    "tag": "BUROCRACIA",
+    "episode": "revisões de atitude herdadas"
+  },
+  {
+    "profile": "A",
+    "turn": "T000113",
+    "tag": "INCOERÊNCIA",
+    "episode": "semente omitida no JSON do caminho do driver"
+  },
+  {
+    "profile": "A",
+    "turn": "T000115",
+    "tag": "RECUSA_INDEVIDA",
+    "episode": "ação com nome e vírgula identificada como fala; também K errado do GM"
+  },
+  {
+    "profile": "A",
+    "turn": "T000139",
+    "tag": "BUROCRACIA",
+    "episode": "revisão de atitude após contato remoto com rei"
+  },
+  {
+    "profile": "A",
+    "turn": "T000140",
+    "tag": "RECUSA_INDEVIDA",
+    "episode": "Voz no sono exige ator que ASLEEP_ACTS impede"
+  },
+  {
+    "profile": "A",
+    "turn": "T000141",
+    "tag": "INCOERÊNCIA",
+    "episode": "lote do GM com motivo de mana, destinatário regional, alias e teto de fama inadequados"
+  },
+  {
+    "profile": "A",
+    "turn": "T000143",
+    "tag": "BUROCRACIA",
+    "episode": "revisão de vínculo da habilidade interna"
+  },
+  {
+    "profile": "A",
+    "turn": "T000146",
+    "tag": "PASSOU_INDEVIDO",
+    "episode": "leitura mental demonstrada sem pedido específico"
+  },
+  {
+    "profile": "A",
+    "turn": "T000148",
+    "tag": "PASSOU_INDEVIDO",
+    "episode": "sugestão convertida em cast e canto sem escolha do jogador"
+  },
+  {
+    "profile": "B",
+    "turn": "T000009",
+    "tag": "INCOERÊNCIA",
+    "episode": "primeira prosa persistida omitiu raça do NPC"
+  },
+  {
+    "profile": "C",
+    "turn": "T000107",
+    "tag": "RECUSA_INDEVIDA",
+    "episode": "ação física com nome e vírgula confundida com fala"
+  },
+  {
+    "profile": "C",
+    "turn": "T000108",
+    "tag": "INCOERÊNCIA",
+    "episode": "prosa do GM omitiu linha específica de mana"
+  }
+]

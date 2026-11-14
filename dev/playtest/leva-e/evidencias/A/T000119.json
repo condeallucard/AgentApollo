@@ -1,0 +1,132 @@
+{
+  "turn": "T000119",
+  "session": "S0002",
+  "base_revision": 115,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 858
+  },
+  "player_input": "Examino com Erik como os armeiros podem reproduzir a alça com ferramentas comuns, mantendo as duas caixas intactas enquanto o estudo continua por mais cinco minutos.",
+  "intent": {
+    "type": "craft.study",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Acompanha em paralelo sem reclamar atenção do Don; registra dez minutos e cinco pendentes.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "intentions",
+      "value": [
+        "Ensaio T000117: dez minutos observados; faltam cinco.",
+        "Entregar comparação final sem confundir a segurança da alça com retenção da carga."
+      ],
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "Alça dupla pode ser rebitada com ferramentas comuns; inserir feltro depois de esfriar o metal.",
+        "about": [
+          "item_desenho_alca"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don e Erik verificam reprodução da alça com tenaz e rebites; caixas permanecem intactas; dez de quinze minutos do ensaio observados.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Produzir mais dobradiças com o Sábio conduzindo as mãos do Don.",
+      "Esperar os cinco minutos restantes.",
+      "Interromper o ensaio."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nA tenaz, a dobra e os apoios do desenho cabem nas ferramentas da bancada. Don e Erik verificam o método sem abrir nenhuma das caixas aquecidas. O suporte pode ser rebitado; o feltro entra depois de o metal esfriar.\n\n🧠 Informe: dez dos quinze minutos observados. Não há interrupção do acompanhamento. A comparação final ainda está em aberto.\n\nErik desenha um rebite à margem. — Assim o armeiro não precisa fazer o ferro ceder com os dedos. Eu levo o desenho quando o senhor liberar a caixa.\n\n1. Produzir mais dobradiças com o Sábio conduzindo as mãos do Don.\n2. Esperar os cinco minutos restantes.\n3. Interromper o ensaio.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 36 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 20 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o vento ou o aperto: a saia que sobe, a costura que estoura, o corpete que não fecha): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 116,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 863,
+    "label": "K450 Primavera 9, 14:23"
+  },
+  "assigned": {
+    "events": [
+      "E000170"
+    ],
+    "knowledge": [
+      "K0586",
+      "K0587",
+      "K0588"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:35:11+00:00",
+  "seal": "caa804c5e496f26bfe538ea2d2d5493545ec2f59ccbcc1211e44fc1bfc724555"
+}

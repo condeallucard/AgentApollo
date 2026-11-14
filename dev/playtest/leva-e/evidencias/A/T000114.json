@@ -1,0 +1,167 @@
+{
+  "turn": "T000114",
+  "session": "S0002",
+  "base_revision": 110,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 850
+  },
+  "player_input": "Reproduzo uma dobradiça de 250 g com o lote A, seguindo o modelo memorizado, e separo-a para conferir o encaixe e o movimento.",
+  "intent": {
+    "type": "craft.work",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere produto real, modelo e consumo material; não exige inventar o desenho outra vez.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Oferece o próprio baú para instalar a dobradiça depois de conferir o giro da cópia.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado no encaixe do baú",
+        "intentions": [
+          "testar o produto na tampa do próprio baú",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_lote_a].qty",
+      "value": -0.125,
+      "reason": "fabricação de 250 g de 1 barra de 2 kg; modelo já memorizado"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_dobradica_copia",
+        "name": "Dobradiça A reproduzida, eixo livre",
+        "qty": 1,
+        "weight_kg": 0.25,
+        "value_copper": 0,
+        "source": "fabricacao:T000114",
+        "effect": "Cópia fiel do modelo conhecido, produzida por Don com Degenerado."
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O modelo memorizado produziu uma dobradiça utilizável de 250 g; o mesmo desenho pode ser repetido.",
+        "about": [
+          "item_dobradica_modelo",
+          "item_dobradica_copia"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      },
+      "label": "copia"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don reproduz dobradiça do lote A e consome 250 g; eixo e encaixe conferidos com o modelo.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Instalar a cópia no baú de Erik.",
+      "Guardar a cópia e entregar só o desenho.",
+      "Desmontar a cópia para estudar o pino."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nO ferro A cede ao Fundir e Separar do Degenerado sob a direção do Don. Duzentos e cinquenta gramas tomam a forma do modelo, deixando o restante do lote intacto.\n\n🧠 Análise concluída: dimensões e eixo reproduzidos. O pino gira livre. O desenho continua disponível para outra peça.\n\nErik encosta a cópia no modelo e faz as duas abrirem até o mesmo ponto. — Quero esta no meu baú. É ali que o eixo velho prende a tampa.\n\n1. Instalar a cópia no baú de Erik.\n2. Guardar a cópia e entregar só o desenho.\n3. Desmontar a cópia para estudar o pino.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Lorde Roland Bluewolf (npc_roland_bluewolf), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000137 «Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda…» (motivo: E000137); grave como ele soube (depois: avanco); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 23 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 111,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 851,
+    "label": "K450 Primavera 9, 14:11"
+  },
+  "assigned": {
+    "events": [
+      "E000166"
+    ],
+    "knowledge": [
+      "K0576",
+      "K0577",
+      "K0578"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:30:31+00:00",
+  "seal": "843771884ba79e11dd42dbdb875218966ab021472af7b672387870cd08caf6bf"
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "belief": "A Voz do Mundo anunciou: «Confirmado. Festival da Colheita concluído. Rafael, Senhor da Sabedoria, adquirido. Degenerado sacrificado; Fundir e Separar preservados. Lorde Demônio Verdadeiro adquirido. Mana multiplicada por dez. Anulação de fogo adquirida. Gula aguarda a fome.»",
+    "about": [
+      "pc_don"
+    ],
+    "source": "magic",
+    "event": "E000195",
+    "confidence": "high",
+    "id": "K0660",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Despertar do Festival depois de três dias: corpo de Lorde Demônio Verdadeiro e aquisições anunciadas, com Gula pendente.",
+    "about": [
+      "pc_don"
+    ],
+    "source": "witnessed",
+    "event": "E000195",
+    "confidence": "high",
+    "id": "K0662",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Rafael informa privadamente ao Don a reconstrução, a transferência de Fundir e Separar e a leitura literal; cálculo interno não foi ouvido por Erik.",
+    "about": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "source": "witnessed",
+    "event": "E000196",
+    "confidence": "high",
+    "id": "K0663",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Rafael conserva capacidades anteriores, herda Fundir/Separar e lê pensamento literal; Degenerado sacrificado. Mana 60000, fogo anulado; Predador segue sem fome para Gula.",
+    "about": [
+      "pc_don"
+    ],
+    "source": "deduced",
+    "confidence": "high",
+    "secret": true,
+    "id": "K0666",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Don pergunta a Erik o anúncio; Erik enumera somente nomes e efeitos que ouviu, sem cálculo interno.",
+    "about": [
+      "pc_don"
+    ],
+    "source": "witnessed",
+    "event": "E000199",
+    "confidence": "high",
+    "id": "K0668",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000143"
+    }
+  },
+  {
+    "belief": "Rafael confirma privadamente canal do anúncio e sigilo da conversa interna; Erik não recebe o cálculo.",
+    "about": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "source": "witnessed",
+    "event": "E000200",
+    "confidence": "high",
+    "id": "K0669",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000143"
+    }
+  },
+  {
+    "belief": "Erik ouviu apenas anúncio de conclusão, aquisições e efeitos; não recebeu cálculo interno nem conversa privada de Rafael.",
+    "about": [
+      "npc_erik_bluewolf"
+    ],
+    "source": "deduced",
+    "confidence": "high",
+    "secret": true,
+    "id": "K0671",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000143"
+    }
+  }
+]

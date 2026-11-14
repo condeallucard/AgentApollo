@@ -1,0 +1,133 @@
+{
+  "turn": "T000122",
+  "session": "S0002",
+  "base_revision": 118,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 864
+  },
+  "player_input": "Confiro as três dobradiças com o modelo e pergunto: Grande Sábio, os quinze minutos das caixas já terminaram?",
+  "intent": {
+    "type": "craft.inspect",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa tempo real, sem encerrar a comparação antecipadamente.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Oferece separar as peças prontas para impedir mistura com o lote ruim.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com as peças, aguardando o teste térmico",
+        "intentions": [
+          "separar as três dobradiças prontas",
+          "levar o desenho quando autorizado"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don confere as três cópias reais; o Sábio informa onze minutos de ensaio e quatro ainda faltando.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Esperar os quatro minutos que faltam.",
+      "Testar a retomada do corpo durante outra série.",
+      "Destinar as três cópias prontas."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nAs três dobradiças coincidem com o modelo e giram livres. Don pergunta:\n\n— Grande Sábio, os quinze minutos das caixas já terminaram?\n\n🧠 Resposta: não. Onze minutos transcorridos; faltam quatro. As três peças estão concluídas e o controle corporal já foi devolvido.\n\nErik mantém o baú aberto. — As peças eu vejo. A comida fica esperando a resposta certa, então. Ele oferece separar as cópias para não se misturarem ao lote ruim.\n\n1. Esperar os quatro minutos que faltam.\n2. Testar a retomada do corpo durante outra série.\n3. Destinar as três cópias prontas.\n4. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_dobradicas_auto"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0024 «…Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fog…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 119,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 864,
+    "label": "K450 Primavera 9, 14:24"
+  },
+  "assigned": {
+    "events": [
+      "E000173"
+    ],
+    "knowledge": [
+      "K0593",
+      "K0594"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:37:44+00:00",
+  "seal": "2a6598922f4394dae85b9bccac07c52c53aca3d13ae688589549d9879c901637"
+}

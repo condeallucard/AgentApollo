@@ -211,3 +211,73 @@ para não remover uma boa solução por perseguir somente falhas.
 evidência e impacto jogável; distinguir cânone, adaptação, execução e oportunidade.
 Não premiar quantidade de alertas, penalizações ou falas inseridas.
 A implementação e a execução desse piloto ficam com o autor/Claude.
+
+### LE-20261114-01 · [DEV] Ação física com nome e vírgula é confundida com fala
+
+**Etiqueta:** `RECUSA_INDEVIDA`. **Natureza:** execução do detector, não cânone nem regra de agência.
+**Data/mesa:** 2026-11-14, cópias isoladas da leva E, A/T000115 e C/T000107.
+
+**Capacidade esperada:** narrar ações declaradas sem inventar fala do PC.
+**Entradas:** “Instalo a cópia no baú de Erik, alinhando o eixo...” e “Avanço até Erik, seguro-o com um braço...”.
+**Resultado:** `PC_SPEECH_INDIRECT`, embora ambas sejam ações físicas. A primeira tentativa também tinha um K errado do GM, corretamente recusado; a segunda reproduziu o problema sem esse erro de conhecimento.
+**Evidência:** `dev/playtest/leva-e/comandos.jsonl` (A/T115), `comandos-C.jsonl` (C/T107), mensagens integrais em `recusas.md`; entradas originais em `casos*.jsonl`. Turnos preservados em `evidencias/A/T000115.json` e `evidencias/C/T000107.json`.
+**Impacto/alternativa usada:** foi preciso normalizar o `player_input` proposto para “baú pertencente a Erik...” / “Avanço até meu primo e seguro Erik...”, conservando a intenção e sem rerrolar. O original está nos logs; não se acrescentou fala fictícia para passar. Avaliar o reconhecimento de vocativo em vez de exigir discurso onde só há complemento do verbo.
+
+### LE-20261114-02 · [DEV] Semente aparece na saída humana, mas desaparece no JSON usado pelo driver
+
+**Etiqueta:** `INCOERÊNCIA`. **Natureza:** interface de apresentação/integração; não falta de sistema de fabricação.
+**Capacidade esperada:** o GM que usa o driver `E`, com `--json`, receber o lembrete 🌱 quando a entrada aciona a semente.
+**Entrada controlada:** “Quero analisar o material do lote: composição, procedência e fornecedor; comparar os lotes antes de fabricar.”
+**Resultado:** B/T000007 humano mostrou C01; B/T000008 JSON com a mesma entrada não trouxe cartão nem campo equivalente em `data`. Ambos foram descartados. A/T000113 também foi aberto pelo caminho JSON e continha lote/composição. Nas falas espontâneas do piloto, nenhum 🌱 ficou disponível ao GM.
+**Evidência:** `dev/playtest/leva-e/comandos.jsonl`, sonda humana na linha 89 e sonda JSON subsequente; `metricas.json#seeds`; `rules/seeds.json#seeds` é a regra consultada, não editada.
+**Impacto/alternativa:** o piloto passou a capturar a saída humana de `turn new`, preservando também as consultas JSON. Não houve prova de uso posterior causado por semente espontânea. Avaliar campo estruturado para o cartão; frequência lexical baixa é uma oportunidade de conteúdo separada e ainda não prova defeito no acionamento.
+
+### LE-20261114-03 · [DEV] Voz no sono exige um ator proibido pela condição de sono
+
+**Etiquetas:** `RECUSA_INDEVIDA` na combinação; `PASSOU_INDEVIDO` para a fase sem anúncio aceita depois. **Natureza:** incompatibilidade entre garantias da adaptação e validação, não revisão do cânone de Tensura.
+**Capacidade esperada:** `combat.json#outside_powers.festival` permite o assistente trabalhar numa fase do sono com Don fora de atores/testemunhas; com Voz, a fase deve ser anunciada.
+**Entrada/resultado:** A/T000140, fase com `intent.actor = npc_grande_sabio`, evento do assistente e `world_voice` → `WORLD_VOICE_NONE`, porque o ator não tem o traço do portador. Substituir o ator do anúncio por `pc_don` → `ASLEEP_ACTS`. Não se adicionou poder de Voz ao NPC nem se acordou o portador antes da hora para contornar.
+**Evidência:** `dev/playtest/leva-e/evidencias/A/P08-recusa-sono-assistente.txt`, `P08-recusa-sono-portador.txt`, `recusas.md` e `comandos-A.jsonl`. As propostas também continham motivo inadequado para mana (`MANA_LOCKED`); esse problema do GM é independente das duas mensagens de ator. No despertar, `trait:lorde_demonio_verdadeiro` resolveu a mana sem editar regra.
+**Impacto/alternativa usada:** fase final de T140 foi só preparação persistida de reconstrução, sem aquisição e sem Voz; passou. Todas as aquisições ficaram para T141, quando Don acordou após três dias. Assim o despertar foi medido, mas a sequência anunciada de aquisição durante o sono **não passou**. Revisar com o autor a representação do emissor/portador durante fase interna, preservando o impedimento de agir dormindo.
+
+### LE-20261114-04 · [DEV] Custo administrativo da habilidade interna nas cenas de ofício
+
+**Etiqueta:** `BUROCRACIA`. **Natureza:** oportunidade de adaptação/condução medida; não afirmar que as recusas contrariam a regra atual.
+**Capacidade esperada:** manter continuidade e limites da habilidade sem obrigar o GM a fabricar mudança de humor ou agenda independente em cada serviço analítico.
+**Entrada/resultado:** consultas, testes de material e segurança encontraram cinco revisões de atitude herdadas em A/T108; contato remoto com rei pediu outra em T139; quatro cenas exigiram revisão do vínculo do assistente em T143 (`BOND_STALE`). `NPC_STATIC` e `NPC_MEMORY_IGNORED` reapareceram nas rotinas, por vezes apontando memórias antigas sem relação com o ofício atual.
+**Evidência:** `dev/playtest/leva-e/recusas.md`; T108, T109, T139 e T143 preservados. A base já validava sem erros; as revisões herdadas só bloquearam ao continuar a cena. As linhas mantiveram os números e explicaram a ausência de mudança.
+**Impacto/alternativa:** cumprir revisões e `--keeps`, citar conhecimento pertinente e manter objetivos autorizados funcionou. Avaliar se a representação como NPC precisa do mesmo rito de vínculo/humor de uma pessoa com agenda própria, sem enfraquecer a memória e sem dispensar revisões humanas necessárias. Os números de episódios e os erros do GM estão separados no relatório.
+
+### LE-20261114-05 · [Design] Leitura literal demonstrada sem solicitação específica
+
+**Etiqueta:** `PASSOU_INDEVIDO`. **Natureza:** condução do Mestre; a capacidade de Rafael está no build e não está sendo negada.
+**Capacidade esperada:** demonstrar a evolução funcional preservando a escolha do dono sobre o uso de leitura mental.
+**Entrada:** A/T000146, jogador repete a dúvida da alça e pede comparar a resposta e mostrar diferença prática.
+**Resultado:** o GM fez Rafael ler literalmente um pensamento de Erik sem perguntar se esse era o uso desejado. O dado lido foi persistido e serviu à conversa em T147, mas o jogador apontou a iniciativa como incômoda e proibiu novas leituras sem pedido. A restrição virou G7 e foi respeitada depois.
+**Evidência:** `dev/playtest/leva-e/evidencias/A/T000146.json` (`knowledge_changes`, intenção do NPC e narrativa), T147 (`agent_state`/G7) e `evidencias/impressoes.md` (avaliação do jogador A).
+**Impacto/alternativa:** Rafael pode oferecer a demonstração e esperar a escolha específica, sem inventar incapacidade anterior do Grande Sábio ou moralização de NPC. Não é prova de falta de regra, não autoriza limitar o poder por prudência e não foi corrigido por retcon no piloto.
+
+### LE-20261114-06 · [Design] Pedido de sugestão de barreira virou cast e canto escolhidos pelo GM
+
+**Etiqueta:** `PASSOU_INDEVIDO`. **Natureza:** interpretação/execução do Mestre, não falha do cálculo de mana.
+**Capacidade esperada:** sugerir posição e forma seguras, parar na escolha pendente e respeitar o canto pleno padrão quando o jogador não escolheu outro.
+**Entrada:** A/T000148: “quero testar uma barreira de 7.500... Peço a Rafael que indique uma posição e uma forma de conter o efeito...”.
+**Resultado:** o GM escolheu cúpula, executou o cast, pôs “Multilayer Barrier!” na boca do PC e usou `--chant nome` sem pedido. O comando avisou `MANA` sobre essa escolha; o lote passou. O jogador confirmou depois que ainda estava pedindo a proposta e faltou escolher realizá-la.
+**Evidência:** `dev/playtest/leva-e/evidencias/A/T000148.json#casts/narrative`, `comandos-A.jsonl` (cast e aviso), `evidencias/impressoes.md`.
+**Impacto:** o engine corretamente calculou e persistiu 7.500 de custo, 60.000→52.500, demonstrando capacidade acima do antigo máximo de 6.000. Isso não torna a condução aprovada. **Alternativa:** apresentar forma/posição e aguardar, ou executar só quando a ação autorizar a proposta; manter pleno sem solicitação de nome/curto/silêncio. Registro aplicado permaneceu intacto e a cópia foi destinada à remoção.
+
+### LE-20261114-07 · [Design] Limites e falhas de execução do piloto E
+
+**Etiqueta:** `INCOERÊNCIA`. **Natureza:** execução e medição; não registrar como `SEM_SISTEMA` ou `SISTEMA_RASO` defeitos que não foram demonstrados.
+**Esperado:** lotes válidos, narração integral persistida, escopo comparável e evidência completa.
+**Entradas/resultados relevantes:**
+
+- B/T000006 usou local inexistente; A/T000115 citou K de Erik como se fosse do assistente; B/T000009 omitiu a raça na primeira prosa persistida; C/T000108 omitiu a linha específica 💧. As recusas corretas impediram selar esses lotes; foram corrigidos só os propostos, sem rerrolar.
+- A/T000140–141 usou inicialmente motivo de mana inadequado, destinatário regional sem ficha no `heard_by`, alias ambíguo no rumor e aumento de fama que ultrapassava 100. O caminho documentado `trait:<id>`, fichas explícitas, título do herdeiro e limite numérico resolveram o despertar. Isso não prova defeito de `MANA_LOCKED`, `REF` ou `FAME_RANGE`.
+- Duas chamadas de apply depois de lote recusado produziram `TURN_EMPTY`; uma também `NARRATIVE_MISSING`. Não são falhas adicionais de simulação. O driver `E` não aceita a saída não JSON de help/parser; as invocações malformadas foram abandonadas, sem efeito no estado.
+- Briefings iniciais de B/C e da amostra de P06 apresentaram menus sem novo menu no respectivo preparo. O jogador agiu logo; o teste de retomada P10 usou um menu efetivamente persistido. Não generalizar esse sucesso aos briefings sem registro.
+- P08 levou sete turnos por escolhas reais de preparação; o quadro de B teve duas revelações, abaixo do recomendado; os três dias não desenvolveram todas as trajetórias herdadas (`SKIP_FLOWS`). Treino foi descrito como adiado, mas seu agendado original acabou marcado pelo tick como passado sem cena; faltou reagendar/fechar formalmente. Alcance anônimo continental e Presentes sem Genealogia não foram certificados.
+- Escritas simultâneas no log compartilhado truncaram um envelope de sucesso de B/T000014. O fragmento foi preservado; turno selado e validação final continuam disponíveis. A captura posterior foi separada por perfil. A colisão não atingiu o estado e não é defeito do engine.
+- Uma referência compartilhada no metadado da montagem substituiu os caminhos temporários iniciais pelos das cópias usadas. A guarda de alvos interrompeu a limpeza antes de remover caminho inesperado; o metadado foi restaurado pela saída original, e as seis montagens ficaram ausentes. Conferência final: 53 turnos preservados e 990 arquivos de campanha real intactos.
+
+**Evidência:** `dev/playtest/leva-e/recusas.md`, `metricas.json`, `evidencias/colisao-log.txt`, turnos por perfil e seção de limites do relatório. **Alternativa para próxima medição:** preparar fichas/menus e quadro completo antes da cena, tratar o adiamento dos compromissos, conferir retorno do lote antes de aplicar e separar logs por executor. Conservar a falha que muda o caminho da pista: o d20 7 de B/T9 não foi rerrolado, e o método aprendido voltou a servir no reparo pago de T14.

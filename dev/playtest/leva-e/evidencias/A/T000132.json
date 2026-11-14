@@ -1,0 +1,103 @@
+{
+  "turn": "T000132",
+  "session": "S0002",
+  "base_revision": 128,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 872
+  },
+  "player_input": "Ativo a Casca de Quartzo na mão e encosto levemente a tenaz fria na pele, pedindo ao Grande Sábio que confira o endurecimento sem causar ferimento.",
+  "intent": {
+    "type": "power.test",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere manifestação da Casca e mantém as duas aquisições separadas.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don usa Casca de Quartzo em toque leve com tenaz fria; sem ferimento, ambas as capacidades preservadas e com origem na amostra.",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Guardar a amostra e as duas capacidades.",
+      "Prosseguir para a preparação da evolução.",
+      "Encerrar os ensaios."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nA tenaz fria encosta de leve na mão. O endurecimento superficial da Casca de Quartzo é perceptível, sem golpe nem ferida; o foco aprendido continua disponível em separado.\n\n🧠 Confirmado. Casca de Quartzo incorporada, origem na mesma amostra que forneceu o Foco de Quartzo. Este toque verifica a manifestação; não é um ensaio de dano.\n\nErik recolhe a tenaz quando Don termina. — Ferramenta fria, mão inteira. A bancada pode continuar trabalhando.\n\n1. Guardar a amostra e as duas capacidades.\n2. Prosseguir para a preparação da evolução.\n3. Encerrar os ensaios.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 38 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 129,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 872,
+    "label": "K450 Primavera 9, 14:32"
+  },
+  "assigned": {
+    "events": [
+      "E000184"
+    ],
+    "knowledge": [
+      "K0616"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:56:28+00:00",
+  "seal": "61fca7c1463b6bd063324ed60b020609eee2e12a717b606b027f259270b0b7f9"
+}

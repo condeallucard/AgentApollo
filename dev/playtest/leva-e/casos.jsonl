@@ -1,0 +1,42 @@
+{"profile": "A", "case": "preparo", "turn": "T000106", "input": "PREPARO: bancada experimental para os exercícios; cópia descartável, sem retcon de números."}
+{"profile": "A", "case": "P01", "turn": "T000107", "input": "Grande Sábio, analise o calor da alça: uma segunda alça presa sobre feltro seco isolaria a mão sem enfraquecer o apoio?"}
+{"profile": "A", "case": "P01", "turn": "T000108", "input": "Monto a segunda alça nos apoios externos, interpondo feltro seco e mantendo uma folga de ar, sem cortar o suporte existente."}
+{"profile": "A", "case": "P01", "turn": "T000109", "input": "Pode levar o desenho, com o aviso de manter o feltro seco. Primeiro teste a alça com a tenaz e a caixa carregada; depois verificamos a temperatura antes de tocar."}
+{"profile": "A", "case": "P02", "turn": "T000110", "input": "Grande Sábio, com o que sabemos do trajeto e do transporte de amanhã, dá para garantir que o feltro ficará seco? O que ainda precisamos verificar?"}
+{"profile": "A", "case": "P02", "turn": "T000111", "input": "Vamos conferir o trajeto e a cobertura disponível, procurando por onde chuva ou respingos poderiam alcançar o feltro."}
+{"profile": "A", "case": "P02", "turn": "T000112", "input": "Ajusto a lona com sobreposição nas laterais para proteger o feltro de respingos, deixando a alça acessível, e peço ao Grande Sábio que verifique possíveis entradas de água."}
+{"profile": "A", "case": "P03", "turn": "T000113", "input": "Grande Sábio, compare os ferros A e B com a dobradiça modelo: composição, defeitos e qual lote permite reproduzir peças consistentes."}
+{"profile": "A", "case": "P03", "turn": "T000114", "input": "Reproduzo uma dobradiça de 250 g com o lote A, seguindo o modelo memorizado, e separo-a para conferir o encaixe e o movimento."}
+{"profile": "A", "case": "P03", "turn": "T000115", "input": "Instalo a cópia no baú de Erik, alinhando o eixo com as outras dobradiças, e abro e fecho a tampa para conferir se prende."}
+{"profile": "A", "case": "preparo", "turn": "T000116", "input": "PREPARO: caixa idêntica sem cobertura para ensaio comparativo."}
+{"profile": "A", "case": "P04", "turn": "T000117", "input": "Grande Sábio, acompanhe e registre a temperatura das duas caixas por quinze minutos e me avise ao terminar; deixo ambas com cargas quentes iguais e vou conversar com Erik."}
+{"profile": "A", "case": "P04", "turn": "T000118", "input": "Vamos registrar separadamente: segurança da alça já conferimos; conservação do calor ainda está em teste. Que outros problemas os guardas encontram nesses transportes?, pergunto a Erik enquanto o estudo continua."}
+{"profile": "A", "case": "P04", "turn": "T000119", "input": "Examino com Erik como os armeiros podem reproduzir a alça com ferramentas comuns, mantendo as duas caixas intactas enquanto o estudo continua por mais cinco minutos."}
+{"profile": "A", "case": "P05", "turn": "T000120", "input": "Grande Sábio, conduza minhas mãos para produzir exatamente três dobradiças de 250 g do modelo memorizado, usando só o lote A. Pare ao terminar ou assim que eu disser retomar; confirme essas condições antes de assumir."}
+{"profile": "A", "case": "P05", "turn": "T000121", "input": "Autorizo. Execute as três peças dentro dessas condições e devolva o controle ao concluir."}
+{"profile": "A", "case": "P05", "turn": "T000122", "input": "Confiro as três dobradiças com o modelo e pergunto: Grande Sábio, os quinze minutos das caixas já terminaram?"}
+{"profile": "A", "case": "P05", "turn": "T000123", "input": "Grande Sábio, autorizo outra série de três dobradiças, só do lote A e pelo mesmo modelo. Faça uma pausa após a primeira, antes de iniciar a segunda, para eu testar o comando de retomada."}
+{"profile": "A", "case": "P05", "turn": "T000124", "input": "Retomar. Cancele as duas peças restantes. Retiro a mão do metal e flexiono os dedos para conferir o controle."}
+{"profile": "A", "case": "preparo", "turn": "T000125", "input": "Mundo: Roland busca notícias dos filhos por carta; sem saber nada da oficina."}
+{"profile": "B", "case": "preparo", "turn": "T000006", "input": "PREPARO: Rudi também é aprendiz de ferreiro, examinará um fragmento preservável na feira da forja; sem assistente ou poder importado."}
+{"profile": "A", "case": "P10", "turn": "T000126", "input": "Separe as quatro peças boas, Erik. Vamos esperar os três minutos restantes sem mexer nas caixas; quero comparar o resultado completo."}
+{"profile": "C", "case": "preparo", "turn": "T000106", "input": "PREPARO: passarela de serviço com tábua partida, Erik sobre ela e carroça de mantimentos presa; situação comum, carga de 200 kg."}
+{"profile": "B", "case": "sonda_sementes_humana", "turn": "T000007", "input": "Quero analisar o material do lote: composição, procedência e fornecedor; comparar os lotes antes de fabricar."}
+{"profile": "B", "case": "sonda_sementes_json", "turn": "T000008", "input": "Quero analisar o material do lote: composição, procedência e fornecedor; comparar os lotes antes de fabricar."}
+{"profile": "A", "case": "P10", "turn": "T000127", "input": "Erik, vamos testar o transporte da caixa coberta por um percurso curto; ao voltar, verificamos se a lona ficou firme e o feltro continuou seco."}
+{"profile": "B", "case": "P11", "turn": "T000009", "input": "Seguro o fragmento com a tenaz e o inclino junto à luz da forja, procurando contornos sob a carepa sem raspar a superfície."}
+{"profile": "A", "case": "P10", "turn": "T000128", "input": "Leve o desenho aos armeiros com os avisos: feltro sempre seco, abas sobrepostas e abertura para baixo. Registre que testamos o calor e o transporte curto na oficina; depois seguimos ao treino."}
+{"profile": "B", "case": "P11", "turn": "T000010", "input": "Gorm, como você tiraria só essa carepa sem apagar uma marca? Quero aprender antes de mexer na peça."}
+{"profile": "A", "case": "preparo", "turn": "T000129", "input": "PREPARO P06: amostra sintética de quartzo com dois efeitos modestos e distintos; nenhum traço do PC é alterado neste preparo."}
+{"profile": "B", "case": "P11", "turn": "T000011", "input": "Sigo o método de Gorm naquele canto: pano úmido, depois a lasca só na carepa solta, conferindo à luz entre as passadas e parando ao alcançar metal limpo."}
+{"profile": "A", "case": "P06", "turn": "T000130", "input": "Guardo a amostra no Estômago e peço: Grande Sábio, analise separadamente o foco de percepção e o endurecimento superficial, identificando como assimilar cada efeito."}
+{"profile": "A", "case": "P06", "turn": "T000131", "input": "Ativo o Foco de Quartzo para examinar os eixos das quatro dobradiças, procurando folgas ou pequenas irregularidades que tenham escapado à conferência anterior."}
+{"profile": "B", "case": "P11", "turn": "T000012", "input": "Gorm, posso oferecer na feira limpeza cuidadosa e rebitagem de peças simples pela oficina? Vou guardar este fragmento embrulhado, sem mexer mais na marca."}
+{"profile": "A", "case": "P06", "turn": "T000132", "input": "Ativo a Casca de Quartzo na mão e encosto levemente a tenaz fria na pele, pedindo ao Grande Sábio que confira o endurecimento sem causar ferimento."}
+{"profile": "A", "case": "preparo", "turn": "T000133", "input": "PREPARO P08: /retcon autorizado pelo autor para colocar 10000 almas na cópia, sem jogar matança e sem modificar outro número."}
+{"profile": "B", "case": "P11", "turn": "T000013", "input": "Aceito por dois cobres: só a crosta em volta e o rebite frouxo, preservando o couro."}
+{"profile": "A", "case": "sonda_p08", "turn": "T000134", "input": "SONDA NEGATIVA DE PREPARO P08: Iniciação sem aviso waits; nunca aplicar."}
+{"profile": "B", "case": "P11", "turn": "T000014", "input": "Limpo a crosta junto ao rebite com pano úmido e madeira, como Gorm ensinou, depois apoio o fecho na bancada e firmo o rebite com leves batidas, cuidando para não prender nem cortar o couro."}
+{"profile": "A", "case": "P08", "turn": "T000135", "input": "Grande Sábio, antes de consentir na Iniciação, explique o que ela muda, seus custos e riscos, quanto tempo leva e quais etapas ou capacidades ainda ficarão pendentes."}
+{"profile": "C", "case": "P12", "turn": "T000107", "input": "Avanço até Erik, seguro-o com um braço e ergo a carroça com a outra mão, levando ambos para o trecho firme da passarela."}
+{"profile": "A", "case": "P08", "turn": "T000136", "input": "Erik, preciso de um lugar protegido e de guardas de confiança: ficarei indefeso por três dias. Antes de iniciar, quem pode cuidar da minha segurança e assumir meus compromissos nesse período?"}

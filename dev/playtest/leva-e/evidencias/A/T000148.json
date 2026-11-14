@@ -1,0 +1,176 @@
+{
+  "turn": "T000148",
+  "session": "S0002",
+  "base_revision": 143,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 887
+  },
+  "player_input": "Vamos aos jardins, Erik. Antes do treino, quero testar uma barreira de 7.500 de mana numa área livre. Peço a Rafael que indique uma posição e uma forma de conter o efeito sem atingir ninguém.",
+  "intent": {
+    "type": "magic.test",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Nova reserva usada: barreira de 7500 criada, mana 52500/60000; Don e Erik fora da cúpula, ninguém ferido. Leitura literal não repetida sem pedido.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Coordena forma segura da barreira dentro do objetivo dado e respeita proibição de novas leituras.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -7500,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_cupula_teste.json",
+      "value": {
+        "id": "loc_cupula_teste",
+        "name": "Trecho do jardim com cúpula de teste",
+        "kind": "area",
+        "parent": "loc_palacio_de_prata",
+        "state": "Cúpula Multilayer Barrier criada no T000148, 7500 mana investidos, Don e Erik fora, sem dano causado."
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don gasta 7500 mana em barreira de teste contida, acima do antigo máximo de 6000; reserva restante 52500, sem ferimentos.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_palacio_de_prata"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_erik_bluewolf",
+      "npc_grande_sabio"
+    ],
+    "situation": "Nova reserva usada: barreira de 7500 criada, mana 52500/60000; Don e Erik fora da cúpula, ninguém ferido. Leitura literal não repetida sem pedido."
+  },
+  "menu": {
+    "options": [
+      "Manter o teste da barreira sem iniciar o combate.",
+      "Encerrar a demonstração e conversar sobre o ganho.",
+      "Observar as camadas antes de decidir o próximo passo."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Jardins em terraço do Palácio de Prata · 🕰️ tarde do dia 12\n\n— Vamos aos jardins, Erik. Antes do treino, quero testar uma barreira de 7.500 de mana numa área livre.\n\nA grama oferece um trecho desocupado. Rafael indica a forma sem escolher um novo objetivo:\n\n🧠 Sugestão: cúpula fechada sobre o trecho livre, mantendo vocês dois do lado de fora. A potência permanece na barreira; nenhum golpe é lançado contra pessoa alguma.\n\n— Multilayer Barrier!\n\nAs camadas se fecham sobre a grama. A pressão fica contida na cúpula, sem atravessar o primo ou atingir o jardim.\n\n✨ Cúpula de Barreira Multicamada sobre um trecho livre de grama dos jardins, fechada, com Don e Erik do lado de fora; não causa dano · barreira deus ×5 · canto de amplificação (nome) → custo 7500 mana (60000→52500) · rank efetivo deus\n⚙️ barreira=deus (ficha pc_don) · custo 1500 (rules/ranks.json#mana_cost[deus]) × sobrecarga 5 = 7500 · efeito: sobrecarga efetiva ×5 → rank efetivo deus, potência ×1.1 (rules/magic.json)\n\n💧 mana 60000 → 52500\n\n🧠 Confirmado. Sete mil e quinhentos gastos; cinquenta e dois mil e quinhentos disponíveis. A antiga reserva máxima de seis mil não comportava esse gasto único. Nenhuma nova leitura de pensamento foi feita.\n\nErik espera fora da cúpula. — Então ainda sobra para o treino, Alteza.\n\n1. Manter o teste da barreira sem iniciar o combate.\n2. Encerrar a demonstração e conversar sobre o ganho.\n3. Observar as camadas antes de decidir o próximo passo.\n4. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "barreira",
+      "spell_rank": "deus",
+      "caster_rank": "deus",
+      "overcharge": 5,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 7500,
+      "mana_before": 60000,
+      "mana_after": 52500,
+      "effective_rank": "deus",
+      "potency_multiplier": 1.1,
+      "damage": "narrative",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "Cúpula de Barreira Multicamada sobre um trecho livre de grama dos jardins, fechada, com Don e Erik do lado de fora; não causa dano",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Barreira Multicamada",
+      "nome": "Multilayer Barrier",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 70 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 144,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 892,
+    "label": "K450 Primavera 12, 14:52"
+  },
+  "assigned": {
+    "events": [
+      "E000207"
+    ],
+    "knowledge": [
+      "K0685",
+      "K0686"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:24:17+00:00",
+  "seal": "b07590af34ce6e418ad0f6254ea6a36e21f419cbecec5ca2cb53dfcc72bdf6a1"
+}

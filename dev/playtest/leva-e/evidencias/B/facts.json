@@ -1,0 +1,39 @@
+{
+  "facts": [
+    {
+      "id": "F0001",
+      "statement": "Gorm compra metal roubado do Bando do Corvo Cinzento",
+      "about": [
+        "npc_gorm",
+        "fac_corvo_cinzento"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000001",
+        "day": 162000,
+        "by": "setup"
+      }
+    },
+    {
+      "id": "F0002",
+      "statement": "PREPARO: feira de ofícios diante da forja, bancada e ferramentas comuns disponíveis; Rudi sabe limpar carepa e rebitar peças simples. O fragmento tem marca raspada sob a carepa; a autoria completa não decorre só da marca.",
+      "about": [
+        "item_fragmento",
+        "pc_rudi"
+      ],
+      "tags": [
+        "leva_e",
+        "preparo"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000006",
+        "day": 162000,
+        "by": "event"
+      }
+    }
+  ]
+}

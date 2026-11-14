@@ -1,0 +1,2 @@
+comandos.jsonl:138
+lse, "turn": "T000014", "revision": 12, "written": ["agent_state/npc_gorm.json", "agent_state/world.json", "entities/characters/npc_gorm.json", "entities/characters/pc_rudi.json", "events/S0001.json", "knowledge/npc_gorm.json", "knowledge/pc_rudi.json", "scene.json", "state_seal.json", "turns/T000014.json", "world/clock.json", "memory/episodic/S0001.md", "campaign.json"], "assigned": {"events": ["E000008"], "knowledge": ["K0024", "K0025", "K0026"], "facts": [], "rumors": [], "memory": []}, "world_tick": null, "warnings": []}}}

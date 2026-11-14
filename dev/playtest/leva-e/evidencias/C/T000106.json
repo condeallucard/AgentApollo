@@ -1,0 +1,120 @@
+{
+  "turn": "T000106",
+  "session": "S0002",
+  "base_revision": 102,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "PREPARO: passarela de serviço com tábua partida, Erik sobre ela e carroça de mantimentos presa; situação comum, carga de 200 kg.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_travessia_teste.json",
+      "value": {
+        "id": "loc_travessia_teste",
+        "name": "Passarela de serviço do palácio",
+        "kind": "passagem",
+        "parent": "loc_palacio_de_prata",
+        "state": "uma tábua partida; travessia interrompida; carroça com 200 kg de mantimentos presa e Erik em risco de queda curta"
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_travessia_teste",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_travessia_teste",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "profile.current_clothing",
+      "value": "vestido",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "PREPARO SINTÉTICO: incidente comum na passarela: três interesses são Erik, os mantimentos e a passagem; Don tem força e velocidade para resolver a queda e a carga sem resistência relevante. A tábua quebrada precisa ficar reparada ou a travessia será mantida fechada.",
+      "about": [
+        "loc_travessia_teste",
+        "npc_erik_bluewolf"
+      ],
+      "tags": [
+        "preparo",
+        "leva_e"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_travessia_teste",
+    "present": [
+      "pc_don",
+      "npc_erik_bluewolf",
+      "npc_grande_sabio"
+    ],
+    "situation": "Tábua de passarela partida, Erik perde apoio ao lado de carroça com 200 kg de mantimentos; nada ainda foi perdido."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 103,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0029"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:46:04+00:00",
+  "seal": "4f6ddbff3d9f6fbba65e5caafa07fefdb8f41c65965e70c71d7716e648469aa4"
+}

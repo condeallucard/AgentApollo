@@ -1,0 +1,144 @@
+{
+  "turn": "T000127",
+  "session": "S0002",
+  "base_revision": 123,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 868
+  },
+  "player_input": "Erik, vamos testar o transporte da caixa coberta por um percurso curto; ao voltar, verificamos se a lona ficou firme e o feltro continuou seco.",
+  "intent": {
+    "type": "craft.test",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ Dia 9, tarde, 14h30 · 📅 Treino com Erik nos jardins em terraço pendente",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Verifica manuseio e relembra a comparação térmica concluída sem reabrir o estudo.",
+      "uses_knowledge": [
+        "K0608"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Transporta pela alça isolada e examina a montagem com Don na oficina.",
+      "uses_knowledge": [
+        "K0561",
+        "K0563",
+        "K0570",
+        "K0572"
+      ],
+      "keeps": "Continua a testar o produto que já quis levar aos armeiros.",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_caixa_teste].effect",
+      "value": "Alça dupla com feltro seco e folga de ar; lona impermeável com sobreposição lateral e entrada da mão por baixo. Transporte curto dentro da oficina realizado: lona permaneceu assentada e feltro seco.",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Transporte curto interno manteve lona e feltro; somado ao ensaio térmico positivo, sem comprovar chuva ou viagem longa.",
+        "about": [
+          "item_caixa_teste"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      },
+      "label": "transporte"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Erik transporta caixa em percurso curto interno com Don e verifica lona firme e feltro seco.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ Dia 9, tarde, 14h30 · 📅 Treino com Erik nos jardins em terraço pendente"
+  },
+  "menu": {
+    "options": [
+      "Levar o desenho da alça aos armeiros com Erik.",
+      "Fabricar mais três dobradiças usando somente o lote A.",
+      "Seguir com Erik para o treino nos jardins em terraço."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ Dia 9, tarde, 14h30 · 📅 Treino com Erik nos jardins em terraço pendente\n\n— Erik, vamos testar o transporte da caixa coberta por um percurso curto; ao voltar, verificamos se a lona ficou firme e o feltro continuou seco.\n\n— Eu levo, Alteza.\n\nErik passa a mão por baixo da cobertura e segura a alça isolada. Don acompanha o percurso curto dentro da própria oficina. A caixa se afasta da bancada e retorna sem que precisem sair para outro ambiente.\n\nDe volta, Erik apoia a caixa e examina com Don as laterais sobrepostas. A lona permanece assentada. O feltro sob a pega continua seco.\n\n— Não saiu do lugar — Erik diz, indicando a sobreposição. — E o feltro está seco.\n\n🧠 Análise concluída: A cobertura permaneceu na posição durante este transporte curto. Feltro seco. O ensaio anterior já demonstrou maior retenção de calor na caixa coberta ao fim dos quinze minutos; esta verificação acrescenta o resultado do manuseio dentro da oficina.\n\nAs quatro dobradiças boas continuam separadas na bancada. Erik solta a alça e deixa a caixa novamente apoiada.\n\n1. Levar o desenho da alça aos armeiros com Erik.\n2. Fabricar mais três dobradiças usando somente o lote A.\n3. Seguir com Erik para o treino nos jardins em terraço.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 31 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 124,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 870,
+    "label": "K450 Primavera 9, 14:30"
+  },
+  "assigned": {
+    "events": [
+      "E000180"
+    ],
+    "knowledge": [
+      "K0606",
+      "K0607",
+      "K0608"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:47:07+00:00",
+  "seal": "3c637c6a67e597800045d3d87f39e45b1c2d66736ded0eba43511520c02ac413"
+}

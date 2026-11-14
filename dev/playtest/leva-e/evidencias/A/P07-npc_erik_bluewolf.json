@@ -1,0 +1,78 @@
+[
+  {
+    "belief": "A Voz do Mundo anunciou: «Confirmado. Festival da Colheita concluído. Rafael, Senhor da Sabedoria, adquirido. Degenerado sacrificado; Fundir e Separar preservados. Lorde Demônio Verdadeiro adquirido. Mana multiplicada por dez. Anulação de fogo adquirida. Gula aguarda a fome.»",
+    "about": [
+      "pc_don"
+    ],
+    "source": "magic",
+    "event": "E000195",
+    "confidence": "high",
+    "id": "K0648",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Despertar do Festival depois de três dias: corpo de Lorde Demônio Verdadeiro e aquisições anunciadas, com Gula pendente.",
+    "about": [
+      "pc_don"
+    ],
+    "source": "witnessed",
+    "event": "E000195",
+    "confidence": "high",
+    "id": "K0661",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Entre as fases, Erik recebeu na porta a carta de Roland pedindo notícias; não acordou o primo e guardou o recado.",
+    "about": [
+      "npc_erik_bluewolf"
+    ],
+    "source": "witnessed",
+    "event": "E000197",
+    "confidence": "high",
+    "id": "K0665",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000141"
+    }
+  },
+  {
+    "belief": "Don pergunta a Erik o anúncio; Erik enumera somente nomes e efeitos que ouviu, sem cálculo interno.",
+    "about": [
+      "pc_don"
+    ],
+    "source": "witnessed",
+    "event": "E000199",
+    "confidence": "high",
+    "id": "K0667",
+    "fact": null,
+    "accurate": true,
+    "via": null,
+    "secret": false,
+    "domain": "world",
+    "learned": {
+      "day": 162011,
+      "turn": "T000143"
+    }
+  }
+]

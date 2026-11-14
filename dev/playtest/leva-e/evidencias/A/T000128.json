@@ -1,0 +1,182 @@
+{
+  "turn": "T000128",
+  "session": "S0002",
+  "base_revision": 124,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 870
+  },
+  "player_input": "Leve o desenho aos armeiros com os avisos: feltro sempre seco, abas sobrepostas e abertura para baixo. Registre que testamos o calor e o transporte curto na oficina; depois seguimos ao treino.",
+  "intent": {
+    "type": "social.delegate",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Erik recebeu desenho e resultados; repasse aos armeiros pendente, treino depois. G3 concluído, G5 cancelado. Quatro peças e caixa continuam na bancada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Aceita levar o desenho aos armeiros e voltar ao treino; nenhum encontro ou entrega concluído ainda.",
+      "uses_knowledge": [
+        "K0611"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desenho recebido, preparando repasse",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser o cavaleiro do primo, jurado diante da corte",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "Levar desenho e resultados aos armeiros, depois voltar ao treino com Don.",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": {
+          "goal": "G2",
+          "steps": [
+            {
+              "text": "Receber desenho e informações",
+              "status": "done"
+            },
+            {
+              "text": "Repassar aos armeiros",
+              "status": "active"
+            },
+            {
+              "text": "Voltar para treino",
+              "status": "pending"
+            }
+          ],
+          "current_step": 1
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_desenho_alca]",
+      "reason": "desenho entregue a Erik"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_desenho_alca",
+        "name": "Desenho da alça dupla: feltro deve ficar seco",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "ensaio:T000109",
+        "effect": "Feltro sempre seco, abas sobrepostas, abertura para baixo; ensaio de quinze minutos: carga coberta mais quente que nua; transporte curto interno: lona firme e feltro seco."
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "Feltro sempre seco, abas sobrepostas, abertura para baixo; ensaio de quinze minutos: carga coberta mais quente que nua; transporte curto interno: lona firme e feltro seco.",
+        "about": [
+          "item_desenho_alca",
+          "item_caixa_teste"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "repasse"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don entrega desenho a Erik e autoriza transmitir avisos e resultados térmico e de transporte; armeiros ainda não receberam.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Erik recebeu desenho e resultados; repasse aos armeiros pendente, treino depois. G3 concluído, G5 cancelado. Quatro peças e caixa continuam na bancada."
+  },
+  "menu": {
+    "options": [
+      "Acompanhar Erik no repasse aos armeiros, antes do treino.",
+      "Aguardar o repasse de Erik para seguirem ao treino.",
+      "Fabricar mais três dobradiças do lote A enquanto Erik leva o desenho."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ Dia 9, tarde, 14h32 · 📅 Repasse aos armeiros; treino com Erik depois\n\n— Leve o desenho aos armeiros com os avisos: feltro sempre seco, abas sobrepostas e abertura para baixo. Registre que testamos o calor e o transporte curto na oficina; depois seguimos ao treino.\n\nO desenho passa das mãos de Don para as de Erik. A caixa permanece apoiada na bancada, ao lado das quatro dobradiças separadas.\n\n— Na comparação de quinze minutos, a carga coberta ficou mais quente que a nua. No transporte curto aqui dentro, a lona ficou firme e o feltro continuou seco — Don informa.\n\nErik acompanha os avisos no desenho antes de dobrá-lo com cuidado.\n\n— Feltro seco, abas sobrepostas e abertura para baixo. Vou passar os dois resultados como foram testados, Alteza. Depois volto para seguirmos ao treino.\n\nO registro acompanha o desenho: comparação térmica de quinze minutos e transporte curto dentro da oficina, com os respectivos resultados. O repasse fica nas mãos de Erik; os armeiros ainda não receberam o material.\n\n1. Acompanhar Erik no repasse aos armeiros, antes do treino.\n2. Aguardar o repasse de Erik para seguirem ao treino.\n3. Fabricar mais três dobradiças do lote A enquanto Erik leva o desenho.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 40 cenas narradas — quem a carrega: fato F0024 «…Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fog…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 125,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 872,
+    "label": "K450 Primavera 9, 14:32"
+  },
+  "assigned": {
+    "events": [
+      "E000181"
+    ],
+    "knowledge": [
+      "K0609",
+      "K0610",
+      "K0611"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:50:24+00:00",
+  "seal": "5002f115ba47bb4ba465a698b81a2a927c55f8e9c355c429df81a265b4bb4e4a"
+}

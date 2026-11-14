@@ -1,0 +1,135 @@
+{
+  "turn": "T000118",
+  "session": "S0002",
+  "base_revision": 114,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 853
+  },
+  "player_input": "Vamos registrar separadamente: segurança da alça já conferimos; conservação do calor ainda está em teste. Que outros problemas os guardas encontram nesses transportes?, pergunto a Erik enquanto o estudo continua.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Mantém o acompanhamento simultâneo e informa somente progresso real, sem conclusão.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Distingue o defeito que viu no baú de queixas que não conhece e propõe ouvir os guardas quando mostrar o produto.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "interessado em ouvir o uso real dos guardas",
+        "intentions": [
+          "mostrar o baú reparado",
+          "ouvir as necessidades dos guardas"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "intentions",
+      "value": "Ensaio iniciado no T000117: cinco minutos observados no T000118; dez minutos ainda faltam.",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don conversa com Erik durante cinco minutos reais do ensaio; separa segurança já testada de retenção ainda pendente.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Deixar o estudo continuar por mais cinco minutos.",
+      "Encerrar agora com observação parcial.",
+      "Mudar o que está sendo comparado."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nO vapor escapa devagar da caixa nua. Don fala com Erik:\n\n— Vamos registrar separadamente: segurança da alça já conferimos; conservação do calor ainda está em teste. Que outros problemas os guardas encontram nesses transportes?\n\n— Meu baú prendia a tampa; isso o senhor acabou de resolver — Erik responde. — Quanto ao transporte dos outros, não vou inventar que ouvi queixas. Quero mostrar a caixa e ouvir os homens.\n\n🧠 Informe: cinco minutos de observação transcorreram durante a conversa. O prazo ainda não terminou; resultado final pendente.\n\n1. Deixar o estudo continuar por mais cinco minutos.\n2. Encerrar agora com observação parcial.\n3. Mudar o que está sendo comparado.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 45 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 115,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 858,
+    "label": "K450 Primavera 9, 14:18"
+  },
+  "assigned": {
+    "events": [
+      "E000169"
+    ],
+    "knowledge": [
+      "K0584",
+      "K0585"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:34:38+00:00",
+  "seal": "aa7eb6c4809ca8f2a3a6c29dddc208313b146898c6ea9330e15612b5accc5d1a"
+}

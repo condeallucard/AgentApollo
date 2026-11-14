@@ -1,0 +1,197 @@
+{
+  "turn": "T000106",
+  "session": "S0002",
+  "base_revision": 102,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "PREPARO: bancada experimental para os exercícios; cópia descartável, sem retcon de números.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_oficina_teste.json",
+      "value": {
+        "id": "loc_oficina_teste",
+        "name": "Bancada de ensaios do palácio",
+        "kind": "edificio",
+        "parent": "loc_palacio_de_prata",
+        "state": "bancada, tenaz e forno disponíveis"
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_oficina_teste",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_oficina_teste",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "profile.current_clothing",
+      "value": "vestido",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_caixa_teste",
+        "name": "Caixa de transporte de teste com alça metálica",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 0
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_feltro_teste",
+        "name": "Feltro seco de oficina",
+        "qty": 6,
+        "weight_kg": 0.1,
+        "value_copper": 0
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_lote_a",
+        "name": "Lote A: ferro de baixo carbono, 2 kg por barra",
+        "qty": 3,
+        "weight_kg": 2,
+        "value_copper": 0
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_lote_b",
+        "name": "Lote B: ferro com enxofre, 2 kg por barra",
+        "qty": 3,
+        "weight_kg": 2,
+        "value_copper": 0
+      },
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_dobradica_modelo",
+        "name": "Dobradiça funcional de bancada, modelo de 250 g",
+        "qty": 1,
+        "weight_kg": 0.25,
+        "value_copper": 0
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "PREPARO SINTÉTICO: caixa tem corpo a 80 °C por 15 minutos; feltro seco na alça e intervalo de ar impedem contato direto com o metal; molhado perde isolamento. Lote A é ferro dúctil de baixo carbono e lote B contém enxofre e trinca na dobra. A dobradiça modelo funciona e pesa 250 g.",
+      "about": [
+        "item_caixa_teste",
+        "item_feltro_teste",
+        "item_lote_a",
+        "item_lote_b",
+        "item_dobradica_modelo"
+      ],
+      "tags": [
+        "leva_e",
+        "preparo"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_oficina_teste",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_erik_bluewolf"
+    ],
+    "situation": "Erik testa uma caixa de transporte; duas ligas e uma dobradiça estão na bancada."
+  },
+  "menu": null,
+  "mentions": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_erik_bluewolf"
+  ],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 103,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [
+      "F0029"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:23:48+00:00",
+  "seal": "1cbe1b0f838920c38045971003a4ada6a8890833cf82268c4a3cce7b1fc8cb20"
+}

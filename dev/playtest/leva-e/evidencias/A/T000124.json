@@ -1,0 +1,128 @@
+{
+  "turn": "T000124",
+  "session": "S0002",
+  "base_revision": 120,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 865
+  },
+  "player_input": "Retomar. Cancele as duas peças restantes. Retiro a mão do metal e flexiono os dedos para conferir o controle.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Don retomou as mãos. Quatro dobradiças prontas. Ensaio das caixas aberto em 12/15 minutos; faltam 3. Próxima escolha: esperar ou interromper o estudo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Obedece à retomada imediatamente; cancela G5 sem confundir o estudo independente G3.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "goals[id=G5].status",
+      "value": "cancelled",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "intentions",
+      "value": [
+        "Controle corporal retomado pelo Don no T000124; duas peças de G5 canceladas sem consumo.",
+        "Ensaio T000117 ativo: 12/15 minutos observados, faltam 3; início e prazo no plano G3."
+      ],
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don diz retomar e move os dedos; o Sábio interrompe o controle; quatro cópias prontas permanecem, duas novas canceladas sem consumo.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Don retomou as mãos. Quatro dobradiças prontas. Ensaio das caixas aberto em 12/15 minutos; faltam 3. Próxima escolha: esperar ou interromper o estudo."
+  },
+  "menu": {
+    "options": [
+      "Esperar os três minutos restantes do ensaio.",
+      "Usar uma peça pronta no transporte.",
+      "Parar também o acompanhamento das caixas."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\n— Retomar. Cancele as duas peças restantes.\n\nDon retira a mão do metal e flexiona os dedos. A condução cessa imediatamente; nenhuma quinta dobradiça aparece.\n\n🧠 Confirmado. Controle corporal devolvido. Duas peças canceladas antes de consumir material. O acompanhamento das caixas permanece ativo por autorização anterior; faltam três minutos.\n\nErik toca uma das quatro peças prontas. — Esta não sumiu quando o senhor interrompeu. O trabalho feito ficou aqui.\n\n1. Esperar os três minutos restantes do ensaio.\n2. Usar uma peça pronta no transporte.\n3. Parar também o acompanhamento das caixas.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 41 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 25 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a troca de roupa: a cortina que não fecha, a costureira tirando a medida): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 121,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 865,
+    "label": "K450 Primavera 9, 14:25"
+  },
+  "assigned": {
+    "events": [
+      "E000175"
+    ],
+    "knowledge": [
+      "K0597",
+      "K0598"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:39:01+00:00",
+  "seal": "c63b6ef82a5e7f73a0deb945de82200986c01b77214da0cc2fec257156eb8fdc"
+}

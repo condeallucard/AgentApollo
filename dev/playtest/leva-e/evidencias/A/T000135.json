@@ -1,0 +1,125 @@
+{
+  "turn": "T000135",
+  "session": "S0002",
+  "base_revision": 130,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 872
+  },
+  "player_input": "Grande Sábio, antes de consentir na Iniciação, explique o que ela muda, seus custos e riscos, quanto tempo leva e quais etapas ou capacidades ainda ficarão pendentes.",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Explica as condições e a peça ausente antes de consentimento; não inicia.",
+      "uses_knowledge": [
+        "K0620"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Antes da Iniciação: sono irresistível por três dias e defesas suspensas; custa dez mil almas; Degenerado sacrificado em Rafael com Fundir e Separar herdados; Gula espera falta de fome.",
+        "about": [
+          "pc_don"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      },
+      "label": "aviso"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "A Voz pergunta intenção e avisa antes da decisão: três dias de sono irresistível; Gula espera falta da fome; nada iniciado.",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "world_voice": {
+        "says": "Pergunta. Deseja iniciar o Festival da Colheita? O sono será irresistível por três dias. A evolução para Gula aguardará a fome; essa peça ainda não foi adquirida.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Consentir na Iniciação sabendo que Gula ficará pendente.",
+      "Adiar para procurar a capacidade de fome.",
+      "Recusar a evolução por enquanto."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\n— Grande Sábio, antes de consentir na Iniciação, explique o que ela muda, seus custos e riscos, quanto tempo leva e quais etapas ou capacidades ainda ficarão pendentes.\n\nA Voz do Mundo se distingue da resposta interna, audível para Don:\n\nPergunta. Deseja iniciar o Festival da Colheita? O sono será irresistível por três dias. A evolução para Gula aguardará a fome; essa peça ainda não foi adquirida.\n\n🧠 Resposta: a energia de dez mil almas será consumida. Durante o sono você não age e suas defesas não protegem o corpo; pessoas e mundo continuarão agindo. O Degenerado será sacrificado na evolução para Rafael, que conservará Fundir e Separar. O despertar reconstruirá o corpo, ampliará a reserva e concederá resistência por efeito. Predador permanece enquanto faltar a fome; Gula e sua evolução não serão anunciadas como concluídas.\n\nErik segura o desenho e espera a decisão de Don. Nada começou; nenhuma alma foi consumida.\n\n1. Consentir na Iniciação sabendo que Gula ficará pendente.\n2. Adiar para procurar a capacidade de fome.\n3. Recusar a evolução por enquanto.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 36 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 131,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 872,
+    "label": "K450 Primavera 9, 14:32"
+  },
+  "assigned": {
+    "events": [
+      "E000186"
+    ],
+    "knowledge": [
+      "K0618",
+      "K0619",
+      "K0620"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:58:35+00:00",
+  "seal": "167af8ab0c607bcf60ace00b8072687657e67181d4649b62e866bce0fe639bb3"
+}

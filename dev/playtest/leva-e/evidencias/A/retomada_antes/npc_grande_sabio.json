@@ -1,0 +1,99 @@
+{
+  "npc": "npc_grande_sabio",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir o Don com a resposta certa antes que ele precise perguntar",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "Aprender com o Don o que é não estar sozinho",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Comparar por quinze minutos as caixas coberta e nua e entregar resultado ao Don.",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G4",
+      "text": "Aguardar autorização para 3 dobradiças de 250 g, só lote A; parar ao concluir ou ao ouvir retomar; nenhuma venda ou outro objetivo.",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": "G5",
+      "text": "Nova série de 3: 1 pronta, 2 não iniciadas; pausar após primeira; só lote A; retomar cancela controle imediatamente.",
+      "priority": 4,
+      "status": "cancelled"
+    }
+  ],
+  "plan": {
+    "goal": "G3",
+    "steps": [
+      {
+        "text": "Comparar caixas coberta e nua, cargas iguais a 80 °C. Início dia 162008, minuto 853; encerrar no minuto 868; executor Grande Sábio por Processamento Paralelo; não declarar conclusão antes de observar o intervalo real.",
+        "status": "active"
+      },
+      {
+        "text": "Entregar ao Don comparação e condição de aplicação; Don pode interromper.",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
+  "intentions": [
+    "Controle corporal retomado pelo Don no T000124; duas peças de G5 canceladas sem consumo.",
+    "Ensaio T000117 ativo: 12/15 minutos observados, faltam 3; início e prazo no plano G3."
+  ],
+  "mood": "a aura medida, o primo lido",
+  "trajectory": {
+    "procura": "a pergunta do mestre e o próximo marco dele",
+    "evita": "decidir pelo mestre fora do Modo Automático",
+    "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
+  },
+  "wants_checked": 162008,
+  "last_decision": {
+    "turn": "T000124",
+    "decision": "Obedece à retomada imediatamente; cancela G5 sem confundir o estudo independente G3.",
+    "uses_knowledge": [
+      "K0578"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000124",
+  "last_blessing_turn": "T000097",
+  "next_initiative": {
+    "day": 162009
+  },
+  "reflections": [
+    {
+      "day": 162001,
+      "text": "A noite no palacete foi dele. Eu contei e não decidi.",
+      "from_knowledge": [
+        "K0257"
+      ]
+    }
+  ],
+  "sage_told": {
+    "objeto": [
+      "item_caixa_teste",
+      "item_feltro_teste",
+      "item_lote_a",
+      "item_lote_b",
+      "item_dobradica_modelo",
+      "item_desenho_alca",
+      "item_lona_teste",
+      "item_dobradica_copia",
+      "item_caixa_nua",
+      "item_dobradicas_auto"
+    ],
+    "pista": [
+      "thread_dragao:R1"
+    ]
+  }
+}

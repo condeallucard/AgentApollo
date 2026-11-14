@@ -1,0 +1,63 @@
+{
+  "actor": "pc_don",
+  "mana": {
+    "current": 52500,
+    "max": 60000,
+    "category": "calamidade"
+  },
+  "remaining_deg": false,
+  "rafael": {
+    "id": "grande_sabio",
+    "kind": "supreme",
+    "name": "Rafael",
+    "effect": "Rafael, Senhor da Sabedoria: conserva análise, Processamento Paralelo e os poderes anteriores, herda Fundir e Separar e lê o pensamento palavra por palavra. Criar ou reescrever do nada continua fora da capacidade.",
+    "mechanics": {
+      "self_taught": true,
+      "memorize_on_sight": true,
+      "memorize_unseen": true,
+      "understood_control_immune": true,
+      "alcance": "cidade",
+      "assinatura_conhecida": "acha sem dado, dentro do alcance, quem tem mana que ele já analisou",
+      "gift_limits": {
+        "criar": "criar ou reescrever habilidade do nada: entra no Manas"
+      },
+      "learns_resistance": true,
+      "copies_on_sight": true,
+      "world_voice": true,
+      "evolves": {
+        "into": "Rafael",
+        "at": "festival",
+        "needs": "fundir_separar"
+      },
+      "piece": "fundir_separar"
+    },
+    "aliases": [
+      "Sábio",
+      "Daikenja"
+    ],
+    "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
+    "last_relevant_turn": "T000148",
+    "resisted": [
+      {
+        "type": "fogo",
+        "stage": "anulacao",
+        "turn": "T000141"
+      }
+    ],
+    "stage": 2
+  },
+  "body": {
+    "id": "lorde_demonio_verdadeiro",
+    "kind": "supreme",
+    "name": "Lorde Demônio Verdadeiro",
+    "stage": 1,
+    "effect": "Corpo reconstruído, regeneração integral e reserva de mana dez vezes maior.",
+    "source": "festival:E000190",
+    "mechanics": {
+      "revives_at_zero": true,
+      "mana_factor": 10
+    },
+    "last_relevant_turn": "T000143"
+  },
+  "sleeping": false
+}

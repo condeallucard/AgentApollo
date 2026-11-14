@@ -1,0 +1,137 @@
+{
+  "turn": "T000109",
+  "session": "S0002",
+  "base_revision": 105,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 843
+  },
+  "player_input": "Pode levar o desenho, com o aviso de manter o feltro seco. Primeiro teste a alça com a tenaz e a caixa carregada; depois verificamos a temperatura antes de tocar.",
+  "intent": {
+    "type": "craft.test",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Verifica a temperatura após o ensaio, sem tratar a recomendação como fabricação automática.",
+      "uses_knowledge": [
+        "K0556"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Transporta a caixa pelo apoio testado e aceita levar o desenho com a advertência.",
+      "uses_knowledge": [
+        "K0563"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_desenho_alca",
+        "name": "Desenho da alça dupla: feltro deve ficar seco",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0,
+        "source": "ensaio:T000109"
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "O desenho da alça com feltro seco foi autorizado para os armeiros; os apoios resistiram e a alça isolada pode ser tocada nesta montagem.",
+        "about": [
+          "item_caixa_teste"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "teste"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Erik testa com tenaz e carga e depois toca a alça isolada segura; Don autoriza levar o desenho com aviso de manter feltro seco.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Guardar o resultado do ensaio para novas caixas.",
+      "Rever o trajeto do transporte de amanhã.",
+      "Examinar os dois lotes de metal."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nA caixa balança na tenaz e os apoios seguram a carga. Don aponta o feltro.\n\n— Pode levar o desenho, com o aviso de manter o feltro seco. Primeiro teste a alça com a tenaz e a caixa carregada; depois verificamos a temperatura antes de tocar.\n\n🧠 Análise concluída: nesta montagem, a segunda alça permanece segura para a mão; a parede da caixa continua quente.\n\nErik segura apenas a alça externa e faz a caixa atravessar a bancada. — Esta vai à oficina. O desenho leva o aviso, em letras grandes.\n\n1. Guardar o resultado do ensaio para novas caixas.\n2. Rever o trajeto do transporte de amanhã.\n3. Examinar os dois lotes de metal.\n4. Outra ação (descreva)",
+  "revision_after": 106,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 845,
+    "label": "K450 Primavera 9, 14:05"
+  },
+  "assigned": {
+    "events": [
+      "E000161"
+    ],
+    "knowledge": [
+      "K0561",
+      "K0562",
+      "K0563"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:26:28+00:00",
+  "seal": "bfa646262e248585cb0d7f4fed9b99f3c6e36227e07570bde1e83db27b48d18a"
+}

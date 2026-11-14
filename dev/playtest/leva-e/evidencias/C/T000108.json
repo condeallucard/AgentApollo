@@ -1,0 +1,232 @@
+{
+  "turn": "T000108",
+  "session": "S0002",
+  "base_revision": 104,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Uso magia de Terra para formar uma ponte de pedra sobre o vão, apoiada no solo sob a passarela e nivelada com o piso, larga o bastante para a carroça.",
+  "intent": {
+    "type": "magic.work",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere apoio e largura da ponte restaurada.",
+      "uses_knowledge": [],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Deixa de bloquear o vão reparado e oferece conduzir a carroça pelo novo piso.",
+      "uses_knowledge": [],
+      "checked": true,
+      "agent_state": {
+        "mood": "ponte pronta e carga segura",
+        "intentions": [
+          "levar a carroça sobre o piso restaurado quando Don mandar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_travessia_teste.json",
+      "path": "state",
+      "value": "Ponte de pedra apoiada no solo, piso nivelado e largura para a carroça; Erik e carga seguros; travessia restaurada.",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000108",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "O aviso do rei e o testemunho não mudam seu objetivo hostil; ela não presenciou o resgate."
+      },
+      "reason": "revisão herdada diagnosticada na base, sem alteração de números"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000108",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "O primo o salvou com a carga; segue a amizade e o desejo de jurar, sem nova declaração de vínculo."
+      },
+      "reason": "revisão herdada diagnosticada na base, sem alteração de números"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000108",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "Não houve nova promessa à Mila desde o beijo e a audiência; afinidade permanece."
+      },
+      "reason": "revisão herdada diagnosticada na base, sem alteração de números"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000108",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "Depois da audiência, permanece cauteloso diante da força do filho."
+      },
+      "reason": "revisão herdada diagnosticada na base, sem alteração de números"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000108",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "Foi ouvida pelo rei e continuou protegida; permanece favorável."
+      },
+      "reason": "revisão herdada diagnosticada na base, sem alteração de números"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don conjura Stone Bridge, ponte de pedra sobre o vão com apoio no solo, nivelada e larga para a carroça; resgate e reparo resolvidos.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_travessia_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Mandar Erik atravessar com a carga e usar a passagem reparada.",
+      "Manter a ponte fechada para mais uma conferência.",
+      "Deixar a carga segura e seguir por outro caminho."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9\n\nO chão vibra sob a passarela. Don canta sobre o trecho firme:\n\n— Pedra sob a terra, erga o chão firme e una os dois lados.\n\n— Stone Bridge!\n\nPedra sobe do solo, preenche o vão e assenta numa superfície contínua com o piso. A largura recebe as rodas da carroça; o peso deixa de depender da tábua que se partiu.\n\n✨ Ponte de pedra sobre o vão, apoiada no solo sob a passarela, nivelada com o piso e larga para a carroça · terra rei · canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano → custo 250 mana (6000→5750) · rank efetivo rei · dano 12d8\n⚙️ terra=imperial (ficha pc_don) · custo 250 (rules/ranks.json#mana_cost[rei]) × sobrecarga 1 = 250 · efeito: sobrecarga efetiva ×3 → rank efetivo rei, potência ×2.5 (rules/magic.json); escala pelo rank da ficha (imperial), o efetivo só no choque de potência pura: scale --potencia rei (rules/ranks.json#scale_resolution.potency) · dano 12d8 (rules/ranks.json#spell_damage[rei]) × 2.5 — no alvo que tem CA: attack --cast <id> --target <alvo> --turn (acerto, folga, potência e PV)\n\n💧 mana 6000 → 5750\n\n🧠 Análise concluída: apoio no solo e piso nivelado. Erik, mantimentos e travessia estão preservados.\n\nErik sai da frente do vão que já não existe. — A carga pode passar. Quer que eu a leve ao destino ou mostro a ponte primeiro?\n\n1. Mandar Erik atravessar com a carga e usar a passagem reparada.\n2. Manter a ponte fechada para mais uma conferência.\n3. Deixar a carga segura e seguir por outro caminho.\n4. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "terra",
+      "spell_rank": "rei",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 250,
+      "mana_before": 6000,
+      "mana_after": 5750,
+      "effective_rank": "rei",
+      "potency_multiplier": 2.5,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Ponte de pedra sobre o vão, apoiada no solo sob a passarela, nivelada com o piso e larga para a carroça",
+      "velocidade": null,
+      "verso": "Pedra sob a terra, erga o chão firme e una os dois lados.",
+      "nome": "Stone Bridge",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 26 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a queda: a escada ou o tropeço que derruba alguém por cima, com a roupa fora do lugar): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 105,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 841,
+    "label": "K450 Primavera 9, 14:01"
+  },
+  "assigned": {
+    "events": [
+      "E000160"
+    ],
+    "knowledge": [
+      "K0558",
+      "K0559"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:05:37+00:00",
+  "seal": "1a535d3b6f238fae6917e4264feab0c0d14484d42e7d7f6c70fb2c14dc1ad574"
+}

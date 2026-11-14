@@ -1,0 +1,151 @@
+{
+  "turn": "T000115",
+  "session": "S0002",
+  "base_revision": 111,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 851
+  },
+  "player_input": "Instalo a cópia no baú pertencente a Erik e alinho o eixo com as outras dobradiças. Abro e fecho a tampa para conferir se prende.",
+  "intent": {
+    "type": "craft.repair",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere o uso posterior da cópia e a separação do lote ruim.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_dobradica_copia]",
+      "reason": "instalada no baú de Erik"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bau_reparado",
+        "name": "Baú com dobradiça A reproduzida por Don",
+        "qty": 1,
+        "weight_kg": 4,
+        "value_copper": 0,
+        "effect": "Eixo alinhado, tampa abre e fecha sem prender.",
+        "source": "fabricacao:T000114;instalacao:T000115"
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "O modelo de dobradiça A foi reproduzido e reparou meu baú, com eixo alinhado sem prender.",
+        "about": [
+          "item_bau_reparado"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "A dobradiça produzida do modelo memorizado é instalada e funciona no baú de Erik; produto e conhecimento reaproveitados.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Comparar as duas caixas enquanto conversa com Erik.",
+      "Repetir dobradiças com o desenho conhecido.",
+      "Encerrar o trabalho da bancada."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nA tampa do baú acompanha a dobradiça nova até encostar no fundo da abertura. O eixo alinhado não prende; a peça reproduzida acaba de ganhar um uso.\n\n🧠 Confirmado. O conhecimento do modelo serviu ao reparo; não foi necessária uma nova invenção.\n\nErik levanta a tampa mais uma vez. — Agora posso guardar as luvas sem arrancar a madeira. O lote ruim fica de fora das próximas peças.\n\n1. Comparar as duas caixas enquanto conversa com Erik.\n2. Repetir dobradiças com o desenho conhecido.\n3. Encerrar o trabalho da bancada.\n4. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_dobradica_copia"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 21 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 112,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 853,
+    "label": "K450 Primavera 9, 14:13"
+  },
+  "assigned": {
+    "events": [
+      "E000167"
+    ],
+    "knowledge": [
+      "K0579",
+      "K0580",
+      "K0581"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:32:44+00:00",
+  "seal": "c1f08ef15e9fa84a89671f865613c41cbb9b09e6a76caa81930a6f5df1b262ae"
+}

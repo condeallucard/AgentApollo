@@ -1,0 +1,501 @@
+{
+  "turn": "T000141",
+  "session": "S0002",
+  "base_revision": 136,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 887
+  },
+  "player_input": "Acompanhar os dois dias restantes até o despertar.",
+  "intent": {
+    "type": "power.festival",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Don desperto após três dias, Rafael e Lorde Demônio Verdadeiro, mana 60000, fogo anulado; Gula pendente. Erik ouviu anúncio, cálculo ficou privado.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Conclui o trabalho interno e relata ao Don no despertar, mantendo cálculos privados.",
+      "uses_knowledge": [
+        "K0666"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Guarda a carta e os recados durante o sono e recebe o primo acordado; ouviu só o anúncio público, não o cálculo interno.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "primo acordado, recados em mãos",
+        "intentions": [
+          "entregar carta de Roland e recados",
+          "retomar treino quando Don escolher"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "conditions[id=dormindo]",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].name",
+      "value": "Rafael",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics",
+      "value": {
+        "self_taught": true,
+        "memorize_on_sight": true,
+        "memorize_unseen": true,
+        "understood_control_immune": true,
+        "alcance": "cidade",
+        "assinatura_conhecida": "acha sem dado, dentro do alcance, quem tem mana que ele já analisou",
+        "gift_limits": {
+          "criar": "criar ou reescrever habilidade do nada: entra no Manas"
+        },
+        "learns_resistance": true,
+        "copies_on_sight": true,
+        "world_voice": true,
+        "evolves": {
+          "into": "Rafael",
+          "at": "festival",
+          "needs": "fundir_separar"
+        },
+        "piece": "fundir_separar"
+      },
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].effect",
+      "value": "Rafael, Senhor da Sabedoria: conserva análise, Processamento Paralelo e os poderes anteriores, herda Fundir e Separar e lê o pensamento palavra por palavra. Criar ou reescrever do nada continua fora da capacidade.",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=degenerado]",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "lorde_demonio_verdadeiro",
+        "kind": "supreme",
+        "name": "Lorde Demônio Verdadeiro",
+        "stage": 1,
+        "effect": "Corpo reconstruído, regeneração integral e reserva de mana dez vezes maior.",
+        "source": "festival:E000190",
+        "mechanics": {
+          "revives_at_zero": true,
+          "mana_factor": 10
+        }
+      },
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.max",
+      "value": 60000,
+      "reason": "trait:lorde_demonio_verdadeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 60000,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].resisted",
+      "value": [
+        {
+          "type": "fogo",
+          "stage": "anulacao",
+          "turn": "T000141"
+        }
+      ],
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.name",
+      "value": "Rafael",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.aliases",
+      "value": [
+        "Grande Sábio",
+        "Rafael",
+        "Senhor da Sabedoria"
+      ],
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.personality",
+      "value": "Preciso e proativo, coordena habilidades, herda Fundir e Separar e lê pensamento literal, sem escolher novos objetivos pelo Don.",
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=absorcao_mana_ambiente].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=punho_do_soberano].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=corpo_de_lenda].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=crescimento_acelerado].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=protecao_do_patrono].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=auge_eterno].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=linguas_desatadas].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=aura_do_soberano].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=nomear].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=foco_quartzo].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=casca_quartzo].stage",
+      "value": 2,
+      "reason": "festival:E000190"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.renome",
+      "value": 2,
+      "reason": "anúncio público do despertar ao público da cidade; limitado ao teto 100"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Rafael conserva capacidades anteriores, herda Fundir/Separar e lê pensamento literal; Degenerado sacrificado. Mana 60000, fogo anulado; Predador segue sem fome para Gula.",
+        "about": [
+          "pc_don"
+        ],
+        "source": "deduced",
+        "confidence": "high",
+        "secret": true
+      },
+      "label": "despertar"
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "A Voz do Mundo anunciou o despertar do herdeiro de Asura como Lorde Demônio Verdadeiro e a aquisição de Rafael, com mana multiplicada por dez e anulação de fogo.",
+      "origin": "loc_ala_herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": false,
+      "about_event": "@0"
+    },
+    {
+      "rumor": "R0008",
+      "fame_settled": "Público de rua já coberto por renome 98, acima do ignored_from 60 de dezenas; não aumenta de novo."
+    }
+  ],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Despertar do Festival depois de três dias: corpo de Lorde Demônio Verdadeiro e aquisições anunciadas, com Gula pendente.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 7,
+      "world_voice": {
+        "says": "Confirmado. Festival da Colheita concluído. Rafael, Senhor da Sabedoria, adquirido. Degenerado sacrificado; Fundir e Separar preservados. Lorde Demônio Verdadeiro adquirido. Mana multiplicada por dez. Anulação de fogo adquirida. Gula aguarda a fome.",
+        "heard_by": [
+          "npc_anna",
+          "npc_beatriz",
+          "npc_berta",
+          "npc_cassandra_redbat",
+          "npc_clara",
+          "npc_cordelia_purplebull",
+          "npc_darius_purplebull",
+          "npc_dora",
+          "npc_edda",
+          "npc_erik_bluewolf",
+          "npc_flora",
+          "npc_gustav",
+          "npc_hilda",
+          "npc_ingrid",
+          "npc_lena_bluewolf",
+          "npc_mila",
+          "npc_nessa",
+          "npc_nora",
+          "npc_rainha_isolde",
+          "npc_rei_aldric",
+          "npc_vivienne_redbat",
+          "pc_don"
+        ]
+      },
+      "feat": true,
+      "feat_rank": "S",
+      "reward_of": "@0",
+      "reward": {
+        "category": "corpo",
+        "rank": "S",
+        "item": "lorde_demonio_verdadeiro",
+        "uso_hoje": "nova reserva usada na cena seguinte"
+      },
+      "location": "loc_ala_herdeiro"
+    },
+    {
+      "type": "discovery",
+      "summary": "Rafael informa privadamente ao Don a reconstrução, a transferência de Fundir e Separar e a leitura literal; cálculo interno não foi ouvido por Erik.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 3,
+      "location": "loc_ala_herdeiro"
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Entre as fases, Erik recebeu na porta a carta de Roland pedindo notícias; não acordou o primo e guardou o recado.",
+      "witnesses": [],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2880
+  },
+  "scene": {
+    "situation": "Don desperto após três dias, Rafael e Lorde Demônio Verdadeiro, mana 60000, fogo anulado; Gula pendente. Erik ouviu anúncio, cálculo ficou privado."
+  },
+  "menu": {
+    "options": [
+      "Perguntar a Erik exatamente o que ele ouviu.",
+      "Rever a pergunta sobre a alça da caixa com Rafael.",
+      "Experimentar a nova reserva de mana num trabalho escolhido."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ tarde do dia 12\n\nTrês dias completos passam desde a resposta sob o dossel azul. A guarda se reveza; uma carta de Roland chega a Erik e fica fora do quarto. A bolsa de Don não recebe cobrança pela manutenção da ala.\n\nA reconstrução termina. A respiração do corpo muda, e a pressão da reserva reconstruída preenche o quarto sem que Don escolha liberá-la contra alguém.\n\nA Voz do Mundo anuncia para Don, para Erik e para Ars:\n\nConfirmado. Festival da Colheita concluído. Rafael, Senhor da Sabedoria, adquirido. Degenerado sacrificado; Fundir e Separar preservados. Lorde Demônio Verdadeiro adquirido. Mana multiplicada por dez. Anulação de fogo adquirida. Gula aguarda a fome.\n\nO sono termina. A reserva é de sessenta mil, antes seis mil; o corpo se refaz e o fogo deixa de feri-lo.\n\n🧠 Relatório de Rafael, somente para Don: Fundir e Separar foram preservados. O Degenerado não existe mais como habilidade separada. Posso ler pensamento palavra por palavra; criar do nada continua fora da capacidade. Predador permanece enquanto faltar a fome.\n\nErik fica na porta com a carta. — O senhor voltou, Alteza. Eu ouvi os nomes; os recados ficaram aqui.\n\nO trabalho interno acabou. O que fazer com o ganho continua sendo decisão de Don.\n\n1. Perguntar a Erik exatamente o que ele ouviu.\n2. Rever a pergunta sobre a alça da caixa com Rafael.\n3. Experimentar a nova reserva de mana num trabalho escolhido.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162011,
+    "report": [
+      "⏰ Casa Redbat: 'Derrubar o herdeiro' 4/6",
+      "📅 agendado: Carta de Roland chega a Erik pedindo notícias do treino e da fronteira"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_dora age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: Levar argumento à mãe Cassandra e propor uso na corte (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: avança o próprio plano: Uma noite com o Príncipe Anunciado, e que Ars inteira saiba (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 16",
+      "🌑 Mundo limpo: crime ('present') não aparece há 50 cenas narradas — quem a carrega: fato F0024 «…Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fog…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000198"
+    ]
+  },
+  "revision_after": 137,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 887,
+    "label": "K450 Primavera 12, 14:47"
+  },
+  "assigned": {
+    "events": [
+      "E000195",
+      "E000196",
+      "E000197",
+      "E000198"
+    ],
+    "knowledge": [
+      "K0639",
+      "K0640",
+      "K0641",
+      "K0642",
+      "K0643",
+      "K0644",
+      "K0645",
+      "K0646",
+      "K0647",
+      "K0648",
+      "K0649",
+      "K0650",
+      "K0651",
+      "K0652",
+      "K0653",
+      "K0654",
+      "K0655",
+      "K0656",
+      "K0657",
+      "K0658",
+      "K0659",
+      "K0660",
+      "K0661",
+      "K0662",
+      "K0663",
+      "K0664",
+      "K0665",
+      "K0666"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:15:20+00:00",
+  "seal": "d68e2a26de814d07d143c28dbc09d207d01ca222f37123a2e453faf2212f11c0"
+}

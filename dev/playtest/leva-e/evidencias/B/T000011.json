@@ -1,0 +1,142 @@
+{
+  "turn": "T000011",
+  "session": "S0001",
+  "base_revision": 8,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1099
+  },
+  "player_input": "Sigo o método de Gorm naquele canto: pano úmido, depois a lasca só na carepa solta, conferindo à luz entre as passadas e parando ao alcançar metal limpo.",
+  "intent": {
+    "type": "craft.examine",
+    "actor": "pc_rudi",
+    "targets": [],
+    "summary": "",
+    "thread": "thread_metal"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1",
+  "npc_decisions": [
+    {
+      "npc": "npc_gorm",
+      "decision": "Confirma apenas a marca alterada visível, sem revelar de onde compra metal.",
+      "uses_knowledge": [],
+      "checked": true,
+      "agent_state": {
+        "mood": "cauteloso com a marca revelada",
+        "intentions": [
+          "oferecer trabalho de conservação de peças para gerar renda",
+          "não discutir procedência"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_rudi.json",
+      "path": "inventory.carried[id=item_fragmento].effect",
+      "value": "Preservado; área pequena limpa expõe marca de carga raspada, restante intacto; não identifica autoria.",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_metal].mystery.revelations[id=R1].found",
+      "value": "T000011",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_metal].mystery.revelations[id=R2].found",
+      "value": "T000011",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_rudi",
+      "item": {
+        "belief": "O fragmento preservado tem marca de carga raspada; a alteração não identifica quem roubou, raspou ou transportou.",
+        "about": [
+          "item_fragmento"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Rudi aplica limpeza localizada aprendida com Gorm e encontra marca de carga raspada; fragmento preservado, autoria não determinada.",
+      "witnesses": [
+        "npc_gorm"
+      ],
+      "actors": [
+        "pc_rudi"
+      ],
+      "importance": 3,
+      "location": "loc_roa_forja_gorm"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1"
+  },
+  "menu": {
+    "options": [
+      "Guardar o fragmento e oferecer limpeza cuidadosa de peças na feira.",
+      "Perguntar pela procedência do fragmento.",
+      "Deixar a investigação para outro dia."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1\n\nA crosta solta cede ao pano e à madeira. Na área limpa aparece um sulco interrompido, atravessado por riscos de raspagem; o resto do fragmento permanece coberto e inteiro.\n\nRudi reconhece a diferença entre a marca antiga e o metal raspado. A técnica ensinada removeu o obstáculo da observação, sem repetir o exame que falhou.\n\nGorm segura a lima longe da amostra. — Tem sinal de marca tirada. Isso não me diz quem trouxe nem quem raspou.\n\nO fragmento continua disponível para comparação com um registro de carga. Na feira, o cuidado que Rudi acabou de demonstrar também pode servir a trabalho comum.\n\n1. Guardar o fragmento e oferecer limpeza cuidadosa de peças na feira.\n2. Perguntar pela procedência do fragmento.\n3. Deixar a investigação para outro dia.\n4. Outra ação (descreva)",
+  "revision_after": 9,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1104,
+    "label": "K450 Primavera 1, 18:24"
+  },
+  "assigned": {
+    "events": [
+      "E000005"
+    ],
+    "knowledge": [
+      "K0017",
+      "K0018",
+      "K0019"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:53:09+00:00",
+  "seal": "82ecbd29720cff346ac93458de9c975758106698ed974bb9bcc3481645f2edf2"
+}

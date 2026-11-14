@@ -1,0 +1,144 @@
+{
+  "turn": "T000131",
+  "session": "S0002",
+  "base_revision": 127,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 872
+  },
+  "player_input": "Ativo o Foco de Quartzo para examinar os eixos das quatro dobradiças, procurando folgas ou pequenas irregularidades que tenham escapado à conferência anterior.",
+  "intent": {
+    "type": "power.inspect",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "CON",
+      "dc": 8,
+      "dc_basis": "CD 8 = ameaça F padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "percepcao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 10,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Percepção → CON (rules/checks.json#skills) · CON 30 +1 foco_quartzo → mod +10 (ficha pc_don) · CD 8 = ameaça F padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · faixa: CON 31 (divindade encarnada) vs tarefa 'gente comum' → 5 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere os quatro eixos sem inventar defeito para justificar a nova aquisição.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Organiza quatro peças e oferece mostrar resultado concreto, sem prometer testes não feitos.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pronto para mostrar peças e desenho",
+        "intentions": [
+          "levar aos armeiros resultados efetivamente testados"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don usa Foco de Quartzo na inspeção das quatro dobradiças, sucesso automático por escala; CON efetiva 31, com +1 da amostra.",
+      "witnesses": [],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Conferir a Casca de Quartzo com toque leve na tenaz.",
+      "Guardar o foco para próximos exames.",
+      "Ir com Erik ao treino."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nOs quatro eixos passam pela mesma conferência sem que Don precise desmontar as peças. O Foco de Quartzo soma sua precisão ao olhar já extraordinário.\n\n🎲 CON: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 8 · escala (5 faixas acima)\n⚙️ Percepção → CON (rules/checks.json#skills) · CON 30 +1 foco_quartzo → mod +10 (ficha pc_don) · CD 8 = ameaça F padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · faixa: CON 31 (divindade encarnada) vs tarefa 'gente comum' → 5 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\n🧠 Análise concluída: os eixos continuam alinhados e livres como no modelo. Não há defeito adicional demonstrado nesta inspeção.\n\nErik põe as peças lado a lado. — Quatro, com o mesmo giro. Posso mostrar o resultado sem prometer o que ainda não foi testado.\n\n1. Conferir a Casca de Quartzo com toque leve na tenaz.\n2. Guardar o foco para próximos exames.\n3. Ir com Erik ao treino.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 46 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 30 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o povo sem o pudor humano: a bestial adulta no cio, a raça que se banha no rio sem cerimônia): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 128,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 872,
+    "label": "K450 Primavera 9, 14:32"
+  },
+  "assigned": {
+    "events": [
+      "E000183"
+    ],
+    "knowledge": [
+      "K0615"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:55:24+00:00",
+  "seal": "d6e882eb767639881d32a9f231594b7e9636d302ab861e18d4ba41c6dabf1f14"
+}

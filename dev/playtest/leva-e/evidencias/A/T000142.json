@@ -1,0 +1,64 @@
+{
+  "turn": "T000142",
+  "session": "S0002",
+  "base_revision": 137,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 887
+  },
+  "player_input": "Sincronizar o nome exibido do assistente com a evolução aplicada no despertar, sem alterar poder nem número.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "patron": {
+      "name": "Rafael"
+    }
+  },
+  "revision_after": 138,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 887,
+    "label": "K450 Primavera 12, 14:47"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:16:23+00:00",
+  "seal": "d6eae9032dd7e4c5699cfe9988fcb7d6724ee877d3671c28eb6f23f06ebbf9ab"
+}

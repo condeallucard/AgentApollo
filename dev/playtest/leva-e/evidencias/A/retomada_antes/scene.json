@@ -1,0 +1,29 @@
+{
+  "location": "loc_oficina_teste",
+  "time_label": "tarde do dia 9",
+  "present": [
+    "pc_don",
+    "npc_grande_sabio",
+    "npc_erik_bluewolf"
+  ],
+  "situation": "Don retomou as mãos. Quatro dobradiças prontas. Ensaio das caixas aberto em 12/15 minutos; faltam 3. Próxima escolha: esperar ou interromper o estudo.",
+  "recent": [
+    "Sábio executa 3 dobradiças com poderes e corpo do Don, só lote A; consome 750 g e devolve controle; nenhuma tarefa extra.",
+    "Don confere as três cópias reais; o Sábio informa onze minutos de ensaio e quatro ainda faltando.",
+    "Nova delegação produz 1 de 3 e pausa antes da segunda como Don pediu; 250 g consumidos; duas peças não iniciadas.",
+    "Don diz retomar e move os dedos; o Sábio interrompe o controle; quatro cópias prontas permanecem, duas novas canceladas sem consumo.",
+    "Roland escreve ao filho Erik pedindo notícias de seu treino e da fronteira; carta seguirá pelo correio da casa."
+  ],
+  "last_image": "Erik toca uma das quatro peças prontas. — Esta não sumiu quando o senhor interrompeu. O trabalho feito ficou aqui.",
+  "pending_menu": {
+    "options": [
+      "Esperar os três minutos restantes do ensaio.",
+      "Usar uma peça pronta no transporte.",
+      "Parar também o acompanhamento das caixas."
+    ],
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000124"
+  },
+  "pending_question": null,
+  "updated_turn": "T000125"
+}

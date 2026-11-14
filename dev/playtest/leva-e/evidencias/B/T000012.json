@@ -1,0 +1,137 @@
+{
+  "turn": "T000012",
+  "session": "S0001",
+  "base_revision": 9,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 1104
+  },
+  "player_input": "Gorm, posso oferecer na feira limpeza cuidadosa e rebitagem de peças simples pela oficina? Vou guardar este fragmento embrulhado, sem mexer mais na marca.",
+  "intent": {
+    "type": "social.trade",
+    "actor": "pc_rudi",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1",
+  "npc_decisions": [
+    {
+      "npc": "npc_gorm",
+      "decision": "Oferece prova paga no avental e autoriza divulgação de consertos simples se o aprendiz demonstrar o resultado, sem revelar procedência de metal.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "avaliando serviço que pode vender",
+        "intentions": [
+          "pagar dois cobres se conserto simples funcionar",
+          "autorizar oferta de reparos demonstrados"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_rudi.json",
+      "path": "inventory.carried[id=item_fragmento].effect",
+      "value": "Preservado e embrulhado; área limpa revela marca raspada; restante intacto.",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gorm.json",
+      "path": "inventory.carried[id=item_avental_forja].effect",
+      "value": "PREPARO de peça de trabalho: fixação do fecho frouxa, couro íntegro; limpeza localizada e rebitagem simples possíveis.",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/prices.json",
+      "path": "practiced",
+      "value": {
+        "item": "reparo_fecho_simples",
+        "region": "loc_roa",
+        "price_copper": 2,
+        "turn": "T000012",
+        "basis": "serviço pequeno, 2 cobres = duas refeições pobres; ancorado na régua economy.json, não possui tabela específica"
+      },
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "trade",
+      "summary": "Gorm oferece conserto do fecho do avental por 2 cobres após prova; fragmento embrulhado; autorização comercial condicionada à demonstração.",
+      "witnesses": [],
+      "actors": [
+        "pc_rudi",
+        "npc_gorm"
+      ],
+      "importance": 3,
+      "location": "loc_roa_forja_gorm"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1"
+  },
+  "menu": {
+    "options": [
+      "Aceitar o conserto simples do avental por dois cobres.",
+      "Negociar outro escopo antes de aceitar.",
+      "Recusar e guardar só a amostra."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Forja Pedrafunda · 🕰️ anoitecer do dia 1\n\n— Gorm, posso oferecer na feira limpeza cuidadosa e rebitagem de peças simples pela oficina? Vou guardar este fragmento embrulhado, sem mexer mais na marca.\n\nO fragmento fica protegido, com a marca descoberta preservada. Gorm puxa o próprio avental e mostra a fixação frouxa do fecho.\n\n— Primeiro este. Limpe só a crosta em volta e firme o rebite sem cortar o couro. Dois cobres se ficar bom. Uma refeição pelo serviço pequeno; sem mexer no que eu não pedi.\n\nO anão aponta a bancada. — Se funcionar, pode oferecer esse tipo de conserto. Um por vez, com o preço combinado antes. Ele continua dono do avental; Rudi ainda não aceitou nem recebeu dinheiro.\n\n1. Aceitar o conserto simples do avental por dois cobres.\n2. Negociar outro escopo antes de aceitar.\n3. Recusar e guardar só a amostra.\n4. Outra ação (descreva)",
+  "revision_after": 10,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 1106,
+    "label": "K450 Primavera 1, 18:26"
+  },
+  "assigned": {
+    "events": [
+      "E000006"
+    ],
+    "knowledge": [
+      "K0020",
+      "K0021"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:55:29+00:00",
+  "seal": "42f5a6c19df8280109ca054aad6aecd1f71f60193fc7b726aa3c16e5bb481890"
+}

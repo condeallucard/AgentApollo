@@ -1,0 +1,163 @@
+{
+  "turn": "T000107",
+  "session": "S0002",
+  "base_revision": 103,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Avanço até meu primo e seguro Erik com um braço. Ergo a carroça com a outra mão e levo ambos para o trecho firme da passarela.",
+  "intent": {
+    "type": "explore.rescue",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "FOR",
+      "dc": 10,
+      "dc_basis": "CD 10 = ameaça E padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>)",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "atletismo",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Atletismo → FOR (rules/checks.json#skills) · FOR 26 +6 Touki pleno → mod +11 (ficha pc_don) · CD 10 = ameaça E padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · faixa: FOR 32 (divindade encarnada) vs tarefa 'gente comum' → 5 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Distingue objetivos já resolvidos do reparo ainda não realizado.",
+      "uses_knowledge": [],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Firma-se em segurança e toma iniciativa de avisar que ninguém pise no vão.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "seguro, atento ao vão",
+        "intentions": [
+          "avisar quem se aproxima para não pisar na tábua partida"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_travessia_teste.json",
+      "path": "state",
+      "value": "Erik salvo e carroça de 200 kg de mantimentos inteira sobre trecho firme; tábua partida ainda impede travessia.",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don salva Erik e carroça com 200 kg ao mesmo tempo, sem ferimentos ou perda de carga; ponte ainda precisa reparo.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_travessia_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Reparar a passagem com um apoio de pedra.",
+      "Manter a passagem fechada e levar a carga por outro caminho.",
+      "Delegar o conserto e seguir viagem."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Passarela de serviço do palácio · 🕰️ tarde do dia 9\n\nA tábua ainda está caindo quando Don alcança o primo. Um braço segura Erik; a outra mão ergue a carroça inteira com os mantimentos. A madeira não termina de bater no fundo antes de os dois perigos estarem sobre chão firme.\n\n🎲 FOR: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 10 · escala (5 faixas acima)\n⚙️ Atletismo → FOR (rules/checks.json#skills) · FOR 26 +6 Touki pleno → mod +11 (ficha pc_don) · CD 10 = ameaça E padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · faixa: FOR 32 (divindade encarnada) vs tarefa 'gente comum' → 5 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)\n\nNão há carga perdida, ferida ou esforço que tire o fôlego do Don. O peso cabe na mesma mão que já ergue carruagens.\n\n🧠 Informe: Erik e os mantimentos estão seguros. A tábua quebrada continua faltando; salvar os dois não reparou a travessia.\n\nErik firma os pés. — Eu fico deste lado avisando para ninguém pisar no vão. A carroça está inteira.\n\n1. Reparar a passagem com um apoio de pedra.\n2. Manter a passagem fechada e levar a carga por outro caminho.\n3. Delegar o conserto e seguir viagem.\n4. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "pista",
+      "who": [
+        "thread_dragao:R1"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 35 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 104,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000159"
+    ],
+    "knowledge": [
+      "K0556",
+      "K0557"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:03:26+00:00",
+  "seal": "2e5a6ad095ea211825574f9b324ccf14170e89f0cfc0a5274ca62ae32a61ffc0"
+}

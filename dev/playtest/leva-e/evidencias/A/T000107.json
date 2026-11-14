@@ -1,0 +1,140 @@
+{
+  "turn": "T000107",
+  "session": "S0002",
+  "base_revision": 103,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Grande Sábio, analise o calor da alça: uma segunda alça presa sobre feltro seco isolaria a mão sem enfraquecer o apoio?",
+  "intent": {
+    "type": "social.patron",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Don sabe isolar a alça; a caixa continua sem modificação.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Responde com a composição percebida e o cálculo de isolamento da caixa, sem pedir favor ou bênção.",
+      "uses_knowledge": [
+        "K0558"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Segunda alça com feltro seco e folga de ar isola a caixa de teste sem cortar suportes; feltro molhado perde isolamento.",
+        "about": [
+          "item_caixa_teste",
+          "item_feltro_teste"
+        ],
+        "source": "deduced",
+        "confidence": "high"
+      },
+      "label": "caixa"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "O Grande Sábio responde: segunda alça sobre feltro seco e folga de ar isola o contato, sem cortar os suportes; molhado perde isolamento.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "importance": 3,
+      "location": "loc_oficina_teste"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Don sabe isolar a alça; a caixa continua sem modificação."
+  },
+  "menu": {
+    "options": [
+      "Montar a segunda alça com o feltro seco.",
+      "Usar a caixa fria para comparar as duas.",
+      "Deixar a caixa e tratar de outra coisa."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Bancada de ensaios do palácio · 🕰️ tarde do dia 9\n\nA tenaz bate na alça quente. Erik deixa a ferramenta sobre a bancada; o couro da luva ainda está inteiro.\n\n— Grande Sábio, analise o calor da alça: uma segunda alça presa sobre feltro seco isolaria a mão sem enfraquecer o apoio?\n\n🧠 Resposta: sim. Feltro seco entre as alças e uma folga de ar interrompem o contato direto. Prenda a segunda alça nos apoios externos, sem cortar o suporte existente. Molhado, o feltro perde o isolamento.\n\nO cálculo termina antes de a tenaz parar de vibrar. A caixa e o feltro continuam na mesa; nada foi fabricado ainda.\n\n1. Montar a segunda alça com o feltro seco.\n2. Usar a caixa fria para comparar as duas.\n3. Deixar a caixa e tratar de outra coisa.\n4. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_caixa_teste",
+        "item_feltro_teste",
+        "item_lote_a",
+        "item_lote_b",
+        "item_dobradica_modelo"
+      ]
+    },
+    {
+      "cue": "pista",
+      "who": [
+        "thread_dragao:R1"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 35 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "Mundo vivo: 7 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_erik_bluewolf (T000101): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 104,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000159"
+    ],
+    "knowledge": [
+      "K0556",
+      "K0557",
+      "K0558"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T03:24:36+00:00",
+  "seal": "7cbb41a94196925afbd8e53973682f3b3bb26b020f7446fbe8d5559222863a5b"
+}

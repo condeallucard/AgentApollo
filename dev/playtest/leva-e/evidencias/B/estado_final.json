@@ -1,0 +1,132 @@
+{
+  "campaign": "demo_roa",
+  "pc": "pc_rudi",
+  "stats": {
+    "attributes": {
+      "FOR": 10,
+      "AGI": 12,
+      "VIT": 12,
+      "INT": 14,
+      "CON": 15,
+      "CAR": 8
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 200,
+      "max": 200,
+      "category": "grande"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "agua": "avancado",
+      "terra": "intermediario"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_cajado",
+        "name": "Cajado de carvalho",
+        "qty": 1,
+        "weight_kg": 2.0,
+        "value_copper": 300,
+        "tags": [
+          "foco"
+        ]
+      },
+      {
+        "id": "item_grimorio_agua",
+        "name": "Grimório de Água (Iniciante–Intermediário)",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 800,
+        "tags": [
+          "livro"
+        ]
+      },
+      {
+        "id": "item_mochila",
+        "name": "Mochila com cobertor, cantil e pederneira",
+        "qty": 1,
+        "weight_kg": 6.0,
+        "value_copper": 60,
+        "tags": []
+      },
+      {
+        "id": "item_fragmento",
+        "name": "Fragmento de ferro com carepa, amostra de investigação",
+        "qty": 1,
+        "weight_kg": 0.2,
+        "value_copper": 0,
+        "effect": "Preservado e embrulhado; área limpa revela marca raspada; restante intacto."
+      },
+      {
+        "id": "item_ferramentas_rudi",
+        "name": "Tenaz, lima e punção de aprendiz",
+        "qty": 1,
+        "weight_kg": 1,
+        "value_copper": 0
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_cajado"
+    }
+  },
+  "money": {
+    "copper": 62
+  },
+  "conditions": [],
+  "scene": {
+    "location": "loc_roa_forja_gorm",
+    "time_label": "anoitecer do dia 1",
+    "present": [
+      "pc_rudi",
+      "npc_gorm"
+    ],
+    "situation": "Reparo pago, bolsa 62 cobres. Autorização para serviço simples demonstrado. Fragmento preservado; autoria do roubo continua desconhecida.",
+    "recent": [
+      "Gorm ensina limpeza localizada com pano úmido e lasca de madeira, sem lima, parando no metal limpo; fragmento ainda inteiro.",
+      "Rudi aplica limpeza localizada aprendida com Gorm e encontra marca de carga raspada; fragmento preservado, autoria não determinada.",
+      "Gorm oferece conserto do fecho do avental por 2 cobres após prova; fragmento embrulhado; autorização comercial condicionada à demonstração.",
+      "Rudi aceita consertar fecho do avental por dois cobres após prova, preservando couro e sem outro serviço.",
+      "Rudi reaproveita limpeza ensinada e rebitagem comum, repara avental; Gorm prova e paga 2 cobres e autoriza oferecer reparos demonstrados."
+    ],
+    "last_image": "Na feira, Rudi agora tem um reparo demonstrado e a autorização de um ferreiro para oferecer o mesmo trabalho.",
+    "pending_menu": {
+      "options": [
+        "Oferecer outro reparo pelo preço registrado.",
+        "Retomar a investigação com o fragmento preservado.",
+        "Encerrar a visita à feira."
+      ],
+      "free": "4. Outra ação (descreva)",
+      "served_turn": "T000014"
+    },
+    "pending_question": null,
+    "updated_turn": "T000014"
+  },
+  "clock": {
+    "calendar": "k_armored_dragon",
+    "year": 450,
+    "season": "primavera",
+    "day": 1,
+    "minute": 1116,
+    "absolute_day": 162000
+  }
+}

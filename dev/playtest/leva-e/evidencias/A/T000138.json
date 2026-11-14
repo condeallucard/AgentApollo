@@ -1,0 +1,162 @@
+{
+  "turn": "T000138",
+  "session": "S0002",
+  "base_revision": 133,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 882
+  },
+  "player_input": "Vou à Ala do Herdeiro e confiro com Erik a guarda, o controle de entrada e o lugar onde ficarei durante os três dias, antes de dar meu consentimento.",
+  "intent": {
+    "type": "explore.prepare",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "📍 Ala do Herdeiro · 🕰️ tarde do dia 9",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Confirma porta, escala e recados no corredor, mantendo responsabilidade de treino e desenho durante o sono.",
+      "uses_knowledge": [],
+      "keeps": "Permanece no plano de segurança que aceitou, agora conferido com Don.",
+      "checked": true,
+      "agent_state": {
+        "mood": "posto na porta, escala conferida",
+        "intentions": [
+          "controlar entrada durante sono autorizado",
+          "manter recados no corredor"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confere os meios atuais e relembra a ausência da fome antes da escolha.",
+      "uses_knowledge": [
+        "K0578"
+      ],
+      "keeps": "É a habilidade interna executando a consulta autorizada; não adquiriu um objetivo independente.",
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "preparo sintético de playtest"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "preparo sintético de playtest"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na cópia de ensaio, a ordem de Aldric foi executada: escala contínua da guarda na Ala do Herdeiro, Erik confere entradas; treino adiado durante sono e desenho sob responsabilidade dele.",
+      "about": [
+        "loc_ala_herdeiro",
+        "npc_erik_bluewolf"
+      ],
+      "tags": [
+        "seguranca",
+        "festival"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Don inspeciona ala preparada, guarda nos acessos e Erik controlando entrada; ainda sem consentir no Festival.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 3,
+      "location": "loc_ala_herdeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_erik_bluewolf"
+    ],
+    "situation": "📍 Ala do Herdeiro · 🕰️ tarde do dia 9"
+  },
+  "menu": {
+    "options": [
+      "Consentir na Iniciação agora, aceitando Gula pendente e os três dias de sono.",
+      "Adiar até obter a fome.",
+      "Cancelar a Iniciação."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ tarde do dia 9\n\nA cama de dossel azul está no quarto de dormir; o corredor de serviço dá acesso à copa. A guarda ordenada pelo rei ocupa os acessos da ala. Don confere a porta com Erik, que fica do lado de fora para controlar a entrada.\n\n— A escala é contínua, Alteza. Só entra quem eu conferir; comida e recados param no corredor. O treino está adiado e o desenho fica comigo.\n\n🧠 Informe: quarto e controle de acesso conferidos. A ordem de Aldric permanece. Durante o sono, suas defesas não substituirão essa guarda. Gula continuará esperando a fome.\n\nO quarto ainda não contém ninguém dormindo. A escolha de começar permanece com Don.\n\n1. Consentir na Iniciação agora, aceitando Gula pendente e os três dias de sono.\n2. Adiar até obter a fome.\n3. Cancelar a Iniciação.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 51 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 35 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 134,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 887,
+    "label": "K450 Primavera 9, 14:47"
+  },
+  "assigned": {
+    "events": [
+      "E000189"
+    ],
+    "knowledge": [
+      "K0628",
+      "K0629"
+    ],
+    "facts": [
+      "F0034"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T04:07:15+00:00",
+  "seal": "dd57232d3eb26cafe71f57b27c392222767deb6da99e4f3043af9824e4037538"
+}
