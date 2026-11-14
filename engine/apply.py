@@ -317,8 +317,9 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_combat_round(c, turn, rep)
     _check_turn_size(c, turn, rep)
 
-    # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado
-    if [e for e in rep.errors if e["code"] not in PENDING_OK]:
+    # a narração que falta não para aqui: o `turn add` a carrega pendente, e o lote ainda passa pela validação do estado;
+    # no dry run nenhum erro para aqui: o pendente (ATTITUDE_STALE) escondia o SCHEMA do lote novo (achado don_asura T000120)
+    if not dry_run and [e for e in rep.errors if e["code"] not in PENDING_OK]:
         c.discard()
         raise _fail(rep)
 

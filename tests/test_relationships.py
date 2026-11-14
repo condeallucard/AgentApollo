@@ -112,6 +112,21 @@ class AttitudeReviewTest(SandboxCase):
         self.assertIn("ATTITUDE_STALE", codes)
         self.assertEqual(bond_of(self)["history"][-1]["attitude"], "neutral")
 
+    def test_pending_stale_does_not_hide_the_batch_state(self):
+        """O ATTITUDE_STALE pendente no turno parava o dry run antes do validate: o lote com agendado de tipo inválido
+        entrava no turn add e o SCHEMA só caía no apply (achado don_asura T000120, AGENTS.md §7: o turn add valida)."""
+        from engine import turns
+        from engine.apply import ValidationFailed
+
+        self.contact()
+        self.play()
+        self.play(scene={"location": "loc_mata", "present": [PC]})  # o PC sai: a cena fecha
+        self.propose()  # o turno seguinte nasce com o STALE pendente
+        self.assertEqual(turns.add_pieces(self.reopen(), ['schedule +1 "o édito" --type social'])["pending"][0]["code"], "ATTITUDE_STALE")
+        with self.assertRaises(ValidationFailed) as ctx:
+            turns.add_pieces(self.reopen(), ['schedule +1 "o conselho" --type politico'])
+        self.assertIn("politico", " ".join(e["message"] for e in ctx.exception.report.errors if e["code"] == "SCHEMA"))
+
     def test_presence_alone_is_not_contact(self):
         from engine.world import attitude_due
 

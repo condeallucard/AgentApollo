@@ -4,6 +4,8 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 168 (Dev, 2026-11-14) · **Erro pendente não esconde o lote** (MESA-20261114-02, don_asura T000120): o `schedule --type politico` entrou no `turn add` porque o `ATTITUDE_STALE` já pendente no turno parava o dry run do apply antes do `validate_campaign`; todo lote dali em diante entrava sem o estado final conferido, e o SCHEMA só caiu quando o Mestre resolveu o pendente, culpando o lote errado. No dry run o apply agora segue até o validate e junta os erros (`engine/apply.py`; o apply de verdade segue parando cedo). Teste: `test_relationships#test_pending_stale_does_not_hide_the_batch_state` (reprova no código antigo). **Menu com fato inventado** (MESA-20261114-01, T000117, vendedor de cristal-isca em Ars): fechado sem código, decisão do autor no pop-up. A regra já está em `policies/narration.md` §6.4 e no `menu_do_estado`; em 1221 opções de todas as mesas o formato «atrás de quem vende…» casa 3 vezes, 2 deste caso (T000108 inventou, T000117 copiou) e 1 falso positivo, e um filtro de texto não separa «ir perguntar se alguém vende» de «atrás de quem vende».
+
 Leva 167 (Dev, 2026-11-14) · **Cena externa e a gangue no palácio**, pedido do autor (a don_asura joga no Claude e a cena
 íntima no Grok, que mexe no main sem branch: rodou o tick, criou eventos do mundo, mexeu em NPC de fora e no desejo das NPCs, e
 o Mestre daqui, de volta, não sabia de tudo). `session external <c> --with <ids>` abre (`memory/external_scene.json`); enquanto
