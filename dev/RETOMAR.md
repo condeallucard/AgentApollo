@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 162–169 no main e no origin (1033 testes). 169: o quadro de fundo que parafraseia o fato portador zera o 🌑 (clean_world.fact_echo_words/letters; MESA-20261114-03; contador da don_asura corrigido pelo OOC). 168: no dry run do turn add o erro pendente não esconde o estado do lote (MESA-20261114-02); MESA-20261114-01 fechado sem código pelo autor. 165: SKIP_PAST_DESIRE. 166: profile.pc_decides (⏳). 167: cena externa. Abertos: AM-07 (liquidação real), MED-01 (o próximo piloto mede o Sábio da 162, o SKIP_PAST_DESIRE, o ⏳ e a cena externa). Ideia em aberto: o Claude foge do desejo íntimo da ficha (Beatriz: profile.intimate) — medir antes de propor.
-- **Escrito em:** 2026-11-14 21:22 UTC
+- **Próximo passo:** Leva 170 no main e no origin (1040 testes): o Grande Sábio pelo anime em todo turno (resumo e tratamento do estágio na 🧠 Dádiva viva; tratamento aos poucos perto da evolução por mechanics.evolves.near ou almas na metade do Festival; gatilho agenda; GIFT_SUGGESTION_MISSING; SAGE_CLUE_UNFOUND; nome sozinho não é fala; SAGE_MENU com lendo; avisos SAGE_LONG, SAGE_ADDRESS, SAGE_SURPRISE); don_asura T000131 limpou a aparência do Sábio. Próximo: discutir com o autor os achados que o Codex vai deixar em dev/achados.md (revisão cruzada da auditoria T000106–T000130); da auditoria do Claude ficaram de condução, sem código: treino do Erik só na prosa, mudança gravada um turno depois, repetição de vocabulário (devagar, veias azuis), menu do T000130 contra o estado. Abertos antigos: AM-07, MED-01 (o próximo piloto mede o Sábio da 170). Ler: dev/achados.md, dev/achados_feitos.md (leva 170).
+- **Escrito em:** 2026-11-14 22:49 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
