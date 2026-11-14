@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 161 no origin: sementes de atividade C01–C12 em rules/seeds.json (o 🌱 do turn new) e o prompt do playtest P01–P12 em dev/playtest/prompt-leva-e-codex.md (o autor roda no Codex; o Dev revisa dev/playtest/leva-e/relatorio.md e os achados novos). O autor vai voltar a jogar a don_asura para ver as levas 157–161 (Voz do Mundo, Festival por fases, Degenerado e evolução pela peça, sementes). Abertos: AM-07, TNS-07/08/09…14, SIM-02/03. O test_agent_limits falhou 1 vez na suíte paralela e passou sozinho e na rodada seguinte: instável, olhar se repetir.
-- **Escrito em:** 2026-11-14 03:08 UTC
+- **Próximo passo:** Levas 159–161 no origin (Festival por fases, evolução pela peça e Degenerado na Don, sementes C01–C12 no 🌱, prompt do playtest em dev/playtest/prompt-leva-e-codex.md); achados limpos (resumo no topo de Abertos em dev/achados.md). Próximo: acabar os achados para o autor ir jogar. (1) TNS-13: referência de atuação do Sábio e do Rafael por estágio, em JSON no caminho do Mestre (ler dev/achados.md#TNS-20261113-13, dev/pesquisa/tensura-assistentes-voz-festival.md §3.1–3.2 e §4, rules/origins.json#patron.gift.voice, a ficha do Sábio na don_asura); agnóstico, sem bordão nem fala protegida do anime. (2) Perguntar ao autor se TNS-08/10/11/12 e SIM-03 fecham pelo playtest do Codex ou pelo jogo ao vivo na Don (as mesas ao vivo servem de teste real); se pelo jogo, fechar como 'verificação na mesa' com os casos P a observar. AM-07 e TNS-09 seguem esperando a mesa.
+- **Escrito em:** 2026-11-14 03:21 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
