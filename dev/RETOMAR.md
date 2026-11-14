@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 157–158 no origin: a dádiva viva é poder do PC, não patrono (157), e a Voz do Mundo é canal próprio (158: o assistente termina, a Voz anuncia, ele explica; evento world_voice, WORLD_VOICE_NONE/UNSAID/MISSING). Na don_asura (T000103–T000104, sem commit, vai no commit da mesa): TR0001 revisto, TR0004 (Deus Exterior sem rosto), o Sábio sem o apelido «Voz do Mundo», com world_voice e os objetivos novos. Próximo: leva D (Festival por fases: resistência por efeito, regeneração ≠ ressurreição, o anúncio pela Voz) e o achado novo do id de regra de mesa repetido. Ciel: pesquisa do Codex feita (dev/pesquisa/ciel-ln15-…; sem corpo próprio na nomeação = decisão do autor quando o Don chegar lá). Seguem abertos: AM-07, E (C01–C12 em JSON, com o playtest) e o prompt do piloto cego 3 do Codex.
-- **Escrito em:** 2026-11-14 01:07 UTC
+- **Próximo passo:** Leva 159 no origin: Festival por fases (leva D, decisões do autor 13/11: retrato da ficha na Iniciação e fases em turnos do sono; resistência por efeito com RESIST_UNSAID; mana_factor no traço do despertar, Don ×10; revives_at_zero = regeneração; ressurreição opcional com soul_kept_by e almas, FESTIVAL_REVIVE) e TABLE_RULE_ID (id de regra de mesa ausente ou repetido). Mesas dante e don comitadas; cartões do Festival da Don atualizados. Próximo: TNS-04 (evolução por habilidade de origem) e TNS-05 (sono do corpo x processo do assistente: as operações de ficha no sono já passam, falta o sandbox da ação delegada), depois E (C01–C12 em JSON, com o playtest). Seguem abertos: AM-07 e o prompt do piloto cego 3 do Codex.
+- **Escrito em:** 2026-11-14 01:29 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
