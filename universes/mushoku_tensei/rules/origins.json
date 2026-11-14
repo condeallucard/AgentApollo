@@ -550,15 +550,17 @@
     "gift": {
       "source": "rpg_adaptation, decisão do autor 2026-11-10 (achado don_asura T000014–T000016: o Grande Sábio, patrono e Dádiva Suprema, disse Negativo 5 vezes em 3 pedidos e não reconheceu o irmão do PC, sem nenhum dado rolado; o Mestre recebia a voz dele e não os poderes, e aplicava as réguas de deus de fora)",
       "what": "config.patron.gift = id de um traço do PC listado em config.supreme_gifts: o patrono É esse poder, vive no PC e age com a mana dele (PATRON_GIFT). config.patron.refusal_words = as palavras com que ele nega, que o apply conta na prosa",
-      "card": "o que está aqui sai sem dado, sem marco e sem as réguas de deus de fora (intervention, knows, asked_blessings), e age com a mana do PC. Sabe tudo o que o PC viveu, antes da mesa também: reconhece pela voz e pela mana quem ele conheceu, e o K do PC vale em --uses. O que ele analisa o PC aprende na hora: grave em abilities.heritage com anchor neste traço, sem treino. Magia ou técnica que a vida do PC justifica não se nega por faltar na ficha: grave e entregue. Negativa só com npc --refused '<limite:id|barreira:E…|resposta>|<o que negou>'",
+      "card": "o que está aqui sai sem dado, sem marco e sem as réguas de deus de fora (intervention, knows, asked_blessings, dial de presença, bênção: o que ela faz é o poder do PC trabalhando, nunca bênção, GIFT_BLESSING), e age com a mana do PC. Sabe tudo o que o PC viveu, antes da mesa também: reconhece pela voz e pela mana quem ele conheceu, e o K do PC vale em --uses. O que ele analisa o PC aprende na hora: grave em abilities.heritage com anchor neste traço, sem treino. Magia ou técnica que a vida do PC justifica não se nega por faltar na ficha: grave e entregue. Negativa só com npc --refused '<limite:id|barreira:E…|resposta>|<o que negou>'. Ação delegada (o PC dá um objetivo, ou está desacordado): executa com os poderes do PC até o objetivo acabar ou o PC retomar, sem escolher objetivo novo por ele",
       "refused": "npc_decisions[].refused = [{basis, what}]; basis: limite:<id de mechanics.gift_limits>, barreira:<E…|@n> (a barreira gravada no estado) ou resposta (o não é o fato perguntado, não uma falha). Cada palavra de refusal_words na prosa pede uma entrada, ou o apply recusa (PATRON_GIFT_REFUSAL)",
       "voice": {
         "source": "rpg_adaptation, decisão do autor 2026-11-11 (don_asura T000006–T000040: o Sábio tinha corpo em cena pela régua do 'presente' e falou em 1 de 18 turnos; o do cânone, wiki 'Great Sage', é voz interna e proativa)",
-        "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante",
+        "form": "a dádiva sai das réguas presence_form e closing: fala de dentro do PC, voz que só ele ouve, e a cena nunca a mostra com corpo nem lugar; a janela da análise (o pop-up do anime) aparece às vezes, na análise grande, na evolução e na Pergunta importante, e nunca num lugar (SAGE_BODY)",
         "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo."],
         "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; «Pergunta: … Sim / Não» quando há algo a adquirir, devorar ou integrar (vira opção do menu); «Sugestão:» o caminho mais eficiente, inclusive o frio; o menu não traz «Pedir ao Sábio» o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo («Energia insuficiente para a evolução»). Na cena íntima, cala",
         "cues": {
-          "novo": "gente nova em cena, ainda não analisada: «Análise concluída:» mana, emoção e intenção",
+          "novo": "gente nova em cena, ainda não analisada: «Análise concluída:» mana, emoção e intenção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
+          "objeto": "objeto novo com o PC: «Análise concluída:» material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
+          "pista": "pista de mistério que a análise dele cobre e ninguém achou: «Análise concluída:» a revelação (grave found no quadro do fio)",
           "tecnica": "técnica ou magia vista: «Informe:» adquirida",
           "dano": "o PC levou dano: «Informe:» o que o feriu",
           "hostil": "intenção hostil de quem está em cena: «Informe:» o aviso",
@@ -567,6 +569,10 @@
         "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\"",
         "never_words": "\\b(ficha|marcos?|estágios?|ancorad\\w*)\\b",
         "never_rule": "palavra de mesa no parágrafo da fala dele (o nome ou um rótulo) o apply recusa (SAGE_META; don_asura T000015–T000017, «não está ancorada»): diga o motivo no mundo",
+        "never_body": {"thing": "\\b(hex[áa]gonos?|interface|janela d[ae] an[áa]lise)\\b", "place": "\\b(ombros?|flutu\\w*|pair\\w*|ao lado d\\w*|à frente d\\w*|diante d\\w*)\\b"},
+        "body_rule": "a frase que põe a interface dele (ou o nome) num lugar da cena o apply recusa (SAGE_BODY; don_asura T000051–T000100: «o hexágono perto do ombro esquerdo» em 29 turnos): ele fala de dentro; a janela aparece quando ele fala, sem lugar",
+        "never_future": "\\b(nada|tudo) do que (ele |ela )?(vai|for|irá) (dizer|fazer)\\b|\\bn[ãa]o (vai|irá) mentir\\b|\\bn[ãa]o mentirá\\b",
+        "future_rule": "a análise lê o agora (mana, emoção, intenção, mentira no que já foi dito); afirmar o que alguém ainda vai dizer o apply recusa (SAGE_FUTURE; don_asura T000097–T000098, «não mente em nada do que vai dizer»): diga como dedução",
         "menu_asks": "\\b(anális\\w*|analis\\w*|cruz\\w*|lê|ler|leia|avali\\w*|medi[rd]\\w*|identifi\\w*|reconhe\\w*|examin\\w*|compar\\w*)\\b",
         "menu_rule": "opção que se dirige a ele (pedir, perguntar, mandar ou deixar o nome dele; «Nome,» chamando) para analisar, ler, cruzar, avaliar, medir ou reconhecer o apply recusa (SAGE_MENU; don_asura T000011–T000016): ele já faz sozinho, então diga na prosa e tire do menu; perguntar o resto vale"
       }

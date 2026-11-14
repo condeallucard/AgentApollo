@@ -173,9 +173,21 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
     new = [p for p in others if p not in known and p not in (told.get("novo") or [])]
     if new:
         out.append({"cue": "novo", "who": new})
+    pcf = f"entities/characters/{pc_id}.json"
+    got = [str(v.get("id") or v.get("name")) for o in (prev or {}).get("state_changes") or []  # o E4 do anime: analisa e reproduz
+           if o.get("file") == pcf and o.get("op") == "append" and str(o.get("path") or "").startswith("inventory")
+           for v in (o.get("value") if isinstance(o.get("value"), list) else [o.get("value")]) if isinstance(v, dict)]
+    if got := [g for g in got if g not in (told.get("objeto") or [])]:
+        out.append({"cue": "objeto", "who": got})
+    gift = R.patron_gift(c.character(pc_id), patron) or {}
+    names = [n for n in (gift.get("name"), *(gift.get("aliases") or []), patron.get("name")) if n]
+    clues = [f"{t['id']}:{r.get('id')}" for t in c.load("threads.json", {"threads": []}).get("threads", [])  # don_asura T000029/R1
+             if t.get("status") == "active" and t.get("mystery") for r in t["mystery"].get("revelations") or []
+             if not r.get("found") and any(n.lower() in str(p).lower() for p in r.get("paths") or [] for n in names)]
+    if clues := [k for k in clues if k not in (told.get("pista") or [])]:
+        out.append({"cue": "pista", "who": clues})
     if hint(c, prev, [pc_id]):
         out.append({"cue": "tecnica"})
-    pcf = f"entities/characters/{pc_id}.json"
     if any(o.get("file") == pcf and o.get("path") == "stats.hp.current" and o.get("op") == "inc" and (o.get("value") or 0) < 0
            for o in (prev or {}).get("state_changes") or []):
         out.append({"cue": "dano"})

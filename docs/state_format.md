@@ -498,7 +498,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - **Dádiva viva** (`rules/origins.json#patron.gift`): `config.patron.gift` = id de um
   traço do PC em `config.supreme_gifts` (`PATRON_GIFT`); `config.patron.refusal_words`;
   no traço, `mechanics.gift_limits` = `{id: texto}`; `npc_decisions[].refused` =
-  `[{basis, what}]` (`PATRON_GIFT_REFUSAL`).
+  `[{basis, what}]` (`PATRON_GIFT_REFUSAL`). Ela é poder do PC: sem dial de presença, sem
+  bênção (`GIFT_BLESSING`) e sem iniciativa no tick.
 - **Monstro** (SM §35, §45): bloco `monster` no lugar de `profile.race`
   (que pode ser `null`):
   `"monster": {"guild_rank": "D", "species": "creature_pax_coyote", "attack": 4, "damage": "1d8+2"}`.
@@ -627,9 +628,10 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
  "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
 
-Patrono que é dádiva viva: `sage_told` = `{novo|hostil|luta: [ids]}` é do engine, o que ela já disse; o `turn new`
+Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta: [ids]}` (`pista`: `<fio>:R<n>`) é do engine, o que ela já disse; o `turn new`
 grava no turno `sage_cues` (o 🧠 do que ela diz agora) e o apply recusa a prosa sem a fala dela (`SAGE_SILENT`; turno
-`sage_quiet: "<porquê>"` cala; `rules/origins.json#patron.gift.voice`).
+`sage_quiet: "<porquê>"` cala; `rules/origins.json#patron.gift.voice`); ela não tem lugar na cena (`SAGE_BODY`) e não
+afirma o futuro (`SAGE_FUTURE`).
 O `plan` do NPC é objeto (`goal`, `steps`, `current_step`); o prazo dele é um agendado (`turn add schedule`).
 O passo atual é o `active` ou o primeiro `pending`; objetivo que a história cumpriu fecha no turno
 (`goals[id=G…].status` `done`) e leva o plano junto (o 🫂 e o lance deixam de citá-lo).

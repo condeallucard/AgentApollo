@@ -441,7 +441,7 @@ def _patron_owes(c: Campaign, turn: dict, rep: Report, who: str, state: dict) ->
     não zera a contagem (decisão do autor de 2026-10-19; origins.json#patron.unasked_offer)."""
     patron = (c.meta.get("config") or {}).get("patron")
     rules = c.universe.rules("origins").get("patron", {})
-    if not isinstance(patron, dict) or patron.get("id") != who or \
+    if not isinstance(patron, dict) or patron.get("id") != who or patron.get("gift") or \
             patron.get("counterpart") not in (rules.get("unasked_offer") or {}).get("counterparts", []) or \
             ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):
         return
@@ -505,6 +505,13 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
         if any(lb in para for lb in voice.get("labels") or []) or (named and re.search(rf"\b({named})\b", para)):
             if hit := re.findall(voice["never_words"], para, re.I):
                 rep.error("SAGE_META", f"«{', '.join(dict.fromkeys(hit))}» na fala de {p.get('name')}: {voice.get('never_rule')}")
+            if voice.get("never_future") and (m := re.search(voice["never_future"], para, re.I)):
+                rep.error("SAGE_FUTURE", f"«{m.group(0)}» na fala de {p.get('name')}: {voice.get('future_rule')}")
+    body = voice.get("never_body") or {}
+    thing = "|".join(x for x in (body.get("thing"), named and rf"\b({named})\b") if x)
+    for sent in re.split(r"(?<=[.!?…])\s+|\n", prose) if thing and body.get("place") else []:
+        if re.search(thing, sent, re.I) and re.search(body["place"], sent, re.I):
+            rep.error("SAGE_BODY", f"«{sent.strip()[:90]}»: {voice.get('body_rule')}")
     asks = rf"\b(pedir|pe[çc]a|perguntar|pergunte|mandar|mande|deixar|deixe)\b[^.]*\b({named})\b|\b({named}),"
     for opt in dict.fromkeys(menu):
         if named and re.search(asks, opt, re.I) and re.search(voice.get("menu_asks") or r"(?!)", opt, re.I):

@@ -1191,6 +1191,8 @@ def _cast_rotation(c: Campaign, rep: Report, chars: dict) -> None:
             continue
         last = c.load(rel).get("last_appearance_turn")
         if patron and stem == patron.get("id"):
+            if patron.get("gift"):  # a dádiva viva fala pelo 🧠 (SAGE_SILENT), sem dial de presença nem bênção (achado don_asura, 13/11)
+                continue
             limit = limits.get(patron.get("presence"))
             gap = c.play_gap(last, now)
             if limit and gap > int(limit):

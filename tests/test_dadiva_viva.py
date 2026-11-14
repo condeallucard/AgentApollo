@@ -138,6 +138,71 @@ class SageVoiceTest(GiftBase):
         self.play(menu={"options": ["Perguntar ao Sábio como abrir o selo.", "Ler as casas no que o Sábio abriu.", "Sair."]})
 
 
+class GiftIsNotAPatronTest(GiftBase):
+    """Leva A (achado don_asura de 13/11, pesquisa do Codex): a dádiva viva é poder do PC, fora das réguas de patrono."""
+
+    def test_routine_is_not_a_blessing(self):
+        """T000086/T000097: decorar listas e guardar uma conversa viraram «bênção pequena»."""
+        ev = {"type": "social", "summary": "P decora a lista", "actors": ["npc_patrono", PC], "location": "loc_vila",
+              "importance": 3, "blessing": {"size": "pequena", "what": "memória"}}
+        self.assert_refused("GIFT_BLESSING", events=[ev])
+        self.play(events=[{k: v for k, v in ev.items() if k != "blessing"}])
+
+    def test_no_presence_dial_nor_blessing_count(self):
+        from engine.validate import validate_campaign
+
+        self.c.write_now("agent_state/npc_patrono.json", {"npc": "npc_patrono"})  # na mesa ele tem (don_asura)
+        for _ in range(12):  # limiar do 'presente': 8 (origins.json#patron.silence_warning_turns)
+            self.play(mentions=["npc_patrono"], narrative="P: «Informe: nada novo.»")
+        codes = [w["code"] for w in validate_campaign(self.reopen()).warnings]
+        self.assertNotIn("PATRON_STINGY", codes)
+        self.assertNotIn("PATRON_SILENT", codes)
+
+    def test_it_takes_no_offstage_initiative(self):
+        c = self.reopen()
+        st = c.load("agent_state/npc_patrono.json", {}) or {"npc": "npc_patrono"}
+        c.write_now("agent_state/npc_patrono.json", {**st, "npc": "npc_patrono", "next_initiative": {"day": c.today()}})
+        self.assertNotIn("npc_patrono", [n for n, _ in world.initiative_due(self.reopen(), self.c.today() + 5, 0)])
+
+
+class SageAnalysisTest(SageVoiceTest):
+    """Leva B: o que a análise faz (percebe o agora, reproduz o objeto, entrega a pista) e onde ele não está (na cena)."""
+
+    def test_he_has_no_place_in_the_scene(self):
+        """T000051–T000100: «o hexágono perto do ombro esquerdo» em 29 turnos (SAGE_BODY); o hexágono que fala pode."""
+        self.assert_refused("SAGE_BODY", narrative="Perto do ombro esquerdo dele, o hexágono azul-pálido gira devagar.")
+        self.play(narrative="Dora põe a mão no ombro dele.\n\nO hexágono se abre por dentro: «Informe: ela está cansada.»")
+
+    def test_analysis_does_not_read_the_future(self):
+        """T000097/T000098: «Ele não mente em nada do que vai dizer» (SAGE_FUTURE)."""
+        self.assert_refused("SAGE_FUTURE", narrative="«Análise concluída: calmo. Ele não mente em nada do que vai dizer.»")
+        self.play(narrative="«Análise concluída: calmo, sem mentira no que disse. Pelo pulso, deve seguir assim.»")
+
+    def test_new_object_is_analysed(self):
+        """O E4 do anime: a espada analisada e reproduzida; o objeto novo com o PC é cue."""
+        def take(item_id):
+            self.play(state_changes=[op("rules", "append", PCF, "inventory.carried", {"id": item_id, "name": "Espada anã"})],
+                      narrative="Ele pega a espada.")
+
+        take("item_espada")
+        self.assert_refused("SAGE_SILENT", narrative="Ele guarda a espada.")
+        take("item_espada_2")  # o cue vem do turno anterior: o recusado não conta
+        self.play(narrative="«Análise concluída: aço com prata; dá para reproduzir com o ferro da forja.»")
+        self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["objeto"], ["item_espada_2"])
+
+    def test_clue_his_analysis_covers_is_said(self):
+        """T000029: a análise da carcaça entregou o Sopro e não o cristal-isca que o quadro já previa (R1)."""
+        data = self.c.load("threads.json", {"threads": []})
+        data["threads"].append({"id": "thread_poco", "title": "O poço", "nature": "aventura", "status": "active", "hook": "h",
+                                "related": [], "mystery": {"question": "q", "truth": {"statement": "s", "source": "D000001"},
+                                "revelations": [{"id": "R1", "text": "raiz-de-lobo", "paths": ["P analisa a água", "boticário", "horta"]},
+                                                {"id": "R2", "text": "dívida", "paths": ["agiota", "taverna", "cartas"]}]}})
+        self.c.write_now("threads.json", data)
+        self.assert_refused("SAGE_SILENT", narrative="Ele olha o balde.")
+        self.play(narrative="«Análise concluída: raiz-de-lobo na água.»")
+        self.assertEqual(self.reopen().load("agent_state/npc_patrono.json")["sage_told"]["pista"], ["thread_poco:R1"])
+
+
 class NoGiftTest(SandboxCase):
     def test_without_gift_nothing_changes(self):
         c = self.reopen()

@@ -41,7 +41,12 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
         if not ev.get("summary"):
             rep.error("SCHEMA", f"evento {i}: summary obrigatório")
         patron = (c.meta.get("config") or {}).get("patron")
-        if ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
+        if ev.get("blessing") and isinstance(patron, dict) and patron.get("gift"):
+            # don_asura T000086/T000097: decorar listas e guardar conversa viraram «bênção pequena» (achado de 13/11)
+            rep.error("GIFT_BLESSING", f"evento {i}: a dádiva viva não dá bênção: o que ela faz é o poder do PC trabalhando "
+                                       f"(analisar, decorar, calcular, fabricar); grave o resultado (knowledge, item, heritage) "
+                                       f"sem 'blessing' (rules/origins.json#patron.gift.card)")
+        elif ev.get("blessing") and isinstance(patron, dict) and patron.get("id") not in (ev.get("actors") or []):
             # testemunha não dá bênção e o PATRON_STINGY não a contaria
             rep.error("BLESSING_ACTOR", f"evento {i}: bênção sem o patrono em actors: --actors {patron.get('id')} "
                                         f"(rules/origins.json#patron.unasked_offer)")

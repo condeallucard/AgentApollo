@@ -834,7 +834,9 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
             continue
         due.append(npc)
     due += sorted(bonds - seen)
-    return [(n, n in present) for n in due if c.character(n) and c.character(n).get("status") != "dead"]
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None  # a dádiva viva é poder do PC, não age por conta (origins.json#patron.gift.card)
+    return [(n, n in present) for n in due if n != gift and c.character(n) and c.character(n).get("status") != "dead"]
 
 
 def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> tuple[list[tuple[str, bool]], int]:
