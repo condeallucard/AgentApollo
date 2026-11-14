@@ -1,0 +1,120 @@
+{
+  "turn": "T000124",
+  "session": "S0002",
+  "base_revision": 119,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1180
+  },
+  "player_input": "Opção 1: Olhar devagar, como ela pediu, e dizer em voz alta o que vê. — Ficar olhando devagar como ela pediu. E perguntar na intimidade? Você me parece ter uma personalidade mais carinhosa, deve ter vários orgasmos e deve ser bem sensível. Só com o peito de conseguir ter um. Mas me diga como você é de verdade, isso eu gostaria de saber.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don olha a Clara devagar, como ela pediu, e pergunta como ela é de verdade no íntimo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela diz que não sabe, porque ninguém nunca olhou; sozinha, à vela, se imagina vista por ele; o peito é o que mais sente; segura os seios para ele ver, sem tocar os bicos, e diz que já está perto só com o olhar dele; espera o que ele diz",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Responde a verdade: nunca foi vista por ninguém; sozinha, à vela, se imagina vista por ele; o peito é o que mais sente; mostra o peito nas mãos para ele e espera, à beira, que ele diga o que quer",
+      "uses_knowledge": [
+        "K0640"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nua, o peito nas mãos para ele ver, à beira só com o olhar dele; esperando a palavra dele"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.intimate",
+      "value": "Quer ser olhada antes de ser tocada: tira a roupa devagar na luz que ela escolhe, gira para ser vista inteira e só se entrega depois que ele diz o que quer. Nunca ninguém a viu nua; sozinha, à vela, se toca imaginando que o príncipe vê. O peito é o que mais sente: só o olhar dele a leva à beira. Fala quase nada, o rubor da pele fala por ela",
+      "reason": "ela conta ao príncipe como é de verdade"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don olha a Clara nua devagar e diz que ela parece carinhosa, sensível, de vários orgasmos, que só com o peito deve chegar a um, e pergunta como ela é de verdade. Ela diz que não sabe, que ninguém nunca olhou; que sozinha, à vela no quarto dela, se imagina vista por ele; que o peito é o que mais sente; levanta os seios nas mãos para ele ver, sem tocar os bicos, e diz que com ele olhando já está perto",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Pedir que ela continue, só com as mãos dela, enquanto ele olha até o fim.",
+      "Pôr a boca e as mãos no peito dela e ver se ela chega só com isso.",
+      "Levá-la para a cama e descobrir com ela, devagar, o que ninguém nunca viu.",
+      "Dizer em voz alta o que ele vê, sem tocar, até ela não aguentar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, anoitecer · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don olha devagar, como ela pediu.\n\nComeça pelo rosto miúdo, pelos olhos castanho-claros que não fogem dele, pela boca pequena entreaberta. Desce pelo pescoço, onde o rubor continua subindo, até o peito pesado, que sobe e desce cada vez mais curto. Fica ali um tempo. Depois segue pelo ventre fundo, pela cintura, pelos pelos claros onde a vela brilha, pelas coxas finas, que ela aperta uma na outra sem perceber.\n\nA cada lugar onde o olhar dele para, a pele dela responde: arrepia, cora, e os bicos dos seios ficam mais duros, mais escuros contra o rosa-pálido. Ela não se cobre nem uma vez.\n\n— Você me parece ter uma personalidade mais carinhosa — diz o Don, baixo. — Deve ter vários orgasmos e deve ser bem sensível. Só com o peito deve conseguir ter um. — Ele espera os olhos dela. — Mas me diga como você é de verdade. Isso eu gostaria de saber.\n\nA Clara engole. É a primeira vez que alguém pergunta isso a ela, e o corpo inteiro mostra: o rubor desce do pescoço até o meio do peito.\n\n— Não sei, Alteza — sussurra. — Ninguém nunca olhou.\n\nEla respira, curto.\n\n— Sozinha, eu sei. — Os olhos baixam um instante e voltam a ele. — À vela, no meu quarto. Fico pensando que alguém está vendo. Que o senhor está vendo.\n\nAs mãos dela sobem devagar e param embaixo dos seios, sem esconder nada: levantam o peso deles para a luz, oferecidos ao olhar dele. Os polegares não tocam os bicos. Ficam a um dedo de distância, tremendo.\n\n— O peito, sim — diz, quase sem som. — É o que mais sente. — Uma pausa, e o rubor chega às orelhas. — Com o senhor olhando assim… já está perto.\n\nEla fica assim, segurando o peito para ele ver, as coxas apertadas, a respiração entrecortada, sem dar o último passo. Espera o que ele vai dizer.\n\n1. Pedir que ela continue, só com as mãos dela, enquanto ele olha até o fim.\n2. Pôr a boca e as mãos no peito dela e ver se ela chega só com isso.\n3. Levá-la para a cama e descobrir com ela, devagar, o que ninguém nunca viu.\n4. Dizer em voz alta o que ele vê, sem tocar, até ela não aguentar.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_clara"
+  ],
+  "theme_skip": {
+    "prejudice": "cena íntima a sós no quarto, de janela fechada; a rua da loja de panos fica para quando o Don sair da ala"
+  },
+  "revision_after": 120,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1190,
+    "label": "K450 Primavera 9, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000185"
+    ],
+    "knowledge": [
+      "K0641",
+      "K0642"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T20:44:35+00:00",
+  "seal": "b11d2a1cbebfcae5ec40cf329d0eaaf95a7c79e661c7191749164b0e67fbc6d0"
+}

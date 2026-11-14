@@ -18,25 +18,24 @@
   "intentions": [
     "achar a falha do herdeiro por outra mão, antes do verão",
     "não dar ao herdeiro nem ao rei prova da mão",
-    "calar o filho dentro das paredes"
+    "calar o filho dentro das paredes",
+    "a Igreja antes que o rei chegue ao bispo"
   ],
-  "mood": "a sobrinha largou o anzol diante do rei; o herdeiro mostrou a mão no corredor; o tempo dela encurtou",
+  "mood": "o rei fechou a ala e sabe; a sobrinha está do outro lado da porta",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
   "last_appearance_turn": "T000101",
-  "wants_checked": 162008,
+  "wants_checked": 162009,
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000108",
-    "decision": "A sós com o filho nos aposentos, conta o gabinete: a sobrinha falou, não volta, e entre ela e a cova só está a paciência do herdeiro. Diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão do Gustav, e que ver não é provar. Quando o Gustav fala da Igreja, manda que ele não diga isso de novo dentro daquelas paredes, e vai à janela.",
-    "uses_knowledge": [
-      "K0551"
-    ]
+    "turn": "T000129",
+    "decision": "Recebe o recado do rei com cortesia e responde que a casa Redbat serve à Coroa; entende que o rei sabe da sobrinha e fechou a ala; guarda a próxima mão para a Igreja, antes que o rei chegue ao bispo",
+    "uses_knowledge": []
   },
   "static_decisions": 0
 }

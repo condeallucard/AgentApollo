@@ -24,6 +24,13 @@
           "turn": "T000056",
           "change": 0,
           "why": "vem à sala dizer que a água está quente; o vínculo fica"
+        },
+        {
+          "turn": "T000123",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o banho a satisfez; a próxima quem chama é ela; fica"
         }
       ],
       "intimate": [
@@ -36,6 +43,12 @@
           "line": "No banho depois do baile, mandou a vez e pediu amanhã"
         }
       ]
+    },
+    {
+      "to": "npc_flora",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "que a Flora veja e tenha a vez dela também, sem ciúme"
     }
   ]
 }

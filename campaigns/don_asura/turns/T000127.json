@@ -1,0 +1,119 @@
+{
+  "turn": "T000127",
+  "session": "S0002",
+  "base_revision": 122,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1235
+  },
+  "player_input": "Opção 3: Deixar que ela conduza, sentada sobre ele, para ele vê-la inteira à luz. — Deixar que ela conduza, sentada sobre ele, para ele vê-la inteira à luz.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don deixa a Clara conduzir, sentada sobre ele, para vê-la inteira à luz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela se ajeita na luz da vela e desce sobre ele devagar, na primeira vez dela, com dor breve; depois conduz e chega pela quinta vez; o quadril não para; põe as mãos dele no peito dela e pergunta onde ele quer terminar",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Conduz sentada sobre ele, posta na luz para ser vista; atravessa a dor da primeira vez sem subir; chega de novo; leva as mãos dele ao peito e pergunta onde ele quer terminar",
+      "uses_knowledge": [
+        "K0646"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a primeira vez, por cima dele, na luz; cinco vezes e vem mais uma; quer saber onde ele quer"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A Clara monta sobre o Don, se põe na luz da vela e desce sobre ele devagar: é a primeira vez dela, dói um pouco e passa. Ela conduz, se arqueia para ele ver o peito, chega pela quinta vez sobre ele dizendo o nome dele, diz que vem mais uma, leva as mãos dele ao peito dela e pergunta onde ele quer",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Dizer que quer dentro dela, e deixá-la ir até a próxima com ele.",
+      "Segurá-la pelo peito e pelos quadris e levar o ritmo, para ver quantas mais ela tem antes dele.",
+      "Virá-la na cama e terminar por cima, olhando nos olhos, à luz da vela.",
+      "Perguntar a ela onde ela quer que ele termine."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, noite · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don se deita de costas e a puxa pela cintura para cima dele.\n\nA Clara entende devagar. Fica de joelhos sobre ele, uma coxa fina de cada lado, e por um instante só olha para baixo, para ele, com a boca entreaberta. Depois olha para a vela na cabeceira e se ajeita meio palmo, até a luz cair inteira sobre ela: o rosto corado, o peito pesado, o ventre fundo, os pelos claros brilhando.\n\nAgora é ela quem está sendo vista de baixo, inteira, e sabe disso. O corpo inteiro responde: a pele arrepia de novo, os bicos endurecem, e um tremor passa pelas coxas.\n\nEla o procura com a mão pequena, sem jeito, e o guia. Desce devagar.\n\nNa primeira pressão ela para. Prende a respiração, os olhos muito abertos nos dele, as mãos espalmadas no peito dele. Dói um pouco: está no rosto dela, numa ruga entre as sobrancelhas que dura três respirações. Ela não sobe. Espera, e desce mais, um dedo por vez, até ficar sentada inteira sobre ele. Solta o ar de uma vez, trêmulo, e a ruga some.\n\n— Ah… — é quase nada de som.\n\nFica parada assim, cheia dele, se acostumando, e o olha como se não acreditasse. Depois começa a se mover, primeiro só o quadril, um balanço curto, testando. O peito acompanha cada movimento, pesado, balançando à luz da vela. Ela vê o olhar dele ir até ali e se arqueia um pouco para trás, de propósito, para ele ver melhor.\n\nO ritmo vem sozinho. Ela sobe e desce mais, mais fundo, as mãos apoiadas no peito dele, o cabelo claro solto caindo no rosto, e não tira os olhos dele nem quando a boca se abre.\n\nA quinta vem assim, por cima dele: o corpo se fecha em volta dele, apertando, o ventre se contraindo, um gemido longo que ela não abafa mais, o nome dele no fim. Ela cai para a frente, os seios no peito dele, e fica tremendo ali, o rosto no pescoço dele.\n\nMas o quadril não para. Continua devagar, sozinho, como se não soubesse parar.\n\n— Mais uma — sussurra no ouvido dele, rindo sem fôlego. — Eu sinto que vem mais uma.\n\nEla levanta o tronco de novo, de volta para a luz, e segura as mãos dele, levando-as até o peito dela, os dedos pequenos por cima dos dele.\n\n— E o senhor… — Os olhos dela procuram os dele, corando até as orelhas. — Onde o senhor quer?\n\n1. Dizer que quer dentro dela, e deixá-la ir até a próxima com ele.\n2. Segurá-la pelo peito e pelos quadris e levar o ritmo, para ver quantas mais ela tem antes dele.\n3. Virá-la na cama e terminar por cima, olhando nos olhos, à luz da vela.\n4. Perguntar a ela onde ela quer que ele termine.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_clara"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Lorde Roland Bluewolf (npc_roland_bluewolf), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000137 «Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda…» (motivo: E000137); grave como ele soube (depois: avanco); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 123,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1255,
+    "label": "K450 Primavera 9, 20:55"
+  },
+  "assigned": {
+    "events": [
+      "E000188"
+    ],
+    "knowledge": [
+      "K0647",
+      "K0648"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T21:19:27+00:00",
+  "seal": "57f7962188f05db20c18fa4b65bb98d134f9ee8edfa63a437a047ee9dbb05da9"
+}

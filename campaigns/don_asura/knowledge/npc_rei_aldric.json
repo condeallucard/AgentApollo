@@ -673,6 +673,106 @@
         "day": 162008,
         "turn": "T000109"
       }
+    },
+    {
+      "belief": "À tarde, no gabinete, a sós, o rei pergunta ao Príncipe Gustav o que ele acha de a Igreja querer saber de quem é a Voz, sem mostrar as folhas nem dizer como sabe. O Gustav diz que não manda em padre nenhum e que, como filho e súdito, só pode rezar para a resposta ser boa, e sorri. O rei diz que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa; que se um padre de Ars abrir a boca sobre isso, ele pergunta quem o mandou, e pergunta ao Gustav primeiro. O Gustav sai.",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000177",
+      "confidence": "high",
+      "id": "K0617",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No começo da noite, o Don chega ao gabinete do rei. A porta está aberta; o rei o espera com as três folhas da transcrição na mesa e o jantar intocado, e manda fechar a porta. Conta que chamou o Gustav sozinho à tarde, sem mostrar as folhas nem dizer como sabe; que o Gustav disse que não manda em padre nenhum, respondeu bem, sorriu e mentiu inteiro; que disse ao Gustav que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa e que perguntará a ele primeiro. Diz que o Gustav saiu sabendo que o pai sabe, sem saber como; que a mãe dele vai passar a noite procurando quem falou e vai olhar primeiro para a sobrinha, que está na ala do Don. As folhas ficam na gaveta do sinete, sem queimar e sem mostrar a ninguém por ora. Pergunta ao filho o que ele quer que faça com elas.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000179",
+      "confidence": "high",
+      "id": "K0625",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o Don diz ao rei que, se a coisa for a público, como a Cassandra deve querer, a população pode intervir com a Igreja e virar guerra civil, tomada do trono; que é sempre assim que o ciclo começa; que eles mentem na cara do rei; que antes o medo do rei era o Don tomar o trono e agora deveria olhar para quem quer de fato tomá-lo; que a Vivienne virou criada da ala dele, que a vejam vestida de criada e não toquem, e que tocar é crime ou pedido de guerra; que ele não liga para a Igreja, mas o rei deve ligar para uma interferência traidora que joga a Igreja e o povo fiel contra a Coroa chamando o herdeiro de monstro; e pergunta o que o rei quer, já que o esperava. O rei responde que já tinha olhado: um filho que mente sorrindo já escolheu, ele e a mãe. As folhas ficam na gaveta, como corda dele, porque em público viram a guerra do Don. Amanhã sai um édito: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. Pede ao Don a cadeira à direita dele no conselho de amanhã, vazia há quatro anos, como resposta à Igreja sobre a Voz; pede que, se o sangue da Cassandra tiver de correr, quem derrame seja a Coroa, dizendo que não é ordem; e que, se ouvir de novo, traga. Pergunta se ele senta amanhã.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000180",
+      "confidence": "high",
+      "id": "K0628",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000120"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don aceita sentar à direita do rei no conselho de amanhã e diz que deixa o sangue com a Coroa enquanto não o tocarem nem conspirarem, porque ficou pessoal, e que traz primeiro ao rei. O rei diz que conspirar já conspiraram e que isso está na gaveta e é dele; guarda as três folhas na gaveta do sinete; diz que mataram o pai dele porque alguém achou que era pessoal; aceita o 'primeiro a mim, antes da mão'; levanta-se e manda o filho chegar cedo, antes da Igreja",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000181",
+      "confidence": "high",
+      "id": "K0631",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "De noite, o secretário do rei leva à Cassandra Redbat o recado sem as folhas: a Ala do Herdeiro é da Coroa desde amanhã cedo e nada de lá passa pela porta dela. Ela responde que a casa Redbat serve à Coroa. O camareiro põe a cadeira à direita do rei no lugar, na sala do conselho",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K0655",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }

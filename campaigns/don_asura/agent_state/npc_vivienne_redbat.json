@@ -22,10 +22,11 @@
   ],
   "plan": null,
   "intentions": [
-    "sentir a aura dele com ela deitada",
-    "dançar nua para ele"
+    "apresentar-se à Mila como criada da ala antes do jantar",
+    "dançar nua para ele quando ele mandar",
+    "sentir a aura dele de novo"
   ],
-  "mood": "presa pela mão dele, disse o que nunca disse a homem nenhum",
+  "mood": "de lã cinza e touca, rindo por baixo da reverência; começa com a Mila antes do sino",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -36,12 +37,10 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000113",
-    "decision": "Olha ele tirar a roupa sem fingir. Testa o aperto dos pulsos uma vez e amolece. Responde no meio dos beijos: gosta de ser segurada e mandada; com os homens da tia conduzia e fingia; os bicos são sensíveis demais; chega rápido e várias vezes quando a seguram, olhando para quem segura e rindo antes; com o Don quer dançar nua só para ele e que ele nunca peça licença. Quando a boca dele chega perto dos pelos, pede a aura de novo, com ela deitada e ele dentro dela.",
-    "uses_knowledge": [
-      "K0546"
-    ]
+    "turn": "T000122",
+    "decision": "Veste o uniforme de criada que a Mila deu, faz reverência malfeita ao príncipe e vai dormir com as criadas",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000113"
+  "last_appearance_turn": "T000122"
 }

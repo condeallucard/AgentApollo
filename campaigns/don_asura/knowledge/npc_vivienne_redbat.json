@@ -440,6 +440,67 @@
         "day": 162008,
         "turn": "T000113"
       }
+    },
+    {
+      "belief": "No quarto de dossel azul, com a Vivienne deitada e os pulsos presos numa mão dele, o Don diz Aura do Soberano e solta um fio da aura só sobre ela, e a toma assim. Ela para de conduzir, pede que ele olhe para ela, chega rindo e de olhos abertos, e chega de novo, mais funda. Depois pede mais aura, até não lembrar o nome, e que ele não pergunte nada: que mande.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000172",
+      "confidence": "high",
+      "id": "K0600",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000116"
+      }
+    },
+    {
+      "belief": "No quarto de dossel azul, o Don solta mais um fio da aura só sobre a Vivienne e não para até ela perder a conta das vezes. Pergunta onde ela quer que ele termine; ela pede dentro, olhando para ela, e ele termina assim. Ele recolhe a aura e solta os pulsos. Ela diz que nenhum homem da tia chegou nem perto, dobra a seda verde no braço, diz que vai se apresentar à Mila antes do jantar e que a dança fica para quando ele mandar, sem pedir.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0604",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000117"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Mila recebe o Don com a Vivienne de uniforme de criada; diz que a ala está em ordem, que a moça dorme com as criadas e começa com ela amanhã antes do sino, e que amanhã cedo quem acorda o príncipe é ela. A Vivienne faz reverência de criada e vai para o corredor de serviço",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000182",
+      "confidence": "high",
+      "id": "K0635",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
     }
   ]
 }

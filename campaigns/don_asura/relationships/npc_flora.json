@@ -24,6 +24,13 @@
           "turn": "T000056",
           "change": 0,
           "why": "vem com a toalha porque a cozinha não abriu; o vínculo fica"
+        },
+        {
+          "turn": "T000123",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o banho do dia 9 a satisfez e a deixou querendo mais; fica"
         }
       ],
       "intimate": [

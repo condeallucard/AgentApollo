@@ -1,0 +1,172 @@
+{
+  "turn": "T000116",
+  "session": "S0002",
+  "base_revision": 111,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 980
+  },
+  "player_input": "Fazer o que ela pediu do jeito que ela pediu.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don faz o que a Vivienne pediu, do jeito dela: deitada, os pulsos presos, ele solta um fio da Aura do Soberano só sobre ela e a toma assim."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste. A Aura do Soberano é traço do Don (aura_do_soberano); um fio cortado nela, como no T000018 e no T000101. Ela chega duas vezes, olhando para ele, e pede mais aura e que ele mande. Pela F0009, quem sente mana num raio de quilômetros registra a liberação (fato). O Grande Sábio cala. Iniciativa fora de cena: a Lena sabe da noite da Ingrid pelas criadas da ala da rainha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Debaixo do fio da aura, para de conduzir: só recebe, de olhos nele, e pede que ele olhe para ela. Chega rindo, presa e sem ar; chega de novo, mais funda, e ri depois, quase chorando. Puxa os pulsos para sentir o aperto e pede mais aura, até não lembrar o próprio nome, e que ele não pergunte nada: que mande.",
+      "uses_knowledge": [
+        "K0546",
+        "K0597"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "desmanchada debaixo da aura dele, duas vezes, e quer mais",
+        "intentions": [
+          "sentir mais da aura, até perder o nome",
+          "que ele mande sem perguntar",
+          "dançar nua para ele"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Sabe pelas criadas da ala da rainha que a Ingrid passou a noite com o primo. Não procura ninguém por isso: anota na lista da casa Bluewolf, ao lado da tia, a dama de companhia que agora tem a porta do herdeiro, e vira a página para a Purplebull.",
+      "uses_knowledge": [
+        "K0601"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "uma coluna nova na lista: quem da casa tem a porta do primo",
+        "intentions": [
+          "refazer a coluna da Purplebull como casa sem lado",
+          "ser ouvida de novo quando a corte mexer",
+          "contar ao primo quem da casa tem a porta dele, quando ele ler as listas"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lena_bluewolf",
+      "item": {
+        "belief": "Na noite do dia 8, na ala da rainha, a Ingrid, dama de companhia da tia, passou a noite com o primo; as criadas da ala ouviram pela porta e contaram de manhã",
+        "about": [
+          "pc_don",
+          "npc_ingrid"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as criadas da ala da rainha"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "No fim da tarde do dia 9, a Aura do Soberano sai de novo, um fio, na Ala do Herdeiro, cortada numa pessoa só; quem sente mana num raio de quilômetros registra o instante e sabe de onde veio",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "aura",
+        "mana"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, com a Vivienne deitada e os pulsos presos numa mão dele, o Don diz Aura do Soberano e solta um fio da aura só sobre ela, e a toma assim. Ela para de conduzir, pede que ele olhe para ela, chega rindo e de olhos abertos, e chega de novo, mais funda. Depois pede mais aura, até não lembrar o nome, e que ele não pergunte nada: que mande.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "situation": "Fim da tarde do dia 9, quarto de dossel azul, porta fechada. O Don dentro da Vivienne, os pulsos dela presos numa mão dele, um fio da Aura do Soberano só sobre ela; ela chegou duas vezes, de olhos nele, e pediu mais aura e que ele mande sem perguntar.",
+    "last_image": "A testa dela encostada no braço dele que segura os pulsos, rindo quase chorando, o quadril subindo outra vez para encontrar o dele."
+  },
+  "menu": {
+    "options": [
+      "Soltar mais um fio da aura sobre ela e não parar até ela perder a conta.",
+      "Virá-la de bruços no lençol azul, sem soltar os pulsos, e continuar assim, com a aura em cima.",
+      "Recolher a aura de uma vez e terminar dentro dela, olhando para ela, como ela gosta."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 9 da primavera de K450, fim da tarde\n\nA luz da janela já passou do azul para o cinza. Lá fora, no pátio da ala, alguém puxa água do poço, e a corrente range devagar a cada volta da manivela. Dentro, o quarto cheira a lavanda, a cera e a ela.\n\nO Don não solta os pulsos. Sobe pelo corpo dela de novo, devagar, até o rosto, e com o joelho abre as coxas longas de dançarina. Ela abre sozinha o resto, os calcanhares escorregando no lençol para os lados.\n\n— Aura do Soberano — ele diz baixo, contra a boca dela.\n\nNão é a represa do corredor. É um fio. Ele afrouxa a comporta o bastante para a pressão sair e a corta no ar, em volta dela, só dela. O dossel nem se mexe. A cortina da janela fica quieta. Mas na cama o ar fica pesado como água funda, e a Vivienne afunda no colchão como se o peso de um mar inteiro tivesse descido em cima do peito dela.\n\nEla perde o fôlego. Os olhos verdes se arregalam, a boca abre sem som, e o corpo inteiro se arrepia de uma vez, da nuca aos dedos dos pés. As sardas do colo somem debaixo da pele vermelha. Os bicos escuros se apertam até doer.\n\n— Isso… — sai num fio de voz. — Isso, Alteza. Assim.\n\nEle entra nela assim, com a aura em cima, devagar e até o fim.\n\nEla está molhada e quente, e aperta. O quadril dela sobe sozinho para encontrar o dele, e o som que sai da garganta não tem palavra nenhuma: é longo, rouco, e quebra no meio. Os dedos se abrem e fecham dentro da mão dele, procurando o aperto, achando.\n\nEle se mexe. Fundo, sem pressa, o peso da aura no ritmo do corpo dele, e a Vivienne para de conduzir qualquer coisa. Não mexe o quadril para guiar, não aperta as coxas para apressar. Só recebe. Os olhos não saem do rosto dele.\n\n— Não para. — A voz quebra. — Eu… olha para mim. Olha.\n\nEla ri. Rouca, curta, do fundo do peito, um riso que vira outra coisa no meio. O ventre sardento treme debaixo dele, as coxas fecham em volta da cintura dele, e ela chega com os olhos abertos, presa na mão dele e debaixo do peso da aura, a boca aberta e sem ar. Aperta tanto por dentro que ele sente cada pulso dela.\n\nEle não para.\n\n— Ah… de novo… — Ela engole o ar, e o ar não chega. — Vai vir de novo, Alteza, já está…\n\nVem. Mais rápido que a primeira, e mais funda: as costas arqueiam inteiras para cima, o cabelo ruivo se embola no travesseiro azul, os pés se esticam no lençol. Dessa vez ela não ri antes. Ri depois, quando consegue, tremendo, um riso que é quase choro, e encosta a testa no braço dele que segura os pulsos.\n\nEla abre os olhos de novo, molhados nos cantos, e puxa os pulsos uma vez dentro da mão dele, para sentir o aperto.\n\n— Mais — diz, sem voz quase. — Mais da aura. Até eu não lembrar o meu nome. — O quadril dela sobe outra vez para encontrar o dele. — E não me pergunte nada, Alteza. Manda.\n\n1. Soltar mais um fio da aura sobre ela e não parar até ela perder a conta.\n2. Virá-la de bruços no lençol azul, sem soltar os pulsos, e continuar assim, com a aura em cima.\n3. Recolher a aura de uma vez e terminar dentro dela, olhando para ela, como ela gosta.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 112,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1005,
+    "label": "K450 Primavera 9, 16:45"
+  },
+  "assigned": {
+    "events": [
+      "E000172"
+    ],
+    "knowledge": [
+      "K0598",
+      "K0599",
+      "K0600",
+      "K0601"
+    ],
+    "facts": [
+      "F0033"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T15:17:43+00:00",
+  "seal": "7ffb4bbb64c3bc39e9115969c789253c212becef05159362a897391de4c26f59"
+}

@@ -1,0 +1,150 @@
+{
+  "turn": "T000126",
+  "session": "S0002",
+  "base_revision": 121,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1210
+  },
+  "player_input": "Devolver o beijo dela e dizer que gosta de mulheres carinhosas e que tenha obsessão por ele. Continuar no peito dela, mas descer pelo ventre dela com a boca e fazer com a boca em baixo, fazendo oral e olhando nos olhos, e dizer que gosta principalmente quando a mulher consegue ter vários orgasmos com ele. E isso Don realmente gosta disso em Clara e ela sente",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don devolve o beijo, diz que gosta de mulheres carinhosas e obcecadas por ele; desce do peito ao ventre e faz oral olhando nos olhos dela, dizendo que gosta quando a mulher tem vários orgasmos com ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela diz que já tem obsessão desde o inverno, quando acendia a vela no quarto vazio dele; chega mais duas vezes com a boca dele embaixo, sentindo que ele gosta dela assim; fica devotada; pede que ele diga o que quer e diz que é dele",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Conta que já tem obsessão por ele desde o inverno; chega mais duas vezes com a boca dele, de olhos nele; sente que ele gosta dela assim e se entrega: diz que é dele e pede que ele diga o que quer",
+      "uses_knowledge": [
+        "K0644",
+        "K0236"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "quatro vezes, devotada; sente que ele gosta dela assim; esperando a palavra dele, dela inteira"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "ela sente que ele gosta dela como ela é e se diz dele"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000126",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "ele a viu, perguntou como ela é e gosta dela assim; o que ela esperava desde o inverno"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, e só com ele, não espera ser chamada: escolhe onde vai estar quando ele passar, leva o vinho da noite ao quarto dele de camisola fina, põe a vela onde ele vai olhar, deixa o xale cair devagar e fica até ele dizer o que quer. Obcecada por ele desde o inverno, quando acendia a vela no quarto vazio dele; desde a primeira noite, se diz dele. Fala pouco: mostra, e chega perto. Com todos os outros, a criada calada de sempre.",
+      "reason": "a obsessão que ela mesma contou (K0236)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don devolve o beijo da Clara e diz que gosta de mulheres carinhosas e obcecadas por ele. Ela diz que já tem, desde o inverno, e que acendia a vela no quarto dele antes de ele chegar. Ele desce do peito ao ventre e faz oral nela olhando nos olhos, dizendo que gosta principalmente quando a mulher tem vários orgasmos com ele; ela sente que ele gosta dela assim e chega mais duas vezes, dizendo o nome dele; depois o puxa, beija, pede que ele diga o que quer e diz que é dele",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Fazê-la dele agora, devagar, à luz da vela, olhando nos olhos.",
+      "Voltar com a boca para baixo e ver quantas mais ela aguenta antes.",
+      "Deixar que ela conduza, sentada sobre ele, para ele vê-la inteira à luz.",
+      "Dizer em voz alta o que ele quer dela, palavra por palavra, antes de fazer."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, noite · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don devolve o beijo. Devagar, do jeito que ela deu, a boca pequena dela aprendendo a dele no meio do beijo.\n\n— Eu gosto de mulheres carinhosas — diz, contra a boca dela. — E que tenham obsessão por mim.\n\nA Clara fica parada um instante, os olhos castanho-claros muito perto dos dele.\n\n— Já tenho — sussurra. — Desde o inverno. Acendia a vela no quarto do senhor antes de o senhor chegar. — O rubor sobe de novo. — Pra quando o senhor chegasse.\n\nEle volta ao peito dela. A boca encontra o bico ainda sensível, e ela geme na hora, arqueando, as mãos de novo no cabelo dele. Depois ele desce. Beija a parte de baixo dos seios, onde a pele é mais fina e as veias azuis aparecem, e segue pelo ventre côncavo, que treme sob a boca dele, beijo a beijo, até a linha dos pelos claros.\n\nEla entende para onde ele vai e prende a respiração. As coxas finas se fecham um instante, por puro reflexo, e depois se abrem sozinhas para ele.\n\nO Don levanta os olhos e encontra os dela antes de pôr a boca embaixo.\n\nEla está molhada, quente, inchada dos dois de antes. Na primeira passada da língua, a Clara solta um som que nunca deixou ninguém ouvir e agarra o lençol com as duas mãos. Ele vai devagar, sem pressa, e não tira os olhos dela. Ela também não tira os dela: de cotovelos na cama, o peito pesado subindo e descendo, olha ele olhando para ela, à luz da vela que ela mesma pôs na cabeceira.\n\n— Gosto principalmente — diz o Don, a boca ainda nela — quando a mulher consegue ter vários orgasmos comigo.\n\nE gosta mesmo, disso, dela. Ela sente. Sente no jeito como ele a segura pelos quadris, sem pressa de terminar, e no olhar que não sai do rosto dela. Isso faz mais que a língua.\n\nA terceira vem quase de uma vez, com as coxas apertando a cabeça dele e o nome dele saindo inteiro, alto, sem ela conseguir abafar. Ele não para. A quarta vem em seguida, mais funda, o ventre se contraindo em ondas, os bicos duros apontando para o teto, a pele translúcida vermelha do pescoço até o meio da barriga. Depois dessa, ela chora sem som e ri ao mesmo tempo, e as mãos vêm buscar o rosto dele.\n\n— Vários — sussurra, sem fôlego. — Pro senhor.\n\n🤝 Clara: amistosa → devotada\n\nEla o puxa para cima, para junto dela, e segura o rosto dele entre as mãos pequenas, os polegares na bochecha dele. Beija devagar a boca que acabou de estar nela, sem nojo nenhum, carinhosa, os olhos nos dele.\n\n— Agora o senhor diz o que quer — pede, num fio de voz. Os quadris dela sobem contra ele outra vez, procurando. — Eu sou sua.\n\n1. Fazê-la dele agora, devagar, à luz da vela, olhando nos olhos.\n2. Voltar com a boca para baixo e ver quantas mais ela aguenta antes.\n3. Deixar que ela conduza, sentada sobre ele, para ele vê-la inteira à luz.\n4. Dizer em voz alta o que ele quer dela, palavra por palavra, antes de fazer.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_clara"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 122,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1235,
+    "label": "K450 Primavera 9, 20:35"
+  },
+  "assigned": {
+    "events": [
+      "E000187"
+    ],
+    "knowledge": [
+      "K0645",
+      "K0646"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T21:09:45+00:00",
+  "seal": "5984d77d5a3bc6effe2fda08517fe443aa1329909acd805a7b4057324abba881"
+}

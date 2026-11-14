@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "Segurar as terras e mandar as espadas quando a irmã pedir"
+    "mandar as espadas quando o sobrinho ou a irmã pedirem"
   ],
-  "mood": "as terras quietas, a irmã longe",
+  "mood": "a carta a caminho de Ars; o filho perto do sobrinho",
   "trajectory": {
     "procura": "notícia da irmã e dos filhos",
     "evita": "ir a Ars sem ser chamado",
@@ -29,5 +29,10 @@
   },
   "static_decisions": 0,
   "wants_checked": 162008,
-  "last_appearance_turn": "T000093"
+  "last_appearance_turn": "T000093",
+  "last_decision": {
+    "turn": "T000128",
+    "decision": "Escreve ao filho por um cavaleiro da casa: que jure ao primo diante da corte se o príncipe quiser, e que as espadas Bluewolf vão aonde o príncipe pedir",
+    "uses_knowledge": []
+  }
 }

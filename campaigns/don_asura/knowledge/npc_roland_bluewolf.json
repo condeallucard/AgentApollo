@@ -24,6 +24,25 @@
         "turn": "T000094",
         "reason": "retcon:o beat do T000093 não aconteceu"
       }
+    },
+    {
+      "belief": "Nas terras do norte, o Lorde Roland Bluewolf, sem notícia do filho desde que ele foi a Ars, escreve ao Erik pela mão de um cavaleiro da casa: que jure ao primo diante da corte se o príncipe o quiser, e que a casa manda as espadas que o príncipe pedir",
+      "about": [
+        "npc_roland_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000190",
+      "confidence": "high",
+      "id": "K0651",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
     }
   ]
 }

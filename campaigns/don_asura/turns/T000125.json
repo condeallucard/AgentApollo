@@ -1,0 +1,140 @@
+{
+  "turn": "T000125",
+  "session": "S0002",
+  "base_revision": 120,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1190
+  },
+  "player_input": "Opção 3: Levá-la para a cama e descobrir com ela, devagar, o que ninguém nunca viu. — Levá-la para a cama e descobrir com ela, devagar, o que ninguém nunca viu. Vamos descobrir juntos então, dizem que as mais carinhosas e exibicionistas viram as mais obcecadas, isso eu gosto. Tomara que você consiga ter vários para mim. Porque agora você não vai imaginar vai ser realidade. E então chupar os peitos dela e ver se ela chega só com isso. Serve pro Mestre atualizar a ficha dela.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don leva a Clara para a cama, promete descobrir com ela o que ninguém viu, e chupa os seios dela para ver se ela chega só com isso"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela põe a vela na cabeceira antes de deitar; chega duas vezes só com a boca e a mão dele no peito, dizendo o nome dele; chora e ri, beija o rosto dele, carinhosa; os quadris procuram por ele; pede que ele não pare de olhar",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Põe a vela onde ele a vê na cama; chega duas vezes só pelo peito, com o nome dele; depois fica carinhosa: segura o rosto dele, beija a boca, a testa; os quadris procuram por ele e ela pede que ele não pare de olhar",
+      "uses_knowledge": [
+        "K0642"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "duas vezes só pelo peito; chorando e rindo, de olhos nele; o corpo pedindo mais",
+        "trajectory": {
+          "procura": "o olhar do príncipe e as noites dele: a vela posta onde ele a vê, na cama dele",
+          "evita": "ser vista por outro que não ele",
+          "oferece": "o vinho da noite, as velas, o corpo que ele descobriu e o carinho que ela nunca deu a ninguém"
+        }
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.intimate",
+      "value": "Quer ser olhada antes de ser tocada: tira a roupa devagar na luz que ela escolhe, põe a vela onde ele a vê e só se entrega depois que ele diz o que quer. Nunca esteve com homem nem foi vista nua até o príncipe (dia 9 da primavera de K450). O peito é o que mais sente: o olhar dele a leva à beira, a boca dele no peito a faz chegar, mais de uma vez seguida, dizendo o nome dele. Depois de chegar, fica carinhosa: segura o rosto dele, beija devagar, chora e ri junto, e pede que ele não pare de olhar",
+      "reason": "o jogador pediu a ficha atualizada; o que ela mostrou na primeira noite"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.personality",
+      "value": "Silenciosa e exibicionista; não diz nada, mostra: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar. A sós com o príncipe, carinhosa como nunca pôde ser com ninguém",
+      "reason": "o jogador pediu a ficha atualizada; o carinho que ela mostrou"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don leva a Clara no colo para a cama e diz que vão descobrir juntos, que as carinhosas e exibicionistas viram as mais obcecadas, que espera que ela tenha vários para ele e que agora vai ser realidade. Ela põe a vela na cabeceira e deita. Ele chupa os seios dela; ela chega duas vezes só com isso, dizendo o nome dele; depois beija o rosto dele, chorando e rindo, diz que era verdade e não imaginação, os quadris procurando por ele, e pede que ele não pare de olhar",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Continuar no peito dela e ver quantas ela aguenta.",
+      "Descer pelo ventre dela com a boca, devagar, olhando nos olhos.",
+      "Deitar sobre ela e fazê-la dele, devagar, à luz da vela, olhando nos olhos.",
+      "Perguntar o que ela quer agora, já que nunca ninguém perguntou."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, noite · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don a pega no colo. Ela não pesa quase nada; o corpo miúdo cabe inteiro nos braços dele, e o peito pesado se aperta contra o dele. A Clara solta um som pequeno, de susto e de outra coisa, e passa os braços pelo pescoço dele.\n\n— Vamos descobrir juntos, então — diz o Don, perto do ouvido dela. — Dizem que as mais carinhosas e exibicionistas viram as mais obcecadas. Isso eu gosto. Tomara que você consiga ter vários para mim. Porque agora você não vai imaginar. Vai ser realidade.\n\nEla esconde o rosto no pescoço dele um instante. Quando levanta, os olhos estão molhados e brilhando.\n\nNa cama, ela não deixa que ele a deite antes de estender o braço: pega a vela da mesa e a põe na cabeceira, onde a luz cai em cheio sobre ela. Só então deita, o cabelo claro espalhado no travesseiro, a pele quase sem cor contra o linho escuro dos lençóis, os seios largos escorrendo pesados para os lados do tronco estreito, as veias azuis finas aparecendo sob a pele clara do peito, o ventre liso e fundo, os pelos castanho-claros, ralos, brilhando à vela entre as coxas.\n\nO Don desce a boca no peito dela.\n\nEle começa pela pele em volta, devagar, beijando a parte de baixo, onde o peso faz dobra, subindo pela curva até a aréola larga e pálida. A Clara prende a respiração. Quando a boca dele fecha no bico, grosso e duro, e chupa, ela arqueia inteira na cama, as mãos voando para o cabelo dele.\n\n— Alteza…\n\nEle passa para o outro, a mão ficando no primeiro, o polegar rodando onde a boca estava. Ela começa a tremer. As coxas se apertam e se abrem e se apertam de novo, o ventre côncavo se contrai em ondas, a respiração vira um gemido baixo e contínuo. Os olhos não saem dele, nem quando ficam desfocados.\n\nEle chupa mais forte. Ela vem assim, só com isso: o corpo inteiro se fecha num espasmo, os dedos agarrados ao cabelo dele, um grito curto que ela mesma abafa mordendo o lábio, e o rubor que se espalha de uma vez do pescoço até o ventre, visível como uma maré na pele translúcida.\n\nEle não para. Ela mal começa a respirar e a segunda vem por cima da primeira, mais funda, mais longa, com o nome dele no meio, quebrado:\n\n— Don… Don…\n\nQuando ele levanta o rosto, ela está ofegante e chorando um pouco, rindo junto, com as mãos segurando o rosto dele, os polegares na bochecha dele, como quem segura uma coisa que pode sumir. Ela o puxa e beija o canto da boca dele, depois a testa, depois a boca de novo, devagar, carinhosa, sem saber direito como se faz e fazendo assim mesmo.\n\n— Era verdade — sussurra. — Não era imaginação.\n\nOs quadris dela sobem sozinhos contra ele, procurando, e ela não os segura.\n\n— Não para de olhar — pede. — Por favor.\n\n1. Continuar no peito dela e ver quantas ela aguenta.\n2. Descer pelo ventre dela com a boca, devagar, olhando nos olhos.\n3. Deitar sobre ela e fazê-la dele, devagar, à luz da vela, olhando nos olhos.\n4. Perguntar o que ela quer agora, já que nunca ninguém perguntou.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_clara"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars onde a lei proíbe a escravidão: o traficante escondido, a carroça fechada que passa de noite? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 121,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1210,
+    "label": "K450 Primavera 9, 20:10"
+  },
+  "assigned": {
+    "events": [
+      "E000186"
+    ],
+    "knowledge": [
+      "K0643",
+      "K0644"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T20:57:21+00:00",
+  "seal": "78649928df18470a54b84742f73a895460d520cade31abc674abf37cd5102bba"
+}

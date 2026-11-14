@@ -3,8 +3,8 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
-      "attitude": "friendly",
+      "bond": 1,
+      "attitude": "devoted",
       "romance": false,
       "wants": "O príncipe",
       "wound": "",
@@ -26,6 +26,20 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
+        },
+        {
+          "turn": "T000123",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "ele a chamou para junto e perguntou do que ela gosta: notou o que ninguém nota"
+        },
+        {
+          "turn": "T000126",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "ele a viu, perguntou como ela é e gosta dela assim; o que ela esperava desde o inverno"
         }
       ]
     }

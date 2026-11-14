@@ -1123,6 +1123,65 @@
         "day": 162008,
         "turn": "T000111"
       }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Mila recebe o Don com a Vivienne de uniforme de criada; diz que a ala está em ordem, que a moça dorme com as criadas e começa com ela amanhã antes do sino, e que amanhã cedo quem acorda o príncipe é ela. A Vivienne faz reverência de criada e vai para o corredor de serviço",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000182",
+      "confidence": "high",
+      "id": "K0634",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
+    },
+    {
+      "belief": "A Vivienne Redbat chegou à ala dizendo que o príncipe a fez criada da casa; a Mila deu a ela o uniforme",
+      "about": [
+        "npc_vivienne_redbat"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_vivienne_redbat",
+      "id": "K0638",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
+    },
+    {
+      "belief": "Antes do sino, a Mila entra no quarto do príncipe com uma lamparina, vê a Clara dormindo no peito dele e põe a luz longe dela; de cabelo solto, ajoelha na beira da cama, cheira o pescoço dele, abre o uniforme até a cintura e mostra o peito a ele, põe a mão no peito dele e pergunta, baixinho, como ele quer ser acordado",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000193",
+      "confidence": "high",
+      "id": "K0658",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }

@@ -110,6 +110,25 @@
         "day": 162008,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "Na noite do dia 8, na ala da rainha, a Ingrid, dama de companhia da tia, passou a noite com o primo; as criadas da ala ouviram pela porta e contaram de manhã",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:as criadas da ala da rainha",
+      "id": "K0601",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000116"
+      }
     }
   ]
 }

@@ -1,0 +1,272 @@
+{
+  "turn": "T000119",
+  "session": "S0002",
+  "base_revision": 114,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1075
+  },
+  "player_input": "Don faz com as duas, satisfaz as duas e termina como elas gostam, igual da última vez. Depois Don sai e vai até o gabinete do Rei.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don termina o banho com a Nora e a Flora, satisfaz as duas e termina na água entre elas, como da outra vez; depois vai ao gabinete do rei."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O rei está no gabinete dele no começo da noite do dia 9, quando o Don chega?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o rei passou o dia no gabinete (F0031), guardou as folhas na gaveta do sinete e chamou o Gustav ali à tarde; é a hora do jantar, que ele pode tomar fora",
+      "roll": 2,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000087"
+    }
+  ],
+  "resolution": "Sem dado na cena íntima. Turno composto. Fora de cena, à tarde (o plano do rei, T000109): o rei ouve o Gustav a sós sem mostrar as folhas; o Gustav nega mandar na Igreja e sorri; o rei diz que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa e que perguntará ao Gustav primeiro; o Gustav sai sabendo que o pai sabe, sem saber como. Oráculo (provável, d100 2, SIM excepcional): o rei está no gabinete, e o mais é que espera o Don, de porta aberta, as três folhas na mesa e o jantar intocado. O rei conta tudo de uma vez e pergunta o que o filho quer que ele faça com as folhas. Quadro de fundo do preconceito de raça: a lousa da loja de panos (F0022).",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "À tarde, ouve o Gustav a sós sem mostrar as folhas nem dizer como sabe; pergunta o que ele acha de a Igreja querer saber de quem é a Voz e o avisa: quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa, e ele pergunta ao Gustav primeiro. De noite, espera o filho de porta aberta com as folhas na mesa e conta tudo de uma vez: o que perguntou, que o Gustav mentiu inteiro, que a Cassandra vai procurar quem falou e vai olhar primeiro para a sobrinha. Guarda as folhas sem queimar nem mostrar, e pergunta ao filho o que ele quer que faça com elas.",
+      "uses_knowledge": [
+        "K0571",
+        "K0536"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o Gustav avisado e mentindo; o herdeiro diante dele, e a pergunta é do herdeiro",
+        "intentions": [
+          "ouvir o que o filho quer fazer com as folhas",
+          "segurar as grandes casas em equilíbrio até o verão",
+          "perguntar ao Gustav primeiro se um padre falar da Voz"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Diante do pai, a sós, nega mandar em padre nenhum: diz que a Igreja pergunta o que quiser e que ele, como filho e súdito, só pode rezar para a resposta ser boa, e sorri no fim. Sai sabendo que o pai sabe da Igreja, sem saber como, e vai aos aposentos da mãe.",
+      "uses_knowledge": [
+        "K0559"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "o pai sabe da Igreja e ninguém disse como",
+        "intentions": [
+          "achar quem falou ao pai",
+          "contar à mãe que o pai sabe",
+          "a Igreja como mão de fora, agora com mais cuidado"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Chega a segunda, alta, e chama a Flora para a água, rindo; fica encostada na borda olhando, contente. Depois balança a chave no ar e diz que da próxima vez quem chama é ela e que a água vai estar quente; veste o príncipe com a touca torta.",
+      "uses_knowledge": [
+        "K0614"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2",
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "duas vezes e a Flora olhando; a próxima quem chama é ela",
+        "intentions": [
+          "da próxima vez quem chama é ela",
+          "a água quente amanhã"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Espera o olhar dele com fome antes de se mexer; tira a camisa sem se cobrir, põe as mãos dele onde quer, monta e chega quase sem voz, olhando para ele. Depois encosta a testa no ombro dele e não diz nada; enxuga-o com a toalha aquecida no corpo dela, sem pressa de terminar.",
+      "uses_knowledge": [
+        "K0615"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "olhada com fome de novo; não foi a última vez",
+        "intentions": [
+          "ser desejada de novo, sem esperar",
+          "não ser a última vez"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "da Ala do Herdeiro ao gabinete do rei (T000119)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O rei está no gabinete dele no começo da noite do dia 9, quando o Don chega? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À tarde, no gabinete, a sós, o rei pergunta ao Príncipe Gustav o que ele acha de a Igreja querer saber de quem é a Voz, sem mostrar as folhas nem dizer como sabe. O Gustav diz que não manda em padre nenhum e que, como filho e súdito, só pode rezar para a resposta ser boa, e sorri. O rei diz que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa; que se um padre de Ars abrir a boca sobre isso, ele pergunta quem o mandou, e pergunta ao Gustav primeiro. O Gustav sai.",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na tina de cobre, a Nora chega a segunda vez, alta, e chama a Flora; a Flora espera o olhar dele com fome, tira a camisa, põe as mãos dele onde quer, monta e chega quase sem voz, olhando para ele. Ele termina na água, entre as duas, como da outra vez. A Nora diz que da próxima vez quem chama é ela e que a água vai estar quente. A Flora o enxuga com a toalha aquecida no corpo dela; a Nora o veste.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No começo da noite, o Don chega ao gabinete do rei. A porta está aberta; o rei o espera com as três folhas da transcrição na mesa e o jantar intocado, e manda fechar a porta. Conta que chamou o Gustav sozinho à tarde, sem mostrar as folhas nem dizer como sabe; que o Gustav disse que não manda em padre nenhum, respondeu bem, sorriu e mentiu inteiro; que disse ao Gustav que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa e que perguntará a ele primeiro. Diz que o Gustav saiu sabendo que o pai sabe, sem saber como; que a mãe dele vai passar a noite procurando quem falou e vai olhar primeiro para a sobrinha, que está na ala do Don. As folhas ficam na gaveta do sinete, sem queimar e sem mostrar a ninguém por ora. Pergunta ao filho o que ele quer que faça com elas.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ],
+    "situation": "Começo da noite do dia 9, gabinete do rei, porta fechada. O rei contou que ouviu o Gustav a sós (negou e mentiu bem; o rei o avisou de que pergunta a ele primeiro se a Igreja falar da Voz); as três folhas na mesa, a gaveta do sinete aberta. Ele pergunta ao Don o que quer que faça com elas.",
+    "last_image": "As três folhas alinhadas na mesa de carvalho, a mão da cicatriz do rei cruzada por cima da outra, o jantar intocado e o pêndulo batendo."
+  },
+  "menu": {
+    "options": [
+      "— Nada por ora. Deixa o Gustav suar e a Cassandra procurar. Quero ver quem ela vai procurar.",
+      "Pedir ao rei o Gustav diante dos dois, agora, aqui no gabinete, e fazê-lo repetir na cara do Don que não manda em padre nenhum, com o Sábio lendo cada batida do coração dele.",
+      "Dizer ao rei que a Vivienne está sob a proteção dele e que quem tocar nela responde ao herdeiro, e mandar a guarda da ala dobrar esta noite.",
+      "Ir dali mesmo aos aposentos da Cassandra, sem convite, e dizer na cara dela que foi ele quem ouviu."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, sala de banho → Palácio de Prata, gabinete do rei · 🕰️ Dia 9 da primavera de K450, começo da noite · 📅 O Erik nos jardins em terraço (amanhã, manhã)\n\nA caldeira estala do outro lado da parede, e a água da tina ainda fumega, mais baixa do que antes, porque metade dela já está espalhada na pedra.\n\nA Nora não sai de cima dele. Volta a mandar como se nunca tivesse parado: as mãos nos ombros dele, o ritmo dela, a risada curta a cada vez que a água bate na borda de cobre. Molhada, a pele dela é de dois tons, vermelha do sol de aldeia até os cotovelos e branca de leite do colo para baixo, e o ventre redondo sobe e desce contra a dele a cada fôlego; os pelos acobreados, cheios, ficam escuros na água.\n\n— Não mexe, meu príncipe. — Ela morde o lábio. — Eu sei o caminho.\n\nA segunda vem mais alta que a primeira. Ela joga a cabeça para trás, o cabelo acobreado molhado batendo nas costas, e o grito enche a sala de azulejos. Ela treme inteira em cima dele, rindo no meio do tremor. Quando para, encosta a testa na dele um instante, ofegante, e a ternura passa por ela rápida e quieta, como sempre.\n\nDepois ri de novo, desce dele para o lado da tina e estende a mão para fora.\n\n— Vem, Flora. — A voz ainda está rouca. — Ele está olhando para você desde que você levantou.\n\nA Flora não pega a mão da Nora. Fica ali de pé, alta, olhando para ele de cima, e espera o olhar dele subir pelo linho molhado até o rosto dela. Quando ele sobe com fome, ela solta a respiração devagar. Puxa a camisa de linho pela cabeça e a deixa cair na pedra, sem se cobrir.\n\nA lamparina pega nela de lado e desenha o corpo inteiro em ouro e sombra: os ossos longos da clavícula, as sardas antigas, castanho-claras, espalhadas pelos ombros, a pele fina do colo marcada pelos anos, que ela não esconde. Embaixo do umbigo o ventre cede um pouco, macio, e mais abaixo os pelos louro-escuros, riscados de prata, escurecem com o vapor. O peito solto pende pesado sobre as costelas estreitas e balança quando ela respira, e os bicos claros já se esticaram duros só com o olhar dele, a pele em volta encolhida e franzida.\n\nEla entra na tina, devagar, e a água sobe de novo pela borda. Não pede licença. Pega as duas mãos dele e as põe onde quer: uma no quadril dela, a outra no peito, embaixo do seio pesado, para ele sentir o peso. Depois monta, e desce nele até o fim, de olhos abertos nos dele.\n\nA voz grave falha logo no começo. Ela quase não faz som: a respiração curta, o aro de ferro frio no dedo dela apertando o ombro dele, os quadris estreitos se mexendo devagar e depois menos devagar. A Nora, encostada na borda ao lado, não desvia os olhos e ri baixinho, contente de ver.\n\n— Mais — a Flora diz, e é quase sem voz. — Mais, Alteza…\n\nEle dá mais. Ela se inclina sobre ele, o peito caindo contra o rosto dele, e a voz some de vez. Ela chega assim, muda, a boca aberta, o corpo comprido tremendo inteiro, os dedos cravados nos ombros dele. Não fecha os olhos. Fica olhando para ele enquanto passa.\n\nEle termina na água, entre as duas, com a Flora ainda em cima e a Nora encostada no ombro dele, como da outra vez.\n\nPor um tempo ninguém fala. Só a caldeira estala do outro lado da parede, e a água pinga da borda de cobre na pedra.\n\nA Flora é a primeira a se mexer. Não sai de perto. Encosta a testa no ombro dele e fica ali, olhando para o rosto dele de baixo, sem dizer nada.\n\nA Nora ri, curta, e volta a mandar.\n\n— Da próxima vez quem chama sou eu, meu príncipe. — Ela tira a chave do decote molhado e a balança no ar. — E a água vai estar quente.\n\n---\n\nA Flora o enxuga com a toalha aquecida contra o próprio corpo, devagar, sem pressa de terminar. A Nora o veste, rindo, com a touca torta de novo na cabeça. A porta da sala de banho se abre, e o corredor da ala está fresco depois do vapor.\n\nO Don sai da ala pelo corredor leste e desce para a galeria. As lamparinas já estão acesas na pedra, e lá fora a noite fechou sobre Ars. Pela janela comprida da galeria, a rua embaixo da Ala do Herdeiro ainda tem uma loja aberta, a de panos, com a lousa na porta à luz de uma tocha: dois preços para o mesmo pano, um deles riscado e reescrito em dobro, e embaixo, em letra menor, que mestiço de demônio paga o de cima.\n\nA galeria acaba na ala do rei. Os guardas da porta do corredor se endireitam quando ele aparece e não perguntam nada. Uma criada com uma bandeja de pão e vinho para no meio do caminho e encosta na parede para ele passar.\n\n🔮 O rei está no gabinete dele no começo da noite do dia 9, quando o Don chega? · provável (70%) · d100 2 · SIM (excepcional): está, e espera por ele.\n\nA porta do gabinete está aberta.\n\nLá dentro, o pêndulo bate devagar. O rei Aldric está sentado atrás da mesa de carvalho, à luz de dois candelabros, e a bandeja de jantar ao lado dele está intocada. Na mesa, na frente dele, estão as três folhas da transcrição, alinhadas, com a letra do Don. A gaveta do sinete está aberta.\n\nEle ergue os olhos âmbar-dourados quando o filho entra. Não se levanta e não manda fechar a porta.\n\n— Eu sabia que você vinha hoje. — A voz é baixa e lenta. — Fecha a porta.\n\nO Don a fecha. O rei espera o trinco bater.\n\n— Chamei o Gustav à tarde. Sozinho. — Ele põe dois dedos em cima da folha do meio. — Não mostrei isto. Não disse como eu sei. Perguntei o que ele acha de a Igreja querer saber de quem é a Voz.\n\nO pêndulo bate duas vezes.\n\n— Ele disse que não manda em padre nenhum. Que a Igreja pergunta o que quiser, e que ele, como filho e súdito, só pode rezar para a resposta ser boa. — A boca fina quase não se mexe. — Respondeu bem. Sorriu no fim. Mentiu inteiro.\n\nEle afasta a mão da folha.\n\n— Eu disse a ele o que vou dizer a qualquer um. Quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa. Se um padre de Ars abrir a boca sobre isso, eu pergunto quem o mandou. E vou perguntar ao Gustav primeiro.\n\nEle se recosta na cadeira e cruza as mãos em cima da mesa, a mão da cicatriz por cima.\n\n— Ele saiu daqui sabendo que eu sei. Não sabe como. — Os olhos não saem do filho. — A mãe dele vai passar a noite procurando quem falou. Vai olhar para a sobrinha primeiro, e a sobrinha está na sua ala.\n\nO pêndulo bate.\n\n— As folhas ficam comigo, na gaveta do sinete. Não vou queimar e não vou mostrar a ninguém, por ora. — Ele espera um instante. — Agora me diz o que você quer que eu faça com elas.\n\n1. — Nada por ora. Deixa o Gustav suar e a Cassandra procurar. Quero ver quem ela vai procurar.\n2. Pedir ao rei o Gustav diante dos dois, agora, aqui no gabinete, e fazê-lo repetir na cara do Don que não manda em padre nenhum, com o Sábio lendo cada batida do coração dele.\n3. Dizer ao rei que a Vivienne está sob a proteção dele e que quem tocar nela responde ao herdeiro, e mandar a guarda da ala dobrar esta noite.\n4. Ir dali mesmo aos aposentos da Cassandra, sem convite, e dizer na cara dela que foi ele quem ouviu.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "skip_requested": "Don faz com as duas, satisfaz as duas e termina como elas gostam, igual da última vez. Depois Don sai e vai até o gabinete do Rei.",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 30 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o poder acima da lei: a carruagem do nobre que atropela e não para, o castigo no pelourinho sem julgamento, o coletor que leva a semente junto com o imposto? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 115,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1125,
+    "label": "K450 Primavera 9, 18:45"
+  },
+  "assigned": {
+    "events": [
+      "E000177",
+      "E000178",
+      "E000179"
+    ],
+    "knowledge": [
+      "K0617",
+      "K0618",
+      "K0619",
+      "K0620",
+      "K0621",
+      "K0622",
+      "K0623",
+      "K0624",
+      "K0625"
+    ],
+    "facts": [
+      "F0035"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T16:45:53+00:00",
+  "seal": "a12dccbe070bd847ae60a6726de0715262dd55a7a15bc5258808eef4cbc9d2cb"
+}

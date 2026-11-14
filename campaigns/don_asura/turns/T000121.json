@@ -1,0 +1,180 @@
+{
+  "turn": "T000121",
+  "session": "S0002",
+  "base_revision": 116,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1140
+  },
+  "player_input": "Sento. À sua direita, à vista. E quem quiser perguntar de quem é a Voz pergunta olhando para mim. Sobre o sangue, enquanto eles não me tocarem e não conspirarem. Porque já está ficando pessoal. Mas vou trazer primeiro para vossa Majestade primeiramente.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don aceita a cadeira à direita no conselho e põe condição ao sangue da Cassandra: enquanto não o tocarem nem conspirarem; promete trazer primeiro ao rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O rei aceita a cadeira e o 'primeiro a mim'; cala sobre o 'enquanto'; guarda as folhas na gaveta do sinete como coisa dele e encerra a audiência",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Aceita a cadeira e o 'primeiro a mim'; não responde ao 'enquanto'; põe o que já foi conspirado na gaveta, como jurisdição dele; encerra a audiência antes que a conversa estrague o ganho",
+      "uses_knowledge": [
+        "K0628",
+        "K0625"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "alívio; a cadeira ganha; o medo sobe com a palavra pessoal",
+        "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Analisa o rei em segundo plano: sem mentira; omissão do 'enquanto'; batimento sobe na palavra pessoal",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0016",
+        "day": 162008,
+        "description": "O rei manda recado à Cassandra pelo secretário, sem as folhas: a Ala do Herdeiro é da Coroa desde amanhã cedo, nada de lá passa pela porta dela; e manda o camareiro pôr a cadeira à direita no lugar ainda esta noite",
+        "status": "pending",
+        "event": {
+          "type": "faction",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_cassandra_redbat"
+          ],
+          "importance": 6
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000121",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho aceitou a cadeira e trazer primeiro a ele; o enquanto deixa o rei reservado, sem subir"
+      },
+      "reason": "revisão de atitude após a cena"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Pela análise do Sábio: o rei aceitou só o 'primeiro a mim', não o 'enquanto'; calou a condição de propósito; o batimento subiu na palavra 'pessoal'",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "npc_grande_sabio"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o Don aceita sentar à direita do rei no conselho de amanhã e diz que deixa o sangue com a Coroa enquanto não o tocarem nem conspirarem, porque ficou pessoal, e que traz primeiro ao rei. O rei diz que conspirar já conspiraram e que isso está na gaveta e é dele; guarda as três folhas na gaveta do sinete; diz que mataram o pai dele porque alguém achou que era pessoal; aceita o 'primeiro a mim, antes da mão'; levanta-se e manda o filho chegar cedo, antes da Igreja",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Voltar à Ala do Herdeiro e passar a noite lá até o conselho.",
+      "Responder ao rei, antes de sair, que o enquanto vale, aceite ele ou não.",
+      "Perguntar ao rei sobre o pai: quem achou que era pessoal.",
+      "A caminho da ala, pedir ao Grande Sábio um plano para o conselho de amanhã com o que já se sabe de cada um."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 9 da primavera de K450, anoitecer · 📅 O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\n— Sento — diz o Don. — À sua direita, à vista. E quem quiser perguntar de quem é a Voz pergunta olhando para mim.\n\nO polegar do rei para no anel.\n\n— Sobre o sangue: enquanto eles não me tocarem e não conspirarem. Porque já está ficando pessoal. — Uma pausa curta. — Mas vou trazer primeiro a Vossa Majestade.\n\nO rei fica um tempo olhando o filho. O pêndulo bate no escuro das estantes, uma vez, outra.\n\n— Senta.\n\nUma volta lenta do anel.\n\n— Conspirar, já conspiraram. Isso está na gaveta. É meu.\n\nEle tira a mão de cima das três folhas e puxa a gaveta do sinete. Guarda as folhas, ajeita a pilha com dois dedos e fecha a gaveta devagar, até o estalo da madeira.\n\n— Pessoal. — O rei deixa a palavra parada no ar. — Foi assim que mataram o meu pai. Alguém achou que era pessoal.\n\n🧠 Informe: o batimento dele sobe uma vez, na palavra pessoal. Volta ao ritmo logo depois.\n\nEle olha o jantar frio na bandeja e volta a olhar o filho.\n\n— Primeiro a mim. Antes da mão. Isso eu aceito.\n\n🧠 Análise concluída: sem mentira. Há uma omissão: ele aceita o primeiro a mim, não o enquanto. A condição ficou sem resposta de propósito. Emoção: alívio, a cadeira está ganha; o medo de sempre por baixo. Intenção imediata: segurar a parte do acordo que ele consegue segurar e tirar o que já foi conspirado do seu gatilho, pondo-o na gaveta, que é dele.\n\nO rei apoia as mãos na mesa de carvalho e se levanta. A cadeira dele raspa a pedra. Em pé, é a audiência que termina.\n\n— Cedo. Chegue antes da Igreja.\n\nDo outro lado da janela, a guarda do pátio já trocou. O corredor da ala do rei espera o Don com as tochas acesas e os dois guardas da porta olhando para frente.\n\n1. Voltar à Ala do Herdeiro e passar a noite lá até o conselho.\n2. Responder ao rei, antes de sair, que o enquanto vale, aceite ele ou não.\n3. Perguntar ao rei sobre o pai: quem achou que era pessoal.\n4. A caminho da ala, pedir ao Grande Sábio um plano para o conselho de amanhã com o que já se sabe de cada um.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "cena fechada no gabinete do rei, a sós; a serviçal de giz cabe quando o Don passar pela cozinha ou pela ala"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [
+      "📅 venceu, com o PC no lugar: O rei manda recado à Cassandra pelo secretário, sem as folhas: a Ala do Herdeiro é da Coroa desde amanhã cedo, nada de lá passa pela porta dela; e manda o camareiro pôr a cadeira à direita no lugar ainda esta noite — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0016 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 23 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 117,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1150,
+    "label": "K450 Primavera 9, 19:10"
+  },
+  "assigned": {
+    "events": [
+      "E000181"
+    ],
+    "knowledge": [
+      "K0630",
+      "K0631",
+      "K0632"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T18:47:39+00:00",
+  "seal": "8531774fb0369101d1cdfeae0a87841e3ee1a35f45643d06220e7f45f200bbfd"
+}

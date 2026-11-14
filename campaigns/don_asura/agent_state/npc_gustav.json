@@ -16,9 +16,11 @@
   ],
   "plan": null,
   "intentions": [
-    "deixar a Igreja perguntar de quem é a Voz"
+    "achar quem falou ao pai",
+    "contar à mãe que o pai sabe",
+    "a Igreja como mão de fora, agora com mais cuidado"
   ],
-  "mood": "a mãe com medo da cova; a Igreja como mão de fora",
+  "mood": "o pai sabe da Igreja e ninguém disse como",
   "trajectory": {
     "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
     "evita": "duelar com o irmão de verdade",
@@ -27,10 +29,10 @@
   "last_appearance_turn": "T000108",
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000108",
-    "decision": "Ouve a mãe, ri baixo, pergunta o que ela disse ao rei; diz que a Vivienne era a única que chegava perto do irmão; e propõe deixar a metade da Igreja que quer saber de quem é a Voz perguntar.",
+    "turn": "T000119",
+    "decision": "Diante do pai, a sós, nega mandar em padre nenhum: diz que a Igreja pergunta o que quiser e que ele, como filho e súdito, só pode rezar para a resposta ser boa, e sorri no fim. Sai sabendo que o pai sabe da Igreja, sem saber como, e vai aos aposentos da mãe.",
     "uses_knowledge": [
-      "K0212"
+      "K0559"
     ]
   },
   "static_decisions": 0,

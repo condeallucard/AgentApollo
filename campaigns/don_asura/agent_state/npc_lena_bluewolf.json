@@ -11,25 +11,26 @@
   "plan": null,
   "intentions": [
     "refazer a coluna da Purplebull como casa sem lado",
-    "ser ouvida de novo quando a corte mexer"
+    "ser ouvida de novo quando a corte mexer",
+    "contar ao primo quem da casa tem a porta dele, quando ele ler as listas"
   ],
-  "mood": "o primo leu as listas antes de falar",
+  "mood": "uma coluna nova na lista: quem da casa tem a porta do primo",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
     "oferece": "as listas das casas e a magia de água"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162012
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000096",
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000096",
-    "decision": "Ouve o primo dizer o que leu, coluna por coluna, sem errar uma. Risca a Purplebull com um traço só. Diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão: quem der ao Darius o que ele quer leva os votos dela. Fica contente e não mostra, além de empurrar os óculos.",
+    "turn": "T000116",
+    "decision": "Sabe pelas criadas da ala da rainha que a Ingrid passou a noite com o primo. Não procura ninguém por isso: anota na lista da casa Bluewolf, ao lado da tia, a dama de companhia que agora tem a porta do herdeiro, e vira a página para a Purplebull.",
     "uses_knowledge": [
-      "K0450"
+      "K0601"
     ]
   }
 }

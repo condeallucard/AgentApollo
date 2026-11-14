@@ -5,30 +5,36 @@
       "id": "G1",
       "text": "O príncipe no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
       "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": "G2",
+      "text": "O príncipe no banho com ela de novo, e desta vez quem chama é ela",
+      "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Levar o príncipe ao banho hoje",
-    "Não perder a vez"
+    "da próxima vez quem chama é ela",
+    "a água quente amanhã"
   ],
-  "mood": "cinco dias, o banho sem vez",
+  "mood": "duas vezes e a Flora olhando; a próxima quem chama é ela",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
     "oferece": "o banho, a roupa de cama e as fofocas da casa"
   },
-  "wants_checked": 162002,
+  "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000058",
-    "decision": "Ouve que ele está ocupado agora. Guarda a água quente, mostra o decote no riso e não segue a espada. Não perde a vez.",
+    "turn": "T000119",
+    "decision": "Chega a segunda, alta, e chama a Flora para a água, rindo; fica encostada na borda olhando, contente. Depois balança a chave no ar e diz que da próxima vez quem chama é ela e que a água vai estar quente; veste o príncipe com a touca torta.",
     "uses_knowledge": [
-      "K0318"
+      "K0614"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000058",
+  "last_appearance_turn": "T000119",
   "next_initiative": {
     "day": 162003
   }

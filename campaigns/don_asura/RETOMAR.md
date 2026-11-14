@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Quarto de dossel azul da Ala do Herdeiro, fim da tarde do dia 9 (sessão S0002 aberta, não fechar). Cena íntima de adultos com a Vivienne em beats (T000112–T000113), sem pular nem cortar antes do limiar; o limite do modelo só no OOC. Menu em aberto no T000113: servir igual, depois de um parágrafo de anteriormente (o Don nu, os pulsos dela presos numa mão dele; ela pediu a aura de novo, com ela deitada e ele dentro dela). Ficha dela: profile.intimate completo (experiente, fingia com os homens da tia, chega rápido e várias vezes quando a seguram, ri antes de gozar; quer dançar nua para ele e a aura) e profile.pc_decides (o círculo interno espera a lealdade provada; ela já é criada da ala, sob a Mila). Hoje: o Don ouviu por Wind Whisper a Cassandra e o Gustav (E000160), deixou a transcrição com o rei (o rei chamou o Gustav a sós), achou cristal-isca na carcaça do dragão (R1) e treinou o Erik uma hora (ele volta amanhã; o Don não ensina a Finta do Céu, só o Deus-Norte da escola). Pendente do apply: 🌑 escravidão (F0023) como quadro de fundo quando couber. /externa <quem>: session external don_asura --with <ids>; na volta com 🔞, session return don_asura antes do menu e revisão da lista.
-- **Escrito em:** 2026-11-14 15:08 UTC
+- **Próximo passo:** Madrugada do dia 10, antes do sino: a Clara dorme nua no peito do Don; a Mila, de cabelo solto e uniforme aberto, ajoelhada na cama, perguntou como ele quer ser acordado. Menu do T000129 em aberto. Pendentes do tick: iniciativas fora de cena de Cordelia, Dora e Solange; recuperação de mana; 🌑 preconceito (F0022); fama do R0008 em Ars. Hoje de manhã: Erik nos jardins, édito, conselho com a cadeira à direita.
+- **Escrito em:** 2026-11-14 21:51 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

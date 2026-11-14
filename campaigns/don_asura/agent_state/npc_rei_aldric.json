@@ -9,33 +9,41 @@
     },
     {
       "id": "G2",
-      "text": "Segurar as grandes casas em equilíbrio",
+      "text": "Segurar as grandes casas em equilíbrio: conter a Redbat sem quebrá-la",
+      "priority": 4,
+      "status": "active"
+    },
+    {
+      "id": "G3",
+      "text": "Conter a Cassandra e o Gustav antes que a Igreja de Milis seja posta para julgar a Voz, e com ela a Coroa",
       "priority": 4,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "ouvir o Príncipe Gustav a sós sobre a Igreja e a Voz, hoje",
-    "segurar as grandes casas em equilíbrio até o verão"
+    "o herdeiro à direita no conselho de amanhã",
+    "o édito das criadas da Ala do Herdeiro amanhã cedo",
+    "chamar o bispo de Ars e vigiar os padres da metade que quer saber da Voz",
+    "as folhas na gaveta do sinete, como corda"
   ],
-  "mood": "o filho ouviu através das paredes e escreveu que a paciência acabou; o outro filho quer a Igreja na Voz",
+  "mood": "alívio; a cadeira ganha; o medo sobe com a palavra pessoal",
   "trajectory": {
-    "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
-    "evita": "escolher lado na sucessão antes da hora",
-    "oferece": "audiência, o conselho e o peso da Coroa"
+    "procura": "atar o herdeiro à Coroa à vista da corte e da Igreja",
+    "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
+    "oferece": "a lei da Coroa sobre o que é do herdeiro (o édito), a cadeira à direita e a gaveta do sinete"
   },
-  "last_appearance_turn": "T000109",
+  "last_appearance_turn": "T000121",
   "wants_checked": 162008,
   "next_initiative": {
-    "day": 162004
+    "day": 162010
   },
   "last_decision": {
-    "turn": "T000109",
-    "decision": "Fora da vista do filho, lê as três folhas inteiras, depois de novo a linha do Gustav sobre deixar a Igreja perguntar de quem é a Voz, e a nota do fim. Não queima nada: guarda as folhas na gaveta do sinete. A Voz que o anunciou é o nome do herdeiro, e quem chama a Igreja para julgá-la chama a Igreja para julgar a Coroa. Manda o guarda da porta buscar o Príncipe Gustav, sozinho, agora.",
+    "turn": "T000121",
+    "decision": "Aceita a cadeira e o 'primeiro a mim'; não responde ao 'enquanto'; põe o que já foi conspirado na gaveta, como jurisdição dele; encerra a audiência antes que a conversa estrague o ganho",
     "uses_knowledge": [
-      "K0550",
-      "K0540"
+      "K0628",
+      "K0625"
     ]
   },
   "static_decisions": 0,
@@ -51,7 +59,8 @@
   "stance_vs_pc": {
     "line": "teme",
     "text": "um filho mais forte que o trono",
-    "turn": "T000109",
+    "turn": "T000121",
     "day": 162008
-  }
+  },
+  "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel"
 }

@@ -1,0 +1,25 @@
+{
+  "holder": "_region_loc_terras_bluewolf",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Na copa do palácio: de manhã, a guarda da porta do rei foi buscar a Consorte Cassandra nos aposentos dela e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_rei_aldric"
+      ],
+      "source": "rumor",
+      "via": "R0009",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0663",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
+    }
+  ]
+}

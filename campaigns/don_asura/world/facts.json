@@ -471,6 +471,50 @@
         "day": 162008,
         "by": "event"
       }
+    },
+    {
+      "id": "F0033",
+      "statement": "No fim da tarde do dia 9, a Aura do Soberano sai de novo, um fio, na Ala do Herdeiro, cortada numa pessoa só; quem sente mana num raio de quilômetros registra o instante e sabe de onde veio",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "aura",
+        "mana"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000116",
+        "day": 162008,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0034",
+      "statement": "A copa do palácio já fala, no começo da noite do dia 9, de como o rei se moveu hoje: a consorte levada pela guarda ao gabinete de manhã e o Príncipe Gustav chamado sozinho à tarde? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000118",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0035",
+      "statement": "O rei está no gabinete dele no começo da noite do dia 9, quando o Don chega? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000119",
+        "day": 162008,
+        "by": "oracle"
+      }
     }
   ]
 }

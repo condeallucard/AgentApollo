@@ -16,25 +16,25 @@
   ],
   "plan": null,
   "intentions": [
-    "pôr a ala em ordem para o príncipe e para quem ele levar"
+    "acordar o príncipe do jeito que ele mandar"
   ],
-  "mood": "contou a frase da consorte; a ruiva que ela não deixou entrar está no gabinete com ele",
+  "mood": "de cabelo solto e o uniforme aberto sobre ele, a Clara dormindo ao lado; esperando a ordem dele",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162007,
+  "wants_checked": 162009,
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000111",
-    "decision": "Espera na porta da ala; diz que a ala está pronta e conta o que não disse de manhã: a consorte disse à sobrinha, na frente dela, que dissesse ao rei que foi ver o primo porque quis. Não responde à Vivienne; abre o gabinete para o príncipe e fica do lado de fora.",
+    "turn": "T000129",
+    "decision": "Entra antes do sino como disse; vê a Clara e não a acorda; solta o cabelo, cheira o pescoço dele, abre o uniforme e mostra o peito; põe a mão nele e pergunta como ele quer ser acordado, para obedecer",
     "uses_knowledge": [
-      "K0533"
+      "K0638"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000111"
+  "last_appearance_turn": "T000129"
 }

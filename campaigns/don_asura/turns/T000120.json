@@ -1,0 +1,383 @@
+{
+  "turn": "T000120",
+  "session": "S0002",
+  "base_revision": 115,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1125
+  },
+  "player_input": "Don fala ao rei: se for a público, como a Cassandra quer, a população pode intervir com a Igreja e virar guerra civil; eles mentem na cara do rei; antes o medo era o Don tomar o trono, agora deve olhar quem quer de verdade. A Vivienne é criada da ala: vestida de criada, ninguém toca; se tocarem, é crime ou pedido de guerra. Pergunta o que o rei quer fazer, já que o esperava. O Grande Sábio analisa em segundo plano. (OOC: rever a ficha do rei; sem viés, o NPC decide.)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz ao rei que, se a coisa for a público, a população pode intervir com a Igreja e virar guerra civil; que eles mentem na cara dele; que agora o rei olhe quem quer de fato tomar o trono; que a Vivienne é criada da ala e quem tocar nela comete crime ou pede guerra; e pergunta o que o rei quer, já que o esperava. O Grande Sábio analisa o rei em segundo plano."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa a sós. A decisão do rei saiu do papel NPC isolado (só a ficha, o que ele sabe e as palavras do Don, sem viés pedido pelo jogador): guarda as folhas como corda e não torna nada público; não prende nem acusa sem sangue; amanhã um édito põe as criadas da Ala do Herdeiro sob a Coroa; pede ao Don a cadeira à direita no conselho de amanhã (a resposta à Igreja sobre a Voz), que o sangue da Cassandra, se tiver de correr, seja derramado pela Coroa, e que o Don traga o que ouvir. Vai mandar vigiar os padres da metade da Igreja que quer saber da Voz e chamar o bispo de Ars. O Grande Sábio, em segundo plano, lê: sem mentira, uma omissão (a cadeira também põe o herdeiro à vista ao lado da Coroa), o batimento sobe uma vez no sangue da Cassandra. Ficha do rei revista, a pedido do jogador, pelo que ele viveu (T000099–T000120).",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Já tinha olhado: um filho que mente sorrindo já escolheu, ele e a mãe. Pesa muito o quem é a ameaça e pouco o quem ele escolhe: não proclama lado, não deserda e não promete o trono. Guarda as folhas na gaveta como corda, porque em público viram a guerra do herdeiro e quebram a Redbat; sem sangue, não prende nem acusa. Leva a linha do filho para dentro da lei: édito amanhã, criada da Ala do Herdeiro sob a Coroa. Pede, sem ordem, porque não tem com que mandar num Rank S: a cadeira à direita no conselho de amanhã, como resposta à Igreja sobre a Voz; que o sangue da Cassandra, se correr, seja derramado pela Coroa; e que o filho traga o que ouvir. Vai mandar vigiar os padres e chamar o bispo de Ars. Pergunta se ele senta amanhã e espera.",
+      "uses_knowledge": [
+        "K0617",
+        "K0625",
+        "K0571",
+        "K0536",
+        "K0544"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1",
+        "G3"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "alívio frio; o medo de sempre, agora dividido em dois lados",
+        "intentions": [
+          "o herdeiro à direita no conselho de amanhã",
+          "o édito das criadas da Ala do Herdeiro amanhã cedo",
+          "chamar o bispo de Ars e vigiar os padres da metade que quer saber da Voz",
+          "as folhas na gaveta do sinete, como corda"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "path": "profile.personality",
+      "value": "Frio, calculista e paciente; vê no filho o dragão de que o reino precisa e tem medo dele na mesma medida; não proclama lado na sucessão, mas já não mede os dois filhos pela mesma régua: o que mentiu sorrindo perdeu a régua; o que trouxe a prova sem sangue ganhou uma cadeira",
+      "reason": "o Gustav mentiu inteiro na cara dele (E000177) e o herdeiro trouxe a prova sem agir sozinho (E000163); revisto a pedido do jogador (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals[id=G2].text",
+      "value": "Segurar as grandes casas em equilíbrio: conter a Redbat sem quebrá-la",
+      "reason": "guarda as folhas justamente para não derrubar a casa (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Conter a Cassandra e o Gustav antes que a Igreja de Milis seja posta para julgar a Voz, e com ela a Coroa",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "o plano de deixar a Igreja perguntar de quem é a Voz é ataque à Coroa, como ele o leu (K0571, T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "atar o herdeiro à Coroa à vista da corte e da Igreja",
+        "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
+        "oferece": "a lei da Coroa sobre o que é do herdeiro (o édito), a cadeira à direita e a gaveta do sinete"
+      },
+      "reason": "a medida do filho já foi tirada duas vezes (T000023, T000100); agora a ameaça é a Redbat (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "o herdeiro contou a verdade da Vivienne, mostrou a força sem sangue e trouxe a prova em vez de agir (T000099–T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "reservado e ainda com medo, mas do lado do herdeiro contra quem mente (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Que ele sente à direita, traga o que ouve e deixe o sangue da casa com a Coroa",
+      "reason": "o pedido do rei no gabinete (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_gustav].bond",
+      "value": 1,
+      "reason": "mentiu inteiro na cara do pai, sorrindo (E000177)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_gustav].attitude",
+      "value": "cold",
+      "reason": "um filho que mente sorrindo já escolheu (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_gustav].wants",
+      "value": "Que ele pare antes de virar traidor; vigiado",
+      "reason": "T000120"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_cassandra_redbat].bond",
+      "value": 0,
+      "reason": "ouviu o aviso da cova e na mesma tarde armou com o filho a Igreja contra a Coroa (E000157, E000160)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_cassandra_redbat].attitude",
+      "value": "cold",
+      "reason": "hostil contido; na corda da gaveta (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_cassandra_redbat].wants",
+      "value": "Que segure a Redbat sem tocar na Coroa; na corda da gaveta",
+      "reason": "T000120"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000120",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "o herdeiro contou a verdade da Vivienne, mostrou a força sem sangue e trouxe a prova em vez de agir; reservado, ainda teme"
+      },
+      "reason": "linha do vínculo (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_gustav].history",
+      "value": {
+        "turn": "T000120",
+        "change": -1,
+        "from": "neutral",
+        "attitude": "cold",
+        "why": "mentiu inteiro na cara do pai, sorrindo (E000177)"
+      },
+      "reason": "linha do vínculo (T000120)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=npc_cassandra_redbat].history",
+      "value": {
+        "turn": "T000120",
+        "change": -1,
+        "from": "neutral",
+        "attitude": "cold",
+        "why": "ouviu o aviso da cova e na mesma tarde armou com o filho a Igreja contra a Coroa"
+      },
+      "reason": "linha do vínculo (T000120)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0013",
+        "day": 162009,
+        "description": "Édito do rei: quem puser a mão em criada da Ala do Herdeiro responde à Coroa",
+        "status": "pending",
+        "event": {
+          "type": "faction",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 5
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0014",
+        "day": 162009,
+        "description": "Conselho do rei; a cadeira à direita do rei, a do herdeiro, oferecida ao Don",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "pc_don"
+          ],
+          "importance": 6
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0015",
+        "day": 162009,
+        "description": "O rei chama o bispo de Ars ao gabinete e manda vigiar os padres da metade da Igreja que quer saber de quem é a Voz",
+        "status": "pending",
+        "event": {
+          "type": "faction",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 5
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000120",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "ele fez o que ela pediu do jeito que ela pediu, a aura e os pulsos presos, e não perguntou: mandou; já está no teto"
+      },
+      "reason": "revisão da atitude depois da cena (T000116–T000117)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Grande Sábio lê o rei no gabinete: sem mentira em nenhuma fala; uma omissão, a cadeira à direita também põe o herdeiro onde o rei e a corte o veem ao lado da Coroa; intenção imediata: prender o herdeiro ao trono em público antes que a casa Redbat o pinte de monstro diante da Igreja; o batimento sobe uma vez quando ele diz que, se o sangue da Cassandra tiver de correr, quem derrama é ele",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don diz ao rei que, se a coisa for a público, como a Cassandra deve querer, a população pode intervir com a Igreja e virar guerra civil, tomada do trono; que é sempre assim que o ciclo começa; que eles mentem na cara do rei; que antes o medo do rei era o Don tomar o trono e agora deveria olhar para quem quer de fato tomá-lo; que a Vivienne virou criada da ala dele, que a vejam vestida de criada e não toquem, e que tocar é crime ou pedido de guerra; que ele não liga para a Igreja, mas o rei deve ligar para uma interferência traidora que joga a Igreja e o povo fiel contra a Coroa chamando o herdeiro de monstro; e pergunta o que o rei quer, já que o esperava. O rei responde que já tinha olhado: um filho que mente sorrindo já escolheu, ele e a mãe. As folhas ficam na gaveta, como corda dele, porque em público viram a guerra do Don. Amanhã sai um édito: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. Pede ao Don a cadeira à direita dele no conselho de amanhã, vazia há quatro anos, como resposta à Igreja sobre a Voz; pede que, se o sangue da Cassandra tiver de correr, quem derrame seja a Coroa, dizendo que não é ordem; e que, se ouvir de novo, traga. Pergunta se ele senta amanhã.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 9, gabinete do rei, porta fechada. O rei guarda as folhas como corda e não torna nada público; amanhã sai o édito que põe as criadas da Ala do Herdeiro sob a Coroa; pede ao Don a cadeira à direita no conselho de amanhã, que o sangue da Cassandra fique com a Coroa e que ele traga o que ouvir. Pergunta: senta amanhã?",
+    "last_image": "O anel de sinete parado no polegar do rei, a mão sobre as três folhas e a cicatriz branca à luz do candelabro."
+  },
+  "menu": {
+    "options": [
+      "— Sento. À sua direita, à vista. E quem quiser perguntar de quem é a Voz pergunta olhando para mim.",
+      "Aceitar a cadeira e pôr o preço na mesa: que o Gustav e a Cassandra estejam sentados no mesmo conselho, para ver a cara dos dois quando ele se sentar.",
+      "Recusar a cadeira por ora: o herdeiro não precisa de cadeira para ser herdeiro, e quem o quer ver que o procure.",
+      "Dizer ao rei que aceita deixar o sangue da Cassandra com a Coroa só enquanto ninguém tocar na gente da ala dele, e que, no dia em que tocarem, a conta é dele."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 9 da primavera de K450, anoitecer · 📅 O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita oferecida ao Don (amanhã, manhã)\n\nOs candelabros puxam a luz para o meio da mesa e deixam as estantes no escuro. Do outro lado da janela, o pátio da ala do rei troca a guarda: botas na pedra, uma ordem curta, depois nada. O pêndulo bate.\n\n— E se for a público, como a Cassandra deve querer — diz o Don —, tem uma pequena possibilidade de a população querer intervir, com a Igreja apoiando, e pode virar uma guerra civil. Tomada do trono.\n\nO rei não se mexe. Os olhos âmbar-dourados ficam nele, pesados.\n\n— Parece bem irreal falado assim. Mas é sempre assim que o ciclo começa. E eles mentem na sua cara. Bom para você saber quem eles são de verdade.\n\nO polegar do rei encontra o anel de sinete e para ali, sem girar.\n\n— Na primeira vez, o seu medo era de eu querer tomar o trono. Agora você deveria olhar para quem quer realmente tomar esse trono aí.\n\n— A Vivienne virou criada da minha ala. Eles devem vê-la vestida de criada e não tocar. Se tocarem, aí é crime ou pedido de guerra.\n\nO pêndulo bate duas vezes.\n\n— O que o senhor quer fazer? Porque dessa vez o senhor nem fala tanto de mim. Eu não ligo para a Igreja. Mas o senhor deve ligar para uma interferência traidora no governo, que joga a Igreja e a população fiel contra a Coroa, taxando o herdeiro de monstro. Isso é com o senhor. — Ele espera. — Já que estava me esperando, deve querer alguma coisa. Ou não?\n\nO rei gira o anel com o polegar. Uma volta, devagar, e outra. Demora.\n\n— Olhei. — A voz baixa, lenta. — Antes de você mandar. Um filho que mente sorrindo já escolheu. Ele e a mãe.\n\nEle põe a mão sobre as três folhas, sem apertar.\n\n— As folhas ficam na gaveta. Em público, viram a sua guerra. Na gaveta, são a minha corda.\n\n🧠 Análise concluída: sem mentira. Batimento lento, firme. Emoção: alívio frio, e o medo de sempre, agora dividido em dois lados.\n\n— A moça. Amanhã sai um édito. Quem puser a mão em criada da Ala do Herdeiro responde à Coroa. — Ele olha o filho. — Não a você. À Coroa.\n\nEle desvia os olhos para o jantar frio na bandeja, um instante, e volta.\n\n— Você disse que eu não falo de você. Falo agora. Amanhã tem conselho. Não peço dança. Peço a cadeira à minha direita. É sua desde que você nasceu e está vazia há quatro anos. — Uma pausa curta. — A metade da Igreja quer saber de quem é a Voz. A resposta é você, sentado ali, à vista.\n\n🧠 Informe: há uma omissão, não uma mentira. A cadeira à direita também o põe onde o rei o vê e onde a corte o vê ao lado da Coroa. Intenção imediata: prender o herdeiro ao trono em público, antes que a casa Redbat o pinte de monstro diante da Igreja.\n\nEle pousa a mão esquerda na mesa, a cicatriz branca para cima, à luz.\n\n— A Cassandra. Se o sangue dela tiver de correr, quem derrama sou eu. — O pêndulo bate. — Não é ordem. Não tenho com que mandar em você. É o que eu peço.\n\n🧠 Informe: o batimento dele sobe uma vez, nesta frase. Volta ao ritmo logo depois.\n\n— E se ouvir de novo, traz. Como hoje.\n\n🤝 Rei: confiança → íntimo\n\nO anel para no polegar. O rei não diz mais nada. Fica olhando o filho do outro lado da mesa de carvalho, com as folhas embaixo da mão e o pêndulo batendo no escuro das estantes.\n\n— Senta amanhã?\n\n1. — Sento. À sua direita, à vista. E quem quiser perguntar de quem é a Voz pergunta olhando para mim.\n2. Aceitar a cadeira e pôr o preço na mesa: que o Gustav e a Cassandra estejam sentados no mesmo conselho, para ver a cara dos dois quando ele se sentar.\n3. Recusar a cadeira por ora: o herdeiro não precisa de cadeira para ser herdeiro, e quem o quer ver que o procure.\n4. Dizer ao rei que aceita deixar o sangue da Cassandra com a Coroa só enquanto ninguém tocar na gente da ala dele, e que, no dia em que tocarem, a conta é dele.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "crime": "cena a sós no gabinete do rei, de portas fechadas: nada da cidade entra"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 26 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 116,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1140,
+    "label": "K450 Primavera 9, 19:00"
+  },
+  "assigned": {
+    "events": [
+      "E000180"
+    ],
+    "knowledge": [
+      "K0626",
+      "K0627",
+      "K0628",
+      "K0629"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T17:40:52+00:00",
+  "seal": "998c9b3eac7fc6f81e6e6757eb07e402bdfcfff2bd8618899b3bd3b1f0f3694f"
+}

@@ -41,6 +41,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "a mãe com medo da cova; ele quer a Igreja na Voz do irmão"
+        },
+        {
+          "turn": "T000123",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "o pai sabe da Igreja e ele culpa o irmão; fica"
         }
       ]
     }

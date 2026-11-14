@@ -1,0 +1,216 @@
+{
+  "turn": "T000117",
+  "session": "S0002",
+  "base_revision": 112,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1005
+  },
+  "player_input": "Fazer mais uma vez como ela pediu, perguntar onde ela quer que termine e terminar. Depois disso Don vai para o próximo schedule que tenha.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don dá à Vivienne mais um fio da aura, até ela perder a conta, pergunta onde ela quer que ele termine e termina; depois sai para o próximo compromisso. Não há agenda marcada: o pulo para na Nora, com o banho pronto."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste. Turno composto. Mais um fio da Aura do Soberano só nela (o mesmo fato do T000116); ela chega várias vezes, pede dentro e olhando para ela, e ele termina assim. Ela vai se apresentar à Mila como criada, por vontade dela (T000111), e deixa a dança para quando ele mandar. Sem agendado aberto: o próximo combinado é o Erik amanhã de manhã, pela palavra dele (T000111), gravado agora como plano do Erik; o pulo para em quem procura o PC, a Nora, que quer o banho hoje (G1). Quadro de fundo do desejo com preço: as casas de prazer da margem acendendo. O Grande Sábio cala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Pede dentro, olhando para ela, e vê. Depois fica mole, olhando as marcas da mão dele nos pulsos; diz que nenhum homem da tia chegou nem perto. Não veste a seda: dobra no braço e vai se apresentar à Mila como criada da ala, antes do jantar, como a Mila mandou. Deixa a dança para quando ele mandar, sem pedir.",
+      "uses_knowledge": [
+        "K0600",
+        "K0546"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "desmanchada e rindo; criada da ala a caminho da Mila",
+        "intentions": [
+          "apresentar-se à Mila como criada da ala antes do jantar",
+          "dançar nua para ele quando ele mandar",
+          "sentir a aura dele de novo"
+        ]
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Esquentou a água desde o sol alto e espera o príncipe na porta da sala de banho. Quando ele sai para o corredor, mede a água com o cotovelo e com o colo, inclinada de propósito, e diz que hoje a vez é dela. Segura a porta com o quadril e espera.",
+      "uses_knowledge": [
+        "K0323"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2",
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a água quente e a vez dela, enfim",
+        "intentions": [
+          "o príncipe no banho com ela, hoje",
+          "fechar a porta por dentro",
+          "não perder a vez"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0012",
+        "day": 162009,
+        "description": "O Erik volta aos jardins em terraço para treinar com o primo, como disse",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "pc_don",
+            "npc_erik_bluewolf"
+          ],
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "goals[id=G1].status",
+      "value": "done",
+      "reason": "o banho do dia 3 passou (E000069); a noite e o dia seguinte daquele pedido já foram"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_nora.json",
+      "path": "goals",
+      "value": {
+        "id": "G2",
+        "text": "O príncipe no banho com ela de novo, e desta vez quem chama é ela",
+        "priority": 5,
+        "status": "active"
+      },
+      "reason": "o mesmo desejo, seis dias depois do último banho (E000069)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, o Don solta mais um fio da aura só sobre a Vivienne e não para até ela perder a conta das vezes. Pergunta onde ela quer que ele termine; ela pede dentro, olhando para ela, e ele termina assim. Ele recolhe a aura e solta os pulsos. Ela diz que nenhum homem da tia chegou nem perto, dobra a seda verde no braço, diz que vai se apresentar à Mila antes do jantar e que a dança fica para quando ele mandar, sem pedir.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da Ala do Herdeiro, de lamparinas acesas, a Nora espera o Don na porta da sala de banho com a tina de cobre quente. Diz que esquenta água há seis dias para ninguém e hoje desde o sol alto; mede a água com o cotovelo e com o colo, inclinada sobre a borda com o decote aberto, e diz que hoje a vez é dela. Segura a porta aberta e espera.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "situation": "Começo da noite do dia 9, corredor da Ala do Herdeiro de lamparinas acesas. A Vivienne foi se apresentar à Mila como criada; a Nora segura aberta a porta da sala de banho, a tina de cobre quente, e diz que hoje a vez é dela.",
+    "last_image": "A Nora na soleira da sala de banho, o avental molhado e a touca torta, segurando a porta com o quadril, e lá embaixo as lanternas vermelhas da margem acendendo.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_nora"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Entrar no banho com ela e deixar que ela feche a porta por dentro.",
+      "Deixar a água para depois e descer agora ao mercado de Ars atrás de quem vende cristal-isca de dragão, antes que a noite feche as bancas.",
+      "Ir aos aposentos da Cassandra sem convite e pôr um fragmento do cristal-isca na mesa dela, com o Sábio lendo o rosto e o coração dela.",
+      "— Guarda a água quente, Nora. Primeiro me diz o que a casa falou hoje do corredor do rei."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 9 da primavera de K450, fim da tarde · 📅 Erik nos jardins em terraço (amanhã, manhã)\n\n> OOC: não há compromisso marcado na agenda. O próximo combinado é o Erik amanhã de manhã, que disse que volta; a palavra é dele, sem hora marcada. O pulo para em quem procura o Don no caminho.\n\nA corrente do poço parou de ranger. No pátio da ala, a última luz bate só no alto do telhado, e o resto já é sombra. O quarto escureceu mais um tom, e a cama azul ficou quase negra.\n\nO Don afrouxa a comporta mais um fio.\n\nO peso desce sobre ela, e só sobre ela, mais fundo que antes. A Vivienne afunda no colchão com um som que não chega a ser grito: o ar sai todo de uma vez e não volta. Os olhos verdes ficam enormes, presos no rosto dele. Ele não para, e ela não pede que pare.\n\nEla chega de novo sem aviso, quase logo, e desta vez não ri nem antes nem depois. Treme inteira debaixo dele e debaixo da aura, as coxas apertadas na cintura dele, os dedos dos pés agarrando o lençol. Mal termina e já vem outra, e a voz dela sai em pedaços entre uma e outra:\n\n— Não… não sei mais… quantas… — Ela engole. — Não para, não para…\n\nEle não para. Até a respiração dela virar só um soluço curto a cada estocada, até ela não conseguir mais manter os olhos abertos e abrir de novo, à força, para olhar para ele.\n\nEntão ele se abaixa até a orelha dela.\n\n— Onde você quer que eu termine?\n\nEla demora. Puxa os pulsos dentro da mão dele, devagar, para sentir que continuam presos.\n\n— Dentro. — Sai rouco, quase sem voz. — Aqui. Olhando para mim. — Os olhos se abrem e ficam. — Não fecha os olhos, Alteza. Eu quero ver.\n\nEle termina dentro dela, olhando para ela. Ela vê. A boca se abre e o último tremor passa por ela junto com o dele, longo, e só então ela ri: baixo, rouco, sem fôlego nenhum, de olhos molhados.\n\nEle recolhe a aura. O peso sai do ar de uma vez, e a Vivienne respira como quem sobe de água funda, o peito sardento subindo e descendo depressa. Quando ele solta os pulsos, ela não tira os braços de cima da cabeça. Fica ali mais um tempo, mole, olhando as marcas vermelhas da mão dele na pele clara.\n\n— Nenhum homem da tia — ela diz para o teto, rindo baixo — nunca, nem perto.\n\nDepois se senta na beira da cama, o cabelo ruivo todo embolado nas costas, e procura com o pé a seda verde no chão. Não a veste. Pega e dobra no braço.\n\n— A Mila disse que a criada da ala se apresenta a ela antes do jantar. — Ela se levanta, nua, com a seda dobrada, e as pernas ainda tremem no primeiro passo. — Vou buscar o vestido de criada. — Na porta, olha para trás, por cima do ombro sardento. — E a dança fica para quando o senhor mandar. Não peça. Mande.\n\nEla sai pela porta do quarto de vestir, descalça, sem pressa nenhuma.\n\nO Don sai pela outra, de camisa aberta, para o corredor da ala.\n\nO corredor já está de lamparinas acesas, e cheira a vapor e a sabão de ervas. A porta da sala de banho, no fim, está aberta, e a luz lá dentro é amarela e úmida. A Nora está na soleira, as mangas arregaçadas até os ombros redondos, o avental molhado colado no vestido azul-claro e a touca branca torta de sempre. As bochechas altas estão vermelhas do calor da água.\n\nEla o vê e abre o sorriso inteiro.\n\n— Meu príncipe! — A voz enche o corredor. — Seis dias. Seis dias esquentando água para ninguém, e hoje eu esquento desde a hora do sol alto.\n\nEla se vira para a tina de cobre, se inclina sobre a borda e mergulha o cotovelo nu na água para medir. O decote quadrado se abre para a frente, cheio demais para o algodão: o peito grande e baixo pesa para fora do pano, corado em cima e mais branco onde o vestido cobria. Ela fica assim mais um instante do que precisa, e depois molha também o colo, de propósito, para provar a água.\n\n— Está boa. — Ela se endireita e ri alto, com o avental pingando. — Está ótima, meu príncipe. E hoje a vez é minha, que eu não deixo para ninguém.\n\nPela janela estreita do corredor, lá embaixo, Ars acende as lamparinas da noite. Na margem baixa do rio, as lanternas vermelhas das casas de prazer se acendem uma a uma, onde a noite das cortesãs se cobra antes da porta fechar.\n\nA Nora segura a porta da sala de banho aberta, com o quadril, e espera.\n\n1. Entrar no banho com ela e deixar que ela feche a porta por dentro.\n2. Deixar a água para depois e descer agora ao mercado de Ars atrás de quem vende cristal-isca de dragão, antes que a noite feche as bancas.\n3. Ir aos aposentos da Cassandra sem convite e pôr um fragmento do cristal-isca na mesa dela, com o Sábio lendo o rosto e o coração dela.\n4. — Guarda a água quente, Nora. Primeiro me diz o que a casa falou hoje do corredor do rei.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 113,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1045,
+    "label": "K450 Primavera 9, 17:25"
+  },
+  "assigned": {
+    "events": [
+      "E000173",
+      "E000174"
+    ],
+    "knowledge": [
+      "K0602",
+      "K0603",
+      "K0604",
+      "K0605",
+      "K0606",
+      "K0607"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T15:57:32+00:00",
+  "seal": "3bf0aeaaf94b588ffc4d358bc84f290725a8f0f46af01442dcdf85b2eadd7ea0"
+}

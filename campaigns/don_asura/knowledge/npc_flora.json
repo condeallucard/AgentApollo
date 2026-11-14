@@ -336,6 +336,69 @@
         "day": 162002,
         "turn": "T000058"
       }
+    },
+    {
+      "belief": "Na sala de banho da Ala do Herdeiro, a Nora fecha a porta por dentro e guarda a chave no decote; chama a Flora, que vem com a toalha quente e o óleo de rosa. As duas despem o Don e o lavam na tina de cobre. Ele pergunta o que falaram hoje no castelo, do rei principalmente. A Nora conta que de manhã a guarda da porta do rei foi buscar a Consorte Cassandra e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado; que do que houve lá dentro ninguém sabe e que depois a copa não viu mais nada do rei. A Flora diz que em três anos a guarda nunca foi buscar a consorte.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000175",
+      "confidence": "high",
+      "id": "K0611",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Na tina de cobre, a Nora tira a roupa de frente para ele, se mostra e manda a Flora olhar; senta nele na água sem pedir licença, escolhe o ritmo, chega rápido e alto e pede mais uma. A Flora, de pé ao lado da tina com a camisa de linho colada, diz que também quer, hoje, e que ele não a deixe esperando.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000176",
+      "confidence": "high",
+      "id": "K0615",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Na tina de cobre, a Nora chega a segunda vez, alta, e chama a Flora; a Flora espera o olhar dele com fome, tira a camisa, põe as mãos dele onde quer, monta e chega quase sem voz, olhando para ele. Ele termina na água, entre as duas, como da outra vez. A Nora diz que da próxima vez quem chama é ela e que a água vai estar quente. A Flora o enxuga com a toalha aquecida no corpo dela; a Nora o veste.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000178",
+      "confidence": "high",
+      "id": "K0622",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
     }
   ]
 }

@@ -1,0 +1,178 @@
+{
+  "turn": "T000128",
+  "session": "S0002",
+  "base_revision": 123,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1255
+  },
+  "player_input": "Opção 2: Segurá-la pelo peito e pelos quadris e levar o ritmo, para ver quantas mais ela tem antes dele. — Segurá-la pelo peito e pelos quadris e levar o ritmo, para ver quantas mais ela tem antes dele. Don pergunta onde ela quer que ele finalize nos seios ou na boca, e ele faz.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don segura a Clara pelo peito e pelos quadris e leva o ritmo para ver quantas mais ela tem; pergunta se ela quer que ele termine nos seios ou na boca, e termina onde ela escolhe"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela chega mais duas vezes, sete na noite; escolhe os seios, para os dois verem; ele termina neles à luz da vela; ela se aninha nele, carinhosa, e pergunta se pode ficar até o sino",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Deixa ele levar o ritmo; chega mais duas vezes; escolhe os seios, na luz, para ver e ser vista; depois se aninha nele e pede para ficar até o sino",
+      "uses_knowledge": [
+        "K0648"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "sete vezes e ele nos seios dela à luz da vela; aninhada nele, com medo de ser mandada embora",
+        "intentions": [
+          "ficar na cama dele até o sino"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_roland_bluewolf",
+      "decision": "Escreve ao filho por um cavaleiro da casa: que jure ao primo diante da corte se o príncipe quiser, e que as espadas Bluewolf vão aonde o príncipe pedir",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "npc_erik_bluewolf"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a carta a caminho de Ars; o filho perto do sobrinho",
+        "intentions": [
+          "mandar as espadas quando o sobrinho ou a irmã pedirem"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0018",
+        "day": 162012,
+        "description": "Chega a Ars o cavaleiro Bluewolf com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_erik_bluewolf",
+            "npc_roland_bluewolf"
+          ],
+          "importance": 4
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don leva o ritmo com a Clara por cima, segurando o peito e o quadril dela; ela chega mais duas vezes, sete na noite, e diz que não sabia que dava tanto. Ele pergunta se quer que ele termine nos seios ou na boca; ela se deita, junta os seios na luz e diz que ali, para os dois verem; ele termina nos seios dela; ela se aninha no peito dele e pergunta se pode ficar até o sino",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "faction",
+      "summary": "Nas terras do norte, o Lorde Roland Bluewolf, sem notícia do filho desde que ele foi a Ars, escreve ao Erik pela mão de um cavaleiro da casa: que jure ao primo diante da corte se o príncipe o quiser, e que a casa manda as espadas que o príncipe pedir",
+      "witnesses": [],
+      "actors": [
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_terras_bluewolf",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Dizer que ela fica, e dormir com ela no peito até a Mila vir acordá-lo.",
+      "Deixá-la ficar, mas antes levá-la para se lavar com ele.",
+      "Dizer que ela fica, e perguntar se ela aguenta mais uma antes de dormir.",
+      "Mandá-la descansar no quarto dela, com a promessa de outra noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, noite · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don fecha uma mão no peito dela e a outra no quadril, e assume o ritmo.\n\nA Clara perde o fôlego na hora. Até ali era ela quem decidia o quanto, o quão fundo; agora é ele, e ela deixa. Ele a puxa para baixo pelo quadril, firme, no compasso dele, enquanto o polegar da outra mão roda no bico que ela mesma levou até ali: grosso, de um rosa claro como pétala de rosa-chá, quase da cor da aréola larga, e que endurece mais a cada volta até marcar a ponta do dedo dele. O peito pesado transborda dos dedos dele. Ela fica arqueada para trás, à luz, as mãos apoiadas nas coxas dele, a boca aberta, os olhos presos nos dele.\n\nA sexta vem sem aviso, rápida, um aperto em volta dele que a faz gritar baixo e cravar as unhas na pele dele. Ele não muda o ritmo. A sétima vem logo atrás, demorada, o corpo inteiro tremendo em cima dele, o ventre côncavo pulsando, as lágrimas escorrendo pelo rosto vermelho enquanto ela ri e geme o nome dele ao mesmo tempo.\n\n— Don… eu não… — Ela não termina a frase. Balança a cabeça, rindo, sem ar. — Não sabia que dava tanto.\n\nEle sente o próprio limite chegando e diminui, segurando-a parada sobre ele.\n\n— Onde você quer que eu termine? Nos seios ou na boca?\n\nA Clara pisca, ainda tremendo, e o rubor, que já estava em tudo, consegue subir mais. Ela não responde com palavra. Desce de cima dele devagar, se deita de costas ao lado da vela e junta o peito com as duas mãos, oferecido na luz.\n\n— Aqui — sussurra. — Pra eu ver. E o senhor ver.\n\nEle faz. Termina sobre os seios dela, à luz da vela, na pele tão clara que as veias azuis aparecem por baixo, e ela olha o tempo todo: para ele, para o próprio peito, para ele de novo, de boca entreaberta, sem desviar uma vez. Quando acaba, ela passa os dedos pela pele molhada devagar, como quem guarda, e sorri de um jeito que ainda não tinha sorrido a noite inteira.\n\nDepois ela se vira para ele, se encolhe no peito dele, miúda, e passa o braço pela cintura dele. Beija o ombro, o pescoço, a linha do queixo, sem pressa, carinhosa.\n\n— Sete — diz, baixinho, contra a pele dele. E depois, mais baixo ainda, quase com medo: — Posso ficar? Até o sino?\n\nA vela da cabeceira já desceu um dedo. Lá fora, a ala está em silêncio.\n\n1. Dizer que ela fica, e dormir com ela no peito até a Mila vir acordá-lo.\n2. Deixá-la ficar, mas antes levá-la para se lavar com ele.\n3. Dizer que ela fica, e perguntar se ela aguenta mais uma antes de dormir.\n4. Mandá-la descansar no quarto dela, com a promessa de outra noite.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "cena íntima a sós no quarto; Dora e Roland, que carregam a febre, estão longe dela"
+  },
+  "exposed": [
+    "npc_clara"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 124,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1285,
+    "label": "K450 Primavera 9, 21:25"
+  },
+  "assigned": {
+    "events": [
+      "E000189",
+      "E000190"
+    ],
+    "knowledge": [
+      "K0649",
+      "K0650",
+      "K0651"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T21:35:41+00:00",
+  "seal": "dd154f7ad65ce0bea557863051fe9beb4f4eb2e1b3dd92362ece1fa789116c29"
+}

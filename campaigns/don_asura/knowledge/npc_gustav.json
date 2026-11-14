@@ -309,6 +309,26 @@
         "day": 162008,
         "turn": "T000108"
       }
+    },
+    {
+      "belief": "À tarde, no gabinete, a sós, o rei pergunta ao Príncipe Gustav o que ele acha de a Igreja querer saber de quem é a Voz, sem mostrar as folhas nem dizer como sabe. O Gustav diz que não manda em padre nenhum e que, como filho e súdito, só pode rezar para a resposta ser boa, e sorri. O rei diz que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa; que se um padre de Ars abrir a boca sobre isso, ele pergunta quem o mandou, e pergunta ao Gustav primeiro. O Gustav sai.",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000177",
+      "confidence": "high",
+      "id": "K0618",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
     }
   ]
 }

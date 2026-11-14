@@ -196,6 +196,26 @@
         "day": 162008,
         "turn": "T000108"
       }
+    },
+    {
+      "belief": "De noite, o secretário do rei leva à Cassandra Redbat o recado sem as folhas: a Ala do Herdeiro é da Coroa desde amanhã cedo e nada de lá passa pela porta dela. Ela responde que a casa Redbat serve à Coroa. O camareiro põe a cadeira à direita do rei no lugar, na sala do conselho",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000192",
+      "confidence": "high",
+      "id": "K0654",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }

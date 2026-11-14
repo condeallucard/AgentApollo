@@ -1,0 +1,250 @@
+{
+  "turn": "T000118",
+  "session": "S0002",
+  "base_revision": 113,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1045
+  },
+  "player_input": "Deixar Nora e Flora darem o banho em Don e se satisfazerem se elas quiserem. E pedir para ouvir o que falaram hoje no Castelo, principalmente a movimentação do Rei.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don deixa a Nora e a Flora darem o banho nele e se satisfazerem se quiserem, e pede à Nora o que falaram hoje no castelo, principalmente do rei."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A copa do palácio já fala, no começo da noite do dia 9, de como o rei se moveu hoje: a consorte levada pela guarda ao gabinete de manhã e o Príncipe Gustav chamado sozinho à tarde?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "as duas coisas passaram por galeria e corredor com guarda, à vista dos criados (E000156, E000164); a copa conta carruagens (R0001); mas é o mesmo dia",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000086"
+    }
+  ],
+  "resolution": "Sem dado na cena; oráculo para a fofoca (provável, d100 72, NÃO, mas): a copa só tem a consorte levada pela guarda à galeria de manhã (E000156); o Gustav chamado a sós (E000164) não desceu à cozinha. A Nora conta isso, fecha a porta, chama a Flora e toma a vez dela na água; a Flora pede a dela. O Grande Sábio cala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_nora",
+      "decision": "Fecha a porta por dentro e guarda a chave no decote; chama a Flora para olhar. Conta a fofoca que tem: a consorte levada pela guarda à galeria de manhã, e que do resto a copa não sabe. Depois diz chega de rei, tira a roupa de frente, se inclina de propósito para ele ver e manda a Flora olhar; senta nele na água sem pedir, manda o ritmo, chega alto e pede mais uma.",
+      "uses_knowledge": [
+        "K0616",
+        "K0323"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2",
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a vez dela, enfim, e a Flora olhando",
+        "intentions": [
+          "mais uma, agora",
+          "que a Flora veja",
+          "da próxima vez quem chama é ela"
+        ]
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Vem com a toalha quente e o óleo, de camisa de linho. Lava os ombros dele e não desvia os olhos enquanto a Nora o monta; diz que em três anos a guarda nunca foi buscar a consorte. Quando a Nora chega, se levanta ao lado da tina, de camisa colada, e diz que também quer, hoje, e que ele não a deixe esperando.",
+      "uses_knowledge": [
+        "K0324",
+        "K0068"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "olhou a Nora inteira e quer a vez dela, hoje",
+        "intentions": [
+          "ser olhada com fome e montar nele na água",
+          "não ser a última vez"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_flora",
+        "bond": 3,
+        "attitude": "friendly",
+        "wants": "que a Flora veja e tenha a vez dela também, sem ciúme"
+      },
+      "reason": "dividem o banho do príncipe desde o dia 1 (E000051, E000069)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_nora",
+      "item": {
+        "belief": "Na copa do palácio: de manhã, a guarda da porta do rei foi buscar a Consorte Cassandra e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado; do que houve lá dentro, a copa não sabe",
+        "about": [
+          "npc_cassandra_redbat",
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:a copa do palácio"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A copa do palácio já fala, no começo da noite do dia 9, de como o rei se moveu hoje: a consorte levada pela guarda ao gabinete de manhã e o Príncipe Gustav chamado sozinho à tarde? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na copa do palácio: de manhã, a guarda da porta do rei foi buscar a Consorte Cassandra nos aposentos dela e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_rei_aldric"
+      ],
+      "accurate": true,
+      "about_event": "E000156"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de banho da Ala do Herdeiro, a Nora fecha a porta por dentro e guarda a chave no decote; chama a Flora, que vem com a toalha quente e o óleo de rosa. As duas despem o Don e o lavam na tina de cobre. Ele pergunta o que falaram hoje no castelo, do rei principalmente. A Nora conta que de manhã a guarda da porta do rei foi buscar a Consorte Cassandra e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado; que do que houve lá dentro ninguém sabe e que depois a copa não viu mais nada do rei. A Flora diz que em três anos a guarda nunca foi buscar a consorte.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na tina de cobre, a Nora tira a roupa de frente para ele, se mostra e manda a Flora olhar; senta nele na água sem pedir licença, escolhe o ritmo, chega rápido e alto e pede mais uma. A Flora, de pé ao lado da tina com a camisa de linho colada, diz que também quer, hoje, e que ele não a deixe esperando.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_nora",
+      "npc_flora"
+    ],
+    "location": "loc_ala_herdeiro",
+    "situation": "Começo da noite do dia 9, sala de banho da Ala do Herdeiro, porta trancada por dentro (a chave no decote da Nora). O Don na tina de cobre, a Nora em cima dele depois da primeira dela, pedindo mais uma; a Flora de pé ao lado da tina, de camisa de linho molhada, pedindo a vez dela hoje. A Nora contou que de manhã a guarda levou a consorte pela galeria ao gabinete do rei.",
+    "last_image": "A Flora de pé ao lado da tina, alta, a camisa de linho colada e quase transparente, o anel de ferro apertado contra a coxa, olhando para ele de cima."
+  },
+  "menu": {
+    "options": [
+      "Deixar a Nora terminar a segunda dela e depois chamar a Flora para a água, com a Nora olhando, como a Nora gosta.",
+      "Puxar a Flora para dentro da tina agora, de camisa e tudo, e olhar para ela com a fome que a solta.",
+      "— Flora, hoje quem decide é você. Entra e me mostra o que quer.",
+      "Sair do banho e ir agora ao gabinete do rei perguntar o que ele fez com a transcrição da Cassandra e do Gustav."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, sala de banho · 🕰️ Dia 9 da primavera de K450, entardecer · 📅 O Erik nos jardins em terraço (amanhã, manhã)\n\nA sala de banho é de pedra clara e azulejo velho, com uma janela alta embaçada de vapor. A tina de cobre fumega no meio, larga o bastante para três, e a luz das duas lamparinas fica amarela e mole na névoa. Cheira a sabão de ervas, a lenha da caldeira e a pedra molhada.\n\nA Nora fecha a porta por dentro. Gira a chave, tira a chave da fechadura e a enfia no decote, rindo.\n\n— Pronto. Agora ninguém tira o meu príncipe daqui. — Ela se vira para a porta do quarto de vestir e enche os pulmões. — Floraaa! A água está pronta e ele está aqui!\n\nA resposta não vem em voz. Vem a porta lateral se abrindo, e a Flora entra com a toalha dobrada contra o peito e um frasco de óleo na outra mão. Já está só com a camisa de linho fina dos banhos, os pés descalços na pedra molhada e o coque louro-escuro pesado na nuca, com fios prateados soltos pelo vapor. O anel de ferro brilha no polegar.\n\nEla para ao ver o Don, e os olhos cinza-azulados não desviam.\n\n— Alteza. — A voz grave falha no meio, só um instante. — A toalha já está quente.\n\nAs duas tiram a camisa dele, uma de cada lado. A Nora puxa as botas sem cerimônia, de joelhos na pedra, o decote abrindo para baixo a cada puxão; a Flora desce a calça devagar, as mãos compridas demorando onde não precisam. Ele entra na água, e a água está quente como a Nora prometeu, de soltar os ombros na hora.\n\nA Nora arregaça o resto das mangas e pega o pano e o sabão. A Flora se ajoelha atrás da tina, solta o óleo de rosa na palma e começa pelos ombros dele, devagar, os dedos compridos achando cada músculo.\n\n— Nora — diz ele, de olhos meio fechados. — O que falaram hoje no castelo? Do rei, principalmente. Quero saber.\n\n— Do rei? — A Nora esfrega o peito dele com o pano, sem pressa, e o sorriso fica mais estreito, de quem gosta de contar. — Hoje de manhã, meu príncipe, a guarda da porta do rei foi buscar a Consorte Cassandra nos aposentos dela. Buscar, assim, com dois guardas, um de cada lado. — Ela torce o pano na água. — E levou pela galeria inteira até o gabinete, na frente de quem estivesse passando. A copa diz que ela ia de rosto fechado, que nem olhou para as damas dela.\n\nAs mãos da Flora param um instante nos ombros dele, e depois continuam.\n\n— Nunca a guarda foi buscar a consorte — a Flora diz, baixinho. — Em três anos que eu estou aqui, nunca.\n\n— Nunca — a Nora confirma. — Ela sempre vai quando quer, de carruagem ou a pé, com as damas atrás. Hoje foi levada. — Ela dá de ombros, e o decote dá junto. — Do que aconteceu dentro do gabinete, ninguém sabe nada. Depois disso a copa não viu mais nada do rei, meu príncipe. Se teve mais, ainda não desceu para a cozinha.\n\n🔮 A copa do palácio já fala de como o rei se moveu hoje? · provável (70%) · d100 72 · NÃO, mas: só a consorte levada pela galeria chegou à copa; do resto do dia do rei, ninguém fala ainda.\n\nEla larga o pano na borda da tina.\n\n— Chega de rei. — E ri alto, já desamarrando o avental. — Agora é a minha vez.\n\nTira o vestido azul-claro pela cabeça, de frente para ele, sem se virar nem se apressar, e deixa cair no chão molhado. A touca vai junto, e o coque frouxo desmancha nos ombros redondos, castanho-acobreado. Por baixo é o corpo largo e forte de mulher de aldeia: a pele corada nos braços e no colo e branca onde o vestido cobria, o ventre macio e arredondado, o peito grande que, solto, pesa baixo e se abre para os lados. Os bicos já estão estufados de vapor, castanho-escuros no meio das aréolas largas e castanho-rosadas. Ela vê os olhos dele ali, ri mais alto e se inclina sobre a borda da tina de propósito, para ele ver melhor.\n\n— Olha, Flora. — Ela não tira os olhos dele. — Olha como ele olha.\n\nA Flora olha. Ajoelhada atrás dele, a camisa de linho já colada ao corpo pelo vapor, e por baixo do pano molhado os bicos compridos se erguem e marcam o linho.\n\nA Nora entra na água e senta nele de frente, sem pedir licença, os joelhos de um lado e do outro dos quadris dele. A água sobe e transborda pela borda de cobre e escorre na pedra. Ela pega a mão dele e a põe no peito dela, por cima do bico duro, e com a outra mão o guia para dentro dela, e desce até o fim, de uma vez, com um grito curto e alto que bate nos azulejos.\n\n— Isso, meu príncipe! — A voz enche a sala. — Seis dias… seis dias eu esperei por isto…\n\nEla escolhe o ritmo e não deixa ele mudar. Sobe e desce na água, as mãos nos ombros dele, a água batendo na borda a cada vez, o peito pesado balançando contra o rosto dele. Ri, manda, xinga baixinho e ri de novo. Atrás dele, a Flora não se mexe e não desvia os olhos, as mãos cheias de óleo paradas nos ombros dele, apertando.\n\nA Nora chega rápido e alto, como sempre. Não esconde nada: a cabeça vai para trás, a boca abre, e o grito sai inteiro, ecoando na pedra. Ela treme em cima dele, aperta as coxas nos quadris dele, e por um instante para de mandar.\n\nDepois abre os olhos, rindo sem fôlego, as bochechas vermelhas, o cabelo acobreado grudado no pescoço.\n\n— Mais uma — diz, ofegante. — Já vem mais uma, meu príncipe, não para…\n\nMas atrás dele, a Flora se levanta.\n\nFica de pé ao lado da tina, alta, a camisa de linho molhada colada no corpo comprido, quase transparente. O peito grande demais para a magreza dela pesa sob o pano, e os bicos compridos e rígidos marcam o linho. Ela olha para ele de cima, sem pressa e sem desviar. O anel de ferro no polegar está apertado contra a coxa.\n\n— Alteza. — A voz grave quase some. — Eu também quero. Hoje. Não me deixe esperando.\n\n1. Deixar a Nora terminar a segunda dela e depois chamar a Flora para a água, com a Nora olhando, como a Nora gosta.\n2. Puxar a Flora para dentro da tina agora, de camisa e tudo, e olhar para ela com a fome que a solta.\n3. — Flora, hoje quem decide é você. Entra e me mostra o que quer.\n4. Sair do banho e ir agora ao gabinete do rei perguntar o que ele fez com a transcrição da Cassandra e do Gustav.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 114,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1075,
+    "label": "K450 Primavera 9, 17:55"
+  },
+  "assigned": {
+    "events": [
+      "E000175",
+      "E000176"
+    ],
+    "knowledge": [
+      "K0608",
+      "K0609",
+      "K0610",
+      "K0611",
+      "K0612",
+      "K0613",
+      "K0614",
+      "K0615",
+      "K0616"
+    ],
+    "facts": [
+      "F0034"
+    ],
+    "rumors": [
+      "R0009"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T16:35:38+00:00",
+  "seal": "fe04c7fbdaf49d75c3ae415c03400523dce8098180c4284db21af98027904c51"
+}

@@ -13,10 +13,10 @@
     },
     {
       "to": "pc_don",
-      "bond": 2,
-      "attitude": "neutral",
+      "bond": 3,
+      "attitude": "friendly",
       "romance": false,
-      "wants": "Saber se o filho vai segurar o trono ou tomá-lo antes da hora",
+      "wants": "Que ele sente à direita, traga o que ouve e deixe o sangue da casa com a Coroa",
       "wound": "",
       "last_scene": null,
       "history": [
@@ -43,27 +43,64 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "o filho ouviu através das paredes e escreveu que a paciência acabou; ele teme e mede, não escolhe lado"
+        },
+        {
+          "turn": "T000120",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "o herdeiro contou a verdade da Vivienne, mostrou a força sem sangue e trouxe a prova em vez de agir; reservado, ainda teme"
+        },
+        {
+          "turn": "T000121",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o filho aceitou a cadeira e trazer primeiro a ele; o enquanto deixa o rei reservado, sem subir"
+        },
+        {
+          "turn": "T000123",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "revisto no gabinete (T000121); nada novo desde então"
         }
       ]
     },
     {
       "to": "npc_cassandra_redbat",
-      "bond": 1,
-      "attitude": "neutral",
+      "bond": 0,
+      "attitude": "cold",
       "romance": false,
-      "wants": "Que a consorte segure a casa Redbat ao lado da Coroa sem derramar sangue da casa real",
+      "wants": "Que segure a Redbat sem tocar na Coroa; na corda da gaveta",
       "wound": "",
-      "history": []
+      "history": [
+        {
+          "turn": "T000120",
+          "change": -1,
+          "from": "neutral",
+          "attitude": "cold",
+          "why": "ouviu o aviso da cova e na mesma tarde armou com o filho a Igreja contra a Coroa"
+        }
+      ]
     },
     {
       "to": "npc_gustav",
-      "bond": 2,
-      "attitude": "neutral",
+      "bond": 1,
+      "attitude": "cold",
       "romance": false,
-      "wants": "Que o filho que ficou se prove sem pôr a Coroa em jogo",
+      "wants": "Que ele pare antes de virar traidor; vigiado",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000120",
+          "change": -1,
+          "from": "neutral",
+          "attitude": "cold",
+          "why": "mentiu inteiro na cara do pai, sorrindo (E000177)"
+        }
+      ]
     }
   ]
 }

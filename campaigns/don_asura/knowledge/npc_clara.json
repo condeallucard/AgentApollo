@@ -80,6 +80,186 @@
         "day": 162002,
         "turn": "T000058"
       }
+    },
+    {
+      "belief": "No quarto do príncipe, a Clara entra sem barulho com o vinho da noite, acende a vela a mais onde a luz cai sobre ela, de camisola fina de linho; serve a taça, deixa o xale cair ao chão, diz só 'Alteza' e espera",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0637",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
+    },
+    {
+      "belief": "No quarto, o Don chama a Clara para junto e pergunta do que ela gosta. Ela diz que gosta que ele olhe, tira a camisola à luz da vela, fica nua, gira uma volta para ele a ver inteira, chega perto até o peito tocar a roupa dele, sem tocar com as mãos, e diz que depois ele diz o que quer",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000184",
+      "confidence": "high",
+      "id": "K0640",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "O Don olha a Clara nua devagar e diz que ela parece carinhosa, sensível, de vários orgasmos, que só com o peito deve chegar a um, e pergunta como ela é de verdade. Ela diz que não sabe, que ninguém nunca olhou; que sozinha, à vela no quarto dela, se imagina vista por ele; que o peito é o que mais sente; levanta os seios nas mãos para ele ver, sem tocar os bicos, e diz que com ele olhando já está perto",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000185",
+      "confidence": "high",
+      "id": "K0642",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000124"
+      }
+    },
+    {
+      "belief": "O Don leva a Clara no colo para a cama e diz que vão descobrir juntos, que as carinhosas e exibicionistas viram as mais obcecadas, que espera que ela tenha vários para ele e que agora vai ser realidade. Ela põe a vela na cabeceira e deita. Ele chupa os seios dela; ela chega duas vezes só com isso, dizendo o nome dele; depois beija o rosto dele, chorando e rindo, diz que era verdade e não imaginação, os quadris procurando por ele, e pede que ele não pare de olhar",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000186",
+      "confidence": "high",
+      "id": "K0644",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000125"
+      }
+    },
+    {
+      "belief": "O Don devolve o beijo da Clara e diz que gosta de mulheres carinhosas e obcecadas por ele. Ela diz que já tem, desde o inverno, e que acendia a vela no quarto dele antes de ele chegar. Ele desce do peito ao ventre e faz oral nela olhando nos olhos, dizendo que gosta principalmente quando a mulher tem vários orgasmos com ele; ela sente que ele gosta dela assim e chega mais duas vezes, dizendo o nome dele; depois o puxa, beija, pede que ele diga o que quer e diz que é dele",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000187",
+      "confidence": "high",
+      "id": "K0646",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "A Clara monta sobre o Don, se põe na luz da vela e desce sobre ele devagar: é a primeira vez dela, dói um pouco e passa. Ela conduz, se arqueia para ele ver o peito, chega pela quinta vez sobre ele dizendo o nome dele, diz que vem mais uma, leva as mãos dele ao peito dela e pergunta onde ele quer",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K0648",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000127"
+      }
+    },
+    {
+      "belief": "O Don leva o ritmo com a Clara por cima, segurando o peito e o quadril dela; ela chega mais duas vezes, sete na noite, e diz que não sabia que dava tanto. Ele pergunta se quer que ele termine nos seios ou na boca; ela se deita, junta os seios na luz e diz que ali, para os dois verem; ele termina nos seios dela; ela se aninha no peito dele e pergunta se pode ficar até o sino",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K0650",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "O Don diz à Clara que fica; ela dorme no peito dele a noite inteira; a vela apaga",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K0653",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Antes do sino, a Mila entra no quarto do príncipe com uma lamparina, vê a Clara dormindo no peito dele e põe a luz longe dela; de cabelo solto, ajoelha na beira da cama, cheira o pescoço dele, abre o uniforme até a cintura e mostra o peito a ele, põe a mão no peito dele e pergunta, baixinho, como ele quer ser acordado",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000193",
+      "confidence": "high",
+      "id": "K0656",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }

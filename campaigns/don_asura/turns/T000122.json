@@ -1,0 +1,224 @@
+{
+  "turn": "T000122",
+  "session": "S0002",
+  "base_revision": 117,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1150
+  },
+  "player_input": "Voltar à Ala do Herdeiro e passar a noite lá até o conselho, se ninguém me parar. Mila mesmo a mais obcecada do PC, nunca teve iniciativa, mas pode ser outra pessoa. Deixa o mundo rodar e revise as iniciativas.",
+  "intent": {
+    "type": "travel.local",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don volta à Ala do Herdeiro para passar a noite até o conselho, se ninguém o parar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ninguém o para no caminho. A Mila o recebe na porta com a Vivienne de uniforme de criada e diz que amanhã cedo é ela quem o acorda; no quarto, a Clara traz o vinho da noite, acende a vela a mais e deixa o xale cair, e espera",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o príncipe na porta, põe a Vivienne de uniforme sob ela, com as criadas; diz-lhe na cara que amanhã cedo é ela quem o acorda; abre a porta e fica do lado de fora",
+      "uses_knowledge": [
+        "K0638",
+        "K0237"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a ruiva de uniforme, debaixo das chaves dela; amanhã cedo quem acorda o príncipe é ela",
+        "intentions": [
+          "acordar o príncipe amanhã antes do sino, no quarto dele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Veste o uniforme de criada que a Mila deu, faz reverência malfeita ao príncipe e vai dormir com as criadas",
+      "uses_knowledge": [],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de lã cinza e touca, rindo por baixo da reverência; começa com a Mila antes do sino"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Leva o vinho da noite ao quarto do príncipe de camisola fina, acende a vela a mais onde a luz cai sobre ela, deixa o xale cair e espera calada que ele a chame",
+      "uses_knowledge": [
+        "K0236",
+        "K0328"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o xale no chão, à luz da vela dela; esperando ser chamada"
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0017",
+        "day": 162009,
+        "description": "A Mila entra no quarto do príncipe antes do sino para acordá-lo, como disse",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_mila"
+          ],
+          "importance": 4
+        },
+        "at": "madrugada",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta à ala para a noite"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "A Vivienne Redbat chegou à ala dizendo que o príncipe a fez criada da casa; a Mila deu a ela o uniforme",
+        "about": [
+          "npc_vivienne_redbat"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_vivienne_redbat"
+      },
+      "label": "viv"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, a Mila recebe o Don com a Vivienne de uniforme de criada; diz que a ala está em ordem, que a moça dorme com as criadas e começa com ela amanhã antes do sino, e que amanhã cedo quem acorda o príncipe é ela. A Vivienne faz reverência de criada e vai para o corredor de serviço",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do príncipe, a Clara entra sem barulho com o vinho da noite, acende a vela a mais onde a luz cai sobre ela, de camisola fina de linho; serve a taça, deixa o xale cair ao chão, diz só 'Alteza' e espera",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_vivienne_redbat",
+      "npc_clara"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Chamar a Clara para junto.",
+      "Perguntar à Clara o que ela quer dele, já que veio.",
+      "Pegar o vinho e deixá-la ficar à luz da vela, só olhando, sem chamar ainda.",
+      "Agradecer o vinho e mandá-la descansar; dormir até a Mila vir acordá-lo."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro · 🕰️ Dia 9 da primavera de K450, anoitecer · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO corredor da ala do rei fica para trás com as tochas. Ninguém para o Don no caminho.\n\nNa porta da Ala do Herdeiro, a Mila espera, como espera toda vez. A trança negra cai pesada nas costas e a gola branca tem um botão a menos fechado que o resto da casa. Os dedos dela vão às chaves da corrente de prata quando ele aparece no fim do corredor.\n\nUm passo atrás dela está a Vivienne. O vestido verde de alças sumiu: agora é lã cinza de criada e avental branco, com o cabelo ruivo-vivo enfiado numa touca que não segura tudo. A boca continua carmim.\n\n— A ala está em ordem, Alteza — diz a Mila, meio tom abaixo. — A moça veio dizer que é criada da casa. Dei o uniforme. Dorme com as criadas e começa comigo amanhã, antes do sino.\n\nA Vivienne faz uma reverência de criada, malfeita, funda demais, e a lã cinza abre no decote do jeito que o vestido verde abria. Ao passar por ele, chega perto o bastante para o ombro roçar o braço do príncipe.\n\n— A criada nova dorme leve, Alteza — diz, rouca, rindo. — Se o senhor mandar chamar.\n\nE some pelo corredor de serviço.\n\nA Mila não olha para a ruiva. Olha para o príncipe, sem piscar. Os dedos saem das chaves, sobem à gola e abrem mais um botão, devagar, na frente dele, até o branco engomado se afastar da curva pesada dos seios. Ela chega um passo e põe a mão aberta no peito dele, por cima da roupa, antes de falar.\n\n— Amanhã cedo, quem acorda o senhor sou eu — diz baixinho, a voz se demorando. — Do jeito que o senhor quiser ser acordado.\n\nA mão fica ali um instante a mais. Depois ela abre a porta e fica do lado de fora.\n\nNo caminho do quarto, pela copa da ala, o quadro de giz continua na parede com o nome de uma serviçal da cozinha e uma dívida que ninguém apaga.\n\nNo quarto, o fogo está baixo. O Don não ouve a porta. Só percebe que tem alguém quando ela já está perto, pelo vidro de uma jarra pousando na mesa.\n\nÉ a Clara. Traz o vinho da noite numa bandeja e acende uma vela a mais, posta onde a luz cai sobre ela. A camisola de linho é tão fina que a vela passa através dela, e o xale está nos ombros. Por baixo do linho aparece a pele quase translúcida, com as veias azuis finas desenhadas no peito, e os seios grandes demais para o corpo miúdo marcam o tecido à luz, os bicos claros apontando no linho. O cabelo castanho-claro está preso atrás da orelha, e os olhos enormes e quietos estão nele.\n\nEla não diz nada. Serve o vinho e põe a taça ao alcance dele. Depois, devagar, deixa o xale escorregar dos ombros até o chão, sem tirar os olhos dele, e dá dois passos curtos para perto, até a vela ficar às costas dela e o linho virar só contorno: a curva funda da cintura, o ventre liso, a sombra do peito subindo com a respiração, que agora vem mais depressa.\n\n— Alteza. — É um sussurro. Só isso.\n\nEla espera.\n\n1. Chamar a Clara para junto.\n2. Perguntar à Clara o que ela quer dele, já que veio.\n3. Pegar o vinho e deixá-la ficar à luz da vela, só olhando, sem chamar ainda.\n4. Agradecer o vinho e mandá-la descansar; dormir até a Mila vir acordá-lo.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "Dora e Roland, que carregam o tema, estão fora da cena; a cozinha não entra esta noite"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 25 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 118,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1170,
+    "label": "K450 Primavera 9, 19:30"
+  },
+  "assigned": {
+    "events": [
+      "E000182",
+      "E000183"
+    ],
+    "knowledge": [
+      "K0633",
+      "K0634",
+      "K0635",
+      "K0636",
+      "K0637",
+      "K0638"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T20:13:18+00:00",
+  "seal": "9b45367429aaf7257a525e44f6ab88ecb3a975fd8972e5420ba171ea4c22f448"
+}

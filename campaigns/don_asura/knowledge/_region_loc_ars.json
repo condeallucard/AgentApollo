@@ -130,6 +130,43 @@
         "day": 162001,
         "turn": "T000029"
       }
+    },
+    {
+      "belief": "Quando o herdeiro saiu do gabinete do rei, o corredor da ala do rei inteiro parou: os criados de joelhos, o guarda da porta largou a alabarda e os cães do pátio fugiram, e ninguém viu ele levantar a mão.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0008",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0660",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Na copa do palácio: de manhã, a guarda da porta do rei foi buscar a Consorte Cassandra nos aposentos dela e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_rei_aldric"
+      ],
+      "source": "rumor",
+      "via": "R0009",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0662",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }

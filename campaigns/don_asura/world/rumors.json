@@ -355,7 +355,57 @@
           "day": 162021
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars"
+      ]
+    },
+    {
+      "id": "R0009",
+      "about_event": "E000156",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_rei_aldric"
+      ],
+      "statement": "Na copa do palácio: de manhã, a guarda da porta do rei foi buscar a Consorte Cassandra nos aposentos dela e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162008,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162009
+        },
+        {
+          "to": "loc_ars",
+          "day": 162009
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162010
+        },
+        {
+          "to": "loc_asura",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162023
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162009
+        },
+        {
+          "to": "loc_roa",
+          "day": 162010
+        }
+      ],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ]
     }
   ]
 }

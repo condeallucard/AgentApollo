@@ -26,16 +26,14 @@
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162007,
+  "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000111",
-    "decision": "Lê a Vivienne na escolha: confirma que não mente e que ela acredita no que diz, agora.",
-    "uses_knowledge": [
-      "K0573"
-    ]
+    "turn": "T000121",
+    "decision": "Analisa o rei em segundo plano: sem mentira; omissão do 'enquanto'; batimento sobe na palavra pessoal",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000113",
+  "last_appearance_turn": "T000120",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

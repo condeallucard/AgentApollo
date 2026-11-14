@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162008,
-    "minute": 420
+    "day": 162009,
+    "minute": 270
   },
-  "turns_since_npc_initiative": 5,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -193,36 +193,150 @@
       "agenda": true,
       "reminder": true,
       "fulfilled_by": "E000165"
+    },
+    {
+      "id": "SCH0012",
+      "day": 162009,
+      "description": "O Erik volta aos jardins em terraço para treinar com o primo, como disse",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "pc_don",
+          "npc_erik_bluewolf"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0013",
+      "day": 162009,
+      "description": "Édito do rei: quem puser a mão em criada da Ala do Herdeiro responde à Coroa",
+      "status": "pending",
+      "event": {
+        "type": "faction",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 5
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0014",
+      "day": 162009,
+      "description": "Conselho do rei; a cadeira à direita do rei, a do herdeiro, oferecida ao Don",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "pc_don"
+        ],
+        "importance": 6
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0015",
+      "day": 162009,
+      "description": "O rei chama o bispo de Ars ao gabinete e manda vigiar os padres da metade da Igreja que quer saber de quem é a Voz",
+      "status": "pending",
+      "event": {
+        "type": "faction",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 5
+      },
+      "at": "tarde"
+    },
+    {
+      "id": "SCH0016",
+      "day": 162008,
+      "description": "O rei manda recado à Cassandra pelo secretário, sem as folhas: a Ala do Herdeiro é da Coroa desde amanhã cedo, nada de lá passa pela porta dela; e manda o camareiro pôr a cadeira à direita no lugar ainda esta noite",
+      "status": "done",
+      "event": {
+        "type": "faction",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_cassandra_redbat"
+        ],
+        "importance": 6
+      },
+      "at": "noite",
+      "reminder": true,
+      "fulfilled_by": "E000192"
+    },
+    {
+      "id": "SCH0017",
+      "day": 162009,
+      "description": "A Mila entra no quarto do príncipe antes do sino para acordá-lo, como disse",
+      "status": "done",
+      "event": {
+        "type": "social",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_mila"
+        ],
+        "importance": 4
+      },
+      "at": "madrugada",
+      "agenda": true,
+      "fulfilled_by": "E000193"
+    },
+    {
+      "id": "SCH0018",
+      "day": 162012,
+      "description": "Chega a Ars o cavaleiro Bluewolf com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_erik_bluewolf",
+          "npc_roland_bluewolf"
+        ],
+        "importance": 4
+      }
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 21,
-    "violence": 7,
-    "tragedy": 18,
-    "desire_price": 19,
-    "poverty": 16,
-    "crime": 26,
-    "prejudice": 18,
-    "sickness": 17,
+    "slavery": 23,
+    "violence": 8,
+    "tragedy": 15,
+    "desire_price": 12,
+    "poverty": 10,
+    "crime": 24,
+    "prejudice": 20,
+    "sickness": 16,
     "ecchi": 0
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
-    "tragedy": 0,
-    "prejudice": 1,
-    "desire_price": 2,
+    "tragedy": 2,
+    "prejudice": 2,
+    "desire_price": 0,
     "poverty": 0,
-    "crime": 0,
-    "sickness": 0,
-    "slavery": 1
+    "crime": 1,
+    "sickness": 2,
+    "slavery": 2
   },
   "theme_clear": {},
   "theme_due": [],
   "theme_face": {
     "ecchi": 3,
-    "crime": 5,
+    "crime": 7,
     "prejudice": 3
   },
   "fame_draw_last": {

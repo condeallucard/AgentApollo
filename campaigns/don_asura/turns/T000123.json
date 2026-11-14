@@ -1,0 +1,227 @@
+{
+  "turn": "T000123",
+  "session": "S0002",
+  "base_revision": 118,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 1170
+  },
+  "player_input": "Opção 1: Chamar a Clara para junto. — Chamar a Clara para junto, e perguntar do que ela gosta.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don chama a Clara para junto e pergunta do que ela gosta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Ela vem; responde que gosta que ele olhe; tira a camisola à luz da vela, gira para ser vista inteira, chega perto sem tocar e diz que depois ele diz o que quer",
+  "npc_decisions": [
+    {
+      "npc": "npc_clara",
+      "decision": "Vem quando chamada; diz que gosta que ele olhe; tira a camisola na luz da vela e se mostra inteira, girando; chega perto sem tocar e espera que ele diga o que quer",
+      "uses_knowledge": [
+        "K0637"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nua à luz da vela dela, olhada por ele; tremendo, esperando o que ele quer",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ser vista pelo príncipe de perto: ir ao quarto dele à noite com o vinho e a vela, e ficar até ele a chamar para junto",
+            "priority": 5,
+            "status": "done"
+          },
+          {
+            "id": "G2",
+            "text": "Ser olhada pelo príncipe à luz da vela e ouvir dele o que ele quer dela, e de novo nas noites seguintes",
+            "priority": 5,
+            "status": "active"
+          }
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ele a chamou e perguntou do que ela gosta"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000123",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele a chamou para junto e perguntou do que ela gosta: notou o que ninguém nota"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000123",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o banho do dia 9 a satisfez e a deixou querendo mais; fica"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000123",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o banho a satisfez; a próxima quem chama é ela; fica"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000123",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "o pai sabe da Igreja e ele culpa o irmão; fica"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000123",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "revisto no gabinete (T000121); nada novo desde então"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.intimate",
+      "value": "Quer ser olhada antes de ser tocada: tira a roupa devagar na luz que ela escolhe, gira para ser vista inteira e só se entrega depois que ele diz o que quer; fala quase nada, o rubor da pele fala por ela",
+      "reason": "o íntimo dela aparece na primeira cena a sós"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto, o Don chama a Clara para junto e pergunta do que ela gosta. Ela diz que gosta que ele olhe, tira a camisola à luz da vela, fica nua, gira uma volta para ele a ver inteira, chega perto até o peito tocar a roupa dele, sem tocar com as mãos, e diz que depois ele diz o que quer",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_clara"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Olhar devagar, como ela pediu, e dizer em voz alta o que vê.",
+      "Pegá-la no colo e levá-la para a cama, com a vela junto.",
+      "Pôr as mãos nela onde a luz cai e mandar que ela não desvie os olhos.",
+      "Pedir que ela se deite à luz da vela e se mostre, enquanto ele olha."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro, quarto do príncipe · 🕰️ Dia 9 da primavera de K450, anoitecer · 📅 A Mila acorda o Don (amanhã, madrugada) · O Erik nos jardins em terraço (amanhã, manhã) · Conselho do rei, a cadeira à direita do Don (amanhã, manhã)\n\nO Don estende a mão para ela.\n\n— Vem cá.\n\nA Clara vem. São três passos curtos e nenhum barulho no chão. Ela para tão perto que o linho quase encosta nele, e a respiração dela, que já vinha depressa, sobe mais.\n\n— Do que você gosta?\n\nEla demora. Os olhos enormes ficam nele, e um rubor sobe pelo pescoço, visível como em nenhuma outra pele: começa no peito e chega às orelhas.\n\n— Que o senhor olhe — sussurra.\n\nEla recua um passo, só um, de volta para dentro da luz da vela que ela mesma pôs. Leva as mãos às alças da camisola e as tira dos ombros, uma de cada vez, sem pressa. O linho escorrega e para um instante preso na curva do peito; depois desce inteiro e cai em volta dos pés dela.\n\nLivres do linho, os seios caem pesados sobre o tronco estreito. São largos na base, mais largos juntos que os ombros dela, e balançam quando ela respira. As aréolas são grandes, de um rosa tão pálido que mal se separa da pele, e os bicos, grossos e claros, endurecem no ar do quarto. À vela, a pele inteira parece não ter cor: dá para seguir as veias azuis subindo pelo peito. Mais abaixo vêm o ventre côncavo, a cintura que uma mão quase fecha e o triângulo de pelos castanho-claros, finos e poucos, que a luz atravessa.\n\nEla gira devagar, uma volta inteira, para a vela passar por ela toda: as costas estreitas, a covinha acima do quadril pequeno. Quando volta a ficar de frente, os olhos não desviaram dele em nenhum momento.\n\nDepois ela chega perto de novo, até os bicos dos seios tocarem a roupa dele, e para ali, tremendo um pouco, sem pôr a mão em nada.\n\n— Assim — sussurra. — E depois o senhor diz o que quer.\n\n🤝 Clara: conhecido → afinidade\n\nA vela estala atrás dela. Ela espera, nua, a pele arrepiada onde a luz não chega.\n\n1. Olhar devagar, como ela pediu, e dizer em voz alta o que vê.\n2. Pegá-la no colo e levá-la para a cama, com a vela junto.\n3. Pôr as mãos nela onde a luz cai e mandar que ela não desvie os olhos.\n4. Pedir que ela se deite à luz da vela e se mostre, enquanto ele olha.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_clara"
+  ],
+  "theme_skip": {
+    "tragedy": "cena íntima a sós no quarto; quem carrega a tragédia (Dora, Edda, Beatriz) está fora dela"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 26 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 119,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 1180,
+    "label": "K450 Primavera 9, 19:40"
+  },
+  "assigned": {
+    "events": [
+      "E000184"
+    ],
+    "knowledge": [
+      "K0639",
+      "K0640"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T20:38:09+00:00",
+  "seal": "1e5e7d47607610afcf88316d8ad7da60b0d20e29ebaa36d637bed15ac5592800"
+}

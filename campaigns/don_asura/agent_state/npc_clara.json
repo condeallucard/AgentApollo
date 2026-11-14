@@ -5,33 +5,38 @@
       "id": "G1",
       "text": "Ser vista pelo príncipe de perto: ir ao quarto dele à noite com o vinho e a vela, e ficar até ele a chamar para junto",
       "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": "G2",
+      "text": "Ser olhada pelo príncipe à luz da vela e ouvir dele o que ele quer dela, e de novo nas noites seguintes",
+      "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "Levar o vinho da noite ao quarto do príncipe, de camisola fina",
-    "Pôr a vela onde ele vai olhar e deixar o xale cair"
+    "ficar na cama dele até o sino"
   ],
-  "mood": "no caminho dele, calada",
+  "mood": "dormindo no peito dele; ficou até o sino, como pediu",
   "trajectory": {
-    "procura": "o olhar do príncipe: servir o quarto à noite de camisola fina, pôr a vela onde ele vai olhar, deixar o xale cair",
+    "procura": "o olhar do príncipe e as noites dele: a vela posta onde ele a vê, na cama dele",
     "evita": "ser vista por outro que não ele",
-    "oferece": "o vinho da noite, as velas e o silêncio"
+    "oferece": "o vinho da noite, as velas, o corpo que ele descobriu e o carinho que ela nunca deu a ninguém"
   },
-  "wants_checked": 162002,
+  "wants_checked": 162009,
   "next_initiative": {
-    "day": 162003
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000058",
-    "decision": "Escolhe o corredor por onde ele passa. Chega perto, mostra o linho e não fala. Não segue ao jardim, onde outro homem vê.",
+    "turn": "T000129",
+    "decision": "Dorme no peito dele a noite inteira, a mão sobre o coração dele",
     "uses_knowledge": [
-      "K0312"
+      "K0650"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000058",
+  "last_appearance_turn": "T000129",
   "stance_vs_pc": {
     "line": "teme",
     "text": "ser vista por outro homem que não o príncipe",

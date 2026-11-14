@@ -56,6 +56,13 @@
           "from": "friendly",
           "attitude": "devoted",
           "why": "ele não a devolveu à tia e lhe deu a escolha; ela escolheu ser criada dele e deixou a adaga com o cabo para ele"
+        },
+        {
+          "turn": "T000120",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "ele fez o que ela pediu do jeito que ela pediu, a aura e os pulsos presos, e não perguntou: mandou; já está no teto"
         }
       ]
     },

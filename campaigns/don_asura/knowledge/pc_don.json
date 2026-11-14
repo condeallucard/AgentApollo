@@ -3059,6 +3059,426 @@
         "day": 162008,
         "turn": "T000113"
       }
+    },
+    {
+      "belief": "No quarto de dossel azul, com a Vivienne deitada e os pulsos presos numa mão dele, o Don diz Aura do Soberano e solta um fio da aura só sobre ela, e a toma assim. Ela para de conduzir, pede que ele olhe para ela, chega rindo e de olhos abertos, e chega de novo, mais funda. Depois pede mais aura, até não lembrar o nome, e que ele não pergunte nada: que mande.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000172",
+      "confidence": "high",
+      "id": "K0598",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000116"
+      }
+    },
+    {
+      "belief": "No quarto de dossel azul, o Don solta mais um fio da aura só sobre a Vivienne e não para até ela perder a conta das vezes. Pergunta onde ela quer que ele termine; ela pede dentro, olhando para ela, e ele termina assim. Ele recolhe a aura e solta os pulsos. Ela diz que nenhum homem da tia chegou nem perto, dobra a seda verde no braço, diz que vai se apresentar à Mila antes do jantar e que a dança fica para quando ele mandar, sem pedir.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000173",
+      "confidence": "high",
+      "id": "K0602",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000117"
+      }
+    },
+    {
+      "belief": "No corredor da Ala do Herdeiro, de lamparinas acesas, a Nora espera o Don na porta da sala de banho com a tina de cobre quente. Diz que esquenta água há seis dias para ninguém e hoje desde o sol alto; mede a água com o cotovelo e com o colo, inclinada sobre a borda com o decote aberto, e diz que hoje a vez é dela. Segura a porta aberta e espera.",
+      "about": [
+        "pc_don",
+        "npc_nora"
+      ],
+      "source": "witnessed",
+      "event": "E000174",
+      "confidence": "high",
+      "id": "K0605",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000117"
+      }
+    },
+    {
+      "belief": "Na sala de banho da Ala do Herdeiro, a Nora fecha a porta por dentro e guarda a chave no decote; chama a Flora, que vem com a toalha quente e o óleo de rosa. As duas despem o Don e o lavam na tina de cobre. Ele pergunta o que falaram hoje no castelo, do rei principalmente. A Nora conta que de manhã a guarda da porta do rei foi buscar a Consorte Cassandra e a levou pela galeria até o gabinete, entre dois guardas, de rosto fechado; que do que houve lá dentro ninguém sabe e que depois a copa não viu mais nada do rei. A Flora diz que em três anos a guarda nunca foi buscar a consorte.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000175",
+      "confidence": "high",
+      "id": "K0608",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Na tina de cobre, a Nora tira a roupa de frente para ele, se mostra e manda a Flora olhar; senta nele na água sem pedir licença, escolhe o ritmo, chega rápido e alto e pede mais uma. A Flora, de pé ao lado da tina com a camisa de linho colada, diz que também quer, hoje, e que ele não a deixe esperando.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000176",
+      "confidence": "high",
+      "id": "K0612",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000118"
+      }
+    },
+    {
+      "belief": "Na tina de cobre, a Nora chega a segunda vez, alta, e chama a Flora; a Flora espera o olhar dele com fome, tira a camisa, põe as mãos dele onde quer, monta e chega quase sem voz, olhando para ele. Ele termina na água, entre as duas, como da outra vez. A Nora diz que da próxima vez quem chama é ela e que a água vai estar quente. A Flora o enxuga com a toalha aquecida no corpo dela; a Nora o veste.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000178",
+      "confidence": "high",
+      "id": "K0619",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No começo da noite, o Don chega ao gabinete do rei. A porta está aberta; o rei o espera com as três folhas da transcrição na mesa e o jantar intocado, e manda fechar a porta. Conta que chamou o Gustav sozinho à tarde, sem mostrar as folhas nem dizer como sabe; que o Gustav disse que não manda em padre nenhum, respondeu bem, sorriu e mentiu inteiro; que disse ao Gustav que quem chama a Igreja para julgar a Voz chama a Igreja para julgar a Coroa e que perguntará a ele primeiro. Diz que o Gustav saiu sabendo que o pai sabe, sem saber como; que a mãe dele vai passar a noite procurando quem falou e vai olhar primeiro para a sobrinha, que está na ala do Don. As folhas ficam na gaveta do sinete, sem queimar e sem mostrar a ninguém por ora. Pergunta ao filho o que ele quer que faça com elas.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000179",
+      "confidence": "high",
+      "id": "K0623",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000119"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o Don diz ao rei que, se a coisa for a público, como a Cassandra deve querer, a população pode intervir com a Igreja e virar guerra civil, tomada do trono; que é sempre assim que o ciclo começa; que eles mentem na cara do rei; que antes o medo do rei era o Don tomar o trono e agora deveria olhar para quem quer de fato tomá-lo; que a Vivienne virou criada da ala dele, que a vejam vestida de criada e não toquem, e que tocar é crime ou pedido de guerra; que ele não liga para a Igreja, mas o rei deve ligar para uma interferência traidora que joga a Igreja e o povo fiel contra a Coroa chamando o herdeiro de monstro; e pergunta o que o rei quer, já que o esperava. O rei responde que já tinha olhado: um filho que mente sorrindo já escolheu, ele e a mãe. As folhas ficam na gaveta, como corda dele, porque em público viram a guerra do Don. Amanhã sai um édito: quem puser a mão em criada da Ala do Herdeiro responde à Coroa. Pede ao Don a cadeira à direita dele no conselho de amanhã, vazia há quatro anos, como resposta à Igreja sobre a Voz; pede que, se o sangue da Cassandra tiver de correr, quem derrame seja a Coroa, dizendo que não é ordem; e que, se ouvir de novo, traga. Pergunta se ele senta amanhã.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000180",
+      "confidence": "high",
+      "id": "K0626",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000120"
+      }
+    },
+    {
+      "belief": "O Grande Sábio lê o rei no gabinete: sem mentira em nenhuma fala; uma omissão, a cadeira à direita também põe o herdeiro onde o rei e a corte o veem ao lado da Coroa; intenção imediata: prender o herdeiro ao trono em público antes que a casa Redbat o pinte de monstro diante da Igreja; o batimento sobe uma vez quando ele diz que, se o sangue da Cassandra tiver de correr, quem derrama é ele",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_grande_sabio",
+      "id": "K0629",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000120"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don aceita sentar à direita do rei no conselho de amanhã e diz que deixa o sangue com a Coroa enquanto não o tocarem nem conspirarem, porque ficou pessoal, e que traz primeiro ao rei. O rei diz que conspirar já conspiraram e que isso está na gaveta e é dele; guarda as três folhas na gaveta do sinete; diz que mataram o pai dele porque alguém achou que era pessoal; aceita o 'primeiro a mim, antes da mão'; levanta-se e manda o filho chegar cedo, antes da Igreja",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000181",
+      "confidence": "high",
+      "id": "K0630",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "Pela análise do Sábio: o rei aceitou só o 'primeiro a mim', não o 'enquanto'; calou a condição de propósito; o batimento subiu na palavra 'pessoal'",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "via": "npc_grande_sabio",
+      "id": "K0632",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000121"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Mila recebe o Don com a Vivienne de uniforme de criada; diz que a ala está em ordem, que a moça dorme com as criadas e começa com ela amanhã antes do sino, e que amanhã cedo quem acorda o príncipe é ela. A Vivienne faz reverência de criada e vai para o corredor de serviço",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000182",
+      "confidence": "high",
+      "id": "K0633",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
+    },
+    {
+      "belief": "No quarto do príncipe, a Clara entra sem barulho com o vinho da noite, acende a vela a mais onde a luz cai sobre ela, de camisola fina de linho; serve a taça, deixa o xale cair ao chão, diz só 'Alteza' e espera",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000183",
+      "confidence": "high",
+      "id": "K0636",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000122"
+      }
+    },
+    {
+      "belief": "No quarto, o Don chama a Clara para junto e pergunta do que ela gosta. Ela diz que gosta que ele olhe, tira a camisola à luz da vela, fica nua, gira uma volta para ele a ver inteira, chega perto até o peito tocar a roupa dele, sem tocar com as mãos, e diz que depois ele diz o que quer",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000184",
+      "confidence": "high",
+      "id": "K0639",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000123"
+      }
+    },
+    {
+      "belief": "O Don olha a Clara nua devagar e diz que ela parece carinhosa, sensível, de vários orgasmos, que só com o peito deve chegar a um, e pergunta como ela é de verdade. Ela diz que não sabe, que ninguém nunca olhou; que sozinha, à vela no quarto dela, se imagina vista por ele; que o peito é o que mais sente; levanta os seios nas mãos para ele ver, sem tocar os bicos, e diz que com ele olhando já está perto",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000185",
+      "confidence": "high",
+      "id": "K0641",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000124"
+      }
+    },
+    {
+      "belief": "O Don leva a Clara no colo para a cama e diz que vão descobrir juntos, que as carinhosas e exibicionistas viram as mais obcecadas, que espera que ela tenha vários para ele e que agora vai ser realidade. Ela põe a vela na cabeceira e deita. Ele chupa os seios dela; ela chega duas vezes só com isso, dizendo o nome dele; depois beija o rosto dele, chorando e rindo, diz que era verdade e não imaginação, os quadris procurando por ele, e pede que ele não pare de olhar",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000186",
+      "confidence": "high",
+      "id": "K0643",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000125"
+      }
+    },
+    {
+      "belief": "O Don devolve o beijo da Clara e diz que gosta de mulheres carinhosas e obcecadas por ele. Ela diz que já tem, desde o inverno, e que acendia a vela no quarto dele antes de ele chegar. Ele desce do peito ao ventre e faz oral nela olhando nos olhos, dizendo que gosta principalmente quando a mulher tem vários orgasmos com ele; ela sente que ele gosta dela assim e chega mais duas vezes, dizendo o nome dele; depois o puxa, beija, pede que ele diga o que quer e diz que é dele",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000187",
+      "confidence": "high",
+      "id": "K0645",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000126"
+      }
+    },
+    {
+      "belief": "A Clara monta sobre o Don, se põe na luz da vela e desce sobre ele devagar: é a primeira vez dela, dói um pouco e passa. Ela conduz, se arqueia para ele ver o peito, chega pela quinta vez sobre ele dizendo o nome dele, diz que vem mais uma, leva as mãos dele ao peito dela e pergunta onde ele quer",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000188",
+      "confidence": "high",
+      "id": "K0647",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000127"
+      }
+    },
+    {
+      "belief": "O Don leva o ritmo com a Clara por cima, segurando o peito e o quadril dela; ela chega mais duas vezes, sete na noite, e diz que não sabia que dava tanto. Ele pergunta se quer que ele termine nos seios ou na boca; ela se deita, junta os seios na luz e diz que ali, para os dois verem; ele termina nos seios dela; ela se aninha no peito dele e pergunta se pode ficar até o sino",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000189",
+      "confidence": "high",
+      "id": "K0649",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000128"
+      }
+    },
+    {
+      "belief": "O Don diz à Clara que fica; ela dorme no peito dele a noite inteira; a vela apaga",
+      "about": [
+        "pc_don",
+        "npc_clara"
+      ],
+      "source": "witnessed",
+      "event": "E000191",
+      "confidence": "high",
+      "id": "K0652",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
+    },
+    {
+      "belief": "Antes do sino, a Mila entra no quarto do príncipe com uma lamparina, vê a Clara dormindo no peito dele e põe a luz longe dela; de cabelo solto, ajoelha na beira da cama, cheira o pescoço dele, abre o uniforme até a cintura e mostra o peito a ele, põe a mão no peito dele e pergunta, baixinho, como ele quer ser acordado",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000193",
+      "confidence": "high",
+      "id": "K0657",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000129"
+      }
     }
   ]
 }
