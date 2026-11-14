@@ -1,0 +1,151 @@
+{
+  "turn": "T000113",
+  "session": "S0002",
+  "base_revision": 109,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 965
+  },
+  "player_input": "Tirar a roupa, prender os pulsos dela com uma mão só e descer a boca pelo corpo sardento, sem pressa, até ela pedir. Perguntar o que ela gosta de fazer na intimidade e principalmente o que gostaria de fazer com o Don, se tem facilidade para ter vários orgasmos e como gosta de tê-los, ou se é inexperiente.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don tira a roupa, prende os pulsos da Vivienne com uma mão e desce a boca pelo corpo dela, perguntando o que ela gosta na intimidade, o que quer com ele, se chega fácil e várias vezes e como gosta, ou se é inexperiente."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. Cena íntima de adultos em beats: ela responde pelo que é (o íntimo dela entra na ficha, criado nesta cena pelo GM a partir da linha do desejo e do que ela viveu como isca da casa) e para o beat no pedido dela: a aura de novo, com ela deitada, que ela pediu no T000101. O Grande Sábio cala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Olha ele tirar a roupa sem fingir. Testa o aperto dos pulsos uma vez e amolece. Responde no meio dos beijos: gosta de ser segurada e mandada; com os homens da tia conduzia e fingia; os bicos são sensíveis demais; chega rápido e várias vezes quando a seguram, olhando para quem segura e rindo antes; com o Don quer dançar nua só para ele e que ele nunca peça licença. Quando a boca dele chega perto dos pelos, pede a aura de novo, com ela deitada e ele dentro dela.",
+      "uses_knowledge": [
+        "K0546"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "presa pela mão dele, disse o que nunca disse a homem nenhum",
+        "intentions": [
+          "sentir a aura dele com ela deitada",
+          "dançar nua para ele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.intimate",
+      "value": "Experiente: foi à cama dos homens que a tia queria, sempre conduzindo, e fingia, porque quem conduz não chega. Com quem a segura e manda, chega rápido e várias vezes seguidas, se o homem não para; gosta de chegar olhando para quem a segura, e ri rouca antes de gozar. Os pulsos presos a desmancham; o pescoço e os dois bicos são sensíveis demais. Com o Don quer dançar nua só para ele, que ele nunca peça licença, e sentir a aura dele com ela deitada (T000101).",
+      "reason": "o íntimo dela, dito ao Don na cama (T000113)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.chest.nipples",
+      "value": "salientes e marrom-escuros, que marcam a seda fina sem ela se importar; endurecem até a aréola franzir em volta e são sensíveis demais, os dois: ela arqueia as costas inteiras na boca dele",
+      "reason": "dito e visto na cena (T000113)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, o Don tira a roupa, prende os pulsos da Vivienne com uma mão e desce a boca do pescoço ao ventre dela, perguntando o que ela gosta. Ela diz que gosta de ser segurada e mandada; que com os homens da tia conduzia e fingia; que os bicos são sensíveis demais; que chega rápido e várias vezes quando a seguram, olhando para quem segura e rindo antes; que com ele quer dançar nua só para ele e que ele nunca peça licença. Perto do fim, pede que ele solte a aura de novo, com ela deitada e ele dentro dela.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0006",
+        "note": "T000111: o Don deu a escolha e a Vivienne escolheu ser criada da Ala do Herdeiro, sob a Mila, e jurou lealdade (o Sábio: sem mentira). Ela é da ala; o círculo interno espera a lealdade provada."
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "Fim da tarde do dia 9, quarto de dossel azul, porta fechada. O Don nu, os pulsos da Vivienne presos numa mão dele, a boca dele perto dos pelos ruivos; ela disse o que gosta e pediu a aura de novo, com ela deitada e ele dentro dela.",
+    "last_image": "Os pulsos dela puxando de leve dentro da mão dele, para sentir que continuam presos; o ventre sardento tremendo."
+  },
+  "menu": {
+    "options": [
+      "Soltar um fio da aura sobre ela, só nela, e tomá-la assim, os pulsos presos.",
+      "Não atender ainda: descer a boca até o fim e fazê-la chegar a primeira vez assim, olhando para ele.",
+      "Soltar os pulsos e mandar que ela dance nua para ele agora, ali no quarto, antes de qualquer outra coisa."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 9 da primavera de K450, fim da tarde\n\nO Don se levanta da cama e tira a roupa sem pressa, de pé, na luz azulada da janela. A camisa, as botas, o resto. A Vivienne não se mexe, os pulsos ainda juntos no travesseiro, mas os olhos verdes descem com cada peça que cai, devagar, sem fingir que não olham.\n\n— Ah — ela diz só isso, baixinho, quando ele termina. E ri, rouca, do próprio fôlego.\n\nEle volta para a cama e fecha uma mão só em volta dos dois pulsos dela, contra o travesseiro. Cabem com folga. Ela testa o aperto uma vez, puxando de leve, e quando não sai nada, o corpo inteiro amolece debaixo dele.\n\nA boca dele começa no pescoço, embaixo da orelha. Ela arrepia do ombro até o quadril, um arrepio que ele sente passar por baixo dela no lençol.\n\n— O que você gosta, Vivienne? — Ele fala contra a pele, descendo para a clavícula sardenta. — Na cama. E o que você quer fazer comigo.\n\nEla demora a responder. A boca dele está no colo, nas sardas que descem para o peito.\n\n— Gosto… disto. — A voz quebra no meio. — De ser segurada. Mandada. De não ter que pensar em nada… nem em ninguém. — Ela engole o ar. — Com os homens da tia eu conduzia. Sempre. E quando a gente conduz, Alteza, não chega. Eu fingia. Fingia bem.\n\nA boca dele chega ao seio esquerdo, e ela arqueia as costas inteiras para cima, um som curto saindo da garganta. O bico escuro endurece ainda mais na língua dele, a aréola rosa-escuro franzindo em volta.\n\n— Isso — ela diz, sem fôlego. — Isso é sensível. Os dois. Demais.\n\n— E chega fácil? Mais de uma vez?\n\nEla ri, e o riso vira gemido no meio, porque ele passou ao outro seio.\n\n— Quando me seguram assim? Chego. Rápido. E de novo, e de novo, se o homem não parar. — Os dedos dela se abrem e fecham dentro da mão dele. — Gosto de chegar olhando para quem me segura. E de rir antes. Não se assuste se eu rir.\n\nA boca dele desce pelo ventre chato e duro, devagar, sardas espalhadas até perto do umbigo. O ventre dela treme a cada beijo.\n\n— E comigo?\n\n— Com o senhor… — Ela respira fundo, os quadris se mexendo sozinhos debaixo dele. — Dançar. Nua. Para o senhor, só para o senhor, até o senhor não aguentar olhar sem pegar. E que o senhor nunca me peça licença para nada.\n\nEle está quase na linha dos pelos ruivos quando ela puxa os pulsos de leve contra a mão dele, de novo, para sentir que continuam presos.\n\n— E aquilo… — A voz sai tremida, quase de menina, coisa que nunca saiu dela. — A aura. No corredor do rei. Faz de novo, Alteza. Agora, comigo deitada. Eu quero sentir aquilo com o senhor dentro de mim.\n\n1. Soltar um fio da aura sobre ela, só nela, e tomá-la assim, os pulsos presos.\n2. Não atender ainda: descer a boca até o fim e fazê-la chegar a primeira vez assim, olhando para ele.\n3. Soltar os pulsos e mandar que ela dance nua para ele agora, ali no quarto, antes de qualquer outra coisa.\n4. Outra ação (descreva)",
+  "sage_quiet": "cena íntima: o Grande Sábio cala sozinho",
+  "exposed": [
+    "npc_vivienne_redbat"
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 110,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 980,
+    "label": "K450 Primavera 9, 16:20"
+  },
+  "assigned": {
+    "events": [
+      "E000171"
+    ],
+    "knowledge": [
+      "K0595",
+      "K0596",
+      "K0597"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T15:02:24+00:00",
+  "seal": "f869032384106757434e408e99edab137ff8bcfe0f57e5378eca3f7ddb9e96ea"
+}

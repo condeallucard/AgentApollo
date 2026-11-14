@@ -22,9 +22,10 @@
   ],
   "plan": null,
   "intentions": [
-    "ser segurada e mandada por ele"
+    "sentir a aura dele com ela deitada",
+    "dançar nua para ele"
   ],
-  "mood": "na cama dele, enfim, sem a tia e sem anzol; deixou a adaga com o cabo para ele",
+  "mood": "presa pela mão dele, disse o que nunca disse a homem nenhum",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -35,12 +36,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000112",
-    "decision": "Segue o príncipe nua da cintura para cima até o quarto e espera de frente para ele, sem conduzir. Quando o vestido cai, solta ela mesma a liga com a adaga de prata e a põe na mesa de cabeceira com o cabo virado para ele: era para a casa da tia, ali não precisa. Na cama, ri rouca com o peso dele, beija de olhos abertos e estende os pulsos juntos acima da cabeça: pede que ele segure e mande.",
+    "turn": "T000113",
+    "decision": "Olha ele tirar a roupa sem fingir. Testa o aperto dos pulsos uma vez e amolece. Responde no meio dos beijos: gosta de ser segurada e mandada; com os homens da tia conduzia e fingia; os bicos são sensíveis demais; chega rápido e várias vezes quando a seguram, olhando para quem segura e rindo antes; com o Don quer dançar nua só para ele e que ele nunca peça licença. Quando a boca dele chega perto dos pelos, pede a aura de novo, com ela deitada e ele dentro dela.",
     "uses_knowledge": [
-      "K0575"
+      "K0546"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000112"
+  "last_appearance_turn": "T000113"
 }

@@ -3039,6 +3039,26 @@
         "day": 162008,
         "turn": "T000112"
       }
+    },
+    {
+      "belief": "No quarto de dossel azul, o Don tira a roupa, prende os pulsos da Vivienne com uma mão e desce a boca do pescoço ao ventre dela, perguntando o que ela gosta. Ela diz que gosta de ser segurada e mandada; que com os homens da tia conduzia e fingia; que os bicos são sensíveis demais; que chega rápido e várias vezes quando a seguram, olhando para quem segura e rindo antes; que com ele quer dançar nua só para ele e que ele nunca peça licença. Perto do fim, pede que ele solte a aura de novo, com ela deitada e ele dentro dela.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000171",
+      "confidence": "high",
+      "id": "K0595",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000113"
+      }
     }
   ]
 }

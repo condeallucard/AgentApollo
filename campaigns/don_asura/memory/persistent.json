@@ -120,7 +120,13 @@
         "E000162"
       ],
       "created_turn": "T000108",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000113",
+          "note": "T000111: o Don deu a escolha e a Vivienne escolheu ser criada da Ala do Herdeiro, sob a Mila, e jurou lealdade (o Sábio: sem mentira). Ela é da ala; o círculo interno espera a lealdade provada."
+        }
+      ]
     },
     {
       "id": "M0007",

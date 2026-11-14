@@ -6,24 +6,24 @@
     "npc_grande_sabio",
     "npc_vivienne_redbat"
   ],
-  "situation": "Fim da tarde do dia 9, quarto de dossel azul da Ala do Herdeiro, porta fechada. A Vivienne nua na cama, a adaga de prata na mesa de cabeceira com o cabo para ele, os pulsos estendidos acima da cabeça, pedindo que o Don segure e mande. A Mila na ala, do lado de fora.",
+  "situation": "Fim da tarde do dia 9, quarto de dossel azul, porta fechada. O Don nu, os pulsos da Vivienne presos numa mão dele, a boca dele perto dos pelos ruivos; ela disse o que gosta e pediu a aura de novo, com ela deitada e ele dentro dela.",
   "recent": [
-    "Don pergunta ao Grande Sábio, em pensamento, que magia serve para saber o que o rei disse à Cassandra; o Sábio diz que o som passado não volta e que ela conta ao Gustav agora; Don lança Wind Whisper em silêncio e ouve. Diz à Vivienne que fique à vontade e pergunta ao Erik como e o que ele quer treinar.",
     "Don pede licença ao Erik, vai num estalo ao gabinete do rei, transcreve a conversa da Cassandra com o Gustav na mesa do rei e deixa a nota dele no fim; volta num estalo e mostra ao Erik a Finta do Céu, a esgrima elegante do Deus-Norte.",
     "Don pergunta à Vivienne, com o Grande Sábio lendo, de que lado ela está agora e o que sabe da tia que ainda não disse. Fora da cena, o jogador decide: o Don não ensina a Finta do Céu ao Erik; treina o Erik no Deus-Norte da escola.",
     "Don treina o Erik por uma hora no Deus-Norte da escola, sem a Finta do Céu; depois sobe com a Vivienne à Ala do Herdeiro, ao gabinete, só os dois, e oferece: virar criada da ala, sob a Mila, ou ir para a ala dos Bluewolf; para ficar do lado dele é preciso lealdade.",
-    "Don dá à Vivienne a primeira ordem, vem comigo, leva-a ao quarto de dossel azul e começa: tira o resto do vestido, deita-a na cama e a beija."
+    "Don dá à Vivienne a primeira ordem, vem comigo, leva-a ao quarto de dossel azul e começa: tira o resto do vestido, deita-a na cama e a beija.",
+    "Don tira a roupa, prende os pulsos da Vivienne com uma mão e desce a boca pelo corpo dela, perguntando o que ela gosta na intimidade, o que quer com ele, se chega fácil e várias vezes e como gosta, ou se é inexperiente."
   ],
-  "last_image": "O cabelo ruivo espalhado no lençol azul, os pulsos dela juntos no travesseiro, oferecidos.",
+  "last_image": "Os pulsos dela puxando de leve dentro da mão dele, para sentir que continuam presos; o ventre sardento tremendo.",
   "pending_menu": {
     "options": [
-      "Prender os pulsos dela com uma mão só e descer a boca pelo corpo sardento, sem pressa, até ela pedir.",
-      "Tirar a roupa devagar, de pé ao lado da cama, e mandar que ela olhe sem se mexer.",
-      "Virá-la de bruços no lençol azul, os pulsos ainda presos, e tomá-la assim."
+      "Soltar um fio da aura sobre ela, só nela, e tomá-la assim, os pulsos presos.",
+      "Não atender ainda: descer a boca até o fim e fazê-la chegar a primeira vez assim, olhando para ele.",
+      "Soltar os pulsos e mandar que ela dance nua para ele agora, ali no quarto, antes de qualquer outra coisa."
     ],
     "free": "4. Outra ação (descreva)",
-    "served_turn": "T000112"
+    "served_turn": "T000113"
   },
   "pending_question": null,
-  "updated_turn": "T000112"
+  "updated_turn": "T000113"
 }
