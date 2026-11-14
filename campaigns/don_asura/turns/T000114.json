@@ -1,0 +1,44 @@
+{
+  "turn": "T000114",
+  "session": "S0002",
+  "base_revision": 110,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 980
+  },
+  "player_input": "OOC: Dev, levas 166–167: op append npc_vivienne_redbat profile.pc_decides 'onde ela fica e se é da casa (K0537)'",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

@@ -1,0 +1,70 @@
+{
+  "turn": "T000115",
+  "session": "S0002",
+  "base_revision": 110,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 980
+  },
+  "player_input": "OOC: Dev, levas 166–167: op append npc_vivienne_redbat profile.pc_decides 'onde ela fica e se é da casa (K0537)'",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Dev, levas 166–167: op append npc_vivienne_redbat profile.pc_decides 'onde ela fica e se é da casa (K0537)'"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Dev, levas 166–167: op append npc_vivienne_redbat profile.pc_decides 'onde ela fica e se é da casa (K0537)'",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.pc_decides",
+      "value": [
+        "se é da casa: onde ela fica o Don já decidiu (criada da Ala do Herdeiro, sob a Mila, T000111); o círculo interno espera a lealdade provada (K0537, M0006)"
+      ],
+      "reason": "K0537: o rei disse que onde a Vivienne fica o Don decide; no T000111 ele a fez criada da ala, com a lealdade como condição"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 111,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 980,
+    "label": "K450 Primavera 9, 16:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T15:08:16+00:00",
+  "seal": "040486fa7b8738e7362c58746f563d97f5d3fa228f4dd33725c0d801d7bda7ce"
+}
