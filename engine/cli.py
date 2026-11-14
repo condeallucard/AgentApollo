@@ -552,6 +552,10 @@ def cmd_oracle(args) -> int:
 
 def cmd_time_advance(args) -> int:
     c = Campaign.open(args.campaign)
+    from .external import current
+    if ext := current(c):
+        raise EngineError("EXTERNAL_SCOPE", f"a cena externa com {', '.join(ext['with'])} está aberta: o mundo para até "
+                                            f"session return {c.root.name}")
     minutes = int(args.minutes or 0) + int(args.hours or 0) * 60 + int(args.days or 0) * int(c.universe.calendar()["minutes_per_day"])
     try:
         res = turns.advance_time(c, minutes, kind=args.kind, note=args.note, training=args.training, hours_per_day=args.hours_per_day)
@@ -601,6 +605,14 @@ def cmd_session(args) -> int:
     if args.action == "review":
         rev = memory.session_review(c)
         return _out(args, True, rev, memory.session_review_text(rev))
+    if args.action == "external":
+        from . import external
+        res = external.open_scene(c, [w for w in (args.with_ or "").split(",") if w])
+        return _out(args, True, res, external.brief(c))
+    if args.action == "return":
+        from . import external
+        res = external.return_scene(c)
+        return _out(args, True, res, external.return_text(res))
     if args.action == "open":
         res = memory.session_open(c)
         return _out(args, True, res, f"▶️  sessão {res['session']} aberta")
@@ -968,9 +980,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--universe", default="mushoku_tensei")
     sp.add_argument("--campaign", help="usa o universo da campanha")
 
-    sp = add("session", cmd_session, "sessão: open | review | close")
-    sp.add_argument("action", choices=["open", "review", "close"])
+    sp = add("session", cmd_session, "sessão: open | review | close | external (cena íntima em outro agente, o mundo para) | return (fecha e lista o que mudou)")
+    sp.add_argument("action", choices=["open", "review", "close", "external", "return"])
     sp.add_argument("campaign")
+    sp.add_argument("--with", dest="with_", help="external: quem está na cena (npc_a,npc_b)")
     sp.add_argument("--next", help="próximo passo (vai para campaigns/<c>/RETOMAR.md)")
 
     sp = add("retomar", cmd_retomar, "cursor da mesa: sem --mode lista todos; com --mode escreve (jogo: da campanha; dev: dev/RETOMAR.md; design: design/RETOMAR.md)")

@@ -194,7 +194,7 @@ as lores), transposto para `canon/` e `rules/`, que são o que o jogo lê
 
 Texto livre = ação do personagem. Comandos de mesa: `/novo`,
 `/continuar [id]`, `/ficha`, `/inventario`, `/relacoes`, `/quests`,
-`/fios`, `/diario`, `/skip <período> foco <x>`, `/rolar <expr>`, `/salvar`,
+`/fios`, `/diario`, `/skip <período> foco <x>`, `/externa <quem>`, `/rolar <expr>`, `/salvar`,
 `/sair`, `/ooc <texto>`, `/retcon <o quê>` (`docs/player_guide.md`), com ou
 sem a barra (sem ela onde o agente reserva a barra: `OOC: …`, `ficha`).
 Consultas não alteram estado. Sessão só abre ou fecha quando o jogador diz.

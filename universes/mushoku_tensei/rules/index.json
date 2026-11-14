@@ -93,6 +93,7 @@
     {"when": "multidão, plateia, público, gente que vem ver o evento", "see": ["rules/domain.json#crowd_rule"]},
     {"when": "trilha sonora, música da cena, som, coro", "see": ["rules/narration.json#soundtrack"]},
     {"when": "grimório, memorizar o que vê, copiar feitiço ou técnica", "see": ["rules/origins.json#grimoire"]},
-    {"when": "estação, clima da região, chuva, inverno, calendário", "see": ["rules/calendar.json#regional_seasons", "rules/calendar.json#notation"]}
+    {"when": "estação, clima da região, chuva, inverno, calendário", "see": ["rules/calendar.json#regional_seasons", "rules/calendar.json#notation"]},
+    {"when": "/externa, cena íntima em outro agente ou modelo, voltar da cena externa", "see": ["gm/limite_do_modelo.md", "docs/state_format.md"]}
   ]
 }

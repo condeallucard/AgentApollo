@@ -26,6 +26,7 @@ from . import outside_powers as outside
 from .narration import _prose, free_line, soundtrack_line_warning, unseen_rolls
 from .ops import apply_op
 from .permissions import check as perm_check, load_permissions
+from . import external
 from .validate import seal_issue, stage_state_seal, technique_issues, turn_seal, validate_campaign
 from .world import compute_tick, contest_issue, recovery_due, rested, scene_city, scheduled_tick, theme_canon, theme_carriers, theme_holders
 from .apply_base import DEFAULT_SCENE, _reasons_for, turn_rel
@@ -257,6 +258,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     if minutes:
         c.stage("world/clock.json", clock_after)
     end_abs = int(clock_after["absolute_day"])
+    external.check_turn(c, turn, rep, end_abs > start_abs)  # cena externa aberta: o mundo para (EXTERNAL_SCOPE)
 
     event_ids, auto_k = _apply_events(c, turn, rep, end_abs, clock_after)
     _amend_events(c, turn, rep)
@@ -288,7 +290,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     tick = None
     if end_abs > start_abs or (intent.get("type") or "").startswith("world."):
         tick = compute_tick(c, start_abs, end_abs, clock_after)
-    elif minutes:  # horas sem virar o dia: só o agendado e a iniciativa com período (calendar.json#day_periods) vencem
+    elif minutes and not external.current(c):  # horas sem virar o dia: só o agendado e a iniciativa com período (calendar.json#day_periods) vencem
         tick = scheduled_tick(c, end_abs, clock_after, int(clock_before.get("minute", 0)))
         tick = tick if tick["report"] or tick["pending"] else None
     if tick:
@@ -756,6 +758,8 @@ def _update_world_counters(c: Campaign, turn: dict, relevant: bool, events: list
     - Turnos de cena sem evento longe do PC (rules/social.json#npc_initiative.offstage_after_turns): esse não cala em cena
       cheia nem em combate. O primeiro calava em 50 de 60 turnos da klein, e lá houve 1 evento sem o PC em 40 turnos contra
       7 na dante."""
+    if external.current(c):  # a cena externa não conta para o mundo vivo nem para o 🌑
+        return []
     ws = c.load_copy("agent_state/world.json", DEFAULT_WORLD_STATE)
     itype = (turn.get("intent") or {}).get("type", "") or ""
     offstage = itype.startswith(("meta.", "creation."))  # ajuste de mesa não é cena
@@ -890,8 +894,8 @@ def _clean_world_lines(c: Campaign, turn: dict, scene: bool, ws: dict, rep: Repo
                       f"pela vontade dele quando a cena cruzar com ele; {tail}; sem quem o carregue, o theme_skip é recusado"
                       if nobody else
                       f"O tema {tail}; se não cabe aqui, diga por quê (set theme_skip.{th} \"<motivo>\"): adia {rearm} cenas")
-                   + (f". Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há aqui {ask}? O oráculo diz se existe; quem "
-                      f"existe age pela vontade dele, nunca cena pronta" if ask else "")
+                   + (f". Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em {city} {ask}? O oráculo diz se existe na "
+                      f"cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta" if ask else "")
                    + " (policies/content.md §2; rules/narration.json#clean_world)")
     for n, th in [x for x in cands if not cw["themes"][x[1]].get("pattern")]:  # o ecchi tem vaga própria (C3, C7)
         spec = cw["themes"][th]

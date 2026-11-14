@@ -583,6 +583,9 @@ def domain_first_scene(c: Campaign, place: str | None) -> str | None:
     return None
 
 
+ORACLE_NO = re.compile(r"→\s*NÃO(?:\s*\([^)]*\))?\s*$")
+
+
 def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[bool, str]]:
     """Quem carrega um tema no estado: local (nome e estado), NPC (perfil e o que quer), facção (agenda) e fato do lugar, com o
     trecho que casou; (está na cidade da cena, rótulo), os da cidade primeiro."""
@@ -608,6 +611,8 @@ def theme_holders(c: Campaign, rx: re.Pattern, near: str | None) -> list[tuple[b
         add(f.get("base"), f"{f.get('name')} ({fid})", f.get("agenda") or "")
     for f in c.load("world/facts.json", {"facts": []}).get("facts", []):  # o fato mora no lugar (ou com a pessoa) de que fala
         if f.get("retracted"):  # a chapa e o escrivão desfeitos de Freixo (dante F0105, F0106) voltavam ao 🌑 (recado nº 37 B1)
+            continue
+        if ORACLE_NO.search(f.get("statement") or ""):  # o NÃO do oráculo diz que não há: «a gangue no quarto? → NÃO» (don F0024)
             continue
         where = [a if c.location(a) else (c.character(a) or {}).get("location") for a in f.get("about") or []]
         add(next(filter(None, where), None), f"fato {f.get('id')}", f.get("statement") or "")

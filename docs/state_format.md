@@ -973,6 +973,11 @@ turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra emba
 leva `related` e `tags` opcionais, que só se acrescentam aos da memória.
 
 - `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
+- `external_scene.json` (só enquanto aberta): a cena íntima jogada em outro agente, `{"with": [ids], "from_turn",
+  "clock"}`. `session external <c> --with <ids>` abre; o mundo para (o apply recusa `EXTERNAL_SCOPE`: tick e virada de
+  dia, turno `world.`/`time.`/`creation.`, op, decisão, conhecimento e evento de quem está fora, NPC nova, rumor e fato
+  fora da cena; `time advance` também; o 🌑 e o 🎬 não contam). `session return <c>` fecha e lista os turnos desde
+  `from_turn` e o que cada um mudou, mais o `STATE_EDITED_OUTSIDE`, para o Mestre da mesa revisar e corrigir.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios
   abertos**, **Onde parou**, **Próximos ganchos**.
 - `narration_dna.md`: o estilo e as correções da mesa, em prosa (o recap o mostra inteiro;

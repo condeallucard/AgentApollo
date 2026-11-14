@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 167 (Dev, 2026-11-14) · **Cena externa e a gangue no palácio**, pedido do autor (a don_asura joga no Claude e a cena
+íntima no Grok, que mexe no main sem branch: rodou o tick, criou eventos do mundo, mexeu em NPC de fora e no desejo das NPCs, e
+o Mestre daqui, de volta, não sabia de tudo). `session external <c> --with <ids>` abre (`memory/external_scene.json`); enquanto
+aberta, o apply recusa `EXTERNAL_SCOPE` (tick e virada de dia, turno `world.`/`time.`/`creation.`, op, decisão, conhecimento e
+evento de quem está fora, NPC nova, rumor, fato fora da cena; `time advance` também), o agendado do dia e os contadores do
+mundo vivo e do 🌑 param, e o 🔞 sai no `turn new` e no recap. `session return <c>` fecha e lista os turnos e o que cada um
+mudou, com o `STATE_EDITED_OUTSIDE`, para revisar e corrigir. O jogador abre pelo comando de mesa `/externa <quem>` (AGENTS §12,
+`docs/player_guide.md`, `rules/index.json`) e, de volta, «continuar» fecha: o 🔞 manda rodar o `return` antes do menu. **A gangue** (T000077): o 🌑 pedia ao oráculo «há aqui a gangue…?»,
+o «aqui» virou o quarto da Ala do Herdeiro, e o NÃO gravado (F0024) passou a contar como portador do crime em todo 🌑. Agora a
+pergunta é da cidade e o fato «→ NÃO» do oráculo não carrega tema (`world.ORACLE_NO`). Testes `test_persistence.ExternalSceneTest`
+e dois em `test_world_tick` (reprovam no engine antigo); `docs/state_format.md` (`memory/`), `gm/limite_do_modelo.md`.
+
 Leva 166 (Dev, 2026-11-14) · **DA-20261114-01, parte [Design]: a Vivienne tratada como da casa sem o jogador decidir**
 (K0537: «onde ela fica, o Don decide»). Causa: a decisão entregue ao PC só existia como crença no conhecimento dela; nada no
 estado a mostrava ao Mestre, e o Erik, a casa e o menu a deram por tomada. Opção B do autor, feita pelo Dev a pedido dele:

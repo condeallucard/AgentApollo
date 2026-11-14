@@ -493,7 +493,7 @@ class TickTest(SandboxCase):
         dark = [x for x in out if x.startswith("🌑")]
         self.assertEqual(len(dark), 1)
         self.assertTrue(dark[0].startswith("🌑 Mundo limpo: pobreza e fome"))
-        self.assertIn(f"há aqui {cw['themes']['poverty']['faces'][0]}?", dark[0])
+        self.assertIn(f"há em Vila de Teste {cw['themes']['poverty']['faces'][0]}?", dark[0])  # a cidade, não o cômodo (don F0024)
         self.assertEqual(ws["theme_due"], ["crime"])
         self.assertTrue(any(x.startswith("🌶️ ecchi de situação: 10 cenas") for x in out))
         again, ws = self._clean(ws["turns_since_theme"], ws={k: ws[k] for k in ("theme_due", "theme_face")})
@@ -526,6 +526,11 @@ class TickTest(SandboxCase):
                                "domain": "world", "retracted": True})
         c.write_now("world/facts.json", facts)
         self.assertFalse([x for x in theme_holders(self.reopen(), rx, "loc_vila") if "F9001" in x[1]])
+        # o NÃO do oráculo diz que não há (don_asura F0024: «a gangue no quarto da Ala do Herdeiro? → NÃO» virou portador)
+        facts["facts"].append({"id": "F9002", "statement": "Há, na praça da vila agora, servidão por dívida? → NÃO", "about": ["loc_vila"],
+                               "domain": "world"})
+        c.write_now("world/facts.json", facts)
+        self.assertFalse([x for x in theme_holders(self.reopen(), rx, "loc_vila") if "F9002" in x[1]])
         # o domínio do PC: a Vila é a capital e a Mata é um povoado do sentimento
         self.play(intent={"type": "meta.ledger"}, state_changes=[op("world", "set", "entities/factions/fac_guarda.json", "leader", PC)])
         dom = {"id": "dom_vale", "nome": "Vale", "escala": "baronia", "populacao": 2500, "capital": "loc_vila", "casa": "fac_guarda",

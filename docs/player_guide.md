@@ -68,6 +68,7 @@ sai e metade da mana se perde.
 | `/fios` | o que está em movimento no mundo e, nos mistérios, o quadro: a pergunta, o que já se achou e o que falta perguntar |
 | `/diario` | resumo do que aconteceu (memória da campanha) |
 | `/skip <período> foco <atividade>` | pular tempo (ex.: `/skip 3 meses foco treino de Terra`) |
+| `/externa <quem>` | jogar a cena íntima em outro agente com o mundo parado (`session external`); ao voltar, "continuar" fecha a cena e o Mestre daqui revisa o que mudou |
 | `/rolar <expr>` | rolagem livre (ex.: `/rolar 2d6`) |
 | `/salvar` | confere a integridade (o jogo já grava a cada turno) |
 | `/sair` | encerra a sessão com resumo; a próxima retoma daqui |

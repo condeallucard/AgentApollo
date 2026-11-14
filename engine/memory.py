@@ -54,6 +54,9 @@ def fixed_lines(c: Campaign) -> list[str]:
     rules = [f"{i} {name}".strip() for i, name in rules]
     if rules:
         out.append(f"📜 Regras de mesa (world/table_rules.json; a narração nunca contradiz, leia a que a cena toca): {' · '.join(rules)}")
+    from .external import brief
+    if ext := brief(c):  # a cena externa aberta: o outro agente lê o escopo no turn new
+        out.insert(0, ext)
     lang = (c.meta.get("config") or {}).get("language")
     note = (((c.universe.rules("narration").get("language_register") or {}).get(lang) or {}).get("note")) if lang else None
     if note:  # e a língua

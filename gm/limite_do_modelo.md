@@ -8,10 +8,8 @@ por um resumo silencioso.
 ## Antes de escrever
 
 Diga que não consegue conduzir aquela cena e não grave nada. O jogador decide:
-outra ação, ou jogar a cena em outro agente/modelo. Precedente:
-`campaigns/don_asura/turns/T000011.json`. O jogador trouxe a cena jogada fora
-da mesa; o registro aponta para o resumo externo e grava os fatos aceitos e
-as consequências, com resumo neutro. É referência de transferência,
+outra ação, ou jogar a cena em outro agente/modelo. Em outro agente: `/externa`, com
+o mundo parado (`session external`, docs/state_format.md `memory/`). A volta (`session return`) lista o que mudou: é revisão,
 não licença para inventar uma cena externa, importar decisões automaticamente
 ou reaplicar o que já estiver aplicado.
 

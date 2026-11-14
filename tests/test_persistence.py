@@ -608,3 +608,32 @@ class WorkspaceIsolationTest(SandboxCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExternalSceneTest(SandboxCase):
+    """Decisão do autor (2026-11-14): a cena íntima jogada em outro agente roda com o mundo parado, e a volta lista o que
+    mudou. Na don_asura o outro agente rodou o tick, mexeu em NPC de fora e no desejo das NPCs, e quase pôs a gangue na Ala
+    do Herdeiro (T000077); de volta, o Mestre daqui não sabia de tudo o que ele fez."""
+
+    def test_world_stops_during_the_external_scene_and_return_lists_what_changed(self):
+        from engine import external
+
+        c = self.reopen()
+        external.open_scene(c, ["npc_bruno"])
+        self.assertIn("🔞 Cena externa aberta", "\n".join(memory.fixed_lines(self.reopen())))
+        with self.assertRaises(EngineError):
+            external.open_scene(self.reopen(), ["npc_bruno"])
+        # fora da cena: NPC de fora, o dia virando (o tick), o turno do mundo, a NPC nova
+        self.assert_refused("EXTERNAL_SCOPE", state_changes=[op("gm", "set", "entities/characters/npc_carla.json", "profile.wants", "x")])
+        self.assert_refused("EXTERNAL_SCOPE", time={"advance_minutes": 1440})
+        self.assert_refused("EXTERNAL_SCOPE", intent={"type": "world.tick"})
+        self.assert_refused("EXTERNAL_SCOPE", facts=[{"statement": "Há uma gangue no quarto? → NÃO", "about": [], "domain": "world"}])
+        # a cena: o que muda nele e no PC passa
+        self.play(state_changes=[op("gm", "set", "agent_state/npc_bruno.json", "mood", "satisfeito")], time={"advance_minutes": 30})
+        res = external.return_scene(self.reopen())
+        self.assertFalse(self.reopen().exists(external.PATH))
+        self.assertEqual(len(res["turns"]), 1)
+        self.assertIn("agent_state/npc_bruno.json mood = satisfeito", "\n".join(res["turns"][0]["changes"]))
+        self.assertIn("Revise", external.return_text(res))
+        # o mundo volta
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_carla.json", "profile.wants", "x")])
