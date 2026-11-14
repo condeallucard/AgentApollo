@@ -186,6 +186,11 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
              if not r.get("found") and any(n.lower() in str(p).lower() for p in r.get("paths") or [] for n in names)]
     if clues := [k for k in clues if k not in (told.get("pista") or [])]:
         out.append({"cue": "pista", "who": clues})
+    # o que a análise achou no próprio dono no turno anterior e ele ainda não disse (o Veldora no Estômago; leva 171)
+    found = [k["id"] for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or [] if k.get("source") == "deduced"
+             and pc_id in (k.get("about") or []) and (k.get("learned") or {}).get("turn") == (prev or {}).get("turn") and k.get("id")]
+    if found := [k for k in found if k not in (told.get("achado") or [])]:
+        out.append({"cue": "achado", "who": found})
     if hint(c, prev, [pc_id]):
         out.append({"cue": "tecnica"})
     if any(o.get("file") == pcf and o.get("path") == "stats.hp.current" and o.get("op") == "inc" and (o.get("value") or 0) < 0

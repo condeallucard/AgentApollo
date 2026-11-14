@@ -157,6 +157,14 @@ class SageVoiceTest(GiftBase):
         self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
         self.play(narrative="Ele se levanta.\n\nInforme: corte raso, sem veneno.")
 
+    def test_what_he_found_in_the_owner_is_a_cue(self):
+        """Leva 171 (don_asura T000132): o Sábio achou o Veldora no Estômago, e nada no turn new o fazia contar ao Don."""
+        self.play(knowledge_changes=[{"holder": "npc_patrono", "item": {"belief": "um dragão dorme selado dentro de Ana",
+                                                                        "about": [PC], "source": "deduced"}}])
+        self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
+        self.play(narrative="Ele se levanta.\n\nInforme: um dragão dorme selado dentro de você.")
+        self.play(narrative="Ele desce a escada.")
+
     def test_he_speaks_of_the_world_not_the_sheet(self):
         """don_asura T000015–T000017: «não está ancorada», «não é esse marco» (SAGE_META)."""
         basis = [{"basis": "limite:pensamento", "what": "a evolução"}]

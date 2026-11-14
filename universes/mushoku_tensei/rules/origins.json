@@ -566,7 +566,7 @@
           "objeto": "objeto novo com o PC: Análise concluída: material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
           "pista": "pista de mistério que a análise dele cobre e ninguém achou: Análise concluída: a revelação (grave found no quadro do fio)",
           "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois (Informe: o que agora dá para fazer); sem ela, Informe: adquirida",
-          "dano": "o PC levou dano: Informe: o que o feriu",
+          "achado": "o que a análise dele achou no próprio dono (o K citado): Informe: o achado, sem pedido, numa fala curta; o detalhe se o dono perguntar", "dano": "o PC levou dano: Informe: o que o feriu",
           "hostil": "intenção hostil de quem está em cena: Informe: o aviso",
           "luta": "luta começando: previsão e o melhor caminho (Sugestão:)", "devoravel": "caiu em cena (morto ou a 0 PV) quem o Predador pode devorar: Pergunta: devorar? Sim / Não (vira opção do menu)",
           "agenda": "compromisso grande do dono hoje: Sugestão: o caminho mais eficiente para ele, inclusive o frio, com o que já se sabe de cada um (vira opção do menu; só a ordem do dono executa)"
