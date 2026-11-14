@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 160 (Dev, 2026-11-14) · **Evolução pela peça da obra (TNS-20261113-04)**, decisões do autor pelo pop-up. Na obra
+(wiki Raphael/Gluttony): Rafael = Grande Sábio + Degenerate (da Shizu, sacrificado no Festival, dá Fundir e Separar); Gula =
+Predador + Faminto (do Orc Lord, antes do Festival); Belzebu = Gula + Impiedoso. O engine deixou o pacote fixo do Rimuru
+(todo `steals_power` virava Gula; a dádiva subia por força): cada traço declara `mechanics.evolves {into, at:
+festival|peca, needs?, mechanics?}` e a peça é outro traço com `mechanics.piece`. No Festival vale só o declarado e com a
+peça; a da peça vem no turno em que ela chega (`EVOLVE_ON_PIECE`); o que vai esperar o jogador sabe antes de iniciar, e a
+condição grava `waits` (`FESTIVAL_PIECE_MISSING`, pedido do autor: «avisa para evitar frustração»). Na don_asura: o
+Degenerado entra na ficha (o autor pediu as peças do estágio dele), o Sábio declara Rafael com ele e o Predador declara Gula
+pela fome (cartões `gm/festival.json#pecas`). **TNS-05** (sono do corpo e o assistente): sem mudança de engine; o assistente
+de ficha própria já age, grava e faz a fase com o dono dormindo, e o dono não age nem vê (`test_sono_assistente.py`, na
+regra e no cartão). Testes `FestivalEvolvesTest` (5), que reprovam no engine antigo.
+
 Leva 159 (Dev, 2026-11-14) · **Festival por fases (TNS-20261113-06, leva D)**, decisões do autor pelo pop-up: (1) a
 Iniciação carimba o retrato da ficha (`conditions[id=dormindo].before`: estágios, mana máxima, resistências, formas dos
 grupos) e as fases (anúncio, reconstrução, aquisição, conclusão) vêm em turnos do sono com `reason festival:<E…>`; o

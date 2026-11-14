@@ -1,0 +1,53 @@
+"""TNS-20261113-05: o corpo dorme no Festival e o assistente trabalha (E35/E36). O dono não age nem vê (ASLEEP_ACTS); o
+assistente, ficha à parte, age, analisa e grava o que fez; ao acordar o dono sabe pelo que o assistente conta."""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from support import PC, op
+
+from test_dadiva_viva import GiftBase
+
+PCF = f"entities/characters/{PC}.json"
+SAGE = "npc_patrono"
+PRED = {"id": "predador", "kind": "dom", "name": "Predador", "effect": "devora", "mechanics": {"steals_power": True, "awakens": True}}
+SLEEP = {"id": "dormindo", "source": "festival:E"}
+
+
+class SleepingBodyWorkingSageTest(GiftBase):
+    def setUp(self) -> None:
+        super().setUp()
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", PCF, "abilities.traits", PRED, reason="retcon:teste")])
+        self.play(state_changes=[op("rules", "append", PCF, "conditions", dict(SLEEP), reason="marco:maior:teste")])
+
+    def knowledge(self, who):
+        return json.loads((self.reopen().root / f"knowledge/{who}.json").read_text(encoding="utf-8")).get("items") or []
+
+    def work(self, actors, witnesses=()):
+        return dict(intent={"type": "social.patron"}, narrative="O corpo dorme; por dentro, a análise segue.",
+                    npc_decisions=[{"npc": SAGE, "decision": "analisa o cristal no Estômago durante o sono", "uses_knowledge": []}],
+                    events=[{"type": "world", "summary": "o assistente analisa o cristal com o dono dormindo", "actors": list(actors),
+                             "witnesses": list(witnesses), "importance": 4}],
+                    knowledge_changes=[{"holder": SAGE, "item": {"belief": "o cristal é isca de mana", "about": [PC], "source": "deduced"}}])
+
+    def test_the_sage_works_while_the_body_sleeps(self):
+        self.play(**self.work([SAGE]))
+        beliefs = [i["belief"] for i in self.knowledge(SAGE)]
+        self.assertIn("o cristal é isca de mana", beliefs)
+        self.assertNotIn("o cristal é isca de mana", [i["belief"] for i in self.knowledge(PC)])
+
+    def test_the_sleeper_does_not_act_or_see(self):
+        self.assert_refused("ASLEEP_ACTS", **self.work([SAGE], witnesses=[PC]))
+        self.assert_refused("ASLEEP_ACTS", **self.work([SAGE, PC]))
+
+    def test_the_sage_changes_the_sheet_in_a_phase(self):
+        self.play(**dict(self.work([SAGE]), state_changes=[op("rules", "merge", PCF, "abilities.traits[id=predador].mechanics",
+                                                                {"steals_above": True, "lends_power": True}, reason="festival:E")]))
+        pred = next(t for t in self.char()["abilities"]["traits"] if t["id"] == "predador")
+        self.assertTrue(pred["mechanics"]["steals_above"])
+
+
+if __name__ == "__main__":
+    unittest.main()

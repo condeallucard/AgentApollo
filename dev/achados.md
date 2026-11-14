@@ -96,30 +96,6 @@ objetivos e planos), operações de transferência e rotinas de execução de NP
     diferença entre informação privada do assistente e informação anunciada ao público.
     A entrega à campanha exige o fluxo próprio do projeto, sem edição manual do estado no Dev.
 
-### TNS-20261113-04 [DEV] Evoluções precisam identificar qual habilidade fornece cada efeito
-
-**Escopo dos achados TNS e SIM — orientação do autor em 13/11:** pesquisa e propostas
-para o RPG, agnósticas de campanha. Casos da Don são evidência e podem receber recomendações
-locais, mas não definem a regra geral. O perfil canônico de Tensura é opcional e específico
-da obra; o suporte genérico pode servir a outras capacidades. A implementação fica com
-o autor/Claude. Conteúdo, fontes adicionais e exercícios **não executados** estão em
-`dev/pesquisa/2026-11-13-assistentes-conteudo.md`.
-
-**Tipo:** revisão de adaptação e conteúdo de progressão, não bug de execução demonstrado.
-Na Don, a ficha de Predador e o pacote de `gm/festival.json`/`engine/festival.py`
-comprimem capacidades e evoluções diferentes. A09 já mostra síntese por Degenerate antes
-de Rafael; A35 distingue a evolução do Sábio daquela de Gula e os recursos usados em cada uma.
-
-**Proposta:** mapear função, habilidade de origem, estágio, dependência e resultado;
-distinguir análise, integração, consumo e controle delegado. Não corrigir a compressão
-simplesmente adiando toda síntese para Rafael. Confrontar esse mapa com o pedido original
-do autor e identificar expressamente o que continua sendo adaptação.
-
-**Verificação:** uma transformação com dependência disponível, outra sem essa dependência
-e uma aplicação da capacidade adquirida. O ganho precisa aparecer no estado e permitir
-algo identificável depois. Fonte: pesquisa Tensura, A09/A35, seções 3.1–3.2 e TNS-04.
-Ciel permanece com a pendência específica registrada abaixo.
-
 ### TNS-20261113-07 [DEV] Conteúdo funcional: análise, fabricação e investigação em qualquer campanha
 
 **Tipo:** oportunidade de conteúdo + integração de descoberta; não classificado como

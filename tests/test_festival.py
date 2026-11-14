@@ -20,7 +20,9 @@ from test_dadiva_viva import GiftBase
 
 F = lambda cid: f"entities/characters/{cid}.json"  # noqa: E731
 DAY = 1440
-PRED = {"id": "predador", "kind": "dom", "name": "Predador", "effect": "devora", "mechanics": {"steals_power": True, "awakens": True}}
+EVO = {"into": "Gula", "at": "festival", "mechanics": {"steals_above": True, "lends_power": True}}
+PRED = {"id": "predador", "kind": "dom", "name": "Predador", "effect": "devora", "mechanics": {"steals_power": True, "awakens": True,
+                                                                                         "evolves": EVO}}
 SABIO = {"id": "sabio", "kind": "dom", "name": "Sábio", "effect": "analisa",
          "mechanics": {"learns_resistance": True}, "resisted": [{"type": "fogo", "stage": "resistencia", "turn": "T000001"}]}
 SLEEP = {"id": "dormindo", "source": "festival:E"}
@@ -55,8 +57,9 @@ class FestivalBase(SandboxCase):
         mx = self.char()["stats"]["mana"]["max"]
         ops = [op("rules", "remove", F(PC), "conditions[id=dormindo]", None, reason="festival:E")]
         if gula:
-            ops.append(op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True},
-                          reason="festival:E"))
+            ops += [op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True},
+                       reason="festival:E"),
+                    op("rules", "set", F(PC), "abilities.traits[id=predador].name", "Gula", reason="festival:E")]
         if lorde:
             ops.append(op("rules", "append", F(PC), "abilities.traits", deep(LORDE), reason="festival:E"))
         if mana:
@@ -151,6 +154,7 @@ class FestivalPhasesTest(FestivalBase):
         self.play(time={"advance_minutes": DAY}, state_changes=[  # a reconstrução e a aquisição, num dia do sono
             op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True},
                reason="festival:E"),
+            op("rules", "set", F(PC), "abilities.traits[id=predador].name", "Gula", reason="festival:E"),
             op("rules", "append", F(PC), "abilities.traits", deep(LORDE), reason="festival:E"),
             op("rules", "inc", F(PC), "stats.mana.max", 2 * mx, reason="trait:lorde")])
         self.play(time={"advance_minutes": 2 * DAY}, events=self.VOZ, state_changes=self.awaken(gula=False, lorde=False, mana=False))
@@ -195,7 +199,7 @@ class FestivalPhasesTest(FestivalBase):
         voz = {"id": "voz", "kind": "dom", "name": "Ouvido", "effect": "ouve a Voz", "mechanics": {"world_voice": True}}
         self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", F(PC), "abilities.traits", voz, reason="retcon:teste")])
         self.initiate()
-        says = "Confirmado. Lorde Demônio Verdadeiro adquirido."
+        says = "Confirmado. Gula adquirida. Lorde Demônio Verdadeiro adquirido."
         later = {"time": {"advance_minutes": 3 * DAY}}
         heard = lambda txt: [dict(self.VOZ[0], world_voice={"says": txt, "heard_by": [PC]})]  # noqa: E731
         self.assert_refused("FESTIVAL_INCOMPLETE", **later, events=self.VOZ, narrative=f"— {says}", state_changes=self.awaken())
@@ -218,6 +222,58 @@ class FestivalPhasesTest(FestivalBase):
         self.play(state_changes=[back, pay])
         self.assertEqual(self.char(RUI)["status"], "alive")
         self.assertEqual(self.char()["stats"]["souls"], 0)
+
+
+class FestivalEvolvesTest(FestivalBase):
+    """TNS-04 (autor 14/11): o Festival cobra só a evolução que a ficha declara, e só com a peça que a obra pede; a que vai
+    esperar o jogador sabe antes; a evolução at: peca vem no turno em que a peça chega (a Gula ao devorar a fome)."""
+    RAFAEL = {"into": "Rafael", "at": "festival", "needs": "fundir_separar"}
+    PECA = {"id": "degenerado", "kind": "dom", "name": "Degenerado", "effect": "funde e separa", "mechanics": {"piece": "fundir_separar"}}
+
+    def declare(self, tid, ev):
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("rules", "set", F(PC), f"abilities.traits[id={tid}].mechanics.evolves", ev, reason="retcon:teste")])
+
+    def wake(self, more=()):
+        return dict(time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken(gula=False, more=list(more)))
+
+    def test_undeclared_awakens_without_the_package(self):
+        self.declare("predador", None)
+        self.initiate()
+        self.play(**self.wake())
+
+    def test_the_evolution_without_its_piece_waits_and_the_player_knows(self):
+        self.declare("predador", None)
+        self.declare("sabio", self.RAFAEL)
+        self.assert_refused("FESTIVAL_PIECE_MISSING", state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP), reason=MARCO)])
+        self.play(state_changes=[op("rules", "append", F(PC), "conditions", dict(SLEEP, waits=["Rafael (falta fundir_separar)"]),
+                                    reason=MARCO)])
+        self.play(**self.wake())
+        self.assertEqual(next(t for t in self.char()["abilities"]["traits"] if t["id"] == "sabio")["name"], "Sábio")
+
+    def test_with_the_piece_it_evolves(self):
+        self.declare("predador", None)
+        self.declare("sabio", self.RAFAEL)
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", F(PC), "abilities.traits", deep(self.PECA),
+                                                                     reason="retcon:teste")])
+        self.initiate()
+        self.assert_refused("FESTIVAL_INCOMPLETE", **self.wake())
+        self.play(**self.wake(more=[op("rules", "set", F(PC), "abilities.traits[id=sabio].name", "Rafael", reason="festival:E"),
+                                    op("rules", "remove", F(PC), "abilities.traits[id=degenerado]", None, reason="festival:E")]))
+
+    def test_gula_comes_with_the_piece(self):
+        self.declare("predador", {"into": "Gula", "at": "peca", "needs": "fome", "mechanics": {"steals_above": True, "lends_power": True}})
+        fome = {"id": "faminto", "kind": "dom", "name": "Faminto", "effect": "a fome", "mechanics": {"piece": "fome"}}
+        add = op("rules", "append", F(PC), "abilities.traits", fome, reason="retcon:teste")
+        self.assert_refused("EVOLVE_ON_PIECE", intent={"type": "meta.config"}, state_changes=[add])
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            add, op("rules", "set", F(PC), "abilities.traits[id=predador].name", "Gula"),
+            op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True})])
+
+    def test_evolves_has_a_shape(self):
+        from engine.outside_powers import trait_issues
+        bad, _ = trait_issues(self.reopen().universe, {"id": "x", "mechanics": {"evolves": {"into": "Y", "at": "Festival"}}})
+        self.assertTrue(any(b.startswith("evolves") for b in bad))
 
 
 class SoulsTest(FestivalBase):

@@ -5,6 +5,9 @@
   e o retrato da ficha (before): as fases vêm em turnos do sono, e o despertar confere contra ele (leva D, autor 13/11);
 - o despertar: o turno que tira esse sono, depois dos dias, com todas as partes desde a Iniciação (FESTIVAL_EARLY,
   FESTIVAL_INCOMPLETE, FESTIVAL_GIFT_MISSING);
+- a evolução é a que cada traço declara (mechanics.evolves {into, at: festival|peca, needs?, mechanics?}): a do Festival
+  só com a peça (needs = mechanics.piece de outro traço), a da peça no turno em que ela chega; a que vai esperar o jogador
+  sabe antes da Iniciação (FESTIVAL_PIECE_MISSING, EVOLVE_ON_PIECE; TNS-04, autor 14/11);
 - a ressurreição de um morto é fase opcional, só de quem tem a alma guardada pelo portador e pagando almas (FESTIVAL_REVIVE);
 - stats.souls sobe só pelas mortes do turno, com o portador ou um nomeado em actors (SOULS_UNSEEN).
 """
@@ -36,6 +39,23 @@ def soul_weight(u, ch: dict | None) -> int:
     return int(w["base"]) * int(w["per_rank"]) ** (u.rank_index(top) if top else 0)
 
 
+def evolutions(u, ch: dict | None, at: str) -> list[tuple[dict, dict]]:
+    """(traço, evolves) de cada traço que declara mechanics.evolves com esse at."""
+    return [(t, ev) for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict)
+            for ev in [R.trait_mechanics(u, t).get("evolves")] if isinstance(ev, dict) and ev.get("at") == at]
+
+
+def has_piece(u, ch: dict | None, needs) -> bool:
+    return not needs or any(R.trait_mechanics(u, t).get("piece") == needs
+                            for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict))
+
+
+def evolved(u, t: dict | None, ev: dict) -> bool:
+    """O traço virou o que declarou: o nome e as mechanics que a evolução pede."""
+    m = R.trait_mechanics(u, t or {})
+    return (t or {}).get("name") == ev.get("into") and all(m.get(k) for k in ev.get("mechanics") or {})
+
+
 def snapshot(c, ch: dict) -> dict:
     """A ficha no começo do sono, no que o despertar confere: estágio de cada traço, mana máxima, resistências e as formas
     dos grupos da árvore (se ele é a cabeça)."""
@@ -45,7 +65,9 @@ def snapshot(c, ch: dict) -> dict:
             "mana_max": int(((ch.get("stats") or {}).get("mana") or {}).get("max") or 0),
             "resisted": {t.get("id"): {x.get("type"): x.get("stage") for x in t.get("resisted") or [] if isinstance(x, dict)}
                          for t in traits if t.get("resisted")},
-            "groups": {gid: g.get("form") for gid, g in _by_id(tree, "groups").items()} if tree.get("head") == ch.get("id") else {}}
+            "groups": {gid: g.get("form") for gid, g in _by_id(tree, "groups").items()} if tree.get("head") == ch.get("id") else {},
+            "evolves": {t.get("id"): dict(ev, ready=has_piece(c.universe, ch, ev.get("needs")))
+                        for t, ev in evolutions(c.universe, ch, "festival")}}
 
 
 def check(c, turn: dict, rep, originals: dict) -> None:
@@ -62,6 +84,7 @@ def check(c, turn: dict, rep, originals: dict) -> None:
             continue
         after = c.load(rel, {}) or {}
         was, now = sleep_of(before), sleep_of(after)
+        _on_piece(c.universe, rep, rel, before, after)
         if now and not was:
             _initiation(c, turn, rep, rel, before, after, now, clock)
         elif was and not now:
@@ -83,6 +106,12 @@ def _initiation(c, turn, rep, rel, before, after, cond, clock) -> None:
         rep.error("FESTIVAL_DOOR", f"{rel}: o Festival abre por uma das portas — (a) reason marco:<{'|'.join(rule(u).get('milestones') or [])}>:"
                                    f"<feito> no turno, ou (b) stats.souls ≥ {need} (tem {had}) consumidas: op inc stats.souls -{need} "
                                    f"--reason {cond.get('source')} ({RULE})")
+    waits = sorted(f"{ev.get('into')} (falta {ev.get('needs')})" for at in ("festival", "peca") for _, ev in evolutions(u, after, at)
+                   if not has_piece(u, after, ev.get("needs")))  # a da peça ainda por vir também: na obra viria antes
+    if waits and sorted(cond.get("waits") or []) != waits:
+        rep.error("FESTIVAL_PIECE_MISSING", f"{rel}: o Festival vai acontecer sem: {'; '.join(waits)}. O jogador sabe ANTES de "
+                                            f"iniciar (na confirmação da intenção, quem o portador ouve diz o que fica para depois e "
+                                            f"por quê; ele pode esperar a peça), e a condição grava waits: {waits} ({RULE})")
     data = c.load_copy(rel)  # o dia em que dormiu e a ficha de antes, carimbados pelo engine: o despertar conta dali
     for x in data.get("conditions") or []:
         if isinstance(x, dict) and x.get("id") == "dormindo" and x.get("source") == cond.get("source"):
@@ -102,13 +131,14 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
     new_t = [t for t in (after.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)]
     eid = str(cond.get("source"))[len(FEST):]
     miss = []
-    gift = R.patron_gift(after, (c.meta.get("config") or {}).get("patron"))
-    if gift and int(gift.get("stage") or 1) <= int(snap["stages"].get(gift.get("id")) or 1):
-        miss.append(f"{gift.get('name')} sobe um estágio (set abilities.traits[id={gift.get('id')}].stage)")
+    by_id = {t.get("id"): t for t in new_t}
+    for tid, ev in (snap.get("evolves") or {}).items():  # só o que a ficha declarou, e só com a peça
+        if (ev.get("ready") or has_piece(u, after, ev.get("needs"))) and not evolved(u, by_id.get(tid), ev):
+            need = ", ".join(ev.get("mechanics") or {})
+            miss.append(f"{tid} evolui em {ev.get('into')} (set name {ev.get('into')}{'; mechanics ' + need if need else ''}"
+                        f"{'; a peça ' + str(ev.get('needs')) + ' entra nele' if ev.get('needs') else ''})")
     for t in new_t:
         m = R.trait_mechanics(u, t)
-        if m.get("steals_power") and not (m.get("steals_above") and m.get("lends_power")):
-            miss.append(f"{t.get('name')} evolui (mechanics.steals_above e lends_power: a Gula)")
         if m.get("learns_resistance") and t.get("id") in snap["resisted"] and \
                 {x.get("type"): x.get("stage") for x in t.get("resisted") or [] if isinstance(x, dict)} == snap["resisted"][t.get("id")]:
             miss.append(f"{t.get('name')}: ao menos uma resistência sobe a anulacao ou um tipo novo entra, cada um pelo efeito e "
@@ -130,7 +160,7 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
     if trait_with(u, after, "world_voice")[0] and not any(isinstance(e, dict) and e.get("world_voice") for e in turn.get("events") or []):
         miss.append("a Voz do Mundo anuncia a conclusão (event … world_voice {says, heard_by}; rules/combat.json#outside_powers.world_voice)")
     if miss:
-        rep.error("FESTIVAL_INCOMPLETE", f"{rel}: o despertar é num turno só, tudo ou nada — falta: {'; '.join(miss)} ({RULE})")
+        rep.error("FESTIVAL_INCOMPLETE", f"{rel}: o despertar confere tudo desde a Iniciação — falta: {'; '.join(miss)} ({RULE})")
     tree = c.load(GEN, None) or {}
     if tree.get("head") != cid:
         return
@@ -143,6 +173,18 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
              if gid in snap["groups"] and g.get("form") == snap["groups"][gid]]
     if lack:
         rep.error("FESTIVAL_GIFT_MISSING", f"{GEN}: o Presente desce pela árvore no despertar — falta: {'; '.join(lack)} ({RULE})")
+
+
+def _on_piece(u, rep, rel: str, before: dict, after: dict) -> None:
+    """A evolução at: peca acontece no turno em que a peça chega à ficha (a Gula ao devorar a fome; TNS-04)."""
+    for t, ev in evolutions(u, before, "peca"):
+        if not has_piece(u, before, ev.get("needs")) and has_piece(u, after, ev.get("needs")):
+            now = next((x for x in (after.get("abilities") or {}).get("traits") or [] if isinstance(x, dict) and x.get("id") == t.get("id")), None)
+            if not evolved(u, now, ev):
+                need = ", ".join(ev.get("mechanics") or {})
+                rep.error("EVOLVE_ON_PIECE", f"{rel}: a peça {ev.get('needs')} chegou: {t.get('name')} evolui em {ev.get('into')} neste "
+                                             f"turno (set name {ev.get('into')}{'; mechanics ' + need if need else ''}; a próxima "
+                                             f"evolução, se houver, em mechanics.evolves) ({RULE})")
 
 
 def _souls(c, turn: dict, rep, originals: dict) -> None:

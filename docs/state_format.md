@@ -474,7 +474,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`), `awakens` (o
   Festival: a condição `{id: dormindo, source: festival:<E…>}` com `since_day` e o retrato `before` do engine, por `marco:<maior|supremo>:` ou
   `stats.souls` consumidas; as fases em turnos do sono, e o despertar confere contra o retrato; `mana_factor` no traço do
-  despertar; `FESTIVAL_DOOR`, `FESTIVAL_EARLY`, `FESTIVAL_INCOMPLETE`,
+  despertar; a evolução que o traço declara, `evolves: {into, at: festival|peca, needs?, mechanics?}`, com a peça
+  (`piece` de outro traço) e o aviso ao jogador do que espera (`waits` na condição: `FESTIVAL_PIECE_MISSING`;
+  `EVOLVE_ON_PIECE`); `FESTIVAL_DOOR`, `FESTIVAL_EARLY`, `FESTIVAL_INCOMPLETE`,
   `FESTIVAL_GIFT_MISSING`; a ressurreição opcional do morto com `soul_kept_by: <portador>`, reason
   `ressurreicao:festival:<E…>` e as almas pagas: `FESTIVAL_REVIVE`; `stats.souls` só pelas mortes do turno, reason `almas:<E…>`: `SOULS_UNSEEN`), `steals_above` e
   `lends_power` (a Gula: `PREDATION_RESISTED`; source `fornece:<portador>` só na árvore: `LEND_OUTSIDE`, `LEND_UNKNOWN`) e
