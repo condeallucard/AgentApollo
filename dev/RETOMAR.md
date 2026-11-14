@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 155–156 no origin: ritmo do mundo por mesa (config.world_pace; as três mesas e o preset no instantâneo), investimento numa linha (rules/domain.json#investment), Posição no mundo (origins.json#starting_position; creation.posicao) e a cópia do que o reencarnado trouxe (ninguém replica, só imita pior: INNOVATION_COPIED). Dante e Don com o meta.config aplicado e sem commit (vai no commit da mesa). Próximo: discutir com o autor o Grande Sábio; o Codex deixou os achados TNS-20261113-04 a -14 e SIM-01 a -03 em dev/achados.md (sem commit, com dev/pesquisa/ e design/pesquisa/). Seguem abertos: AM-07 e o prompt do piloto cego 3 do Codex.
-- **Escrito em:** 2026-11-13 23:28 UTC
+- **Próximo passo:** Leva 157 no origin: a dádiva viva é poder do PC, não patrono (sem PATRON_STINGY/SILENT nem iniciativa no tick; GIFT_BLESSING), cues objeto e pista no 🧠, SAGE_BODY (hexágono com lugar na cena) e SAGE_FUTURE. Decisões do autor no achado do Sábio em dev/achados.md (aprende tudo fica; Voz do Mundo separada na Don). Próximo: leva C (Voz do Mundo como canal próprio; na Don, revisar o TR0001 e o agent_state do Sábio: objetivos «responder ao que o mestre perguntar») e leva D (Festival por fases: resistência por efeito, regeneração ≠ ressurreição). Ciel espera a pesquisa da LN 15 que o autor pediu ao Codex (TNS-20261113-09). Dante e Don com o meta.config aplicado e sem commit (vai no commit da mesa). Seguem abertos: AM-07, E (C01–C12 em JSON, com o playtest) e o prompt do piloto cego 3 do Codex.
+- **Escrito em:** 2026-11-14 00:16 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
