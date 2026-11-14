@@ -4,6 +4,20 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 159 (Dev, 2026-11-14) · **Festival por fases (TNS-20261113-06, leva D)**, decisões do autor pelo pop-up: (1) a
+Iniciação carimba o retrato da ficha (`conditions[id=dormindo].before`: estágios, mana máxima, resistências, formas dos
+grupos) e as fases (anúncio, reconstrução, aquisição, conclusão) vêm em turnos do sono com `reason festival:<E…>`; o
+despertar confere contra o retrato, e o Presente é `source presente:<o E da Iniciação>`; o Festival paga um estágio de cada
+traço numa fase ou no despertar (`BLESSING_STAGE`). (2) Resistência por efeito: ao menos uma sobe a anulação ou um tipo novo
+entra sem golpe (só no sono do Festival), as outras ficam; com a Voz, cada tipo pelo nome no `says` (`RESIST_UNSAID`), e a
+Voz anuncia a conclusão no despertar. (3) Mana por perfil: `mechanics.mana_factor` no traço do despertar (sem ele, ×3 da
+regra); o Don ×10 (`gm/festival_lorde.json`, 6.000 → 60.000). (4) `revives_at_zero` é a regeneração, não ressurreição
+(texto da regra e do traço; a chave ficou, a Pernida também usa); a ressurreição é fase opcional: `soul_kept_by` do morto,
+`reason ressurreicao:festival:<E…>` e as almas pagas pelo peso dele (`FESTIVAL_REVIVE`). Testes `FestivalPhasesTest` (7),
+que reprovam no engine antigo. Também: **id de regra de mesa repetido** (don_asura T000103) — o `validate` recusa id
+ausente ou repetido em `world/table_rules.json` e diz o próximo livre (`TABLE_RULE_ID`, `test_table_rule_id_unique`); o
+`apply` recusa pelo estado resultante.
+
 Leva 156 (Dev, 2026-11-13) · a cópia do que o reencarnado trouxe (pedido do autor): `economy.json#business.copies` e o
 ciclo de invenção diziam «cópia é evento garantido», e o Mestre deixava o nativo copiar invenção do PC, contra o
 `earth_teaching`. Agora vale só no que o mundo já sabe fazer; o que o reencarnado trouxe ninguém replica nem abre

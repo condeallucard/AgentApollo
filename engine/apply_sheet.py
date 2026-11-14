@@ -165,13 +165,16 @@ def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict)
         if not rel.startswith("entities/characters/") or not isinstance(before, dict):
             continue
         old = {t.get("id"): t.get("stage") for t in (before.get("abilities") or {}).get("traits", []) or [] if isinstance(t, dict)}
-        # o despertar conta como a recompensa de cada estágio que sobe (rules/combat.json#outside_powers.festival)
-        woke = int(festival.sleep_of(before) is not None and festival.sleep_of(c.load(rel, {})) is None)
+        # o Festival conta como a recompensa de um estágio de cada traço, numa fase do sono ou no despertar
+        # (rules/combat.json#outside_powers.festival): o retrato do começo do sono diz se já subiu
+        snap = (festival.sleep_of(before) or {}).get("before") or {"stages": old}
+        woke = festival.sleep_of(before) is not None
         for t in (c.load(rel, {}).get("abilities") or {}).get("traits", []) or []:
             if not isinstance(t, dict) or t.get("id") not in old or not isinstance(t.get("stage"), int):
                 continue
             rise = t["stage"] - int(old[t["id"]] or 1)
-            if rise > grants.count(t["id"]) + woke:
+            fest = int(woke and int(old[t["id"]] or 1) <= int(snap["stages"].get(t["id"]) or 1))
+            if rise > grants.count(t["id"]) + fest:
                 rep.error("BLESSING_STAGE", f"{rel}: {t['id']} sobe {rise} estágio(s) com {grants.count(t['id'])} recompensa(s) "
                                             f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
 

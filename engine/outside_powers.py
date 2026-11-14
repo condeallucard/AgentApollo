@@ -42,7 +42,7 @@ def damage_type(u, source: str) -> str | None:
     return means if means in (rule.get("types") or []) else (rule.get("by_means") or {}).get(means)
 
 
-def _check_resisted(c, rep, rel: str, before: dict, after: dict, ops: list[dict], reasons: list[str]) -> None:
+def _check_resisted(c, rep, rel: str, before: dict, after: dict, ops: list[dict], reasons: list[str], turn: dict | None = None) -> None:
     """resisted[] gravado à mão: tipo da lista, o golpe levado no turno e a Anulação só pelo Festival (RESIST_*)."""
     u = c.universe
     rule = rules(u).get("learns_resistance") or {}
@@ -50,6 +50,11 @@ def _check_resisted(c, rep, rel: str, before: dict, after: dict, ops: list[dict]
            if isinstance(t, dict)}
     hurt = any(o.get("path") == HP and o.get("op") == "inc" and int(o.get("value") or 0) < 0 for o in ops) or \
         any(json_key(x) not in {json_key(y) for y in before.get("conditions") or []} for x in after.get("conditions") or [])
+    # no sono do Festival a resistência sobe pelo efeito, sem golpe, e a Voz diz cada uma (leva D, autor 13/11)
+    fest = any(r.startswith("festival:") for r in reasons) and any(
+        isinstance(x, dict) and x.get("id") == "dormindo" and str(x.get("source") or "").startswith("festival:") for x in before.get("conditions") or [])
+    said = R.fold(" ".join(str((e.get("world_voice") or {}).get("says") or "") for e in (turn or {}).get("events") or [] if isinstance(e, dict))).replace("_", " ")
+    voiced = trait_with(u, after, "world_voice")[0] is not None
     for t in (after.get("abilities") or {}).get("traits") or []:
         if not isinstance(t, dict):
             continue
@@ -69,9 +74,12 @@ def _check_resisted(c, rep, rel: str, before: dict, after: dict, ops: list[dict]
             elif x.get("stage") not in ("resistencia", "anulacao") or (
                     x.get("stage") == "anulacao" and not any(r.startswith("festival:") for r in reasons)):
                 rep.error("RESIST_STAGE", f"{where}: stage resistencia; anulacao só no turno do Festival (reason festival:<E…>)")
-            elif not hurt and had.get(x.get("type")) != "resistencia":
+            elif not hurt and not fest and had.get(x.get("type")) != "resistencia":
                 rep.error("RESIST_UNSEEN", f"{where}: resistência só do que feriu o portador neste turno (dano ou condição nele; "
                                            f"o attack grava sozinho)")
+            elif fest and voiced and R.fold(str(x.get("type"))).replace("_", " ") not in said:
+                rep.error("RESIST_UNSAID", f"{where}: o que o Festival muda a Voz do Mundo diz, cada efeito pelo nome "
+                                           f"(world_voice.says com «{x.get('type')}»; rules/combat.json#outside_powers.festival)")
 
 
 def limits_of(u, ch: dict | None) -> list[tuple[dict, dict]]:
@@ -214,7 +222,7 @@ def check_sheet(c, rep, rel: str, before: dict | None, after: dict, ops: list[di
             _check_limit_use(c, rep, rel, cid, lims, reasons, want="kills")
     if before is not None:
         _check_copy(c, rep, rel, before, after, reasons)
-        _check_resisted(c, rep, rel, before, after, ops, reasons)
+        _check_resisted(c, rep, rel, before, after, ops, reasons, turn)
         _check_form_and_analysis(c, rep, rel, cid, before, after)
 
 

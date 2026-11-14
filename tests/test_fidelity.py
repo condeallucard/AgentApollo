@@ -471,6 +471,13 @@ class WorldStructuresTest(SandboxCase):
         self.play(state_changes=[op("world", "set", "world/table_rules.json", "rules",
                                     [{"id": "TR1", "text": "sem escravidão", "scope": "reino:loc_asura"}])])
 
+    def test_table_rule_id_unique(self):
+        rule = {"id": "TR1", "text": "sem escravidão", "scope": "mundo"}
+        self.play(state_changes=[op("world", "set", "world/table_rules.json", "rules", [rule])])
+        self.assert_refused("TABLE_RULE_ID", state_changes=[op("world", "append", "world/table_rules.json", "rules",
+                                                                dict(rule, text="poligamia"))])
+        self.play(state_changes=[op("world", "append", "world/table_rules.json", "rules", dict(rule, id="TR2", text="poligamia"))])
+
     def test_fame_is_regional_and_bounded(self):
         feat = {"type": "world", "summary": "Ana seca o poço envenenado", "actors": [PC], "location": "loc_vila",
                 "witnesses": ["npc_bruno"], "importance": 4}  # fama viaja por boca: nasce de um feito ali (SM §28)

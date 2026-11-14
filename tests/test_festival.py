@@ -139,6 +139,87 @@ class FestivalTest(FestivalBase):
         self.assertNotIn("dracônico, CA +6", line)
 
 
+class FestivalPhasesTest(FestivalBase):
+    """Leva D (autor 13/11, E35/E36): as fases vêm em turnos do sono e o despertar confere contra o retrato da Iniciação;
+    resistência por efeito; o fator de mana do perfil; a Voz diz cada mudança; a ressurreição é fase opcional."""
+
+    def test_phases_in_the_sleep(self):
+        mx = self.char()["stats"]["mana"]["max"]
+        self.initiate()
+        cond = next(x for x in self.char()["conditions"] if x["id"] == "dormindo")
+        self.assertEqual(cond["before"]["mana_max"], mx)
+        self.play(time={"advance_minutes": DAY}, state_changes=[  # a reconstrução e a aquisição, num dia do sono
+            op("rules", "merge", F(PC), "abilities.traits[id=predador].mechanics", {"steals_above": True, "lends_power": True},
+               reason="festival:E"),
+            op("rules", "append", F(PC), "abilities.traits", deep(LORDE), reason="festival:E"),
+            op("rules", "inc", F(PC), "stats.mana.max", 2 * mx, reason="trait:lorde")])
+        self.play(time={"advance_minutes": 2 * DAY}, events=self.VOZ, state_changes=self.awaken(gula=False, lorde=False, mana=False))
+        self.assertEqual(self.char()["stats"]["mana"]["max"], 3 * mx)
+
+    def test_one_stage_per_festival(self):
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 1,
+                                                                     reason="retcon:teste")])
+        self.initiate()
+        self.play(state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 2, reason="festival:E")])
+        self.assert_refused("BLESSING_STAGE", state_changes=[op("rules", "set", F(PC), "abilities.traits[id=sabio].stage", 3,
+                                                                reason="festival:E")])
+
+    def test_resistance_by_effect(self):
+        self.initiate()
+        keep_new = op("rules", "set", F(PC), "abilities.traits[id=sabio].resisted",
+                      [{"type": "fogo", "stage": "resistencia", "turn": "T000001"},
+                       {"type": "corte", "stage": "resistencia", "turn": "T000003"}], reason="festival:E")
+        self.play(time={"advance_minutes": 3 * DAY}, events=self.VOZ, state_changes=self.awaken(anula=False, more=[keep_new]))
+        sabio = next(t for t in self.char()["abilities"]["traits"] if t["id"] == "sabio")
+        self.assertEqual({x["type"]: x["stage"] for x in sabio["resisted"]}, {"fogo": "resistencia", "corte": "resistencia"})
+
+    def test_resistance_without_a_hit_only_in_the_sleep(self):
+        self.assert_refused("RESIST_UNSEEN", state_changes=[op("rules", "append", F(PC), "abilities.traits[id=sabio].resisted",
+                                                               {"type": "corte", "stage": "resistencia", "turn": "T000002"},
+                                                               reason="festival:E")])
+
+    def test_mana_factor_of_the_profile(self):
+        mx = self.char()["stats"]["mana"]["max"]
+        self.initiate()
+        dez = deep(LORDE)
+        dez["mechanics"]["mana_factor"] = 10
+        swap = lambda inc: [o for o in self.awaken(lorde=False, mana=False)] + [  # noqa: E731
+            op("rules", "append", F(PC), "abilities.traits", dez, reason="festival:E"),
+            op("rules", "inc", F(PC), "stats.mana.max", inc, reason="trait:lorde")]
+        later = {"time": {"advance_minutes": 3 * DAY}, "events": self.VOZ}
+        self.assert_refused("FESTIVAL_INCOMPLETE", **later, state_changes=swap(2 * mx))
+        self.play(**later, state_changes=swap(9 * mx))
+        self.assertEqual(self.char()["stats"]["mana"]["max"], 10 * mx)
+
+    def test_the_world_voice_says_each_change(self):
+        voz = {"id": "voz", "kind": "dom", "name": "Ouvido", "effect": "ouve a Voz", "mechanics": {"world_voice": True}}
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", F(PC), "abilities.traits", voz, reason="retcon:teste")])
+        self.initiate()
+        says = "Confirmado. Lorde Demônio Verdadeiro adquirido."
+        later = {"time": {"advance_minutes": 3 * DAY}}
+        heard = lambda txt: [dict(self.VOZ[0], world_voice={"says": txt, "heard_by": [PC]})]  # noqa: E731
+        self.assert_refused("FESTIVAL_INCOMPLETE", **later, events=self.VOZ, narrative=f"— {says}", state_changes=self.awaken())
+        self.assert_refused("RESIST_UNSAID", **later, events=heard(says), narrative=f"— {says}", state_changes=self.awaken())
+        full = says + " Anulação de Fogo adquirida."
+        self.play(**later, events=heard(full), narrative=f"— {full}", state_changes=self.awaken())
+
+    def test_revive_only_the_kept_soul_and_paid(self):
+        from engine import festival
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("world", F(RUI), character(RUI, name="Rui", sword_rank="santo"))])
+        w = festival.soul_weight(self.reopen().universe, self.char(RUI))
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", F(RUI), "status", "dead", reason="retcon:teste"),
+                                                                 op("rules", "set", F(PC), "stats.souls", w, reason="retcon:teste")])
+        self.initiate()
+        back = op("rules", "set", F(RUI), "status", "alive", reason="ressurreicao:festival:E")
+        pay = op("rules", "inc", F(PC), "stats.souls", -w, reason=f"ressurreicao:{RUI}")
+        self.assert_refused("FESTIVAL_REVIVE", state_changes=[back, pay])  # a alma não foi guardada
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", F(RUI), "soul_kept_by", PC, reason="retcon:teste")])
+        self.assert_refused("FESTIVAL_REVIVE", state_changes=[back])
+        self.play(state_changes=[back, pay])
+        self.assertEqual(self.char(RUI)["status"], "alive")
+        self.assertEqual(self.char()["stats"]["souls"], 0)
+
+
 class SoulsTest(FestivalBase):
     def setUp(self) -> None:
         super().setUp()

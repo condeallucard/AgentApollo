@@ -564,7 +564,14 @@ def _bank(c: Campaign, bank: dict, rep: Report, rel: str, chars: dict) -> None:
 
 # ---------------------------------------------------------------- escopo de regra (SM §29)
 def _table_rules(c: Campaign, rep: Report) -> None:
+    seen: set = set()
     for r in c.load("world/table_rules.json", {"rules": []}).get("rules", []):
+        rid = r.get("id")
+        if not rid or rid in seen:  # o append do Dev gravou um 2º TR0002 e passou (achado don_asura T000103)
+            nums = [int(x[2:]) for x in seen if str(x).startswith("TR") and str(x)[2:].isdigit()]
+            rep.error("TABLE_RULE_ID", f"regra de mesa com id {'ausente' if not rid else 'repetido ' + rid}: "
+                                       f"a nova leva o próximo livre (TR{max(nums, default=0) + 1:04d})", "world/table_rules.json")
+        seen.add(rid)
         scope = str(r.get("scope", ""))
         head, _, target = scope.partition(":")
         if head == "mundo" and not target:

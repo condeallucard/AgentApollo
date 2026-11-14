@@ -120,26 +120,6 @@ e uma aplicação da capacidade adquirida. O ganho precisa aparecer no estado e 
 algo identificável depois. Fonte: pesquisa Tensura, A09/A35, seções 3.1–3.2 e TNS-04.
 Ciel permanece com a pendência específica registrada abaixo.
 
-### TNS-20261113-06 [DEV] Festival: fases e resultados específicos em lugar de um pacote indistinto
-
-**Tipo:** revisão de adaptação; hipótese de simulação separada de diferenças confirmadas.
-`engine/festival.py` aplica ao término do sono evolução, mana ×3, conversão de resistências
-e regeneração em zero PV. A35 distingue transformação corporal, habilidades, Presentes e
-ressurreição; ainda anuncia resistências específicas, além de anulações. A36 informa
-energia ×10 para Rimuru. Esse exemplo não estabelece multiplicador universal para Don humano.
-
-**Proposta geral:** documentar qualificação, corpo, resultados e vínculos por perfil de
-transformação, sem pacote obrigatório de um personagem. Na Don, conferir a equivalência
-escolhida para seu corpo humano. Separar regeneração de ressurreição e resolver resistência por
-efeito. Reproduzir em sandbox o sono corporal com atividade interna autorizada do
-assistente: a leitura do código sugere uma questão de representação, mas ainda não prova
-que o engine impeça toda operação interna. Testar as operações existentes primeiro.
-
-**Verificação:** comparar ficha antes/depois, mostrar cada fase e continuar a ação do
-mundo durante o sono. O ganho deve funcionar numa cena posterior. Não migrar a campanha
-real nesta investigação. Fontes: pesquisa Tensura A35/A36, `gm/festival_lorde.json`,
-`engine/festival.py` e configuração `outside_powers.festival` das regras de combate.
-
 ### TNS-20261113-07 [DEV] Conteúdo funcional: análise, fabricação e investigação em qualquer campanha
 
 **Tipo:** oportunidade de conteúdo + integração de descoberta; não classificado como
@@ -383,5 +363,3 @@ para não remover uma boa solução por perseguir somente falhas.
 evidência e impacto jogável; distinguir cânone, adaptação, execução e oportunidade.
 Não premiar quantidade de alertas, penalizações ou falas inseridas.
 A implementação e a execução desse piloto ficam com o autor/Claude.
-
-- 2026-11-13 · don_asura (Dev, leva 158, T000103) · regra de mesa com id repetido passa no apply e no validate: o `op append world/table_rules.json rules` do Dev gravou um segundo TR0002 (o primeiro é a poligamia) e a campanha deu válida; corrigido no T000104 (vira TR0004) · esperado: o id da regra de mesa sai do engine, ou o apply recusa id repetido · arquivos: `engine/apply*.py` (table_rules), `engine/validate.py` **[DEV]**

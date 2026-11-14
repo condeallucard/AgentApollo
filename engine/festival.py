@@ -1,9 +1,11 @@
 """O Festival da Colheita e as almas (rules/combat.json#outside_powers.festival e souls; plano Tensura §3; decisão do autor
 2026-11-11). Tudo é opt-in da ficha: só quem tem traço com mechanics.awakens desperta e conta almas.
 
-- a Iniciação: a condição dormindo com source festival:<E…>, por uma das duas portas (FESTIVAL_DOOR); o engine carimba o dia;
-- o despertar: o turno que tira esse sono, depois dos dias, com todas as partes (FESTIVAL_EARLY, FESTIVAL_INCOMPLETE,
-  FESTIVAL_GIFT_MISSING);
+- a Iniciação: a condição dormindo com source festival:<E…>, por uma das duas portas (FESTIVAL_DOOR); o engine carimba o dia
+  e o retrato da ficha (before): as fases vêm em turnos do sono, e o despertar confere contra ele (leva D, autor 13/11);
+- o despertar: o turno que tira esse sono, depois dos dias, com todas as partes desde a Iniciação (FESTIVAL_EARLY,
+  FESTIVAL_INCOMPLETE, FESTIVAL_GIFT_MISSING);
+- a ressurreição de um morto é fase opcional, só de quem tem a alma guardada pelo portador e pagando almas (FESTIVAL_REVIVE);
 - stats.souls sobe só pelas mortes do turno, com o portador ou um nomeado em actors (SOULS_UNSEEN).
 """
 
@@ -34,10 +36,23 @@ def soul_weight(u, ch: dict | None) -> int:
     return int(w["base"]) * int(w["per_rank"]) ** (u.rank_index(top) if top else 0)
 
 
+def snapshot(c, ch: dict) -> dict:
+    """A ficha no começo do sono, no que o despertar confere: estágio de cada traço, mana máxima, resistências e as formas
+    dos grupos da árvore (se ele é a cabeça)."""
+    tree = c.load(GEN, None) or {}
+    traits = [t for t in (ch.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)]
+    return {"stages": {t.get("id"): int(t.get("stage") or 1) for t in traits},
+            "mana_max": int(((ch.get("stats") or {}).get("mana") or {}).get("max") or 0),
+            "resisted": {t.get("id"): {x.get("type"): x.get("stage") for x in t.get("resisted") or [] if isinstance(x, dict)}
+                         for t in traits if t.get("resisted")},
+            "groups": {gid: g.get("form") for gid, g in _by_id(tree, "groups").items()} if tree.get("head") == ch.get("id") else {}}
+
+
 def check(c, turn: dict, rep, originals: dict) -> None:
     if (turn.get("intent") or {}).get("type", "").startswith("meta.retcon"):
         return
     _souls(c, turn, rep, originals)
+    _revive(c, turn, rep, originals)
     clock = dict(c.load("world/clock.json", {}) or {})  # o dia do fim do turno: o despertar pode trazer o próprio time advance
     per_day = int(c.universe.calendar()["minutes_per_day"])
     mins = int(clock.get("minute") or 0) + max(0, int((turn.get("time") or {}).get("advance_minutes") or 0))
@@ -68,10 +83,11 @@ def _initiation(c, turn, rep, rel, before, after, cond, clock) -> None:
         rep.error("FESTIVAL_DOOR", f"{rel}: o Festival abre por uma das portas — (a) reason marco:<{'|'.join(rule(u).get('milestones') or [])}>:"
                                    f"<feito> no turno, ou (b) stats.souls ≥ {need} (tem {had}) consumidas: op inc stats.souls -{need} "
                                    f"--reason {cond.get('source')} ({RULE})")
-    data = c.load_copy(rel)  # o dia em que dormiu, carimbado pelo engine: o despertar conta os dias dele
+    data = c.load_copy(rel)  # o dia em que dormiu e a ficha de antes, carimbados pelo engine: o despertar conta dali
     for x in data.get("conditions") or []:
         if isinstance(x, dict) and x.get("id") == "dormindo" and x.get("source") == cond.get("source"):
             x["since_day"] = int(clock.get("absolute_day") or 0)
+            x["before"] = snapshot(c, before)
     c.stage(rel, data)
 
 
@@ -82,47 +98,49 @@ def _awakening(c, turn, rep, originals, rel, before, after, cond, clock) -> None
     gone = int(clock.get("absolute_day") or 0) - int(cond.get("since_day") or 0)
     if gone < days:
         rep.error("FESTIVAL_EARLY", f"{rel}: {cid} dorme há {gone} dia(s); a Iniciação dura {days} (o tempo passa com ele dormindo: time advance, ou advance_minutes no turno; {RULE})")
-    old_t = {t.get("id"): t for t in (before.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
+    snap = cond.get("before") or snapshot(c, before)  # sono de antes da leva D, sem retrato: vale a ficha do turno
     new_t = [t for t in (after.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)]
+    eid = str(cond.get("source"))[len(FEST):]
     miss = []
     gift = R.patron_gift(after, (c.meta.get("config") or {}).get("patron"))
-    if gift and int(gift.get("stage") or 1) <= int((old_t.get(gift.get("id")) or {}).get("stage") or 1):
+    if gift and int(gift.get("stage") or 1) <= int(snap["stages"].get(gift.get("id")) or 1):
         miss.append(f"{gift.get('name')} sobe um estágio (set abilities.traits[id={gift.get('id')}].stage)")
     for t in new_t:
         m = R.trait_mechanics(u, t)
         if m.get("steals_power") and not (m.get("steals_above") and m.get("lends_power")):
             miss.append(f"{t.get('name')} evolui (mechanics.steals_above e lends_power: a Gula)")
-        if m.get("learns_resistance") and any(isinstance(x, dict) and x.get("stage") == "resistencia" for x in t.get("resisted") or []):
-            miss.append(f"toda resistência de {t.get('name')} vira anulacao")
-    if not any(str(t.get("source") or "").startswith(FEST) and R.trait_mechanics(u, t).get("revives_at_zero")
-               for t in new_t if t.get("id") not in old_t):
-        miss.append(f"o traço do despertar com source {cond.get('source')} e mechanics.revives_at_zero")
-    factor = int(rule(u).get("mana_factor", 3))
-    top0 = int(((before.get("stats") or {}).get("mana") or {}).get("max") or 0)
+        if m.get("learns_resistance") and t.get("id") in snap["resisted"] and \
+                {x.get("type"): x.get("stage") for x in t.get("resisted") or [] if isinstance(x, dict)} == snap["resisted"][t.get("id")]:
+            miss.append(f"{t.get('name')}: ao menos uma resistência sobe a anulacao ou um tipo novo entra, cada um pelo efeito e "
+                        f"dito no anúncio (reason {cond.get('source')})")
+    lorde = next((t for t in new_t if t.get("source") == cond.get("source") and t.get("id") not in snap["stages"]
+                  and R.trait_mechanics(u, t).get("revives_at_zero")), None)
+    if not lorde:
+        miss.append(f"o traço do despertar com source {cond.get('source')} e mechanics.revives_at_zero (a regeneração)")
+    factor = int(R.trait_mechanics(u, lorde or {}).get("mana_factor") or rule(u).get("mana_factor", 3))
+    top0 = int(snap["mana_max"])
     if int(((after.get("stats") or {}).get("mana") or {}).get("max") or 0) < factor * top0:
-        miss.append(f"mana máxima ×{factor} ({factor * top0}; op inc stats.mana.max --reason trait:<o traço do despertar>)")
+        miss.append(f"mana máxima ×{factor} ({factor * top0}; op inc stats.mana.max --reason trait:<o traço do despertar>; o fator é "
+                    f"mechanics.mana_factor do traço, senão o da regra)")
     if not any(isinstance(e, dict) and e.get("feat") and e.get("feat_rank") and cid in (e.get("actors") or [])
-               for e in turn.get("events") or []):  # a Voz do Mundo anuncia: o feito liga o eco e a fama que já existem
-        miss.append(f"o evento do despertar como feito (feat: true, feat_rank, {cid} em actors, testemunhas e public_summary: "
-                    f"a Voz do Mundo; a fama corre pelo feito, rules/social.json#victory_echo.feat; o despertar é a recompensa dele: "
+               for e in turn.get("events") or []):  # o feito liga o eco e a fama que já existem
+        miss.append(f"o evento do despertar como feito (feat: true, feat_rank, {cid} em actors, testemunhas e public_summary; "
+                    f"a fama corre pelo feito, rules/social.json#victory_echo.feat; o despertar é a recompensa dele: "
                     f"reward_of @<o próprio evento>, reward {{category: corpo, item: <o traço do despertar>, uso_hoje}})")
+    if trait_with(u, after, "world_voice")[0] and not any(isinstance(e, dict) and e.get("world_voice") for e in turn.get("events") or []):
+        miss.append("a Voz do Mundo anuncia a conclusão (event … world_voice {says, heard_by}; rules/combat.json#outside_powers.world_voice)")
     if miss:
         rep.error("FESTIVAL_INCOMPLETE", f"{rel}: o despertar é num turno só, tudo ou nada — falta: {'; '.join(miss)} ({RULE})")
     tree = c.load(GEN, None) or {}
     if tree.get("head") != cid:
         return
-    old_tree = originals.get(GEN) if GEN in originals else tree
     lack = []
-    for nid in _by_id(tree, "named"):
-        nrel = f"entities/characters/{nid}.json"
-        had = {t.get("id") for t in ((originals.get(nrel) if nrel in originals else c.character(nid)) or {}).get("abilities", {}).get("traits") or []
-               if isinstance(t, dict)}
-        if not any(isinstance(t, dict) and t.get("id") not in had and str(t.get("source") or "").startswith("presente:")
+    for nid in _by_id(tree, "named"):  # o Presente pode vir numa fase do sono: o source diz de qual Festival
+        if not any(isinstance(t, dict) and t.get("source") == f"presente:{eid}"
                    for t in ((c.character(nid) or {}).get("abilities") or {}).get("traits") or []):
-            lack.append(f"{nid} (traço com source presente:<E…>, o desejo dele pelo profile.wants e a decisão do papel NPC)")
-    olds = _by_id(old_tree, "groups")
+            lack.append(f"{nid} (traço com source presente:{eid}, o desejo dele pelo profile.wants e a decisão do papel NPC)")
     lack += [f"grupo {gid} sobe uma forma (form nova)" for gid, g in _by_id(tree, "groups").items()
-             if gid in olds and g.get("form") == olds[gid].get("form")]
+             if gid in snap["groups"] and g.get("form") == snap["groups"][gid]]
     if lack:
         rep.error("FESTIVAL_GIFT_MISSING", f"{GEN}: o Presente desce pela árvore no despertar — falta: {'; '.join(lack)} ({RULE})")
 
@@ -154,3 +172,30 @@ def _souls(c, turn: dict, rep, originals: dict) -> None:
                                       f"mechanics.awakens, por op inc (set na primeira vez) --reason almas:<E…>, num evento com {cid} ou um nomeado dele "
                                       f"em actors, até as fichas que morreram (o peso do rank) e a população que caiu "
                                       f"(rules/combat.json#outside_powers.souls)")
+
+
+def _revive(c, turn: dict, rep, originals: dict) -> None:
+    """A ressurreição no Festival (reason ressurreicao:festival:<E…>): fase opcional, no sono ou no despertar desse Festival,
+    só de quem tem a alma guardada pelo portador (soul_kept_by) e com as almas pagas pelo peso dele (FESTIVAL_REVIVE)."""
+    u = c.universe
+    for rel, b in originals.items():
+        after = c.load(rel, {}) if rel.startswith("entities/characters/") else None
+        if not isinstance(b, dict) or not isinstance(after, dict) or b.get("status") != "dead" or after.get("status") == "dead":
+            continue
+        src = next((str(o.get("reason")) for o in turn.get("state_changes") or [] if o.get("file") == rel
+                    and str(o.get("reason") or "").startswith("ressurreicao:" + FEST)), None)
+        if not src:
+            continue
+        fest = src[len("ressurreicao:"):]
+        bearer = b.get("soul_kept_by")
+        brel = f"entities/characters/{bearer}.json"
+        asleep = bool(bearer) and any(isinstance(x, dict) and x.get("id") == "dormindo" and x.get("source") == fest
+                                      for x in ((originals.get(brel) if brel in originals else c.character(bearer)) or {}).get("conditions") or [])
+        paid = -sum(int(o.get("value") or 0) for o in turn.get("state_changes") or [] if o.get("file") == brel and o.get("op") == "inc"
+                    and o.get("path") == "stats.souls" and o.get("reason") == f"ressurreicao:{after.get('id')}")
+        need = soul_weight(u, b)
+        if not asleep or paid < need:
+            rep.error("FESTIVAL_REVIVE", f"{rel}: a ressurreição no Festival é de quem tem a alma guardada pelo portador "
+                                         f"(soul_kept_by: <o portador>, gravado na morte), no sono dele por {fest}, e com as almas "
+                                         f"pagas pelo peso do morto: op inc <o portador> stats.souls -{need} --reason "
+                                         f"ressurreicao:{after.get('id')} ({RULE})")
