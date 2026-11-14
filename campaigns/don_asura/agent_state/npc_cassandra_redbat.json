@@ -18,7 +18,7 @@
   "intentions": [
     "achar a falha do herdeiro por outra mão, antes do verão",
     "não dar ao herdeiro nem ao rei prova da mão",
-    "a sobrinha não serve mais"
+    "calar o filho dentro das paredes"
   ],
   "mood": "a sobrinha largou o anzol diante do rei; o herdeiro mostrou a mão no corredor; o tempo dela encurtou",
   "trajectory": {
@@ -32,12 +32,10 @@
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Chamada pelo rei depois da aura do herdeiro. Ouve que a sobrinha falou, que a moça não volta e que só a paciência do herdeiro a separa da cova. Não dá prova da mão: nem nega nem confirma, chama a sobrinha de menina apaixonada que diz o que o príncipe quer ouvir. Sai sem pedir nada. A sobrinha não serve mais; a falha do herdeiro ela procura por outra mão, e agora sabe que o tempo dela é curto.",
+    "turn": "T000108",
+    "decision": "A sós com o filho nos aposentos, conta o gabinete: a sobrinha falou, não volta, e entre ela e a cova só está a paciência do herdeiro. Diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão do Gustav, e que ver não é provar. Quando o Gustav fala da Igreja, manda que ele não diga isso de novo dentro daquelas paredes, e vai à janela.",
     "uses_knowledge": [
-      "K0531",
-      "K0376",
-      "K0364"
+      "K0551"
     ]
   },
   "static_decisions": 0

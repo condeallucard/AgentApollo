@@ -409,6 +409,37 @@
         "day": 162008,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0029",
+      "statement": "Há alguém com a Consorte Cassandra nos aposentos dela agora, no começo da tarde do dia 9? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000108",
+        "day": 162008,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0030",
+      "statement": "Há fragmentos de cristal-isca de dragão no estômago da carcaça do Dragão Vermelho ancião que o Don guarda no Estômago",
+      "about": [
+        "thread_dragao",
+        "pc_don"
+      ],
+      "tags": [
+        "thread_dragao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000108",
+        "day": 162008,
+        "by": "event"
+      }
     }
   ]
 }

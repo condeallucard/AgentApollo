@@ -102,6 +102,25 @@
       ],
       "created_turn": "T000013",
       "resolved_turn": "T000051"
+    },
+    {
+      "id": "M0006",
+      "kind": "decision",
+      "text": "Don não quer a Vivienne no círculo interno nem na casa dele enquanto não tiver garantia de que ela é de confiança; o rei a deixou com ele (K0537), e onde ela fica é decisão dele",
+      "importance": 6,
+      "status": "open",
+      "related": [
+        "npc_vivienne_redbat"
+      ],
+      "tags": [],
+      "events": [
+        "E000159",
+        "E000160",
+        "E000161",
+        "E000162"
+      ],
+      "created_turn": "T000108",
+      "resolved_turn": null
     }
   ]
 }

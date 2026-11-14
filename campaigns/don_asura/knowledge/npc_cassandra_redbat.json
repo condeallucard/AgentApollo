@@ -176,6 +176,26 @@
         "day": 162008,
         "turn": "T000101"
       }
+    },
+    {
+      "belief": "Nos aposentos da consorte, a sós, a Cassandra conta ao filho o gabinete: a sobrinha disse ao rei que a tia a mandou duas vezes à cama do herdeiro e não volta; ela respondeu que a Vivienne é uma menina apaixonada que diz o que o príncipe quer ouvir; o rei disse que entre ela e a cova só está a paciência do filho dele. O Gustav pergunta se ele falou assim; ela diz que sim. Ele diz que a Vivienne era a única que chegava perto do irmão; ela diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão dele, e que ver não é provar. Ele diz que metade da Igreja quer saber de quem é a Voz e que deixem os padres perguntarem; ela manda que ele não diga isso de novo dentro daquelas paredes.",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0558",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
     }
   ]
 }

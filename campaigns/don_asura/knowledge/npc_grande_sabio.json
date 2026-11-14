@@ -2690,6 +2690,86 @@
         "day": 162008,
         "turn": "T000101"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don pergunta em pensamento ao Grande Sábio que magia serve para saber o que o rei disse à Cassandra. O Sábio responde que o som da conversa que já passou não volta, e que a consorte está nos aposentos dela com o Príncipe Gustav, sozinhos, contando a ele agora. O Don lança Wind Whisper em silêncio, um fio de ar até os aposentos da consorte, e ouve.",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000159",
+      "confidence": "high",
+      "id": "K0557",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
+    },
+    {
+      "belief": "Nos aposentos da consorte, a sós, a Cassandra conta ao filho o gabinete: a sobrinha disse ao rei que a tia a mandou duas vezes à cama do herdeiro e não volta; ela respondeu que a Vivienne é uma menina apaixonada que diz o que o príncipe quer ouvir; o rei disse que entre ela e a cova só está a paciência do filho dele. O Gustav pergunta se ele falou assim; ela diz que sim. Ele diz que a Vivienne era a única que chegava perto do irmão; ela diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão dele, e que ver não é provar. Ele diz que metade da Igreja quer saber de quem é a Voz e que deixem os padres perguntarem; ela manda que ele não diga isso de novo dentro daquelas paredes.",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000160",
+      "confidence": "high",
+      "id": "K0561",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
+    },
+    {
+      "belief": "O Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião guardada no Estômago do Don: há fragmentos de cristal-isca de dragão no estômago dela, cristal feito para atrair dragão.",
+      "about": [
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000161",
+      "confidence": "high",
+      "id": "K0563",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don diz à Vivienne que fique à vontade; ela tira as sapatilhas e se deita ao comprido da mureta, com a fenda aberta até a liga, e diz que à vontade ficaria deitada na cama dele. O Don pergunta ao Erik como e o que ele quer treinar; o Erik quer treinar de verdade, sem ser poupado: o primo ataca e ele segura a defesa até não aguentar, para ser o cavaleiro que guarda as costas dele; depois quer ver a esgrima bonita do Deus-Norte do primo.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000162",
+      "confidence": "high",
+      "id": "K0565",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
     }
   ]
 }

@@ -20,16 +20,16 @@
     "oferece": "a espada e a lealdade inteira"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162012
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000101",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000108",
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Chega aos jardins com a espada longa na cintura e o sorriso antes da frase. Conta ao primo o que viu na galeria: a consorte entre dois guardas do rei, a caminho do gabinete, de rosto fechado. Olha a Vivienne na mureta, não pergunta. Diz que primeiro a espada; o juramento, quando o primo quiser, diante da corte.",
+    "turn": "T000108",
+    "decision": "Responde que quer treinar de verdade, sem ser poupado: aprender a segurar a defesa, porque quem vier pelas costas do primo passa por ele primeiro; o primo ataca e ele defende até não aguentar. Depois quer ver a esgrima bonita do Deus-Norte do primo. Fica vermelho com a fenda da Vivienne e volta os olhos ao primo.",
     "uses_knowledge": [
-      "K0514"
+      "K0449"
     ]
   }
 }

@@ -28,14 +28,14 @@
   },
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Proativo, ao sair do gabinete: informa que a liberação foi curta, mas que sensores de mana num raio de quilômetros a registraram, e que a Igreja de Milis em Ars tem quem sinta isso. No jardim, lê o Erik: verdade no que conta.",
+    "turn": "T000108",
+    "decision": "Responde em pensamento que a conversa do gabinete acabou e o som não volta; pela Percepção Mágica acha a consorte com o Gustav, sozinhos, ela contando a ele agora; confirma que ela repete o gabinete sem mentir e lê o medo dela e a raiva dele; depois, sem pedido, dá a análise da carcaça do dragão: fragmentos de cristal-isca no estômago.",
     "uses_knowledge": [
-      "K0539"
+      "K0553"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000101",
+  "last_appearance_turn": "T000108",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -48,5 +48,10 @@
         "K0257"
       ]
     }
-  ]
+  ],
+  "sage_told": {
+    "pista": [
+      "thread_dragao:R1"
+    ]
+  }
 }

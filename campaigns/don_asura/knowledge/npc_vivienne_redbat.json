@@ -278,6 +278,27 @@
         "day": 162008,
         "turn": "T000101"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don diz à Vivienne que fique à vontade; ela tira as sapatilhas e se deita ao comprido da mureta, com a fenda aberta até a liga, e diz que à vontade ficaria deitada na cama dele. O Don pergunta ao Erik como e o que ele quer treinar; o Erik quer treinar de verdade, sem ser poupado: o primo ataca e ele segura a defesa até não aguentar, para ser o cavaleiro que guarda as costas dele; depois quer ver a esgrima bonita do Deus-Norte do primo.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000162",
+      "confidence": "high",
+      "id": "K0566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000108"
+      }
     }
   ]
 }

@@ -1,0 +1,342 @@
+{
+  "turn": "T000108",
+  "session": "S0002",
+  "base_revision": 104,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Don vai fazer uma magia, silenciosa, perguntando pro Grande Sábio qual fazer para tentar ter informações do que o Rei disse à Cassandra, se é que ele disse algo. Pedir para Vivienne ficar à vontade e perguntar a Erik como e o que ele quer treinar.",
+  "intent": {
+    "type": "investigacao.magia",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don pergunta ao Grande Sábio, em pensamento, que magia serve para saber o que o rei disse à Cassandra; o Sábio diz que o som passado não volta e que ela conta ao Gustav agora; Don lança Wind Whisper em silêncio e ouve. Diz à Vivienne que fique à vontade e pergunta ao Erik como e o que ele quer treinar.",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há alguém com a Consorte Cassandra nos aposentos dela agora, no começo da tarde do dia 9?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a consorte tem damas e criadas na ala; voltou do gabinete antes do meio-dia e não há fato dela sozinha",
+      "roll": 6,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000084",
+      "thread": "thread_sucessao"
+    }
+  ],
+  "resolution": "Percepção Mágica e Análise do Grande Sábio, sem dado: ninguém resiste a ser sentido. Oráculo (provável, d100 6, SIM excepcional): a consorte não está só, e o mais é que está com o filho, o Príncipe Gustav, os dois sozinhos, e ela conta a ele o gabinete agora. Wind Whisper (vento iniciante, silenciosa, 5 de mana): um fio de som dos aposentos da consorte ao ouvido do Don; o Don está muitos ranks acima de quem poderia notar, sem dado. A conversa do gabinete já tinha acabado: o Sábio nega ouvir o som que passou (resposta), e entrega a consorte contando ao filho. O Sábio dá sem pedido a revelação R1 do fio do dragão (análise da carcaça no Estômago).",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Responde em pensamento que a conversa do gabinete acabou e o som não volta; pela Percepção Mágica acha a consorte com o Gustav, sozinhos, ela contando a ele agora; confirma que ela repete o gabinete sem mentir e lê o medo dela e a raiva dele; depois, sem pedido, dá a análise da carcaça do dragão: fragmentos de cristal-isca no estômago.",
+      "uses_knowledge": [
+        "K0553"
+      ],
+      "refused": [
+        {
+          "basis": "resposta",
+          "what": "ouvir de novo a conversa do gabinete, que já acabou"
+        }
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "A sós com o filho nos aposentos, conta o gabinete: a sobrinha falou, não volta, e entre ela e a cova só está a paciência do herdeiro. Diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão do Gustav, e que ver não é provar. Quando o Gustav fala da Igreja, manda que ele não diga isso de novo dentro daquelas paredes, e vai à janela.",
+      "uses_knowledge": [
+        "K0551"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "intentions": [
+          "achar a falha do herdeiro por outra mão, antes do verão",
+          "não dar ao herdeiro nem ao rei prova da mão",
+          "calar o filho dentro das paredes"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Ouve a mãe, ri baixo, pergunta o que ela disse ao rei; diz que a Vivienne era a única que chegava perto do irmão; e propõe deixar a metade da Igreja que quer saber de quem é a Voz perguntar.",
+      "uses_knowledge": [
+        "K0212"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "deixar a Igreja perguntar de quem é a Voz"
+        ],
+        "mood": "a mãe com medo da cova; a Igreja como mão de fora",
+        "last_appearance_turn": "T000108"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ao fique à vontade, tira as sapatilhas, se deita ao comprido da mureta quente apoiada no cotovelo, com a fenda aberta até a liga e a adaga à vista, e diz que à vontade ficaria deitada na cama dele; a pedra serve até lá. Fica olhando para ele, não para o treino.",
+      "uses_knowledge": [
+        "K0546"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Responde que quer treinar de verdade, sem ser poupado: aprender a segurar a defesa, porque quem vier pelas costas do primo passa por ele primeiro; o primo ataca e ele defende até não aguentar. Depois quer ver a esgrima bonita do Deus-Norte do primo. Fica vermelho com a fenda da Vivienne e volta os olhos ao primo.",
+      "uses_knowledge": [
+        "K0449"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -5,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations[id=R1].found",
+      "value": "T000108",
+      "reason": "o Grande Sábio analisou a carcaça no Estômago"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há alguém com a Consorte Cassandra nos aposentos dela agora, no começo da tarde do dia 9? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há fragmentos de cristal-isca de dragão no estômago da carcaça do Dragão Vermelho ancião que o Don guarda no Estômago",
+      "about": [
+        "thread_dragao",
+        "pc_don"
+      ],
+      "tags": [
+        "thread_dragao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Nos jardins em terraço, o Don pergunta em pensamento ao Grande Sábio que magia serve para saber o que o rei disse à Cassandra. O Sábio responde que o som da conversa que já passou não volta, e que a consorte está nos aposentos dela com o Príncipe Gustav, sozinhos, contando a ele agora. O Don lança Wind Whisper em silêncio, um fio de ar até os aposentos da consorte, e ouve.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos da consorte, a sós, a Cassandra conta ao filho o gabinete: a sobrinha disse ao rei que a tia a mandou duas vezes à cama do herdeiro e não volta; ela respondeu que a Vivienne é uma menina apaixonada que diz o que o príncipe quer ouvir; o rei disse que entre ela e a cova só está a paciência do filho dele. O Gustav pergunta se ele falou assim; ela diz que sim. Ele diz que a Vivienne era a única que chegava perto do irmão; ela diz que a Vivienne não serve mais, que a falha do herdeiro não sai daquela sala nem da mão dele, e que ver não é provar. Ele diz que metade da Igreja quer saber de quem é a Voz e que deixem os padres perguntarem; ela manda que ele não diga isso de novo dentro daquelas paredes.",
+      "witnesses": [
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 7
+    },
+    {
+      "type": "discovery",
+      "summary": "O Grande Sábio conclui a análise da carcaça do Dragão Vermelho ancião guardada no Estômago do Don: há fragmentos de cristal-isca de dragão no estômago dela, cristal feito para atrair dragão.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Nos jardins em terraço, o Don diz à Vivienne que fique à vontade; ela tira as sapatilhas e se deita ao comprido da mureta, com a fenda aberta até a liga, e diz que à vontade ficaria deitada na cama dele. O Don pergunta ao Erik como e o que ele quer treinar; o Erik quer treinar de verdade, sem ser poupado: o primo ataca e ele segura a defesa até não aguentar, para ser o cavaleiro que guarda as costas dele; depois quer ver a esgrima bonita do Deus-Norte do primo.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Don não quer a Vivienne no círculo interno nem na casa dele enquanto não tiver garantia de que ela é de confiança; o rei a deixou com ele (K0537), e onde ela fica é decisão dele",
+        "importance": 6,
+        "related": [
+          "npc_vivienne_redbat"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. O Don ouviu, por Wind Whisper, a Cassandra contar ao Gustav o gabinete; o Sábio achou cristal-isca de dragão na carcaça. A Vivienne deitada na mureta, descalça; o Erik quer treinar a defesa, o primo atacando. A Mila arruma a ala.",
+    "last_image": "A Vivienne deitada de lado na mureta quente, descalça, a fenda aberta até a adaga na liga; o Erik de espada erguida, vermelho até as orelhas, esperando o primo atacar."
+  },
+  "menu": {
+    "options": [
+      "Treinar como o Erik pediu: atacar com a espada longa e deixá-lo segurar a defesa até não aguentar mais.",
+      "Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.",
+      "Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois acabaram de dizer.",
+      "— Vivienne, o rei te deixou comigo, mas você não é da minha casa. Fica longe da ala até eu saber se posso confiar em você.",
+      "Deixar o treino para amanhã e descer hoje ao mercado de Ars atrás de quem vende cristal de dragão; o Erik espera, e a corte segue falando sem o Don no palácio."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, jardins em terraço · 🕰️ Dia 9 da primavera de K450, tarde · 📅 Treino com o Erik (agora)\n\nO sol da tarde bate de lado nos terraços e esquenta a pedra clara das muretas. Lá embaixo, dois jardineiros arrastam um carrinho de terra entre os canteiros de buxo, e o cheiro de folha cortada sobe com o vento. De uma janela alta da ala da rainha, alguém sacode um tapete, e o pó desce dourado na luz.\n\nO Don não se mexe. Por fora, é só o príncipe olhando o primo e a espada na grama. Por dentro, a pergunta já foi.\n\n*Grande Sábio, o que o rei disse à Cassandra? Tem magia para isso?*\n\n🔮 Há alguém com a consorte nos aposentos dela agora? · provável (70%) · d100 6 · SIM, excepcional: o filho, e os dois sozinhos\n\n🧠 Resposta: a conversa do gabinete acabou, e nenhuma magia deste mundo devolve o som que já passou. A consorte está nos aposentos dela, na ala da rainha, com o Príncipe Gustav. Os dois sozinhos. Ela está contando a ele agora.\n\n*Wind Whisper.*\n\nNenhuma palavra sai da boca dele. Um fio de ar parado se estende dos jardins até a ala da rainha, fino como linha de costura, entra por uma fresta de janela e volta trazendo o som de lá sem levar nada daqui. O Erik não vê nada. Na mureta, a Vivienne só vê o príncipe calado.\n\n💧 mana 6000 → 5995 (Wind Whisper, vento, silenciosa)\n⚙️ vento deus na ficha do Don; o efeito pedido é do tamanho de uma utilidade doméstica: um fio de som, nada mais\n\nA voz da Cassandra chega primeiro, rouca e baixa, doce na superfície, como quem fala de poda de roseira.\n\n— Ele disse que a menina falou. Que eu a mandei duas vezes à cama do seu irmão. Que ela não volta para cá.\n\nUma cadeira range. O riso baixo do Gustav, educado demais.\n\n— E a senhora?\n\n— Eu disse que a Vivienne é uma menina apaixonada que diz o que o príncipe quer ouvir. — Uma pausa, o tilintar de uma xícara no pires. — E ele disse que entre mim e a cova, hoje, só está a paciência do filho dele.\n\n— Do filho dele. — O riso morre no meio. — Ele falou assim?\n\n— Falou assim.\n\n🧠 Confirmado. Ela repete o gabinete sem mentir. O batimento dela sobe no nome da cova: medo, contido. O dele é raiva, com medo por baixo.\n\n— A Vivienne era a única que chegava perto dele — o Gustav diz.\n\n— A Vivienne não serve mais. Esqueça a Vivienne. — A voz dela não sobe nem um tom. — A falha do seu irmão não sai desta sala nem da sua mão. Ele viu a minha. Ver não é provar.\n\n— Metade da Igreja quer saber de quem é a Voz. — O riso volta, mais baixo. — Deixe os padres perguntarem.\n\n— Não diga isso de novo dentro destas paredes.\n\nDepois, silêncio, e o farfalhar de uma saia de quem se levanta e vai até a janela.\n\n🧠 Informe: análise da carcaça do dragão, no Estômago, concluída. Há fragmentos de cristal-isca de dragão no estômago dele. É isca: cristal feito para atrair dragão.\n\nNa mureta, a Vivienne cruza e descruza as pernas, impaciente com o silêncio dele.\n\n— Fique à vontade, Vivienne.\n\nEla ri, rouca, como se ele tivesse dito outra coisa. Tira as sapatilhas de dança com a ponta dos pés, uma e depois a outra, deixa as duas caírem na grama e se deita de lado ao comprido da mureta, apoiada num cotovelo, o cabelo ruivo-vivo escorrendo pela pedra quente até quase o chão. A fenda da seda verde-escura se abre sozinha e mostra a coxa longa de dançarina até a liga, onde a adaga fina de prata fica à vista, sem que ela a esconda. As sardas castanho-avermelhadas do colo e dos ombros pegam o sol. O decote fundo escorrega para o lado com o corpo e quase não segura o seio pequeno e firme, o bico escuro marcando a seda.\n\n— À vontade eu fico deitada, Alteza. Na sua cama, de preferência. — Ela passa a ponta da língua no carmim do lábio. — Mas a pedra está quente. Serve até lá.\n\nE fica olhando para ele, sem fingir que olha para o treino.\n\nO Erik olha para a fenda meio segundo, fica vermelho até as orelhas e volta os olhos para o primo, depressa demais.\n\n— Erik. Como você quer treinar? E o quê?\n\nO sorriso do primo abre inteiro antes da frase.\n\n— De verdade, primo. Sem o senhor me poupar. — Ele ergue a espada longa, as mãos calejadas fechando no punho. — Quero aprender a segurar. Se eu vou ser o seu cavaleiro, quem vier pelas suas costas tem que passar por mim primeiro.\n\nEle gira a lâmina uma vez, de leve, e o aço solta um assobio curto.\n\n— O senhor ataca, eu defendo até não aguentar mais. — Uma batida; ele fala mais baixo, o que para o Erik ainda é alto. — E depois, se o senhor quiser… o Deus-Norte que eu aprendi é sujo. O seu é bonito antes de ser sujo. Quero ver como.\n\n1. Treinar como o Erik pediu: atacar com a espada longa e deixá-lo segurar a defesa até não aguentar mais.\n2. Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.\n3. Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois acabaram de dizer.\n4. — Vivienne, o rei te deixou comigo, mas você não é da minha casa. Fica longe da ala até eu saber se posso confiar em você.\n5. Deixar o treino para amanhã e descer hoje ao mercado de Ars atrás de quem vende cristal de dragão; o Erik espera, e a corte segue falando sem o Don no palácio.\n6. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "pista",
+      "who": [
+        "thread_dragao:R1"
+      ]
+    }
+  ],
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "vento",
+      "spell_rank": "iniciante",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 5,
+      "mana_before": 6000,
+      "mana_after": 5995,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.0,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "um fio de ar parado que liga os aposentos da consorte, na ala da rainha, ao ouvido do Don nos jardins, e traz o som de lá sem levar nada de cá",
+      "velocidade": "imediato, contínuo enquanto ele quiser",
+      "verso": null,
+      "nome": "Wind Whisper",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 35 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 105,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 850,
+    "label": "K450 Primavera 9, 14:10"
+  },
+  "assigned": {
+    "events": [
+      "E000159",
+      "E000160",
+      "E000161",
+      "E000162"
+    ],
+    "knowledge": [
+      "K0556",
+      "K0557",
+      "K0558",
+      "K0559",
+      "K0560",
+      "K0561",
+      "K0562",
+      "K0563",
+      "K0564",
+      "K0565",
+      "K0566",
+      "K0567"
+    ],
+    "facts": [
+      "F0029",
+      "F0030"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0006"
+    ]
+  },
+  "applied_at": "2026-11-14T05:30:01+00:00",
+  "seal": "aebe5eb86b211504c8f4f36bd3df565508a0cfcb5562132df99170407ba8bc4e"
+}

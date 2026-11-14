@@ -7,26 +7,26 @@
     "npc_erik_bluewolf",
     "npc_vivienne_redbat"
   ],
-  "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. O Erik, de espada longa, pronto para o treino; o juramento, depois. A Vivienne na mureta. O rei chamou a Cassandra ao gabinete antes do meio-dia; o Erik a viu passar entre dois guardas. A Mila arruma a ala.",
+  "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. O Don ouviu, por Wind Whisper, a Cassandra contar ao Gustav o gabinete; o Sábio achou cristal-isca de dragão na carcaça. A Vivienne deitada na mureta, descalça; o Erik quer treinar a defesa, o primo atacando. A Mila arruma a ala.",
   "recent": [
-    "Don conta ao rei, a sós, tudo da Vivienne e o recado à Cassandra. O rei não declara culpa; diz que a pergunta sobre matar não se responde sem se enforcar, que agora ela sabe que ele sabe, e pergunta o que o filho faz se ela responder. O Sábio guarda a conversa da Vivienne palavra por palavra.",
     "Don diz ao rei que a histérica é a Cassandra e que, se querem guerra, vão ter. O rei: herdeiro ele é, pelo nascimento e pela Voz; só sangue ou desonra tiram; 'histérica' fica na sala; o primeiro sangue na casa, ele julga, de quem for, do filho também. O Sábio lê medo no rei, do Don, e sugere a Vivienne como testemunha.",
     "Don manda buscar a Vivienne; o rei a chama em nome dele. A Cassandra, perguntando à sobrinha o que o herdeiro viu, não vem e manda dizer que a moça foi por querer. Diante do rei, a Vivienne diz tudo: a tia a mandou duas vezes à cama do herdeiro, e a frase da tia também. O Sábio confirma: verdade. O rei: não é sangue, é a corte de sempre; ele fala com a consorte a sós; sem sangue, sem julgamento diante da corte. A Vivienne não volta à tia hoje; fica onde o Don decidir.",
     "Don diz ao rei que não gostou, que a manipulação é afronta, que a Cassandra nunca vem com armas porque ele é Rank S e quer que ele perca a paciência, e que vai resolver do jeito dele. O rei não ameaça nem manda: inclina a cabeça e deixa a audiência acabar. O Sábio lê medo sem raiva. A Vivienne fica do lado do Don.",
-    "Don sai do gabinete com a aura vazando: o corredor da ala do rei para, o guarda larga a alabarda, os cães fogem. O rei chama a Cassandra antes do meio-dia e lhe diz que a sobrinha falou e que só a paciência do herdeiro a separa da cova; ela não nega nem confirma. À tarde, nos jardins em terraço, o Erik conta ao Don que viu a consorte entre dois guardas do rei e pede a espada primeiro. A Vivienne assiste da mureta."
+    "Don sai do gabinete com a aura vazando: o corredor da ala do rei para, o guarda larga a alabarda, os cães fogem. O rei chama a Cassandra antes do meio-dia e lhe diz que a sobrinha falou e que só a paciência do herdeiro a separa da cova; ela não nega nem confirma. À tarde, nos jardins em terraço, o Erik conta ao Don que viu a consorte entre dois guardas do rei e pede a espada primeiro. A Vivienne assiste da mureta.",
+    "Don pergunta ao Grande Sábio, em pensamento, que magia serve para saber o que o rei disse à Cassandra; o Sábio diz que o som passado não volta e que ela conta ao Gustav agora; Don lança Wind Whisper em silêncio e ouve. Diz à Vivienne que fique à vontade e pergunta ao Erik como e o que ele quer treinar."
   ],
-  "last_image": "O Erik de espada longa na mão, a ponta baixa na grama, o sorriso largo; atrás dele, a Vivienne sentada na mureta, de pernas cruzadas pela fenda da saia.",
+  "last_image": "A Vivienne deitada de lado na mureta quente, descalça, a fenda aberta até a adaga na liga; o Erik de espada erguida, vermelho até as orelhas, esperando o primo atacar.",
   "pending_menu": {
     "options": [
-      "Lutar com o Erik de mãos nuas, sem tirar a espada, e deixar o primo vir com tudo.",
-      "Desembainhar e mostrar ao Erik a esgrima fina do Deus-Norte, uma finta de cada vez, até ele acompanhar.",
-      "Perguntar ao Erik o rosto exato da consorte entre os guardas, e quem mais estava na galeria.",
-      "Treinar com o Erik e mandar a Vivienne sair da mureta e ficar do lado dele, onde a corte toda vê de onde ela agora é.",
-      "Parar o treino antes de começar e ir ao gabinete do rei saber o que ele disse à Cassandra."
+      "Treinar como o Erik pediu: atacar com a espada longa e deixá-lo segurar a defesa até não aguentar mais.",
+      "Perguntar à Vivienne, com o Sábio lendo cada batida do coração dela, de que lado ela está agora e o que sabe da tia que ainda não disse.",
+      "Ir agora aos aposentos da consorte, sem convite, e repetir na cara dela e do Gustav o que os dois acabaram de dizer.",
+      "— Vivienne, o rei te deixou comigo, mas você não é da minha casa. Fica longe da ala até eu saber se posso confiar em você.",
+      "Deixar o treino para amanhã e descer hoje ao mercado de Ars atrás de quem vende cristal de dragão; o Erik espera, e a corte segue falando sem o Don no palácio."
     ],
     "free": "6. Outra ação (descreva)",
-    "served_turn": "T000101"
+    "served_turn": "T000108"
   },
   "pending_question": null,
-  "updated_turn": "T000107"
+  "updated_turn": "T000108"
 }

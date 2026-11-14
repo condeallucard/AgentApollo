@@ -66,7 +66,7 @@
       "max": 300
     },
     "mana": {
-      "current": 6000,
+      "current": 5995,
       "max": 6000,
       "category": "calamidade"
     },
@@ -183,7 +183,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000100"
+        "last_relevant_turn": "T000108"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -223,7 +223,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000029"
+        "last_relevant_turn": "T000108"
       },
       {
         "id": "punho_do_soberano",

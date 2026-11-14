@@ -30,12 +30,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000101",
-    "decision": "Recua um passo quando a aura passa, as pernas falhando, a mão solta do braço dele por um instante. Depois volta, agarra o braço de novo com mais força do que antes, ri rouca e diz baixo que ele faça de novo, quando ela estiver deitada. Vai atrás dele até os jardins em terraço e fica na mureta para ver o treino.",
+    "turn": "T000108",
+    "decision": "Ao fique à vontade, tira as sapatilhas, se deita ao comprido da mureta quente apoiada no cotovelo, com a fenda aberta até a liga e a adaga à vista, e diz que à vontade ficaria deitada na cama dele; a pedra serve até lá. Fica olhando para ele, não para o treino.",
     "uses_knowledge": [
-      "K0541"
+      "K0546"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000101"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000108"
 }

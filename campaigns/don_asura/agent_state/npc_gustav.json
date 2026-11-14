@@ -15,28 +15,30 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "a mão longe da espada, a frase no corredor",
+  "intentions": [
+    "deixar a Igreja perguntar de quem é a Voz"
+  ],
+  "mood": "a mãe com medo da cova; a Igreja como mão de fora",
   "trajectory": {
     "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
     "evita": "duelar com o irmão de verdade",
     "oferece": "a Igreja de Milis e a nobreza velha"
   },
-  "last_appearance_turn": "T000062",
-  "wants_checked": 162002,
+  "last_appearance_turn": "T000108",
+  "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000052",
-    "decision": "Não sobe à ala e não puxa a espada. No corredor da rouparia diz que a recusa do trono não torna o irmão inofensivo. A Edda ouve.",
+    "turn": "T000108",
+    "decision": "Ouve a mãe, ri baixo, pergunta o que ela disse ao rei; diz que a Vivienne era a única que chegava perto do irmão; e propõe deixar a metade da Igreja que quer saber de quem é a Voz perguntar.",
     "uses_knowledge": [
-      "K0135"
+      "K0212"
     ]
   },
   "static_decisions": 0,
   "stance_vs_pc": {
     "line": "teme",
     "text": "um poder que ele não consegue medir",
-    "turn": "T000052",
-    "day": 162002
+    "turn": "T000108",
+    "day": 162008
   },
   "next_initiative": {
     "day": 162005
