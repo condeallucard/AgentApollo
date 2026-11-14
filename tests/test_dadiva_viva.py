@@ -117,6 +117,23 @@ class SageVoiceTest(GiftBase):
                         "narrative": "Dora o beija.", "content_flags": ["romance"]}, rep)
         self.assertEqual([e["code"] for e in rep.errors], ["SAGE_SILENT"])
 
+    def test_acting_follows_the_stage(self):
+        """TNS-20261113-13: o mesmo caso com o Sábio e com o Rafael sai com atuação diferente, pelo name do traço; o dom sem
+        estágio no cartão não ganha o de outro."""
+        from engine.grimoire import sage_line
+
+        cues = [{"cue": "novo", "who": ["npc_dora"]}]
+        self.assertNotIn("🎭", sage_line(self.reopen(), cues))
+        lines = {}
+        for name in ("Grande Sábio", "Rafael"):
+            self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [dict(TRAIT, name=name)])])
+            lines[name] = sage_line(self.reopen(), cues).split("\n")[-1]
+            self.assertIn(f"🎭 Atuação de {name} (estágio {name}", lines[name])
+        self.assertNotEqual(lines["Grande Sábio"].split("(estágio")[1][20:], lines["Rafael"].split("(estágio")[1][20:])
+        self.assertIn("antes não dava", lines["Rafael"])
+        self.play(intent={"type": "meta.config"}, state_changes=[op("rules", "set", PCF, "abilities.traits", [dict(TRAIT, name="Ciel", aliases=["Manas"])])])
+        self.assertIn("estágio Manas; LN 15", sage_line(self.reopen(), cues))
+
     def test_damage_is_a_cue(self):
         self.play(state_changes=[op("rules", "inc", PCF, "stats.hp.current", -1)], narrative="O golpe passa.")
         self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")

@@ -4,6 +4,8 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 162 (Dev, 2026-11-14) · **Atuação por estágio para o Mestre que não vê o vídeo (TNS-20261113-13):** `rules/origins.json#patron.gift.acting.stages` traz o cartão de Grande Sábio, Rafael e Manas (versão da obra, como fala, o que faz sem pedido, o que não faz, exemplos criados em português, visual e as cenas localizadas com o que se viu; o Manas com o `nao_achado` da pesquisa da LN 15, que não é proibição). O estágio é o `name` do traço da dádiva ou um alias, então a evolução do Festival troca o cartão sozinha; a linha 🎭 sai junto do 🧠, só quando ela fala (nada no caminho de todo turno). O rótulo abre a fala, não toda frase; o Rafael usa menos e mostra o que agora resolve. A ficha vence o cartão: é atuação, não poder. `test_dadiva_viva.test_acting_follows_the_stage` (o mesmo caso com Sábio e Rafael sai diferente; dom sem estágio não ganha o de outro; Manas pelo alias); `docs/state_format.md`.
+
 Fechados na revisão de 14/11 (resolvidos pelas levas 157, 158 e 161, que não os tinham tirado de `dev/achados.md`):
 **don_asura leva 154, o Sábio como patrono fraco** → leva 157 (a dádiva viva sai das réguas de patrono:
 sem PATRON_STINGY/SILENT nem iniciativa no tick; GIFT_BLESSING; cues objeto e pista; SAGE_BODY, SAGE_FUTURE) e leva 158 (a

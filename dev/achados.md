@@ -25,7 +25,7 @@
 > mede se o que foi feito nas levas 157–161 basta: TNS-08 (delegação, P05), TNS-10 e TNS-11 (consulta, aviso, anúncio e a
 > cadeia percebe → conclui → executa, P01/P02/P07), TNS-12 (trabalho paralelo, P04/P10) e SIM-03 (o próprio playtest).
 > Esperam o autor ou a mesa: AM-07 (uma liquidação real de verba confiada) e TNS-09 (Ciel, quando o Don chegar lá).
-> Trabalho do Dev ainda por fazer: TNS-13 (referência de atuação do Sábio e do Rafael por estágio).
+> Trabalho do Dev ainda por fazer: nenhum (TNS-13 feito na leva 162).
 
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
@@ -167,27 +167,6 @@ outro GM retoma e entrega a conclusão correta. Demonstrar a falta antes de clas
 SEM_SISTEMA ou SISTEMA_RASO.
 **Locais:** `docs/state_format.md` (planos, agendados, conhecimento), `gm/time_and_world.md`,
 `engine/world.py`; complemento do aspecto interno de TNS-06, sem duplicar a evolução.
-
-### TNS-20261113-13 [DEV] Referência textual de atuação para modelos que não veem o vídeo
-
-**Tipo:** conteúdo de referência e fidelidade. O autor forneceu o MP4 justamente porque
-o comportamento visual/verbal não estava chegando à mesa; o perfil atual concentra
-rótulos e interface repetidos. A lista de poderes sozinha não transmite atuação.
-
-**Proposta:** referência portátil por identidade, estágio e versão, com localizador de
-cena, ação observada, forma de comunicação, exemplo criado em português e limite da
-evidência. O GM deve conseguir representar a atuação sem abrir um vídeo. Separar uma
-observação visual de uma transcrição e da interpretação sonora ainda não feita.
-Reaproveitar a assinatura sensorial existente quando servir; não carregar uma pesquisa
-inteira no caminho de todo turno nem duplicar regras.
-
-**Material já preparado:** dossiê §§4.1–4.4, com cinco formas de manifestação,
-diferença entre estágios e tradução da montagem visual da evolução.
-**Verificação futura:** o mesmo caso com Sábio e Rafael precisa demonstrar diferença
-sustentada pela obra. Sem nomes/rótulos como única distinção; Ciel conserva a indicação
-de versão. O critério não é repetir falas protegidas do anime.
-**Locais:** perfis/referências de poderes, `rules/origins.json#origins.heritage.signature`,
-`docs/state_format.md`; eventual suporte deve permanecer agnóstico de campanha.
 
 ### SIM-20261113-03 [DEV] Avaliar utilidade e continuidade no playtest, além de integridade e Mestre
 

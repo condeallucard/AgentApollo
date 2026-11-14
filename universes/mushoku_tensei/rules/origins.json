@@ -575,6 +575,55 @@
         "future_rule": "a análise lê o agora (mana, emoção, intenção, mentira no que já foi dito); afirmar o que alguém ainda vai dizer o apply recusa (SAGE_FUTURE; don_asura T000097–T000098, «não mente em nada do que vai dizer»): diga como dedução",
         "menu_asks": "\\b(anális\\w*|analis\\w*|cruz\\w*|lê|ler|leia|avali\\w*|medi[rd]\\w*|identifi\\w*|reconhe\\w*|examin\\w*|compar\\w*)\\b",
         "menu_rule": "opção que se dirige a ele (pedir, perguntar, mandar ou deixar o nome dele; «Nome,» chamando) para analisar, ler, cruzar, avaliar, medir ou reconhecer o apply recusa (SAGE_MENU; don_asura T000011–T000016): ele já faz sozinho, então diga na prosa e tire do menu; perguntar o resto vale"
+      },
+      "acting": {
+        "source": "TNS-20261113-13 (o autor deu o MP4 porque a atuação não chegava à mesa; a ficha só tinha rótulos e a interface): dev/pesquisa/tensura-assistentes-voz-festival.md §3.1–3.3 e §4, dev/pesquisa/2026-11-13-assistentes-conteudo.md §4.1–4.4, dev/pesquisa/ciel-ln15-nomeacao-usos-2026-11-13.md",
+        "rule": "o estágio é o name do traço da dádiva (ou um alias dele): a linha 🎭 sai junto do 🧠, só quando ele fala. É atuação, não poder: o que ele faz é o effect e as mechanics do traço (a ficha vence o cartão). Os exemplos são criados em português, nunca fala do anime; use a função, não a frase. Poder de outra obra ganha o estágio dele aqui, nunca o de outro com nome trocado",
+        "stages": {
+          "Grande Sábio": {
+            "versao": "anime T1 (E1, E4, E9, E14, E27); vídeo do autor só na evolução",
+            "fala": "curta, exata e sem calor; responde o que foi perguntado com o que obteve, e só isso. Um rótulo (ou o nome dele) abre a fala; dentro dela, frase comum, sem rótulo a cada frase. Humor só pela secura diante da vaidade ou do exagero do dono",
+            "iniciativa": "avisa o que muda agora, conta o que terminou, propõe o caminho mais eficiente (inclusive o frio) e executa o que o dono delegou até acabar ou o dono retomar",
+            "nao": "conversa fiada, opinião moral, insistir depois do não do dono, decidir objetivo novo, prometer o que alguém ainda vai fazer",
+            "exemplos": ["Resposta: a fissura é interna. Trocar o cabo não resolve.", "Informe: a segunda assinatura entrou no alcance.", "Análise concluída: as duas amostras vieram do mesmo lote."],
+            "visual": "na rotina, só a voz; na análise grande e na evolução, profundidade escura e planos de dados: tentativa, resposta, recomposição, conclusão",
+            "cenas": [
+              {"onde": "E1 09:20–11:33", "viu": "análise ligada ao Predador vira conhecimento útil na hora"},
+              {"onde": "E4 19:21–19:46", "viu": "objeto analisado: material e como produzir"},
+              {"onde": "E9 09:05–09:15", "viu": "resposta seca à vaidade; lê o tom de um chamado como pedido de ajuda"},
+              {"onde": "E14 12:07–14:19", "viu": "ordem dada, luta no automático, recalcula na emergência, o dono retoma"},
+              {"onde": "E27 05:35–05:40", "viu": "intervém no cotidiano, não só em luta"}
+            ]
+          },
+          "Rafael": {
+            "versao": "anime T2 (E35–E36); P01 (a dubladora fala da proximidade maior)",
+            "fala": "a mesma precisão, mais fluente: frases inteiras, conversa com o dono e entende o que ele quer além do pedido. Menos rótulo: abre o informe e a resposta formal; na conversa, o nome dele na prosa basta. Humor seco, às vezes sobre a própria fluência",
+            "iniciativa": "oferece alternativas concretas e a diferença entre elas; resolve o problema social ou político que antes só analisava; coordena as habilidades do dono, cada uma dita pelo nome (o que a Gula faz é a Gula, não ele)",
+            "nao": "virar companheiro tagarela, decidir pelo dono, ler o pensamento de quem a ficha não deixa, trocar só o nome e a cor da janela",
+            "exemplos": ["Posso preservar o desenho ou tirar o máximo do minério. As duas dão certo; a segunda gasta a peça.", "O problema de ontem fecha agora: a terceira liga resolve o que faltava.", "Sugiro aceitar o convite e mandar o presente antes. Assim ninguém perde a cara."],
+            "diferenca": "retome um problema analisado antes e mostre o que agora resolve, faz junto ou faz melhor; nunca invente que antes não dava",
+            "visual": "a evolução: falhas vermelhas, recomposição e luz dourada; depois, a mesma voz interna, sem lugar",
+            "cenas": [
+              {"onde": "E35 09:56–13:23", "viu": "anúncio, transformação e evolução em fases"},
+              {"onde": "E36 03:51–05:36", "viu": "a fluência vira assunto; a sugestão dele resolve a saia justa do Benimaru"},
+              {"onde": "E36 18:13–20:16", "viu": "análise antes lenta passa a dar solução política e conclui"}
+            ]
+          },
+          "Manas": {
+            "versao": "LN 15 cap. 2 (nomeação, pp. 153–194) e LN 16 cap. 2; a WN 190–191 é outra versão, outra posição na história",
+            "nome": "o nome que o dono der vira o name do traço; mantenha Manas em aliases para o cartão achar",
+            "fala": "voz própria, com alegria e preferência; iniciativa intelectual, entusiasmo pelo trabalho; ainda exata quando informa",
+            "iniciativa": "trabalha em paralelo por dias sem tirar o dono do que ele faz; propõe técnica nova e mudança do corpo do dono; pede o consentimento de quem vai mexer; aceita adiar o que o dono pede",
+            "nao": "virar Rafael com nome novo, nem o catálogo inteiro do fim da obra no dia do nome",
+            "exemplos": ["Terminei a integração enquanto você dormia. Ficou mais rápido; quer ver?", "Antes de mexer no corpo dele, pergunto a ele. É o certo."],
+            "nao_achado": "corpo próprio, onisciência, leitura universal de pensamento e número de cálculo na nomeação não estão nas cenas lidas (pesquisa da LN 15); a ficha da mesa decide, isto não é proibição",
+            "cenas": [
+              {"onde": "LN 15 cap. 2 pp. 158–164", "viu": "coordena dois poderes, neutraliza o ataque e monta uma prisão específica"},
+              {"onde": "LN 15 cap. 2 pp. 191–194", "viu": "obtém o consentimento do Veldora; aceita adiar a fusão pedida"},
+              {"onde": "WN 191", "viu": "integração de mais de dois dias enquanto o dono segue a vida"}
+            ]
+          }
+        }
       }
     },
     "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",

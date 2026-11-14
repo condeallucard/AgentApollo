@@ -213,4 +213,22 @@ def sage_line(c, cues: list[dict]) -> str:
     voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
     said = " · ".join(f"{voice['cues'][q['cue']]}" + (f" ({', '.join(q['who'])})" if q.get("who") and q["cue"] != "luta" else "")
                       for q in cues)
-    return f"🧠 {patron.get('name')} fala agora, sem pedido: {said}. {voice.get('quiet', '')}"
+    line = f"🧠 {patron.get('name')} fala agora, sem pedido: {said}. {voice.get('quiet', '')}"
+    act = acting_card(c, R.patron_gift(c.character(c.meta.get("player_character") or ""), patron))
+    return line + (f"\n{act}" if act else "")
+
+
+def acting_card(c, gift: dict | None) -> str | None:
+    """🎭 a atuação do estágio em que a dádiva está (o name do traço ou um alias; origins.json#patron.gift.acting): o GM que não
+    vê o vídeo recebia só os rótulos (TNS-20261113-13)."""
+    stages = (c.universe.rules("origins")["patron"]["gift"].get("acting") or {}).get("stages") or {}
+    gift = gift or {}
+    name = next((n for n in (gift.get("name"), *(gift.get("aliases") or [])) if n in stages), None)
+    if not name:
+        return None
+    s = stages[name]
+    ex = " · ".join(f"«{e}»" for e in s.get("exemplos") or [])
+    return (f"🎭 Atuação de {gift['name']} (estágio {name}; {s['versao']}): {s['fala']}. Sem pedido: {s['iniciativa']}. "
+            f"Não: {s['nao']}." + (f" Ex. (criados, use a função): {ex}" if ex else "")
+            + (f" Ao evoluir: {s['diferenca']}." if s.get("diferenca") else "")
+            + f" (cenas e visual: origins.json#patron.gift.acting.stages.{name})")
