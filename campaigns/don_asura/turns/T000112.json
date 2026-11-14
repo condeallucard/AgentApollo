@@ -1,0 +1,111 @@
+{
+  "turn": "T000112",
+  "session": "S0002",
+  "base_revision": 108,
+  "status": "proposed",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 955
+  },
+  "player_input": "Opção 1: Dar a ordem que ela pede e levá-la ao quarto de dossel azul, do outro lado da sala de estar.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don dá à Vivienne a primeira ordem, vem comigo, leva-a ao quarto de dossel azul e começa: tira o resto do vestido, deita-a na cama e a beija."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ela quer e ninguém resiste. Cena íntima de adultos em beats (policies/narration.md §1-A): narra até o próximo gesto dela e para no pedido, com o menu. O Grande Sábio cala na cena íntima.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Segue o príncipe nua da cintura para cima até o quarto e espera de frente para ele, sem conduzir. Quando o vestido cai, solta ela mesma a liga com a adaga de prata e a põe na mesa de cabeceira com o cabo virado para ele: era para a casa da tia, ali não precisa. Na cama, ri rouca com o peso dele, beija de olhos abertos e estende os pulsos juntos acima da cabeça: pede que ele segure e mande.",
+      "uses_knowledge": [
+        "K0575"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "na cama dele, enfim, sem a tia e sem anzol; deixou a adaga com o cabo para ele",
+        "intentions": [
+          "ser segurada e mandada por ele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "o Don subiu dos jardins à Ala do Herdeiro no T000111"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul da Ala do Herdeiro, o Don dá à Vivienne a primeira ordem, vem comigo. Tira o resto do vestido dela; ela solta a liga com a adaga de prata e a deixa na mesa de cabeceira com o cabo virado para ele, dizendo que era para a casa da tia e ali não precisa. Ele a deita na cama e a beija; ela estende os pulsos juntos acima da cabeça e pede que ele segure e mande.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Fim da tarde do dia 9, quarto de dossel azul da Ala do Herdeiro, porta fechada. A Vivienne nua na cama, a adaga de prata na mesa de cabeceira com o cabo para ele, os pulsos estendidos acima da cabeça, pedindo que o Don segure e mande. A Mila na ala, do lado de fora.",
+    "last_image": "O cabelo ruivo espalhado no lençol azul, os pulsos dela juntos no travesseiro, oferecidos."
+  },
+  "menu": {
+    "options": [
+      "Prender os pulsos dela com uma mão só e descer a boca pelo corpo sardento, sem pressa, até ela pedir.",
+      "Tirar a roupa devagar, de pé ao lado da cama, e mandar que ela olhe sem se mexer.",
+      "Virá-la de bruços no lençol azul, os pulsos ainda presos, e tomá-la assim."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 9 da primavera de K450, fim da tarde\n\n— Primeira ordem: vem comigo.\n\nA Vivienne não pega as sapatilhas do chão. Atravessa a sala de estar atrás dele com a seda verde presa nos quadris, o peito nu, os pés descalços no tapete, e passa pela porta do quarto como quem entra num lugar que esperou muito tempo para ver.\n\nO quarto fica do lado do nascente, e a esta hora já está na sombra. A luz que entra pelas janelas altas é azulada e fria, e o dossel azul da cama deixa tudo da mesma cor de água funda. Cheira a lavanda das roupas de cama e a cera nova.\n\nO Don fecha a porta.\n\nEla para no meio do quarto e espera, de frente para ele, as mãos soltas do lado do corpo. Não provoca, não ri. É a primeira vez que ele a vê sem conduzir nada.\n\nEle desce a seda dos quadris dela. O vestido escorrega pelas pernas longas de dançarina e cai no chão em volta dos tornozelos, verde-escuro no assoalho claro. Por baixo não há nada além da liga na coxa, com a adaga fina de prata. O corpo inteiro é longo e duro de dança: o ventre chato, a cintura que cabe nas mãos dele, os quadris estreitos, as sardas castanho-avermelhadas descendo do colo pelos ombros e pelas costas, e o triângulo pequeno e bem aparado de pelos ruivo-vivos.\n\nA Vivienne olha para baixo, para a adaga. Solta a fivela da liga ela mesma, sem pressa, e põe a lâmina na mesa de cabeceira com o cabo virado para ele.\n\n— Era para o caso de eu precisar, na casa da tia. — A voz sai rouca e baixa. — Aqui eu não preciso.\n\nO Don a pega pela cintura e a leva para a cama. As costas dela afundam no colchão macio, o cabelo ruivo se espalha pelo azul do lençol como tinta derramada, e ela ri, rouca, um riso curto que sai do fundo da garganta quando o peso dele chega por cima. A boca dele encontra a dela, e ela beija de olhos abertos, sem pressa, a língua procurando a dele, os seios pequenos e duros contra o peito dele. Os bicos são salientes e escuros, marrom-escuro no meio das aréolas pequenas rosa-escuro, e endurecem até a aréola franzir em volta, riscando a camisa dele a cada respiração.\n\nEla tira os braços de cima dele e os estende devagar acima da cabeça, os pulsos juntos no travesseiro, oferecidos.\n\n— Segura, Alteza. — O fôlego já está curto. — Segura e manda. O resto o senhor decide.\n\n1. Prender os pulsos dela com uma mão só e descer a boca pelo corpo sardento, sem pressa, até ela pedir.\n2. Tirar a roupa devagar, de pé ao lado da cama, e mandar que ela olhe sem se mexer.\n3. Virá-la de bruços no lençol azul, os pulsos ainda presos, e tomá-la assim.\n4. Outra ação (descreva)",
+  "sage_quiet": "cena íntima: o Grande Sábio cala sozinho (voz da dádiva)",
+  "exposed": [
+    "npc_vivienne_redbat"
+  ]
+}
