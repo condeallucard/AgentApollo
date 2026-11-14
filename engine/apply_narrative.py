@@ -508,6 +508,11 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.error("SAGE_META", f"«{', '.join(dict.fromkeys(hit))}» na fala de {p.get('name')}: {voice.get('never_rule')}")
             if voice.get("never_future") and (m := re.search(voice["never_future"], para, re.I)):
                 rep.error("SAGE_FUTURE", f"«{m.group(0)}» na fala de {p.get('name')}: {voice.get('future_rule')}")
+    sug, said = voice.get("suggestion") or {}, str(turn.get("player_input") or "")
+    pc = c.meta.get("player_character")
+    if sug and re.search(sug["asks"], said, re.I) and not re.search(sug["orders"], said, re.I) \
+            and any(x.get("caster") == pc for x in turn.get("casts") or []):  # pediu a proposta, não a execução (leva E LE-06)
+        rep.error("GIFT_SUGGESTION_RUN", sug.get("rule") or "sugestão pedida não é ordem de executar")
     aloud = voice.get("aloud") or {}
     others = _in_scene(c, turn) - {pid, c.meta.get("player_character")}  # sozinho, o PC fala com ela em voz alta à vontade
     if named and aloud and others and not re.search(aloud.get("allowed", r"(?!)"), str(turn.get("player_input") or ""), re.I):

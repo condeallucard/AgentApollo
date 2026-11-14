@@ -10,6 +10,15 @@ Leva 162 (Dev, 2026-11-14) · **Ciel/Manas e o modo automático (TNS-20261113-09
 
 Leva 162 (Dev, 2026-11-14) · **Atuação por estágio para o Mestre que não vê o vídeo (TNS-20261113-13):** `rules/origins.json#patron.gift.acting.stages` traz o cartão de Grande Sábio, Rafael e Manas (versão da obra, como fala, o que faz sem pedido, o que não faz, exemplos criados em português, visual e as cenas localizadas com o que se viu; o Manas com o `nao_achado` da pesquisa da LN 15, que não é proibição). O estágio é o `name` do traço da dádiva ou um alias, então a evolução do Festival troca o cartão sozinha; a linha 🎭 sai junto do 🧠, só quando ela fala (nada no caminho de todo turno). O rótulo abre a fala, não toda frase; o Rafael usa menos e mostra o que agora resolve. A ficha vence o cartão: é atuação, não poder. `test_dadiva_viva.test_acting_follows_the_stage` (o mesmo caso com Sábio e Rafael sai diferente; dom sem estágio não ganha o de outro; Manas pelo alias); `docs/state_format.md`.
 
+Leva 164 (Dev, 2026-11-14) · **LE-05 e LE-06 do playtest E (condução da dádiva), a pedido do autor.** LE-06: «peço a Rafael
+que indique uma posição e uma forma» virou cúpula e cast antes da escolha (don_asura T000148 na cópia). `GIFT_SUGGESTION_RUN`:
+com a dádiva viva, fala que pede sugestão (indique, sugira, proponha, o que acha, qual a melhor) sem mandar executar (lanço,
+conjure, pode fazer…) e feitiço do PC no turno recusa; as frases ficam em `origins.json#patron.gift.voice.suggestion`. O nome da
+magia dito segue a regra do autor. LE-05: Rafael leu o pensamento de Erik para provar a evolução sem o dono pedir; não há como
+detectar pelo estado, então a regra vai onde o Mestre a lê em todo turno: o `voice.how` do 🧠 (sugestão é proposta, forma e plano
+são do dono; poder que entra em outra pessoa a dádiva oferece e espera o Sim, salvo ordem permanente nos objetivos) e o
+`diferenca` do cartão do Raphael. `GiftSuggestionIsNotAnOrderTest`.
+
 Leva 163 (Dev, 2026-11-14) · **Revisão do playtest P01–P12 do Codex (leva E; relatório, evidências e recusas na tag
 `arquivo/playtest-leva-e`).** 45 turnos em três cópias (don_asura ×2, demo_roa), saves reais intactos. **Fechados pelo playtest:**
 TNS-08 (P05: série de três peças, interrupção com uma peça, `retomar` cancela duas antes do consumo), TNS-10 e TNS-11 (P01/P02/P07:

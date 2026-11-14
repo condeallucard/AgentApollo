@@ -22,8 +22,8 @@
 > da série está no commit `e0868f5d`.
 
 > **Estado dos abertos (14/11, leva 163).** O playtest P01–P12 do Codex (leva E, tag `arquivo/playtest-leva-e`) fechou
-> TNS-08, 10, 11, 12 e SIM-03; a leva 163 corrigiu os LE-01 a 04 e fechou o 07. Seguem: AM-07 (espera uma liquidação real),
-> LE-05 e LE-06 ([Design], condução) e MED-01 (o que medir no próximo piloto).
+> TNS-08, 10, 11, 12 e SIM-03; a leva 163 corrigiu os LE-01 a 04 e fechou o 07; a 164, os LE-05 e 06. Seguem: AM-07 (espera uma liquidação real)
+> e MED-01 (o que medir no próximo piloto).
 
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
@@ -60,32 +60,12 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-### LE-20261114-05 · [Design] Leitura literal demonstrada sem solicitação específica
-
-**Etiqueta:** `PASSOU_INDEVIDO`. **Natureza:** condução do Mestre; a capacidade de Rafael está no build e não está sendo negada.
-**Capacidade esperada:** demonstrar a evolução funcional preservando a escolha do dono sobre o uso de leitura mental.
-**Entrada:** A/T000146, jogador repete a dúvida da alça e pede comparar a resposta e mostrar diferença prática.
-**Resultado:** o GM fez Rafael ler literalmente um pensamento de Erik sem perguntar se esse era o uso desejado. O dado lido foi persistido e serviu à conversa em T147, mas o jogador apontou a iniciativa como incômoda e proibiu novas leituras sem pedido. A restrição virou G7 e foi respeitada depois.
-**Evidência** (tag `arquivo/playtest-leva-e`): `dev/playtest/leva-e/evidencias/A/T000146.json` (`knowledge_changes`, intenção do NPC e narrativa), T147 (`agent_state`/G7) e `evidencias/impressoes.md` (avaliação do jogador A).
-**Impacto/alternativa:** Rafael pode oferecer a demonstração e esperar a escolha específica, sem inventar incapacidade anterior do Grande Sábio ou moralização de NPC. Não é prova de falta de regra, não autoriza limitar o poder por prudência e não foi corrigido por retcon no piloto.
-
-### LE-20261114-06 · [Design] Pedido de sugestão de barreira virou cast e canto escolhidos pelo GM
-
-**Etiqueta:** `PASSOU_INDEVIDO`. **Natureza:** interpretação/execução do Mestre, não falha do cálculo de mana.
-**Capacidade esperada:** sugerir posição e forma seguras, parar na escolha pendente e respeitar o canto pleno padrão quando o jogador não escolheu outro.
-**Entrada:** A/T000148: “quero testar uma barreira de 7.500... Peço a Rafael que indique uma posição e uma forma de conter o efeito...”.
-**Resultado:** o GM escolheu cúpula, executou o cast, pôs “Multilayer Barrier!” na boca do PC e usou `--chant nome` sem pedido. O comando avisou `MANA` sobre essa escolha; o lote passou. O jogador confirmou depois que ainda estava pedindo a proposta e faltou escolher realizá-la.
-**Evidência** (tag `arquivo/playtest-leva-e`): `dev/playtest/leva-e/evidencias/A/T000148.json#casts/narrative`, `comandos-A.jsonl` (cast e aviso), `evidencias/impressoes.md`.
-**Nota do Dev (14/11):** o nome da magia na boca do PC é regra do autor (todo cast sai com o nome dito, estilo anime, mesmo baixo),
-e `--chant nome` é o «nome declarado» de `rules/magic.json#amplification_chant` (+10%, sem tempo), não um defeito. O que fica para o
-Designer é só a sugestão que virou execução antes da escolha.
-**Impacto:** o engine corretamente calculou e persistiu 7.500 de custo, 60.000→52.500, demonstrando capacidade acima do antigo máximo de 6.000. Isso não torna a condução aprovada. **Alternativa:** apresentar forma/posição e aguardar, ou executar só quando a ação autorizar a proposta; manter pleno sem solicitação de nome/curto/silêncio. Registro aplicado permaneceu intacto e a cópia foi destinada à remoção.
-
 ### MED-20261114-01 · [DEV] O que o próximo piloto mede (o playtest E rodou sem a leva 162)
 
 **Tipo:** pendência de medição, não defeito. O playtest E usou o engine de antes da leva 162, então não mediu: o Grande Sábio
 pelo anime (`SAGE_ALOUD`, `voice.thought`, cartão 🎭 por estágio; o autor achou que ainda não chega perto), o modo automático
-(`conditions.automatico`), a Voz no sono com `world_voice.of` (LE-03) e a dádiva fora do `BOND_STALE` (LE-04). Ficaram sem
+(`conditions.automatico`), a Voz no sono com `world_voice.of` (LE-03) a dádiva fora do `BOND_STALE` (LE-04) e a sugestão que para na escolha (LE-05/06: a dádiva oferece a leitura de
+pensamento e não a usa sem o Sim). Ficaram sem
 exercício também: o negativo do TNS-08 (executor sem a capacidade), Presentes e ressurreição (Genealogia vazia), o alcance anônimo
 da Voz e o AM-01 (check de capacidade falho fora de combate). **Método** (lições do E, `LE-07` no relatório): fichas, menus e quadro
 prontos antes da cena; adiamento de compromisso reagendado; conferir a saída do `turn add` antes do `apply`; um log por executor;

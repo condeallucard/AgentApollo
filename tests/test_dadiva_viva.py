@@ -341,5 +341,30 @@ class GiftIsNotACompanionTest(GiftBase):
         self.assertIn("BOND_STALE", codes)
 
 
+class GiftSuggestionIsNotAnOrderTest(GiftBase):
+    """Leva E LE-06 (don_asura T000148 na cópia): «peço a Rafael que indique uma posição e uma forma» virou cúpula e cast antes
+    da escolha. Sugestão pedida, sem ordem de executar, para na escolha: feitiço do PC no turno recusa (GIFT_SUGGESTION_RUN)."""
+
+    def codes(self, said, casts):
+        from engine import turns as turns_mod
+        from engine.apply import ValidationFailed, apply_turn
+
+        tid = self.propose(player_input=said, casts=casts)
+        try:
+            apply_turn(self.c, tid)
+            return []
+        except ValidationFailed as exc:
+            turns_mod.discard_turn(self.c, tid)
+            return exc.report.codes()
+
+    def test_the_proposal_stops_at_the_choice(self):
+        cast = [{"caster": PC, "cost": 0}]
+        ask = "Quero testar uma barreira. Peço ao Sábio que indique uma posição e uma forma de conter o efeito"
+        self.assertIn("GIFT_SUGGESTION_RUN", self.codes(ask, cast))
+        self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes(ask, []))  # a proposta, sem o cast, é o turno certo
+        self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes(ask + " e já lanço a que ele sugerir", cast))
+        self.assertNotIn("GIFT_SUGGESTION_RUN", self.codes("Ergo a barreira em cúpula", cast))
+
+
 if __name__ == "__main__":
     unittest.main()
