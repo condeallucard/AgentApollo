@@ -207,6 +207,8 @@ e habilidade no [capítulo 191](https://ncode.syosetu.com/n6316bn/198/). Fonte p
 O perfil deve separar identidade, capacidades executoras e desenvolvimento da personalidade;
 não tratar Ciel como Rafael com nome novo ou como catálogo completo do fim da obra.
 
+**13/11 — pesquisa LN entregue pelo Codex:** `dev/pesquisa/ciel-ln15-nomeacao-usos-2026-11-13.md` traz nomeação e usos da LN 15, ganhos/explicações da LN 16 com capítulo, comparação com Rafael e fonte por linha; separa LN/WN/wiki e marca “não achado”; distingue capacidade adquirida de explicação posterior; sem implementação.
+
 ### TNS-20261113-10 [DEV] Referência de implementação: Great Sage — Tensura Reincarnated Addon
 
 **Tipo:** referência externa de apresentação e integração; mod não é fonte do cânone.
