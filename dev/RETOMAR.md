@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 162–165 no main e no origin (1029 testes). Leva 165: DA-20261114-01 [DEV] — pulo de horas para em quem procura o PC e importa, o íntimo primeiro (skip_request, author_profile pulo_para_em_quem_procura, aviso SKIP_PAST_DESIRE). Abertos: AM-07 (liquidação real), MED-01 (o próximo piloto mede o Sábio da 162 e agora também o SKIP_PAST_DESIRE) e DA-20261114-01 [Design] (a Vivienne tratada como da casa sem o jogador decidir: é do Designer). Próximo: o autor decide quando roda o próximo piloto; o Dev escreve o prompt a partir do MED-01.
-- **Escrito em:** 2026-11-14 13:23 UTC
+- **Próximo passo:** Levas 162–166 no main e no origin (1030 testes). 165: pulo de horas para em quem procura o PC (SKIP_PAST_DESIRE). 166: profile.pc_decides, a decisão entregue ao PC na linha ⏳ (DA-20261114-01 fechado). Ao vivo na don_asura: o OOC das 165–166 foi ao autor (o Mestre grava o pc_decides da Vivienne). Abertos: AM-07 (liquidação real), MED-01 (o próximo piloto mede o Sábio da 162, o SKIP_PAST_DESIRE e o ⏳). Proposta em discussão com o autor: o Grok mexe no main sem branch e edita além da cena íntima; desenhar um escopo fechado para a cena externa.
+- **Escrito em:** 2026-11-14 14:33 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
