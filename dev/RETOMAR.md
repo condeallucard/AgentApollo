@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 162–167 no main e no origin (1031 testes). 165: SKIP_PAST_DESIRE. 166: profile.pc_decides (⏳). 167: cena externa (/externa → session external; continuar na mesa → session return lista o que mudou; EXTERNAL_SCOPE para o mundo) e o 🌑 sem a gangue no palácio (o NÃO do oráculo não carrega tema). OOC das 165–167 entregue ao autor (don_asura ao vivo). Abertos: AM-07 (liquidação real), MED-01 (o próximo piloto mede o Sábio da 162, o SKIP_PAST_DESIRE, o ⏳ e a cena externa). Ideia em aberto: o Claude foge do desejo íntimo da ficha (Beatriz: profile.intimate) — medir antes de propor.
-- **Escrito em:** 2026-11-14 15:05 UTC
+- **Próximo passo:** Levas 162–168 no main e no origin (1032 testes). 168: no dry run do turn add o erro pendente (ATTITUDE_STALE) não esconde mais o estado do lote (MESA-20261114-02); MESA-20261114-01 (menu com vendedor inventado) fechado sem código pelo autor. 165: SKIP_PAST_DESIRE. 166: profile.pc_decides (⏳). 167: cena externa (/externa → session external; session return). Abertos: AM-07 (liquidação real), MED-01 (o próximo piloto mede o Sábio da 162, o SKIP_PAST_DESIRE, o ⏳ e a cena externa). Ideia em aberto: o Claude foge do desejo íntimo da ficha (Beatriz: profile.intimate) — medir antes de propor.
+- **Escrito em:** 2026-11-14 18:43 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
