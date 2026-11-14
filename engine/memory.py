@@ -126,7 +126,9 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
     out, stanced = [], False
     from .world import bond_label, bond_scenes
 
-    bonds = bond_scenes(c, set(shown)) if c.meta.get("player_character") in present else {}
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None  # fora da revisão (social.json#bond_review)
+    bonds = bond_scenes(c, set(shown) - {gift}) if c.meta.get("player_character") in present else {}
     review_at = int((c.universe.rules("social").get("bond_review") or {}).get("scenes") or 0)
     for cid, mem in shown.items():
         ch = c.character(cid) or {}

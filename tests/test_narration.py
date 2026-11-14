@@ -718,6 +718,10 @@ class NarrationAuditTest(SandboxCase):
         self.play(player_input=said, menu=MENU, mentions=[PC, "npc_bruno"],
                   narrative="— Bom dia, Bruno. Me mostra esse rastro?\n\nBruno aponta a cerca.\n\n" + MENU_TXT)
         self.play(player_input="sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        for act in ("Instalo a cópia no baú de Bruno, alinhando o eixo com cuidado", "Avanço até Bruno, seguro-o com um braço"):
+            self.play(player_input=act, menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)  # leva E LE-01: complemento
+        self.assert_refused("PC_SPEECH_INDIRECT", player_input="Calma, Bruno, segura a corda comigo", menu=MENU,
+                            mentions=[PC, "npc_bruno"], narrative=GOOD)
 
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30

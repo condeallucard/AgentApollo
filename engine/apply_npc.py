@@ -131,7 +131,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             _check_offstage_initiative(c, turn, rep, where, d, event_ids)
         # decisão do autor, 2026-10-22: aviso (klein 60 de 67 nos últimos 40 turnos; dante 0 de 76); só de quem o 🫂 do turn new
         # mostrou, a cena de antes do turno: quem entra agora o GM vê no turn add (achado da simulação, relacoes_sim.py)
-        if npc in seen and not uses:
+        if npc in seen and not uses and npc != gift_id:  # a dádiva é habilidade, sem agenda (autor 14/11, leva E LE-04)
             if remembered_by is None:
                 remembered_by = shown_memories(c, sorted(seen))
             remembered = remembered_by.get(npc)
@@ -190,7 +190,7 @@ def _check_npc_decisions(c: Campaign, turn: dict, rep: Report, event_ids: list[s
             # agiu: a iniciativa vencida não fica vencida para sempre (rules/social.json#npc_initiative)
             state["next_initiative"] = {"day": next_initiative_day(npc, end_abs, int(interval))}
         state["last_decision"] = {"turn": turn["turn"], "decision": d.get("decision"), "uses_knowledge": d.get("uses_knowledge", [])}
-        if static_after:
+        if static_after and npc != gift_id:
             before = int(state.get("static_decisions") or 0)
             still = not npc_moved(turn, d, prior)
             if still and not d.get("keeps") and before >= static_after:

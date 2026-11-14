@@ -10,6 +10,20 @@ Leva 162 (Dev, 2026-11-14) · **Ciel/Manas e o modo automático (TNS-20261113-09
 
 Leva 162 (Dev, 2026-11-14) · **Atuação por estágio para o Mestre que não vê o vídeo (TNS-20261113-13):** `rules/origins.json#patron.gift.acting.stages` traz o cartão de Grande Sábio, Rafael e Manas (versão da obra, como fala, o que faz sem pedido, o que não faz, exemplos criados em português, visual e as cenas localizadas com o que se viu; o Manas com o `nao_achado` da pesquisa da LN 15, que não é proibição). O estágio é o `name` do traço da dádiva ou um alias, então a evolução do Festival troca o cartão sozinha; a linha 🎭 sai junto do 🧠, só quando ela fala (nada no caminho de todo turno). O rótulo abre a fala, não toda frase; o Rafael usa menos e mostra o que agora resolve. A ficha vence o cartão: é atuação, não poder. `test_dadiva_viva.test_acting_follows_the_stage` (o mesmo caso com Sábio e Rafael sai diferente; dom sem estágio não ganha o de outro; Manas pelo alias); `docs/state_format.md`.
 
+Leva 163 (Dev, 2026-11-14) · **Revisão do playtest P01–P12 do Codex (leva E; relatório, evidências e recusas na tag
+`arquivo/playtest-leva-e`).** 45 turnos em três cópias (don_asura ×2, demo_roa), saves reais intactos. **Fechados pelo playtest:**
+TNS-08 (P05: série de três peças, interrupção com uma peça, `retomar` cancela duas antes do consumo), TNS-10 e TNS-11 (P01/P02/P07:
+consulta sem bênção, sem afirmar o futuro, anúncio ouvido só pelos `heard_by`), TNS-12 (P04/P10: outro Mestre, sem histórico,
+retoma 12/15 e conclui) e SIM-03 (o próprio playtest). **Corrigidos:** LE-01 (`PC_SPEECH_INDIRECT`: nome depois de preposição é
+complemento, não vocativo — «o baú de Erik, alinhando», «avanço até Erik, seguro-o»; `_vocative` em `apply_narrative.py`), LE-02
+(`turn new --json` traz `briefing`, o texto inteiro: o 🌱, o 🫂 e o 🧠 só existiam na saída humana), LE-03 (`world_voice.of`: a Voz
+anuncia a fase do Festival do portador que dorme fora de actors; antes era `WORLD_VOICE_NONE` com o assistente e `ASLEEP_ACTS` com
+o portador) e LE-04 (decisão do autor pelo pop-up: a dádiva viva é habilidade, fora do `BOND_STALE`, do aviso de revisão no 🫂 e de
+`NPC_STATIC`/`NPC_MEMORY_IGNORED`; `rules/social.json#bond_review`). As revisões de atitude herdadas do LE-04 ficam: é a regra, e o
+🫂 que as mostrava faltava no `--json` (LE-02). LE-07 (falhas de execução do piloto) fechou como método do próximo, no MED-01.
+Testes: `test_declared_pc_speech_is_direct_speech`, `test_activity_seeds`, `test_the_voice_says_the_phase_of_the_sleeper`,
+`GiftIsNotACompanionTest` (reprovam no engine antigo). Abertos: LE-05/06 ([Design]) e MED-01.
+
 Fechados na revisão de 14/11 (resolvidos pelas levas 157, 158 e 161, que não os tinham tirado de `dev/achados.md`):
 **don_asura leva 154, o Sábio como patrono fraco** → leva 157 (a dádiva viva sai das réguas de patrono:
 sem PATRON_STINGY/SILENT nem iniciativa no tick; GIFT_BLESSING; cues objeto e pista; SAGE_BODY, SAGE_FUTURE) e leva 158 (a

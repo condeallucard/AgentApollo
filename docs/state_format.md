@@ -777,9 +777,10 @@ só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 testemunhas aprendem), ou `"auto_knowledge": false`. No evento `retcon` o
 `summary` é da mesa: só o `public_summary` vira saber, e só de quem o lote não
 regrava com `know`; sem ele, ninguém aprende (`RETCON_KNOWLEDGE`).
-Voz do Mundo (só com traço `mechanics.world_voice` em `actors`, senão
+Voz do Mundo (só com traço `mechanics.world_voice` em `actors`, ou no
+portador dito em `"of"` quando ele não age, como no sono do Festival; senão
 `WORLD_VOICE_NONE`; `rules/combat.json#outside_powers.world_voice`):
-`"world_voice": {"says": "Confirmado. … adquirido.", "heard_by": [ids]}`; o
+`"world_voice": {"says": "Confirmado. … adquirido.", "heard_by": [ids], "of"?: id}`; o
 `says` vai na prosa como está (`WORLD_VOICE_UNSAID`) e cada `heard_by` aprende
 o anúncio (`magic`, com o evento). Traço ou heritage novo do portador sem esse
 anúncio no turno: `WORLD_VOICE_MISSING`.

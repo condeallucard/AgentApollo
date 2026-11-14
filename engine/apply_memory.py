@@ -31,9 +31,12 @@ def _world_voice(c: Campaign, turn: dict, rep: Report, i: int, ev: dict) -> list
     if not isinstance(vo, dict) or not str(vo.get("says") or "").strip() or not isinstance(heard, list) or not heard:
         rep.error("SCHEMA", f"evento {i}: world_voice = {{\"says\": \"<o anúncio>\", \"heard_by\": [ids]}} ({rule})")
         return []
-    if not any(trait_with(c.universe, c.character(a), "world_voice")[0] for a in ev.get("actors") or []):
+    # of: o portador cujo feito ela anuncia sem agir (a fase do Festival no sono, com o assistente em actors; leva E LE-03)
+    holders = [vo["of"]] if vo.get("of") else ev.get("actors") or []
+    if not any(trait_with(c.universe, c.character(a), "world_voice")[0] for a in holders):
         rep.error("WORLD_VOICE_NONE", f"evento {i}: a Voz do Mundo não existe neste mundo (SM §39 erro 20); só anuncia o feito de "
-                                      f"quem tem o poder que a traz (traço com mechanics.world_voice em actors) ({rule})")
+                                      f"quem tem o poder que a traz (traço com mechanics.world_voice em actors, ou o portador em "
+                                      f"world_voice.of quando ele não age, como no sono do Festival) ({rule})")
         return []
     if vo["says"].strip() not in (turn.get("narrative") or ""):
         rep.error("WORLD_VOICE_UNSAID", f"evento {i}: o anúncio «{vo['says'].strip()}» vai na prosa como está, impessoal, sem o "

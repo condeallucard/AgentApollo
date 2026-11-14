@@ -243,7 +243,8 @@ def cmd_turn_new(args) -> int:
                  + " · ".join(fame_due_label(d) for d in fame))
     return _out(args, True, {"turn": tid, "file": str(path), "header": header, "table_material": material, "pc_ruler": ruler, "patron_ruler": patron, "soul_ruler": soul, "fixed": fixed,
                              "npcs": npcs, "place": place, "cited": cited, "rewards_due": due, "fame_due": fame, "roll_streak": streak,
-                             "initiative_load": loads[0] if loads else 0, "stay": stayed, "same_day": sameday}, text)
+                             "initiative_load": loads[0] if loads else 0, "stay": stayed, "same_day": sameday,
+                             "briefing": text}, text)  # o 🌱, o 🫂 e o 🧠 só existem no texto: o driver --json os perdia (leva E LE-02)
 
 
 def cmd_turn_add(args) -> int:

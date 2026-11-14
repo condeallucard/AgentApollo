@@ -297,7 +297,9 @@ def _check_bond_review(c: Campaign, turn: dict, rep: Report) -> None:
     present = set(c.load("scene.json", {}).get("present") or [])
     if not least or not turn.get("relevant", True) or pc not in present or kind.startswith(("meta.", "creation.", "world.", "time.")):
         return
-    for npc, b in sorted(bond_scenes(c, present).items()):
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None  # habilidade, não companheiro (autor 14/11, LE-04)
+    for npc, b in sorted(bond_scenes(c, present - {gift}).items()):
         if b["scenes"] >= least and not bond_reviewed(turn, npc, pc):
             rep.error("BOND_STALE", f"{npc}: {b['scenes']} cenas com o PC desde a última revisão do vínculo "
                                     f"({b['since'] or 'nenhuma'}; vínculo {bond_label(c, b['bond'])}). Revise neste turno: op append "

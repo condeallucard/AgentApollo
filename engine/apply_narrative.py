@@ -894,6 +894,19 @@ def _in_scene(c: Campaign, turn: dict) -> set[str]:
 
 
 SPEECH_WORD = re.compile(r"[^\W\d_]{4,}")
+# nome depois de preposição é complemento, não vocativo («o baú de Erik, alinhando», «avanço até Erik, seguro-o»; leva E LE-01)
+NAME_PREP = {"a", "à", "ao", "até", "com", "contra", "da", "de", "do", "em", "entre", "na", "no", "o", "para", "pela", "pelo",
+             "por", "pra", "sem", "sobre"}
+
+
+def _vocative(text: str, name: str) -> bool:
+    if re.search(rf",\s*{re.escape(name)}\b", text):
+        return True
+    for m in re.finditer(rf"\b{re.escape(name)}\s*[,?]", text):
+        before = re.findall(r"[^\W\d_]+", text[:m.start()])
+        if not before or before[-1].lower() not in NAME_PREP:
+            return True
+    return False
 
 
 def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
@@ -908,7 +921,7 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
     pid = _patron_id(c) if ((c.meta.get("config") or {}).get("patron") or {}).get("gift") else None
     names = {w for cid, ch in c.characters().items() if cid != pid  # falar com a dádiva viva é pensamento, não fala (SAGE_ALOUD)
              for w in re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))}
-    vocative = any(re.search(rf"(,\s*{re.escape(n)}\b|\b{re.escape(n)}\s*[,?])", said_text) for n in names)
+    vocative = any(_vocative(said_text, n) for n in names)
     if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
         return
     said = {w.lower() for w in SPEECH_WORD.findall(said_text)} - {n.lower() for n in names}

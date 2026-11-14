@@ -319,5 +319,27 @@ class FindingsTest(SandboxCase):
         self.assertNotIn("banho", self.reopen().load("scene.json")["situation"])
 
 
+class GiftIsNotACompanionTest(GiftBase):
+    """Leva E LE-04 (autor 14/11): a dádiva está em toda cena e é habilidade; o BOND_STALE a cada 4 cenas era rito de pessoa.
+    Fica fora da revisão do vínculo; o Bruno, na mesma cena, continua revisto."""
+
+    review_bonds = True
+
+    def test_the_gift_skips_the_bond_review(self):
+        self.play(intent={"type": "meta.retcon"}, state_changes=[create("rules", "relationships/npc_patrono.json", {
+            "from": "npc_patrono", "edges": [{"to": PC, "bond": 4, "attitude": "devoted", "romance": False, "wants": "",
+                                              "wound": "", "last_scene": None, "history": []}]})])
+        least = int(self.u.rules("social")["bond_review"]["scenes"])
+        for loc in ("loc_mata", "loc_fittoa", "loc_roa", "loc_ars", "loc_vila")[:least]:
+            self.play(scene={"location": loc, "present": [PC, "npc_patrono"]})
+        self.play(scene={"location": "loc_mata", "present": [PC, "npc_patrono"]})
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "set", "relationships/npc_bruno.json", f"edges[to={PC}].history", [])])
+        for loc in ("loc_fittoa", "loc_roa", "loc_ars", "loc_vila")[:least]:
+            self.play(scene={"location": loc, "present": [PC, "npc_patrono", "npc_bruno"]})
+        self.assertGreaterEqual(world.bond_scenes(self.reopen())["npc_patrono"]["scenes"], least)  # a dádiva passou do limiar
+        codes = self.assert_refused("BOND_STALE", scene={"location": "loc_vila", "present": [PC, "npc_patrono", "npc_bruno"]})
+        self.assertIn("BOND_STALE", codes)
+
+
 if __name__ == "__main__":
     unittest.main()

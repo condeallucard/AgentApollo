@@ -387,6 +387,10 @@ class TablePointerTest(SandboxCase):
         self.assertEqual(hit("A ponte caiu! Salvar a carga e a menina ao mesmo tempo"), "C12")
         self.assertIsNone(hit("Peço uma cerveja e olho a praça"))
         self.assertIsNone(hit("O Festival da Colheita começa: o despertar"))  # C10 só com mechanics.awakens
+        data = json.loads(cli("turn", "new", "demo_roa", "--input", "Analiso o material do lote: a composição parece diferente",
+                              "--json", root=self.root).stdout)["data"]  # o driver --json não o via (leva E LE-02)
+        self.assertIn("🌱 Semente C01", data["briefing"])
+        cli("turn", "discard", "demo_roa", data["turn"], root=self.root)
         first = cli("turn", "new", "demo_roa", "--input", "Vou ensinar o aprendiz, mostrar como se faz", root=self.root).stdout
         self.assertIn("🌱 Semente C07", first)
         tid = re.search(r"📝 (T\d+)", first).group(1)

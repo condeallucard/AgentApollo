@@ -48,6 +48,19 @@ class SleepingBodyWorkingSageTest(GiftBase):
         pred = next(t for t in self.char()["abilities"]["traits"] if t["id"] == "predador")
         self.assertTrue(pred["mechanics"]["steals_above"])
 
+    def test_the_voice_says_the_phase_of_the_sleeper(self):
+        """Leva E LE-03 (don_asura T000140 na cópia): com a Voz, a fase do sono é dita por ela; o assistente em actors dava
+        WORLD_VOICE_NONE e o portador em actors, ASLEEP_ACTS. world_voice.of diz de quem é o feito sem ele agir."""
+        voice = {"id": "voz", "kind": "dom", "name": "Voz do Mundo", "effect": "anuncia", "mechanics": {"world_voice": True}}
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", PCF, "abilities.traits", voice, reason="retcon:teste")])
+        says = "Confirmado. Reconstrução do corpo iniciada."
+        phase = self.work([SAGE])
+        phase["narrative"] += f"\n\n{says}"
+        phase["events"][0]["world_voice"] = {"says": says, "heard_by": [SAGE]}
+        self.assert_refused("WORLD_VOICE_NONE", **phase)
+        phase["events"][0]["world_voice"]["of"] = PC
+        self.play(**phase)
+
 
 AUTO = {"id": "automatico", "source": "automatico:dom", "goal": "proteger o corpo e terminar a análise"}
 
