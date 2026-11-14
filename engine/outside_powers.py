@@ -238,6 +238,15 @@ def _check_form_and_analysis(c, rep, rel: str, cid: str, before: dict, after: di
             if not t or not isinstance(R.trait_mechanics(u, t).get("form"), dict):
                 rep.error("FORM_NO_TRAIT", f"{rel}: condição forma com source {x.get('source')!r}: forma:<traço com mechanics.form> "
                                            f"de {cid} (rules/combat.json#outside_powers.form)")
+        if isinstance(x, dict) and x.get("id") == "automatico" and json_key(x) not in old_c:
+            t = traits.get(str(x.get("source") or "").removeprefix("automatico:"))
+            gift = ((c.meta.get("config") or {}).get("patron") or {}).get("gift")
+            if not t or not (R.trait_mechanics(u, t).get("auto_mode") or (t.get("id") == gift and cid == c.meta.get("player_character"))):
+                rep.error("AUTO_NO_TRAIT", f"{rel}: condição automatico com source {x.get('source')!r}: automatico:<a dádiva viva ou "
+                                           f"traço com mechanics.auto_mode> de {cid} (rules/combat.json#outside_powers.auto_mode)")
+            if not str(x.get("goal") or "").strip():
+                rep.error("AUTO_GOAL", f"{rel}: condição automatico sem goal: o assistente age só pelo objetivo dado ou pelo de "
+                                       f"proteger o portador (rules/combat.json#outside_powers.auto_mode)")
     old_t = {t.get("id") for t in (before.get("abilities") or {}).get("traits") or [] if isinstance(t, dict)}
     for t in traits.values():
         src = str(t.get("source") or "")

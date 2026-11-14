@@ -223,12 +223,14 @@ def acting_card(c, gift: dict | None) -> str | None:
     vê o vídeo recebia só os rótulos (TNS-20261113-13)."""
     stages = (c.universe.rules("origins")["patron"]["gift"].get("acting") or {}).get("stages") or {}
     gift = gift or {}
-    name = next((n for n in (gift.get("name"), *(gift.get("aliases") or [])) if n in stages), None)
+    mine = {gift.get("name"), *(gift.get("aliases") or [])}
+    name = next((k for k, s in stages.items() if mine & {k, *(s.get("names") or [])}), None)
     if not name:
         return None
     s = stages[name]
     ex = " · ".join(f"«{e}»" for e in s.get("exemplos") or [])
-    return (f"🎭 Atuação de {gift['name']} (estágio {name}; {s['versao']}): {s['fala']}. Sem pedido: {s['iniciativa']}. "
+    return (f"🎭 Atuação de {gift['name']} (estágio {name}; {s['versao']}): " + (f"Corpo: {s['corpo']}. " if s.get("corpo") else "")
+            + f"{s['fala']}. Sem pedido: {s['iniciativa']}. "
             f"Não: {s['nao']}." + (f" Ex. (criados, use a função): {ex}" if ex else "")
             + (f" Ao evoluir: {s['diferenca']}." if s.get("diferenca") else "")
             + f" (cenas e visual: origins.json#patron.gift.acting.stages.{name})")

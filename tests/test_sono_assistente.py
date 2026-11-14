@@ -49,5 +49,26 @@ class SleepingBodyWorkingSageTest(GiftBase):
         self.assertTrue(pred["mechanics"]["steals_above"])
 
 
+AUTO = {"id": "automatico", "source": "automatico:dom", "goal": "proteger o corpo e terminar a análise"}
+
+
+class AutoModeTest(SleepingBodyWorkingSageTest):
+    """rules/combat.json#outside_powers.auto_mode (autor 14/11): no E35 o Raphael toma o corpo com o dono dormindo e usa os
+    poderes dele; no E14 o dono passa o corpo ao Sábio. O corpo age (o portador em actors), a decisão é do assistente."""
+
+    def take(self, cond=None):
+        return dict(self.work([SAGE, PC]), state_changes=[op("rules", "append", PCF, "conditions", cond or dict(AUTO), reason="automatico:dom")])
+
+    def test_the_assistant_moves_the_sleeping_body(self):
+        self.play(**self.take())
+        self.play(**self.work([SAGE, PC]))
+        self.play(**dict(self.work([SAGE]), state_changes=[op("rules", "remove", PCF, "conditions[id=automatico]", reason="o dono retoma")]))
+        self.assert_refused("ASLEEP_ACTS", **self.work([SAGE, PC]))
+
+    def test_it_needs_the_gift_and_a_goal(self):
+        self.assert_refused("AUTO_GOAL", **self.take({"id": "automatico", "source": "automatico:dom"}))
+        self.assert_refused("AUTO_NO_TRAIT", **self.take(dict(AUTO, source="automatico:predador")))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -470,7 +470,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `copies_on_touch` (reason `copia:<id>`, `COPY_ABOVE`, `COPY_UNKNOWN`), `copies_on_sight` (a mesma cópia, de quem
   está no knowledge do portador: `COPY_UNSEEN`), `names` (nomeia: `world/genealogy.json`; `NAME_UNWANTED`, `NAME_COST`,
   `NAME_NO_TRAIT`, `GENEALOGY_FORMAT`, `GENEALOGY_ORPHAN`, `GENEALOGY_MISMATCH`, `GENEALOGY_UNSEEN`, `GENEALOGY_BETRAYAL`), `form`
-  (`{name, ac?, speed_band?}`, só com a condição `{id: forma, source: forma:<traço>}`; `FORM_NO_TRAIT`), o traço novo com
+  (`{name, ac?, speed_band?}`, só com a condição `{id: forma, source: forma:<traço>}`; `FORM_NO_TRAIT`), `auto_mode` (o
+  assistente no corpo do portador, a dádiva viva também: a condição `{id: automatico, source: automatico:<traço>, goal}`,
+  o portador em actors mesmo dormindo; `AUTO_NO_TRAIT`, `AUTO_GOAL`), o traço novo com
   `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`), `awakens` (o
   Festival: a condição `{id: dormindo, source: festival:<E…>}` com `since_day` e o retrato `before` do engine, por `marco:<maior|supremo>:` ou
   `stats.souls` consumidas; as fases em turnos do sono, e o despertar confere contra o retrato; `mana_factor` no traço do

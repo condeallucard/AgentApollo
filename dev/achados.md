@@ -24,8 +24,8 @@
 > **Estado dos abertos (14/11, leva 161).** Esperam o playtest P01–P12 (`dev/playtest/prompt-leva-e-codex.md`), que
 > mede se o que foi feito nas levas 157–161 basta: TNS-08 (delegação, P05), TNS-10 e TNS-11 (consulta, aviso, anúncio e a
 > cadeia percebe → conclui → executa, P01/P02/P07), TNS-12 (trabalho paralelo, P04/P10) e SIM-03 (o próprio playtest).
-> Esperam o autor ou a mesa: AM-07 (uma liquidação real de verba confiada) e TNS-09 (Ciel, quando o Don chegar lá).
-> Trabalho do Dev ainda por fazer: nenhum (TNS-13 feito na leva 162).
+> Espera o autor ou a mesa: AM-07 (uma liquidação real de verba confiada).
+> Trabalho do Dev ainda por fazer: nenhum (TNS-13 e TNS-09 feitos na leva 162; o TNS-08 ganhou o modo automático, que o P05 mede junto).
 
 ### AM-20261111-07 · [DEV] Proposta aberta: suporte à custódia e prestação de contas na delegação
 
@@ -73,31 +73,11 @@ término/retomada. O assistente pode executar o trabalho delegado e apresentar o
 isso não concede uma habilidade ausente, não decide novos objetivos pelo PC e não rerrola
 um teste só por “recalcular”. Distinguir percepção de sinais de leitura literal de pensamentos.
 
+**Leva 162 (autor 14/11):** o assistente assume o corpo do dono pela condição `automatico` (`rules/combat.json#outside_powers.auto_mode`: E14, o Geld; E35, o Raphael com o dono dormindo), com `goal`; o dono entra em actors mesmo dormindo. O playtest em curso roda o engine de antes: medir de novo no próximo.
+
 **Verificação:** tarefa concreta concluída e persistida, interrupção pelo jogador e
 situação em que falta uma capacidade executora. Avaliar se o GM entregou uma solução
 utilizável, além de cumprir o protocolo de turno. Fonte: pesquisa Tensura A14/A35, TNS-08.
-
-### TNS-20261113-09 [DEV] Ciel: pendência de fonte para delimitar nascimento e capacidades posteriores
-
-**Tipo:** investigação aberta, não correção canônica certificada. A ficha promete Manas
-“com corpo” e criação/reescrita num estágio genérico. As fontes secundárias consultadas
-localizam a nomeação na LN 15; a sinopse oficial não prova essa cena nem todo seu catálogo.
-
-**Próxima prova:** cotejar a nomeação e usos seguintes numa edição primária identificada;
-separar capacidades presentes ali das adquiridas depois. Materialização independente,
-onisciência e leitura universal de pensamentos não estão demonstradas pelas fontes
-primárias já examinadas. Essa pendência não bloqueia as melhorias fundamentadas do Sábio,
-de Rafael, da Voz e do Festival. Fontes e limites: pesquisa Tensura, seção 3.3 e TNS-09.
-
-**Avanço de pesquisa:** foi localizada e lida a nomeação na WN do próprio Fuse,
-[capítulo 190](https://ncode.syosetu.com/n6316bn/197/), além da distinção entre inteligência
-e habilidade no [capítulo 191](https://ncode.syosetu.com/n6316bn/198/). Fonte primária
-**dessa versão**, com contexto diferente; não substitui a cena da LN 15. O complemento
-`dev/pesquisa/2026-11-13-assistentes-conteudo.md` §2 registra os localizadores e limites.
-O perfil deve separar identidade, capacidades executoras e desenvolvimento da personalidade;
-não tratar Ciel como Rafael com nome novo ou como catálogo completo do fim da obra.
-
-**13/11 — pesquisa LN entregue pelo Codex:** `dev/pesquisa/ciel-ln15-nomeacao-usos-2026-11-13.md` traz nomeação e usos da LN 15, ganhos/explicações da LN 16 com capítulo, comparação com Rafael e fonte por linha; separa LN/WN/wiki e marca “não achado”; distingue capacidade adquirida de explicação posterior; sem implementação.
 
 ### TNS-20261113-10 [DEV] Referência de implementação: Great Sage — Tensura Reincarnated Addon
 

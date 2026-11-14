@@ -62,7 +62,9 @@ def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
     for who in dict.fromkeys(filter(None, acting)):
         rel = f"entities/characters/{who}.json"
         was = asleep(originals.get(rel) if rel in originals else c.load(rel, {}))
-        if was and asleep(c.load(rel, {})):  # quem adormece neste turno age antes de dormir
+        now = c.load(rel, {})
+        auto = any(isinstance(x, dict) and x.get("id") == "automatico" for x in now.get("conditions") or [])
+        if was and asleep(now) and not auto:  # quem adormece neste turno age antes de dormir; no automático, o corpo age pelo assistente
             rep.error("ASLEEP_ACTS", f"{who} dorme desde '{was.get('source') or '?'}' e age, vê ou decide neste turno: acorde-o no "
                                      f"lote (op remove {who} conditions[id=dormindo] --reason \"<o que o acordou>\") ou tire-o de "
                                      f"actors, witnesses e npc_decisions (rules/combat.json#conditions.dormindo)")
