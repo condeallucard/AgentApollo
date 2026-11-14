@@ -314,8 +314,29 @@ def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:
         return
     rep.warn("SKIP_SHORT", f"o jogador pediu para avançar («{asked.group(0)}») e o turno andou {minutes} min"
                            + (" sem virar o dia" if next_day else "") + ": o pulo para só por decisão que só o PC toma e não "
-                           "espera, por perigo ou pelo que ele nomeou; iniciativa de NPC no meio vira evento da montagem "
-                           "(policies/narration.md §1-A)")
+                           "espera, por perigo, pelo que ele nomeou ou por quem o procura e importa (o íntimo primeiro); "
+                           "o resto da iniciativa de NPC no meio vira evento da montagem (rules/narration.json#skip_request)")
+
+
+def _check_skip_past_desire(c: Campaign, turn: dict, rep: Report) -> None:
+    """Pulo de horas é turno composto e para em quem procura o PC e importa, o íntimo primeiro (decisão do autor, 2026-11-14;
+    achado don_asura T000101: a Vivienne pediu a cama e o turno andou 4h30 até o treino). Aviso, não recusa: a NPC que fala
+    no fim do pulo (T000093, a Mila de manhã) já tem o menu como resposta."""
+    rule = c.universe.rules("narration").get("skip_request") or {}
+    minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
+    itype = (turn.get("intent") or {}).get("type") or ""
+    beat = set((c.universe.rules("narration").get("scene_altitude") or {}).get("beat_flags", []))
+    if minutes < int(rule.get("min_minutes", 60)) or itype.startswith(("meta.", "creation.", "world.", "combat.")) \
+            or set(turn.get("content_flags") or []) & beat:  # a cena íntima no turno é do BEAT_SKIPPED
+        return
+    present = set((turn.get("scene") or {}).get("present") or c.load("scene.json", {}).get("present") or [])
+    wants = sorted({d.get("npc") for d in turn.get("npc_decisions") or [] if d.get("npc") in present
+                    and d.get("npc") != _patron_id(c) and "desejo" in [str(m) for m in d.get("motive") or []]})
+    if wants:
+        rep.warn("SKIP_PAST_DESIRE", f"o turno andou {minutes} min com {', '.join(wants)} em cena querendo o PC (--motive desejo): "
+                                     f"pulo de horas para em quem o procura e importa, o íntimo primeiro; se o pedido dela veio "
+                                     f"antes do pulo, corte o turno nele e sirva o menu; se ela fala no fim, o menu já responde "
+                                     f"(rules/narration.json#skip_request)")
 
 
 def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
@@ -653,6 +674,7 @@ def _check_name_clash(c: Campaign, turn: dict, rep: Report, acted: list[str]) ->
 def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     _check_beat(c, turn, rep)
     _check_skip_asked(c, turn, rep)
+    _check_skip_past_desire(c, turn, rep)
     _check_skip_flows(c, turn, rep)
     # quem age ou vê em cena apareceu, com ou sem `set mentions`
     acted = [w for e in turn.get("events") or [] if not e.get("offscreen") for w in (e.get("actors") or []) + (e.get("witnesses") or [])

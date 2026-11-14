@@ -1174,6 +1174,20 @@ class GmArcTest(SandboxCase):
         self.assertIn("sem virar o dia", msg[0])
         self.assertEqual(self.warns(self.play(player_input=nxt, time={"advance_minutes": 1440}), "SKIP_SHORT"), [])
 
+    def test_hour_skip_past_npc_who_wants_the_pc_warns(self):
+        """Achado don_asura T000101: a Vivienne, de braço dado, pediu a cama, e o turno andou 4h30 até o treino da tarde.
+        Pulo de horas para em quem procura o PC e importa, o íntimo primeiro (decisão do autor, 2026-11-14): aviso, porque
+        a NPC que fala no fim do pulo já tem o menu como resposta."""
+        wants = [{"npc": "npc_bruno", "decision": "pede que ele venha para a cama agora", "uses_knowledge": [], "perceived": [],
+                  "motive": ["desejo"]}]
+        here = {"present": [PC, "npc_bruno"]}
+        msg = self.warns(self.play(npc_decisions=wants, scene=here, time={"advance_minutes": 273}), "SKIP_PAST_DESIRE")
+        self.assertEqual(len(msg), 1)
+        self.assertIn("npc_bruno", msg[0])
+        self.assertEqual(self.warns(self.play(npc_decisions=wants, scene=here, time={"advance_minutes": 20}), "SKIP_PAST_DESIRE"), [])
+        away = {"present": [PC]}
+        self.assertEqual(self.warns(self.play(npc_decisions=wants, scene=away, time={"advance_minutes": 273}), "SKIP_PAST_DESIRE"), [])
+
     def test_skip_bounded_by_the_player_is_not_short(self):
         """Achado dante_silbern T000099: 'Pode pular a cena com Vera. Encerrar o restante da hora em elipse' andou 55 min
         e o SKIP_SHORT avisou. O jogador nomeou o fim (a cena, o resto da hora): o pulo parou onde ele disse

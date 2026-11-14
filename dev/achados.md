@@ -71,3 +71,9 @@ da Voz e o AM-01 (check de capacidade falho fora de combate). **Método** (liç�
 prontos antes da cena; adiamento de compromisso reagendado; conferir a saída do `turn add` antes do `apply`; um log por executor;
 `turn new --json` agora traz o `briefing` inteiro (🌱, 🫂, 🧠). Comparar o Sábio com o anime, cena a cena.
 
+### DA-20261114-01 · [Design] A Vivienne tratada como da casa sem o jogador decidir
+
+2026-11-14 · `don_asura`, T000101 · A Vivienne seguia o PC por ordem do rei (K0537: "onde ela fica, o Don decide"), e a
+narração a tratou como da casa (o Erik a vê na mureta e não pergunta; a opção 4 do menu a põe "do lado dele, onde a corte toda
+vê de onde ela agora é") sem o jogador ter decidido; o jogador não a quer no círculo interno sem garantia de confiança. A parte
+[DEV] (o pulo de 4h30 por cima do pedido dela) fechou na leva 165 (`dev/achados_feitos.md`).
