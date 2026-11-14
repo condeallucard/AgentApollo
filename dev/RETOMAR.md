@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 159 no origin: Festival por fases (leva D, decisões do autor 13/11: retrato da ficha na Iniciação e fases em turnos do sono; resistência por efeito com RESIST_UNSAID; mana_factor no traço do despertar, Don ×10; revives_at_zero = regeneração; ressurreição opcional com soul_kept_by e almas, FESTIVAL_REVIVE) e TABLE_RULE_ID (id de regra de mesa ausente ou repetido). Mesas dante e don comitadas; cartões do Festival da Don atualizados. Próximo: TNS-04 (evolução por habilidade de origem) e TNS-05 (sono do corpo x processo do assistente: as operações de ficha no sono já passam, falta o sandbox da ação delegada), depois E (C01–C12 em JSON, com o playtest). Seguem abertos: AM-07 e o prompt do piloto cego 3 do Codex.
-- **Escrito em:** 2026-11-14 01:29 UTC
+- **Próximo passo:** Leva 160 no origin: TNS-04 (mechanics.evolves {into, at: festival|peca, needs, mechanics} + mechanics.piece; FESTIVAL_PIECE_MISSING com waits, EVOLVE_ON_PIECE; sem o pacote fixo do Rimuru) e TNS-05 (o assistente trabalha no sono, test_sono_assistente). Don T000105: Degenerado na ficha, o Sábio declara Rafael no Festival, o Predador declara Gula pela fome. Próximo: leva E — C01–C12 (dev/pesquisa/2026-11-13-assistentes-conteudo.md §5) em JSON; o lugar natural é um índice de situações no universo no formato do campaigns/<c>/gm/index.json (when/card/see, engine/lookup.py ~397), para o turn new apontar no 📎; depois o prompt do playtest P01–P12 (§7) para o Codex. Abertos: AM-07.
+- **Escrito em:** 2026-11-14 02:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
