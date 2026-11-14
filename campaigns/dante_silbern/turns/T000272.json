@@ -1,0 +1,62 @@
+{
+  "turn": "T000272",
+  "session": "S0007",
+  "base_revision": 268,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162023,
+    "minute": 1120
+  },
+  "player_input": "em todas as mesas deixe instantâneo",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_dante",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O autor liga o ritmo do mundo instantâneo em todas as mesas (leva 155, rules/calendar.json#world_pace).",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "world_pace": "instantaneo"
+  },
+  "revision_after": 269,
+  "clock_after": {
+    "absolute_day": 162023,
+    "minute": 1120,
+    "label": "K450 Primavera 24, 18:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T23:14:06+00:00",
+  "seal": "3079ccf818803d6614042766e4a4d5b462330e07a201cfc3fffa1206e7a434c1"
+}
