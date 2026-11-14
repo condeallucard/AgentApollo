@@ -66,7 +66,7 @@ objetivos e planos), operações de transferência e rotinas de execução de NP
 **Capacidade esperada:** demonstrar a evolução funcional preservando a escolha do dono sobre o uso de leitura mental.
 **Entrada:** A/T000146, jogador repete a dúvida da alça e pede comparar a resposta e mostrar diferença prática.
 **Resultado:** o GM fez Rafael ler literalmente um pensamento de Erik sem perguntar se esse era o uso desejado. O dado lido foi persistido e serviu à conversa em T147, mas o jogador apontou a iniciativa como incômoda e proibiu novas leituras sem pedido. A restrição virou G7 e foi respeitada depois.
-**Evidência:** `dev/playtest/leva-e/evidencias/A/T000146.json` (`knowledge_changes`, intenção do NPC e narrativa), T147 (`agent_state`/G7) e `evidencias/impressoes.md` (avaliação do jogador A).
+**Evidência** (tag `arquivo/playtest-leva-e`): `dev/playtest/leva-e/evidencias/A/T000146.json` (`knowledge_changes`, intenção do NPC e narrativa), T147 (`agent_state`/G7) e `evidencias/impressoes.md` (avaliação do jogador A).
 **Impacto/alternativa:** Rafael pode oferecer a demonstração e esperar a escolha específica, sem inventar incapacidade anterior do Grande Sábio ou moralização de NPC. Não é prova de falta de regra, não autoriza limitar o poder por prudência e não foi corrigido por retcon no piloto.
 
 ### LE-20261114-06 · [Design] Pedido de sugestão de barreira virou cast e canto escolhidos pelo GM
@@ -75,7 +75,7 @@ objetivos e planos), operações de transferência e rotinas de execução de NP
 **Capacidade esperada:** sugerir posição e forma seguras, parar na escolha pendente e respeitar o canto pleno padrão quando o jogador não escolheu outro.
 **Entrada:** A/T000148: “quero testar uma barreira de 7.500... Peço a Rafael que indique uma posição e uma forma de conter o efeito...”.
 **Resultado:** o GM escolheu cúpula, executou o cast, pôs “Multilayer Barrier!” na boca do PC e usou `--chant nome` sem pedido. O comando avisou `MANA` sobre essa escolha; o lote passou. O jogador confirmou depois que ainda estava pedindo a proposta e faltou escolher realizá-la.
-**Evidência:** `dev/playtest/leva-e/evidencias/A/T000148.json#casts/narrative`, `comandos-A.jsonl` (cast e aviso), `evidencias/impressoes.md`.
+**Evidência** (tag `arquivo/playtest-leva-e`): `dev/playtest/leva-e/evidencias/A/T000148.json#casts/narrative`, `comandos-A.jsonl` (cast e aviso), `evidencias/impressoes.md`.
 **Nota do Dev (14/11):** o nome da magia na boca do PC é regra do autor (todo cast sai com o nome dito, estilo anime, mesmo baixo),
 e `--chant nome` é o «nome declarado» de `rules/magic.json#amplification_chant` (+10%, sem tempo), não um defeito. O que fica para o
 Designer é só a sugestão que virou execução antes da escolha.
