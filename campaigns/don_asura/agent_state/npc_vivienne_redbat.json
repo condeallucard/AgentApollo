@@ -16,28 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "Levar as três perguntas e o convite à tia, e nada mais",
-    "Voltar à ala sem a tia no meio"
+    "ir aonde o príncipe for",
+    "chegar à cama dele sem a tia no meio"
   ],
-  "mood": "a caminho da tia, com as três perguntas",
+  "mood": "sentiu a aura dele e quer mais; foi atrás dele aos jardins",
   "trajectory": {
     "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
     "evita": "levar à tia o que sair da cama dele, e que a tia saiba que ela largou o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
-  "wants_checked": 162007,
+  "wants_checked": 162008,
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Aceita o não da cama por espionagem, ri, e leva as três perguntas e o convite para a tia vir falar. Não inventa se a Cassandra receberia, mataria ou exilaria. Sai da ala.",
+    "turn": "T000101",
+    "decision": "Recua um passo quando a aura passa, as pernas falhando, a mão solta do braço dele por um instante. Depois volta, agarra o braço de novo com mais força do que antes, ri rouca e diz baixo que ele faça de novo, quando ela estiver deitada. Vai atrás dele até os jardins em terraço e fica na mureta para ver o treino.",
     "uses_knowledge": [
-      "K0273",
-      "K0290",
-      "K0064"
+      "K0541"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000068"
+  "last_appearance_turn": "T000101"
 }

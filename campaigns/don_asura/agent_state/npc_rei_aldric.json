@@ -16,25 +16,27 @@
   ],
   "plan": null,
   "intentions": [
-    "O filho fica na casa e descansa",
-    "Chamar só se precisar"
+    "dizer à Cassandra, a sós, o que a sobrinha disse e o que a paciência do filho segura",
+    "segurar as grandes casas em equilíbrio até o verão"
   ],
-  "mood": "cinco dias de ala, sem chamada",
+  "mood": "o filho mostrou o que pode no corredor dele; o tempo do rei acabou de encurtar",
   "trajectory": {
     "procura": "medir o filho que voltou: força, juízo e de que lado ele vai ficar",
     "evita": "escolher lado na sucessão antes da hora",
     "oferece": "audiência, o conselho e o peso da Coroa"
   },
-  "last_appearance_turn": "T000062",
-  "wants_checked": 162002,
+  "last_appearance_turn": "T000101",
+  "wants_checked": 162008,
   "next_initiative": {
     "day": 162004
   },
   "last_decision": {
-    "turn": "T000060",
-    "decision": "Ouve a casa quieta. Não acrescenta ordem sobre a espada. Segue o terraço.",
+    "turn": "T000101",
+    "decision": "Sente a aura do filho passar por cima da mesa e ouve a alabarda do guarda cair no corredor. Não manda ninguém atrás dele. Entende o recado: o filho mostrou o que pode, sem sangue. Quem perde mais se ele agir é a casa inteira, e a consorte primeiro. Muda o tempo dele: manda a guarda da porta buscar a Cassandra ao gabinete, hoje, antes do meio-dia.",
     "uses_knowledge": [
-      "K0338"
+      "K0540",
+      "K0137",
+      "K0536"
     ]
   },
   "static_decisions": 0,
@@ -50,7 +52,7 @@
   "stance_vs_pc": {
     "line": "teme",
     "text": "um filho mais forte que o trono",
-    "turn": "T000059",
-    "day": 162002
+    "turn": "T000101",
+    "day": 162008
   }
 }

@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Ver o primo assim que chegar",
-    "Pedir para treinar com ele"
+    "treinar com o primo agora",
+    "jurar diante da corte"
   ],
-  "mood": "a estrada, a espada no quadril",
+  "mood": "o treino com o primo, enfim; e a consorte entre os guardas do rei",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -23,5 +23,13 @@
     "day": 162008
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000101",
+  "wants_checked": 162008,
+  "last_decision": {
+    "turn": "T000101",
+    "decision": "Chega aos jardins com a espada longa na cintura e o sorriso antes da frase. Conta ao primo o que viu na galeria: a consorte entre dois guardas do rei, a caminho do gabinete, de rosto fechado. Olha a Vivienne na mureta, não pergunta. Diz que primeiro a espada; o juramento, quando o primo quiser, diante da corte.",
+    "uses_knowledge": [
+      "K0514"
+    ]
+  }
 }

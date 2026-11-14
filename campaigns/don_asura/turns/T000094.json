@@ -1,0 +1,158 @@
+{
+  "turn": "T000094",
+  "session": "S0002",
+  "base_revision": 90,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 420
+  },
+  "player_input": "OOC do jogador (13/11): a rolagem do Roland no T000093 não fez sentido; o vínculo da Ingrid não mudou depois da cena íntima (T000089–T000092). Retcon do que estiver errado. As linhas de emoji (💞💗🌹🧠) vão no texto, como dado.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Retcon aprovado no OOC: anula a rolagem D000082 e o beat do Roland (E000140, K0499, SCH0010); revisão do vínculo e da cena íntima da Ingrid (T000089–T000092).",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0010].status",
+      "value": "cancelled",
+      "reason": "retcon: a carta do Roland não existe (E000140 anulado)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_roland_bluewolf.json",
+      "path": "intentions",
+      "value": [
+        "Segurar as terras e mandar as espadas quando a irmã pedir"
+      ],
+      "reason": "retcon do beat do T000093"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_roland_bluewolf.json",
+      "path": "mood",
+      "value": "as terras quietas, a irmã longe",
+      "reason": "retcon do beat do T000093"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "agent_state/npc_roland_bluewolf.json",
+      "path": "last_decision",
+      "reason": "retcon: a decisão do T000093 não aconteceu"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "inc",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "revisão do vínculo esquecida na cena íntima (T000089–T000092)"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000089",
+        "change": 1,
+        "why": "a sós no quarto dela, disse que é fome e vontade de ficar, coisa que não sentia desde menina, e tirou o último anel diante dele: a vulnerabilidade sobe de afinidade a confiança"
+      },
+      "reason": "revisão do vínculo esquecida"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000092",
+        "change": 1,
+        "why": "depois de vinte anos sem ser olhada, conduziu a noite com as mãos dele na cintura e o olho dele no rosto dela, gozou mais de uma vez com a boca dele no seio e o viu gozar olhando para ela: a descoberta sobe de confiança a íntimo"
+      },
+      "reason": "revisão do vínculo esquecida"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000092",
+          "line": "Vinte anos sem ser olhada; com o Don, conduziu: disse no ouvido o que ia fazer e fez, em cima, as mãos dele na cintura e o olho dele no rosto dela. A boca dele no seio, na pinta, a fez gozar mais de uma vez, a frase quebrando. Pediu que ele gozasse nos peitos olhando para ela, e viu. Quer de novo, de noite, se a porta abrir"
+        }
+      ],
+      "reason": "revisão íntima esquecida (intimate_review)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_roland_bluewolf",
+      "retract": "K0499",
+      "reason": "retcon:o beat do T000093 não aconteceu"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon (OOC do jogador, 13/11): o beat de Roland no T000093 não aconteceu. A rolagem D000082 (INT do Roland, Conhecimento, contra CD 12) não cabia: um duque contar os próprios homens não é incerto, e mandar ou não as espadas é decisão dele, não dado; a intenção dele era mandá-las quando a irmã pedisse, e ela ainda não pediu. Sem carta, sem cavaleiro: as terras Bluewolf seguem quietas. Anula o E000140, o K0499 e o SCH0010.",
+      "witnesses": [],
+      "actors": [
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_terras_bluewolf",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Retcon a pedido do jogador: o beat do Roland no T000093 não aconteceu (as terras seguem quietas, as espadas descem quando a rainha pedir). O vínculo da Ingrid com o Don sobe de afinidade a íntimo pela cena da noite do dia 8, e a cena íntima fica gravada na aresta dela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC — retcon aplicado: o beat do Roland no T000093 saiu (a rolagem de Conhecimento não cabia; a carta não existe); a Ingrid sobe de afinidade (1) a íntimo (3) e a cena da noite fica gravada na aresta dela.",
+  "revision_after": 91,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 420,
+    "label": "K450 Primavera 9, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000142"
+    ],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T15:59:06+00:00",
+  "seal": "f1e6d465216cf18c09746c1a61b6ae9ea7aaf13522b410ab3f3ed1f2f62d286f"
+}

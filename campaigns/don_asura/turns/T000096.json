@@ -1,0 +1,343 @@
+{
+  "turn": "T000096",
+  "session": "S0002",
+  "base_revision": 92,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 450
+  },
+  "player_input": "Responder à Lena o que leu nas listas e mandar riscar a Purplebull. Aceitar o treino com o Erik hoje e marcar o pátio. E ir falar com o Rei quando a rainha liberar.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don responde à Lena sobre as listas e manda riscar a Purplebull, marca o treino com o Erik nos jardins em terraço e, liberado pela rainha, vai ao gabinete do rei."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: Lena risca a Purplebull e diz que ela é a única coluna que se move; o treino fica para a tarde, nos jardins; a rainha libera; o rei recebe o filho a sós e espera.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Ouve o primo dizer o que leu, coluna por coluna, sem errar uma. Risca a Purplebull com um traço só. Diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão: quem der ao Darius o que ele quer leva os votos dela. Fica contente e não mostra, além de empurrar os óculos.",
+      "uses_knowledge": [
+        "K0450"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o primo leu as listas antes de falar",
+        "intentions": [
+          "refazer a coluna da Purplebull como casa sem lado",
+          "ser ouvida de novo quando a corte mexer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Ouve o sim e quase bate na mesa. Pede que seja à tarde, depois do rei, para o primo não ir ao pai com o suor do treino; a manhã ele passa afiando a espada.",
+      "uses_knowledge": [
+        "K0449"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o treino marcado: hoje à tarde, nos jardins",
+        "intentions": [
+          "treinar com o primo à tarde nos jardins em terraço",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Espera a Lena acabar. Diz que a Lena falou até o fim, como ela pediu, e libera o filho: o rei está no gabinete a esta hora; que conte a sós e diga o que viu, sem enfeite.",
+      "uses_knowledge": [
+        "K0469"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o filho a caminho do rei",
+        "intentions": [
+          "saber do filho o que o rei respondeu",
+          "dar ao Darius uma cadeira para a linha da Purplebull voltar a valer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Larga o bule e é ela quem abre a porta para ele sair; a mão sem anel no trinco, os olhos nele, nada dito na frente da rainha.",
+      "uses_knowledge": [
+        "K0491"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "keeps": "de dia, a rainha; a noite fica dita",
+      "stance": "admira",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Estava na porta da ala. Anda meio passo atrás até a antessala do gabinete do rei e fica ali, as chaves quietas, o botão fechado: na frente da casa do rei, ela não se mostra.",
+      "uses_knowledge": [
+        "K0501"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "esperando na antessala do rei",
+        "intentions": [
+          "esperar o príncipe sair do gabinete",
+          "a ala do herdeiro em ordem e as chaves com ela"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "O filho veio sem ser chamado, de manhã, depois de cinco dias de casa quieta. Manda o secretário sair, gira o anel uma vez e espera que ele fale: quer medir por que o filho veio por conta própria.",
+      "uses_knowledge": [
+        "K0342"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho veio sem chamada; ele espera",
+        "intentions": [
+          "ouvir o filho a sós",
+          "segurar as grandes casas em equilíbrio"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Calado na sala da rainha. No gabinete, lê o rei sem pedido: batimento lento, atenção inteira no filho, uma ponta de cautela; nenhuma intenção hostil.",
+      "uses_knowledge": [
+        "K0462"
+      ],
+      "agent_state": {
+        "mood": "o rei lido",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele diz ao rei"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_espada_longa_erik",
+        "name": "Espada longa de cavaleiro do norte, punho com o lobo da casa Bluewolf",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 3000,
+        "weapon": "espada"
+      },
+      "reason": "a espada no quadril que a ficha mostra e o inventário não tinha (NPC_UNARMED)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "inventory.equipped",
+      "value": {
+        "main_hand": "item_espada_longa_erik"
+      },
+      "reason": "a espada no quadril"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0011",
+        "day": 162008,
+        "description": "Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "pc_don",
+            "npc_erik_bluewolf"
+          ],
+          "importance": 4
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "foi ao gabinete do rei"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "espera na antessala do rei"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000096",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o beijo na boca de manhã, sem promessa; ela já quer tudo dele, e a afinidade fica"
+      },
+      "reason": "revisão de atitude"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da Ala da Rainha, Don responde à Lena o que leu nas listas: as casas vassalas Bluewolf com ele, a nobreza velha com a Redbat, a Igreja de Ars dividida ao meio, e a Purplebull, que ela pode riscar. Lena risca a coluna e diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão. Don aceita o treino com o Erik hoje, nos jardins em terraço; Erik pede que seja à tarde, depois do rei. A rainha diz que a Lena falou até o fim, que ele vá, e que o rei está no gabinete a esta hora. Ingrid abre a porta para ele sair.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_rainha_isolde",
+        "npc_ingrid"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_rainha_isolde",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Don chega ao gabinete do rei. O rei manda o secretário sair, recebe o filho a sós no gabinete e espera que ele fale.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz à Lena o que leu nas listas; ela risca a Purplebull e diz que é a única coluna que ainda se move até o verão. Treino com Erik marcado para a tarde, nos jardins em terraço. A rainha libera; Mila o leva à antessala; o rei manda o secretário sair e espera o filho falar, a sós.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ],
+    "location": "loc_palacio_de_prata",
+    "time_label": "manhã",
+    "situation": "Manhã do dia 9, gabinete do rei no Palácio de Prata, a sós. O rei mandou o secretário sair e espera o filho falar. Mila espera na antessala. À tarde, treino com o Erik nos jardins em terraço.",
+    "last_image": "O anel de sinete parado no polegar do rei, a porta dupla de carvalho fechada."
+  },
+  "menu": {
+    "options": [
+      "Contar ao rei tudo da Vivienne: a noite na porta, a Mila, o recado à Cassandra.",
+      "Contar da Vivienne e pedir a palavra do rei sobre o que fazer se a Cassandra puxar sangue.",
+      "— Pai, a Redbat mandou a sobrinha à minha cama de noite. Quero que saiba por mim.",
+      "Contar e, no fim, mostrar as listas da Lena com a Purplebull sem lado."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nO chá da xícara que a Ingrid trouxe ainda solta fumaça na mão dele. Lá fora, nos jardins em terraço, um jardineiro corta o buxo, e o estalo da tesoura chega pela janela aberta em intervalos certos, como um relógio.\n\nDon pousa a xícara na beira da mesa dos mapas e olha as folhas da Lena.\n\n— As vassalas Bluewolf estão comigo. A nobreza velha está com a Redbat, quase inteira. A Igreja de Ars está partida ao meio, e as duas metades não votam juntas em nada. — Ele bate com o dedo na coluna que ela apontou. — E a Purplebull pode riscar. Ela saiu do nosso lado no baile.\n\nLena não pisca enquanto ele fala. Quando ele termina, ela molha a pena e passa um traço só, reto, de ponta a ponta da coluna. Depois empurra os óculos para cima com o nó do dedo, e é o único sinal de que gostou.\n\n— Leu antes de falar. — Diz baixo e rápido, quase para ela mesma. Depois, para ele: — A Purplebull não foi para a Redbat, primo. Ficou sem lado. É a única coluna da folha inteira que ainda se mexe até o verão. Quem der ao Darius o que ele quer leva os votos dela, e os das casas que ela segura.\n\n— Lena — Erik corta, a mão já no punho da espada —, ele não perguntou de votos.\n\n— Ele leu os votos, Erik. Você só lê a espada.\n\nErik abre a boca, fecha, e ri alto demais.\n\n— Hoje a gente treina, Erik. Nos jardins em terraço, onde eu treinei no dia três.\n\nO primo bate a palma na mesa, e o tinteiro pula meio dedo. Lena segura o tinteiro sem olhar.\n\n— À tarde, então. — O sorriso largo vem antes do resto. — Depois do tio. Você não vai ao rei cheirando a suor por minha causa. A manhã eu passo afiando.\n\nÀ cabeceira, a rainha esperou a sobrinha terminar, como disse ontem que ele devia deixar. Só então pousa as mãos longas na mesa.\n\n— A Lena falou até o fim. — Os olhos azul-gelo vão da folha riscada para o filho. — Vá. O seu pai está no gabinete a esta hora. Conte a sós e diga o que viu, sem enfeite.\n\nIngrid larga o bule antes da criada da porta se mexer. É ela quem abre a porta para ele, a mão sem anel no trinco de bronze, a seda cinza encostada no batente. Não diz nada na frente da rainha. Os olhos cor de mel ficam nele até ele passar.\n\n💗 Ingrid, pela vontade dela: abre a porta ela mesma; de dia, é da rainha, e os olhos dizem o resto.\n\n---\n\nMila se desencosta da parede do corredor assim que a porta abre. Não pergunta nada. Anda meio passo atrás pelo palácio, atravessando a galeria dos retratos e a escada larga, e quando chegam à ala do rei, o botão da gola dela já está fechado e as chaves estão quietas na mão. Na frente da casa do rei, ela não se mostra.\n\nA antessala do gabinete tem os mesmos tapetes grossos e o mesmo relógio de pêndulo. Um secretário de dedos sujos de tinta se levanta da mesinha, ouve o nome do herdeiro e some pela porta dupla de carvalho. Volta logo, segurando a porta aberta.\n\n— Sua Majestade recebe, Alteza.\n\nMila fica na antessala, de pé, as mãos cruzadas sobre o avental.\n\nO gabinete cheira a couro velho e a cera de lacre. Uma janela estreita dá para o pátio dos fundos, e a luz entra de lado, pegando a mesa larga de carvalho coberta de cartas com selos de várias casas. O rei Aldric está atrás dela, sem coroa, o gibão azul-escuro aberto no colarinho, o manto de arminho jogado no encosto da cadeira. Levanta os olhos âmbar-dourados das cartas. Não se levanta.\n\n— Saia.\n\nO secretário sai. A porta dupla fecha com um baque surdo de madeira grossa. Os dois ficam sozinhos.\n\nO rei gira o anel de sinete uma vez com o polegar, o leão dos Asura dando a volta inteira, e para. A mão com a cicatriz branca fica quieta em cima das cartas.\n\n— Cinco dias de casa quieta. — A voz baixa e lenta, sem pergunta nenhuma ainda. — E hoje você vem sem eu chamar.\n\nEle espera. Não oferece a cadeira. Não desvia os olhos.\n\nPerto do ombro esquerdo de Don, o hexágono gira uma aresta.\n\n🧠 «Análise concluída: batimento lento e regular. Atenção inteira no senhor. Uma ponta de cautela, a mesma de quando o senhor treinou no terraço. Nenhuma intenção hostil. Ele quer saber por que o senhor veio por conta própria.»\n\n1. Contar ao rei tudo da Vivienne: a noite na porta, a Mila, o recado à Cassandra.\n2. Contar da Vivienne e pedir a palavra do rei sobre o que fazer se a Cassandra puxar sangue.\n3. — Pai, a Redbat mandou a sobrinha à minha cama de noite. Quero que saiba por mim.\n4. Contar e, no fim, mostrar as listas da Lena com a Purplebull sem lado.\n5. Outra ação (descreva)",
+  "revision_after": 93,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 495,
+    "label": "K450 Primavera 9, 08:15"
+  },
+  "assigned": {
+    "events": [
+      "E000146",
+      "E000147"
+    ],
+    "knowledge": [
+      "K0511",
+      "K0512",
+      "K0513",
+      "K0514",
+      "K0515",
+      "K0516",
+      "K0517",
+      "K0518",
+      "K0519"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T16:34:48+00:00",
+  "seal": "bfc5592834cdad592a6266468eefd9caeb580e16c16cab732608e6b2e0bf4120"
+}

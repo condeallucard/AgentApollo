@@ -1,0 +1,187 @@
+{
+  "turn": "T000086",
+  "session": "S0002",
+  "base_revision": 82,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1189
+  },
+  "player_input": "Mãe, quanto tempo. Olha a lista rapidamente para o Grande Sábio analisar. Responde à rainha: fiquei sabendo que até morto eles me querem; depende; se ela ficar fora da sucessão ou ceder, está bom; se não der e precisar de sangue, é o caminho mais fácil para mim, mas eles estão pedindo mais; estou tentando fazer em paz.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don cumprimenta a mãe, passa os olhos nas listas para o Grande Sábio analisar e responde à rainha sobre a Cassandra: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas ele tenta a paz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Nas listas de votos, a casa Purplebull e as casas que ela segura estão sem lado declarado, nem com a Bluewolf nem com a Redbat?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Purplebull neutra no mapa político; Darius é Grão-Chanceler e o relógio dele cobra o voto das casas velhas pelo noivado; a Redbat tem a nobreza velha, a Bluewolf as vassalas; F0025 e F0021 não dizem o lado da Purplebull",
+      "roll": 73,
+      "answer": "NÃO, mas",
+      "log_id": "D000081"
+    }
+  ],
+  "resolution": "Sem resistência. O Sábio analisa as listas e, sem pedido, as guarda inteiras na memória do Don (oráculo: a Purplebull está escrita do lado do herdeiro pelo noivado da Cordelia, numa linha de antes do baile). A rainha diz que sangue antes do verão é o escândalo de que a Cassandra precisa, que ela só sai da sucessão sem votos, e pergunta o que ele dá ao Darius no lugar da filha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Acredita no filho e diz que o sangue antes do verão é o que a Cassandra quer dele; que ela só sai da sucessão sem votos; aponta a linha da Purplebull e pergunta o que ele dá ao Darius no lugar da filha",
+      "uses_knowledge": [
+        "K0355",
+        "K0223"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000086",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele não se intimidou com ela e não houve tédio; teve o que quis e saiu satisfeita, mas guarda a vida dela aparte: amiga, não devota"
+      },
+      "reason": "revisão de atitude depois das cenas no quarto da ala"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000086",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "cuidou da ala e do chamado como ele quer da casa; o quarto continua dito por ela, ainda sem resposta dele"
+      },
+      "reason": "revisão de atitude da cena do dia 8"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Nas listas de votos, a casa Purplebull e as casas que ela segura estão sem lado declarado, nem com a Bluewolf nem com a Redbat? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nas listas de votos da Lena, escritas na estrada antes do baile, a casa Purplebull está do lado do herdeiro pelo noivado da Lady Cordelia",
+      "about": [
+        "fac_casa_purplebull"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Grande Sábio analisa as listas de votos da Lena enquanto o Don as folheia: vassalas Bluewolf com o Don, nobreza velha com a Redbat, a Igreja de Ars dividida, a Purplebull do lado dele pelo noivado da Cordelia numa linha de antes do baile; sem pedido, guarda as listas inteiras na memória do Don",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio",
+        "pc_don"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 4,
+      "blessing": {
+        "size": "pequena",
+        "what": "guarda as listas de votos inteiras na memória do Don, sem pedido: o papel pode queimar"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Don diz à mãe que soube que até morto o querem; que se a Cassandra ficar fora da sucessão ou ceder está bom, e se precisar de sangue é o caminho mais fácil para ele, mas tenta fazer em paz. A rainha responde que sangue no palácio antes do verão é o escândalo de que a Cassandra precisa para entregar o Gustav às casas; que ela só sai da sucessão sem votos; mostra a linha da Purplebull, escrita antes do baile pelo noivado da Cordelia, lembra que a copa conta que ele recusou a filha do chanceler e pergunta o que ele dá ao Darius no lugar da filha",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don responde à rainha: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas tenta a paz. O Sábio guarda as listas na memória dele. A rainha diz que sangue é o escândalo de que a Cassandra precisa, que ela sai sem votos, e pergunta o que ele dá ao Darius no lugar da Cordelia.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Ala da Rainha, anoitecer do dia 8. A sós com a rainha diante da lareira. O Sábio guardou as listas inteiras na memória do Don. Isolde, com o dedo na linha da Purplebull, perguntou o que ele dá ao Darius no lugar da filha, e espera. Berta do lado de fora da porta; a Mila na soleira; Ingrid e Anna nos quartos da ala; Erik e Lena amanhã cedo."
+  },
+  "menu": {
+    "options": [
+      "— O Darius quer a filha perto de um trono. Diga o que ele aceita no lugar disso.",
+      "Ler as casas com a rainha pela lista guardada: quem a Redbat comprou na nobreza velha, como as vassalas ficaram com a Bluewolf e onde a Igreja se parte.",
+      "Contar à rainha o recado que mandou à Cassandra pela Vivienne: que não tem problema com a casa Redbat, só com quem tem problema com ele, e que ela venha falar com ele direto.",
+      "Encerrar a conversa por hoje e sair da ala: a Mila na soleira, a Berta na porta, a Ingrid e a Anna nos quartos, o Erik e a Lena amanhã cedo."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA fumaça enfim acha a chaminé. A lareira pega de verdade, e a luz alaranjada sobe pelos lobos de prata da parede, até a mesa onde o maço da Lena espera atado com fita. Do corredor, abafada pela porta, vem a voz seca da Berta dizendo a uma criada onde ficam os lençóis.\n\nDon se senta.\n\n— Mãe. Quanto tempo.\n\nIsolde não sorri. A boca larga fica parada, mas os olhos azul-gelo descem um instante para as mãos dele e voltam.\n\n— Quatro anos. — Diz como quem lê um número que já sabia. — Eu contei.\n\nEle puxa a fita. Os papéis se abrem na mesa: a letra miúda e reta da Lena, colunas de casas, nomes, cruzes, notas na margem em tinta azul. Ele passa as folhas com o polegar, uma, outra, outra, sem parar em nenhuma, como quem folheia um livro que já leu. A rainha olha as folhas passarem e não pergunta nada.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido acelera as arestas.\n\n«Iniciando análise…»\n\n«Análise concluída. Relatório:\n— Casas vassalas Bluewolf: com o mestre, recolhidas uma a uma pela rainha nos quatro anos.\n— Nobreza velha: com a Redbat.\n— Igreja de Milis em Ars: dividida ao meio; a metade da Redbat está escrita por nome.\n— Purplebull: do lado do mestre, pelo noivado da Lady Cordelia. A linha é anterior ao baile.»\n\n🔮 Oráculo (provável, 70%): a Purplebull está sem lado nas listas? → d100 = 73 → NÃO, mas: está do lado do herdeiro, numa linha escrita antes do baile.\n\nE, sem que ele peça:\n\n«Informe: listas guardadas inteiras na memória do mestre. O papel pode queimar.»\n\nDon fecha o maço. Isolde endireita as costas, como faz quando decide ouvir.\n\n— Fiquei sabendo que até morto eles me querem.\n\nEla não pisca. Não pergunta de quem ele soube.\n\n— Acho que depende muito. Se ela ficar fora da sucessão, ou então ceder, está bom. Se não der, e precisar de sangue, é o caminho mais fácil pra mim.\n\nA lenha estala. As mãos da rainha continuam quietas no colo, uma sobre a outra.\n\n— Mas acredite, eles estão pedindo mais. Eu tô tentando fazer em paz.\n\nIsolde deixa o silêncio ficar um pouco na sala antes de responder.\n\n— Eu acredito. — Frase curta, sem adjetivo. — E é por isso que o sangue é o que ela quer de você.\n\nEla se inclina um palmo para a frente.\n\n— Um herdeiro que mata no palácio antes do verão é o escândalo que a Cassandra não conseguiu comprar em quatro anos. No dia seguinte, ela entrega o Gustav às casas, limpo, e diz que avisou.\n\nO fogo estala de novo. Ela não olha para ele.\n\n— Fora da sucessão ela não sai por vontade. Sai sem votos.\n\nEla estica a mão, abre o maço que ele fechou e acha a folha sem procurar. O dedo pousa numa linha da margem, onde a tinta azul da Lena escreveu o nome da Purplebull.\n\n— O Darius estava aqui, do seu lado, pelo noivado da filha. A Lena escreveu isso na estrada. Hoje, a copa de Ars já conta que a Cordelia disse que o pai a mandou à dança, à cama e ao casamento, e que você recusou.\n\nOs olhos voltam ao filho e ficam.\n\n— Ou essa linha está velha, ou o Darius ainda acha que tem preço. A sua paz começa aqui. O que você dá ao Darius no lugar da filha?\n\nPergunta, e espera, a mão ainda sobre a folha.\n\n1. — O Darius quer a filha perto de um trono. Diga o que ele aceita no lugar disso.\n2. Ler as casas com a rainha pela lista guardada: quem a Redbat comprou na nobreza velha, como as vassalas ficaram com a Bluewolf e onde a Igreja se parte.\n3. Contar à rainha o recado que mandou à Cassandra pela Vivienne: que não tem problema com a casa Redbat, só com quem tem problema com ele, e que ela venha falar com ele direto.\n4. Encerrar a conversa por hoje e sair da ala: a Mila na soleira, a Berta na porta, a Ingrid e a Anna nos quartos, o Erik e a Lena amanhã cedo.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 83,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1209,
+    "label": "K450 Primavera 8, 20:09"
+  },
+  "assigned": {
+    "events": [
+      "E000128",
+      "E000129"
+    ],
+    "knowledge": [
+      "K0462",
+      "K0463",
+      "K0464",
+      "K0465",
+      "K0466"
+    ],
+    "facts": [
+      "F0026",
+      "F0027"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T05:07:24+00:00",
+  "seal": "072d35aba6a8cddb93cef2991533bde6b24eb4ff493e6640462872aff0c3e32e"
+}

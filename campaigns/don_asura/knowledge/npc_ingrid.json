@@ -25,6 +25,253 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0453",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Ingrid chega perto do príncipe, longe do ouvido da rainha, diz que veio a Ars por ele e não pela corte, e tira do dedo o quarto anel de luto",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000126",
+      "confidence": "high",
+      "id": "K0458",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "No corredor da ala da rainha, a Berta espera o príncipe com a lamparina erguida, a gola aberta, sem se mexer até ele mandar. A Ingrid sai da segunda porta, descalça e sem o xale, diz à Berta que ela leva o príncipe, e diz baixo a ele que veio a Ars por ele, não para esperar: a segunda porta, esta noite, se ele quiser. A Berta não se mexe e continua olhando para ele",
+      "about": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000131",
+      "confidence": "high",
+      "id": "K0472",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Don agradece à Berta; ela pendura a lamparina na arandela, dá boa-noite e vai pelo corredor de serviço, a gola aberta",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000132",
+      "confidence": "high",
+      "id": "K0475",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "Na porta do quarto dela, a Ingrid conta ao Don que casou aos dezesseis com o Harl, da idade do pai dela, que nunca a olhou; que a rainha a tirou do luto e ela deve isso a ela; que veio a Ars por ele depois da Voz. Diz que o quer na cama dela esta noite e não só esta, que quer ficar na casa dele, sabendo que não é a única, sem pedir título, dote nem nome; e que não deixa o serviço da rainha pela porta da frente: ela vem até ele. Põe o quarto anel de luto no pires e diz que tira o último quando ele responder",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000133",
+      "confidence": "high",
+      "id": "K0480",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
+    },
+    {
+      "belief": "No quarto da Ingrid, de porta fechada, o Don pergunta por que um olhar dele a fez sentir tanto e o que ela sente. Ela diz que foi olhada inteira depois de vinte anos com um homem que nunca a olhou; que sente fome, que o quer, mais novo, a pegando e ela o conduzindo, e vontade de ficar. Ele diz que a casa dele é aberta para quem é carinhosa com ele. Ela tira o último anel de luto, põe os cinco no pires, vem até ele, põe a mão no peito dele e pede para conduzir esta noite",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000134",
+      "confidence": "high",
+      "id": "K0483",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000089"
+      }
+    },
+    {
+      "belief": "Don pede que Ingrid mostre o jeito dela e o que guardou nos dois anos. Ela diz no ouvido o que vai fazer, tira a seda, abre a roupa dele, senta-o na cama, sobe nele e conduz até gozar. Pede que ele a pegue, as mãos na cintura dela, no ritmo que ela marcar.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000135",
+      "confidence": "high",
+      "id": "K0485",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000090"
+      }
+    },
+    {
+      "belief": "Don segura a cintura da Ingrid e mantém o olhar no rosto dela. Ela marca o ritmo em cima dele, goza de novo e pede a boca no seio, na pinta, ela ainda em cima, sem que ele desvie.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000136",
+      "confidence": "high",
+      "id": "K0488",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000091"
+      }
+    },
+    {
+      "belief": "Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda a boca não sair. Ele pergunta onde ela quer que ele goze. Ela pede nos peitos, olhando para o rosto dela. Ela o traz para o meio dos seios e ele goza ali. Ela vê.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000137",
+      "confidence": "high",
+      "id": "K0491",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000092"
+      }
+    },
+    {
+      "belief": "Don se veste, agradece a Ingrid e diz que foi muito bom. Ela veste a seda, não toca nos anéis, e diz que vai até ele se a porta abrir de noite, e que de dia fica com a rainha.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000138",
+      "confidence": "high",
+      "id": "K0494",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "Na sala azul e prata da Ala da Rainha, de manhã, Don entra para ver os primos. Ingrid serve o chá da rainha com a mão sem nenhum anel, leva ela mesma uma xícara até ele e diz baixo que ele dormiu e ela não. Erik se levanta antes da frase, pede para treinar com o primo hoje, lado a lado, e repete que quer jurar diante da corte. Lena, as listas abertas na mesa, diz que a coluna da Purplebull está errada desde o baile e que a risca hoje, e pergunta ao primo o que ele leu. A rainha olha a mão da Ingrid, depois o filho, e diz só que hoje é o dia de ele falar com o pai, a sós.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0509",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, Don responde à Lena o que leu nas listas: as casas vassalas Bluewolf com ele, a nobreza velha com a Redbat, a Igreja de Ars dividida ao meio, e a Purplebull, que ela pode riscar. Lena risca a coluna e diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão. Don aceita o treino com o Erik hoje, nos jardins em terraço; Erik pede que seja à tarde, depois do rei. A rainha diz que a Lena falou até o fim, que ele vá, e que o rei está no gabinete a esta hora. Ingrid abre a porta para ele sair.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_rainha_isolde",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0516",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000096"
+      }
     }
   ]
 }

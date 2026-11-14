@@ -13,13 +13,49 @@
     },
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 3,
       "attitude": "friendly",
       "romance": false,
-      "wants": "O príncipe, mais novo que ela, na cama dela",
+      "wants": "Ouviu que foi muito bom. Vai até ele se a porta abrir de noite, e de dia fica com a rainha.",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000088",
+          "change": 1,
+          "why": "a sós na porta, contou o casamento com um homem que nunca a olhou e disse tudo o que quer dele: a vulnerabilidade sobe de conhecido a afinidade"
+        },
+        {
+          "turn": "T000089",
+          "change": 1,
+          "why": "a sós no quarto dela, disse que é fome e vontade de ficar, coisa que não sentia desde menina, e tirou o último anel diante dele: a vulnerabilidade sobe de afinidade a confiança"
+        },
+        {
+          "turn": "T000092",
+          "change": 1,
+          "why": "depois de vinte anos sem ser olhada, conduziu a noite com as mãos dele na cintura e o olho dele no rosto dela, gozou mais de uma vez com a boca dele no seio e o viu gozar olhando para ela: a descoberta sobe de confiança a íntimo"
+        },
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele agradeceu e disse que foi bom; o vínculo já subiu a íntimo e a atitude segue amistosa"
+        },
+        {
+          "turn": "T000097",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: de dia ele foi da rainha e dos primos, como ela; a noite segue dita"
+        }
+      ],
+      "intimate": [
+        {
+          "turn": "T000092",
+          "line": "Vinte anos sem ser olhada; com o Don, conduziu: disse no ouvido o que ia fazer e fez, em cima, as mãos dele na cintura e o olho dele no rosto dela. A boca dele no seio, na pinta, a fez gozar mais de uma vez, a frase quebrando. Pediu que ele gozasse nos peitos olhando para ela, e viu. Quer de novo, de noite, se a porta abrir"
+        }
+      ]
     }
   ]
 }

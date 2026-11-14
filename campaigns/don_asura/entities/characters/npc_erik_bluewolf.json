@@ -83,10 +83,21 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
-    "equipped": {}
+    "carried": [
+      {
+        "id": "item_espada_longa_erik",
+        "name": "Espada longa de cavaleiro do norte, punho com o lobo da casa Bluewolf",
+        "qty": 1,
+        "weight_kg": 1.5,
+        "value_copper": 3000,
+        "weapon": "espada"
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_longa_erik"
+    }
   },
-  "location": "loc_ala_rainha",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
   "titles": [],

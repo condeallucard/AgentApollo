@@ -1,0 +1,186 @@
+{
+  "turn": "T000090",
+  "session": "S0002",
+  "base_revision": 86,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1254
+  },
+  "player_input": "Então me mostra o seu jeito. Eu quero ver o que você guardou nesses dois anos. Pode desenvolver e escrever mais na cena, não precisa ser em cada beat.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Don pede que Ingrid mostre o jeito dela e o que guardou nos dois anos. Ela conduz: diz, despe os dois, sobe nele e goza, e pede que ele a pegue no ritmo dela."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ela aceita e conduz, como pediu para conduzir. Diz no ouvido o que guardou, tira a seda, abre a roupa dele, sobe nele e goza. Pede que ele a pegue, as mãos na cintura, no ritmo que ela marcar. O Sábio cala. Cena desenvolvida neste turno, pelas palavras do jogador.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Ouve o pedido e conduz. Diz no ouvido o que guardou nos dois anos e o que vai fazer, e faz: tira a seda, abre a roupa dele, senta-o na cama, sobe nele e marca o ritmo até gozar. Pede outra, com ele a pegando, as mãos na cintura, no ritmo que ela marcar.",
+      "uses_knowledge": [
+        "K0483"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "gozou conduzindo e pediu que ele a pegue no ritmo dela",
+        "intentions": [
+          "que ele a pegue, as mãos na cintura, no ritmo que ela marcar",
+          "ficar na casa dele sem largar o serviço da rainha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. O hexágono fica parado, sem frase.",
+      "uses_knowledge": [
+        "K0481"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.body",
+      "value": "Pele morena-clara, quente, cor de mel, com um sinal castanho de uns 5 mm no quadril direito; ventre macio e redondo; pelos castanho-avermelhados, aparados curtos; vulva de lábios cheios, mais escuros que a pele, molhada; clitóris que incha ao toque",
+      "reason": "o que a mesa mostrou quando a seda saiu"
+    },
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.intimate",
+      "value": "Diz no ouvido o que vai fazer com o mais novo antes de fazer, e faz. Conduz: tira a própria roupa, abre a dele, sobe nele e marca o ritmo. Quer ser olhada inteira e pega por ele, no tempo que a voz dela marca. Goza falando no meio, a frase quebrando, e pede outra com ele a pegando.",
+      "reason": "o que a mesa mostrou nesta noite"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Conduziu, gozou, e quer que ele a pegue, as mãos na cintura, no ritmo que ela marcar. Ficar na casa dele, sem largar o serviço da rainha.",
+      "reason": "ela mostrou o que guardou e pediu o resto"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "goals[id=G1].status",
+      "value": "done",
+      "reason": "o príncipe está na cama dela"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don pede que Ingrid mostre o jeito dela e o que guardou nos dois anos. Ela diz no ouvido o que vai fazer, tira a seda, abre a roupa dele, senta-o na cama, sobe nele e conduz até gozar. Pede que ele a pegue, as mãos na cintura dela, no ritmo que ela marcar.",
+      "witnesses": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don pede o jeito dela e o que guardou nos dois anos. Ingrid conduz: diz, despe os dois, sobe nele, goza, e pede que ele a pegue no ritmo dela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 28
+  },
+  "scene": {
+    "situation": "Quarto da Ingrid, na Ala da Rainha, noite do dia 8, porta fechada. Os cinco anéis no pires. Ela conduziu: nua, sentada nele, já gozou, e pediu que ele a pegue, as mãos na cintura, no ritmo que ela marcar. A Mila espera na porta de fora da ala. Amanhã cedo, Erik e Lena.",
+    "last_image": "Ingrid sentada nele, aberta, os olhos no rosto dele, pedindo que ele a pegue no ritmo dela.",
+    "recent": [
+      "Don vai à ala da rainha. A comitiva Bluewolf o recebe: Berta abre a gola, Erik pede para jurar, Lena deixa as listas, Anna deixa o xale cair, Ingrid diz que veio por ele e tira o quarto anel. A rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+      "Don responde à rainha: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas tenta a paz. O Sábio guarda as listas na memória dele. A rainha diz que sangue é o escândalo de que a Cassandra precisa, que ela sai sem votos, e pergunta o que ele dá ao Darius no lugar da Cordelia.",
+      "A rainha aconselha dar ao Darius uma cadeira, não uma cama; manda o Don contar ao rei da Vivienne amanhã; sangue só diante de testemunha. No corredor, a Berta espera a ordem dele com a lamparina; a Ingrid o convida para o quarto dela esta noite.",
+      "Don agradece à Berta e vai à porta da Ingrid. Ela conta o casamento sem olhar e a dívida com a rainha, diz que o quer na cama esta noite e um lugar na casa dele, sem título nem dote, e que vem até ele sem largar o serviço da rainha. O vínculo dela sobe a afinidade. O último anel espera a resposta.",
+      "No quarto da Ingrid, ela diz que o olhar dele pesou depois de vinte anos sem ser olhada, que sente fome e vontade de ficar. Ele diz que a casa é aberta para quem é carinhosa. Ela tira o último anel e pede para conduzir a noite.",
+      "Ingrid conduz a noite: diz o que guardou, despe os dois, sobe nele, goza e pede que ele a pegue."
+    ],
+    "time_label": "noite"
+  },
+  "menu": {
+    "options": [
+      "— Pega. Eu olho. Do jeito que você pediu.",
+      "Segurar a cintura dela e deixá-la marcar o ritmo, sem desviar o olhar.",
+      "Deitá-la e pegá-la por cima, no tempo que a voz dela marcar.",
+      "Ficar dentro dela e deixar que ela mostre o que ainda guardou."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_ingrid",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, noite · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (amanhã, manhã)\n\nA vela está mais baixa. O óleo de mel no pano do baú ainda ocupa o ar. No pires de estanho, os cinco anéis não se mexem. A mão sem anel continua no peito dele, e o calor atravessa o couro.\n\n— Então me mostra o seu jeito. Eu quero ver o que você guardou nesses dois anos.\n\nIngrid passa a língua no lábio de baixo. O riso sai baixo, no fim da respiração, e não pede licença. Ela sobe a boca até a orelha dele. A voz fica grave e lenta, só para aquele espaço.\n\n— Dois anos, Alteza. Eu dormi sozinha e acordei com fome. Ninguém me olhou. Ninguém me pegou. Eu guardei isto. — O hálito quente encosta. — Eu vou tirar a seda. Vou abrir o senhor. Vou subir no senhor e conduzir. O senhor me olha inteira. Quando eu disser, o senhor me pega. Eu marco o tempo.\n\nEla se afasta o bastante para a vela pegar o corpo inteiro.\n\nA seda cinza desce e fica no tapete, em volta dos pés descalços. A chama sobe pela pele. Morena-clara, e quente onde a luz pega. No ventre, cor de mel: macio, redondo, subindo com a respiração. O quadril largo vira com um passo que ela ainda não dá. Do lado direito, um sinal castanho. As coxas, grossas, fecham a sombra. Os seios soltos respondem ao corpo: caem, abrem para os lados, pesados e cheios, a base larga demais para uma palma. Exagerados ali, o peso puxa para a frente. A pinta castanho-escura marca o alto do seio esquerdo. A aréola, larga, é caramelo escuro, a borda macia, e já franze. O mamilo está grosso, comprido, chocolate claro, mais escuro que esse caramelo, e duro. O ar encosta e ela puxa o fôlego, de tão sensível. Os pelos vêm castanho-avermelhados, curtos, aparados, e não cobrem a vulva. Os lábios, cheios, estão mais escuros que a pele em volta, molhada. O clitóris incha ao toque do ar. Ela não põe a mão na frente.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido fica parado. Nenhuma aresta gira. O Grande Sábio não fala.\n\nIngrid volta. Abre o casaco de couro e o empurra dos ombros. A espada vai para a cadeira, sem pressa. A camisa de linho abre, botão por botão. A pele é clara. Lisa. Não guarda marca. O peito, definido, pega a chama; o ventre, definido, também. O pelo é pouco, negro, no corpo. A calça desce. Ereto, grosso, longo. A glande, larga, passa a palma, segue, e ainda sobra dedo. Na base, a mão não fecha.\n\n— Assim. — O riso baixo de novo. — Eu olho. O senhor fica onde eu ponho.\n\nEla pega a mão dele e a pousa no seio esquerdo, em cima da pinta. O peso enche a palma e passa dela. Anda de costas até a cama e o leva. Senta-o na beira. A armação de madeira estala, curta, sob um peso que aquele móvel não foi feito para aguentar. Ela sobe, um joelho de cada lado. A coxa grossa fecha contra a dele.\n\nA mão que não fecha o guia pela base. Ela desce devagar. A vulva, molhada, cede e aperta. Para no meio, a testa quase na dele, os olhos abertos no mel da íris, o ventre ainda suspenso, macio.\n\n— Devagar. Eu conduzo. O senhor fica. Olha para mim.\n\nEla desce o resto. O ventre encosta no dele. Os seios pesados assentam no peito, quentes. O mamilo, grosso, chocolate claro, fica duro na pele clara. A aréola franze outra vez, caramelo escuro. Ela sobe e desce no tempo que escolhe. Fundo, até não caber mais nada entre os dois. Curto: a glande, larga, sai e volta, molhada. As mãos seguram os ombros dele para o compasso não escapar. Os seios batem macios, a pinta aparecendo e sumindo. Cada roçar do mamilo tira o ar dela pela boca. Um riso baixo escapa no fim de uma descida.\n\n— Assim. Mais novo. Dentro. Eu conduzo.\n\nO quadril muda. Mais fundo, mais seguido. A voz não vira sussurro.\n\n— Eu guardei a fome. Guardei este corpo para um homem mais novo, que olha e que me pega. Eu...\n\nA frase quebra. O compasso se perde e volta mais forte. A coxa treme. O clitóris inchado roça nele a cada descida. Ela molha os dois. O som fica na porta fechada e não passa para o corredor. O ventre macio contrai, solta, contrai outra vez. Quando a onda baixa, ela continua sentada nele, aberta, os olhos no rosto dele. A respiração ri, baixa, no fim.\n\n— Outra. Com o senhor me pegando, as mãos na minha cintura, no ritmo que eu marcar. Eu ainda não acabei de mostrar.\n\n💗 Ingrid, pela vontade dela: diz no ouvido o que guardou, tira a seda, sobe nele e conduz até gozar, e pede que ele a pegue no ritmo dela.\n\n1. — Pega. Eu olho. Do jeito que você pediu.\n2. Segurar a cintura dela e deixá-la marcar o ritmo, sem desviar o olhar.\n3. Deitá-la e pegá-la por cima, no tempo que a voz dela marcar.\n4. Ficar dentro dela e deixar que ela mostre o que ainda guardou.\n5. Outra ação (descreva)",
+  "skip_requested": "Pode desenvolver e escrever mais na cena, não precisa ser em cada beat.",
+  "exposed": "npc_ingrid,pc_don",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "revision_after": 87,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1282,
+    "label": "K450 Primavera 8, 21:22"
+  },
+  "assigned": {
+    "events": [
+      "E000135"
+    ],
+    "knowledge": [
+      "K0484",
+      "K0485",
+      "K0486"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T13:41:36+00:00",
+  "seal": "8e23bdf07c461e437b58509c7bca3df527d73fa09380ac593f5fbf9fe07f6f5a"
+}

@@ -62,6 +62,152 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0455",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "A sós, a rainha diz que a Cassandra passou quatro anos juntando a nobreza velha e metade da Igreja em volta do Gustav e não fez isso para perder no verão; oferece os votos das casas vassalas, as espadas do Roland, Erik e Lena, e pergunta o que ele quer fazer com a Cassandra",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000127",
+      "confidence": "high",
+      "id": "K0461",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Don diz à mãe que soube que até morto o querem; que se a Cassandra ficar fora da sucessão ou ceder está bom, e se precisar de sangue é o caminho mais fácil para ele, mas tenta fazer em paz. A rainha responde que sangue no palácio antes do verão é o escândalo de que a Cassandra precisa para entregar o Gustav às casas; que ela só sai da sucessão sem votos; mostra a linha da Purplebull, escrita antes do baile pelo noivado da Cordelia, lembra que a copa conta que ele recusou a filha do chanceler e pergunta o que ele dá ao Darius no lugar da filha",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000129",
+      "confidence": "high",
+      "id": "K0466",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000086"
+      }
+    },
+    {
+      "belief": "Don diz à rainha que recusou a Cordelia porque nem ela queria e foi gentil; que dar ao Darius ou à filha um lugar perto do trono é fácil; que a Vivienne tentou entrar no quarto dele de noite e a Mila impediu; que talvez seja bom dizer ao rei, porque a paciência dele vai se esgotar, e que não é escândalo se são eles que procuram sangue; que disse à Vivienne que o problema dele é só com quem tem problema com ele, a Cassandra. A rainha diz para dar ao Darius uma cadeira e não uma cama, um rei que lhe deva; para o Don contar ao rei, a sós, amanhã; que sangue diante de testemunha é defesa, e sem testemunha é o que a Cassandra disser; que o recado foi bom. Hoje não precisa de mais; amanhã cedo, que ele dê a manhã ao Erik e deixe a Lena falar até o fim",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000130",
+      "confidence": "high",
+      "id": "K0469",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Na sala azul e prata da Ala da Rainha, de manhã, Don entra para ver os primos. Ingrid serve o chá da rainha com a mão sem nenhum anel, leva ela mesma uma xícara até ele e diz baixo que ele dormiu e ela não. Erik se levanta antes da frase, pede para treinar com o primo hoje, lado a lado, e repete que quer jurar diante da corte. Lena, as listas abertas na mesa, diz que a coluna da Purplebull está errada desde o baile e que a risca hoje, e pergunta ao primo o que ele leu. A rainha olha a mão da Ingrid, depois o filho, e diz só que hoje é o dia de ele falar com o pai, a sós.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0506",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "A Ingrid serve o chá da manhã sem nenhum dos anéis de luto e olha para o filho quando ele entra: a rainha entende que ele passou a noite no quarto dela, e cala",
+      "about": [
+        "npc_ingrid",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "event": "E000145",
+      "id": "K0510",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, Don responde à Lena o que leu nas listas: as casas vassalas Bluewolf com ele, a nobreza velha com a Redbat, a Igreja de Ars dividida ao meio, e a Purplebull, que ela pode riscar. Lena risca a coluna e diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão. Don aceita o treino com o Erik hoje, nos jardins em terraço; Erik pede que seja à tarde, depois do rei. A rainha diz que a Lena falou até o fim, que ele vá, e que o rei está no gabinete a esta hora. Ingrid abre a porta para ele sair.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_rainha_isolde",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0515",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000096"
+      }
     }
   ]
 }

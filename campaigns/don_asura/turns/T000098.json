@@ -1,0 +1,145 @@
+{
+  "turn": "T000098",
+  "session": "S0002",
+  "base_revision": 94,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 515
+  },
+  "player_input": "Veja não sou eu que está histérico mandando gente me espiar e fazendo meu irmão me tratar de forma arrogante. Ainda fez as casas me tratarem mal só reconhecendo Gustav. Uma mulher desesperada para pegar o trono. Ninguém pelo visto sequer me reconhece como herdeiro. Eu não tenho obrigação nenhuma de passar por isso. Se querem guerra irão ter, é só fazerem algo, e de guerra eu sou bom pra caramba.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz ao rei que a histérica é a Cassandra, que ninguém o reconhece como herdeiro, que não tem obrigação de aguentar isso e que, se querem guerra, vão ter."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o rei não amacia nem toma lado. Herdeiro o filho é; só sangue ou desonra tiram. 'Histérica' fica na sala. O primeiro sangue na casa, ele julga, do filho também. O Sábio lê medo contido no rei e sugere a Vivienne como testemunha.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho dizer guerra no gabinete dele. A admiração e o medo vêm juntos: é a força que ele quer no herdeiro, e é o filho mais forte que o trono. Não amacia e não toma lado: diz que herdeiro o filho é, pelo nascimento e pela Voz, e que carruagem na porta da consorte não tira isso; só sangue ou desonra tiram. Manda que 'histérica' fique nesta sala. Dá a lei dele: o primeiro sangue que correr nesta casa, ele julga, de quem for, do filho também. 'É só fazerem algo' é a frase certa, se o filho esperar o algo.",
+      "uses_knowledge": [
+        "K0149",
+        "K0154",
+        "K0001"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho disse guerra na mesa dele; ele gostou e teve medo",
+        "intentions": [
+          "julgar o primeiro sangue que correr na casa, de quem for",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo: lê o rei (medo contido, do Don e não por ele; nenhuma mentira) e diz a sugestão fria: a Vivienne é a peça fraca da Redbat em Ars, admitiu diante do Don a ordem da tia, e é testemunha.",
+      "uses_knowledge": [
+        "K0371"
+      ],
+      "agent_state": {
+        "mood": "o rei lido",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele diz ao rei"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, Don responde ao rei que não é ele quem está histérico mandando gente espiar e fazendo o irmão tratá-lo com arrogância; que a Cassandra fez as casas o tratarem mal reconhecendo só o Gustav, uma mulher desesperada para pegar o trono; que pelo visto ninguém o reconhece como herdeiro, que ele não tem obrigação de passar por isso, e que se querem guerra vão ter, é só fazerem algo, e de guerra ele é bom. O rei ouve, gira o anel e o deixa parado. Diz que herdeiro ele é, pelo nascimento e pela Voz, e que isso nenhuma carruagem na porta da consorte tira: tira-se com sangue ou com desonra. Diz que histérica é palavra que fica nesta sala. E diz a lei dele: o primeiro sangue que correr nesta casa, ele julga, seja de quem for, do filho também; e que 'é só fazerem algo' é a frase certa, desde que o filho espere o algo.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz ao rei que a histérica é a Cassandra e que, se querem guerra, vão ter. O rei: herdeiro ele é, pelo nascimento e pela Voz; só sangue ou desonra tiram; 'histérica' fica na sala; o primeiro sangue na casa, ele julga, de quem for, do filho também. O Sábio lê medo no rei, do Don, e sugere a Vivienne como testemunha.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Manhã do dia 9, gabinete do rei, a sós. Don disse que, se querem guerra, vão ter. O rei disse que herdeiro ele é, que 'histérica' fica na sala e que julga o primeiro sangue que correr na casa, de quem for. Mila espera na antessala. À tarde, treino com o Erik nos jardins em terraço.",
+    "last_image": "A mão da cicatriz espalmada em cima das cartas, o anel parado, o leão para baixo."
+  },
+  "menu": {
+    "options": [
+      "— Então julgue rápido, pai. Eu não vou esperar a segunda faca.",
+      "Sair do gabinete e ir direto aos aposentos da Cassandra, sem convite, cobrar na cara dela a resposta das três perguntas.",
+      "Mandar buscar a Vivienne e pô-la diante do rei para dizer, ela mesma, quem a mandou à porta dele.",
+      "Chamar o Gustav ao treino desta tarde nos jardins, diante de quem estiver olhando.",
+      "Sair do gabinete sem mais palavra e ir ao treino com o Erik."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nO carrinho de lenha parou no pátio dos fundos. Agora só o pêndulo, do outro lado do carvalho, marca a sala.\n\n— Veja, não sou eu que estou histérico, mandando gente me espiar e fazendo o meu irmão me tratar com arrogância.\n\nO rei não se mexe. Os olhos âmbar ficam no rosto do filho.\n\n— Ela ainda fez as casas me tratarem mal, reconhecendo só o Gustav. Uma mulher desesperada para pegar o trono.\n\nA palavra «desesperada» cai na mesa de carvalho, entre as cartas. O polegar do rei encosta no anel e não gira.\n\n— Ninguém, pelo visto, sequer me reconhece como herdeiro. Eu não tenho obrigação nenhuma de passar por isso. — Don não sobe a voz; não precisa. O ar do gabinete fica mais pesado sem que nada nele mude de lugar. — Se querem guerra, vão ter. É só fazerem algo. E de guerra eu sou bom pra caramba.\n\nPor um instante, a sala não respira. Na janela estreita, uma pomba que estava no parapeito levanta voo sem motivo nenhum.\n\nPerto do ombro esquerdo de Don, o hexágono gira três arestas de uma vez.\n\n🧠 «Análise concluída: medo, contido. Não por ela: do senhor. Junto com o medo, aprovação. Ele não mente em nada do que vai dizer.»\n\nO rei Aldric gira o anel uma vez, inteiro, e o deixa parar com o leão para baixo. Depois espalma a mão da cicatriz em cima das cartas, como quem segura a mesa no lugar.\n\n— Herdeiro você é. — A voz baixa e lenta, sem pressa nenhuma, e por isso mesmo pesada. — Pelo nascimento, e pela Voz que Ars inteira ouviu no seu primeiro choro. Carruagem na porta da minha consorte não tira isso. Banquete de nobreza velha não tira isso. Isso só se tira de dois jeitos: com sangue, ou com desonra.\n\nEle deixa a frase assentar.\n\n— «Histérica» fica nesta sala. — Os olhos não piscam. — Se eu ouvir essa palavra na copa, saberei de que boca saiu, e ela vai custar mais a você do que a ela.\n\nO pêndulo bate. Uma vez. Duas.\n\n— E ouça a minha lei, porque eu só digo uma vez. — Ele se inclina, e a sombra dele cobre metade das cartas. — O primeiro sangue que correr nesta casa, eu julgo. Seja de quem for. Dela. Do Gustav. — Uma pausa curta, sem mudar o tom. — Seu também.\n\nOs dedos dele batem uma única vez na madeira.\n\n— «É só fazerem algo.» — Ele repete a frase do filho devagar, como quem confere uma moeda. — É a frase certa. Desde que você espere o algo. Quem bate primeiro nesta casa é quem eu julgo diante da corte, e a corte não vai perguntar quem tinha razão.\n\nEle se encosta de novo. O arminho range. A audiência não terminou; ele simplesmente parou de falar, e espera para ver o que o filho faz com isso.\n\nO hexágono gira mais uma aresta.\n\n🧠 «Sugestão: a peça fraca da Redbat em Ars é a Vivienne. Ela admitiu diante do senhor a ordem da tia. Uma testemunha viva vale mais, nesta corte, do que a primeira faca.»\n\n1. — Então julgue rápido, pai. Eu não vou esperar a segunda faca.\n2. Sair do gabinete e ir direto aos aposentos da Cassandra, sem convite, cobrar na cara dela a resposta das três perguntas.\n3. Mandar buscar a Vivienne e pô-la diante do rei para dizer, ela mesma, quem a mandou à porta dele.\n4. Chamar o Gustav ao treino desta tarde nos jardins, diante de quem estiver olhando.\n5. Sair do gabinete sem mais palavra e ir ao treino com o Erik.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 95,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 525,
+    "label": "K450 Primavera 9, 08:45"
+  },
+  "assigned": {
+    "events": [
+      "E000150"
+    ],
+    "knowledge": [
+      "K0525",
+      "K0526",
+      "K0527"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T18:03:54+00:00",
+  "seal": "2fddc6f32a4d206c8bdd041c8c8437676ef88e50f1807f5ec23c80c96190941a"
+}

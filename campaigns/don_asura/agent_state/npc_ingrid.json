@@ -5,7 +5,7 @@
       "id": "G1",
       "text": "O príncipe na cama dela",
       "priority": 5,
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "G2",
@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Chegar a Ars e ir até o príncipe, primeiro"
+    "ir até ele se a porta abrir de noite",
+    "ficar no serviço da rainha de dia"
   ],
-  "mood": "o luto acabou, Ars na frente",
+  "mood": "ele na sala de manhã; ela não dormiu",
   "trajectory": {
     "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
@@ -28,5 +29,13 @@
     "day": 162008
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000096",
+  "wants_checked": 162007,
+  "last_decision": {
+    "turn": "T000096",
+    "decision": "Larga o bule e é ela quem abre a porta para ele sair; a mão sem anel no trinco, os olhos nele, nada dito na frente da rainha.",
+    "uses_knowledge": [
+      "K0491"
+    ]
+  }
 }

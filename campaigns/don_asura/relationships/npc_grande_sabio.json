@@ -21,6 +21,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o dia ao lado dele, calado no quarto, não move o vínculo já declarado"
+        },
+        {
+          "turn": "T000097",
+          "change": 0,
+          "why": "fica: as listas, a sala da rainha e o gabinete do rei, ao lado dele e calado; o vínculo já declarado não se move"
         }
       ]
     }

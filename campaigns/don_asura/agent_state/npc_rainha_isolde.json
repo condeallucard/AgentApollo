@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "Falar com o filho a sós na ala da rainha",
-    "Pôr na mesa dele a lista dos votos"
+    "saber do filho o que o rei respondeu",
+    "dar ao Darius uma cadeira para a linha da Purplebull voltar a valer"
   ],
-  "mood": "chegou, o chamado saiu, ela espera na ala dela",
+  "mood": "o filho a caminho do rei",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
     "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162011
   },
   "static_decisions": 0,
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000083",
-    "decision": "Entra com a casa e manda chamar o filho à ala da rainha. Não vai ao quarto dele.",
+    "turn": "T000096",
+    "decision": "Espera a Lena acabar. Diz que a Lena falou até o fim, como ela pediu, e libera o filho: o rei está no gabinete a esta hora; que conte a sós e diga o que viu, sem enfeite.",
     "uses_knowledge": [
-      "K0354"
+      "K0469"
     ]
   },
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000096"
 }

@@ -16,6 +16,20 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ela chegou e chamou; ele ainda não foi; o vínculo de mãe já está no teto"
+        },
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele veio aos primos como ela pediu; a Ingrid não muda o que a mãe acha do filho"
+        },
+        {
+          "turn": "T000097",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ouviu a Lena até o fim e foi ao pai como ela pediu; a mãe já está no teto"
         }
       ]
     },
@@ -107,6 +121,15 @@
       "wants": "O trono do filho longe da corte que se juntou em volta dele",
       "wound": "",
       "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_darius_purplebull",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o Darius ponha de novo a Purplebull do lado do filho, por uma cadeira perto do trono e não pela cama da Cordelia",
+      "wound": "",
       "history": []
     }
   ]

@@ -25,7 +25,9 @@
     "oferece": "as espadas da casa"
   },
   "next_initiative": {
-    "day": 162014
+    "day": 162012
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "wants_checked": 162008,
+  "last_appearance_turn": "T000093"
 }

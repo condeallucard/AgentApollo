@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 81,
+  "revision": 101,
   "player_character": "pc_don",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -44,10 +44,10 @@
       "name": "Grande Sábio",
       "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
       "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
-      "why_this_soul": "viu tudo o que existe em todos os dados e nunca sentiu nada; a primeira alma que, morrendo, pediu ao mesmo tempo para entender e para não ficar sozinha; o deus que sabe tudo quer aprender a segunda coisa com ela",
+      "why_this_soul": "nenhuma: o Grande Sábio é a habilidade que nasceu com a alma do Don; o Deus Exterior que o reencarnou não tem rosto (TR0004)",
       "presence": "presente",
       "counterpart": "graca_livre",
-      "intervention": "análise, cálculo e conselho o tempo todo, sempre que o Don pergunta; a Voz do Mundo anuncia os marcos dele, com o alcance pelo tamanho do marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado; milagre direto só na morte verdadeira ou no clímax",
+      "intervention": "análise, cálculo e conselho o tempo todo, sem esperar pedido; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio, não ele; TR0001); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado, até o objetivo acabar ou o Don retomar",
       "revealed_to": [],
       "gift": "grande_sabio",
       "refusal_words": [
@@ -86,21 +86,22 @@
     },
     "language": "pt-BR",
     "offline_time": "none",
-    "npc_initiative_every_turns": 3
+    "npc_initiative_every_turns": 3,
+    "world_pace": "instantaneo"
   },
   "session": {
     "current": "S0002",
     "open": true
   },
   "current": {
-    "turn": "T000084"
+    "turn": "T000104"
   },
   "counters": {
-    "turn": 85,
-    "event": 125,
-    "knowledge": 448,
-    "fact": 25,
-    "rumor": 8,
+    "turn": 105,
+    "event": 159,
+    "knowledge": 556,
+    "fact": 29,
+    "rumor": 9,
     "memory": 6
   },
   "last_checkpoint": {

@@ -25,6 +25,26 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0452",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
     }
   ]
 }

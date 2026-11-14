@@ -1,0 +1,197 @@
+{
+  "turn": "T000087",
+  "session": "S0002",
+  "base_revision": 83,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1209
+  },
+  "player_input": "Eu recusei porque nem ela queria; fui gentil. Se o Darius quer ele ou a filha perto de um trono, é fácil. A Vivienne tentou entrar no meu quarto, a Mila impediu; talvez dizer ao rei, minha paciência vai acabar; não é escândalo se eles procuram sangue. Disse à Vivienne que meu problema é com quem tem problema comigo: a Cassandra. Precisa de algo mais de mim? Se não, Don sai e vê se alguém o aborda.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don responde à rainha sobre a Cordelia e o Darius, conta da Vivienne na porta dele e do recado à Cassandra, pergunta se ela precisa de mais e sai da sala"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A rainha aconselha a dar ao Darius uma cadeira e não uma cama; manda o Don contar ao rei, a sós, amanhã, sobre a Vivienne; diz que sangue só diante de testemunha é defesa; aprova o recado; hoje não precisa de mais e pede a manhã de amanhã para o Erik e a Lena. No corredor, a Berta espera com a lamparina pela ordem dele, e a Ingrid sai da segunda porta e o convida para o quarto dela esta noite.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta",
+      "decision": "Espera do lado de fora com a lamparina e não se mexe pela palavra da Ingrid: espera a ordem do príncipe, só a dele",
+      "uses_knowledge": [
+        "K0451"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Age primeiro: sai da segunda porta descalça, diz à Berta que ela leva o príncipe e o convida para o quarto dela esta noite, se ele quiser",
+      "uses_knowledge": [
+        "K0453",
+        "K0458"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Aconselha uma cadeira ao Darius, não uma cama; manda o filho contar ao rei, a sós, sobre a Vivienne; sangue só diante de testemunha; aprova o recado; hoje não precisa de mais e pede a manhã para o Erik",
+      "uses_knowledge": [
+        "K0355",
+        "K0461"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "fria por fora e acesa por dentro: uma Redbat na porta do filho, e ela sabendo agora",
+        "intentions": [
+          "o filho conta ao rei amanhã, a sós",
+          "dar ao Darius uma cadeira para a linha da Purplebull voltar a valer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0009",
+        "day": 162008,
+        "description": "Erik e Lena com o primo de manhã, como a rainha pediu",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "pc_don",
+            "npc_erik_bluewolf",
+            "npc_lena_bluewolf"
+          ]
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don diz à rainha que recusou a Cordelia porque nem ela queria e foi gentil; que dar ao Darius ou à filha um lugar perto do trono é fácil; que a Vivienne tentou entrar no quarto dele de noite e a Mila impediu; que talvez seja bom dizer ao rei, porque a paciência dele vai se esgotar, e que não é escândalo se são eles que procuram sangue; que disse à Vivienne que o problema dele é só com quem tem problema com ele, a Cassandra. A rainha diz para dar ao Darius uma cadeira e não uma cama, um rei que lhe deva; para o Don contar ao rei, a sós, amanhã; que sangue diante de testemunha é defesa, e sem testemunha é o que a Cassandra disser; que o recado foi bom. Hoje não precisa de mais; amanhã cedo, que ele dê a manhã ao Erik e deixe a Lena falar até o fim",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da ala da rainha, a Berta espera o príncipe com a lamparina erguida, a gola aberta, sem se mexer até ele mandar. A Ingrid sai da segunda porta, descalça e sem o xale, diz à Berta que ela leva o príncipe, e diz baixo a ele que veio a Ars por ele, não para esperar: a segunda porta, esta noite, se ele quiser. A Berta não se mexe e continua olhando para ele",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "A rainha aconselha dar ao Darius uma cadeira, não uma cama; manda o Don contar ao rei da Vivienne amanhã; sangue só diante de testemunha. No corredor, a Berta espera a ordem dele com a lamparina; a Ingrid o convida para o quarto dela esta noite.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_berta",
+      "npc_ingrid"
+    ],
+    "situation": "Corredor da Ala da Rainha, noite do dia 8. A rainha deu boa-noite na sala. Berta, na porta, com a lamparina erguida, espera a ordem do príncipe. Ingrid saiu da segunda porta, descalça, e o convidou para o quarto dela esta noite. A Mila espera na porta de fora da ala, com as chaves. Amanhã cedo, Erik e Lena; o rei, a sós, para ouvir sobre a Vivienne."
+  },
+  "menu": {
+    "options": [
+      "— Berta, pode ir descansar. A Lady Ingrid me leva até a porta.",
+      "Ir com a Ingrid até a segunda porta e ouvir o que ela tem a dizer, longe da sala da rainha.",
+      "Mandar a Berta iluminar o caminho de volta até a Ala do Herdeiro, onde a Mila espera na porta.",
+      "Voltar à Ala do Herdeiro para dormir: amanhã cedo o Erik e a Lena, e o rei, a sós, para ouvir sobre a Vivienne."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, noite\n\nA lenha já virou brasa no meio e chama nas pontas. A sala esquentou de verdade: o cheiro de pó foi embora, e ficou o de cera e de pinho queimando. O dedo da rainha continua sobre a linha da Purplebull.\n\n— Eu recusei porque nem ela mesma queria. Fui gentil com a menina.\n\nIsolde tira o dedo da folha.\n\n— Eu sei que foi. Se não fosse, a copa contaria outra história.\n\n— Se ele quer, ele ou a filha, perto de um trono, isso é fácil.\n\nA rainha olha o filho um instante a mais do que olhou até agora. Não é surpresa. É conta.\n\n— Então dê a ele uma cadeira, não uma cama. — A voz não muda. — O caixa da Coroa o Darius já segura há quinze anos. O que ele não tem é um rei que deva alguma coisa a ele. Deixe que ele pense que você deve, e a linha da Lena volta a valer.\n\nDon apoia o braço na mesa.\n\n— A Vivienne tentou entrar no meu quarto. A Mila impediu e me contou.\n\nAs mãos da rainha param no colo. Ela não diz nada. Os olhos azul-gelo ficam imóveis, do jeito que ficam quando alguém erra um número na frente dela.\n\n— Talvez seja bom dizer ao rei, porque a minha paciência vai se esgotar. E não é escândalo se são eles que ficam procurando derramamento de sangue.\n\nA brasa estala. Ele não para.\n\n— Eu disse à Vivienne que não tenho problema com a casa Redbat. Tenho problema com quem tem problema comigo. No caso, a Cassandra.\n\nIsolde deixa a frase assentar antes de responder.\n\n— Uma Redbat na porta do meu filho, de noite, e eu sabendo agora. — Diz baixo, sem acusar ninguém. — Conte você ao rei. A sós, amanhã. De mim ele ouve a Bluewolf. De você, ouve o filho.\n\nEla se endireita na cadeira.\n\n— E o sangue: se eles vierem com faca, que seja diante de testemunha. Aí é defesa, e a corte inteira viu. Sem testemunha, é o que a Cassandra disser que foi.\n\nUma pausa curta, a primeira em que ela quase sorri.\n\n— O recado foi bom. Agora a Cassandra sabe que a briga é com ela. Só com ela.\n\n— Precisa de algo mais de mim?\n\n— Hoje não. — Ela junta as folhas, ata a fita com dois nós e deixa o maço debaixo da mão. — Amanhã cedo, o Erik. Ele esperou quatro anos para segurar uma espada do seu lado. Dê a manhã a ele, e deixe a Lena falar até o fim.\n\nEla não se levanta para a despedida. Estende a mão outra vez, aperta uma vez, e o solta.\n\n— Boa noite, Don.\n\nA porta abre antes de ele tocar o trinco. Berta está do lado de fora, onde ficou, a lamparina já acesa na mão. A luz de baixo pega o rosto severo pelo queixo e deixa os olhos cinza-claros no escuro, fixos nele. O botão da gola continua solto, e ela não faz menção de fechar. Ela não pergunta nada. Ergue a lamparina na altura do ombro dele e espera, como quem espera uma ordem que só ele pode dar.\n\nO corredor da ala é comprido e mal acendido, com duas velas nas arandelas e o resto no escuro. Pela janela estreita do fundo, lá embaixo na colina, as lanternas vermelhas da rua das casas de prazer de Ars estão acesas, como toda noite, e as carruagens de quem pode pagar sobem e descem devagar. A segunda porta está aberta um palmo, e é dela que a Ingrid sai.\n\nTirou o xale e os sapatos. Vem descalça no tapete, sem fazer barulho, a seda cinza mais escura na luz pouca. O cabelo, que a lareira acendia de vermelho, agora pega o amarelo da lamparina da Berta e brilha só nas pontas. Os ombros estão nus, e o decote vai mais fundo do que estava na sala. O peito vai na frente dela de novo, solto debaixo da seda, e se mexe a cada passo. A mão esquerda, com o único anel que sobrou, segura a porta atrás dela, ainda aberta.\n\n— Berta. — Não olha para a governanta. Olha para ele. — Eu levo o príncipe.\n\nBerta não se mexe. A lamparina continua erguida, a luz firme, e os olhos dela continuam nele, não na Ingrid.\n\nIngrid chega perto o bastante para a voz ficar só entre os dois. O riso baixo vem antes da frase.\n\n— Eu disse que vim a Ars pelo senhor. Não disse que ia esperar. — Ela molha o lábio e não desvia. — É a segunda porta. Esta noite, se o senhor quiser.\n\nLá no fim do corredor, na porta de fora da ala, uma figura alta espera com as chaves na mão, sem entrar: a Mila.\n\n1. — Berta, pode ir descansar. A Lady Ingrid me leva até a porta.\n2. Ir com a Ingrid até a segunda porta e ouvir o que ela tem a dizer, longe da sala da rainha.\n3. Mandar a Berta iluminar o caminho de volta até a Ala do Herdeiro, onde a Mila espera na porta.\n4. Voltar à Ala do Herdeiro para dormir: amanhã cedo o Erik e a Lena, e o rei, a sós, para ouvir sobre a Vivienne.\n5. Outra ação (descreva)",
+  "theme_skip": {},
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 84,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1234,
+    "label": "K450 Primavera 8, 20:34"
+  },
+  "assigned": {
+    "events": [
+      "E000130",
+      "E000131"
+    ],
+    "knowledge": [
+      "K0467",
+      "K0468",
+      "K0469",
+      "K0470",
+      "K0471",
+      "K0472",
+      "K0473"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T05:54:12+00:00",
+  "seal": "eadb019534421eabcd4e8fdd1fd48f0fe433d8ad4f93ec372687699cccd7eddb"
+}

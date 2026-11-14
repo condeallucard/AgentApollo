@@ -1,0 +1,179 @@
+{
+  "turn": "T000091",
+  "session": "S0002",
+  "base_revision": 87,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1282
+  },
+  "player_input": "Opção 2: Segurar a cintura dela e deixá-la marcar o ritmo, sem desviar o olhar.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Don segura a cintura da Ingrid e não desvia o olhar. Ela marca o ritmo, goza de novo e pede a boca no seio, ela em cima."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. Ele segura a cintura e mantém o olhar no rosto, como escolheu. Ela conduz o ritmo, goza de novo e pede a boca no seio da pinta, sem sair de cima e sem que ele desvie. O Sábio cala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Sente as mãos na cintura e o olhar no rosto. Conduz o ritmo que pediu, goza de novo falando no meio, e pede a boca no seio, na pinta, ela em cima, sem que ele desvie.",
+      "uses_knowledge": [
+        "K0485"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "gozou de novo com as mãos na cintura e pediu a boca no seio",
+        "intentions": [
+          "a boca no seio, na pinta, ela em cima marcando o ritmo",
+          "ficar na casa dele sem largar o serviço da rainha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Cala. A luz não forma frase.",
+      "uses_knowledge": [
+        "K0486"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "calado no quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.intimate",
+      "value": "Diz no ouvido o que vai fazer com o mais novo antes de fazer, e faz. Conduz: tira a própria roupa, abre a dele, sobe nele e marca o ritmo. Quer ser olhada inteira e pega por ele, no tempo que a voz dela marca. Goza falando no meio, a frase quebrando. Com as mãos dele na cintura e o olhar no rosto, goza de novo e pede a boca no seio, ela em cima, marcando.",
+      "reason": "o que a mesa mostrou quando as mãos ficaram na cintura"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "As mãos na cintura e o olhar no rosto. Goza assim e quer a boca no seio, na pinta, ela em cima, marcando o ritmo. Ficar na casa dele, sem largar o serviço da rainha.",
+      "reason": "ele segurou a cintura e ela pediu a boca"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don segura a cintura da Ingrid e mantém o olhar no rosto dela. Ela marca o ritmo em cima dele, goza de novo e pede a boca no seio, na pinta, ela ainda em cima, sem que ele desvie.",
+      "witnesses": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don segura a cintura da Ingrid e não desvia o olhar. Ela marca o ritmo, goza de novo e pede a boca no seio, ela em cima.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 18
+  },
+  "scene": {
+    "situation": "Quarto da Ingrid, na Ala da Rainha, noite do dia 8, porta fechada. Os cinco anéis no pires. Ela está em cima dele, as mãos dele na cintura. Goza de novo e pede a boca no seio, na pinta, sem sair de cima e sem que ele desvie. A Mila espera na porta de fora da ala. Amanhã cedo, Erik e Lena.",
+    "last_image": "Ingrid em cima dele, as mãos na cintura, pedindo a boca no seio da pinta, o olhar dele no rosto dela.",
+    "recent": [
+      "Don vai à ala da rainha. A comitiva Bluewolf o recebe: Berta abre a gola, Erik pede para jurar, Lena deixa as listas, Anna deixa o xale cair, Ingrid diz que veio por ele e tira o quarto anel. A rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+      "Don responde à rainha: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas tenta a paz. O Sábio guarda as listas na memória dele. A rainha diz que sangue é o escândalo de que a Cassandra precisa, que ela sai sem votos, e pergunta o que ele dá ao Darius no lugar da Cordelia.",
+      "A rainha aconselha dar ao Darius uma cadeira, não uma cama; manda o Don contar ao rei da Vivienne amanhã; sangue só diante de testemunha. No corredor, a Berta espera a ordem dele com a lamparina; a Ingrid o convida para o quarto dela esta noite.",
+      "Don agradece à Berta e vai à porta da Ingrid. Ela conta o casamento sem olhar e a dívida com a rainha, diz que o quer na cama esta noite e um lugar na casa dele, sem título nem dote, e que vem até ele sem largar o serviço da rainha. O vínculo dela sobe a afinidade. O último anel espera a resposta.",
+      "No quarto da Ingrid, ela diz que o olhar dele pesou depois de vinte anos sem ser olhada, que sente fome e vontade de ficar. Ele diz que a casa é aberta para quem é carinhosa. Ela tira o último anel e pede para conduzir a noite.",
+      "Ingrid conduz a noite: diz o que guardou, despe os dois, sobe nele, goza e pede que ele a pegue.",
+      "Don segura a cintura dela e não desvia o olhar. Ela marca o ritmo, goza de novo e pede a boca no seio, ela em cima."
+    ],
+    "time_label": "noite"
+  },
+  "menu": {
+    "options": [
+      "— A boca no peito. Você marca. Eu não desvio.",
+      "Baixar a boca na pinta e deixar o quadril dela seguir.",
+      "Meter no tempo que a voz dela marcar, as mãos ainda na cintura.",
+      "Deitá-la de costas e pegá-la por cima, no tempo que ela disser."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_ingrid",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, noite · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (amanhã, manhã)\n\nA cera escorre no pires e esfria em volta dos anéis. A porta não se mexe. Ela permanece em cima dele, o joelho fundo no colchão, a respiração ainda curta.\n\nAs duas mãos fecham na cintura. O olhar fica no rosto dela.\n\nIngrid vê onde o olho está. Ri com a garganta, curto, e pousa as próprias mãos sobre as dele, sem tirá-las dali.\n\n— Ficam. As duas. E o olho neste rosto.\n\nEla usa o apoio para descer de novo. Devagar na subida. Fundo na descida, até o ventre encostar e a cabeceira bater uma vez na parede. O colchão cede mais do que o peso dela sozinha cederia. As coxas grossas apertam a dele para o compasso não abrir. A pele morena-clara está quente. No quadril direito, o sinal castanho fica sob o polegar dele. O ventre, macio e redondo, cola no dele a cada fundo. Os pelos castanho-avermelhados, curtos, aparados, estão molhados. Os seios pesados balançam na frente do rosto que ele não deixa. A pinta castanho-escura cruza entre os dois quando ela se inclina. O bico, grosso e comprido, cor de chocolate claro, roça o peito dele. A aréola, caramelo escuro, franze junto, e ela puxa o ar pela boca, de tão sensível. Por baixo, a pele clara não tem marca. O peito e o ventre, definidos, esquentam. Pouco pelo, negro, no corpo. Ele segue ereto, longo. A glande larga passa. Os dedos tentam a volta. A palma, na base, não fecha.\n\nJunto ao ombro, a luz azul-pálida não forma palavra.\n\n— Devagar. — A voz grave não sobe. — Agora fundo. De novo. Eu marco. O senhor segura.\n\nEla repete o tempo que escolheu. Três descidas longas. Uma curta, em que a glande larga quase sai e ela volta a sentar, molhada. As mãos dele não escorregam na cintura. Ela empurra contra esse apoio e o ritmo continua sendo o dela. O clitóris incha ao toque de cada volta. Os lábios da vulva, cheios, mais escuros que a pele, ficam abertos, molhada em volta dele.\n\n— Eu queria isto. A cintura presa. O olho no meu. Um mais novo me segurando enquanto eu...\n\nA frase parte no meio. O quadril perde a conta e bate mais fundo, duas vezes, sem a voz mandar. A coxa treme. O ventre puxa e solta. Ela molha a pele dos dois e o som fica entre a cama e a porta. Quando passa, não desce de cima. O riso volta no fim do fôlego, baixo. Os olhos de mel conferem o rosto dele.\n\n— A boca agora. No seio. Na pinta. Eu fico em cima e marco. O senhor não desvia.\n\n💗 Ingrid, pela vontade dela: usa as mãos na cintura, marca o tempo, goza de novo e pede a boca no seio, ela ainda em cima.\n\n1. — A boca no peito. Você marca. Eu não desvio.\n2. Baixar a boca na pinta e deixar o quadril dela seguir.\n3. Meter no tempo que a voz dela marcar, as mãos ainda na cintura.\n4. Deitá-la de costas e pegá-la por cima, no tempo que ela disser.\n5. Outra ação (descreva)",
+  "exposed": "npc_ingrid,pc_don",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 25 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 88,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1300,
+    "label": "K450 Primavera 8, 21:40"
+  },
+  "assigned": {
+    "events": [
+      "E000136"
+    ],
+    "knowledge": [
+      "K0487",
+      "K0488",
+      "K0489"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T14:56:47+00:00",
+  "seal": "14ab42ea2f119bc2c7d866cffc7e2488057ae3676ff3a440159ab10713a459fd"
+}

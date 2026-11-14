@@ -1,0 +1,106 @@
+{
+  "turn": "T000104",
+  "session": "S0002",
+  "base_revision": 100,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Dev: o TR do Deus Exterior sem rosto entrou com id repetido (TR0002); vira TR0004",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Corrige o id da regra de mesa do T000103: TR0002 já era a poligamia; o Deus Exterior sem rosto vira TR0004"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção de mesa; o texto da regra não muda",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "match": {
+        "turn": "T000103"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0004",
+        "scope": "mundo",
+        "turn": "T000103",
+        "text": "O Deus Exterior que reencarnou o Don não tem rosto: não aparece, não fala e não dá bênção. O Grande Sábio é só a habilidade que nasceu com a alma do Don, sem agenda própria (decisão do autor de 13/11)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.background",
+      "value": "A habilidade suprema que nasceu na alma do Don no primeiro choro, quando o Deus Exterior sem rosto o reencarnou (TR0004); não é deus nem tem agenda própria: analisa, calcula e trabalha pelo Don"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "patron": {
+      "id": "npc_grande_sabio",
+      "name": "Grande Sábio",
+      "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "why_this_soul": "nenhuma: o Grande Sábio é a habilidade que nasceu com a alma do Don; o Deus Exterior que o reencarnou não tem rosto (TR0004)",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "análise, cálculo e conselho o tempo todo, sem esperar pedido; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio, não ele; TR0001); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado, até o objetivo acabar ou o Don retomar",
+      "revealed_to": [],
+      "gift": "grande_sabio",
+      "refusal_words": [
+        "Negativo",
+        "espera o marco"
+      ]
+    }
+  },
+  "revision_after": 101,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T01:07:01+00:00",
+  "seal": "efa7c4b51056dcb3c5b2e123e7aefd06a6f9028d299a230541565c642d3621c5"
+}

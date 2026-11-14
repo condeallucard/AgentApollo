@@ -1,0 +1,204 @@
+{
+  "turn": "T000088",
+  "session": "S0002",
+  "base_revision": 84,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1234
+  },
+  "player_input": "Opção 2: Ir com a Ingrid até a segunda porta e ouvir o que ela tem a dizer, longe da sala da rainha.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don agradece à Berta e vai com a Ingrid até a segunda porta para ouvir o que ela tem a dizer"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A Berta deixa a lamparina na arandela e vai. A Ingrid, na porta do quarto, diz tudo de uma vez: o casamento sem olhar, a dívida com a rainha, a Voz, e o que quer: ele na cama dela esta noite e um lugar na casa dele, sem título nem dote, sem deixar o serviço da rainha pela porta da frente. Põe o quarto anel no pires e espera a resposta para tirar o último.",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta",
+      "decision": "Recebe o obrigado no lugar da ordem, deixa a lamparina na arandela para ele e vai sem fechar a gola",
+      "uses_knowledge": [
+        "K0451"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "o obrigado no lugar da ordem: serviu mesmo assim, e a gola ficou aberta",
+        "intentions": [
+          "cuidar da ala da rainha amanhã cedo",
+          "esperar a primeira ordem dele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Diz de uma vez tudo o que é e o que quer: a cama dele esta noite, um lugar na casa dele, sem título nem dote, sem deixar o serviço da rainha; deixa o último anel para a resposta dele",
+      "uses_knowledge": [
+        "K0453",
+        "K0458"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "decidida e nua de charada, o coração alto",
+        "intentions": [
+          "o príncipe responder esta noite",
+          "tirar o último anel quando ele responder"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_ingrid",
+      "op": "inc",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "contou a ferida e o que quer, a sós"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000088",
+        "change": 1,
+        "why": "a sós na porta, contou o casamento com um homem que nunca a olhou e disse tudo o que quer dele: a vulnerabilidade sobe de conhecido a afinidade"
+      },
+      "reason": "a cena mexe no vínculo"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O príncipe na cama dela esta noite e um lugar na casa dele, sem título nem dote, sem largar o serviço da rainha; o último anel sai quando ele responder",
+      "reason": "o que ela disse na porta"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_darius_purplebull",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que o Darius ponha de novo a Purplebull do lado do filho, por uma cadeira perto do trono e não pela cama da Cordelia",
+        "wound": "",
+        "history": []
+      },
+      "reason": "revisão de pontas soltas: a rainha cita o Darius sem laço gravado (T000087)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don agradece à Berta; ela pendura a lamparina na arandela, dá boa-noite e vai pelo corredor de serviço, a gola aberta",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_ingrid"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na porta do quarto dela, a Ingrid conta ao Don que casou aos dezesseis com o Harl, da idade do pai dela, que nunca a olhou; que a rainha a tirou do luto e ela deve isso a ela; que veio a Ars por ele depois da Voz. Diz que o quer na cama dela esta noite e não só esta, que quer ficar na casa dele, sabendo que não é a única, sem pedir título, dote nem nome; e que não deixa o serviço da rainha pela porta da frente: ela vem até ele. Põe o quarto anel de luto no pires e diz que tira o último quando ele responder",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don agradece à Berta e vai à porta da Ingrid. Ela conta o casamento sem olhar e a dívida com a rainha, diz que o quer na cama esta noite e um lugar na casa dele, sem título nem dote, e que vem até ele sem largar o serviço da rainha. O vínculo dela sobe a afinidade. O último anel espera a resposta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Porta do quarto da Ingrid, na Ala da Rainha, noite do dia 8. A Ingrid disse tudo: quer o príncipe na cama dela esta noite e um lugar na casa dele, sem largar o serviço da rainha. Quatro anéis no pires; o último sai quando ele responder. Ela espera no vão da porta. A Berta foi dormir; a Mila espera na porta de fora da ala. Amanhã cedo, Erik e Lena.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Entra. — E fechar a porta com a Ingrid do lado de dentro.",
+      "Perguntar à Ingrid como foi a vida no castelo do Harl e o que fez nos dois anos ao lado da rainha, antes de responder.",
+      "Dizer à Ingrid que a casa dele recebe quem quer ficar, e combinar como ela vem até ele sem deixar o serviço da rainha.",
+      "Dar boa-noite na porta e voltar à Ala do Herdeiro, onde a Mila espera; o convite da Ingrid fica de pé."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, noite · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (amanhã, manhã)\n\n— Obrigado, Berta.\n\nA governanta fica um instante parada, a lamparina ainda no alto, como se a palavra não fosse a que ela esperava e servisse mesmo assim. Depois abaixa a luz.\n\n— Boa noite, Alteza. — Mais lenta do que diz qualquer coisa às criadas.\n\nEla pendura a lamparina no gancho da arandela, para ele não andar no escuro, e vai pelo corredor de serviço sem olhar para trás. A mão não sobe à gola. O botão fica aberto até ela dobrar a esquina.\n\nIngrid não espera. Vai na frente, descalça, a seda roçando no tapete, e para na segunda porta com a mão no batente.\n\nO quarto é pequeno e quente. Uma vela na mesa de cabeceira, um baú de viagem ainda meio aberto, com o pano de luto dobrado por cima, a cama já aberta. Sobre a mesa, num pires de estanho, três anéis finos de ferro escuro, um ao lado do outro. Ela não entra. Fica no vão da porta, de lado, a luz da vela nas costas e a da lamparina no rosto, e o vermelho do cabelo divide a sombra ao meio.\n\n— Eu vou dizer tudo de uma vez, Alteza. Não vim aqui fazer charada.\n\nEla abre a mão. O anel que tirou na sala está ali, quente da palma.\n\n— Casei aos dezesseis com o Harl. Ele tinha a idade do meu pai. Vinte anos naquela casa, e ele nunca me olhou. Nem uma vez, como o senhor olhou para mim na sala. — Diz sem pena de si, como quem conta o tempo que fez. — Ele morreu há dois anos. A rainha me tirou do luto e me pôs do lado dela. Eu devo isso a ela.\n\nPerto do ombro esquerdo dele, o hexágono gira devagar.\n\n«Confirmado: sem mentira.»\n\n— Aí veio a Voz. E as histórias. — Um riso curto, grave, quase para dentro. — Eu passei dois anos pensando num rapaz que eu nunca tinha visto. Vim a Ars sabendo o que eu queria.\n\nEla põe o anel no pires, ao lado dos outros três. O ferro bate baixinho no estanho.\n\n— Eu quero o senhor na minha cama. Esta noite. — Os olhos cor de mel não fogem. — E não só esta. Quero ficar na sua casa.\n\n🤝 Ingrid: conhecido → afinidade\n\nEla deixa um passo de distância entre os dois, de propósito.\n\n— Sei que não sou a única que o senhor vai ter. Não quero ser. Não peço título, nem dote, nem nome. — A mão vai ao batente outra vez. — Só uma coisa: a rainha não me vê deixar o serviço dela pela porta da frente. Eu não largo quem me tirou do luto. Eu venho até o senhor.\n\nEla levanta a mão esquerda, onde sobra um anel só.\n\n— Esse eu tiro quando o senhor responder. Seja o que for.\n\nE espera, de lado no vão da porta, a vela atrás dela, sem entrar e sem fechar.\n\nNo fim do corredor, a Mila continua na porta de fora da ala, as chaves quietas na mão. Viu para onde ele foi. Não saiu do lugar.\n\n1. — Entra. — E fechar a porta com a Ingrid do lado de dentro.\n2. Perguntar à Ingrid como foi a vida no castelo do Harl e o que fez nos dois anos ao lado da rainha, antes de responder.\n3. Dizer à Ingrid que a casa dele recebe quem quer ficar, e combinar como ela vem até ele sem deixar o serviço da rainha.\n4. Dar boa-noite na porta e voltar à Ala do Herdeiro, onde a Mila espera; o convite da Ingrid fica de pé.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "conversa a sós na porta de um quarto, à noite; ninguém que carrega a febre está aqui"
+  },
+  "revision_after": 85,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1244,
+    "label": "K450 Primavera 8, 20:44"
+  },
+  "assigned": {
+    "events": [
+      "E000132",
+      "E000133"
+    ],
+    "knowledge": [
+      "K0474",
+      "K0475",
+      "K0476",
+      "K0477",
+      "K0478",
+      "K0479",
+      "K0480"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T06:23:45+00:00",
+  "seal": "86e3f6687daa64dac9023f474d458c296661bc1aecb2f1e80c6dfa18079ae9c4"
+}

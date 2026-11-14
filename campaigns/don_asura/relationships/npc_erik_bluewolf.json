@@ -9,7 +9,22 @@
       "wants": "Ser o cavaleiro dele, jurado diante da corte",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o primo veio de manhã, como a rainha pediu; o juramento ainda espera a resposta"
+        },
+        {
+          "turn": "T000097",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o primo marcou o treino para hoje, como ele pediu; falta o juramento"
+        }
+      ]
     },
     {
       "to": "npc_roland_bluewolf",

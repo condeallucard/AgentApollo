@@ -1022,6 +1022,86 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Mila espera na porta de fora da ala da rainha. Acompanha Don até o quarto da ala do herdeiro. Ele dorme. De manhã ela está no quarto, diz que ficou, que o quarto é dele e que fica se ele mandar enquanto se veste, e que Erik e Lena estão para esta manhã e a ala ficou quieta.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000139",
+      "confidence": "high",
+      "id": "K0497",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000093"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, de manhã, Don dá um beijo na boca de Mila e agradece por ela o ter acordado. Ela devolve o beijo no meio da boca e se demora, a mão no botão aberto da gola; diz baixinho que acordar o senhor é dela, e que o quarto continua. Entrega a camisa que passou, abotoa o punho dele e o acompanha até a porta da Ala da Rainha, onde fica do lado de fora.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000143",
+      "confidence": "high",
+      "id": "K0501",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Nos aposentos da consorte, a Cassandra está a sós com a Vivienne, perguntando o que o herdeiro viu, quando a Mila chega com o recado: o rei chama a Lady Vivienne ao gabinete, agora. Cassandra não se levanta nem vem junto. Diante da Mila, diz à sobrinha: 'Diga ao rei a verdade, querida: que você foi ver o primo porque quis.'",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0533",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Don sai do gabinete do rei deixando a aura vazar por um instante, da porta do gabinete até o fim do corredor da ala do rei. Os criados do corredor caem de joelhos ou se encostam na parede sem conseguir andar; o guarda da porta do gabinete larga a alabarda, que bate na pedra; os cães do pátio de baixo latem e fogem; os pombos do parapeito levantam todos de uma vez. No gabinete, o rei sente a pressão passar por cima da mesa. Na antessala, a Mila fica colada à parede, sem ar. A Vivienne recua um passo sem querer, as pernas falhando, e volta a segurar o braço dele. Depois a aura some, e o corredor volta a respirar. Sensores de mana num raio de quilômetros sabem, por esse instante, onde o herdeiro está.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0545",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000101"
+      }
     }
   ]
 }

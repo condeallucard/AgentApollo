@@ -25,6 +25,16 @@
           "change": 0,
           "why": "vem à sala dizer que a água está quente; o vínculo fica"
         }
+      ],
+      "intimate": [
+        {
+          "turn": "T000011",
+          "line": "No banho trancado, se deu a ele, a primeira vez desde que o soldado morreu"
+        },
+        {
+          "turn": "T000029",
+          "line": "No banho depois do baile, mandou a vez e pediu amanhã"
+        }
       ]
     }
   ]

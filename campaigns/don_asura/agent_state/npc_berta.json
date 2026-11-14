@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "Pôr a ala da rainha em ordem e passar onde ele passa"
+    "cuidar da ala da rainha amanhã cedo",
+    "esperar a primeira ordem dele"
   ],
-  "mood": "as chaves da casa da rainha, Ars nova",
+  "mood": "o obrigado no lugar da ordem: serviu mesmo assim, e a gola ficou aberta",
   "trajectory": {
     "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
     "evita": "que as criadas a vejam fraca",
@@ -28,5 +29,13 @@
     "day": 162008
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000088",
+  "wants_checked": 162007,
+  "last_decision": {
+    "turn": "T000088",
+    "decision": "Recebe o obrigado no lugar da ordem, deixa a lamparina na arandela para ele e vai sem fechar a gola",
+    "uses_knowledge": [
+      "K0451"
+    ]
+  }
 }

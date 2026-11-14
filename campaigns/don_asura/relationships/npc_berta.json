@@ -19,7 +19,15 @@
       "wants": "Que ele mande nela",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele agradeceu no lugar da ordem; ela ainda espera a primeira ordem"
+        }
+      ]
     }
   ]
 }

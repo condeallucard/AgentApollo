@@ -1,0 +1,326 @@
+{
+  "turn": "T000101",
+  "session": "S0002",
+  "base_revision": 97,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 567
+  },
+  "player_input": "Andar pra fora com aura vazando por um instante, e ir ao treino com Erik à tarde. — Isso é para ver se o Rei ficar sem fazer nada mesmo.",
+  "intent": {
+    "type": "social.intimidar",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don sai do gabinete com a aura vazando por um instante e vai ao treino com o Erik à tarde."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: pressão de mana solta (combat.json#mana_pressure), todos 3+ ranks abaixo: os criados param, o guarda larga a alabarda, os animais fogem; custo: sensores de mana sabem onde ele está. O rei não manda ninguém atrás dele e chama a Cassandra ao gabinete antes do meio-dia; diz a ela que a sobrinha falou e que só a paciência do filho a separa da cova. Ela não nega nem confirma e sai. À tarde, nos jardins, o Erik conta que viu a consorte entre dois guardas do rei e pede a espada primeiro. A Vivienne vai junto e assiste da mureta; a Mila volta para a ala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Colada à parede da antessala quando a aura passa, sem ar, e não é só medo: é a ordem dele no corpo inteiro, a que ela obedece antes de ouvir. Quando passa, solta o ar devagar, os olhos verde-escuros nele, a mão no botão aberto da gola sem fechá-lo, e diz baixinho que a ala estará pronta para ele e para quem ele levar. Volta à ala para pô-la em ordem.",
+      "uses_knowledge": [
+        "K0533",
+        "K0386"
+      ],
+      "motive": [
+        "G2",
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "sentiu a aura dele na antessala; a ala pronta para ele e para quem ele levar",
+        "intentions": [
+          "pôr a ala em ordem para o príncipe e para quem ele levar",
+          "contar a ele o que a consorte disse à sobrinha na porta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Recua um passo quando a aura passa, as pernas falhando, a mão solta do braço dele por um instante. Depois volta, agarra o braço de novo com mais força do que antes, ri rouca e diz baixo que ele faça de novo, quando ela estiver deitada. Vai atrás dele até os jardins em terraço e fica na mureta para ver o treino.",
+      "uses_knowledge": [
+        "K0541"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "sentiu a aura dele e quer mais; foi atrás dele aos jardins",
+        "intentions": [
+          "ir aonde o príncipe for",
+          "chegar à cama dele sem a tia no meio"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Sente a aura do filho passar por cima da mesa e ouve a alabarda do guarda cair no corredor. Não manda ninguém atrás dele. Entende o recado: o filho mostrou o que pode, sem sangue. Quem perde mais se ele agir é a casa inteira, e a consorte primeiro. Muda o tempo dele: manda a guarda da porta buscar a Cassandra ao gabinete, hoje, antes do meio-dia.",
+      "uses_knowledge": [
+        "K0540",
+        "K0137",
+        "K0536"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho mostrou o que pode no corredor dele; o tempo do rei acabou de encurtar",
+        "intentions": [
+          "dizer à Cassandra, a sós, o que a sobrinha disse e o que a paciência do filho segura",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Chamada pelo rei depois da aura do herdeiro. Ouve que a sobrinha falou, que a moça não volta e que só a paciência do herdeiro a separa da cova. Não dá prova da mão: nem nega nem confirma, chama a sobrinha de menina apaixonada que diz o que o príncipe quer ouvir. Sai sem pedir nada. A sobrinha não serve mais; a falha do herdeiro ela procura por outra mão, e agora sabe que o tempo dela é curto.",
+      "uses_knowledge": [
+        "K0531",
+        "K0376",
+        "K0364"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "a sobrinha largou o anzol diante do rei; o herdeiro mostrou a mão no corredor; o tempo dela encurtou",
+        "intentions": [
+          "achar a falha do herdeiro por outra mão, antes do verão",
+          "não dar ao herdeiro nem ao rei prova da mão",
+          "a sobrinha não serve mais"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Chega aos jardins com a espada longa na cintura e o sorriso antes da frase. Conta ao primo o que viu na galeria: a consorte entre dois guardas do rei, a caminho do gabinete, de rosto fechado. Olha a Vivienne na mureta, não pergunta. Diz que primeiro a espada; o juramento, quando o primo quiser, diante da corte.",
+      "uses_knowledge": [
+        "K0514"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o treino com o primo, enfim; e a consorte entre os guardas do rei",
+        "intentions": [
+          "treinar com o primo agora",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo, ao sair do gabinete: informa que a liberação foi curta, mas que sensores de mana num raio de quilômetros a registraram, e que a Igreja de Milis em Ars tem quem sinta isso. No jardim, lê o Erik: verdade no que conta.",
+      "uses_knowledge": [
+        "K0539"
+      ],
+      "agent_state": {
+        "mood": "a aura medida, o primo lido",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele faz"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Quando o herdeiro saiu do gabinete do rei, o corredor da ala do rei inteiro parou: os criados de joelhos, o guarda da porta largou a alabarda e os cães do pátio fugiram, e ninguém viu ele levantar a mão.",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "encounter",
+      "summary": "Don sai do gabinete do rei deixando a aura vazar por um instante, da porta do gabinete até o fim do corredor da ala do rei. Os criados do corredor caem de joelhos ou se encostam na parede sem conseguir andar; o guarda da porta do gabinete larga a alabarda, que bate na pedra; os cães do pátio de baixo latem e fogem; os pombos do parapeito levantam todos de uma vez. No gabinete, o rei sente a pressão passar por cima da mesa. Na antessala, a Mila fica colada à parede, sem ar. A Vivienne recua um passo sem querer, as pernas falhando, e volta a segurar o braço dele. Depois a aura some, e o corredor volta a respirar. Sensores de mana num raio de quilômetros sabem, por esse instante, onde o herdeiro está.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "A guarda da porta do rei leva a Consorte Cassandra pela galeria até o gabinete. O Erik, saindo da ala da rainha no fim da manhã, a vê passar entre os dois guardas, de rosto fechado.",
+      "witnesses": [
+        "npc_cassandra_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No gabinete, a sós, o rei diz à Cassandra que a sobrinha esteve diante dele e disse que a tia a mandou duas vezes à cama do herdeiro; que a moça não volta aos aposentos dela; e que entre a consorte e a cova, hoje, está só a paciência do filho, que ele acabou de ver no corredor. A Cassandra não nega e não confirma: diz que a sobrinha é uma menina apaixonada que diz o que o príncipe quer ouvir, e que o rei faz bem em guardar a paciência do filho. Sai sem pedir nada.",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "À tarde, nos jardins em terraço do palácio, o Erik chega com a espada longa e encontra o Don. Conta, antes de qualquer coisa, que viu a consorte passar pela galeria entre dois guardas do rei, a caminho do gabinete. Depois diz que primeiro a espada; o juramento, quando o primo quiser. A Vivienne fica na mureta para assistir.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_erik_bluewolf",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_erik_bluewolf",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don sai do gabinete com a aura vazando: o corredor da ala do rei para, o guarda larga a alabarda, os cães fogem. O rei chama a Cassandra antes do meio-dia e lhe diz que a sobrinha falou e que só a paciência do herdeiro a separa da cova; ela não nega nem confirma. À tarde, nos jardins em terraço, o Erik conta ao Don que viu a consorte entre dois guardas do rei e pede a espada primeiro. A Vivienne assiste da mureta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 273
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_erik_bluewolf",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Tarde do dia 9, jardins em terraço do Palácio de Prata. O Erik, de espada longa, pronto para o treino; o juramento, depois. A Vivienne na mureta. O rei chamou a Cassandra ao gabinete antes do meio-dia; o Erik a viu passar entre dois guardas. A Mila arruma a ala.",
+    "last_image": "O Erik de espada longa na mão, a ponta baixa na grama, o sorriso largo; atrás dele, a Vivienne sentada na mureta, de pernas cruzadas pela fenda da saia."
+  },
+  "menu": {
+    "options": [
+      "Lutar com o Erik de mãos nuas, sem tirar a espada, e deixar o primo vir com tudo.",
+      "Desembainhar e mostrar ao Erik a esgrima fina do Deus-Norte, uma finta de cada vez, até ele acompanhar.",
+      "Perguntar ao Erik o rosto exato da consorte entre os guardas, e quem mais estava na galeria.",
+      "Treinar com o Erik e mandar a Vivienne sair da mureta e ficar do lado dele, onde a corte toda vê de onde ela agora é.",
+      "Parar o treino antes de começar e ir ao gabinete do rei saber o que ele disse à Cassandra."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, tarde · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nDon se vira para a porta sem mais palavra. Na soleira, solta a aura.\n\nNão toda. Uma fresta, só o que vaza de uma represa quando alguém afrouxa a comporta. Basta.\n\nO ar do gabinete pesa de uma vez, como água. Atrás dele, o pêndulo continua batendo, mas as cartas da mesa de carvalho tremem nas bordas, e o rei Aldric fecha a mão da cicatriz em cima delas.\n\nNa antessala, a Mila está colada à parede, as costas na pedra, a boca entreaberta sem ar.\n\nNo corredor, o guarda da porta do gabinete larga a alabarda. Ela bate na pedra com um estrondo que corre a ala inteira. Duas criadas que vinham com uma bacia caem de joelhos onde estão, e a água se espalha nas lajes. Um pajem se encosta na tapeçaria e escorrega por ela até o chão, de olhos abertos. Lá embaixo, no pátio, os cães do canil latem uma vez e fogem ganindo para o fundo da cocheira. Os pombos do parapeito sobem todos juntos, num estalo de asas.\n\nAo lado de Don, a Vivienne recua um passo sem querer. As pernas falham, e a mão solta do braço dele.\n\nDon chega ao fim do corredor e fecha a comporta.\n\nA aura some. O corredor volta a respirar, aos poucos e com barulho: alguém tosse, alguém chora baixinho, o guarda se abaixa para pegar a alabarda e não consegue fechar a mão no cabo na primeira vez.\n\n🧠 Informe: a liberação foi curta, mas sensores de mana num raio de quilômetros a registraram. A Igreja de Milis em Ars tem quem sinta isso. Durante aquele instante, eles souberam onde o senhor estava.\n\n💗 Mila: na antessala, quando a pressão passa, ela solta o ar devagar. Não é só medo. Os olhos verde-escuros estão nele, e a mão sobe ao botão aberto da gola e não o fecha.\n\n— A ala estará pronta, Alteza — diz ela, baixinho, meio tom abaixo. — Para o senhor e para quem o senhor levar.\n\nE vai, exata, na direção da ala do herdeiro.\n\n💗 Vivienne: volta e agarra o braço dele de novo, com mais força do que antes. O riso sai rouco, baixo, junto da orelha dele.\n\n— Faça de novo — diz ela. — Quando eu estiver deitada.\n\nO resto da manhã passa. A copa já tem o que contar antes do almoço: os criados de joelhos, a alabarda no chão, e ninguém viu o herdeiro erguer a mão.\n\nÀ tarde, os jardins em terraço descem em degraus de grama e buxo aparado até a balaustrada branca, com Ars inteira lá embaixo, os telhados ao sol. A Vivienne se senta na mureta do terraço de cima, de pernas cruzadas pela fenda da saia verde, as sapatilhas de dança balançando no ar.\n\nO Erik chega pela escada do terraço, de dois em dois degraus. Traz a espada longa na cintura, o cabelo loiro-prateado arrepiado de sempre e o sorriso largo antes da frase. Mas a primeira coisa que diz não é sobre a espada.\n\n— Primo. Vi a consorte no fim da manhã, na galeria, saindo da ala da rainha. — A voz sai alta demais para um jardim, como sempre. — Ia entre dois guardas da porta do rei. Para o gabinete. De rosto fechado.\n\nOs olhos azul-gelo passam pela Vivienne na mureta, demoram meio segundo e voltam ao primo. Ele não pergunta.\n\n🧠 Análise concluída: verdade. Ele não sabe o que foi dito no gabinete.\n\nO Erik tira a espada e deixa a ponta baixa na grama.\n\n— Primeiro a espada. — O sorriso volta inteiro. — O juramento, quando o senhor quiser, diante da corte.\n\n1. Lutar com o Erik de mãos nuas, sem tirar a espada, e deixar o primo vir com tudo.\n2. Desembainhar e mostrar ao Erik a esgrima fina do Deus-Norte, uma finta de cada vez, até ele acompanhar.\n3. Perguntar ao Erik o rosto exato da consorte entre os guardas, e quem mais estava na galeria.\n4. Treinar com o Erik e mandar a Vivienne sair da mureta e ficar do lado dele, onde a corte toda vê de onde ela agora é.\n5. Parar o treino antes de começar e ir ao gabinete do rei saber o que ele disse à Cassandra.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "slavery": "a cena é a ala do rei, a galeria e os jardins em terraço; quem carrega o tema é o quadro de giz da copa da Ala do Herdeiro, por onde o Don não passa neste turno"
+  },
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [
+      "📅 venceu, com o PC no lugar: Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0011 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0024 «…Há, no quarto da Ala do Herdeiro agora, a gangue que cobra proteção das bancas e põe fog…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 98,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000155",
+      "E000156",
+      "E000157",
+      "E000158"
+    ],
+    "knowledge": [
+      "K0542",
+      "K0543",
+      "K0544",
+      "K0545",
+      "K0546",
+      "K0547",
+      "K0548",
+      "K0549",
+      "K0550",
+      "K0551",
+      "K0552",
+      "K0553",
+      "K0554",
+      "K0555"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0008"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T20:47:50+00:00",
+  "seal": "d2227c179f316070fbd0fff7edbf66f35f9a9fa962545d1764a707fa2cbc95eb"
+}

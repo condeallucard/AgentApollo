@@ -21,12 +21,14 @@
   "next_initiative": {
     "day": 162009
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000083",
-    "decision": "Chega com a rainha, vestida para ser vista, e fica na ala dela. Não vai ao quarto do príncipe.",
-    "uses_knowledge": []
+    "turn": "T000085",
+    "decision": "Passa na frente do príncipe e deixa o xale cair perto da bota dele, esperando que ele veja, não que pegue",
+    "uses_knowledge": [
+      "K0444"
+    ]
   },
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000085"
 }

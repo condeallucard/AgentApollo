@@ -25,6 +25,67 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0451",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "No corredor da ala da rainha, a Berta espera o príncipe com a lamparina erguida, a gola aberta, sem se mexer até ele mandar. A Ingrid sai da segunda porta, descalça e sem o xale, diz à Berta que ela leva o príncipe, e diz baixo a ele que veio a Ars por ele, não para esperar: a segunda porta, esta noite, se ele quiser. A Berta não se mexe e continua olhando para ele",
+      "about": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000131",
+      "confidence": "high",
+      "id": "K0473",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000087"
+      }
+    },
+    {
+      "belief": "Don agradece à Berta; ela pendura a lamparina na arandela, dá boa-noite e vai pelo corredor de serviço, a gola aberta",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000132",
+      "confidence": "high",
+      "id": "K0477",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000088"
+      }
     }
   ]
 }

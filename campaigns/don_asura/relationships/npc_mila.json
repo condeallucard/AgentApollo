@@ -26,6 +26,20 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: a cena do dia 7 na ala, já vista nas cenas de depois"
+        },
+        {
+          "turn": "T000086",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "cuidou da ala e do chamado como ele quer da casa; o quarto continua dito por ela, ainda sem resposta dele"
+        },
+        {
+          "turn": "T000096",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o beijo na boca de manhã, sem promessa; ela já quer tudo dele, e a afinidade fica"
         }
       ],
       "intimate": [

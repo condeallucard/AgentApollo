@@ -314,6 +314,48 @@
         "loc_palacio_de_prata",
         "loc_ars"
       ]
+    },
+    {
+      "id": "R0008",
+      "about_event": "E000155",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Quando o herdeiro saiu do gabinete do rei, o corredor da ala do rei inteiro parou: os criados de joelhos, o guarda da porta largou a alabarda e os cães do pátio fugiram, e ninguém viu ele levantar a mão.",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162008,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162009
+        },
+        {
+          "to": "loc_ars",
+          "day": 162009
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162028
+        },
+        {
+          "to": "loc_asura",
+          "day": 162053
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162188
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162013
+        },
+        {
+          "to": "loc_roa",
+          "day": 162021
+        }
+      ],
+      "delivered": []
     }
   ]
 }

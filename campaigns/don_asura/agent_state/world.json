@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162007,
-    "minute": 587
+    "day": 162008,
+    "minute": 420
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 6,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -141,19 +141,70 @@
       },
       "at": "entardecer",
       "fulfilled_by": "E000110"
+    },
+    {
+      "id": "SCH0009",
+      "day": 162008,
+      "description": "Erik e Lena com o primo de manhã, como a rainha pediu",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "pc_don",
+          "npc_erik_bluewolf",
+          "npc_lena_bluewolf"
+        ]
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0010",
+      "day": 162011,
+      "description": "O cavaleiro de Roland entrega à rainha a carta: as espadas da fronteira não saem ainda",
+      "status": "cancelled",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_rainha",
+        "actors": [
+          "npc_roland_bluewolf",
+          "npc_rainha_isolde"
+        ],
+        "importance": 4
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0011",
+      "day": 162008,
+      "description": "Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado",
+      "status": "due",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "pc_don",
+          "npc_erik_bluewolf"
+        ],
+        "importance": 4
+      },
+      "at": "tarde",
+      "agenda": true,
+      "reminder": true
     }
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 5,
-    "violence": 10,
-    "tragedy": 17,
-    "desire_price": 18,
-    "poverty": 14,
-    "crime": 4,
-    "prejudice": 8,
-    "sickness": 17,
-    "ecchi": 0
+    "slavery": 15,
+    "violence": 1,
+    "tragedy": 12,
+    "desire_price": 34,
+    "poverty": 10,
+    "crime": 20,
+    "prejudice": 24,
+    "sickness": 11,
+    "ecchi": 8
   },
   "theme_skips": {
     "violence": 0,
@@ -164,7 +215,7 @@
     "poverty": 0,
     "crime": 0,
     "sickness": 0,
-    "slavery": 0
+    "slavery": 1
   },
   "theme_clear": {},
   "theme_due": [],

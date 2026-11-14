@@ -1,0 +1,248 @@
+{
+  "turn": "T000097",
+  "session": "S0002",
+  "base_revision": 93,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 495
+  },
+  "player_input": "Opção 1: Contar ao rei tudo da Vivienne: a noite na porta, a Mila, o recado à Cassandra.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don conta ao rei tudo da Vivienne: a madrugada do dia 3 na porta, a Mila, a noite do dia 8 e o recado à Cassandra."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o rei ouve tudo, não declara culpa, diz por que a Cassandra calou e pergunta o que o filho faz se ela responder. O Sábio guarda a conversa da Vivienne para testemunho (bênção pequena).",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve tudo sem interromper. No nome da Cassandra gira o anel uma vez e para. Não declara culpa: não escolhe lado antes da hora. Diz ao filho que perguntar a ela se o quer morto é pergunta que não se responde sem se enforcar, e por isso ela calou; que o recado foi de quem mostra força sem pedir licença, e que agora ela sabe que o filho sabe, e o rei sabe pela boca dele. Mede o filho com a pergunta que importa: o que ele faz se ela responder.",
+      "uses_knowledge": [
+        "K0149",
+        "K0154"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho trouxe a Redbat à mesa dele sem pedir nada",
+        "intentions": [
+          "saber o que o filho faz se a Cassandra responder",
+          "segurar as grandes casas em equilíbrio"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo e sem pedido: guarda a conversa da Vivienne inteira para testemunho (bênção pequena) e lê o rei: no nome da Cassandra, o batimento sobe e volta; na parte do recado, interesse; não mente em nada do que diz.",
+      "uses_knowledge": [
+        "K0371"
+      ],
+      "agent_state": {
+        "mood": "o rei lido; a conversa guardada",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele diz ao rei"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_cassandra_redbat",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que a consorte segure a casa Redbat ao lado da Coroa sem derramar sangue da casa real",
+        "wound": "",
+        "history": []
+      },
+      "reason": "laço do rei com a consorte, citado e sem relação gravada (NPC_TIE_UNRECORDED)"
+    },
+    {
+      "by": "npc:npc_grande_sabio",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000097",
+        "change": 0,
+        "why": "fica: as listas, a sala da rainha e o gabinete do rei, ao lado dele e calado; o vínculo já declarado não se move"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000097",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o primo marcou o treino para hoje, como ele pediu; falta o juramento"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000097",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: de dia ele foi da rainha e dos primos, como ela; a noite segue dita"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_lena_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000097",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele leu as listas antes de falar, o que ela admira, mas já a tinha amistosa; sobe no vínculo se a ouvir de novo"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_rainha_isolde",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000097",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ouviu a Lena até o fim e foi ao pai como ela pediu; a mãe já está no teto"
+      },
+      "reason": "revisão de atitude"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, Don conta ao rei tudo da Vivienne Redbat: na madrugada do dia 3 ela pediu a porta da ala mentindo que o príncipe a chamou, e a Mila não abriu; na noite do dia 8 voltou sozinha à porta de serviço oferecendo a cama e um segredo da corte; ele a deixou entrar, disse que ela vinha espionar, e ela admitiu que a tia a mandou sem o nome da casa e que o segredo era anzol; ele recusou a cama por espionagem e mandou à Cassandra três perguntas (se o receberia, se o quer morto ou exilado), lembranças, que o problema dele não é a casa Redbat e sim quem tem problema com ele, e o convite para ela vir falar em pessoa. A Cassandra não respondeu. O rei ouve sem interromper, gira o anel no nome da consorte, e diz que não declara culpa nenhuma; que perguntar a ela se o quer morto é pergunta que não se responde sem se enforcar, por isso ela calou; que agora ela sabe que o filho sabe, e o rei sabe pela boca do filho. Pergunta o que o filho faz se ela responder.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "discovery",
+      "summary": "Sem pedido, o Grande Sábio guarda a conversa da noite do dia 8 com a Vivienne inteira, palavra por palavra, com o batimento dela em cada frase, pronta para o Don repetir sem erro se a corte pedir testemunho.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "blessing": {
+        "size": "pequena",
+        "what": "a conversa com a Vivienne da noite do dia 8 guardada palavra por palavra, com o batimento dela em cada frase, para testemunho"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Don conta ao rei, a sós, tudo da Vivienne e o recado à Cassandra. O rei não declara culpa; diz que a pergunta sobre matar não se responde sem se enforcar, que agora ela sabe que ele sabe, e pergunta o que o filho faz se ela responder. O Sábio guarda a conversa da Vivienne palavra por palavra.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Manhã do dia 9, gabinete do rei, a sós. Don contou tudo da Vivienne e do recado à Cassandra. O rei não declara culpa e pergunta o que o filho faz se a Cassandra responder. Mila espera na antessala. À tarde, treino com o Erik nos jardins em terraço.",
+    "last_image": "O anel de sinete parado, o leão para cima, e o rei esperando a resposta."
+  },
+  "menu": {
+    "options": [
+      "— Se ela responder que me quer morto, eu respondo diante da corte, com testemunha. Nunca no escuro.",
+      "— Se ela me receber, eu vou falar com ela. Se ela calar, eu sigo quieto até o verão.",
+      "Devolver a pergunta ao rei: o que ele faz se a consorte dele puxar sangue.",
+      "Oferecer ao rei repetir a conversa da Vivienne palavra por palavra, como testemunho, se a corte pedir."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nNo pátio dos fundos, alguém arrasta um carrinho de lenha sobre as pedras, e o barulho entra fino pela janela estreita. Do outro lado da porta dupla, o pêndulo da antessala bate, abafado pelo carvalho.\n\nDon não espera a cadeira.\n\n— Vim porque a minha mãe acha que o senhor deve saber por mim, e eu também acho. É sobre a Vivienne Redbat.\n\nO polegar do rei para em cima do anel. Ele não diz nada. Espera.\n\n— Na madrugada do dia três, ela bateu na porta da minha ala e disse à Mila que eu a tinha chamado. Eu não tinha. A Mila não acreditou e não abriu. Ela riu e foi embora.\n\nO rei não pisca. A mão da cicatriz continua parada em cima das cartas.\n\n— Ontem ela voltou. Sozinha, pela porta de serviço. Ofereceu a cama e um segredo da corte. Eu a deixei entrar e disse na cara dela que vinha espionar. Ela admitiu. A tia mandou, sem o nome da casa, e o segredo era anzol.\n\n— A tia. — A primeira palavra do rei. Baixa. Ele não pergunta qual.\n\n— A Cassandra. — Don não abaixa a voz. — Recusei a cama, porque o motivo era espionagem. E mandei a Vivienne levar à Cassandra três perguntas: se ela me recebe, se me quer morto, ou se me quer exilado. Mandei lembranças. Mandei dizer que o meu problema não é com a casa Redbat, é com quem tem problema comigo. E que ela pode vir falar comigo em pessoa.\n\nNo nome da consorte, o rei gira o anel uma vez com o polegar. O leão dos Asura dá a volta inteira e para com a cabeça para cima.\n\n— Ela não respondeu — Don termina. — Não saiu dos aposentos.\n\nPerto do ombro esquerdo de Don, o hexágono azul-pálido gira duas arestas, devagar.\n\n🧠 «Informe: a conversa com a Vivienne da noite do dia 8 está guardada inteira, palavra por palavra, com o batimento dela em cada frase. Se a corte pedir testemunho, o senhor pode repeti-la sem erro.»\n🧠 «Análise concluída: no nome da Cassandra, o batimento dele subiu e voltou. Na parte do recado, interesse. Ele não mente em nada do que vai dizer.»\n\nO rei fica calado o tempo que o pêndulo leva para bater quatro vezes. Depois se encosta na cadeira, e o arminho do manto range no encosto.\n\n— Não vou declarar culpa nenhuma. — A voz baixa e lenta não muda. — Nem dela, nem da sobrinha. Você já sabe por quê.\n\nEle junta as pontas dos dedos em cima das cartas.\n\n— Você perguntou à minha consorte se ela quer o meu herdeiro morto. — Uma pausa curta. — Essa é uma pergunta que ninguém responde sem pôr a corda no próprio pescoço. Por isso ela calou. Não é medo. É juízo.\n\nOs olhos âmbar-dourados descem um instante para a mão do filho, que não se mexeu, e sobem de novo.\n\n— Foi recado de quem não pede licença. — Não é elogio nem crítica, dito assim; é uma conta fechada. — Agora ela sabe que você sabe. E eu sei pela sua boca, não pela copa. Isso eu queria.\n\nEle se inclina para a frente, os cotovelos na mesa, e pela primeira vez a pergunta vem inteira.\n\n— Ela vai responder, Don. Um dia, de algum jeito. E aí? O que você faz se ela responder?\n\nO rei espera. O anel não se mexe.\n\n1. — Se ela responder que me quer morto, eu respondo diante da corte, com testemunha. Nunca no escuro.\n2. — Se ela me receber, eu vou falar com ela. Se ela calar, eu sigo quieto até o verão.\n3. Devolver a pergunta ao rei: o que ele faz se a consorte dele puxar sangue.\n4. Oferecer ao rei repetir a conversa da Vivienne palavra por palavra, como testemunho, se a corte pedir.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 30 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 94,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 515,
+    "label": "K450 Primavera 9, 08:35"
+  },
+  "assigned": {
+    "events": [
+      "E000148",
+      "E000149"
+    ],
+    "knowledge": [
+      "K0520",
+      "K0521",
+      "K0522",
+      "K0523",
+      "K0524"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T17:17:55+00:00",
+  "seal": "9d1c33ce47ebee726212ed97fd5d2569c94d57d3d70fd6794e7d4aff96f2bc33"
+}

@@ -16,12 +16,12 @@
   ],
   "plan": null,
   "intentions": [
-    "Ficar com ele no quarto",
-    "Ter as chaves da casa dele para sempre"
+    "pôr a ala em ordem para o príncipe e para quem ele levar",
+    "contar a ele o que a consorte disse à sobrinha na porta"
   ],
-  "mood": "o chamado da rainha na mão, o quarto ainda dito",
+  "mood": "sentiu a aura dele na antessala; a ala pronta para ele e para quem ele levar",
   "trajectory": {
-    "procura": "o príncipe, sempre: estar no quarto antes de ele acordar, servir antes do pedido, se mostrar só para ele e dizer baixinho o que quer",
+    "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
@@ -30,13 +30,13 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000083",
-    "decision": "Fica no corredor e não escuta o quarto. Vê Beatriz sair. Recebe o pajem da rainha e não o deixa passar da sala. Diz a Don que a rainha entrou e mandou chamá-lo, com Erik, Lena, Ingrid, Berta e Anna. Acerta o colarinho e não pede o quarto agora.",
+    "turn": "T000101",
+    "decision": "Colada à parede da antessala quando a aura passa, sem ar, e não é só medo: é a ordem dele no corpo inteiro, a que ela obedece antes de ouvir. Quando passa, solta o ar devagar, os olhos verde-escuros nele, a mão no botão aberto da gola sem fechá-lo, e diz baixinho que a ala estará pronta para ele e para quem ele levar. Volta à ala para pô-la em ordem.",
     "uses_knowledge": [
-      "K0419",
-      "K0343"
+      "K0533",
+      "K0386"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000083"
+  "last_appearance_turn": "T000101"
 }

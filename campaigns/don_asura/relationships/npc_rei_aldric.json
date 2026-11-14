@@ -38,6 +38,15 @@
           "why": "fica: a conversa do dia 7 não mudou o que o rei acha do filho"
         }
       ]
+    },
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que a consorte segure a casa Redbat ao lado da Coroa sem derramar sangue da casa real",
+      "wound": "",
+      "history": []
     }
   ]
 }

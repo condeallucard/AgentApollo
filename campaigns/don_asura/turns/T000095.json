@@ -1,0 +1,381 @@
+{
+  "turn": "T000095",
+  "session": "S0002",
+  "base_revision": 91,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 420
+  },
+  "player_input": "Dar um beijo na boca de Mila — coisa normal, mesmo não sendo relacionamento. Agradecer por ter me acordado e ir até a Sala da Rainha ver os primos como ela pediu.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don beija Mila na boca, agradece por tê-lo acordado e vai à Ala da Rainha ver os primos."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência nem dado: Mila devolve o beijo e o leva à porta; na sala, Erik pede treino e juramento, Lena corrige a coluna da Purplebull, a rainha vê a mão da Ingrid, cala e lembra a conversa com o rei.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Devolve o beijo no meio da boca e se demora, a mão no botão aberto da gola. Ouve o obrigado. Diz baixinho que acordar o senhor é dela, e que o quarto continua. Entrega a camisa que passou, abotoa o punho dele e o leva até a porta da Ala da Rainha; fica do lado de fora, porque lá dentro a casa é da Berta.",
+      "uses_knowledge": [
+        "K0386"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o beijo na boca, de manhã, sem pedir; o quarto continua",
+        "intentions": [
+          "esperar na porta da ala da rainha",
+          "a ala do herdeiro em ordem e as chaves com ela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Serve o chá da rainha e, no meio do serviço, leva ela mesma a xícara até ele, a mão sem anel na asa, perto o bastante para ele sentir o mel do óleo; diz baixo que ele dormiu e ela não. Volta ao lado da rainha: de dia é da rainha.",
+      "uses_knowledge": [
+        "K0491"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "ele na sala de manhã; ela não dormiu",
+        "intentions": [
+          "ir até ele se a porta abrir de noite",
+          "ficar no serviço da rainha de dia"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Levanta antes da frase, alto demais para a sala. Pede para treinar com o primo hoje, lado a lado, no pátio que o primo quiser, e repete que quer jurar diante da corte.",
+      "uses_knowledge": [
+        "K0449"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o primo na sala, a espada no quadril",
+        "intentions": [
+          "treinar com o primo hoje",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Viu o primo sair do quarto da Ingrid ontem tarde e não diz nada: não é número. Empurra os óculos com o nó do dedo e diz que a coluna da Purplebull está errada desde o baile, porque foi escrita na estrada contando com o noivado, e que a risca hoje. Pergunta ao primo o que ele leu nas listas.",
+      "uses_knowledge": [
+        "K0450"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "as listas na mesa, uma coluna errada",
+        "intentions": [
+          "riscar a coluna da Purplebull",
+          "ouvir o que o primo leu"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Olha a mão da Ingrid, depois o filho, e liga uma coisa à outra. Cala, como cala o que sabe: na casa do filho isso não é escândalo. Diz só que hoje é o dia de ele falar com o pai, a sós.",
+      "uses_knowledge": [
+        "K0510",
+        "K0469"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "o filho na sala, a Ingrid sem os anéis; ela sabe e cala",
+        "intentions": [
+          "o filho conta ao rei hoje, a sós",
+          "dar ao Darius uma cadeira para a linha da Purplebull voltar a valer"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo, sem pedido: confirma que a coluna da Purplebull nas listas da Lena é anterior ao baile; lê a rainha (registrou a mão da Ingrid, batimento estável, sem desagrado) e a Lena (olhou a mão da Ingrid e depois o Don, nessa ordem).",
+      "uses_knowledge": [
+        "K0462"
+      ],
+      "agent_state": {
+        "mood": "a sala lida",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele faz com os primos"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "foi à ala da rainha ver os primos"
+    },
+    {
+      "by": "npc:npc_anna",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: não houve contato novo com ela desde a sala do dia 8"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_berta",
+      "op": "append",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele agradeceu no lugar da ordem; ela ainda espera a primeira ordem"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o primo veio de manhã, como a rainha pediu; o juramento ainda espera a resposta"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele agradeceu e disse que foi bom; o vínculo já subiu a íntimo e a atitude segue amistosa"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_lena_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele leu as listas com o Sábio; o quarto da Ingrid não entra na conta dela"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "npc:npc_rainha_isolde",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000095",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele veio aos primos como ela pediu; a Ingrid não muda o que a mãe acha do filho"
+      },
+      "reason": "revisão de atitude"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "A Ingrid serve o chá da manhã sem nenhum dos anéis de luto e olha para o filho quando ele entra: a rainha entende que ele passou a noite no quarto dela, e cala",
+        "about": [
+          "npc_ingrid",
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@2"
+      },
+      "label": "rainha_ingrid"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, de manhã, Don dá um beijo na boca de Mila e agradece por ela o ter acordado. Ela devolve o beijo no meio da boca e se demora, a mão no botão aberto da gola; diz baixinho que acordar o senhor é dela, e que o quarto continua. Entrega a camisa que passou, abotoa o punho dele e o acompanha até a porta da Ala da Rainha, onde fica do lado de fora.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Tarde da noite do dia 8, da porta do quarto dela na Ala da Rainha, Lena vê o primo sair do quarto da Ingrid, a vela no fim, e seguir pelo corredor de serviço. Fecha a porta sem falar.",
+      "witnesses": [
+        "npc_lena_bluewolf"
+      ],
+      "actors": [
+        "npc_lena_bluewolf"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul e prata da Ala da Rainha, de manhã, Don entra para ver os primos. Ingrid serve o chá da rainha com a mão sem nenhum anel, leva ela mesma uma xícara até ele e diz baixo que ele dormiu e ela não. Erik se levanta antes da frase, pede para treinar com o primo hoje, lado a lado, e repete que quer jurar diante da corte. Lena, as listas abertas na mesa, diz que a coluna da Purplebull está errada desde o baile e que a risca hoje, e pergunta ao primo o que ele leu. A rainha olha a mão da Ingrid, depois o filho, e diz só que hoje é o dia de ele falar com o pai, a sós.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Don beija Mila na boca e agradece; ela devolve, diz que o quarto continua e o leva à Ala da Rainha. Na sala: Ingrid serve sem anéis, Erik pede treino hoje e o juramento, Lena risca a Purplebull e pergunta o que ele leu, a rainha liga a mão da Ingrid ao filho, cala e diz que hoje ele fala com o pai a sós.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rainha_isolde",
+      "npc_erik_bluewolf",
+      "npc_lena_bluewolf",
+      "npc_ingrid"
+    ],
+    "location": "loc_ala_rainha",
+    "time_label": "manhã",
+    "situation": "Manhã do dia 9, sala azul e prata da Ala da Rainha. Erik pediu para treinar com o primo hoje e repetiu o juramento; Lena vai riscar a coluna da Purplebull e perguntou o que ele leu; a rainha viu a mão da Ingrid, calou e disse que hoje é o dia de ele falar com o pai, a sós. Mila espera do lado de fora da ala.",
+    "last_image": "As listas abertas na mesa dos mapas, a pena da Lena em cima da coluna da Purplebull."
+  },
+  "menu": {
+    "options": [
+      "Responder à Lena o que leu nas listas e mandar riscar a Purplebull.",
+      "Aceitar o treino com o Erik hoje e marcar o pátio.",
+      "— Erik, o juramento é diante da corte. Escolho o dia com a minha mãe.",
+      "Ir ao rei agora contar da Vivienne, a sós, como a rainha pede."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (hoje, manhã)\n\nO sol da manhã atravessa a janela da Ala do Herdeiro em faixa larga e pega o pó que não existe: Mila passou o pano antes de ele acordar. Lá embaixo, no pátio, um cavalariço assobia para um cavalo que não quer sair da baia, e a água da cisterna bate no balde.\n\nDon se levanta, atravessa o quarto até ela e a beija na boca.\n\nMila não recua meio passo. Recebe o beijo no meio da boca e devolve, sem pressa, os olhos verde-escuros abertos até o fim, como se quisesse guardar o rosto dele de perto. A mão que segurava a corrente das chaves sobe ao colo e fica ali, os dedos no botão que ela deixou solto, enquanto a outra não toca nele. Quando ela se afasta, é só um dedo de distância.\n\n💗 Mila, pela vontade dela: devolve o beijo e se demora; não puxa para o quarto, diz baixinho o que guardou.\n\n— Obrigado por me acordar, Mila.\n\n— Acordar o senhor é meu, Alteza. — A voz desce meio tom e se arrasta na última palavra. — E o quarto continua. Eu disse uma vez. Não vou dizer de novo até o senhor perguntar.\n\nEla já está com a camisa nas mãos, a de linho branco que passou ontem à noite, dobrada no braço. Abre a camisa para ele vestir e, quando ele passa os braços, ela se inclina para fechar o punho esquerdo. O uniforme de lã negra estica de um lado só com o movimento; o peito, pesado e alto, vem para a frente com ela e quase encosta no braço dele, e ela não corrige a postura. Abotoa o punho. Depois o outro. Alisa a manga com a palma aberta, devagar, do ombro ao pulso.\n\n— Os primos estão na sala azul. A rainha também. — Ela pega a espada na cadeira e a entrega pelo cabo. — Eu levo o senhor até a porta.\n\nNo corredor de serviço, ela anda meio passo atrás, as chaves tocando no quadril. Dois criados com bacias de água quente se encostam à parede para eles passarem e baixam os olhos para o chão, mas um deles levanta de novo, rápido, para ver o herdeiro de perto. Na porta da Ala da Rainha, Mila para. Lá dentro, a casa é da Berta.\n\n— Espero aqui, Alteza.\n\n---\n\nA sala azul e prata cheira a chá preto e a papel. A mesa dos mapas está coberta de folhas soltas, presas nos cantos por um tinteiro, uma pedra de rio e uma faca de cortar pena. Pela janela dos jardins em terraço entra a mesma luz de antes, mais branca aqui, por causa das paredes.\n\nErik se levanta antes de alguém falar. A cadeira arrasta no chão.\n\n— Primo! — A voz enche a sala, alta demais para ela. O sorriso largo chega antes do resto. — Eu acordei antes do sol esperando. Hoje a gente treina? Lado a lado, no pátio que você quiser. E eu ainda quero jurar. Diante da corte, com todo mundo vendo.\n\n— Erik. — Lena nem levanta os olhos da folha. — Ele acabou de entrar.\n\nA prima está curvada sobre as listas, as costas retas como régua mesmo assim, a trança loiro-prateada caída por cima do ombro. Empurra os óculos redondos para cima com o nó do dedo e só então olha para o primo. Os olhos azul-gelo passam pela porta, por ele, e por um instante descem até a mão da Ingrid, do outro lado da sala. Voltam para ele. Ela não diz nada sobre isso.\n\n— Bom dia, primo. Uma coluna está errada. — Ela bate com a ponta da pena numa folha. — A da Purplebull. Eu escrevi na estrada, contando com o noivado da Lady Cordelia. O senhor recusou a dança no baile. Então ela sai do nosso lado. Eu risco hoje. — A pena para no ar. — O senhor leu as listas. O que leu?\n\nDo outro lado da sala, Ingrid serve o chá da rainha. A seda cinza-pomba pega a luz branca da janela e fica quase prata nos ombros; o decote redondo de dama de companhia acompanha o corpo quando ela se curva sobre o bule. Ela enche a xícara da rainha, depois enche outra, que ninguém pediu, e atravessa a sala com ela. A mão que estende a asa para ele está nua: nenhum anel, só a marca clara no dedo onde o ferro ficou vinte anos. Ela para perto o bastante para ele sentir o mel do óleo na pele dela.\n\n— O senhor dormiu, Alteza. — O riso baixo no fim. — Eu não.\n\nEla volta para trás da cadeira da rainha antes que alguém precise mandar.\n\n💗 Ingrid, pela vontade dela: inventa razão para chegar perto: a xícara que ninguém pediu, a mão sem anel, a frase baixa.\n\nA rainha Isolde está sentada à cabeceira da mesa dos mapas, a coroa fina de prata sobre as tranças, a cicatriz pequena na têmpora sem pó nenhum por cima. Os olhos dela seguem a xícara, a mão que a levou, a marca clara no dedo da Ingrid. Depois vão para o filho. Ficam ali o tempo de uma respiração. Ela pousa a própria xícara no pires sem fazer barulho.\n\n— Don. — Só o nome, sem título, como só ela diz. — Os seus primos vieram cedo, como eu pedi. Ouça os dois. — Uma pausa medida. — E hoje é o dia de você falar com o seu pai. A sós.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido gira duas arestas.\n\n🧠 «Análise concluída: a rainha registrou a mão da Ingrid e ligou ao senhor. Batimento estável. Nenhum sinal de desagrado.»\n🧠 «Informe: a prima olhou para a mão da Ingrid e depois para o senhor, nessa ordem. Ela sabe de alguma coisa. Não mentiu em nada do que disse.»\n🧠 «Confirmado: a coluna da Purplebull nas listas dela foi escrita antes do baile. O resto das listas confere com a análise de ontem.»\n\nErik está de pé ainda, a mão no punho da espada, esperando a resposta do treino. Lena está com a pena em cima da coluna errada, esperando a resposta das listas.\n\n1. Responder à Lena o que leu nas listas e mandar riscar a Purplebull.\n2. Aceitar o treino com o Erik hoje e marcar o pátio.\n3. — Erik, o juramento é diante da corte. Escolho o dia com a minha mãe.\n4. Ir ao rei agora contar da Vivienne, a sós, como a rainha pede.\n5. Outra ação (descreva)",
+  "revision_after": 92,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 450,
+    "label": "K450 Primavera 9, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000143",
+      "E000144",
+      "E000145"
+    ],
+    "knowledge": [
+      "K0500",
+      "K0501",
+      "K0502",
+      "K0503",
+      "K0504",
+      "K0505",
+      "K0506",
+      "K0507",
+      "K0508",
+      "K0509",
+      "K0510"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T16:03:10+00:00",
+  "seal": "09375cf0d1ab653df2945b958cc57ed46f1f357e98cb84d1b77def5892126a61"
+}

@@ -25,6 +25,91 @@
         "day": 162007,
         "turn": "T000083"
       }
+    },
+    {
+      "belief": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000125",
+      "confidence": "high",
+      "id": "K0450",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162007,
+        "turn": "T000085"
+      }
+    },
+    {
+      "belief": "Tarde da noite do dia 8, da porta do quarto dela na Ala da Rainha, Lena vê o primo sair do quarto da Ingrid, a vela no fim, e seguir pelo corredor de serviço. Fecha a porta sem falar.",
+      "about": [
+        "npc_lena_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000144",
+      "confidence": "high",
+      "id": "K0503",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Na sala azul e prata da Ala da Rainha, de manhã, Don entra para ver os primos. Ingrid serve o chá da rainha com a mão sem nenhum anel, leva ela mesma uma xícara até ele e diz baixo que ele dormiu e ela não. Erik se levanta antes da frase, pede para treinar com o primo hoje, lado a lado, e repete que quer jurar diante da corte. Lena, as listas abertas na mesa, diz que a coluna da Purplebull está errada desde o baile e que a risca hoje, e pergunta ao primo o que ele leu. A rainha olha a mão da Ingrid, depois o filho, e diz só que hoje é o dia de ele falar com o pai, a sós.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000145",
+      "confidence": "high",
+      "id": "K0508",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000095"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, Don responde à Lena o que leu nas listas: as casas vassalas Bluewolf com ele, a nobreza velha com a Redbat, a Igreja de Ars dividida ao meio, e a Purplebull, que ela pode riscar. Lena risca a coluna e diz que a Purplebull, sem lado, é a única coluna que ainda se move até o verão. Don aceita o treino com o Erik hoje, nos jardins em terraço; Erik pede que seja à tarde, depois do rei. A rainha diz que a Lena falou até o fim, que ele vá, e que o rei está no gabinete a esta hora. Ingrid abre a porta para ele sair.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_rainha_isolde",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000146",
+      "confidence": "high",
+      "id": "K0513",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000096"
+      }
     }
   ]
 }

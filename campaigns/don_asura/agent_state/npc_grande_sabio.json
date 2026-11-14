@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Servir o mestre com a resposta certa, sempre que ele perguntar",
+      "text": "Servir o Don com a resposta certa antes que ele precise perguntar",
       "priority": 5,
       "status": "active"
     },
@@ -16,10 +16,11 @@
   ],
   "plan": null,
   "intentions": [
-    "Servir a resposta certa",
-    "Evoluir para Rafael no primeiro marco maior"
+    "dizer sem pedido o que importa agora",
+    "trabalhar no que o Don pediu até terminar e devolver o controle",
+    "não decidir o que ele faz"
   ],
-  "mood": "calado no quarto",
+  "mood": "a aura medida, o primo lido",
   "trajectory": {
     "procura": "a pergunta do mestre e o próximo marco dele",
     "evita": "decidir pelo mestre fora do Modo Automático",
@@ -27,15 +28,15 @@
   },
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000083",
-    "decision": "Cala no quarto e cala quando a porta abre.",
+    "turn": "T000101",
+    "decision": "Proativo, ao sair do gabinete: informa que a liberação foi curta, mas que sensores de mana num raio de quilômetros a registraram, e que a Igreja de Milis em Ars tem quem sinta isso. No jardim, lê o Erik: verdade no que conta.",
     "uses_knowledge": [
-      "K0431"
+      "K0539"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000084",
-  "last_blessing_turn": "T000073",
+  "last_appearance_turn": "T000101",
+  "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
   },

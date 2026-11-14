@@ -1,0 +1,170 @@
+{
+  "turn": "T000100",
+  "session": "S0002",
+  "base_revision": 96,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 565
+  },
+  "player_input": "Eu não gostei. Acho que manipulação desse jeito é uma afronta e um desrespeito tremendo. E ela nunca vai vim com armas, eu sou um Aventureiro rank S. Ela faz de tudo para eu perder minha paciência e fazer besteira. E eu vou resolver do meu jeito. Desculpe desperdiçar o tempo de vossa Alteza.",
+  "intent": {
+    "type": "social.confrontar",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz ao rei que não gostou da resolução, que a manipulação da Cassandra é afronta, que ela quer que ele perca a paciência, que vai resolver do jeito dele, e pede desculpa por desperdiçar o tempo do rei."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o rei não ameaça nem manda; inclina a cabeça e deixa a audiência acabar. O Sábio lê medo sem raiva e cálculo. A Vivienne fica do lado do Don.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho, o Rank S que matou o dragão ancião, dizer na mesa dele que vai resolver do jeito dele. Sabe que não tem guarda nem lei que segure isso, e não finge ter: não repete a ameaça do julgamento, não manda, não pede. Fica calado, inclina a cabeça uma vez e deixa a audiência acabar. Por dentro, mede o que acabou de perder.",
+      "uses_knowledge": [
+        "K0137",
+        "K0536",
+        "K0001"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho saiu da mão dele diante dele; medo, sem raiva",
+        "intentions": [
+          "ver o que o filho faz antes de agir",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ouve o príncipe dizer na cara do rei que vai resolver do jeito dele, e é o homem que não se faz de santo que ela quer. Dá um passo para o lado dele, encosta o ombro nu no braço dele, e fica, olhando a porta e não o rei, esperando ele dizer para onde.",
+      "uses_knowledge": [
+        "K0537"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "do lado do príncipe, sem casa para onde voltar",
+        "intentions": [
+          "ir aonde o príncipe for",
+          "chegar à cama dele sem a tia no meio"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo: lê o rei. Medo, sem raiva; nenhuma intenção de mandar guarda; ele está calculando quem perde mais se o príncipe agir, e conta a corte, não a si.",
+      "uses_knowledge": [
+        "K0535"
+      ],
+      "agent_state": {
+        "mood": "o rei lido de novo",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele faz"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Don diz ao rei que não gostou: manipulação desse jeito é uma afronta e um desrespeito tremendo; que a Cassandra nunca vai vir com armas, porque ele é um aventureiro Rank S, e faz de tudo para ele perder a paciência e fazer besteira; que ele vai resolver do jeito dele; e pede desculpa por desperdiçar o tempo do rei. O rei não responde, não ameaça e não chama guarda: inclina a cabeça uma vez e deixa a audiência acabar. A Vivienne dá um passo para o lado do Don.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Don diz ao rei que não gostou, que a manipulação é afronta, que a Cassandra nunca vem com armas porque ele é Rank S e quer que ele perca a paciência, e que vai resolver do jeito dele. O rei não ameaça nem manda: inclina a cabeça e deixa a audiência acabar. O Sábio lê medo sem raiva. A Vivienne fica do lado do Don.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 2
+  },
+  "scene": {
+    "situation": "Fim da manhã do dia 9, gabinete do rei. Don disse que vai resolver do jeito dele. O rei calou e deixou a audiência acabar. A Vivienne está do lado do Don, sem casa para voltar hoje. A Mila espera na antessala. À tarde, treino com o Erik nos jardins em terraço.",
+    "last_image": "O rei de cabeça inclinada, o anel parado, e a Vivienne com o ombro nu encostado no braço do Don."
+  },
+  "menu": {
+    "options": [
+      "Ir agora aos aposentos da Cassandra, entrar sem bater e resolver do jeito dele.",
+      "Soltar a aura inteira por um instante, para cada sala do palácio sentir quem acabou de sair do gabinete do rei.",
+      "Ir atrás do Gustav antes da mãe: o irmão sozinho, sem ela na frente.",
+      "Levar a Vivienne para a ala e mandar pela Mila um recado à Cassandra: ela não vai ver a sobrinha de novo.",
+      "Ir ao treino com o Erik à tarde e deixar a Cassandra esperar sem saber o que vem."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nA frase da Vivienne ainda está no ar quando Don responde, e não é a ela que ele responde.\n\n— Eu não gostei. — Ele olha o pai por cima da mesa de carvalho. — Acho que manipulação desse jeito é uma afronta e um desrespeito tremendo.\n\nO pêndulo bate. Ninguém mais se mexe.\n\n— E ela nunca vai vir com armas. Eu sou um aventureiro Rank S. — A voz continua baixa, quase cansada. — Ela faz de tudo para eu perder a paciência e fazer besteira.\n\nUma pausa curta.\n\n— E eu vou resolver do meu jeito. Desculpe desperdiçar o tempo de Vossa Alteza.\n\nO rei Aldric não responde.\n\nNão repete a lei do primeiro sangue. Não fala em julgamento nem em corte, e não chama a guarda da porta. O homem que ouviu a Voz cobrir Ars no outono, anunciando o dragão ancião caído, sabe o que está sentado diante dele, e não finge ter nesta sala uma lei que o segure.\n\nEle inclina a cabeça uma vez, devagar. A audiência acabou.\n\nO hexágono gira perto do ombro esquerdo de Don.\n\n🧠 Análise concluída: medo, sem raiva. Nenhuma intenção de chamar a guarda. Ele está calculando quem perde mais se o senhor agir, e conta a corte, não a si mesmo.\n\nAo lado, a seda verde se mexe. A Vivienne não espera ser chamada: dá um passo para o lado de Don e encosta o ombro nu, sardento, no braço dele. Fica ali, quente através da manga, os olhos verdes na porta e não no rei, o canto da boca carmim levantado, esperando ele dizer para onde.\n\n1. Ir agora aos aposentos da Cassandra, entrar sem bater e resolver do jeito dele.\n2. Soltar a aura inteira por um instante, para cada sala do palácio sentir quem acabou de sair do gabinete do rei.\n3. Ir atrás do Gustav antes da mãe: o irmão sozinho, sem ela na frente.\n4. Levar a Vivienne para a ala e mandar pela Mila um recado à Cassandra: ela não vai ver a sobrinha de novo.\n5. Ir ao treino com o Erik à tarde e deixar a Cassandra esperar sem saber o que vem.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162008,
+    "to_day": 162008,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 97,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 567,
+    "label": "K450 Primavera 9, 09:27"
+  },
+  "assigned": {
+    "events": [
+      "E000154"
+    ],
+    "knowledge": [
+      "K0538",
+      "K0539",
+      "K0540",
+      "K0541"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T20:19:52+00:00",
+  "seal": "f55baa9b18fcdcd971bd358ab4bba37fff2d1d3f8292488d38f1e206596a9064"
+}

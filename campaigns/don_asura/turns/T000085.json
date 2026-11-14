@@ -1,0 +1,298 @@
+{
+  "turn": "T000085",
+  "session": "S0002",
+  "base_revision": 81,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1149
+  },
+  "player_input": "Opção 1: — Vou à ala da rainha. —",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don vai à ala da rainha, que o chamou com a comitiva Bluewolf"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a rainha o recebe. A comitiva cumprimenta, cada um pelo que quer, e sai; a rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Acompanha o príncipe até a porta da ala da rainha, fica na soleira e diz baixo que o quarto continua",
+      "uses_knowledge": [
+        "K0386"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": []
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Põe a ala em ordem, solta o botão da gola quando o príncipe entra, não fecha, e oferece pôr a cadeira onde ele quiser",
+      "uses_knowledge": [
+        "K0443"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Cumprimenta o primo e pede, ali mesmo, para jurar como cavaleiro dele diante da corte",
+      "uses_knowledge": [
+        "K0440"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Corrige os anos do Erik e deixa na mesa as listas de votos de todas as casas, para o primo ler",
+      "uses_knowledge": [
+        "K0441"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Passa na frente do príncipe e deixa o xale cair perto da bota dele, esperando que ele veja, não que pegue",
+      "uses_knowledge": [
+        "K0444"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Age primeiro: chega perto do príncipe longe do ouvido da rainha, diz que veio a Ars por ele e tira o quarto anel de luto",
+      "uses_knowledge": [
+        "K0442"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Recebe o filho, manda a comitiva sair e, a sós, oferece as casas vassalas, as espadas do Roland, Erik e Lena, e pergunta o que ele quer fazer com a Cassandra",
+      "uses_knowledge": [
+        "K0355"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.unique",
+      "value": "Tira um anel de luto do dedo cada vez que decide uma coisa; já tirou quatro dos cinco, o quarto diante do príncipe",
+      "reason": "tirou o quarto anel diante do príncipe"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000011",
+          "line": "No banho trancado, se deu a ele e chegou ao prazer pela primeira vez na vida; jurou pelo anel de ferro do marido que o banho fica na água (M0003)"
+        },
+        {
+          "turn": "T000029",
+          "line": "No banho depois do baile, foi olhada com fome, guiou as mãos dele e pediu mais"
+        }
+      ],
+      "reason": "revisão de pontas soltas: as cenas íntimas do T000011 e do T000029 não estavam no registro íntimo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000011",
+          "line": "No banho trancado, se deu a ele, a primeira vez desde que o soldado morreu"
+        },
+        {
+          "turn": "T000029",
+          "line": "No banho depois do baile, mandou a vez e pediu amanhã"
+        }
+      ],
+      "reason": "revisão de pontas soltas: as cenas íntimas do T000011 e do T000029 não estavam no registro íntimo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "foi à ala da rainha"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Lena Bluewolf trouxe a Ars as listas de votos de todas as casas da corte e as deixou na mesa da ala da rainha",
+      "about": [
+        "npc_lena_bluewolf"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don entra na ala da rainha. Berta põe a ala em ordem, abre o botão da gola quando ele entra e oferece pôr a cadeira onde ele quiser. Erik pede para jurar como cavaleiro dele diante da corte; Lena corrige os anos (quatro, não cinco) e deixa na mesa as listas de votos de todas as casas. Anna deixa o xale cair perto da bota dele e espera que ele veja. A rainha manda Berta à casa, Erik e Lena para amanhã cedo e Ingrid e Anna para dentro.",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_erik_bluewolf",
+        "npc_lena_bluewolf",
+        "npc_berta",
+        "npc_anna",
+        "npc_ingrid"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Ingrid chega perto do príncipe, longe do ouvido da rainha, diz que veio a Ars por ele e não pela corte, e tira do dedo o quarto anel de luto",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "A sós, a rainha diz que a Cassandra passou quatro anos juntando a nobreza velha e metade da Igreja em volta do Gustav e não fez isso para perder no verão; oferece os votos das casas vassalas, as espadas do Roland, Erik e Lena, e pergunta o que ele quer fazer com a Cassandra",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Don vai à ala da rainha. A comitiva Bluewolf o recebe: Berta abre a gola, Erik pede para jurar, Lena deixa as listas, Anna deixa o xale cair, Ingrid diz que veio por ele e tira o quarto anel. A rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_ala_rainha",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rainha_isolde"
+    ],
+    "situation": "Ala da Rainha, anoitecer do dia 8. A sós com a rainha diante da lareira, as listas de votos da Lena na mesa. Isolde perguntou o que ele quer fazer com a Cassandra e espera. Berta está do lado de fora da porta; a Mila na soleira da ala; Ingrid e Anna nos quartos da ala; Erik e Lena voltam amanhã cedo."
+  },
+  "menu": {
+    "options": [
+      "— Quero a Cassandra fora da sucessão até o verão, sem sangue no palácio. —",
+      "— Primeiro eu leio as listas. Depois eu respondo. —",
+      "— O que a senhora faria no meu lugar? —",
+      "— O Erik quer jurar. Eu quero que ele jure diante da corte. —"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, anoitecer\n\nA ala da rainha cheira a pó e a cera nova. Quatro anos de lençol branco sobre os móveis estão saindo agora, dobrados no braço de duas criadas Bluewolf que passam ligeiras pelo corredor, e alguém já acendeu a lareira da sala grande: a lenha estala úmida, a fumaça ainda não achou o caminho da chaminé. Nos tapetes das paredes, os lobos de prata vão aparecendo um por um, conforme os panos descem.\n\nA Mila vem com ele até a porta, um passo atrás e à esquerda, as chaves caladas na mão. Na soleira ela para, porque a ala não é dela, e ajeita a manga do colete dele com dois dedos, sem pressa nenhuma.\n\n— Eu fico aqui, senhor. O quarto continua.\n\nDiz baixo, só para ele. O botão da gola dela continua aberto.\n\nLá dentro, quem manda na sala é uma mulher de touca e coque. Dona Berta, a governanta da rainha, quarenta e três anos, 1,74 m, ombros retos de mulher do norte, rosto severo e bonito de maçãs largas, uma cicatriz branca e fina no queixo. Ela diz uma palavra às criadas, e as criadas andam. O uniforme de lã cinza-escura fecha até o pescoço, botões de osso descendo até a cintura, e o peito alto e pesado se desenha inteiro debaixo da lã, puxando a fila de botões a cada respiração, como se o pano tivesse sido cortado para uma mulher menor. Quando o príncipe entra, os olhos cinza-claros dela pousam nele e não piscam. A mão vai à gola e solta o primeiro botão. Ela não fecha de novo.\n\n— Alteza. A rainha está esperando. — A voz é seca, mas no fim desce e se demora. — Onde o senhor quiser sentar, eu ponho a cadeira.\n\nErik chega antes de ela terminar. Vinte e um anos, 1,84 m, cabelo loiro-prateado curto e arrepiado, os olhos azul-gelo da casa, ombros largos demais para o gibão azul de cavaleiro, que repuxa nas costuras. Na orelha esquerda, um lobinho de prata. O sorriso aparece antes da frase.\n\n— Primo! — Ele dá dois passos, para, lembra onde está e faz a reverência pela metade. — Cinco anos! Você matou um dragão sozinho, a Voz disse no norte inteiro, eu caí do cavalo quando ouvi...\n\n— Quatro. — Lena não levanta a voz. Empurra os óculos redondos para cima com o nó do dedo. — Quatro anos, Erik. E você não caiu. Você desceu rápido.\n\nLena Bluewolf, vinte e três anos, 1,68 m, esguia, a trança loiro-prateada até o meio das costas, as costas retas como régua. Tem tinta azul nos dedos da mão direita e um maço de papéis atado com fita debaixo do braço. Ela confere o primo de cima a baixo como quem confere uma conta, e só então sorri, curto.\n\n— Eu trouxe as listas, primo. Todas as casas. Você vai ler.\n\nErik ri alto demais para a sala e fica sério de repente, a mão no punho da espada.\n\n— E eu quero jurar. Diante da corte. Ser o seu cavaleiro. Eu treinei a finta todo dia, mil vezes, eu...\n\n— Erik. — A voz da rainha vem do fundo da sala, clara e baixa, e o primo fecha a boca.\n\nIsolde está de pé junto da lareira, ainda com o manto curto de pele de lobo branco sobre o veludo azul-noite. Quarenta e um anos, aparenta menos, 1,78 m, alta e reta, as tranças loiro-prateadas coroadas pela prata fina com safiras, a cicatriz pequena na têmpora que ela nunca cobriu com pó. Os olhos azul-gelo leem o filho inteiro: o passo, o colete, o cabelo ajeitado com a mão molhada. Ela não abre os braços. Estende a mão, e quando ele a toma, ela aperta uma vez, forte.\n\n— Don.\n\nSem título, como só ela diz.\n\nAtrás da rainha, duas mulheres não ficaram onde a comitiva ficou.\n\nA ruiva chegou mais perto do que devia. Anna de Velmar, vinte anos, 1,64 m, rosto em coração, olhos verdes e grandes de cílios longos, a boca cheia que sorri torta; os cachos cor de cobre novo descem até o meio das costas, presos para o lado, e a nuca mostra o sinal cor de café com leite. O vestido verde-claro de pupila tem um decote quadrado bem mais fundo do que a rainha aprovaria, e o que ele mostra é de propósito: os seios redondos e altos, largos demais para o corpo pequeno dela, a pele clara de ruiva já corando do colo para cima. Ela passa na frente do príncipe para chegar ao lado da rainha, o quadril balançando de propósito, e o xale escorrega do braço e cai no tapete, a meio passo da bota dele. Anna não se abaixa. Fica olhando para ele, esperando que ele veja.\n\nA outra é a viúva. Lady Ingrid, trinta e cinco anos, 1,70 m. O cabelo é de um castanho puxado ao vermelho que a lareira acende, em ondas largas pelas costas, e na têmpora há um único fio branco que ela deixou onde está. Os olhos cor de mel escuro parecem sempre a meio caminho de fechar, e a boca tem o rosa fundo de quem se pintou para alguém. A seda cinza-clara, de um luto que já está acabando, cola na cintura e se abre nos quadris largos. No decote, o peito vai na frente dela, farto e pesado, e se mexe a cada passo mais do que a seda consegue segurar. No alto do esquerdo, uma pinta escura fica à vista, como se tivesse sido posta ali para ser achada. Enquanto o Erik ainda fala de juramento, ela já está ao lado do príncipe, perto o bastante para a voz não chegar à rainha. A ponta da língua passa no lábio de baixo antes da frase.\n\n— Ingrid, Alteza. A dama da rainha. — O riso vem baixo, grave, no fim da frase. — Eu vim a Ars pelo senhor. Não pela corte.\n\nEla tira do dedo um anel fino de luto, sem pressa, e fecha a mão sobre ele. Sobra só um no dedo dela.\n\nPerto do ombro esquerdo dele, o hexágono azul-pálido gira as arestas uma vez.\n\n«Informe: Lady Ingrid, batimento acelerado desde a porta. Intenção imediata: ficar a sós com o mestre esta noite. Dona Berta e Anna de Velmar: o mesmo pulso alto quando o mestre olha.»\n\nIsolde vê tudo isso e não comenta. Olha o xale no chão, olha a Ingrid, olha o filho.\n\n— Berta, a casa. As criadas dormem na ala hoje. — A governanta inclina a cabeça; o botão continua aberto. — Erik, Lena, amanhã cedo vocês têm o primo. Ingrid, Anna, para dentro.\n\nNinguém discute. Erik sai de costas, sorrindo ainda. Lena deixa o maço de listas na mesa, bate duas vezes nele com o nó do dedo, diz «lê» e sai. Anna recolhe o xale por último, devagar, olhando por cima do ombro. Ingrid passa rente a ele na saída e não diz mais nada. Berta fecha a porta e fica do lado de fora.\n\nA sala fica com a lareira estalando, o maço de papéis na mesa e a rainha.\n\nIsolde tira o manto, senta e aponta a outra cadeira. Espera ele sentar. As mãos dela ficam quietas no colo.\n\n— A Cassandra passou quatro anos juntando a nobreza velha e metade da Igreja em volta do Gustav. — Ela diz sem raiva, como quem lê um número. — Ela não fez isso para perder no verão.\n\nA lenha estala. Ela não desvia os olhos.\n\n— Eu trouxe os votos das casas vassalas, as espadas do Roland, o Erik e a Lena. Está tudo ali. — Um gesto curto para as listas. — Agora eu preciso saber de você uma coisa só, antes de mexer numa peça. O que você quer fazer com a Cassandra?\n\nPergunta, e espera.\n\n💗 Berta, Anna e Ingrid, pela vontade delas: a gola aberta, o xale no chão, o anel tirado do dedo. Nenhuma pede licença à rainha.\n\n1. — Quero a Cassandra fora da sucessão até o verão, sem sangue no palácio. —\n2. — Primeiro eu leio as listas. Depois eu respondo. —\n3. — O que a senhora faria no meu lugar? —\n4. — O Erik quer jurar. Eu quero que ele jure diante da corte. —\n5. Outra ação (descreva)",
+  "blessing_deferred": "cena de família e de votos: o Sábio já falou pela Análise; a pequena entra na próxima cena dele",
+  "revision_after": 82,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1189,
+    "label": "K450 Primavera 8, 19:49"
+  },
+  "assigned": {
+    "events": [
+      "E000125",
+      "E000126",
+      "E000127"
+    ],
+    "knowledge": [
+      "K0448",
+      "K0449",
+      "K0450",
+      "K0451",
+      "K0452",
+      "K0453",
+      "K0454",
+      "K0455",
+      "K0456",
+      "K0457",
+      "K0458",
+      "K0459",
+      "K0460",
+      "K0461"
+    ],
+    "facts": [
+      "F0025"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T04:42:15+00:00",
+  "seal": "31df0866a85dcc885d74280c10305ce09f94c95e1b6c695559b1b8faeee0658e"
+}

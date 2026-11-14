@@ -177,6 +177,107 @@
         "day": 162007,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Nos aposentos da consorte, a Cassandra está a sós com a Vivienne, perguntando o que o herdeiro viu, quando a Mila chega com o recado: o rei chama a Lady Vivienne ao gabinete, agora. Cassandra não se levanta nem vem junto. Diante da Mila, diz à sobrinha: 'Diga ao rei a verdade, querida: que você foi ver o primo porque quis.'",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0532",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "Diante do rei e do Don, a Vivienne diz a verdade inteira. Que a tia a mandou à ala na madrugada do dia 3, com o nome da casa, e que a governanta não abriu. Que a tia a mandou de novo, sem o nome dela nem o da casa, para ir à cama dele e tirar dele o que desse. Que levou as três perguntas e a tia não respondeu. E que agora há pouco a tia mandou dizer ao rei que ela foi ver o primo porque quis: isso também é verdade, ela teria ido sozinha, mas não foi sozinha. O Grande Sábio confirma ao Don que ela não mente. O rei pergunta uma coisa só: se a tia a mandou matá-lo. Ela diz que não: mandou à cama. O rei diz que uma moça mandada à cama de um príncipe não é sangue, é a corte de sempre; que o que ela disse fica no gabinete; que ele fala com a consorte, a sós, no tempo dele, e que não haverá julgamento diante da corte sem sangue. E que a Vivienne não volta hoje aos aposentos da tia: onde ela fica, o Don decide, e o que acontecer com ela agora é dele.",
+      "about": [
+        "npc_vivienne_redbat",
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000153",
+      "confidence": "high",
+      "id": "K0537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "No gabinete, Don diz ao rei que não gostou: manipulação desse jeito é uma afronta e um desrespeito tremendo; que a Cassandra nunca vai vir com armas, porque ele é um aventureiro Rank S, e faz de tudo para ele perder a paciência e fazer besteira; que ele vai resolver do jeito dele; e pede desculpa por desperdiçar o tempo do rei. O rei não responde, não ameaça e não chama guarda: inclina a cabeça uma vez e deixa a audiência acabar. A Vivienne dá um passo para o lado do Don.",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000154",
+      "confidence": "high",
+      "id": "K0541",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000100"
+      }
+    },
+    {
+      "belief": "Don sai do gabinete do rei deixando a aura vazar por um instante, da porta do gabinete até o fim do corredor da ala do rei. Os criados do corredor caem de joelhos ou se encostam na parede sem conseguir andar; o guarda da porta do gabinete larga a alabarda, que bate na pedra; os cães do pátio de baixo latem e fogem; os pombos do parapeito levantam todos de uma vez. No gabinete, o rei sente a pressão passar por cima da mesa. Na antessala, a Mila fica colada à parede, sem ar. A Vivienne recua um passo sem querer, as pernas falhando, e volta a segurar o braço dele. Depois a aura some, e o corredor volta a respirar. Sensores de mana num raio de quilômetros sabem, por esse instante, onde o herdeiro está.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000155",
+      "confidence": "high",
+      "id": "K0546",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "À tarde, nos jardins em terraço do palácio, o Erik chega com a espada longa e encontra o Don. Conta, antes de qualquer coisa, que viu a consorte passar pela galeria entre dois guardas do rei, a caminho do gabinete. Depois diz que primeiro a espada; o juramento, quando o primo quiser. A Vivienne fica na mureta para assistir.",
+      "about": [
+        "npc_erik_bluewolf",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000158",
+      "confidence": "high",
+      "id": "K0555",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000101"
+      }
     }
   ]
 }

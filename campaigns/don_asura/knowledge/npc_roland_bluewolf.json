@@ -1,0 +1,29 @@
+{
+  "holder": "npc_roland_bluewolf",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Nas terras Bluewolf, Roland conta os homens pelo nome e não destaca companhia para Ars: se ela desce, os postos da fronteira ficam vazios. Segura a ordem. Um cavaleiro leva à irmã uma carta dizendo que as espadas ficam.",
+      "about": [
+        "npc_roland_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000140",
+      "confidence": "high",
+      "id": "K0499",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000093"
+      },
+      "retracted": {
+        "turn": "T000094",
+        "reason": "retcon:o beat do T000093 não aconteceu"
+      }
+    }
+  ]
+}

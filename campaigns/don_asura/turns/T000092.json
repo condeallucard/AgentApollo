@@ -1,0 +1,185 @@
+{
+  "turn": "T000092",
+  "session": "S0002",
+  "base_revision": 88,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1300
+  },
+  "player_input": "Colocar a boca no peito, que é sensível para ela, só para fazer ela gozar mais vezes. Depois perguntar onde ela quer que ele finalize e ele finaliza.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Don põe a boca no peito da Ingrid para fazê-la gozar mais vezes, pergunta onde ela quer que ele goze, e goza onde ela pede: nos peitos, olhando para o rosto dela."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A boca no seio, sensível, a faz gozar mais de uma vez, ela em cima. Ele pergunta onde gozar. Ela pede nos peitos, olhando para o rosto dela, e ele goza ali. O Sábio cala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "A boca no seio, como pediu, a faz gozar mais de uma vez. Quando ele pergunta onde gozar, pede nos peitos, com o rosto dele virado para o dela, e olha até o fim. Quer ficar olhando mais um pouco.",
+      "uses_knowledge": [
+        "K0488"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "gozou com a boca no seio, viu ele gozar nos peitos e quer continuar olhando",
+        "intentions": [
+          "ficar olhando mais um pouco, ainda na cama",
+          "ficar na casa dele sem largar o serviço da rainha"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Não há pergunta. Guarda o silêncio: servir agora seria falar no meio da noite dela, e ele espera a próxima pergunta.",
+      "uses_knowledge": [
+        "K0489"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "agent_state": {
+        "mood": "sem pergunta para servir; guarda o silêncio",
+        "intentions": [
+          "esperar a próxima pergunta",
+          "não falar enquanto ela conduz a noite"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.intimate",
+      "value": "Diz o que quer antes e conduz. A boca no seio, no mamilo sensível, a faz gozar mais de uma vez, a frase quebrando, ela em cima. Quando perguntam onde ele goza, pede nos peitos e no rosto dela: quer ver. Olha até o fim e ainda quer ficar olhando.",
+      "reason": "o que a mesa mostrou: a boca no seio e o gozo nos peitos"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "A boca no seio a fez gozar mais de uma vez. Ele gozou nos peitos, olhando para ela, e ela viu. Quer ficar olhando mais um pouco e ficar na casa dele, sem largar o serviço da rainha.",
+      "reason": "ela escolheu onde ele gozava e viu"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda a boca não sair. Ele pergunta onde ela quer que ele goze. Ela pede nos peitos, olhando para o rosto dela. Ela o traz para o meio dos seios e ele goza ali. Ela vê.",
+      "witnesses": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "A boca no seio faz Ingrid gozar mais de uma vez. Don pergunta onde gozar. Ela pede nos peitos, olhando para o rosto dela, e ele goza ali. Ela vê e quer continuar olhando.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 28
+  },
+  "scene": {
+    "situation": "Quarto da Ingrid, na Ala da Rainha, noite do dia 8, porta fechada. Os cinco anéis no pires. A boca esteve no seio. Ela gozou mais de uma vez. Ele gozou nos peitos, olhando para o rosto dela, e ela quer ficar olhando mais um pouco. A Mila espera na porta de fora da ala. Amanhã cedo, Erik e Lena.",
+    "last_image": "Ingrid com o gozo dele nos seios, a pinta no meio, olhando para o rosto dele.",
+    "recent": [
+      "Don vai à ala da rainha. A comitiva Bluewolf o recebe: Berta abre a gola, Erik pede para jurar, Lena deixa as listas, Anna deixa o xale cair, Ingrid diz que veio por ele e tira o quarto anel. A rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+      "Don responde à rainha: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas tenta a paz. O Sábio guarda as listas na memória dele. A rainha diz que sangue é o escândalo de que a Cassandra precisa, que ela sai sem votos, e pergunta o que ele dá ao Darius no lugar da Cordelia.",
+      "A rainha aconselha dar ao Darius uma cadeira, não uma cama; manda o Don contar ao rei da Vivienne amanhã; sangue só diante de testemunha. No corredor, a Berta espera a ordem dele com a lamparina; a Ingrid o convida para o quarto dela esta noite.",
+      "Don agradece à Berta e vai à porta da Ingrid. Ela conta o casamento sem olhar e a dívida com a rainha, diz que o quer na cama esta noite e um lugar na casa dele, sem título nem dote, e que vem até ele sem largar o serviço da rainha. O vínculo dela sobe a afinidade. O último anel espera a resposta.",
+      "No quarto da Ingrid, ela diz que o olhar dele pesou depois de vinte anos sem ser olhada, que sente fome e vontade de ficar. Ele diz que a casa é aberta para quem é carinhosa. Ela tira o último anel e pede para conduzir a noite.",
+      "Ingrid conduz a noite: diz o que guardou, despe os dois, sobe nele, goza e pede que ele a pegue.",
+      "Don segura a cintura dela e não desvia o olhar. Ela marca o ritmo, goza de novo e pede a boca no seio, ela em cima.",
+      "A boca fica no seio. Ingrid goza mais de uma vez. Don pergunta onde ela quer que ele goze. Ela pede nos peitos, olhando para o rosto dela, e ele goza ali."
+    ],
+    "time_label": "tarde da noite"
+  },
+  "menu": {
+    "options": [
+      "— Fica. A casa está aberta.",
+      "Limpar o peito dela com a boca, devagar.",
+      "Deitar com ela até a vela acabar.",
+      "Vestir e sair para a ala. A Mila está na porta de fora. Erik e Lena, de manhã."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_ingrid",
+    "npc_grande_sabio"
+  ],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, tarde da noite · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (amanhã, manhã)\n\nA cabeceira ficou quieta. Ela ainda o tem dentro. A boca sobe ao seio esquerdo e fecha na pinta castanho-escura.\n\nO mamilo, cor de chocolate claro, está grosso. Comprido. Duro na língua. Em volta, o caramelo escuro franze até o limite, e ela é sensível demais para aguentar quieta: o ar do quarto já bastava. O braço dele a sustenta arqueada, e a madeira da cama não é chamada a segurar esse peso. O quadril dá um tranco. A palavra morre na metade.\n\n— A boca... eu...\n\nO ventre puxa uma vez, curta. Ela molha nele sem sair de cima. As mãos vão à nuca para a boca não escapar. Os olhos ficam no rosto dele.\n\n— Outra. A mesma boca, nesse bico. Sem sair.\n\nEla desce devagar e sobe no tempo dela, a língua como marco. Essa demora. A coxa grossa treme mais tempo. O riso parte no meio e volta rouco, grave. Antes de separar uma da outra, o corpo entrega a seguinte por cima: o som fica na garganta, a cintura cede, e ela molha os dois de novo. A boca não sai. Quando o tremor baixa, ela ri no fim da frase, baixo.\n\nO hexágono no ombro esquerdo não acende rótulo.\n\n— Onde você quer que eu goze?\n\nIngrid não pensa duas vezes. A voz desce.\n\n— Nos peitos. Quero ver a cara. O senhor olha para mim.\n\nEla sobe e a vulva solta, molhada. Os lábios, cheios, mais escuros, abrem. O clitóris incha no toque do ar. A pele quente, morena-clara, brilha. No quadril, do lado direito, o sinal castanho. O ventre redondo e macio treme. Os pelos, curtos e aparados, avermelhados, grudam. Ela o traz para o meio dos seios. Ereto e longo. A glande, larga, passa na pele. Clara, sem marca, a dele. O peito e o ventre estão definidos, quentes embaixo. No corpo, o pelo negro é pouco. Os dedos tentam a volta. A palma não fecha o círculo.\n\nEle goza ali. Nos dois seios, atravessando a pinta, o mamilo, o caramelo escuro. O rosto fica virado para o dela, como ela pediu. Ela não desvia. Vê. Quando acaba, o riso grave fecha o fôlego.\n\n— Eu vi. Quero ficar olhando mais um pouco.\n\n💗 Ingrid, pela vontade dela: a boca no seio a faz gozar mais de uma vez; ela pede o gozo nos peitos, olhando para o rosto dela, e vê.\n\n1. — Fica. A casa está aberta.\n2. Limpar o peito dela com a boca, devagar.\n3. Deitar com ela até a vela acabar.\n4. Vestir e sair para a ala. A Mila está na porta de fora. Erik e Lena, de manhã.\n5. Outra ação (descreva)",
+  "theme_skip": {},
+  "exposed": "npc_ingrid,pc_don",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162007,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Lorde Roland Bluewolf (npc_roland_bluewolf), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Que o sobrinho seja rei (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: mexe com Ingrid (npc_ingrid), ligado pela fac_casa_bluewolf: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_ingrid) (depois: descoberta); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 89,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1328,
+    "label": "K450 Primavera 8, 22:08"
+  },
+  "assigned": {
+    "events": [
+      "E000137"
+    ],
+    "knowledge": [
+      "K0490",
+      "K0491",
+      "K0492"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T15:10:08+00:00",
+  "seal": "c2b5701d00f509c3aa586d7a35ea68ed796622e0f1d0971b9e7fd5f056a24c1d"
+}

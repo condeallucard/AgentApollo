@@ -4,7 +4,7 @@
       "id": "TR0001",
       "scope": "mundo",
       "turn": "T000006",
-      "text": "A Voz do Mundo é a voz do Grande Sábio; o alcance vai pelo marco (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro). Ninguém sabe que a Voz é o Sábio. Quem ouve sabe na hora: a fama sai no mesmo turno"
+      "text": "A Voz do Mundo é um canal próprio e impessoal, não o Grande Sábio: anuncia o que o Sábio termina de adquirir ou evoluir no Don, no instante em que ele termina. Aquisição de rotina: só o Don ouve. Marco: o alcance vai pelo tamanho (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); quem ouve sabe na hora e a fama sai no mesmo turno. Ninguém sabe de onde a Voz vem (revisto em 13/11, decisão do autor)"
     },
     {
       "id": "TR0002",
@@ -17,6 +17,12 @@
       "scope": "mundo",
       "turn": "T000006",
       "text": "As NPCs agem e o Don responde: elas tomam a iniciativa, ele não precisa procurar"
+    },
+    {
+      "id": "TR0004",
+      "scope": "mundo",
+      "turn": "T000103",
+      "text": "O Deus Exterior que reencarnou o Don não tem rosto: não aparece, não fala e não dá bênção. O Grande Sábio é só a habilidade que nasceu com a alma do Don, sem agenda própria (decisão do autor de 13/11)"
     }
   ]
 }

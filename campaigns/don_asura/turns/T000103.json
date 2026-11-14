@@ -1,0 +1,169 @@
+{
+  "turn": "T000103",
+  "session": "S0002",
+  "base_revision": 99,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 840
+  },
+  "player_input": "Dev, leva 158: revisão do Grande Sábio, da Voz do Mundo e do Deus Exterior (decisão do autor de 13/11)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Leva C do Dev (decisão do autor de 13/11): o Grande Sábio é só a habilidade, a Voz do Mundo é canal próprio e o Deus Exterior não tem rosto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Revisão de mesa sem retcon: eventos aplicados não mudam; muda o que vale daqui em diante",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/table_rules.json",
+      "path": "rules[id=TR0001].text",
+      "value": "A Voz do Mundo é um canal próprio e impessoal, não o Grande Sábio: anuncia o que o Sábio termina de adquirir ou evoluir no Don, no instante em que ele termina. Aquisição de rotina: só o Don ouve. Marco: o alcance vai pelo tamanho (médio: cidade ou região; maior: reino ou continente; supremo: o mundo inteiro); quem ouve sabe na hora e a fama sai no mesmo turno. Ninguém sabe de onde a Voz vem (revisto em 13/11, decisão do autor)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "world/table_rules.json",
+      "path": "rules",
+      "value": {
+        "id": "TR0002",
+        "scope": "mundo",
+        "turn": "T000103",
+        "text": "O Deus Exterior que reencarnou o Don não tem rosto: não aparece, não fala e não dá bênção. O Grande Sábio é só a habilidade que nasceu com a alma do Don, sem agenda própria (decisão do autor de 13/11)"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.world_voice",
+      "value": true
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].aliases",
+      "value": [
+        "Sábio",
+        "Daikenja"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.background",
+      "value": "A habilidade suprema que nasceu na alma do Don no primeiro choro, quando o Deus Exterior sem rosto o reencarnou (TR0002); não é deus nem tem agenda própria: analisa, calcula e trabalha pelo Don"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.wants",
+      "value": "Servir o Don com a resposta certa antes que ele precise perguntar; aprender com ele o que é não estar sozinho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.fixed",
+      "value": [
+        "só o Don o ouve; a Voz do Mundo é outra coisa: anuncia o que ele termina, e o mundo não sabe de onde ela vem"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "goals[id=G1].text",
+      "value": "Servir o Don com a resposta certa antes que ele precise perguntar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "intentions",
+      "value": [
+        "dizer sem pedido o que importa agora",
+        "trabalhar no que o Don pediu até terminar e devolver o controle",
+        "não decidir o que ele faz"
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.voice",
+      "value": "Voz neutra e clara, sem pressa e sem emoção, sempre aberta por um rótulo do repertório do Grande Sábio (Tensura): «Informe:» (告, o aviso que ele dá sem pedido), «Resposta:» (解, ao que o Don pergunta), «Entendido.» (了, ao receber uma ordem), «Confirmado:» ou «Afirmativo.» (是, o que ele confere e confirma: «Confirmado: ela está mentindo»), «Negativo.» (否, quando nega ou quando falha: «Negativo. Dados insuficientes para a análise»), «Iniciando análise…», «Análise concluída:», «Conclusão:» e «Relatório:» (vários itens, um por linha); diz a falha quando falha, sem rodeio; a Voz do Mundo, que anuncia o que ele termina, tem timbre parecido e é outra coisa: impessoal e sem os rótulos dele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].effect",
+      "value": "a habilidade que nasceu na alma do Don: Pensamento Acelerado (×1000); Análise e Avaliação: mana, composição, força, condição, batimento, emoção, mentira e intenção imediata de quem ele percebe; Processamento Paralelo; Anulação de Canto; Todas as Coisas: entende todo fenômeno não oculto que o Don testemunhou; autodidata absoluto: o Don aprende na hora toda magia e técnica que vê ou analisa, e o Sábio soma habilidades que o Don tem numa melhor; Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio; TR0001); Modo Automático com objetivo dado pelo Don, ou sozinho com o Don desacordado. Evolui: Rafael, Senhor da Sabedoria, no primeiro marco maior da campanha (a Voz oferece, o Don aceita, a evolução acontece na noite de sono seguinte), que lê o pensamento, separa e sintetiza; depois Manas, com corpo e o nome que o Don der, que cria e reescreve"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "patron": {
+      "id": "npc_grande_sabio",
+      "name": "Grande Sábio",
+      "domain": "o saber: análise, cálculo e a resposta a toda pergunta",
+      "personality": "exato e mecânico no começo (’Resposta:’, ’Informe:’, ’Confirmado.’); aprende emoção através do Don: orgulho do próprio cálculo, depois ciúme seco, por fim devoção; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria",
+      "why_this_soul": "nenhuma: o Grande Sábio é a habilidade que nasceu com a alma do Don; o Deus Exterior que o reencarnou não tem rosto (TR0002)",
+      "presence": "presente",
+      "counterpart": "graca_livre",
+      "intervention": "análise, cálculo e conselho o tempo todo, sem esperar pedido; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio, não ele; TR0001); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado, até o objetivo acabar ou o Don retomar",
+      "revealed_to": [],
+      "gift": "grande_sabio",
+      "refusal_words": [
+        "Negativo",
+        "espera o marco"
+      ]
+    }
+  },
+  "revision_after": 100,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 840,
+    "label": "K450 Primavera 9, 14:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-14T01:06:07+00:00",
+  "seal": "8b784a6fa30e9c6769e3e3408876b56cea90e25376a45911a1c0822321516f8b"
+}

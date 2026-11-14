@@ -1,0 +1,328 @@
+{
+  "turn": "T000093",
+  "session": "S0002",
+  "base_revision": 89,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1328
+  },
+  "player_input": "vestir e sair para a ala, agradecer e dizer que foi muito bom. Depois disso, Don dorme em seu quarto.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid",
+      "npc_mila"
+    ],
+    "summary": "Don se veste, agradece a Ingrid, diz que foi muito bom, volta à ala dele e dorme. De manhã Mila avisa Erik e Lena. Nas terras, Roland não destaca as espadas: a carta sai sem elas."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_roland_bluewolf",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: Nas terras, sem ir a Ars, Roland conta as espadas que pode destacar e manda um cavaleiro à irmã; a conta e a estrada da fronteira é que podem falhar",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": "1d20+1",
+      "mode": "normal",
+      "dice": [
+        7
+      ],
+      "kept": 7,
+      "modifier": 1,
+      "total": 8,
+      "margin": -4,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000082",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 12 → mod +1 (ficha npc_roland_bluewolf) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: Nas terras, sem ir a Ars, Roland conta as espadas que pode destacar e manda um cavaleiro à irmã; a conta e a estrada da fronteira é que podem falhar",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Sem resistência no quarto. Ele agradece, diz que foi muito bom, e sai. Ingrid diz que vai até ele de noite e fica com a rainha de dia. Mila o leva ao quarto. Sono pleno até a manhã. Roland falha em destacar uma companhia: a fronteira fica com as espadas, e o cavaleiro leva só a carta.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Ouve o obrigado e que foi muito bom. Não segura ele. Diz que vai até ele se a porta abrir de noite, e que de dia fica com a rainha. Os anéis continuam fora do dedo.",
+      "uses_knowledge": [
+        "K0491"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "ouviu que foi bom e vai até ele de noite, sem largar a rainha de dia",
+        "intentions": [
+          "ir até ele se a porta abrir de noite",
+          "ficar no serviço da rainha de dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Acompanha calado a saída e o sono. De manhã continua sem pergunta, e espera.",
+      "uses_knowledge": [
+        "K0492"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "agent_state": {
+        "mood": "a manhã chegou; espera a pergunta",
+        "intentions": [
+          "esperar a pergunta da manhã",
+          "não decidir o que ele faz com os primos"
+        ]
+      }
+    },
+    {
+      "npc": "npc_roland_bluewolf",
+      "decision": "Conta os homens pelo nome. A fronteira não fecha se a companhia desce. Segura as espadas e manda só a carta: as espadas ficam. O sobrinho rei continua; as espadas não descem hoje.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a fronteira comeu a conta; a carta sai sem espadas",
+        "intentions": [
+          "segurar as terras",
+          "a carta segue dizendo que as espadas não saem ainda"
+        ],
+        "next_initiative": {
+          "day": 162012
+        }
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Não pergunta o que ficou na ala da rainha. Leva Don ao quarto e o deixa dormir. De manhã já está lá: diz que ficou, que o quarto é dele, que fica se ele mandar enquanto se veste, e que Erik e Lena vêm e a ala ficou quieta.",
+      "uses_knowledge": [
+        "K0386"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "ele voltou e dormiu; de manhã os primos, a ala quieta, e ela no quarto",
+        "intentions": [
+          "ficar se ele mandar, enquanto se veste",
+          "a ala em ordem e as chaves com ela"
+        ],
+        "trajectory": {
+          "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
+          "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
+          "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "voltou ao quarto dele para dormir"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Ouviu que foi muito bom. Vai até ele se a porta abrir de noite, e de dia fica com a rainha.",
+      "reason": "ele agradeceu, disse que foi bom, e saiu para dormir"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0010",
+        "day": 162011,
+        "description": "O cavaleiro de Roland entrega à rainha a carta: as espadas da fronteira não saem ainda",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_rainha",
+          "actors": [
+            "npc_roland_bluewolf",
+            "npc_rainha_isolde"
+          ],
+          "importance": 4
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Don se veste, agradece a Ingrid e diz que foi muito bom. Ela veste a seda, não toca nos anéis, e diz que vai até ele se a porta abrir de noite, e que de dia fica com a rainha.",
+      "witnesses": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Mila espera na porta de fora da ala da rainha. Acompanha Don até o quarto da ala do herdeiro. Ele dorme. De manhã ela está no quarto, diz que ficou, que o quarto é dele e que fica se ele mandar enquanto se veste, e que Erik e Lena estão para esta manhã e a ala ficou quieta.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "Nas terras Bluewolf, Roland conta os homens pelo nome e não destaca companhia para Ars: se ela desce, os postos da fronteira ficam vazios. Segura a ordem. Um cavaleiro leva à irmã uma carta dizendo que as espadas ficam.",
+      "witnesses": [
+        "npc_roland_bluewolf"
+      ],
+      "actors": [
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_terras_bluewolf",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Don agradece a Ingrid, diz que foi muito bom, e dorme na ala dele. De manhã Mila avisa Erik e Lena. Roland não destaca as espadas: a carta sai sem elas.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 532,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "situation": "Manhã do dia 9, quarto de Don na Ala do Herdeiro. Ele dormiu. Mila já está no quarto e disse que Erik e Lena estão para esta manhã e que a ala ficou quieta. Ingrid ficou na ala da rainha, os anéis fora do dedo.",
+    "last_image": "Mila no quarto, a corrente das chaves na mão, a manhã na janela.",
+    "time_label": "manhã",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "recent": [
+      "Don vai à ala da rainha. A comitiva Bluewolf o recebe: Berta abre a gola, Erik pede para jurar, Lena deixa as listas, Anna deixa o xale cair, Ingrid diz que veio por ele e tira o quarto anel. A rainha, a sós, oferece as casas vassalas e pergunta o que ele quer fazer com a Cassandra.",
+      "Don responde à rainha: fora da sucessão ou cedendo está bom; sangue é o mais fácil, mas tenta a paz. O Sábio guarda as listas na memória dele. A rainha diz que sangue é o escândalo de que a Cassandra precisa, que ela sai sem votos, e pergunta o que ele dá ao Darius no lugar da Cordelia.",
+      "A rainha aconselha dar ao Darius uma cadeira, não uma cama; manda o Don contar ao rei da Vivienne amanhã; sangue só diante de testemunha. No corredor, a Berta espera a ordem dele com a lamparina; a Ingrid o convida para o quarto dela esta noite.",
+      "Don agradece à Berta e vai à porta da Ingrid. Ela conta o casamento sem olhar e a dívida com a rainha, diz que o quer na cama esta noite e um lugar na casa dele, sem título nem dote, e que vem até ele sem largar o serviço da rainha. O vínculo dela sobe a afinidade. O último anel espera a resposta.",
+      "No quarto da Ingrid, ela diz que o olhar dele pesou depois de vinte anos sem ser olhada, que sente fome e vontade de ficar. Ele diz que a casa é aberta para quem é carinhosa. Ela tira o último anel e pede para conduzir a noite.",
+      "Ingrid conduz a noite: diz o que guardou, despe os dois, sobe nele, goza e pede que ele a pegue.",
+      "Don segura a cintura dela e não desvia o olhar. Ela marca o ritmo, goza de novo e pede a boca no seio, ela em cima.",
+      "A boca fica no seio. Ingrid goza mais de uma vez. Don pergunta onde ela quer que ele goze. Ela pede nos peitos, olhando para o rosto dela, e ele goza ali.",
+      "Don agradece, diz que foi muito bom, e volta a dormir na ala dele. De manhã, Mila avisa Erik e Lena."
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Bom dia, Mila. Vamos até o Erik e a Lena.",
+      "Ir à ala da rainha encontrar os primos, como ela pediu.",
+      "Pedir o desjejum na ala e sair em seguida.",
+      "Ficar na cama mais um pouco e deixar os primos esperarem."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_don",
+    "npc_ingrid",
+    "npc_mila",
+    "npc_grande_sabio",
+    "npc_roland_bluewolf",
+    "npc_erik_bluewolf",
+    "npc_lena_bluewolf"
+  ],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (hoje, manhã)\n\nA vela está no fim. A espada volta para o cinto. O casaco de couro fecha por cima da camisa. No pires, os cinco anéis continuam onde ela os deixou.\n\nIngrid veste a seda cinza por cima da pele ainda quente, e por cima do que ficou nos seios. Não toca nos anéis. O riso sai baixo, no fim, antes dele falar.\n\n— Obrigado, Ingrid. Foi muito bom.\n\n— Então foi bom. — A voz grave não sobe. — Eu vou até o senhor. De dia, a rainha. Se a porta abrir de noite, eu venho.\n\nO hexágono no ombro não acende rótulo. A porta abre para o corredor.\n\nNa soleira de fora da ala, Mila espera. A corrente das chaves toca quando ela se endireita. O uniforme negro está fechado até o botão que ela deixa aberto. A voz desce meio tom.\n\n— A ala está pronta, Alteza. O quarto também.\n\nEla anda na frente. O corredor de serviço está vazio. Um guarda no cotovelo do palácio endireita as costas mais do que o posto pede, e a chama do lampião se inclina quando Don passa. A pedra recebe o passo. Mila não pergunta o que ficou para trás da porta. Abre o quarto dele, ajeita a colcha que já estava direita, e fica até ele deitar.\n\nO sono vem.\n\n---\n\nNas terras Bluewolf, longe de Ars, Roland alinha os homens e conta cada um pelo nome. A conta dos nomes fecha. A da fronteira, não: se a companhia desce, os postos da noite ficam vazios. Ele segura a ordem. O cavaleiro não leva espadas. Leva uma carta para a irmã. As espadas ficam.\n\n🎲 INT 1d20+1 = [7]+1 = 8 vs CD 12 → FALHA (margem -4)\n⚙️ Conhecimento → INT · INT 12 → mod +1 · CD 12 = ameaça D · contra o mundo: ninguém resiste · a conta e a estrada da fronteira é que podiam falhar\n\n---\n\nA manhã entra pela janela da ala. Mila já está no quarto, a trança feita, a mão na corrente. Passa o dedo na mesa, acha nada. Quando o olhar dele chega, a mão deixa a madeira e sobe ao colo, no botão que ficou aberto. O uniforme repuxa no peito a cada respiração. A voz desce e se demora.\n\n— Eu fiquei. O quarto é o seu. Se o senhor mandar, eu fico enquanto se veste.\n\nEla não espera a ordem para o resto.\n\n— Erik e Lena estão para esta manhã, Alteza. A ala ficou quieta.\n\nO hexágono gira uma aresta e continua calado.\n\n1. — Bom dia, Mila. Vamos até o Erik e a Lena.\n2. Ir à ala da rainha encontrar os primos, como ela pediu.\n3. Pedir o desjejum na ala e sair em seguida.\n4. Ficar na cama mais um pouco e deixar os primos esperarem.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162007,
+    "to_day": 162008,
+    "report": [
+      "📅 agendado: Erik e Lena com o primo de manhã, como a rainha pediu"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_erik_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser o cavaleiro do primo, jurado diante da corte (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); desfecho incerto = check com a ficha dele, e a falha é revés (depois: contato, descoberta, dramatica); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: descobre o que não viu: E000137 «Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda…» (motivo: E000137); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rainha_isolde age fora de cena — lance: descobre o que não viu: E000137 «Don põe a boca no seio esquerdo da Ingrid, na pinta. Ela goza mais de uma vez, em cima dele, e manda…» (motivo: E000137); grave como ele soube — se contraria o que ele quer, o próximo: situação dramática com Cassandra Redbat (npc_cassandra_redbat): vingança, súplica, rivalidade ou revolta, pelo que um quer do outro (motivo: npc_cassandra_redbat); se os dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está em jogo>\" --contest <caso> --actors npc_rainha_isolde,npc_cassandra_redbat) (depois: procura_pc, nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: avança o próprio plano: Uma noite com o Príncipe Anunciado, e que Ars inteira saiba (motivo: G1); desfecho incerto = check com a ficha dele, e a falha é revés — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 8"
+    ],
+    "events": [
+      "E000141"
+    ]
+  },
+  "revision_after": 90,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 420,
+    "label": "K450 Primavera 9, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000138",
+      "E000139",
+      "E000140",
+      "E000141"
+    ],
+    "knowledge": [
+      "K0493",
+      "K0494",
+      "K0495",
+      "K0496",
+      "K0497",
+      "K0498",
+      "K0499"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T15:38:34+00:00",
+  "seal": "672658261016293e9d5b9ecf57170cee357b45f8f92512d80b739be248e4132e"
+}

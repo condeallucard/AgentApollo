@@ -26,6 +26,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: chegou com a casa e ele não a viu; o vínculo não nasce de longe"
+        },
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: não houve contato novo com ela desde a sala do dia 8"
         }
       ]
     }

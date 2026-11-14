@@ -9,7 +9,22 @@
       "wants": "Ser a conselheira dele, e que ele leia as listas",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000095",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele leu as listas com o Sábio; o quarto da Ingrid não entra na conta dela"
+        },
+        {
+          "turn": "T000097",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele leu as listas antes de falar, o que ela admira, mas já a tinha amistosa; sobe no vínculo se a ouvir de novo"
+        }
+      ]
     },
     {
       "to": "npc_roland_bluewolf",

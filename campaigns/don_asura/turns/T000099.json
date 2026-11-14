@@ -1,0 +1,304 @@
+{
+  "turn": "T000099",
+  "session": "S0002",
+  "base_revision": 95,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162008,
+    "minute": 525
+  },
+  "player_input": "Quem bate você julga diante, então que bom. Neste caso ela me bateu. E eu tenho total direito de bater de volta. Só não fiz por pena. Então vou mandar Vivienne vim falar pro senhor. Se eu não gostar da resolução eu mesmo resolvo depois. — Mandar buscar a Vivienne e pô-la diante do rei para dizer, ela mesma, quem a mandou à porta dele.",
+  "intent": {
+    "type": "social.persuadir",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don diz ao rei que ela bateu primeiro e ele só não bateu por pena, manda a Mila buscar a Vivienne para ela mesma dizer ao rei quem a mandou, e avisa que, se não gostar da resolução, resolve ele mesmo."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A Vivienne está nos aposentos da Consorte Cassandra, junto da tia, quando o recado do gabinete do rei chega nesta manhã do dia 9?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "ela dorme no palácio sob o teto da tia, voltou para ela no dia 8 com as três perguntas, e é cedo; puxa para baixo: ela é solta e anda pelo palácio",
+      "roll": 4,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000083"
+    }
+  ],
+  "resolution": "Sem dado na fala; oráculo (provável, d100 4, SIM excepcional): a Vivienne está nos aposentos da tia, e mais: a Cassandra está justamente perguntando a ela o que o herdeiro viu quando o recado chega, e ouve o recado inteiro. O rei manda chamá-la em nome dele. A Cassandra não vem e põe na boca da sobrinha, diante da Mila, que ela foi ver o primo porque quis. A Vivienne, diante do rei, diz tudo, inclusive essa frase; o Sábio confirma que ela não mente. O rei: mandar moça à cama não é sangue; guarda o testemunho, fala com a consorte a sós, sem julgamento diante da corte; a Vivienne não volta à tia hoje e fica onde o Don decidir, sob a responsabilidade dele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho dizer que ela bateu primeiro e que ele só não bateu de volta por pena. Não aceita a conta: uma moça na porta não é bater; quando ela bater, o filho vai saber, porque vai sangrar. Ao 'eu mesmo resolvo depois', responde que depois do julgamento dele quem resolve sozinho é quem ele julga. Mas quer a testemunha: manda chamar a Vivienne em nome dele, para que nem ela nem a tia possam dizer não.",
+      "uses_knowledge": [
+        "K0522",
+        "K0001"
+      ],
+      "motive": [
+        "G1",
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "quer ouvir a moça com os próprios ouvidos antes de pesar a consorte",
+        "intentions": [
+          "ouvir a Vivienne no gabinete",
+          "julgar o primeiro sangue que correr na casa, de quem for",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve o recado em nome do rei e não pode dizer não. Não vai junto: ir ao gabinete atrás da sobrinha seria mostrar a mão. Dá à sobrinha, diante da criada do herdeiro, a versão que quer na boca dela: que foi ver o primo porque quis.",
+      "uses_knowledge": [
+        "K0376",
+        "K0289",
+        "K0364"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "a sobrinha chamada ao rei com a versão dela na boca",
+        "intentions": [
+          "saber pela sobrinha o que o rei perguntou e o que ela disse",
+          "não dar ao herdeiro prova da mão"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a moça e faz uma pergunta só: se a tia a mandou matar o herdeiro. Ouvindo que não, pesa: mandar uma moça à cama de um príncipe é a corte de sempre, não sangue. Guarda o que ela disse no gabinete, como corda na mão dele; vai falar com a consorte a sós, no tempo dele; sem sangue, não há julgamento diante da corte. Não devolve a testemunha à tia: põe a Vivienne na mão do filho, e a responsabilidade junto.",
+      "uses_knowledge": [
+        "K0522"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "tem a corda na mão e não vai puxá-la diante da corte",
+        "intentions": [
+          "falar com a Cassandra a sós, no tempo dele, com o que a sobrinha disse",
+          "julgar o primeiro sangue que correr na casa, de quem for",
+          "segurar as grandes casas em equilíbrio até o verão"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Proativo: lê a Vivienne diante do rei. Confirma ao Don que ela não mente em nada, nem na frase da tia; o batimento sobe só quando ela diz que a tia vai saber.",
+      "uses_knowledge": [
+        "K0524"
+      ],
+      "agent_state": {
+        "mood": "a moça lida diante do rei",
+        "intentions": [
+          "responder ao que o mestre perguntar",
+          "não decidir o que ele faz com a resolução do rei"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Na antessala, a sós com o príncipe por um instante, recebe a ordem e a repete baixinho, meio tom abaixo, com os dedos encostando no pulso dele antes de soltar; diz que vai e volta, e que a gola continua aberta para quando ele sair. Leva o recado do gabinete aos aposentos da consorte, em nome do rei, e traz a Lady Vivienne até a porta do gabinete. Não entra; volta à antessala.",
+      "uses_knowledge": [
+        "K0373",
+        "K0365",
+        "K0386"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "levou o recado do rei à porta da consorte e trouxe a moça",
+        "intentions": [
+          "esperar o príncipe sair do gabinete",
+          "contar a ele o que a consorte disse à sobrinha na porta"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Diante do rei, com o Don na sala e o Sábio lendo mentira, não usa a versão da tia. Diz tudo: a tia a mandou duas vezes, com o nome e sem ele, à cama do herdeiro para tirar dele o que desse; e diz também a frase que a tia acabou de lhe pôr na boca, porque ela também é verdade, olhando para o Don e não para o rei. Rompe com o anzol diante do rei, sabendo que a tia vai saber. Quando o rei a põe na mão do filho, ri rouca, baixo, e diz ao Don que então agora ela é dele para guardar, e que ele escolhe onde.",
+      "uses_knowledge": [
+        "K0357",
+        "K0361",
+        "K0368",
+        "K0372",
+        "K0375"
+      ],
+      "motive": [
+        "G1",
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "largou o anzol diante do rei e não tem para onde voltar hoje; é do príncipe para guardar",
+        "intentions": [
+          "ficar onde o príncipe mandar",
+          "chegar à cama dele sem a tia no meio"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A Vivienne está nos aposentos da Consorte Cassandra, junto da tia, quando o recado do gabinete do rei chega nesta manhã do dia 9? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, Don diz ao rei que, se ele julga quem bate primeiro, então que bom: neste caso foi ela quem bateu, ele tem todo o direito de bater de volta e só não fez por pena. Diz que vai mandar a Vivienne vir falar ao rei, e que, se não gostar da resolução, resolve ele mesmo depois. O rei responde que uma moça na porta não é bater: quando ela bater, ele vai saber, porque vai sangrar. E que, depois do julgamento dele, quem resolve sozinho é quem ele julga. Mas manda chamar a Vivienne em nome dele, para que ela não possa dizer não. Don manda a Mila buscá-la.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Nos aposentos da consorte, a Cassandra está a sós com a Vivienne, perguntando o que o herdeiro viu, quando a Mila chega com o recado: o rei chama a Lady Vivienne ao gabinete, agora. Cassandra não se levanta nem vem junto. Diante da Mila, diz à sobrinha: 'Diga ao rei a verdade, querida: que você foi ver o primo porque quis.'",
+      "witnesses": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Diante do rei e do Don, a Vivienne diz a verdade inteira. Que a tia a mandou à ala na madrugada do dia 3, com o nome da casa, e que a governanta não abriu. Que a tia a mandou de novo, sem o nome dela nem o da casa, para ir à cama dele e tirar dele o que desse. Que levou as três perguntas e a tia não respondeu. E que agora há pouco a tia mandou dizer ao rei que ela foi ver o primo porque quis: isso também é verdade, ela teria ido sozinha, mas não foi sozinha. O Grande Sábio confirma ao Don que ela não mente. O rei pergunta uma coisa só: se a tia a mandou matá-lo. Ela diz que não: mandou à cama. O rei diz que uma moça mandada à cama de um príncipe não é sangue, é a corte de sempre; que o que ela disse fica no gabinete; que ele fala com a consorte, a sós, no tempo dele, e que não haverá julgamento diante da corte sem sangue. E que a Vivienne não volta hoje aos aposentos da tia: onde ela fica, o Don decide, e o que acontecer com ela agora é dele.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_rei_aldric",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_vivienne_redbat",
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Don manda buscar a Vivienne; o rei a chama em nome dele. A Cassandra, perguntando à sobrinha o que o herdeiro viu, não vem e manda dizer que a moça foi por querer. Diante do rei, a Vivienne diz tudo: a tia a mandou duas vezes à cama do herdeiro, e a frase da tia também. O Sábio confirma: verdade. O rei: não é sangue, é a corte de sempre; ele fala com a consorte a sós; sem sangue, sem julgamento diante da corte. A Vivienne não volta à tia hoje; fica onde o Don decidir.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_mila",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Fim da manhã do dia 9, gabinete do rei. A Vivienne disse diante do rei e do Don que a tia a mandou duas vezes à cama do herdeiro. O rei não julga diante da corte: fala com a Cassandra a sós, no tempo dele. A Vivienne não volta hoje aos aposentos da tia; onde ela fica, o Don decide. A Mila espera na antessala. À tarde, treino com o Erik nos jardins em terraço.",
+    "last_image": "A Vivienne de pé diante da mesa de carvalho, as mãos sem saber onde ficar, olhando para o Don e não para o rei."
+  },
+  "menu": {
+    "options": [
+      "— Então eu não gostei, pai. A consorte vai ouvir isso de mim hoje, e não no tempo do senhor.",
+      "Levar a Vivienne pela mão, pelo corredor da consorte, à vista de todas as portas, até a ala do herdeiro.",
+      "Ir sozinho aos aposentos da Cassandra, agora, e dizer a ela na cara que a sobrinha falou ao rei.",
+      "Mandar a Vivienne para a ala com a Mila e perguntar à Mila, na antessala, o que a consorte disse na porta.",
+      "Aceitar a resolução do rei por ora e ir ao treino com o Erik à tarde."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 9 da primavera de K450, manhã · 📅 Treino do Don com o Erik nos jardins em terraço do palácio, lado a lado (hoje, tarde)\n\nO pêndulo segue batendo atrás do rei, indiferente. Lá fora, no pátio, alguém arrasta um balde de pedra em pedra.\n\n— Quem bate o senhor julga diante da corte. Então que bom. — Don não desvia os olhos do pai. — Neste caso, ela me bateu. E eu tenho todo o direito de bater de volta. Só não fiz por pena.\n\nO polegar do rei para em cima do anel.\n\n— Então vou mandar a Vivienne vir falar ao senhor. — A voz não sobe. — Se eu não gostar da resolução, eu mesmo resolvo depois.\n\nO rei Aldric demora para responder. Quando responde, é mais baixo ainda.\n\n— Uma moça na sua porta não é bater. — Os olhos âmbar não piscam. — Quando ela bater, você vai saber. Vai sangrar.\n\nEle tamborila uma vez na madeira.\n\n— E depois do meu julgamento, quem resolve sozinho é quem eu julgo. — Uma pausa. — Mas quero ouvir a moça. Chame-a. Em meu nome. Assim nem ela nem a tia podem dizer não.\n\nDon vai até a porta do gabinete. Na antessala, a Mila está de pé junto à parede, as mãos cruzadas no avental, a gola branca ainda um botão abaixo do que a casa manda. Por um instante não há mais ninguém na sala com eles.\n\n💗 Mila: ouve a ordem e a repete baixinho, meio tom abaixo, os dedos encostando no pulso dele antes de soltar.\n\n— A Lady Vivienne, em nome do rei. Sim, Alteza. — Os olhos verde-escuros sobem para ele, perto, e não piscam. — Eu vou e volto. A gola continua aberta para quando o senhor sair.\n\nE vai, exata, o passo curto do sapato de fivela sumindo no corredor.\n\n🔮 Oráculo (provável, 70%): a Vivienne está nos aposentos da tia quando o recado chega? → d100 = 4 → SIM (excepcional)\n⚙️ faixa provável: ela dorme no palácio sob o teto da tia, voltou para ela no dia 8, e é cedo. O excepcional: a Cassandra estava justamente perguntando a ela o que o herdeiro viu, e ouve o recado inteiro.\n\nO pêndulo conta uns bons minutos. O rei não fala, e Don também não. Depois, passos na antessala: o da Mila, e outro mais leve, de sapatilha de dança.\n\nA Mila abre a porta, anuncia «A Lady Vivienne Redbat, Majestade», e não entra. A porta se fecha atrás da moça.\n\nVivienne para diante da mesa de carvalho. O vestido de seda verde-escura de alças finas, o decote fundo onde as sardas castanho-avermelhadas descem do colo para dentro do tecido, a fenda na saia até o meio da coxa. O cabelo ruivo-vivo, liso, solto até a cintura. O rosto de raposa está sem o riso de sempre: queixo fino erguido, boca larga pintada de carmim fechada, os olhos verdes de pálpebra pesada indo do rei para Don e ficando em Don.\n\nO rei não a manda sentar.\n\n— Diga quem a mandou à porta do meu filho.\n\nEla respira uma vez.\n\n— A minha tia, Majestade. — A voz rouca sai firme. — Na madrugada do dia 3, com o nome da casa. A governanta não abriu. Depois, de novo, sem o nome dela e sem o da casa. Para ir à cama dele e tirar dele o que desse. — Os braceletes de ouro tilintam quando ela aperta uma mão na outra. — Ele mandou de volta três perguntas por mim. A tia ouviu e não respondeu.\n\nEla solta um meio riso, sem graça nenhuma.\n\n— E agora há pouco, quando a governanta chegou com o recado do senhor, a tia me disse para dizer ao rei a verdade: que eu fui ver o primo porque quis. — Os olhos verdes não saem de Don. — Isso também é verdade. Eu teria ido sozinha. Mas não fui sozinha.\n\nPerto do ombro esquerdo de Don, o hexágono gira duas arestas.\n\n🧠 «Confirmado: ela não mente em nada, nem na frase da tia. O batimento sobe uma única vez, quando ela entende que a tia vai saber o que disse aqui.»\n\nO rei pergunta uma coisa só.\n\n— Ela a mandou matá-lo?\n\n— Não, Majestade. Mandou-me à cama dele.\n\nO rei Aldric gira o anel um quarto de volta e o deixa parar.\n\n— Uma moça mandada à cama de um príncipe não é sangue. É a corte de sempre. — Ele olha para o filho, não para ela. — O que ela disse fica neste gabinete, na minha mão. Com a consorte, eu falo. A sós, no meu tempo. Sem sangue, não há julgamento diante da corte.\n\nEle se encosta, e o arminho range.\n\n— E ela não volta hoje aos aposentos da tia. — Um gesto curto, de dois dedos, na direção da moça. — Onde ela fica, decida você. O que acontecer com ela a partir de agora é seu.\n\nO silêncio dura o tempo de uma batida do pêndulo. Então a Vivienne vira o rosto inteiro para Don, e o canto da boca carmim sobe pela primeira vez desde que entrou.\n\n💗 Vivienne: ri rouca, baixo, e diz o que quer na cara, diante do rei.\n\n— Então agora eu sou sua para guardar, Alteza. — Ela não abaixa os olhos. — O senhor escolhe onde.\n\n1. — Então eu não gostei, pai. A consorte vai ouvir isso de mim hoje, e não no tempo do senhor.\n2. Levar a Vivienne pela mão, pelo corredor da consorte, à vista de todas as portas, até a ala do herdeiro.\n3. Ir sozinho aos aposentos da Cassandra, agora, e dizer a ela na cara que a sobrinha falou ao rei.\n4. Mandar a Vivienne para a ala com a Mila e perguntar à Mila, na antessala, o que a consorte disse na porta.\n5. Aceitar a resolução do rei por ora e ir ao treino com o Erik à tarde.\n6. Outra ação (descreva)",
+  "revision_after": 96,
+  "clock_after": {
+    "absolute_day": 162008,
+    "minute": 565,
+    "label": "K450 Primavera 9, 09:25"
+  },
+  "assigned": {
+    "events": [
+      "E000151",
+      "E000152",
+      "E000153"
+    ],
+    "knowledge": [
+      "K0528",
+      "K0529",
+      "K0530",
+      "K0531",
+      "K0532",
+      "K0533",
+      "K0534",
+      "K0535",
+      "K0536",
+      "K0537"
+    ],
+    "facts": [
+      "F0028"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T19:50:42+00:00",
+  "seal": "c8a5d4ccb243e7697b1e47fe2e24273badb982774dde804d9d74893d2dba4eab"
+}

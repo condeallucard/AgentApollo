@@ -1,0 +1,134 @@
+{
+  "turn": "T000089",
+  "session": "S0002",
+  "base_revision": 85,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162007,
+    "minute": 1244
+  },
+  "player_input": "Eu posso entrar. Entra e fecha a porta com a Ingrid do lado de dentro. Pergunta por que uma simples olhada dele fez ela sentir tanto e o que ela de fato sente por ele. Diz que a casa é aberta para quem é carinhosa com o Don.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don entra no quarto da Ingrid, fecha a porta, pergunta por que um olhar dele pesou tanto e o que ela sente, e diz que a casa dele é aberta para quem é carinhosa com ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência. A Ingrid responde: o olhar dele depois de vinte anos sem ser olhada; sente fome, quer que ele, mais novo, a pegue e ela conduzir, e vontade de ficar. Ouvindo que a casa é aberta, tira o último anel, põe os cinco no pires, põe a mão no peito dele e pede para conduzir esta noite. Para no limiar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Responde de uma vez o que sente; ouvindo que a casa é aberta, tira o último anel, vem até ele e pede para conduzir a noite",
+      "uses_knowledge": [
+        "K0453",
+        "K0458"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "os cinco anéis fora do dedo: sem luto, com fome e com vontade de ficar",
+        "intentions": [
+          "conduzir o príncipe esta noite",
+          "ficar na casa dele sem largar o serviço da rainha"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.unique",
+      "value": "Tirava um anel de luto do dedo cada vez que decidia uma coisa; tirou o último diante do príncipe, e os cinco estão num pires de estanho no quarto dela",
+      "reason": "tirou o quinto anel no T000089"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Conduzir o príncipe esta noite e ficar na casa dele, sem largar o serviço da rainha",
+      "reason": "o que ela disse e fez no quarto"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ingrid, de porta fechada, o Don pergunta por que um olhar dele a fez sentir tanto e o que ela sente. Ela diz que foi olhada inteira depois de vinte anos com um homem que nunca a olhou; que sente fome, que o quer, mais novo, a pegando e ela o conduzindo, e vontade de ficar. Ele diz que a casa dele é aberta para quem é carinhosa com ele. Ela tira o último anel de luto, põe os cinco no pires, vem até ele, põe a mão no peito dele e pede para conduzir esta noite",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "No quarto da Ingrid, ela diz que o olhar dele pesou depois de vinte anos sem ser olhada, que sente fome e vontade de ficar. Ele diz que a casa é aberta para quem é carinhosa. Ela tira o último anel e pede para conduzir a noite.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Quarto da Ingrid, na Ala da Rainha, noite do dia 8, porta fechada. Os cinco anéis de luto no pires. A Ingrid, com a mão sem anel no peito do Don, pediu para conduzir esta noite e espera a resposta. A Mila espera na porta de fora da ala. Amanhã cedo, Erik e Lena.",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar a Ingrid conduzir, como ela pediu: a noite dela começa aqui.",
+      "— Então me mostra o seu jeito. Eu quero ver o que você guardou nesses dois anos.",
+      "Puxá-la pela cintura e beijá-la primeiro, antes que ela comece.",
+      "Parar aqui por hoje: os cinco anéis já estão no pires, e amanhã cedo o Erik e a Lena esperam."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 8 da primavera de K450, noite · 📅 Erik e Lena com o primo de manhã, como a rainha pediu (amanhã, manhã)\n\n— Eu posso entrar.\n\nIngrid sai do vão para ele passar, de costas para a parede, sem se afastar muito. Ele entra, e a porta fecha atrás dele com um estalo de madeira velha. O corredor, a lamparina da Berta e a Mila na porta de fora ficam do lado de lá.\n\nDentro, o quarto cheira a cera e a alguma coisa de mel, um óleo que ela trouxe do norte e que ficou no pano do baú. A vela faz pouca luz e muita sombra. Ingrid se encosta na porta fechada, as mãos atrás das costas, e fica olhando para ele de baixo para cima, embora seja quase da altura dele. Pela janela, longe, o sino do hospital dos templos de Milis bate a hora em que as irmãs fazem a ronda dos doentes da noite.\n\nDon fica de pé no meio do quarto, a vela de lado.\n\n— Por que uma simples olhada minha fez você sentir tanto? O que você de fato sente por mim?\n\nEla não ri desta vez. Pensa antes. A ponta do pé descalço risca o tapete.\n\n— Porque não foi simples. — A voz desce. — Na sala, a rainha falando, o seu primo falando, e o senhor olhou para mim como se eu fosse a única coisa naquela sala que valesse olhar. Inteira. Sem pressa. Sem pedir desculpa por olhar.\n\nEla solta as mãos das costas.\n\n— Vinte anos eu me vesti para um homem que nunca levantou os olhos do prato. Uma olhada dessas, depois de vinte anos, não é pouco, Alteza. É água para quem andou no deserto.\n\nEla dá um passo para longe da porta, um só.\n\n— O que eu sinto? — O riso volta, baixo, contra ela mesma. — Fome. Faz dois anos que eu penso no senhor sem nunca ter visto o seu rosto, e hoje eu vi, e é pior. É mais novo do que eu e olha como homem feito. Eu quero que o senhor me pegue, e quero ser eu a levar o senhor até lá. — Os olhos cor de mel não descem. — E tem outra coisa, que eu não sentia desde menina. Vontade de ficar.\n\n— A minha casa é aberta para quem é carinhosa comigo.\n\nIngrid fecha os olhos um instante, como quem ouve o que esperou para ouvir. Quando abre, já está tirando o último anel. Ele sai devagar, apertado, deixando no dedo uma marca clara onde o sol nunca bateu. Ela vai até a mesa e o põe no pires com os outros quatro. Cinco anéis de ferro escuro, lado a lado, na luz da vela.\n\n— Então eu vou ser carinhosa. — Ela se vira para ele, a mão nua aberta, sem nada. — Do meu jeito.\n\nA seda cinza escorrega de um ombro quando ela vem. Ela não a segura. Para perto dele, perto o bastante para ele sentir o calor dela antes do toque, e pousa a mão sem anel no peito dele, por cima do colete, sobre o coração. Sobe os olhos.\n\n— Deixa eu levar o senhor. Esta noite, eu conduzo.\n\nE espera, a mão no peito dele, pela resposta do corpo dele ou da boca.\n\n💗 Ingrid, pela vontade dela: tirou o último anel e quer conduzir o mais novo, que ela quer que a pegue.\n\n1. Deixar a Ingrid conduzir, como ela pediu: a noite dela começa aqui.\n2. — Então me mostra o seu jeito. Eu quero ver o que você guardou nesses dois anos.\n3. Puxá-la pela cintura e beijá-la primeiro, antes que ela comece.\n4. Parar aqui por hoje: os cinco anéis já estão no pires, e amanhã cedo o Erik e a Lena esperam.\n5. Outra ação (descreva)",
+  "theme_skip": {},
+  "revision_after": 86,
+  "clock_after": {
+    "absolute_day": 162007,
+    "minute": 1254,
+    "label": "K450 Primavera 8, 20:54"
+  },
+  "assigned": {
+    "events": [
+      "E000134"
+    ],
+    "knowledge": [
+      "K0481",
+      "K0482",
+      "K0483"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-13T06:47:21+00:00",
+  "seal": "57b4ef13e0ae926fb5e9d0d3177dce2d3c4f8416c6e5635d7fdaa6f826cea06a"
+}

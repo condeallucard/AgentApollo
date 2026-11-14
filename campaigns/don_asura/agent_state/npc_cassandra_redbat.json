@@ -16,26 +16,28 @@
   ],
   "plan": null,
   "intentions": [
-    "Saber da sobrinha o que o herdeiro viu e o que ela deixou ver",
-    "Responder ao convite no tempo dela, sem dar prova da mão"
+    "achar a falha do herdeiro por outra mão, antes do verão",
+    "não dar ao herdeiro nem ao rei prova da mão",
+    "a sobrinha não serve mais"
   ],
-  "mood": "ouviu as três perguntas e não responde hoje",
+  "mood": "a sobrinha largou o anzol diante do rei; o herdeiro mostrou a mão no corredor; o tempo dela encurtou",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
-  "last_appearance_turn": "T000068",
-  "wants_checked": 162007,
+  "last_appearance_turn": "T000101",
+  "wants_checked": 162008,
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000068",
-    "decision": "Ouve as três perguntas, a recusa da cama por espionagem e o convite para ir ela mesma. Não responde hoje. Não sai dos aposentos e não manda a sobrinha de volta com sim nem com não.",
+    "turn": "T000101",
+    "decision": "Chamada pelo rei depois da aura do herdeiro. Ouve que a sobrinha falou, que a moça não volta e que só a paciência do herdeiro a separa da cova. Não dá prova da mão: nem nega nem confirma, chama a sobrinha de menina apaixonada que diz o que o príncipe quer ouvir. Sai sem pedir nada. A sobrinha não serve mais; a falha do herdeiro ela procura por outra mão, e agora sabe que o tempo dela é curto.",
     "uses_knowledge": [
-      "K0007",
-      "K0289"
+      "K0531",
+      "K0376",
+      "K0364"
     ]
   },
   "static_decisions": 0

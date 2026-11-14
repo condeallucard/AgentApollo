@@ -353,6 +353,62 @@
         "day": 162007,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0025",
+      "statement": "Lena Bluewolf trouxe a Ars as listas de votos de todas as casas da corte e as deixou na mesa da ala da rainha",
+      "about": [
+        "npc_lena_bluewolf"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000085",
+        "day": 162007,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0026",
+      "statement": "Nas listas de votos, a casa Purplebull e as casas que ela segura estão sem lado declarado, nem com a Bluewolf nem com a Redbat? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000086",
+        "day": 162007,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0027",
+      "statement": "Nas listas de votos da Lena, escritas na estrada antes do baile, a casa Purplebull está do lado do herdeiro pelo noivado da Lady Cordelia",
+      "about": [
+        "fac_casa_purplebull"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000086",
+        "day": 162007,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0028",
+      "statement": "A Vivienne está nos aposentos da Consorte Cassandra, junto da tia, quando o recado do gabinete do rei chega nesta manhã do dia 9? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000099",
+        "day": 162008,
+        "by": "oracle"
+      }
     }
   ]
 }

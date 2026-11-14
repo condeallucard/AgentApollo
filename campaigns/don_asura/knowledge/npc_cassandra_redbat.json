@@ -115,6 +115,67 @@
         "day": 162007,
         "turn": "T000068"
       }
+    },
+    {
+      "belief": "Nos aposentos da consorte, a Cassandra está a sós com a Vivienne, perguntando o que o herdeiro viu, quando a Mila chega com o recado: o rei chama a Lady Vivienne ao gabinete, agora. Cassandra não se levanta nem vem junto. Diante da Mila, diz à sobrinha: 'Diga ao rei a verdade, querida: que você foi ver o primo porque quis.'",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000152",
+      "confidence": "high",
+      "id": "K0531",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000099"
+      }
+    },
+    {
+      "belief": "A guarda da porta do rei leva a Consorte Cassandra pela galeria até o gabinete. O Erik, saindo da ala da rainha no fim da manhã, a vê passar entre os dois guardas, de rosto fechado.",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000156",
+      "confidence": "high",
+      "id": "K0547",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000101"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o rei diz à Cassandra que a sobrinha esteve diante dele e disse que a tia a mandou duas vezes à cama do herdeiro; que a moça não volta aos aposentos dela; e que entre a consorte e a cova, hoje, está só a paciência do filho, que ele acabou de ver no corredor. A Cassandra não nega e não confirma: diz que a sobrinha é uma menina apaixonada que diz o que o príncipe quer ouvir, e que o rei faz bem em guardar a paciência do filho. Sai sem pedir nada.",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000157",
+      "confidence": "high",
+      "id": "K0551",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162008,
+        "turn": "T000101"
+      }
     }
   ]
 }
