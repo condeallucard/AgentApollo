@@ -221,6 +221,14 @@ class WorldVoiceTest(GiftBase):
         return dict(intent={"type": "social.patron"}, state_changes=[op("rules", "set", PCF, "abilities.heritage", [self.POWER])],
                     **fields)
 
+    def test_the_power_is_in_the_vocabulary(self):
+        """don_asura T000103: a ficha com world_voice avisava TRAIT_INCOMPLETE."""
+        from engine.validate import validate_campaign
+
+        self.bring_the_voice()
+        self.assertNotIn("world_voice", " ".join(w["message"] for w in validate_campaign(self.reopen()).warnings
+                                                 if w["code"] == "TRAIT_INCOMPLETE"))
+
     def test_no_voice_without_the_power(self):
         """gm/canon_and_sources.md: nunca Voz do Mundo de outro cenário (SM §39 erro 20)."""
         self.assert_refused("WORLD_VOICE_NONE", events=[self.voice()], narrative="«Confirmado. Magia Mental adquirida.»")
