@@ -1145,7 +1145,8 @@ HEIGHT_SAID = re.compile(r"\d[,.]\d{1,2}\s?m\b|\bmais alt|\bmais baix|\baltura\b
 def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> None:
     """A primeira aparição da pessoa adulta com o PC traz a idade e a altura na prosa (recado nº 39 A: na dante, a idade saía
     em 9 de 30 e a altura em 8); na adulta do gosto (desire_match SIM), também os seios nomeados. A janela é de 900
-    caracteres a partir da primeira menção pelo nome (PORTRAIT_FIRST_LOOK). Comparação e palavra da ficha não se cobram mais:
+    caracteres antes e depois da primeira menção pelo nome (PORTRAIT_FIRST_LOOK): o retrato que vem antes do nome conta
+    (don_asura T000158, «um homem humano de cinquenta e seis anos» e só depois «— Gerd»; DEV-20261115-03). Comparação e palavra da ficha não se cobram mais:
     empurravam a cópia (recado nº 40 B; a qualidade fica com a regra e com o PORTRAIT_COPY)."""
     if not _play_turn(turn):
         return
@@ -1156,13 +1157,13 @@ def check_first_look(c: Campaign, turn: dict, rep: Report, looks: list[str]) -> 
             continue
         prof, low = ch.get("profile") or {}, R.fold(text)
         at = min([i for i in (low.find(k) for k in _keys(c, npc)) if i >= 0], default=0)
-        win = low[at:at + 900]
+        win = low[max(0, at - 900):at + 900]
         need = [w for w, rx in (("a idade (número ou faixa; na raça que vive mais, a real e a aparente)", AGE_SAID),
                                 ("a altura (metro, ou comparada à do PC)", HEIGHT_SAID)) if not rx.search(win)]
         if str(prof.get("desire_match") or "").startswith("SIM") and prof.get("chest") and not re.search(r"\bseios?\b", win):
             need.append("os seios (pela luz, pela roupa e pelo gesto da cena; a régua fica na ficha)")
         if need:
             rep.error("PORTRAIT_FIRST_LOOK", f"{npc} aparece pela primeira vez com o PC e a prosa não traz {'; '.join(need)} "
-                                             f"(rules/narration.json#portrait.slots; recado nº 39 A)")
+                                             f"a até 900 caracteres da primeira vez que o nome aparece (rules/narration.json#portrait.slots; recado nº 39 A)")
 
 

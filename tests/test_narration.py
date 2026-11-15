@@ -738,7 +738,9 @@ class NarrationAuditTest(SandboxCase):
         meet = dict(intent={"type": "social.talk", "targets": ["npc_elsa"]}, menu=MENU, mentions=[PC, "npc_elsa"],
                     scene={"present": [PC, "npc_bruno", "npc_carla", "npc_elsa"]})
         self.assert_refused("PORTRAIT_FIRST_LOOK", narrative="Elsa entra e acena.\n\n" + MENU_TXT, **meet)
-        self.play(narrative="Elsa entra, beirando os 30, quase da altura de Bruno, e acena.\n\n" + MENU_TXT, **meet)
+        # o retrato antes do nome conta, e a idade por extenso também (DEV-20261115-03, don_asura T000158: «— Gerd» depois)
+        self.play(narrative="Entra uma mulher de vinte e nove anos, beirando os 30, quase da altura de Bruno.\n\n— Sou a Elsa "
+                            "— diz, e acena.\n\n" + MENU_TXT, **meet)
         self.play(narrative="Elsa acena de novo.\n\n" + MENU_TXT, **meet)  # só a primeira aparição
 
     def test_skin_mark_needs_size_and_named_color(self):
