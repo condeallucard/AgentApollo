@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 177 no main e no origin (1059 testes OK): o 🌑 lê o sentido literal (rules/narration.json#clean_world.themes): pobreza só a fome de pão (Ingrid e Veldora da don saem), violência sem o 'morta' de elite_mortal nem sangue de linhagem/cor/«sem sangue», desejo com preço na mesma oração. Fica: «a mata» (floresta) e «o sangue dele» ainda casam violência. Próximo: a mesa joga e o Dev mede o PROSE_TIC. Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (leva 177).
-- **Escrito em:** 2026-11-15 14:09 UTC
+- **Próximo passo:** Leva 178 no main e no origin (1059 testes OK): o PORTRAIT_FIRST_LOOK lê o retrato antes do nome (janela de 900 antes e depois da 1ª menção, engine/apply_narrative.py#check_first_look); a idade por extenso já passava. Leva 177: o 🌑 lê o sentido literal (fica: «a mata» e «o sangue dele» na violência). Próximo: a mesa joga e o Dev mede o PROSE_TIC. Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 177–178).
+- **Escrito em:** 2026-11-15 15:10 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
