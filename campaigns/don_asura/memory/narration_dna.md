@@ -18,8 +18,8 @@
 - Narrador sensorial e direto, pt-BR úmido (gerúndio, você/o senhor), sem tom de ata.
 - Mila: baixa e clara, desce meio tom com o príncipe e se demora nas palavras.
 
-## Patrono em cena
-- O Grande Sábio é um hexágono de luz azul-pálida do tamanho de uma moeda, perto do ombro esquerdo do Don; só o Don o vê e ouve. Calado, ainda presente (arestas girando quando calcula). Fala por gatilho, sempre por um rótulo do cânone de Tensura (T000012): "Informe:" (aviso sem pedido), "Resposta:" (ao que o Don pergunta), "Entendido." (ordem recebida), "Confirmado:"/"Afirmativo." ("Confirmado: ela está mentindo"), "Negativo." (nega ou falhou: diz a falha), "Iniciando análise…", "Análise concluída:", "Conclusão:", "Relatório:" (itens um por linha). A Voz do Mundo é a voz dele, e ninguém sabe disso.
+## O Grande Sábio
+- O Grande Sábio é a habilidade do Don e fala de dentro dele; só o Don o ouve. A janela de análise aparece quando ele fala, sem lugar na cena (nada de hexágono no ombro nem no ar: SAGE_BODY, revisto pelo autor em 2026-11-15). Fala por gatilho, sempre por um rótulo do cânone de Tensura (T000012): "Informe:" (aviso sem pedido), "Resposta:" (ao que o Don pergunta), "Entendido." (ordem recebida), "Confirmado:"/"Afirmativo." ("Confirmado: ela está mentindo"), "Negativo." (nega ou falhou: diz a falha), "Iniciando análise…", "Análise concluída:", "Conclusão:", "Relatório:" (itens um por linha). A Voz do Mundo é outro canal: anuncia a aquisição no instante em que ele termina, e ele explica depois (Informe:); a análise nunca é da Voz.
 - O Grande Sábio é apelão: quase nunca falha; o padrão dele é Confirmado, Resposta e Análise concluída.
 
 ## Correções da mesa
@@ -56,4 +56,3 @@
 
 ## Trechos-exemplo reais
 - "O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco." (T000006, Mila)
-- "Perto do ombro esquerdo dele, um hexágono de luz azul-pálida do tamanho de uma moeda flutua no ar parado do quarto. As arestas giram devagar e soltam uma linha fina de luz, que se apaga. O Grande Sábio está contando alguma coisa, calado." (T000006)
