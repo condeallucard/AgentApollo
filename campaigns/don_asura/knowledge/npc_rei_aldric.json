@@ -792,6 +792,226 @@
         "day": 162009,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "No conselho, o rei disse que a cadeira à direita dele não está mais vazia e mandou a Igreja perguntar ali, ao rei e ao herdeiro, o que quer saber da Voz",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K0689",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No conselho, o bispo de Ars disse diante do rei que a carta ao Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000204",
+      "confidence": "high",
+      "id": "K0700",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o rei repetiu os nomes dos três padres, disse ao bispo que a mão de casa nobre, se houver, ele sabe depois do rei, e mandou o guarda da porta em voz baixa a algum lugar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0704",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro ofereceu ao bispo a verdade sobre a Voz em troca do nome de quem está por trás do padre Otto, e se ofereceu para buscar o padre; o bispo e o rei aceitaram",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0712",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "O herdeiro trouxe ao gabinete do rei o padre Otto, da capela do Portão Velho, tirado de uma carroça na estrada do norte",
+      "about": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0727",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000140"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, o Don pergunta ao padre Otto quem pôs a pena na mão dele, e a presença dele enche a sala. O Otto, de joelhos, confessa tudo de uma vez: no inverno o próprio Príncipe Gustav lhe pôs na mão a bolsa e o texto da carta à Ordem do Templo, com o dinheiro da Consorte Cassandra, e mandou pôr o padre Lenz e o padre Hubert na assinatura; e hoje, antes do sino, um criado do Gustav de capa cinza o tirou de Ars para o mosteiro de Hald, até a pergunta do rei passar",
+      "about": [
+        "pc_don",
+        "npc_padre_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K0735",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "No gabinete, ao ouvir o nome do filho e o da consorte, o rei para o sinete na mão e diz ao bispo: agora o senhor sabe, junto comigo; e que o que se disse naquela sala fica nela até ele dizer. O bispo responde que a casa é do rei, mas a carta é da Igreja: o Otto não sobe mais ao altar do Portão Velho, o Lenz e o Hubert respondem a ele, e ainda hoje ele escreve à Ordem do Templo que o chamado de Ars foi comprado, sem dizer por quem. Depois se vira para o herdeiro: a parte dele está feita; agora a do herdeiro",
+      "about": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K0741",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "O herdeiro respondeu ao bispo de Ars que a Voz falou quando ele nasceu e quando ele matou o dragão, que não é ele quem fala nem ele é dela, e que mais do que isso não sabe com certeza",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0752",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O bispo aceita a resposta como a resposta de Ars: a Voz fala do herdeiro, não pelo herdeiro, e a diocese não tem heresia a julgar nele; é isso que escreve hoje à Ordem do Templo, junto com o chamado comprado. Os padres que acendem vela, ele os manda à Ala do Herdeiro quando o herdeiro quiser. E pede ao rei o padre Otto: é padre da Igreja e vai preso ao bispado, sob a guarda do bispo",
+      "about": [
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o rei dá o padre Otto ao bispo com condições: primeiro o Otto escreve e assina a confissão com a mão dele, e o bispo assina embaixo como quem ouviu; depois o Otto fica de joelhos no gabinete até o Gustav, que vem vindo, o ver; e só então vai preso ao bispado, com dois guardas da Coroa na porta, sem que ninguém da casa Redbat nem do Gustav o veja; se ele morrer na guarda do bispo, o rei pergunta ao bispo primeiro. Aceita a carta ao Templo, comprado e sem o nome, e manda o bispo escrever também que o rei ouviu a Voz duas vezes, quando o herdeiro nasceu e quando caiu o dragão, e que nas duas ela disse o que ele é, não o que ele faz. Ao herdeiro, diz que viu: trouxe o padre sem sangue; e pede que ele espere na ala dele enquanto o rei pergunta ao irmão, sozinho; quando acabar, manda chamar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0763",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don pede ao rei para ir aos jardins em terraço treinar com o Erik, que espera desde cedo, em vez de esperar na ala. O rei diz que vá: os jardins ficam longe desta porta",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000220",
+      "confidence": "high",
+      "id": "K0769",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
     }
   ]
 }

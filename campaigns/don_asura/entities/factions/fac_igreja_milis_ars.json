@@ -9,6 +9,8 @@
   },
   "agenda": "Decidir o que o Príncipe Anunciado é: o santo que a Voz trouxe ou a heresia que ela esconde",
   "resources": [],
-  "members": [],
+  "members": [
+    "npc_bispo_anselm"
+  ],
   "clocks": []
 }

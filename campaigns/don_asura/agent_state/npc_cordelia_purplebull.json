@@ -16,10 +16,11 @@
   ],
   "plan": null,
   "intentions": [
-    "aparecer onde o herdeiro está, por ordem do pai",
-    "descobrir o que ela mesma quer"
+    "levar o herdeiro aos jardins em terraço",
+    "descobrir o que ela mesma quer",
+    "não decepcionar o pai"
   ],
-  "mood": "à porta do conselho por ordem do pai; olhou mais do que devia e não sabe por quê",
+  "mood": "ele perguntou de novo; ela disse a harpa em voz alta pela primeira vez",
   "trajectory": {
     "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
@@ -27,12 +28,14 @@
   },
   "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Por ordem do pai, espera o herdeiro à porta do conselho, vestida e ensaiada; faz a reverência e diz que o pai está lá dentro; o olhar demora nele mais do que o ensaio",
-    "uses_knowledge": []
+    "turn": "T000146",
+    "decision": "Para na entrada do terraço e, sem ensaio, pergunta rápido e baixo se pode ficar olhando",
+    "uses_knowledge": [
+      "K0682"
+    ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000130",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000146",
   "next_initiative": {
     "day": 162012
   }

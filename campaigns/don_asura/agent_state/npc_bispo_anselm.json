@@ -1,0 +1,43 @@
+{
+  "npc": "npc_bispo_anselm",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a resposta sobre a Voz saia de Ars e da boca dele, antes do inquisidor da Ordem do Templo",
+      "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": "G2",
+      "text": "A Igreja de Milis acima de qualquer coroa em Asura, sem ser mão de casa nenhuma",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "escrever hoje ao Templo: a Voz fala do herdeiro, não pelo herdeiro; o chamado de Ars foi comprado",
+    "o padre Otto preso ao bispado, sob a guarda da Igreja",
+    "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser",
+    "o Lenz e o Hubert diante dele, hoje"
+  ],
+  "mood": "a resposta é dele; a raiva da diocese comprada fica fria",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000145",
+    "decision": "Admira a resposta direta, com o limite dito: aceita como a resposta de Ars sobre a Voz (fala do herdeiro, não pelo herdeiro; sem heresia a julgar) e a escreve hoje ao Templo com o chamado comprado; oferece mandar à Ala os padres das velas; pede ao rei o Otto, preso ao bispado sob a guarda da Igreja",
+    "uses_knowledge": [
+      "K0708",
+      "K0694"
+    ]
+  },
+  "reflections": [],
+  "trajectory": {
+    "procura": "a resposta sobre a Voz dada em Ars, por ele",
+    "evita": "virar a mão de uma casa contra a Coroa, ou que o Templo decida por cima dele",
+    "oferece": "a palavra da Igreja de Ars: santo ou heresia"
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000146",
+  "wants_checked": 162009
+}

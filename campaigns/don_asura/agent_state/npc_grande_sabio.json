@@ -18,8 +18,7 @@
   "intentions": [
     "dizer sem pedido o que importa agora",
     "trabalhar no que o Don pediu até terminar e devolver o controle",
-    "não decidir o que ele faz",
-    "contar ao Don, sem pedido, na primeira cena: no Estômago, preso pela Prisão Infinita, dorme o Veldora, o Dragão da Tempestade, e o Fator Dragão que o corpo dele acabou de guardar vem da aura que vaza do selo"
+    "não decidir o que ele faz"
   ],
   "mood": "a aura medida, o primo lido",
   "trajectory": {
@@ -29,12 +28,14 @@
   },
   "wants_checked": 162008,
   "last_decision": {
-    "turn": "T000121",
-    "decision": "Analisa o rei em segundo plano: sem mentira; omissão do 'enquanto'; batimento sobe na palavra pessoal",
-    "uses_knowledge": []
+    "turn": "T000145",
+    "decision": "Executa a ordem do Don: reproduz da memória dele, em volumes, as histórias desenhadas da outra vida e as deixa no Estômago para o Veldora",
+    "uses_knowledge": [
+      "K0687"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000120",
+  "last_appearance_turn": "T000146",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -51,6 +52,9 @@
   "sage_told": {
     "pista": [
       "thread_dragao:R1"
+    ],
+    "agenda": [
+      "SCH0014"
     ]
   }
 }

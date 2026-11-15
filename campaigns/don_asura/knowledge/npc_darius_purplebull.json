@@ -354,6 +354,108 @@
         "day": 162007,
         "turn": "T000062"
       }
+    },
+    {
+      "belief": "O herdeiro sentou à direita do rei no conselho, na cadeira vazia havia quatro anos, diante do bispo de Ars; o Príncipe Gustav não veio",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K0685",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No conselho, o rei disse que a cadeira à direita dele não está mais vazia e mandou a Igreja perguntar ali, ao rei e ao herdeiro, o que quer saber da Voz",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K0690",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No conselho, o bispo de Ars disse diante do rei que a carta ao Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000204",
+      "confidence": "high",
+      "id": "K0701",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o rei repetiu os nomes dos três padres, disse ao bispo que a mão de casa nobre, se houver, ele sabe depois do rei, e mandou o guarda da porta em voz baixa a algum lugar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0706",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro ofereceu ao bispo a verdade sobre a Voz em troca do nome de quem está por trás do padre Otto, e se ofereceu para buscar o padre; o bispo e o rei aceitaram",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
     }
   ]
 }

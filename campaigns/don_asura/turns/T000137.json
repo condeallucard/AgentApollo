@@ -1,0 +1,498 @@
+{
+  "turn": "T000137",
+  "session": "S0002",
+  "base_revision": 132,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 420
+  },
+  "player_input": "Opção 1: Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don cumprimenta a Cordelia à porta e entra no conselho para sentar na cadeira à direita do rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O bispo de Ars, ou alguém da Igreja, já está na sala do conselho quando o Don entra?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "o rei mandou o Don chegar cedo, antes da Igreja, e o Don veio ao primeiro sino do conselho",
+      "roll": 24,
+      "answer": "SIM",
+      "log_id": "D000088"
+    },
+    {
+      "question": "O Príncipe Gustav está na sala do conselho nesta manhã?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "ele sentou no conselho do dia 1 (F0007, outro dia), é príncipe e quer provar diante da corte que o irmão é bárbaro",
+      "roll": 80,
+      "answer": "NÃO",
+      "log_id": "D000089"
+    },
+    {
+      "question": "Quem da Igreja está na sala do conselho é o próprio bispo de Ars?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o rei pretendia chamar o bispo (intenção dele) e o conselho do rei pede o rosto da Igreja em Ars, não um padre",
+      "roll": 47,
+      "answer": "SIM",
+      "log_id": "D000090"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Responde ao bom-dia com a reverência e o sorriso do ensaio, diz que o pai pediu que ela esperasse ali até o fim do conselho; os dedos acham a fita do pulso e não a soltam",
+      "uses_knowledge": [
+        "K0676"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "esperando à porta do conselho; o bom-dia foi só bom-dia e ela não sabe o que fazer com isso",
+        "intentions": [
+          "esperar o herdeiro no corredor até o conselho acabar, por ordem do pai",
+          "descobrir o que ela mesma quer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Chegou antes do sino para ver quem senta onde; viu o herdeiro na cadeira à direita. Quando o rei lhe dá a palavra, não a passa a padre nenhum: pergunta direto ao herdeiro, diante do conselho, se a Voz que o chamou de Soberano é dele ou se ele é da Voz, porque a resposta tem de sair de Ars antes que o inquisidor do Templo chegue",
+      "uses_knowledge": [
+        "K0693",
+        "K0694",
+        "K0695"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a resposta sobre a Voz saia de Ars e da boca dele, antes do inquisidor da Ordem do Templo",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "A Igreja de Milis acima de qualquer coroa em Asura, sem ser mão de casa nenhuma",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "ouvir do herdeiro, diante do rei, de quem é a Voz",
+          "saber quem em Ars chamou o inquisidor e por mão de quem"
+        ],
+        "mood": "mede o herdeiro na cadeira; quer a resposta hoje",
+        "trajectory": {
+          "procura": "a resposta sobre a Voz dada em Ars, por ele",
+          "evita": "virar a mão de uma casa contra a Coroa, ou que o Templo decida por cima dele",
+          "oferece": "a palavra da Igreja de Ars: santo ou heresia"
+        }
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Mede a sala: o bispo calmo, de batimento baixo e intenção de perguntar de onde vem a Voz; o Darius de batimento alto sob o mel; a cadeira do Gustav vazia. Sugere o caminho mais curto: devolver ao bispo, diante do rei, a pergunta de quem em Ars chamou o inquisidor e por mão de quem",
+      "uses_knowledge": [
+        "K0627"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Levanta-se quando o herdeiro entra, cumprimenta com Alteza e mel, diz que a cadeira lhe assenta como se nunca tivesse ficado vazia e que a filha espera no corredor até o fim; não diz mais nada antes do rei",
+      "uses_knowledge": [
+        "K0190",
+        "K0660"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "o herdeiro na cadeira à direita, diante da Igreja; a filha à porta",
+        "intentions": [
+          "a filha no caminho do herdeiro na saída do conselho",
+          "Não dizer não hoje"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Entra, vê o filho na cadeira e senta; diz ao conselho que a cadeira à direita ficou vazia quatro anos e hoje não está; manda o bispo perguntar ali, ao rei e ao herdeiro, o que veio perguntar da Voz, para que a pergunta da Igreja se faça diante da Coroa e não nos púlpitos; vê a cadeira vazia do Gustav e cala",
+      "uses_knowledge": [
+        "K0631",
+        "K0213"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "agent_state": {
+        "mood": "a cadeira cheia diante da Igreja; a do Gustav vazia",
+        "intentions": [
+          "a pergunta da Igreja sobre a Voz feita diante da Coroa, não nos púlpitos",
+          "saber por que o Gustav não veio",
+          "as folhas na gaveta do sinete, como corda"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bispo_anselm.json",
+      "value": {
+        "id": "npc_bispo_anselm",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Anselm",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 392,
+            "season": "inverno",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o Bispo de Ars",
+            "Excelência"
+          ],
+          "appearance": "Cinquenta e oito anos, rosto comprido e magro de pele clara curtida, cabelo grisalho cortado rente sob o solidéu branco, sobrancelhas grossas ainda escuras, olhos cinzentos e quietos que não piscam muito; barba feita todo dia",
+          "build": "1,78 m, magro e reto, ombros estreitos, mãos longas e secas de dedos finos que ficam cruzadas no colo",
+          "marks": [
+            "o anel de bispo de prata com a pedra azul de Milis, que ele gira com o polegar quando ouve",
+            "uma cicatriz de queimadura branco-rosada, de uns 3 cm, lisa e brilhante, no dorso da mão direita, entre o polegar e o indicador"
+          ],
+          "outfit": "batina branca de lã fina com a faixa azul de Milis, estola bordada em fio de prata, cruz de Milis de prata no peito",
+          "personality": "Paciente, frio e devoto à sua maneira: crê na Igreja acima de qualquer coroa e numa resposta dada por ele, não por estrangeiro; mede antes de falar e pergunta direto quando decide perguntar",
+          "voice": "Baixa e pausada, de quem prega para sala cheia sem levantar a voz; chama o rei de Majestade e o herdeiro de Alteza, sem pressa e sem doçura",
+          "background": "Bispo de Ars há onze anos, rosto da Igreja de Milis em Asura; a diocese dele se partiu ao meio com a Voz: metade quer santificar o Príncipe Anunciado, a outra metade mandou chamar um inquisidor da Ordem do Templo",
+          "wants": "Que a resposta sobre a Voz saia de Ars e da boca dele, antes que o inquisidor da Ordem do Templo chegue e tire a diocese da mão dele",
+          "wound": "Filho de padeiro de Milis; subiu pela Igreja sem casa nem sangue, e sabe que um inquisidor do Templo pode desfazer isso numa carta",
+          "topics": [
+            "a Voz do Mundo",
+            "a diocese de Ars partida ao meio",
+            "o inquisidor da Ordem do Templo"
+          ],
+          "stance": {
+            "admira": "quem responde direto a uma pergunta direta",
+            "nao_suporta": "quem usa a Igreja como mão de outro"
+          },
+          "unique": "Chega antes de todos aos lugares onde vai perguntar, para ver quem senta onde",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "Bispo de Ars, da Igreja de Milis"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 8,
+            "AGI": 9,
+            "VIT": 10,
+            "INT": 15,
+            "CON": 15,
+            "CAR": 14
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 60,
+            "max": 60,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_igreja_milis_ars"
+        ]
+      },
+      "reason": "rosto da Igreja de Milis em Ars, a criar desde a sessão zero; o oráculo do T000137 o pôs na sala do conselho"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/factions/fac_igreja_milis_ars.json",
+      "path": "members",
+      "value": "npc_bispo_anselm",
+      "reason": "o bispo de Ars é o rosto da facção"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "Uma voz sem dono soou sobre o continente central anunciando que o Soberano abateu o Dragão Vermelho ancião da passagem; em Ars, o Soberano é o príncipe herdeiro",
+        "about": [],
+        "source": "rumor",
+        "confidence": "high"
+      },
+      "label": "voz"
+    },
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "A diocese de Ars está partida ao meio: metade quer santificar o Príncipe Anunciado, a outra mandou chamar um inquisidor da Ordem do Templo para julgar de onde vem a Voz",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:os padres da diocese"
+      },
+      "label": "diocese"
+    },
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "O rei chamou o bispo de Ars ao conselho da manhã do dia 10",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o secretário do rei"
+      },
+      "label": "chamado"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O bispo de Ars, ou alguém da Igreja, já está na sala do conselho quando o Don entra? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Príncipe Gustav está na sala do conselho nesta manhã? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Quem da Igreja está na sala do conselho é o próprio bispo de Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Príncipe Gustav não veio ao conselho da manhã do dia 10",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No corredor da sala do conselho, o Don dá bom-dia à Lady Cordelia Purplebull. Ela faz a reverência, sorri o sorriso ensaiado e diz que o pai pediu que ela esperasse ali até o conselho acabar; mexe na fita púrpura do pulso sem soltar",
+      "witnesses": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    },
+    {
+      "type": "faction",
+      "summary": "Na sala do conselho, o Don entra antes do rei e senta na cadeira à direita da cabeceira, vazia havia quatro anos. Já estão sentados o Grão-Chanceler Darius Purplebull, quatro conselheiros e o Bispo Anselm de Ars, que chegou antes do sino; a cadeira do Príncipe Gustav fica vazia. Darius se levanta, cumprimenta o herdeiro com mel e diz que a filha espera no corredor",
+      "witnesses": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_bispo_anselm",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro sentou à direita do rei no conselho, na cadeira vazia havia quatro anos, diante do bispo de Ars; o Príncipe Gustav não veio",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "faction",
+      "summary": "O rei Aldric entra pela porta dele, vê o herdeiro já sentado à direita e senta. Diz ao conselho que a cadeira à direita dele ficou vazia quatro anos e hoje não está; ao bispo, que chegou antes do sino, que pergunte ali, a ele e ao herdeiro, o que veio perguntar; olha uma vez para a cadeira vazia do Gustav e não diz nada",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_bispo_anselm",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o rei disse que a cadeira à direita dele não está mais vazia e mandou a Igreja perguntar ali, ao rei e ao herdeiro, o que quer saber da Voz",
+      "fulfills": "SCH0014",
+      "importance": 7,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_darius_purplebull",
+      "npc_bispo_anselm",
+      "npc_rei_aldric"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— A Voz diz o que eu fiz, Excelência. De onde ela vem, pergunte a ela; pelo dragão, quem responde sou eu.",
+      "Devolver a pergunta ao bispo, diante do rei: quem em Ars chamou o inquisidor do Templo, e por mão de quem.",
+      "Soltar sobre a mesa um fio da Aura do Soberano enquanto encara o bispo, para a Igreja sentir o que está perguntando.",
+      "Perguntar ao rei, diante do conselho, onde está o Gustav nesta manhã.",
+      "Ficar calado à direita do rei e deixar o pai responder primeiro, lendo a sala."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 10 da primavera de K450, manhã · 📅 Conselho do rei (agora) · O Erik espera nos jardins em terraço para o treino (hoje, manhã)\n\nA luz da manhã entra pelas janelas altas do corredor em faixas brancas, e a poeira boia nelas, parada. Do pátio vem o último toque dos sinos do conselho; um criado passa de bandeja com jarras de água e baixa a cabeça sem parar de andar.\n\n— Bom dia, Lady Cordelia.\n\nEla desce na reverência do jeito que treinou, a seda lilás abrindo em roda no chão de pedra, e sobe com o sorriso que mostra um dente a mais do lado esquerdo.\n\n— Bom dia, Alteza. O pai pediu que eu esperasse aqui até o conselho acabar.\n\nA frase sai inteira, sem tropeço. Os dedos dela é que acham a fita púrpura do pulso e ficam ali, enrolando a ponta, sem desfazer o nó. Os olhos castanho-mel seguem o Don até a porta.\n\nO guarda abre a porta, e a sala do conselho se levanta para ele.\n\nÉ uma sala comprida de pedra clara, com uma mesa de carvalho escuro do tamanho de um barco e tapeçarias azuis dos Asura nas paredes. Na cabeceira, a cadeira do rei, de espaldar alto. À direita dela, outra, mais baixa, de veludo azul que ainda tem o vinco de quatro anos de capa, posta no lugar ontem à noite pelo camareiro. Quando o Don senta, o veludo cede sob ele, e quatro conselheiros de gibão escuro param de respirar alto ao mesmo tempo, como se a sala tivesse ficado pequena.\n\nDarius Purplebull já está de pé, a corrente de ouro do cargo balançando no peito largo, o cheiro de água de violeta chegando antes da voz.\n\n— Alteza. Bom dia, bom dia. Essa cadeira lhe assenta como se nunca tivesse ficado vazia um dia sequer. — Ele gira um dos anéis, o do dedo médio, sem tirá-lo. — A minha Cordelia espera no corredor até o fim, se Vossa Alteza tiver um instantinho na saída.\n\n🔮 Alguém da Igreja já está na sala quando o Don entra? · improvável (30%) · d100 = 24 · SIM\n🔮 É o próprio bispo de Ars? · provável (70%) · d100 = 47 · SIM\n\nNa outra ponta da mesa, à esquerda da cabeceira, um homem de batina branca não se levantou mais depressa que os outros nem mais devagar. É o Bispo Anselm de Ars, humano de cinquenta e oito anos e 1,78 m, magro e reto como uma vela de igreja, de solidéu branco sobre o cabelo grisalho cortado rente e sobrancelhas grossas que ainda não ficaram brancas. A faixa azul de Milis cruza a lã fina da batina. Ele chegou antes do sino. As mãos longas e secas estão cruzadas sobre a mesa, e o polegar dá voltas no anel de prata com a pedra azul. Os olhos cinzentos olham para o Don e não piscam muito.\n\n🔮 O Príncipe Gustav veio ao conselho nesta manhã? · provável (70%) · d100 = 80 · NÃO\n\nEntre o Darius e o primeiro conselheiro, uma cadeira de espaldar baixo está vazia. É a do Príncipe Gustav.\n\n🧠 Análise concluída: o bispo está calmo, de batimento baixo, e a intenção dele é perguntar de onde vem a Voz; o Darius tem o batimento alto sob o mel. Sugestão: devolver ao bispo, diante do rei, a pergunta de quem em Ars chamou o inquisidor do Templo e por mão de quem; foi a mão que pôs a Igreja contra a Coroa.\n\nA porta do fundo se abre. O rei Aldric entra de gibão azul-escuro bordado de prata, com a coroa fina sobre o cabelo grisalho, e a sala se levanta de novo. Ele vê o filho na cadeira à direita antes de ver qualquer outra coisa. O passo dele não muda; só os ombros descem um dedo, como os de quem tira uma carga.\n\nEle senta. A sala senta.\n\n— Esta cadeira — diz o rei, com a mão aberta sobre o carvalho, do lado do filho — ficou vazia quatro anos. Hoje não está.\n\nNinguém responde. Um dos conselheiros olha para a mesa.\n\nO rei vira o rosto para o bispo.\n\n— Vossa Excelência chegou antes do sino. Então pergunte aqui o que veio perguntar. A mim, e a ele.\n\nOs olhos do rei passam uma vez pela cadeira vazia do Gustav e voltam, sem que a boca diga nada.\n\nO Bispo Anselm não passa a palavra a ninguém. Para de girar o anel e fala baixo e pausado, como quem prega para uma nave cheia sem levantar a voz, olhando só para o Don.\n\n— Alteza. Uma voz sem dono soou sobre o continente e chamou de Soberano quem abateu o Dragão Vermelho da passagem. Na minha diocese, metade dos padres acende vela ao senhor, e a outra metade mandou chamar um inquisidor da Ordem do Templo. — O polegar volta a encostar no anel, sem girar. — Antes que ele chegue, eu quero ouvir do senhor, diante de Sua Majestade: essa Voz é sua? Ou o senhor é dela?\n\nA sala espera. O Darius parou de mexer no anel, e o rei, à esquerda do filho, não diz nada: pergunta e espera em silêncio, como sempre.\n\n1. — A Voz diz o que eu fiz, Excelência. De onde ela vem, pergunte a ela; pelo dragão, quem responde sou eu.\n2. Devolver a pergunta ao bispo, diante do rei: quem em Ars chamou o inquisidor do Templo, e por mão de quem.\n3. Soltar sobre a mesa um fio da Aura do Soberano enquanto encara o bispo, para a Igreja sentir o que está perguntando.\n4. Perguntar ao rei, diante do conselho, onde está o Gustav nesta manhã.\n5. Ficar calado à direita do rei e deixar o pai responder primeiro, lendo a sala.\n6. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "agenda",
+      "who": [
+        "SCH0014"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 133,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 440,
+    "label": "K450 Primavera 10, 07:20"
+  },
+  "assigned": {
+    "events": [
+      "E000200",
+      "E000201",
+      "E000202"
+    ],
+    "knowledge": [
+      "K0681",
+      "K0682",
+      "K0683",
+      "K0684",
+      "K0685",
+      "K0686",
+      "K0687",
+      "K0688",
+      "K0689",
+      "K0690",
+      "K0691",
+      "K0692",
+      "K0693",
+      "K0694",
+      "K0695"
+    ],
+    "facts": [
+      "F0037",
+      "F0038",
+      "F0039",
+      "F0040"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T00:48:56+00:00",
+  "seal": "684a29b0a0888ad87d0cb224bb6251a74afb20fbb8fd7af4caf3827987d7d185"
+}

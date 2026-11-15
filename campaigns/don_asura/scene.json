@@ -4,27 +4,28 @@
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_cordelia_purplebull"
+    "npc_cordelia_purplebull",
+    "npc_erik_bluewolf"
   ],
-  "situation": "Manhã do dia 10, corredor da sala do conselho, à porta. A Cordelia Purplebull, posta ali pelo pai, fez a reverência ensaiada e disse que o pai já está lá dentro; os olhos ficaram nele mais do que o ensaio pede. Atrás da porta, anunciam que o rei vai entrar. A cadeira à direita espera o Don.",
+  "situation": "O rei olha o padre de cima, depois o filho, e não diz nada: espera. O bispo também espera, mas olha só para o Otto, e o Otto sente esse olhar na nuca como quem sente sol.",
   "recent": [
-    "Don devolve o beijo, diz que gosta de mulheres carinhosas e obcecadas por ele; desce do peito ao ventre e faz oral olhando nos olhos dela, dizendo que gosta quando a mulher tem vários orgasmos com ele",
-    "Don deixa a Clara conduzir, sentada sobre ele, para vê-la inteira à luz",
-    "Don segura a Clara pelo peito e pelos quadris e leva o ritmo para ver quantas mais ela tem; pergunta se ela quer que ele termine nos seios ou na boca, e termina onde ela escolhe",
-    "Don deixa a Clara dormir com ele e o tempo passa para o outro dia",
-    "Don deixa a Mila acordá-lo do jeito dela e o tempo pula até o conselho"
+    "O Don diz ao bispo que depois quer conhecer os padres que acendem vela para ele e oferece a verdade sobre a Voz em troca de saber quem pôs a pena na mão do padre Otto; oferece buscar o Otto ele mesmo, e com o sim vai num estalo à capela do Portão Velho",
+    "O Don diz por dentro ao Veldora: E aí, amigão; alcança a carroça na estrada do norte, traz o padre Otto pela palavra do bispo e volta ao gabinete do rei para a audiência",
+    "O Don pergunta ao padre Otto, com a presença dele apertando, quem pôs a pena na mão dele; por dentro, se apresenta ao Veldora, abre a ele os próprios olhos e o apresenta ao Grande Sábio",
+    "Por dentro, o Don diz ao Veldora que é assistir e deixa com ele, pelo Sábio, as histórias da memória dele em volumes; ao bispo, responde que a Voz falou quando ele nasceu e quando matou o dragão, que não é ele quem fala nem ele é dela, e que além disso seria só teoria",
+    "O Don pede ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; com o sim, pede à Cordelia, que o esperava no corredor, que o leve, e pergunta o que ela mesma quer"
   ],
-  "last_image": "Atrás da porta, uma voz anuncia que o rei vai entrar.",
+  "last_image": "Por dentro, uma página para de virar.",
   "pending_menu": {
     "options": [
-      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
-      "Perguntar à Cordelia, antes de entrar, o que ela mesma quer, fora o que o pai mandou.",
-      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
-      "Entrar no conselho sem parar e deixar a Cordelia para depois."
+      "Pegar a espada de treino no ar e começar com o Erik pela base do Deus-Norte, do ponto onde pararam.",
+      "— Fica, Cordelia. E depois do treino você toca a harpa para mim.",
+      "Treinar o Erik a sério, com a pressão de mana, para ver o que ele aguenta quando o primo não segura a mão.",
+      "Perguntar ao Veldora, por dentro, o que um Dragão da Tempestade acha da espada do Erik."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000136"
+    "served_turn": "T000146"
   },
   "pending_question": null,
-  "updated_turn": "T000136"
+  "updated_turn": "T000146"
 }

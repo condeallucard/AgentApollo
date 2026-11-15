@@ -3,7 +3,7 @@
     "day": 162009,
     "minute": 270
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 4,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -198,7 +198,7 @@
       "id": "SCH0012",
       "day": 162009,
       "description": "O Erik volta aos jardins em terraço para treinar com o primo, como disse",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -210,7 +210,8 @@
       },
       "at": "manhã",
       "agenda": true,
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000222"
     },
     {
       "id": "SCH0013",
@@ -232,7 +233,7 @@
       "id": "SCH0014",
       "day": 162009,
       "description": "Conselho do rei; a cadeira à direita do rei, a do herdeiro, oferecida ao Don",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -244,7 +245,8 @@
       },
       "at": "manhã",
       "agenda": true,
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000202"
     },
     {
       "id": "SCH0015",
@@ -309,19 +311,100 @@
         ],
         "importance": 4
       }
+    },
+    {
+      "id": "SCH0019",
+      "day": 162009,
+      "description": "O Príncipe Gustav é chamado pelo guarda ao gabinete do rei, sozinho, ao fim do conselho",
+      "status": "due",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_gustav"
+        ],
+        "importance": 6
+      },
+      "at": "manhã",
+      "reminder": true
+    },
+    {
+      "id": "SCH0020",
+      "day": 162009,
+      "description": "O Príncipe Gustav chega ao gabinete do rei e encontra o padre Otto de joelhos; o rei lhe faz uma pergunta e o confina sem sangue",
+      "status": "due",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_gustav"
+        ],
+        "importance": 8
+      },
+      "at": "manhã",
+      "reminder": true
+    },
+    {
+      "id": "SCH0021",
+      "day": 162009,
+      "description": "O padre Otto vai preso ao bispado com o bispo, com dois guardas da Coroa na porta",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ars",
+        "actors": [
+          "npc_bispo_anselm",
+          "npc_padre_otto"
+        ],
+        "importance": 5
+      },
+      "at": "tarde"
+    },
+    {
+      "id": "SCH0022",
+      "day": 162009,
+      "description": "A guarda da Coroa procura e traz ao rei o criado de capa cinza do Gustav",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ars",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 5
+      },
+      "at": "tarde"
+    },
+    {
+      "id": "SCH0023",
+      "day": 162009,
+      "description": "O secretário põe um guarda do rei na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_cassandra_redbat"
+        ],
+        "importance": 7
+      },
+      "at": "tarde"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 4,
   "turns_since_theme": {
-    "slavery": 24,
-    "violence": 9,
-    "tragedy": 16,
-    "desire_price": 13,
-    "poverty": 11,
-    "crime": 25,
-    "prejudice": 21,
-    "sickness": 17,
-    "ecchi": 0
+    "slavery": 31,
+    "violence": 1,
+    "tragedy": 23,
+    "desire_price": 20,
+    "poverty": 18,
+    "crime": 32,
+    "prejudice": 28,
+    "sickness": 3,
+    "ecchi": 7
   },
   "theme_skips": {
     "violence": 0,
@@ -331,14 +414,16 @@
     "desire_price": 0,
     "poverty": 0,
     "crime": 1,
-    "sickness": 2,
+    "sickness": 0,
     "slavery": 2
   },
   "theme_clear": {},
-  "theme_due": [],
+  "theme_due": [
+    "desire_price"
+  ],
   "theme_face": {
     "ecchi": 3,
-    "crime": 1,
+    "crime": 2,
     "prejudice": 3
   },
   "fame_draw_last": {

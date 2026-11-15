@@ -16,22 +16,21 @@
   ],
   "plan": null,
   "intentions": [
-    "Outro presente, noutra hora",
+    "a filha no caminho do herdeiro na saída do conselho",
     "Não dizer não hoje"
   ],
-  "mood": "o noivado apertado, o herdeiro na ala",
+  "mood": "o herdeiro na cadeira à direita, diante da Igreja; a filha à porta",
   "trajectory": {
     "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000028",
+  "last_appearance_turn": "T000139",
   "wants_checked": 162007,
   "last_decision": {
-    "turn": "T000062",
-    "decision": "Conta a recusa do trono à filha e aperta o noivado. Não vai ao herdeiro hoje.",
+    "turn": "T000139",
+    "decision": "Assiste calado; não diz nada diante do rei e da Igreja",
     "uses_knowledge": [
-      "K0136",
       "K0190"
     ]
   },

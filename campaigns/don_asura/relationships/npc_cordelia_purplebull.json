@@ -13,8 +13,8 @@
     },
     {
       "to": "pc_don",
-      "bond": 1,
-      "attitude": "neutral",
+      "bond": 2,
+      "attitude": "friendly",
       "romance": false,
       "wants": "Saber o que ela mesma quer, sem perder o pai",
       "wound": "",
@@ -24,6 +24,20 @@
           "turn": "T000028",
           "change": 1,
           "why": "perguntou o que ela quer; ela disse que o pai mandou a dança, a cama e o casamento; ele recusou"
+        },
+        {
+          "turn": "T000140",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "ele só deu bom-dia, sem perguntar nada nem pegar o que o pai oferece; ela ficou sem saber o que fazer com isso"
+        },
+        {
+          "turn": "T000146",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "ele perguntou de novo o que ela quer, sem o pai, e ouviu; ela contou a harpa, que ninguém sabe"
         }
       ]
     }

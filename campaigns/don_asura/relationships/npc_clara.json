@@ -40,6 +40,13 @@
           "from": "friendly",
           "attitude": "devoted",
           "why": "ele a viu, perguntou como ela é e gosta dela assim; o que ela esperava desde o inverno"
+        },
+        {
+          "turn": "T000140",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "a noite inteira no peito dele e o beijo ao sino; ele ficou, como ela pediu; nada desde então mudou o que ela acha"
         }
       ]
     }

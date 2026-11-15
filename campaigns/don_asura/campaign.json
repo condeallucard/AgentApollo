@@ -5,7 +5,7 @@
   "universe": "mushoku_tensei",
   "preset": "mundo_pleno_v7",
   "status": "active",
-  "revision": 132,
+  "revision": 140,
   "player_character": "pc_don",
   "config": {
     "origin": "reincarnated_with_patron",
@@ -48,7 +48,12 @@
       "presence": "presente",
       "counterpart": "graca_livre",
       "intervention": "análise, cálculo e conselho o tempo todo, sem esperar pedido; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio, não ele; TR0001); Modo Automático quando o Don liga, com um objetivo, ou sozinho se o Don estiver desacordado, até o objetivo acabar ou o Don retomar",
-      "revealed_to": [],
+      "revealed_to": [
+        {
+          "id": "npc_veldora",
+          "marco": "medio:o Don apresentou o Grande Sábio ao Veldora e pediu que dissesse oi (T000141)"
+        }
+      ],
       "gift": "grande_sabio",
       "refusal_words": [
         "Negativo",
@@ -94,13 +99,13 @@
     "open": true
   },
   "current": {
-    "turn": "T000136"
+    "turn": "T000146"
   },
   "counters": {
-    "turn": 137,
-    "event": 200,
-    "knowledge": 681,
-    "fact": 37,
+    "turn": 147,
+    "event": 223,
+    "knowledge": 783,
+    "fact": 54,
     "rumor": 10,
     "memory": 8
   },

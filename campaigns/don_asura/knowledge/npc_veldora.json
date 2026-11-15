@@ -60,6 +60,192 @@
         "day": 162009,
         "turn": "T000134"
       }
+    },
+    {
+      "belief": "A alma em volta do selo falou para dentro, por pensamento, pela primeira vez com ele: E aí, amigão.",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_don",
+      "id": "K0732",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000140"
+      }
+    },
+    {
+      "belief": "A alma em volta dele se chama Don; nasceu com uma Voz anunciando que ele nasceu, e a Voz falou de novo quando ele venceu um Dragão Vermelho; ele quer quebrar a Prisão Infinita junto, oferece que o Veldora assista de dentro, pelos olhos dele, e diz que fora vão se divertir muito; dentro dele há também o Grande Sábio",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_don",
+      "id": "K0745",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Pelos olhos do Don, num gabinete de pedra com um rei, um bispo de branco e um padre gordo de joelhos: o padre confessa que um Príncipe Gustav lhe pagou, com o dinheiro de uma Consorte Cassandra, uma carta que chamava um inquisidor, e que hoje o tiraram da cidade para não ser perguntado",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_don",
+      "id": "K0746",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Por dentro, o Don diz ao Veldora que é assistir, basicamente, que espera que ele curta, e que vai deixar umas histórias que conhece para ele ler em livro. O Grande Sábio reproduz da memória do Don, em volumes, as histórias desenhadas que ele leu e viu na outra vida, e as deixa no Estômago, onde o Veldora as lê por dentro. O Veldora ri, agarra o primeiro volume e já não larga",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000216",
+      "confidence": "high",
+      "id": "K0749",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O herdeiro respondeu ao bispo de Ars que a Voz falou quando ele nasceu e quando ele matou o dragão, que não é ele quem fala nem ele é dela, e que mais do que isso não sabe com certeza",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0755",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O bispo aceita a resposta como a resposta de Ars: a Voz fala do herdeiro, não pelo herdeiro, e a diocese não tem heresia a julgar nele; é isso que escreve hoje à Ordem do Templo, junto com o chamado comprado. Os padres que acendem vela, ele os manda à Ala do Herdeiro quando o herdeiro quiser. E pede ao rei o padre Otto: é padre da Igreja e vai preso ao bispado, sob a guarda do bispo",
+      "about": [
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0761",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o rei dá o padre Otto ao bispo com condições: primeiro o Otto escreve e assina a confissão com a mão dele, e o bispo assina embaixo como quem ouviu; depois o Otto fica de joelhos no gabinete até o Gustav, que vem vindo, o ver; e só então vai preso ao bispado, com dois guardas da Coroa na porta, sem que ninguém da casa Redbat nem do Gustav o veja; se ele morrer na guarda do bispo, o rei pergunta ao bispo primeiro. Aceita a carta ao Templo, comprado e sem o nome, e manda o bispo escrever também que o rei ouviu a Voz duas vezes, quando o herdeiro nasceu e quando caiu o dragão, e que nas duas ela disse o que ele é, não o que ele faz. Ao herdeiro, diz que viu: trouxe o padre sem sangue; e pede que ele espere na ala dele enquanto o rei pergunta ao irmão, sozinho; quando acabar, manda chamar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0767",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don pede ao rei para ir aos jardins em terraço treinar com o Erik, que espera desde cedo, em vez de esperar na ala. O rei diz que vá: os jardins ficam longe desta porta",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000220",
+      "confidence": "high",
+      "id": "K0773",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "No corredor da ala do rei, a Lady Cordelia Purplebull espera o herdeiro, posta ali pelo pai depois do conselho. O Don pede que ela o leve aos jardins em terraço, já que estava esperando, e no caminho pergunta o que ela mesma quer. Ela perde o ensaio, solta a fita do pulso e diz, rápido e baixo, que não sabe; que a única coisa que quer sem o pai mandar é tocar harpa, e só toca quando acha que ninguém está ouvindo; e que ele é o primeiro que pergunta duas vezes",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0777",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Erik Bluewolf espera desde cedo, com duas espadas de treino encostadas na mureta e a camisa já suada de esperar treinando sozinho. Vê o primo chegar com a Lady Cordelia e abre o sorriso antes da frase: achou que o conselho tinha engolido o primo; joga uma das espadas de treino para ele. A Cordelia para na entrada do terraço e pergunta, rápido e baixo, se pode ficar olhando",
+      "about": [
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0782",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
     }
   ]
 }

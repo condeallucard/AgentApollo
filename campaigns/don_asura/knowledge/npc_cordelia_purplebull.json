@@ -85,6 +85,67 @@
         "day": 162009,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "No corredor da sala do conselho, o Don dá bom-dia à Lady Cordelia Purplebull. Ela faz a reverência, sorri o sorriso ensaiado e diz que o pai pediu que ela esperasse ali até o conselho acabar; mexe na fita púrpura do pulso sem soltar",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000200",
+      "confidence": "high",
+      "id": "K0682",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No corredor da ala do rei, a Lady Cordelia Purplebull espera o herdeiro, posta ali pelo pai depois do conselho. O Don pede que ela o leve aos jardins em terraço, já que estava esperando, e no caminho pergunta o que ela mesma quer. Ela perde o ensaio, solta a fita do pulso e diz, rápido e baixo, que não sabe; que a única coisa que quer sem o pai mandar é tocar harpa, e só toca quando acha que ninguém está ouvindo; e que ele é o primeiro que pergunta duas vezes",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0775",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Erik Bluewolf espera desde cedo, com duas espadas de treino encostadas na mureta e a camisa já suada de esperar treinando sozinho. Vê o primo chegar com a Lady Cordelia e abre o sorriso antes da frase: achou que o conselho tinha engolido o primo; joga uma das espadas de treino para ele. A Cordelia para na entrada do terraço e pergunta, rápido e baixo, se pode ficar olhando",
+      "about": [
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0780",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
     }
   ]
 }

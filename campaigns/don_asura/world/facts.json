@@ -531,6 +531,263 @@
         "day": 162009,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0037",
+      "statement": "O bispo de Ars, ou alguém da Igreja, já está na sala do conselho quando o Don entra? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0038",
+      "statement": "O Príncipe Gustav está na sala do conselho nesta manhã? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0039",
+      "statement": "Quem da Igreja está na sala do conselho é o próprio bispo de Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0040",
+      "statement": "O Príncipe Gustav não veio ao conselho da manhã do dia 10",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "conselho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000137",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0041",
+      "statement": "A carta de Ars à Ordem do Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "about": [
+        "fac_igreja_milis_ars"
+      ],
+      "tags": [
+        "inquisidor",
+        "thread_voz"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0042",
+      "statement": "Um dos criados que servem a água na sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre dos serviçais de dívida da casa",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "escravidao",
+        "divida"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0043",
+      "statement": "O bispo de Ars sabe quais padres da diocese escreveram à Ordem do Templo chamando o inquisidor? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0044",
+      "statement": "O bispo de Ars sabe, ou ouviu dizer, de uma casa nobre por trás dos padres que chamaram o inquisidor? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0045",
+      "statement": "Há, entre os criados que servem a água na sala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000138",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0046",
+      "statement": "O padre Otto está na capela do Portão Velho nesta manhã? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000139",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0047",
+      "statement": "O padre Otto saiu de Ars antes do sino do dia 10, numa carroça, com um criado de capa cinza sem brasão, pela estrada do norte, para o mosteiro de Hald, a meio dia de carroça",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "thread_voz"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000139",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0048",
+      "statement": "Na beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sobre o cabo da enxada, de rosto cinzento",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "doenca"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000140",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0049",
+      "statement": "Há, numa das casas de hortelão à beira da estrada do norte, o pano branco de febre amarrado na porta? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000140",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0050",
+      "statement": "O bispo de Ars decidiu escrever, no dia 10, à Ordem do Templo que o chamado do inquisidor feito por Ars foi comprado, sem dizer por quem",
+      "about": [
+        "npc_bispo_anselm"
+      ],
+      "tags": [
+        "thread_voz",
+        "inquisidor"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0051",
+      "statement": "No pátio do rei, sob a janela do gabinete, os criados fazem um rapaz mestiço de demônio, de pele cinza-azulada, esperar ajoelhado na pedra com o balde até os humanos tirarem água do poço",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "preconceito"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0052",
+      "statement": "Há, no pátio sob a janela do gabinete, um criado de raça não humana sendo tratado à vista como menos pelos outros? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000141",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0053",
+      "statement": "No dia 10, no gabinete, o padre Otto escreve e assina a confissão da carta ao Templo, com o bispo de Ars como testemunha; a folha vai à gaveta do sinete do rei, com as três folhas",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "thread_voz",
+        "sucessao"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000145",
+        "day": 162009,
+        "by": "event"
+      }
     }
   ]
 }

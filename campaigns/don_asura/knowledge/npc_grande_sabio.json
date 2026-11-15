@@ -3113,6 +3113,446 @@
         "day": 162009,
         "turn": "T000132"
       }
+    },
+    {
+      "belief": "No corredor da sala do conselho, o Don dá bom-dia à Lady Cordelia Purplebull. Ela faz a reverência, sorri o sorriso ensaiado e diz que o pai pediu que ela esperasse ali até o conselho acabar; mexe na fita púrpura do pulso sem soltar",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000200",
+      "confidence": "high",
+      "id": "K0683",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "O herdeiro sentou à direita do rei no conselho, na cadeira vazia havia quatro anos, diante do bispo de Ars; o Príncipe Gustav não veio",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000201",
+      "confidence": "high",
+      "id": "K0687",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "No conselho, o rei disse que a cadeira à direita dele não está mais vazia e mandou a Igreja perguntar ali, ao rei e ao herdeiro, o que quer saber da Voz",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000202",
+      "confidence": "high",
+      "id": "K0692",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000137"
+      }
+    },
+    {
+      "belief": "Na sala do conselho, o Don pergunta em pensamento ao Grande Sábio por que o Gustav pode ter faltado. O Sábio responde por dedução: ontem o rei disse ao Gustav que, se um padre de Ars abrisse a boca sobre a Voz, perguntaria quem o mandou e perguntaria a ele primeiro; com o bispo à mesa, sentar ali é ser perguntado primeiro diante da Igreja que ele usou. Faltar evita a pergunta, e a cadeira vazia também é um recado ao conselho; provável que esteja com a mãe",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000203",
+      "confidence": "high",
+      "id": "K0697",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o bispo de Ars disse diante do rei que a carta ao Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000204",
+      "confidence": "high",
+      "id": "K0702",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o rei repetiu os nomes dos três padres, disse ao bispo que a mão de casa nobre, se houver, ele sabe depois do rei, e mandou o guarda da porta em voz baixa a algum lugar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000205",
+      "confidence": "high",
+      "id": "K0707",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000138"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro ofereceu ao bispo a verdade sobre a Voz em troca do nome de quem está por trás do padre Otto, e se ofereceu para buscar o padre; o bispo e o rei aceitaram",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000207",
+      "confidence": "high",
+      "id": "K0714",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "O Don sai da sala do conselho num estalo e chega à capela do Portão Velho em segundos. No caminho, o Grande Sábio conta, sem pedido, que no Estômago dele, preso pela Prisão Infinita, dorme o Veldora, o Dragão da Tempestade, e que o Fator Dragão que o corpo guardou vem da aura que vaza do selo",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000208",
+      "confidence": "high",
+      "id": "K0716",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Na capela do Portão Velho não há padre. O sacristão, um velho de avental de couro, diz ao herdeiro que antes do sino veio um homem de capa cinza sem brasão com uma carroça, o padre Otto pegou uma sacola e foi com ele pelo portão, pela estrada do norte; não disse para onde nem quando volta",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000209",
+      "confidence": "high",
+      "id": "K0718",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "Por dentro, pela Comunicação por Pensamento, o Don diz ao Veldora: E aí, amigão. O Veldora responde pela primeira vez: fica sem jeito um instante, ri alto, diz que é o grande Veldora, o Dragão da Tempestade, que trezentos anos ninguém o chamou de nada, e manda o Don falar mais com ele",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000210",
+      "confidence": "high",
+      "id": "K0721",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000140"
+      }
+    },
+    {
+      "belief": "Na estrada do norte, a uns sete quilômetros do Portão Velho, o Don alcança a carroça em segundos e para o cavalo. O criado de capa cinza sem brasão se joga de joelhos na lama. O Don diz ao padre Otto que o bispo o chama; o Otto umedece os lábios, fica branco e desce da carroça com a sacola. O Don o leva, e o criado fica de joelhos na estrada com a carroça",
+      "about": [
+        "pc_don",
+        "npc_padre_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000211",
+      "confidence": "high",
+      "id": "K0724",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000140"
+      }
+    },
+    {
+      "belief": "O herdeiro trouxe ao gabinete do rei o padre Otto, da capela do Portão Velho, tirado de uma carroça na estrada do norte",
+      "about": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000212",
+      "confidence": "high",
+      "id": "K0729",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000140"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, o Don pergunta ao padre Otto quem pôs a pena na mão dele, e a presença dele enche a sala. O Otto, de joelhos, confessa tudo de uma vez: no inverno o próprio Príncipe Gustav lhe pôs na mão a bolsa e o texto da carta à Ordem do Templo, com o dinheiro da Consorte Cassandra, e mandou pôr o padre Lenz e o padre Hubert na assinatura; e hoje, antes do sino, um criado do Gustav de capa cinza o tirou de Ars para o mosteiro de Hald, até a pergunta do rei passar",
+      "about": [
+        "pc_don",
+        "npc_padre_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000213",
+      "confidence": "high",
+      "id": "K0737",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Por dentro, pela Comunicação por Pensamento, o Don diz ao Veldora que é o Don; que nasceu com uma Voz anunciando que ele nasceu e que ela falou de novo quando ele venceu um Dragão Vermelho; que vão quebrar a barreira; que o Veldora pode assistir de dentro, pelos olhos dele, até ver um filme; que quando ele estiver fora vão se divertir muito; e que ali está também o Grande Sábio, que o Veldora diga oi. O Sábio abre ao Veldora a visão e a audição do Don. O Veldora ri, pergunta o que é um filme, diz que a Prisão Infinita ele tenta abrir há trezentos anos e que, com dois, abre, e saúda o Sábio; o Sábio responde olá",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000214",
+      "confidence": "high",
+      "id": "K0739",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "No gabinete, ao ouvir o nome do filho e o da consorte, o rei para o sinete na mão e diz ao bispo: agora o senhor sabe, junto comigo; e que o que se disse naquela sala fica nela até ele dizer. O bispo responde que a casa é do rei, mas a carta é da Igreja: o Otto não sobe mais ao altar do Portão Velho, o Lenz e o Hubert respondem a ele, e ainda hoje ele escreve à Ordem do Templo que o chamado de Ars foi comprado, sem dizer por quem. Depois se vira para o herdeiro: a parte dele está feita; agora a do herdeiro",
+      "about": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000215",
+      "confidence": "high",
+      "id": "K0744",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000141"
+      }
+    },
+    {
+      "belief": "Por dentro, o Don diz ao Veldora que é assistir, basicamente, que espera que ele curta, e que vai deixar umas histórias que conhece para ele ler em livro. O Grande Sábio reproduz da memória do Don, em volumes, as histórias desenhadas que ele leu e viu na outra vida, e as deixa no Estômago, onde o Veldora as lê por dentro. O Veldora ri, agarra o primeiro volume e já não larga",
+      "about": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "source": "witnessed",
+      "event": "E000216",
+      "confidence": "high",
+      "id": "K0748",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O herdeiro respondeu ao bispo de Ars que a Voz falou quando ele nasceu e quando ele matou o dragão, que não é ele quem fala nem ele é dela, e que mais do que isso não sabe com certeza",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000217",
+      "confidence": "high",
+      "id": "K0754",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "O bispo aceita a resposta como a resposta de Ars: a Voz fala do herdeiro, não pelo herdeiro, e a diocese não tem heresia a julgar nele; é isso que escreve hoje à Ordem do Templo, junto com o chamado comprado. Os padres que acendem vela, ele os manda à Ala do Herdeiro quando o herdeiro quiser. E pede ao rei o padre Otto: é padre da Igreja e vai preso ao bispado, sob a guarda do bispo",
+      "about": [
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000218",
+      "confidence": "high",
+      "id": "K0760",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o rei dá o padre Otto ao bispo com condições: primeiro o Otto escreve e assina a confissão com a mão dele, e o bispo assina embaixo como quem ouviu; depois o Otto fica de joelhos no gabinete até o Gustav, que vem vindo, o ver; e só então vai preso ao bispado, com dois guardas da Coroa na porta, sem que ninguém da casa Redbat nem do Gustav o veja; se ele morrer na guarda do bispo, o rei pergunta ao bispo primeiro. Aceita a carta ao Templo, comprado e sem o nome, e manda o bispo escrever também que o rei ouviu a Voz duas vezes, quando o herdeiro nasceu e quando caiu o dragão, e que nas duas ela disse o que ele é, não o que ele faz. Ao herdeiro, diz que viu: trouxe o padre sem sangue; e pede que ele espere na ala dele enquanto o rei pergunta ao irmão, sozinho; quando acabar, manda chamar",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000219",
+      "confidence": "high",
+      "id": "K0766",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000145"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don pede ao rei para ir aos jardins em terraço treinar com o Erik, que espera desde cedo, em vez de esperar na ala. O rei diz que vá: os jardins ficam longe desta porta",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000220",
+      "confidence": "high",
+      "id": "K0772",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "No corredor da ala do rei, a Lady Cordelia Purplebull espera o herdeiro, posta ali pelo pai depois do conselho. O Don pede que ela o leve aos jardins em terraço, já que estava esperando, e no caminho pergunta o que ela mesma quer. Ela perde o ensaio, solta a fita do pulso e diz, rápido e baixo, que não sabe; que a única coisa que quer sem o pai mandar é tocar harpa, e só toca quando acha que ninguém está ouvindo; e que ele é o primeiro que pergunta duas vezes",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000221",
+      "confidence": "high",
+      "id": "K0776",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Erik Bluewolf espera desde cedo, com duas espadas de treino encostadas na mureta e a camisa já suada de esperar treinando sozinho. Vê o primo chegar com a Lady Cordelia e abre o sorriso antes da frase: achou que o conselho tinha engolido o primo; joga uma das espadas de treino para ele. A Cordelia para na entrada do terraço e pergunta, rápido e baixo, se pode ficar olhando",
+      "about": [
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0781",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
     }
   ]
 }

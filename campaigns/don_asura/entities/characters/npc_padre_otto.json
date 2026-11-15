@@ -1,0 +1,100 @@
+{
+  "id": "npc_padre_otto",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Otto",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 404,
+      "season": "verao",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o padre Otto",
+      "padre da capela do Portão Velho"
+    ],
+    "appearance": "Quarenta e seis anos, rosto redondo e corado de bochechas cheias, cabelo castanho ralo penteado para trás sobre a calva, olhos azuis aguados que fogem para o chão, lábios grossos que ele umedece quando está com medo",
+    "build": "1,68 m, baixo e gordo de barriga mole sob a batina, ombros caídos, mãos pequenas e suadas",
+    "marks": [
+      "uma verruga castanha do tamanho de um grão de arroz no lado esquerdo do queixo",
+      "a mancha de vinho tinto, cor de ameixa, na manga direita da batina, que nunca sai"
+    ],
+    "outfit": "batina preta de lã grossa, gasta nos cotovelos, cruz de Milis de latão no peito, sandálias de couro e uma capa de viagem marrom",
+    "personality": "Medroso, guloso e vaidoso de sermão; vende a palavra a quem paga melhor e reza para que ninguém pergunte; obedece a quem está mais perto e mais alto",
+    "voice": "Melada de púlpito quando está seguro; quando tem medo, fala depressa, repete Alteza e engole o fim das frases",
+    "background": "Padre da capela do Portão Velho há nove anos; assinou a carta da diocese à Ordem do Templo chamando o inquisidor, com o padre Lenz e o padre Hubert",
+    "wants": "Que a pergunta passe sem que ninguém olhe para ele; a bolsa que ganhou e o lugar que tem",
+    "wound": "Nunca passou de padre de capela de portão e sabe que os do palácio o chamam de padre de carroceiro",
+    "topics": [
+      "a carta ao Templo",
+      "a bolsa que ganhou",
+      "o medo do bispo"
+    ],
+    "stance": {
+      "admira": "quem paga sem perguntar",
+      "nao_suporta": "ser olhado de perto"
+    },
+    "unique": "Umedece os lábios antes de mentir",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "padre da capela do Portão Velho, da Igreja de Milis"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 8,
+      "VIT": 10,
+      "INT": 11,
+      "CON": 9,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 30,
+      "max": 30,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_igreja_milis_ars"
+  ]
+}

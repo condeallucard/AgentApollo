@@ -329,6 +329,41 @@
         "day": 162008,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "Antes do sino, sem ir ao conselho, o Príncipe Gustav manda um criado dele, de capa cinza sem brasão, com uma carroça à capela do Portão Velho: o padre Otto pega uma sacola e sai de Ars com ele pela estrada do norte, para o mosteiro de Hald, a meio dia de carroça",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000206",
+      "confidence": "high",
+      "id": "K0709",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
+    },
+    {
+      "belief": "No inverno, com o dinheiro da mãe, o próprio Gustav pôs na mão do padre Otto, da capela do Portão Velho, a bolsa e o texto da carta à Ordem do Templo chamando o inquisidor, e Otto pôs Lenz e Hubert na assinatura",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "secret": true,
+      "id": "K0719",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000139"
+      }
     }
   ]
 }

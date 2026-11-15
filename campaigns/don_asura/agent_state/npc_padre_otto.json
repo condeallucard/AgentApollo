@@ -1,0 +1,35 @@
+{
+  "npc": "npc_padre_otto",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Sair da pergunta sem que olhem para ele",
+      "priority": 5,
+      "status": "done"
+    },
+    {
+      "id": "G2",
+      "text": "Não perder o altar do Portão Velho",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "pedir perdão ao bispo",
+    "ficar longe do Príncipe Gustav"
+  ],
+  "mood": "disse tudo; agora tem medo de todo mundo",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000145",
+    "decision": "Pega a pena que o rei empurra e começa a escrever a confissão de joelhos, na borda da mesa, a mão tremendo",
+    "uses_knowledge": [
+      "K0730"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 1,
+  "last_appearance_turn": "T000146",
+  "wants_checked": 162009
+}

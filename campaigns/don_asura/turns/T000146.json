@@ -1,0 +1,271 @@
+{
+  "turn": "T000146",
+  "session": "S0002",
+  "base_revision": 139,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 490
+  },
+  "player_input": "Pedir ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; se ele deixar, ir. Pedir à Cordelia que o leve, já que estava esperando, e perguntar o que ela quer.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don pede ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; com o sim, pede à Cordelia, que o esperava no corredor, que o leve, e pergunta o que ela mesma quer"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Deixa o herdeiro ir aos jardins: longe da porta por onde o Gustav vai entrar serve ao que o rei pediu, que era o filho fora da pergunta ao irmão",
+      "uses_knowledge": [
+        "K0735"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Pelo pai, espera o herdeiro na ala do rei; quando ele pede que ela o leve e pergunta o que ela quer, larga o ensaio: solta a fita do pulso e conta, rápido e baixo, que não sabe, que só a harpa ela quer sem ordem, tocada quando ninguém ouve, e que ele é o primeiro que pergunta duas vezes",
+      "uses_knowledge": [
+        "K0189",
+        "K0682"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "ele perguntou de novo; ela disse a harpa em voz alta pela primeira vez",
+        "intentions": [
+          "levar o herdeiro aos jardins em terraço",
+          "descobrir o que ela mesma quer",
+          "não decepcionar o pai"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Esperou desde cedo treinando sozinho, como disse; quando o primo chega, ri, diz que achou que o conselho o tinha engolido e joga a espada de treino para ele, pronto para começar",
+      "uses_knowledge": [
+        "K0583"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o primo veio, como disse; quer mostrar o que treinou sozinho",
+        "intentions": [
+          "treinar com o primo agora",
+          "jurar diante da corte"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Para na entrada do terraço e, sem ensaio, pergunta rápido e baixo se pode ficar olhando",
+      "uses_knowledge": [
+        "K0682"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "set",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "admira quem pergunta o que ela quer: ele perguntou duas vezes (T000028, T000146)"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "set",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "cena de vulnerabilidade: disse a ele a harpa, a única coisa que quer sem o pai mandar (bond_rules)"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000146",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "ele perguntou de novo o que ela quer, sem o pai, e ouviu; ela contou a harpa, que ninguém sabe"
+      },
+      "reason": "revisão da atitude e do vínculo pela cena"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "jardins em terraço do Palácio de Prata"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o Don pede ao rei para ir aos jardins em terraço treinar com o Erik, que espera desde cedo, em vez de esperar na ala. O rei diz que vá: os jardins ficam longe desta porta",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_padre_otto",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No corredor da ala do rei, a Lady Cordelia Purplebull espera o herdeiro, posta ali pelo pai depois do conselho. O Don pede que ela o leve aos jardins em terraço, já que estava esperando, e no caminho pergunta o que ela mesma quer. Ela perde o ensaio, solta a fita do pulso e diz, rápido e baixo, que não sabe; que a única coisa que quer sem o pai mandar é tocar harpa, e só toca quando acha que ninguém está ouvindo; e que ele é o primeiro que pergunta duas vezes",
+      "witnesses": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Nos jardins em terraço, o Erik Bluewolf espera desde cedo, com duas espadas de treino encostadas na mureta e a camisa já suada de esperar treinando sozinho. Vê o primo chegar com a Lady Cordelia e abre o sorriso antes da frase: achou que o conselho tinha engolido o primo; joga uma das espadas de treino para ele. A Cordelia para na entrada do terraço e pergunta, rápido e baixo, se pode ficar olhando",
+      "witnesses": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0012",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_cordelia_purplebull",
+      "npc_erik_bluewolf"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Pegar a espada de treino no ar e começar com o Erik pela base do Deus-Norte, do ponto onde pararam.",
+      "— Fica, Cordelia. E depois do treino você toca a harpa para mim.",
+      "Treinar o Erik a sério, com a pressão de mana, para ver o que ele aguenta quando o primo não segura a mão.",
+      "Perguntar ao Veldora, por dentro, o que um Dragão da Tempestade acha da espada do Erik."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, jardins em terraço · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (agora) · O Gustav foi chamado ao gabinete\n\nA pena do Otto arranha o papel, e é o único som na sala até o Don falar.\n\n— Pai, o Erik está me esperando nos jardins desde cedo, para o treino. Prefiro ir até lá do que esperar na ala.\n\nO rei olha o filho, depois a porta por onde o Gustav vai entrar.\n\n— Vá. Os jardins ficam longe desta porta.\n\nNo corredor da ala do rei, a luz entra branca pelas janelas altas, e um criado passa com uma bandeja de pão sem levantar os olhos. Encostada na parede, entre duas tapeçarias, está a Lady Cordelia Purplebull, posta ali pelo pai, as mãos cruzadas na frente da seda lilás e o sorriso já montado antes de ele aparecer. Ela desce na reverência.\n\n— Lady Cordelia. Já que estava me esperando, me leve aos jardins em terraço.\n\nO sorriso hesita um instante, como se a ordem não estivesse no ensaio. Depois ela se endireita e vai na frente, os cachos castanho-dourados balançando presos de um lado só, os sapatos de cetim batendo leve na pedra.\n\nNa escadaria que desce para o pátio de trás, ele pergunta.\n\n— E a senhora, o que quer? Sem o seu pai.\n\nEla para num degrau. Os dedos vão à fita púrpura do pulso e, desta vez, puxam a ponta, e o nó se desfaz. A fita fica pendurada na mão dela.\n\n— Eu não sei, Alteza. — Sai rápido e baixo, sem o doce do ensaio. — De verdade, não sei. A única coisa que eu quero sem ele mandar é tocar harpa. E só toco quando acho que ninguém está ouvindo.\n\nEla olha para ele de baixo para cima, os olhos castanho-mel grandes, e a respiração sobe um pouco mais depressa sob o decote do vestido.\n\n— O senhor é o primeiro que pergunta duas vezes.\n\nDepois desce o resto da escada sem dizer mais nada, com a fita solta na mão.\n\n🤝 Cordelia: afinidade → confiança · atitude: neutra → amigável\n\nOs jardins em terraço se abrem sobre a cidade em três patamares de buxo podado e caminhos de cascalho claro, com o cheiro de terra molhada e de alecrim. No patamar de baixo, perto da mureta, o Erik Bluewolf está sozinho, de camisa suada colada nas costas largas, girando a espada de treino na base do Deus-Norte, o peso no pé de trás, como o primo ensinou. Tem outra espada encostada na pedra.\n\nEle vê o primo, e o sorriso largo chega antes da frase.\n\n— Primo! Achei que o conselho tinha te engolido! — Pega a segunda espada pela lâmina de madeira e a joga, girando, por cima do buxo. — Estou aqui desde o sino. Treinando sozinho, como você mandou.\n\nA espada vem no ar.\n\nNa entrada do terraço, a Cordelia parou no último degrau, a fita ainda na mão.\n\n— Posso ficar olhando? — pergunta, rápido e baixo.\n\nPor dentro, uma página para de virar.\n\n*Espadas! Kuhahaha! Agora sim, alma nova, agora sim!*\n\n1. Pegar a espada de treino no ar e começar com o Erik pela base do Deus-Norte, do ponto onde pararam.\n2. — Fica, Cordelia. E depois do treino você toca a harpa para mim.\n3. Treinar o Erik a sério, com a pressão de mana, para ver o que ele aguenta quando o primo não segura a mão.\n4. Perguntar ao Veldora, por dentro, o que um Dragão da Tempestade acha da espada do Erik.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 23 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 140,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 505,
+    "label": "K450 Primavera 10, 08:25"
+  },
+  "assigned": {
+    "events": [
+      "E000220",
+      "E000221",
+      "E000222"
+    ],
+    "knowledge": [
+      "K0768",
+      "K0769",
+      "K0770",
+      "K0771",
+      "K0772",
+      "K0773",
+      "K0774",
+      "K0775",
+      "K0776",
+      "K0777",
+      "K0778",
+      "K0779",
+      "K0780",
+      "K0781",
+      "K0782"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T02:58:59+00:00",
+  "seal": "26ac7c20628eb83e3f56dda9d5c69d4b9f7664a0d77892ebee71e7f3825a9e20"
+}

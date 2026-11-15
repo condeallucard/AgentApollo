@@ -16,23 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "achar quem falou ao pai",
-    "contar à mãe que o pai sabe",
+    "o padre Otto fora de Ars até a pergunta do pai passar",
+    "não sentar onde o pai pergunta primeiro",
     "a Igreja como mão de fora, agora com mais cuidado"
   ],
-  "mood": "o pai sabe da Igreja e ninguém disse como",
+  "mood": "o pai sabe da Igreja; o padre longe da mão do pai",
   "trajectory": {
     "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
     "evita": "duelar com o irmão de verdade",
     "oferece": "a Igreja de Milis e a nobreza velha"
   },
   "last_appearance_turn": "T000108",
-  "wants_checked": 162008,
+  "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000119",
-    "decision": "Diante do pai, a sós, nega mandar em padre nenhum: diz que a Igreja pergunta o que quiser e que ele, como filho e súdito, só pode rezar para a resposta ser boa, e sorri no fim. Sai sabendo que o pai sabe da Igreja, sem saber como, e vai aos aposentos da mãe.",
+    "turn": "T000139",
+    "decision": "Fora de cena, antes do sino: sabendo que o pai vai perguntar quem mandou os padres e perguntar a ele primeiro, não vai ao conselho e tira da cidade o padre a quem pôs a pena na mão, por um criado sem brasão, para o mosteiro de Hald",
     "uses_knowledge": [
-      "K0559"
+      "K0719",
+      "K0618"
     ]
   },
   "static_decisions": 0,
@@ -43,7 +44,7 @@
     "day": 162008
   },
   "next_initiative": {
-    "day": 162005
+    "day": 162011
   },
   "reflections": [
     {

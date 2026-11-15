@@ -1,0 +1,320 @@
+{
+  "turn": "T000138",
+  "session": "S0002",
+  "base_revision": 133,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 440
+  },
+  "player_input": "Opção 2: Devolver a pergunta ao bispo, diante do rei: quem em Ars chamou o inquisidor do Templo, e por mão de quem. — Antes, pedir ao Grande Sábio que leia por que o Gustav pode ter faltado.",
+  "intent": {
+    "type": "social.court",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don pergunta em pensamento ao Grande Sábio por que o Gustav pode ter faltado e devolve ao bispo, diante do rei, a pergunta de quem em Ars chamou o inquisidor do Templo e por mão de quem"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O bispo de Ars sabe quais padres da diocese escreveram à Ordem do Templo chamando o inquisidor?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a diocese é dele há onze anos e uma carta ao Templo sai pela chancelaria do bispado; mas a metade que chamou pode ter escrito por fora dele",
+      "roll": 52,
+      "answer": "SIM",
+      "log_id": "D000091"
+    },
+    {
+      "question": "O bispo de Ars sabe, ou ouviu dizer, de uma casa nobre por trás dos padres que chamaram o inquisidor?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a Cassandra e o Gustav agem por outra mão, sem rastro (intenção dela); mas compraram metade da Igreja e padre comprado fala",
+      "roll": 36,
+      "answer": "NÃO",
+      "log_id": "D000092"
+    },
+    {
+      "question": "Há, entre os criados que servem a água na sala do conselho, um serviçal preso ao palácio por dívida impagável?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "em Asura o serviçal com dívida impagável é o comum (cult_escravidao) e a cozinha do palácio já tem um (F0023, outro lugar); criado de sala do conselho é da mesma casa",
+      "roll": 33,
+      "answer": "SIM",
+      "log_id": "D000093"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Responde ao Don por dedução, marcada como provável: o Gustav faltou para não ser perguntado primeiro diante do bispo, como o rei avisou ontem; a cadeira vazia é também recado; provável que esteja com a mãe",
+      "uses_knowledge": [
+        "K0623",
+        "K0687"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Responde direto à pergunta direta, diante do rei: nomeia o padre Otto, da capela do Portão Velho, e os padres Lenz e Hubert, que assinaram a carta ao Templo; diz que mão de casa nobre nenhuma viu, que se houver uma não é a dele e que quer saber dela antes de qualquer um; e devolve ao herdeiro a pergunta dele, que ainda espera resposta",
+      "uses_knowledge": [
+        "K0708",
+        "K0694"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "respondeu e espera a resposta; a pergunta da mão de outro o picou",
+        "intentions": [
+          "ouvir do herdeiro, diante do rei, de quem é a Voz",
+          "saber se há mão de casa por trás do padre Otto",
+          "a resposta sobre a Voz dada em Ars antes do inquisidor"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Ouve os nomes dos padres sem mexer nos anéis; não diz nada diante do rei e da Igreja",
+      "uses_knowledge": [
+        "K0190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "não é assunto do caixa nem da filha; não diz não, mas também não diz nada",
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Não intervém na pergunta do bispo; guarda os três nomes e toma para a Coroa a dúvida da mão de casa nobre (o bispo sabe depois dele); lê a cadeira vazia do Gustav como resposta: ontem ouviu que seria o primeiro perguntado se um padre abrisse a boca, e hoje fugiu; manda o guarda, em voz baixa, buscar o Gustav ao gabinete ao fim do conselho, sozinho; devolve a palavra ao herdeiro e espera",
+      "uses_knowledge": [
+        "K0617",
+        "K0625",
+        "K0631",
+        "K0571",
+        "K0689"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio, desapontado sem surpresa: o Gustav fugiu da pergunta, e a falta é resposta",
+        "intentions": [
+          "perguntar ao Gustav primeiro, no gabinete, sozinho, ao fim do conselho, como disse que faria",
+          "guardar os nomes Otto, Lenz e Hubert como fio da gaveta, sem mostrar as folhas",
+          "a mão de casa nobre por trás da carta ao Templo: a Coroa sabe antes da Igreja",
+          "deixar o herdeiro responder à Igreja diante da Coroa, sem falar por ele",
+          "nada em público que vire traição declarada ou sangue Redbat antes da hora"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0019",
+        "day": 162009,
+        "description": "O Príncipe Gustav é chamado pelo guarda ao gabinete do rei, sozinho, ao fim do conselho",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_gustav"
+          ],
+          "importance": 6
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "A carta da diocese à Ordem do Templo, chamando o inquisidor, saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+        "about": [],
+        "source": "document",
+        "confidence": "high"
+      },
+      "label": "carta"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A carta de Ars à Ordem do Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "about": [
+        "fac_igreja_milis_ars"
+      ],
+      "tags": [
+        "inquisidor",
+        "thread_voz"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Um dos criados que servem a água na sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre dos serviçais de dívida da casa",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "escravidao",
+        "divida"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don pergunta em pensamento ao Grande Sábio por que o Gustav pode ter faltado. O Sábio responde por dedução: ontem o rei disse ao Gustav que, se um padre de Ars abrisse a boca sobre a Voz, perguntaria quem o mandou e perguntaria a ele primeiro; com o bispo à mesa, sentar ali é ser perguntado primeiro diante da Igreja que ele usou. Faltar evita a pergunta, e a cadeira vazia também é um recado ao conselho; provável que esteja com a mãe",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, diante do rei, o Don não responde ao bispo e devolve a pergunta: quem em Ars chamou o inquisidor do Templo, e por mão de quem. O Bispo Anselm responde na frente de todos: a carta saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert; mão de casa nobre nenhuma ele viu; se houver uma, não é a dele, e ele quer saber dela antes de qualquer um. E devolve: respondeu, agora o herdeiro responde",
+      "witnesses": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o bispo de Ars disse diante do rei que a carta ao Templo chamando o inquisidor saiu assinada pelo padre Otto, da capela do Portão Velho, com o padre Lenz e o padre Hubert",
+      "importance": 6,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o rei não intervém na pergunta do bispo: repete os três nomes, Otto, Lenz e Hubert, e diz ao bispo que a mão de casa nobre, se houver, ele sabe depois do rei. Olha pela segunda vez a cadeira vazia do Gustav, chama o guarda da porta com dois dedos e manda baixo, sem a sala ouvir, buscar o Príncipe Gustav ao gabinete ao fim do conselho, sozinho. Depois diz que a pergunta é do herdeiro e espera calado",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_darius_purplebull",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o rei repetiu os nomes dos três padres, disse ao bispo que a mão de casa nobre, se houver, ele sabe depois do rei, e mandou o guarda da porta em voz baixa a algum lugar",
+      "importance": 6,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— A Voz anuncia o que eu faço, Excelência. Eu não a chamo e não a mando.",
+      "Dizer ao bispo, diante do rei, que a resposta ele dá depois que o padre Otto disser quem lhe pôs a pena na mão.",
+      "Pedir ao rei, diante de todos, que o padre Otto seja trazido ao palácio hoje, para responder à Coroa e à Igreja.",
+      "Ir até a capela do Portão Velho ao fim do conselho, sem convite, e perguntar ao padre Otto em pessoa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (hoje, manhã)\n\nA sala espera a resposta. Lá fora, no pátio, um cavalo bate o casco na pedra, e o som entra pelas janelas altas, pequeno demais para tanto silêncio. Um dos conselheiros puxa a manga do gibão sobre o pulso e não a solta mais.\n\n🔮 Algum dos criados da água é serviçal de dívida? · provável (70%) · d100 = 33 · SIM\n\nJunto à parede, o criado das jarras enche o copo do primeiro conselheiro sem levantar os olhos; balança no pescoço dele a plaqueta de cobre dos serviçais de dívida do palácio, a conta que o salário dele não fecha.\n\nO Don não olha para o bispo ainda. Olha para a cadeira vazia entre o Darius e o primeiro conselheiro.\n\n*Grande Sábio, por que o Gustav pode ter faltado?*\n\n🧠 Resposta: dedução (provável). Ontem o rei disse a ele que, se um padre de Ars abrisse a boca sobre a Voz, perguntaria quem o mandou, e perguntaria a ele primeiro; com o bispo à mesa, sentar aqui é ser perguntado primeiro diante da Igreja que ele usou. Faltar evita a pergunta, e a cadeira vazia também é um recado ao conselho; provável que esteja com a mãe.\n\nNinguém na sala ouviu nada. Para eles, o herdeiro só demorou um instante. Depois ele vira o rosto para a outra ponta da mesa.\n\n— Antes, Excelência, quem pergunta sou eu, diante do rei. Quem em Ars chamou o inquisidor do Templo? E por mão de quem?\n\nO polegar do Bispo Anselm para no anel. Os olhos cinzentos ficam no Don um momento, sem piscar, e alguma coisa no rosto comprido muda pouco, como a de um homem que ouviu a pergunta que ele mesmo vinha se fazendo.\n\n🔮 O bispo sabe quais padres da diocese escreveram ao Templo? · provável (70%) · d100 = 52 · SIM\n🔮 O bispo sabe, ou ouviu dizer, de uma casa nobre por trás deles? · improvável (30%) · d100 = 36 · NÃO\n\n— A carta saiu da minha diocese, então eu a li antes que seguisse — diz ele, no mesmo tom baixo de nave cheia. — Assinou o padre Otto, da capela do Portão Velho. Com ele, o padre Lenz e o padre Hubert.\n\nUm dos conselheiros respira fundo pelo nariz. O Darius não mexe em anel nenhum.\n\n— Mão de casa nobre, Alteza, eu não vi nenhuma. — O bispo cruza as mãos outra vez sobre a mesa, a cicatriz branco-rosada da queimadura aparecendo no dorso da direita. — Se houver uma, não é a minha. E eu quero saber dela antes de qualquer um.\n\nEle deixa a frase assentar e não desvia o olhar.\n\n— Respondi, Alteza. Agora o senhor me responde.\n\nO rei não fala logo. O polegar dele acha o sinete dos Asura e dá uma volta inteira, uma só.\n\n— Otto. Lenz. Hubert.\n\nDiz os três nomes sem olhar para ninguém, como quem os põe numa gaveta. Depois ergue os olhos para o bispo, e a boca quase não se mexe.\n\n— A mão de casa nobre, se houver, o senhor sabe depois de mim.\n\nO bispo inclina a cabeça um dedo. Não é sim nem não.\n\nEntão os olhos do rei vão pela segunda vez à cadeira vazia do Gustav, e desta vez ficam ali um instante a mais. O rosto não muda. O que muda é a mão esquerda, que se ergue da mesa com dois dedos levantados. O guarda da porta atravessa a sala sem barulho e se inclina junto ao ombro do rei. A sala vê a boca do rei se mexer e não ouve nada.\n\n🧠 Informe: o batimento do rei subiu ao olhar a cadeira e já desceu; emoção: desapontamento, frio, sem surpresa. A ordem ao guarda foi: o Príncipe Gustav no gabinete do rei, ao fim do conselho, sozinho.\n\nO guarda se endireita e sai. A porta fecha atrás dele com um estalo curto.\n\nO rei pousa as duas mãos quietas no carvalho. Olha para o bispo, depois para o filho à direita.\n\n— A pergunta é do herdeiro.\n\nE espera, calado, como sempre espera. O bispo também. Até o Darius, de mel guardado, tem os olhos no Don.\n\n1. — A Voz anuncia o que eu faço, Excelência. Eu não a chamo e não a mando.\n2. Dizer ao bispo, diante do rei, que a resposta ele dá depois que o padre Otto disser quem lhe pôs a pena na mão.\n3. Pedir ao rei, diante de todos, que o padre Otto seja trazido ao palácio hoje, para responder à Coroa e à Igreja.\n4. Ir até a capela do Portão Velho ao fim do conselho, sem convite, e perguntar ao padre Otto em pessoa.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [
+      "📅 venceu, com o PC no lugar: O Príncipe Gustav é chamado pelo guarda ao gabinete do rei, sozinho, ao fim do conselho — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0019 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [],
+    "events": []
+  },
+  "revision_after": 134,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 450,
+    "label": "K450 Primavera 10, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000203",
+      "E000204",
+      "E000205"
+    ],
+    "knowledge": [
+      "K0696",
+      "K0697",
+      "K0698",
+      "K0699",
+      "K0700",
+      "K0701",
+      "K0702",
+      "K0703",
+      "K0704",
+      "K0705",
+      "K0706",
+      "K0707",
+      "K0708"
+    ],
+    "facts": [
+      "F0041",
+      "F0042",
+      "F0043",
+      "F0044",
+      "F0045"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T01:27:35+00:00",
+  "seal": "3e648e77d8d4fe4a74824917b8759eaeafd3745543ece931df6c65badd6382a6"
+}

@@ -1,0 +1,462 @@
+{
+  "turn": "T000140",
+  "session": "S0002",
+  "base_revision": 135,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 455
+  },
+  "player_input": "Opção 1: Seguir a estrada do norte na velocidade dele e alcançar a carroça antes que ela saia da vista de qualquer um. — Dizer para dentro de mim: E aí, amigão. De preferência já resolver e continuar a audiência.",
+  "intent": {
+    "type": "action.pursuit",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz por dentro ao Veldora: E aí, amigão; alcança a carroça na estrada do norte, traz o padre Otto pela palavra do bispo e volta ao gabinete do rei para a audiência"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, numa das casas de hortelão à beira da estrada do norte, o pano branco de febre amarrado na porta?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "fim de inverno, febre comum nas casas pobres fora dos muros; nada no estado diz dessa estrada",
+      "roll": 55,
+      "answer": "NÃO, mas",
+      "log_id": "D000095"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_veldora",
+      "decision": "Ouve pela primeira vez, em trezentos anos, alguém falar com ele sem fugir, e de amigão; fica sem jeito e baixo um instante, depois ri alto, diz que é o grande Veldora, o Dragão da Tempestade, e manda o Don falar mais com ele",
+      "uses_knowledge": [
+        "K0732",
+        "K0678"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "alguém falou com ele, e de amigão; quer mais",
+        "intentions": [
+          "conversar com a alma em volta dele, que não foge",
+          "analisar a Prisão Infinita por dentro, junto com quem a analisa por fora"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_padre_otto",
+      "decision": "Diante do herdeiro que parou a carroça com a mão e da palavra do bispo, obedece: umedece os lábios, fica branco, diz Alteza três vezes e desce com a sacola; não diz quem o mandou embora",
+      "uses_knowledge": [
+        "K0731",
+        "K0730"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Sair da pergunta sem que olhem para ele",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "não dizer o nome do Príncipe Gustav enquanto der",
+          "obedecer a quem está mais perto e mais alto"
+        ],
+        "mood": "pego na estrada; com medo do bispo e mais medo do herdeiro"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Quando o herdeiro sai num estalo, encerra o conselho ali mesmo e leva o bispo ao gabinete, para que o padre chegue a ele e não à mesa; espera atrás da mesa do sinete, de pé",
+      "uses_knowledge": [
+        "K0712",
+        "K0704"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Vai com o rei ao gabinete; quando o herdeiro entra com o padre Otto pela palavra dele, olha o padre e espera que ele fale ao bispo",
+      "uses_knowledge": [
+        "K0708"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Lê o Otto ao entrar: medo alto, batimento disparado, a intenção de calar um nome; e avisa que o criado da estrada vai voltar à cidade assim que puder",
+      "uses_knowledge": [
+        "K0687"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_padre_otto.json",
+      "value": {
+        "id": "npc_padre_otto",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Otto",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 404,
+            "season": "verao",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o padre Otto",
+            "padre da capela do Portão Velho"
+          ],
+          "appearance": "Quarenta e seis anos, rosto redondo e corado de bochechas cheias, cabelo castanho ralo penteado para trás sobre a calva, olhos azuis aguados que fogem para o chão, lábios grossos que ele umedece quando está com medo",
+          "build": "1,68 m, baixo e gordo de barriga mole sob a batina, ombros caídos, mãos pequenas e suadas",
+          "marks": [
+            "uma verruga castanha do tamanho de um grão de arroz no lado esquerdo do queixo",
+            "a mancha de vinho tinto, cor de ameixa, na manga direita da batina, que nunca sai"
+          ],
+          "outfit": "batina preta de lã grossa, gasta nos cotovelos, cruz de Milis de latão no peito, sandálias de couro e uma capa de viagem marrom",
+          "personality": "Medroso, guloso e vaidoso de sermão; vende a palavra a quem paga melhor e reza para que ninguém pergunte; obedece a quem está mais perto e mais alto",
+          "voice": "Melada de púlpito quando está seguro; quando tem medo, fala depressa, repete Alteza e engole o fim das frases",
+          "background": "Padre da capela do Portão Velho há nove anos; assinou a carta da diocese à Ordem do Templo chamando o inquisidor, com o padre Lenz e o padre Hubert",
+          "wants": "Que a pergunta passe sem que ninguém olhe para ele; a bolsa que ganhou e o lugar que tem",
+          "wound": "Nunca passou de padre de capela de portão e sabe que os do palácio o chamam de padre de carroceiro",
+          "topics": [
+            "a carta ao Templo",
+            "a bolsa que ganhou",
+            "o medo do bispo"
+          ],
+          "stance": {
+            "admira": "quem paga sem perguntar",
+            "nao_suporta": "ser olhado de perto"
+          },
+          "unique": "Umedece os lábios antes de mentir",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "padre da capela do Portão Velho, da Igreja de Milis"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 8,
+            "VIT": 10,
+            "INT": 11,
+            "CON": 9,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 30,
+            "max": 30,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_igreja_milis_ars"
+        ]
+      },
+      "reason": "o padre que assinou a carta ao Templo, nomeado no T000138; o Don o traz ao gabinete"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "o Don volta da estrada do norte ao gabinete do rei em segundos, com o padre Otto"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000140",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "a noite inteira no peito dele e o beijo ao sino; ele ficou, como ela pediu; nada desde então mudou o que ela acha"
+      },
+      "reason": "revisão da atitude ao fechar o contato do T000130"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000140",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele a deixou acordá-lo do jeito dela ao lado da Clara, sem ciúme na casa; ela quer mais tranca com ele, e isso ainda é pedido, não resposta"
+      },
+      "reason": "revisão da atitude ao fechar o contato do T000130"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000140",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "ele só deu bom-dia, sem perguntar nada nem pegar o que o pai oferece; ela ficou sem saber o que fazer com isso"
+      },
+      "reason": "revisão da atitude ao fechar o contato do T000137"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_padre_otto",
+      "item": {
+        "belief": "No inverno, o Príncipe Gustav pôs na mão dele a bolsa e o texto da carta à Ordem do Templo chamando o inquisidor, com o dinheiro da Consorte Cassandra, e mandou pôr Lenz e Hubert na assinatura",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      },
+      "label": "pena_otto"
+    },
+    {
+      "holder": "npc_padre_otto",
+      "item": {
+        "belief": "Antes do sino do dia 10, um criado do Príncipe Gustav, de capa cinza sem brasão, veio de carroça tirá-lo de Ars para o mosteiro de Hald, até a pergunta do rei passar",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_gustav"
+      },
+      "label": "fuga"
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "A alma em volta do selo falou para dentro, por pensamento, pela primeira vez com ele: E aí, amigão.",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "amigao"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sobre o cabo da enxada, de rosto cinzento",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "doenca"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Por dentro, pela Comunicação por Pensamento, o Don diz ao Veldora: E aí, amigão. O Veldora responde pela primeira vez: fica sem jeito um instante, ri alto, diz que é o grande Veldora, o Dragão da Tempestade, que trezentos anos ninguém o chamou de nada, e manda o Don falar mais com ele",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_capela_portao_velho",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na estrada do norte, a uns sete quilômetros do Portão Velho, o Don alcança a carroça em segundos e para o cavalo. O criado de capa cinza sem brasão se joga de joelhos na lama. O Don diz ao padre Otto que o bispo o chama; o Otto umedece os lábios, fica branco e desce da carroça com a sacola. O Don o leva, e o criado fica de joelhos na estrada com a carroça",
+      "witnesses": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_padre_otto"
+      ],
+      "location": "loc_ars",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, onde o rei encerrou o conselho e esperava com o bispo, o Don entra com o padre Otto da estrada do norte, de sacola na mão e lama na barra da batina; o padre se ajoelha diante do rei e do bispo, umedece os lábios e não diz nada além de Alteza e Majestade. O criado de capa cinza ficou na estrada",
+      "witnesses": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro trouxe ao gabinete do rei o padre Otto, da capela do Portão Velho, tirado de uma carroça na estrada do norte",
+      "importance": 6,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_bispo_anselm",
+      "npc_padre_otto"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Padre Otto, o bispo o chamou e eu o trouxe. Quem pôs a pena na sua mão?",
+      "Soltar um fio da Aura do Soberano sobre o Otto antes da pergunta, para ele não ter onde pôr a mentira.",
+      "Dar primeiro ao bispo a verdade sobre a Voz, como prometido, diante do Otto e do rei.",
+      "Voltar num estalo à estrada do norte e trazer também o criado de capa cinza, antes que ele chegue à cidade."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Estrada do norte → Palácio de Prata, gabinete do rei · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (hoje, manhã)\n\nO sacristão ainda está de joelhos nos ladrilhos quando o herdeiro vira o rosto para a porta. Por dentro, sem mexer a boca, o Don fala para baixo, para o fundo, para onde o Sábio disse que fica o selo.\n\n*E aí, amigão.*\n\nPrimeiro não vem nada. Depois vem um silêncio diferente, de quem ouviu e não sabe o que fazer com o que ouviu. E então a voz chega, grave, trovejante, grande demais para caber num peito, e ainda assim meio sem jeito no começo.\n\n— A-amigão…? — Um instante. Depois ela estoura. — Kuhahaha! Trezentos anos! Trezentos anos de escuro, e a primeira coisa que alguém me diz é amigão! Saiba com quem fala, alma nova: Eu sou o grande Veldora, o Dragão da Tempestade! — A risada rola de novo, mais baixa. — Fale mais. Fale mais comigo. Não pare agora.\n\nO Don já está na estrada.\n\nO portão velho passa por ele como um pano sacudido. As hortas se abrem dos dois lados, de cercas tortas e couves em fila, e à beira de uma delas, numa casa sem pano de febre na porta, uma hortelã de rosto cinzento tosse curvada sobre o cabo da enxada e nem chega a levantar a cabeça para o vento que passa.\n\n🔮 Há, à beira da estrada do norte, casa com o pano branco de febre na porta? · incerto (50%) · d100 = 55 · NÃO, mas\n\nSete quilômetros de estrada cabem em menos que um fôlego. No primeiro bosque, entre dois freixos, a carroça aparece: um cavalo baio de passo cansado, a lona amarrada por cima de pouca carga, um homem de capa cinza sem brasão nas rédeas e, ao lado dele, de batina preta e capa de viagem marrom, um padre gordo com a sacola no colo.\n\nO Don para na frente do cavalo. O cavalo empina, relincha e fica, as patas da frente tremendo na lama, sem coragem de dar mais um passo.\n\nO homem de capa cinza larga as rédeas e se joga do banco de joelhos no barro, sem uma palavra, a testa quase no chão.\n\nO padre fica onde está. É o padre Otto, humano de quarenta e seis anos e 1,68 m, rosto redondo e corado de bochechas cheias, o cabelo castanho ralo puxado para trás sobre a calva, uma verruga castanha do tamanho de um grão de arroz no lado esquerdo do queixo. Os olhos azuis aguados vão do rosto do Don para o chão e não conseguem ficar em lugar nenhum.\n\n— O bispo o chama, padre.\n\nO Otto umedece os lábios grossos. A cor sai do rosto de uma vez, do vermelho para o branco.\n\n— Alteza. Alteza. Alteza… — Engole o resto da frase, aperta a sacola contra a barriga e desce da carroça, a sandália afundando na lama.\n\nO homem de capa cinza continua de joelhos na estrada, ao lado do cavalo que treme, quando os dois já não estão mais ali.\n\nNo gabinete do rei, a janela alta dá para o pátio, e o sol da manhã cai em cheio sobre a mesa do sinete. O conselho acabou: o rei o encerrou no mesmo instante em que a cadeira à direita ficou vazia, e trouxe o bispo consigo. Está de pé atrás da mesa, as mãos apoiadas no carvalho. O Bispo Anselm, perto da janela, de mãos cruzadas, vira o rosto para a porta quando ela abre.\n\nO padre Otto entra na frente do Don com lama até a barra da batina e a sacola na mão. Vê o bispo, vê o rei, e os joelhos vão ao chão antes que alguém mande.\n\n— Majestade. Excelência. — Os lábios, de novo, a língua passando por eles. — Alteza.\n\nE mais nada.\n\n🧠 Informe: o padre tem medo alto, batimento disparado, e a intenção de calar um nome. O homem da carroça vai voltar à cidade assim que tiver pernas.\n\nO rei olha o padre de cima, depois o filho, e não diz nada: espera. O bispo também espera, mas olha só para o Otto, e o Otto sente esse olhar na nuca como quem sente sol.\n\n1. — Padre Otto, o bispo o chamou e eu o trouxe. Quem pôs a pena na sua mão?\n2. Soltar um fio da Aura do Soberano sobre o Otto antes da pergunta, para ele não ter onde pôr a mentira.\n3. Dar primeiro ao bispo a verdade sobre a Voz, como prometido, diante do Otto e do rei.\n4. Voltar num estalo à estrada do norte e trazer também o criado de capa cinza, antes que ele chegue à cidade.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 136,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 470,
+    "label": "K450 Primavera 10, 07:50"
+  },
+  "assigned": {
+    "events": [
+      "E000210",
+      "E000211",
+      "E000212"
+    ],
+    "knowledge": [
+      "K0720",
+      "K0721",
+      "K0722",
+      "K0723",
+      "K0724",
+      "K0725",
+      "K0726",
+      "K0727",
+      "K0728",
+      "K0729",
+      "K0730",
+      "K0731",
+      "K0732"
+    ],
+    "facts": [
+      "F0048",
+      "F0049"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T02:14:09+00:00",
+  "seal": "d3aa01c9519e31e912bb0c9f26901c0cc2514bda0e28beec8a4390409ff1ec15"
+}

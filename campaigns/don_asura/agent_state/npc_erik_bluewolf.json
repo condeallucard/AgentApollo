@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "treinar com o primo amanhã",
+    "treinar com o primo agora",
     "jurar diante da corte"
   ],
-  "mood": "uma hora com o primo e já apara de ângulo; quer voltar amanhã",
+  "mood": "o primo veio, como disse; quer mostrar o que treinou sozinho",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -23,13 +23,13 @@
     "day": 162012
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000111",
-  "wants_checked": 162008,
+  "last_appearance_turn": "T000146",
+  "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000111",
-    "decision": "Treina uma hora com o primo na base da escola: perde a espada duas vezes no buxo, vai buscar rindo, e no fim apara de ângulo e segura o segundo golpe. Pergunta se volta amanhã.",
+    "turn": "T000146",
+    "decision": "Esperou desde cedo treinando sozinho, como disse; quando o primo chega, ri, diz que achou que o conselho o tinha engolido e joga a espada de treino para ele, pronto para começar",
     "uses_knowledge": [
-      "K0574"
+      "K0583"
     ]
   }
 }

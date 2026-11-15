@@ -1,0 +1,380 @@
+{
+  "turn": "T000141",
+  "session": "S0002",
+  "base_revision": 136,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 470
+  },
+  "player_input": "Opção 1: — Padre Otto, o bispo o chamou e eu o trouxe. Quem pôs a pena na sua mão? — Usar persuasão ou intimidação. Por dentro, ao Veldora: Eu sou Don. Nasci com uma Voz anunciando que eu nasci. Falou quando eu venci um Dragão Vermelho. É isso, vamos quebrar essa barreira aí. Pode assistir daí de dentro, veja com meus olhos, aproveite para assistir um filme. Quando você estiver aqui fora a gente se diverte pra caramba. Ah, e tem o Grande Sábio também. Diz oi pra ele.",
+  "intent": {
+    "type": "social.intimidate",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don pergunta ao padre Otto, com a presença dele apertando, quem pôs a pena na mão dele; por dentro, se apresenta ao Veldora, abre a ele os próprios olhos e o apresenta ao Grande Sábio"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "CAR",
+      "dc": 14,
+      "dc_basis": "CD 14 = passiva de quem resiste: npc_padre_otto Carisma 14 (CAR 11, treino elite_mortal +4) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "intimidacao",
+      "vs": "npc_padre_otto",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 16,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Intimidação → CAR (rules/checks.json#skills) · CAR 32 +2 aura_do_soberano → mod +12 (ficha pc_don) · ofício elite_mortal +4 (ficha pc_don; rules/checks.json#forms.social_vs_sheet) · CD 14 = passiva de quem resiste: npc_padre_otto Carisma 14 (CAR 11, treino elite_mortal +4) (rules/checks.json#forms) · escala: — vs — → normal (rules/ranks.json#scale_resolution) · faixa: CAR 34 (divindade encarnada) vs tarefa 'teto mortal (lendário humano)' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há, no pátio sob a janela do gabinete, um criado de raça não humana sendo tratado à vista como menos pelos outros?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "Asura é reino humano que desconfia de mestiço e de demônio (F0022, na rua da Ala); o pátio do rei tem muitos criados, mas o rei vê pela janela",
+      "roll": 4,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000096"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_padre_otto",
+      "decision": "Sob a presença do herdeiro, não acha onde pôr a mentira: diz o nome do Príncipe Gustav, o dinheiro da Consorte Cassandra, o texto da carta que veio pronto, os dois padres que ele pôs na assinatura e o criado que o levava ao mosteiro de Hald; chora no fim e pede à Excelência que não o tire do altar",
+      "uses_knowledge": [
+        "K0730",
+        "K0731"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Sair da pergunta sem que olhem para ele",
+            "priority": 5,
+            "status": "done"
+          },
+          {
+            "id": "G2",
+            "text": "Não perder o altar do Portão Velho",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "pedir perdão ao bispo",
+          "ficar longe do Príncipe Gustav"
+        ],
+        "mood": "disse tudo; agora tem medo de todo mundo"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Ouve a apresentação e, pela primeira vez em trezentos anos, vê o mundo de fora pelos olhos de alguém; ri alto, pergunta o que é um filme, diz que a Prisão Infinita ele tenta abrir sozinho há trezentos anos e que com dois ela abre, e chama o Sábio para dizer oi ao grande Veldora",
+      "uses_knowledge": [
+        "K0745",
+        "K0678"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vendo o mundo de fora pela primeira vez em trezentos anos; tem com quem falar",
+        "intentions": [
+          "assistir pelos olhos do Don tudo o que der",
+          "analisar a Prisão Infinita junto com o Sábio, por dentro e por fora",
+          "descobrir o que é um filme"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Executa a ordem do Don: abre ao Veldora a visão e a audição dele pela Comunicação por Pensamento; ao cumprimento do Veldora responde olá, seco; lê o Otto: sem mentira",
+      "uses_knowledge": [
+        "K0687"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho e a consorte nomeados diante da Igreja; não deixa a traição sair da sala: diz ao bispo que agora ele sabe junto com o rei e que o dito ali fica ali até o rei dizer; não manda prender ninguém ainda, porque o Gustav já foi chamado ao gabinete",
+      "uses_knowledge": [
+        "K0727",
+        "K0704"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o nome do filho dito diante da Igreja; frio, e a gaveta agora tem testemunha",
+        "intentions": [
+          "o dito no gabinete fica no gabinete até o rei dizer",
+          "perguntar ao Gustav primeiro, no gabinete, como disse que faria",
+          "o padre Otto guardado onde a Cassandra não o alcance",
+          "nada em público que vire traição declarada antes da hora"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Ouve que um príncipe comprou a carta da diocese dele com dinheiro da consorte: é a Igreja usada como mão de outro; aceita que a casa é do rei, mas toma a carta para a Igreja: suspende o Otto do altar, chama o Lenz e o Hubert a ele, escreve ainda hoje ao Templo que o chamado foi comprado, sem dizer por quem; e cobra do herdeiro a parte dele",
+      "uses_knowledge": [
+        "K0728",
+        "K0708"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "frio de raiva: a diocese dele foi comprada; a resposta agora é dele",
+        "intentions": [
+          "escrever ainda hoje à Ordem do Templo que o chamado de Ars foi comprado",
+          "o Otto fora do altar; o Lenz e o Hubert diante dele",
+          "ouvir do herdeiro a verdade sobre a Voz, como foi trocado"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_darius_purplebull",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000141",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "o herdeiro sentou à direita e foi buscar o padre sem aceitar presente nem filha; o chanceler segue sem dizer não e sem ganhar nada"
+      },
+      "reason": "revisão da atitude ao fechar o contato do T000139"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000141",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho trouxe o padre num estalo e o fez falar sem levantar a mão, como o rei admira; e o mesmo poder é o que o rei teme, então nada sobe"
+      },
+      "reason": "revisão da atitude ao fechar o contato do T000139"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "A alma em volta dele se chama Don; nasceu com uma Voz anunciando que ele nasceu, e a Voz falou de novo quando ele venceu um Dragão Vermelho; ele quer quebrar a Prisão Infinita junto, oferece que o Veldora assista de dentro, pelos olhos dele, e diz que fora vão se divertir muito; dentro dele há também o Grande Sábio",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "apresentacao"
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "Pelos olhos do Don, num gabinete de pedra com um rei, um bispo de branco e um padre gordo de joelhos: o padre confessa que um Príncipe Gustav lhe pagou, com o dinheiro de uma Consorte Cassandra, uma carta que chamava um inquisidor, e que hoje o tiraram da cidade para não ser perguntado",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "visto"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O bispo de Ars decidiu escrever, no dia 10, à Ordem do Templo que o chamado do inquisidor feito por Ars foi comprado, sem dizer por quem",
+      "about": [
+        "npc_bispo_anselm"
+      ],
+      "tags": [
+        "thread_voz",
+        "inquisidor"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No pátio do rei, sob a janela do gabinete, os criados fazem um rapaz mestiço de demônio, de pele cinza-azulada, esperar ajoelhado na pedra com o balde até os humanos tirarem água do poço",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "preconceito"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, o Don pergunta ao padre Otto quem pôs a pena na mão dele, e a presença dele enche a sala. O Otto, de joelhos, confessa tudo de uma vez: no inverno o próprio Príncipe Gustav lhe pôs na mão a bolsa e o texto da carta à Ordem do Templo, com o dinheiro da Consorte Cassandra, e mandou pôr o padre Lenz e o padre Hubert na assinatura; e hoje, antes do sino, um criado do Gustav de capa cinza o tirou de Ars para o mosteiro de Hald, até a pergunta do rei passar",
+      "witnesses": [
+        "pc_don",
+        "npc_padre_otto",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_padre_otto"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, pela Comunicação por Pensamento, o Don diz ao Veldora que é o Don; que nasceu com uma Voz anunciando que ele nasceu e que ela falou de novo quando ele venceu um Dragão Vermelho; que vão quebrar a barreira; que o Veldora pode assistir de dentro, pelos olhos dele, até ver um filme; que quando ele estiver fora vão se divertir muito; e que ali está também o Grande Sábio, que o Veldora diga oi. O Sábio abre ao Veldora a visão e a audição do Don. O Veldora ri, pergunta o que é um filme, diz que a Prisão Infinita ele tenta abrir há trezentos anos e que, com dois, abre, e saúda o Sábio; o Sábio responde olá",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, ao ouvir o nome do filho e o da consorte, o rei para o sinete na mão e diz ao bispo: agora o senhor sabe, junto comigo; e que o que se disse naquela sala fica nela até ele dizer. O bispo responde que a casa é do rei, mas a carta é da Igreja: o Otto não sobe mais ao altar do Portão Velho, o Lenz e o Hubert respondem a ele, e ainda hoje ele escreve à Ordem do Templo que o chamado de Ars foi comprado, sem dizer por quem. Depois se vira para o herdeiro: a parte dele está feita; agora a do herdeiro",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_padre_otto",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Ela falou quando eu nasci e quando matei o dragão, Excelência. Não sou eu quem fala, e eu não sou dela.",
+      "Pedir ao rei que mande trazer o Gustav agora, para ouvir o Otto na cara dele, diante do bispo.",
+      "Ir num estalo aos aposentos da Cassandra com o Otto e pôr o nome dela na mesa dela.",
+      "Dizer ao bispo que o padre Otto fica com a Coroa até o rei julgar, e não volta à Igreja hoje."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (hoje, manhã) · O Gustav foi chamado ao gabinete\n\nO sol corta a mesa do sinete em duas metades, uma de luz e uma de sombra, e o padre Otto está ajoelhado bem na linha entre elas. Lá fora, no pátio, alguém grita a troca da guarda, e o grito chega abafado pelo vidro. Junto ao poço, os criados tiram água, e um rapaz mestiço de demônio, de pele cinza-azulada, espera ajoelhado na pedra com o balde vazio até o último humano acabar.\n\n🔮 Há, no pátio sob a janela, criado de outra raça tratado à vista como menos? · provável (70%) · d100 = 4 · SIM (excepcional)\n\nO Don dá um passo na direção dele. Só um.\n\n— Padre Otto, o bispo o chamou e eu o trouxe. Quem pôs a pena na sua mão?\n\nEle não levanta a voz, nem precisa. O ar do gabinete fica mais pesado, como antes de uma tempestade de verão, e a chama da vela da mesa se deita e fica deitada. O bispo, junto à janela, descruza as mãos sem perceber. O rei não se mexe.\n\n🎲 Intimidação (CAR): sem rolagem, SUCESSO AUTOMÁTICO por escala, vs CD 14\n⚙️ CAR 34 (divindade encarnada) contra a passiva do Otto (Carisma 14): três faixas acima, feito casual; a folga sai em gente, e o Otto entrega o que não foi pedido\n\nO Otto umedece os lábios. A língua passa por eles uma vez, duas, e na terceira não acha onde pôr a mentira.\n\nNo instante em que a boca do padre se abre e ainda não diz nada, por dentro, mais rápido que um piscar, o Don fala para o fundo.\n\n*Veldora, eu sou o Don. Nasci com uma Voz anunciando que eu nasci. Falou quando eu venci um Dragão Vermelho. É isso. Vamos quebrar essa barreira aí. Pode assistir daí de dentro: veja com os meus olhos, aproveite para assistir um filme. Quando você estiver aqui fora, a gente se diverte pra caramba. Ah, e tem o Grande Sábio também. Diz oi pra ele.*\n\n🧠 Entendido. Visão e audição do dono abertas ao Veldora.\n\nE pela primeira vez em trezentos anos, alguém no escuro vê luz. A voz trovejante chega engasgada de tanto que quer dizer ao mesmo tempo.\n\n*Luz! Um rei! Um padre gordo! Kuhahaha! Eu vejo!*\n\nUma pausa, de quem gira a cabeça num lugar onde não tem cabeça.\n\n*Filme? O que é um filme? Explique isso ao grande Veldora depois! E a Prisão Infinita… trezentos anos eu empurro essa coisa sozinho, alma nova. Com dois empurrando, ela cede.*\n\nA voz se vira para um canto do escuro.\n\n*Ei, você aí! Sábio! Diga oi ao grande Veldora, o Dragão da Tempestade!*\n\n🧠 Olá.\n\nDo outro lado, um silêncio curto, ofendido de tão seco. Depois a risada de novo, mais alta que antes.\n\nFora, o Otto já está falando, e não para mais.\n\n— Foi o Príncipe Gustav, Alteza. — A voz sai rápida, as frases tropeçando umas nas outras. — No inverno. Ele mesmo, na sacristia, de noite, com a bolsa na mão. A carta veio pronta, escrita, só faltava a minha mão. O dinheiro era da Consorte Cassandra, ele disse, para eu não ter dúvida de que tinha casa por trás. Mandou pôr o Lenz e o Hubert na assinatura, que três padres pesam mais que um. — Ele engole. — E hoje, antes do sino, veio o criado dele, o de capa cinza, com a carroça. Para o mosteiro de Hald, ele disse, até a pergunta de Sua Majestade passar.\n\nAs lágrimas descem pelas bochechas redondas e caem na lama seca da batina.\n\n— Excelência… não me tire o altar. Por Milis, não me tire o altar.\n\n🧠 Confirmado: sem mentira.\n\nO polegar do rei, que girava o sinete dos Asura, para. O anel fica parado no dedo, e por um momento o rei é só um homem de cabelo grisalho em pé atrás de uma mesa, ouvindo o nome do filho e o da mãe do filho ditos no chão do próprio gabinete, diante da Igreja.\n\nDepois ele olha o bispo.\n\n— Agora o senhor sabe, Excelência. Junto comigo. — A voz é baixa e lenta como sempre, e mais fria que nunca. — O que se disse nesta sala fica nesta sala. Até eu dizer.\n\nO Bispo Anselm demora a responder. Quando responde, a voz de nave cheia tem uma coisa nova embaixo, dura como pedra de fundação.\n\n— A casa é de Vossa Majestade. A carta é da Igreja. — Ele olha para o Otto como quem olha uma mancha no altar. — Você não sobe mais ao altar do Portão Velho. O Lenz e o Hubert respondem a mim, hoje. E ainda hoje eu escrevo à Ordem do Templo que o chamado de Ars foi comprado. Sem dizer por quem, Majestade. — Uma inclinação de cabeça para o rei, mínima. — Isso fica nesta sala.\n\nO Otto soluça uma vez, alto, e cobre a boca com a mão.\n\nO bispo se vira para o herdeiro e cruza as mãos outra vez, o anel de pedra azul parado.\n\n— A minha parte está feita, Alteza. Agora a sua.\n\n1. — Ela falou quando eu nasci e quando matei o dragão, Excelência. Não sou eu quem fala, e eu não sou dela.\n2. Pedir ao rei que mande trazer o Gustav agora, para ouvir o Otto na cara dele, diante do bispo.\n3. Ir num estalo aos aposentos da Cassandra com o Otto e pôr o nome dela na mesa dela.\n4. Dizer ao bispo que o padre Otto fica com a Coroa até o rei julgar, e não volta à Igreja hoje.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 30 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o agiota que quebra dedos, e a dívida que passa ao filho? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 137,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 480,
+    "label": "K450 Primavera 10, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000213",
+      "E000214",
+      "E000215"
+    ],
+    "knowledge": [
+      "K0733",
+      "K0734",
+      "K0735",
+      "K0736",
+      "K0737",
+      "K0738",
+      "K0739",
+      "K0740",
+      "K0741",
+      "K0742",
+      "K0743",
+      "K0744",
+      "K0745",
+      "K0746"
+    ],
+    "facts": [
+      "F0050",
+      "F0051",
+      "F0052"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T02:23:11+00:00",
+  "seal": "85008f8d1f439990a4e692542c0d98fbc976b60fd9c946780212e8b6c3824c84"
+}

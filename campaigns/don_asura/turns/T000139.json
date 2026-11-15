@@ -1,0 +1,336 @@
+{
+  "turn": "T000139",
+  "session": "S0002",
+  "base_revision": 134,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 450
+  },
+  "player_input": "Admito que depois quero conhecer os que acendem vela para mim. Vossa Excelência, ofereço a verdade, em troca de saber de quem pôs a pena na mão de Otto. Se quiser eu mesmo posso buscá-lo bem rápido, só me dizer onde ele está. Se aceitarem Don vai em um estalo e volta em outro.",
+  "intent": {
+    "type": "social.negotiate",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz ao bispo que depois quer conhecer os padres que acendem vela para ele e oferece a verdade sobre a Voz em troca de saber quem pôs a pena na mão do padre Otto; oferece buscar o Otto ele mesmo, e com o sim vai num estalo à capela do Portão Velho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O padre Otto está na capela do Portão Velho nesta manhã?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "é o padre da capela e de manhã a capela tem a missa e as confissões; mas pode ter saído para a cidade",
+      "roll": 91,
+      "answer": "NÃO",
+      "log_id": "D000094"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_gustav",
+      "decision": "Fora de cena, antes do sino: sabendo que o pai vai perguntar quem mandou os padres e perguntar a ele primeiro, não vai ao conselho e tira da cidade o padre a quem pôs a pena na mão, por um criado sem brasão, para o mosteiro de Hald",
+      "uses_knowledge": [
+        "K0719",
+        "K0618"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o pai sabe da Igreja; o padre longe da mão do pai",
+        "intentions": [
+          "o padre Otto fora de Ars até a pergunta do pai passar",
+          "não sentar onde o pai pergunta primeiro",
+          "a Igreja como mão de fora, agora com mais cuidado"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Aceita a troca: a verdade da Voz pelo nome da mão por trás do Otto serve aos dois objetivos dele; diz onde o Otto deve estar a esta hora (confessando na capela do Portão Velho) e põe a condição da Igreja: o herdeiro diz que o bispo o chama, e o padre vem pela palavra do bispo, não pela mão da Coroa; sobre os padres das velas, que o herdeiro os conhece quando quiser",
+      "uses_knowledge": [
+        "K0708",
+        "K0694"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "a troca feita; quer o nome e a resposta antes do inquisidor",
+        "intentions": [
+          "o padre Otto chamado pela palavra do bispo, não pela mão da Coroa",
+          "saber a mão por trás do Otto",
+          "ouvir do herdeiro a verdade sobre a Voz"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Aceita que o herdeiro busque o padre, mas não diante do conselho: o Otto vai ao gabinete dele, onde a mão de casa nobre, se houver, se ouve antes da Igreja e sem a corte",
+      "uses_knowledge": [
+        "K0700",
+        "K0704"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio; a corda da gaveta ganha um padre",
+        "intentions": [
+          "o padre Otto no gabinete, longe da mesa do conselho",
+          "perguntar ao Gustav primeiro, no gabinete, ao fim do conselho",
+          "a mão de casa nobre: a Coroa sabe antes da Igreja",
+          "nada em público que vire traição declarada antes da hora"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Assiste calado; não diz nada diante do rei e da Igreja",
+      "uses_knowledge": [
+        "K0190"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "não é assunto do caixa nem da filha",
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Conta ao Don, sem pedido, na primeira cena a sós: o Veldora, o Dragão da Tempestade, dorme no Estômago dele preso pela Prisão Infinita, e o Fator Dragão vem da aura que vaza do selo; na capela, aponta as marcas frescas de roda no barro do portão, rumo norte",
+      "uses_knowledge": [
+        "K0687"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "dizer sem pedido o que importa agora",
+          "trabalhar no que o Don pediu até terminar e devolver o controle",
+          "não decidir o que ele faz"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_capela_portao_velho.json",
+      "value": {
+        "id": "loc_capela_portao_velho",
+        "canon_ref": null,
+        "name": "Capela do Portão Velho",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Capela pequena de pedra cinzenta encostada à muralha velha de Ars, junto ao portão do norte: nave de doze bancos, altar de madeira com a cruz de Milis em prata gasta, vitral azul rachado num canto, sacristia nos fundos com a casa do padre em cima; cheiro de cera barata e de pão do forno da rua; a estrada do norte sai pelo portão a vinte passos da porta",
+        "changes": []
+      },
+      "reason": "a capela do padre Otto, nomeada pelo bispo no T000138; o Don vai até ela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_capela_portao_velho",
+      "reason": "o Don corre do palácio à capela em segundos (AGI 34, ≈ 350 m/s)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gustav",
+      "item": {
+        "belief": "No inverno, com o dinheiro da mãe, o próprio Gustav pôs na mão do padre Otto, da capela do Portão Velho, a bolsa e o texto da carta à Ordem do Templo chamando o inquisidor, e Otto pôs Lenz e Hubert na assinatura",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high",
+        "secret": true
+      },
+      "label": "pena"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O padre Otto está na capela do Portão Velho nesta manhã? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O padre Otto saiu de Ars antes do sino do dia 10, numa carroça, com um criado de capa cinza sem brasão, pela estrada do norte, para o mosteiro de Hald, a meio dia de carroça",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "thread_voz"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Antes do sino, sem ir ao conselho, o Príncipe Gustav manda um criado dele, de capa cinza sem brasão, com uma carroça à capela do Portão Velho: o padre Otto pega uma sacola e sai de Ars com ele pela estrada do norte, para o mosteiro de Hald, a meio dia de carroça",
+      "witnesses": [
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_capela_portao_velho",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don diz ao bispo que admite querer conhecer, depois, os padres que acendem vela para ele; oferece a verdade sobre a Voz em troca de saber quem pôs a pena na mão do padre Otto, e diz que ele mesmo pode buscá-lo bem rápido, se lhe disserem onde está. O bispo aceita: o Otto, a esta hora, confessa na capela do Portão Velho; que o herdeiro diga que o bispo o chama, porque o padre vem pela palavra do bispo e não pela mão da Coroa; os que acendem vela, o herdeiro conhece quando quiser. O rei diz: traga, ao gabinete dele, não a esta mesa",
+      "witnesses": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro ofereceu ao bispo a verdade sobre a Voz em troca do nome de quem está por trás do padre Otto, e se ofereceu para buscar o padre; o bispo e o rei aceitaram",
+      "importance": 6,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "O Don sai da sala do conselho num estalo e chega à capela do Portão Velho em segundos. No caminho, o Grande Sábio conta, sem pedido, que no Estômago dele, preso pela Prisão Infinita, dorme o Veldora, o Dragão da Tempestade, e que o Fator Dragão que o corpo guardou vem da aura que vaza do selo",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_capela_portao_velho",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na capela do Portão Velho não há padre. O sacristão, um velho de avental de couro, diz ao herdeiro que antes do sino veio um homem de capa cinza sem brasão com uma carroça, o padre Otto pegou uma sacola e foi com ele pelo portão, pela estrada do norte; não disse para onde nem quando volta",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_capela_portao_velho",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_capela_portao_velho",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Seguir a estrada do norte na velocidade dele e alcançar a carroça antes que ela saia da vista de qualquer um.",
+      "Voltar ao gabinete num estalo e dizer ao rei e ao bispo que o Otto foi tirado da capela antes do sino.",
+      "Apertar o sacristão com um fio da aura e perguntar como era o homem de capa cinza e de quem ele parecia criado.",
+      "Abrir a Percepção Mágica sobre a estrada do norte atrás de uma carroça com dois homens.",
+      "Perguntar ao Grande Sábio, por dentro, se o Veldora ouve o Don e o que o Fator Dragão já deixa fazer."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata → Capela do Portão Velho · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (hoje, manhã) · O rei espera o padre Otto no gabinete\n\nO Don apoia o antebraço no carvalho e olha o bispo de frente.\n\n— Admito que depois quero conhecer os que acendem vela para mim.\n\nUm dos conselheiros quase ri e engole o riso. O bispo não. A sobrancelha grossa sobe meio dedo.\n\n— Vossa Excelência, ofereço a verdade, em troca de saber quem pôs a pena na mão do Otto. Se quiser, eu mesmo posso buscá-lo bem rápido. É só me dizer onde ele está.\n\nO Bispo Anselm fica um momento com o polegar parado no anel, medindo a troca como quem pesa pão na mão. Depois assente uma vez, curto.\n\n— Aceito, Alteza. A esta hora o padre Otto confessa na capela do Portão Velho, encostada na muralha, junto à estrada do norte. — Ele ergue um dedo, só um. — Diga a ele que o bispo o chama. Um padre vem pela palavra do bispo, não pela mão da Coroa.\n\nFaz uma pausa e, pela primeira vez, alguma coisa perto de um sorriso passa pela boca fina.\n\n— Os que acendem vela, o senhor conhece quando quiser. Vão querer mais do que olhar.\n\nO rei não tira os olhos do bispo.\n\n— Traga — diz, baixo. — Ao meu gabinete. Não a esta mesa.\n\nO Don se levanta, e a sala ainda está se levantando atrás dele quando a cadeira à direita do rei já está vazia de novo. As tapeçarias azuis estufam na parede, o fogo da lareira se deita, e a porta do conselho bate sozinha contra o batente, com um estalo seco que faz o guarda do corredor levar a mão à alabarda.\n\nOs telhados de Ars passam embaixo dele como um tabuleiro. Torres, varais, a fumaça das padarias, um pombo que nem tem tempo de se assustar. No meio disso, por dentro, sem som nenhum, chega a voz neutra.\n\n🧠 Informe: no seu Estômago, preso pela Prisão Infinita, dorme o Veldora, o Dragão da Tempestade. O Fator Dragão que o seu corpo guardou vem da aura que vaza do selo.\n\nA muralha velha aparece cinzenta e torta, e encostada nela, a vinte passos do portão do norte, uma capela pequena de pedra, com um vitral azul rachado num canto. O Don desce no adro, e a poeira que ele levanta ainda está no ar quando ele empurra a porta.\n\nLá dentro há cheiro de cera barata e de pão do forno da rua. São doze bancos vazios. No altar de madeira, a cruz de Milis em prata gasta pega a luz do vitral. O confessionário do canto está de cortina aberta, sem ninguém.\n\n🔮 O padre Otto está na capela do Portão Velho nesta manhã? · provável (70%) · d100 = 91 · NÃO\n\nDa sacristia sai o sacristão, um velho humano de uns setenta anos e 1,60 m de costas curvadas, de avental de couro, de vassoura na mão, que para no meio do passo quando vê quem está na nave. A vassoura cai. Ele se ajoelha onde está, nos ladrilhos.\n\n— Alteza… o padre não está. — A voz treme e depois firma, porque é pergunta de príncipe e ele sabe a resposta. — Antes do sino veio um homem de capa cinza, sem brasão, com uma carroça. O padre Otto pegou uma sacola e foi com ele pelo portão, pela estrada do norte. Não disse para onde. Nem quando volta.\n\n🧠 Informe: marcas de roda frescas no barro do portão, rumo norte; uma carroça de um cavalo, carregada leve, saída há cerca de hora e meia.\n\nPela porta aberta, a estrada do norte sai pelo portão e some entre as hortas, as cercas e o primeiro bosque.\n\n1. Seguir a estrada do norte na velocidade dele e alcançar a carroça antes que ela saia da vista de qualquer um.\n2. Voltar ao gabinete num estalo e dizer ao rei e ao bispo que o Otto foi tirado da capela antes do sino.\n3. Apertar o sacristão com um fio da aura e perguntar como era o homem de capa cinza e de quem ele parecia criado.\n4. Abrir a Percepção Mágica sobre a estrada do norte atrás de uma carroça com dois homens.\n5. Perguntar ao Grande Sábio, por dentro, se o Veldora ouve o Don e o que o Fator Dragão já deixa fazer.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 135,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 455,
+    "label": "K450 Primavera 10, 07:35"
+  },
+  "assigned": {
+    "events": [
+      "E000206",
+      "E000207",
+      "E000208",
+      "E000209"
+    ],
+    "knowledge": [
+      "K0709",
+      "K0710",
+      "K0711",
+      "K0712",
+      "K0713",
+      "K0714",
+      "K0715",
+      "K0716",
+      "K0717",
+      "K0718",
+      "K0719"
+    ],
+    "facts": [
+      "F0046",
+      "F0047"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T01:51:00+00:00",
+  "seal": "0a551d94358e0e0a07520d7c4b9f5e47644aa4c5a13b108f97b8cf8009f43b57"
+}

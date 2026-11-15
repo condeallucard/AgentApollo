@@ -1,0 +1,53 @@
+{
+  "turn": "T000142",
+  "session": "S0002",
+  "base_revision": 137,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 480
+  },
+  "player_input": "Opção 1: — Ela falou quando eu nasci e quando matei o dragão, Excelência. Não sou eu quem fala, e eu não sou dela. — Ao Veldora, por dentro: É assistir, basicamente. Espero que curta! Vou te deixar uns animes também que eu conheço para você ler em livro (o Grande Sábio os reproduz por dentro, como o Rimuru). Ao bispo: Mas não posso dizer com certeza; o resto seria teoria, o que eu acho, só achismo.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "conditions[id=selado].shares_senses_with",
+      "value": "pc_don",
+      "reason": "o Don abriu os sentidos ao Veldora (T000141)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

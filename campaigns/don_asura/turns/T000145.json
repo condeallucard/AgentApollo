@@ -1,0 +1,413 @@
+{
+  "turn": "T000145",
+  "session": "S0002",
+  "base_revision": 138,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 480
+  },
+  "player_input": "Opção 1: — Ela falou quando eu nasci e quando matei o dragão, Excelência. Não sou eu quem fala, e eu não sou dela. — Ao Veldora, por dentro: É assistir, basicamente. Espero que curta! Vou te deixar uns animes também que eu conheço para você ler em livro (o Grande Sábio os reproduz por dentro, como o Rimuru). Ao bispo: Mas não posso dizer com certeza; o resto seria teoria, o que eu acho, só achismo.",
+  "intent": {
+    "type": "social.persuade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Por dentro, o Don diz ao Veldora que é assistir e deixa com ele, pelo Sábio, as histórias da memória dele em volumes; ao bispo, responde que a Voz falou quando ele nasceu e quando matou o dragão, que não é ele quem fala nem ele é dela, e que além disso seria só teoria"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Executa a ordem do Don: reproduz da memória dele, em volumes, as histórias desenhadas da outra vida e as deixa no Estômago para o Veldora",
+      "uses_knowledge": [
+        "K0687"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Recebe os volumes, ri, agarra o primeiro e começa a ler sem largar, mas não tira os olhos do que o Don vê",
+      "uses_knowledge": [
+        "K0678"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tem livros, tem com quem falar e vê o mundo pelos olhos do Don",
+        "intentions": [
+          "ler os volumes que o Don deixou",
+          "assistir pelos olhos do Don",
+          "analisar a Prisão Infinita junto com o Sábio"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Admira a resposta direta, com o limite dito: aceita como a resposta de Ars sobre a Voz (fala do herdeiro, não pelo herdeiro; sem heresia a julgar) e a escreve hoje ao Templo com o chamado comprado; oferece mandar à Ala os padres das velas; pede ao rei o Otto, preso ao bispado sob a guarda da Igreja",
+      "uses_knowledge": [
+        "K0708",
+        "K0694"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a resposta sobre a Voz saia de Ars e da boca dele, antes do inquisidor da Ordem do Templo",
+            "priority": 5,
+            "status": "done"
+          },
+          {
+            "id": "G2",
+            "text": "A Igreja de Milis acima de qualquer coroa em Asura, sem ser mão de casa nenhuma",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "intentions": [
+          "escrever hoje ao Templo: a Voz fala do herdeiro, não pelo herdeiro; o chamado de Ars foi comprado",
+          "o padre Otto preso ao bispado, sob a guarda da Igreja",
+          "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser",
+          "o Lenz e o Hubert diante dele, hoje"
+        ],
+        "mood": "a resposta é dele; a raiva da diocese comprada fica fria"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Com a confissão diante da Igreja, segura a corda sem puxá-la: dá o Otto ao bispo depois de a confissão assinada pelo padre e pelo bispo ir à gaveta do sinete, e depois de o Gustav o ver de joelhos; guarda da Coroa na porta do bispado; testemunho do rei sobre a Voz na carta ao Templo; pede ao herdeiro que espere na ala enquanto ele pergunta ao Gustav sozinho",
+      "uses_knowledge": [
+        "K0735",
+        "K0741",
+        "K0727",
+        "K0617",
+        "K0625",
+        "K0571"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e inteiro; a gaveta tem a confissão assinada e a testemunha da Igreja; corda na mão, sem puxar",
+        "intentions": [
+          "a confissão do Otto, assinada por ele e pelo bispo, na gaveta do sinete com as três folhas; nada disso sai da sala até o rei dizer",
+          "perguntar ao Gustav com o Otto no chão, uma pergunta só (Hald fica longe; quem pôs o padre na estrada?), e confiná-lo sem sangue e sem declarar traição: guardas do rei na porta dele, sem sair do palácio, a mãe só com guarda do rei na sala, a cadeira dele vazia no conselho de amanhã, a gaveta mostrada e fechada",
+          "o Otto ao bispado só com guarda da Coroa na porta; se ele morrer, perguntar ao bispo primeiro",
+          "conter a Cassandra de fato: guarda do rei na porta, cartas pelo secretário, sem sair do palácio, sem razão dita em público",
+          "achar o criado de capa cinza do Gustav e ouvi-lo hoje",
+          "manter o herdeiro à direita, à vista da corte, e o sangue da casa com a Coroa"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_padre_otto",
+      "decision": "Pega a pena que o rei empurra e começa a escrever a confissão de joelhos, na borda da mesa, a mão tremendo",
+      "uses_knowledge": [
+        "K0730"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "conditions[id=selado].shares_senses_with",
+      "value": "pc_don",
+      "reason": "o Don abriu os sentidos ao Veldora (T000141)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0020",
+        "day": 162009,
+        "description": "O Príncipe Gustav chega ao gabinete do rei e encontra o padre Otto de joelhos; o rei lhe faz uma pergunta e o confina sem sangue",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_gustav"
+          ],
+          "importance": 8
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0021",
+        "day": 162009,
+        "description": "O padre Otto vai preso ao bispado com o bispo, com dois guardas da Coroa na porta",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ars",
+          "actors": [
+            "npc_bispo_anselm",
+            "npc_padre_otto"
+          ],
+          "importance": 5
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0022",
+        "day": 162009,
+        "description": "A guarda da Coroa procura e traz ao rei o criado de capa cinza do Gustav",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ars",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 5
+        },
+        "at": "tarde"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0023",
+        "day": 162009,
+        "description": "O secretário põe um guarda do rei na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_cassandra_redbat"
+          ],
+          "importance": 7
+        },
+        "at": "tarde"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No dia 10, no gabinete, o padre Otto escreve e assina a confissão da carta ao Templo, com o bispo de Ars como testemunha; a folha vai à gaveta do sinete do rei, com as três folhas",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "thread_voz",
+        "sucessao"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Por dentro, o Don diz ao Veldora que é assistir, basicamente, que espera que ele curta, e que vai deixar umas histórias que conhece para ele ler em livro. O Grande Sábio reproduz da memória do Don, em volumes, as histórias desenhadas que ele leu e viu na outra vida, e as deixa no Estômago, onde o Veldora as lê por dentro. O Veldora ri, agarra o primeiro volume e já não larga",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o Don responde ao bispo: a Voz falou quando ele nasceu e quando matou o dragão; não é ele quem fala, e ele não é dela; mais do que isso não pode dizer com certeza, e o resto seria teoria, o que ele acha, só achismo",
+      "witnesses": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric",
+        "npc_padre_otto",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro respondeu ao bispo de Ars que a Voz falou quando ele nasceu e quando ele matou o dragão, que não é ele quem fala nem ele é dela, e que mais do que isso não sabe com certeza",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "O bispo aceita a resposta como a resposta de Ars: a Voz fala do herdeiro, não pelo herdeiro, e a diocese não tem heresia a julgar nele; é isso que escreve hoje à Ordem do Templo, junto com o chamado comprado. Os padres que acendem vela, ele os manda à Ala do Herdeiro quando o herdeiro quiser. E pede ao rei o padre Otto: é padre da Igreja e vai preso ao bispado, sob a guarda do bispo",
+      "witnesses": [
+        "pc_don",
+        "npc_bispo_anselm",
+        "npc_rei_aldric",
+        "npc_padre_otto",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o rei dá o padre Otto ao bispo com condições: primeiro o Otto escreve e assina a confissão com a mão dele, e o bispo assina embaixo como quem ouviu; depois o Otto fica de joelhos no gabinete até o Gustav, que vem vindo, o ver; e só então vai preso ao bispado, com dois guardas da Coroa na porta, sem que ninguém da casa Redbat nem do Gustav o veja; se ele morrer na guarda do bispo, o rei pergunta ao bispo primeiro. Aceita a carta ao Templo, comprado e sem o nome, e manda o bispo escrever também que o rei ouviu a Voz duas vezes, quando o herdeiro nasceu e quando caiu o dragão, e que nas duas ela disse o que ele é, não o que ele faz. Ao herdeiro, diz que viu: trouxe o padre sem sangue; e pede que ele espere na ala dele enquanto o rei pergunta ao irmão, sozinho; quando acabar, manda chamar",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_bispo_anselm",
+        "npc_padre_otto",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Voltar à Ala do Herdeiro, como o pai pediu, e deixar o Gustav com ele.",
+      "— Fico, pai. Quero ver a cara dele quando vir o padre no chão.",
+      "Dizer ao rei, antes de sair, que se o Gustav ou a Cassandra tocarem no Otto ou no criado da capa cinza, quem responde é o Don.",
+      "Ir aos jardins em terraço, onde o Erik espera para o treino desde cedo."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 10 da primavera de K450, manhã · 📅 O Erik espera nos jardins em terraço para o treino (hoje, manhã) · O Gustav foi chamado ao gabinete\n\nO Otto ainda soluça baixo, com a mão na boca, e o som é a única coisa que se mexe no gabinete. A vela da mesa voltou a ficar de pé. Lá embaixo, no pátio, o balde do rapaz de pele cinza-azulada bate na borda do poço, enfim.\n\nPor dentro, no mesmo fôlego, o Don responde ao dragão que ri no escuro.\n\n*É assistir, basicamente. Espero que curta! Vou te deixar uns animes também que eu conheço, pra você ler em livro.*\n\n🧠 Entendido. Volumes reproduzidos da memória do dono, no Estômago.\n\nNão é magia que se veja. No fundo do Don, onde não existe lugar, as histórias que ele leu e viu na outra vida ganham capa, papel e tinta: página por página, quadro por quadro, os traços, as falas nos balões, do jeito que a memória perfeita do Sábio as guardou.\n\n*Kuhahaha! Desenhos! Desenhos que falam!* A voz trovejante some por um instante, e no lugar dela vem um barulho de folhas viradas depressa demais. *Espere. Espere! Por que esse aí gritou o nome do golpe? Ah, porque é mais forte assim! Eu sabia! Eu, o grande Veldora, sempre soube!*\n\nE fica ali, lendo, sem largar o volume e sem tirar os olhos do que o Don vê.\n\nFora, o Don vira o rosto para o bispo.\n\n— Ela falou quando eu nasci e quando matei o dragão, Excelência. Não sou eu quem fala, e eu não sou dela. — Ele não desvia os olhos. — Mais do que isso eu não posso dizer com certeza. O resto seria teoria, o que eu acho. Só achismo.\n\nO Bispo Anselm fica um tempo quieto, o polegar parado no anel. Depois faz uma coisa que ninguém naquela sala o viu fazer em onze anos de diocese: sorri inteiro, curto, de boca fina.\n\n— Uma resposta direta, com o limite dito. Isso eu escrevo. — Ele descruza as mãos. — A Voz fala do herdeiro, não pelo herdeiro. A diocese de Ars não tem heresia a julgar no senhor. É isso que vai ao Templo hoje, junto com o chamado comprado.\n\nInclina a cabeça para o Don, um dedo a mais do que antes.\n\n— E os padres que acendem vela ao senhor, Alteza, eu os mando à Ala do Herdeiro quando o senhor quiser.\n\nEntão se vira para o rei, e a voz volta a ser de pedra.\n\n— Majestade. O padre Otto é padre da Igreja. Peço-o a mim: vai preso ao bispado, sob a minha guarda.\n\nO Otto levanta o rosto molhado, olha do bispo para o rei, e não sabe qual dos dois temer mais.\n\nO rei não responde logo. O sinete dos Asura dá uma volta sob o polegar dele, uma só, e os olhos ficam no bispo.\n\n— O padre é seu, Excelência. Depois.\n\nEle empurra pela mesa uma folha limpa e a pena, até a borda do lado do Otto.\n\n— Primeiro ele escreve o que disse. Com a mão dele. O senhor assina embaixo, como quem ouviu.\n\nO Otto olha a pena como quem olha uma faca. Depois a pega.\n\n— Depois ele fica aqui. Assim, de joelhos. — O rei não olha para o padre ao dizer isso. — Meu filho Gustav vem vindo. Quero que ele veja quem está no chão.\n\nO silêncio que vem depois é curto e pesa como chumbo.\n\n— Então vai com o senhor. Com dois guardas meus na porta do bispado. Ninguém da casa Redbat o vê. Ninguém do Gustav. — Uma pausa. — Se ele morrer na sua guarda, eu pergunto ao senhor. Ao senhor primeiro.\n\nO bispo sustenta o olhar e inclina a cabeça. Aceita.\n\nO rei espalma a mão esquerda sobre o carvalho.\n\n— A carta ao Templo, escreva hoje. Comprado, sem o nome. Isso basta à Igreja. — E, mais baixo: — E escreva também que o rei ouviu a Voz. Duas vezes. Quando ele nasceu e quando caiu o dragão. Nas duas ela disse o que ele é. Não disse o que ele faz.\n\nNa borda da mesa, de joelhos, o Otto já escreve. A mão treme tanto que a primeira linha sai torta, e ele não começa de novo.\n\nO rei vira o rosto para o filho e espera um instante antes de falar.\n\n— Trouxe o padre sem sangue. Eu vi.\n\nÉ tudo o que ele diz disso. Depois:\n\n— Ao seu irmão, pergunto eu. Sozinho, como mandei chamar. — A voz não pede e não manda; fica no meio. — Peço que espere na sua ala. Quando eu acabar, mando chamar.\n\nPor dentro, uma folha vira depressa no escuro, e para no meio.\n\n*Kuhahaha… esse velho é duro. Gosto dele.*\n\n1. Voltar à Ala do Herdeiro, como o pai pediu, e deixar o Gustav com ele.\n2. — Fico, pai. Quero ver a cara dele quando vir o padre no chão.\n3. Dizer ao rei, antes de sair, que se o Gustav ou a Cassandra tocarem no Otto ou no criado da capa cinza, quem responde é o Don.\n4. Ir aos jardins em terraço, onde o Erik espera para o treino desde cedo.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [
+      "📅 venceu, com o PC no lugar: O Príncipe Gustav chega ao gabinete do rei e encontra o padre Otto de joelhos; o rei lhe faz uma pergunta e o confina sem sangue — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0020 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 30 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 139,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 490,
+    "label": "K450 Primavera 10, 08:10"
+  },
+  "assigned": {
+    "events": [
+      "E000216",
+      "E000217",
+      "E000218",
+      "E000219"
+    ],
+    "knowledge": [
+      "K0747",
+      "K0748",
+      "K0749",
+      "K0750",
+      "K0751",
+      "K0752",
+      "K0753",
+      "K0754",
+      "K0755",
+      "K0756",
+      "K0757",
+      "K0758",
+      "K0759",
+      "K0760",
+      "K0761",
+      "K0762",
+      "K0763",
+      "K0764",
+      "K0765",
+      "K0766",
+      "K0767"
+    ],
+    "facts": [
+      "F0053"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T02:38:38+00:00",
+  "seal": "998c6d6b0144b23b5127797c0cb211723e2f7203d192f1a9e3c6c83fdc9b44ab"
+}

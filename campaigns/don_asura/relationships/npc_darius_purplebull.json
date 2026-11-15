@@ -24,6 +24,13 @@
           "turn": "T000028",
           "change": 0,
           "why": "a filha disse a ordem no salão e o príncipe recusou a dança; Darius não diz não e o vínculo fica em conhecido"
+        },
+        {
+          "turn": "T000141",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "o herdeiro sentou à direita e foi buscar o padre sem aceitar presente nem filha; o chanceler segue sem dizer não e sem ganhar nada"
         }
       ]
     }

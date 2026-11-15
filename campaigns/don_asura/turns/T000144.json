@@ -1,0 +1,69 @@
+{
+  "turn": "T000144",
+  "session": "S0002",
+  "base_revision": 137,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 480
+  },
+  "player_input": "OOC: Ah e tem o Grande Sábio também. Diz oi pra ele. (o jogador apresentou o Sábio ao Veldora, T000141)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "config": {
+    "patron": {
+      "revealed_to": [
+        {
+          "id": "npc_veldora",
+          "marco": "medio:o Don apresentou o Grande Sábio ao Veldora e pediu que dissesse oi (T000141)"
+        }
+      ]
+    }
+  },
+  "revision_after": 138,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 480,
+    "label": "K450 Primavera 10, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T02:35:26+00:00",
+  "seal": "22526f13f0d9a466f642c8937e8bd225dc31fc22ffc3c8781918825c1f8f008c"
+}

@@ -64,6 +64,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "revisto no gabinete (T000121); nada novo desde então"
+        },
+        {
+          "turn": "T000141",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o filho trouxe o padre num estalo e o fez falar sem levantar a mão, como o rei admira; e o mesmo poder é o que o rei teme, então nada sobe"
         }
       ]
     },

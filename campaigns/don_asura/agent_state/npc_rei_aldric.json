@@ -22,31 +22,32 @@
   ],
   "plan": null,
   "intentions": [
-    "o herdeiro à direita no conselho de amanhã",
-    "o édito das criadas da Ala do Herdeiro amanhã cedo",
-    "chamar o bispo de Ars e vigiar os padres da metade que quer saber da Voz",
-    "as folhas na gaveta do sinete, como corda"
+    "a confissão do Otto, assinada por ele e pelo bispo, na gaveta do sinete com as três folhas; nada disso sai da sala até o rei dizer",
+    "perguntar ao Gustav com o Otto no chão, uma pergunta só (Hald fica longe; quem pôs o padre na estrada?), e confiná-lo sem sangue e sem declarar traição: guardas do rei na porta dele, sem sair do palácio, a mãe só com guarda do rei na sala, a cadeira dele vazia no conselho de amanhã, a gaveta mostrada e fechada",
+    "o Otto ao bispado só com guarda da Coroa na porta; se ele morrer, perguntar ao bispo primeiro",
+    "conter a Cassandra de fato: guarda do rei na porta, cartas pelo secretário, sem sair do palácio, sem razão dita em público",
+    "achar o criado de capa cinza do Gustav e ouvi-lo hoje",
+    "manter o herdeiro à direita, à vista da corte, e o sangue da casa com a Coroa"
   ],
-  "mood": "alívio; a cadeira ganha; o medo sobe com a palavra pessoal",
+  "mood": "frio e inteiro; a gaveta tem a confissão assinada e a testemunha da Igreja; corda na mão, sem puxar",
   "trajectory": {
     "procura": "atar o herdeiro à Coroa à vista da corte e da Igreja",
     "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
     "oferece": "a lei da Coroa sobre o que é do herdeiro (o édito), a cadeira à direita e a gaveta do sinete"
   },
-  "last_appearance_turn": "T000121",
-  "wants_checked": 162008,
+  "last_appearance_turn": "T000146",
+  "wants_checked": 162009,
   "next_initiative": {
     "day": 162010
   },
   "last_decision": {
-    "turn": "T000121",
-    "decision": "Aceita a cadeira e o 'primeiro a mim'; não responde ao 'enquanto'; põe o que já foi conspirado na gaveta, como jurisdição dele; encerra a audiência antes que a conversa estrague o ganho",
+    "turn": "T000146",
+    "decision": "Deixa o herdeiro ir aos jardins: longe da porta por onde o Gustav vai entrar serve ao que o rei pediu, que era o filho fora da pergunta ao irmão",
     "uses_knowledge": [
-      "K0628",
-      "K0625"
+      "K0735"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "reflections": [
     {
       "day": 162001,

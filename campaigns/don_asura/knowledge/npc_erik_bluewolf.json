@@ -212,6 +212,27 @@
         "day": 162008,
         "turn": "T000111"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Erik Bluewolf espera desde cedo, com duas espadas de treino encostadas na mureta e a camisa já suada de esperar treinando sozinho. Vê o primo chegar com a Lady Cordelia e abre o sorriso antes da frase: achou que o conselho tinha engolido o primo; joga uma das espadas de treino para ele. A Cordelia para na entrada do terraço e pergunta, rápido e baixo, se pode ficar olhando",
+      "about": [
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000222",
+      "confidence": "high",
+      "id": "K0779",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000146"
+      }
     }
   ]
 }

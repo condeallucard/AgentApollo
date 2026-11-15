@@ -51,6 +51,9 @@
 - T000100 (o jogador, 2026-11-13): aspas angulares (as de abrir e fechar em ângulo) não entram na narração: é hábito do Grok, e a dante não as usa. Fala sempre com travessão, inclusive anúncio de criado e palavra repetida de outro; a voz do Sábio vai na linha 🧠 com o rótulo e sem aspas; linha 🔮 e 💗 no formato da dante (pergunta, faixa, d100, resultado), e 💗 só quando o engine a dá.
 - T000100 (OOC do jogador, 2026-11-13): não tirar conclusões do que o Don vai fazer, nem empurrá-lo para o caminho manso; ele pode erguer um dedo e destruir o palácio ou matar alguém, e se for assim, morte é como a história anda. A corte sabe do dragão e do Rank S: quem o afronta pesa isso no que faz, e o Mestre não põe na boca de NPC uma lição de como um deus deve se comportar.
 
+- T000138 (OOC do jogador, 2026-11-14): falta de quem devia estar (o Gustav no conselho, depois da pergunta do pai) não passa calada: significa algo para quem a nota, o Mestre grava o humor e a intenção dele no mesmo turno, e a reação chega à página.
+- T000140 (OOC do jogador, 2026-11-14): «você criou uma side quest no meio do negócio». Recado ou busca que o Don faz no meio de uma cena central (o padre que ele foi buscar para a audiência) se resolve no mesmo turno quando o poder dele basta; o NÃO do oráculo muda o caminho e o custo, não vira cena à parte com menu de investigação. Turno composto até voltar ao centro.
+
 ## Trechos-exemplo reais
 - "O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco." (T000006, Mila)
 - "Perto do ombro esquerdo dele, um hexágono de luz azul-pálida do tamanho de uma moeda flutua no ar parado do quarto. As arestas giram devagar e soltam uma linha fina de luz, que se apaga. O Grande Sábio está contando alguma coisa, calado." (T000006)

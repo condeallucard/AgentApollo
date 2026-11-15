@@ -16,7 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "analisar a Prisão Infinita por dentro, junto com quem a analisa por fora"
+    "ler os volumes que o Don deixou",
+    "assistir pelos olhos do Don",
+    "analisar a Prisão Infinita junto com o Sábio"
   ],
-  "mood": "trezentos anos de escuro e agora uma alma nova em volta; curioso e sozinho"
+  "mood": "tem livros, tem com quem falar e vê o mundo pelos olhos do Don",
+  "wants_checked": 162009,
+  "last_decision": {
+    "turn": "T000145",
+    "decision": "Recebe os volumes, ri, agarra o primeiro e começa a ler sem largar, mas não tira os olhos do que o Don vê",
+    "uses_knowledge": [
+      "K0678"
+    ]
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000146"
 }

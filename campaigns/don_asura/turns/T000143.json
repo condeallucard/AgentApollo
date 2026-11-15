@@ -1,0 +1,44 @@
+{
+  "turn": "T000143",
+  "session": "S0002",
+  "base_revision": 137,
+  "status": "discarded",
+  "applied": null,
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 480
+  },
+  "player_input": "OOC: Ah e tem o Grande Sábio também. Diz oi pra ele. (o jogador apresentou o Sábio ao Veldora, T000141)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": ""
+}

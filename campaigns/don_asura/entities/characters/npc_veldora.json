@@ -80,7 +80,8 @@
     {
       "id": "selado",
       "source": "selo:prisao_infinita",
-      "inside": "pc_don"
+      "inside": "pc_don",
+      "shares_senses_with": "pc_don"
     }
   ],
   "injuries": [],
