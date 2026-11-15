@@ -20,6 +20,46 @@
         "day": 162009,
         "turn": "T000132"
       }
+    },
+    {
+      "belief": "Tenho dois irmãos e duas irmãs no meu mundo: Veldanava, o Rei Dragão Estelar, o mais velho, que se foi há muito; Velzard, o Dragão do Gelo Branco, ao lado do Guy Crimson; e Velgrynd, o Dragão Abrasador, a serviço do imperador Rudra. As duas me educavam na pancada e eu tenho pavor delas. Elas não sabem onde estou, e não conheço caminho deste mundo para o meu.",
+      "about": [
+        "npc_veldora"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000133"
+      },
+      "retracted": {
+        "turn": "T000134",
+        "reason": "retcon:erro de digitação do Dev, leva 172 (dois irmãos → um irmão)"
+      }
+    },
+    {
+      "belief": "Tenho um irmão e duas irmãs no meu mundo: Veldanava, o Rei Dragão Estelar, o mais velho, que se foi há muito; Velzard, o Dragão do Gelo Branco, ao lado do Guy Crimson; e Velgrynd, o Dragão Abrasador, a serviço do imperador Rudra. As duas me educavam na pancada e eu tenho pavor delas. Elas não sabem onde estou, e não conheço caminho deste mundo para o meu.",
+      "about": [
+        "npc_veldora"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0680",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000134"
+      }
     }
   ]
 }

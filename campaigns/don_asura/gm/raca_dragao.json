@@ -1,0 +1,54 @@
+{
+  "id": "raca_dragao",
+  "name": "Dragões em volta do Don: as irmãs do Veldora e a Mira",
+  "source": "decisão do autor 14/11 (Dev, leva 172): (a) as irmãs ficam como lore do Veldora; (b) uma mulher da Raça Dragão de MT vai ver o Don",
+  "irmas": {
+    "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): os quatro Dragões Verdadeiros são Veldanava, o Rei Dragão Estelar (o mais velho, morto há muito; pai da Milim Nava), Velzard, o Dragão do Gelo Branco (a mais velha das irmãs, há milênios ao lado do Guy Crimson), Velgrynd, o Dragão Abrasador (devota do imperador Rudra) e o Veldora, o caçula",
+    "rule": "Ficam no mundo do Veldora e não vêm a este: o Tensura entra só pelo Don. Existem na voz do Veldora: ele conta delas, se gaba, tem pavor das surras que levou das duas, sente falta sem admitir. Nenhuma vira NPC, rumor ou agenda; um marco supremo que abra essa porta é decisão do autor.",
+    "milim": "A Milim Nava, sobrinha do Veldora, tem aparência infantil: fora de qualquer romance ou sensualidade, sob enquadramento nenhum (AGENTS §13). Também não vem a este mundo."
+  },
+  "mira": {
+    "id": "npc_mira",
+    "created": "criada pela mesa (não é da obra nem do projeto): ocupa o 'indivíduo lendário' da race_dragao (canon/races/povos.json, SM §43)",
+    "canon_ground": "Na obra, a Raça Dragão é humanoide (Perugius, o Deus Dragão, Laplace): não vira fera. Quase todos morreram com a queda do Mundo Dragão; os Dragões Vermelhos da Cordilheira descendem dos dragões-serpente que Laplace soltou (canon/creatures/bestiario.json), bichos, não parentes. O Deus Dragão do projeto é herdeiro solo, sem povo (adaptation/obra_original.json): a Mira nunca o viu, sabe dele por lenda e não fala por ele.",
+    "profile": {
+      "name": "Mira",
+      "race": "race_dragao",
+      "sex": "f",
+      "physically_adult": true,
+      "origin": "native",
+      "age": "uns 1.100 anos; o corpo de uma mulher de trinta e poucos",
+      "appearance": "Alta, perto de 1,85 m; pele morena-dourada; cabelo cor de cobre escuro, grosso e longo até os quadris, que ela trança com fio de ouro velho; rosto anguloso de maçãs altas, nariz reto, boca larga; olhos âmbar de pupila redonda que se estreita em fenda quando ela se irrita ou se interessa",
+      "marks": [
+        "uma faixa fina de escamas cor de bronze que nasce na nuca, desce pela espinha e reaparece nos pulsos; ficam foscas quando ela está calma e brilham quando algo a move",
+        "a voz tem um fundo grave, de peito, que faz vibrar o copo na mesa quando ela ri"
+      ],
+      "body": "o peito, o quadril e o resto do corpo saem do dado do engine na 1ª aparição (sessao_zero_plano.md: toda mulher adulta rola interesse e corpo ao completar a ficha); o retrato rico vem antes de narrar",
+      "personality": "Orgulhosa e paciente como pedra; erudita, guarda de memória o que viu de Laplace e da guerra; humor seco; despreza bajulação e quem se curva rápido; curiosa como estudiosa diante do que não entende; a cortesia de dragão é medir: antes de conversar, pesa a força do outro",
+      "voice": "Fala devagar, num asurano antigo e correto, com palavras que ninguém usa há séculos; chama humanos de 'os breves'; pergunta direto e espera a resposta inteira",
+      "background": "Descende dos poucos da Raça Dragão que sobreviveram à queda do Mundo Dragão. Viu a Grande Guerra de Laplace de longe e não lutou por lado nenhum. Há quatrocentos anos mora num pico alto da Cordilheira do Dragão Vermelho, acima dos ninhos: vigia os Dragões Vermelhos, que ela vê como a cria torta que Laplace fez com o nome do povo dela. Quatro anos atrás ouviu a Voz do Mundo anunciar que um humano de dezenove anos matou sozinho o ancião da passagem; achou notável e voltou ao silêncio.",
+      "wants": "Ver com os próprios olhos o dragão que não é deste mundo; saber se ainda existe sangue de dragão além do dela",
+      "wound": "Séculos achando que é a última; todo dragão que encontra é bicho de Laplace",
+      "unique": "As escamas da nuca e dos pulsos brilham quando algo a move, e ela não consegue escondê-las",
+      "topics": ["Laplace e o que ele fez com o nome dos dragões", "como era o Mundo Dragão, pelo que os avós contaram", "o que é o Don: dragão de que sangue"],
+      "power": "lendária, no porte de Imperador: abaixo das Sete Potências (não é figura do topo, não conta no 'um por arco'); a ficha sai pelas tabelas de rules/ na 1ª aparição, sem escalar pelo Don (AGENTS §13.5)",
+      "interest": "pc_interest, temperamento e desejo só pelo dado do engine (rules/social.json#npc_interest): nada pré-decidido. Ela vem por curiosidade e parentesco; o romance nasce do dado e do que os dois fizerem, e o 'não' dela é 'não'."
+    },
+    "knows": [
+      "a história da Raça Dragão: o primeiro Deus Dragão, os cinco Generais, a queda do Mundo Dragão, o herdeiro mandado ao futuro (por lenda)",
+      "que Laplace era meio dragão e soltou os dragões-serpente na Cordilheira",
+      "que o Príncipe Anunciado de Asura matou o ancião dos Dragões Vermelhos aos dezenove (a Voz soou para o continente)"
+    ],
+    "does_not_know": [
+      "o Veldora, o selo, o Estômago e o Tensura: sente só uma aura de dragão de espécie nenhuma que ela conheça, maior que qualquer dragão deste mundo",
+      "o que o Don é por dentro, além do que vir e ouvir"
+    ],
+    "trigger": {
+      "when": "a 1ª vez que o Don assume o corpo dracônico ao ar livre (op append pc_don conditions forma:fator_dragao fora de quatro paredes), ou a libertação do Veldora no Festival, o que vier primeiro",
+      "why": "a aura de dragão sai do corpo dele e chega ao pico dela; antes disso fica dentro do Don (o Fator guarda, não vaza)",
+      "do": "no mesmo turno: know npc_mira com o que ela sentiu (--source perceived) e schedule +N 'A Mira chega perto de onde o Don está e o observa antes de se mostrar' --type npc_offscreen --actors npc_mira, com N pela distância do pico ao lugar do Don no ritmo dela (anda e salta pela pedra; não voa)",
+      "first_contact": "ela observa um dia antes; aparece quando o Don está sem a corte em volta e o mede com a aura antes da primeira palavra. Não é ataque: quem não se curva ganha conversa. O mesmo turno completa a ficha (set profile/stats/abilities/inventory/location, stub false) a partir deste arquivo, e o engine rola interesse e corpo."
+    },
+    "veldora": "Quando o Veldora estiver livre (ou falando por dentro, se o Don contar), os dois são dragões solitários de mundos diferentes: ele barulhento, ela de pedra. O que surgir entre eles é deles."
+  }
+}

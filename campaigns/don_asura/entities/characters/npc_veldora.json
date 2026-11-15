@@ -22,7 +22,8 @@
     "unique": "Quando gosta de alguém, quer dividir um nome com ele, como selo de irmandade",
     "visible_to": [],
     "fixed": [
-      "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don"
+      "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don",
+      "as irmãs dele (Velzard, Velgrynd) ficam no mundo dele e não vêm a este: existem só na voz do Veldora (gm/raca_dragao.json#irmas)"
     ]
   },
   "stats": {

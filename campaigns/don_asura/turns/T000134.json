@@ -1,0 +1,86 @@
+{
+  "turn": "T000134",
+  "session": "S0002",
+  "base_revision": 129,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 420
+  },
+  "player_input": "OOC: Dev, leva 172: corrige o K0679 do Veldora (um irmão e duas irmãs, não dois irmãos). A mesa está parada.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Correção: os irmãos do Veldora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Correção do Dev (leva 172): o K0679 dizia dois irmãos; o Veldora tem um irmão e duas irmãs. A mesa está parada; nada narrado.",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_veldora",
+      "retract": "K0679",
+      "reason": "retcon:erro de digitação do Dev, leva 172 (dois irmãos → um irmão)"
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "Tenho um irmão e duas irmãs no meu mundo: Veldanava, o Rei Dragão Estelar, o mais velho, que se foi há muito; Velzard, o Dragão do Gelo Branco, ao lado do Guy Crimson; e Velgrynd, o Dragão Abrasador, a serviço do imperador Rudra. As duas me educavam na pancada e eu tenho pavor delas. Elas não sabem onde estou, e não conheço caminho deste mundo para o meu.",
+        "about": [
+          "npc_veldora"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+      "Perguntar à Cordelia, antes de entrar, o que ela mesma quer, fora o que o pai mandou.",
+      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
+      "Entrar no conselho sem parar e deixar a Cordelia para depois."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 130,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 420,
+    "label": "K450 Primavera 10, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K0680"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T00:13:59+00:00",
+  "seal": "18b080db0cabd7177ffa1290cbce2182173df4e6d618f042e5d9a2406de10a22"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "npc_mira",
+  "kind": "npc",
+  "status": "alive",
+  "stub": true,
+  "profile": {
+    "name": "Mira",
+    "race": "race_dragao",
+    "sex": "f"
+  }
+}
