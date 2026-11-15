@@ -10,6 +10,7 @@ eventos agendados disparam; rumores viajam com atraso pelo tipo de local
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from unittest import mock
 
@@ -483,6 +484,27 @@ class TickTest(SandboxCase):
             with self.subTest(prose=prose):
                 _, ws = self._clean({"slavery": 7}, narrative=prose)
                 self.assertEqual(ws["turns_since_theme"]["slavery"], expected)
+
+    def test_theme_pattern_takes_the_literal_sense_not_the_figurative(self):
+        """Achado DEV-20261115-02 (don_asura T000154; rules/narration.json#clean_world.themes): a fome de desejo e de companhia
+        não carrega pobreza e fome, o 'elite_mortal' da ficha não carrega violência, nem o sangue da linhagem ou da cor do cabelo;
+        e o «criada … cama» do desejo com preço fica na mesma oração (a Ala do Herdeiro casava pelo «;»)."""
+        cw = self.u.rules("narration")["clean_world"]["themes"]
+        for th, text, hit in (("poverty", "Não esconde a fome: os olhos voltam para ele", False),
+                              ("poverty", "Nunca a olhou com fome", False),
+                              ("poverty", "Trezentos anos de selo o deixaram faminto de conversa", False),
+                              ("poverty", "Que ninguém da rua passe fome", True),
+                              ("poverty", "As crianças com fome pedem pão na escadaria", True),
+                              ("poverty", "Um menino faminto revira o lixo", True),
+                              ("violence", "tímida · elite_mortal · 1,64 m", False),
+                              ("violence", "Homem-fera de sangue de lobo", False),
+                              ("violence", "cabelo cor de sangue seco", False),
+                              ("violence", "subiu sem casa nem sangue", False),
+                              ("violence", "Com sangue seco na gola, o guarda morto no chão", True),
+                              ("desire_price", "quartos das criadas da ala no corredor; cheiro de cera e a cama feita", False),
+                              ("desire_price", "a criada que o patrão chama à cama", True)):
+            with self.subTest(theme=th, text=text):
+                self.assertEqual(bool(re.search(cw[th]["pattern"], text, re.I)), hit)
 
     def _only(self, theme: str) -> dict:
         """Um tema 'present' e o resto 'background': o tema fora do config vale 'present' (recado nº 37 C4)."""
