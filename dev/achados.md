@@ -60,10 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DEV-20261114-01 · [DEV] `test_sono_assistente` falha no main desde a leva 171
-
-2026-11-14 · suíte da leva 172 (1051 testes) · `test_the_assistant_moves_the_sleeping_body` recusa com `SAGE_SILENT`: o 🧠 do
-`turn new` lista o que o Sábio diz agora (o cue achado do `9f4061a3`), e a prosa do teste não traz a fala dele. Esperado: o
-teste passar (ajustar a prosa do teste com a fala ou `sage_quiet`, ou o cue não valer no automático). Confirmado num
-worktree limpo do `5ef6be37`. Suspeitos: `tests/test_sono_assistente.py`, o cue achado em `engine/`.

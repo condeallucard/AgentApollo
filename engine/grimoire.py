@@ -189,7 +189,10 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
     # o que a análise achou no próprio dono no turno anterior e ele ainda não disse (o Veldora no Estômago; leva 171)
     found = [k["id"] for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or [] if k.get("source") == "deduced"
              and pc_id in (k.get("about") or []) and (k.get("learned") or {}).get("turn") == (prev or {}).get("turn") and k.get("id")]
-    if found := [k for k in found if k not in (told.get("achado") or [])]:
+    # o dono dormindo não ouve: sabe ao acordar, pelo relato (rules/combat.json#outside_powers.auto_mode; leva 172)
+    asleep = any(isinstance(x, dict) and x.get("id") == "dormindo" for x in (c.character(pc_id) or {}).get("conditions") or [])
+    # shortcut: o achado do sono não volta como cue ao acordar (só o do turno anterior), o relato do despertar o cobre; se a mesa perder, guardar o turno do sono
+    if not asleep and (found := [k for k in found if k not in (told.get("achado") or [])]):
         out.append({"cue": "achado", "who": found})
     if hint(c, prev, [pc_id]):
         out.append({"cue": "tecnica"})
