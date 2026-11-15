@@ -1,0 +1,527 @@
+{
+  "turn": "T000158",
+  "session": "S0003",
+  "base_revision": 151,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 680
+  },
+  "player_input": "Don vai mandar perguntar na Guilda de Ars se há algo para fazer, porque Don vai mirar no Harvest Festival agora. Anna fica na ala, mas nada íntimo. Vou deixar o Mestre rodar o mundo.",
+  "intent": {
+    "type": "world.montage",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d501+99",
+      "mode": "normal",
+      "dice": [
+        413
+      ],
+      "kept": 413,
+      "modifier": 99,
+      "total": 512,
+      "source": "engine",
+      "purpose": "recompensa do pedido S, em milhares de cobres",
+      "why": "economy.json#quest_rewards.S: 100.000–600.000 cobres",
+      "log_id": "D000106",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há na filial da Guilda de Aventureiros de Ars algum pedido aberto de perigo rank A ou acima, à altura de um Rank S?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ars é a capital no coração de Asura, a região mais segura do continente: pedido alto é raro aqui; mas a filial da capital recebe os pedidos difíceis do reino inteiro, e ao norte fica a Cordilheira do Dragão Vermelho",
+      "roll": 70,
+      "answer": "NÃO",
+      "log_id": "D000104"
+    },
+    {
+      "question": "Há, no rol de pedidos difíceis que a sede de Millishion manda às filiais grandes, algum pedido de perigo rank S aberto que a filial de Ars conhece?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a guilda é mundial e o Continente Demônio, a Zona de Conflito e o Grande Oceano sempre têm o que ninguém pega; a filial de uma capital recebe o rol da sede, mas o rol chega por carta e atrasa",
+      "roll": 27,
+      "answer": "SIM",
+      "log_id": "D000105"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Manda um pajem da ala à Guilda com o recado e o selo do herdeiro, sem ele pedir quem; dá o banho, esfrega as costas e diz baixinho que o quarto continua",
+      "uses_knowledge": [
+        "K0858"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Fica na ala como ele disse; almoça na janela da sala de estar por onde ele passa, o xale escorregado, e não pede mais nada hoje",
+      "uses_knowledge": [
+        "K0452"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Mostra a ala à Anna como criada da casa, o que é de quem e onde a Mila não deixa ninguém entrar; ao passar com as toalhas, diz ao príncipe, rindo, que a frente ela esfregaria",
+      "uses_knowledge": [
+        "K0635"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Espera no Pátio do Poço ao amanhecer, a não ser que o primo mande outro lugar; vai almoçar com a guarda Bluewolf",
+      "uses_knowledge": [
+        "K0792"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gerd",
+      "decision": "Vem pessoalmente com o rol em vez de mandar o recepcionista: cliente raro se segura com o pedido mais caro; diz o número antes do resto e põe o papel na mesa",
+      "uses_knowledge": [
+        "K0942"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "stance": "admira",
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Responde ao que o Don quer: a evolução do Festival pede energia que o corpo ainda não tem: um feito de grande porte, ou almas aos milhares",
+      "uses_knowledge": [
+        "K0677"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_gerd.json",
+      "value": {
+        "id": "npc_gerd",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Gerd",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 394,
+            "season": "inverno",
+            "day": 20
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o mestre da filial de Ars"
+          ],
+          "appearance": "Cinquenta e seis anos, rosto largo e queimado de sol antigo, barba grisalha aparada rente, cabelo ralo cor de ferro, olhos castanhos pesados que medem quem está na frente antes de cumprimentar",
+          "build": "1,80 m, largo de ombro e de barriga, antebraços ainda grossos de espada; manca da perna direita",
+          "marks": [
+            "manca da perna direita, de um joelho que um Executioner abriu há vinte anos",
+            "três dedos da mão esquerda tortos, quebrados e mal colados"
+          ],
+          "outfit": "gibão de couro escuro bom, sem brasão, com a placa de prata da guilda no cinto; capa de viagem curta; bengala de freixo com ponteira de ferro",
+          "personality": "Prático, direto e avaro com o tempo dos outros; ex-aventureiro de rank A que virou o homem dos papéis; sabe que cliente raro se segura com o pedido mais caro, não com elogio",
+          "voice": "Grossa e sem pressa, de quem lê em voz alta há trinta anos; diz o número antes do resto",
+          "background": "Aventureiro de rank A por dezoito anos, espadachim do Deus-Norte de escola; depois do joelho, mestre da filial da Guilda de Aventureiros de Ars há catorze anos",
+          "wants": "Que o único Rank S do mundo pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o príncipe e a neutralidade",
+          "wound": "O joelho que tirou dele a estrada",
+          "topics": [
+            "o rol de pedidos da sede",
+            "a estrada que ele não anda mais",
+            "os relatórios que não mentem por muito tempo"
+          ],
+          "stance": {
+            "admira": "quem pega o pedido e volta com a prova",
+            "nao_suporta": "nobre que usa a guilda como tropa"
+          },
+          "unique": "Põe o papel na mesa virado para quem lê, nunca para ele",
+          "social_category": "profissional",
+          "fixed": [
+            "mestre da filial da Guilda de Aventureiros de Ars"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 10,
+            "VIT": 13,
+            "INT": 13,
+            "CON": 12,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "avancado"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_ala_herdeiro",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "A",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "figurante que decide com consequência: o mestre da filial vem com o rol"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_king_dragon_sul.json",
+      "value": {
+        "id": "quest_king_dragon_sul",
+        "title": "O King Dragon da Cordilheira do Rei Dragão",
+        "type": "guild",
+        "rank": "S",
+        "giver": "npc_gerd",
+        "status": "open",
+        "accepted_by": null,
+        "party": [],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Abater o King Dragon que desceu dos picos da Cordilheira do Rei Dragão e caça no vale de um dos estados vassalos do Reino do Rei Dragão",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar o chifre maior e o relato do abate à filial que der o pedido por cumprido",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 512000,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": null,
+        "on_fail": "Sem prova não há pagamento; o pedido volta ao rol da sede",
+        "on_ignore": "O King Dragon segue caçando no vale e nas estradas do vassalo; o pedido fica no rol da sede, que ninguém mais pega",
+        "briefing": "Do rol de pedidos difíceis que a sede de Millishion manda às filiais grandes; a carta saiu de Millishion há cerca de um mês. Um King Dragon, monstro de topo da Cordilheira do Rei Dragão, desceu dos picos e caça no vale de um dos quatro estados vassalos do Reino do Rei Dragão: gado, duas caravanas e a gente delas. A coroa do Rei Dragão paga e a sede soma: 512.000 cobres. Prova: o chifre maior e o relato do abate. Perigo rank S: um cartão por ano, às vezes. Ninguém pegou."
+      },
+      "reason": "oráculo T000158: sim, há pedido S no rol da sede"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000158",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o príncipe não a chamou nem a recusou desde a porta; o que ele disse, que viesse quando quisesse, continua valendo para ela"
+      },
+      "reason": "attitude_review"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0028",
+        "day": 162011,
+        "description": "O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_patio_do_poco",
+          "actors": [
+            "npc_erik_bluewolf"
+          ],
+          "importance": 3
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_gerd",
+      "item": {
+        "belief": "O príncipe herdeiro, o Rank S, mandou um pajem da Ala do Herdeiro perguntar na filial de Ars, ao meio-dia do dia 11, se há pedido à altura dele",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o pajem da Ala do Herdeiro"
+      },
+      "label": "recado"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há na filial da Guilda de Aventureiros de Ars algum pedido aberto de perigo rank A ou acima, à altura de um Rank S? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há, no rol de pedidos difíceis que a sede de Millishion manda às filiais grandes, algum pedido de perigo rank S aberto que a filial de Ars conhece? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, ao meio-dia do dia 11, o Don manda perguntar na Guilda de Aventureiros de Ars se há algum pedido à altura dele; a Mila manda um pajem da ala com o recado e o selo do herdeiro. A Anna fica na ala.",
+      "witnesses": [
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O Erik diz ao primo que espera no Pátio do Poço ao amanhecer do dia 12, a não ser que o primo mande outro lugar, e vai almoçar com a guarda Bluewolf.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Depois do meio-dia, a Mila dá o banho do príncipe e esfrega as costas dele; diz baixinho que o quarto continua para quando ele quiser. Enquanto isso a Vivienne mostra a ala à Anna, e a Anna almoça na sala de estar da ala, na janela por onde o príncipe passa.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "quest",
+      "summary": "No meio da tarde, o Gerd, mestre da filial da Guilda de Ars, vem pessoalmente à Ala do Herdeiro com o rol: em Ars não há nada acima do rank B; no rol da sede de Millishion há um pedido S aberto, o King Dragon que desceu da Cordilheira do Rei Dragão e caça no vale de um vassalo do Reino do Rei Dragão, 512.000 cobres, prova o chifre maior e o relato. Ele põe o papel na mesa.",
+      "witnesses": [
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_gerd",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Don mira no Festival da Colheita agora: procura pela guilda o feito ou as almas que o despertar pede",
+        "importance": 7
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 220
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_anna",
+      "npc_vivienne_redbat",
+      "npc_mila",
+      "npc_gerd"
+    ],
+    "summary": "Sala de estar da Ala do Herdeiro, tarde do dia 11: o Gerd, mestre da filial da Guilda, pôs na mesa o pedido S do King Dragon da Cordilheira do Rei Dragão (512.000 cobres) e espera a resposta; a Anna almoçou ali e ficou; a Vivienne no batente",
+    "last_image": "O Gerd espera com as duas mãos no castão da bengala, o papel do King Dragon virado para o príncipe na mesa de canto, ao lado do prato da Anna."
+  },
+  "menu": {
+    "options": [
+      "Pegar o pedido do King Dragon e partir agora para o sul, sozinho, no passo do Rank S.",
+      "— Gerd, o pedido é meu. Escreva à sede que o Rank S de Asura vai ao sul, e me diga tudo o que a carta sabe do bicho.",
+      "Levar o Erik ao sul também: um King Dragon visto de perto é uma escola que nenhum pátio dá.",
+      "Antes de sair de Ars, ir à ala da Cassandra sem convite e perguntar a ela, na cara, de quem era o mago do cristal-isca."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera, do meio-dia à tarde · 📅 amanhã ao amanhecer: o Erik no Pátio do Poço\n\nO sino do meio-dia passa por cima dos telhados de Ars e entra pela porta aberta da ala. Do pátio de baixo sobe cheiro de pão e de cavalo, e no corredor o vapor do banho já embaça o vidro da primeira janela.\n\n— Mila, manda alguém à Guilda. Quero saber se lá tem alguma coisa para mim.\n\nA Mila não pergunta quem. Estala os dedos uma vez, e um pajem da ala, um menino de gibão azul que esperava encostado na parede, vem correndo. Ela põe na mão dele o recado e o selo do herdeiro, repete as palavras do príncipe uma só vez, e o menino some escada abaixo.\n\n— Antes da segunda badalada da tarde ele está no balcão, Alteza — diz ela, e desce meio tom. — A água não espera tanto.\n\nO Erik, que ficou ouvindo de braços cruzados, descruza e dá um passo para trás, já meio virado para a escada.\n\n— Então eu fico no Pátio do Poço ao amanhecer, primo. Se for em outro lugar, manda me dizer. — Ele ri, alto demais para o corredor. — Vou comer com a guarda antes que acabem com o pão.\n\nE vai, os passos ecoando até o fim da galeria.\n\nA Anna continua no batente. Quando entende que ninguém vai mandá-la embora, entra devagar, olhando o teto alto, as tapeçarias da casa Asura e a lareira apagada, como se a sala fosse um vestido que ela quisesse provar.\n\nO banho é na sala de pedra do fundo, com a tina de cobre fumegando e as janelas altas deixando entrar uma faixa de sol. A Mila trabalha em silêncio. Arregaça as mangas até os cotovelos e esfrega as costas do príncipe com a esponja áspera, de baixo para cima, como quem conhece cada músculo de cor. O vapor gruda a lã do uniforme no corpo dela, e os botões do peito, já esticados, parecem a um fôlego de desistir. Ela não fecha nenhum. Quando a esponja chega à nuca dele, ela se inclina até a boca ficar perto da orelha.\n\n— O quarto continua, Alteza. Para quando o senhor quiser.\n\nE volta para as costas, sem pressa, como se não tivesse dito nada.\n\nLá fora, a Vivienne mostra a ala à Anna como criada da casa: a sala de estar, a biblioteca pequena, o corredor dos quartos, a porta da cozinha da Dora, a escada de serviço.\n\n— Ali a Mila não deixa ninguém entrar — diz a Vivienne, apontando o quarto do príncipe com o queixo. — Nem eu.\n\nA Anna olha a porta mais tempo do que precisava.\n\nNa volta, a Vivienne passa pela sala de banho com uma pilha de toalhas no braço, a seda verde-escura colada nas sardas do colo por causa do vapor. Deixa as toalhas no banco, olha a esponja na mão da Mila e ri, rouca.\n\n— Se a Mila só cuida das costas, Alteza, a frente eu esfrego.\n\nA Mila nem levanta os olhos.\n\n— As toalhas no banco de cima, Vivienne.\n\nE a Vivienne põe as toalhas no banco de cima.\n\nA Anna almoça na sala de estar, na mesa de canto junto à janela, por onde o príncipe precisa passar para voltar do banho. Escolheu o lugar de propósito. O sol da tarde bate de lado nos cachos cor de cobre e na seda verde-clara, e o xale escorregou de um ombro sem que ela o puxasse de volta. Quando o príncipe passa, ela endireita as costas, e o decote quadrado, fundo como sempre, mostra o volume alto e redondo que o corpo pequeno dela parece não ter sido feito para carregar. Ela cora do colo para cima, segura o olhar dele e não diz nada. Não pede nada mais hoje. Ficar ali já é o que ela queria.\n\nDepois da terceira badalada da tarde, a Mila aparece na porta da sala de estar.\n\n— O mestre da filial da Guilda, Alteza. Veio em pessoa, e não o rapaz do balcão. Está no corredor com um rolo de papel.\n\nEle entra mancando da perna direita, apoiado numa bengala de freixo com ponteira de ferro. É o Gerd, um homem humano de 56 anos e um metro e oitenta, largo de ombro e de barriga, com uma barba grisalha rente num rosto queimado de um sol que já passou faz tempo. Três dedos da mão esquerda são tortos. A placa de prata da guilda bate no cinto a cada passo. Ele para a dois passos do príncipe e faz uma reverência curta, de quem já se curvou para reis e não acha que isso mude o preço de nada.\n\n— Gerd, mestre da filial de Ars, Alteza. — Ele não se senta. — Quinhentos e doze mil cobres. É o único papel que eu tenho à sua altura, e não é daqui.\n\nEle abre o rolo na mesa de canto, ao lado do prato da Anna, e o vira para o príncipe ler, não para ele.\n\n— Em Ars não tem nada acima do rank B. Goblin de pedido permanente e escolta de carroça. Seria insulto pôr isso na sua mão.\n\n🔮 Há na filial de Ars pedido aberto de perigo rank A ou acima? · incerto (50%) · d100 = 70 · NÃO\n\n— Mas a sede de Millishion manda às filiais grandes o rol dos pedidos que ninguém pega. A carta deste saiu de lá há um mês.\n\n🔮 Há no rol da sede algum pedido de perigo rank S aberto, que a filial de Ars conhece? · provável (70%) · d100 = 27 · SIM\n\nO dedo torto dele desce pelo papel.\n\n— Um King Dragon desceu dos picos da Cordilheira do Rei Dragão. Agora caça num vale de um dos quatro vassalos do Reino do Rei Dragão: gado, duas caravanas e a gente que vinha nelas. A coroa do Rei Dragão paga, e a sede soma.\n\n🎲 recompensa do pedido S · 1d501+99 = 512 · 512.000 cobres (faixa do rank S: 100.000 a 600.000)\n\n— A prova é o chifre maior e o relato do abate. Perigo S: sai um papel desses por ano, às vezes. — Ele olha o príncipe de frente, sem desviar. — Ninguém pegou. A guilda prefere que seja o senhor, e que seja pela filial de Ars.\n\nA Anna para de comer e fica olhando o papel. A Vivienne, encostada no batente com uma toalha esquecida no ombro, deixa de sorrir.\n\n🧠 Confirmado. Sem mentira, batimento firme; veio em pessoa para segurar o pedido na filial dele.\n\n🧠 Informe: a evolução do Festival da Colheita pede energia que o corpo ainda não tem, de um feito de grande porte ou de almas aos milhares. Um King Dragon abatido está na escala do dragão da passagem.\n\nO Gerd espera, as duas mãos apoiadas no castão da bengala. Não tem pressa nenhuma, e também não tem intenção nenhuma de ir embora sem resposta.\n\n1. Pegar o pedido do King Dragon e partir agora para o sul, sozinho, no passo do Rank S.\n2. — Gerd, o pedido é meu. Escreva à sede que o Rank S de Asura vai ao sul, e me diga tudo o que a carta sabe do bicho.\n3. Levar o Erik ao sul também: um King Dragon visto de perto é uma escola que nenhum pátio dá.\n4. Antes de sair de Ars, ir à ala da Cassandra sem convite e perguntar a ela, na cara, de quem era o mago do cristal-isca.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_berta age fora de cena — lance: avança o próprio plano: Cuidar da casa dele (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Anna (npc_anna), ligado pela fac_casa_bluewolf: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_anna) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ingrid age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_vivienne_redbat age em cena (está presente) — pelo que quer: A cama do príncipe herdeiro, a qualquer custo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 3",
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 28 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o mendigo da escadaria do templo? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 152,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 900,
+    "label": "K450 Primavera 11, 15:00"
+  },
+  "assigned": {
+    "events": [
+      "E000257",
+      "E000258",
+      "E000259",
+      "E000260"
+    ],
+    "knowledge": [
+      "K0919",
+      "K0920",
+      "K0921",
+      "K0922",
+      "K0923",
+      "K0924",
+      "K0925",
+      "K0926",
+      "K0927",
+      "K0928",
+      "K0929",
+      "K0930",
+      "K0931",
+      "K0932",
+      "K0933",
+      "K0934",
+      "K0935",
+      "K0936",
+      "K0937",
+      "K0938",
+      "K0939",
+      "K0940",
+      "K0941",
+      "K0942"
+    ],
+    "facts": [
+      "F0062",
+      "F0063"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0010"
+    ]
+  },
+  "applied_at": "2026-11-15T14:55:54+00:00",
+  "seal": "0dedf2a5b4e44c84ed4d28f8bfb7d99b510fc7640d03b1ad29001bc373d5c8d6"
+}

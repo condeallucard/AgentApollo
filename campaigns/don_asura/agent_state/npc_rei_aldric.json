@@ -24,7 +24,8 @@
   "intentions": [
     "o Lorde Bruno no almoço e na tarde, longe da Consorte",
     "a passagem da Coroa, com as contas na chancelaria e os livros abertos",
-    "a cadeira do Gustav vazia sem explicação"
+    "a cadeira do Gustav vazia sem explicação",
+    "a carta à corte do Rei Dragão: o herdeiro de Asura vai ao King Dragon"
   ],
   "mood": "satisfeito por dentro: o herdeiro achou o homem da Redbat à mesa sem derramar nada, e a passagem ficou com a Coroa",
   "trajectory": {
@@ -38,10 +39,10 @@
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000155",
-    "decision": "Ouve a mentira do Bruno sem olhar para ele e o prende sem dizer prisão: o conselheiro almoça com o rei e fica para a tarde; depois da resposta do herdeiro, diz que a passagem é da Coroa, as contas do chanceler e os livros do rei, e encerra o conselho",
+    "turn": "T000159",
+    "decision": "Responde por escrito, sem sair da tarde com o Bruno: já sabia pela carta do embaixador; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai: o feito fica com a Coroa à vista de outro reino",
     "uses_knowledge": [
-      "K0884"
+      "K0956"
     ]
   },
   "static_decisions": 0,
@@ -54,11 +55,5 @@
       ]
     }
   ],
-  "stance_vs_pc": {
-    "line": "teme",
-    "text": "um filho mais forte que o trono",
-    "turn": "T000121",
-    "day": 162008
-  },
   "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel"
 }

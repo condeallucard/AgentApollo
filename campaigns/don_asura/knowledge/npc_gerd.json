@@ -1,0 +1,84 @@
+{
+  "holder": "npc_gerd",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No meio da tarde, o Gerd, mestre da filial da Guilda de Ars, vem pessoalmente à Ala do Herdeiro com o rol: em Ars não há nada acima do rank B; no rol da sede de Millishion há um pedido S aberto, o King Dragon que desceu da Cordilheira do Rei Dragão e caça no vale de um vassalo do Reino do Rei Dragão, 512.000 cobres, prova o chifre maior e o relato. Ele põe o papel na mesa.",
+      "about": [
+        "npc_gerd",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000260",
+      "confidence": "high",
+      "id": "K0940",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "O príncipe herdeiro, o Rank S, mandou um pajem da Ala do Herdeiro perguntar na filial de Ars, ao meio-dia do dia 11, se há pedido à altura dele",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:o pajem da Ala do Herdeiro",
+      "id": "K0942",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "Na sala de estar da Ala do Herdeiro, o Don diz ao Gerd que o pedido do King Dragon é dele e que sai logo que tiver tempo, e que uma ameaça dessas é continental e o rei deveria saber; se não sabe, ele manda avisar. O Gerd responde que no papel da sede é ameaça regional, mas que escreve à sede ainda hoje que o pedido é do Rank S de Asura.",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000261",
+      "confidence": "high",
+      "id": "K0948",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "A pedido do príncipe, a Mila manda um pajem à ala do rei com o recado: o herdeiro pegou na guilda o pedido do King Dragon do sul, e o rei deve saber da ameaça.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000262",
+      "confidence": "high",
+      "id": "K0951",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000159"
+      }
+    }
+  ]
+}

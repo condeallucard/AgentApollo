@@ -1,33 +1,29 @@
 {
   "location": "loc_ala_herdeiro",
-  "time_label": "manhã do dia 11",
+  "time_label": "anoitecer do dia 11",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_anna",
-    "npc_vivienne_redbat",
-    "npc_erik_bluewolf",
-    "npc_mila"
+    "npc_ingrid"
   ],
   "situation": "Porta da Ala do Herdeiro, meio-dia do dia 11: o banho quente espera; a Anna no batente quer ver a ala por dentro; o Erik pergunta pelo treino de amanhã; a Greta vem à noite, sem o herdeiro saber",
   "recent": [
-    "Jantar com a Mila, a harpa e a noite com a Cordelia, a porta trancada com a Mila, o bilhete da Greta de manhã, e o conselho do dia 11 com a cadeira do Gustav vazia",
-    "No conselho, o Don fica calado e deixa o Grande Sábio ler a mesa; o rei põe a passagem da Cordilheira na mão do herdeiro, o Darius vota com ele primeiro, e o Sábio aponta o conselheiro Bruno, comprado pela Redbat",
-    "No conselho, o Don pergunta ao Lorde Bruno, diante do rei, para quem ele vai mandar recado; depois aceita o voto do Darius e põe as contas da passagem na chancelaria, com os livros abertos para o rei",
-    "O Don manda dizer à Greta que ela venha quando quiser e vai treinar o Erik no Pátio do Poço, praça comum de Ars junto à casa dos padres que pregam o herdeiro santo; a Vivienne e a Anna vão ver",
-    "O Don acena com educação para a praça, agradece à Anna por ter vindo, segue o treino com o Erik até o meio-dia e volta a pé à Ala do Herdeiro"
+    "O Don acena com educação para a praça, agradece à Anna por ter vindo, segue o treino com o Erik até o meio-dia e volta a pé à Ala do Herdeiro",
+    "Na porta da Ala do Herdeiro, ao meio-dia do dia 11, o Don manda perguntar na Guilda de Aventureiros de Ars se há algum pedido à altura dele; a Mila manda um pajem da ala com o recado e o selo do herdeiro. A Anna fica na ala.",
+    "Na sala de estar da Ala do Herdeiro, o Don diz ao Gerd que o pedido do King Dragon é dele e que sai logo que tiver tempo, e que uma ameaça dessas é continental e o rei deveria saber; se não sabe, ele manda avisar. O Gerd responde que no papel da sede é ameaça regional, mas que escreve à sede ainda hoje que o pedido é do Rank S de Asura.",
+    "No fim da tarde do dia 11, na Ala do Herdeiro, o Don diz à Mila que vai ao sul mais tarde e que ninguém vai com ele, nem o primo; a Mila arruma a bagagem com a Vivienne, uma bolsa só.",
+    "Na Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que fique e a chama para o quarto: o sul espera. A Mila fecha a bolsa, leva a Vivienne para fora e fecha a porta do quarto por fora. A Ingrid pega a mão dele, entra primeiro e tranca a porta."
   ],
-  "last_image": "A Anna para no batente da Ala do Herdeiro. Não dá meia-volta. Fica ali, as mãos juntas atrás das costas, o peito para a frente, olhando para dentro da sala como quem olha para uma porta que ainda não abriram para ela.",
+  "last_image": "A Ingrid meio passo atrás, os olhos castanho-mel no rosto dele, a mão nas costas parada no primeiro colchete do vestido cinza-pomba, o xale caído no chão.",
   "pending_menu": {
     "options": [
-      "— Então entra, Anna. A Mila te mostra a ala enquanto eu tomo banho.",
-      "Agradecer à Anna de novo e dizer que hoje não: a sala sem chá fica para outro dia, e ela escolhe qual.",
-      "Responder ao Erik antes de entrar: amanhã, de novo no Pátio do Poço, à vista da cidade.",
-      "— Mila, antes do banho: o Erik almoça aqui hoje. Manda dizer à Dora."
+      "Deixar a Ingrid conduzir, como ela disse, e ficar olhando.",
+      "— Hoje quem tira sou eu, Ingrid. Vira de costas.",
+      "Antes de mais nada, responder ao pedido dela: na volta do sul, ela fica na casa dele."
     ],
-    "free": "5. Outra ação (descreva)",
-    "served_turn": "T000157"
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000161"
   },
   "pending_question": null,
-  "updated_turn": "T000157"
+  "updated_turn": "T000161"
 }

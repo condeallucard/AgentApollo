@@ -26,16 +26,16 @@
     "oferece": "a casa inteira em ordem e a obediência a ele"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162014
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000088",
-  "wants_checked": 162007,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000160",
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000088",
-    "decision": "Recebe o obrigado no lugar da ordem, deixa a lamparina na arandela para ele e vai sem fechar a gola",
+    "turn": "T000160",
+    "decision": "Vem buscar a Anna para a ceia da rainha, como governanta; diante dele, um botão da gola aberto e a voz mais baixa, oferece cuidar das coisas dele enquanto ele estiver fora, só se ele mandar, e espera a ordem de olhos baixos",
     "uses_knowledge": [
-      "K0451"
+      "K0976"
     ]
   }
 }

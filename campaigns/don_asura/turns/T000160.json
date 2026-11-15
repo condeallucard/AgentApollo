@@ -1,0 +1,313 @@
+{
+  "turn": "T000160",
+  "session": "S0003",
+  "base_revision": 153,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 950
+  },
+  "player_input": "Partir mais tarde pro Sul, e Don não vai levar ninguém. O Primo dele provavelmente morre com um sopro do dragão. Ver quem age para ver o Don.",
+  "intent": {
+    "type": "world.montage",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ajuda a arrumar a bolsa e diz ao príncipe, rindo rouca, que se ninguém vai com ele, ela fica aqui contando os dias, e que quer ser a primeira a ouvir como foi",
+      "uses_knowledge": [
+        "K0945"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Vem buscar a Anna para a ceia da rainha, como governanta; diante dele, um botão da gola aberto e a voz mais baixa, oferece cuidar das coisas dele enquanto ele estiver fora, só se ele mandar, e espera a ordem de olhos baixos",
+      "uses_knowledge": [
+        "K0976"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Sai com a Berta porque é a pupila da rainha e a ceia é da rainha; para no batente, olha para trás e diz que quer ser a primeira a ver o chifre",
+      "uses_knowledge": [
+        "K0944"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Fica na porta quando a Berta leva a Anna; diz na cara dele, com a voz grave, que a rainha não sabe que ela ficou, que quer a noite dele antes do sul e ficar na casa dele quando ele voltar; molha o lábio de baixo antes de dizer",
+      "uses_knowledge": [
+        "K0977"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Não discute o ninguém: põe numa bolsa só as camisas que ela mesma escolhe, a capa de viagem e o bilhete do rei, e dobra a camisa de cima com o rosto perto dela um instante antes de fechar",
+      "uses_knowledge": [
+        "K0958"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "ele vai sozinho ao sul, e a bolsa dele foi ela quem fechou",
+        "intentions": [
+          "a ala em ordem até ele voltar",
+          "o quarto pronto na noite da volta"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "volta com a Berta para a ceia da rainha (T000160)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "leva a Anna de volta à ala da rainha (T000160)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_berta",
+      "item": {
+        "belief": "O herdeiro pegou na guilda o pedido de um King Dragon no sul e vai sozinho, ainda hoje ou amanhã",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as criadas da copa do palácio"
+      },
+      "label": "copa_b"
+    },
+    {
+      "holder": "npc_ingrid",
+      "item": {
+        "belief": "O herdeiro pegou na guilda o pedido de um King Dragon no sul e vai sozinho, ainda hoje ou amanhã",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as criadas da copa do palácio"
+      },
+      "label": "copa_i"
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro pegou na guilda o pedido de um King Dragon no sul, e o rei escreveu à corte do Rei Dragão que ele vai",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 11, na Ala do Herdeiro, o Don diz à Mila que vai ao sul mais tarde e que ninguém vai com ele, nem o primo; a Mila arruma a bagagem com a Vivienne, uma bolsa só.",
+      "witnesses": [
+        "npc_anna",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Ao cair da tarde, a Berta, governanta da rainha, vem à Ala do Herdeiro buscar a Anna para a ceia da rainha, e a Ingrid vem com ela. A Berta diz ao príncipe que, se ele quiser, ela cuida das coisas dele enquanto ele estiver no sul, só por ordem dele; a Anna sai com ela devagar, olhando para trás. A Ingrid fica na porta.",
+      "witnesses": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_berta",
+        "npc_ingrid",
+        "npc_anna",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, a Ingrid diz ao príncipe, sem baixar a voz, que a rainha não sabe que ela ficou; que veio porque ele vai ao sul e ela não quer passar a noite esperando: quer a noite dele antes de ele ir, e quer ficar na casa dele quando ele voltar.",
+      "witnesses": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_ingrid",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Don vai sozinho ao sul contra o King Dragon: o primo morreria num sopro do dragão",
+        "importance": 5
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 130
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_vivienne_redbat",
+      "npc_mila",
+      "npc_ingrid"
+    ],
+    "summary": "Ala do Herdeiro, anoitecer do dia 11: a bolsa do sul fechada (o Don vai sozinho); a Berta levou a Anna para a ceia da rainha e ofereceu cuidar das coisas dele se ele mandar; a Ingrid ficou na porta e pediu a noite dele antes do sul e um lugar na casa dele na volta; a Mila e a Vivienne no quarto",
+    "last_image": "A Ingrid parada perto dele na sala de estar, o xale na mão e a pinta do seio esquerdo na luz da lamparina; atrás, a Mila com a mão parada na fivela da bolsa do sul."
+  },
+  "menu": {
+    "options": [
+      "— Fica, Ingrid. O sul espera até eu sair.",
+      "Dizer à Ingrid que esta noite não: ele sai logo, e a casa dele, quando voltar, é conversa para outro dia.",
+      "Mandar um pajem dizer à Berta que, enquanto ele estiver no sul, ela ajuda a Mila a cuidar das coisas dele.",
+      "Pegar a bolsa e partir agora para o sul, antes da noite fechar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera, anoitecer · 📅 amanhã ao amanhecer: o Erik no Pátio do Poço\n\nO sol desce atrás do Palácio de Prata e deixa a sala de estar cor de cobre velho. Uma criada que ninguém chamou vai acendendo as lamparinas do corredor uma por uma, e o cheiro de óleo quente se mistura com o do pão que a Dora está assando lá embaixo para a ceia.\n\nA Mila já tem a bolsa de viagem aberta em cima do baú do quarto quando ele entra.\n\n— Quantas selas, Alteza?\n\n— Não vou levar ninguém. Nem o Erik. O primo morre com um sopro do dragão.\n\nA Mila não discute. Fecha a boca, faz que sim com a cabeça uma vez e tira da bolsa a segunda capa, que já estava lá dentro. No lugar dela põe as camisas, que escolhe ela mesma no armário, uma por uma, sem perguntar. Dobra a de cima devagar e, por um instante, o rosto dela chega perto do linho antes de a mão fechar a bolsa. Por cima de tudo vai o bilhete do rei, com o sinete virado para cima.\n\nA Vivienne segura a bolsa aberta para ela e ri, rouca, quando a fivela fecha.\n\n— Se ninguém vai com o senhor, Alteza, eu fico aqui contando os dias. — Ela se encosta no pé da cama com a seda verde-escura colada nas costas e o decote fundo caindo para a frente. — E quero ser a primeira a ouvir como foi. Antes do rei.\n\n— Antes do rei vem a ala — diz a Mila, sem levantar os olhos.\n\nA Vivienne ri de novo, mais baixo, e não discute.\n\nAs lamparinas do corredor ainda nem terminaram de pegar quando batem à porta da ala. A Mila vai abrir e volta com a voz de sempre, exata.\n\n— A governanta da rainha, Alteza. Veio buscar a pupila para a ceia. E a dama Ingrid com ela.\n\nA Berta para no meio da sala de estar, de uniforme cinza-escuro e avental branco, com o molho de chaves de ferro batendo no quadril. A gola alta, que de dia vai fechada até o pescoço, chegou com um botão aberto, e ela não o fecha diante do príncipe. A lã do corpete puxa em todos os botões do peito, cheio e alto, toda vez que ela respira. Ela faz a reverência da casa Bluewolf, curta e funda, e quando endireita as costas a voz já não é a de governanta: é mais baixa e mais lenta.\n\n— A Anna da casa Velmar, Alteza. A rainha ceia ao toque da noite. — Ela não olha para a pupila; olha para ele. — Na copa dizem que o senhor vai sozinho ao sul. Se o senhor mandar, eu cuido das coisas do senhor enquanto estiver fora. Só se o senhor mandar.\n\nE fica esperando, de olhos baixos, as mãos cruzadas no avental.\n\nA Anna vem da janela devagar, ajeitando o xale no ombro, o que não fez a tarde inteira. Passa pela Berta e para no batente, como parou ao meio-dia, mas agora do lado de fora.\n\n— Eu quero ser a primeira a ver o chifre, Alteza. — Ela cora do colo para cima. — A primeira. Não a segunda.\n\nA Berta toca de leve o cotovelo dela. A Anna vai, olhando para trás até o fim do corredor, e a Berta vai junto, com as chaves batendo na saia. O botão da gola continua aberto.\n\nA Ingrid não vai.\n\nFica na porta da ala, com o vestido de luto aliviado, cinza-pomba, de seda fina, e o xale, como sempre, na mão e não nos ombros. A luz da lamparina do corredor bate de lado no rosto maduro e quente e no fio branco da têmpora, que ela nunca arranca. O decote redondo de dama que não é donzela mal segura o peito pesado e farto, que se mexe junto com a respiração. No alto do seio esquerdo, a pinta escura que ele já conhece fica à mostra na luz amarela. Ela molha o lábio de baixo com a ponta da língua.\n\n— A rainha não sabe que eu fiquei, Alteza. — A voz é grave, lenta, com um riso baixo no fim. — A Berta vai dizer que eu fui para o meu quarto, e não vai estar mentindo por muito tempo.\n\nEla entra um passo na sala, sem pedir, e fala na cara dele, sem baixar a voz por causa da Mila nem da Vivienne.\n\n— O senhor vai matar um dragão no sul, e eu não vou passar a noite olhando para o teto. Eu quero a sua noite antes de o senhor ir. — Ela para perto o bastante para ele sentir o calor da seda. — E quando o senhor voltar, quero ficar na sua casa. Não na da rainha. Na sua.\n\nA Mila, atrás dele, não diz nada, mas para de mexer na fivela da bolsa. A Vivienne sorri, devagar, do pé da cama.\n\nNa janela, a primeira estrela aparece em cima dos telhados de Ars. A bolsa do sul está fechada no baú.\n\n1. — Fica, Ingrid. O sul espera até eu sair.\n2. Dizer à Ingrid que esta noite não: ele sai logo, e a casa dele, quando voltar, é conversa para outro dia.\n3. Mandar um pajem dizer à Berta que, enquanto ele estiver no sul, ela ajuda a Mila a cuidar das coisas dele.\n4. Pegar a bolsa e partir agora para o sul, antes da noite fechar.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [
+      "📅 venceu, com o PC no lugar: A Greta vem sozinha à Ala do Herdeiro, sem o pai saber, porque o herdeiro disse que ela viesse quando quisesse — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0027 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_flora age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_vivienne_redbat age em cena (está presente) — pelo que quer: A cama do príncipe herdeiro, a qualquer custo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1",
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 40 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 154,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1080,
+    "label": "K450 Primavera 11, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000264",
+      "E000265",
+      "E000266"
+    ],
+    "knowledge": [
+      "K0959",
+      "K0960",
+      "K0961",
+      "K0962",
+      "K0963",
+      "K0964",
+      "K0965",
+      "K0966",
+      "K0967",
+      "K0968",
+      "K0969",
+      "K0970",
+      "K0971",
+      "K0972",
+      "K0973",
+      "K0974",
+      "K0975",
+      "K0976",
+      "K0977"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0013"
+    ],
+    "memory": [
+      "M0011"
+    ]
+  },
+  "applied_at": "2026-11-15T15:23:17+00:00",
+  "seal": "b1ea60356a581f263c9f95c66f202322ae3905a7e80105370ed7cd1a43b148c3"
+}

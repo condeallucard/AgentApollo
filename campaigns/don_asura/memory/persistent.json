@@ -186,6 +186,39 @@
       "events": [],
       "created_turn": "T000149",
       "resolved_turn": "T000151"
+    },
+    {
+      "id": "M0010",
+      "kind": "goal",
+      "text": "Don mira no Festival da Colheita agora: procura pela guilda o feito ou as almas que o despertar pede",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000257",
+        "E000258",
+        "E000259",
+        "E000260"
+      ],
+      "created_turn": "T000158",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0011",
+      "kind": "decision",
+      "text": "Don vai sozinho ao sul contra o King Dragon: o primo morreria num sopro do dragão",
+      "importance": 5,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000264",
+        "E000265",
+        "E000266"
+      ],
+      "created_turn": "T000160",
+      "resolved_turn": null
     }
   ]
 }

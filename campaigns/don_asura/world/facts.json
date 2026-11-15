@@ -900,6 +900,63 @@
         "day": 162010,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0062",
+      "statement": "Há na filial da Guilda de Aventureiros de Ars algum pedido aberto de perigo rank A ou acima, à altura de um Rank S? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000158",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0063",
+      "statement": "Há, no rol de pedidos difíceis que a sede de Millishion manda às filiais grandes, algum pedido de perigo rank S aberto que a filial de Ars conhece? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000158",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0064",
+      "statement": "O rei Aldric já recebeu notícia do King Dragon que caça no vale de um vassalo do Reino do Rei Dragão? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0065",
+      "statement": "O rei Aldric soube do King Dragon que caça num vale de vassalo do Reino do Rei Dragão pela carta do embaixador de Asura no sul, chegada uns dez dias antes do dia 11 da primavera de K450",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "king_dragon",
+        "corte"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000159",
+        "day": 162010,
+        "by": "event"
+      }
     }
   ]
 }

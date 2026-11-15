@@ -272,6 +272,88 @@
         "day": 162008,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "Ao cair da tarde, a Berta, governanta da rainha, vem à Ala do Herdeiro buscar a Anna para a ceia da rainha, e a Ingrid vem com ela. A Berta diz ao príncipe que, se ele quiser, ela cuida das coisas dele enquanto ele estiver no sul, só por ordem dele; a Anna sai com ela devagar, olhando para trás. A Ingrid fica na porta.",
+      "about": [
+        "npc_berta",
+        "npc_ingrid",
+        "npc_anna",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000265",
+      "confidence": "high",
+      "id": "K0968",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000160"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, a Ingrid diz ao príncipe, sem baixar a voz, que a rainha não sabe que ela ficou; que veio porque ele vai ao sul e ela não quer passar a noite esperando: quer a noite dele antes de ele ir, e quer ficar na casa dele quando ele voltar.",
+      "about": [
+        "npc_ingrid",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000266",
+      "confidence": "high",
+      "id": "K0974",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000160"
+      }
+    },
+    {
+      "belief": "O herdeiro pegou na guilda o pedido de um King Dragon no sul e vai sozinho, ainda hoje ou amanhã",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:as criadas da copa do palácio",
+      "id": "K0977",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000160"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que fique e a chama para o quarto: o sul espera. A Mila fecha a bolsa, leva a Vivienne para fora e fecha a porta do quarto por fora. A Ingrid pega a mão dele, entra primeiro e tranca a porta.",
+      "about": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000267",
+      "confidence": "high",
+      "id": "K0980",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000161"
+      }
     }
   ]
 }

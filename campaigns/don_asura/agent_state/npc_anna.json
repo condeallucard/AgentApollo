@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162014
   },
-  "static_decisions": 0,
+  "static_decisions": 2,
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000157",
-    "decision": "Cora quando ele agradece, mas não baixa os olhos: diz que então ele lhe deve uma sala sem chá e sem a rainha; pega a jarra da Vivienne, enche uma caneca no poço e dá a ele inclinando-se de propósito; assiste o resto do treino, volta a pé do lado dele até a Ala do Herdeiro e para no batente dizendo que nunca viu a ala por dentro",
+    "turn": "T000160",
+    "decision": "Sai com a Berta porque é a pupila da rainha e a ceia é da rainha; para no batente, olha para trás e diz que quer ser a primeira a ver o chifre",
     "uses_knowledge": [
-      "K0907"
+      "K0944"
     ]
   },
-  "last_appearance_turn": "T000157"
+  "last_appearance_turn": "T000160"
 }

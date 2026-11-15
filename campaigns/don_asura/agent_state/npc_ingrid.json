@@ -16,24 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "ir até ele se a porta abrir de noite",
-    "ficar no serviço da rainha de dia"
+    "conduzir a noite dele antes do sul",
+    "ficar na casa dele quando ele voltar"
   ],
-  "mood": "ele na sala de manhã; ela não dormiu",
+  "mood": "ele disse fica; a rainha que espere",
   "trajectory": {
     "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
     "oferece": "a experiência de mulher feita, sem pedir nada em troca"
   },
   "next_initiative": {
-    "day": 162008
+    "day": 162013
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000096",
-  "wants_checked": 162007,
+  "last_appearance_turn": "T000161",
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000096",
-    "decision": "Larga o bule e é ela quem abre a porta para ele sair; a mão sem anel no trinco, os olhos nele, nada dito na frente da rainha.",
+    "turn": "T000161",
+    "decision": "Não espera: pega a mão dele e o leva para dentro do quarto, tranca a porta e diz no ouvido dele, antes de fazer, o que vai fazer primeiro com o rapaz mais novo; começa pelos laços da camisa dele e quer que ele fique olhando",
     "uses_knowledge": [
       "K0491"
     ]

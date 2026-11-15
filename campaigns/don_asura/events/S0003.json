@@ -414,6 +414,283 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, ao meio-dia do dia 11, o Don manda perguntar na Guilda de Aventureiros de Ars se há algum pedido à altura dele; a Mila manda um pajem da ala com o recado e o selo do herdeiro. A Anna fica na ala.",
+      "witnesses": [
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000257",
+      "turn": "T000158",
+      "day": 162010,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Erik diz ao primo que espera no Pátio do Poço ao amanhecer do dia 12, a não ser que o primo mande outro lugar, e vai almoçar com a guarda Bluewolf.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "id": "E000258",
+      "turn": "T000158",
+      "day": 162010,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois do meio-dia, a Mila dá o banho do príncipe e esfrega as costas dele; diz baixinho que o quarto continua para quando ele quiser. Enquanto isso a Vivienne mostra a ala à Anna, e a Anna almoça na sala de estar da ala, na janela por onde o príncipe passa.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000259",
+      "turn": "T000158",
+      "day": 162010,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No meio da tarde, o Gerd, mestre da filial da Guilda de Ars, vem pessoalmente à Ala do Herdeiro com o rol: em Ars não há nada acima do rank B; no rol da sede de Millishion há um pedido S aberto, o King Dragon que desceu da Cordilheira do Rei Dragão e caça no vale de um vassalo do Reino do Rei Dragão, 512.000 cobres, prova o chifre maior e o relato. Ele põe o papel na mesa.",
+      "witnesses": [
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_gerd",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000260",
+      "turn": "T000158",
+      "day": 162010,
+      "minute": 900,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "Na sala de estar da Ala do Herdeiro, o Don diz ao Gerd que o pedido do King Dragon é dele e que sai logo que tiver tempo, e que uma ameaça dessas é continental e o rei deveria saber; se não sabe, ele manda avisar. O Gerd responde que no papel da sede é ameaça regional, mas que escreve à sede ainda hoje que o pedido é do Rank S de Asura.",
+      "witnesses": [
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000261",
+      "turn": "T000159",
+      "day": 162010,
+      "minute": 950,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A pedido do príncipe, a Mila manda um pajem à ala do rei com o recado: o herdeiro pegou na guilda o pedido do King Dragon do sul, e o rei deve saber da ameaça.",
+      "witnesses": [
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_gerd",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000262",
+      "turn": "T000159",
+      "day": 162010,
+      "minute": 950,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala do rei, no meio da tarde com o Lorde Bruno, o rei recebe o recado do herdeiro e manda responder por escrito, com o sinete: já sabia pela carta do embaixador no sul; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000263",
+      "turn": "T000159",
+      "day": 162010,
+      "minute": 950,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde do dia 11, na Ala do Herdeiro, o Don diz à Mila que vai ao sul mais tarde e que ninguém vai com ele, nem o primo; a Mila arruma a bagagem com a Vivienne, uma bolsa só.",
+      "witnesses": [
+        "npc_anna",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000264",
+      "turn": "T000160",
+      "day": 162010,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao cair da tarde, a Berta, governanta da rainha, vem à Ala do Herdeiro buscar a Anna para a ceia da rainha, e a Ingrid vem com ela. A Berta diz ao príncipe que, se ele quiser, ela cuida das coisas dele enquanto ele estiver no sul, só por ordem dele; a Anna sai com ela devagar, olhando para trás. A Ingrid fica na porta.",
+      "witnesses": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_berta",
+        "npc_ingrid",
+        "npc_anna",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000265",
+      "turn": "T000160",
+      "day": 162010,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, a Ingrid diz ao príncipe, sem baixar a voz, que a rainha não sabe que ela ficou; que veio porque ele vai ao sul e ela não quer passar a noite esperando: quer a noite dele antes de ele ir, e quer ficar na casa dele quando ele voltar.",
+      "witnesses": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_ingrid",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000266",
+      "turn": "T000160",
+      "day": 162010,
+      "minute": 1080,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que fique e a chama para o quarto: o sul espera. A Mila fecha a bolsa, leva a Vivienne para fora e fecha a porta do quarto por fora. A Ingrid pega a mão dele, entra primeiro e tranca a porta.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000267",
+      "turn": "T000161",
+      "day": 162010,
+      "minute": 1090,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

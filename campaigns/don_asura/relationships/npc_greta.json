@@ -23,6 +23,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ela voltou para casa com a palavra dele; não houve contato novo"
+        },
+        {
+          "turn": "T000158",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o príncipe não a chamou nem a recusou desde a porta; o que ele disse, que viesse quando quisesse, continua valendo para ela"
         }
       ]
     }

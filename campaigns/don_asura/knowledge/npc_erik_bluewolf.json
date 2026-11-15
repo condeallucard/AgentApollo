@@ -372,6 +372,45 @@
         "day": 162010,
         "turn": "T000157"
       }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao meio-dia do dia 11, o Don manda perguntar na Guilda de Aventureiros de Ars se há algum pedido à altura dele; a Mila manda um pajem da ala com o recado e o selo do herdeiro. A Anna fica na ala.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000257",
+      "confidence": "high",
+      "id": "K0921",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000158"
+      }
+    },
+    {
+      "belief": "O Erik diz ao primo que espera no Pátio do Poço ao amanhecer do dia 12, a não ser que o primo mande outro lugar, e vai almoçar com a guarda Bluewolf.",
+      "about": [
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000258",
+      "confidence": "high",
+      "id": "K0930",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000158"
+      }
     }
   ]
 }

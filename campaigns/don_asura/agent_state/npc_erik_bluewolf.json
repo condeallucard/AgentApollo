@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162012
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000157",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000158",
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000157",
-    "decision": "Segue o treino até o meio-dia, apara o terceiro golpe vinte vezes contando em voz baixa, e pergunta ao primo se amanhã é nos jardins ou ali",
+    "turn": "T000158",
+    "decision": "Espera no Pátio do Poço ao amanhecer, a não ser que o primo mande outro lugar; vai almoçar com a guarda Bluewolf",
     "uses_knowledge": [
-      "K0905"
+      "K0792"
     ]
   }
 }

@@ -1,0 +1,97 @@
+{
+  "id": "npc_gerd",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Gerd",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 394,
+      "season": "inverno",
+      "day": 20
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o mestre da filial de Ars"
+    ],
+    "appearance": "Cinquenta e seis anos, rosto largo e queimado de sol antigo, barba grisalha aparada rente, cabelo ralo cor de ferro, olhos castanhos pesados que medem quem está na frente antes de cumprimentar",
+    "build": "1,80 m, largo de ombro e de barriga, antebraços ainda grossos de espada; manca da perna direita",
+    "marks": [
+      "manca da perna direita, de um joelho que um Executioner abriu há vinte anos",
+      "três dedos da mão esquerda tortos, quebrados e mal colados"
+    ],
+    "outfit": "gibão de couro escuro bom, sem brasão, com a placa de prata da guilda no cinto; capa de viagem curta; bengala de freixo com ponteira de ferro",
+    "personality": "Prático, direto e avaro com o tempo dos outros; ex-aventureiro de rank A que virou o homem dos papéis; sabe que cliente raro se segura com o pedido mais caro, não com elogio",
+    "voice": "Grossa e sem pressa, de quem lê em voz alta há trinta anos; diz o número antes do resto",
+    "background": "Aventureiro de rank A por dezoito anos, espadachim do Deus-Norte de escola; depois do joelho, mestre da filial da Guilda de Aventureiros de Ars há catorze anos",
+    "wants": "Que o único Rank S do mundo pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o príncipe e a neutralidade",
+    "wound": "O joelho que tirou dele a estrada",
+    "topics": [
+      "o rol de pedidos da sede",
+      "a estrada que ele não anda mais",
+      "os relatórios que não mentem por muito tempo"
+    ],
+    "stance": {
+      "admira": "quem pega o pedido e volta com a prova",
+      "nao_suporta": "nobre que usa a guilda como tropa"
+    },
+    "unique": "Põe o papel na mesa virado para quem lê, nunca para ele",
+    "social_category": "profissional",
+    "fixed": [
+      "mestre da filial da Guilda de Aventureiros de Ars"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 10,
+      "VIT": 13,
+      "INT": 13,
+      "CON": 12,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "A",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

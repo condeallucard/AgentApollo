@@ -1,0 +1,295 @@
+{
+  "turn": "T000159",
+  "session": "S0003",
+  "base_revision": 152,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 900
+  },
+  "player_input": "Opção 2: — Gerd, o pedido é meu. Escreva à sede que o Rank S de Asura vai ao sul, e me diga tudo o que a carta sabe do bicho. — Eu resolvo isso, Gerd. O pedido é meu. Saio logo quando eu tiver tempo. Uma ameaça dessa é uma ameaça continental e o Rei deveria saber disso, se ele não souber Don manda avisar a ele.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O rei Aldric já recebeu notícia do King Dragon que caça no vale de um vassalo do Reino do Rei Dragão?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "as Companhias de Comércio de Asura mandam caravanas ao sul e o reino tem embaixada no Rei Dragão, mas é um monstro num vale de outro reino, a carta da sede tem um mês, e os dias do rei estão tomados pela sucessão",
+      "roll": 18,
+      "answer": "SIM",
+      "log_id": "D000107"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerd",
+      "decision": "Corrige o príncipe sem baixar a voz: no papel da sede é ameaça regional, um vale de vassalo, não o continente; escreve à sede ainda hoje que o pedido é do Rank S de Asura, pela filial de Ars, e vai embora com o rol",
+      "uses_knowledge": [
+        "K0942"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "stance": "admira",
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Manda o pajem à ala do rei repetindo as palavras do príncipe uma vez; quando o bilhete do rei volta, lê em voz alta de pé atrás da cadeira dele, perto demais, e pede baixinho para arrumar ela mesma a bagagem do sul, com as camisas dele",
+      "uses_knowledge": [
+        "K0858"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Responde por escrito, sem sair da tarde com o Bruno: já sabia pela carta do embaixador; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai: o feito fica com a Coroa à vista de outro reino",
+      "uses_knowledge": [
+        "K0956"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "intentions": [
+          "o Lorde Bruno no almoço e na tarde, longe da Consorte",
+          "a passagem da Coroa, com as contas na chancelaria e os livros abertos",
+          "a cadeira do Gustav vazia sem explicação",
+          "a carta à corte do Rei Dragão: o herdeiro de Asura vai ao King Dragon"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "status",
+      "value": "accepted",
+      "reason": "o Don pega o pedido diante do Gerd (T000159)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "accepted_by",
+      "value": "pc_don",
+      "reason": "o Don pega o pedido diante do Gerd (T000159)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerd.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "sai da Ala do Herdeiro de volta à cidade (T000159)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "Um King Dragon desceu da Cordilheira do Rei Dragão e caça num vale de um vassalo do Reino do Rei Dragão",
+        "about": [
+          "quest_king_dragon_sul"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "npc_rei_aldric"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O rei já sabia do King Dragon pela carta do embaixador de Asura no sul; manda que o herdeiro vá como príncipe de Asura, e escreve hoje à corte do Rei Dragão que ele vai",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "npc_rei_aldric"
+      }
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O rei já sabia do King Dragon pela carta do embaixador; manda que o herdeiro vá como príncipe de Asura e escreve à corte do Rei Dragão",
+        "about": [
+          "npc_rei_aldric"
+        ],
+        "source": "document",
+        "confidence": "high",
+        "via": "npc_rei_aldric"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O rei Aldric já recebeu notícia do King Dragon que caça no vale de um vassalo do Reino do Rei Dragão? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O rei Aldric soube do King Dragon que caça num vale de vassalo do Reino do Rei Dragão pela carta do embaixador de Asura no sul, chegada uns dez dias antes do dia 11 da primavera de K450",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "king_dragon",
+        "corte"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "Na sala de estar da Ala do Herdeiro, o Don diz ao Gerd que o pedido do King Dragon é dele e que sai logo que tiver tempo, e que uma ameaça dessas é continental e o rei deveria saber; se não sabe, ele manda avisar. O Gerd responde que no papel da sede é ameaça regional, mas que escreve à sede ainda hoje que o pedido é do Rank S de Asura.",
+      "witnesses": [
+        "npc_mila",
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "A pedido do príncipe, a Mila manda um pajem à ala do rei com o recado: o herdeiro pegou na guilda o pedido do King Dragon do sul, e o rei deve saber da ameaça.",
+      "witnesses": [
+        "npc_anna",
+        "npc_vivienne_redbat",
+        "npc_gerd",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala do rei, no meio da tarde com o Lorde Bruno, o rei recebe o recado do herdeiro e manda responder por escrito, com o sinete: já sabia pela carta do embaixador no sul; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_anna",
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "Sala de estar da Ala do Herdeiro, fim da tarde do dia 11: o Don pegou o pedido do King Dragon; o Gerd foi escrever à sede; o rei respondeu que já sabia e que o herdeiro vá como príncipe de Asura; a Mila pede para arrumar a bagagem; a Anna e a Vivienne ali",
+    "last_image": "A Mila põe o bilhete do rei na mão do príncipe, se inclina atrás da cadeira e pede baixinho para arrumar ela mesma a bagagem do sul, com as camisas dele."
+  },
+  "menu": {
+    "options": [
+      "Partir agora para o sul, sozinho, no passo do Rank S, com o bilhete do rei no bolso.",
+      "— Mila, arruma a bagagem. Saio ao amanhecer, depois de dizer ao Erik que o treino de amanhã é no vale do King Dragon.",
+      "Antes de sair de Ars, ir à ala da Cassandra sem convite e perguntar a ela, na cara, de quem era o mago do cristal-isca.",
+      "Ir à ala do rei agora e entrar na tarde dele com o Lorde Bruno, para dizer na frente do conselheiro comprado que o herdeiro vai ao sul."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera, tarde · 📅 amanhã ao amanhecer: o Erik no Pátio do Poço\n\nA luz da tarde já mudou de janela. Ela cai agora em cheio na mesa de canto, no papel aberto da sede e no prato que a Anna esqueceu pela metade. No pátio lá embaixo alguém escova um cavalo, e o som da escova chega até a sala, regular como um relógio.\n\n— Eu resolvo isso, Gerd. O pedido é meu.\n\nO Gerd não sorri. Só solta o ar pelo nariz, como quem acaba de fechar uma conta que vinha carregando havia um mês.\n\n— Saio logo, quando eu tiver tempo.\n\n— A coroa do Rei Dragão esperou um mês, Alteza. — Ele bate a ponteira da bengala no chão uma vez. — Ela espera mais uns dias pelo único que pode ir.\n\n— Uma ameaça dessas é continental. O rei deveria saber. Se não souber, eu mando avisar.\n\nO mestre da filial levanta os olhos pesados do papel e olha o príncipe de frente.\n\n— No papel da sede é ameaça regional, Alteza. Um vale de vassalo, gado e duas caravanas. Não é o continente. — Ele enrola o rol devagar, com os três dedos tortos por cima. — Mas se o King Dragon desce mais um vale, eu não ponho a mão no fogo pelo que a sede vai escrever no mês que vem.\n\n🧠 Confirmado. Sem mentira: a classificação da sede é regional, e ele acredita nela.\n\nO Gerd guarda o rolo debaixo do braço e faz a mesma reverência curta da chegada.\n\n— Escrevo à sede hoje à noite: o pedido é do Rank S de Asura, pela filial de Ars. — Na porta, ele se vira um pouco, apoiado na bengala. — Quando voltar com o chifre, Alteza, traga para o meu balcão. Não para o de Millishion.\n\nE vai mancando pelo corredor. A ponteira de ferro bate na pedra até o fim da galeria.\n\nA Mila não espera o príncipe repetir. Quando ele vira a cabeça para ela, o pajem de gibão azul já está na porta, ainda sem fôlego da guilda.\n\n— À ala do rei — diz ela. — O herdeiro pegou na guilda o pedido do King Dragon do sul, e o rei deve saber da ameaça. Só isso.\n\nO menino repete, erra uma palavra, corrige, e sai correndo.\n\nA Anna ficou o tempo todo sem tocar no prato. Agora ela olha o lugar vazio onde estava o papel.\n\n— Um dragão — diz, baixinho, mais para si mesma. Depois para ele, com o queixo um pouco erguido: — O senhor vai matar outro dragão.\n\nA Vivienne, no batente, tira a toalha esquecida do ombro e dobra sem olhar para ela, os olhos verdes de pálpebra pesada no príncipe.\n\n— E a corte inteira vai ficar sabendo antes de o senhor chegar lá, Alteza. A ala do rei não guarda recado de herdeiro nem por uma hora.\n\nO pajem volta antes da quarta badalada, com um bilhete dobrado e o sinete do rei em cera vermelha. A Mila quebra a cera e lê de pé, atrás da cadeira do príncipe. Está perto demais: a lã do uniforme quase encosta no ombro dele, e o botão da gola continua aberto desde o banho.\n\n— Do rei, Alteza. — Ela lê na voz de sempre, sem enfeitar. — Já sei, pela carta do embaixador no sul, faz dez dias. Vá como príncipe de Asura. Escrevo hoje à corte do Rei Dragão que o herdeiro vai.\n\n🔮 O rei Aldric já tinha notícia do King Dragon do sul? · incerto (50%) · d100 = 18 · SIM\n\nEla dobra o bilhete e o põe na mão dele. Depois se inclina um pouco, e a voz desce meio tom.\n\n— A bagagem do sul quem arruma sou eu, Alteza. As camisas também.\n\n🧠 Informe: a carta do rei à corte do Rei Dragão torna o abate um feito de Asura à vista de outro reino. Dedução provável: ele quer o herdeiro preso à Coroa também lá fora.\n\nA sala fica quieta. Só a escova no pátio continua, regular. O sol desce mais um palmo na mesa de canto.\n\n1. Partir agora para o sul, sozinho, no passo do Rank S, com o bilhete do rei no bolso.\n2. — Mila, arruma a bagagem. Saio ao amanhecer, depois de dizer ao Erik que o treino de amanhã é no vale do King Dragon.\n3. Antes de sair de Ars, ir à ala da Cassandra sem convite e perguntar a ela, na cara, de quem era o mago do cristal-isca.\n4. Ir à ala do rei agora e entrar na tarde dele com o Lorde Bruno, para dizer na frente do conselheiro comprado que o herdeiro vai ao sul.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 24 cenas narradas — quem a carrega: Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 153,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 950,
+    "label": "K450 Primavera 11, 15:50"
+  },
+  "assigned": {
+    "events": [
+      "E000261",
+      "E000262",
+      "E000263"
+    ],
+    "knowledge": [
+      "K0943",
+      "K0944",
+      "K0945",
+      "K0946",
+      "K0947",
+      "K0948",
+      "K0949",
+      "K0950",
+      "K0951",
+      "K0952",
+      "K0953",
+      "K0954",
+      "K0955",
+      "K0956",
+      "K0957",
+      "K0958"
+    ],
+    "facts": [
+      "F0064",
+      "F0065"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T15:14:00+00:00",
+  "seal": "4f45e19c86805f17d5404057f758b7f77f39797e14c6e3a301490535a1e772bc"
+}

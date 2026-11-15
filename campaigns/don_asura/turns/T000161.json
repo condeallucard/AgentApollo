@@ -1,0 +1,180 @@
+{
+  "turn": "T000161",
+  "session": "S0003",
+  "base_revision": 154,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1080
+  },
+  "player_input": "Opção 1: — Fica, Ingrid. O sul espera até eu sair. — Aceitar e convidar Ingrid pro quarto, o Sul espera",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Não espera: pega a mão dele e o leva para dentro do quarto, tranca a porta e diz no ouvido dele, antes de fazer, o que vai fazer primeiro com o rapaz mais novo; começa pelos laços da camisa dele e quer que ele fique olhando",
+      "uses_knowledge": [
+        "K0491"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "ele disse fica; a rainha que espere",
+        "intentions": [
+          "conduzir a noite dele antes do sul",
+          "ficar na casa dele quando ele voltar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fecha a fivela da bolsa, leva a Vivienne pelo braço para fora e fecha a porta do quarto por fora; diz baixinho ao príncipe, antes de fechar, que a ala fica quieta e que a noite da volta é dela",
+      "uses_knowledge": [
+        "K0962"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "a bolsa fechada, a porta fechada por ela: a casa dele é dele",
+        "intentions": [
+          "a ala quieta esta noite",
+          "a noite da volta do sul"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Sai com a Mila sem resistir, mas da porta diz, rindo rouca, que contou mais uma noite na conta dos dias",
+      "uses_knowledge": [
+        "K0972"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "mais uma noite que não foi a dela; ela conta e espera a volta",
+        "intentions": [
+          "ser a primeira a ouvir como foi o sul",
+          "a cama dele, sincera, quando ele voltar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.pc_decides",
+      "value": [
+        "se fica na casa dele: a Ingrid pediu, no T000160, ficar na casa dele quando ele voltar do sul, e não na da rainha"
+      ],
+      "reason": "o pedido dela ao PC (T000160): a decisão é dele"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que fique e a chama para o quarto: o sul espera. A Mila fecha a bolsa, leva a Vivienne para fora e fecha a porta do quarto por fora. A Ingrid pega a mão dele, entra primeiro e tranca a porta.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ],
+    "summary": "Quarto do príncipe na Ala do Herdeiro, anoitecer do dia 11: a porta trancada pela Ingrid; ela soltou dois laços da camisa dele, a mão no primeiro colchete do vestido, e espera a vez dele; a Mila levou a Vivienne e fechou a porta; a bolsa do sul no baú",
+    "last_image": "A Ingrid meio passo atrás, os olhos castanho-mel no rosto dele, a mão nas costas parada no primeiro colchete do vestido cinza-pomba, o xale caído no chão."
+  },
+  "menu": {
+    "options": [
+      "Deixar a Ingrid conduzir, como ela disse, e ficar olhando.",
+      "— Hoje quem tira sou eu, Ingrid. Vira de costas.",
+      "Antes de mais nada, responder ao pedido dela: na volta do sul, ela fica na casa dele."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera, anoitecer · 📅 amanhã ao amanhecer: o Erik no Pátio do Poço\n\nLá embaixo, na cozinha, a Dora bate a porta do forno. O cheiro do pão sobe pela escada de serviço até a sala de estar, onde as lamparinas novas ainda estalam, sem saber se pegam de vez.\n\n— Fica, Ingrid. Vem para o quarto. O sul espera.\n\nEla não sorri logo. Primeiro solta o ar devagar, como quem guardou aquilo desde a manhã. Depois o riso baixo vem do fundo da garganta e não sai inteiro.\n\n— Eu sabia que o senhor ia dizer isso. — A voz é grave e lenta. — Só não sabia quanto ia ter de esperar.\n\nAtrás dele, a fivela da bolsa estala uma vez. A Mila a fecha, põe a bolsa em pé no baú, ao lado da porta, e pega a Vivienne pelo braço sem dizer nada à moça. Na passagem pelo príncipe, ela para um instante, perto o bastante para só ele ouvir, e a voz desce meio tom.\n\n— A ala fica quieta hoje, Alteza. A noite da volta do sul é minha.\n\nNão espera resposta. Leva a Vivienne até o corredor. Na porta, a Vivienne vira o rosto por cima do ombro, os olhos verdes semicerrados na luz da lamparina, e ri, rouca.\n\n— Mais uma noite na conta dos dias, Alteza. Eu estou contando.\n\nA Mila fecha a porta do quarto por fora, sem bater. Os passos das duas se afastam pela galeria, um firme e o outro com o salto da sapatilha de dança, até não se ouvir mais nada.\n\nA Ingrid não espera ele se mexer. Atravessa a sala de estar, pega a mão dele, quente e seca, os dedos fortes de quem passou dois anos sem tocar ninguém, e o leva para dentro do quarto como se o quarto fosse dela. Entra primeiro. Vira a chave na fechadura com a outra mão, sem olhar, e encosta as costas na porta.\n\nO quarto está na meia-luz que a Mila deixou: uma lamparina só, baixa, na mesa de cabeceira, e a cama arrumada com o lençol esticado. A luz amarela pega a Ingrid de lado. Pega a seda cinza-pomba do luto aliviado, o fio branco na têmpora, a boca rosa-escura que ela molha com a ponta da língua. Pega o peito, que o decote redondo mal segura e que sobe e desce mais rápido agora do que na sala. A pinta escura no alto do seio esquerdo some e volta com a respiração.\n\nEla larga o xale no chão, sem cerimônia, e ele fica ali onde caiu.\n\nDepois se desencosta da porta e chega perto, até a seda tocar a camisa dele. Sobe a mão pelo peito do príncipe e para no primeiro laço da gola. Encosta a boca na orelha dele. O hálito é quente e tem um resto de vinho da ceia que ela não ceou.\n\n— Primeiro eu vou tirar isto — diz, puxando o laço devagar, até ele soltar. — Devagar. E o senhor vai ficar olhando para mim enquanto eu tiro. Não para a porta. Para mim.\n\nO segundo laço solta. Ela recua meio passo para ver o que soltou. Os olhos castanho-mel, de pálpebras pesadas, sobem do peito dele até o rosto e ficam ali, sem pressa. Com a mão livre, ela leva os dedos às costas, até a fileira de colchetes do vestido, e para no primeiro, sem abrir. Espera.\n\n— Depois é a sua vez, Alteza.\n\n1. Deixar a Ingrid conduzir, como ela disse, e ficar olhando.\n2. — Hoje quem tira sou eu, Ingrid. Vira de costas.\n3. Antes de mais nada, responder ao pedido dela: na volta do sul, ela fica na casa dele.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 31 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a família que come o pão dormido e vende a cadeira no inverno? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 155,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1090,
+    "label": "K450 Primavera 11, 18:10"
+  },
+  "assigned": {
+    "events": [
+      "E000267"
+    ],
+    "knowledge": [
+      "K0978",
+      "K0979",
+      "K0980",
+      "K0981",
+      "K0982"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T15:33:28+00:00",
+  "seal": "b03d82e1cf681bc8b3669156d028913b604cfef66643d6acdbdfb188d832b2c2"
+}

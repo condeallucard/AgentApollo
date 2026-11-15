@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "o banho do príncipe, com ela esfregando as costas",
-    "a ala em ordem"
+    "a ala quieta esta noite",
+    "a noite da volta do sul"
   ],
-  "mood": "o príncipe voltou suado do treino com duas ruivas atrás; a toalha dele é dela",
+  "mood": "a bolsa fechada, a porta fechada por ela: a casa dele é dele",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -30,12 +30,12 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000157",
-    "decision": "Espera o príncipe na porta da ala com o banho quente; tira do ombro dele a toalha do treino e a leva ao rosto ali mesmo, respirando o suor dele, e diz baixinho que o banho está quente e que as costas ela esfrega",
+    "turn": "T000161",
+    "decision": "Fecha a fivela da bolsa, leva a Vivienne pelo braço para fora e fecha a porta do quarto por fora; diz baixinho ao príncipe, antes de fechar, que a ala fica quieta e que a noite da volta é dela",
     "uses_knowledge": [
-      "K0868"
+      "K0962"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000157"
+  "last_appearance_turn": "T000161"
 }

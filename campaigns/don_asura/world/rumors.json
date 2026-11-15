@@ -537,6 +537,48 @@
       ],
       "delivered": [],
       "weight": "notavel"
+    },
+    {
+      "id": "R0013",
+      "about_event": null,
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro pegou na guilda o pedido de um King Dragon no sul, e o rei escreveu à corte do Rei Dragão que ele vai",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162010,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162011
+        },
+        {
+          "to": "loc_ars",
+          "day": 162011
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162012
+        },
+        {
+          "to": "loc_asura",
+          "day": 162014
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162025
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162011
+        },
+        {
+          "to": "loc_roa",
+          "day": 162012
+        }
+      ],
+      "delivered": []
     }
   ]
 }

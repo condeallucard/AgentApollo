@@ -22,10 +22,10 @@
   ],
   "plan": null,
   "intentions": [
-    "sentir a aura dele de novo",
-    "chegar à cama dele sincera, como gente da ala"
+    "ser a primeira a ouvir como foi o sul",
+    "a cama dele, sincera, quando ele voltar"
   ],
-  "mood": "foi atrás dele por conta própria e disse a verdade na cara dele",
+  "mood": "mais uma noite que não foi a dela; ela conta e espera a volta",
   "trajectory": {
     "procura": "o príncipe de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -36,12 +36,12 @@
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000157",
-    "decision": "Deixa a Anna levar a jarra rindo baixo, sem raiva, assiste o treino do lado dela e volta à Ala com as toalhas, como criada da ala",
+    "turn": "T000161",
+    "decision": "Sai com a Mila sem resistir, mas da porta diz, rindo rouca, que contou mais uma noite na conta dos dias",
     "uses_knowledge": [
-      "K0906"
+      "K0972"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000157"
+  "last_appearance_turn": "T000161"
 }

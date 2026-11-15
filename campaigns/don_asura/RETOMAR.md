@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Sessão S0003 aberta. Servir o menu do T000157: meio-dia do dia 11, porta da Ala do Herdeiro; a Mila com o banho quente (as costas ela esfrega); a Anna da casa Velmar no batente diz que nunca viu a ala por dentro; o Erik pergunta se o treino de amanhã é nos jardins ou no Pátio do Poço; a Vivienne de volta como criada da ala (DNA T000157: a tia não é referência dela). Hoje à noite, sem o Don saber: a Greta vem sozinha à Ala (SCH0027). O Lorde Bruno, comprado pela Redbat, almoça e passa a tarde retido pelo rei. Dia 12: a carta do Roland ao Erik (SCH0018). Hald (mosteiro) ainda sem local: criar quando voltar à cena. Iniciativas vencidas pendentes: Berta, Mira.
-- **Escrito em:** 2026-11-15 14:37 UTC
+- **Próximo passo:** Sessão S0003 aberta. Servir o menu do T000161: anoitecer do dia 11, quarto do príncipe na Ala do Herdeiro, porta trancada pela Ingrid (dois laços da camisa dele soltos, a mão dela no primeiro colchete do vestido, espera a vez dele). O Don pegou o pedido S do King Dragon (quest_king_dragon_sul, 512.000 cobres) e vai sozinho ao sul mais tarde; bolsa fechada no baú; o rei já sabia e escreve à corte do Rei Dragão. Pendentes: a Ingrid pediu ficar na casa dele (pc_decides); a Berta ofereceu cuidar das coisas dele se ele mandar; a Greta vem sozinha à ala hoje à noite (SCH0027 vencido, jogar quando couber); amanhã ao amanhecer o Erik espera no Pátio do Poço (SCH0028); dia 12 a carta do Roland ao Erik (SCH0018). Cena íntima: o ato explícito o modelo não narra; avisar no OOC no ponto, sem cortar por NPC (gm/limite_do_modelo.md).
+- **Escrito em:** 2026-11-15 15:39 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

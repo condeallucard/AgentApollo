@@ -1274,6 +1274,43 @@
         "day": 162010,
         "turn": "T000155"
       }
+    },
+    {
+      "belief": "Na ala do rei, no meio da tarde com o Lorde Bruno, o rei recebe o recado do herdeiro e manda responder por escrito, com o sinete: já sabia pela carta do embaixador no sul; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai.",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000263",
+      "confidence": "high",
+      "id": "K0955",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000159"
+      }
+    },
+    {
+      "belief": "Um King Dragon desceu da Cordilheira do Rei Dragão e caça num vale de um vassalo do Reino do Rei Dragão",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "source": "document",
+      "confidence": "high",
+      "via": "npc_rei_aldric",
+      "id": "K0956",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000159"
+      }
     }
   ]
 }

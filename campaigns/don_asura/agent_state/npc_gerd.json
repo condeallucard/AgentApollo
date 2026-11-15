@@ -1,0 +1,18 @@
+{
+  "npc": "npc_gerd",
+  "goals": [],
+  "plan": null,
+  "intentions": [],
+  "mood": null,
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000159",
+    "decision": "Corrige o príncipe sem baixar a voz: no papel da sede é ameaça regional, um vale de vassalo, não o continente; escreve à sede ainda hoje que o pedido é do Rank S de Asura, pela filial de Ars, e vai embora com o rol",
+    "uses_knowledge": [
+      "K0942"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 2,
+  "last_appearance_turn": "T000159"
+}
