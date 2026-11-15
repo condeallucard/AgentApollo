@@ -1,0 +1,125 @@
+{
+  "turn": "T000135",
+  "session": "S0002",
+  "base_revision": 130,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 420
+  },
+  "player_input": "OOC: Dev, leva 172 (decisão do autor 14/11): a Mira tem o gosto do Don SIM (excepcional) e o quer, porque vem atrás dele; a Raça Dragão não tem tabu com o desejo, como a bestial; o Veldora liberto tem as duas formas, homem e dragão. A mesa está parada.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Decisão do autor: o desejo da Mira e as formas do Veldora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decisão do autor (Dev, leva 172, 14/11): a Mira, SIM (excepcional) do gosto do Don e quer, sem o tabu humano com o desejo (a Raça Dragão como a bestial); o Veldora liberto tem as formas de homem e de dragão. A mesa está parada; nada narrado.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.build",
+      "value": "Perto de 1,85 m, corpo longo e forte de quem vive na pedra, ombros retos, costas largas, cintura marcada e quadris largos; seios exagerados, enormes mesmo para o porte alto dela, pesados e altos, que nenhum pano de viagem disfarça e que sobem devagar quando ela respira fundo para medir alguém",
+      "reason": "retcon:autor:SIM (excepcional) do gosto do Don (14/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.desire_match",
+      "value": "SIM (excepcional)",
+      "reason": "retcon:autor:ela vem atrás do Don; o gosto dele no extremo (14/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mira.json",
+      "path": "profile.pc_interest",
+      "value": "quer",
+      "reason": "retcon:autor:ela vem atrás do Don, não faz sentido não querer (14/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.fixed",
+      "value": "liberto, tem as duas formas: o homem do vaso e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11)",
+      "reason": "leva 172, decisão do autor 14/11"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_mira.json",
+      "value": {
+        "npc": "npc_mira",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Ver com os próprios olhos o dragão que não é deste mundo",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "quatrocentos anos no pico, em silêncio; ainda não sentiu a aura dele",
+        "trajectory": {
+          "procura": "o dragão que não é deste mundo e o homem que o carrega: medir a força dele com a aura e, se ele não se curvar, querê-lo inteiro, sem disfarce e sem pressa, como quem mata uma sede de séculos",
+          "evita": "a corte, os breves que bajulam e quem se curva rápido",
+          "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, e a primeira companhia de sangue de dragão que ela tem em séculos"
+        }
+      },
+      "reason": "retcon:autor:quer (14/11)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Cumprimentar a Cordelia e entrar no conselho, para a cadeira à direita.",
+      "Perguntar à Cordelia, antes de entrar, o que ela mesma quer, fora o que o pai mandou.",
+      "Dizer à Cordelia que, se ela quiser, depois do conselho ele a ouve, sem o pai.",
+      "Entrar no conselho sem parar e deixar a Cordelia para depois."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 131,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 420,
+    "label": "K450 Primavera 10, 07:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T00:23:54+00:00",
+  "seal": "b3fda1e33e8e92596645fdee1414ad443b57f37c5185e90d5ae2d1c981573133"
+}

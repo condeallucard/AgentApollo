@@ -4,7 +4,7 @@
   "entities/characters/npc_clara.json": "382dd590acad9739731b3a65e4d5e3b61750113d57a977a13f4326a6fcdf7500",
   "entities/characters/npc_mila.json": "f782be82d931c718fa3c8f31210571a93ae68ae5896b7e0283db5d45f0e56d7a",
   "events/S0001.json": "9564fb962641a21193eeb9cbe8fa8c0604dd65b68b7c2b1ae45d6e446529caa8",
-  "scene.json": "6a2eddd7d840146e1c6ee93f2537f4cea8ee4ff3ee08b19105a8a70d466e63ba",
+  "scene.json": "2782887e527e4ecc1e48b41cfc3590f5dc99e3ea235698c94df0230d564740dc",
   "agent_state/npc_beatriz.json": "4ef75285fe6f97c0a9b19feb5933f815042d39081d2b635a0c883ca2adf9eab0",
   "agent_state/npc_grande_sabio.json": "be065d88402c45b8b0eeb355c43627f4970f8e7ee9a96b74eb762a4f5ac72b4a",
   "entities/characters/pc_don.json": "153cda885e19941645fe1b9a0411b6dd5a97e3079d850039e5b7a813feed74e6",
@@ -109,8 +109,9 @@
   "knowledge/_region_loc_palacio_de_prata.json": "86718e41a10c87a72dec5310d61289e0a33ec1c081edb30ad5e707078ec9f999",
   "knowledge/_region_loc_terras_bluewolf.json": "5f72a4b6843ffaf93622229a274308cfc3c4b83da744c45978740ec7e4decf66",
   "agent_state/npc_veldora.json": "71652499b40e4a7d6b8017851018f827c3224420a42b92f742964e37cf8bd25c",
-  "entities/characters/npc_veldora.json": "42df68fd716fbc914d5e4a864095939f351fb3f3e45cedb8062df2aa27f47fd5",
+  "entities/characters/npc_veldora.json": "3dbba66ce96a895655bd815dd3bc062f3e4c0cc0785f6d3f73ed3340007c952d",
   "knowledge/npc_veldora.json": "2ace49d46b3f4c40b6e822e23f5d37fafe953abf38082f798bbab12a1f433e47",
   "relationships/npc_veldora.json": "a57178f811bde96469d9a028990efd8b4ee2a3cad99fea7af3aad2fb51d64de9",
-  "entities/characters/npc_mira.json": "4d41542a72c3eaa097846dd31915d89cc038807b21c5b8d27b4b79fa015b373e"
+  "entities/characters/npc_mira.json": "2ffb504f802e1abe5ceb3482b9270e9d3a7393a3c5746706f323e941e1911b51",
+  "agent_state/npc_mira.json": "9b1a158a22e4a0d3623ec486c7cdbca5a5de24306580ad055426ee4aaf39d2ff"
 }

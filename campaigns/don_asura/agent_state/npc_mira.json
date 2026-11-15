@@ -1,0 +1,19 @@
+{
+  "npc": "npc_mira",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ver com os próprios olhos o dragão que não é deste mundo",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "quatrocentos anos no pico, em silêncio; ainda não sentiu a aura dele",
+  "trajectory": {
+    "procura": "o dragão que não é deste mundo e o homem que o carrega: medir a força dele com a aura e, se ele não se curvar, querê-lo inteiro, sem disfarce e sem pressa, como quem mata uma sede de séculos",
+    "evita": "a corte, os breves que bajulam e quem se curva rápido",
+    "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, e a primeira companhia de sangue de dragão que ela tem em séculos"
+  }
+}

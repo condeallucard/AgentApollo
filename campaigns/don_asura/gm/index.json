@@ -40,7 +40,7 @@
         "gm/raca_dragao.json",
         "entities/characters/npc_mira.json"
       ],
-      "card": "Irmãs do Veldora (Velzard, Velgrynd; Veldanava morto; Milim sobrinha, aparência infantil, fora de romance): só na voz dele, nunca NPC nem agenda. Mira (npc_mira, esboço, Raça Dragão de MT, criada pela mesa): mora num pico da Cordilheira do Dragão Vermelho; na 1ª forma dracônica do Don ao ar livre ou na libertação do Veldora, no mesmo turno: know npc_mira o que sentiu e schedule +N da chegada dela pela distância (gm/raca_dragao.json#mira.trigger). Na 1ª aparição a ficha sai do arquivo e o engine rola interesse e corpo; nada de romance pré-decidido.",
+      "card": "Irmãs do Veldora (Velzard, Velgrynd; Veldanava morto; Milim, aparência infantil, fora de romance): só na voz dele, nunca NPC nem agenda. Mira (npc_mira, esboço, Raça Dragão de MT, criada pela mesa), num pico da Cordilheira do Dragão Vermelho: na 1ª forma dracônica do Don ao ar livre ou na libertação do Veldora, no mesmo turno, know npc_mira o que sentiu e schedule +N da chegada pela distância. Gosto SIM (excepcional) e quer, pelo autor (T000135); não humana, não vê sexo como tabu; pouco interesse não vale para ela (se o dado der, re-rola: gm/raca_dragao.json#mira). Na 1ª aparição a ficha sai do arquivo.",
       "note": "decisão do autor 14/11 (Dev, leva 172)"
     }
   ]
