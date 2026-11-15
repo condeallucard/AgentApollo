@@ -1,0 +1,33 @@
+{
+  "from": "npc_bispo_anselm",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a resposta sobre a Voz siga saindo de Ars e da boca dele, com o herdeiro do lado da Igreja e de nenhuma casa",
+      "wound": "",
+      "last_scene": "T000145",
+      "history": [
+        {
+          "turn": "T000150",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "o herdeiro trouxe o Otto sem sangue e deu uma resposta direta sobre a Voz, com o limite dito"
+        }
+      ]
+    },
+    {
+      "to": "npc_padre_otto",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "O Otto vivo e preso no bispado, dizendo quem mais comeu do dinheiro da Redbat",
+      "wound": "",
+      "last_scene": "T000147",
+      "history": []
+    }
+  ]
+}

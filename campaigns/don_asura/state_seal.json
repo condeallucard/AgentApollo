@@ -4,7 +4,7 @@
   "entities/characters/npc_clara.json": "382dd590acad9739731b3a65e4d5e3b61750113d57a977a13f4326a6fcdf7500",
   "entities/characters/npc_mila.json": "f782be82d931c718fa3c8f31210571a93ae68ae5896b7e0283db5d45f0e56d7a",
   "events/S0001.json": "9564fb962641a21193eeb9cbe8fa8c0604dd65b68b7c2b1ae45d6e446529caa8",
-  "scene.json": "057e3aeb3f34fd857975bfba1b40c1818c70d54eda3955ca0167ff5a2b7b1699",
+  "scene.json": "1bb2497806ef23943dbced8fff9a0094d7d786320ad4669b962061d316f8ba76",
   "agent_state/npc_beatriz.json": "4ef75285fe6f97c0a9b19feb5933f815042d39081d2b635a0c883ca2adf9eab0",
   "agent_state/npc_grande_sabio.json": "9edc658b5208a3e047b8d49281eab466e77bf3f2e06e6b8688c3f21598641319",
   "entities/characters/pc_don.json": "f48c9e6c02aafc61ff700080aef30f8cdf251547edba9bd827e1fec38c4dcda2",
@@ -53,7 +53,7 @@
   "knowledge/npc_cassandra_redbat.json": "47686da6e99f578d667b6ddf6ec908ba78d71032e44cef5ae141c08727888df0",
   "knowledge/npc_edda.json": "bbada122e63e6a388bfae0805c183f21ce0ce0a28fac62b6298b8c8097e89dc4",
   "knowledge/npc_gustav.json": "d78757c8c4d594b1faccd45b972d687e97f8a9150fd97f7206d0055e4ad3d4c8",
-  "threads.json": "f678bd9ad0b146a4a3e0ded74faeb9b7f7f9f5be0372468d063c0ceae1f4f076",
+  "threads.json": "fb4377c28f489d7a0663c2703101e6ad8a6586c5b420f712d210253eff84ec77",
   "relationships/npc_dora.json": "b07f2c1e0f87d71ad10c117e755def7e728a7c3dda02bc1c5c99e6887ebb7781",
   "relationships/npc_mila.json": "3b04a6318e11c9bef7fbeb72a3870ae6b6c3f036e9f4311261d60c4eea7c8b95",
   "relationships/npc_flora.json": "198e3449da6738024b8fc2a8fbc50f415939f969644c77fc1c9a4cb9ca0b57a1",
@@ -87,7 +87,7 @@
   "relationships/npc_ingrid.json": "ef3733f418ca963bbe0a0033514f1709307cfc982802f977014e47edc79e3b3b",
   "relationships/npc_lena_bluewolf.json": "675a2c54618babeed8a79d8a93b5828560463074138505d4a70d8f8ce08d5d83",
   "relationships/npc_rainha_isolde.json": "f6732d082b63e172addb041c49a6a43ab0c4237a3667a01eb617fe85d73c5cd3",
-  "relationships/npc_roland_bluewolf.json": "c2aaac93153dde5b3ba7a166b6ef536ead22046df34fcc264d931abcb3fc47c5",
+  "relationships/npc_roland_bluewolf.json": "6293af0be47021a8717d628f83ab7baf8ff113ed1e635c3153df8aced3d1615d",
   "world/locations/loc_ala_rainha.json": "d13794057211b2cef817b90ad9860e1c920c75502e191ff8ef4d42760166d62e",
   "world/locations/loc_terras_bluewolf.json": "2682cacd93417fe61b36d60b6a248fdefc86d0f624b117589128ca9f9ed50e34",
   "events/S0002.json": "e1457543b9e1c6b314bd755bd96f67f324f38db9c14ba15259ee18ff6b2d8837",
@@ -123,5 +123,8 @@
   "entities/characters/npc_padre_otto.json": "fd8878bbd81a90edbee075b4ac5fa874243467a1bda1c15095deb2bfbba3eeca",
   "knowledge/npc_padre_otto.json": "e3b900f49fda00210694d69a32ee1bd90c84a88b5b8fad15b113276debe8c50b",
   "relationships/npc_cordelia_purplebull.json": "4ff29fb4176fefcaa7eac9b16c6dbe8df0b2560b5ea34fd6b5c2e022e5b5b813",
-  "relationships/npc_darius_purplebull.json": "ea56f0f97532b25b871fcbd794033dac975a3eb48efdde78f43d11f286a00119"
+  "relationships/npc_darius_purplebull.json": "ea56f0f97532b25b871fcbd794033dac975a3eb48efdde78f43d11f286a00119",
+  "relationships/npc_bispo_anselm.json": "c9724df214edad2d91397b1efe1a66376dd3c7d3ffdfb05154c6739af3102120",
+  "relationships/npc_padre_otto.json": "aa38739787ac39223cfc3eded9d8f857b7a84f3a1699672aadb74ee5fd7570d6",
+  "relationships/npc_solange.json": "afb17a83959ba312f2745ee3f2eb72fd87a29d386fffbfdbb8fb38fff7526242"
 }

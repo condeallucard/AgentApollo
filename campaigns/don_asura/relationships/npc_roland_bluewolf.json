@@ -39,7 +39,15 @@
       "wants": "O sobrinho rei",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000150",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: de longe, manda a carta ao Erik (SCH0018); nada do sobrinho chegou a ele nesta sessão que mude o laço"
+        }
+      ]
     }
   ]
 }

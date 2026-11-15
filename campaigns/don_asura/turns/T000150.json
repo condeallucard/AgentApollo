@@ -1,0 +1,174 @@
+{
+  "turn": "T000150",
+  "session": "S0002",
+  "base_revision": 143,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1020
+  },
+  "player_input": "/sair: revisão de vínculo e fama da sessão S0002",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "/sair: revisão de vínculo e fama da sessão S0002 (session review)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Bispo Anselm: aresta nova, afinidade e amigável (a resposta direta sobre a Voz, o Otto trazido sem sangue). Padre Otto: aresta nova, neutra e com medo. Roland e Solange ficam. A fama do corredor parado (R0008) fica: o Rank S já é o renome dele em Ars. O gancho da Voz muda: o bispo respondeu ao Templo.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_bispo_anselm.json",
+      "value": {
+        "from": "npc_bispo_anselm",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a resposta sobre a Voz siga saindo de Ars e da boca dele, com o herdeiro do lado da Igreja e de nenhuma casa",
+            "wound": "",
+            "last_scene": "T000145",
+            "history": [
+              {
+                "turn": "T000150",
+                "change": 1,
+                "from": "neutral",
+                "attitude": "friendly",
+                "why": "o herdeiro trouxe o Otto sem sangue e deu uma resposta direta sobre a Voz, com o limite dito"
+              }
+            ]
+          },
+          {
+            "to": "npc_padre_otto",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "O Otto vivo e preso no bispado, dizendo quem mais comeu do dinheiro da Redbat",
+            "wound": "",
+            "last_scene": "T000147",
+            "history": []
+          }
+        ]
+      },
+      "reason": "session review: o bispo teve 7 cenas sem aresta"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_padre_otto.json",
+      "value": {
+        "from": "npc_padre_otto",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que o herdeiro não o esmague, agora que confessou",
+            "wound": "",
+            "last_scene": "T000145",
+            "history": [
+              {
+                "turn": "T000150",
+                "change": 0,
+                "from": "neutral",
+                "attitude": "neutral",
+                "why": "foi trazido da estrada pelo herdeiro e confessou com a presença dele apertando: tem medo, não ódio"
+              }
+            ]
+          },
+          {
+            "to": "npc_gustav",
+            "bond": 0,
+            "attitude": "hostile",
+            "romance": false,
+            "wants": "Ficar longe do Príncipe Gustav",
+            "wound": "",
+            "last_scene": "T000145",
+            "history": []
+          }
+        ]
+      },
+      "reason": "session review: o Otto teve 4 cenas sem aresta"
+    },
+    {
+      "by": "npc:npc_roland_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_roland_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000150",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: de longe, manda a carta ao Erik (SCH0018); nada do sobrinho chegou a ele nesta sessão que mude o laço"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_solange",
+      "op": "append",
+      "file": "relationships/npc_solange.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000150",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: uma cena só, e o cartão dela ainda espera resposta"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_voz].hook",
+      "value": "Metade da Igreja de Milis em Ars queria santificar o Príncipe Anunciado e a outra chamou um inquisidor da Ordem do Templo, com dinheiro da Redbat; o bispo Anselm respondeu ao Templo que a Voz fala do herdeiro, não pelo herdeiro, e que o chamado foi comprado. Falta saber o que o Templo faz com a carta",
+      "reason": "session review: o gancho mudou no T000145 e no T000147"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Revisão da sessão S0002: vínculos do bispo e do Otto gravados, Roland e Solange ficam, fama sem mudança, gancho da Voz atualizado.",
+  "revision_after": 144,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1020,
+    "label": "K450 Primavera 10, 17:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T05:33:23+00:00",
+  "seal": "15de1a3938d81fc8d8a269eb20f870f37983985529efdb2a3e3084604f4f1f44"
+}

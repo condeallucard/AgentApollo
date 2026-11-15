@@ -1,0 +1,33 @@
+{
+  "from": "npc_padre_otto",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o herdeiro não o esmague, agora que confessou",
+      "wound": "",
+      "last_scene": "T000145",
+      "history": [
+        {
+          "turn": "T000150",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "foi trazido da estrada pelo herdeiro e confessou com a presença dele apertando: tem medo, não ódio"
+        }
+      ]
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "Ficar longe do Príncipe Gustav",
+      "wound": "",
+      "last_scene": "T000145",
+      "history": []
+    }
+  ]
+}
