@@ -716,3 +716,16 @@ class SealedBeingTest(SandboxCase):
         free = [op("gm", "remove", f"entities/characters/{self.DRAGON}.json", "conditions[id=selado]", None, reason="libertacao:teste"),
                 op("gm", "set", f"entities/characters/{self.DRAGON}.json", "location", "loc_vila", reason="libertacao:teste")]
         self.play(events=self.event(), state_changes=free)
+
+    def test_sealed_watches_through_open_host_senses(self):
+        """DEV-20261114-03: o portador abre os sentidos (shares_senses_with) e o selado testemunha o evento em que o portador
+        está; não age, nem assiste evento sem o portador."""
+        seen = [{"type": "social", "summary": "Ana fala com o rei", "actors": [PC], "witnesses": [self.DRAGON],
+                 "location": "loc_vila", "importance": 3}]
+        self.assert_refused("SEALED_ACTS", events=seen)
+        rel = f"entities/characters/{self.DRAGON}.json"
+        self.play(events=seen, state_changes=[op("gm", "set", rel, "conditions[id=selado].shares_senses_with", PC,
+                                                 reason="ordem do portador")])
+        self.assertTrue(self.reopen().load(rel)["conditions"][0]["shares_senses_with"] == PC)
+        self.assert_refused("SEALED_ACTS", events=self.event())
+        self.assert_refused("SEALED_ACTS", events=[{**seen[0], "actors": ["npc_outro"]}])

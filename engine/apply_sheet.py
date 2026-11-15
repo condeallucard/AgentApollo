@@ -75,15 +75,22 @@ def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
 
 def _check_sealed(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """O ser preso num selo pensa e decide por dentro, mas não age nem assiste fora dele (rules/combat.json#conditions.selado;
-    o Veldora no Estômago, TNS-20261114-02). O turno que o liberta (op remove) o deixa agir."""
-    for who in dict.fromkeys(w for e in turn.get("events") or [] for w in (e.get("actors") or []) + (e.get("witnesses") or [])):
+    o Veldora no Estômago, TNS-20261114-02). O turno que o liberta (op remove) o deixa agir. Com shares_senses_with: <portador>
+    (o portador abriu os sentidos, DEV-20261114-03) ele testemunha o evento em que o portador está, sem agir."""
+    events = turn.get("events") or []
+    for who in dict.fromkeys(w for e in events for w in (e.get("actors") or []) + (e.get("witnesses") or [])):
         rel = c.character_path(who)
         held = [x for x in (c.load(rel, {}) or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"]
+        host = held[0].get("shares_senses_with") if held else None
+        if held and host and all(who not in (e.get("actors") or []) and host in (e.get("actors") or []) + (e.get("witnesses") or [])
+                                 for e in events if who in (e.get("actors") or []) + (e.get("witnesses") or [])):
+            continue
         if held:
             rep.error("SEALED_ACTS", f"{who} está selado ('{held[0].get('source') or '?'}'{', dentro de ' + held[0]['inside'] if held[0].get('inside') else ''}): "
                                      f"pensa e decide por dentro (npc), não age nem vê fora; liberte-o no lote (op remove {who} "
-                                     f"conditions[id=selado] --reason libertacao:<o que abriu>) ou tire-o de actors e witnesses "
-                                     f"(rules/combat.json#conditions.selado)")
+                                     f"conditions[id=selado] --reason libertacao:<o que abriu>) ou tire-o de actors e witnesses; "
+                                     f"para assistir pelos sentidos do portador: shares_senses_with na condição e só em witnesses "
+                                     f"de evento com o portador (rules/combat.json#conditions.selado)")
 
 
 def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict, after: dict) -> None:

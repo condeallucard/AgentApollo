@@ -60,13 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DEV-20261114-03 · [DEV] O selado não vê pelos olhos do hospedeiro com o canal aberto
-
-2026-11-14 · `don_asura`, T000141 · **Observado:** o Don manda o Veldora, selado no Estômago dele, assistir de dentro, pelos olhos dele
-(no cânone de Tensura o Veldora vê o mundo pelo Rimuru enquanto está selado), e o Sábio abre o canal pela Comunicação por
-Pensamento. A condição `selado` (`rules/combat.json#conditions.selado`) não deixa o Veldora em `witnesses` (SEALED_ACTS), e
-não há como marcar que o hospedeiro abriu os sentidos para ele. **Feito à mão:** cada cena que ele assiste entra como `know`
-`--source told --via pc_don`. **Esperado:** um campo na condição (ex.: `shares_senses_with: pc_don`, ligado por ordem do dono)
-que deixa o selado testemunhar o que o hospedeiro vê e ouve, sem agir fora. **Suspeito:** `rules/combat.json#conditions.selado`,
-a checagem SEALED_ACTS no apply.
