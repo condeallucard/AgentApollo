@@ -187,7 +187,8 @@ def _mismatch(c, rep, rel: str, members_now: set[str], doc) -> None:
     marked = [t for t in (ch.get("abilities") or {}).get("traits") or [] if isinstance(t, dict) and str(t.get("source") or "").startswith(NAME)]
     if marked and cid not in members_now:
         rep.error("GENEALOGY_MISMATCH", f"{rel}: traço {marked[0].get('name')} (source {marked[0].get('source')}) e {cid} fora de "
-                                        f"{GEN}#named: o nome entra na árvore no mesmo turno ({RULE})")
+                                        f"{GEN}#named: o nome entra na árvore no mesmo turno; nome trocado entre iguais, sem "
+                                        f"mestre, é source protecao:<quem dá o nome>, fora da árvore ({RULE})")
 
 
 def tree_line(c, present: list[str] | None = None) -> str | None:

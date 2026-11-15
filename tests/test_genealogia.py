@@ -11,7 +11,9 @@ import unittest
 
 from support import PC, SandboxCase, create, op
 
+from engine.apply import ValidationFailed, apply_turn
 from engine.genealogy import GEN, tree_line
+from engine.turns import discard_turn
 
 F = lambda cid: f"entities/characters/{cid}.json"  # noqa: E731
 NOMEAR = {"id": "nomear", "kind": "dom", "name": "Nomear", "effect": "dá nome e laço de alma", "mechanics": {"names": True}}
@@ -52,6 +54,19 @@ class NameTest(SandboxCase):
         self.assertEqual(self.char()["stats"]["mana"]["current"], 75)
         self.assertIn("Rigur (npc_bruno, pleno)", tree_line(self.reopen(), [PC, "npc_bruno"]))
         self.assertIsNone(tree_line(self.reopen(), [PC]))
+
+    def test_name_shared_between_equals_is_not_the_tree(self):
+        """Nome trocado entre iguais (don_asura T000151, o Tempest do Don e do Veldora): a recusa do nome: sem árvore aponta
+        protecao:<quem dá>, e com ele o traço entra sem árvore, custo nem aceite (rules/combat.json#outside_powers.names)."""
+        given = {**name_trait("Tempest"), "source": "nome:npc_bruno"}
+        tid = self.propose(self.c, state_changes=[op("rules", "append", F(PC), "abilities.traits", given)])
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.c, tid)
+        msg = next(e["message"] for e in ctx.exception.report.errors if e["code"] == "GENEALOGY_MISMATCH")
+        self.assertIn("protecao:<quem dá o nome>", msg)
+        discard_turn(self.c, tid)
+        self.play(state_changes=[op("rules", "append", F(PC), "abilities.traits", {**given, "source": "protecao:npc_bruno"})])
+        self.assertIsNone(self.reopen().load(GEN, None))
 
     def test_without_the_trait_nobody_names(self):
         self.play(state_changes=[op("rules", "remove", F(PC), "abilities.traits", match={"id": "nomear"})])

@@ -406,6 +406,22 @@ class FindingsTest(SandboxCase):
             create("gm", "entities/characters/npc_gus.json", gus)])
         self.assertNotIn("npc_clara", world.unrecorded_ties(self.reopen(), "npc_gus"))
 
+    def test_alias_ties_whole_not_by_its_words(self):
+        """NPC_TIE_UNRECORDED (don_asura T000151): o apelido casa inteiro. «o Bispo de Ars» fazia todo «Ars» citar o bispo, e
+        «o criado do Gustav» dava ao criado a palavra Gustav (dois donos: ninguém mais citava o Gustav)."""
+        bispo, kurt, gus = (character(i, name=n) for i, n in (("npc_bispo", "Anselm"), ("npc_kurt", "Kurt"), ("npc_gus", "Gustav")))
+        bispo["profile"]["aliases"] = ["o Bispo de Ars"]
+        kurt["profile"]["aliases"] = ["o criado do Gustav"]
+        kurt["profile"]["background"] = "Voltou a Ars e serve o Gustav"
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("gm", f"entities/characters/{x['id']}.json", x) for x in (bispo, kurt, gus)])
+        ties = world.unrecorded_ties(self.reopen(), "npc_kurt")
+        self.assertNotIn("npc_bispo", ties)
+        self.assertIn("npc_gus", ties)
+        kurt["profile"]["background"] = "Teme o Bispo de Ars"
+        self.play(state_changes=[op("gm", "set", "entities/characters/npc_kurt.json", "profile.background", kurt["profile"]["background"])])
+        self.assertIn("npc_bispo", world.unrecorded_ties(self.reopen(), "npc_kurt"))
+
     def test_moving_without_situation_does_not_keep_the_old_place(self):
         self.play(scene={"location": "loc_mundo_seis_faces", "situation": "o banho de mármore"})
         self.play(narrative="O corredor está frio.", scene={"location": "loc_outro"},

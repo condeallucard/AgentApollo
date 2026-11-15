@@ -511,8 +511,10 @@ def linked_npcs(c: Campaign, npc: str) -> dict[str, str | None]:
 
 def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
     """NPCs vivos que a ficha dele (fora o nome) ou o que ele quer (objetivos, plano, intenções) cita pelo id, pelo primeiro
-    nome sem título ou por apelido que só um personagem tem, sem relação gravada dele com eles (decisão do autor, 2026-10-22:
-    klein 18 laços citados e 0 gravados, dante 7 e 1; o laço só no texto não chega ao contato nem à situação dramática).
+    nome sem título ou por apelido inteiro que só um personagem tem, sem relação gravada dele com eles (decisão do autor,
+    2026-10-22: klein 18 laços citados e 0 gravados, dante 7 e 1; o laço só no texto não chega ao contato nem à situação
+    dramática). O apelido casa inteiro, sem o artigo: palavra solta dele é lugar ou outro dono («o Bispo de Ars» fazia
+    todo «Ars» citar o bispo, 13 avisos falsos na don_asura T000151; «o criado do Gustav» tirava o Gustav de quem o cita).
     ponytail: casa por palavra; nome que é palavra comum ("Homem da lama") pode casar no começo de frase."""
     pc = c.meta.get("player_character")
     hon = {w.lower() for w in c.universe.rules("narration").get("honorifics", {}).get("terms", [])}
@@ -521,9 +523,9 @@ def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
     for cid, ch in chars.items():
         p = ch.get("profile") or {}
         given = [w for w in (p.get("name") or "").split() if w.lower() not in hon][:1]
-        for w in {w for n in given + list(p.get("aliases") or []) for w in n.split()}:
-            if w[:1].isupper() and len(w) >= 3 and w.lower() not in hon:
-                owners.setdefault(w, set()).add(cid)
+        for k in set(given) | {re.sub(r"^(?:o|a|os|as)\s+", "", str(a).strip()) for a in p.get("aliases") or []}:
+            if len(k) >= 3 and any(w[:1].isupper() and w.lower() not in hon for w in k.split()):
+                owners.setdefault(k, set()).add(cid)
     st = c.load(f"agent_state/{npc}.json", {})
     # a voz descreve, não cita laço: «Clara e cortante» não é a NPC Clara (don_asura T000014)
     text = json.dumps([{k: v for k, v in ((chars.get(npc) or {}).get("profile") or {}).items()
