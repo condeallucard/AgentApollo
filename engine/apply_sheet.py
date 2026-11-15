@@ -9,7 +9,7 @@ from . import festival
 from . import rules as R
 from .campaign import Campaign
 from .errors import EngineError, Report
-from .apply_npc import _entering
+from .apply_npc import _entering, _senses_host
 
 
 def _dying_saves(doc: dict | None) -> dict | None:
@@ -81,7 +81,7 @@ def _check_sealed(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
     for who in dict.fromkeys(w for e in events for w in (e.get("actors") or []) + (e.get("witnesses") or [])):
         rel = c.character_path(who)
         held = [x for x in (c.load(rel, {}) or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"]
-        host = held[0].get("shares_senses_with") if held else None
+        host = _senses_host(c, who)
         if held and host and all(who not in (e.get("actors") or []) and host in (e.get("actors") or []) + (e.get("witnesses") or [])
                                  for e in events if who in (e.get("actors") or []) + (e.get("witnesses") or [])):
             continue

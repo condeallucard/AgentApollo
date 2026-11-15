@@ -322,6 +322,12 @@ def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str,
                                   f"que fica sabendo (know), rumor ou agendado (Sylvester: só existe o que chega ao jogador)")
 
 
+def _senses_host(c: Campaign, who: str) -> str | None:
+    """O portador cujos sentidos o selado usa (rules/combat.json#conditions.selado, shares_senses_with; DEV-20261114-03)."""
+    held = [x for x in (c.load(c.character_path(who), {}) or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "selado"]
+    return held[0].get("shares_senses_with") if held else None
+
+
 def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     """Ator e testemunha sabem o evento inteiro. No lugar da cena e sem o PC viajar, quem não estava na cena nem antes nem
     depois é vazamento ou presença esquecida (decisão do autor, 2026-10-26). No turno de um evento só, o lugar é o de antes
@@ -343,7 +349,8 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
         who = (e.get("actors") or []) + (e.get("witnesses") or [])
         if e.get("offscreen") or pc not in who or not e.get("location") or e["location"] not in places:
             continue
-        out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")})
+        out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")
+                      and _senses_host(c, w) not in who})  # o selado vê pelo portador que está no evento (DEV-20261114-04)
         if out:
             rep.warn("EVENT_OUTSIDE_SCENE", f"evento @{i}: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o "
                                             f"evento inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem "

@@ -724,8 +724,10 @@ class SealedBeingTest(SandboxCase):
                  "location": "loc_vila", "importance": 3}]
         self.assert_refused("SEALED_ACTS", events=seen)
         rel = f"entities/characters/{self.DRAGON}.json"
-        self.play(events=seen, state_changes=[op("gm", "set", rel, "conditions[id=selado].shares_senses_with", PC,
-                                                 reason="ordem do portador")])
+        res = self.play(events=seen, state_changes=[op("gm", "set", rel, "conditions[id=selado].shares_senses_with", PC,
+                                                       reason="ordem do portador")])
+        # DEV-20261114-04: fora do scene.present (dentro do portador), mas vê pelo portador que está no evento
+        self.assertEqual([w for w in res["warnings"] if w["code"] == "EVENT_OUTSIDE_SCENE"], [])
         self.assertTrue(self.reopen().load(rel)["conditions"][0]["shares_senses_with"] == PC)
         self.assert_refused("SEALED_ACTS", events=self.event())
         self.assert_refused("SEALED_ACTS", events=[{**seen[0], "actors": ["npc_outro"]}])

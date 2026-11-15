@@ -60,11 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DEV-20261114-04 · [DEV] EVENT_OUTSIDE_SCENE avisa do selado que assiste pelos sentidos do portador
-
-2026-11-14 · `don_asura`, T000145 · **Observado:** com `conditions[id=selado].shares_senses_with: pc_don` ligado (leva 174), o Veldora entra
-em `witnesses` dos eventos do Don, como manda a regra, e o apply passa; mas o `turn add` e o `apply` avisam EVENT_OUTSIDE_SCENE em
-cada evento ("não estava na cena antes nem depois do turno"), porque ele não está em `scene.present` (location null, dentro do Don).
-**Esperado:** o selado com `shares_senses_with` presente no portador conta como na cena para esse aviso. **Suspeito:** a checagem
-EVENT_OUTSIDE_SCENE no montador do turno.
