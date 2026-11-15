@@ -186,12 +186,14 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
              if not r.get("found") and any(n.lower() in str(p).lower() for p in r.get("paths") or [] for n in names)]
     if clues := [k for k in clues if k not in (told.get("pista") or [])]:
         out.append({"cue": "pista", "who": clues})
-    # o que a análise achou no próprio dono no turno anterior e ele ainda não disse (o Veldora no Estômago; leva 171)
+    # o que a análise achou no próprio dono depois da última fala dela e ainda não disse (o Veldora no Estômago; leva 171): só
+    # o turno anterior perdia o achado do T000132 com os turnos do Dev e o sono no meio (DEV-20261114-02, leva 173)
+    spoke = str((c.load(f"agent_state/{pid}.json", {}) or {}).get("last_appearance_turn") or "")
     found = [k["id"] for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or [] if k.get("source") == "deduced"
-             and pc_id in (k.get("about") or []) and (k.get("learned") or {}).get("turn") == (prev or {}).get("turn") and k.get("id")]
-    # o dono dormindo não ouve: sabe ao acordar, pelo relato (rules/combat.json#outside_powers.auto_mode; leva 172)
+             and pc_id in (k.get("about") or []) and str((k.get("learned") or {}).get("turn") or "") >= spoke and k.get("id")]
+    # o dono dormindo não ouve: o achado espera e volta ao acordar (rules/combat.json#outside_powers.auto_mode; leva 172)
+    # shortcut: o assistente que volta a agir num turno de sono depois do achado o tira da janela; se a mesa perder, contar só a aparição acordada
     asleep = any(isinstance(x, dict) and x.get("id") == "dormindo" for x in (c.character(pc_id) or {}).get("conditions") or [])
-    # shortcut: o achado do sono não volta como cue ao acordar (só o do turno anterior), o relato do despertar o cobre; se a mesa perder, guardar o turno do sono
     if not asleep and (found := [k for k in found if k not in (told.get("achado") or [])]):
         out.append({"cue": "achado", "who": found})
     if hint(c, prev, [pc_id]):

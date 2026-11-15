@@ -165,6 +165,13 @@ class SageVoiceTest(GiftBase):
         self.play(narrative="Ele se levanta.\n\nInforme: um dragão dorme selado dentro de você.")
         self.play(narrative="Ele desce a escada.")
 
+    def test_what_he_found_waits_for_his_next_word(self):
+        """DEV-20261114-02 (don_asura T000132→T000137): o achado do Veldora, com os turnos do Dev no meio, sumia do 🧠."""
+        self.play(knowledge_changes=[{"holder": "npc_patrono", "item": {"belief": "um dragão dorme selado dentro de Ana",
+                                                                        "about": [PC], "source": "deduced"}}])
+        self.play(intent={"type": "meta.config"}, narrative="Decisão da mesa.")
+        self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
+
     def test_he_speaks_of_the_world_not_the_sheet(self):
         """don_asura T000015–T000017: «não está ancorada», «não é esse marco» (SAGE_META)."""
         basis = [{"basis": "limite:pensamento", "what": "a evolução"}]

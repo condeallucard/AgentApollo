@@ -60,14 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DEV-20261114-02 · [DEV] O 🧠 não cobra a fala do Sábio sobre o Veldora na primeira cena
-
-2026-11-14 · `don_asura`, T000137 e T000138 · **Observado:** desde o T000132, o `agent_state/npc_grande_sabio.json`
-tem a intenção "contar ao Don, sem pedido, na primeira cena: no Estômago, preso pela Prisão Infinita, dorme o Veldora…"
-(o cartão do Fator Dragão no `gm/index.json` diz o mesmo). Nas duas primeiras cenas jogadas depois (T000137, T000138), o
-`turn new` só listou no 🧠 a Sugestão da agenda (conselho) e o apply passou sem a fala do Veldora; o Mestre não viu a
-intenção e o jogador cobrou ("não teve nenhuma atualização desde quando voltei"). **Esperado:** a intenção de primeira
-cena do Sábio vira cue do 🧠 (como a agenda) e o SAGE_SILENT a cobra, até a fala sair ou o Mestre gravar `sage_quiet`.
-Parece o limite anotado na leva 172 (o achado do sono não volta como cue ao acordar). **Suspeito:** `engine/grimoire.py#sage_cues`.
-O T000139 traz a fala à mão.

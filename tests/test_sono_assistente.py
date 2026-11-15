@@ -38,6 +38,14 @@ class SleepingBodyWorkingSageTest(GiftBase):
         self.assertIn("o cristal é isca de mana", beliefs)
         self.assertNotIn("o cristal é isca de mana", [i["belief"] for i in self.knowledge(PC)])
 
+    def test_what_he_found_asleep_is_said_on_waking(self):
+        """Leva 173 (DEV-20261114-02): o achado do sono esperava só o turno seguinte e sumia; agora espera a próxima fala."""
+        self.play(**self.work([SAGE]))
+        self.play(narrative="O corpo dorme.")
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "remove", PCF, "conditions[id=dormindo]", reason="retcon:teste")])
+        self.assert_refused("SAGE_SILENT", narrative="Ele se levanta.")
+        self.play(narrative="Ele se levanta.\n\nInforme: o cristal é isca de mana.")
+
     def test_the_sleeper_does_not_act_or_see(self):
         self.assert_refused("ASLEEP_ACTS", **self.work([SAGE], witnesses=[PC]))
         self.assert_refused("ASLEEP_ACTS", **self.work([SAGE, PC]))
