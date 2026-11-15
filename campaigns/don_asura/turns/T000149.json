@@ -1,0 +1,79 @@
+{
+  "turn": "T000149",
+  "session": "S0002",
+  "base_revision": 142,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1020
+  },
+  "player_input": "OOC: o nome Tempest deu ao Rimuru o poder maior; que entre também no Don, cobrado depois do clear",
+  "intent": {
+    "type": "meta.ooc",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC do jogador depois do T000148: na obra, o nome Tempest dividido com o Veldora deu ao Rimuru o poder maior (a Proteção do Dragão da Tempestade); o jogador quer que entre também no Don, cobrado depois do clear"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Decisão do jogador gravada como pendência na memória persistente; a entrega é o próximo turno de jogo, com o cânone pesquisado",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Pendente, decisão do jogador (OOC depois do T000148): o nome Tempest, dividido com o Veldora, dá ao Don o que deu ao Rimuru na obra, a Proteção do Dragão da Tempestade (Storm Dragon Divine Protection, Tensei Shitara Slime vol. 1). Entregar no próximo turno de jogo: pesquisar o cânone (o que a proteção faz e o que mais o nome deu), gravar o traço em pc_don com source nome:npc_veldora, a Voz do Mundo anuncia (TR0001), e o Sábio explica com Informe",
+        "importance": 8,
+        "related": [
+          "npc_veldora",
+          "pc_don"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.",
+      "Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.",
+      "Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.",
+      "— Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "OOC: gravado. O nome Tempest entra no Don como entrou no Rimuru, com a Proteção do Dragão da Tempestade, e a entrega é o próximo turno de jogo. O menu do T000148 segue em aberto.\n\n1. Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.\n2. Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.\n3. Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.\n4. — Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe.\n5. Outra ação (descreva)",
+  "revision_after": 143,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1020,
+    "label": "K450 Primavera 10, 17:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0009"
+    ]
+  },
+  "applied_at": "2026-11-15T05:05:28+00:00",
+  "seal": "80c1854f8754c7066b30d16f43ee3146c2bb8527861f54ec0e1a77650947b8ed"
+}

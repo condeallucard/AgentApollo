@@ -411,6 +411,48 @@
         "loc_ars",
         "loc_terras_bluewolf"
       ]
+    },
+    {
+      "id": "R0010",
+      "about_event": "E000227",
+      "about": [
+        "npc_gustav"
+      ],
+      "statement": "Na copa do palácio: o Príncipe Gustav saiu do gabinete do rei com dois guardas e não sai mais da ala; tem guarda do rei na porta dele e na da Consorte Cassandra, e o padre gordo do Portão Velho foi levado ao bispado",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162009,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162010
+        },
+        {
+          "to": "loc_ars",
+          "day": 162010
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162011
+        },
+        {
+          "to": "loc_asura",
+          "day": 162013
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162024
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162010
+        },
+        {
+          "to": "loc_roa",
+          "day": 162011
+        }
+      ],
+      "delivered": []
     }
   ]
 }

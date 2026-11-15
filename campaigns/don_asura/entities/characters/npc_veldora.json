@@ -4,7 +4,7 @@
   "canon_ref": null,
   "status": "alive",
   "profile": {
-    "name": "Veldora",
+    "name": "Veldora Tempest",
     "aliases": [
       "Dragão da Tempestade"
     ],
@@ -25,7 +25,8 @@
       "selado dentro do Don até o Festival (rules/combat.json#conditions.selado); o mundo de MT não tem Dragões Verdadeiros: ele é exceção importada, como o Don",
       "as irmãs dele (Velzard, Velgrynd) ficam no mundo dele e não vêm a este: existem só na voz do Veldora (gm/raca_dragao.json#irmas)",
       "liberto, tem as duas formas: o homem do vaso e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11)"
-    ]
+    ],
+    "pc_decides": []
   },
   "stats": {
     "attributes": {

@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "pôr a ala em ordem para o príncipe e para quem ele levar"
+    "arrumar a cama do príncipe antes da noite",
+    "a porta do quarto trancada com ela dentro, depois da harpa"
   ],
-  "mood": "acordou o príncipe do jeito dela; vestiu-o ela mesma; o último botão aberto",
+  "mood": "ele disse sim à porta trancada; a camisa da manhã guardada",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
@@ -29,12 +30,12 @@
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Faz do jeito dela: o cheiro dele primeiro, a boca, depois por cima, calada para não acordar a Clara, dizendo o que guardou e que quer ficar trancada com ele; ao sino, põe a ala em ordem, veste o príncipe e entrega o que chegou",
+    "turn": "T000148",
+    "decision": "Ouve o sim e não fecha a gola: diz baixinho que a porta fica trancada e que arruma a cama antes, e volta a ser governanta diante do guarda",
     "uses_knowledge": [
-      "K0658"
+      "K0825"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000130"
+  "last_appearance_turn": "T000148"
 }

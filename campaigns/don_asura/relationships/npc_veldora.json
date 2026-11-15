@@ -3,13 +3,28 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
-      "attitude": "neutral",
+      "bond": 2,
+      "attitude": "friendly",
       "romance": false,
       "wants": "Que o menino em volta do selo fale com ele e não fuja",
       "wound": "",
       "last_scene": null,
-      "history": []
+      "history": [
+        {
+          "turn": "T000147",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "o Don disse o nome inteiro e falou com ele como amigo; o Veldora propôs dividir um nome"
+        },
+        {
+          "turn": "T000148",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o Don aceitou o nome dividido e deu o Tempest, da tempestade dele"
+        }
+      ]
     },
     {
       "to": "npc_grande_sabio",

@@ -1242,6 +1242,122 @@
         "day": 162009,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, à tarde, depois do pão de ervas, do cordeiro e do mel que a Dora manda do forno com bilhete, a Mila conta ao Don o que a criadagem diz: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, com as cartas dela pelo secretário; o padre Otto foi numa carruagem fechada ao bispado com o bispo e dois guardas da Coroa; e a guarda levou um homem de capa cinza da cocheira de baixo, pela escada de serviço, ao gabinete do rei",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000232",
+      "confidence": "high",
+      "id": "K0809",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dois lacaios de libré púrpura trazem à Ala do Herdeiro uma harpa de coluna enrolada em feltro e a deixam na sala, perto da janela, com um bilhete sem selo da Cordelia: À noite",
+      "about": [
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000233",
+      "confidence": "high",
+      "id": "K0813",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "No fim da tarde, um guarda do rei bate na porta da Ala do Herdeiro e diz, sem entrar, que Sua Majestade chama o herdeiro ao gabinete, agora",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K0818",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, ao meio-dia, a Mila tira ela mesma a camisa de treino do Don, leva-a ao rosto na frente dele e respira o suor da manhã de olhos fechados; diz que a camisa fica com ela e não vai à lavadeira; veste nele a limpa, com o decote dela um botão mais aberto, e diz baixinho que hoje à noite, depois do que ele tiver, se ele quiser, ela tranca a porta do quarto com ela dentro",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000235",
+      "confidence": "high",
+      "id": "K0822",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na copa: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, as cartas dela pelo secretário; o padre Otto levado ao bispado com dois guardas da Coroa; a guarda levou um homem de capa cinza da cocheira ao gabinete do rei",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "rumor",
+      "confidence": "high",
+      "id": "K0825",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao sair com o guarda do rei, o Don diz à Mila que tudo bem. Ela toca o botão aberto da gola e a pinta do pescoço sem fechar nada, e diz baixinho que então a porta fica trancada, e que arruma a cama antes; depois diz ao guarda, exata, que o príncipe vai",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K0827",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
     }
   ]
 }

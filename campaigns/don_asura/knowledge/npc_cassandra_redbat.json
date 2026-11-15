@@ -216,6 +216,46 @@
         "day": 162009,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita em público",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000228",
+      "confidence": "high",
+      "id": "K0802",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na galeria da Consorte, o Don passa devagar diante da porta da Cassandra, guardada pelo guarda do rei. Ela abre a própria porta e fica no batente; sorri e diz que a primavera é tempo de poda, que se corta o galho que cresceu torto e a raiz fica, a raiz sempre fica; fecha o leque de um golpe, manda lembranças ao rei e fecha a porta",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K0834",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
     }
   ]
 }

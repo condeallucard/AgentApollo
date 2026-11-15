@@ -1,0 +1,376 @@
+{
+  "turn": "T000148",
+  "session": "S0002",
+  "base_revision": 141,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1000
+  },
+  "player_input": "À Mila: tudo bem. Ao Veldora, por dentro: aceito, se o nome for Tempest, de Tempestade, a dele; é um nome bonito. Passar na frente de onde a Cassandra está, para ver se a vê ou se ela o vê, e ir ao rei.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Composto: o Don diz à Mila que tudo bem (a porta trancada à noite, depois da harpa); aceita, por dentro, dividir com o Veldora o nome Tempest, da tempestade dele; passa pela porta da Cassandra para vê-la ou ser visto, e vai ao gabinete do rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Mila: aceita, arruma a cama antes. Veldora: toma o nome, Veldora Tempest, e dá ao Don o mesmo, Don Asura Tempest (nome dividido entre iguais, não o Nomear de mestre: sem laço de lealdade nem custo). Cassandra: abre a própria porta, fala da poda e da raiz e fecha; o Sábio lê calma fria, sem mentira nem intenção hostil imediata. Gabinete: o rei conta a resposta do Gustav e deixa o criado de capa cinza para o herdeiro perguntar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve o sim e não fecha a gola: diz baixinho que a porta fica trancada e que arruma a cama antes, e volta a ser governanta diante do guarda",
+      "uses_knowledge": [
+        "K0825"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele disse sim à porta trancada; a camisa da manhã guardada",
+        "intentions": [
+          "arrumar a cama do príncipe antes da noite",
+          "a porta do quarto trancada com ela dentro, depois da harpa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Toma o nome Tempest com alegria de criança e o divide com o Don, Don Asura Tempest; agradece, sem jeito",
+      "uses_knowledge": [
+        "K0785"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "tem um nome dividido, o primeiro em trezentos anos: Veldora Tempest",
+        "intentions": [
+          "ser Veldora Tempest com o Don, irmão de nome",
+          "ler os volumes que o Don deixou",
+          "assistir pelos olhos do Don",
+          "analisar a Prisão Infinita junto com o Sábio"
+        ]
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve o corredor parar e abre ela mesma a porta: mostra-se inteira, sem carta e sem nada que sirva de prova, e diz ao herdeiro, em jardinagem, que o galho cortado não é a raiz; manda lembranças ao rei e fecha",
+      "uses_knowledge": [
+        "K0802"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "presa sem razão dita; mostrou ao herdeiro que não está quebrada e que o filho não é tudo",
+        "intentions": [
+          "que o rei saiba que o herdeiro passou e que ela não se curvou",
+          "achar a falha do herdeiro por outra mão, antes do verão",
+          "nenhuma carta que o secretário leia",
+          "uma mão de fora do palácio que não passe pela porta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Recebe o herdeiro, nota que a Consorte abriu a porta para ele, conta a resposta do Gustav e o confinamento, e deixa o criado de capa cinza para o herdeiro perguntar: quer o filho à direita, à vista, fazendo a pergunta",
+      "uses_knowledge": [
+        "K0796",
+        "K0806"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e inteiro; o criado no chão, o herdeiro ao lado",
+        "intentions": [
+          "ouvir o criado de capa cinza pela boca do herdeiro",
+          "a cadeira do Gustav vazia no conselho de amanhã",
+          "a Cassandra contida sem razão dita em público",
+          "manter o herdeiro à direita, à vista da corte, e o sangue da casa com a Coroa"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.name",
+      "value": "Veldora Tempest",
+      "reason": "nome dividido com o Don, que o deu: Tempest, da tempestade dele (T000148)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.pc_decides",
+      "value": [],
+      "reason": "o Don decidiu: o nome é Tempest (T000148)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "profile.aliases",
+      "value": "Don Asura Tempest",
+      "reason": "nome dividido com o Veldora, irmão de nome; por dentro, sem anúncio à corte (T000148)"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "set",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "o Don aceitou dividir com ele um nome, o que ele mais queria (bond_rules)"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000148",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o Don aceitou o nome dividido e deu o Tempest, da tempestade dele"
+      },
+      "reason": "revisão do vínculo pela cena"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000148",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele a deixou ficar no treino e pediu a harpa, a única coisa que ela quer sem o pai"
+      },
+      "reason": "revisão da atitude ao fechar a cena (ATTITUDE_STALE)"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000148",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho foi aos jardins, longe da porta, como ele pediu, e veio quando chamado"
+      },
+      "reason": "revisão da atitude ao fechar a cena (ATTITUDE_STALE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "gabinete do rei"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0025",
+        "day": 162009,
+        "description": "Depois da harpa, a Mila tranca a porta do quarto do Don com ela dentro, como ele aceitou",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_mila"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, ao sair com o guarda do rei, o Don diz à Mila que tudo bem. Ela toca o botão aberto da gola e a pinta do pescoço sem fechar nada, e diz baixinho que então a porta fica trancada, e que arruma a cama antes; depois diz ao guarda, exata, que o príncipe vai",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, o Don aceita dividir um nome com o Veldora se o nome for Tempest, da tempestade dele, e diz que é bonito. O Veldora fica calado, repete o nome baixo e explode de alegria: Veldora Tempest, e o Don, Don Asura Tempest, os dois, e ninguém tira. No fim agradece, pequeno e rouco: trezentos anos e ninguém tinha feito aquilo",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria da Consorte, o Don passa devagar diante da porta da Cassandra, guardada pelo guarda do rei. Ela abre a própria porta e fica no batente; sorri e diz que a primavera é tempo de poda, que se corta o galho que cresceu torto e a raiz fica, a raiz sempre fica; fecha o leque de um golpe, manda lembranças ao rei e fecha a porta",
+      "witnesses": [
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, com o criado de capa cinza do Gustav de joelhos e amarrado, o rei diz ao herdeiro que a Consorte abriu a porta para ele, e para ninguém mais o dia inteiro; conta que o Gustav disse que pôs o padre na estrada por pena, que o padre o procurou com medo, e que da carta não sabe; que o Gustav está na ala dele com guarda e a cadeira dele fica vazia no conselho de amanhã; e que ao criado não perguntou nada: esperou o herdeiro, e manda que ele pergunte",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 10, fim da tarde: o Don aceitou a porta trancada da Mila depois da harpa; deu ao Veldora o nome Tempest, que os dois dividem (Veldora Tempest, Don Asura Tempest); a Cassandra abriu a porta para ele e falou da poda e da raiz; no gabinete, o rei contou a meia verdade do Gustav e deixou o criado de capa cinza para o herdeiro perguntar.",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0008"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.",
+      "Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.",
+      "Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.",
+      "— Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro → galeria da Consorte → gabinete do rei · 🕰️ Dia 10 da primavera de K450, entardecer · 📅 A Cordelia toca harpa para o Don na Ala do Herdeiro, a sós (hoje, noite) · A Mila tranca a porta do quarto com o Don, depois da harpa (hoje, noite)\n\nO guarda espera do lado de fora, de costas para a porta aberta, como quem não ouve. A Mila ainda segura a maçaneta.\n\nO Don passa por ela e, no passo, sem parar:\n\n— Tudo bem, Mila.\n\nEla não responde logo. Os dedos largam a maçaneta e sobem ao botão aberto da gola, e não o fecham: tocam a pinta escura na base do pescoço, uma vez, e descem. O peito pesado sobe numa respiração só, funda, que estica a lã negra até o último botão.\n\n— Então a porta fica trancada, Alteza. — A voz desce o meio tom, e só ele ouve. — Eu arrumo a cama antes.\n\nE se vira para o guarda, de novo exata, a voz de governanta inteira de volta.\n\n— O príncipe vai.\n\nNo corredor, entre uma janela e outra, o Don fala para dentro.\n\n*Aceito, se o nome for Tempest. De Tempestade, a sua. É um nome bonito.*\n\nPor dentro, nada. Nenhuma folha virando. Um silêncio tão grande que parece o escuro inteiro parado para ouvir de novo.\n\nDepois, baixo, quase com medo de quebrar alguma coisa:\n\n*Tempest.*\n\nE de repente o escuro ronca, venta e troveja todo de uma vez.\n\n*TEMPEST! Kuhahaha! Veldora Tempest! Ouviu, alma nova? Veldora Tempest! Soa como um dragão que derruba montanha! E você é Don Asura Tempest, então! Os dois! Ninguém tira!* Ele ri até a risada perder o fôlego, e no fim a voz sai pequena, rouca, de quem nunca tinha dito aquilo a ninguém. *Obrigado, Don. Trezentos anos, e ninguém… Obrigado.*\n\n🤝 Veldora Tempest: afinidade → confiança · atitude: amigável\n\nA galeria da Consorte fica na ala oeste, um corredor comprido de tapetes vinho e retratos de mulheres da casa Redbat, todas ruivas, todas olhando para baixo. A luz baixa do fim da tarde entra pelas janelas de chumbo e corta o chão em losangos. Na porta do fundo, um guarda do rei de capa azul e prata fica mais reto quando vê quem vem, e um criado de libré Redbat que varria o tapete encosta na parede e para de respirar.\n\nO Don passa devagar, sem desviar e sem parar. A porta está fechada.\n\n🧠 Análise concluída: uma pessoa atrás da porta, a dois passos dela, de pé. Batimento calmo demais para quem ouviu passos; raiva fria e contida. Intenção imediata: ser vista, sem dizer nada que sirva.\n\nA maçaneta gira antes de ele passar.\n\nA Cassandra Redbat abre a própria porta, ela mesma, sem esperar criada, e fica no batente, dentro da linha que o guarda vigia. O vestido de seda vinho tem o decote quadrado bordado de granadas; as luvas negras chegam ao cotovelo, e o cabelo cor de sangue seco está preso alto nos pentes de ouro, sem um fio fora. Nada nela parece de quem passou a tarde presa. O leque negro de varetas de osso está aberto na mão, parado.\n\nEla sorri. O sorriso é bonito e chega aos olhos verdes estreitos, e é isso que dá medo nele.\n\n— Alteza. — A voz rouca, doce na superfície. — Passeando no fim da tarde. A primavera é tempo de poda, sabia? A gente corta o galho que cresceu torto. — Os olhos descem um instante para o tapete, sobem de novo. — E a raiz fica. A raiz sempre fica.\n\nO guarda do rei não se mexe. O criado na parede fecha os olhos.\n\nO leque se fecha de um golpe, estalo seco de osso na seda.\n\n— Dê lembranças ao seu pai.\n\nE a porta fecha, sem pressa, no rosto dele.\n\n🧠 Informe: nenhuma mentira dita; nenhuma intenção hostil imediata. Provável: ela quer que o rei saiba da passagem.\n\nO gabinete do rei está meio na sombra, as velas ainda apagadas e a janela grande cheia do laranja do fim da tarde. O rei Aldric está de pé atrás da mesa de carvalho, o sinete dos Asura no polegar. No chão, de joelhos, no mesmo lugar onde o Otto esteve de manhã, um homem de uns trinta anos, magro, de capa cinza ainda suja do feno da cocheira, as mãos amarradas na frente e a cabeça baixa. Dois guardas da Coroa estão na parede.\n\nO rei olha o filho entrar. Não pergunta onde ele estava: a ala inteira já sabe por onde ele veio.\n\n— A Consorte abriu a porta para você. — Não é pergunta. — Ela não abriu para ninguém o dia inteiro.\n\nEle dá a volta na mesa e fica do lado do filho, olhando o homem no chão.\n\n— Ao seu irmão eu fiz a pergunta. Quem pôs o padre na estrada. — A voz baixa e lenta, frase curta. — Ele disse que foi ele. Por pena. Que o padre o procurou com medo, e ele deu a carroça. Da carta, disse que não sabe.\n\nUma pausa. O homem no chão não levanta a cabeça.\n\n— Está na ala dele, com guarda meu. Amanhã a cadeira dele fica vazia no conselho, e a corte inteira vai ver.\n\nEntão o rei se vira para o Don, e os olhos âmbar dos Asura pesam nos dele.\n\n— Este aqui eu não perguntei nada. Esperei você.\n\nEle aponta o homem de capa cinza com dois dedos.\n\n— Pergunte.\n\n1. Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.\n2. Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.\n3. Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.\n4. — Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "sage_quiet": "o Erik usou diante do Don a base do Deus-Norte da escola, que o Don já tem no rank deus: nada a adquirir",
+  "theme_skip": {
+    "desire_price": "cena de corte, de corredor e de gabinete a caminho da pergunta do rei: um quadro de desejo com preço aqui só entraria forçado"
+  },
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 30 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 142,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1020,
+    "label": "K450 Primavera 10, 17:00"
+  },
+  "assigned": {
+    "events": [
+      "E000236",
+      "E000237",
+      "E000238",
+      "E000239"
+    ],
+    "knowledge": [
+      "K0826",
+      "K0827",
+      "K0828",
+      "K0829",
+      "K0830",
+      "K0831",
+      "K0832",
+      "K0833",
+      "K0834",
+      "K0835",
+      "K0836",
+      "K0837",
+      "K0838",
+      "K0839",
+      "K0840"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T04:21:20+00:00",
+  "seal": "21e38db3e5fbc997c463418cc0836fd90c770266a667a79c8545762c6ca491e3"
+}

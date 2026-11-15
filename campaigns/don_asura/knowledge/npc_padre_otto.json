@@ -192,6 +192,46 @@
         "day": 162009,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "No gabinete, o Gustav encontra o padre Otto de joelhos, com a confissão assinada pelo Otto e pelo bispo. O rei faz uma pergunta só: quem pôs o padre na estrada. O Gustav, sem rir desta vez, diz que foi ele, por pena: o padre o procurou com medo e ele lhe deu a carroça; da carta ao Templo, diz que não sabe. O rei mostra a gaveta e a fecha, e o confina sem sangue e sem dizer traição: guarda do rei na porta da ala dele, sem sair do palácio, a cadeira dele vazia no conselho de amanhã",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000227",
+      "confidence": "high",
+      "id": "K0800",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "O padre Otto sai numa carruagem fechada para o bispado, com o bispo Anselm e dois guardas da Coroa, que ficam na porta dele",
+      "about": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "source": "witnessed",
+      "event": "E000229",
+      "confidence": "high",
+      "id": "K0805",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
     }
   ]
 }

@@ -1,0 +1,733 @@
+{
+  "turn": "T000147",
+  "session": "S0002",
+  "base_revision": 140,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 505
+  },
+  "player_input": "Ao Veldora, por dentro: Don Asura é meu nome. Sobrenome estranho, né? À Cordelia: que pode ficar, sim, e que depois ele gostaria de ouvi-la tocar harpa para ele, já que provavelmente ela não a trouxe. Treinar com o Erik de onde pararam. No fim, deixar o tempo passar um pouco e o mundo girar.",
+  "intent": {
+    "type": "training.practice",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Composto: o Don diz ao Veldora, por dentro, o nome inteiro (Don Asura) e brinca com o sobrenome; diz à Cordelia que ela fica e que depois quer ouvi-la tocar harpa; treina o Erik de onde pararam (a defesa de ângulo); depois a tarde passa na Ala do Herdeiro e o mundo anda, até o rei mandar chamar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_erik_bluewolf",
+      "purpose": "",
+      "attribute": "AGI",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Erik tenta aparar de ângulo e devolver, na base do Deus-Norte, o golpe que o Don solta no ritmo de um espadachim avançado (rank C de guilda): o primo segura a mão um degrau acima do Erik",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 4,
+      "total": 6,
+      "margin": -9,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000098",
+      "provenance": "AGI 14 → mod +2 (ficha npc_erik_bluewolf) · rank espada=intermediario → +2 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Erik tenta aparar de ângulo e devolver, na base do Deus-Norte, o golpe que o Don solta no ritmo de um espadachim avançado (rank C de guilda): o primo segura a mão um degrau acima do Erik · escala: intermediario vs avancado → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Quando a guarda da Coroa procura, à tarde, o criado de capa cinza do Gustav, ele ainda está vivo e em Ars?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a Cassandra sabe desde o conselho que o rei sabe e quer o rei sem prova da mão dela; o criado que levou o Otto à estrada é essa prova; mas a guarda do rei sai no mesmo dia e o criado dorme no palácio, onde a Redbat tem menos mão do que na cidade",
+      "roll": 21,
+      "answer": "SIM",
+      "log_id": "D000099"
+    }
+  ],
+  "resolution": "Veldora: gosta do nome e, pelo traço dele, propõe dividir um nome com o Don, sem pressa (escolha do jogador). Cordelia: fica, manda buscar a harpa na casa do pai e marca a noite, na ala dele, a sós. Treino: 2,5 h; o Erik falha o terceiro golpe no ritmo C (6 vs 15) e consolida o de ontem. Fora de cena: o Gustav responde ao pai pela metade e é confinado; a Cassandra contida; o Otto ao bispado; o criado de capa cinza achado vivo (oráculo SIM) e levado ao gabinete; o bispo escreve ao Templo. Fim da tarde: o rei chama o Don.",
+  "npc_decisions": [
+    {
+      "npc": "npc_veldora",
+      "decision": "Gosta do nome do Don e diz por quê; depois, pelo que ele mesmo quer, propõe dividir com o Don um nome dos dois, como irmão de juramento, e não cobra a resposta: diz que espera",
+      "uses_knowledge": [
+        "K0745"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o menino disse o nome inteiro e não fugiu; ofereceu dividir um nome pela primeira vez em trezentos anos",
+        "intentions": [
+          "esperar o nome que o Don pensar para os dois",
+          "ler os volumes que o Don deixou",
+          "assistir pelos olhos do Don"
+        ],
+        "trajectory": {
+          "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
+          "evita": "ser temido ou deixado falando sozinho de novo",
+          "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
+        }
+      }
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Fica; manda ela mesma buscar a harpa na casa do pai e marca a noite, na ala dele, com ninguém mais ouvindo; serve água ao Don no intervalo, sem ensaio, e sai para cuidar da harpa",
+      "uses_knowledge": [
+        "K0682"
+      ],
+      "perceived": [
+        "@1",
+        "@2"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "pediu ela mesma uma coisa: tocar para ele, a sós; a harpa já foi para a ala dele",
+        "intentions": [
+          "tocar a harpa para o herdeiro à noite, na Ala do Herdeiro, sem mais ninguém ouvindo",
+          "descobrir o que ela mesma quer",
+          "não decepcionar o pai"
+        ]
+      }
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Treina até o sol a pino, perde o terceiro golpe no ritmo novo e firma o de ontem; ri da costela, diz que volta amanhã e, baixo, que jura diante da corte quando o primo disser o dia",
+      "uses_knowledge": [
+        "K0583"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "levou na costela no golpe rápido; a base de ontem ficou firme; o terceiro golpe é dele até o fim da semana",
+        "intentions": [
+          "voltar amanhã ao treino nos jardins em terraço",
+          "jurar diante da corte quando o primo disser o dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Com o padre no chão e a confissão na mesa, não mente o que o papel já diz: assume a carroça, por pena, e nega a carta ao Templo; não ri, não ensaia, e sai com os guardas sem pedir pela mãe",
+      "uses_knowledge": [
+        "K0709",
+        "K0719"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "confinado na ala, a gaveta mostrada e fechada; o pai não acreditou na metade que ele deu",
+        "intentions": [
+          "não dar ao pai a outra metade: a carta e o dinheiro da mãe",
+          "achar mão fora das paredes, sem a mãe",
+          "a cadeira do conselho de volta antes do verão"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Faz ao Gustav a pergunta única e o confina sem sangue; põe a Cassandra sob guarda; manda achar e ouve o criado de capa cinza; no fim da tarde, chama o herdeiro ao gabinete, como disse que chamaria",
+      "uses_knowledge": [
+        "K0763"
+      ],
+      "perceived": [
+        "@3",
+        "@4",
+        "@7"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e inteiro; o filho mais novo mentiu pela metade, o criado está diante dele",
+        "intentions": [
+          "contar ao herdeiro, no gabinete, a pergunta ao Gustav e o que o criado de capa cinza disser",
+          "a cadeira do Gustav vazia no conselho de amanhã",
+          "a Cassandra contida sem razão dita em público",
+          "manter o herdeiro à direita, à vista da corte, e o sangue da casa com a Coroa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Recebe o guarda da Coroa na porta sem uma palavra; não escreve carta nenhuma que o secretário possa ler",
+      "uses_knowledge": [
+        "K0654"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "presa na própria ala sem razão dita; o filho calado lá dentro; o criado de capa cinza escapou da mão dela",
+        "intentions": [
+          "achar a falha do herdeiro por outra mão, antes do verão",
+          "nenhuma carta que o secretário leia",
+          "uma mão de fora do palácio que não passe pela porta"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Leva o Otto ao bispado com a guarda da Coroa, escreve hoje ao Templo, e chama o Lenz e o Hubert diante dele",
+      "uses_knowledge": [
+        "K0764"
+      ],
+      "perceived": [
+        "@6",
+        "@8"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a resposta de Ars é dele e já foi ao Templo; a diocese comprada está diante dele",
+        "intentions": [
+          "ouvir o Lenz e o Hubert e saber quem mais comeu do dinheiro da Redbat",
+          "o padre Otto vivo sob a guarda da Igreja e da Coroa",
+          "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser"
+        ]
+      }
+    },
+    {
+      "npc": "npc_padre_otto",
+      "decision": "Vai preso ao bispado sem resistir, pedindo perdão ao bispo na carruagem",
+      "uses_knowledge": [
+        "K0765"
+      ],
+      "perceived": [
+        "@6"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "preso no bispado, com guarda da Coroa na porta; vivo, e com medo de que isso mude",
+        "intentions": [
+          "pedir perdão ao bispo",
+          "ficar longe do Príncipe Gustav"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Sem ordem, tira a camisa suada do treino do príncipe, respira o cheiro dele na frente dele e a guarda para si; veste-o, e oferece baixinho trancar a porta do quarto com ela dentro à noite, depois do que ele tiver, sem puxá-lo agora; depois diz, porque é o ofício dela vigiar a casa, o que a criadagem fala nos corredores, e abre a porta ao guarda do rei",
+      "uses_knowledge": [
+        "K0825"
+      ],
+      "perceived": [
+        "@9",
+        "@11",
+        "@12"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a camisa da manhã guardada; ofereceu a porta trancada à noite e espera ele dizer",
+        "intentions": [
+          "a ala em ordem para o príncipe e para quem ele levar",
+          "a porta do quarto trancada com ela dentro, hoje à noite, se ele quiser"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.pc_interest",
+      "value": "nota",
+      "reason": "dado do interesse pelo PC (D000097; rules/social.json#npc_interest)"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "set",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "o Don disse o nome inteiro e brincou com ele; o primeiro em trezentos anos que fala com ele sem fugir, e lhe deu livros"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "set",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "cena de vulnerabilidade: contou que não tem sobrenome e propôs dividir um nome com o Don (bond_rules)"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000147",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "o Don disse o nome inteiro e falou com ele como amigo; o Veldora propôs dividir um nome"
+      },
+      "reason": "revisão da atitude e do vínculo pela cena"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.pc_decides",
+      "value": [
+        "o nome que o Veldora quer dividir com o Don, como irmãos de juramento: se o Don aceita e qual nome, é ele quem escolhe (T000147)"
+      ],
+      "reason": "o mundo entrega ao PC: a escolha fica com ele"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "training.espada.hours",
+      "value": 2.5,
+      "reason": "treino de 2,5 h com o primo na defesa de ângulo do Deus-Norte (T000147)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_padre_otto.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "preso no bispado de Ars, com guarda da Coroa na porta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "a tarde na Ala do Herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0024",
+        "day": 162009,
+        "description": "A Cordelia toca harpa para o Don na Ala do Herdeiro, a sós, com a harpa que mandou buscar na casa do pai",
+        "status": "pending",
+        "event": {
+          "type": "npc_offscreen",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_cordelia_purplebull"
+          ],
+          "importance": 4
+        },
+        "at": "noite",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na copa: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, as cartas dela pelo secretário; o padre Otto levado ao bispado com dois guardas da Coroa; a guarda levou um homem de capa cinza da cocheira ao gabinete do rei",
+        "about": [
+          "npc_gustav"
+        ],
+        "source": "rumor",
+        "confidence": "high"
+      },
+      "label": "copa_mila"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Quando a guarda da Coroa procura, à tarde, o criado de capa cinza do Gustav, ele ainda está vivo e em Ars? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Na copa do palácio: o Príncipe Gustav saiu do gabinete do rei com dois guardas e não sai mais da ala; tem guarda do rei na porta dele e na da Consorte Cassandra, e o padre gordo do Portão Velho foi levado ao bispado",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_gustav"
+      ],
+      "accurate": true,
+      "about_event": "@4"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Por dentro, o Don diz ao Veldora que o nome dele é Don Asura e pergunta se o sobrenome não é estranho. O Veldora ri: estranho nada; nas histórias que o Don lhe deu, Asura é nome de quem briga com os deuses e não pede desculpa. Depois, mais baixo e sem jeito, conta que não tem sobrenome, que no mundo dele quem gosta de alguém divide um nome com ele, como irmão de juramento, e pede que o Don pense num nome para os dois, sem pressa: ele é ótimo em esperar",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Nos jardins em terraço, o Don diz à Cordelia que ela fica e que depois quer ouvi-la tocar harpa, e imagina que ela não a trouxe. Ela diz que a harpa está na casa do pai, na cidade, que manda buscar e chega antes do fim da tarde, e pergunta, rápido e baixo, se pode ser à noite, na ala dele, com ninguém mais ouvindo. Sem esperar, manda um pajem correr à cidade, depois senta na mureta e assiste; num intervalo, serve água ao Don sem dizer nada",
+      "witnesses": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "training",
+      "summary": "Nos jardins em terraço, o Don treina o Erik por duas horas e meia na defesa de ângulo do Deus-Norte da escola, sem a Finta do Céu: o terceiro golpe sai um degrau acima do Erik, e ele falha, vai buscar o golpe com o peso no pé da frente e leva a espada de madeira nas costelas. O Don mostra a falha: o peso fica atrás até o golpe chegar. No fim, no ritmo de ontem, o Erik segura o terceiro golpe três vezes seguidas; no ritmo novo, nenhuma. O Erik diz que volta amanhã e que jura diante da corte quando o primo disser o dia",
+      "witnesses": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "world",
+      "summary": "Ao fim do conselho, o guarda do rei chama o Príncipe Gustav ao gabinete, sozinho",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0019",
+      "importance": 6
+    },
+    {
+      "type": "world",
+      "summary": "No gabinete, o Gustav encontra o padre Otto de joelhos, com a confissão assinada pelo Otto e pelo bispo. O rei faz uma pergunta só: quem pôs o padre na estrada. O Gustav, sem rir desta vez, diz que foi ele, por pena: o padre o procurou com medo e ele lhe deu a carroça; da carta ao Templo, diz que não sabe. O rei mostra a gaveta e a fecha, e o confina sem sangue e sem dizer traição: guarda do rei na porta da ala dele, sem sair do palácio, a cadeira dele vazia no conselho de amanhã",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_padre_otto",
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0020",
+      "importance": 8
+    },
+    {
+      "type": "world",
+      "summary": "O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita em público",
+      "witnesses": [
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0023",
+      "importance": 7
+    },
+    {
+      "type": "world",
+      "summary": "O padre Otto sai numa carruagem fechada para o bispado, com o bispo Anselm e dois guardas da Coroa, que ficam na porta dele",
+      "witnesses": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "actors": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "fulfills": "SCH0021",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "À tarde, a guarda da Coroa acha vivo, na cocheira de baixo do palácio, o criado de capa cinza do Gustav, e o leva pela escada de serviço ao gabinete do rei",
+      "witnesses": [
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0022",
+      "importance": 5
+    },
+    {
+      "type": "faction",
+      "summary": "No bispado, com a palavra do rei, o bispo Anselm escreve ao Templo que a Voz fala do herdeiro e não pelo herdeiro, e que o chamado de Ars foi comprado; manda vigiar e chama diante dele os padres Lenz e Hubert, da metade da Igreja que queria o inquisidor",
+      "witnesses": [
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "fulfills": "SCH0015",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, à tarde, depois do pão de ervas, do cordeiro e do mel que a Dora manda do forno com bilhete, a Mila conta ao Don o que a criadagem diz: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, com as cartas dela pelo secretário; o padre Otto foi numa carruagem fechada ao bispado com o bispo e dois guardas da Coroa; e a guarda levou um homem de capa cinza da cocheira de baixo, pela escada de serviço, ao gabinete do rei",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Dois lacaios de libré púrpura trazem à Ala do Herdeiro uma harpa de coluna enrolada em feltro e a deixam na sala, perto da janela, com um bilhete sem selo da Cordelia: À noite",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde, um guarda do rei bate na porta da Ala do Herdeiro e diz, sem entrar, que Sua Majestade chama o herdeiro ao gabinete, agora",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, ao meio-dia, a Mila tira ela mesma a camisa de treino do Don, leva-a ao rosto na frente dele e respira o suor da manhã de olhos fechados; diz que a camisa fica com ela e não vai à lavadeira; veste nele a limpa, com o decote dela um botão mais aberto, e diz baixinho que hoje à noite, depois do que ele tiver, se ele quiser, ela tranca a porta do quarto com ela dentro",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Dia 10: o Don disse ao Veldora o nome inteiro e o dragão propôs dividir um nome; a Cordelia mandou buscar a harpa e marcou a noite na ala dele; o Erik falhou o terceiro golpe rápido e firmou o de ontem, e repetiu que jura quando o primo disser o dia. À tarde: Gustav confinado depois da meia verdade, Cassandra sob guarda, Otto no bispado, o criado de capa cinza vivo no gabinete. Fim da tarde, o rei chama o Don.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Pendente: o Veldora quer dividir um nome com o Don, como irmãos de juramento (o traço dele); o Don escolhe se aceita e qual nome, sem prazo",
+        "importance": 6,
+        "related": [
+          "npc_veldora"
+        ]
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 495
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir ao gabinete do rei agora, como o pai chama.",
+      "Passar antes pela porta do Gustav, onde está o guarda do rei, e olhar o irmão na cara antes de ouvir o pai.",
+      "Subir antes à porta da Cassandra, mandar o guarda abrir e dizer à madrasta, na cara, que o criado de capa cinza do Gustav está vivo e no gabinete do rei.",
+      "Responder ao Veldora, por dentro, sobre o nome que ele quer dividir.",
+      "— Hoje à noite, depois da harpa, a porta fica trancada, Mila. Com você dentro."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, jardins em terraço → Ala do Herdeiro · 🕰️ Dia 10 da primavera de K450, manhã até a tarde · 📅 A Cordelia toca harpa para o Don na Ala do Herdeiro, a sós (hoje, noite)\n\nA espada de treino gira uma vez sobre o buxo e para na mão do Don pelo cabo, sem ele olhar para ela. O sol da manhã já passou da mureta e esquenta o cascalho claro do patamar de baixo; lá embaixo, Ars faz o barulho dela, carroça, sino de capela, um cachorro que não para de latir no Portão Velho.\n\nPor dentro, antes do primeiro passo, o Don responde à pergunta que o dragão nunca fez.\n\n*Don Asura é meu nome. Sobrenome estranho, né?*\n\nO barulho de folhas viradas para de uma vez.\n\n*Asura?* E logo a gargalhada, larga, trovejando no escuro onde não existe lugar. *Kuhahaha! Estranho nada! Nos seus livros é nome de quem briga com os deuses e não pede desculpa! Nome bom, alma nova. Nome de quem morde!*\n\nDepois a voz desce. Fica mais baixa, quase sem jeito, como quem pisa num chão que não conhece.\n\n*Eu não tenho um. É Veldora e só. Dragão não precisa de sobrenome, ninguém nunca…* Ele para. Recomeça. *Escuta, Don. Lá no meu mundo, quando a gente gosta de alguém, divide um nome com ele. Um nome dos dois. Como irmão de juramento.*\n\nUm silêncio curto, e a voz volta a subir, alta demais, depressa.\n\n*Pensa num pra nós! Não precisa ser agora! Eu sou ótimo em esperar. Trezentos anos de prática! Kuhahaha!*\n\nE a página volta a virar, rápido, de quem não quer ficar esperando a resposta de olhos parados nela.\n\n🤝 Veldora: afinidade → confiança · atitude: neutra → amigável\n\nO Don vira o rosto para o último degrau do terraço, onde a Cordelia ainda está parada com a fita solta na mão.\n\n— Fica, Cordelia. E depois eu queria ouvir você tocar harpa para mim. Imagino que não trouxe ela para cá.\n\nEla pisca. O sorriso ensaiado começa a subir pelo lado esquerdo e desiste no meio.\n\n— Não trouxe, Alteza. Está na casa do meu pai, na cidade. — Os dedos enrolam a fita no indicador, desenrolam. — Mando buscar agora. Chega antes do fim da tarde.\n\nEla desce o último degrau, e a seda lilás arrasta no cascalho.\n\n— À noite, então? Na sua ala? — Sai rápido e baixo. — Com ninguém mais ouvindo.\n\n💞 Cordelia: interesse pelo PC (vínculo 2, rola de novo · CAR 34 · provável 70%) · d100 65 → SIM → nota o PC: colore a conversa, sem lance\n\nNão espera a resposta inteira para agir. Sobe dois patamares com a saia na mão, acena para um pajem que passa com um cesto de lençóis no caminho de cima e fala com ele de perto, depressa, apontando a cidade. O menino larga o cesto num banco e sai correndo para o pátio das cocheiras. Ela volta, senta-se na mureta do patamar do meio, as mãos cruzadas no colo, e assiste.\n\nO Erik já está de pé na base, o peso no pé de trás, a espada na altura do quadril.\n\n— De onde paramos, primo. A defesa de ângulo.\n\n— Ontem você segurou o segundo golpe — diz o Don. — Hoje é o terceiro, e mais rápido.\n\nO primeiro e o segundo saem no ritmo de ontem, e o Erik apara os dois de ângulo, limpos, com a lâmina de madeira escorregando para fora como o primo ensinou. O terceiro sai no ritmo de um espadachim que já passou do meio da escola, um degrau acima do dele.\n\n🎲 AGI 1d20+4 = [2]+4 = 6 vs CD 15 → FALHA (margem -9)\n⚙️ AGI 14 → mod +2 · rank espada intermediário → +2 · CD 15 = ameaça C padrão: o Don solta o golpe um degrau acima do Erik\n\nO Erik vê o golpe vir e vai buscá-lo, em vez de esperar. O peso salta para o pé da frente antes da lâmina chegar, o ângulo fecha cedo, e a madeira do Don passa por baixo da dele e para com um estalo seco nas costelas do primo. O ar sai do Erik inteiro num ruído só. A espada dele sai rodando para o buxo, pela terceira vez em dois dias.\n\n🧠 Análise concluída: no golpe rápido, o peso dele vai ao pé da frente antes da lâmina chegar; o ângulo fecha cedo e a defesa vira ataque.\n\n— Ai. — O Erik se dobra, mão nas costelas, e já está rindo antes de endireitar. — Ai, ai. Essa eu nem vi sair.\n\n— Viu, sim. Foi buscar ela. — O Don aponta o pé da frente dele com a ponta da espada. — O peso fica atrás até ela chegar. Quem vai buscar o golpe já perdeu o ângulo.\n\n*Kuhahaha! O loirinho levou na costela!* E, mais baixo, sem a gargalhada: *Mas ele levanta. Gosto de quem levanta.*\n\nO Erik cata a espada no buxo e volta para a base.\n\nAs duas horas seguintes são isso. O Don volta ao ritmo de ontem e sobe um fio de cada vez, e o Erik perde o terceiro golpe de novo, e de novo, e de novo, a camisa colada nas costas largas, o cabelo loiro-prateado escuro de suor. Pela metade da manhã ele já não salta para a frente; tarde demais ainda, mas não salta. No fim, no ritmo de ontem, segura o terceiro golpe de ângulo três vezes seguidas e devolve o quarto, e o estalo da madeira na madeira sai limpo. No ritmo novo, nenhuma.\n\nNum dos intervalos, a Cordelia desce da mureta com a jarra de água que o pajem deixou no banco e serve um copo ao Don, sem dizer nada, sem o sorriso ensaiado, e volta para o lugar dela.\n\nQuando o sol bate em cima do terraço, o Erik planta a espada no cascalho e se apoia nela, respirando pela boca.\n\n— Amanhã de novo, primo. O terceiro é meu até o fim da semana. — O sorriso largo vem, torto de dor. Depois ele baixa a voz, coisa que quase nunca faz. — E quando você quiser, eu juro. Diante da corte inteira. É só dizer o dia.\n\nNa mureta, a Cordelia se levanta, faz a reverência curta e sobe as escadas para cuidar da harpa.\n\nA tarde passa na Ala do Herdeiro. A Dora manda do forno um pão de ervas ainda quente, carne assada de cordeiro e um pote de mel com um bilhete de letra grande: a cozinha fica acesa até tarde. Lá fora, o palácio está mais quieto do que deveria, e é a quietude de quem fala baixo de propósito.\n\nA Mila não espera ele pedir roupa limpa. Já está no quarto com uma camisa dobrada no braço quando ele entra do terraço, e é ela quem desfaz os laços da camisa de treino, um por um, devagar, os olhos verde-escuros parados nele sem piscar. Tira-a pelos ombros dele e não a joga no cesto. Leva-a ao rosto, ali na frente do Don, e respira fundo o suor da manhã no tecido, de olhos fechados, o peito pesado subindo tanto contra a lã negra que o botão do meio range na casa.\n\n— Esta fica comigo, Alteza. — A voz desce o meio tom que só desce com ele. — Não vai para a lavadeira.\n\nEla abre os olhos, dobra a camisa suada contra o próprio colo, por cima do decote que já está um botão mais aberto do que estava de manhã, e veste nele a limpa, alisando o pano no peito dele com a palma inteira.\n\nEla fecha o último botão dele, não o dela.\n\n— Hoje à noite, depois do que o senhor tiver, se quiser, eu tranco a porta do quarto. Comigo dentro.\n\nE volta às chaves e à bandeja, exata, como se não tivesse dito nada.\n\nNo meio da tarde, a Mila entra na sala com a bandeja e não a põe na mesa logo. Diz primeiro o que a criadagem diz nos corredores, baixo e claro, como ela diz as coisas da casa.\n\n— Alteza. Tem guarda do rei na porta do Príncipe Gustav desde o fim da manhã. Ele entrou no gabinete do rei sozinho, saiu com dois guardas, e não saiu mais da ala dele. — Ela pousa a bandeja. — Na porta da Consorte Cassandra também. Guarda do rei, e as cartas dela passam pelo secretário.\n\nEla ajeita o pote de mel que não precisava de ajeite.\n\n— O padre gordo saiu numa carruagem fechada para o bispado, com o bispo e dois guardas da Coroa. E a guarda tirou um homem de capa cinza da cocheira de baixo e levou pela escada de serviço, direto para o gabinete do rei.\n\n🔮 Quando a guarda da Coroa procura, à tarde, o criado de capa cinza do Gustav, ele ainda está vivo e em Ars? · incerto 50% · d100 21 → SIM\n\nPouco depois, dois lacaios de libré púrpura sobem a escada da ala com uma harpa de coluna enrolada em feltro, quase da altura de um homem, e a deixam encostada à parede da sala, perto da janela. Vem com um bilhete dobrado, sem selo, de letra pequena e apertada: À noite.\n\nO sol já está baixo e alaranjado nas janelas altas quando batem na porta da ala. A Mila abre. É um guarda do rei, de capa azul e prata, que não entra.\n\n— Sua Majestade chama Vossa Alteza ao gabinete. Agora.\n\nPor dentro, uma página para no meio.\n\n1. Ir ao gabinete do rei agora, como o pai chama.\n2. Passar antes pela porta do Gustav, onde está o guarda do rei, e olhar o irmão na cara antes de ouvir o pai.\n3. Subir antes à porta da Cassandra, mandar o guarda abrir e dizer à madrasta, na cara, que o criado de capa cinza do Gustav está vivo e no gabinete do rei.\n4. Responder ao Veldora, por dentro, sobre o nome que ele quer dividir.\n5. — Hoje à noite, depois da harpa, a porta fica trancada, Mila. Com você dentro.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 21 cenas narradas — quem a carrega: Ala do Herdeiro (loc_ala_herdeiro) «…stante vazia, copa e cozinha própria, quartos das criadas da ala no corredor de serviço; cheiro de cera nova e de lavanda nas roupas de cama…»; Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 141,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1000,
+    "label": "K450 Primavera 10, 16:40"
+  },
+  "assigned": {
+    "events": [
+      "E000223",
+      "E000224",
+      "E000225",
+      "E000226",
+      "E000227",
+      "E000228",
+      "E000229",
+      "E000230",
+      "E000231",
+      "E000232",
+      "E000233",
+      "E000234",
+      "E000235"
+    ],
+    "knowledge": [
+      "K0783",
+      "K0784",
+      "K0785",
+      "K0786",
+      "K0787",
+      "K0788",
+      "K0789",
+      "K0790",
+      "K0791",
+      "K0792",
+      "K0793",
+      "K0794",
+      "K0795",
+      "K0796",
+      "K0797",
+      "K0798",
+      "K0799",
+      "K0800",
+      "K0801",
+      "K0802",
+      "K0803",
+      "K0804",
+      "K0805",
+      "K0806",
+      "K0807",
+      "K0808",
+      "K0809",
+      "K0810",
+      "K0811",
+      "K0812",
+      "K0813",
+      "K0814",
+      "K0815",
+      "K0816",
+      "K0817",
+      "K0818",
+      "K0819",
+      "K0820",
+      "K0821",
+      "K0822",
+      "K0823",
+      "K0824",
+      "K0825"
+    ],
+    "facts": [
+      "F0054"
+    ],
+    "rumors": [
+      "R0010"
+    ],
+    "memory": [
+      "M0008"
+    ]
+  },
+  "applied_at": "2026-11-15T03:31:29+00:00",
+  "seal": "b1b22a87269d9e15da2f332d6907a7d91f41866032ad23234f4920fe161f95a6"
+}

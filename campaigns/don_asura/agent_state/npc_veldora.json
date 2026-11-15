@@ -16,19 +16,25 @@
   ],
   "plan": null,
   "intentions": [
+    "ser Veldora Tempest com o Don, irmão de nome",
     "ler os volumes que o Don deixou",
     "assistir pelos olhos do Don",
     "analisar a Prisão Infinita junto com o Sábio"
   ],
-  "mood": "tem livros, tem com quem falar e vê o mundo pelos olhos do Don",
+  "mood": "tem um nome dividido, o primeiro em trezentos anos: Veldora Tempest",
   "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Recebe os volumes, ri, agarra o primeiro e começa a ler sem largar, mas não tira os olhos do que o Don vê",
+    "turn": "T000148",
+    "decision": "Toma o nome Tempest com alegria de criança e o divide com o Don, Don Asura Tempest; agradece, sem jeito",
     "uses_knowledge": [
-      "K0678"
+      "K0785"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000146"
+  "last_appearance_turn": "T000148",
+  "trajectory": {
+    "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
+    "evita": "ser temido ou deixado falando sozinho de novo",
+    "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
+  }
 }

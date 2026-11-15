@@ -3143,6 +3143,435 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, o Don diz ao Veldora que o nome dele é Don Asura e pergunta se o sobrenome não é estranho. O Veldora ri: estranho nada; nas histórias que o Don lhe deu, Asura é nome de quem briga com os deuses e não pede desculpa. Depois, mais baixo e sem jeito, conta que não tem sobrenome, que no mundo dele quem gosta de alguém divide um nome com ele, como irmão de juramento, e pede que o Don pense num nome para os dois, sem pressa: ele é ótimo em esperar",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000223",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos jardins em terraço, o Don diz à Cordelia que ela fica e que depois quer ouvi-la tocar harpa, e imagina que ela não a trouxe. Ela diz que a harpa está na casa do pai, na cidade, que manda buscar e chega antes do fim da tarde, e pergunta, rápido e baixo, se pode ser à noite, na ala dele, com ninguém mais ouvindo. Sem esperar, manda um pajem correr à cidade, depois senta na mureta e assiste; num intervalo, serve água ao Don sem dizer nada",
+      "witnesses": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000224",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "training",
+      "summary": "Nos jardins em terraço, o Don treina o Erik por duas horas e meia na defesa de ângulo do Deus-Norte da escola, sem a Finta do Céu: o terceiro golpe sai um degrau acima do Erik, e ele falha, vai buscar o golpe com o peso no pé da frente e leva a espada de madeira nas costelas. O Don mostra a falha: o peso fica atrás até o golpe chegar. No fim, no ritmo de ontem, o Erik segura o terceiro golpe três vezes seguidas; no ritmo novo, nenhuma. O Erik diz que volta amanhã e que jura diante da corte quando o primo disser o dia",
+      "witnesses": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_cordelia_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000225",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Ao fim do conselho, o guarda do rei chama o Príncipe Gustav ao gabinete, sozinho",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0019",
+      "importance": 6,
+      "id": "E000226",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No gabinete, o Gustav encontra o padre Otto de joelhos, com a confissão assinada pelo Otto e pelo bispo. O rei faz uma pergunta só: quem pôs o padre na estrada. O Gustav, sem rir desta vez, diz que foi ele, por pena: o padre o procurou com medo e ele lhe deu a carroça; da carta ao Templo, diz que não sabe. O rei mostra a gaveta e a fecha, e o confina sem sangue e sem dizer traição: guarda do rei na porta da ala dele, sem sair do palácio, a cadeira dele vazia no conselho de amanhã",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_padre_otto",
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0020",
+      "importance": 8,
+      "id": "E000227",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita em público",
+      "witnesses": [
+        "npc_cassandra_redbat"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0023",
+      "importance": 7,
+      "id": "E000228",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "O padre Otto sai numa carruagem fechada para o bispado, com o bispo Anselm e dois guardas da Coroa, que ficam na porta dele",
+      "witnesses": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "actors": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "fulfills": "SCH0021",
+      "importance": 5,
+      "id": "E000229",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "À tarde, a guarda da Coroa acha vivo, na cocheira de baixo do palácio, o criado de capa cinza do Gustav, e o leva pela escada de serviço ao gabinete do rei",
+      "witnesses": [
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0022",
+      "importance": 5,
+      "id": "E000230",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "No bispado, com a palavra do rei, o bispo Anselm escreve ao Templo que a Voz fala do herdeiro e não pelo herdeiro, e que o chamado de Ars foi comprado; manda vigiar e chama diante dele os padres Lenz e Hubert, da metade da Igreja que queria o inquisidor",
+      "witnesses": [
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "fulfills": "SCH0015",
+      "importance": 5,
+      "id": "E000231",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, à tarde, depois do pão de ervas, do cordeiro e do mel que a Dora manda do forno com bilhete, a Mila conta ao Don o que a criadagem diz: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, com as cartas dela pelo secretário; o padre Otto foi numa carruagem fechada ao bispado com o bispo e dois guardas da Coroa; e a guarda levou um homem de capa cinza da cocheira de baixo, pela escada de serviço, ao gabinete do rei",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000232",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Dois lacaios de libré púrpura trazem à Ala do Herdeiro uma harpa de coluna enrolada em feltro e a deixam na sala, perto da janela, com um bilhete sem selo da Cordelia: À noite",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000233",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No fim da tarde, um guarda do rei bate na porta da Ala do Herdeiro e diz, sem entrar, que Sua Majestade chama o herdeiro ao gabinete, agora",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000234",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, ao meio-dia, a Mila tira ela mesma a camisa de treino do Don, leva-a ao rosto na frente dele e respira o suor da manhã de olhos fechados; diz que a camisa fica com ela e não vai à lavadeira; veste nele a limpa, com o decote dela um botão mais aberto, e diz baixinho que hoje à noite, depois do que ele tiver, se ele quiser, ela tranca a porta do quarto com ela dentro",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000235",
+      "turn": "T000147",
+      "day": 162009,
+      "minute": 1000,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, ao sair com o guarda do rei, o Don diz à Mila que tudo bem. Ela toca o botão aberto da gola e a pinta do pescoço sem fechar nada, e diz baixinho que então a porta fica trancada, e que arruma a cama antes; depois diz ao guarda, exata, que o príncipe vai",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000236",
+      "turn": "T000148",
+      "day": 162009,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Por dentro, o Don aceita dividir um nome com o Veldora se o nome for Tempest, da tempestade dele, e diz que é bonito. O Veldora fica calado, repete o nome baixo e explode de alegria: Veldora Tempest, e o Don, Don Asura Tempest, os dois, e ninguém tira. No fim agradece, pequeno e rouco: trezentos anos e ninguém tinha feito aquilo",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000237",
+      "turn": "T000148",
+      "day": 162009,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria da Consorte, o Don passa devagar diante da porta da Cassandra, guardada pelo guarda do rei. Ela abre a própria porta e fica no batente; sorri e diz que a primavera é tempo de poda, que se corta o galho que cresceu torto e a raiz fica, a raiz sempre fica; fecha o leque de um golpe, manda lembranças ao rei e fecha a porta",
+      "witnesses": [
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000238",
+      "turn": "T000148",
+      "day": 162009,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, com o criado de capa cinza do Gustav de joelhos e amarrado, o rei diz ao herdeiro que a Consorte abriu a porta para ele, e para ninguém mais o dia inteiro; conta que o Gustav disse que pôs o padre na estrada por pena, que o padre o procurou com medo, e que da carta não sabe; que o Gustav está na ala dele com guarda e a cadeira dele fica vazia no conselho de amanhã; e que ao criado não perguntou nada: esperou o herdeiro, e manda que ele pergunte",
+      "witnesses": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000239",
+      "turn": "T000148",
+      "day": 162009,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

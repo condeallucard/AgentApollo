@@ -233,6 +233,46 @@
         "day": 162009,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don diz à Cordelia que ela fica e que depois quer ouvi-la tocar harpa, e imagina que ela não a trouxe. Ela diz que a harpa está na casa do pai, na cidade, que manda buscar e chega antes do fim da tarde, e pergunta, rápido e baixo, se pode ser à noite, na ala dele, com ninguém mais ouvindo. Sem esperar, manda um pajem correr à cidade, depois senta na mureta e assiste; num intervalo, serve água ao Don sem dizer nada",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000224",
+      "confidence": "high",
+      "id": "K0788",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don treina o Erik por duas horas e meia na defesa de ângulo do Deus-Norte da escola, sem a Finta do Céu: o terceiro golpe sai um degrau acima do Erik, e ele falha, vai buscar o golpe com o peso no pé da frente e leva a espada de madeira nas costelas. O Don mostra a falha: o peso fica atrás até o golpe chegar. No fim, no ritmo de ontem, o Erik segura o terceiro golpe três vezes seguidas; no ritmo novo, nenhuma. O Erik diz que volta amanhã e que jura diante da corte quando o primo disser o dia",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K0792",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
     }
   ]
 }

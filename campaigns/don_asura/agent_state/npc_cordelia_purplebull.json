@@ -16,11 +16,11 @@
   ],
   "plan": null,
   "intentions": [
-    "levar o herdeiro aos jardins em terraço",
+    "tocar a harpa para o herdeiro à noite, na Ala do Herdeiro, sem mais ninguém ouvindo",
     "descobrir o que ela mesma quer",
     "não decepcionar o pai"
   ],
-  "mood": "ele perguntou de novo; ela disse a harpa em voz alta pela primeira vez",
+  "mood": "pediu ela mesma uma coisa: tocar para ele, a sós; a harpa já foi para a ala dele",
   "trajectory": {
     "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
@@ -28,14 +28,14 @@
   },
   "wants_checked": 162009,
   "last_decision": {
-    "turn": "T000146",
-    "decision": "Para na entrada do terraço e, sem ensaio, pergunta rápido e baixo se pode ficar olhando",
+    "turn": "T000147",
+    "decision": "Fica; manda ela mesma buscar a harpa na casa do pai e marca a noite, na ala dele, com ninguém mais ouvindo; serve água ao Don no intervalo, sem ensaio, e sai para cuidar da harpa",
     "uses_knowledge": [
       "K0682"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000146",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000147",
   "next_initiative": {
     "day": 162012
   }

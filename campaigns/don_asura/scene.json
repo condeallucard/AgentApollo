@@ -1,31 +1,30 @@
 {
   "location": "loc_palacio_de_prata",
-  "time_label": "manhã do dia 10",
+  "time_label": "tarde do dia 10",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_cordelia_purplebull",
-    "npc_erik_bluewolf"
+    "npc_rei_aldric"
   ],
-  "situation": "O rei olha o padre de cima, depois o filho, e não diz nada: espera. O bispo também espera, mas olha só para o Otto, e o Otto sente esse olhar na nuca como quem sente sol.",
+  "situation": "Ele aponta o homem de capa cinza com dois dedos.",
   "recent": [
-    "O Don diz ao bispo que depois quer conhecer os padres que acendem vela para ele e oferece a verdade sobre a Voz em troca de saber quem pôs a pena na mão do padre Otto; oferece buscar o Otto ele mesmo, e com o sim vai num estalo à capela do Portão Velho",
-    "O Don diz por dentro ao Veldora: E aí, amigão; alcança a carroça na estrada do norte, traz o padre Otto pela palavra do bispo e volta ao gabinete do rei para a audiência",
     "O Don pergunta ao padre Otto, com a presença dele apertando, quem pôs a pena na mão dele; por dentro, se apresenta ao Veldora, abre a ele os próprios olhos e o apresenta ao Grande Sábio",
     "Por dentro, o Don diz ao Veldora que é assistir e deixa com ele, pelo Sábio, as histórias da memória dele em volumes; ao bispo, responde que a Voz falou quando ele nasceu e quando matou o dragão, que não é ele quem fala nem ele é dela, e que além disso seria só teoria",
-    "O Don pede ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; com o sim, pede à Cordelia, que o esperava no corredor, que o leve, e pergunta o que ela mesma quer"
+    "O Don pede ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; com o sim, pede à Cordelia, que o esperava no corredor, que o leve, e pergunta o que ela mesma quer",
+    "Dia 10: o Don disse ao Veldora o nome inteiro e o dragão propôs dividir um nome; a Cordelia mandou buscar a harpa e marcou a noite na ala dele; o Erik falhou o terceiro golpe rápido e firmou o de ontem, e repetiu que jura quando o primo disser o dia. À tarde: Gustav confinado depois da meia verdade, Cassandra sob guarda, Otto no bispado, o criado de capa cinza vivo no gabinete. Fim da tarde, o rei chama o Don.",
+    "Dia 10, fim da tarde: o Don aceitou a porta trancada da Mila depois da harpa; deu ao Veldora o nome Tempest, que os dois dividem (Veldora Tempest, Don Asura Tempest); a Cassandra abriu a porta para ele e falou da poda e da raiz; no gabinete, o rei contou a meia verdade do Gustav e deixou o criado de capa cinza para o herdeiro perguntar."
   ],
-  "last_image": "Por dentro, uma página para de virar.",
+  "last_image": "Ele aponta o homem de capa cinza com dois dedos.",
   "pending_menu": {
     "options": [
-      "Pegar a espada de treino no ar e começar com o Erik pela base do Deus-Norte, do ponto onde pararam.",
-      "— Fica, Cordelia. E depois do treino você toca a harpa para mim.",
-      "Treinar o Erik a sério, com a pressão de mana, para ver o que ele aguenta quando o primo não segura a mão.",
-      "Perguntar ao Veldora, por dentro, o que um Dragão da Tempestade acha da espada do Erik."
+      "Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.",
+      "Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.",
+      "Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.",
+      "— Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000146"
+    "served_turn": "T000149"
   },
   "pending_question": null,
-  "updated_turn": "T000146"
+  "updated_turn": "T000149"
 }

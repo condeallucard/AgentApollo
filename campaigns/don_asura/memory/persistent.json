@@ -143,6 +143,49 @@
       ],
       "created_turn": "T000110",
       "resolved_turn": null
+    },
+    {
+      "id": "M0008",
+      "kind": "decision",
+      "text": "Pendente: o Veldora quer dividir um nome com o Don, como irmãos de juramento (o traço dele); o Don escolhe se aceita e qual nome, sem prazo",
+      "importance": 6,
+      "status": "resolved",
+      "related": [
+        "npc_veldora"
+      ],
+      "tags": [],
+      "events": [
+        "E000223",
+        "E000224",
+        "E000225",
+        "E000226",
+        "E000227",
+        "E000228",
+        "E000229",
+        "E000230",
+        "E000231",
+        "E000232",
+        "E000233",
+        "E000234",
+        "E000235"
+      ],
+      "created_turn": "T000147",
+      "resolved_turn": "T000148"
+    },
+    {
+      "id": "M0009",
+      "kind": "decision",
+      "text": "Pendente, decisão do jogador (OOC depois do T000148): o nome Tempest, dividido com o Veldora, dá ao Don o que deu ao Rimuru na obra, a Proteção do Dragão da Tempestade (Storm Dragon Divine Protection, Tensei Shitara Slime vol. 1). Entregar no próximo turno de jogo: pesquisar o cânone (o que a proteção faz e o que mais o nome deu), gravar o traço em pc_don com source nome:npc_veldora, a Voz do Mundo anuncia (TR0001), e o Sábio explica com Informe",
+      "importance": 8,
+      "status": "open",
+      "related": [
+        "npc_veldora",
+        "pc_don"
+      ],
+      "tags": [],
+      "events": [],
+      "created_turn": "T000149",
+      "resolved_turn": null
     }
   ]
 }

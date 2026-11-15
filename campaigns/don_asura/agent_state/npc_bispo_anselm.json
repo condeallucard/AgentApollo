@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "escrever hoje ao Templo: a Voz fala do herdeiro, não pelo herdeiro; o chamado de Ars foi comprado",
-    "o padre Otto preso ao bispado, sob a guarda da Igreja",
-    "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser",
-    "o Lenz e o Hubert diante dele, hoje"
+    "ouvir o Lenz e o Hubert e saber quem mais comeu do dinheiro da Redbat",
+    "o padre Otto vivo sob a guarda da Igreja e da Coroa",
+    "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser"
   ],
-  "mood": "a resposta é dele; a raiva da diocese comprada fica fria",
-  "next_initiative": null,
+  "mood": "a resposta de Ars é dele e já foi ao Templo; a diocese comprada está diante dele",
+  "next_initiative": {
+    "day": 162012
+  },
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Admira a resposta direta, com o limite dito: aceita como a resposta de Ars sobre a Voz (fala do herdeiro, não pelo herdeiro; sem heresia a julgar) e a escreve hoje ao Templo com o chamado comprado; oferece mandar à Ala os padres das velas; pede ao rei o Otto, preso ao bispado sob a guarda da Igreja",
+    "turn": "T000147",
+    "decision": "Leva o Otto ao bispado com a guarda da Coroa, escreve hoje ao Templo, e chama o Lenz e o Hubert diante dele",
     "uses_knowledge": [
-      "K0708",
-      "K0694"
+      "K0764"
     ]
   },
   "reflections": [],

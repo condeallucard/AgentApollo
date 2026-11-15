@@ -788,6 +788,19 @@
         "day": 162009,
         "by": "event"
       }
+    },
+    {
+      "id": "F0054",
+      "statement": "Quando a guarda da Coroa procura, à tarde, o criado de capa cinza do Gustav, ele ainda está vivo e em Ars? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000147",
+        "day": 162009,
+        "by": "oracle"
+      }
     }
   ]
 }

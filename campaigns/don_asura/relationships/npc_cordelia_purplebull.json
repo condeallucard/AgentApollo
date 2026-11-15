@@ -38,6 +38,13 @@
           "from": "neutral",
           "attitude": "friendly",
           "why": "ele perguntou de novo o que ela quer, sem o pai, e ouviu; ela contou a harpa, que ninguém sabe"
+        },
+        {
+          "turn": "T000148",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "ele a deixou ficar no treino e pediu a harpa, a única coisa que ela quer sem o pai"
         }
       ]
     }

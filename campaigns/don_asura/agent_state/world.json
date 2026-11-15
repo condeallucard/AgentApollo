@@ -3,7 +3,7 @@
     "day": 162009,
     "minute": 270
   },
-  "turns_since_npc_initiative": 4,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -252,7 +252,7 @@
       "id": "SCH0015",
       "day": 162009,
       "description": "O rei chama o bispo de Ars ao gabinete e manda vigiar os padres da metade da Igreja que quer saber de quem é a Voz",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "faction",
         "location": "loc_palacio_de_prata",
@@ -261,7 +261,8 @@
         ],
         "importance": 5
       },
-      "at": "tarde"
+      "at": "tarde",
+      "fulfilled_by": "E000231"
     },
     {
       "id": "SCH0016",
@@ -316,7 +317,7 @@
       "id": "SCH0019",
       "day": 162009,
       "description": "O Príncipe Gustav é chamado pelo guarda ao gabinete do rei, sozinho, ao fim do conselho",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -327,13 +328,14 @@
         "importance": 6
       },
       "at": "manhã",
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000226"
     },
     {
       "id": "SCH0020",
       "day": 162009,
       "description": "O Príncipe Gustav chega ao gabinete do rei e encontra o padre Otto de joelhos; o rei lhe faz uma pergunta e o confina sem sangue",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -344,13 +346,14 @@
         "importance": 8
       },
       "at": "manhã",
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000227"
     },
     {
       "id": "SCH0021",
       "day": 162009,
       "description": "O padre Otto vai preso ao bispado com o bispo, com dois guardas da Coroa na porta",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ars",
@@ -360,13 +363,14 @@
         ],
         "importance": 5
       },
-      "at": "tarde"
+      "at": "tarde",
+      "fulfilled_by": "E000229"
     },
     {
       "id": "SCH0022",
       "day": 162009,
       "description": "A guarda da Coroa procura e traz ao rei o criado de capa cinza do Gustav",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ars",
@@ -375,13 +379,14 @@
         ],
         "importance": 5
       },
-      "at": "tarde"
+      "at": "tarde",
+      "fulfilled_by": "E000230"
     },
     {
       "id": "SCH0023",
       "day": 162009,
       "description": "O secretário põe um guarda do rei na porta da Consorte Cassandra; as cartas dela passam por ele e ela não sai do palácio, sem razão dita",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -391,27 +396,60 @@
         ],
         "importance": 7
       },
-      "at": "tarde"
+      "at": "tarde",
+      "fulfilled_by": "E000228"
+    },
+    {
+      "id": "SCH0024",
+      "day": 162009,
+      "description": "A Cordelia toca harpa para o Don na Ala do Herdeiro, a sós, com a harpa que mandou buscar na casa do pai",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_cordelia_purplebull"
+        ],
+        "importance": 4
+      },
+      "at": "noite",
+      "agenda": true
+    },
+    {
+      "id": "SCH0025",
+      "day": 162009,
+      "description": "Depois da harpa, a Mila tranca a porta do quarto do Don com ela dentro, como ele aceitou",
+      "status": "pending",
+      "event": {
+        "type": "npc_offscreen",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_mila"
+        ],
+        "importance": 4
+      },
+      "at": "noite",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 1,
   "turns_since_theme": {
-    "slavery": 31,
-    "violence": 1,
-    "tragedy": 23,
-    "desire_price": 20,
-    "poverty": 18,
-    "crime": 32,
-    "prejudice": 28,
-    "sickness": 3,
-    "ecchi": 7
+    "slavery": 33,
+    "violence": 0,
+    "tragedy": 25,
+    "desire_price": 15,
+    "poverty": 20,
+    "crime": 34,
+    "prejudice": 30,
+    "sickness": 5,
+    "ecchi": 9
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 2,
     "prejudice": 2,
-    "desire_price": 0,
+    "desire_price": 1,
     "poverty": 0,
     "crime": 1,
     "sickness": 0,
@@ -419,7 +457,8 @@
   },
   "theme_clear": {},
   "theme_due": [
-    "desire_price"
+    "tragedy",
+    "poverty"
   ],
   "theme_face": {
     "ecchi": 3,

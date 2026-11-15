@@ -3553,6 +3553,222 @@
         "day": 162009,
         "turn": "T000146"
       }
+    },
+    {
+      "belief": "Por dentro, o Don diz ao Veldora que o nome dele é Don Asura e pergunta se o sobrenome não é estranho. O Veldora ri: estranho nada; nas histórias que o Don lhe deu, Asura é nome de quem briga com os deuses e não pede desculpa. Depois, mais baixo e sem jeito, conta que não tem sobrenome, que no mundo dele quem gosta de alguém divide um nome com ele, como irmão de juramento, e pede que o Don pense num nome para os dois, sem pressa: ele é ótimo em esperar",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000223",
+      "confidence": "high",
+      "id": "K0784",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don diz à Cordelia que ela fica e que depois quer ouvi-la tocar harpa, e imagina que ela não a trouxe. Ela diz que a harpa está na casa do pai, na cidade, que manda buscar e chega antes do fim da tarde, e pergunta, rápido e baixo, se pode ser à noite, na ala dele, com ninguém mais ouvindo. Sem esperar, manda um pajem correr à cidade, depois senta na mureta e assiste; num intervalo, serve água ao Don sem dizer nada",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000224",
+      "confidence": "high",
+      "id": "K0789",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Nos jardins em terraço, o Don treina o Erik por duas horas e meia na defesa de ângulo do Deus-Norte da escola, sem a Finta do Céu: o terceiro golpe sai um degrau acima do Erik, e ele falha, vai buscar o golpe com o peso no pé da frente e leva a espada de madeira nas costelas. O Don mostra a falha: o peso fica atrás até o golpe chegar. No fim, no ritmo de ontem, o Erik segura o terceiro golpe três vezes seguidas; no ritmo novo, nenhuma. O Erik diz que volta amanhã e que jura diante da corte quando o primo disser o dia",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000225",
+      "confidence": "high",
+      "id": "K0794",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, à tarde, depois do pão de ervas, do cordeiro e do mel que a Dora manda do forno com bilhete, a Mila conta ao Don o que a criadagem diz: guarda do rei na porta do Gustav desde o fim da manhã e na da Cassandra, com as cartas dela pelo secretário; o padre Otto foi numa carruagem fechada ao bispado com o bispo e dois guardas da Coroa; e a guarda levou um homem de capa cinza da cocheira de baixo, pela escada de serviço, ao gabinete do rei",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000232",
+      "confidence": "high",
+      "id": "K0810",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Dois lacaios de libré púrpura trazem à Ala do Herdeiro uma harpa de coluna enrolada em feltro e a deixam na sala, perto da janela, com um bilhete sem selo da Cordelia: À noite",
+      "about": [
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000233",
+      "confidence": "high",
+      "id": "K0814",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "No fim da tarde, um guarda do rei bate na porta da Ala do Herdeiro e diz, sem entrar, que Sua Majestade chama o herdeiro ao gabinete, agora",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000234",
+      "confidence": "high",
+      "id": "K0819",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, ao meio-dia, a Mila tira ela mesma a camisa de treino do Don, leva-a ao rosto na frente dele e respira o suor da manhã de olhos fechados; diz que a camisa fica com ela e não vai à lavadeira; veste nele a limpa, com o decote dela um botão mais aberto, e diz baixinho que hoje à noite, depois do que ele tiver, se ele quiser, ela tranca a porta do quarto com ela dentro",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000235",
+      "confidence": "high",
+      "id": "K0823",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000147"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao sair com o guarda do rei, o Don diz à Mila que tudo bem. Ela toca o botão aberto da gola e a pinta do pescoço sem fechar nada, e diz baixinho que então a porta fica trancada, e que arruma a cama antes; depois diz ao guarda, exata, que o príncipe vai",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000236",
+      "confidence": "high",
+      "id": "K0828",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Por dentro, o Don aceita dividir um nome com o Veldora se o nome for Tempest, da tempestade dele, e diz que é bonito. O Veldora fica calado, repete o nome baixo e explode de alegria: Veldora Tempest, e o Don, Don Asura Tempest, os dois, e ninguém tira. No fim agradece, pequeno e rouco: trezentos anos e ninguém tinha feito aquilo",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000237",
+      "confidence": "high",
+      "id": "K0831",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "Na galeria da Consorte, o Don passa devagar diante da porta da Cassandra, guardada pelo guarda do rei. Ela abre a própria porta e fica no batente; sorri e diz que a primavera é tempo de poda, que se corta o galho que cresceu torto e a raiz fica, a raiz sempre fica; fecha o leque de um golpe, manda lembranças ao rei e fecha a porta",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000238",
+      "confidence": "high",
+      "id": "K0835",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
+    },
+    {
+      "belief": "No gabinete, com o criado de capa cinza do Gustav de joelhos e amarrado, o rei diz ao herdeiro que a Consorte abriu a porta para ele, e para ninguém mais o dia inteiro; conta que o Gustav disse que pôs o padre na estrada por pena, que o padre o procurou com medo, e que da carta não sabe; que o Gustav está na ala dele com guarda e a cadeira dele fica vazia no conselho de amanhã; e que ao criado não perguntou nada: esperou o herdeiro, e manda que ele pergunte",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000239",
+      "confidence": "high",
+      "id": "K0839",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000148"
+      }
     }
   ]
 }
