@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000148"
+        "last_relevant_turn": "T000155"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -229,7 +229,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000145"
+        "last_relevant_turn": "T000153"
       },
       {
         "id": "punho_do_soberano",
@@ -355,6 +355,16 @@
         },
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): o Veldora selado pela Prisão Infinita, a aura que vaza do selo, o Estômago do Rimuru e a análise do Grande Sábio; perfil oficial ten-sura.com/character/veldora",
         "last_relevant_turn": "T000139"
+      },
+      {
+        "id": "protecao_tempestade",
+        "kind": "major",
+        "name": "Proteção do Dragão da Tempestade",
+        "source": "protecao:npc_veldora",
+        "effect": "o nome Tempest, dividido com o Veldora no T000148 (Veldora Tempest, Don Aurel Asura Tempest), gravou na alma do Don a proteção do Dragão Verdadeiro da Tempestade, como gravou na do Rimuru: a mudança é na alma, não no corpo nem no rosto. Dá ao Don a magia da tempestade do Veldora (o vento negro e o trovão da tempestade) também fora do corpo dracônico, no rank da disciplina vento; e o Don passa a proteção, o Brasão da Tempestade, a quem ele nomeia com o nome Tempest, como o Rimuru passou aos nomeados dele",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel vol. 1 e anime ep. 1): a troca de nomes com o Veldora e o Storm Crest (Storm Dragon's Divine Protection); a proteção de um Dragão Verdadeiro grava o nome na alma e deixa o protegido usar a magia do dragão (tensura.fandom.com/wiki/Divine_protection)",
+        "last_relevant_turn": "T000151",
+        "narrative_only": true
       }
     ],
     "heritage": [
@@ -582,7 +592,7 @@
   "money": {
     "copper": 2400000
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],

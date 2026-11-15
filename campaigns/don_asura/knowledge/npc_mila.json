@@ -1358,6 +1358,87 @@
         "day": 162009,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "O herdeiro volta à Ala do Herdeiro; a Mila diz que ninguém veio enquanto ele esteve fora, que a cama está pronta e que a Purplebull ainda não mandou dizer a hora, tira dele a capa e pergunta se ele come antes ou depois da música",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0858",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don janta com a Mila à mesa, com dois pratos; pergunta pela casa, pelas criadas e pelo rapaz mestiço do pátio do rei, e ela diz o nome de cada um e conta que a copa já conta dois guardas na porta da Consorte",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0862",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, depois que a Cordelia sai, a Mila tranca a porta do quarto do príncipe com ela dentro e passa a noite com ele; de manhã escolhe e veste nele o gibão azul dos Asura para o conselho e entrega o bilhete que um menino de recado trouxe pela porta de serviço",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0868",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao meio-dia, a Mila espera o príncipe com o banho quente; a Anna, que voltou a pé do lado dele, para no batente e diz que nunca viu a Ala do Herdeiro por dentro",
+      "about": [
+        "pc_don",
+        "npc_anna",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K0918",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000157"
+      }
     }
   ]
 }

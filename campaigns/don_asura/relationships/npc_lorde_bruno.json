@@ -1,0 +1,25 @@
+{
+  "from": "npc_lorde_bruno",
+  "edges": [
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que ela saiba que ele continua dela",
+      "wound": "",
+      "last_scene": "T000154",
+      "history": []
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000154",
+      "history": []
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "turn": "T000152",
+  "session": "S0003",
+  "base_revision": 145,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1035
+  },
+  "player_input": "Contar ao pai o que a Cassandra disse na porta (a poda, o galho e a raiz), dizer que isso só piora as coisas, porque mal ficou contida e já fez piada; perguntar ao rei o que ele quer que o Don faça, já que virou uma traição imensa; se ele quiser que vá, o Don vai. A decisão fica com o rei; se ele não quiser mesmo, o Don vai para a Ala esperar a Cordelia",
+  "intent": {
+    "type": "social.dialogue",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don conta ao rei o que a Cassandra disse na porta, diz que isso só piora as coisas e pergunta o que o rei quer que ele faça, oferecendo-se para ir; o rei decide que o herdeiro não faz nada hoje, e o Don vai para a Ala do Herdeiro esperar a harpa da Cordelia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O rei ouve a frase da Cassandra e decide: o herdeiro não faz nada hoje; ele vai sozinho à ala do Gustav à noite (agendado), dobra a guarda da Consorte, e o herdeiro fica calado sobre o criado no conselho de amanhã, à direita. Como o rei não quis, o Don vai para a Ala do Herdeiro esperar a Cordelia; a Mila o recebe.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a frase da Consorte, lê que o galho torto é o herdeiro e a raiz a casa Redbat, e que ela falou para ele pela boca do filho; decide que o herdeiro não faz nada hoje, para a corte não contar que ele arrastou o irmão e a Igreja não ter outra carta ao Templo; vai ele mesmo, sozinho, à ala do Gustav esta noite; dobra a guarda da porta da Consorte, sem gente, carta nem recado; e manda o herdeiro sentar à direita no conselho de amanhã sem dizer nada do criado, e ir para a ala dele",
+      "uses_knowledge": [
+        "K0859",
+        "K0850"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e decidido: ouviu a Consorte pela boca do filho e não deu a ela o escândalo que ela quer",
+        "intentions": [
+          "ir sozinho, esta noite, à ala do Gustav",
+          "a Consorte sem gente, carta nem recado, com dois guardas na porta",
+          "o herdeiro à direita no conselho de amanhã, calado sobre o criado",
+          "a cadeira do Gustav vazia no conselho de amanhã"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o príncipe na sala, diz que ninguém veio e que a cama está pronta, tira ela mesma a capa dele e respira o cheiro dela de olhos fechados, abre ela mesma mais dois botões da gola na frente dele e diz baixinho que a harpa é da Cordelia e a porta depois é dela, como ele disse sim; depois pergunta se ele come antes ou depois da música",
+      "uses_knowledge": [
+        "K0827",
+        "K0813"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0026",
+        "day": 162009,
+        "description": "O rei Aldric vai sozinho à ala do Príncipe Gustav falar com o filho que mentiu para ele",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 7
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "o herdeiro volta do gabinete do rei à ala dele"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "No fim da tarde do dia 10, a Consorte Cassandra abriu ela mesma a porta ao herdeiro e disse que a primavera é tempo de poda, que se corta o galho que cresceu torto e que a raiz sempre fica, e mandou lembranças ao rei",
+        "about": [
+          "npc_cassandra_redbat"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "poda"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Desde o fim da tarde do dia 10, a porta da Consorte Cassandra tem dois guardas do rei, e ela não recebe gente, carta nem recado",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o herdeiro conta ao rei o que a Consorte Cassandra disse na porta (a poda, o galho torto, a raiz que fica), diz que isso só piora as coisas e pergunta o que o rei quer que ele faça, e que se ele mandar, ele vai. O rei diz que o galho torto é o herdeiro e a raiz a casa dela, que ela falou para ele pela boca do filho; decide que o herdeiro não faz nada hoje, que ele mesmo vai sozinho à ala do Gustav esta noite, manda dois guardas na porta da Consorte sem gente, carta nem recado, e manda o herdeiro sentar à direita no conselho de amanhã sem dizer nada do criado",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "O herdeiro volta à Ala do Herdeiro; a Mila diz que ninguém veio enquanto ele esteve fora, que a cama está pronta e que a Purplebull ainda não mandou dizer a hora, tira dele a capa e pergunta se ele come antes ou depois da música",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Agora. E come comigo, Mila. Hoje eu não quero jantar sozinho.",
+      "Mandar um lacaio à casa Purplebull dizer à Cordelia que o herdeiro já está na ala e espera a harpa agora, sem esperar a noite.",
+      "Sair sozinho para os jardins em terraço, longe de todos, e chamar a tempestade nova fora do corpo de dragão: o vento negro e o trovão, para sentir o peso dela.",
+      "Ir à ala do Gustav antes do rei, contra a palavra dele, só para o irmão ver quem está na porta."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "crime"
+  ],
+  "narrative": "📍 Palácio de Prata, gabinete do rei → Ala do Herdeiro · 🕰️ Dia 10 da primavera de K450, entardecer · 📅 A harpa da Cordelia na Ala do Herdeiro, a sós (hoje, noite) · Depois, a Mila tranca a porta do quarto com o Don dentro (hoje, noite) · O conselho com a cadeira do Gustav vazia (amanhã)\n\nA porta da escada de serviço fecha atrás dos guardas e do Kurt, e o cheiro de feno fica no gabinete sem dono. O laranja da janela já virou cobre. Sobre a mesa de carvalho, o sinete dos Asura continua onde o rei o largou.\n\nO Don não responde à pergunta. Não ainda.\n\n— Pai, antes de eu responder. Na vinda, eu passei pela porta da Consorte. Ela abriu, ela mesma, sem criada.\n\nO rei não muda o rosto. Só os olhos âmbar se estreitam um fio.\n\n— Disse que a primavera é tempo de poda. Que a gente corta o galho que cresceu torto. — O Don imita o tom dela sem querer, doce por cima. — E que a raiz fica. Que a raiz sempre fica. Depois fechou o leque e mandou lembranças ao senhor.\n\nLá fora, a corrente do poço bate uma última vez e se cala.\n\n— Para mim, isso só piora as coisas. Mal ficou contida, com guarda na porta, e já está fazendo piada na minha cara.\n\nO rei Aldric dá dois passos até a janela e fica de costas para o filho, olhando o pátio que escurece. As mãos se juntam atrás das costas.\n\n— Virou uma traição enorme, pai. O filho do senhor mentiu para o rei, e a mãe dele ri disso na porta. — O Don espera ele virar, e ele não vira. — O que o senhor quer que eu faça? Se o senhor quiser que eu vá, não tem problema nenhum. Eu vou.\n\nO silêncio que vem não é o de quem hesita. É o de quem já sabe e está pesando como dizer.\n\n— O galho torto é você — diz o rei, enfim, para o vidro. — A raiz é a casa dela. Ela não disse aquilo para você. Disse para mim, pela sua boca, porque sabia que você ia me contar.\n\nEle se vira. O rosto está mais velho do que de manhã e não tem raiva nenhuma à vista, e é isso que pesa.\n\n— Eu ouvi.\n\n🧠 Informe: nenhuma mentira; batimento lento e firme; raiva fria, contida. Provável: a decisão já estava tomada antes da pergunta.\n\nO rei vai até a mesa e põe o sinete de volta no polegar.\n\n— Hoje você não faz nada. — Frase curta, sem espaço entre as palavras. — Não por fraqueza sua. Porque se você entrar na ala do Gustav esta noite, amanhã a corte inteira conta que o herdeiro arrastou o irmão pelo cabelo, e a Igreja escreve ao Templo outra carta, e esta não precisa ser comprada.\n\nEle bate com o nó do dedo na mesa, uma vez.\n\n— O Gustav é meu filho. Quem vai à ala dele hoje sou eu. Sozinho.\n\nPuxa a corda da sineta. A porta grande se abre e o guarda da antessala aparece no batente.\n\n— Dois homens na porta da Consorte, em vez de um. Ela não recebe ninguém. Nem criada de fora, nem carta, nem recado. Vai.\n\nO guarda some. O rei volta os olhos para o Don.\n\n— Amanhã, você senta à minha direita no conselho. Do criado, não diz uma palavra. Quem perguntar pela cadeira vazia pergunta a mim. — A voz desce um tom. — Vá para a sua ala, filho.\n\nO corredor da ala do rei está aceso de novo quando o Don sai: os criados acenderam as arandelas enquanto ele estava lá dentro, e agora se encolhem nas paredes à passagem dele, olhos no chão. Ninguém cai de joelhos desta vez. Aprenderam a ficar de pé, quietos, e deixar ele passar. No patamar da escada de serviço, um guarda da Coroa desce com um copeiro de mãos amarradas e a manga rasgada, e uma colher de prata do serviço do rei balança na outra mão do guarda, como prova.\n\nA Ala do Herdeiro cheira a cera nova e a lenha de faia. Alguém já acendeu a lareira da sala, e a harpa da Cordelia continua perto da janela, ainda enrolada no feltro, com a sombra comprida da coluna esticada no tapete.\n\nA Mila está no meio da sala, de costas, dobrando uma manta sobre o braço do sofá. A trança negra desce pelas costas do uniforme de lã até abaixo da cintura. Ela ouve a porta e se vira antes de ele dizer qualquer coisa, e os olhos verde-escuros vão direto aos dele, sem piscar.\n\n— Alteza. — Baixa e clara, meio tom abaixo do que usa com a casa. — Ninguém veio enquanto o senhor esteve fora. A cama está pronta. A Purplebull ainda não mandou dizer a hora.\n\nEla se aproxima e tira dos ombros dele a capa da tarde, sem pedir licença, e a dobra contra o peito. Leva o tecido ao rosto, de olhos fechados, e respira fundo o cheiro dele, sem nenhuma pressa de baixá-lo.\n\nQuando abre os olhos, está mais perto do que estava. Com a mão livre, ela mesma solta o segundo botão da gola branca, e depois o terceiro, sem tirar os olhos dos dele. O pano se afasta sobre a curva alta dos seios, que pesam contra a lã negra apertada de propósito, e a pinta escura do pescoço fica à mostra, logo acima.\n\n— A harpa é dela. — A voz desce ainda mais, quase só respiração. — A porta depois é minha. O senhor disse sim.\n\nEla não espera resposta. Ajeita a capa dobrada no braço, como se nada, e só então volta à governanta.\n\n— O senhor quer comer antes da música, ou depois?\n\n1. — Agora. E come comigo, Mila. Hoje eu não quero jantar sozinho.\n2. Mandar um lacaio à casa Purplebull dizer à Cordelia que o herdeiro já está na ala e espera a harpa agora, sem esperar a noite.\n3. Sair sozinho para os jardins em terraço, longe de todos, e chamar a tempestade nova fora do corpo de dragão: o vento negro e o trovão, para sentir o peso dela.\n4. Ir à ala do Gustav antes do rei, contra a palavra dele, só para o irmão ver quem está na porta.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "crime": "a cena é a traição dentro da Coroa e a volta à ala; crime de rua não cabe no gabinete do rei",
+    "ecchi": "corte e traição no gabinete, e a ala só recebe o herdeiro à espera da harpa"
+  },
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 146,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1060,
+    "label": "K450 Primavera 10, 17:40"
+  },
+  "assigned": {
+    "events": [
+      "E000243",
+      "E000244"
+    ],
+    "knowledge": [
+      "K0853",
+      "K0854",
+      "K0855",
+      "K0856",
+      "K0857",
+      "K0858",
+      "K0859"
+    ],
+    "facts": [
+      "F0057"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T13:31:09+00:00",
+  "seal": "f3105dcfa2be84992950dd1166d7c05c1ca6c420935e16c5b4ae7857d78d28eb"
+}

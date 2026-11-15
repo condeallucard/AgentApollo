@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 1,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "Ser dele e ficar com as chaves da casa dele",
       "wound": "",
@@ -54,6 +54,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "ele a deixou acordá-lo do jeito dela ao lado da Clara, sem ciúme na casa; ela quer mais tranca com ele, e isso ainda é pedido, não resposta"
+        },
+        {
+          "turn": "T000154",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "ele mandou pôr dois pratos e a sentou à mesa dele, perguntou pelo nome de cada criada da casa, e a porta ficou trancada com ela dentro, como ele aceitou"
         }
       ],
       "intimate": [

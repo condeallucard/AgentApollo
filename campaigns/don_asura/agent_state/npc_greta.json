@@ -3,18 +3,17 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "Voltar para a casa do pai sem contar que veio",
-    "Se o pai mandar, a palavra do príncipe já está dita"
+    "ir sozinha à Ala do Herdeiro esta noite, sem o pai saber"
   ],
-  "mood": "ouviu a recusa e volta para casa",
+  "mood": "ele disse que ela vem quando quiser: ela quer hoje",
   "next_initiative": {
-    "day": 162008
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000073",
-    "decision": "Ouve a recusa, acredita e não entra. Diz que volta para casa, que não conta ao pai que veio, e que se ele mandar mesmo assim o príncipe já disse. Sai.",
+    "turn": "T000156",
+    "decision": "Ouve o lacaio na porta da casa do pai, sem o pai saber, e decide ir à Ala do Herdeiro esta noite, sozinha",
     "uses_knowledge": [
-      "K0392"
+      "K0904"
     ]
   },
   "reflections": [],
@@ -25,5 +24,5 @@
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000074",
-  "wants_checked": 162007
+  "wants_checked": 162010
 }

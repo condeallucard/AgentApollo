@@ -10,25 +10,26 @@
   ],
   "plan": null,
   "intentions": [
-    "Ser apresentada ao príncipe e se mostrar para ele"
+    "entrar na Ala do Herdeiro",
+    "a sala sem chá e sem a rainha"
   ],
-  "mood": "chegou com a casa e ainda não foi vista por ele",
+  "mood": "ele agradeceu e ela ficou perto dele a manhã inteira; agora quer a porta",
   "trajectory": {
     "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
     "evita": "ser tratada como menina",
     "oferece": "o atrevimento e a juventude"
   },
   "next_initiative": {
-    "day": 162009
+    "day": 162014
   },
-  "static_decisions": 1,
-  "wants_checked": 162007,
+  "static_decisions": 0,
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000085",
-    "decision": "Passa na frente do príncipe e deixa o xale cair perto da bota dele, esperando que ele veja, não que pegue",
+    "turn": "T000157",
+    "decision": "Cora quando ele agradece, mas não baixa os olhos: diz que então ele lhe deve uma sala sem chá e sem a rainha; pega a jarra da Vivienne, enche uma caneca no poço e dá a ele inclinando-se de propósito; assiste o resto do treino, volta a pé do lado dele até a Ala do Herdeiro e para no batente dizendo que nunca viu a ala por dentro",
     "uses_knowledge": [
-      "K0444"
+      "K0907"
     ]
   },
-  "last_appearance_turn": "T000085"
+  "last_appearance_turn": "T000157"
 }

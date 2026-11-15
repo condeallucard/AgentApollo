@@ -1,0 +1,97 @@
+{
+  "id": "npc_kurt",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Kurt",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 418,
+      "season": "outono",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o criado de capa cinza",
+      "o criado do Gustav"
+    ],
+    "appearance": "Trinta e dois anos, rosto magro e comprido, barba de dois dias castanho-escura, cabelo castanho cortado curto na nuca, olhos cinzentos miúdos que contam as saídas de uma sala",
+    "build": "1,74 m, magro e de ombros estreitos, mãos de cocheiro, grossas no meio dos dedos",
+    "marks": [
+      "uma cicatriz branca de 4 cm atravessando o dorso da mão esquerda, de um coice de cavalo",
+      "cheira a feno e a suor de cavalo, um cheiro que fica na sala depois que ele sai"
+    ],
+    "outfit": "capa cinza sem brasão, suja de feno, gibão marrom de lã, botas de montaria gastas",
+    "personality": "Calado, obediente e prático; serve o Príncipe Gustav há anos fazendo o que não se escreve; não é leal a ninguém mais do que à própria pele",
+    "voice": "Seca e baixa, de quem fala com cavalos; quando tem medo, responde curto e só o que perguntaram",
+    "background": "Cocheiro e criado de recados do Príncipe Gustav; foi ele que levou o padre Otto da capela do Portão Velho pela estrada do norte, e voltou a Ars para se esconder na cocheira de baixo",
+    "wants": "Sair vivo do gabinete e longe do Gustav",
+    "wound": "Sabe que o Gustav não guarda criado que viu demais",
+    "topics": [
+      "os cavalos da cocheira de baixo",
+      "os recados do Gustav",
+      "a estrada do norte"
+    ],
+    "stance": {
+      "teme": "quem sabe o que ele fez"
+    },
+    "unique": "Conta as portas de uma sala antes de responder",
+    "social_category": "comum",
+    "fixed": [
+      "criado do Príncipe Gustav"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 11,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 9,
+      "CAR": 8
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

@@ -60,6 +60,43 @@
         "day": 162007,
         "turn": "T000073"
       }
+    },
+    {
+      "belief": "Antes do sol do dia 11, a Greta, filha do cavaleiro Tomas, escreve sem o pai saber um bilhete ao príncipe: não vem mandada, e se ele quiser vê-la, vem sozinha quando ele disser; manda por um menino de recado à porta de serviço da Ala do Herdeiro",
+      "about": [
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000248",
+      "confidence": "high",
+      "id": "K0869",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "O herdeiro mandou dizer, por um lacaio, que ela pode vir quando quiser",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:o lacaio do herdeiro",
+      "id": "K0904",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
     }
   ]
 }

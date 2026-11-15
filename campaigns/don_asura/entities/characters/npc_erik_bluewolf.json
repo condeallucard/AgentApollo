@@ -83,7 +83,7 @@
   },
   "training": {
     "espada": {
-      "hours": 3.5
+      "hours": 7.5
     }
   },
   "inventory": {
@@ -101,7 +101,7 @@
       "main_hand": "item_espada_longa_erik"
     }
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],

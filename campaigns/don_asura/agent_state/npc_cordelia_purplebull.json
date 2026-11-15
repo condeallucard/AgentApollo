@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "tocar a harpa para o herdeiro à noite, na Ala do Herdeiro, sem mais ninguém ouvindo",
-    "descobrir o que ela mesma quer",
-    "não decepcionar o pai"
+    "voltar à Ala do Herdeiro e escolher a música",
+    "não contar à mãe o que foi a noite"
   ],
-  "mood": "pediu ela mesma uma coisa: tocar para ele, a sós; a harpa já foi para a ala dele",
+  "mood": "descobriu uma coisa que quer, e é dela; corada, sem o ensaio",
   "trajectory": {
     "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
     "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
   },
-  "wants_checked": 162009,
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Fica; manda ela mesma buscar a harpa na casa do pai e marca a noite, na ala dele, com ninguém mais ouvindo; serve água ao Don no intervalo, sem ensaio, e sai para cuidar da harpa",
+    "turn": "T000153",
+    "decision": "Vem sozinha à Ala do Herdeiro com a primeira hora da noite e toca a harpa como quando está sozinha; quando o herdeiro pergunta o que ela quer, e não o pai, solta a fita do pulso e diz que quer ficar, porque quer saber como é quando é ela que quer, e pede que ele diga o que fazer; passa a noite com ele até perto da meia-noite, volta para casa sozinha e diz que volta e que na próxima escolhe a música",
     "uses_knowledge": [
-      "K0682"
+      "K0816",
+      "K0189"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000147",
+  "last_appearance_turn": "T000153",
   "next_initiative": {
     "day": 162012
   }

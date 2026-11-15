@@ -30,6 +30,13 @@
           "from": "friendly",
           "attitude": "devoted",
           "why": "viu a esgrima do primo e treinou uma hora com ele, sem ser poupado; quer voltar amanhã e jurar"
+        },
+        {
+          "turn": "T000151",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: o treino da manhã segue, e o primo ainda vai dizer o dia do juramento"
         }
       ]
     },

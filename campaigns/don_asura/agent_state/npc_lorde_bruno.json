@@ -1,0 +1,43 @@
+{
+  "npc": "npc_lorde_bruno",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a Consorte saiba que ele continua dela, e que ninguém mais saiba",
+      "priority": 5,
+      "status": "active"
+    },
+    {
+      "id": "G2",
+      "text": "A casa dele do lado que ganhar",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "não dizer nada no almoço do rei",
+    "achar outro jeito de chegar à Consorte depois"
+  ],
+  "mood": "pego mentindo diante do rei, sem saber o quanto sabem; preso num almoço de que não pode fugir",
+  "next_initiative": {
+    "day": 162012
+  },
+  "last_decision": {
+    "turn": "T000155",
+    "decision": "Mente diante do rei e do herdeiro: diz que vai mandar recado à esposa, que se preocupa quando o conselho demora; a voz afina e ele pigarreia; depois aceita o almoço do rei sem poder recusar e fica no palácio",
+    "uses_knowledge": [
+      "K0887"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000155",
+  "wants_checked": 162010,
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "quem pode saber o que ele vendeu",
+    "turn": "T000155",
+    "day": 162010
+  }
+}

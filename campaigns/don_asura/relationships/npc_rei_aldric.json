@@ -78,6 +78,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o filho foi aos jardins, longe da porta, como ele pediu, e veio quando chamado"
+        },
+        {
+          "turn": "T000155",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o herdeiro obedeceu à noite, achou o homem da Redbat à mesa sem sangue e deu a passagem à Coroa; o rei gostou, e teme um pouco mais"
         }
       ]
     },
@@ -115,6 +122,16 @@
           "why": "mentiu inteiro na cara do pai, sorrindo (E000177)"
         }
       ]
+    },
+    {
+      "to": "npc_lorde_bruno",
+      "bond": 0,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "O Bruno longe da Consorte, e sabendo que o rei sabe",
+      "wound": "",
+      "last_scene": "T000155",
+      "history": []
     }
   ]
 }

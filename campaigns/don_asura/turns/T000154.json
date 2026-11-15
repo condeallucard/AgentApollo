@@ -1,0 +1,482 @@
+{
+  "turn": "T000154",
+  "session": "S0003",
+  "base_revision": 147,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 440
+  },
+  "player_input": "Opção 1: Ficar calado sobre o criado, como o rei mandou, e ler a mesa: quem olha para a cadeira vazia, quem evita olhar, e de que casa é cada um. — Ficar calado e deixar o Grande Sábio trabalhar analisando com ele",
+  "intent": {
+    "type": "social.observe",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "No conselho, o Don fica calado e deixa o Grande Sábio ler a mesa; o rei põe a passagem da Cordilheira na mão do herdeiro, o Darius vota com ele primeiro, e o Sábio aponta o conselheiro Bruno, comprado pela Redbat"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, entre os quatro conselheiros da mesa, um homem comprado pela casa Redbat nos quatro anos da ausência do herdeiro?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a copa diz que a nobreza velha foi comprada pela Consorte nos quatro anos (K0211) e o fio da sucessão diz que ela comprou a nobreza velha e metade da Igreja",
+      "roll": 43,
+      "answer": "SIM",
+      "log_id": "D000101"
+    }
+  ],
+  "resolution": "Análise do Sábio sem dado; oráculo SIM: o conselheiro Bruno (ficha nova) foi comprado pela Redbat. Iniciativas do rei (a passagem na mão do herdeiro) e do Darius (vota primeiro) em cena.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Analisa a mesa inteira a pedido do Don e dá o relatório: o rei com a decisão tomada; o Darius alegre e calculando; dois conselheiros esperando o vento, um sem lado; o quarto, ao lado da cadeira vazia, com medo e culpa e a intenção de falar com alguém da Consorte quando o conselho acabar",
+      "uses_knowledge": [
+        "K0872"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Sua frio diante da cadeira vazia, olha para a porta da galeria da Consorte e decide mandar recado a ela assim que o conselho acabar; quando o rei põe a passagem na mão do herdeiro, para de girar o anel e não fala",
+      "uses_knowledge": [
+        "K0887"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "com medo e culpa: o vento mudou e ele está do lado errado da mesa"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Abre o conselho pela passagem da Cordilheira, que o herdeiro reabriu ao matar o dragão: diz que antes do verão a Coroa diz de quem ela é, e dá ao herdeiro, na frente de todo o conselho, a palavra sobre o que se faz com ela",
+      "uses_knowledge": [
+        "K0137"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e decidido: põe o herdeiro à vista do conselho com a passagem na mão",
+        "intentions": [
+          "a passagem decidida pelo herdeiro, à vista do conselho",
+          "a cadeira do Gustav vazia sem explicação",
+          "a Consorte sem gente, carta nem recado"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Antes de o herdeiro responder, põe em voz alta a chancelaria às ordens dele e diz que a casa Purplebull vota com o herdeiro, e vota primeiro",
+      "uses_knowledge": [
+        "K0139",
+        "K0875"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lorde_bruno.json",
+      "value": {
+        "id": "npc_lorde_bruno",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bruno",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 393,
+            "season": "inverno",
+            "day": 14
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "Lorde Bruno",
+            "o conselheiro Bruno"
+          ],
+          "appearance": "Cinquenta e sete anos, rosto largo e caído de papada, cabelo grisalho ralo puxado para a frente sobre a testa, olhos castanhos pequenos e úmidos que piscam demais",
+          "build": "1,70 m, gordo de ombros e de barriga, pescoço curto que o colarinho aperta, mãos gordas de unhas bem cortadas",
+          "marks": [
+            "um anel de sinete de ouro vermelho no mindinho esquerdo, de pedra cor de vinho do tamanho de uma unha, que ele gira quando tem medo",
+            "a voz que afina e sobe meio tom quando ele mente, e ele pigarreia para trazê-la de volta"
+          ],
+          "outfit": "gibão de lã escura de conselheiro, colarinho branco de renda engomada, corrente de prata do cargo, botas de cidade",
+          "personality": "Prudente, guloso de favor e covarde; vendeu o voto à Consorte nos quatro anos da ausência do herdeiro e acha que ninguém sabe; mede o vento antes de cada palavra",
+          "voice": "Grossa e macia de quem fala muito em salão; afina quando ele mente",
+          "background": "Conselheiro do rei da nobreza velha, de uma casa pequena de terras ao sul de Ars; nos quatro anos da ausência do herdeiro, passou a votar com a casa Redbat, com o ouro da Consorte",
+          "wants": "Que a Consorte saiba que ele continua dela, e que ninguém mais saiba",
+          "wound": "Sabe que a casa dele é pequena demais para sobreviver ao lado que perder",
+          "topics": [
+            "os votos do conselho",
+            "as terras ao sul de Ars",
+            "o vinho do sul"
+          ],
+          "stance": {
+            "teme": "quem pode saber o que ele vendeu"
+          },
+          "unique": "Gira o anel de pedra cor de vinho no mindinho quando tem medo",
+          "social_category": "elite_mortal",
+          "fixed": [
+            "conselheiro do rei"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 9,
+            "AGI": 8,
+            "VIT": 10,
+            "INT": 12,
+            "CON": 10,
+            "CAR": 11
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 40,
+            "max": 40,
+            "category": "pequena"
+          },
+          "ac": 9,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o conselheiro comprado pela Redbat (oráculo do T000154) entra em cena com intenção que pesa: ganha ficha"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "value": {
+        "npc": "npc_lorde_bruno",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Que a Consorte saiba que ele continua dela, e que ninguém mais saiba",
+            "priority": 5,
+            "status": "active"
+          },
+          {
+            "id": "G2",
+            "text": "A casa dele do lado que ganhar",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "mandar recado à Consorte quando o conselho acabar"
+        ],
+        "mood": "suando diante da cadeira vazia do Gustav e da guarda dobrada na porta da Consorte",
+        "next_initiative": {
+          "day": 162012
+        },
+        "last_decision": null,
+        "reflections": [],
+        "static_decisions": 0,
+        "last_appearance_turn": "T000154"
+      },
+      "reason": "vida própria do conselheiro"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lorde_bruno.json",
+      "value": {
+        "from": "npc_lorde_bruno",
+        "edges": [
+          {
+            "to": "npc_cassandra_redbat",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que ela saiba que ele continua dela",
+            "wound": "",
+            "last_scene": "T000154",
+            "history": []
+          },
+          {
+            "to": "npc_gustav",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": "T000154",
+            "history": []
+          }
+        ]
+      },
+      "reason": "os laços do conselheiro"
+    },
+    {
+      "by": "npc:npc_bispo_anselm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000154",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: não esteve mais com o herdeiro desde o Otto entregue sem sangue"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "attitude review: o jantar à mesa dele e a noite de porta trancada"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000154",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "ele mandou pôr dois pratos e a sentou à mesa dele, perguntou pelo nome de cada criada da casa, e a porta ficou trancada com ela dentro, como ele aceitou"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_padre_otto",
+      "op": "set",
+      "file": "relationships/npc_padre_otto.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "cold",
+      "reason": "attitude review: a intimidação do T000141"
+    },
+    {
+      "by": "npc:npc_padre_otto",
+      "op": "append",
+      "file": "relationships/npc_padre_otto.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000154",
+        "change": -1,
+        "from": "neutral",
+        "attitude": "cold",
+        "why": "confessou de joelhos com a presença do herdeiro enchendo a sala; não suporta ser olhado de perto, e foi"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "set",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "attitude review: o nome Tempest dividido"
+    },
+    {
+      "by": "npc:npc_veldora",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000154",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "o portador aceitou dividir o nome Tempest com ele e disse que era bonito; agora é família de nome"
+      },
+      "reason": "attitude review"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_lorde_bruno",
+      "item": {
+        "belief": "No conselho do dia 11, a cadeira do Gustav está vazia pelo segundo dia e há dois guardas do rei na porta da Consorte",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "cadeira"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "No conselho, o Grande Sábio leu no conselheiro Bruno, ao lado da cadeira vazia do Gustav, medo com culpa e a intenção imediata de falar com alguém da Consorte quando o conselho acabar",
+        "about": [
+          "npc_lorde_bruno"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há, entre os quatro conselheiros da mesa, um homem comprado pela casa Redbat nos quatro anos da ausência do herdeiro? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Lorde Bruno, conselheiro do rei, vendeu o voto à Consorte Cassandra nos quatro anos da ausência do herdeiro, com o ouro dela",
+      "about": [
+        "npc_lorde_bruno"
+      ],
+      "tags": [],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho do dia 11, o herdeiro fica calado; o rei põe na mesa a passagem da Cordilheira, reaberta quando o herdeiro matou o dragão, diz que antes do verão a Coroa diz de quem ela é e dá ao herdeiro a palavra sobre o que se faz com ela; o chanceler Darius põe a chancelaria às ordens do herdeiro e diz que a casa Purplebull vota com ele, e primeiro; o conselheiro Bruno, ao lado da cadeira vazia, sua e não fala",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_darius_purplebull",
+      "npc_lorde_bruno"
+    ],
+    "situation": "Conselho do rei, manhã do dia 11: o rei deu ao herdeiro a palavra sobre a passagem da Cordilheira; o Darius já votou com ele; o conselheiro Bruno, comprado pela Redbat, quer mandar recado à Consorte; a mesa espera o herdeiro"
+  },
+  "menu": {
+    "options": [
+      "— A passagem fica com a Coroa, pai. Pedágio da Coroa, guarda da Coroa, e ninguém mais cobra nela.",
+      "Aceitar o voto do Darius na frente do conselho e pôr a chancelaria dele para fazer as contas da passagem, com os livros abertos para o rei.",
+      "Olhar o Lorde Bruno de frente e perguntar, diante do rei, para quem ele vai mandar recado quando o conselho acabar.",
+      "Pedir ao pai um dia para responder, e ir ver a passagem com os próprios olhos antes de dizer de quem ela é."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 11 da primavera de K450, manhã\n\nO sino acaba, e o último toque fica tremendo no vidro das janelas altas. Alguém arrasta uma cadeira e para no meio do gesto, envergonhado do barulho. O criado das jarras recua para a parede, a plaqueta de cobre parada no peito.\n\nO Don não diz nada. Encosta as costas no veludo azul, pousa as mãos na mesa e deixa a sala falar sozinha.\n\n*Grande Sábio. A mesa inteira.*\n\n🧠 Entendido. Iniciando análise…\n\nNão acontece nada que alguém na sala possa ver. Mas para o Don a mesa fica nítida, como se alguém tivesse limpado um vidro: cada batimento, cada respiração presa, a mana de cada homem com o peso e a cor dela. A janela da análise se abre por dentro dos olhos dele, linha a linha.\n\n🧠 Análise concluída. Relatório:\nO rei: batimento lento; nenhuma raiva à vista; a decisão de hoje já está tomada. Provável: ele vai pôr algo grande na mão do senhor, na frente de todos.\nO chanceler Darius: alegria verdadeira, cálculo por baixo; olha a cadeira vazia a cada três respirações. Provável: quer ser o primeiro a se pôr do lado do herdeiro.\nPrimeiro conselheiro, à esquerda do chanceler: tédio; mana parada. Nenhum lado.\nSegundo e terceiro, do outro lado da mesa: atentos; olham o rei, não a cadeira. Esperam o vento.\nQuarto conselheiro, ao lado da cadeira vazia: batimento acelerado desde que o senhor entrou; suor frio na nuca; medo, com um fio de culpa. Olhou duas vezes para a porta, na direção da galeria da Consorte. Intenção imediata: falar com alguém da Consorte assim que o conselho acabar.\n\n🔮 Há, entre os quatro conselheiros, um homem comprado pela casa Redbat nos quatro anos da ausência do herdeiro? · provável (70%) · d100 = 43 · SIM\n\nO quarto conselheiro é um humano de uns cinquenta e tantos anos, largo de papada, o cabelo grisalho ralo puxado para a frente sobre a testa. O colarinho de renda engomada aperta o pescoço curto e já está úmido na beira. No mindinho esquerdo, ele gira sem parar um anel de sinete de ouro vermelho, de pedra cor de vinho. O Lorde Bruno. Tem a cadeira do Gustav encostada no cotovelo, vazia, e não consegue não senti-la ali.\n\nO rei Aldric deixa o silêncio durar mais do que é confortável. Depois pousa dois dedos na mesa.\n\n— A passagem da Cordilheira. — A voz baixa e lenta, frase curta. — Fechada por gerações. Um dragão a fechou de novo. O meu filho matou o dragão.\n\nNinguém respira alto.\n\n— Desde então, carroças passam por ela. Gente já pergunta quem cobra. — Os olhos âmbar varrem a mesa e não param em ninguém. — Antes do verão, a Coroa diz de quem ela é.\n\nEle vira o rosto para a direita, sem pressa, para a sala inteira acompanhar o movimento.\n\n— Quem a abriu diz o que se faz com ela.\n\nO silêncio que cai agora é outro. Os dois conselheiros do outro lado da mesa trocam um olhar curto. O primeiro conselheiro, pela primeira vez na manhã, levanta os olhos. O Lorde Bruno para de girar o anel.\n\nO Darius é o primeiro a se mexer. Não espera o herdeiro abrir a boca.\n\n— A chancelaria está às ordens de Vossa Alteza — diz, a voz cheia, alta o bastante para a mesa toda. — Os livros, os escrivães, as contas das estradas. O que o herdeiro decidir, a casa Purplebull vota com ele, e vota primeiro.\n\nEle se recosta, satisfeito, e olha em volta para ver quem ouviu.\n\n🧠 Informe: o chanceler, sem mentira. Provável: o voto é verdadeiro, e o preço vem depois.\n\nAo lado da cadeira vazia, o Lorde Bruno pigarreia, como quem vai falar. Não fala. A mão dele volta ao anel.\n\nToda a mesa olha para o herdeiro, e espera.\n\n1. — A passagem fica com a Coroa, pai. Pedágio da Coroa, guarda da Coroa, e ninguém mais cobra nela.\n2. Aceitar o voto do Darius na frente do conselho e pôr a chancelaria dele para fazer as contas da passagem, com os livros abertos para o rei.\n3. Olhar o Lorde Bruno de frente e perguntar, diante do rei, para quem ele vai mandar recado quando o conselho acabar.\n4. Pedir ao pai um dia para responder, e ir ver a passagem com os próprios olhos antes de dizer de quem ela é.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 24 cenas narradas — quem a carrega: Flora (npc_flora) «…s de casamento com um homem que nunca a olhou com fome · Aquece a toalha do príncipe contra o …»; Ingrid (npc_ingrid) «…sde a Voz pensa nele a toda hora, e não esconde a fome: os olhos voltam para ele em qualquer s…»; Veldora Tempest (npc_veldora) «…er subestimado; trezentos anos de selo o deixaram faminto de conversa e de alguém que não fuja de…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 148,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 450,
+    "label": "K450 Primavera 11, 07:30"
+  },
+  "assigned": {
+    "events": [
+      "E000251"
+    ],
+    "knowledge": [
+      "K0882",
+      "K0883",
+      "K0884",
+      "K0885",
+      "K0886",
+      "K0887",
+      "K0888"
+    ],
+    "facts": [
+      "F0058",
+      "F0059"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T13:54:42+00:00",
+  "seal": "5a94cb54cce416efdc9c7f3a00862ab9165782f6e9704ccbd734a940bfd67899"
+}

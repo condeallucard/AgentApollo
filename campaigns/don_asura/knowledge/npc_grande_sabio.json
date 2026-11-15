@@ -3769,6 +3769,313 @@
         "day": 162009,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "No gabinete do rei, ao virar para o criado, o Don ouve a Voz do Mundo, só ele: o indivíduo Don Aurel Asura recebeu o nome Tempest, e a Proteção do Dragão da Tempestade foi gravada na alma dele. O Grande Sábio explica que a proteção do Veldora dá a magia da tempestade fora do corpo dracônico e que o Don pode passá-la a quem nomear com o nome Tempest",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000240",
+      "confidence": "high",
+      "id": "K0842",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav. O Grande Sábio confirma ao Don que não há mentira",
+      "about": [
+        "pc_don",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K0845",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "No gabinete, o rei diz que o Gustav mentiu para ele olhando para ele, manda que o criado Kurt fique sob a guarda da Coroa e longe da ala do Gustav, e pergunta ao herdeiro o que ele faria com o irmão",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K0849",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "No gabinete, o herdeiro conta ao rei o que a Consorte Cassandra disse na porta (a poda, o galho torto, a raiz que fica), diz que isso só piora as coisas e pergunta o que o rei quer que ele faça, e que se ele mandar, ele vai. O rei diz que o galho torto é o herdeiro e a raiz a casa dela, que ela falou para ele pela boca do filho; decide que o herdeiro não faz nada hoje, que ele mesmo vai sozinho à ala do Gustav esta noite, manda dois guardas na porta da Consorte sem gente, carta nem recado, e manda o herdeiro sentar à direita no conselho de amanhã sem dizer nada do criado",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000243",
+      "confidence": "high",
+      "id": "K0853",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "O herdeiro volta à Ala do Herdeiro; a Mila diz que ninguém veio enquanto ele esteve fora, que a cama está pronta e que a Purplebull ainda não mandou dizer a hora, tira dele a capa e pergunta se ele come antes ou depois da música",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000244",
+      "confidence": "high",
+      "id": "K0856",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000152"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don janta com a Mila à mesa, com dois pratos; pergunta pela casa, pelas criadas e pelo rapaz mestiço do pátio do rei, e ela diz o nome de cada um e conta que a copa já conta dois guardas na porta da Consorte",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000245",
+      "confidence": "high",
+      "id": "K0860",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Cordelia vem sozinha à noite e toca harpa para o Don como quando está sozinha; quando ele pergunta o que ela quer, ela solta a fita do pulso, diz que quer ficar porque é ela que quer, pede que ele a conduza, e passa a noite com ele até perto da meia-noite; volta para casa sozinha, diz que volta e que na próxima escolhe a música, e deixa a fita púrpura no tapete",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0863",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, depois que a Cordelia sai, a Mila tranca a porta do quarto do príncipe com ela dentro e passa a noite com ele; de manhã escolhe e veste nele o gibão azul dos Asura para o conselho e entrega o bilhete que um menino de recado trouxe pela porta de serviço",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000247",
+      "confidence": "high",
+      "id": "K0866",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "No conselho do dia 11, com a cadeira do Príncipe Gustav vazia pelo segundo dia e dois guardas na porta da Consorte, o herdeiro senta à direita do rei; o chanceler Darius conta a ele, baixinho, que a filha voltou da Ala perto da meia-noite e foi deitar cantando; o rei entra, não explica a cadeira vazia e abre o conselho",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K0872",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "No conselho do dia 11, o herdeiro fica calado; o rei põe na mesa a passagem da Cordilheira, reaberta quando o herdeiro matou o dragão, diz que antes do verão a Coroa diz de quem ela é e dá ao herdeiro a palavra sobre o que se faz com ela; o chanceler Darius põe a chancelaria às ordens do herdeiro e diz que a casa Purplebull vota com ele, e primeiro; o conselheiro Bruno, ao lado da cadeira vazia, sua e não fala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K0882",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; a passagem da Cordilheira é da Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K0889",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000155"
+      }
+    },
+    {
+      "belief": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K0894",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "No Pátio do Poço, depois do treino, a Vivienne Redbat passa a toalha molhada no pescoço do herdeiro e diz que a tia não sabe que ela veio; a Anna da casa Velmar, pupila da rainha, se apresenta a ele junto do poço, diz que preferiu vir ali a ser apresentada numa sala, e que não é menina",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000254",
+      "confidence": "high",
+      "id": "K0899",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "O herdeiro acenou para o bairro inteiro do Pátio do Poço, e o padre velho se curvou para ele",
+      "about": [
+        "pc_don",
+        "npc_anna",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000255",
+      "confidence": "high",
+      "id": "K0908",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao meio-dia, a Mila espera o príncipe com o banho quente; a Anna, que voltou a pé do lado dele, para no batente e diz que nunca viu a Ala do Herdeiro por dentro",
+      "about": [
+        "pc_don",
+        "npc_anna",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K0913",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000157"
+      }
     }
   ]
 }

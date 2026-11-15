@@ -16,6 +16,13 @@
           "from": "neutral",
           "attitude": "friendly",
           "why": "o herdeiro trouxe o Otto sem sangue e deu uma resposta direta sobre a Voz, com o limite dito"
+        },
+        {
+          "turn": "T000154",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: não esteve mais com o herdeiro desde o Otto entregue sem sangue"
         }
       ]
     },

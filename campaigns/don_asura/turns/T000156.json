@@ -1,0 +1,393 @@
+{
+  "turn": "T000156",
+  "session": "S0003",
+  "base_revision": 149,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 480
+  },
+  "player_input": "Mandar dizer a Greta que ela pode vir quando ela quiser. Depois fazer um treino diferente: o Don vai a um pátio comum na cidade, perto dos padres que acham que ele é um santo, e treina o Erik lá; se alguém do palácio ou das alas quiser acompanhar, tudo bem.",
+  "intent": {
+    "type": "training.session",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda dizer à Greta que ela venha quando quiser e vai treinar o Erik no Pátio do Poço, praça comum de Ars junto à casa dos padres que pregam o herdeiro santo; a Vivienne e a Anna vão ver"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_erik_bluewolf",
+      "purpose": "",
+      "attribute": "AGI",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Erik apara de ângulo e devolve, na base do Deus-Norte, o golpe que o Don solta no ritmo de um espadachim avançado (rank C de guilda), agora com a praça olhando",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "formula": "1d20+4",
+      "mode": "normal",
+      "dice": [
+        17
+      ],
+      "kept": 17,
+      "modifier": 4,
+      "total": 21,
+      "margin": 6,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000103",
+      "provenance": "AGI 14 → mod +2 (ficha npc_erik_bluewolf) · rank espada=intermediario → +2 (ficha; rules/ranks.json#attack_bonus) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Erik apara de ângulo e devolve, na base do Deus-Norte, o golpe que o Don solta no ritmo de um espadachim avançado (rank C de guilda), agora com a praça olhando · escala: intermediario vs avancado → normal (rules/ranks.json#scale_resolution; mundo sem oponente: só o piso narrativo)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há em Ars uma igreja de Milis da metade que quer o herdeiro santo, com um pátio de pedra aberto ao povo na frente?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "metade da Igreja de Milis em Ars quer o herdeiro santo (K0213, fac_igreja_milis_ars) e Ars é a capital: uma igreja dessa metade com adro aberto é o comum de cidade grande",
+      "roll": 75,
+      "answer": "NÃO, mas",
+      "log_id": "D000102"
+    }
+  ],
+  "resolution": "Treino: o Erik passou (CD 15, margem +6), aparou o terceiro golpe. A Greta decide vir à noite (agendado, o Don não sabe). Oráculo NÃO, mas: sem igreja com adro; a praça comum com a casa dos padres mendicantes (loc nova). Anna (iniciativa vencida) e Vivienne vão por vontade delas.",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Ouve o lacaio na porta da casa do pai, sem o pai saber, e decide ir à Ala do Herdeiro esta noite, sozinha",
+      "uses_knowledge": [
+        "K0904"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele disse que ela vem quando quiser: ela quer hoje",
+        "intentions": [
+          "ir sozinha à Ala do Herdeiro esta noite, sem o pai saber"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Vai com o primo à praça comum, tira o gibão e treina na frente de todo mundo; apara de ângulo o terceiro golpe rápido e devolve até a ponta parar a um palmo do ombro do primo",
+      "uses_knowledge": [
+        "K0905"
+      ],
+      "motive": [
+        "pc_don"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aparou o terceiro golpe na frente da cidade inteira; feliz e sem ar",
+        "intentions": [
+          "o quarto golpe até o fim da semana",
+          "jurar diante da corte quando o primo disser o dia"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Pede para ir e vai atrás do herdeiro com a jarra e as toalhas, sem a touca e de gola aberta; depois do treino, passa ela mesma a toalha molhada no pescoço dele e diz que a tia não sabe que ela veio, que veio para vê-lo suar e senti-lo de perto, e deixa a toalha no ombro dele",
+      "uses_knowledge": [
+        "K0906"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "foi atrás dele por conta própria e disse a verdade na cara dele",
+        "intentions": [
+          "sentir a aura dele de novo",
+          "chegar à cama dele sem a tia e sem a mentira"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Não espera a rainha a apresentar numa sala: vai à praça com um lacaio da rainha, senta na borda do poço onde o sol bate e, quando ele olha, vai até ele balançando os quadris, se apresenta como Anna da casa Velmar, diz que preferiu vir aqui e que não é menina, e fica parada deixando ele olhar",
+      "uses_knowledge": [
+        "K0907"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "se apresentou sozinha, do jeito dela, e ele olhou",
+        "intentions": [
+          "ficar perto dele o resto da manhã",
+          "que a rainha saiba depois, não antes"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_patio_do_poco.json",
+      "value": {
+        "id": "loc_patio_do_poco",
+        "canon_ref": null,
+        "name": "Pátio do Poço",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Praça comum de pedra gasta num bairro de artesãos de Ars, a meia hora a pé do Palácio de Prata: um poço redondo de borda de granito no meio, com o balde preso numa corrente; lavadeiras na beira, crianças correndo, uma carroça de lenha parada; na esquina, a casa estreita dos padres mendicantes de Milis que pregam o herdeiro santo, de porta azul e degraus de pedra onde eles sentam para pregar; cheiro de sabão de cinza, de pão da padaria da rua e de esterco de cavalo",
+        "changes": []
+      },
+      "reason": "NÃO, mas do oráculo: sem igreja com adro, a praça comum com a casa dos padres mendicantes da metade que quer o herdeiro santo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_patio_do_poco",
+      "reason": "o herdeiro vai treinar na praça comum"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_patio_do_poco",
+      "reason": "treina com o primo na praça"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0027",
+        "day": 162010,
+        "description": "A Greta vem sozinha à Ala do Herdeiro, sem o pai saber, porque o herdeiro disse que ela viesse quando quisesse",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_greta"
+          ],
+          "importance": 5
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "treino com o primo no Pátio do Poço"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "O herdeiro mandou dizer, por um lacaio, que ela pode vir quando quiser",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:o lacaio do herdeiro"
+      },
+      "label": "recado"
+    },
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "Depois do conselho do dia 11, o primo o chama para treinar não nos jardins, mas no Pátio do Poço, uma praça comum de Ars",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "pc_don"
+      },
+      "label": "praca"
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "Depois do conselho do dia 11, o herdeiro sai a pé com o Erik para treinar numa praça comum da cidade",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:os lacaios da Ala do Herdeiro"
+      },
+      "label": "saida"
+    },
+    {
+      "holder": "npc_anna",
+      "item": {
+        "belief": "Na ala da rainha, de manhã, as damas dizem que o herdeiro saiu do conselho a pé para treinar o primo numa praça comum de Ars, o Pátio do Poço",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as damas da rainha"
+      },
+      "label": "poco"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há em Ars uma igreja de Milis da metade que quer o herdeiro santo, com um pátio de pedra aberto ao povo na frente? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "origin": "loc_ars",
+      "about": [],
+      "accurate": true,
+      "about_event": "@0",
+      "weight": "notavel"
+    }
+  ],
+  "events": [
+    {
+      "type": "training",
+      "summary": "No Pátio do Poço, praça comum de Ars, o herdeiro treina o Erik na frente do bairro inteiro e dos padres mendicantes que o pregam santo; o Erik apara de ângulo o terceiro golpe rápido e devolve; a praça aplaude, um padre novo se ajoelha e o chama de o Anunciado, o velho faz o sinal de Milis com a mão erguida",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_patio_do_poco",
+      "public_summary": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "importance": 6,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "No Pátio do Poço, depois do treino, a Vivienne Redbat passa a toalha molhada no pescoço do herdeiro e diz que a tia não sabe que ela veio; a Anna da casa Velmar, pupila da rainha, se apresenta a ele junto do poço, diz que preferiu vir ali a ser apresentada numa sala, e que não é menina",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "location": "loc_patio_do_poco",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 100
+  },
+  "scene": {
+    "location": "loc_patio_do_poco",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_erik_bluewolf",
+      "npc_anna",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Pátio do Poço, manhã do dia 11: o treino acabou e a praça está cheia; a Vivienne deixou a toalha no ombro do herdeiro, a Anna se apresentou e espera, e o padre velho continua de mão erguida nos degraus da porta azul"
+  },
+  "menu": {
+    "options": [
+      "Ir até os degraus da porta azul falar com os padres que pregam o herdeiro santo, com a praça inteira olhando.",
+      "— Anna, da casa Velmar. Senta aqui no poço comigo e me diz o que mais você preferiu fazer sem a rainha saber.",
+      "Chamar o Erik para a segunda rodada, agora com o quarto golpe, e a praça inteira de testemunha.",
+      "Voltar ao palácio a pé, com a Vivienne e a Anna, pelo meio do bairro, deixando a cidade ver o herdeiro andar entre a gente."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "preconceito"
+  ],
+  "narrative": "📍 Palácio de Prata → Pátio do Poço, Ars · 🕰️ Dia 11 da primavera de K450, manhã\n\nNa saída do conselho, um lacaio de libré azul espera no fim da galeria. O Don para do lado dele só o tempo de uma frase.\n\n— Vai à casa do cavaleiro Tomas. Diz à Greta que ela pode vir quando quiser.\n\nO lacaio se curva e sai quase correndo pela escada de serviço.\n\n🔮 Há em Ars uma igreja de Milis da metade que quer o herdeiro santo, com um pátio de pedra aberto ao povo? · provável (70%) · d100 = 75 · NÃO, mas: algo menor\n\nNão há igreja com adro. Há uma praça.\n\nO Pátio do Poço fica a meia hora a pé do palácio, num bairro de artesãos onde a pedra da rua é gasta no meio de tanta roda de carroça. Tem um poço redondo de borda de granito, com o balde preso numa corrente; lavadeiras ajoelhadas na beira, batendo pano na pedra; crianças descalças correndo atrás de um cachorro; uma carroça de lenha parada, o cavalo de cabeça baixa. Cheira a sabão de cinza, a pão da padaria da esquina e a esterco. Na outra esquina, a casa estreita dos padres mendicantes de Milis, de porta azul descascada, tem três degraus de pedra onde eles sentam para pregar.\n\nÉ nesses degraus que estão dois padres de batina parda quando o herdeiro de Asura entra na praça a pé, de gibão azul, com o primo Bluewolf do lado.\n\nA praça demora um instante para entender. Depois para inteira.\n\nAs lavadeiras param o pano no ar. O cachorro para. Uma mulher puxa o filho pelo braço para trás das saias. O carroceiro tira o chapéu e não sabe o que fazer com ele. A notícia corre mais rápido que qualquer um deles: das janelas de cima começam a aparecer cabeças, e das ruas que dão no pátio começa a chegar gente, primeiro aos poucos, depois aos empurrões. Um rapaz mestiço de demônio, de pele cinza-azulada, que tinha chegado primeiro à frente, é empurrado para trás por dois homens sem que ninguém diga nada, e fica na ponta dos pés atrás de todos.\n\nO padre mais velho dos degraus, de barba branca e mãos de lenhador, se levanta sem pressa. O outro, mais novo, cai de joelhos na pedra sem que ninguém mande.\n\n— O Anunciado — diz o novo, alto, para a praça. — É ele.\n\nO velho não diz nada. Faz o sinal de Milis no ar, na direção do herdeiro, e fica de pé com a mão erguida, olhando.\n\nO Erik ri, nervoso e feliz, e tira o gibão de corte. Fica de camisa, os ombros largos esticando o linho, o pequeno lobo de prata brilhando na orelha.\n\n— Aqui, primo? Na frente de todo mundo?\n\n— Aqui.\n\nUm pouco atrás, pelo mesmo caminho do palácio, vem a Vivienne Redbat. Está de lã cinza de criada da ala, mas tirou a touca e o cabelo ruivo-vivo desce solto até a cintura, e as sardas castanho-avermelhadas do colo aparecem na gola que ela deixou aberta. Traz uma jarra de água e duas toalhas dobradas no braço. Veio porque pediu para vir. Encosta no poço e cruza os tornozelos, como quem chegou para assistir uma dança.\n\nO treino começa no meio da praça, num círculo que a gente abre sozinha.\n\nO Don não usa nada do que é. Solta a espada no ritmo de um espadachim avançado de guilda, um degrau acima do primo, e nada mais: ângulo, corte, ângulo, e o terceiro golpe rápido, o que ontem entrou na costela do Erik.\n\n🎲 Erik, AGI 1d20+4 = [17]+4 = 21 vs CD 15 → SUCESSO (margem +6) · limpo\n⚙️ AGI 14 → mod +2 · rank espada intermediário → +2 · CD 15 = ameaça C padrão\n\nHoje não entra. O Erik apara de ângulo na base do Deus-Norte, a lâmina inclinada para o golpe escorregar, e devolve no mesmo movimento, curto e limpo, até a ponta da espada de treino parar a um palmo do ombro do primo.\n\nO Erik fica parado, ofegante, olhando a própria espada como se não fosse dele.\n\nA praça explode. As lavadeiras batem palma com as mãos molhadas, as crianças gritam, alguém da janela de cima joga um pano no ar. O padre novo, ainda de joelhos, chora sem esconder.\n\n🧠 Informe: a base do Erik ficou firme; o terceiro golpe é dele agora. Provável: em uma semana ele apara o quarto.\n\nQuando o círculo se fecha de novo, a Vivienne é a primeira a chegar. Não pede licença. Molha a toalha na jarra e passa ela mesma no pescoço do Don, do queixo até a gola, os olhos verdes de pálpebra pesada nos dele, a boca larga pintada de carmim quase sorrindo.\n\n— A tia não sabe que eu vim — diz baixo, rouca, só para ele. — Eu vim porque queria ver o senhor suar. E sentir o senhor de perto, mesmo segurando tudo.\n\nEla torce a toalha e a deixa no ombro dele, de propósito, como quem marca um lugar.\n\n🧠 Informe: sem mentira. Desejo, e nenhuma intenção hostil.\n\nDo outro lado do poço, uma moça que não estava ali antes está sentada na borda de granito, bem onde o sol bate. Vinte anos, talvez, uns 1,64 m. O cabelo ruivo-claro, cor de cobre novo, cai em cachos soltos até o meio das costas, preso de um lado só para deixar à mostra um sinal cor de café com leite na base da nuca. O vestido é de seda verde-clara de pupila da corte, e o decote quadrado é mais fundo do que qualquer rainha aprovaria: o peito é grande demais para o corpo pequeno dela, redondo, alto e firme, mais largo que as costelas, e a seda leve gruda nele e não esconde quando ele balança no riso. Atrás dela, de pé e de cara fechada, um lacaio com o brasão da rainha.\n\nEla se levanta quando ele olha, e não baixa os olhos verdes grandes. Vem até ele balançando os quadris redondos de propósito, a luz batendo inteira no decote, e para perto demais.\n\n— Anna, Alteza. Da casa Velmar. Pupila da rainha. — A voz é clara e risonha, e acelera um pouco no fim. — A rainha ia me apresentar ao senhor numa sala, com chá e com todo mundo olhando. Eu preferi vir aqui. — O sorriso torto sobe de um lado. — E não, não sou uma menina, antes que o senhor pense.\n\nEla fica parada ali, deixando ele olhar, sem pressa nenhuma de ir embora.\n\nNos degraus da porta azul, o padre velho ainda está de pé, com a mão erguida.\n\n1. Ir até os degraus da porta azul falar com os padres que pregam o herdeiro santo, com a praça inteira olhando.\n2. — Anna, da casa Velmar. Senta aqui no poço comigo e me diz o que mais você preferiu fazer sem a rainha saber.\n3. Chamar o Erik para a segunda rodada, agora com o quarto golpe, e a praça inteira de testemunha.\n4. Voltar ao palácio a pé, com a Vivienne e a Anna, pelo meio do bairro, deixando a cidade ver o herdeiro andar entre a gente.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 31 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 150,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 580,
+    "label": "K450 Primavera 11, 09:40"
+  },
+  "assigned": {
+    "events": [
+      "E000253",
+      "E000254"
+    ],
+    "knowledge": [
+      "K0894",
+      "K0895",
+      "K0896",
+      "K0897",
+      "K0898",
+      "K0899",
+      "K0900",
+      "K0901",
+      "K0902",
+      "K0903",
+      "K0904",
+      "K0905",
+      "K0906",
+      "K0907"
+    ],
+    "facts": [
+      "F0061"
+    ],
+    "rumors": [
+      "R0012"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T14:16:36+00:00",
+  "seal": "26890f05b9507d91530bed05917aa6b284fa1abf7cbe20c30381e6bf979b51db"
+}

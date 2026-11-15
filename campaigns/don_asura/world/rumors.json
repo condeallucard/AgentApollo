@@ -409,7 +409,9 @@
       "delivered": [
         "loc_palacio_de_prata",
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ]
     },
     {
@@ -452,7 +454,89 @@
           "day": 162011
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ]
+    },
+    {
+      "id": "R0011",
+      "about_event": "E000252",
+      "about": [],
+      "statement": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; e a passagem da Cordilheira ficou com a Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162010,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162011
+        },
+        {
+          "to": "loc_ars",
+          "day": 162011
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162011
+        },
+        {
+          "to": "loc_asura",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162018
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162011
+        },
+        {
+          "to": "loc_roa",
+          "day": 162011
+        }
+      ],
+      "delivered": [],
+      "weight": "notavel"
+    },
+    {
+      "id": "R0012",
+      "about_event": "E000253",
+      "about": [],
+      "statement": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162010,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162011
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162011
+        },
+        {
+          "to": "loc_asura",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162018
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162011
+        },
+        {
+          "to": "loc_roa",
+          "day": 162011
+        }
+      ],
+      "delivered": [],
+      "weight": "notavel"
     }
   ]
 }

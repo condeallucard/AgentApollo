@@ -177,7 +177,7 @@
       "kind": "decision",
       "text": "Pendente, decisão do jogador (OOC depois do T000148): o nome Tempest, dividido com o Veldora, dá ao Don o que deu ao Rimuru na obra, a Proteção do Dragão da Tempestade (Storm Dragon Divine Protection, Tensei Shitara Slime vol. 1). Entregar no próximo turno de jogo: pesquisar o cânone (o que a proteção faz e o que mais o nome deu), gravar o traço em pc_don com source nome:npc_veldora, a Voz do Mundo anuncia (TR0001), e o Sábio explica com Informe",
       "importance": 8,
-      "status": "open",
+      "status": "resolved",
       "related": [
         "npc_veldora",
         "pc_don"
@@ -185,7 +185,7 @@
       "tags": [],
       "events": [],
       "created_turn": "T000149",
-      "resolved_turn": null
+      "resolved_turn": "T000151"
     }
   ]
 }

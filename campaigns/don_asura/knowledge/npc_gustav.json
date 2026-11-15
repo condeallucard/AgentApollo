@@ -404,6 +404,26 @@
         "day": 162009,
         "turn": "T000147"
       }
+    },
+    {
+      "belief": "À noite do dia 10, o rei Aldric vai sozinho à ala do Príncipe Gustav e fica uma hora a sós com o filho; sai sem dizer a ninguém o que se falou, e a guarda continua na porta",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000249",
+      "confidence": "high",
+      "id": "K0871",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
     }
   ]
 }

@@ -1,0 +1,382 @@
+{
+  "turn": "T000153",
+  "session": "S0003",
+  "base_revision": 146,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1060
+  },
+  "player_input": "Jantar com a Mila e dar skip até o outro dia no conselho. Don é gentil, estratégico, inteligente, com todos, isso pode fazer criadas virem atrás. Don também satisfaz Cordelia e Mila. No fim, me deixe no conselho.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Jantar com a Mila, a harpa e a noite com a Cordelia, a porta trancada com a Mila, o bilhete da Greta de manhã, e o conselho do dia 11 com a cadeira do Gustav vazia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Montagem do dia 10 à noite ao conselho do dia 11: jantar com a Mila à mesa; a Cordelia toca e escolhe ficar (romance na aresta); a Mila tranca a porta (SCH0024 e SCH0025 cumpridos); o rei passa uma hora com o Gustav (SCH0026, fora de cena); a Greta manda bilhete sem o pai; no conselho, a cadeira vazia, o Darius satisfeito e calculando, o rei abre sem explicar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Senta à mesa do príncipe pela primeira vez, porque ele mandou pôr dois pratos; responde a tudo o que ele pergunta da casa, das criadas e do rapaz do pátio, e conta que a copa conta os guardas na porta da Consorte",
+      "uses_knowledge": [
+        "K0827"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Vem sozinha à Ala do Herdeiro com a primeira hora da noite e toca a harpa como quando está sozinha; quando o herdeiro pergunta o que ela quer, e não o pai, solta a fita do pulso e diz que quer ficar, porque quer saber como é quando é ela que quer, e pede que ele diga o que fazer; passa a noite com ele até perto da meia-noite, volta para casa sozinha e diz que volta e que na próxima escolhe a música",
+      "uses_knowledge": [
+        "K0816",
+        "K0189"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "descobriu uma coisa que quer, e é dela; corada, sem o ensaio",
+        "intentions": [
+          "voltar à Ala do Herdeiro e escolher a música",
+          "não contar à mãe o que foi a noite"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Depois que a Cordelia sai, tranca a ala, entra no quarto do príncipe e tranca a porta com ela dentro, como ele aceitou, e fica a noite; de manhã, nua, diz que escolhe a roupa dele para o conselho e o veste peça por peça, e entrega o bilhete da Greta que chegou pela porta de serviço",
+      "uses_knowledge": [
+        "K0827"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a noite inteira com a porta trancada e a chave na mão dela; a casa em ordem e ele vestido por ela para o conselho",
+        "intentions": [
+          "a ala em ordem enquanto o príncipe está no conselho",
+          "a camisa da noite guardada com ela"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Antes do sol, sem o pai saber, escreve ao príncipe um bilhete sem selo nem brasão: não vem mandada, e se ele quiser vê-la, ela vem sozinha quando ele disser; manda por um menino de recado à porta de serviço da Ala do Herdeiro",
+      "uses_knowledge": [
+        "K0223"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "escreveu e mandou; espera a resposta sem o pai saber",
+        "intentions": [
+          "ir sozinha à Ala do Herdeiro quando o príncipe disser"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Vai sozinho, à noite, à ala do Gustav e fica uma hora com o filho, a sós; sai sem dizer nada a ninguém, e a guarda fica na porta",
+      "uses_knowledge": [
+        "K0850"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "perceived": [
+        "@4",
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "No conselho do dia 11, cumprimenta o herdeiro com alegria e conta baixinho que a filha voltou perto da meia-noite e foi deitar cantando; nota a cadeira do Gustav vazia pelo segundo dia e a guarda dobrada na porta da Consorte, e começa a medir quanto vale estar perto da Redbat",
+      "uses_knowledge": [
+        "K0876",
+        "K0706"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito com a filha e inquieto com a cadeira vazia: o vento mudou e ele quer estar do lado certo",
+        "intentions": [
+          "a filha de volta à Ala do Herdeiro",
+          "medir quanto vale, hoje, estar perto da Redbat",
+          "votar com quem ganhar, sem dizer não hoje"
+        ]
+      },
+      "perceived": [
+        "@5"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Entra no conselho, não olha para a cadeira vazia do Gustav nem a explica, senta e diz só: começamos",
+      "uses_knowledge": [
+        "K0855"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@4",
+        "@5"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "set",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].romance",
+      "value": true,
+      "reason": "a noite da harpa: ela escolheu ficar"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "o herdeiro vai da Ala ao conselho"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_darius_purplebull",
+      "item": {
+        "belief": "A Cordelia voltou da Ala do Herdeiro perto da meia-noite do dia 10, sozinha; não quis dizer nada à mãe, pediu chá e foi deitar cantando",
+        "about": [
+          "npc_cordelia_purplebull"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as criadas da casa Purplebull"
+      },
+      "label": "filha"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, o Don janta com a Mila à mesa, com dois pratos; pergunta pela casa, pelas criadas e pelo rapaz mestiço do pátio do rei, e ela diz o nome de cada um e conta que a copa já conta dois guardas na porta da Consorte",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Cordelia vem sozinha à noite e toca harpa para o Don como quando está sozinha; quando ele pergunta o que ela quer, ela solta a fita do pulso, diz que quer ficar porque é ela que quer, pede que ele a conduza, e passa a noite com ele até perto da meia-noite; volta para casa sozinha, diz que volta e que na próxima escolhe a música, e deixa a fita púrpura no tapete",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0024",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, depois que a Cordelia sai, a Mila tranca a porta do quarto do príncipe com ela dentro e passa a noite com ele; de manhã escolhe e veste nele o gibão azul dos Asura para o conselho e entrega o bilhete que um menino de recado trouxe pela porta de serviço",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0025",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Antes do sol do dia 11, a Greta, filha do cavaleiro Tomas, escreve sem o pai saber um bilhete ao príncipe: não vem mandada, e se ele quiser vê-la, vem sozinha quando ele disser; manda por um menino de recado à porta de serviço da Ala do Herdeiro",
+      "witnesses": [],
+      "actors": [
+        "npc_greta"
+      ],
+      "location": "loc_casa_tomas",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "À noite do dia 10, o rei Aldric vai sozinho à ala do Príncipe Gustav e fica uma hora a sós com o filho; sai sem dizer a ninguém o que se falou, e a guarda continua na porta",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0026",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No conselho do dia 11, com a cadeira do Príncipe Gustav vazia pelo segundo dia e dois guardas na porta da Consorte, o herdeiro senta à direita do rei; o chanceler Darius conta a ele, baixinho, que a filha voltou da Ala perto da meia-noite e foi deitar cantando; o rei entra, não explica a cadeira vazia e abre o conselho",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 820,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_darius_purplebull"
+    ],
+    "location": "loc_palacio_de_prata",
+    "situation": "Conselho do rei, manhã do dia 11: a cadeira do Gustav vazia pelo segundo dia, dois guardas na porta da Consorte; o rei abriu sem explicar, e a sala olha o herdeiro à direita dele"
+  },
+  "menu": {
+    "options": [
+      "Ficar calado sobre o criado, como o rei mandou, e ler a mesa: quem olha para a cadeira vazia, quem evita olhar, e de que casa é cada um.",
+      "Pôr na mesa, antes da pauta do rei, a passagem da Cordilheira, aberta de novo pelo dragão abatido, e perguntar em voz alta quem em Asura ganhava com ela fechada, e com o cristal-isca achado no estômago do dragão.",
+      "— Chanceler, uma pergunta só, na frente do conselho: a casa Purplebull vota com a Coroa ou com a cadeira vazia?",
+      "Responder primeiro ao bilhete da Greta, escrevendo ali mesmo, à mesa, duas linhas para um lacaio levar à casa do cavaleiro Tomas: que ela venha esta noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro → Palácio de Prata, sala do conselho · 🕰️ Dia 10, noite → Dia 11 da primavera de K450, manhã\n\nO jantar sobe da cozinha em duas bandejas cobertas, e o cheiro chega antes dos lacaios: pão quente, cebola dourada na manteiga, um capão assado com a pele estalando. A Mila manda pôr a mesa pequena perto da lareira, e só então percebe que o príncipe mandou pôr dois pratos.\n\nEla fica parada um momento com a mão no espaldar da segunda cadeira. Governanta não senta à mesa do senhor. A casa inteira sabe disso, e ela mais que todos.\n\nSenta.\n\nCome pouco, as costas retas como se ainda estivesse de pé, e por um tempo só responde ao que ele pergunta. Ele pergunta muita coisa, e nenhuma é sobre a cama: quantas criadas a ala tem agora, quem dorme onde, qual das moças da lavanderia chora à noite, que nome tem o rapaz cinza-azulado que esperava de joelhos no pátio do rei com o balde. A Mila sabe todos. Diz cada um com o cuidado de quem entrega uma chave, e a voz vai descendo, meio tom de cada vez, até ficar só dele.\n\n— A copa já sabe da cadeira vazia de amanhã — diz ela, partindo o pão com os dedos. — Não sabe por quê. Está contando os guardas na porta da Consorte. Ontem era um. Hoje são dois.\n\nQuando a bandeja desce, a trança dela já está meio desfeita, e ela não a refaz.\n\nA Cordelia chega com a primeira hora da noite, sozinha, sem o pai e sem dama, só com um lacaio púrpura que fica do lado de fora da porta. Está de lilás, as pérolas de três voltas no pescoço, os cachos castanho-dourados presos de um lado só. Faz a reverência treinada e sobe com o sorriso de um dente a mais.\n\nDepois tira o feltro da harpa ela mesma.\n\nAs primeiras notas saem certas e bonitas, de moça de corte que tocou em cem salões. Então alguma coisa muda. Os olhos dela descem para as cordas e ficam lá, e o sorriso some sem que ela perceba, e a música passa a ser outra: mais funda, mais rápida, com uma tristeza que ninguém ensinou a ela. Ela toca como se a sala estivesse vazia. Lá fora, o vento da noite encosta na janela e para, como quem escuta.\n\n🧠 Informe: batimento dela desce a cada compasso; nenhum ensaio na música. Provável: é a primeira vez que alguém a ouve tocar assim.\n\nQuando a última corda para de vibrar, ela levanta a cabeça e se lembra de onde está. O rosto inteiro fica vermelho.\n\nO Don não aplaude. Pergunta a ela o que ela quer agora, ela, e não o pai.\n\nA Cordelia abre a boca para a frase de sempre e não acha a frase de sempre. Os dedos procuram a fita púrpura do pulso e desfazem o nó sem pressa nenhuma. A fita cai no tapete.\n\n— Ficar. — Rápido e baixo, sem o ensaio. — Não porque ele mandou. Porque eu quero saber como é quando sou eu que quero.\n\nEla se levanta do banquinho da harpa e para na frente dele, sem saber o que fazer com as mãos.\n\n— O senhor me diz o que fazer? — pede, quase sem voz. — Eu não sei. Eu só sei o que me ensinaram.\n\nMuito mais tarde, a vela da mesa já gasta até a metade, a Cordelia está deitada de lado nos lençóis do príncipe, de costas nuas para a lareira, a pele clara corada do pescoço até a curva dos quadris, as sardas cor de mel acesas nos ombros. Os cachos se soltaram dos dois lados. Ela ri baixinho de alguma coisa que nem ela sabe o que é, uma risada sem dente a mais, e cobre a boca com a mão como se tivesse feito algo proibido. Tremeu inteira na mão dele, duas vezes, e pediu a segunda.\n\nPerto da meia-noite, ela se veste sozinha, demorando no espartilho, e não deixa a Mila ajudar. Na porta, já de capa, para e olha para trás.\n\n— Eu volto. — Não é pergunta, e não é o pai falando. — Na próxima, eu escolho a música.\n\nA fita púrpura fica no tapete. Ela não volta para buscar.\n\nA Mila fecha a porta atrás do lacaio púrpura, passa a tranca e tira a chave do molho. Depois cruza a sala, entra no quarto do príncipe e fecha também essa porta, com ela do lado de dentro, como ele aceitou. A chave fica na mão dela até o fim.\n\nO dia ainda não clareou quando a Mila acorda primeiro, como sempre. O cabelo negro está solto até a cintura, espalhado no travesseiro dele, e o uniforme de lã está dobrado na cadeira com o mesmo cuidado de todas as roupas que ela dobra, a camisa dele por cima, contra o rosto dela um instante antes de deixar. Ela se levanta nua no frio do quarto sem pressa de cobrir nada, o peito pesado oscilando a cada passo até a janela, os bicos ainda duros e escuros da noite, e abre um palmo de cortina para ver o céu.\n\n— Hoje o senhor senta à direita do rei — diz, baixinho, sem se virar. — Eu escolho a roupa.\n\nEscolhe o gibão azul-escuro dos Asura, a camisa branca de gola alta, as botas de montaria engraxadas na véspera. Veste nele peça por peça, e cada botão que fecha nele ela fecha olhando nos olhos dele.\n\nEnquanto aperta o cinto dele, diz o que veio pela porta de serviço antes do sol: um menino de recado, sem libré, trouxe um bilhete dobrado em quatro, sem selo e sem brasão. Ela o tira do avental e entrega.\n\nA letra é redonda e firme, de moça que aprendeu a escrever com cuidado:\n\n*Alteza. Meu pai não sabe que escrevo. Não venho mandada. Se o senhor quiser me ver, eu venho sozinha, quando o senhor disser. Greta, filha do cavaleiro Tomas.*\n\n🧠 Informe: a mana dela no papel é calma; nenhum outro cheiro, nenhuma outra mão. Ela escreveu sozinha.\n\nO sino do conselho começa a tocar quando o Don atravessa a galeria. A manhã entra pelas janelas altas em faixas brancas, e a poeira boia parada nelas, como ontem. Os criados de bandeja baixam a cabeça sem parar de andar. Diante da galeria da Consorte, dois guardas do rei em vez de um, as alabardas cruzadas, a porta fechada.\n\nA sala do conselho se levanta para ele.\n\nA mesa de carvalho do tamanho de um barco, as tapeçarias azuis dos Asura, a cadeira do rei de espaldar alto e, à direita dela, a de veludo azul, que já não tem o vinco da capa. O Don senta. Junto à parede, o criado das jarras serve a água sem levantar os olhos, a plaqueta de cobre dos serviçais de dívida balançando no pescoço dele a cada copo que enche.\n\nE entre o Darius e o primeiro conselheiro, a cadeira do Príncipe Gustav está vazia pelo segundo dia.\n\nNinguém olha para ela de frente. Todo mundo olha para ela.\n\nO Darius Purplebull se levanta antes de todos, o gibão púrpura esticado na barriga, o rosto vermelho de quem dormiu bem e comeu melhor. Hoje a mão dele não procura anel nenhum. Sorri com o rosto inteiro, as bochechas subindo até os olhos, de um jeito que ontem não sorriu.\n\n— Alteza. Bom dia. Um dia magnífico, magnífico. — Baixa um pouco a voz, só para o Don. — A minha Cordelia chegou em casa perto da meia-noite. Não quis dizer nada à mãe. Só pediu chá e foi deitar cantando.\n\nEle senta antes de o Don poder responder, satisfeito como quem fechou um negócio, e só então os olhos dele escorregam para a cadeira vazia a dois lugares dele. O sorriso não cai. Mas fica mais fino, e ele alisa o gibão sobre o peito com a palma aberta, como quem confere se ainda está tudo no lugar.\n\n🧠 Informe: o chanceler, batimento rápido; alegria verdadeira e, por baixo, cálculo. Provável: ele está medindo quanto vale, hoje, estar perto da Redbat.\n\nA porta do fundo se abre e o rei Aldric entra. Não olha para a cadeira vazia. Senta, põe o sinete na mesa, e a sala senta com ele.\n\n— Começamos — diz o rei.\n\nNão explica nada. A cadeira vazia explica sozinha, e cada homem da mesa ouve uma coisa diferente nela.\n\nOs olhos da sala inteira vão para o herdeiro à direita do rei.\n\n1. Ficar calado sobre o criado, como o rei mandou, e ler a mesa: quem olha para a cadeira vazia, quem evita olhar, e de que casa é cada um.\n2. Pôr na mesa, antes da pauta do rei, a passagem da Cordilheira, aberta de novo pelo dragão abatido, e perguntar em voz alta quem em Asura ganhava com ela fechada, e com o cristal-isca achado no estômago do dragão.\n3. — Chanceler, uma pergunta só, na frente do conselho: a casa Purplebull vota com a Coroa ou com a cadeira vazia?\n4. Responder primeiro ao bilhete da Greta, escrevendo ali mesmo, à mesa, duas linhas para um lacaio levar à casa do cavaleiro Tomas: que ela venha esta noite.\n5. Outra ação (descreva)",
+  "skip_requested": "Jantar com a Mila e dar skip até o outro dia no conselho. Don também satisfaz Cordelia e Mila. No fim, me deixe no conselho.",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162010,
+    "report": [
+      "⏰ Casa Redbat: 'Derrubar o herdeiro' 4/6",
+      "🗣️ rumor R0009 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0009 chegou a loc_roa",
+      "🗣️ rumor R0010 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0010 chegou a loc_ars",
+      "🗣️ rumor R0010 chegou a loc_terras_bluewolf"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_anna age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_berta age fora de cena — lance: avança o próprio plano: Cuidar da casa dele (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado pela fac_casa_bluewolf: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) (depois: descoberta, procura_pc, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_darius_purplebull age em cena (está presente) — pelo que quer: Um rei jovem que lhe deva tudo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rei_aldric age em cena (está presente) — pelo que quer: Segurar as grandes casas em equilíbrio: conter a Redbat sem quebrá-la (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 5",
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 28 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «… por ter falado com um príncipe · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 147,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 440,
+    "label": "K450 Primavera 11, 07:20"
+  },
+  "assigned": {
+    "events": [
+      "E000245",
+      "E000246",
+      "E000247",
+      "E000248",
+      "E000249",
+      "E000250"
+    ],
+    "knowledge": [
+      "K0860",
+      "K0861",
+      "K0862",
+      "K0863",
+      "K0864",
+      "K0865",
+      "K0866",
+      "K0867",
+      "K0868",
+      "K0869",
+      "K0870",
+      "K0871",
+      "K0872",
+      "K0873",
+      "K0874",
+      "K0875",
+      "K0876",
+      "K0877",
+      "K0878",
+      "K0879",
+      "K0880",
+      "K0881"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T13:45:31+00:00",
+  "seal": "60f7e60db77567eee6eb7c23f201b00d1d824307ac20bc4c6bfb30a15af527ef"
+}

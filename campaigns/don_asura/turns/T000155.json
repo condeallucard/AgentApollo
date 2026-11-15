@@ -1,0 +1,223 @@
+{
+  "turn": "T000155",
+  "session": "S0003",
+  "base_revision": 148,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 450
+  },
+  "player_input": "Olhar o Lorde Bruno de frente e perguntar, diante do rei, para quem ele vai mandar recado quando o conselho acabar. Aceitar o voto do Darius na frente do conselho e pôr a chancelaria dele para fazer as contas da passagem, com os livros abertos para o rei. — Isso dá a cadeira dele que ele tanto quer e me deixa em paz.",
+  "intent": {
+    "type": "social.dialogue",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "No conselho, o Don pergunta ao Lorde Bruno, diante do rei, para quem ele vai mandar recado; depois aceita o voto do Darius e põe as contas da passagem na chancelaria, com os livros abertos para o rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o Bruno mente e o Sábio confirma; o rei o retém no almoço. O Darius aceita as contas da passagem com os livros abertos; a passagem é da Coroa (fato e rumor). O conselho acaba.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Mente diante do rei e do herdeiro: diz que vai mandar recado à esposa, que se preocupa quando o conselho demora; a voz afina e ele pigarreia; depois aceita o almoço do rei sem poder recusar e fica no palácio",
+      "uses_knowledge": [
+        "K0887"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "pego mentindo diante do rei, sem saber o quanto sabem; preso num almoço de que não pode fugir",
+        "intentions": [
+          "não dizer nada no almoço do rei",
+          "achar outro jeito de chegar à Consorte depois"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve a mentira do Bruno sem olhar para ele e o prende sem dizer prisão: o conselheiro almoça com o rei e fica para a tarde; depois da resposta do herdeiro, diz que a passagem é da Coroa, as contas do chanceler e os livros do rei, e encerra o conselho",
+      "uses_knowledge": [
+        "K0884"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeito por dentro: o herdeiro achou o homem da Redbat à mesa sem derramar nada, e a passagem ficou com a Coroa",
+        "intentions": [
+          "o Lorde Bruno no almoço e na tarde, longe da Consorte",
+          "a passagem da Coroa, com as contas na chancelaria e os livros abertos",
+          "a cadeira do Gustav vazia sem explicação"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Aceita na frente do conselho as contas da passagem com os livros abertos para o rei; o batimento sobe na palavra abertos e volta; agradece e diz que os livros vão estar sempre abertos para o rei, e sai com uma reverência mais funda que a de ontem",
+      "uses_knowledge": [
+        "K0885"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "o lugar perto do herdeiro vale mais do que os livros fechados",
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000155",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o herdeiro obedeceu à noite, achou o homem da Redbat à mesa sem sangue e deu a passagem à Coroa; o rei gostou, e teme um pouco mais"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_lorde_bruno",
+        "bond": 0,
+        "attitude": "cold",
+        "romance": false,
+        "wants": "O Bruno longe da Consorte, e sabendo que o rei sabe",
+        "wound": "",
+        "last_scene": "T000155",
+        "history": []
+      },
+      "reason": "o laço do rei com o conselheiro"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Desde o conselho do dia 11, a passagem da Cordilheira é da Coroa de Asura: as contas ficam com a chancelaria do Darius Purplebull e os livros, abertos para o rei",
+      "about": [
+        "fac_coroa_asura"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; e a passagem da Cordilheira ficou com a Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "origin": "loc_palacio_de_prata",
+      "about": [],
+      "accurate": true,
+      "about_event": "@0",
+      "weight": "notavel"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho do dia 11, o herdeiro pergunta ao Lorde Bruno, diante do rei, para quem ele vai mandar recado quando o conselho acabar; o Bruno diz que à esposa, e o Grande Sábio diz ao herdeiro que é mentira; o rei manda o Bruno almoçar com ele e ficar a tarde. O herdeiro aceita o voto da casa Purplebull e põe as contas da passagem da Cordilheira na chancelaria do Darius, com os livros abertos para o rei; o Darius aceita; o rei diz que a passagem é da Coroa, as contas do chanceler e os livros dele, e encerra o conselho",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; a passagem da Cordilheira é da Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Fim do conselho do dia 11: o Lorde Bruno retido para o almoço do rei; a passagem da Coroa, com as contas na chancelaria do Darius; o Erik deve esperar nos jardins em terraço para o treino",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_lorde_bruno"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Descer aos jardins em terraço para o treino com o Erik, como ele espera.",
+      "Responder ao bilhete da Greta: mandar um lacaio à casa do cavaleiro Tomas dizer que ela venha esta noite, sozinha.",
+      "Ficar no gabinete com o pai e o Lorde Bruno no almoço, e ver o que o conselheiro diz quando a comida chega e a guarda está na porta.",
+      "— Pai, depois do almoço, me deixa o Lorde Bruno uma hora. A esposa dele vai ficar sabendo de tudo, e o senhor também."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 11 da primavera de K450, manhã\n\nA mesa espera a resposta sobre a passagem. O Don não a dá ainda. Vira o rosto para a ponta da mesa, para o homem ao lado da cadeira vazia, e olha.\n\nSó olha. Não solta a aura, não levanta a voz. Mas o Lorde Bruno sente o olhar como se fosse uma mão no colarinho, e o anel de pedra cor de vinho para no meio da volta.\n\n— Lorde Bruno. — A voz do Don é calma, quase gentil. — Quando o conselho acabar, para quem o senhor vai mandar recado?\n\nA sala inteira para de respirar. Os dois conselheiros do outro lado da mesa olham para o Bruno ao mesmo tempo, e depois, rápido, para o rei. O Darius congela com a mão no gibão.\n\nO Bruno abre a boca. Fecha. O suor da nuca escorre para dentro da renda engomada.\n\n— Para… para a minha senhora, Alteza. Minha esposa. — A voz sai meio tom mais fina do que a dele, e ele pigarreia para trazê-la de volta. — Ela se preocupa quando o conselho demora.\n\n🧠 Confirmado: mentira. A voz afinou na palavra esposa; batimento subiu antes da resposta. Intenção imediata, a mesma: alguém da Consorte.\n\nO rei Aldric não olha para o Bruno. Olha para o próprio sinete na mesa, e diz, na voz de sempre:\n\n— Então a sua esposa espera um pouco mais, Lorde Bruno. Hoje o senhor almoça comigo. — Uma pausa curta. — E fica para a tarde.\n\nNão é convite. O Bruno entende. A mesa inteira entende. Ele baixa a cabeça, murmura uma honra, Majestade, e as duas mãos dele somem debaixo da mesa, onde ninguém vê o anel.\n\nO Don vira de novo para o meio da mesa, como se nada, e só então responde sobre a passagem.\n\n— Chanceler. — O Darius endireita as costas. — Aceito o voto da casa Purplebull, aqui, na frente do conselho. E aceito a chancelaria. As contas da passagem da Cordilheira ficam com ela: quem passa, o que leva, quanto paga.\n\nO sorriso do Darius sobe até as orelhas.\n\n— E os livros ficam abertos para o rei — completa o Don, no mesmo tom. — Todos. A qualquer hora que ele quiser ler.\n\nO sorriso não cai. Fica no rosto do chanceler, inteiro, como pintado. Mas a mão que estava no gibão desce para a mesa e fica espalmada no carvalho, quieta demais.\n\n🧠 Informe: o batimento do chanceler subiu na palavra abertos e voltou, sem mentira na alegria. Provável: o lugar perto do herdeiro vale mais para ele que os livros fechados.\n\nPor dentro, o Don pensa que é isso que o Darius quer: a cadeira perto do trono, as contas na mão, o nome dele dito na frente de todos. Dando isso, o chanceler fica ocupado, e o deixa em paz.\n\n— A honra é da casa Purplebull, Alteza. — O Darius inclina a cabeça, a corrente de ouro balançando. — Os livros vão estar sempre abertos para Sua Majestade. Sempre.\n\nO rei pega o sinete e o põe no polegar. A sala inteira olha para ele.\n\n— A passagem é da Coroa. — Frase curta. — As contas, do chanceler. Os livros, meus.\n\nEle bate com o nó do dedo na mesa, uma vez.\n\n— Está dito. O conselho acabou.\n\nAs cadeiras arrastam todas juntas. Os conselheiros se levantam, se curvam para o rei e para o herdeiro, e saem em fila, sem conversa, como quem guarda o que viu para contar lá fora. Na porta, o guarda já espera o Lorde Bruno, que não sai com eles: fica de pé ao lado da cadeira vazia, girando o anel debaixo da manga, esperando o almoço de que não pode fugir.\n\nO Darius é o último a sair. Para na porta, olha para trás e faz ao herdeiro uma reverência mais funda do que a de ontem.\n\nLá fora, pelas janelas altas, o sol já está no meio do pátio. Nos jardins em terraço, a esta hora, o Erik deve estar esperando com a espada de treino, como disse ontem que voltava.\n\n1. Descer aos jardins em terraço para o treino com o Erik, como ele espera.\n2. Responder ao bilhete da Greta: mandar um lacaio à casa do cavaleiro Tomas dizer que ela venha esta noite, sozinha.\n3. Ficar no gabinete com o pai e o Lorde Bruno no almoço, e ver o que o conselheiro diz quando a comida chega e a guarda está na porta.\n4. — Pai, depois do almoço, me deixa o Lorde Bruno uma hora. A esposa dele vai ficar sabendo de tudo, e o senhor também.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 149,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 480,
+    "label": "K450 Primavera 11, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000252"
+    ],
+    "knowledge": [
+      "K0889",
+      "K0890",
+      "K0891",
+      "K0892",
+      "K0893"
+    ],
+    "facts": [
+      "F0060"
+    ],
+    "rumors": [
+      "R0011"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T14:05:35+00:00",
+  "seal": "7e5dbe8f1c92ea039031c84f959106b676b61151ba33cf86d802d7cc6f866656"
+}

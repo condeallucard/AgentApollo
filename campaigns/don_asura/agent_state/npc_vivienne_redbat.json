@@ -22,25 +22,26 @@
   ],
   "plan": null,
   "intentions": [
-    "apresentar-se à Mila como criada da ala antes do jantar",
-    "dançar nua para ele quando ele mandar",
-    "sentir a aura dele de novo"
+    "sentir a aura dele de novo",
+    "chegar à cama dele sincera, como gente da ala"
   ],
-  "mood": "de lã cinza e touca, rindo por baixo da reverência; começa com a Mila antes do sino",
+  "mood": "foi atrás dele por conta própria e disse a verdade na cara dele",
   "trajectory": {
-    "procura": "o príncipe de verdade: chegar à cama dele sem a mentira e sem a tia, porque o Sábio lê a mentira e ele só a quer sincera; a ousadia e a insistência continuam, a mentira não",
+    "procura": "o príncipe de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
-  "wants_checked": 162008,
+  "wants_checked": 162010,
   "next_initiative": {
     "day": 162009
   },
   "last_decision": {
-    "turn": "T000122",
-    "decision": "Veste o uniforme de criada que a Mila deu, faz reverência malfeita ao príncipe e vai dormir com as criadas",
-    "uses_knowledge": []
+    "turn": "T000157",
+    "decision": "Deixa a Anna levar a jarra rindo baixo, sem raiva, assiste o treino do lado dela e volta à Ala com as toalhas, como criada da ala",
+    "uses_knowledge": [
+      "K0906"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000122"
+  "last_appearance_turn": "T000157"
 }

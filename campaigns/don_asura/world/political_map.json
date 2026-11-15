@@ -69,9 +69,9 @@
       "clock": {
         "name": "Derrubar o herdeiro",
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 5,
-        "next_tick_day": 162010,
+        "next_tick_day": 162015,
         "on_complete": "se ninguém impedir: um escândalo ou um atentado tira o herdeiro da linha antes do verão, e Gustav é apresentado no lugar dele"
       }
     },

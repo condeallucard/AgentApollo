@@ -16,27 +16,28 @@
   ],
   "plan": null,
   "intentions": [
-    "a filha no caminho do herdeiro na saída do conselho",
-    "Não dizer não hoje"
+    "a filha de volta à Ala do Herdeiro",
+    "medir quanto vale, hoje, estar perto da Redbat",
+    "votar com quem ganhar, sem dizer não hoje"
   ],
-  "mood": "o herdeiro na cadeira à direita, diante da Igreja; a filha à porta",
+  "mood": "satisfeito com a filha e inquieto com a cadeira vazia: o vento mudou e ele quer estar do lado certo",
   "trajectory": {
     "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000139",
-  "wants_checked": 162007,
+  "last_appearance_turn": "T000155",
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000139",
-    "decision": "Assiste calado; não diz nada diante do rei e da Igreja",
+    "turn": "T000155",
+    "decision": "Aceita na frente do conselho as contas da passagem com os livros abertos para o rei; o batimento sobe na palavra abertos e volta; agradece e diz que os livros vão estar sempre abertos para o rei, e sai com uma reverência mais funda que a de ontem",
     "uses_knowledge": [
-      "K0190"
+      "K0885"
     ]
   },
   "static_decisions": 0,
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "stance_vs_pc": {
     "line": "nao_suporta",

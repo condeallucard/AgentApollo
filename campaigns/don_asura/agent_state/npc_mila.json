@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "arrumar a cama do príncipe antes da noite",
-    "a porta do quarto trancada com ela dentro, depois da harpa"
+    "o banho do príncipe, com ela esfregando as costas",
+    "a ala em ordem"
   ],
-  "mood": "ele disse sim à porta trancada; a camisa da manhã guardada",
+  "mood": "o príncipe voltou suado do treino com duas ruivas atrás; a toalha dele é dela",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162009,
+  "wants_checked": 162010,
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Ouve o sim e não fecha a gola: diz baixinho que a porta fica trancada e que arruma a cama antes, e volta a ser governanta diante do guarda",
+    "turn": "T000157",
+    "decision": "Espera o príncipe na porta da ala com o banho quente; tira do ombro dele a toalha do treino e a leva ao rosto ali mesmo, respirando o suor dele, e diz baixinho que o banho está quente e que as costas ela esfrega",
     "uses_knowledge": [
-      "K0825"
+      "K0868"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000148"
+  "last_appearance_turn": "T000157"
 }

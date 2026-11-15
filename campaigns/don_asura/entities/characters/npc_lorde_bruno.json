@@ -1,0 +1,97 @@
+{
+  "id": "npc_lorde_bruno",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bruno",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 393,
+      "season": "inverno",
+      "day": 14
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "Lorde Bruno",
+      "o conselheiro Bruno"
+    ],
+    "appearance": "Cinquenta e sete anos, rosto largo e caído de papada, cabelo grisalho ralo puxado para a frente sobre a testa, olhos castanhos pequenos e úmidos que piscam demais",
+    "build": "1,70 m, gordo de ombros e de barriga, pescoço curto que o colarinho aperta, mãos gordas de unhas bem cortadas",
+    "marks": [
+      "um anel de sinete de ouro vermelho no mindinho esquerdo, de pedra cor de vinho do tamanho de uma unha, que ele gira quando tem medo",
+      "a voz que afina e sobe meio tom quando ele mente, e ele pigarreia para trazê-la de volta"
+    ],
+    "outfit": "gibão de lã escura de conselheiro, colarinho branco de renda engomada, corrente de prata do cargo, botas de cidade",
+    "personality": "Prudente, guloso de favor e covarde; vendeu o voto à Consorte nos quatro anos da ausência do herdeiro e acha que ninguém sabe; mede o vento antes de cada palavra",
+    "voice": "Grossa e macia de quem fala muito em salão; afina quando ele mente",
+    "background": "Conselheiro do rei da nobreza velha, de uma casa pequena de terras ao sul de Ars; nos quatro anos da ausência do herdeiro, passou a votar com a casa Redbat, com o ouro da Consorte",
+    "wants": "Que a Consorte saiba que ele continua dela, e que ninguém mais saiba",
+    "wound": "Sabe que a casa dele é pequena demais para sobreviver ao lado que perder",
+    "topics": [
+      "os votos do conselho",
+      "as terras ao sul de Ars",
+      "o vinho do sul"
+    ],
+    "stance": {
+      "teme": "quem pode saber o que ele vendeu"
+    },
+    "unique": "Gira o anel de pedra cor de vinho no mindinho quando tem medo",
+    "social_category": "elite_mortal",
+    "fixed": [
+      "conselheiro do rei"
+    ]
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 9,
+      "AGI": 8,
+      "VIT": 10,
+      "INT": 12,
+      "CON": 10,
+      "CAR": 11
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 40,
+      "max": 40,
+      "category": "pequena"
+    },
+    "ac": 9,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

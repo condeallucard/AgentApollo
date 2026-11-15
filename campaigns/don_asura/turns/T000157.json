@@ -1,0 +1,284 @@
+{
+  "turn": "T000157",
+  "session": "S0003",
+  "base_revision": 150,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 580
+  },
+  "player_input": "Dar uma acenada para todos que gostam do Don, com educação; falar com a Anna que agradece porque veio; continuar com o Erik e voltar para a Ala",
+  "intent": {
+    "type": "social.dialogue",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don acena com educação para a praça, agradece à Anna por ter vindo, segue o treino com o Erik até o meio-dia e volta a pé à Ala do Herdeiro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: drills sem resistência. Aceno e agradecimento; a Anna age primeiro e pede a porta sem pedir; a Vivienne como criada da ala (correção do jogador gravada na DNA e no agent_state).",
+  "npc_decisions": [
+    {
+      "npc": "npc_anna",
+      "decision": "Cora quando ele agradece, mas não baixa os olhos: diz que então ele lhe deve uma sala sem chá e sem a rainha; pega a jarra da Vivienne, enche uma caneca no poço e dá a ele inclinando-se de propósito; assiste o resto do treino, volta a pé do lado dele até a Ala do Herdeiro e para no batente dizendo que nunca viu a ala por dentro",
+      "uses_knowledge": [
+        "K0907"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele agradeceu e ela ficou perto dele a manhã inteira; agora quer a porta",
+        "intentions": [
+          "entrar na Ala do Herdeiro",
+          "a sala sem chá e sem a rainha"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Deixa a Anna levar a jarra rindo baixo, sem raiva, assiste o treino do lado dela e volta à Ala com as toalhas, como criada da ala",
+      "uses_knowledge": [
+        "K0906"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "keeps": "é da ala e não briga por jarra",
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Segue o treino até o meio-dia, apara o terceiro golpe vinte vezes contando em voz baixa, e pergunta ao primo se amanhã é nos jardins ou ali",
+      "uses_knowledge": [
+        "K0905"
+      ],
+      "motive": [
+        "pc_don"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Espera o príncipe na porta da ala com o banho quente; tira do ombro dele a toalha do treino e a leva ao rosto ali mesmo, respirando o suor dele, e diz baixinho que o banho está quente e que as costas ela esfrega",
+      "uses_knowledge": [
+        "K0868"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o príncipe voltou suado do treino com duas ruivas atrás; a toalha dele é dela",
+        "intentions": [
+          "o banho do príncipe, com ela esfregando as costas",
+          "a ala em ordem"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "trajectory.procura",
+      "value": "o príncipe de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
+      "reason": "OOC do jogador no T000157: ela é criada da ala, a tia não é mais referência dela"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "intentions",
+      "value": [
+        "sentir a aura dele de novo",
+        "chegar à cama dele sincera, como gente da ala"
+      ],
+      "reason": "OOC do jogador no T000157"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "training.espada.hours",
+      "value": 2,
+      "reason": "o resto da manhã no Pátio do Poço"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta à ala"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta com o primo"
+    },
+    {
+      "by": "npc:npc_darius_purplebull",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000157",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "o herdeiro aceitou o voto da casa Purplebull na frente do conselho e pôs as contas da passagem na chancelaria; os livros abertos doem, mas o lugar perto do trono vale mais"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_darius_purplebull",
+      "op": "set",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "attitude review"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No Pátio do Poço, o herdeiro acena com educação para a praça, as janelas e os padres; a praça acena de volta e o padre velho se curva. Ele agradece à Anna por ter vindo; ela diz que então ele lhe deve uma sala sem chá e sem a rainha, e dá a ele água do poço. O treino com o Erik segue até o meio-dia",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_anna",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_patio_do_poco",
+      "public_summary": "O herdeiro acenou para o bairro inteiro do Pátio do Poço, e o padre velho se curvou para ele",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, ao meio-dia, a Mila espera o príncipe com o banho quente; a Anna, que voltou a pé do lado dele, para no batente e diz que nunca viu a Ala do Herdeiro por dentro",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_vivienne_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_anna",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 100
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_anna",
+      "npc_vivienne_redbat",
+      "npc_erik_bluewolf",
+      "npc_mila"
+    ],
+    "situation": "Porta da Ala do Herdeiro, meio-dia do dia 11: o banho quente espera; a Anna no batente quer ver a ala por dentro; o Erik pergunta pelo treino de amanhã; a Greta vem à noite, sem o herdeiro saber"
+  },
+  "menu": {
+    "options": [
+      "— Então entra, Anna. A Mila te mostra a ala enquanto eu tomo banho.",
+      "Agradecer à Anna de novo e dizer que hoje não: a sala sem chá fica para outro dia, e ela escolhe qual.",
+      "Responder ao Erik antes de entrar: amanhã, de novo no Pátio do Poço, à vista da cidade.",
+      "— Mila, antes do banho: o Erik almoça aqui hoje. Manda dizer à Dora."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "tragedia",
+    "preconceito"
+  ],
+  "narrative": "📍 Pátio do Poço, Ars → Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, manhã → meio-dia\n\nO sol subiu por cima dos telhados e a sombra do poço encolheu até quase nada. A praça não se esvaziou: ficou maior. Gente nas janelas, gente nos degraus da padaria, um menino empoleirado no telhado da carroça de lenha, o carroceiro fingindo que não vê.\n\nO Don se vira para eles e levanta a mão aberta, primeiro para as lavadeiras do poço, depois para as janelas, depois para os degraus da porta azul. Inclina a cabeça para o padre velho, como se cumprimenta um homem mais velho na rua.\n\nA praça responde de uma vez. As lavadeiras levantam as mãos molhadas de volta, rindo envergonhadas; uma velha de xale preto faz uma reverência torta que quase a derruba; as crianças acenam com os dois braços, pulando. Lá atrás, na ponta dos pés atrás de todo mundo, o rapaz mestiço de pele cinza-azulada levanta a mão também, meio escondida, e baixa rápido.\n\nNos degraus, o padre velho abaixa enfim a mão erguida e se curva, fundo, até a barba branca tocar a batina parda. O novo, ainda de joelhos, encosta a testa na pedra.\n\nO Don volta para o poço, onde a Anna ainda está, parada no sol, deixando ele olhar.\n\n— Obrigado por ter vindo, Anna. — A voz dele é tranquila. — De verdade. Foi melhor do que uma sala com chá.\n\nO rosto dela cora do colo para cima, rápido, a pele clara de ruiva ficando rosada até as orelhas. Mas os olhos verdes não descem.\n\n— Então o senhor me deve uma sala sem chá — diz ela, risonha, a voz acelerando no fim. — E sem a rainha olhando.\n\nEla não espera resposta. Pega a jarra das mãos da Vivienne, sem pedir, enche uma caneca de lata do poço e estende para ele, inclinando-se mais do que precisava, a seda verde-clara esticando sobre o peito.\n\n— Para o resto do treino, Alteza. Eu fico vendo.\n\nA Vivienne olha a jarra ir embora das mãos dela, levanta uma sobrancelha ruiva e ri baixo, rouca, sem raiva nenhuma. Encosta de novo no poço, ao lado da Anna, e as duas ficam ali lado a lado, a ruiva viva e a ruiva cor de cobre, assistindo.\n\nO Don termina a caneca e chama o Erik de novo para o meio do círculo.\n\nO resto da manhã é trabalho, e só trabalho: o ângulo de novo, o terceiro golpe de novo, até o Erik aparar sem pensar, dez vezes, vinte. O primo começa a contar em voz baixa, como faz antes de dormir, e não para de contar.\n\n🧠 Informe: a defesa de ângulo do Erik é a do Deus-Norte da escola, que já é sua; nenhuma técnica nova nela. Provável: a contagem é o método dele para o quarto golpe. A praça, aos poucos, volta às próprias coisas: as lavadeiras ao pano, as crianças ao cachorro, a padaria ao forno. Mas ninguém vai embora de vez, e cada vez que o aço bate, alguém olha.\n\nQuando o sino do meio-dia toca de longe, do lado do palácio, o Erik está de camisa encharcada, os braços tremendo e o sorriso largo de quem não sente nada disso.\n\n— Amanhã, primo? — pergunta, sem ar. — Nos jardins ou aqui?\n\nO caminho de volta é a pé, pelo meio do bairro. Os artesãos saem para a porta das oficinas para ver passar. Numa rua estreita, uma carroça leva um caixão pequeno de tábuas novas, sem enfeite, e uma mulher de lenço anda atrás dela com as mãos juntas no peito; as pessoas se encostam na parede para deixar passar, e ninguém fala até ela virar a esquina.\n\nA Anna anda do lado do Don o caminho inteiro, perto demais, o lacaio da rainha bufando dois passos atrás. A Vivienne vem do outro lado com as toalhas no braço, de gola aberta, como uma criada da ala que voltou do serviço.\n\nNa porta da Ala do Herdeiro, a Mila já espera de pé, o molho de chaves no cinto, como se tivesse adivinhado a hora. Olha a Vivienne, olha a Anna, olha a camisa suada do príncipe, e não muda o rosto.\n\nTira do ombro dele a toalha úmida, sem pedir, e a leva ao rosto ali mesmo, na porta, de olhos fechados, respirando o suor do treino como quem bebe água. Quando baixa o pano, os olhos verde-escuros estão nos dele e mais nada.\n\n— Alteza. O banho está quente. — Meio tom abaixo, quase só para ele. — E as costas, eu esfrego.\n\nA Anna para no batente da Ala do Herdeiro. Não dá meia-volta. Fica ali, as mãos juntas atrás das costas, o peito para a frente, olhando para dentro da sala como quem olha para uma porta que ainda não abriram para ela.\n\n— Eu nunca vi a Ala do Herdeiro por dentro — diz, sem pedir. Só diz.\n\n1. — Então entra, Anna. A Mila te mostra a ala enquanto eu tomo banho.\n2. Agradecer à Anna de novo e dizer que hoje não: a sala sem chá fica para outro dia, e ela escolhe qual.\n3. Responder ao Erik antes de entrar: amanhã, de novo no Pátio do Poço, à vista da cidade.\n4. — Mila, antes do banho: o Erik almoça aqui hoje. Manda dizer à Dora.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 40 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 151,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 680,
+    "label": "K450 Primavera 11, 11:20"
+  },
+  "assigned": {
+    "events": [
+      "E000255",
+      "E000256"
+    ],
+    "knowledge": [
+      "K0908",
+      "K0909",
+      "K0910",
+      "K0911",
+      "K0912",
+      "K0913",
+      "K0914",
+      "K0915",
+      "K0916",
+      "K0917",
+      "K0918"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T14:28:42+00:00",
+  "seal": "e65abc913e58e829c73cdf47affaa2ad3b3275fd96068fd37e20e04064f86c50"
+}

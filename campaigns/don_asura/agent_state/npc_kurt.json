@@ -1,0 +1,37 @@
+{
+  "npc": "npc_kurt",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Sair vivo do gabinete e longe do Gustav",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "dizer tudo o que sabe ao rei e ao herdeiro",
+    "ficar sob a guarda da Coroa e não voltar à ala do Gustav"
+  ],
+  "mood": "esvaziado depois de dizer tudo; amarrado, mas sob a guarda da Coroa e não do Gustav, e respira",
+  "next_initiative": {
+    "day": 162012
+  },
+  "last_decision": {
+    "turn": "T000151",
+    "decision": "Diz tudo de uma vez, sem mentir: o próprio Gustav o mandou hoje de manhã, antes do sino, buscar o padre na capela e levá-lo a Hald até a pergunta do rei passar; o padre não procurou ninguém; e depois da estrada ele voltou e se escondeu na cocheira, com medo do Gustav",
+    "uses_knowledge": [
+      "K0852"
+    ]
+  },
+  "reflections": [],
+  "static_decisions": 0,
+  "last_appearance_turn": "T000151",
+  "wants_checked": 162009,
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "quem sabe o que ele fez",
+    "turn": "T000151",
+    "day": 162009
+  }
+}

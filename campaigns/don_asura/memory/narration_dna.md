@@ -53,6 +53,7 @@
 
 - T000138 (OOC do jogador, 2026-11-14): falta de quem devia estar (o Gustav no conselho, depois da pergunta do pai) não passa calada: significa algo para quem a nota, o Mestre grava o humor e a intenção dele no mesmo turno, e a reação chega à página.
 - T000140 (OOC do jogador, 2026-11-14): «você criou uma side quest no meio do negócio». Recado ou busca que o Don faz no meio de uma cena central (o padre que ele foi buscar para a audiência) se resolve no mesmo turno quando o poder dele basta; o NÃO do oráculo muda o caminho e o custo, não vira cena à parte com menu de investigação. Turno composto até voltar ao centro.
+- T000157 (OOC do jogador, 2026-11-15): «ela agora é criada da ala do herdeiro, o que tem a ver a tia dela? Ela saiu dessa tem tempos». A Vivienne é criada da Ala do Herdeiro desde o T000111 (G2 da tia largado): fala e age como gente da ala, e a Cassandra não é referência na boca dela nem no gesto (nada de «a tia não sabe»).
 
 ## Trechos-exemplo reais
 - "O peito é o que o pano não consegue resolver: alto e cheio, de seios exagerados para um corpo tão esguio, que repuxam a fila de botões a cada respiração e pesam para a frente quando ela se inclina um pouco." (T000006, Mila)

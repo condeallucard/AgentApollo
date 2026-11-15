@@ -1,0 +1,66 @@
+{
+  "holder": "npc_lorde_bruno",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No conselho do dia 11, o herdeiro fica calado; o rei põe na mesa a passagem da Cordilheira, reaberta quando o herdeiro matou o dragão, diz que antes do verão a Coroa diz de quem ela é e dá ao herdeiro a palavra sobre o que se faz com ela; o chanceler Darius põe a chancelaria às ordens do herdeiro e diz que a casa Purplebull vota com ele, e primeiro; o conselheiro Bruno, ao lado da cadeira vazia, sua e não fala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K0886",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "No conselho do dia 11, a cadeira do Gustav está vazia pelo segundo dia e há dois guardas do rei na porta da Consorte",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0887",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; a passagem da Cordilheira é da Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K0893",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000155"
+      }
+    }
+  ]
+}

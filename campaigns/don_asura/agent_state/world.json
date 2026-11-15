@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162009,
-    "minute": 270
+    "day": 162010,
+    "minute": 440
   },
   "turns_since_npc_initiative": 1,
   "scheduled": [
@@ -403,7 +403,7 @@
       "id": "SCH0024",
       "day": 162009,
       "description": "A Cordelia toca harpa para o Don na Ala do Herdeiro, a sós, com a harpa que mandou buscar na casa do pai",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "npc_offscreen",
         "location": "loc_ala_herdeiro",
@@ -413,13 +413,14 @@
         "importance": 4
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000246"
     },
     {
       "id": "SCH0025",
       "day": 162009,
       "description": "Depois da harpa, a Mila tranca a porta do quarto do Don com ela dentro, como ele aceitou",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "npc_offscreen",
         "location": "loc_ala_herdeiro",
@@ -429,20 +430,52 @@
         "importance": 4
       },
       "at": "noite",
-      "agenda": true
+      "agenda": true,
+      "fulfilled_by": "E000247"
+    },
+    {
+      "id": "SCH0026",
+      "day": 162009,
+      "description": "O rei Aldric vai sozinho à ala do Príncipe Gustav falar com o filho que mentiu para ele",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 7
+      },
+      "at": "noite",
+      "fulfilled_by": "E000249"
+    },
+    {
+      "id": "SCH0027",
+      "day": 162010,
+      "description": "A Greta vem sozinha à Ala do Herdeiro, sem o pai saber, porque o herdeiro disse que ela viesse quando quisesse",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_greta"
+        ],
+        "importance": 5
+      },
+      "at": "noite"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 4,
   "turns_since_theme": {
-    "slavery": 33,
-    "violence": 0,
-    "tragedy": 25,
-    "desire_price": 15,
-    "poverty": 20,
-    "crime": 34,
-    "prejudice": 30,
-    "sickness": 5,
-    "ecchi": 9
+    "slavery": 40,
+    "violence": 3,
+    "tragedy": 32,
+    "desire_price": 22,
+    "poverty": 27,
+    "crime": 20,
+    "prejudice": 37,
+    "sickness": 12,
+    "ecchi": 4
   },
   "theme_skips": {
     "violence": 0,
@@ -451,18 +484,19 @@
     "prejudice": 2,
     "desire_price": 1,
     "poverty": 0,
-    "crime": 1,
+    "crime": 2,
     "sickness": 0,
     "slavery": 2
   },
   "theme_clear": {},
   "theme_due": [
-    "tragedy",
-    "poverty"
+    "poverty",
+    "desire_price",
+    "crime"
   ],
   "theme_face": {
-    "ecchi": 3,
-    "crime": 2,
+    "ecchi": 4,
+    "crime": 3,
     "prejudice": 3
   },
   "fame_draw_last": {

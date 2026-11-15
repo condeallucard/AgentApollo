@@ -58,6 +58,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "o herdeiro mostrou a mão no corredor e a sobrinha falou; ela não muda: ver não é provar"
+        },
+        {
+          "turn": "T000151",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "fica: o herdeiro passou na porta dela e não se curvou nem respondeu; ela fechou a porta no rosto dele"
         }
       ]
     }

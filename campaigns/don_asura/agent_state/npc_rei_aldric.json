@@ -22,28 +22,26 @@
   ],
   "plan": null,
   "intentions": [
-    "ouvir o criado de capa cinza pela boca do herdeiro",
-    "a cadeira do Gustav vazia no conselho de amanhã",
-    "a Cassandra contida sem razão dita em público",
-    "manter o herdeiro à direita, à vista da corte, e o sangue da casa com a Coroa"
+    "o Lorde Bruno no almoço e na tarde, longe da Consorte",
+    "a passagem da Coroa, com as contas na chancelaria e os livros abertos",
+    "a cadeira do Gustav vazia sem explicação"
   ],
-  "mood": "frio e inteiro; o criado no chão, o herdeiro ao lado",
+  "mood": "satisfeito por dentro: o herdeiro achou o homem da Redbat à mesa sem derramar nada, e a passagem ficou com a Coroa",
   "trajectory": {
     "procura": "atar o herdeiro à Coroa à vista da corte e da Igreja",
     "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
     "oferece": "a lei da Coroa sobre o que é do herdeiro (o édito), a cadeira à direita e a gaveta do sinete"
   },
-  "last_appearance_turn": "T000148",
-  "wants_checked": 162009,
+  "last_appearance_turn": "T000155",
+  "wants_checked": 162010,
   "next_initiative": {
-    "day": 162010
+    "day": 162013
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Recebe o herdeiro, nota que a Consorte abriu a porta para ele, conta a resposta do Gustav e o confinamento, e deixa o criado de capa cinza para o herdeiro perguntar: quer o filho à direita, à vista, fazendo a pergunta",
+    "turn": "T000155",
+    "decision": "Ouve a mentira do Bruno sem olhar para ele e o prende sem dizer prisão: o conselheiro almoça com o rei e fica para a tarde; depois da resposta do herdeiro, diz que a passagem é da Coroa, as contas do chanceler e os livros do rei, e encerra o conselho",
     "uses_knowledge": [
-      "K0796",
-      "K0806"
+      "K0884"
     ]
   },
   "static_decisions": 0,

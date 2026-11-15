@@ -456,6 +456,89 @@
         "day": 162009,
         "turn": "T000139"
       }
+    },
+    {
+      "belief": "No conselho do dia 11, com a cadeira do Príncipe Gustav vazia pelo segundo dia e dois guardas na porta da Consorte, o herdeiro senta à direita do rei; o chanceler Darius conta a ele, baixinho, que a filha voltou da Ala perto da meia-noite e foi deitar cantando; o rei entra, não explica a cadeira vazia e abre o conselho",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000250",
+      "confidence": "high",
+      "id": "K0875",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "A Cordelia voltou da Ala do Herdeiro perto da meia-noite do dia 10, sozinha; não quis dizer nada à mãe, pediu chá e foi deitar cantando",
+      "about": [
+        "npc_cordelia_purplebull"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:as criadas da casa Purplebull",
+      "id": "K0876",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
+    },
+    {
+      "belief": "No conselho do dia 11, o herdeiro fica calado; o rei põe na mesa a passagem da Cordilheira, reaberta quando o herdeiro matou o dragão, diz que antes do verão a Coroa diz de quem ela é e dá ao herdeiro a palavra sobre o que se faz com ela; o chanceler Darius põe a chancelaria às ordens do herdeiro e diz que a casa Purplebull vota com ele, e primeiro; o conselheiro Bruno, ao lado da cadeira vazia, sua e não fala",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000251",
+      "confidence": "high",
+      "id": "K0885",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000154"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; a passagem da Cordilheira é da Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000252",
+      "confidence": "high",
+      "id": "K0892",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000155"
+      }
     }
   ]
 }

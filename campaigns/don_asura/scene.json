@@ -1,30 +1,33 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "tarde do dia 10",
+  "location": "loc_ala_herdeiro",
+  "time_label": "manhã do dia 11",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_rei_aldric"
+    "npc_anna",
+    "npc_vivienne_redbat",
+    "npc_erik_bluewolf",
+    "npc_mila"
   ],
-  "situation": "Ele aponta o homem de capa cinza com dois dedos.",
+  "situation": "Porta da Ala do Herdeiro, meio-dia do dia 11: o banho quente espera; a Anna no batente quer ver a ala por dentro; o Erik pergunta pelo treino de amanhã; a Greta vem à noite, sem o herdeiro saber",
   "recent": [
-    "O Don pergunta ao padre Otto, com a presença dele apertando, quem pôs a pena na mão dele; por dentro, se apresenta ao Veldora, abre a ele os próprios olhos e o apresenta ao Grande Sábio",
-    "Por dentro, o Don diz ao Veldora que é assistir e deixa com ele, pelo Sábio, as histórias da memória dele em volumes; ao bispo, responde que a Voz falou quando ele nasceu e quando matou o dragão, que não é ele quem fala nem ele é dela, e que além disso seria só teoria",
-    "O Don pede ao rei para ir aos jardins treinar com o Erik, que espera desde cedo; com o sim, pede à Cordelia, que o esperava no corredor, que o leve, e pergunta o que ela mesma quer",
-    "Dia 10: o Don disse ao Veldora o nome inteiro e o dragão propôs dividir um nome; a Cordelia mandou buscar a harpa e marcou a noite na ala dele; o Erik falhou o terceiro golpe rápido e firmou o de ontem, e repetiu que jura quando o primo disser o dia. À tarde: Gustav confinado depois da meia verdade, Cassandra sob guarda, Otto no bispado, o criado de capa cinza vivo no gabinete. Fim da tarde, o rei chama o Don.",
-    "Dia 10, fim da tarde: o Don aceitou a porta trancada da Mila depois da harpa; deu ao Veldora o nome Tempest, que os dois dividem (Veldora Tempest, Don Asura Tempest); a Cassandra abriu a porta para ele e falou da poda e da raiz; no gabinete, o rei contou a meia verdade do Gustav e deixou o criado de capa cinza para o herdeiro perguntar."
+    "Jantar com a Mila, a harpa e a noite com a Cordelia, a porta trancada com a Mila, o bilhete da Greta de manhã, e o conselho do dia 11 com a cadeira do Gustav vazia",
+    "No conselho, o Don fica calado e deixa o Grande Sábio ler a mesa; o rei põe a passagem da Cordilheira na mão do herdeiro, o Darius vota com ele primeiro, e o Sábio aponta o conselheiro Bruno, comprado pela Redbat",
+    "No conselho, o Don pergunta ao Lorde Bruno, diante do rei, para quem ele vai mandar recado; depois aceita o voto do Darius e põe as contas da passagem na chancelaria, com os livros abertos para o rei",
+    "O Don manda dizer à Greta que ela venha quando quiser e vai treinar o Erik no Pátio do Poço, praça comum de Ars junto à casa dos padres que pregam o herdeiro santo; a Vivienne e a Anna vão ver",
+    "O Don acena com educação para a praça, agradece à Anna por ter vindo, segue o treino com o Erik até o meio-dia e volta a pé à Ala do Herdeiro"
   ],
-  "last_image": "Ele aponta o homem de capa cinza com dois dedos.",
+  "last_image": "A Anna para no batente da Ala do Herdeiro. Não dá meia-volta. Fica ali, as mãos juntas atrás das costas, o peito para a frente, olhando para dentro da sala como quem olha para uma porta que ainda não abriram para ela.",
   "pending_menu": {
     "options": [
-      "Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.",
-      "Soltar a pressão da aura em cima do criado antes da primeira pergunta, para ele saber com quem está falando.",
-      "Contar ao pai, primeiro, o que a Cassandra disse na porta: a poda, o galho e a raiz.",
-      "— Pai, deixa ele comigo. Uma noite na Ala do Herdeiro, e amanhã cedo o senhor sabe tudo o que ele sabe."
+      "— Então entra, Anna. A Mila te mostra a ala enquanto eu tomo banho.",
+      "Agradecer à Anna de novo e dizer que hoje não: a sala sem chá fica para outro dia, e ela escolhe qual.",
+      "Responder ao Erik antes de entrar: amanhã, de novo no Pátio do Poço, à vista da cidade.",
+      "— Mila, antes do banho: o Erik almoça aqui hoje. Manda dizer à Dora."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000149"
+    "served_turn": "T000157"
   },
   "pending_question": null,
-  "updated_turn": "T000150"
+  "updated_turn": "T000157"
 }

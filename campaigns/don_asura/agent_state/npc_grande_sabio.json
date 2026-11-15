@@ -26,16 +26,16 @@
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162008,
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000145",
-    "decision": "Executa a ordem do Don: reproduz da memória dele, em volumes, as histórias desenhadas da outra vida e as deixa no Estômago para o Veldora",
+    "turn": "T000154",
+    "decision": "Analisa a mesa inteira a pedido do Don e dá o relatório: o rei com a decisão tomada; o Darius alegre e calculando; dois conselheiros esperando o vento, um sem lado; o quarto, ao lado da cadeira vazia, com medo e culpa e a intenção de falar com alguém da Consorte quando o conselho acabar",
     "uses_knowledge": [
-      "K0687"
+      "K0872"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000148",
+  "last_appearance_turn": "T000157",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 0,
-      "attitude": "neutral",
+      "attitude": "cold",
       "romance": false,
       "wants": "Que o herdeiro não o esmague, agora que confessou",
       "wound": "",
@@ -16,6 +16,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "foi trazido da estrada pelo herdeiro e confessou com a presença dele apertando: tem medo, não ódio"
+        },
+        {
+          "turn": "T000154",
+          "change": -1,
+          "from": "neutral",
+          "attitude": "cold",
+          "why": "confessou de joelhos com a presença do herdeiro enchendo a sala; não suporta ser olhado de perto, e foi"
         }
       ]
     },

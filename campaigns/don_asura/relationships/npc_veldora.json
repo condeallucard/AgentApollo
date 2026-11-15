@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 2,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "Que o menino em volta do selo fale com ele e não fuja",
       "wound": "",
@@ -23,6 +23,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o Don aceitou o nome dividido e deu o Tempest, da tempestade dele"
+        },
+        {
+          "turn": "T000154",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "o portador aceitou dividir o nome Tempest com ele e disse que era bonito; agora é família de nome"
         }
       ]
     },

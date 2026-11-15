@@ -205,6 +205,26 @@
         "day": 162009,
         "turn": "T000147"
       }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Cordelia vem sozinha à noite e toca harpa para o Don como quando está sozinha; quando ele pergunta o que ela quer, ela solta a fita do pulso, diz que quer ficar porque é ela que quer, pede que ele a conduza, e passa a noite com ele até perto da meia-noite; volta para casa sozinha, diz que volta e que na próxima escolhe a música, e deixa a fita púrpura no tapete",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000246",
+      "confidence": "high",
+      "id": "K0865",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
     }
   ]
 }

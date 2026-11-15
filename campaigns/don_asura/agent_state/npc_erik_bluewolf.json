@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "voltar amanhã ao treino nos jardins em terraço",
+    "o quarto golpe até o fim da semana",
     "jurar diante da corte quando o primo disser o dia"
   ],
-  "mood": "levou na costela no golpe rápido; a base de ontem ficou firme; o terceiro golpe é dele até o fim da semana",
+  "mood": "aparou o terceiro golpe na frente da cidade inteira; feliz e sem ar",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162012
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000147",
-  "wants_checked": 162009,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000157",
+  "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Treina até o sol a pino, perde o terceiro golpe no ritmo novo e firma o de ontem; ri da costela, diz que volta amanhã e, baixo, que jura diante da corte quando o primo disser o dia",
+    "turn": "T000157",
+    "decision": "Segue o treino até o meio-dia, apara o terceiro golpe vinte vezes contando em voz baixa, e pergunta ao primo se amanhã é nos jardins ou ali",
     "uses_knowledge": [
-      "K0583"
+      "K0905"
     ]
   }
 }

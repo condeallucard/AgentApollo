@@ -1,0 +1,62 @@
+{
+  "holder": "npc_kurt",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav. O Grande Sábio confirma ao Don que não há mentira",
+      "about": [
+        "pc_don",
+        "npc_kurt"
+      ],
+      "source": "witnessed",
+      "event": "E000241",
+      "confidence": "high",
+      "id": "K0847",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "No gabinete, o rei diz que o Gustav mentiu para ele olhando para ele, manda que o criado Kurt fique sob a guarda da Coroa e longe da ala do Gustav, e pergunta ao herdeiro o que ele faria com o irmão",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000242",
+      "confidence": "high",
+      "id": "K0848",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    },
+    {
+      "belief": "Hoje de manhã, antes do sino do conselho, o próprio Príncipe Gustav mandou o Kurt com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald, e ficar lá com ele até a pergunta do rei passar; o padre não procurou o Gustav: foi o Kurt quem bateu na porta da capela",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K0852",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162009,
+        "turn": "T000151"
+      }
+    }
+  ]
+}

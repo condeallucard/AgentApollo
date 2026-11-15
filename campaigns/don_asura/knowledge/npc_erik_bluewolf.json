@@ -273,6 +273,105 @@
         "day": 162009,
         "turn": "T000147"
       }
+    },
+    {
+      "belief": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000253",
+      "confidence": "high",
+      "id": "K0898",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "No Pátio do Poço, depois do treino, a Vivienne Redbat passa a toalha molhada no pescoço do herdeiro e diz que a tia não sabe que ela veio; a Anna da casa Velmar, pupila da rainha, se apresenta a ele junto do poço, diz que preferiu vir ali a ser apresentada numa sala, e que não é menina",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000254",
+      "confidence": "high",
+      "id": "K0900",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "Depois do conselho do dia 11, o primo o chama para treinar não nos jardins, mas no Pátio do Poço, uma praça comum de Ars",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "pc_don",
+      "id": "K0905",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000156"
+      }
+    },
+    {
+      "belief": "O herdeiro acenou para o bairro inteiro do Pátio do Poço, e o padre velho se curvou para ele",
+      "about": [
+        "pc_don",
+        "npc_anna",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000255",
+      "confidence": "high",
+      "id": "K0912",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000157"
+      }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, ao meio-dia, a Mila espera o príncipe com o banho quente; a Anna, que voltou a pé do lado dele, para no batente e diz que nunca viu a Ala do Herdeiro por dentro",
+      "about": [
+        "pc_don",
+        "npc_anna",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000256",
+      "confidence": "high",
+      "id": "K0915",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000157"
+      }
     }
   ]
 }

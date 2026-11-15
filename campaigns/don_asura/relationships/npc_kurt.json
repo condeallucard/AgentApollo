@@ -1,0 +1,25 @@
+{
+  "from": "npc_kurt",
+  "edges": [
+    {
+      "to": "npc_gustav",
+      "bond": 1,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "Nunca mais voltar à ala dele",
+      "wound": "Sabe que o Gustav não guarda criado que viu demais",
+      "last_scene": "T000139",
+      "history": []
+    },
+    {
+      "to": "npc_padre_otto",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": "T000140",
+      "history": []
+    }
+  ]
+}

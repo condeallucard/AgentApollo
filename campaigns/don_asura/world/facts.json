@@ -801,6 +801,105 @@
         "day": 162009,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0055",
+      "statement": "O padre Otto procurou o Príncipe Gustav, com medo, antes de o Gustav mandar o criado de capa cinza buscá-lo? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000151",
+        "day": 162009,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0056",
+      "statement": "O Príncipe Gustav mentiu ao rei sobre o padre Otto: o padre não o procurou; o Gustav mandou o criado Kurt buscá-lo na capela antes do sino do dia 10",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000151",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0057",
+      "statement": "Desde o fim da tarde do dia 10, a porta da Consorte Cassandra tem dois guardas do rei, e ela não recebe gente, carta nem recado",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000152",
+        "day": 162009,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0058",
+      "statement": "Há, entre os quatro conselheiros da mesa, um homem comprado pela casa Redbat nos quatro anos da ausência do herdeiro? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000154",
+        "day": 162010,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0059",
+      "statement": "O Lorde Bruno, conselheiro do rei, vendeu o voto à Consorte Cassandra nos quatro anos da ausência do herdeiro, com o ouro dela",
+      "about": [
+        "npc_lorde_bruno"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000154",
+        "day": 162010,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0060",
+      "statement": "Desde o conselho do dia 11, a passagem da Cordilheira é da Coroa de Asura: as contas ficam com a chancelaria do Darius Purplebull e os livros, abertos para o rei",
+      "about": [
+        "fac_coroa_asura"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000155",
+        "day": 162010,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0061",
+      "statement": "Há em Ars uma igreja de Milis da metade que quer o herdeiro santo, com um pátio de pedra aberto ao povo na frente? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000156",
+        "day": 162010,
+        "by": "oracle"
+      }
     }
   ]
 }

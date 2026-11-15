@@ -14,7 +14,7 @@
     {
       "to": "pc_don",
       "bond": 0,
-      "attitude": "neutral",
+      "attitude": "friendly",
       "romance": false,
       "wants": "Comprar o príncipe",
       "wound": "",
@@ -31,6 +31,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "o herdeiro sentou à direita e foi buscar o padre sem aceitar presente nem filha; o chanceler segue sem dizer não e sem ganhar nada"
+        },
+        {
+          "turn": "T000157",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "o herdeiro aceitou o voto da casa Purplebull na frente do conselho e pôs as contas da passagem na chancelaria; os livros abertos doem, mas o lugar perto do trono vale mais"
         }
       ]
     }

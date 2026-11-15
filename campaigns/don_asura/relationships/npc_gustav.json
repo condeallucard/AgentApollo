@@ -48,6 +48,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "o pai sabe da Igreja e ele culpa o irmão; fica"
+        },
+        {
+          "turn": "T000151",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "fica: confinado na ala dele com guarda do rei por causa do padre que o herdeiro trouxe da estrada"
         }
       ]
     }

@@ -1,0 +1,449 @@
+{
+  "turn": "T000151",
+  "session": "S0003",
+  "base_revision": 144,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162009,
+    "minute": 1020
+  },
+  "player_input": "Opção 1: Perguntar ao criado, na frente do rei, quem mandou ele levar o padre e quando: se o padre procurou o Gustav, ou se o Gustav mandou buscá-lo antes do sino.",
+  "intent": {
+    "type": "social.interrogate",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Na frente do rei, o Don pergunta ao criado de capa cinza quem mandou levar o padre e quando; antes, a Voz do Mundo anuncia o nome Tempest e a Proteção do Dragão da Tempestade (M0009)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O padre Otto procurou o Príncipe Gustav, com medo, antes de o Gustav mandar o criado de capa cinza buscá-lo?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a carroça foi à capela do Otto (E000206) e o Otto confessou que o criado do Gustav o tirou de Ars (E000213); só o Gustav diz que o padre o procurou (E000239), e ele já mentiu ao pai sobre a carta",
+      "roll": 62,
+      "answer": "NÃO",
+      "log_id": "D000100"
+    }
+  ],
+  "resolution": "A Voz do Mundo grava o nome Tempest e a Proteção do Dragão da Tempestade (M0009 resolvida). Oráculo NÃO: o padre não procurou o Gustav. O criado Kurt, com ficha nova, diz tudo sem mentir (o Sábio confirma): o Gustav o mandou antes do sino. O rei sabe que o Gustav mentiu para ele, guarda o Kurt e pergunta ao herdeiro o que ele faria com o irmão.",
+  "npc_decisions": [
+    {
+      "npc": "npc_kurt",
+      "decision": "Diz tudo de uma vez, sem mentir: o próprio Gustav o mandou hoje de manhã, antes do sino, buscar o padre na capela e levá-lo a Hald até a pergunta do rei passar; o padre não procurou ninguém; e depois da estrada ele voltou e se escondeu na cocheira, com medo do Gustav",
+      "uses_knowledge": [
+        "K0852"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "esvaziado depois de dizer tudo; amarrado, mas sob a guarda da Coroa e não do Gustav, e respira"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o criado sem interromper; diz em voz alta que o Gustav mentiu para ele olhando para ele, manda os guardas deixarem o Kurt sob a guarda da Coroa e longe da ala do Gustav, e pergunta ao herdeiro o que ele faria com o irmão; e espera",
+      "uses_knowledge": [
+        "K0838"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "agent_state": {
+        "mood": "frio, inteiro e mais velho de uma vez: o filho do meio mentiu para ele olhando no rosto dele"
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_kurt.json",
+      "value": {
+        "id": "npc_kurt",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Kurt",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 418,
+            "season": "outono",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o criado de capa cinza",
+            "o criado do Gustav"
+          ],
+          "appearance": "Trinta e dois anos, rosto magro e comprido, barba de dois dias castanho-escura, cabelo castanho cortado curto na nuca, olhos cinzentos miúdos que contam as saídas de uma sala",
+          "build": "1,74 m, magro e de ombros estreitos, mãos de cocheiro, grossas no meio dos dedos",
+          "marks": [
+            "uma cicatriz branca de 4 cm atravessando o dorso da mão esquerda, de um coice de cavalo",
+            "cheira a feno e a suor de cavalo, um cheiro que fica na sala depois que ele sai"
+          ],
+          "outfit": "capa cinza sem brasão, suja de feno, gibão marrom de lã, botas de montaria gastas",
+          "personality": "Calado, obediente e prático; serve o Príncipe Gustav há anos fazendo o que não se escreve; não é leal a ninguém mais do que à própria pele",
+          "voice": "Seca e baixa, de quem fala com cavalos; quando tem medo, responde curto e só o que perguntaram",
+          "background": "Cocheiro e criado de recados do Príncipe Gustav; foi ele que levou o padre Otto da capela do Portão Velho pela estrada do norte, e voltou a Ars para se esconder na cocheira de baixo",
+          "wants": "Sair vivo do gabinete e longe do Gustav",
+          "wound": "Sabe que o Gustav não guarda criado que viu demais",
+          "topics": [
+            "os cavalos da cocheira de baixo",
+            "os recados do Gustav",
+            "a estrada do norte"
+          ],
+          "stance": {
+            "teme": "quem sabe o que ele fez"
+          },
+          "unique": "Conta as portas de uma sala antes de responder",
+          "social_category": "comum",
+          "fixed": [
+            "criado do Príncipe Gustav"
+          ]
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 11,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 9,
+            "CAR": 8
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o criado de capa cinza decide com consequência em cena: ganha ficha"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "agent_state/npc_kurt.json",
+      "value": {
+        "npc": "npc_kurt",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Sair vivo do gabinete e longe do Gustav",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [
+          "dizer tudo o que sabe ao rei e ao herdeiro",
+          "ficar sob a guarda da Coroa e não voltar à ala do Gustav"
+        ],
+        "mood": "de joelhos e amarrado diante do rei e do herdeiro; medo puro, sem mentira para gastar",
+        "next_initiative": {
+          "day": 162012
+        },
+        "last_decision": null,
+        "reflections": [],
+        "static_decisions": 0,
+        "last_appearance_turn": "T000151"
+      },
+      "reason": "vida própria do criado"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "protecao_tempestade",
+        "kind": "major",
+        "name": "Proteção do Dragão da Tempestade",
+        "source": "protecao:npc_veldora",
+        "effect": "o nome Tempest, dividido com o Veldora no T000148 (Veldora Tempest, Don Aurel Asura Tempest), gravou na alma do Don a proteção do Dragão Verdadeiro da Tempestade, como gravou na do Rimuru: a mudança é na alma, não no corpo nem no rosto. Dá ao Don a magia da tempestade do Veldora (o vento negro e o trovão da tempestade) também fora do corpo dracônico, no rank da disciplina vento; e o Don passa a proteção, o Brasão da Tempestade, a quem ele nomeia com o nome Tempest, como o Rimuru passou aos nomeados dele",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel vol. 1 e anime ep. 1): a troca de nomes com o Veldora e o Storm Crest (Storm Dragon's Divine Protection); a proteção de um Dragão Verdadeiro grava o nome na alma e deixa o protegido usar a magia do dragão (tensura.fandom.com/wiki/Divine_protection)",
+        "last_relevant_turn": "T000151",
+        "narrative_only": true
+      },
+      "reason": "protecao:npc_veldora: o nome Tempest dividido no T000148, decisão do jogador (M0009)"
+    },
+    {
+      "by": "npc:npc_cassandra_redbat",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000151",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "fica: o herdeiro passou na porta dela e não se curvou nem respondeu; ela fechou a porta no rosto dele"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000151",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o treino da manhã segue, e o primo ainda vai dizer o dia do juramento"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "npc:npc_gustav",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000151",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "fica: confinado na ala dele com guarda do rei por causa do padre que o herdeiro trouxe da estrada"
+      },
+      "reason": "attitude review"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_kurt.json",
+      "value": {
+        "from": "npc_kurt",
+        "edges": [
+          {
+            "to": "npc_gustav",
+            "bond": 1,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "Nunca mais voltar à ala dele",
+            "wound": "Sabe que o Gustav não guarda criado que viu demais",
+            "last_scene": "T000139",
+            "history": []
+          },
+          {
+            "to": "npc_padre_otto",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": "T000140",
+            "history": []
+          }
+        ]
+      },
+      "reason": "os laços do criado"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_kurt",
+      "item": {
+        "belief": "Hoje de manhã, antes do sino do conselho, o próprio Príncipe Gustav mandou o Kurt com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald, e ficar lá com ele até a pergunta do rei passar; o padre não procurou o Gustav: foi o Kurt quem bateu na porta da capela",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ordem"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O padre Otto procurou o Príncipe Gustav, com medo, antes de o Gustav mandar o criado de capa cinza buscá-lo? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Príncipe Gustav mentiu ao rei sobre o padre Otto: o padre não o procurou; o Gustav mandou o criado Kurt buscá-lo na capela antes do sino do dia 10",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No gabinete do rei, ao virar para o criado, o Don ouve a Voz do Mundo, só ele: o indivíduo Don Aurel Asura recebeu o nome Tempest, e a Proteção do Dragão da Tempestade foi gravada na alma dele. O Grande Sábio explica que a proteção do Veldora dá a magia da tempestade fora do corpo dracônico e que o Don pode passá-la a quem nomear com o nome Tempest",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "world_voice": {
+        "says": "Confirmado. Nome Tempest recebido. Proteção do Dragão da Tempestade adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, de joelhos diante do rei, o criado Kurt diz ao herdeiro que o próprio Príncipe Gustav o mandou hoje de manhã, antes do sino do conselho, com a carroça à capela do Portão Velho buscar o padre Otto e levá-lo ao mosteiro de Hald até a pergunta do rei passar; que o padre não procurou o Gustav; e que se escondeu na cocheira com medo do Gustav. O Grande Sábio confirma ao Don que não há mentira",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_kurt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o rei diz que o Gustav mentiu para ele olhando para ele, manda que o criado Kurt fique sob a guarda da Coroa e longe da ala do Gustav, e pergunta ao herdeiro o que ele faria com o irmão",
+      "witnesses": [
+        "npc_kurt",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0009"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rei_aldric",
+      "npc_kurt"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Ir agora à ala do Gustav, com o Kurt pelos braços dos guardas, e pôr o criado na frente do irmão, para ele repetir a mentira na cara dos dois.",
+      "— Pai, ele mentiu para o rei. Me dê a ala dele por uma hora, e amanhã a cadeira vazia tem o motivo escrito.",
+      "Contar ao pai, antes de responder, o que a Cassandra disse na porta: a poda, o galho e a raiz.",
+      "Responder ao pai que o Gustav é dele para julgar, e ir para a Ala do Herdeiro, onde a Cordelia espera com a harpa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 10 da primavera de K450, entardecer · 📅 A harpa da Cordelia na Ala do Herdeiro, a sós (hoje, noite) · Depois, a Mila tranca a porta do quarto com o Don dentro (hoje, noite)\n\nO sol baixo entra de lado pela janela grande e risca o tapete de laranja até os joelhos do homem amarrado. Ninguém acendeu as velas. Um dos guardas da Coroa troca o peso de um pé para o outro, e o couro da bota range. Lá embaixo, no pátio, alguém puxa um balde do poço, e a corrente bate na pedra.\n\nO Don dá um passo na direção do criado. É nesse passo que a coisa chega.\n\nNão vem de fora, e não é o Sábio. É uma voz sem dono e sem calor, de muito longe e de dentro ao mesmo tempo, que só ele ouve:\n\nConfirmado. Nome Tempest recebido. Proteção do Dragão da Tempestade adquirido.\n\nAlguma coisa assenta no fundo dele, onde nem a mana chega: como uma letra gravada numa pedra que já estava ali. O corpo não muda. O rosto não muda. Mas o vento da tarde que entra pela fresta da janela parece, de repente, saber o nome dele.\n\nLá no fundo do Estômago, o Veldora não diz nada. Sente-se só um ronco satisfeito, comprido, de bicho grande que gostou do que ouviu.\n\n🧠 Informe: o nome dividido com o Veldora gravou a proteção dele na alma. A tempestade dele, o vento negro e o trovão, agora sai também fora do corpo de dragão, no peso do vento que já é seu; e quem for nomeado com o nome Tempest recebe a mesma proteção.\n\nNinguém na sala percebeu nada. O rei continua olhando o homem no chão.\n\nO criado é humano, de uns trinta e poucos anos, rosto magro e comprido, barba de dois dias. Da capa cinza sobe o cheiro de feno e de suor de cavalo, que já tomou o canto do gabinete. As mãos amarradas na frente são de cocheiro, grossas no meio dos dedos, com uma cicatriz branca atravessando o dorso da esquerda. Antes de levantar a cabeça, os olhos cinzentos e miúdos dele fazem a conta da sala: a porta grande, a porta da escada de serviço, a janela. Três. Nenhuma serve.\n\n— Quem mandou você levar o padre? — pergunta o Don. — E quando. Foi o padre que procurou o Gustav, ou foi o Gustav que mandou buscar o padre antes do sino?\n\nO homem engole. Olha o rei, olha o Don, e não acha onde pôr os olhos.\n\n— Kurt, Alteza. Meu nome é Kurt. — A voz é seca e baixa, de quem fala mais com cavalo do que com gente. — Foi o príncipe. O Príncipe Gustav. Ele mesmo.\n\nO rei não se mexe. O guarda da esquerda para de respirar alto.\n\n— Hoje de manhã, antes do sino do conselho. Ele me mandou atrelar a carroça e ir à capela do Portão Velho buscar o padre, e levar ele ao mosteiro de Hald. — Ele umedece a boca seca. — E ficar lá com ele até a pergunta do rei passar. Foi o que ele disse. Até a pergunta do rei passar.\n\n— E o padre? — o Don não muda o tom.\n\n🔮 O padre Otto procurou o Gustav, com medo, antes de o Gustav mandar buscá-lo? · improvável (30%) · d100 = 62 · NÃO\n\n— O padre não procurou ninguém, Alteza. Eu é que bati na porta da capela. Ele ficou branco e pegou a sacola. — O Kurt baixa a cabeça de novo. — Depois que o senhor tirou ele da carroça na estrada, eu voltei. Não fui à ala do príncipe. Fui para a cocheira de baixo e me enfiei no feno. O príncipe não guarda criado que viu demais.\n\n🧠 Confirmado. Nenhuma mentira: batimento alto e constante, medo puro, nada guardado. Provável: ele disse tudo o que sabe.\n\nO silêncio dura o tempo de a corrente do poço bater de novo lá embaixo.\n\nO rei Aldric tira o sinete do polegar e o põe na mesa de carvalho, devagar, sem som.\n\n— Ele me disse que o padre o procurou com medo. — A voz baixa e lenta, frase curta. — Olhando para mim.\n\nEle não diz mais nada por um momento. Na luz laranja, o rosto dele parece mais velho do que de manhã, e inteiro mesmo assim.\n\n— Este fica com a guarda da Coroa — diz aos guardas, sem olhar para eles. — Longe da ala do meu filho. Vivo.\n\nOs dois guardas levantam o Kurt pelos braços. O criado não resiste; os joelhos dele mal sustentam, e ele solta o ar como quem tirou um peso das costas.\n\nO rei se vira para o Don. Os olhos âmbar dos Asura, os mesmos dele, ficam nos dele, e não pedem nada. Só esperam.\n\n— E você — pergunta. — O que você faria com o seu irmão?\n\nE espera, em silêncio.\n\n1. Ir agora à ala do Gustav, com o Kurt pelos braços dos guardas, e pôr o criado na frente do irmão, para ele repetir a mentira na cara dos dois.\n2. — Pai, ele mentiu para o rei. Me dê a ala dele por uma hora, e amanhã a cadeira vazia tem o motivo escrito.\n3. Contar ao pai, antes de responder, o que a Cassandra disse na porta: a poda, o galho e a raiz.\n4. Responder ao pai que o Gustav é dele para julgar, e ir para a Ala do Herdeiro, onde a Cordelia espera com a harpa.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162009,
+    "to_day": 162009,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 35 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o guarda subornado; o juiz comprado? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o calor: a aventureira que tira a armadura e fica de camisa encharcada de suor, a forja, a cozinha): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 145,
+  "clock_after": {
+    "absolute_day": 162009,
+    "minute": 1035,
+    "label": "K450 Primavera 10, 17:15"
+  },
+  "assigned": {
+    "events": [
+      "E000240",
+      "E000241",
+      "E000242"
+    ],
+    "knowledge": [
+      "K0841",
+      "K0842",
+      "K0843",
+      "K0844",
+      "K0845",
+      "K0846",
+      "K0847",
+      "K0848",
+      "K0849",
+      "K0850",
+      "K0851",
+      "K0852"
+    ],
+    "facts": [
+      "F0055",
+      "F0056"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T13:13:07+00:00",
+  "seal": "f68b7d81fd6e5ee410ec4e22fb74ab475519fa377077b91d3bb02514a2e35114"
+}

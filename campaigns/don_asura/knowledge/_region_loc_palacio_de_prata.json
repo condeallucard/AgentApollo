@@ -167,6 +167,24 @@
         "day": 162009,
         "turn": "T000129"
       }
+    },
+    {
+      "belief": "Na copa do palácio: o Príncipe Gustav saiu do gabinete do rei com dois guardas e não sai mais da ala; tem guarda do rei na porta dele e na da Consorte Cassandra, e o padre gordo do Portão Velho foi levado ao bispado",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "rumor",
+      "via": "R0010",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K0879",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000153"
+      }
     }
   ]
 }
