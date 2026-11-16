@@ -767,6 +767,25 @@ class NarrationRequiredTest(SandboxCase):
                 turns.add_pieces(c, [line])
             self.assertIn(why, ctx.exception.message)
 
+    def test_travel_runs_at_the_sheet_speed(self):
+        """DEV-20261115-04 (don_asura T000176): AGI 34 (50×) faz 90 dias de caravana em ~2 h, e o dial dava dias; abaixo
+        de 3× vale o dial, e o grupo anda no passo do mais lento (rules/travel.json#pc_speed)."""
+        def go(agi, party=""):
+            self.play(intent={"type": "meta.retcon"}, state_changes=[
+                {"by": "rules", "op": "set", "file": f"entities/characters/{PC}.json", "path": "stats.attributes.AGI", "value": agi,
+                 "reason": "retcon:teste"}])
+            c = self.reopen()
+            dest = "loc_mata" if c.character(PC)["location"] != "loc_mata" else "loc_vila"
+            start = c.today() * 1440 + c.clock["minute"]
+            tid, _ = turns.new_turn(c, "corro", "travel.go")
+            turns.add_pieces(self.reopen(), [f"travel {dest} --days 90{party}", "set narrative 'Corre.'"])
+            apply_turn(self.reopen(), tid)
+            c = self.reopen()
+            return c.today() * 1440 + c.clock["minute"] - start
+        self.assertEqual(go(34), round(90 * 30 / (7 * 50 * 3.6) * 60))  # 2.700 km a 1.260 km/h
+        self.assertEqual(go(12), 90 * 1440)  # gente comum: o dial (canonico)
+        self.assertEqual(go(34, " --party npc_bruno"), 90 * 1440)  # o Bruno não corre: o passo é o dele
+
     def test_travel_to_a_place_created_in_the_same_batch(self):
         """T000115 da dante: op create do destino e travel no mesmo lote davam BAD_PIECE (o travel lia o estado de antes)."""
         loc = json.dumps({"id": "loc_casa_nova", "name": "Casa Nova", "kind": "edificio", "parent": "loc_roa", "description": "casa"})

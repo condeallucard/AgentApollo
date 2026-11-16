@@ -309,6 +309,12 @@ class SoulsTest(FestivalBase):
         self.play(**self.kill(10000))
         self.assertEqual(self.char()["stats"]["souls"], 10000)
 
+    def test_monster_weighs_nothing(self):
+        """DEV-20261115-05 (don_asura, o King Dragon): só gente pesa nas almas, como na obra (combat.json#outside_powers.souls)."""
+        self.play(intent={"type": "meta.retcon"}, state_changes=[
+            op("rules", "set", F(RUI), "monster", {"guild_rank": "D", "species": "creature_pax_coyote", "stats_reason": "teste"}, reason="retcon:teste")])
+        self.assert_refused("SOULS_UNSEEN", **self.kill(1))
+
 
 class GulaTest(SandboxCase):
     def setUp(self) -> None:

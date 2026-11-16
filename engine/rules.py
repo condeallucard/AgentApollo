@@ -450,12 +450,12 @@ def form_of(u: Universe, ch: dict | None) -> tuple[dict | None, dict]:
     return None, {}
 
 
-def speed(u: Universe, ch: dict) -> str | None:
-    """Deslocamento pela faixa da AGI efetiva, subida pelo maior mechanics.speed_band de traço, técnica ou poder herdado
-    (rules/attributes.json#speed_by_band); None para quem corre como gente comum."""
+def speed_mult(u: Universe, ch: dict) -> tuple:
+    """(multiplicador, AGI, faixas a mais, por quem) do deslocamento (rules/attributes.json#speed_by_band); multiplicador
+    None = além da escala, 1 para quem corre como gente comum ou não tem AGI."""
     sb = u.rules("attributes").get("speed_by_band")
     if not sb or "AGI" not in ((ch.get("stats") or {}).get("attributes") or {}):
-        return None
+        return 1, None, 0, None
     agi = effective_attribute(u, ch, "AGI")[0]
     ab = ch.get("abilities") or {}
     powers = [(t.get("name") or t.get("id"), trait_mechanics(u, t)) for t in ab.get("traits") or [] if isinstance(t, dict)]
@@ -466,7 +466,14 @@ def speed(u: Universe, ch: dict) -> str | None:
         powers.append((f"{form_t.get('name')} ({form.get('name') or 'forma'})", form))
     up, by = max(((int(m.get("speed_band") or 0), name) for name, m in powers), default=(0, None), key=lambda x: x[0])
     mults = sb["multipliers"]
-    mult = mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)]
+    return mults[min(band_index(u, agi) + max(up, 0), len(mults) - 1)], agi, up, by
+
+
+def speed(u: Universe, ch: dict) -> str | None:
+    """Deslocamento pela faixa da AGI efetiva, subida pelo maior mechanics.speed_band de traço, técnica ou poder herdado
+    (rules/attributes.json#speed_by_band); None para quem corre como gente comum."""
+    mult, agi, up, by = speed_mult(u, ch)
+    sb = u.rules("attributes").get("speed_by_band")
     if mult == 1:
         return None
     via = f" (AGI {agi}" + (f", +{up} faixa por {by})" if up > 0 else ")")

@@ -34,7 +34,7 @@ def sleep_of(ch: dict | None) -> dict | None:
 
 def soul_weight(u, ch: dict | None) -> int:
     """Pessoa comum 1, cada rank acima ×per_rank (o maior rank da ficha; rules/combat.json#outside_powers.souls)."""
-    w = u.rules("combat")["outside_powers"]["souls"]["weight"]
+    w =u.rules("combat")["outside_powers"]["souls"]["weight"]
     top = top_rank(u, ch)
     return int(w["base"]) * int(w["per_rank"]) ** (u.rank_index(top) if top else 0)
 
@@ -204,8 +204,9 @@ def _souls(c, turn: dict, rep, originals: dict) -> None:
     ups = [o for o in turn.get("state_changes") or [] if o.get("path") == "stats.souls" and o.get("op") in ("inc", "set")]
     if not ups:
         return
+    # só gente pesa, como na obra: monstro (bloco monster) vale 0 (DEV-20261115-05, o King Dragon do don_asura)
     dead = sum(soul_weight(u, b) for r, b in originals.items() if r.startswith("entities/characters/") and isinstance(b, dict)
-               and b.get("status") != "dead" and (c.load(r, {}) or {}).get("status") == "dead")
+               and b.get("monster") is None and b.get("status") != "dead" and (c.load(r, {}) or {}).get("status") == "dead")
     dead += sum(max(0, int((b or {}).get("population") or 0) - int((c.load(r, {}) or {}).get("population") or 0))
                 for r, b in originals.items() if r.startswith("world/locations/"))
     actors = {a for e in turn.get("events") or [] if isinstance(e, dict) for a in e.get("actors") or []}

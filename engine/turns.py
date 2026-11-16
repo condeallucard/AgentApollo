@@ -217,7 +217,8 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
                                    --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)
   travel <loc destino> --party a,b --days N (distância no ritmo do mundo; sem ela, a rota gravada) --hours H --mode --world-pace
-                                   (move o PC e o grupo, avança o relógio no ritmo do PC, ou no da coluna com --world-pace,
+                                   (move o PC e o grupo, avança o relógio no ritmo do PC (o dial, ou a corrida da ficha de 3× em
+                                   diante: rules/travel.json#pc_speed), ou no da coluna com --world-pace,
                                    grava a rota nova; a cena é montagem)
                                    --training "quem:arte,…" [--hours-per-day H] (treino na estrada: H h por dia, teto 3)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
@@ -864,8 +865,20 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
     # quem anda com coluna, caravana ou exército vai no passo dela (T000123: a coluna do visconde, 4 dias com travel 'reduzido')
     dial = 1.0 if a.world_pace else (c.universe.rules("travel").get("pc_travel_dial") or {}).get(
         (c.meta.get("config") or {}).get("travel") or "canonico", 1.0)
+    pc_days, why = days * float(dial), None
+    ps = c.universe.rules("travel").get("pc_speed")
+    if ps and not a.world_pace:  # DEV-20261115-04: o Don (50×) corria 2.700 km em 2 h e o dial dava 4,5 dias
+        from .rules import speed_mult
+        finite = [m for m in c.universe.rules("attributes")["speed_by_band"]["multipliers"] if m is not None]
+        mult = min((speed_mult(c.universe, c.character(x) or made.get(c.character_path(x)) or {})[0] or max(finite)) for x in party)
+        if mult >= ps["from_multiplier"]:
+            hours = days * ps["km_per_world_day"] / (c.universe.rules("attributes")["speed_by_band"]["base_run_m_s"] * mult * 3.6)
+            run = hours / 24 if hours <= ps["moving_hours_per_day"] else hours / ps["moving_hours_per_day"]
+            if run < pc_days:
+                pc_days, why = run, f"travel: {days:g} dia(s) do mundo em {hours:.1f} h de corrida a {mult:g}× (rules/travel.json#pc_speed)"
     for x in party:
-        turn.setdefault("state_changes", []).append({"by": "world", "op": "set", "file": c.character_path(x), "path": "location", "value": a.to})
+        turn.setdefault("state_changes", []).append({"by": "world", "op": "set", "file": c.character_path(x), "path": "location", "value": a.to,
+                                                     **({"reason": why} if why and x == pc else {})})
     home = next((x for x in (origin, a.to) if c.exists(f"world/locations/{x}.json")), None)
     leg = {"days": int(days) if days.is_integer() else days, **({"mode": a.mode} if a.mode else {})}
     if route is None and home:  # shortcut: entre dois locais só do cânone a rota não se grava; o --days volta a ser pedido
@@ -875,9 +888,9 @@ def _travel(c: Campaign, turn: dict, a) -> tuple:
         dest["routes"] = list(dest.get("routes") or []) + [{"to": origin, **leg}]
     tm = turn.setdefault("time", {})
     # --hours: a hora da chegada (saiu ao meio-dia, chega ao fim da tarde), fora do dial; o set time.advance_minutes trocaria os dias
-    tm["advance_minutes"] = int(tm.get("advance_minutes") or 0) + round(days * float(dial) * int(c.universe.calendar()["minutes_per_day"]))         + round(float(a.hours or 0) * 60)
+    tm["advance_minutes"] = int(tm.get("advance_minutes") or 0) + round(pc_days * int(c.universe.calendar()["minutes_per_day"]))         + round(float(a.hours or 0) * 60)
     if a.training:
-        turn["state_changes"] += training_ops(c, a.training, int(days * float(dial)), a.hours_per_day)
+        turn["state_changes"] += training_ops(c, a.training, int(pc_days), a.hours_per_day)
     scene = turn.setdefault("scene", {})
     scene.setdefault("location", a.to)
     scene.setdefault("present", party)
