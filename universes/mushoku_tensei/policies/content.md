@@ -35,10 +35,10 @@
 3. **Consentimento na ficção.** Interesse de NPC é conquistado, nunca
    automático, e o "não" de um NPC é "não".
 4. **Temas pesados com peso e sem gratuidade.** Escravidão, guerra, pobreza
-   e perda aparecem com detalhe concreto, sem sermão e sem espetáculo.
+   e perda aparecem com detalhe concreto e sem sermão.
 5. **Violência sexual existe no mundo, nunca em cena** (decisão do autor de
    2026-10-04). Em Mushoku Tensei
-   há escravidão sexual (SM §31); um PC vilão pode cometer esse crime contra
+   há escravidão sexual (SM §31); um PC pode cometer esse crime contra
    um adulto, e o mundo guarda o fato e cobra o preço: a vítima lembra e
    guarda a ferida, o rumor corre, a lei e a Igreja reagem onde é crime, a
    reputação cai. A narração mostra o antes e o depois (o mercado, a porta

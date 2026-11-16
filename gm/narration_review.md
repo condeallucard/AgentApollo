@@ -55,8 +55,8 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
    reprova); toda reação tem estímulo e porquê (gesto à toa reprova).
 6. **Fidelidade ao registro** — nada além do aplicado: nenhum traço físico,
    nome, preço ou fato inventado na hora.
-7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão
-   e sem espetáculo; o banquete e a fome no mesmo peso.
+7. **Peso e as duas faces** — tema pesado com detalhe concreto, sem sermão;
+   o golpe com corpo; o banquete e a fome no mesmo peso.
 8. **Menu** — as opções saem do estado: próximo passo, desejo de quem está
    na cena, capacidade viva do PC, o que vem, o que o lugar oferece.
    Nenhuma opção com a marca de um NPC nem com o saber da Terra que o jogador

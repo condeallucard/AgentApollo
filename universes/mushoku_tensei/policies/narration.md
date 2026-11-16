@@ -64,10 +64,10 @@ pode reagir ao que não viu acontecer.
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.
 - **Combate roda em beats.** Oponente a menos de 2 ranks de quem luta (PC
-  ou companheiro) é `rpg-combat`: uma rodada por turno, com menu, e o golpe
-  que chega perto tem corpo (onde pegou, o que doeu). Chefe ou nomeado 2+
-  abaixo: rodadas com menu, sem dado, com tática dele. Fauna e capanga: um
-  parágrafo.
+  ou companheiro) é `rpg-combat`: uma rodada por turno, com menu. Chefe ou
+  nomeado 2+ abaixo: rodadas com menu, sem dado, com tática dele; fauna e
+  capanga, um parágrafo. Golpe que acerta tem corpo (onde pegou, o que
+  quebrou), reação e depois (§3).
 - Também descem a beat: negociação sob pressão, revelação em curso, o
   limiar de um clímax. Rotina e viagem sobem para montagem.
 
