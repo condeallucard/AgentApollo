@@ -309,6 +309,16 @@ class SoulsTest(FestivalBase):
         self.play(**self.kill(10000))
         self.assertEqual(self.char()["stats"]["souls"], 10000)
 
+    def test_mercy_piece_only_when_the_souls_close(self):
+        """Autor 15/11: a impiedade (o Impiedoso do Rimuru em Falmuth) nasce só no turno em que as almas do portador chegam ao
+        total do Festival, com ele em actors (combat.json#outside_powers.festival.souls_pieces)."""
+        piece = op("rules", "append", F(PC), "abilities.traits", {"id": "impiedoso", "kind": "dom", "name": "Impiedoso",
+                                                                   "effect": "mata quem pede pela vida", "mechanics": {"piece": "impiedade"}})
+        self.assert_refused("PIECE_BEFORE_SOULS", state_changes=[piece])
+        kill = self.kill(10000)
+        self.play(**dict(kill, state_changes=kill["state_changes"] + [piece]))
+        self.assertTrue(any(t["id"] == "impiedoso" for t in self.char()["abilities"]["traits"]))
+
     def test_monster_weighs_nothing(self):
         """DEV-20261115-05 (don_asura, o King Dragon): só gente pesa nas almas, como na obra (combat.json#outside_powers.souls)."""
         self.play(intent={"type": "meta.retcon"}, state_changes=[

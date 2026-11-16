@@ -93,6 +93,7 @@ def check(c, turn: dict, rep, originals: dict) -> None:
         after = c.load(rel, {}) or {}
         was, now = sleep_of(before), sleep_of(after)
         _on_piece(c.universe, rep, rel, before, after)
+        _souls_piece(c.universe, turn, rep, rel, before, after)
         if now and not was:
             _initiation(c, turn, rep, rel, before, after, now, clock)
         elif was and not now:
@@ -195,6 +196,26 @@ def _on_piece(u, rep, rel: str, before: dict, after: dict) -> None:
                 rep.error("EVOLVE_ON_PIECE", f"{rel}: a peça {ev.get('needs')} chegou: {t.get('name')} evolui em {ev.get('into')} neste "
                                              f"turno (set name {ev.get('into')}{'; mechanics ' + need if need else ''}; a próxima "
                                              f"evolução, se houver, em mechanics.evolves) ({RULE})")
+
+
+def _souls_piece(u, turn: dict, rep, rel: str, before: dict, after: dict) -> None:
+    """A peça que nasce da colheita (o Impiedoso do Rimuru, em Falmuth) entra só no turno em que as almas do portador chegam
+    ao total do Festival, com ele em actors (rules/combat.json#outside_powers.festival.souls_pieces; autor 15/11)."""
+    sp = rule(u).get("souls_pieces") or {}
+    for piece in sp.get("pieces") or []:
+        if has_piece(u, before, piece) or not has_piece(u, after, piece):
+            continue
+        need, had = int(rule(u).get("souls", 10000)), int((before.get("stats") or {}).get("souls") or 0)
+        ups = [o for o in turn.get("state_changes") or [] if o.get("file") == rel and o.get("path") == "stats.souls"
+               and str(o.get("reason") or "").startswith("almas:")]
+        peak = had + sum(int(o.get("value") or 0) for o in ups if o.get("op") == "inc") \
+            + sum(int(o.get("value") or 0) - had for o in ups if o.get("op") == "set")
+        own = any(after.get("id") in (e.get("actors") or []) for e in turn.get("events") or [] if isinstance(e, dict))
+        if not (had < need <= peak and own):
+            rep.error("PIECE_BEFORE_SOULS", f"{rel}: a peça {piece} nasce só no turno em que as almas do portador chegam a {need} "
+                                            f"pelas mortes do turno (op inc stats.souls --reason almas:<E…>; tem {had}, chegaria a "
+                                            f"{peak}), com ele em actors do evento; a colheita dos nomeados não conta "
+                                            f"({RULE}.souls_pieces)")
 
 
 def _souls(c, turn: dict, rep, originals: dict) -> None:
