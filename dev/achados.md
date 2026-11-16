@@ -60,14 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DEV-20261115-04 · [DEV] O `travel` ignora o deslocamento do PC (AGI): o dial dá dias onde a ficha dá horas
-
-2026-11-15 · `don_asura`, T000175–T000176 · O jogador corrigiu em OOC (T000175) que o Don viaja quase no instante: tem
-Movimento Espacial (para onde já viu ou sente) e `deslocamento 50× (≈ 350 m/s)` pela AGI 34, que a régua 📏 imprime.
-Indo de Ars ao vale do King Dragon em Kikka (sul, sem rota gravada), o pedaço `travel` exige `--days N` no ritmo do mundo
-e corre o relógio do PC pelo `pc_travel_dial` (`drasticamente_reduzido` 0,05): uns 90 dias de caravana viram ~4,5 dias,
-enquanto a ficha dá ~2 horas (2.700 km a 1.260 km/h). **Esperado:** o relógio do PC usar o menor entre o dial e o
-deslocamento da ficha (ou o `travel` aceitar `--pc-speed`, ou ler o 📏), gravando a rota em dias do mundo para cartas e
-exércitos. **Contorno na mesa:** o Mestre moveu o PC com `op set location` + `time.advance_minutes` e gravou a rota no
-local novo (T000176). Suspeitos: `engine/` (pedaço `travel`), `rules/travel.json#pc_travel_dial`.
