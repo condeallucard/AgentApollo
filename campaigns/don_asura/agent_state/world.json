@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162010,
-    "minute": 1080
+    "day": 162011,
+    "minute": 320
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 6,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -453,7 +453,7 @@
       "id": "SCH0027",
       "day": 162010,
       "description": "A Greta vem sozinha à Ala do Herdeiro, sem o pai saber, porque o herdeiro disse que ela viesse quando quisesse",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -463,13 +463,14 @@
         "importance": 5
       },
       "at": "noite",
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000273"
     },
     {
       "id": "SCH0028",
       "day": 162011,
       "description": "O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_patio_do_poco",
@@ -479,19 +480,55 @@
         "importance": 3
       },
       "at": "amanhecer",
+      "agenda": true,
+      "reminder": true,
+      "fulfilled_by": "E000283"
+    },
+    {
+      "id": "SCH0029",
+      "day": 162011,
+      "description": "A Mila acorda o príncipe no quarto dele antes do treino com o Erik, como ele mandou",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_mila"
+        ],
+        "importance": 3
+      },
+      "at": "amanhecer",
+      "agenda": true,
+      "fulfilled_by": "E000278"
+    },
+    {
+      "id": "SCH0030",
+      "day": 162018,
+      "description": "Prazo que o herdeiro deu à rainha para voltar do sul",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_rainha",
+        "actors": [
+          "pc_don",
+          "npc_rainha_isolde"
+        ],
+        "importance": 4
+      },
+      "at": "manhã",
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 5,
   "turns_since_theme": {
-    "slavery": 44,
-    "violence": 1,
+    "slavery": 56,
+    "violence": 0,
     "tragedy": 0,
-    "desire_price": 26,
-    "poverty": 31,
-    "crime": 24,
-    "prejudice": 41,
-    "sickness": 16,
+    "desire_price": 24,
+    "poverty": 3,
+    "crime": 36,
+    "prejudice": 53,
+    "sickness": 28,
     "ecchi": 8
   },
   "theme_skips": {
@@ -499,7 +536,7 @@
     "ecchi": 0,
     "tragedy": 0,
     "prejudice": 2,
-    "desire_price": 1,
+    "desire_price": 2,
     "poverty": 0,
     "crime": 2,
     "sickness": 0,
@@ -507,14 +544,13 @@
   },
   "theme_clear": {},
   "theme_due": [
-    "desire_price",
-    "crime"
+    "desire_price"
   ],
   "theme_face": {
-    "ecchi": 4,
-    "crime": 3,
+    "ecchi": 5,
+    "crime": 6,
     "prejudice": 3,
-    "poverty": 2
+    "poverty": 3
   },
   "fame_draw_last": {
     "loc_ars": 162007,

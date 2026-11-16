@@ -1,0 +1,183 @@
+{
+  "turn": "T000169",
+  "session": "S0003",
+  "base_revision": 162,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1216
+  },
+  "player_input": "Opção 2: — Entra, Greta. Mila, pode descer; amanhã você me acorda.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda a Greta entrar e a Mila descer, para acordá-lo amanhã. A Mila obedece; a Greta entra, vê o quarto como está e começa a noite do jeito dela."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Obedece na hora: repete a ordem baixinho, amanhã, antes do Erik, aqui dentro, e desce sem olhar para trás; o botão da gola continua aberto.",
+      "uses_knowledge": [
+        "K0858"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a ordem dele dada a ela, na frente da outra: amanhã quem entra no quarto é ela",
+        "intentions": [
+          "acordar o príncipe no quarto amanhã antes do Erik"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Entra, fecha a porta e passa a chave ela mesma. Vê a cama desfeita e o xale caído, apanha o xale, dobra e põe na cadeira, e diz direto que sabia que o senhor não dorme sozinho e que não veio pedir isso a ele. Tira a capa, vai até ele, ajeita a camisa aberta nos ombros dele com a mão demorada, e beija sem pressa; depois pede o carinho de volta, em voz baixa, sem adoçar.",
+      "uses_knowledge": [
+        "K0904",
+        "K0396"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "entrou porque quis e ele disse que sim; agora quer a mão dele do jeito que ela dá a dela",
+        "intentions": [
+          "a noite sem pressa, pedida por ela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0029",
+        "day": 162011,
+        "description": "A Mila acorda o príncipe no quarto dele antes do treino com o Erik, como ele mandou",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_mila"
+          ],
+          "importance": 3
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "O príncipe mandou a Greta entrar no quarto e mandou ela descer, para acordá-lo amanhã antes do Erik",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, o Don manda a Greta entrar e a Mila descer, para acordá-lo amanhã antes do Erik. A Mila repete a ordem e desce. A Greta tranca a porta, dobra o xale caído na cadeira, diz que sabia que ele não dorme sozinho e que não veio pedir isso, tira a capa, ajeita a camisa dele, beija e pede o carinho de volta.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "A Mila desceu repetindo a ordem; a Greta trancou a porta, dobrou o xale da Ingrid na cadeira, disse que sabia que ele não dorme sozinho e não veio pedir isso, arrumou a camisa dele, beijou e pediu o carinho de volta.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_greta"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Devolver o carinho do jeito que ela deu: a mão no rosto dela, e abrir a gola do vestido botão por botão.",
+      "— Você veio porque quis. Então me mostra como você quer, Greta.",
+      "Levantá-la nos braços e levá-la até a cama.",
+      "Parar no beijo e perguntar do pai e da casa dela antes de qualquer outra coisa."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, noite · 📅 O Erik espera o primo no Pátio do Poço (amanhã, amanhecer) · A Mila acorda o príncipe no quarto antes do treino (amanhã, amanhecer)\n\nA chave gira na mão do Don, e a madeira se abre para a galeria escura. A luz da lamparina sai pela porta e acha as duas no mesmo passo: a Mila na frente, de lã negra, com o avental branco e a gola ainda um botão mais aberta do que a casa manda; atrás dela, meio na sombra, a moça de capa marrom.\n\n— Entra, Greta.\n\nEle olha a governanta.\n\n— Mila, pode descer; amanhã você me acorda.\n\nA Mila recebe a ordem como recebe todas, e os olhos dela brilham com isso.\n\n— Amanhã. Antes do Erik. — A voz desce meio tom e se demora. — Aqui dentro, Alteza.\n\nEla se curva o tanto que a casa pede, nem um dedo a mais, dá meia-volta e desce. Não olha para trás. O sapato de fivela vai sumindo na escada de serviço, um degrau por vez, e o botão da gola continua aberto quando ela some na curva. No fim da galeria, uma serviçal da noite vai apagando as velas dos nichos com o abafador, a plaqueta de cobre da dívida batendo no peito a cada passo, e não ergue os olhos.\n\nA Greta entra.\n\nVinte e dois anos, um metro e sessenta e sete, e a lamparina pega primeiro o rosto: redondo, de bochecha cheia, corado do frio da rua; os olhos castanho-mel muito abertos, a boca pequena apertada de quem decidiu e não vai desdecidir. A trança grossa, da mesma cor de mel, cai pelas costas até a metade e balança quando ela vira o corpo. Ela mesma fecha a porta. Ela mesma passa a chave. Depois fica um momento olhando o quarto como ele está.\n\nA cama desfeita. O lençol puxado para o lado. No chão, perto do pé da cama, um xale de mulher que não é dela.\n\nA Greta não para. Vai até o xale, apanha, sacode uma vez, dobra em quatro com mãos rápidas de quem dobra roupa em casa e deixa na cadeira, alinhado com o encosto.\n\n— Eu sabia que o senhor não dorme sozinho. — A voz sai seca e clara, sem nada por baixo. — Não vim pedir isso.\n\nEla solta o fecho da capa. A lã marrom escorrega dos ombros, e o que fica é o vestido de viagem cor de aveia, de gola fechada até o pescoço, justo num corpo magro de quem anda a cidade inteira a pé: ombros estreitos, cintura fina, quadris discretos. O peito é pequeno e alto, e a lã fechada o cobre sem marcar nada, só uma curva curta que sobe quando ela respira fundo. De perto vem o cheiro dela: couro de cela e sabão de cinza.\n\nEla atravessa o quarto até ele. Não se apressa. A mão direita sobe primeiro, e no polegar o Don vê o calo redondo, cor de mel, de anos de rédea. Ela não abre a camisa dele: arruma. Puxa o linho que caiu de um ombro de volta para o lugar, alisa a gola aberta com a palma, e a mão fica ali, quente, no peito dele, mais tempo do que arrumar precisa.\n\nEntão ela sobe na ponta das botas e beija. A boca pequena se encosta na dele sem pressa nenhuma, fica, se afasta um fio e volta, e só no segundo beijo ela se abre. Quando para, não recua: a testa quase na dele, a mão ainda no peito.\n\n— Agora o senhor. — Baixo, rouco, sem adoçar. — Eu gosto que cuidem de mim também.\n\nA mão dela espera em cima do coração dele. Os olhos de mel não saem do rosto dele.\n\n1. Devolver o carinho do jeito que ela deu: a mão no rosto dela, e abrir a gola do vestido botão por botão.\n2. — Você veio porque quis. Então me mostra como você quer, Greta.\n3. Levantá-la nos braços e levá-la até a cama.\n4. Parar no beijo e perguntar do pai e da casa dela antes de qualquer outra coisa.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 28 cenas narradas — quem a carrega: Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o vento ou o aperto: a saia que sobe, a costura que estoura, o corpete que não fecha): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 163,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1222,
+    "label": "K450 Primavera 11, 20:22"
+  },
+  "assigned": {
+    "events": [
+      "E000274"
+    ],
+    "knowledge": [
+      "K1002",
+      "K1003",
+      "K1004",
+      "K1005"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T19:20:57+00:00",
+  "seal": "f3e78deef448aa743e4a18e149035e158eac109ed3056833c850758e21340a35"
+}

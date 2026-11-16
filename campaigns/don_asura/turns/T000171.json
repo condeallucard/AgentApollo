@@ -1,0 +1,151 @@
+{
+  "turn": "T000171",
+  "session": "S0003",
+  "base_revision": 164,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1232
+  },
+  "player_input": "Deitá-la na cama do jeito que ela pediu, e terminar de tirar o vestido lá. Don diz que não precisa pedir desculpas e a faz ter orgasmo para ela se sentir bem.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deita a Greta na cama, termina de tirar o vestido dela lá, diz que ela não precisa pedir desculpa e se volta para o prazer dela, para que ela se sinta bem."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Deixa ele deitá-la; ela mesma tira as botas de montar com os pés, sem jeito e rindo curto. Ao ouvir que não precisa pedir desculpa, responde que então não pede, e puxa a cabeça dele para o peito. Quando a boca e a mão dele descem pelo ventre, abre os joelhos sem esperar e põe a mão no cabelo dele, guiando: diz onde, em voz rouca, sem vergonha.",
+      "uses_knowledge": [
+        "K1007"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "nua na cama dele por escolha dela; ele quer o prazer dela antes do dele, e ela guia"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Fica de costas na cama, nua, e quer que ele continue onde a mão dela pôs a cabeça dele.",
+      "uses_knowledge": [],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "que ele a faça gozar com a boca, do jeito que ela guia, sem pressa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.intimate",
+      "value": "Pede o que quer em voz rouca e sem vergonha, guia com a mão no cabelo; ri curto quando se atrapalha e não deixa o riso virar desculpa. Quer ser cuidada devagar antes de cuidar.",
+      "reason": "primeira cena íntima com o Don (T000171)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cama do quarto da Ala do Herdeiro, o Don deita a Greta e termina de tirar o vestido dela. Diz que ela não precisa pedir desculpa de nada; ela responde que então não pede e o puxa para o peito. Ele desce a boca e a mão pelo ventre dela para dar prazer a ela; ela abre os joelhos e guia a cabeça dele com a mão no cabelo.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Don deitou a Greta, tirou o vestido dela na cama, disse que ela não precisa pedir desculpa; ela disse que então não pede, puxou a cabeça dele ao peito e depois o guiou para baixo, abrindo os joelhos: o beat parou no limiar do ato.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Cortar para o depois: ela gozou com a boca dele, do jeito que guiou, e a noite segue dali.",
+      "Cortar para o depois e dormir com ela até a Mila bater, ao amanhecer.",
+      "Continuar a cena com outro modelo (/externa npc_greta)."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, noite · 📅 O Erik espera o primo no Pátio do Poço (amanhã, amanhecer) · A Mila acorda o príncipe no quarto antes do treino (amanhã, amanhecer)\n\nO Don a levanta como quem levanta uma capa do chão, um braço nas costas e o outro atrás dos joelhos. A Greta solta um som curto de surpresa e se agarra no pescoço dele. Três passos até a cama. O lençol ainda está morno de outra noite, e ela afunda nele de costas, a trança se espalhando no travesseiro como uma corda de mel.\n\nAs botas de montar ficam. Ela olha para elas, olha para ele, e ri curto, pelo nariz.\n\n— Espera.\n\nTira uma bota com o calcanhar da outra, sem jeito, a perna dobrada no ar, e a bota cai no chão com um baque de couro. A segunda resiste. Ela empurra com o pé descalço até sair, e o riso escapa de novo, mais rouco, sem virar desculpa.\n\nO Don pega a lã aberta pelos dois lados e puxa. O vestido cor de aveia desce pelos ombros, pelos braços, que ela tira das mangas sozinha, passa da cintura e desliza pelos quadris discretos. Ela ergue o corpo para ajudar. Depois, nada. Pele clara de ponta a ponta na luz amarela da lamparina, o ventre liso subindo e descendo rápido, as coxas magras e firmes de quem monta, os pelos castanho-mel aparados curtos. O vestido cai no chão por cima das botas.\n\nEla fica deitada, sem cobrir nada, e espera o olhar dele terminar de passar.\n\n— Não precisa pedir desculpa de nada, Greta.\n\nOs olhos de mel piscam uma vez. A boca pequena aperta e depois solta.\n\n— Então não peço.\n\nEla puxa a cabeça dele para baixo, até o peito, com a mão inteira na nuca, e segura ali. O Don beija a curva pequena do seio, a aréola castanho-clara que franze sob a boca, e ela arqueia as costas e prende o ar. A mão dela não solta a nuca dele: aperta quando gosta, e aperta muito.\n\nEle desce. A boca passa pela costela, pelo meio do ventre, que se contrai sob os lábios, e a mão dele vai na frente, aberta na barriga dela, descendo devagar até o osso do quadril. A Greta respira pela boca. Não espera ser pedida: abre os joelhos sozinha, uma perna para cada lado, e os dedos dela entram no cabelo dele e empurram, com firmeza, para baixo.\n\n— Aí. — A voz sai rouca, inteira, sem vergonha nenhuma. — É aí, senhor. Quero assim.\n\nOs olhos dela estão abertos, olhando para ele no meio das pernas dela, e a mão no cabelo dele espera.\n\n1. Cortar para o depois: ela gozou com a boca dele, do jeito que guiou, e a noite segue dali.\n2. Cortar para o depois e dormir com ela até a Mila bater, ao amanhecer.\n3. Continuar a cena com outro modelo (/externa npc_greta).\n4. Outra ação (descreva)",
+  "content_participants": [
+    "npc_greta"
+  ],
+  "at_threshold": true,
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 45 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 165,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1244,
+    "label": "K450 Primavera 11, 20:44"
+  },
+  "assigned": {
+    "events": [
+      "E000276"
+    ],
+    "knowledge": [
+      "K1009",
+      "K1010",
+      "K1011"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T19:36:35+00:00",
+  "seal": "3b52c89400b6afd9ee6fbf024fabc86c851e983486347ed368d857909aff2396"
+}

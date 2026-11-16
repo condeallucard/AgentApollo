@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 6000,
+      "current": 5150,
       "max": 6000,
       "category": "calamidade"
     },
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000155"
+        "last_relevant_turn": "T000179"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -229,7 +229,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000153"
+        "last_relevant_turn": "T000179"
       },
       {
         "id": "punho_do_soberano",
@@ -548,6 +548,14 @@
         "effect": "encanta e hipnotiza quem ele escolhe, implanta sugestão e altera memória pela sugestão",
         "canon": "Tensei Shitara Slime Datta Ken (light novel): Charm e a magia mental de Rimuru, aprendida pelo Grande Sábio",
         "anchor": "grande_sabio"
+      },
+      {
+        "name": "Lanza del Relámpago",
+        "discipline": "vento",
+        "stage": "total",
+        "effect": "as mãos se juntam e se abrem e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo; arremessada, explode no impacto na escala de uma cidade; o Don a carrega com o Relâmpago Negro da tempestade do Veldora, e a luz sai verde e negra",
+        "canon": "Bleach (mangá e anime): Ulquiorra Cifer, Segunda Etapa, Lanza del Relámpago",
+        "anchor": "grande_sabio"
       }
     ],
     "languages": [
@@ -592,7 +600,7 @@
   "money": {
     "copper": 2400000
   },
-  "location": "loc_ala_herdeiro",
+  "location": "loc_vale_kikka",
   "conditions": [],
   "injuries": [],
   "titles": [],

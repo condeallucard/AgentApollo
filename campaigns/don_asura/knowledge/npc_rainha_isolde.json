@@ -208,6 +208,65 @@
         "day": 162008,
         "turn": "T000096"
       }
+    },
+    {
+      "belief": "A Rainha Isolde escreve às casas da nobreza velha que a Cassandra comprou, chamando os votos de volta à linha do herdeiro, e manda a dama dela pedir ao filho que passe na ala da rainha antes de partir ao sul.",
+      "about": [
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000280",
+      "confidence": "high",
+      "id": "K1037",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, a sós, a rainha diz ao filho que escreveu esta manhã às casas da nobreza velha que a Cassandra comprou; pergunta se a guarda na porta da Cassandra foi palavra do rei ou dele; pede, antes que ele parta, a cadeira que ele dá ao Darius, para levar à Purplebull enquanto ele estiver fora, e quantos dias ele fica no sul, porque é ela quem segura a corte até a volta.",
+      "about": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1045",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, o Don diz à mãe que a guarda na porta da Cassandra foi palavra do rei, que ela dê ao Darius uma cadeira no conselho e a use para ele escolher um lado, e que volta antes de uma semana. A rainha responde que a cadeira vai à mesa e não ao Darius: fica vazia até a coroação, para quem levantar a mão pelo herdeiro, à vista das seis casas da Cassandra; que o rei ter posto a guarda vale mais; aceita a semana e o manda ir.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1049",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000175"
+      }
     }
   ]
 }

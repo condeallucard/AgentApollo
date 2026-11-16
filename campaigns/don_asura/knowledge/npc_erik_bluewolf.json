@@ -411,6 +411,25 @@
         "day": 162010,
         "turn": "T000158"
       }
+    },
+    {
+      "belief": "No Pátio do Poço, um lacaio da Ala do Herdeiro dá ao Erik o recado do primo: o treino fica para a volta do sul. O Erik fica e treina o quarto golpe sozinho.",
+      "about": [
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000283",
+      "confidence": "high",
+      "id": "K1044",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000174"
+      }
     }
   ]
 }

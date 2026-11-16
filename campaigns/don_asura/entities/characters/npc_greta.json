@@ -48,7 +48,8 @@
     "pc_interest": "quer",
     "temperament": "carinhosa",
     "guard": "nenhuma",
-    "desire_line": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo."
+    "desire_line": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo.",
+    "intimate": "Pede o que quer em voz rouca e sem vergonha, guia com a mão no cabelo; ri curto quando se atrapalha e não deixa o riso virar desculpa. Quer ser cuidada devagar antes de cuidar."
   },
   "stats": {
     "attributes": {
@@ -90,7 +91,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": "loc_casa_tomas",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [],

@@ -11,15 +11,15 @@
       "id": "G2",
       "text": "Ficar na casa dele",
       "priority": 4,
-      "status": "active"
+      "status": "done"
     }
   ],
   "plan": null,
   "intentions": [
-    "conduzir a noite dele antes do sul",
-    "ficar na casa dele quando ele voltar"
+    "a própria porta, esta noite",
+    "a casa dele na volta do sul, sem título"
   ],
-  "mood": "ele disse fica; a rainha que espere",
+  "mood": "saiu porque a noite fechou; viu o que queria ver e a casa na volta continua dita",
   "trajectory": {
     "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
@@ -29,13 +29,13 @@
     "day": 162013
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000161",
+  "last_appearance_turn": "T000167",
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000161",
-    "decision": "Não espera: pega a mão dele e o leva para dentro do quarto, tranca a porta e diz no ouvido dele, antes de fazer, o que vai fazer primeiro com o rapaz mais novo; começa pelos laços da camisa dele e quer que ele fique olhando",
+    "turn": "T000167",
+    "decision": "Veste o vestido, olha a cara dele uma vez e sai do quarto. Diz para ele dormir, que ela viu. Não pede para ficar esta noite.",
     "uses_knowledge": [
-      "K0491"
+      "K0994"
     ]
   }
 }

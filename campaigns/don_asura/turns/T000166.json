@@ -1,0 +1,135 @@
+{
+  "turn": "T000166",
+  "session": "S0003",
+  "base_revision": 159,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1143
+  },
+  "player_input": "Continuar só olhando com a boca onde ela pôs e deixar ela conduzir. Perguntar onde ela quer que goze hoje.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Ele continua olhando, deixa a Ingrid conduzir e pergunta onde ela quer que ele goze hoje."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Ingrid pede nos peitos e no rosto, conduz, e ele goza ali. Ela vê até o fim. O vínculo segue íntimo, sem romance.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Responde que hoje quer nos peitos e no rosto, para ver a cara dele. Sai de cima, junta os seios em volta dele e conduz até ele gozar ali e no rosto. Olha até o fim e continua olhando. Não pede título nem romance.",
+      "uses_knowledge": [
+        "K0491"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "ele perguntou e ela viu: nos peitos e no rosto, e ainda está olhando",
+        "intentions": [
+          "continuar olhando o que ficou nela",
+          "a boca de volta na pinta se ele deixar ela conduzir"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cama da Ala do Herdeiro, o Don pergunta onde a Ingrid quer que ele goze hoje. Ela pede nos peitos e no rosto, para ver. Junta os seios em volta dele e ele goza ali e no rosto dela. Ela olha até o fim.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "O Don pergunta onde a Ingrid quer que ele goze hoje. Ela pede nos peitos e no rosto, conduz, e vê até o fim.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "anoitecer do dia 11",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ],
+    "situation": "Quarto trancado: ela o teve nos peitos e no rosto, ainda olha para a cara dele, os seios em volta dele",
+    "summary": "Cama do príncipe, anoitecer do dia 11: ele perguntou onde gozar; ela pediu nos peitos e no rosto, conduziu e viu",
+    "last_image": "A Ingrid com os seios ainda em volta dele, o rosto molhado, os olhos castanho-mel no rosto dele."
+  },
+  "menu": {
+    "options": [
+      "Ficar olhando e deixar ela decidir o que faz com o que ficou nela.",
+      "— Vi você ver. A boca volta onde você quiser.",
+      "Limpar o rosto dela com o polegar e beijar a boca, sem desviar o olhar.",
+      "Vestir-se e abrir a porta. Amanhã ao amanhecer o Erik espera no Pátio do Poço."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, anoitecer · 📅 O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar (amanhã, amanhecer)\n\nA lamparina já baixou um dedo no óleo. No chão, a camisa e o vestido continuam um em cima do outro, o xale por baixo. A porta segue na chave. A mão da Ingrid ainda segura a nuca dele, e a boca continua na pinta do seio esquerdo, no lugar em que ela pôs.\n\nEle fica olhando para o rosto dela.\n\n— Onde você quer que eu goze hoje?\n\nEla não responde no mesmo fôlego. Afasta o peito só o bastante para a boca deixar a pinta úmida. O mamilo esfria no ar, grosso, da cor do chocolate ao leite, e a aréola de caramelo fica franzida em volta, sensível o bastante para o afastamento lhe arrancar um sopro. Os olhos castanho-mel sobem desse peito até o ouro dos olhos dele. Tão perto, o ouro come o tamanho do quarto. O riso vem no fim, baixo, e desta vez chega até o fim da frase.\n\n— Nos peitos. E no rosto. Quero a cara do senhor quando vier.\n\nEla sobe para fora dele. A saída arrasta: a vulva molhada demora a se fechar, os lábios escuros e cheios ainda abertos, o clitóris inchado riscando a barriga dele no caminho. A pele morena, clara na lamparina, está quente. No quadril, à direita, o sinal castanho sobe junto. O ventre redondo, macio, passa pelo peito dele até os seios pesarem um de cada lado do pau. Os pelos curtos e avermelhados, aparados, arrastam na pele.\n\nEla junta os seios com as próprias mãos. A pinta fica de um lado. Do outro, o mamilo chocolate se esmaga contra o comprimento. A cabeça larga mal cabe no vale que as duas mãos fazem. Ela tenta fechar a palma em volta da base, os dedos não se encontram, e larga a medida. Usa o peso. Aperta, e o olhar não desce para conferir o próprio trabalho. Fica no rosto dele, inteiro, como quem guarda a mudança da boca e dos olhos para não perder nenhuma.\n\n— Eu conduzo. O senhor não desvia.\n\nO balanço é o dela. Sobe até a glande bater de leve no queixo e desce até sumir de novo entre os seios, e cada passagem deixa a pele do meio mais molhada. A boca dela fica entreaberta e não anuncia nada. Quando o mamilo sensível raspa nele, um tremor lhe sobe das coxas, fecha a garganta e passa. Ela engole o som. Não faz frase com ele. Continua, os olhos abertos, sem piscar, lendo a cara dele mais de perto do que leu qualquer salão.\n\nO gozo sobe onde ela mandou. O primeiro jato pega o alto dos seios, quente, atravessa a pinta e segue. Ela não se espanta. Inclina o rosto para o caminho, sem abrir as mãos, e o que vem depois lhe acerta a bochecha, o canto da boca e o queixo. Ela vê a cara dele do começo ao fim: o ouro que não desvia, a boca aberta, o que a pergunta dele virou quando ela respondeu. Não limpa. A língua toca o que chegou ao lábio, prova, e só então o riso baixo fecha o que ela tem para dizer.\n\n— Vi. Hoje foi aqui.\n\nEla não abaixa os olhos. Os seios continuam fechados em volta dele, o rosto molhado na luz da lamparina, uma mão ainda na nuca, capaz de trazer a boca de volta à pinta se for isso que ela quiser em seguida. Espera, olhando, o que ele faz com o que ela acabou de ver.\n\n1. Ficar olhando e deixar ela decidir o que faz com o que ficou nela.\n2. — Vi você ver. A boca volta onde você quiser.\n3. Limpar o rosto dela com o polegar e beijar a boca, sem desviar o olhar.\n4. Vestir-se e abrir a porta. Amanhã ao amanhecer o Erik espera no Pátio do Poço.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "exposed": [
+    "npc_ingrid",
+    "pc_don"
+  ],
+  "revision_after": 160,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1158,
+    "label": "K450 Primavera 11, 19:18"
+  },
+  "assigned": {
+    "events": [
+      "E000271"
+    ],
+    "knowledge": [
+      "K0992",
+      "K0993",
+      "K0994"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T16:43:05+00:00",
+  "seal": "47df2926a3a303c29ff334657e250d312c309e10a6056c2075b1d3ddca98ef49"
+}

@@ -1,0 +1,183 @@
+{
+  "turn": "T000177",
+  "session": "S0003",
+  "base_revision": 170,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 578
+  },
+  "player_input": "Aproximar-se de modo furtivo do King Dragon, sem anunciar. Ao Veldora: — E aí, amigão, o que acha dos dragões deste mundo?",
+  "intent": {
+    "type": "combat.stealth",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don contém a aura e sobe o vale furtivo entre os olivais até o King Dragon, sem anunciar; por dentro, pergunta ao Veldora o que ele acha dos dragões deste mundo."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_veldora",
+      "decision": "Responde por dentro, alto, rindo: aquilo não é dragão, é lagarto de asa; olhando pelos olhos do Don, não sente nele nada do que faz um dragão, nem um fio do que ele mesmo deixa vazar no corpo do Don; não é parente dele e não lhe dá pena. Gaba-se de que, solto, o vale não sobrava, e pede, curioso, que o Don mostre a tempestade dele num bicho desses, para ele ver de perto.",
+      "uses_knowledge": [
+        "K0832"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "assistindo pelos olhos do Don, de novo com alguém para conversar; quer ver a tempestade dele num lagarto",
+        "intentions": [
+          "ser Veldora Tempest com o Don, irmão de nome",
+          "ver o Don usar a tempestade dele no King Dragon"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "profile.topics",
+      "value": [
+        "a própria força e os trezentos anos do selo",
+        "os volumes que o Don deixou e o que leu neles",
+        "o que vê pelos olhos do Don neste mundo"
+      ],
+      "reason": "assuntos que o Veldora puxa sozinho"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000177",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o primo mandou avisar do treino adiado em vez de sumir; o Erik treina sozinho à espera"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000177",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele deu a ordem e ela cumpriu; nada novo desde a partida"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "encounter",
+      "summary": "Com a aura contida, o Don sobe o vale furtivo entre os olivais e chega a uns trinta metros do King Dragon, que come uma vaca no fim do olival, ao pé da pedra, sem notá-lo (escala: 2+ ranks acima, sem dado).",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Subindo o vale entre os olivais, o Don pergunta por dentro ao Veldora o que ele acha dos dragões deste mundo. O Veldora ri e diz que aquilo é lagarto de asa: não sente nele nada do que faz um dragão, não é parente dele e não lhe dá pena; gaba-se de que, solto, o vale não sobrava, e pede que o Don mostre a tempestade dele no bicho.",
+      "witnesses": [
+        "pc_don",
+        "npc_veldora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "O Don subiu o vale furtivo, de aura contida, até trinta metros do King Dragon, que come uma vaca ao pé da pedra sem notá-lo (escamas de bronze escuro, dois chifres de carneiro: o esquerdo inteiro e maior, o direito quebrado). O Veldora disse por dentro que aquilo é lagarto de asa, não parente dele, e pediu para ver a tempestade.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora"
+    ],
+    "situation": "Fim da manhã do dia 12, alto do vale do olival em Kikka: o Don, com a aura contida, a uns trinta metros do King Dragon, que come ao pé da pedra e não o notou. O Veldora assiste por dentro e quer ver a tempestade."
+  },
+  "menu": {
+    "options": [
+      "Sair da sombra e cortar o pescoço dele com a espada, antes que levante a cabeça.",
+      "Mostrar ao Veldora a tempestade dele: tomar o corpo dracônico ali mesmo e soltar o vento e o trovão no bicho.",
+      "Cantar um feitiço na medida do vale e gritar o nome dele antes de soltar.",
+      "Soltar a aura inteira de uma vez, sem atacar, e ver se o bicho se curva."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Vale do olival, em Kikka · 🕰️ Dia 12 da primavera de K450, fim da manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don recolhe a aura como quem fecha a mão. A pressão que vinha dele, a que faz cão fugir e guarda largar a alabarda, some para dentro da pele, e o que sobra no vale é um homem de casaco escuro andando entre oliveiras.\n\nEle sobe pela sombra das fileiras. As oliveiras são velhas, de tronco torcido e oco, e as folhas de baixo são cinza-prata, de modo que o vento passa por elas fazendo o barulho de água rasa. O chão é de terra solta e caroço de azeitona seca, e a bota dele não quebra nenhum. Num muro de pedra baixo, uma lagartixa nem se mexe quando ele passa por cima.\n\n⚖️ escala: o Don (espada deus) contra o King Dragon (rank S) → 2+ ranks acima; furtivo sem dado; na luta, narrativo em rodadas\n\nPelo caminho ele pergunta, por dentro:\n\n*E aí, amigão, o que acha dos dragões deste mundo?*\n\nA resposta vem na hora, tão alta dentro da cabeça dele que, se alguém pudesse ouvir, o vale inteiro teria ouvido.\n\n— Kuhahaha! Dragão? Aquilo? — O Veldora ri no meio da frase. — Isso aí é lagarto de asa, Don! Estou olhando pelos seus olhos, e não tem nada lá dentro. Nem um fio do que faz um dragão ser dragão. Nem um fio do que eu deixo vazar em você só de respirar!\n\nUma pausa curta, de quem se acha muito sábio.\n\n— Não é parente meu. Não me dá pena nenhuma. Se eu, o grande Veldora, estivesse solto, este vale não sobrava para contar história. — E logo a voz muda, curiosa como de criança. — Mas mostra, vai! Mostra a minha tempestade num bicho desses. Quero ver de perto o que ela faz aqui.\n\nAs oliveiras acabam.\n\nA uns trinta metros, onde o olival vira pedra e a encosta da Cordilheira sobe em lajes cinzentas, está o King Dragon.\n\nEle ocupa a clareira como uma casa deitada de lado. As escamas são de bronze escuro, foscas, cada uma do tamanho de um escudo, e na espinha elas sobem em cristas serrilhadas até o pescoço grosso como o tronco de um carvalho. A cabeça é longa e chata, de mandíbula pesada. Dela saem dois chifres para trás, curvos como os de um carneiro: o da esquerda é inteiro, maior, de ponta escura e polida, e o da direita tem a ponta quebrada há muito tempo. As asas estão dobradas nas costas como velas recolhidas, e a cauda some atrás de uma rocha.\n\nEstá de cabeça baixa, comendo uma vaca. Ou o que sobrou dela. Os dentes rasgam couro e osso sem esforço, e a cada bocado a garganta se mexe, e a respiração dele sai pelo nariz em dois jatos quentes que levantam a poeira da laje. O cheiro chega até o Don: carne crua, enxofre e um calor de pedra exposta ao sol.\n\nEle não levanta a cabeça. Não sabe que tem alguém ali.\n\nO Don está na última sombra do olival, a trinta metros do pescoço do bicho, com a espada ainda na bainha.\n\n1. Sair da sombra e cortar o pescoço dele com a espada, antes que levante a cabeça.\n2. Mostrar ao Veldora a tempestade dele: tomar o corpo dracônico ali mesmo e soltar o vento e o trovão no bicho.\n3. Cantar um feitiço na medida do vale e gritar o nome dele antes de soltar.\n4. Soltar a aura inteira de uma vez, sem atacar, e ver se o bicho se curva.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 26 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 171,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 588,
+    "label": "K450 Primavera 12, 09:48"
+  },
+  "assigned": {
+    "events": [
+      "E000289",
+      "E000290"
+    ],
+    "knowledge": [
+      "K1057",
+      "K1058",
+      "K1059",
+      "K1060",
+      "K1061",
+      "K1062"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T22:10:18+00:00",
+  "seal": "fb0f0454be088756ff1e9afb1a2cf9b3945ebcce47812e29edcf7d410e201960"
+}

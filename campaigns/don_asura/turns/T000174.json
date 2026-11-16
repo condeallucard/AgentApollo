@@ -1,0 +1,217 @@
+{
+  "turn": "T000174",
+  "session": "S0003",
+  "base_revision": 167,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 345
+  },
+  "player_input": "Passar na ala da rainha antes de partir, como ela pediu. Mandar avisarem o Erik que o treino fica para a volta, e partir.",
+  "intent": {
+    "type": "social.visit",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda a Mila avisar o Erik de que o treino fica para a volta do sul e vai à ala da rainha antes de partir."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Manda um lacaio da ala ao Pátio do Poço com o recado do príncipe ao Erik, na hora, e fica na porta da ala vendo ele ir para a ala da rainha.",
+      "uses_knowledge": [
+        "K1038"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Recebe o recado no Pátio do Poço, ri sem graça e fica: treina o quarto golpe sozinho no poço até o primo voltar do sul.",
+      "uses_knowledge": [
+        "K0514"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o primo foi ao sul matar um King Dragon; o treino espera e o golpe não",
+        "intentions": [
+          "o quarto golpe sozinho até o primo voltar",
+          "jurar diante da corte quando o primo disser o dia"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Recebe o filho a sós, sem as damas. Diz de uma vez: escreveu esta manhã às casas da nobreza velha que a Cassandra comprou, agora que ela tem guarda na porta; quer saber se a guarda foi palavra do rei ou dele; e, antes que ele vá, pede duas coisas: a cadeira que ele dá ao Darius, dita agora, para ela levar à Purplebull enquanto ele estiver fora, e quantos dias ele fica no sul, porque é ela quem segura a corte até ele voltar.",
+      "uses_knowledge": [
+        "K1037",
+        "K0880",
+        "K0469"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho vestido para a estrada; ela quer os dois lances antes da porta fechar",
+        "intentions": [
+          "a cadeira do Darius dita pelo filho",
+          "segurar a corte enquanto ele estiver no sul"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "location",
+      "value": "loc_patio_do_poco",
+      "reason": "esperava o primo no Pátio do Poço desde antes do sino (SCH0028)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "atravessa o palácio até a ala da mãe antes de partir"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, o príncipe manda a Mila avisar o Erik de que o treino fica para a volta do sul; a Mila manda um lacaio ao Pátio do Poço, e o príncipe sai da Ala do Herdeiro para a ala da rainha.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No Pátio do Poço, um lacaio da Ala do Herdeiro dá ao Erik o recado do primo: o treino fica para a volta do sul. O Erik fica e treina o quarto golpe sozinho.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_patio_do_poco",
+      "offscreen": true,
+      "fulfills": "SCH0028",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da Ala da Rainha, a sós, a rainha diz ao filho que escreveu esta manhã às casas da nobreza velha que a Cassandra comprou; pergunta se a guarda na porta da Cassandra foi palavra do rei ou dele; pede, antes que ele parta, a cadeira que ele dá ao Darius, para levar à Purplebull enquanto ele estiver fora, e quantos dias ele fica no sul, porque é ela quem segura a corte até a volta.",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Manhã do dia 12: o Erik recebeu o recado e treina sozinho no Pátio do Poço. Na Ala da Rainha, a sós, a rainha disse que escreveu às seis casas da nobreza velha da Cassandra, perguntou se a guarda na porta da Cassandra foi do rei ou do filho, e pediu antes da partida a cadeira do Darius e quantos dias ele fica no sul.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 12
+  },
+  "scene": {
+    "location": "loc_ala_rainha",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_rainha_isolde"
+    ],
+    "situation": "Manhã do dia 12 na sala azul da Ala da Rainha: o Don, vestido para o sul, a sós com a mãe antes de partir; o Erik recebeu o recado no Pátio do Poço."
+  },
+  "menu": {
+    "options": [
+      "— Foi palavra do meu pai. Dê ao Darius uma cadeira no conselho, mãe. Volto antes de uma semana.",
+      "Dizer que a cadeira do Darius espera a volta dele, e partir agora.",
+      "Mandar riscar a Purplebull: o Darius não ganha cadeira nenhuma enquanto não escolher lado.",
+      "Partir sem responder às perguntas: o sul primeiro, a corte depois."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, manhã cedo · 📅 nada mais marcado para hoje\n\n— Manda avisarem o Erik que o treino fica para a volta.\n\nA Mila já está com a mão no sino do lacaio antes de ele terminar a frase. Um rapaz de libré desce a escada de serviço correndo, rumo ao Pátio do Poço. Lá embaixo, pelo arco da galeria, dá para ver o Erik sozinho junto à pedra do poço, de camisa, a espada de treino na mão. Ele ouve o lacaio, joga a cabeça para trás e ri sem graça, e logo volta à base e repete o terceiro golpe no ar frio, e depois o começo do quarto.\n\nO Don atravessa o palácio. As galerias estão acordando: criadas com cestos de lençol, um cão velho dormindo no sol da escada, o cheiro de cera nova no corredor da rainha. Na porta azul e prata, dois guardas Bluewolf de manto cinza se afastam sem que ele precise diminuir o passo.\n\nA sala azul está vazia de damas. Nenhuma Ingrid servindo chá, nenhuma Lena com listas. Só a rainha, de pé junto à janela alta.\n\nA Rainha Isolde já está vestida para o dia: veludo azul-noite com lobos de fio de prata correndo na barra, o decote em barco deixando à vista os ombros e as clavículas altas, que ela ergue quando decide alguma coisa. Erguidas agora. A coroa fina de safiras está sobre as tranças loiro-prateadas, e a cicatriz branca da têmpora fica à mostra, sem pó. Os olhos azul-gelo leem o casaco de viagem, as botas engraxadas e a espada na cintura antes de pousar no rosto do filho.\n\n— Don.\n\nSó o nome, como sempre. Ela não se senta e não manda ele sentar.\n\n— Escrevi esta manhã às casas que a Cassandra comprou. — A voz é clara, baixa, cada frase medida. — Às seis da nobreza velha. Com guarda na porta dela, quem recebeu ouro dela está olhando para a estrada e querendo saber de onde vem o vento. Escrevi antes que eles decidam sozinhos.\n\nEla dá um passo da janela. O sol pega a prata da barra.\n\n— A copa diz que o Gustav e a mãe dele têm guarda do rei na porta. — Os olhos não se mexem. — Foi palavra do seu pai, ou foi sua?\n\nEla espera um segundo. Ainda não é a vez dele. Ela tem mais.\n\n— E antes que você vá, duas coisas. A cadeira que você dá ao Darius. Diga agora, o nome da cadeira, e eu levo à Purplebull enquanto você estiver fora. A coluna dele é a única que ainda se move até o verão, e coluna que se move não espera ninguém voltar do sul.\n\nAs mãos dela se cruzam na frente do veludo.\n\n— A outra: quantos dias. Quem segura a corte enquanto o herdeiro caça dragão sou eu. Quero saber quanto tempo tenho.\n\nEla para. As clavículas continuam erguidas. Os olhos de prata esperam a resposta, sem pressa e sem desviar.\n\n1. — Foi palavra do meu pai. Dê ao Darius uma cadeira no conselho, mãe. Volto antes de uma semana.\n2. Dizer que a cadeira do Darius espera a volta dele, e partir agora.\n3. Mandar riscar a Purplebull: o Darius não ganha cadeira nenhuma enquanto não escolher lado.\n4. Partir sem responder às perguntas: o sul primeiro, a corte depois.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 31 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a gangue que cobra proteção das bancas e põe fogo na que não paga? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 168,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 357,
+    "label": "K450 Primavera 12, 05:57"
+  },
+  "assigned": {
+    "events": [
+      "E000282",
+      "E000283",
+      "E000284"
+    ],
+    "knowledge": [
+      "K1041",
+      "K1042",
+      "K1043",
+      "K1044",
+      "K1045",
+      "K1046",
+      "K1047"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T21:21:49+00:00",
+  "seal": "adb98a30dc2814f8e20d70da7a6fb9f8adb3916e066afce360e2ef62b9613b67"
+}

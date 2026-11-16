@@ -28,14 +28,12 @@
   },
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Responde ao que o Don quer: a evolução do Festival pede energia que o corpo ainda não tem: um feito de grande porte, ou almas aos milhares",
-    "uses_knowledge": [
-      "K0677"
-    ]
+    "turn": "T000179",
+    "decision": "Informa sem pedido: alvo abatido; o chifre maior rachou, e a metade da base está no crânio, na encosta abaixo.",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000161",
+  "last_appearance_turn": "T000179",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

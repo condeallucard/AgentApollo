@@ -1,0 +1,136 @@
+{
+  "turn": "T000165",
+  "session": "S0003",
+  "base_revision": 158,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1123
+  },
+  "player_input": "Deixar ela continuar em cima, só olhando. E deixar ela conduzir. Na outra vez ela tinha mais sede e gozava mais de uma vez.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Ele fica olhando e deixa a Ingrid conduzir, com a sede de gozar mais de uma vez."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Ingrid conduz em cima, prende a boca na pinta e goza mais de uma vez. Ele não fala e não goza. O vínculo segue íntimo, sem romance.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Não se contenta com um gozo. Mantém a boca dele no seio esquerdo, na pinta, marca o ritmo em cima e goza de novo, mais de uma vez, sem deixar a boca sair. Continua conduzindo, com mais sede, e não pede onde ele goza porque ele não perguntou.",
+      "uses_knowledge": [
+        "K0491",
+        "K0488"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "um gozo não chegou; a boca ficou na pinta e ela gozou de novo, ainda em cima",
+        "intentions": [
+          "continuar em cima com a boca na pinta até a sede baixar",
+          "o olhar dele no rosto, sem título e sem romance dito"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ainda em cima na cama da Ala do Herdeiro, a Ingrid manda a boca do Don ficar no seio esquerdo, na pinta, e goza mais de uma vez sem deixar a boca sair. Ele continua olhando e não fala. Ela segue conduzindo.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "A Ingrid, em cima, prende a boca do Don na pinta e goza mais de uma vez. Ele fica olhando e deixa ela conduzir.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "anoitecer do dia 11",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ],
+    "situation": "Quarto trancado: ela ainda em cima, a boca dele na pinta, já gozou mais de uma vez e segue conduzindo",
+    "summary": "Cama do príncipe, anoitecer do dia 11: ela não parou no primeiro gozo; a boca ficou na pinta e ela gozou de novo, mais de uma vez, ainda em cima",
+    "last_image": "A Ingrid em cima dele, a mão na nuca, a boca dele na pinta do seio esquerdo, os olhos abertos no rosto dele."
+  },
+  "menu": {
+    "options": [
+      "Continuar só olhando, com a boca onde ela pôs, e deixar ela conduzir.",
+      "— Onde você me quer, Ingrid.",
+      "Segurar a cintura no ritmo que ela marca, sem desviar o olhar do rosto dela.",
+      "Parar, vestir-se e abrir a porta. Amanhã ao amanhecer o Erik espera no Pátio do Poço."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, anoitecer · 📅 O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar (amanhã, amanhecer)\n\nO primeiro gozo não a esvazia. A Ingrid continua em cima, as coxas fechadas na cintura dele, e a fome volta mais alta do que saiu. A lamparina baixa pega o suor no pescoço dela. Lá fora do quarto não se ouve a Dora. A porta segue na chave.\n\nEle fica olhando para o rosto dela.\n\nEla segura a nuca e traz de novo o seio esquerdo, até a pinta encostar na boca.\n\n— Fica. Na pinta. A boca não sai.\n\nO bico, grosso, cor de chocolate, entra outra vez. A auréola de caramelo se enruga em volta, sensível: o quadril dela dá um tranco só com isso. Ela marca o tempo, fundo, e não tira o peito dali.\n\nPor baixo, a vulva escorrega molhada, os lábios cheios e escuros, e o clitóris incha no toque de cada descida. A pele morena, clara onde a luz pega, está quente. Um sinal castanho no quadril direito sobe com o ventre macio, redondo, quando ela senta. Os pelos curtos, avermelhados e aparados, grudam.\n\n— De novo. Eu quero—\n\nA frase racha. Ela goza a segunda vez com a boca dele presa na pinta, os olhos abertos no ouro dos dele, o som grave virando um gemido que não vira palavra. Não solta a nuca. Não desce do colo. Aperta mais e segue, com mais sede do que antes de ter gozado.\n\n— Outra. Ainda está pouco.\n\nO terceiro sobe mais rápido. O clitóris inchado raspa nele a cada sentada, os seios pesados batem no queixo, e a voz dela parte no meio do nome que não chega a dizer.\n\n— Olha. Olha, eu—\n\nEla goza de novo, mais comprido, a boca aberta, o riso preso na garganta, sem fechar os olhos. A mão na nuca não afrouxa: a boca continua na pinta. Ela ainda se move, úmida, faminta, o olhar de mel fixo no rosto dele, conduzindo o que vem depois sem pedir licença.\n\n1. Continuar só olhando, com a boca onde ela pôs, e deixar ela conduzir.\n2. — Onde você me quer, Ingrid.\n3. Segurar a cintura no ritmo que ela marca, sem desviar o olhar do rosto dela.\n4. Parar, vestir-se e abrir a porta. Amanhã ao amanhecer o Erik espera no Pátio do Poço.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "exposed": [
+    "npc_ingrid",
+    "pc_don"
+  ],
+  "revision_after": 159,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1143,
+    "label": "K450 Primavera 11, 19:03"
+  },
+  "assigned": {
+    "events": [
+      "E000270"
+    ],
+    "knowledge": [
+      "K0989",
+      "K0990",
+      "K0991"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T16:34:27+00:00",
+  "seal": "ff882111e0ee005afe479ac40f7a9fbb914626455a194b72532f24409bd60ab9"
+}

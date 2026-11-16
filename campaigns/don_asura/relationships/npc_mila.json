@@ -61,6 +61,20 @@
           "from": "friendly",
           "attitude": "devoted",
           "why": "ele mandou pôr dois pratos e a sentou à mesa dele, perguntou pelo nome de cada criada da casa, e a porta ficou trancada com ela dentro, como ele aceitou"
+        },
+        {
+          "turn": "T000173",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: ele deu a ordem a ela na frente da outra e se deixou vestir pela mão dela"
+        },
+        {
+          "turn": "T000177",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: ele deu a ordem e ela cumpriu; nada novo desde a partida"
         }
       ],
       "intimate": [

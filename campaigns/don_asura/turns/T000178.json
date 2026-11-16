@@ -1,0 +1,218 @@
+{
+  "turn": "T000178",
+  "session": "S0003",
+  "base_revision": 171,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 588
+  },
+  "player_input": "Com base na magia de Ulquiorra, Don junta as mãos e abre; ao abrir vem uma haste com duas pontas parecidas com flechas: Lanza del Relámpago. Usar misturado com o poder de Tempest do Veldora.",
+  "intent": {
+    "type": "combat.spell",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Rodada 1 contra o King Dragon: o Don junta e abre as mãos e arremessa a Lanza del Relámpago, a técnica do Ulquiorra, carregada do Relâmpago Negro da tempestade do Veldora. O bicho sente o pico de mana no último instante e sai do golpe pelo ar."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_veldora",
+      "decision": "Por dentro, explode em riso e orgulho: aquela é a tempestade dele, verde e negra; grita que o lagarto fugiu, que o Don não o deixe escapar, e quer o próximo golpe ainda maior.",
+      "uses_knowledge": [
+        "K1061"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu a tempestade dele num arremesso do Don e quer mais",
+        "intentions": [
+          "ser Veldora Tempest com o Don, irmão de nome",
+          "ver o Don acabar com o lagarto"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Depois da Voz, explica sem pedido: a magia ficou montada e pronta para repetir; o alvo saiu do golpe pelo ar, com a ponta da asa esquerda queimada, e foge para os picos, muito mais lento que o Don.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage",
+      "value": {
+        "name": "Lanza del Relámpago",
+        "discipline": "vento",
+        "stage": "total",
+        "effect": "as mãos se juntam e se abrem e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo; arremessada, explode no impacto na escala de uma cidade; o Don a carrega com o Relâmpago Negro da tempestade do Veldora, e a luz sai verde e negra",
+        "canon": "Bleach (mangá e anime): Ulquiorra Cifer, Segunda Etapa, Lanza del Relámpago",
+        "anchor": "grande_sabio"
+      },
+      "reason": "o Don conjura pela primeira vez a técnica que viu na vida antes desta; o Grande Sábio a monta na hora (autodidata absoluto)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Uma lança de luz verde e negra explodiu no alto do vale do olival e abriu uma cratera na serra; o King Dragon fugiu rugindo para os picos",
+      "origin": "loc_kikka",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "Rodada 1: no alto do vale do olival, o Don junta e abre as mãos, grita Lanza del Relámpago e arremessa a haste de relâmpago verde e negra, carregada da tempestade do Veldora. O King Dragon sente o pico de mana no último instante e salta para o ar com as asas abertas; a lança explode na laje onde ele comia: a pedra e o fim do olival somem numa cratera, e a onda queima a ponta da asa esquerda dele, que sobe para os picos rugindo (escala 2+: na 1ª rodada a tática o tira do golpe).",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "public_summary": "Uma luz verde e negra explodiu no alto do vale do olival, um estrondo que se ouviu da vila, e o King Dragon subiu rugindo para a serra",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "world",
+      "summary": "A Voz do Mundo anuncia só para o Don a magia que ele acabou de adquirir.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Lanza del Relámpago adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "Rodada 1: o Don arremessou a Lanza del Relámpago (técnica do Ulquiorra, adquirida na hora; a Voz anunciou) carregada do Relâmpago Negro do Veldora. O King Dragon sentiu e saltou para o céu; a lança abriu uma cratera onde ele comia, queimou a ponta da asa esquerda dele, e ele foge para os picos.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1
+  },
+  "scene": {
+    "situation": "Rodada 1 acabada: uma cratera onde o King Dragon comia; ele sobe para os picos da Cordilheira com a ponta da asa esquerda queimada, a uns dois quilômetros. O Don está de pé na borda do olival, mana 5750/6000."
+  },
+  "menu": {
+    "options": [
+      "Aparecer pelo Movimento Espacial nas costas dele, no ar, onde a Percepção o segura, e cortar o pescoço com a espada.",
+      "Fazer outra Lanza del Relámpago, maior, como o Veldora pede, antes que ele chegue aos picos.",
+      "Derrubá-lo do céu com o Relâmpago Negro e acabar com ele no chão, na queda.",
+      "Deixá-lo chegar aos picos e segui-lo de longe, para ver de onde ele desceu."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Vale do olival, em Kikka · 🕰️ Dia 12 da primavera de K450, fim da manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don sai da última sombra do olival e junta as mãos na frente do peito, palma contra palma, como quem vai rezar.\n\nPor um instante não acontece nada. Depois ele as abre devagar, e entre elas a luz nasce.\n\nPrimeiro é um fio verde, fino como um cabelo, esticando de uma palma à outra. O fio engrossa. Nas duas pontas ele se abre em ponta de flecha, larga e afiada, e a haste inteira começa a zumbir como uma colmeia. Então a tempestade do Veldora entra nela por dentro do corpo do Don: o Relâmpago Negro sobe pelos braços dele, preto como breu, e se enrola no verde, até a lança ficar das duas cores, a luz verde rasgada por veias negras que estalam e soltam faíscas no chão de terra. O cabelo do Don se levanta na nuca. As folhas das oliveiras mais perto viram todas para o mesmo lado.\n\n✨ Lanza del Relámpago · vento, rank efetivo rei · canto: o nome · custo 250 mana (6000 → 5750) · dano 12d8\n⚙️ vento deus na ficha · custo pela tabela do rei, sobrecarga ×1 · potência ×1,1\n📐 escala de cidade: um distrito some; obra do tamanho de um trecho de muralha de cidade\n\nO King Dragon levanta a cabeça.\n\nNão viu nada. Sentiu. A mana que o Don segurou o vale inteiro acabou de acender a trinta metros dele, e todo bicho que vive no topo do mundo sabe o que é isso. A vaca cai da boca dele.\n\nO Don ergue a lança acima do ombro, o braço para trás, e grita:\n\n— Lanza del Relámpago!\n\nE arremessa.\n\n💧 mana 6000 → 5750\n\nO King Dragon já está saltando. Não é para cima do Don: é para o céu. As asas de bronze se abrem de uma vez, com um estalo de vela pegando vento, e a laje racha debaixo das patas dele quando ele se joga no ar. É o salto de quem não pensa: o corpo inteiro decidiu antes da cabeça.\n\nA lança passa por baixo da barriga dele e entra na pedra onde ele comia.\n\nPor um segundo, silêncio. Depois o vale fica branco e verde.\n\nA explosão sobe como uma árvore de luz. A laje some, e o fim do olival some com ela: trinta oliveiras de duzentos anos, o muro de pedra baixa, a carcaça da vaca, tudo vira poeira que sobe e não desce. O estrondo vem atrasado, rolando encosta abaixo até a vila da boca do vale e voltando das montanhas em eco. Quando a poeira abre, há uma cratera onde antes havia a pedra, funda o bastante para caber a aldeia inteira, com as bordas vidradas e fumegando, e veias negras de raio ainda correndo pelo fundo e se apagando.\n\nA onda pegou o King Dragon no ar. A ponta da asa esquerda dele está queimada até o osso fino, a membrana em farrapos fumegantes. Ele cambaleia no céu, perde altura, bate as asas com força desigual e recupera. Ruge. É um som que sacode as folhas que sobraram. Depois vira e sobe, torto, para os picos de neve da Cordilheira, cada batida de asa um pouco mais fraca do lado ferido.\n\nDentro da cabeça do Don, uma voz sem dono, sem rosto e sem tom:\n\nConfirmado. Lanza del Relámpago adquirido.\n\n🧠 · Fala (Grande Sábio): Informe: a magia ficou montada e pronta para repetir. O alvo saiu do golpe pelo ar, com a asa esquerda ferida, e foge para os picos, muito mais lento que você.\n\nE por cima de tudo, trovejando, o Veldora:\n\n— KUHAHAHA! Viu isso? Viu? Aquilo era a minha tempestade, Don! Verde e preta, ficou linda! — Ele mal respira entre uma frase e outra. — Mas o lagarto fugiu! Não deixa ele fugir! O próximo maior! Maior!\n\nO King Dragon é um ponto de bronze subindo contra a neve, a uns dois quilômetros e se afastando. A Percepção Mágica do Don ainda o segura inteiro, a forja de mana dele agora batendo rápida, de medo.\n\n1. Aparecer pelo Movimento Espacial nas costas dele, no ar, onde a Percepção o segura, e cortar o pescoço com a espada.\n2. Fazer outra Lanza del Relámpago, maior, como o Veldora pede, antes que ele chegue aos picos.\n3. Derrubá-lo do céu com o Relâmpago Negro e acabar com ele no chão, na queda.\n4. Deixá-lo chegar aos picos e segui-lo de longe, para ver de onde ele desceu.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "vento",
+      "spell_rank": "rei",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 250,
+      "mana_before": 6000,
+      "mana_after": 5750,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.1,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "as mãos se juntam e se abrem, e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo, carregada do Relâmpago Negro da tempestade do Veldora; arremessada no King Dragon, explode no impacto",
+      "velocidade": "arremesso de um braço que corre a 50× o passo",
+      "verso": null,
+      "nome": "Lanza del Relámpago",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 55 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 172,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 589,
+    "label": "K450 Primavera 12, 09:49"
+  },
+  "assigned": {
+    "events": [
+      "E000291",
+      "E000292"
+    ],
+    "knowledge": [
+      "K1063",
+      "K1064",
+      "K1065",
+      "K1066",
+      "K1067",
+      "K1068",
+      "K1069"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0015"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T22:24:13+00:00",
+  "seal": "8cc083134ba71cdec87085058a22590b870e4af61133cf43ca1866ca919ccd00"
+}

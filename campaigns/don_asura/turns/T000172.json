@@ -1,0 +1,261 @@
+{
+  "turn": "T000172",
+  "session": "S0003",
+  "base_revision": 165,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1244
+  },
+  "player_input": "Opção 2: Cortar para o depois e dormir com ela até a Mila bater, ao amanhecer.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Corte para o depois: a Greta goza com a boca do Don, do jeito que guiou, e os dois dormem juntos até a Mila bater, ao amanhecer do dia 12."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Goza com a boca dele, guiando com a mão no cabelo, e depois o puxa para cima e dorme no braço dele, sem ir embora no escuro.",
+      "uses_knowledge": [
+        "K1010"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "dormiu na cama dele, cuidada; o pai acorda cedo",
+        "intentions": [
+          "voltar para casa antes de o pai dar por falta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Bate uma vez, como disse, e entra com a chave da ala, porque ele mandou que ela o acordasse. Vê a Greta dormindo no braço dele e não muda o rosto: abre a veneziana, põe a bacia de água quente, apanha a camisa dele do chão e, virada para ele, leva o linho ao rosto e respira. Depois se curva sobre ele, a gola aberta, e diz baixinho que é o amanhecer, que o Erik já está no Pátio do Poço, e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar.",
+      "uses_knowledge": [
+        "K1005",
+        "K0858"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acordou o príncipe aqui dentro, como ele mandou; a outra na cama é da casa dele, não dela",
+        "intentions": [
+          "a ala em ordem pela manhã",
+          "a noite da volta do sul"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Acorda com a voz da Mila, vê a luz na veneziana e senta de uma vez, puxando o lençol: o pai acorda com o sino. Não pede desculpa: pergunta à Mila onde ficou o vestido e procura as botas com o pé. Antes de sair da cama, a mão dela volta a ele: ajeita o cabelo dele que a noite desarrumou, demora os dedos no rosto dele e diz, seca e baixa, que quer voltar.",
+      "uses_knowledge": [
+        "K1010"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "acordou tarde demais para o escuro; precisa chegar antes do pai dar por falta, e quer voltar",
+        "intentions": [
+          "chegar em casa antes do pai",
+          "voltar à ala outra noite, pedida por ela"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000172",
+          "line": "Na primeira noite, guiou a cabeça dele com a mão no cabelo e gozou com a boca dele, dizendo onde e como, sem vergonha; depois dormiu no braço dele. Ele quis o prazer dela primeiro, e foi isso que ela veio buscar."
+        }
+      ],
+      "reason": "primeira cena íntima da Greta com o Don"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000172",
+        "change": 0,
+        "why": "fica: o vínculo já subiu nesta cena (T000170); a noite confirmou o que ela veio buscar"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, na noite do dia 11, a Greta goza com a boca do Don, guiando-o com a mão no cabelo; depois o puxa para cima e os dois dormem juntos na cama dele.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 12, a Mila bate uma vez e entra no quarto do príncipe com a chave da ala, como ele mandou. Vê a Greta dormindo no braço dele, abre a veneziana, põe a água quente, apanha a camisa dele do chão e a leva ao rosto, e diz baixinho que o Erik já está no Pátio do Poço e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar. A Greta acorda, senta puxando o lençol, procura o vestido e as botas, ajeita o cabelo dele e diz que quer voltar.",
+      "witnesses": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0029",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "A Greta gozou com a boca do Don e dormiu no braço dele. Ao amanhecer do dia 12 a Mila entrou com a chave da ala, cheirou a camisa dele, avisou que o Erik espera no Pátio do Poço e que a Greta precisa sair antes do pai acordar; a Greta disse que quer voltar.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 516,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_greta",
+      "npc_mila"
+    ],
+    "situation": "Amanhecer do dia 12 no quarto do príncipe: a Greta dormiu na cama dele; a Mila bateu e entrou com a chave da ala para acordá-lo, como ele mandou. O Erik espera no Pátio do Poço."
+  },
+  "menu": {
+    "options": [
+      "Levantar, lavar o rosto na bacia e descer ao Pátio do Poço para o treino com o Erik.",
+      "— Mila, leva a Greta pela porta de serviço e manda um guarda da ala com ela até a casa do pai.",
+      "Levar a Greta em pessoa até a casa do cavaleiro Tomas e falar com o pai dela na porta."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, alvorada · 📅 O Erik espera o primo no Pátio do Poço para o treino (hoje, amanhecer) · A Mila acorda o príncipe no quarto (hoje, amanhecer)\n\nA noite foi do jeito que ela guiou. A mão da Greta não largou o cabelo dele até a voz dela quebrar no travesseiro, rouca, dizendo o nome que ela não chegou a dizer inteiro. Depois ela o puxou para cima pela nuca, encaixou a cabeça no braço dele e dormiu ali, de lado, uma perna por cima da dele, sem ir embora no escuro.\n\nAgora a lamparina está apagada, o pavio frio. Lá fora o céu de Ars passa de cinza a cor de leite, e o primeiro sino do convento bate longe. No pátio de baixo alguém puxa o balde do poço, e a corrente range na roldana.\n\nUma batida na porta. Só uma.\n\nA chave da ala gira por fora, e a Mila entra.\n\nJá está de uniforme inteiro, a lã negra justa como sempre, o avental branco engomado, a gola um botão mais aberta do que a casa manda. Traz a bacia de água quente nas duas mãos, e o vapor sobe na frente do rosto dela. Vê a cama. Vê a trança castanho-mel espalhada no braço do príncipe e o ombro nu da moça para fora do lençol. O rosto dela não muda nada.\n\nPõe a bacia no aparador, sem barulho. Vai à janela e abre a veneziana. A luz entra de lado, branca, e lá embaixo aparece a rua da ala acordando: o padeiro com o tabuleiro na cabeça, e a lousa da loja de panos já pendurada na porta, com o preço dobrado ao lado do giz que diz *mestiço de demônio*.\n\nA Mila volta. No chão, ao pé da cama, está a camisa de linho dele, onde a Greta a deixou cair ontem. Ela se abaixa devagar e apanha. Virada para ele, sem esconder nada, leva o linho ao rosto e respira fundo, os olhos fechados um momento. Quando abre, estão nele.\n\nDepois se curva sobre a cama, do lado dele. A gola aberta cai para a frente com o corpo, e o peito pesa contra a lã negra a um palmo do rosto do príncipe. A voz desce meio tom e se demora.\n\n— Amanhecer, Alteza. Aqui dentro, como o senhor mandou. — Uma pausa curta. — O Erik já está no Pátio do Poço. Chegou antes do sino.\n\nEla olha a moça uma vez, sem nada no olhar além de serviço.\n\n— E a filha do cavaleiro Tomas precisa sair pela porta de serviço antes de o pai acordar.\n\nA Greta abre os olhos com a última palavra. Vê a luz na veneziana e senta de uma vez, puxando o lençol até o peito, a trança caindo de lado.\n\n— O sino. — Sem bom-dia. — Meu pai acorda com ele.\n\nNão pede desculpa. Olha a Mila, direta.\n\n— Onde ficou meu vestido?\n\nJá procura as botas com o pé no chão frio. Mas antes de sair da cama, a mão dela volta para ele. Ajeita o cabelo que a noite desarrumou na testa do príncipe, puxa uma mecha para trás e deixa os dedos descerem pelo rosto dele, sem pressa nenhuma, como se o pai não existisse.\n\n— Eu quero voltar, senhor. — Seca e baixa. — Quando eu quiser de novo.\n\nA Mila espera ao lado da cama, a camisa dele dobrada no braço.\n\n1. Levantar, lavar o rosto na bacia e descer ao Pátio do Poço para o treino com o Erik.\n2. — Mila, leva a Greta pela porta de serviço e manda um guarda da ala com ela até a casa do pai.\n3. Levar a Greta em pessoa até a casa do cavaleiro Tomas e falar com o pai dela na porta.\n4. Outra ação (descreva)",
+  "act_cut": true,
+  "content_participants": [
+    "npc_greta"
+  ],
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162011,
+    "report": [
+      "📅 venceu sem quem o faz no lugar (npc_erik_bluewolf em loc_ala_herdeiro, longe de loc_patio_do_poco): O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar — espera a volta: o evento ou a decisão que o joga leva --fulfills SCH0028; o dia virando com ele longe, não aconteceu",
+      "🗣️ rumor R0010 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0010 chegou a loc_roa",
+      "🗣️ rumor R0011 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0011 chegou a loc_ars",
+      "🗣️ rumor R0011 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0011 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0011 chegou a loc_roa",
+      "🗣️ rumor R0012 espalhou-se em loc_ars, a origem",
+      "🗣️ rumor R0012 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0012 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0012 chegou a loc_roa",
+      "🗣️ rumor R0013 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0013 chegou a loc_ars",
+      "🗣️ rumor R0013 chegou a loc_terras_bluewolf"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_beatriz age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O príncipe no salão dela e depois na cama dela (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rainha_isolde age fora de cena — lance: situação dramática com Cassandra Redbat (npc_cassandra_redbat): vingança, súplica, rivalidade ou revolta, pelo que um quer do outro (motivo: npc_cassandra_redbat); se os dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está em jogo>\" --contest <caso> --actors npc_rainha_isolde,npc_cassandra_redbat) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 7",
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 36 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a criança que carrega água ou rouba fruta para o irmão? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 166,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 320,
+    "label": "K450 Primavera 12, 05:20"
+  },
+  "assigned": {
+    "events": [
+      "E000277",
+      "E000278"
+    ],
+    "knowledge": [
+      "K1012",
+      "K1013",
+      "K1014",
+      "K1015",
+      "K1016",
+      "K1017",
+      "K1018",
+      "K1019",
+      "K1020",
+      "K1021",
+      "K1022",
+      "K1023",
+      "K1024",
+      "K1025",
+      "K1026",
+      "K1027",
+      "K1028",
+      "K1029",
+      "K1030",
+      "K1031",
+      "K1032"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T19:49:15+00:00",
+  "seal": "60e0baad29a15869f9f6db490b6956e17eeed342985ca7456413d946155ef39b"
+}

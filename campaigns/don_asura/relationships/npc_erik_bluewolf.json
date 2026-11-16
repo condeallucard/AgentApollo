@@ -37,6 +37,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: o treino da manhã segue, e o primo ainda vai dizer o dia do juramento"
+        },
+        {
+          "turn": "T000177",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: o primo mandou avisar do treino adiado em vez de sumir; o Erik treina sozinho à espera"
         }
       ]
     },

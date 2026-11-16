@@ -354,6 +354,106 @@
         "day": 162010,
         "turn": "T000161"
       }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que, na volta do sul, ela fica na casa dele. Ela responde que fica na dele, não na da rainha, abre a camisa dele e pede que ele olhe para ela.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000268",
+      "confidence": "high",
+      "id": "K0985",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, a Ingrid tira a camisa do Don pelos braços, tira o vestido, põe a boca dele no seio e o leva à cama. Monta nele, conduz, e goza olhando para o rosto dele. Ele fica olhando e não fala.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000269",
+      "confidence": "high",
+      "id": "K0988",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Ainda em cima na cama da Ala do Herdeiro, a Ingrid manda a boca do Don ficar no seio esquerdo, na pinta, e goza mais de uma vez sem deixar a boca sair. Ele continua olhando e não fala. Ela segue conduzindo.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K0991",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Na cama da Ala do Herdeiro, o Don pergunta onde a Ingrid quer que ele goze hoje. Ela pede nos peitos e no rosto, para ver. Junta os seios em volta dele e ele goza ali e no rosto dela. Ela olha até o fim.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K0994",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000166"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, a Ingrid veste o vestido e sai. Diz ao Don que durma, que ela viu. Ele fecha a porta e vira a chave. Não deita.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K0997",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000167"
+      }
     }
   ]
 }

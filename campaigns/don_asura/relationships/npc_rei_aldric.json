@@ -85,6 +85,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o herdeiro obedeceu à noite, achou o homem da Redbat à mesa sem sangue e deu a passagem à Coroa; o rei gostou, e teme um pouco mais"
+        },
+        {
+          "turn": "T000173",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o filho vai ao sul pelo pedido que o rei já sabia e apoiou por carta"
         }
       ]
     },

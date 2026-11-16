@@ -3,17 +3,18 @@
   "goals": [],
   "plan": null,
   "intentions": [
-    "ir sozinha à Ala do Herdeiro esta noite, sem o pai saber"
+    "chegar em casa antes do pai dar por falta",
+    "voltar à ala outra noite, pedida por ela"
   ],
-  "mood": "ele disse que ela vem quando quiser: ela quer hoje",
+  "mood": "voltando para casa com o guarda antes do sino do pai; vai voltar quando quiser",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000156",
-    "decision": "Ouve o lacaio na porta da casa do pai, sem o pai saber, e decide ir à Ala do Herdeiro esta noite, sozinha",
+    "turn": "T000173",
+    "decision": "Veste o vestido de qualquer jeito, calça as botas e aceita o guarda sem discutir. Na porta, olha uma vez para o príncipe e diz que vai voltar quando quiser, e sai atrás da Mila.",
     "uses_knowledge": [
-      "K0904"
+      "K1016"
     ]
   },
   "reflections": [],
@@ -23,6 +24,6 @@
     "oferece": "a palavra dela, sem dote e sem o pai"
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000074",
-  "wants_checked": 162010
+  "last_appearance_turn": "T000173",
+  "wants_checked": 162011
 }

@@ -1,0 +1,192 @@
+{
+  "turn": "T000162",
+  "session": "S0003",
+  "base_revision": 155,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1090
+  },
+  "player_input": "Dizer que ela pode ficar na casa dele. Deixar a Ingrid conduzir, como ela disse, e ficar olhando.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Ele diz que ela fica na casa dele e deixa a Ingrid conduzir, olhando."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O Don diz que, na volta do sul, a Ingrid fica na casa dele. Ela aceita, sem título, e segue conduzindo: abre a camisa e manda que ele olhe para ela. O mundo fora do quarto não anda.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Aceita sem título: na volta do sul fica na casa dele, não na da rainha. Segue conduzindo: abre a camisa, manda que ele olhe para o rosto dela, e para com as mãos na bainha.",
+      "uses_knowledge": [
+        "K0974",
+        "K0483"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "ele disse que na volta a casa é a dele; esta noite ela conduz e ele olha",
+        "intentions": [
+          "tirar a camisa dele com o olhar dele no rosto dela",
+          "a casa dele na volta do sul, não a da rainha"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.pc_decides",
+      "value": [],
+      "reason": "o Don decidiu: na volta do sul ela fica na casa dele"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "goals[id=G2].status",
+      "value": "done",
+      "reason": "ele disse que, na volta do sul, ela fica na casa dele"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Na volta do sul ela fica na casa dele, não na da rainha. Esta noite conduz e quer o olhar dele no rosto dela.",
+      "reason": "ele respondeu o pedido da casa"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].romance",
+      "value": true,
+      "reason": "promessa de lugar na casa dele, dita no quarto"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "inc",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "a promessa da casa sobe de íntimo a declarado"
+    },
+    {
+      "by": "npc:npc_ingrid",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000162",
+        "change": 1,
+        "why": "ele disse, no quarto, que na volta do sul ela fica na casa dele e não na da rainha: a promessa sobe de íntimo a declarado"
+      },
+      "reason": "promessa da casa"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que, na volta do sul, ela fica na casa dele. Ela responde que fica na dele, não na da rainha, abre a camisa dele e pede que ele olhe para ela.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "O Don diz à Ingrid que, na volta do sul, ela fica na casa dele. Ela abre a camisa e manda que ele olhe para ela.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "anoitecer do dia 11",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ],
+    "situation": "Quarto trancado: na volta do sul ela fica na casa dele; a camisa aberta nos braços, as mãos dela na bainha, o olhar dela no rosto dele",
+    "summary": "Quarto do príncipe, anoitecer do dia 11: ele disse que na volta do sul ela fica na casa dele; ela abriu a camisa e parou com as mãos na bainha, pedindo que ele olhe para ela",
+    "last_image": "A Ingrid com as duas mãos na bainha da camisa dele, o linho parado nos braços, os olhos castanho-mel no rosto dele."
+  },
+  "menu": {
+    "options": [
+      "Ficar olhando e deixar ela puxar a camisa pelos braços.",
+      "— Agora quem tira sou eu, Ingrid. Vira de costas.",
+      "Segurar a cintura dela e levá-la até a cama, sem tirar os olhos do rosto dela."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, anoitecer · 📅 O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar (amanhã, amanhecer)\n\nA lamparina da cabeceira está baixa. Lá embaixo, a porta do forno da Dora bate outra vez, e o cheiro do pão sobe pela escada até a fresta da porta trancada. O xale cinza-pomba continua no chão, onde ela largou.\n\n— Na volta do sul, você fica na minha casa.\n\nA Ingrid solta o ar que estava preso na garganta. O riso baixo vem depois, curto, e morre no fim da frase. O ouro dos olhos dele, tão perto, corta o que ela ia dizer no meio. A mão que estava no colchete do vestido desce e fecha na seda, na cintura.\n\n— Na sua. — A voz é grave e lenta. — Não na da rainha.\n\n\nEla sobe os olhos castanho-mel até o rosto dele e fica neles. Molha o lábio de baixo com a ponta da língua.\n\n— A camisa sai. O senhor olha para mim. Não para a porta.\n\nOs dedos dela pegam a gola aberta, onde os dois laços já caíram, e abrem o linho pelo peito. O pano sai do caminho: pele clara, peito e ventre de espadachim, pouco pelo negro. Ela não olha para baixo. Empurra a camisa até os ombros, o linho para nos braços, e deixa as duas mãos na bainha. O peito dela sobe no decote redondo. A pinta escura no alto do seio esquerdo aparece e some com a respiração. Os olhos continuam no rosto dele.\n\nEle fica olhando para o rosto dela.\n\n— Assim. Olhando.\n\n1. Ficar olhando e deixar ela puxar a camisa pelos braços.\n2. — Agora quem tira sou eu, Ingrid. Vira de costas.\n3. Segurar a cintura dela e levá-la até a cama, sem tirar os olhos do rosto dela.\n4. Outra ação (descreva)",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "revision_after": 156,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1098,
+    "label": "K450 Primavera 11, 18:18"
+  },
+  "assigned": {
+    "events": [
+      "E000268"
+    ],
+    "knowledge": [
+      "K0983",
+      "K0984",
+      "K0985"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T15:53:10+00:00",
+  "seal": "4b261e5e5ac8b2703bfa7bf750c0d5c2ff0672b134a3e46d8f39fde001c8fc26",
+  "amended": [
+    {
+      "turn": "T000163",
+      "field": "narrative",
+      "old": "🤝 Ingrid: íntimo → declarado\n\n",
+      "new": "\n",
+      "reason": "retcon: ficar na casa não é declaração de romance",
+      "seal_was": "b3a495914a827fcb5184c10da015105e47aed2320b84aa716c344fbc194fa3bc"
+    }
+  ]
+}

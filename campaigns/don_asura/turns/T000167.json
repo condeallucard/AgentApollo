@@ -1,0 +1,118 @@
+{
+  "turn": "T000167",
+  "session": "S0003",
+  "base_revision": 160,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1158
+  },
+  "player_input": "Pare a cena: a Ingrid vai embora e o Don fecha a porta para ir dormir. Não avance depois de ele fechar a porta.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "A Ingrid vai embora e o Don fecha a porta para ir dormir. A cena para na porta fechada."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Ingrid sai do quarto. O Don fecha a porta e vira a chave. Ele ainda não deitou. O vínculo segue íntimo, sem romance.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Veste o vestido, olha a cara dele uma vez e sai do quarto. Diz para ele dormir, que ela viu. Não pede para ficar esta noite.",
+      "uses_knowledge": [
+        "K0994"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "saiu porque a noite fechou; viu o que queria ver e a casa na volta continua dita",
+        "intentions": [
+          "a própria porta, esta noite",
+          "a casa dele na volta do sul, sem título"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, a Ingrid veste o vestido e sai. Diz ao Don que durma, que ela viu. Ele fecha a porta e vira a chave. Não deita.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "A Ingrid sai do quarto depois de dizer que viu. O Don fecha a porta para dormir e a cena para aí.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 8
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "anoitecer do dia 11",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "situation": "Porta do quarto fechada por dentro. A Ingrid saiu. A lamparina continua acesa. Ele ainda não deitou.",
+    "summary": "Anoitecer do dia 11: a Ingrid vestiu o vestido e saiu; o Don fechou a porta e virou a chave, sem deitar",
+    "last_image": "A porta fechada, a mão do Don ainda na madeira, a lamparina acesa atrás dele."
+  },
+  "menu": {
+    "options": [
+      "Ficar com a mão na porta, sem deitar.",
+      "Apagar a lamparina e deitar.",
+      "Dormir até o amanhecer. O Erik espera no Pátio do Poço."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, anoitecer · 📅 O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar (amanhã, amanhecer)\n\nA lamparina ainda está acesa. A Ingrid solta a nuca dele. Levanta da cama, pega o vestido cinza-pomba no chão e veste por cima do que a noite deixou no peito e no rosto. Não limpa a bochecha. O xale fica onde caiu. No batente, ela olha uma vez para a cara dele, o riso baixo no fim da frase, inteiro.\n\n— Durma, Alteza. Eu vi.\n\nSai para a galeria. O passo se afasta no corredor, e o vestido some na curva da escada de serviço.\n\nO Don fecha a porta.\n\nA chave vira. A madeira assenta no batente. Do lado de dentro ficam a lamparina, a cama desfeita e a mão dele ainda na madeira. Do lado de fora, o passo dela já não se ouve.\n\n1. Ficar com a mão na porta, sem deitar.\n2. Apagar a lamparina e deitar.\n3. Dormir até o amanhecer. O Erik espera no Pátio do Poço.\n4. Outra ação (descreva)",
+  "revision_after": 161,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1166,
+    "label": "K450 Primavera 11, 19:26"
+  },
+  "assigned": {
+    "events": [
+      "E000272"
+    ],
+    "knowledge": [
+      "K0995",
+      "K0996",
+      "K0997"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T16:51:58+00:00",
+  "seal": "a8b62c6c4e9f5dfbcf3290a003e9bc66734fb1faae61347adaa91fa86e32df7e"
+}

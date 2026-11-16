@@ -1663,6 +1663,127 @@
         "day": 162010,
         "turn": "T000161"
       }
+    },
+    {
+      "belief": "Ao cair da noite do dia 11, a Greta, filha do cavaleiro Tomas, vem sozinha à porta de serviço da Ala do Herdeiro, sem o pai saber. A Mila a sobe e bate no quarto do príncipe; diz baixinho a ele que amanhã ela mesma o acorda antes do Erik. Diante da porta, a Greta diz que veio porque quis, que ninguém a mandou, e que quer ficar esta noite se ele quiser; se não, volta para casa sem ofensa.",
+      "about": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K0999",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "O príncipe mandou a Greta entrar no quarto e mandou ela descer, para acordá-lo amanhã antes do Erik",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1005",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila bate uma vez e entra no quarto do príncipe com a chave da ala, como ele mandou. Vê a Greta dormindo no braço dele, abre a veneziana, põe a água quente, apanha a camisa dele do chão e a leva ao rosto, e diz baixinho que o Erik já está no Pátio do Poço e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar. A Greta acorda, senta puxando o lençol, procura o vestido e as botas, ajeita o cabelo dele e diz que quer voltar.",
+      "about": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1015",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila leva a Greta pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Na porta do quarto, a Greta diz ao príncipe que vai voltar quando quiser. A Mila volta com o casaco de viagem, a camisa limpa e as botas, e veste o príncipe para a partida ao sul.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1034",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 12, a dama da rainha chega à porta da Ala do Herdeiro; a Mila a recebe e diz ao príncipe que a rainha pede que ele passe na ala dela antes de partir ao sul.",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1038",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 12, o príncipe manda a Mila avisar o Erik de que o treino fica para a volta do sul; a Mila manda um lacaio ao Pátio do Poço, e o príncipe sai da Ala do Herdeiro para a ala da rainha.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1042",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000174"
+      }
     }
   ]
 }

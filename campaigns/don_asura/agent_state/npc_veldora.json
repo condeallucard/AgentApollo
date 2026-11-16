@@ -17,21 +17,19 @@
   "plan": null,
   "intentions": [
     "ser Veldora Tempest com o Don, irmão de nome",
-    "ler os volumes que o Don deixou",
-    "assistir pelos olhos do Don",
-    "analisar a Prisão Infinita junto com o Sábio"
+    "ver mais da tempestade dele no mundo pelos olhos do Don"
   ],
-  "mood": "tem um nome dividido, o primeiro em trezentos anos: Veldora Tempest",
-  "wants_checked": 162009,
+  "mood": "viu a tempestade dele derrubar um King Dragon e engolir uma montanha pelas mãos do Don; orgulho de irmão",
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Toma o nome Tempest com alegria de criança e o divide com o Don, Don Asura Tempest; agradece, sem jeito",
+    "turn": "T000179",
+    "decision": "Por dentro, ri até quase não caber: a tempestade dele engoliu a montanha; ele, o grande Veldora, aprova totalmente.",
     "uses_knowledge": [
-      "K0785"
+      "K1069"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000148",
+  "last_appearance_turn": "T000179",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",

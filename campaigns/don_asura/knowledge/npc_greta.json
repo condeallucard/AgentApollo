@@ -97,6 +97,149 @@
         "day": 162010,
         "turn": "T000156"
       }
+    },
+    {
+      "belief": "Ao cair da noite do dia 11, a Greta, filha do cavaleiro Tomas, vem sozinha à porta de serviço da Ala do Herdeiro, sem o pai saber. A Mila a sobe e bate no quarto do príncipe; diz baixinho a ele que amanhã ela mesma o acorda antes do Erik. Diante da porta, a Greta diz que veio porque quis, que ninguém a mandou, e que quer ficar esta noite se ele quiser; se não, volta para casa sem ofensa.",
+      "about": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K0998",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, o Don manda a Greta entrar e a Mila descer, para acordá-lo amanhã antes do Erik. A Mila repete a ordem e desce. A Greta tranca a porta, dobra o xale caído na cadeira, diz que sabia que ele não dorme sozinho e que não veio pedir isso, tira a capa, ajeita a camisa dele, beija e pede o carinho de volta.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000274",
+      "confidence": "high",
+      "id": "K1003",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, o Don põe a mão no rosto da Greta e abre a gola do vestido dela botão por botão. Ela fecha os olhos na mão dele; no último botão, põe a mão dele no seio, diz que é pequeno, que é o que ela tem e que não pede desculpa, beija a palma dele e pede que ele a deite.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1007",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000170"
+      }
+    },
+    {
+      "belief": "Na cama do quarto da Ala do Herdeiro, o Don deita a Greta e termina de tirar o vestido dela. Diz que ela não precisa pedir desculpa de nada; ela responde que então não pede e o puxa para o peito. Ele desce a boca e a mão pelo ventre dela para dar prazer a ela; ela abre os joelhos e guia a cabeça dele com a mão no cabelo.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1010",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, na noite do dia 11, a Greta goza com a boca do Don, guiando-o com a mão no cabelo; depois o puxa para cima e os dois dormem juntos na cama dele.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1013",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila bate uma vez e entra no quarto do príncipe com a chave da ala, como ele mandou. Vê a Greta dormindo no braço dele, abre a veneziana, põe a água quente, apanha a camisa dele do chão e a leva ao rosto, e diz baixinho que o Erik já está no Pátio do Poço e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar. A Greta acorda, senta puxando o lençol, procura o vestido e as botas, ajeita o cabelo dele e diz que quer voltar.",
+      "about": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1016",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila leva a Greta pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Na porta do quarto, a Greta diz ao príncipe que vai voltar quando quiser. A Mila volta com o casaco de viagem, a camisa limpa e as botas, e veste o príncipe para a partida ao sul.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1035",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
     }
   ]
 }

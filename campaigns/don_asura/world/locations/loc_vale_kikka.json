@@ -1,0 +1,18 @@
+{
+  "id": "loc_vale_kikka",
+  "canon_ref": null,
+  "name": "Vale do olival, em Kikka",
+  "kind": "vale",
+  "parent": "loc_kikka",
+  "fauna_band": null,
+  "state": "Vale de olivais e pasto ao pé da Cordilheira do Rei Dragão, no Reino de Kikka; a aldeia de pedra e os lagares estão vazios, a gente na vila da boca do vale. No alto do olival, uma cratera de bordas vidradas onde o King Dragon comia; acima, nos picos, uma crista de pedra derrubada e avalanches em três encostas; restos do King Dragon espalhados pela neve",
+  "routes": [
+    {
+      "to": "loc_ars",
+      "mode": "terra",
+      "days": 90,
+      "days_source": "rpg_interpretation: atravessar parte do continente (travel.json#scale_days), de Asura pela Zona de Conflito ao Reino do Rei Dragão"
+    }
+  ],
+  "changes": []
+}

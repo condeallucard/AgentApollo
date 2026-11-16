@@ -16,7 +16,7 @@
       "bond": 3,
       "attitude": "friendly",
       "romance": false,
-      "wants": "Ouviu que foi muito bom. Vai até ele se a porta abrir de noite, e de dia fica com a rainha.",
+      "wants": "Na volta do sul ela fica na casa dele, não na da rainha. Quer de novo quando a porta abrir, conduzindo e com o olhar dele no rosto dela.",
       "wound": "",
       "last_scene": null,
       "history": [
@@ -48,12 +48,38 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: de dia ele foi da rainha e dos primos, como ela; a noite segue dita"
+        },
+        {
+          "turn": "T000162",
+          "change": 1,
+          "why": "ele disse que na volta do sul ela fica na casa dele. Não houve declaração de romance: é o desejo dela. A subida a declarado foi erro e se desfaz."
+        },
+        {
+          "turn": "T000163",
+          "change": -1,
+          "why": "correção do jogador: não houve declaração de romance nem relacionamento. Ficar na casa é o desejo dela. O vínculo volta de declarado a íntimo."
+        },
+        {
+          "turn": "T000168",
+          "change": 0,
+          "why": "fica: a noite repetiu o que já tinham (T000092) e ela saiu sem pedir mais; a promessa da casa na volta do sul já está no wants"
+        },
+        {
+          "turn": "T000173",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele prometeu a casa na volta do sul e deixou ela conduzir; nada novo desde que ela saiu"
         }
       ],
       "intimate": [
         {
           "turn": "T000092",
           "line": "Vinte anos sem ser olhada; com o Don, conduziu: disse no ouvido o que ia fazer e fez, em cima, as mãos dele na cintura e o olho dele no rosto dela. A boca dele no seio, na pinta, a fez gozar mais de uma vez, a frase quebrando. Pediu que ele gozasse nos peitos olhando para ela, e viu. Quer de novo, de noite, se a porta abrir"
+        },
+        {
+          "turn": "T000168",
+          "line": "Na noite do dia 11, no quarto dele, conduziu de novo, em cima e sem desviar os olhos do rosto dele; a boca dele na pinta a fez gozar mais de uma vez; pediu nos peitos e no rosto para ver, viu, e saiu sem pedir para ficar."
         }
       ]
     }

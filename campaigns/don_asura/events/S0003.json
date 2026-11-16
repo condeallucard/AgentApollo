@@ -691,6 +691,650 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que, na volta do sul, ela fica na casa dele. Ela responde que fica na dele, não na da rainha, abre a camisa dele e pede que ele olhe para ela.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000268",
+      "turn": "T000162",
+      "day": 162010,
+      "minute": 1098,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, a Ingrid tira a camisa do Don pelos braços, tira o vestido, põe a boca dele no seio e o leva à cama. Monta nele, conduz, e goza olhando para o rosto dele. Ele fica olhando e não fala.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000269",
+      "turn": "T000164",
+      "day": 162010,
+      "minute": 1123,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ainda em cima na cama da Ala do Herdeiro, a Ingrid manda a boca do Don ficar no seio esquerdo, na pinta, e goza mais de uma vez sem deixar a boca sair. Ele continua olhando e não fala. Ela segue conduzindo.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000270",
+      "turn": "T000165",
+      "day": 162010,
+      "minute": 1143,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cama da Ala do Herdeiro, o Don pergunta onde a Ingrid quer que ele goze hoje. Ela pede nos peitos e no rosto, para ver. Junta os seios em volta dele e ele goza ali e no rosto dela. Ela olha até o fim.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000271",
+      "turn": "T000166",
+      "day": 162010,
+      "minute": 1158,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, a Ingrid veste o vestido e sai. Diz ao Don que durma, que ela viu. Ele fecha a porta e vira a chave. Não deita.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000272",
+      "turn": "T000167",
+      "day": 162010,
+      "minute": 1166,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Ao cair da noite do dia 11, a Greta, filha do cavaleiro Tomas, vem sozinha à porta de serviço da Ala do Herdeiro, sem o pai saber. A Mila a sobe e bate no quarto do príncipe; diz baixinho a ele que amanhã ela mesma o acorda antes do Erik. Diante da porta, a Greta diz que veio porque quis, que ninguém a mandou, e que quer ficar esta noite se ele quiser; se não, volta para casa sem ofensa.",
+      "witnesses": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0027",
+      "importance": 5,
+      "id": "E000273",
+      "turn": "T000168",
+      "day": 162010,
+      "minute": 1216,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, o Don manda a Greta entrar e a Mila descer, para acordá-lo amanhã antes do Erik. A Mila repete a ordem e desce. A Greta tranca a porta, dobra o xale caído na cadeira, diz que sabia que ele não dorme sozinho e que não veio pedir isso, tira a capa, ajeita a camisa dele, beija e pede o carinho de volta.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000274",
+      "turn": "T000169",
+      "day": 162010,
+      "minute": 1222,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, o Don põe a mão no rosto da Greta e abre a gola do vestido dela botão por botão. Ela fecha os olhos na mão dele; no último botão, põe a mão dele no seio, diz que é pequeno, que é o que ela tem e que não pede desculpa, beija a palma dele e pede que ele a deite.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000275",
+      "turn": "T000170",
+      "day": 162010,
+      "minute": 1232,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cama do quarto da Ala do Herdeiro, o Don deita a Greta e termina de tirar o vestido dela. Diz que ela não precisa pedir desculpa de nada; ela responde que então não pede e o puxa para o peito. Ele desce a boca e a mão pelo ventre dela para dar prazer a ela; ela abre os joelhos e guia a cabeça dele com a mão no cabelo.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000276",
+      "turn": "T000171",
+      "day": 162010,
+      "minute": 1244,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, na noite do dia 11, a Greta goza com a boca do Don, guiando-o com a mão no cabelo; depois o puxa para cima e os dois dormem juntos na cama dele.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000277",
+      "turn": "T000172",
+      "day": 162011,
+      "minute": 320,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 12, a Mila bate uma vez e entra no quarto do príncipe com a chave da ala, como ele mandou. Vê a Greta dormindo no braço dele, abre a veneziana, põe a água quente, apanha a camisa dele do chão e a leva ao rosto, e diz baixinho que o Erik já está no Pátio do Poço e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar. A Greta acorda, senta puxando o lençol, procura o vestido e as botas, ajeita o cabelo dele e diz que quer voltar.",
+      "witnesses": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0029",
+      "importance": 4,
+      "id": "E000278",
+      "turn": "T000172",
+      "day": 162011,
+      "minute": 320,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 12, a Mila leva a Greta pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Na porta do quarto, a Greta diz ao príncipe que vai voltar quando quiser. A Mila volta com o casaco de viagem, a camisa limpa e as botas, e veste o príncipe para a partida ao sul.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000279",
+      "turn": "T000173",
+      "day": 162011,
+      "minute": 345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "A Rainha Isolde escreve às casas da nobreza velha que a Cassandra comprou, chamando os votos de volta à linha do herdeiro, e manda a dama dela pedir ao filho que passe na ala da rainha antes de partir ao sul.",
+      "witnesses": [
+        "npc_rainha_isolde"
+      ],
+      "actors": [
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000280",
+      "turn": "T000173",
+      "day": 162011,
+      "minute": 345,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, a dama da rainha chega à porta da Ala do Herdeiro; a Mila a recebe e diz ao príncipe que a rainha pede que ele passe na ala dela antes de partir ao sul.",
+      "witnesses": [
+        "npc_mila",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000281",
+      "turn": "T000173",
+      "day": 162011,
+      "minute": 345,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, o príncipe manda a Mila avisar o Erik de que o treino fica para a volta do sul; a Mila manda um lacaio ao Pátio do Poço, e o príncipe sai da Ala do Herdeiro para a ala da rainha.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "id": "E000282",
+      "turn": "T000174",
+      "day": 162011,
+      "minute": 357,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No Pátio do Poço, um lacaio da Ala do Herdeiro dá ao Erik o recado do primo: o treino fica para a volta do sul. O Erik fica e treina o quarto golpe sozinho.",
+      "witnesses": [
+        "npc_erik_bluewolf"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_patio_do_poco",
+      "offscreen": true,
+      "fulfills": "SCH0028",
+      "importance": 2,
+      "id": "E000283",
+      "turn": "T000174",
+      "day": 162011,
+      "minute": 357,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da Ala da Rainha, a sós, a rainha diz ao filho que escreveu esta manhã às casas da nobreza velha que a Cassandra comprou; pergunta se a guarda na porta da Cassandra foi palavra do rei ou dele; pede, antes que ele parta, a cadeira que ele dá ao Darius, para levar à Purplebull enquanto ele estiver fora, e quantos dias ele fica no sul, porque é ela quem segura a corte até a volta.",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5,
+      "id": "E000284",
+      "turn": "T000174",
+      "day": 162011,
+      "minute": 357,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da Ala da Rainha, o Don diz à mãe que a guarda na porta da Cassandra foi palavra do rei, que ela dê ao Darius uma cadeira no conselho e a use para ele escolher um lado, e que volta antes de uma semana. A rainha responde que a cadeira vai à mesa e não ao Darius: fica vazia até a coroação, para quem levantar a mão pelo herdeiro, à vista das seis casas da Cassandra; que o rei ter posto a guarda vale mais; aceita a semana e o manda ir.",
+      "witnesses": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5,
+      "id": "E000285",
+      "turn": "T000175",
+      "day": 162011,
+      "minute": 363,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, o herdeiro sai a pé, sozinho, pelo portão sul de Ars, de casaco de viagem e espada sem brasão, à vista da rua; criados das casas nobres correm a contar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ars",
+      "public_summary": "O herdeiro saiu sozinho, a pé, pelo portão sul de Ars, rumo ao sul",
+      "importance": 5,
+      "id": "E000286",
+      "turn": "T000176",
+      "day": 162011,
+      "minute": 578,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "travel",
+      "summary": "Correndo ao sul a cinquenta vezes o passo de um homem, o herdeiro atravessa o reino e a Zona de Conflito, entra no Reino do Rei Dragão e, na estrada de Kikka, passa por carroças de gente fugindo de um vale de olivais; uma mulher numa carroça aponta o vale de onde fugiram, ao pé da Cordilheira.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_kikka",
+      "importance": 4,
+      "id": "E000287",
+      "turn": "T000176",
+      "day": 162011,
+      "minute": 578,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "O herdeiro chega ao vale do olival em Kikka: a aldeia e os lagares vazios, ossos de gado nos cercados, uma carroça de caravana tombada; ninguém vivo, nenhuma gente armada; a Percepção Mágica dele acha o King Dragon no alto do vale.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5,
+      "id": "E000288",
+      "turn": "T000176",
+      "day": 162011,
+      "minute": 578,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "encounter",
+      "summary": "Com a aura contida, o Don sobe o vale furtivo entre os olivais e chega a uns trinta metros do King Dragon, que come uma vaca no fim do olival, ao pé da pedra, sem notá-lo (escala: 2+ ranks acima, sem dado).",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5,
+      "id": "E000289",
+      "turn": "T000177",
+      "day": 162011,
+      "minute": 588,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Subindo o vale entre os olivais, o Don pergunta por dentro ao Veldora o que ele acha dos dragões deste mundo. O Veldora ri e diz que aquilo é lagarto de asa: não sente nele nada do que faz um dragão, não é parente dele e não lhe dá pena; gaba-se de que, solto, o vale não sobrava, e pede que o Don mostre a tempestade dele no bicho.",
+      "witnesses": [
+        "pc_don",
+        "npc_veldora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 3,
+      "id": "E000290",
+      "turn": "T000177",
+      "day": 162011,
+      "minute": 588,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada 1: no alto do vale do olival, o Don junta e abre as mãos, grita Lanza del Relámpago e arremessa a haste de relâmpago verde e negra, carregada da tempestade do Veldora. O King Dragon sente o pico de mana no último instante e salta para o ar com as asas abertas; a lança explode na laje onde ele comia: a pedra e o fim do olival somem numa cratera, e a onda queima a ponta da asa esquerda dele, que sobe para os picos rugindo (escala 2+: na 1ª rodada a tática o tira do golpe).",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "public_summary": "Uma luz verde e negra explodiu no alto do vale do olival, um estrondo que se ouviu da vila, e o King Dragon subiu rugindo para a serra",
+      "importance": 7,
+      "feat": false,
+      "id": "E000291",
+      "turn": "T000178",
+      "day": 162011,
+      "minute": 589,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "A Voz do Mundo anuncia só para o Don a magia que ele acabou de adquirir.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Lanza del Relámpago adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000292",
+      "turn": "T000178",
+      "day": 162011,
+      "minute": 589,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "combat",
+      "summary": "Rodada 2: o Don aparece pelo Movimento Espacial nas costas do King Dragon, em pleno ar acima dos picos da Cordilheira; o bicho torce o pescoço para queimá-lo, mas o Don crava à queima-roupa, atrás da asa ferida, uma Lanza del Relámpago maior, quase negra da tempestade do Veldora, que explode dentro do peito dele. O King Dragon morre no ar; o peito e as costas somem, e o resto chove sobre a neve; a explosão derruba uma crista de pedra e solta avalanches em três picos, e a vila da boca do vale vê um segundo sol verde e negro e tem as janelas quebradas pelo estrondo. A cabeça cai numa encosta com o chifre maior rachado no comprimento: a metade da base presa ao crânio.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "public_summary": "Um segundo sol verde e negro nasceu no céu acima dos picos e engoliu uma montanha; o estrondo quebrou as janelas da vila, e o King Dragon caiu do céu em pedaços",
+      "importance": 8,
+      "feat": true,
+      "feat_rank": "S",
+      "id": "E000293",
+      "turn": "T000179",
+      "day": 162011,
+      "minute": 590,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

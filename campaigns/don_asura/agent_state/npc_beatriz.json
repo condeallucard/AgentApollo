@@ -18,18 +18,16 @@
     "evita": "tédio e rapaz que se intimida",
     "oferece": "o salão mais disputado da corte e a fortuna dela"
   },
-  "wants_checked": 162007,
+  "wants_checked": 162011,
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "last_decision": {
-    "turn": "T000083",
-    "decision": "Sobe nele na hora. Conduz com ele dentro, a boca dele no peito, os olhos no rosto dele, sem usar a mão. Pede mais fundo e que não acelere. Goza duas vezes, a frase quebrando no meio. Diz que está satisfeita, que esta bastou. Veste, deixa o palacete se ele quiser a noite, e vai.",
-    "uses_knowledge": [
-      "K0430"
-    ]
+    "turn": "T000173",
+    "decision": "No palacete, prepara a noite do salão para quando o príncipe voltar do sul e manda fazer o vestido que vai usar nela; nada sai do palacete.",
+    "uses_knowledge": []
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000083",
   "reflections": [
     {

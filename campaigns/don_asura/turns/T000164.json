@@ -1,0 +1,136 @@
+{
+  "turn": "T000164",
+  "session": "S0003",
+  "base_revision": 157,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1098
+  },
+  "player_input": "Ficar olhando e deixar ela puxar a camisa pelos braços. O Mestre pode desenvolver a cena e narrar mais, não a cada movimento.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_ingrid"
+    ],
+    "summary": "Ele fica olhando e deixa a Ingrid tirar a camisa e conduzir."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Ingrid tira a camisa pelos braços, despem-se, ela conduz na cama e goza olhando para ele. Ele não fala e não goza. O vínculo segue íntimo, sem romance.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ingrid",
+      "decision": "Puxa a camisa pelos braços, tira o vestido, põe a boca dele no mamilo e o leva para a cama. Monta, conduz e goza olhando para o rosto dele. Não pede romance nem título. Continua em cima, à espera do que ele faz.",
+      "uses_knowledge": [
+        "K0491",
+        "K0483"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "ele olha e ela conduz; gozou em cima e ainda não desceu",
+        "intentions": [
+          "continuar em cima com o olhar dele no rosto",
+          "a casa dele na volta, sem título e sem romance dito"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, a Ingrid tira a camisa do Don pelos braços, tira o vestido, põe a boca dele no seio e o leva à cama. Monta nele, conduz, e goza olhando para o rosto dele. Ele fica olhando e não fala.",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "A Ingrid tira a camisa do Don, conduz a cena na cama e goza olhando para o rosto dele. Ele fica olhando.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "anoitecer do dia 11",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_ingrid"
+    ],
+    "situation": "Quarto trancado: ela em cima dele na cama, já gozou, continua se movendo e olha para o rosto dele; a camisa e o vestido no chão",
+    "summary": "Quarto do príncipe, anoitecer do dia 11: ela tirou a camisa pelos braços, despirem-se, montou e gozou olhando para ele; segue em cima",
+    "last_image": "A Ingrid nua, em cima dele, os olhos castanho-mel no rosto dele, os seios contra a boca dele, ainda se movendo."
+  },
+  "menu": {
+    "options": [
+      "Deixar ela continuar em cima, só olhando.",
+      "— Mais forte, Ingrid. Quero ver seu rosto quando vier de novo.",
+      "Segurar os quadris dela e assumir o ritmo, os olhos no rosto dela.",
+      "Vestir a camisa, abrir a porta e sair do quarto. Amanhã ao amanhecer o Erik espera no Pátio do Poço."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, anoitecer · 📅 O Erik espera o primo no Pátio do Poço para o treino, a não ser que o primo mande outro lugar (amanhã, amanhecer)\n\nA lamparina pega o linho parado nos braços dele e as duas mãos dela na bainha. Lá embaixo, o forno da Dora calou. A porta segue trancada. O xale continua no chão, em cima da seda que ela largou antes.\n\nEle fica olhando para o rosto dela.\n\nA Ingrid puxa a camisa pelos braços, um e depois o outro, e o linho cai sobre o xale. Peito e ventre ficam na luz amarela: pele clara, músculo longo de espadachim, pouco pelo negro. Ela não desce os olhos até lá. Sobe de novo até o ouro dos olhos dele. Tão perto, o ouro corta a frase no meio, e o que sai é mais grave do que o riso que ela tinha pronto.\n\n— Saiu. — O riso baixo vem no fim, curto. — Agora eu.\n\nAs mãos vão às costas. Os colchetes abrem, e o vestido cinza-pomba desce dos ombros, passa do peito e se junta à camisa no chão. Nua, a lamparina aquece nela um tom de mel. Os seios, fora do decote, pesam para a frente e se afastam um do outro, e a pinta escura fica no alto do esquerdo. Em volta de cada bico, uma auréola larga de caramelo. Os mamilos endurecem compridos, na cor do chocolate ao leite, e a auréola se enruga; o braço, só de passar, lhe corta a respiração. A barriga cede, redonda. Na anca direita, uma marca pequena e escura. O pelo entre as pernas é curto e ruivo, rente. A vulva está úmida, os lábios fartos e de um rosa queimado, mais fundo que o mel da coxa. O clitóris aparece inchado quando as coxas abrem. Ela passa a própria mão, num toque, pela pele morena e quente, e o sinal na direita do quadril fica sob a palma.\n\nEla pega os pulsos dele e assenta as palmas na cintura, onde quer as mãos.\n\n— Aqui. A boca no seio. No mamilo. O senhor olha para mim.\n\nSegura a nuca dele e traz o seio esquerdo à boca, a pinta junto dos lábios. O bico entra, grosso, chocolate contra a boca, e o som que lhe sobe da garganta é grave, a frase partindo no meio.\n\n— Assim. Não sai daí.\n\nO quadril encosta no dele. Com uma mão ela abre a calça, sem afastar o peito da boca dele. O pau cabe mal na palma: longo, a cabeça larga, e os dedos não se encontram em volta. Os olhos castanho-mel continuam no rosto dele.\n\n— Cama. Eu em cima. Eu conduzo.\n\nLeva-o os poucos passos até a cama. O lençol esticado cede quando ela o deita e sobe, um joelho de cada lado. Desce úmida sobre ele, os lábios fartos cedendo em volta, e senta até o fundo: a barriga encostada na dele, os seios pesados junto do queixo, o bico ainda na boca quando ela se inclina. O ouro dos olhos, a um palmo, lhe come o meio das palavras. Ela não pisca.\n\n— Olha. Olha para mim.\n\nCavalga no tempo dela, fundo, as mãos abertas no peito dele. Cada descida esfrega o clitóris inchado. Os mamilos roçam a boca dele quando ela desce o tronco, a aréola franzindo mais, sensível a ponto de a voz grave se partir.\n\n— Eu vou. Olha, eu—\n\nA frase não acaba. Ela aperta as coxas em volta dele, a boca aberta, e goza com os olhos no rosto dele, o riso que ia nascer virando um som rouco. Não desce. Continua se movendo, molhada, os seios balançando contra a boca dele quando ela quer, o olhar castanho-mel firme no dele, à espera do que ele faz com o que ainda não acabou.\n\n1. Deixar ela continuar em cima, só olhando.\n2. — Mais forte, Ingrid. Quero ver seu rosto quando vier de novo.\n3. Segurar os quadris dela e assumir o ritmo, os olhos no rosto dela.\n4. Vestir a camisa, abrir a porta e sair do quarto. Amanhã ao amanhecer o Erik espera no Pátio do Poço.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_ingrid"
+  ],
+  "exposed": [
+    "npc_ingrid",
+    "pc_don"
+  ],
+  "revision_after": 158,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1123,
+    "label": "K450 Primavera 11, 18:43"
+  },
+  "assigned": {
+    "events": [
+      "E000269"
+    ],
+    "knowledge": [
+      "K0986",
+      "K0987",
+      "K0988"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T16:09:12+00:00",
+  "seal": "b26461aeabbf9a2cb23bb18330fde31987d309a24b49950018a3d3e6f49a7f39"
+}

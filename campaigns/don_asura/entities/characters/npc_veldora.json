@@ -26,7 +26,12 @@
       "as irmãs dele (Velzard, Velgrynd) ficam no mundo dele e não vêm a este: existem só na voz do Veldora (gm/raca_dragao.json#irmas)",
       "liberto, tem as duas formas: o homem do vaso e o dragão negro da tempestade, e troca quando quer, como na obra (decisão do autor 14/11)"
     ],
-    "pc_decides": []
+    "pc_decides": [],
+    "topics": [
+      "a própria força e os trezentos anos do selo",
+      "os volumes que o Don deixou e o que leu neles",
+      "o que vê pelos olhos do Don neste mundo"
+    ]
   },
   "stats": {
     "attributes": {
@@ -76,7 +81,7 @@
     "carried": [],
     "equipped": {}
   },
-  "location": null,
+  "location": "loc_vale_kikka",
   "conditions": [
     {
       "id": "selado",

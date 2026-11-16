@@ -957,6 +957,98 @@
         "day": 162010,
         "by": "event"
       }
+    },
+    {
+      "id": "F0066",
+      "statement": "Há gente vivendo no vale onde o King Dragon caça quando o herdeiro chega (aldeia, pastores)? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0067",
+      "statement": "Há gente armada de fora no vale quando o herdeiro chega (soldados do vassalo ou aventureiros atrás do King Dragon)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0068",
+      "statement": "O vale onde o King Dragon caça fica no Reino de Kikka, vassalo do Rei Dragão: um vale de olivais ao pé da Cordilheira do Rei Dragão; a aldeia fugiu para a vila da boca do vale",
+      "about": [
+        "loc_vale_kikka"
+      ],
+      "tags": [
+        "king_dragon",
+        "kikka"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162011,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0069",
+      "statement": "Quando o herdeiro chega, não há ninguém vivendo no vale nem gente armada de fora: só a aldeia vazia, o gado morto e a carroça tombada",
+      "about": [
+        "loc_vale_kikka"
+      ],
+      "tags": [
+        "king_dragon"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000176",
+        "day": 162011,
+        "by": "world"
+      }
+    },
+    {
+      "id": "F0070",
+      "statement": "O chifre maior do King Dragon sobra inteiro depois da Lanza imperial que explode dentro do peito dele? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0071",
+      "statement": "O chifre maior do King Dragon rachou no comprimento na explosão; a metade da base ficou presa ao crânio, na encosta de neve abaixo do lugar do abate; a outra metade se perdeu na avalanche",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "tags": [
+        "king_dragon",
+        "prova"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000179",
+        "day": 162011,
+        "by": "world"
+      }
     }
   ]
 }

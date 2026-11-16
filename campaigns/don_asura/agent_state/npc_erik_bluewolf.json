@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "o quarto golpe até o fim da semana",
+    "o quarto golpe sozinho até o primo voltar",
     "jurar diante da corte quando o primo disser o dia"
   ],
-  "mood": "aparou o terceiro golpe na frente da cidade inteira; feliz e sem ar",
+  "mood": "o primo foi ao sul matar um King Dragon; o treino espera e o golpe não",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162012
   },
-  "static_decisions": 2,
+  "static_decisions": 0,
   "last_appearance_turn": "T000158",
-  "wants_checked": 162010,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000158",
-    "decision": "Espera no Pátio do Poço ao amanhecer, a não ser que o primo mande outro lugar; vai almoçar com a guarda Bluewolf",
+    "turn": "T000174",
+    "decision": "Recebe o recado no Pátio do Poço, ri sem graça e fica: treina o quarto golpe sozinho no poço até o primo voltar do sul.",
     "uses_knowledge": [
-      "K0792"
+      "K0514"
     ]
   }
 }

@@ -16,26 +16,27 @@
   ],
   "plan": null,
   "intentions": [
-    "saber do filho o que o rei respondeu",
-    "dar ao Darius uma cadeira para a linha da Purplebull voltar a valer"
+    "levar à Purplebull a cadeira vazia do conselho, com o preço de escolher tarde",
+    "segurar a corte uma semana"
   ],
-  "mood": "o filho a caminho do rei",
+  "mood": "o filho deu o lance e o prazo; a cadeira vazia trabalha por ela até ele voltar",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
     "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
   },
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "static_decisions": 0,
-  "wants_checked": 162007,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000096",
-    "decision": "Espera a Lena acabar. Diz que a Lena falou até o fim, como ela pediu, e libera o filho: o rei está no gabinete a esta hora; que conte a sós e diga o que viu, sem enfeite.",
+    "turn": "T000175",
+    "decision": "Ouve e responde que é o lance certo: a cadeira não vai ao Darius, vai à mesa. Ela diz à Purplebull que há uma cadeira no conselho do herdeiro e que quem senta nela é quem levantar a mão por ele na coroação; até lá a cadeira fica vazia, à vista das seis casas a quem ela escreveu, para que todas vejam o preço de escolher tarde. Aceita a semana, diz que o rei ter posto a guarda vale mais do que se fosse o filho, e o manda ir.",
     "uses_knowledge": [
+      "K1045",
       "K0469"
     ]
   },
-  "last_appearance_turn": "T000096"
+  "last_appearance_turn": "T000175"
 }

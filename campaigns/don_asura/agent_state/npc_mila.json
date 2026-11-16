@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "a ala quieta esta noite",
+    "a ala em ordem enquanto ele estiver no sul",
     "a noite da volta do sul"
   ],
-  "mood": "a bolsa fechada, a porta fechada por ela: a casa dele é dele",
+  "mood": "a moça saiu na ordem, e o príncipe se veste pela mão dela para o sul",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162010,
+  "wants_checked": 162011,
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000161",
-    "decision": "Fecha a fivela da bolsa, leva a Vivienne pelo braço para fora e fecha a porta do quarto por fora; diz baixinho ao príncipe, antes de fechar, que a ala fica quieta e que a noite da volta é dela",
+    "turn": "T000174",
+    "decision": "Manda um lacaio da ala ao Pátio do Poço com o recado do príncipe ao Erik, na hora, e fica na porta da ala vendo ele ir para a ala da rainha.",
     "uses_knowledge": [
-      "K0962"
+      "K1038"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000161"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000174"
 }

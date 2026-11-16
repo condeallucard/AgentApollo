@@ -1,0 +1,266 @@
+{
+  "turn": "T000176",
+  "session": "S0003",
+  "base_revision": 169,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 363
+  },
+  "player_input": "Sair a pé pelo portão de Ars, à vista da cidade, para a corte ver o herdeiro partir para o sul. Depois parar chegando no local do King Dragon, vendo se tem mais pessoas por lá.",
+  "intent": {
+    "type": "travel.journey",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don sai a pé pelo portão de Ars à vista da cidade, corre ao sul até o Reino de Kikka, vassalo do Rei Dragão, acha o vale do King Dragon pelos fugitivos da estrada e chega ao vale vazio."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "vassalo do vale",
+      "why": "qual dos três vassalos com nome no cânone tem o vale onde o King Dragon caça: 1 Shirone, 2 Kikka, 3 Sanakia",
+      "log_id": "D000110",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há gente vivendo no vale onde o King Dragon caça quando o herdeiro chega (aldeia, pastores)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o pedido diz que ele caça gado e caravanas no vale: há gado, então há quem o crie; mas quem pôde pode ter fugido",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000108"
+    },
+    {
+      "question": "Há gente armada de fora no vale quando o herdeiro chega (soldados do vassalo ou aventureiros atrás do King Dragon)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "o vassalo perdeu duas caravanas e a coroa do Rei Dragão paga pelo pedido; mas o pedido S ficou um mês sem ninguém, e rank S mata quem não é",
+      "roll": 71,
+      "answer": "NÃO",
+      "log_id": "D000109"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Faz a análise do King Dragon à distância, sem pedido, e diz o essencial: um só, adulto, mana muito acima de qualquer coisa do vale e muito abaixo da do Don, comendo no alto do vale, sem ter notado o Don.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_vale_kikka.json",
+      "value": {
+        "id": "loc_vale_kikka",
+        "canon_ref": null,
+        "name": "Vale do olival, em Kikka",
+        "kind": "vale",
+        "parent": "loc_kikka",
+        "fauna_band": null,
+        "state": "Vale de olivais e pasto ao pé da Cordilheira do Rei Dragão, no Reino de Kikka; a aldeia de pedra e os lagares de azeite estão vazios: a gente fugiu para a vila da boca do vale quando o King Dragon começou a caçar ali; ossos de gado nos cercados e uma carroça de caravana tombada na estrada",
+        "routes": [
+          {
+            "to": "loc_ars",
+            "mode": "terra",
+            "days": 90,
+            "days_source": "rpg_interpretation: atravessar parte do continente (travel.json#scale_days), de Asura pela Zona de Conflito ao Reino do Rei Dragão"
+          }
+        ],
+        "changes": []
+      },
+      "reason": "o vale do pedido S, em Kikka (🎲 1d3 = 2), achado pelo herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_vale_kikka",
+      "reason": "corre ao sul a 50× o passo (≈ 350 m/s, AGI 34): uns 2.700 km em pouco mais de três horas, com a parada na estrada de Kikka; o travel pediria o dial em dias (DEV-20261115-04)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há gente vivendo no vale onde o King Dragon caça quando o herdeiro chega (aldeia, pastores)? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há gente armada de fora no vale quando o herdeiro chega (soldados do vassalo ou aventureiros atrás do King Dragon)? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O vale onde o King Dragon caça fica no Reino de Kikka, vassalo do Rei Dragão: um vale de olivais ao pé da Cordilheira do Rei Dragão; a aldeia fugiu para a vila da boca do vale",
+      "about": [
+        "loc_vale_kikka"
+      ],
+      "tags": [
+        "king_dragon",
+        "kikka"
+      ],
+      "secret": false,
+      "by": "world"
+    },
+    {
+      "statement": "Quando o herdeiro chega, não há ninguém vivendo no vale nem gente armada de fora: só a aldeia vazia, o gado morto e a carroça tombada",
+      "about": [
+        "loc_vale_kikka"
+      ],
+      "tags": [
+        "king_dragon"
+      ],
+      "secret": false,
+      "by": "world"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O herdeiro saiu sozinho e a pé pelo portão sul de Ars, sem escolta nem cavalo, rumo ao King Dragon do sul",
+      "origin": "loc_ars",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, o herdeiro sai a pé, sozinho, pelo portão sul de Ars, de casaco de viagem e espada sem brasão, à vista da rua; criados das casas nobres correm a contar.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ars",
+      "public_summary": "O herdeiro saiu sozinho, a pé, pelo portão sul de Ars, rumo ao sul",
+      "importance": 5
+    },
+    {
+      "type": "travel",
+      "summary": "Correndo ao sul a cinquenta vezes o passo de um homem, o herdeiro atravessa o reino e a Zona de Conflito, entra no Reino do Rei Dragão e, na estrada de Kikka, passa por carroças de gente fugindo de um vale de olivais; uma mulher numa carroça aponta o vale de onde fugiram, ao pé da Cordilheira.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_kikka",
+      "importance": 4
+    },
+    {
+      "type": "discovery",
+      "summary": "O herdeiro chega ao vale do olival em Kikka: a aldeia e os lagares vazios, ossos de gado nos cercados, uma carroça de caravana tombada; ninguém vivo, nenhuma gente armada; a Percepção Mágica dele acha o King Dragon no alto do vale.",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "O Don saiu a pé pelo portão sul de Ars à vista da cidade, correu ao sul em pouco mais de três horas, soube pelos fugitivos da estrada de Kikka do vale do olival e chegou ao vale vazio: ninguém vivo, ninguém armado; o King Dragon come no alto do vale e não o notou.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 215
+  },
+  "scene": {
+    "location": "loc_vale_kikka",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio"
+    ],
+    "situation": "Fim da manhã do dia 12, vale do olival em Kikka: aldeia vazia, ninguém vivo; o King Dragon come no alto do vale e não notou o Don."
+  },
+  "menu": {
+    "options": [
+      "Subir o vale a pé e encarar o King Dragon de frente, sem esconder a aura.",
+      "Atacar primeiro, de longe, antes que ele note, com o feitiço que o vale aguenta.",
+      "Conter a aura, chegar perto disfarçado entre os olivais e cortar com a espada antes de ele levantar voo.",
+      "Ir primeiro à vila da boca do vale e dizer que o príncipe de Asura veio pelo pedido, para ter testemunhas do abate."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Vale do olival, em Kikka · 🕰️ Dia 12 da primavera de K450, fim da manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO portão sul de Ars abre cedo para as carroças de lenha e os carregadores de água. Na fila, um menino descalço com dois baldes maiores que ele para no meio do caminho, e uma velha que pede esmola junto à pilastra esquece a mão estendida. O herdeiro passa a pé, sozinho, de casaco de couro escuro e espada sem brasão, sem cavalo, sem escolta, sem estandarte. Os guardas do portão batem a alabarda no chão e ficam com a boca aberta. Antes que ele chegue ao fim da ponte, dois criados de libré de casas diferentes já estão correndo de volta para a cidade alta, cada um para contar primeiro.\n\nNa estrada, depois da última curva que se vê das muralhas, o Don solta o passo.\n\nO mundo vira faixa. Os campos de Asura passam como água jogada num vidro, depois as colinas secas, os fortes queimados e as aldeias de taipa da Zona de Conflito, onde um bando de cavaleiros nem chega a virar o pescoço para a poeira que ele levanta. O sol sobe. A terra fica mais quente e mais verde. Os marcos de pedra mudam de brasão: ele está no Reino do Rei Dragão.\n\nNa estrada de Kikka, a terra cheira a azeite e a figo. O Don para pela primeira vez por causa de uma fila de carroças subindo na direção contrária, carregadas até o alto: arcas, galinhas em cestos, uma cabra amarrada, crianças sentadas em cima dos sacos. Ninguém canta. Uma mulher de lenço segura as rédeas da primeira carroça e olha o homem que surgiu do nada no meio da estrada. Ela não pergunta quem ele é. Só aponta para trás com o queixo, para a serra azul no horizonte.\n\n— Se vai para lá, vai sozinho. O vale do olival. Ele come lá.\n\n🎲 1d3 = 2: o vale do pedido é em Kikka (1 Shirone, 2 Kikka, 3 Sanakia)\n\nMais um sopro de estrada, e ele chega.\n\nO vale abre entre duas encostas de olivais velhos, as árvores retorcidas em fileiras até a pedra da Cordilheira do Rei Dragão, que sobe atrás, cinza e enorme, com neve só no alto. Lá embaixo fica a aldeia: casas de pedra caiada, telhado de barro, os lagares de azeite com as mós paradas. As portas estão abertas, e nenhuma fumaça sai das chaminés. Um cão não late. Uma roupa esquecida no varal bate no vento.\n\n🔮 Há gente vivendo no vale quando o herdeiro chega? · provável (70%) · d100 = 72 · NÃO, mas: a aldeia fugiu inteira para a vila da boca do vale e deixou tudo para trás\n\n🔮 Há gente armada de fora no vale (soldados do vassalo, aventureiros)? · incerto (50%) · d100 = 71 · NÃO\n\nNos cercados, o pasto está pisado e marrom de sangue velho. Há ossos de gado, muitos, partidos ao meio como quem parte pão, e moscas. Na curva da estrada do vale, uma carroça de caravana está tombada de lado, com a lona rasgada em quatro lugares iguais e a madeira do eixo arrancada. O cheiro de carniça vem por baixo do cheiro de azeite.\n\nNão há ninguém vivo no vale. Ninguém, a não ser o que está no alto.\n\nA Percepção Mágica do Don acha antes dos olhos: no fundo do vale, onde os olivais acabam e a pedra começa, há uma massa de mana pesada e quente, como uma forja acesa no meio do mato. Ela se mexe devagar, abaixando e erguendo. Está comendo.\n\n🧠 · Fala (Grande Sábio): Análise concluída: um King Dragon adulto, sozinho, comendo no alto do vale; mana muito acima de tudo nesta região e muito abaixo da sua. Ele não notou você.\n\nO vento desce da serra e traz o som: osso estalando, e uma respiração do tamanho de um fole de ferreiro.\n\n1. Subir o vale a pé e encarar o King Dragon de frente, sem esconder a aura.\n2. Atacar primeiro, de longe, antes que ele note, com o feitiço que o vale aguenta.\n3. Conter a aura, chegar perto disfarçado entre os olivais e cortar com a espada antes de ele levantar voo.\n4. Ir primeiro à vila da boca do vale e dizer que o príncipe de Asura veio pelo pedido, para ter testemunhas do abate.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 50 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "Mundo vivo: 3 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_rainha_isolde (T000175): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": []
+  },
+  "revision_after": 170,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 578,
+    "label": "K450 Primavera 12, 09:38"
+  },
+  "assigned": {
+    "events": [
+      "E000286",
+      "E000287",
+      "E000288"
+    ],
+    "knowledge": [
+      "K1051",
+      "K1052",
+      "K1053",
+      "K1054",
+      "K1055",
+      "K1056"
+    ],
+    "facts": [
+      "F0066",
+      "F0067",
+      "F0068",
+      "F0069"
+    ],
+    "rumors": [
+      "R0014"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T21:41:13+00:00",
+  "seal": "78c23f40915e92312f1678be6bebd2eeb8e9278c22fb64f9ac6bc56112fc8b8d"
+}

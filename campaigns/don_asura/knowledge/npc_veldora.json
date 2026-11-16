@@ -462,6 +462,101 @@
         "day": 162009,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "Com a aura contida, o Don sobe o vale furtivo entre os olivais e chega a uns trinta metros do King Dragon, que come uma vaca no fim do olival, ao pé da pedra, sem notá-lo (escala: 2+ ranks acima, sem dado).",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1059",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Subindo o vale entre os olivais, o Don pergunta por dentro ao Veldora o que ele acha dos dragões deste mundo. O Veldora ri e diz que aquilo é lagarto de asa: não sente nele nada do que faz um dragão, não é parente dele e não lhe dá pena; gaba-se de que, solto, o vale não sobrava, e pede que o Don mostre a tempestade dele no bicho.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1061",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Uma luz verde e negra explodiu no alto do vale do olival, um estrondo que se ouviu da vila, e o King Dragon subiu rugindo para a serra",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000291",
+      "confidence": "high",
+      "id": "K1065",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anuncia só para o Don a magia que ele acabou de adquirir.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000292",
+      "confidence": "high",
+      "id": "K1069",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Um segundo sol verde e negro nasceu no céu acima dos picos e engoliu uma montanha; o estrondo quebrou as janelas da vila, e o King Dragon caiu do céu em pedaços",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000293",
+      "confidence": "high",
+      "id": "K1072",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000179"
+      }
     }
   ]
 }

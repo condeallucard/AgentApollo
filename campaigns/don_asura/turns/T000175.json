@@ -1,0 +1,165 @@
+{
+  "turn": "T000175",
+  "session": "S0003",
+  "base_revision": 168,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 357
+  },
+  "player_input": "— Foi palavra do meu pai. Dê ao Darius uma cadeira no conselho, mãe. Volto antes de uma semana. Mas use de maneira estratégica, para ele escolher um lado.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz à mãe que a guarda foi palavra do rei, dá ao Darius uma cadeira no conselho, para ser usada de modo que ele escolha um lado, e diz que volta antes de uma semana."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Ouve e responde que é o lance certo: a cadeira não vai ao Darius, vai à mesa. Ela diz à Purplebull que há uma cadeira no conselho do herdeiro e que quem senta nela é quem levantar a mão por ele na coroação; até lá a cadeira fica vazia, à vista das seis casas a quem ela escreveu, para que todas vejam o preço de escolher tarde. Aceita a semana, diz que o rei ter posto a guarda vale mais do que se fosse o filho, e o manda ir.",
+      "uses_knowledge": [
+        "K1045",
+        "K0469"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho deu o lance e o prazo; a cadeira vazia trabalha por ela até ele voltar",
+        "intentions": [
+          "levar à Purplebull a cadeira vazia do conselho, com o preço de escolher tarde",
+          "segurar a corte uma semana"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa sem pedido que a passagem da Cordilheira, onde o Dragão Vermelho caiu, está ao alcance do Movimento Espacial.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0030",
+        "day": 162018,
+        "description": "Prazo que o herdeiro deu à rainha para voltar do sul",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_rainha",
+          "actors": [
+            "pc_don",
+            "npc_rainha_isolde"
+          ],
+          "importance": 4
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000175",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: sem contato desde que ela foi para casa com o guarda"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da Ala da Rainha, o Don diz à mãe que a guarda na porta da Cassandra foi palavra do rei, que ela dê ao Darius uma cadeira no conselho e a use para ele escolher um lado, e que volta antes de uma semana. A rainha responde que a cadeira vai à mesa e não ao Darius: fica vazia até a coroação, para quem levantar a mão pelo herdeiro, à vista das seis casas da Cassandra; que o rei ter posto a guarda vale mais; aceita a semana e o manda ir.",
+      "witnesses": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "A rainha leva à Purplebull uma cadeira vazia no conselho do herdeiro, para quem votar nele na coroação, à vista das seis casas da Cassandra; segura a corte uma semana (até o dia 19) e mandou o filho matar o dragão.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 6
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Sumir dali pelo Movimento Espacial para a passagem da Cordilheira, onde matou o Dragão Vermelho, e seguir para o sul.",
+      "Passar na guilda de Ars antes de partir, para saber em qual vale do vassalo o King Dragon caça.",
+      "Sair a pé pelo portão de Ars, à vista da cidade, para a corte ver o herdeiro partir para o sul."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, manhã cedo · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Foi palavra do meu pai. Dê ao Darius uma cadeira no conselho, mãe. Volto antes de uma semana. Mas use de maneira estratégica, para ele escolher um lado.\n\nA rainha não sorri. As clavículas descem um dedo, e é tudo o que ela dá de alívio.\n\n— Palavra do rei. — Ela repete devagar, como quem põe uma peça no tabuleiro. — Melhor assim. Se fosse sua, a nobreza velha ia dizer que o herdeiro prende quem o atrapalha. Sendo do Aldric, é a coroa que fecha a porta. A Cassandra não tem a quem se queixar.\n\nEla vai até a mesa onde a Lena deixa as listas. Não estão ali, mas a mão dela pousa no lugar delas mesmo assim.\n\n— A cadeira, então. — Os olhos de prata voltam ao filho. — Não vai ao Darius. Vai à mesa.\n\nEla deixa a frase assentar.\n\n— Digo à Purplebull que existe uma cadeira no conselho do herdeiro, e que quem senta nela é quem levantar a mão por você na coroação. Até lá, fica vazia. Vazia e à vista das seis casas a quem escrevi hoje. — Um quase nada no canto da boca larga. — Uma cadeira vazia faz mais barulho que uma cheia. Cada um daqueles seis vai olhar para ela e fazer a conta do que custa escolher tarde.\n\nEla atravessa a sala até ele. Para a um passo, alta como ele quase, e ajeita a gola do casaco de couro que a Mila já tinha ajeitado. A mão de rainha demora no ombro do filho só o tempo de uma mãe.\n\n— Uma semana. Eu seguro a corte uma semana.\n\nEla solta o ombro.\n\n— Vá matar o seu dragão, Don.\n\n🧠 · Fala (Grande Sábio): Informe: a passagem da Cordilheira, onde o Dragão Vermelho caiu, está ao alcance do Movimento Espacial.\n\n1. Sumir dali pelo Movimento Espacial para a passagem da Cordilheira, onde matou o Dragão Vermelho, e seguir para o sul.\n2. Passar na guilda de Ars antes de partir, para saber em qual vale do vassalo o King Dragon caça.\n3. Sair a pé pelo portão de Ars, à vista da cidade, para a corte ver o herdeiro partir para o sul.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 24 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 169,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 363,
+    "label": "K450 Primavera 12, 06:03"
+  },
+  "assigned": {
+    "events": [
+      "E000285"
+    ],
+    "knowledge": [
+      "K1048",
+      "K1049",
+      "K1050"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T21:34:06+00:00",
+  "seal": "ca4d10b9676472c58fcb0fb438a29b783ce4ac1ce2b5b9acdec7c29a6e86a9a5"
+}

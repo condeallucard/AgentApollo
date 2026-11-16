@@ -15,5 +15,15 @@
     "procura": "o dragão que não é deste mundo e o homem que o carrega: medir a força dele com a aura e, se ele não se curvar, querê-lo inteiro, sem disfarce e sem pressa, como quem mata uma sede de séculos",
     "evita": "a corte, os breves que bajulam e quem se curva rápido",
     "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, e a primeira companhia de sangue de dragão que ela tem em séculos"
-  }
+  },
+  "wants_checked": 162011,
+  "next_initiative": {
+    "day": 162014
+  },
+  "last_decision": {
+    "turn": "T000173",
+    "decision": "Ainda no pico, em silêncio; não sentiu a aura dele e não sabe que ele existe.",
+    "uses_knowledge": []
+  },
+  "static_decisions": 0
 }

@@ -1,0 +1,144 @@
+{
+  "turn": "T000170",
+  "session": "S0003",
+  "base_revision": 163,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1222
+  },
+  "player_input": "Opção 1: Devolver o carinho do jeito que ela deu: a mão no rosto dela, e abrir a gola do vestido botão por botão.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don devolve o carinho do jeito que a Greta deu: a mão no rosto dela, e abre a gola do vestido botão por botão."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_greta",
+      "decision": "Fecha os olhos na mão dele e encosta o rosto nela. Deixa ele abrir cada botão sem ajudar nem apressar; no último, pega a mão dele e põe no seio, direta: diz que é pequeno, que é o que ela tem, e que não vai pedir desculpa por isso. Beija a palma dele e pede que ele a deite.",
+      "uses_knowledge": [
+        "K1003"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "aberta na luz da lamparina, por escolha dela; quer a cama e a mão dele sem pressa"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ele a recebeu porque ela quis e devolveu o carinho do jeito que ela deu"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000170",
+        "change": 1,
+        "why": "ele disse que sim ao pedido dela, sem pai nem dote, e devolveu o carinho do jeito que ela deu: a mão que cuida, que é o que ela procura"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto da Ala do Herdeiro, o Don põe a mão no rosto da Greta e abre a gola do vestido dela botão por botão. Ela fecha os olhos na mão dele; no último botão, põe a mão dele no seio, diz que é pequeno, que é o que ela tem e que não pede desculpa, beija a palma dele e pede que ele a deite.",
+      "witnesses": [
+        "pc_don",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Don abriu a gola da Greta botão por botão; ela pôs a mão dele no seio, disse que é pequeno, que é o que ela tem e que não pede desculpa, beijou a palma e pediu que ele a deite.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Deitá-la na cama do jeito que ela pediu, e terminar de tirar o vestido lá.",
+      "— Não precisa pedir desculpa de nada, Greta. Vem.",
+      "Tirar o vestido dela ali mesmo, de pé, na luz da lamparina, antes de deitar.",
+      "Parar aqui: fechar a gola dela de novo e perguntar do pai e da casa antes de seguir."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, noite · 📅 O Erik espera o primo no Pátio do Poço (amanhã, amanhecer) · A Mila acorda o príncipe no quarto antes do treino (amanhã, amanhecer)\n\nA lamparina estala uma vez no pavio. Lá fora, longe, um sino de convento bate a hora, e o quarto fica com o som das duas respirações.\n\nA mão do Don sobe até o rosto dela. A bochecha cheia está ainda fria da rua e esquenta debaixo da palma em poucos segundos. A Greta fecha os olhos. Não sorri. Encosta o rosto na mão dele, todo o peso da cabeça, como quem chegou em casa depois de muito andar a cavalo, e solta o ar pelo nariz.\n\nA outra mão dele vai à gola.\n\nO primeiro botão é de osso e está apertado na casa, costurado por quem não queria que ele abrisse. Sai. Embaixo, o pescoço: pele clara, uma veia azul batendo rápido do lado. O segundo deixa ver a cava entre as clavículas, onde o cheiro de sabão de cinza fica mais forte. Ela não ajuda e não apressa. As mãos dela ficam paradas na cintura dele, segurando o linho da camisa, e só apertam um pouco a cada botão.\n\nO terceiro, o quarto. A lã cor de aveia se abre em V, e não há nada por baixo, só a pele, mais clara ainda onde o sol da rua nunca chega. No quinto, o vestido já não segura os ombros e escorrega um dedo de cada lado.\n\nNo último botão, logo acima da cintura, ela abre os olhos.\n\nPega a mão dele pelo pulso, sem pedir, e a põe no próprio peito.\n\nO seio cabe inteiro na palma dele. É pequeno e alto, firme, mal cai, e a mão do Don o cobre todo, do começo da curva até a costela. A aréola é pequena e castanho-claro contra a pele clara, e o bico, curto, da mesma cor, endurece na hora debaixo do calor da palma. Ela sente, e o queixo sobe um pouco.\n\n— É pequeno. — A voz sai seca, um pouco mais rouca que antes, e os olhos de mel não saem dos dele. — É o que eu tenho. Não vou pedir desculpa por isso.\n\nEla não espera resposta. Tira a mão dele do peito com a mesma firmeza com que pôs, vira a palma para cima e beija o meio dela. Os lábios ficam ali um momento, e depois sobem para o pulso.\n\n🤝 Greta: conhecido → afinidade\n\n— Me deita, senhor. — Ainda segurando a mão dele junto da boca. — E não tem pressa nenhuma.\n\nO vestido aberto até a cintura, os ombros já quase fora da lã, ela fica de pé diante dele e espera.\n\n1. Deitá-la na cama do jeito que ela pediu, e terminar de tirar o vestido lá.\n2. — Não precisa pedir desculpa de nada, Greta. Vem.\n3. Tirar o vestido dela ali mesmo, de pé, na luz da lamparina, antes de deitar.\n4. Parar aqui: fechar a gola dela de novo e perguntar do pai e da casa antes de seguir.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "desire_price": "quarto trancado a dois com a Greta, que veio por vontade própria; quem carrega o tema (Dora, Solange) não está na cena"
+  },
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 27 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o contrabando na ponte ou no porto? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 164,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1232,
+    "label": "K450 Primavera 11, 20:32"
+  },
+  "assigned": {
+    "events": [
+      "E000275"
+    ],
+    "knowledge": [
+      "K1006",
+      "K1007",
+      "K1008"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T19:27:56+00:00",
+  "seal": "54cbd433d93ae1c34e244db5cd494247a366b978c0bf5157104d317fed0d3557"
+}

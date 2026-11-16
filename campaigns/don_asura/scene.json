@@ -1,29 +1,30 @@
 {
-  "location": "loc_ala_herdeiro",
-  "time_label": "anoitecer do dia 11",
+  "location": "loc_vale_kikka",
+  "time_label": "manhã do dia 12",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_ingrid"
+    "npc_veldora"
   ],
-  "situation": "Porta da Ala do Herdeiro, meio-dia do dia 11: o banho quente espera; a Anna no batente quer ver a ala por dentro; o Erik pergunta pelo treino de amanhã; a Greta vem à noite, sem o herdeiro saber",
+  "situation": "Logo depois do abate, no ar acima dos picos do vale do olival: o King Dragon morto em pedaços na neve; a cabeça numa encosta, com metade do chifre maior presa ao crânio. Mana 5150/6000.",
   "recent": [
-    "O Don acena com educação para a praça, agradece à Anna por ter vindo, segue o treino com o Erik até o meio-dia e volta a pé à Ala do Herdeiro",
-    "Na porta da Ala do Herdeiro, ao meio-dia do dia 11, o Don manda perguntar na Guilda de Aventureiros de Ars se há algum pedido à altura dele; a Mila manda um pajem da ala com o recado e o selo do herdeiro. A Anna fica na ala.",
-    "Na sala de estar da Ala do Herdeiro, o Don diz ao Gerd que o pedido do King Dragon é dele e que sai logo que tiver tempo, e que uma ameaça dessas é continental e o rei deveria saber; se não sabe, ele manda avisar. O Gerd responde que no papel da sede é ameaça regional, mas que escreve à sede ainda hoje que o pedido é do Rank S de Asura.",
-    "No fim da tarde do dia 11, na Ala do Herdeiro, o Don diz à Mila que vai ao sul mais tarde e que ninguém vai com ele, nem o primo; a Mila arruma a bagagem com a Vivienne, uma bolsa só.",
-    "Na Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que fique e a chama para o quarto: o sul espera. A Mila fecha a bolsa, leva a Vivienne para fora e fecha a porta do quarto por fora. A Ingrid pega a mão dele, entra primeiro e tranca a porta."
+    "A rainha leva à Purplebull uma cadeira vazia no conselho do herdeiro, para quem votar nele na coroação, à vista das seis casas da Cassandra; segura a corte uma semana (até o dia 19) e mandou o filho matar o dragão.",
+    "O Don saiu a pé pelo portão sul de Ars à vista da cidade, correu ao sul em pouco mais de três horas, soube pelos fugitivos da estrada de Kikka do vale do olival e chegou ao vale vazio: ninguém vivo, ninguém armado; o King Dragon come no alto do vale e não o notou.",
+    "O Don subiu o vale furtivo, de aura contida, até trinta metros do King Dragon, que come uma vaca ao pé da pedra sem notá-lo (escamas de bronze escuro, dois chifres de carneiro: o esquerdo inteiro e maior, o direito quebrado). O Veldora disse por dentro que aquilo é lagarto de asa, não parente dele, e pediu para ver a tempestade.",
+    "Rodada 1: o Don arremessou a Lanza del Relámpago (técnica do Ulquiorra, adquirida na hora; a Voz anunciou) carregada do Relâmpago Negro do Veldora. O King Dragon sentiu e saltou para o céu; a lança abriu uma cratera onde ele comia, queimou a ponta da asa esquerda dele, e ele foge para os picos.",
+    "Rodada 2: o Don apareceu pelo Movimento Espacial nas costas do King Dragon e cravou à queima-roupa uma Lanza del Relámpago imperial; o bicho morreu no ar, a vila viu um segundo sol verde e negro. O chifre maior rachou: a metade da base está no crânio, na encosta de neve."
   ],
-  "last_image": "A Ingrid meio passo atrás, os olhos castanho-mel no rosto dele, a mão nas costas parada no primeiro colchete do vestido cinza-pomba, o xale caído no chão.",
+  "last_image": "O vento de altitude volta a soprar, levando a fumaça para o sul.",
   "pending_menu": {
     "options": [
-      "Deixar a Ingrid conduzir, como ela disse, e ficar olhando.",
-      "— Hoje quem tira sou eu, Ingrid. Vira de costas.",
-      "Antes de mais nada, responder ao pedido dela: na volta do sul, ela fica na casa dele."
+      "Descer até a cabeça, arrancar o que sobrou do chifre maior e guardar a cabeça inteira no Estômago, como prova.",
+      "Guardar no Estômago tudo o que sobrou do King Dragon, escamas, ossos e cabeça, para o Grande Sábio analisar depois.",
+      "Procurar na avalanche a outra metade do chifre maior antes que a neve a enterre de vez.",
+      "Ir à vila da boca do vale com a cabeça e mostrar que o vale está livre, para ter testemunhas do abate."
     ],
-    "free": "4. Outra ação (descreva)",
-    "served_turn": "T000161"
+    "free": "5. Outra ação (descreva)",
+    "served_turn": "T000179"
   },
   "pending_question": null,
-  "updated_turn": "T000161"
+  "updated_turn": "T000179"
 }

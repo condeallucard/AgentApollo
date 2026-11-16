@@ -1,0 +1,105 @@
+{
+  "turn": "T000163",
+  "session": "S0003",
+  "base_revision": 156,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1098
+  },
+  "player_input": "OOC: Declarado porque? Não teve nada declarado de romance. É só um desejo dela. Conserte para não parecer que foi declarado e virou relacionamento.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O vínculo da Ingrid com o Don volta a íntimo. romance fica falso. A linha de declarado sai da narração do T000162. A casa na volta do sul continua dita; não é relacionamento.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].romance",
+      "value": false,
+      "reason": "ooc: ficar na casa é desejo dela, não romance"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history[5].why",
+      "value": "ele disse que na volta do sul ela fica na casa dele. Não houve declaração de romance: é o desejo dela. A subida a declarado foi erro e se desfaz.",
+      "reason": "ooc: a linha não pode dizer que virou relacionamento"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].bond",
+      "value": -1,
+      "reason": "ooc: o vínculo volta a íntimo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000163",
+        "change": -1,
+        "why": "correção do jogador: não houve declaração de romance nem relacionamento. Ficar na casa é o desejo dela. O vínculo volta de declarado a íntimo."
+      },
+      "reason": "ooc: desfaz a subida indevida"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000162",
+      "field": "narrative",
+      "old": "🤝 Ingrid: íntimo → declarado\n\n",
+      "new": "\n",
+      "reason": "retcon: ficar na casa não é declaração de romance"
+    }
+  ],
+  "revision_after": 157,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1098,
+    "label": "K450 Primavera 11, 18:18"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T16:04:33+00:00",
+  "seal": "7c332d2b764a6f76e699a433184a744ab4e3c0ba8eed0bae56cdff5fe3b1bda4"
+}

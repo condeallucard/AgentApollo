@@ -1,0 +1,311 @@
+{
+  "turn": "T000173",
+  "session": "S0003",
+  "base_revision": 166,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 320
+  },
+  "player_input": "— Mila, leva a Greta pela porta de serviço e manda um guarda da ala com ela até a casa do pai. Don vai se arrumar para ir ao local do Dragão.",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda a Mila levar a Greta pela porta de serviço com um guarda da ala até a casa do pai, e se arruma para partir ao sul, ao King Dragon."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Obedece na hora: acha o vestido e as botas da Greta, leva a moça pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Volta ao quarto com o casaco de viagem dele escovado, a camisa limpa e as botas engraxadas, e fica para vesti-lo, a mão demorada no peito dele ao fechar o casaco.",
+      "uses_knowledge": [
+        "K1015"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a moça saiu na ordem, e o príncipe se veste pela mão dela para o sul",
+        "intentions": [
+          "a ala em ordem enquanto ele estiver no sul",
+          "a noite da volta do sul"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Veste o vestido de qualquer jeito, calça as botas e aceita o guarda sem discutir. Na porta, olha uma vez para o príncipe e diz que vai voltar quando quiser, e sai atrás da Mila.",
+      "uses_knowledge": [
+        "K1016"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "voltando para casa com o guarda antes do sino do pai; vai voltar quando quiser",
+        "intentions": [
+          "chegar em casa antes do pai dar por falta",
+          "voltar à ala outra noite, pedida por ela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Com a Cassandra sob guarda do rei, escreve de manhã cedo às casas da nobreza velha que a Cassandra comprou, chamando os votos de volta à linha do herdeiro; e, sabendo pela copa que o filho vai ao sul, manda a dama dela à Ala do Herdeiro pedir que ele passe na ala da rainha antes de partir.",
+      "uses_knowledge": [
+        "K0880"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_cassandra_redbat"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a Cassandra presa na própria porta: é a hora de tomar os votos dela",
+        "intentions": [
+          "os votos da nobreza velha de volta ao herdeiro",
+          "ver o filho antes de ele partir ao sul"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "No palacete, prepara a noite do salão para quando o príncipe voltar do sul e manda fazer o vestido que vai usar nela; nada sai do palacete.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_mira",
+      "decision": "Ainda no pico, em silêncio; não sentiu a aura dele e não sabe que ele existe.",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "pc_don"
+      ],
+      "keeps": "sem a aura dele sentida, não há quem procurar",
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa sem pedido que o equipamento de viagem está completo e o corpo e a mana do Don estão plenos.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0",
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000173",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele cumpriu o que ela pediu e a mandou para casa com guarda antes do pai; o vínculo já subiu na noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000173",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele prometeu a casa na volta do sul e deixou ela conduzir; nada novo desde que ela saiu"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000173",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele deu a ordem a ela na frente da outra e se deixou vestir pela mão dela"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000173",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho vai ao sul pelo pedido que o rei já sabia e apoiou por carta"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000173",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: não houve contato novo; ela espera ouvir primeiro como foi o sul"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0013",
+      "fame_settled": "o rumor conta a intenção de ir ao sul; a fama paga vem do abate do King Dragon, quando houver"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 12, a Mila leva a Greta pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Na porta do quarto, a Greta diz ao príncipe que vai voltar quando quiser. A Mila volta com o casaco de viagem, a camisa limpa e as botas, e veste o príncipe para a partida ao sul.",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "faction",
+      "summary": "A Rainha Isolde escreve às casas da nobreza velha que a Cassandra comprou, chamando os votos de volta à linha do herdeiro, e manda a dama dela pedir ao filho que passe na ala da rainha antes de partir ao sul.",
+      "witnesses": [
+        "npc_rainha_isolde"
+      ],
+      "actors": [
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 12, a dama da rainha chega à porta da Ala do Herdeiro; a Mila a recebe e diz ao príncipe que a rainha pede que ele passe na ala dela antes de partir ao sul.",
+      "witnesses": [
+        "npc_mila",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Manhã do dia 12: a Mila levou a Greta com um guarda até a casa do pai; a Greta disse que volta quando quiser. A Mila vestiu o Don para o sul. A dama da rainha pediu que ele passe na ala da mãe antes de partir; o Erik espera no Pátio do Poço.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila"
+    ],
+    "situation": "Manhã do dia 12 no quarto do príncipe: a Greta foi para casa com um guarda; a Mila vestiu o Don para a viagem ao sul. A dama da rainha chegou à porta da ala pedindo que ele passe na ala da rainha antes de partir; o Erik espera no Pátio do Poço."
+  },
+  "menu": {
+    "options": [
+      "Passar na ala da rainha antes de partir, como ela pediu.",
+      "Descer ao Pátio do Poço, dizer ao Erik que o treino fica para a volta, e partir.",
+      "Partir agora para o sul sem passar por ninguém: a mãe e o Erik ficam esperando.",
+      "— A ala é sua enquanto eu estiver fora, Mila. Ninguém entra no meu quarto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, alvorada · 📅 O Erik espera o primo no Pátio do Poço para o treino (hoje, amanhecer)\n\n— Mila, leva a Greta pela porta de serviço e manda um guarda da ala com ela até a casa do pai.\n\nA Mila não responde com palavra. Responde com as mãos. Acha o vestido cor de aveia embolado do outro lado da cama, sacode, estende para a Greta; acha a segunda bota debaixo da cadeira, onde o xale da outra continua dobrado. A Greta veste a lã de qualquer jeito, os botões trocados nas casas, e calça as botas sem sentar.\n\nNa porta, já com a capa no braço, ela para e olha o príncipe uma vez. O rosto redondo ainda tem a marca do lençol na bochecha.\n\n— Eu volto, senhor. Quando eu quiser.\n\nE sai atrás da Mila. As duas descem a escada de serviço: o sapato de fivela, exato, e a bota de montar, apressada, dois degraus por vez. Lá embaixo, a voz da Mila dá uma ordem curta ao guarda da porta de serviço, e a porta bate. Pela veneziana o Don vê a capa marrom atravessar a rua da ala ao lado de um homem de libré e alabarda, rumo à cidade baixa, com o sino do convento ainda batendo.\n\nO Don se levanta. Lava o rosto na bacia, a água já morna, e o cheiro do sabão de cinza dela ainda está no braço dele.\n\nA Mila volta antes de ele secar a cara. Traz o casaco longo de couro escuro de viagem, escovado, a camisa branca limpa, dobrada e passada, e as botas de cano engraxadas até a sola. Não pergunta se ele quer ajuda. Estende a camisa aberta, espera ele enfiar os braços e fecha os botões ela mesma, de baixo para cima, devagar, o rosto perto do peito dele. Depois o casaco. Ajeita a gola, puxa o couro nos ombros e, ao fechar a última presilha, a mão espalmada fica no peito dele um tempo que nenhum valete gastaria. A espada longa sem brasão vai à cintura pela mão dela. O cartão Rank S, por dentro do casaco, no bolso onde ele sempre o leva.\n\nBatem na porta da ala, lá embaixo. A Mila desce e sobe de novo em menos de um minuto.\n\n— A dama da rainha, Alteza. — A voz baixa, clara. — Sua mãe pede que o senhor passe na ala dela antes de partir para o sul.\n\nEla fica parada diante dele, o avental branco sobre a lã negra, a gola aberta um botão a mais, as mãos cruzadas na frente.\n\n— O Erik ainda está no Pátio do Poço.\n\n🧠 · Fala (Grande Sábio): Informe: equipamento completo para a viagem; mana e corpo em plenitude.\n\n1. Passar na ala da rainha antes de partir, como ela pediu.\n2. Descer ao Pátio do Poço, dizer ao Erik que o treino fica para a volta, e partir.\n3. Partir agora para o sul sem passar por ninguém: a mãe e o Erik ficam esperando.\n4. — A ala é sua enquanto eu estiver fora, Mila. Ninguém entra no meu quarto.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 50 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 167,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 345,
+    "label": "K450 Primavera 12, 05:45"
+  },
+  "assigned": {
+    "events": [
+      "E000279",
+      "E000280",
+      "E000281"
+    ],
+    "knowledge": [
+      "K1033",
+      "K1034",
+      "K1035",
+      "K1036",
+      "K1037",
+      "K1038",
+      "K1039",
+      "K1040"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T21:11:24+00:00",
+  "seal": "9209c044395785b4d2acfa3db0e67ccc37d591b95d82159a7280a1f4a5b02499"
+}

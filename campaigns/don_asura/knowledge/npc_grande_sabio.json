@@ -4282,6 +4282,481 @@
         "day": 162010,
         "turn": "T000161"
       }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, ao anoitecer do dia 11, o Don diz à Ingrid que, na volta do sul, ela fica na casa dele. Ela responde que fica na dele, não na da rainha, abre a camisa dele e pede que ele olhe para ela.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000268",
+      "confidence": "high",
+      "id": "K0983",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000162"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, a Ingrid tira a camisa do Don pelos braços, tira o vestido, põe a boca dele no seio e o leva à cama. Monta nele, conduz, e goza olhando para o rosto dele. Ele fica olhando e não fala.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000269",
+      "confidence": "high",
+      "id": "K0986",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000164"
+      }
+    },
+    {
+      "belief": "Ainda em cima na cama da Ala do Herdeiro, a Ingrid manda a boca do Don ficar no seio esquerdo, na pinta, e goza mais de uma vez sem deixar a boca sair. Ele continua olhando e não fala. Ela segue conduzindo.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000270",
+      "confidence": "high",
+      "id": "K0989",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000165"
+      }
+    },
+    {
+      "belief": "Na cama da Ala do Herdeiro, o Don pergunta onde a Ingrid quer que ele goze hoje. Ela pede nos peitos e no rosto, para ver. Junta os seios em volta dele e ele goza ali e no rosto dela. Ela olha até o fim.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000271",
+      "confidence": "high",
+      "id": "K0992",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000166"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, a Ingrid veste o vestido e sai. Diz ao Don que durma, que ela viu. Ele fecha a porta e vira a chave. Não deita.",
+      "about": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "source": "witnessed",
+      "event": "E000272",
+      "confidence": "high",
+      "id": "K0995",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000167"
+      }
+    },
+    {
+      "belief": "Ao cair da noite do dia 11, a Greta, filha do cavaleiro Tomas, vem sozinha à porta de serviço da Ala do Herdeiro, sem o pai saber. A Mila a sobe e bate no quarto do príncipe; diz baixinho a ele que amanhã ela mesma o acorda antes do Erik. Diante da porta, a Greta diz que veio porque quis, que ninguém a mandou, e que quer ficar esta noite se ele quiser; se não, volta para casa sem ofensa.",
+      "about": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000273",
+      "confidence": "high",
+      "id": "K1001",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000168"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, o Don manda a Greta entrar e a Mila descer, para acordá-lo amanhã antes do Erik. A Mila repete a ordem e desce. A Greta tranca a porta, dobra o xale caído na cadeira, diz que sabia que ele não dorme sozinho e que não veio pedir isso, tira a capa, ajeita a camisa dele, beija e pede o carinho de volta.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000274",
+      "confidence": "high",
+      "id": "K1004",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000169"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, o Don põe a mão no rosto da Greta e abre a gola do vestido dela botão por botão. Ela fecha os olhos na mão dele; no último botão, põe a mão dele no seio, diz que é pequeno, que é o que ela tem e que não pede desculpa, beija a palma dele e pede que ele a deite.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000275",
+      "confidence": "high",
+      "id": "K1008",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000170"
+      }
+    },
+    {
+      "belief": "Na cama do quarto da Ala do Herdeiro, o Don deita a Greta e termina de tirar o vestido dela. Diz que ela não precisa pedir desculpa de nada; ela responde que então não pede e o puxa para o peito. Ele desce a boca e a mão pelo ventre dela para dar prazer a ela; ela abre os joelhos e guia a cabeça dele com a mão no cabelo.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000276",
+      "confidence": "high",
+      "id": "K1011",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162010,
+        "turn": "T000171"
+      }
+    },
+    {
+      "belief": "No quarto da Ala do Herdeiro, na noite do dia 11, a Greta goza com a boca do Don, guiando-o com a mão no cabelo; depois o puxa para cima e os dois dormem juntos na cama dele.",
+      "about": [
+        "pc_don",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000277",
+      "confidence": "high",
+      "id": "K1014",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila bate uma vez e entra no quarto do príncipe com a chave da ala, como ele mandou. Vê a Greta dormindo no braço dele, abre a veneziana, põe a água quente, apanha a camisa dele do chão e a leva ao rosto, e diz baixinho que o Erik já está no Pátio do Poço e que a moça precisa sair pela porta de serviço antes de o cavaleiro Tomas acordar. A Greta acorda, senta puxando o lençol, procura o vestido e as botas, ajeita o cabelo dele e diz que quer voltar.",
+      "about": [
+        "npc_mila",
+        "npc_greta",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000278",
+      "confidence": "high",
+      "id": "K1018",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000172"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 12, a Mila leva a Greta pela escada de serviço e manda o guarda da porta de serviço com ela até a casa do cavaleiro Tomas. Na porta do quarto, a Greta diz ao príncipe que vai voltar quando quiser. A Mila volta com o casaco de viagem, a camisa limpa e as botas, e veste o príncipe para a partida ao sul.",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000279",
+      "confidence": "high",
+      "id": "K1036",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 12, a dama da rainha chega à porta da Ala do Herdeiro; a Mila a recebe e diz ao príncipe que a rainha pede que ele passe na ala dela antes de partir ao sul.",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000281",
+      "confidence": "high",
+      "id": "K1040",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000173"
+      }
+    },
+    {
+      "belief": "Na manhã do dia 12, o príncipe manda a Mila avisar o Erik de que o treino fica para a volta do sul; a Mila manda um lacaio ao Pátio do Poço, e o príncipe sai da Ala do Herdeiro para a ala da rainha.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000282",
+      "confidence": "high",
+      "id": "K1043",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, a sós, a rainha diz ao filho que escreveu esta manhã às casas da nobreza velha que a Cassandra comprou; pergunta se a guarda na porta da Cassandra foi palavra do rei ou dele; pede, antes que ele parta, a cadeira que ele dá ao Darius, para levar à Purplebull enquanto ele estiver fora, e quantos dias ele fica no sul, porque é ela quem segura a corte até a volta.",
+      "about": [
+        "npc_rainha_isolde",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000284",
+      "confidence": "high",
+      "id": "K1047",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000174"
+      }
+    },
+    {
+      "belief": "Na sala azul da Ala da Rainha, o Don diz à mãe que a guarda na porta da Cassandra foi palavra do rei, que ela dê ao Darius uma cadeira no conselho e a use para ele escolher um lado, e que volta antes de uma semana. A rainha responde que a cadeira vai à mesa e não ao Darius: fica vazia até a coroação, para quem levantar a mão pelo herdeiro, à vista das seis casas da Cassandra; que o rei ter posto a guarda vale mais; aceita a semana e o manda ir.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000285",
+      "confidence": "high",
+      "id": "K1050",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000175"
+      }
+    },
+    {
+      "belief": "O herdeiro saiu sozinho, a pé, pelo portão sul de Ars, rumo ao sul",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000286",
+      "confidence": "high",
+      "id": "K1052",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Correndo ao sul a cinquenta vezes o passo de um homem, o herdeiro atravessa o reino e a Zona de Conflito, entra no Reino do Rei Dragão e, na estrada de Kikka, passa por carroças de gente fugindo de um vale de olivais; uma mulher numa carroça aponta o vale de onde fugiram, ao pé da Cordilheira.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000287",
+      "confidence": "high",
+      "id": "K1054",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "O herdeiro chega ao vale do olival em Kikka: a aldeia e os lagares vazios, ossos de gado nos cercados, uma carroça de caravana tombada; ninguém vivo, nenhuma gente armada; a Percepção Mágica dele acha o King Dragon no alto do vale.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000288",
+      "confidence": "high",
+      "id": "K1056",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000176"
+      }
+    },
+    {
+      "belief": "Com a aura contida, o Don sobe o vale furtivo entre os olivais e chega a uns trinta metros do King Dragon, que come uma vaca no fim do olival, ao pé da pedra, sem notá-lo (escala: 2+ ranks acima, sem dado).",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000289",
+      "confidence": "high",
+      "id": "K1058",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Subindo o vale entre os olivais, o Don pergunta por dentro ao Veldora o que ele acha dos dragões deste mundo. O Veldora ri e diz que aquilo é lagarto de asa: não sente nele nada do que faz um dragão, não é parente dele e não lhe dá pena; gaba-se de que, solto, o vale não sobrava, e pede que o Don mostre a tempestade dele no bicho.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000290",
+      "confidence": "high",
+      "id": "K1062",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000177"
+      }
+    },
+    {
+      "belief": "Uma luz verde e negra explodiu no alto do vale do olival, um estrondo que se ouviu da vila, e o King Dragon subiu rugindo para a serra",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000291",
+      "confidence": "high",
+      "id": "K1064",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anuncia só para o Don a magia que ele acabou de adquirir.",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000292",
+      "confidence": "high",
+      "id": "K1068",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000178"
+      }
+    },
+    {
+      "belief": "Um segundo sol verde e negro nasceu no céu acima dos picos e engoliu uma montanha; o estrondo quebrou as janelas da vila, e o King Dragon caiu do céu em pedaços",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000293",
+      "confidence": "high",
+      "id": "K1071",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000179"
+      }
     }
   ]
 }

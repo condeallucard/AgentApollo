@@ -457,7 +457,9 @@
       "delivered": [
         "loc_palacio_de_prata",
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ]
     },
     {
@@ -498,7 +500,13 @@
           "day": 162011
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
       "weight": "notavel"
     },
     {
@@ -535,7 +543,12 @@
           "day": 162011
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
       "weight": "notavel"
     },
     {
@@ -578,7 +591,119 @@
           "day": 162012
         }
       ],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ],
+      "fame_settled": {
+        "day": 162011,
+        "turn": "T000173",
+        "reason": "o rumor conta a intenção de ir ao sul; a fama paga vem do abate do King Dragon, quando houver"
+      }
+    },
+    {
+      "id": "R0014",
+      "about_event": "E000286",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro saiu sozinho e a pé pelo portão sul de Ars, sem escolta nem cavalo, rumo ao King Dragon do sul",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162012
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162013
+        },
+        {
+          "to": "loc_asura",
+          "day": 162015
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162026
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162012
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162019
+        },
+        {
+          "to": "loc_roa",
+          "day": 162013
+        }
+      ],
       "delivered": []
+    },
+    {
+      "id": "R0015",
+      "about_event": "E000291",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Uma lança de luz verde e negra explodiu no alto do vale do olival e abriu uma cratera na serra; o King Dragon fugiu rugindo para os picos",
+      "accurate": true,
+      "origin": "loc_kikka",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_kikka",
+          "day": 162015
+        },
+        {
+          "to": "loc_reino_rei_dragao",
+          "day": 162015
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162013
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162026
+        }
+      ],
+      "delivered": []
+    },
+    {
+      "id": "R0016",
+      "about_event": "E000293",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Acima dos picos do vale do olival nasceu um segundo sol verde e negro, e o King Dragon caiu do céu em pedaços; quem o matou estava sozinho no ar",
+      "accurate": true,
+      "origin": "loc_kikka",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_kikka",
+          "day": 162012
+        },
+        {
+          "to": "loc_reino_rei_dragao",
+          "day": 162012
+        },
+        {
+          "to": "loc_sul_central",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162015
+        }
+      ],
+      "delivered": [],
+      "weight": "extraordinario"
     }
   ]
 }

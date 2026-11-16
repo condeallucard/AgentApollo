@@ -1,0 +1,187 @@
+{
+  "turn": "T000168",
+  "session": "S0003",
+  "base_revision": 161,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162010,
+    "minute": 1166
+  },
+  "player_input": "Ficar relaxando para ver se alguém vem, se ninguém vir, Don dorme.",
+  "intent": {
+    "type": "social.wait",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don fica no quarto relaxando, à espera de ver se alguém vem; se ninguém vier, dorme. A Greta vem sozinha à ala e a Mila a anuncia."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Avisa quem chegou antes da batida: a Greta, sozinha, sem arma, batimento alto, sem mentira na intenção; a Mila sobe com ela.",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve a porta de serviço, reconhece a filha do cavaleiro Tomas e a sobe até a porta do quarto; bate e anuncia quem veio, sem abrir antes da palavra dele. Com a Greta atrás dela, o botão da gola continua aberto e ela diz baixinho, só para ele, que amanhã ela mesma o acorda antes do Erik, no quarto.",
+      "uses_knowledge": [],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "trouxe a moça porque a casa é dele e quem entra ele decide; amanhã quem o acorda é ela"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Veio sozinha, sem o pai saber, e diante dele diz de uma vez: veio porque quis, ninguém a mandou, e quer ficar esta noite se ele quiser; se ele não quiser, volta para casa sem ofensa. A mão ajeita a capa e fica no fecho dela, esperando a palavra dele.",
+      "uses_knowledge": [
+        "K0904",
+        "K0396"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "veio por conta própria e pediu em voz alta; espera a resposta dele de pé",
+        "intentions": [
+          "ficar esta noite se ele quiser; voltar para casa sem ofensa se não"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000168",
+        "line": "Na noite do dia 11, no quarto dele, conduziu de novo, em cima e sem desviar os olhos do rosto dele; a boca dele na pinta a fez gozar mais de uma vez; pediu nos peitos e no rosto para ver, viu, e saiu sem pedir para ficar."
+      },
+      "reason": "revisão da cena externa T000162–T000167"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000168",
+        "change": 0,
+        "why": "fica: a noite repetiu o que já tinham (T000092) e ela saiu sem pedir mais; a promessa da casa na volta do sul já está no wants"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Na volta do sul ela fica na casa dele, não na da rainha. Quer de novo quando a porta abrir, conduzindo e com o olhar dele no rosto dela.",
+      "reason": "a noite do dia 11 acabou (T000167)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "world",
+      "summary": "Ao cair da noite do dia 11, a Greta, filha do cavaleiro Tomas, vem sozinha à porta de serviço da Ala do Herdeiro, sem o pai saber. A Mila a sobe e bate no quarto do príncipe; diz baixinho a ele que amanhã ela mesma o acorda antes do Erik. Diante da porta, a Greta diz que veio porque quis, que ninguém a mandou, e que quer ficar esta noite se ele quiser; se não, volta para casa sem ofensa.",
+      "witnesses": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "npc_greta",
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0027",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "Noite do dia 11: o Don esperou no quarto; a Greta veio sozinha, sem o pai, e pediu pela porta para ficar a noite se ele quiser; a Mila a subiu e disse baixinho que amanhã ela o acorda antes do Erik.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_mila",
+      "npc_greta"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Abrir a porta e olhar a Greta antes de responder.",
+      "— Entra, Greta. Mila, pode descer; amanhã você me acorda.",
+      "Mandar a Greta de volta para a casa do pai esta noite, com um guarda da ala até a porta dele.",
+      "Não abrir: dizer pela porta que a ala fechou por hoje, e deitar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 11 da primavera de K450, noite · 📅 O Erik espera o primo no Pátio do Poço para o treino (amanhã, amanhecer)\n\nO Palácio de Prata vai baixando a voz. Lá embaixo, no pátio, a troca da guarda bate a alabarda duas vezes na pedra, e um cavalo resfolega na baia. A brisa que entra pela fresta da janela traz cheiro de pão da cozinha da Dora, que já prepara a massa de amanhã. A lamparina vai gastando o pavio, e a sombra da cama desfeita cresce devagar na parede.\n\nO Don fica onde está. Encosta as costas na cabeceira, a camisa aberta, o braço atravessado no joelho. A ala está quieta e a noite não tem pressa.\n\nQuase uma hora depois, alguém mexe na porta de serviço, dois andares abaixo, e a Percepção Mágica do Don registra antes de qualquer ouvido.\n\n🧠 · Fala (Grande Sábio): Informe: a Greta, filha do cavaleiro Tomas, entrou sozinha pela porta de serviço. Sem arma e sem escolta; batimento alto, sem mentira na intenção. A Mila está subindo com ela.\n\nOs passos sobem a escada de serviço. Primeiro o sapato de fivela da Mila, exato, um degrau por vez. Atrás, uma bota de montar, mais curta e mais firme, que não sabe pisar baixo num palácio. Os passos atravessam a galeria e param do outro lado da madeira.\n\nDuas batidas, nem fortes nem fracas.\n\n— Alteza. — A voz da Mila, baixa e clara. — A filha do cavaleiro Tomas está aqui. Veio sozinha, pela porta de serviço. Diz que o senhor mandou que viesse quando quisesse.\n\nUm silêncio curto. O pano de uma capa roça a madeira.\n\n— Eu quis hoje, senhor. — A voz da Greta sai curta, um pouco rouca, sem enfeite. — Meu pai não sabe e ninguém me mandou. Vim porque quero ficar esta noite, se o senhor quiser. Se não quiser, eu volto para casa e não tem ofensa nenhuma.\n\nEla não pede desculpa e não repete. Dá para ouvir o fecho da capa estalar uma vez, a mão dela mexendo nele, e depois nada.\n\nA Mila espera ela terminar. Quando volta a falar, a voz desce meio tom e se demora, só para ele, rente à fresta da porta:\n\n— E amanhã, antes do Erik, quem acorda o senhor sou eu. Aqui dentro.\n\nDo outro lado, nenhuma das duas se mexe. A chave continua virada por dentro.\n\n1. Abrir a porta e olhar a Greta antes de responder.\n2. — Entra, Greta. Mila, pode descer; amanhã você me acorda.\n3. Mandar a Greta de volta para a casa do pai esta noite, com um guarda da ala até a porta dele.\n4. Não abrir: dizer pela porta que a ala fechou por hoje, e deitar.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162010,
+    "to_day": 162010,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 45 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 162,
+  "clock_after": {
+    "absolute_day": 162010,
+    "minute": 1216,
+    "label": "K450 Primavera 11, 20:16"
+  },
+  "assigned": {
+    "events": [
+      "E000273"
+    ],
+    "knowledge": [
+      "K0998",
+      "K0999",
+      "K1000",
+      "K1001"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-15T17:03:41+00:00",
+  "seal": "cb7e3ac1b09818e85f8e557fd1035f52f66dfa49c02b60dc3cf73b46ae109cd9"
+}

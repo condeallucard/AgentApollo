@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que a palavra se cumpra se o pai mandar a mão dela",
@@ -30,6 +30,36 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o príncipe não a chamou nem a recusou desde a porta; o que ele disse, que viesse quando quisesse, continua valendo para ela"
+        },
+        {
+          "turn": "T000170",
+          "change": 1,
+          "why": "ele disse que sim ao pedido dela, sem pai nem dote, e devolveu o carinho do jeito que ela deu: a mão que cuida, que é o que ela procura"
+        },
+        {
+          "turn": "T000172",
+          "change": 0,
+          "why": "fica: o vínculo já subiu nesta cena (T000170); a noite confirmou o que ela veio buscar"
+        },
+        {
+          "turn": "T000173",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele cumpriu o que ela pediu e a mandou para casa com guarda antes do pai; o vínculo já subiu na noite"
+        },
+        {
+          "turn": "T000175",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: sem contato desde que ela foi para casa com o guarda"
+        }
+      ],
+      "intimate": [
+        {
+          "turn": "T000172",
+          "line": "Na primeira noite, guiou a cabeça dele com a mão no cabelo e gozou com a boca dele, dizendo onde e como, sem vergonha; depois dormiu no braço dele. Ele quis o prazer dela primeiro, e foi isso que ela veio buscar."
         }
       ]
     }
