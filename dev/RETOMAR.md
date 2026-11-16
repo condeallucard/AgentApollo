@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 180 no main e no origin: o travel corre no deslocamento da ficha de 3× em diante (rules/travel.json#pc_speed; DEV-04); monstro pesa 0 nas almas (DEV-05); a fome do Don nasce num feito de devorar do rank dele ou acima (campaigns/don_asura/gm/festival.json#pecas; DEV-06). Leva 179: o limite do modelo se diz onde trava. Em aberto, se o autor quiser: recusa para o social.intimacy que fecha antes do limiar sem pedido do jogador; o autor achou a narração de combate sem graça (sem achado ainda). Próximo: a mesa joga e o Dev mede o PROSE_TIC. Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 178–180).
-- **Escrito em:** 2026-11-16 02:38 UTC
+- **Próximo passo:** Leva 181 no main e no origin: a impiedade nasce só no turno em que as almas do Don fecham as 10.000 do Festival, com ele em actors (PIECE_BEFORE_SOULS; rules/combat.json#outside_powers.festival.souls_pieces). Leva 180: o travel corre no deslocamento da ficha de 3× em diante (DEV-04); monstro pesa 0 nas almas (DEV-05); a fome nasce num feito de devorar do rank do Don ou acima (DEV-06, só na anotação da mesa, sem recusa no engine). Em aberto, se o autor quiser: recusa para a fome como a da impiedade; recusa para o social.intimacy que fecha antes do limiar; o autor achou a narração de combate sem graça (sem achado). Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 179–181).
+- **Escrito em:** 2026-11-16 02:49 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
