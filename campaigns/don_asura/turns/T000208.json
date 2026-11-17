@@ -1,0 +1,183 @@
+{
+  "turn": "T000208",
+  "session": "S0003",
+  "base_revision": 201,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 915
+  },
+  "player_input": "/sair da S0003 (troca de chat): revisão de vínculo e fama da sessão",
+  "intent": {
+    "type": "meta.session",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "/sair da S0003 (troca de chat): revisão de vínculo e fama da sessão (session review)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Revisão da sessão S0003 sem dado. Cordelia sobe a 3 (a noite da harpa, T000153). Anna sobe a 1 (o treino, o agradecimento e o chifre mostrado a ela, T000157 e T000186). Sábio, Gerd, Berta, Beatriz e Mira ficam. Fama sem mudança; os ganchos da sucessão e do reino novo e o relógio da Redbat seguem verdade.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "set",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "session review: a noite que ela escolheu ficar depois da harpa (T000153)"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele pediu a harpa, ouviu, e ela escolheu ficar a noite (T000153): a primeira coisa que ela quis sem o pai"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_anna",
+      "op": "set",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "session review: ele a viu no treino, agradeceu por ela ter vindo e contou a ela o abate com o chifre na mão"
+    },
+    {
+      "by": "npc:npc_anna",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele a viu e agradeceu por ela ter ido ao treino (T000157) e mostrou o chifre e contou o abate na sala da rainha (T000186): ele olhou para ela"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_grande_sabio",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: a sessão inteira trabalhando dentro dele (o King Dragon, as fusões, o conselho); o vínculo já declarado não sobe por serviço"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_gerd",
+      "op": "append",
+      "file": "relationships/npc_gerd.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: revisto no T000202; pagou o pedido e ofereceu o leilão, que o Don não quis"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_berta",
+      "op": "append",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: foi mandada pela rainha, mas ainda não recebeu ordem dele"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_beatriz",
+      "op": "append",
+      "file": "relationships/npc_beatriz.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: de passagem nesta sessão, sem cena com ele"
+      },
+      "reason": "session review"
+    },
+    {
+      "by": "npc:npc_mira",
+      "op": "append",
+      "file": "relationships/npc_mira.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000208",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "fica: conhece o Don só pela Voz (T000207)"
+      },
+      "reason": "session review"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Revisão da sessão S0003: a Cordelia sobe a 3 e a Anna a 1; Sábio, Gerd, Berta, Beatriz e Mira ficam; fama sem mudança; ganchos da sucessão e do reino novo seguem verdade.",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Edda (npc_edda), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Não ser mandada de volta para a copa por ter falado com o Don (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser posta para fora do palácio, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 202,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 915,
+    "label": "K450 Primavera 13, 15:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:33:34+00:00",
+  "seal": "4b52626c68421cc5aae2c0af84463a9469485898ae5855fe4ceee0e7e3bf846f"
+}

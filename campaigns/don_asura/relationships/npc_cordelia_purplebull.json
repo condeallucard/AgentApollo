@@ -13,7 +13,7 @@
     },
     {
       "to": "pc_don",
-      "bond": 2,
+      "bond": 3,
       "attitude": "friendly",
       "romance": true,
       "wants": "Saber o que ela mesma quer, sem perder o pai",
@@ -45,6 +45,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "ele a deixou ficar no treino e pediu a harpa, a única coisa que ela quer sem o pai"
+        },
+        {
+          "turn": "T000208",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "ele pediu a harpa, ouviu, e ela escolheu ficar a noite (T000153): a primeira coisa que ela quis sem o pai"
         }
       ]
     }

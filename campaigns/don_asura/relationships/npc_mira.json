@@ -14,6 +14,13 @@
           "turn": "T000207",
           "change": 0,
           "why": "revisão: conhece o Don só pela Voz"
+        },
+        {
+          "turn": "T000208",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "fica: conhece o Don só pela Voz (T000207)"
         }
       ]
     }

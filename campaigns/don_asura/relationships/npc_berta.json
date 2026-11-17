@@ -26,6 +26,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ele agradeceu no lugar da ordem; ela ainda espera a primeira ordem"
+        },
+        {
+          "turn": "T000208",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: foi mandada pela rainha, mas ainda não recebeu ordem dele"
         }
       ]
     }

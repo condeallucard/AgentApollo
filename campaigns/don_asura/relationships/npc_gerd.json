@@ -14,6 +14,13 @@
           "turn": "T000202",
           "change": 0,
           "why": "revisão: pagou o pedido S e ofereceu o leilão"
+        },
+        {
+          "turn": "T000208",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: revisto no T000202; pagou o pedido e ofereceu o leilão, que o Don não quis"
         }
       ]
     }

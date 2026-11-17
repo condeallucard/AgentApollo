@@ -26,6 +26,13 @@
           "turn": "T000097",
           "change": 0,
           "why": "fica: as listas, a sala da rainha e o gabinete do rei, ao lado dele e calado; o vínculo já declarado não se move"
+        },
+        {
+          "turn": "T000208",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: a sessão inteira trabalhando dentro dele (o King Dragon, as fusões, o conselho); o vínculo já declarado não sobe por serviço"
         }
       ]
     }

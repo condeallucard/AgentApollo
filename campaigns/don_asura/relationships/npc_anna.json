@@ -13,7 +13,7 @@
     },
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que ele a olhe, e muito",
@@ -33,6 +33,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: não houve contato novo com ela desde a sala do dia 8"
+        },
+        {
+          "turn": "T000208",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "ele a viu e agradeceu por ela ter ido ao treino (T000157) e mostrou o chifre e contou o abate na sala da rainha (T000186): ele olhou para ela"
         }
       ]
     },
