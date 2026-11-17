@@ -40,7 +40,23 @@
       "to": "npc_gustav",
       "bond": 0,
       "attitude": "cold",
-      "wants": "que o príncipe nunca mais use um padre da diocese como mão"
+      "wants": "que o Gustav nunca mais use um padre da diocese como mão"
+    },
+    {
+      "to": "npc_rei_aldric",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "A Igreja ao lado da Coroa, sem ser mão dela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: o que a história mostrou"
+        }
+      ]
     }
   ]
 }

@@ -1,9 +1,16 @@
 {
   "npc": "npc_nessa",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Ser vista por alguém que não desvie; o Don não desviou no corredor do primeiro dia",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [],
-  "mood": "macia, o botão ainda aberto, o corredor combinado",
+  "mood": "de volta ao serviço; o corredor combinado com o Don no primeiro dia ficou no ar",
   "next_initiative": null,
   "last_decision": {
     "turn": "T000016",

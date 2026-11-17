@@ -10,26 +10,26 @@
   ],
   "plan": null,
   "intentions": [
-    "o quarto golpe sozinho até o primo voltar",
-    "jurar diante da corte quando o primo disser o dia"
+    "estar no conselho antes do sino e jurar ao primo diante das casas",
+    "contar à guarda Bluewolf"
   ],
-  "mood": "o primo foi ao sul matar um King Dragon; o treino espera e o golpe não",
+  "mood": "o primo disse o dia: amanhã, no conselho, diante das casas",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
     "oferece": "a espada e a lealdade inteira"
   },
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000158",
-  "wants_checked": 162011,
+  "last_appearance_turn": "T000204",
+  "wants_checked": 162012,
   "last_decision": {
-    "turn": "T000174",
-    "decision": "Recebe o recado no Pátio do Poço, ri sem graça e fica: treina o quarto golpe sozinho no poço até o primo voltar do sul.",
+    "turn": "T000204",
+    "decision": "Aceita o dia, ri, promete estar no conselho antes do sino e cumprir o que jurar, e sai para contar à guarda Bluewolf",
     "uses_knowledge": [
-      "K0514"
+      "K1237"
     ]
   }
 }

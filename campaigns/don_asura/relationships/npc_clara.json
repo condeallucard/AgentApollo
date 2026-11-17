@@ -3,10 +3,10 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "devoted",
       "romance": false,
-      "wants": "O príncipe",
+      "wants": "O Don",
       "wound": "",
       "last_scene": null,
       "history": [
@@ -47,6 +47,27 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "a noite inteira no peito dele e o beijo ao sino; ele ficou, como ela pediu; nada desde então mudou o que ela acha"
+        },
+        {
+          "turn": "T000202",
+          "change": 1,
+          "why": "revisão: a noite da vela no quarto dele"
+        }
+      ]
+    },
+    {
+      "to": "npc_mila",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a governanta da Ala do Herdeiro"
         }
       ]
     }

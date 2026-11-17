@@ -3,19 +3,19 @@
   "goals": [
     {
       "id": "G1",
-      "text": "O príncipe na cozinha de madrugada, comendo da mão dela, e depois o resto",
+      "text": "O Don na cozinha de madrugada, comendo da mão dela, e depois o resto",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "o príncipe na cozinha de madrugada",
+    "o Don na cozinha de madrugada",
     "o desjejum da mão dela"
   ],
   "mood": "o fogo ficou aceso e ele dormiu; mandou o desjejum e o recado de que acende de novo",
   "trajectory": {
-    "procura": "o príncipe à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
+    "procura": "o Don à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
     "evita": "que ele recuse comida",
     "oferece": "comida, a melhor de Ars, e o calor da cozinha"
   },

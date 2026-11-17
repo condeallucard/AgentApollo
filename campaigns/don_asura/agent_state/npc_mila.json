@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Ser do príncipe, inteira",
+      "text": "Ser do Don, inteira",
       "priority": 5,
       "status": "active"
     },
@@ -17,12 +17,12 @@
   "plan": null,
   "intentions": [
     "a porta do quarto dele trancada com os dois dentro",
-    "o príncipe acordado de manhã, e ela já no quarto"
+    "o Don acordado de manhã, e ela já no quarto"
   ],
   "mood": "mandada por ele, com a ordem na boca; vai perguntar à Vivienne e esperar a volta dele com a resposta",
   "trajectory": {
-    "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
-    "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
+    "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
+    "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
   "wants_checked": 162012,

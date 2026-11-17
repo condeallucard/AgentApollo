@@ -1143,6 +1143,49 @@
         "day": 162012,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0078",
+      "statement": "Na estrada do norte, das terras Bluewolf até Ars, há famílias descendo para a cidade com fome depois do inverno? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000198",
+        "day": 162012,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0079",
+      "statement": "No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do palácio? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000204",
+        "day": 162012,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0080",
+      "statement": "No Palácio de Prata, criados da copa e da rouparia levam o que sobra e o que não sobra para vender fora, e o porteiro da escada de serviço deixa passar por uma moeda: o desvio é de casa, não de um só (oráculo do T000204, SIM excepcional)",
+      "about": [],
+      "tags": [
+        "crime",
+        "palacio",
+        "copa"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000204",
+        "day": 162012,
+        "by": "event"
+      }
     }
   ]
 }

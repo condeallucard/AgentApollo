@@ -6,7 +6,7 @@
       "bond": 2,
       "attitude": "friendly",
       "romance": true,
-      "wants": "O príncipe de novo, e de novo, sem esperar muito",
+      "wants": "O Don de novo, e de novo, sem esperar muito",
       "wound": "Dez anos de casamento com um homem que nunca a olhou com fome",
       "last_scene": "T000011",
       "history": [
@@ -50,6 +50,22 @@
         {
           "turn": "T000195",
           "line": "que pedir primeiro dá, e que ele cumpre o que diz na água"
+        }
+      ]
+    },
+    {
+      "to": "npc_mila",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a governanta da Ala do Herdeiro"
         }
       ]
     }

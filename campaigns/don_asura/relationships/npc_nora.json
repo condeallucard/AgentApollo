@@ -6,7 +6,7 @@
       "bond": 2,
       "attitude": "friendly",
       "romance": true,
-      "wants": "Chamar o príncipe amanhã, e não perder a vez",
+      "wants": "Chamar o Don amanhã, e não perder a vez",
       "wound": "O soldado que morreu na fronteira",
       "last_scene": "T000011",
       "history": [
@@ -58,6 +58,86 @@
       "bond": 3,
       "attitude": "friendly",
       "wants": "que a Flora veja e tenha a vez dela também, sem ciúme"
+    },
+    {
+      "to": "npc_mila",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a governanta da Ala do Herdeiro"
+        }
+      ]
+    },
+    {
+      "to": "npc_clara",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Não perder a vez com o Don para ela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+        }
+      ]
+    },
+    {
+      "to": "npc_dora",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Não perder a vez com o Don para ela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+        }
+      ]
+    },
+    {
+      "to": "npc_ingrid",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Não perder a vez com o Don para ela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+        }
+      ]
+    },
+    {
+      "to": "npc_vivienne_redbat",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Não perder a vez com o Don para ela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+        }
+      ]
     }
   ]
 }

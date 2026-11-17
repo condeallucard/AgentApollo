@@ -23,68 +23,39 @@
       "id": "G4",
       "text": "Que o Gustav retire o pedido de ser ouvido diante das casas, ou que, se insistir, as casas ouçam a prova, não a queixa",
       "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": "G5",
+      "text": "Decidir o destino do Gustav sem guerra de casas: o mosteiro, a fronteira ou um casamento longe de Ars, antes ou logo depois da coroação",
+      "priority": 4,
       "status": "active"
     }
   ],
-  "plan": {
-    "goal": "G4",
-    "steps": [
-      {
-        "text": "a criada interrogada antes do conselho",
-        "status": "done"
-      },
-      {
-        "text": "o conselho com o herdeiro à direita, sem explicar a cadeira vazia; o édito e o sinete da Mão Direita lidos diante das casas",
-        "status": "done"
-      },
-      {
-        "text": "a audiência do Gustav no gabinete, com o bispo e o herdeiro",
-        "status": "pending"
-      },
-      {
-        "text": "conforme a escolha do Gustav, a carta e a gaveta continuam corda, ou ele julga diante das casas com a prova inteira",
-        "status": "pending"
-      }
-    ],
-    "current_step": 2
-  },
+  "plan": null,
   "intentions": [
     "a bandeja da Consorte pela copa da Coroa, por mão diferente a cada dia, e cada palavra dela anotada",
-    "ouvir o Gustav hoje, de portas fechadas, com o bispo e o herdeiro, e pôr diante dele a escolha: portas fechadas ou as casas com o padre e o Kurt",
-    "a confissão do Otto escrita e guardada, nunca repetida diante da corte sem a palavra dele",
+    "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto; agora com a frase da porta escrita e selada",
+    "a cadeira do Gustav vazia até ele dizer",
+    "a espada do Gustav com a guarda da Coroa e ele fora da audiência do salão do trono",
     "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência"
   ],
-  "mood": "frio e decidido; deu ao filho a mão da Coroa diante das casas e agora mede o que ela sela primeiro",
+  "mood": "frio e mais duro: o Gustav ameaçou o herdeiro na frente dele e do bispo; a gaveta tem três papéis e a espada do Gustav vai para a guarda",
   "trajectory": {
-    "procura": "ver o que o sinete do herdeiro sela primeiro, e pôr diante do Gustav a escolha com o bispo e o herdeiro presentes",
-    "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
-    "oferece": "o gabinete, a audiência do Gustav e a gaveta do sinete"
+    "procura": "a coroação do herdeiro no verão com as casas dobradas, e ver o que o sinete dele sela primeiro",
+    "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
+    "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
   },
-  "last_appearance_turn": "T000195",
+  "last_appearance_turn": "T000198",
   "wants_checked": 162012,
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Abre o conselho com o herdeiro à direita e diz uma linha só da cadeira vazia do Gustav: vazia porque ele quis, e quem quiser saber pergunta a ele. Põe o King Dragon na pauta: o milhão pagou o couro, não o feito; manda o secretário ler o Édito da Mão Direita, empurra pela mesa o sinete gêmeo do dele, diz que não há preço nem pedido, manda o arauto ler o édito nos pátios ao sino, e passa a palavra ao herdeiro diante das casas, esperando",
+    "turn": "T000198",
+    "decision": "Ouve o herdeiro sem interromper; responde que ouviu a frase da porta; conta o castigo que a corte vê sem saber o porquê e diz por que não o faz diante das casas (a Redbat quer o mártir); manda escrever a frase com hora e testemunhas e a sela na gaveta; manda tirar a espada do Gustav esta noite e o deixa fora da audiência do trono; dá ao filho a linha: palavra responde ali, mão levantada não espera o rei, o primeiro sangue ele julga, o dele também",
     "uses_knowledge": [
-      "K1096",
-      "K1100",
-      "K0628",
-      "K0631",
-      "K0689",
-      "K0672",
-      "K0874",
-      "K0884",
-      "K0891",
-      "K0855",
-      "K0798",
-      "K1159",
-      "K1184",
-      "K0154",
-      "K0137",
-      "K0001"
+      "K1226"
     ]
   },
   "static_decisions": 0,
@@ -95,7 +66,21 @@
       "from_knowledge": [
         "K0191"
       ]
+    },
+    {
+      "day": 162012,
+      "text": "Ele não selou nada e deixou o Gustav comigo. Segura o trono. O que eu temo agora não é que ele não aguente; é o dia em que ele não deixar nada comigo.",
+      "from_knowledge": [
+        "K1216",
+        "K1226"
+      ]
     }
   ],
-  "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel"
+  "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel",
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "um filho mais forte que o trono",
+    "turn": "T000198",
+    "day": 162012
+  }
 }

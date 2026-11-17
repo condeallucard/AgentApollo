@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "A cama do príncipe herdeiro, a qualquer custo",
+      "text": "A cama do Don, a qualquer custo",
       "priority": 5,
       "status": "active"
     },
@@ -15,19 +15,19 @@
     },
     {
       "id": "G3",
-      "text": "Ser criada da Ala do Herdeiro e leal ao príncipe",
+      "text": "Ser criada da Ala do Herdeiro e leal ao Don",
       "priority": 4,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "ouvir o sul antes de qualquer uma",
-    "contar ao príncipe o que a rainha perguntou dela"
+    "contar ao Don o que a rainha perguntou dela",
+    "dizer a ele, sem a Mila no meio, o que a tia ainda quer dela"
   ],
-  "mood": "de volta à ala cedo, com a pergunta do príncipe respondida; quer que ele saiba que ela não volta ao anzol",
+  "mood": "de volta à ala cedo, com a pergunta do Don respondida; quer que ele saiba que ela não volta ao anzol",
   "trajectory": {
-    "procura": "o príncipe de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
+    "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },

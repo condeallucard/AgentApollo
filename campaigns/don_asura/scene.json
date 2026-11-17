@@ -1,33 +1,30 @@
 {
   "location": "loc_palacio_de_prata",
-  "time_label": "manhã do dia 13",
+  "time_label": "tarde do dia 13",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_veldora",
-    "npc_rei_aldric",
-    "npc_darius_purplebull",
-    "npc_lorde_bruno"
+    "npc_veldora"
   ],
-  "situation": "Manhã do dia 13, na sala do conselho do palácio de prata: o herdeiro à direita do rei, a cadeira do Gustav vazia; o secretário leu o Édito da Mão Direita e o rei empurrou pela mesa o sinete gêmeo do dele; passou a palavra ao herdeiro diante das casas e espera. Na Ala, a Mila já tem a resposta da Vivienne. Depois do conselho, o gabinete: o Gustav e o bispo",
+  "situation": "Tarde do dia 13 da primavera, na antecâmara da ala do rei. O Erik jura amanhã no conselho, diante das casas. Esta noite a guarda leva a espada do Gustav",
   "recent": [
-    "O Don diz à Flora que ela pediu primeiro e vai ter o que pediu, olhando-a com fome; diz à Nora que espere a vez olhando, livre para tomar iniciativa. O jogador escolhe o corte para o depois",
-    "O Don vai à cozinha da ala antes do sino da ceia e come ali, na mesa da Dora",
-    "A noite passa até a manhã do dia 13: o Don dorme na Ala do Herdeiro; o secretário leva ao rei o recado barrado da Cassandra e a carta aberta do Gustav; o bispo responde ao padre Otto",
-    "Manhã do dia 13: o rei Aldric decide sobre a tentativa da Cassandra, a carta aberta do Gustav e a oferta do padre Otto, e manda um pajem pedir ao herdeiro o conselho e a audiência",
-    "O Don manda a Mila perguntar à Vivienne o que a Cassandra ainda quer dela e contar depois; responde ao pajem que vai, à direita no conselho e depois no gabinete; e vai ao conselho"
+    "Revisão do mundo a pedido do jogador: objetivos, trajetórias e reflexões dos NPCs e o relógio da Redbat acertados pelo que aconteceu até o dia 13, cada um pelo que sabe",
+    "Correção do T000199: o relógio da Redbat é o do mapa político; sai a cópia gravada na ficha da facção",
+    "Revisão de todos os NPCs a pedido do jogador: onde a ficha dizia o príncipe e era o PC, agora diz o Don; NPCs sem vida própria ganham objetivo; humores, intenções e o gancho da sucessão que tinham passado são atualizados",
+    "O Don marca o juramento do Erik no conselho de amanhã; o Erik sai correndo para contar à guarda Bluewolf",
+    "Revisão do fechamento: reflexões de quem soube de evento grande, objetivo para a Greta e o Gerd, e o amanhã da Nora tirado"
   ],
-  "last_image": "A Mila guarda a resposta inteira para quando ele voltar.",
+  "last_image": "🌍 Revisão do fechamento (OOC, sem tempo passado): ganharam reflexão Kurt, Cordelia, Darius, Bruno, Grande Sábio, Veldora e o bispo, cada um pelo que viu. A Greta e o Gerd ganharam objetivo, e a Nora deixou de esperar um \"amanhã\" que já passou.",
   "pending_menu": {
     "options": [
-      "— Aceito, meu pai. Sem preço e sem pedido, como o senhor disse.",
-      "Pôr o sinete no dedo e, ali mesmo, diante das casas, selar a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.",
-      "Perguntar ao Lorde Bruno, diante da mesa, quanto vale hoje um voto vendido à casa Redbat, agora que o não da cadeira à direita só o rei desfaz.",
-      "Guardar o sinete sem uma palavra, inclinar a cabeça ao pai e esperar o fim do conselho para ir ao gabinete."
+      "Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne"
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000195"
+    "served_turn": "T000205"
   },
   "pending_question": null,
-  "updated_turn": "T000195"
+  "updated_turn": "T000205"
 }

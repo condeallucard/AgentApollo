@@ -1,0 +1,850 @@
+{
+  "turn": "T000202",
+  "session": "S0003",
+  "base_revision": 195,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 910
+  },
+  "player_input": "OOC (autor, pop-up 17/11): bolsa fica e a carcaça do Dragão Vermelho ancião ganha preço; vínculos pelo que houve em cena (Mila 3, Clara 2, Greta 2, Dora 2); Veldora 5, Darius 1 e arestas dos seis que conheceram o Don; teia da Ala, desejo novo da Cordelia e teia da corte",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon aprovado pelo autor: a carcaça do Dragão Vermelho ancião ganha preço, os vínculos com o Don sobem até o que a história mostrou, ganham aresta os que o conheceram em cena, e nascem a teia da Ala do Herdeiro e a da corte; o desejo da Cordelia diz o que ela descobriu"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: retcon do GM com a aprovação do autor em pop-up (17/11). A bolsa fica em 3.912.000 cobres.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_dragao_vermelho].value_copper",
+      "value": 9000000,
+      "reason": "retcon: preço de leilão 6 a 12 milhões, acima do King Dragon (2 a 5, palpite do Gerd no T000183); meio da faixa"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 2,
+        "why": "revisão: devotada, o beijo, as chaves e dez cenas com ele"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 1,
+        "why": "revisão: a noite da vela no quarto dele"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_greta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 1,
+        "why": "revisão: a noite na Ala, pedida por ela"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 1,
+        "why": "revisão: a cozinha de madrugada e o fogo aceso para ele"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 5,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 3,
+        "why": "revisão: irmão de nome, Tempest dividido; casa e família"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000202",
+        "change": 1,
+        "why": "revisão: o presente aceito sem preço e o voto com ele no conselho"
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_kurt.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que o herdeiro o deixe longe do Gustav",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: disse tudo diante dele no gabinete"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lorde_bruno.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "cold",
+        "romance": false,
+        "wants": "Que o herdeiro não saiba o que ele vendeu",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: perguntado diante do rei no conselho do dia 11"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_gerd.json",
+      "value": {
+        "from": "npc_gerd",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o único Rank S pegue os pedidos pela filial de Ars",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: pagou o pedido S e ofereceu o leilão"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_edda.json",
+      "value": {
+        "from": "npc_edda",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Não ser mandada de volta à copa por ter falado com ele",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: falou com ele no primeiro dia"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_hilda.json",
+      "value": {
+        "from": "npc_hilda",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que a palavra dele não custe o pão de nenhuma das suas",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: viu-o no primeiro dia"
+              }
+            ]
+          },
+          {
+            "to": "npc_edda",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que a boca da Edda não custe o pão dela",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: segura as mais novas pelo avental"
+              }
+            ]
+          },
+          {
+            "to": "npc_nessa",
+            "bond": 2,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o botão da Nessa não custe o pão dela",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: segura as mais novas pelo avental"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_nessa.json",
+      "value": {
+        "from": "npc_nessa",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Ser olhada por ele de novo, sem pedido de desculpa",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000202",
+                "change": 0,
+                "why": "revisão: o corredor combinado no primeiro dia"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_clara",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que cumpra o serviço da ala como ela manda",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_dora",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que cumpra o serviço da ala como ela manda",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_flora",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que cumpra o serviço da ala como ela manda",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_nora",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que cumpra o serviço da ala como ela manda",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ingrid",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Que cumpra o serviço da ala como ela manda",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_mila",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a governanta da Ala do Herdeiro"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_vivienne_redbat",
+        "bond": 0,
+        "attitude": "cold",
+        "romance": false,
+        "wants": "A Redbat longe da porta do quarto dele até provar que largou a tia",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: barrou a Vivienne na porta do quarto (T000193)"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_clara",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Não perder a vez com o Don para ela",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_dora",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Não perder a vez com o Don para ela",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_ingrid",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Não perder a vez com o Don para ela",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_vivienne_redbat",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Não perder a vez com o Don para ela",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: a ficha da Nora evita perder a vez para as outras"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_bispo_anselm",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "A Igreja segurando o altar e longe do julgamento da Voz",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: o que a história mostrou"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_rei_aldric",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "A Igreja ao lado da Coroa, sem ser mão dela",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: o que a história mostrou"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_darius_purplebull",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "O caixa em ordem e o voto sem preço",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: o que a história mostrou"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_rei_aldric",
+        "bond": 1,
+        "attitude": "friendly",
+        "romance": false,
+        "wants": "Do pai, o caixa; o rei jovem que lhe deva tudo é o filho",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: o que a história mostrou"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_lorde_bruno",
+        "bond": 1,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "A boca dele no conselho, e o que ele ouvir",
+        "wound": "",
+        "last_scene": null,
+        "history": [
+          {
+            "turn": "T000202",
+            "change": 0,
+            "why": "revisão: o que a história mostrou"
+          }
+        ]
+      },
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.wants",
+      "value": "Por ela mesma: voltar à Ala com a harpa e ser conduzida pelo Don; por ordem do pai, o casamento",
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Marcar o juramento do Erik no conselho de amanhã, diante das casas",
+      "Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão do mundo (OOC, retcon aprovado): a carcaça do Dragão Vermelho ancião, guardada no Estômago, passa a valer 9 milhões de cobres em leilão. Os vínculos com o Don sobem: Mila 3, Clara, Greta e Dora 2, Veldora 5 e Darius 1. Kurt, Bruno, Gerd, Edda, Hilda e Nessa ganham aresta com o Don. Nascem a teia da Ala do Herdeiro e a da corte. A Cordelia já sabe o que quer.\n\n1. Marcar o juramento do Erik no conselho de amanhã, diante das casas.\n2. Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data.\n3. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "revision_after": 196,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 910,
+    "label": "K450 Primavera 13, 15:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:05:43+00:00",
+  "seal": "70fa6568b44760d5d4bfb43a42e15419dfb69c56c603cf51ba8a1317e81181b6"
+}

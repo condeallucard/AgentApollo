@@ -309,7 +309,16 @@
       "hostile_to": null,
       "cause": null,
       "creature_rank": null,
-      "domain": null
+      "domain": null,
+      "amended": [
+        {
+          "turn": "T000203",
+          "field": "feat",
+          "old": null,
+          "reason": "retcon: a pergunta ao Bruno no conselho não é feito público (autor, 17/11)"
+        }
+      ],
+      "feat": false
     },
     {
       "type": "training",
@@ -2202,6 +2211,202 @@
       "turn": "T000195",
       "day": 162012,
       "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, o herdeiro aceita o sinete gêmeo do rei diante das casas, sem preço e sem pedido. A pedido do rei, conta às casas que o King Dragon caiu ontem de manhã no vale do olival, em Kikka, ao pé da Cordilheira do Rei Dragão, que a aldeia já tinha fugido e ninguém de lá morreu, e que ele jogou duas lanças de relâmpago: a primeira o dragão esquivou, a segunda entrou nas costas dele no ar. Não diz mais nada da luta. Diz que o couro, o osso e a escama são da Coroa, que quem quiser compra do rei e não dele, e que o favor de Kikka, vassalo do Rei Dragão, está escrito com o sinete do pai. O Darius pede para a casa Purplebull ser a primeira da fila; o rei diz que o Rei Dragão já tem a carta e encerra o conselho; o arauto lê o édito nos pátios ao sino",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro aceitou o sinete da Mão Direita sem preço diante das casas, contou a queda do King Dragon de Kikka em duas lanças de relâmpago e disse que a escama e o osso do dragão se compram da Coroa, não dele",
+      "importance": 6,
+      "id": "E000331",
+      "turn": "T000196",
+      "day": 162012,
+      "minute": 550,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, depois do conselho, o rei diz ao herdeiro que ele não selou nada; o Don responde que a decisão do Gustav e da Consorte é do rei, não dele. O rei diz bom e que ele fique, que o Gustav vem à tarde; passa a manhã lendo, assinando e selando papéis de outros assuntos e come pouco ao meio-dia sem perguntar nada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000332",
+      "turn": "T000197",
+      "day": 162012,
+      "minute": 880,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Pátio do Poço, no meio da manhã, um cavaleiro Bluewolf chega da estrada com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. O Erik lê duas vezes, ri alto e vai à antecâmara da ala do rei esperar o primo",
+      "witnesses": [],
+      "actors": [
+        "npc_erik_bluewolf",
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0018",
+      "importance": 4,
+      "id": "E000333",
+      "turn": "T000197",
+      "day": 162012,
+      "minute": 880,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Erik espera na ponta do banco da antecâmara da ala do rei, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar; o Grande Sábio informa o Don de que ele está ali desde o meio da manhã",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "id": "E000334",
+      "turn": "T000197",
+      "day": 162012,
+      "minute": 880,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na audiência da tarde no gabinete, com o bispo Anselm e o herdeiro presentes, o rei diz ao Gustav que ele pode ser ouvido diante das casas, mas que as casas ouvem também a gaveta: a confissão do padre Otto, assinada por ele e pelo bispo, e o Kurt, que diz quem mandou a carroça buscar o padre. O Gustav pergunta e se não pedir; o rei diz que a gaveta fica fechada com ele. O bispo diz que a Igreja já escreveu ao Templo que o chamado foi comprado, sem o nome de quem comprou, por enquanto. O Gustav retira o pedido, pergunta pela cadeira e o rei diz que ela volta quando ele disser. Na porta, o Gustav diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo. O rei guarda a chave da gaveta no manto, o bispo sai e o rei dá ao herdeiro o resto da tarde",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0032",
+      "importance": 7,
+      "id": "E000335",
+      "turn": "T000197",
+      "day": 162012,
+      "minute": 880,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós com o rei, o herdeiro diz que não aceita mais: é a terceira ameaça do Gustav diante de outros, daqui para frente é por conta e risco dele, e se ninguém o ensina quem vai ensinar é ele. O rei diz que ouviu; que o Gustav está há quatro dias na ala sem sair, sem cadeira, com a mãe sem recado e a Igreja sabendo do chamado comprado; que castigá-lo diante das casas dá à Redbat o mártir que ela procura. Manda o secretário escrever a frase da porta, palavra por palavra, com a hora e quem ouviu, sela e põe na gaveta: três papéis. Manda dizer ao capitão que esta noite a espada do Gustav sai da ala e fica com a guarda, e que ele não entra na audiência do salão do trono, debaixo da cabeça do dragão. Ao herdeiro diz que ensinar não é bater primeiro: o que o Gustav disser na frente dele, ele responde ali, diante de quem ouviu, e o rei não corrige; se o Gustav levantar a mão, ou mandar outro levantar, não espere pelo rei; o primeiro sangue o rei julga, o dele também. E manda o filho sair: o Erik espera desde a manhã",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000336",
+      "turn": "T000198",
+      "day": 162012,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na antecâmara da ala do rei, o Erik se levanta de um salto; conta que o Gustav passou por ali rindo, com os dois guardas no braço; dá ao primo a carta do Lorde Roland: que jure diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. Diz que o cavaleiro que a trouxe desceu pela estrada do norte e viu carroças de famílias descendo para Ars com fome depois do inverno, e que uma mulher lhe pediu pão no estribo com o filho no colo. Diz que o pai disse sim e que jura quando o primo disser o dia, diante da corte inteira, e espera",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000337",
+      "turn": "T000198",
+      "day": 162012,
+      "minute": 910,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na antecâmara da ala do rei, o Don pega a carta do Lorde Roland e diz ao Erik que o juramento é no conselho de amanhã, diante das casas. O Erik ri alto, diz que estará lá antes do sino, de joelho diante das casas, e que o que jurar cumpre; faz a reverência de cavaleiro e sai para contar à guarda Bluewolf",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000338",
+      "turn": "T000204",
+      "day": 162012,
+      "minute": 915,
       "offscreen": false,
       "faction": null,
       "hostile_to": null,

@@ -1,11 +1,17 @@
 {
   "npc": "npc_gerd",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [
-    "pagar o pedido S na hora e escrever à sede que a filial de Ars o fechou",
-    "fazer em Ars o leilão da carcaça do King Dragon, pelo dízimo da guilda",
-    "que o Rank S pegue os próximos pedidos por Ars"
+    "que o Rank S pegue os próximos pedidos por Ars",
+    "o próximo dragão leiloado pela filial, já que o King Dragon foi direto para a Coroa"
   ],
   "mood": "a cabeça já no leilão; quer o dragão passando pela filial dele",
   "next_initiative": null,

@@ -1,0 +1,246 @@
+{
+  "turn": "T000205",
+  "session": "S0003",
+  "base_revision": 198,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 915
+  },
+  "player_input": "OOC: revisão do fechamento pelo pente fino do retomar",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão do fechamento: reflexões de quem soube de evento grande, objetivo para a Greta e o Gerd, e o amanhã da Nora tirado"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do GM pelo pente fino do retomar. A Mira fica: ela ainda não sabe que o Don existe, e uma aresta daria a ela um conhecimento que não tem.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_kurt.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "Eu disse o nome do Príncipe Gustav na frente do rei e do herdeiro. Agora não tem volta: ou a Coroa me guarda, ou ninguém guarda.",
+        "from_knowledge": [
+          "K0847"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162012,
+          "text": "Toquei para ele como toco sozinha, e ele perguntou o que eu queria. Ninguém nunca tinha perguntado.",
+          "from_knowledge": [
+            "K0865"
+          ]
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162012,
+          "text": "O rei deu ao filho o sinete gêmeo e o veto. Quem quer um rei jovem que lhe deva tudo tem de pagar ao filho agora, não ao pai.",
+          "from_knowledge": [
+            "K1201"
+          ]
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "Ele me perguntou na frente do rei para quem eu mandava recado, e agora tem o veto. Ele sabe, ou vai saber.",
+        "from_knowledge": [
+          "K0893",
+          "K1202"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "Análise: o Don declarou que responde ao Gustav. O rei liberou a palavra diante de quem ouviu, e a mão se o Gustav levantar a dele.",
+        "from_knowledge": [
+          "K1229"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162012,
+          "text": "Ha! O irmão vai ensinar o pirralho. Eu, o grande Veldora, quero ver isso nem que seja de dentro do selo.",
+          "from_knowledge": [
+            "K1230"
+          ]
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "O rei não abriu a gaveta, e o príncipe ameaçou o irmão diante da Igreja. Quando o Templo perguntar o nome, eu já sei qual é.",
+        "from_knowledge": [
+          "K1228"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Voltar à Ala por conta própria, sem o pai, pela noite com o Don, pedida por ela e não mandada",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerd.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerd.json",
+      "path": "intentions",
+      "value": [
+        "que o Rank S pegue os próximos pedidos por Ars",
+        "o próximo dragão leiloado pela filial, já que o King Dragon foi direto para a Coroa"
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "mood",
+      "value": "olhou, tomou a vez dela e o vestiu; da próxima vez quem chama é ela",
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "intentions",
+      "value": [
+        "a água quente quando ela chamar",
+        "quem chama é ela"
+      ],
+      "reason": "revisão do fechamento (sessão S0003, dia 13)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão do fechamento (OOC, sem tempo passado): ganharam reflexão Kurt, Cordelia, Darius, Bruno, Grande Sábio, Veldora e o bispo, cada um pelo que viu. A Greta e o Gerd ganharam objetivo, e a Nora deixou de esperar um \"amanhã\" que já passou.\n\n1. Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento.\n2. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n3. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_edda age fora de cena — lance: avança o próprio plano: Não ser mandada de volta para a copa por ter falado com o Don (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser posta para fora do palácio, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: uma palavra que custe o pão de outra, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13"
+    ],
+    "events": []
+  },
+  "revision_after": 199,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 915,
+    "label": "K450 Primavera 13, 15:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:24:31+00:00",
+  "seal": "caa619e4037d929d08b8842edc50be6d3dcc1f456e2736e6c5ad0f810fa090d7"
+}

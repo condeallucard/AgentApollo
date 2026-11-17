@@ -16,27 +16,36 @@
   ],
   "plan": null,
   "intentions": [
-    "voltar ao gabinete depois do conselho para ouvir o Gustav",
-    "o altar do Portão Velho espera a palavra do rei"
+    "o altar do Portão Velho espera a palavra do rei",
+    "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer",
+    "ver o herdeiro de perto antes de responder sobre a Voz"
   ],
-  "mood": "o rei recusou o padre diante das casas e o chamou à audiência: a Igreja está na sala do rei sem ser mão de ninguém",
+  "mood": "viu o Gustav retirar o pedido e ameaçar o irmão na porta; a Igreja esteve na sala do rei sem ser mão de ninguém",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000194",
-    "decision": "Aceita segurar o altar do Portão Velho até a palavra do rei, dizendo que a paciência é da Igreja e não ordem da Coroa, e volta depois do conselho para ouvir o Gustav.",
+    "turn": "T000197",
+    "decision": "Diz ao Gustav que a Igreja já escreveu ao Templo que o chamado de Ars foi comprado, sem o nome de quem comprou, por enquanto; ao fim, diz ao rei que a paciência é da Igreja, inclina a cabeça ao herdeiro como ao rei e sai",
     "uses_knowledge": [
-      "K1160"
+      "K1185"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162012,
+      "text": "O rei não abriu a gaveta, e o príncipe ameaçou o irmão diante da Igreja. Quando o Templo perguntar o nome, eu já sei qual é.",
+      "from_knowledge": [
+        "K1228"
+      ]
+    }
+  ],
   "trajectory": {
     "procura": "a resposta sobre a Voz dada em Ars, por ele",
     "evita": "virar a mão de uma casa contra a Coroa, ou que o Templo decida por cima dele",
     "oferece": "a palavra da Igreja de Ars: santo ou heresia"
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000194",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000197",
   "wants_checked": 162012
 }

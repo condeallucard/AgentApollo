@@ -21,10 +21,10 @@
       "a voz sai curta e um pouco rouca, e de perto se sente cheiro de couro de cela e de sabão de cinza"
     ],
     "outfit": "vestido de viagem de lã cor de aveia, gola fechada, capa curta marrom, botas de montar",
-    "personality": "Direta e orgulhosa, sem jeito de corte; veio porque ouviu que o príncipe recusou uma noiva mandada pelo pai, e não aceita ser mandada do mesmo jeito",
-    "voice": "Clara e seca, sem rodeio; trata o príncipe de senhor e não adoça o pedido",
+    "personality": "Direta e orgulhosa, sem jeito de corte; veio porque ouviu que o Don recusou uma noiva mandada pelo pai, e não aceita ser mandada do mesmo jeito",
+    "voice": "Clara e seca, sem rodeio; trata o Don de senhor e não adoça o pedido",
     "background": "Filha do cavaleiro Tomas, que tem uma casa na cidade e terras pequenas fora do muro. Ouviu na copa e na rua o que aconteceu no baile com a filha do chanceler. Veio sozinha à ala, sem o pai.",
-    "wants": "Falar com o príncipe por conta própria, sem ser enviada como a filha do chanceler",
+    "wants": "Falar com o Don por conta própria, sem ser enviada como a filha do chanceler",
     "wound": "O pai já ofereceu a mão dela duas vezes a homens que ela não escolheu; as duas caíram, e a casa ficou com o nome de quem não consegue casar a filha",
     "topics": [
       "a casa do pai",
@@ -49,7 +49,8 @@
     "temperament": "carinhosa",
     "guard": "nenhuma",
     "desire_line": "Quando quer alguém, a mão cuida: ajeita a roupa, demora o toque, beija devagar e pede o carinho de volta. Com quem não quer, a voz fica curta e a mão não sai do próprio colo.",
-    "intimate": "Pede o que quer em voz rouca e sem vergonha, guia com a mão no cabelo; ri curto quando se atrapalha e não deixa o riso virar desculpa. Quer ser cuidada devagar antes de cuidar."
+    "intimate": "Pede o que quer em voz rouca e sem vergonha, guia com a mão no cabelo; ri curto quando se atrapalha e não deixa o riso virar desculpa. Quer ser cuidada devagar antes de cuidar.",
+    "unique": "Usa botas de montaria por baixo do vestido de corte, e ninguém na corte a convence a trocar"
   },
   "stats": {
     "attributes": {

@@ -27,7 +27,7 @@
     "personality": "Prático, direto e avaro com o tempo dos outros; ex-aventureiro de rank A que virou o homem dos papéis; sabe que cliente raro se segura com o pedido mais caro, não com elogio",
     "voice": "Grossa e sem pressa, de quem lê em voz alta há trinta anos; diz o número antes do resto",
     "background": "Aventureiro de rank A por dezoito anos, espadachim do Deus-Norte de escola; depois do joelho, mestre da filial da Guilda de Aventureiros de Ars há catorze anos",
-    "wants": "Que o único Rank S do mundo pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o príncipe e a neutralidade",
+    "wants": "Que o único Rank S do mundo pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade",
     "wound": "O joelho que tirou dele a estrada",
     "topics": [
       "o rol de pedidos da sede",
@@ -73,7 +73,33 @@
       "rank": "avancado"
     },
     "touki": null,
-    "techniques": [],
+    "techniques": [
+      {
+        "name": "Roubo de Ritmo",
+        "rank": "avancado",
+        "effect": "finta composta; próximo ataque com vantagem dupla",
+        "mechanics": {
+          "advantage": {
+            "when": "ataque logo depois de uma finta que o alvo comprou",
+            "counter": "não reagir à finta: quem só defende ou lê a mana",
+            "dice": 3
+          }
+        },
+        "source": "treino:espada"
+      },
+      {
+        "name": "Arsenal do Mundo",
+        "rank": "avancado",
+        "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+        "mechanics": {
+          "advantage": {
+            "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+            "counter": "terreno limpo, ou alvo que já viu o truque"
+          }
+        },
+        "source": "treino:espada"
+      }
+    ],
     "traits": [],
     "languages": [
       "lingua_humana"

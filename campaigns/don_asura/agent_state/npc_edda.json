@@ -1,9 +1,16 @@
 {
   "npc": "npc_edda",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Não ser mandada de volta para a copa por ter falado com o Don",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [],
-  "mood": "alegre, arrependida no meio da frase",
+  "mood": "no serviço da rouparia; ainda com medo de ter falado demais com o Don no primeiro dia",
   "next_initiative": null,
   "last_decision": {
     "turn": "T000016",

@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "O príncipe na cama dela",
+      "text": "O Don na cama dela",
       "priority": 5,
       "status": "done"
     },
@@ -12,16 +12,21 @@
       "text": "Ficar na casa dele",
       "priority": 4,
       "status": "done"
+    },
+    {
+      "id": "G3",
+      "text": "O Don de novo, na porta dela ou na dele, quando ela decidir, sem esperar ser chamada",
+      "priority": 4,
+      "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "a própria porta, esta noite",
-    "a casa dele na volta do sul, sem título"
+    "ir até o Don quando ela decidir, e dizer antes o que vai fazer"
   ],
   "mood": "saiu porque a noite fechou; viu o que queria ver e a casa na volta continua dita",
   "trajectory": {
-    "procura": "o príncipe, a sós e logo: ela age primeiro e diz o que quer",
+    "procura": "o Don, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
     "oferece": "a experiência de mulher feita, sem pedir nada em troca"
   },

@@ -44,7 +44,19 @@
       "category": "pequena"
     },
     "ac": 10,
-    "physical_milestones": 0
+    "physical_milestones": 0,
+    "casual_feats": {
+      "INT": [
+        "Transcreve em segundos, palavra por palavra, uma conversa inteira que o Don ouviu através de duas paredes",
+        "Guarda uma noite inteira de conversa, frase por frase e com o batimento de quem falou em cada uma, pronta para testemunho",
+        "Lê cinco fontes de mana pela porta fechada e diz o tamanho de cada uma antes de a porta abrir"
+      ],
+      "CON": [
+        "Segura o pensamento mil vezes mais rápido a luta inteira sem perder um fio da mana do Don",
+        "Ancora o Movimento Espacial na mana de outra pessoa e põe o Don ao lado dela num estalo, sem errar um palmo",
+        "Corta o canto de um feitiço alheio no meio da sílaba, sem o mago saber o que o calou"
+      ]
+    }
   },
   "abilities": {
     "disciplines": {},

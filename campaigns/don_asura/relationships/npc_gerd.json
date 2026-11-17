@@ -1,0 +1,21 @@
+{
+  "from": "npc_gerd",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o único Rank S pegue os pedidos pela filial de Ars",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: pagou o pedido S e ofereceu o leilão"
+        }
+      ]
+    }
+  ]
+}

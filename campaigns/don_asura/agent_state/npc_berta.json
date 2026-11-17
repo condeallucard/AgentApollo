@@ -3,7 +3,7 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Ser mandada pelo príncipe, só por ele",
+      "text": "Ser mandada pelo Don, só por ele",
       "priority": 5,
       "status": "active"
     },
@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "cuidar da ala da rainha amanhã cedo",
+    "cuidar da ala da rainha até o Don a chamar",
     "esperar a primeira ordem dele"
   ],
-  "mood": "cumpriu a ordem da rainha; o príncipe ficou",
+  "mood": "cumpriu a ordem da rainha; o Don ficou",
   "trajectory": {
     "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
     "evita": "que as criadas a vejam fraca",

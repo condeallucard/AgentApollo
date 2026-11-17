@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que a palavra se cumpra se o pai mandar a mão dela",
@@ -54,6 +54,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: sem contato desde que ela foi para casa com o guarda"
+        },
+        {
+          "turn": "T000202",
+          "change": 1,
+          "why": "revisão: a noite na Ala, pedida por ela"
         }
       ],
       "intimate": [

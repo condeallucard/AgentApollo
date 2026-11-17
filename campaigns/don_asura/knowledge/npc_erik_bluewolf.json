@@ -430,6 +430,103 @@
         "day": 162011,
         "turn": "T000174"
       }
+    },
+    {
+      "belief": "No Pátio do Poço, no meio da manhã, um cavaleiro Bluewolf chega da estrada com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. O Erik lê duas vezes, ri alto e vai à antecâmara da ala do rei esperar o primo",
+      "about": [
+        "npc_erik_bluewolf",
+        "npc_roland_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000333",
+      "confidence": "high",
+      "id": "K1217",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "O Erik espera na ponta do banco da antecâmara da ala do rei, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar; o Grande Sábio informa o Don de que ele está ali desde o meio da manhã",
+      "about": [
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000334",
+      "confidence": "high",
+      "id": "K1222",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Na antecâmara da ala do rei, o Erik se levanta de um salto; conta que o Gustav passou por ali rindo, com os dois guardas no braço; dá ao primo a carta do Lorde Roland: que jure diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. Diz que o cavaleiro que a trouxe desceu pela estrada do norte e viu carroças de famílias descendo para Ars com fome depois do inverno, e que uma mulher lhe pediu pão no estribo com o filho no colo. Diz que o pai disse sim e que jura quando o primo disser o dia, diante da corte inteira, e espera",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000337",
+      "confidence": "high",
+      "id": "K1236",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "O cavaleiro que trouxe a carta viu, na estrada do norte, carroças de famílias descendo para Ars com fome depois do inverno; uma mulher pediu pão a ele no estribo com o filho no colo",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:cavaleiro_bluewolf",
+      "id": "K1237",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Na antecâmara da ala do rei, o Don pega a carta do Lorde Roland e diz ao Erik que o juramento é no conselho de amanhã, diante das casas. O Erik ri alto, diz que estará lá antes do sino, de joelho diante das casas, e que o que jurar cumpre; faz a reverência de cavaleiro e sai para contar à guarda Bluewolf",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1243",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000204"
+      }
     }
   ]
 }

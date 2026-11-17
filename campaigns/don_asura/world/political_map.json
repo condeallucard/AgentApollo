@@ -69,10 +69,10 @@
       "clock": {
         "name": "Derrubar o herdeiro",
         "segments": 6,
-        "filled": 4,
+        "filled": 3,
         "cadence_days": 5,
         "next_tick_day": 162015,
-        "on_complete": "se ninguém impedir: um escândalo ou um atentado tira o herdeiro da linha antes do verão, e Gustav é apresentado no lugar dele"
+        "on_complete": "se ninguém impedir: uma mão de fora do palácio, paga pela casa Redbat, tenta matar o herdeiro antes do verão, e o Gustav, limpo na ala, é apresentado no lugar dele"
       }
     },
     {

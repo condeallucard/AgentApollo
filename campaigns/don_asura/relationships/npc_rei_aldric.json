@@ -158,6 +158,38 @@
       "bond": 0,
       "attitude": "cold",
       "wants": "a confissão escrita guardada; a boca dele nunca comprada de novo"
+    },
+    {
+      "to": "npc_bispo_anselm",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "A Igreja segurando o altar e longe do julgamento da Voz",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: o que a história mostrou"
+        }
+      ]
+    },
+    {
+      "to": "npc_darius_purplebull",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "O caixa em ordem e o voto sem preço",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: o que a história mostrou"
+        }
+      ]
     }
   ]
 }

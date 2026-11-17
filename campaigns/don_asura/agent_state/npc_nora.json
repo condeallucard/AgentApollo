@@ -3,25 +3,25 @@
   "goals": [
     {
       "id": "G1",
-      "text": "O príncipe no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
+      "text": "O Don no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
       "priority": 5,
       "status": "done"
     },
     {
       "id": "G2",
-      "text": "O príncipe no banho com ela de novo, e desta vez quem chama é ela",
+      "text": "O Don no banho com ela de novo, e desta vez quem chama é ela",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "a água quente amanhã",
+    "a água quente quando ela chamar",
     "quem chama é ela"
   ],
-  "mood": "olhou, tomou a vez dela e o vestiu; amanhã quem chama é ela",
+  "mood": "olhou, tomou a vez dela e o vestiu; da próxima vez quem chama é ela",
   "trajectory": {
-    "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
+    "procura": "o Don no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
     "oferece": "o banho, a roupa de cama e as fofocas da casa"
   },

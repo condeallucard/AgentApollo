@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Chamá-lo quando quiser, e tê-lo de novo na cozinha se ele ficar.",
@@ -28,12 +28,40 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "veio à cozinha antes do sino e comeu com vontade da mão dela: o que ela admira; o vínculo espera a madrugada"
+        },
+        {
+          "turn": "T000196",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o pão da manhã foi aceito como sempre; nada novo entre os dois desde então"
+        },
+        {
+          "turn": "T000202",
+          "change": 1,
+          "why": "revisão: a cozinha de madrugada e o fogo aceso para ele"
         }
       ],
       "intimate": [
         {
           "turn": "T000053",
           "line": "Na cozinha dela, com o Don no colo, gosta de mandar: limpa o canto da boca dele com o polegar, ri no pescoço dele e decide quando o nó do avental abre (K0283, K0292)"
+        }
+      ]
+    },
+    {
+      "to": "npc_mila",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "O serviço que a Mila manda, e a vez dela com o Don",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: a governanta da Ala do Herdeiro"
         }
       ]
     }

@@ -17,32 +17,35 @@
   "plan": null,
   "intentions": [
     "a filha de volta à Ala do Herdeiro",
-    "medir quanto vale, hoje, estar perto da Redbat",
-    "votar com quem ganhar, sem dizer não hoje"
+    "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra",
+    "a primeira escama do dragão pela chancelaria"
   ],
-  "mood": "satisfeito com a filha e inquieto com a cadeira vazia: o vento mudou e ele quer estar do lado certo",
+  "mood": "encantado: o Don aceitou o presente sem perguntar o preço e encheu o caixa da Coroa; quer a primeira escama e a filha de volta à Ala",
   "trajectory": {
-    "procura": "comprar o príncipe com ouro, poder e mulheres, a começar pela filha",
+    "procura": "comprar o Don com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000195",
+  "last_appearance_turn": "T000196",
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Ouve o édito com as mãos cheias de anéis cruzadas na barriga e é o primeiro a inclinar a cabeça para o herdeiro: diz, melado, que a chancelaria cumpre o que o sinete de Sua Alteza selar, como cumpre o de Sua Majestade",
+    "turn": "T000196",
+    "decision": "Abre as mãos para a mesa e pede, melado, que a casa Purplebull seja a primeira da fila da escama de dragão vendida pela Coroa; inclina a cabeça ao herdeiro como ao rei e sai calculando nos dedos",
     "uses_knowledge": [
       "K0892"
     ]
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "next_initiative": {
     "day": 162013
   },
-  "stance_vs_pc": {
-    "line": "nao_suporta",
-    "text": "quem mexe no que funciona",
-    "turn": "T000028",
-    "day": 162000
-  }
+  "reflections": [
+    {
+      "day": 162012,
+      "text": "O rei deu ao filho o sinete gêmeo e o veto. Quem quer um rei jovem que lhe deva tudo tem de pagar ao filho agora, não ao pai.",
+      "from_knowledge": [
+        "K1201"
+      ]
+    }
+  ]
 }

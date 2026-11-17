@@ -19,25 +19,34 @@
     "não dizer nada no almoço do rei",
     "achar outro jeito de chegar à Consorte depois"
   ],
-  "mood": "o sinete do herdeiro vale o do rei e a cadeira do Gustav está vazia; o ouro da Consorte não compra mais o voto que decide",
+  "mood": "o herdeiro não precisou dizer nada da luta para a mesa entender; quer sair da sala antes que a cadeira à direita fale com ele",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Diz que é sábia decisão de Sua Majestade, e a voz afina no meio da frase; não olha o sinete na mesa, olha a cadeira vazia do Gustav",
+    "turn": "T000196",
+    "decision": "Engole em seco durante o relato, se levanta depressa demais no fim do conselho, olha a cadeira vazia do Gustav pela terceira vez e depois a porta",
     "uses_knowledge": [
       "K0893"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162012,
+      "text": "Ele me perguntou na frente do rei para quem eu mandava recado, e agora tem o veto. Ele sabe, ou vai saber.",
+      "from_knowledge": [
+        "K0893",
+        "K1202"
+      ]
+    }
+  ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000195",
+  "last_appearance_turn": "T000196",
   "wants_checked": 162010,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pode saber o que ele vendeu",
-    "turn": "T000195",
+    "turn": "T000196",
     "day": 162012
   }
 }

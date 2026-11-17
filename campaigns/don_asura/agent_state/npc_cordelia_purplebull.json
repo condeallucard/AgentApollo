@@ -3,13 +3,19 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Cumprir a ordem do pai: a cama e o casamento com o príncipe",
+      "text": "Cumprir a ordem do pai: a cama e o casamento com o Don",
       "priority": 5,
       "status": "active"
     },
     {
       "id": "G2",
       "text": "Descobrir o que ela mesma quer",
+      "priority": 4,
+      "status": "done"
+    },
+    {
+      "id": "G3",
+      "text": "Voltar à Ala do Herdeiro por vontade dela, com a harpa, e escolher a música para o Don",
       "priority": 4,
       "status": "active"
     }
@@ -21,7 +27,7 @@
   ],
   "mood": "descobriu uma coisa que quer, e é dela; corada, sem o ensaio",
   "trajectory": {
-    "procura": "o príncipe herdeiro, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
+    "procura": "o Don, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
     "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
   },
@@ -38,5 +44,14 @@
   "last_appearance_turn": "T000153",
   "next_initiative": {
     "day": 162012
-  }
+  },
+  "reflections": [
+    {
+      "day": 162012,
+      "text": "Toquei para ele como toco sozinha, e ele perguntou o que eu queria. Ninguém nunca tinha perguntado.",
+      "from_knowledge": [
+        "K0865"
+      ]
+    }
+  ]
 }

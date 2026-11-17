@@ -1,0 +1,283 @@
+{
+  "turn": "T000199",
+  "session": "S0003",
+  "base_revision": 192,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 910
+  },
+  "player_input": "OOC: rodar o mundo — atualizar reis, rainha, casas e quem precisar pelo que aconteceu até agora (pedido do jogador)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão do mundo a pedido do jogador: objetivos, trajetórias e reflexões dos NPCs e o relógio da Redbat acertados pelo que aconteceu até o dia 13, cada um pelo que sabe"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do GM. Rei: o plano G4 se cumpriu; nasce o destino do Gustav (G5); trajetória e reflexão novas. Gustav: a prova pública morreu; procura uma saída da gaveta. Cassandra e rainha: ouvem o édito do arauto. Bispo, Darius e Vivienne: intenções que já tinham passado saem. Redbat: com a Consorte e o filho presos e a prova na gaveta, o relógio volta um segmento, e o escândalo deixa de ser a aposta: a corte não ouve escândalo contra a Mão Direita.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals[id=G4].status",
+      "value": "done",
+      "reason": "o Gustav retirou o pedido no T000197"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals",
+      "value": {
+        "id": "G5",
+        "text": "Decidir o destino do Gustav sem guerra de casas: o mosteiro, a fronteira ou um casamento longe de Ars, antes ou logo depois da coroação",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "três papéis na gaveta e a ameaça ao herdeiro diante do bispo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "plan",
+      "value": null,
+      "reason": "plano do G4 cumprido"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "a coroação do herdeiro no verão com as casas dobradas, e ver o que o sinete dele sela primeiro",
+        "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
+        "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
+      },
+      "reason": "revisão: a trajetória do dia 1 era a do pai que ainda media o filho"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "Ele não selou nada e deixou o Gustav comigo. Segura o trono. O que eu temo agora não é que ele não aguente; é o dia em que ele não deixar nada comigo.",
+        "from_knowledge": [
+          "K1216",
+          "K1226"
+        ]
+      },
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "uma saída da gaveta: a Expulsão de Milis, que quer o herege, e a casa da mãe fora do palácio, que ainda tem homens e ouro",
+        "evita": "duelar com o irmão de verdade, e abrir a boca outra vez diante do pai e do bispo",
+        "oferece": "a Igreja da Expulsão e a nobreza velha que ainda espera por ele"
+      },
+      "reason": "a prova pública morreu no T000197: ele retirou o pedido"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_gustav.json",
+      "path": "reflections",
+      "value": {
+        "day": 162012,
+        "text": "O pai escolheu na frente do bispo. Com o pai vivo e a gaveta fechada, o trono não vem por mim. Vem se o irmão cair, e não pela minha mão.",
+        "from_knowledge": [
+          "K1227"
+        ]
+      },
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=npc_rei_aldric].wants",
+      "value": "Que a gaveta fique fechada e a cadeira volte",
+      "reason": "o pai escolheu o herdeiro diante do bispo"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=npc_rei_aldric].attitude",
+      "value": "cold",
+      "reason": "humilhado no gabinete, sem cadeira, com a corda na gaveta"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "mood",
+      "value": "presa na ala com a bandeja da Coroa; o arauto leu a Mão Direita do herdeiro, e a corte não vai ouvir escândalo contra o sinete do rei",
+      "reason": "revisão: o édito do dia 13"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "mood",
+      "value": "o filho tem o sinete da Mão Direita e a Redbat está presa nas alas dela; agora é segurar a corte até o verão sem dar à Cassandra uma briga pública",
+      "reason": "revisão: o édito do dia 13"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "intentions",
+      "value": [
+        "o altar do Portão Velho espera a palavra do rei",
+        "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer",
+        "ver o herdeiro de perto antes de responder sobre a Voz"
+      ],
+      "reason": "a audiência do Gustav já passou"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "mood",
+      "value": "viu o Gustav retirar o pedido e ameaçar o irmão na porta; a Igreja esteve na sala do rei sem ser mão de ninguém",
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "intentions",
+      "value": [
+        "a filha de volta à Ala do Herdeiro",
+        "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra",
+        "a primeira escama do dragão pela chancelaria"
+      ],
+      "reason": "revisão: a Consorte presa e a Mão Direita lida"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "intentions",
+      "value": [
+        "contar ao príncipe o que a rainha perguntou dela",
+        "dizer a ele, sem a Mila no meio, o que a tia ainda quer dela"
+      ],
+      "reason": "o sul ela já ouviu"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/factions/fac_casa_redbat.json",
+      "path": "clock.filled",
+      "value": 3,
+      "reason": "a Consorte e o Gustav presos nas alas, o Otto confessado e o Kurt com a Coroa: a rede dela no palácio caiu"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/factions/fac_casa_redbat.json",
+      "path": "clock.on_complete",
+      "value": "se ninguém impedir: uma mão de fora do palácio, paga pela casa Redbat, tenta matar o herdeiro antes do verão, e o Gustav, limpo na ala, é apresentado no lugar dele",
+      "reason": "escândalo contra a Mão Direita a corte não ouve mais; sobra o que não precisa de corte"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_cassandra_redbat",
+      "item": {
+        "belief": "Da janela da ala, ouviu o arauto ler diante das casas o édito: o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, a Mão Direita, pelo King Dragon",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:arauto"
+      }
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "O arauto leu diante das casas o édito: o rei deu ao filho o sinete gêmeo do dele e o veto no conselho, a Mão Direita, pelo King Dragon; o filho aceitou sem preço",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:arauto"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Marcar o juramento do Erik no conselho de amanhã, diante das casas",
+      "Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão do mundo (OOC, sem tempo passado): a corte se acerta com o que aconteceu.\n\n- O rei: o plano de pôr o Gustav diante da escolha se cumpriu. Agora ele quer a coroação no verão com as casas dobradas e precisa decidir o que fazer com o Gustav. Já não mede se o filho aguenta o trono.\n- O Gustav: a tentativa de envergonhar o irmão diante da corte morreu na hora em que ele retirou o pedido. Ele procura outra saída, e não pela própria mão.\n- A rainha e a Consorte: das janelas, as duas ouviram o arauto ler a Mão Direita.\n- O bispo, o Darius e a Vivienne: o que eles iam fazer e já passou saiu da ficha.\n- A casa Redbat: com a Consorte e o Gustav presos, o padre confessado e o Kurt com a Coroa, ela perdeu terreno no palácio e mudou de método. O escândalo deixou de ser a aposta dela.\n\nNa antecâmara, o Erik continua de pé, com a carta estendida, esperando o dia.\n\n1. Marcar o juramento do Erik no conselho de amanhã, diante das casas.\n2. Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data.\n3. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_clara age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: ser vista por outro homem que não o príncipe, T000058): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 10",
+      "🌑 Mundo limpo: crime ('present') não aparece há 55 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o guarda subornado; o juiz comprado? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 193,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 910,
+    "label": "K450 Primavera 13, 15:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1238",
+      "K1239"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T20:50:43+00:00",
+  "seal": "894584f05bfa2d51ee335665f9b91bffa5526d43d4f2a8ab6b25bb3bc88bb5d9"
+}

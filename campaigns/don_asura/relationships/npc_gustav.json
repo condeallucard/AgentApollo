@@ -14,9 +14,9 @@
     {
       "to": "npc_rei_aldric",
       "bond": 2,
-      "attitude": "neutral",
+      "attitude": "cold",
       "romance": false,
-      "wants": "Ser escolhido",
+      "wants": "Que a gaveta fique fechada e a cadeira volte",
       "wound": "",
       "last_scene": null,
       "history": []
@@ -55,6 +55,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "fica: confinado na ala dele com guarda do rei por causa do padre que o herdeiro trouxe da estrada"
+        },
+        {
+          "turn": "T000196",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "a cadeira dele vazia e o sinete na mão do irmão: o ódio só tem mais motivo"
         }
       ]
     }

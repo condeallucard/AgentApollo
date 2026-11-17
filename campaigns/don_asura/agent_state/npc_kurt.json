@@ -24,7 +24,15 @@
       "K0852"
     ]
   },
-  "reflections": [],
+  "reflections": [
+    {
+      "day": 162012,
+      "text": "Eu disse o nome do Príncipe Gustav na frente do rei e do herdeiro. Agora não tem volta: ou a Coroa me guarda, ou ninguém guarda.",
+      "from_knowledge": [
+        "K0847"
+      ]
+    }
+  ],
   "static_decisions": 0,
   "last_appearance_turn": "T000151",
   "wants_checked": 162009,

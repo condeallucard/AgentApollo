@@ -1,0 +1,53 @@
+{
+  "from": "npc_hilda",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que a palavra dele não custe o pão de nenhuma das suas",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: viu-o no primeiro dia"
+        }
+      ]
+    },
+    {
+      "to": "npc_edda",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que a boca da Edda não custe o pão dela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: segura as mais novas pelo avental"
+        }
+      ]
+    },
+    {
+      "to": "npc_nessa",
+      "bond": 2,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o botão da Nessa não custe o pão dela",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: segura as mais novas pelo avental"
+        }
+      ]
+    }
+  ]
+}

@@ -77,7 +77,33 @@
       "rank": "avancado"
     },
     "touki": null,
-    "techniques": [],
+    "techniques": [
+      {
+        "name": "Roubo de Ritmo",
+        "rank": "avancado",
+        "effect": "finta composta; próximo ataque com vantagem dupla",
+        "mechanics": {
+          "advantage": {
+            "when": "ataque logo depois de uma finta que o alvo comprou",
+            "counter": "não reagir à finta: quem só defende ou lê a mana",
+            "dice": 3
+          }
+        },
+        "source": "treino:espada"
+      },
+      {
+        "name": "Arsenal do Mundo",
+        "rank": "avancado",
+        "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+        "mechanics": {
+          "advantage": {
+            "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+            "counter": "terreno limpo, ou alvo que já viu o truque"
+          }
+        },
+        "source": "treino:espada"
+      }
+    ],
     "traits": [],
     "languages": [
       "lingua_humana"

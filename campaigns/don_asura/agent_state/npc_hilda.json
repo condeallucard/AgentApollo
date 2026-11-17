@@ -1,9 +1,16 @@
 {
   "npc": "npc_hilda",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Aposentar com as duas mãos inteiras e uma cama que não seja do palácio",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [],
-  "mood": "seca, o segundo nó apertado, as duas atrás dela",
+  "mood": "no serviço do linho, segurando as mais novas pelo avental",
   "next_initiative": null,
   "last_decision": {
     "turn": "T000016",

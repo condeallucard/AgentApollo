@@ -1,0 +1,225 @@
+{
+  "turn": "T000196",
+  "session": "S0003",
+  "base_revision": 189,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 510
+  },
+  "player_input": "Aceito, meu pai. Sem preço e sem pedido, como o senhor disse. (Se o rei quiser que ele fale: algo inteligente, ou como foi a luta sem dizer segredos, ou algo que as casas e a coroa gostem; se não, fica calado.)",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don aceita o sinete do herdeiro diante das casas, sem preço e sem pedido; o rei pede que conte às casas a queda do King Dragon; ele conta o lugar, a aldeia sem mortos e as duas lanças, sem mais nada da luta, e põe o couro, o osso e a escama à venda pela Coroa e o favor de Kikka no sinete do rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "sem dado: fala no conselho; ninguém resiste; o rei, o Darius e o Bruno reagem pelo papel NPC",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Analisa o sinete na mão do Don sem pedido: prata de lei, o leão a buril, sem mana, o mesmo cunho do anel do rei; a forja do palácio o copia em uma hora, mas quem obedece a cera é o édito, não o metal",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o aceite sem sorrir e pede ao herdeiro que conte às casas, por ele mesmo, como caiu o dragão; ao ouvir o couro vendido pela Coroa e o favor de Kikka no sinete dele, mexe o canto da boca; não responde ao Darius, diz que o Rei Dragão já tem a carta, adia o resto da pauta para amanhã e encerra o conselho, ficando sentado",
+      "uses_knowledge": [
+        "K1107"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "satisfeito por dentro: o filho pôs a glória do dragão na Coroa diante das casas; agora mede o que o sinete sela primeiro"
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Abre as mãos para a mesa e pede, melado, que a casa Purplebull seja a primeira da fila da escama de dragão vendida pela Coroa; inclina a cabeça ao herdeiro como ao rei e sai calculando nos dedos",
+      "uses_knowledge": [
+        "K0892"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "encantado: o príncipe aceitou o presente sem perguntar o preço e encheu o caixa da Coroa; quer a primeira escama e a filha de volta à Ala"
+      }
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Engole em seco durante o relato, se levanta depressa demais no fim do conselho, olha a cadeira vazia do Gustav pela terceira vez e depois a porta",
+      "uses_knowledge": [
+        "K0893"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "o herdeiro não precisou dizer nada da luta para a mesa entender; quer sair da sala antes que a cadeira à direita fale com ele"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000196",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "o recado à sobrinha não chegou e o herdeiro ganhou o sinete do rei; nada que ele fez a aproxima"
+      },
+      "reason": "revisão de atitude (ATTITUDE_STALE)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000196",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o pão da manhã foi aceito como sempre; nada novo entre os dois desde então"
+      },
+      "reason": "revisão de atitude (ATTITUDE_STALE)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000196",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "a cadeira dele vazia e o sinete na mão do irmão: o ódio só tem mais motivo"
+      },
+      "reason": "revisão de atitude (ATTITUDE_STALE)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_padre_otto.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000196",
+        "change": 0,
+        "from": "cold",
+        "attitude": "cold",
+        "why": "fica: a confissão foi recusada diante da corte pelo rei, não pelo herdeiro; o medo dele segue o mesmo"
+      },
+      "reason": "revisão de atitude (ATTITUDE_STALE)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro aceitou o sinete da Mão Direita sem pedir nada, contou às casas que derrubou o King Dragon de Kikka com duas lanças de relâmpago e disse que quem quiser escama de dragão compra do rei; o Purplebull já pediu o primeiro lugar da fila",
+      "origin": "loc_ars",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho, o herdeiro aceita o sinete gêmeo do rei diante das casas, sem preço e sem pedido. A pedido do rei, conta às casas que o King Dragon caiu ontem de manhã no vale do olival, em Kikka, ao pé da Cordilheira do Rei Dragão, que a aldeia já tinha fugido e ninguém de lá morreu, e que ele jogou duas lanças de relâmpago: a primeira o dragão esquivou, a segunda entrou nas costas dele no ar. Não diz mais nada da luta. Diz que o couro, o osso e a escama são da Coroa, que quem quiser compra do rei e não dele, e que o favor de Kikka, vassalo do Rei Dragão, está escrito com o sinete do pai. O Darius pede para a casa Purplebull ser a primeira da fila; o rei diz que o Rei Dragão já tem a carta e encerra o conselho; o arauto lê o édito nos pátios ao sino",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro aceitou o sinete da Mão Direita sem preço diante das casas, contou a queda do King Dragon de Kikka em duas lanças de relâmpago e disse que a escama e o osso do dragão se compram da Coroa, não dele",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Pôr o sinete no dedo e selar, ali mesmo, antes de as casas saírem, a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.",
+      "Segurar o Lorde Bruno na saída, diante do Darius, e perguntar quanto a casa Redbat pagou pelo voto dele.",
+      "Ficar com o pai na sala, depois que as casas saírem.",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne antes da audiência da tarde."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 13 da primavera de K450, manhã · 📅 Audiência do Príncipe Gustav no gabinete do rei, de portas fechadas, com o rei e o bispo Anselm (hoje, tarde) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nUma faixa de sol escorrega pela mesa e para no anel. O leão dos Asura brilha na prata, de cara para o Don. Ninguém respira alto. Um dos criados da água está com a jarra no meio do gesto e não termina de servir.\n\n— Aceito, meu pai. Sem preço e sem pedido, como o senhor disse.\n\nEle pega o sinete. É frio e mais pesado do que parece, e cabe inteiro na palma.\n\n🧠 · Fala (Grande Sábio): Análise concluída: prata de lei, o leão a buril, sem mana, o mesmo cunho do anel do rei. A forja do palácio copia a cera em uma hora; quem a obedece é o édito, não o metal.\n\nO rei Aldric não sorri. Fica olhando o filho um instante a mais do que a frase pedia, e o sinete no dedo dele gira uma vez.\n\n— As casas sabem do dragão pela copa. — A voz baixa e lenta não sobe para a sala; a sala é que se cala para ela. — Que saibam pelo senhor.\n\nE espera de novo.\n\nO Don pousa o anel na mesa, diante de si, e fala para as casas, não para o pai.\n\n— Foi ontem de manhã, no vale do olival, em Kikka, ao pé da Cordilheira do Rei Dragão. A aldeia já tinha fugido para as encostas. Ninguém de lá morreu.\n\nO Darius Purplebull assente devagar, as papadas acompanhando, como quem anota a frase para repetir no almoço.\n\n— Ele estava no ar quando me viu. Joguei duas lanças de relâmpago. A primeira ele esquivou. A segunda entrou nas costas dele, e ele caiu no olival.\n\nNão diz mais nada da luta. A sala espera o resto, e o resto não vem. O Lorde Bruno engole em seco; o colarinho sobe e desce com o pomo.\n\n— O couro, o osso e a escama são da Coroa. — O Don passa os olhos pela mesa, casa por casa. — Quem nesta mesa quiser escama de King Dragon para armadura, ou osso para a Guilda dos Magos, compra do rei. Não de mim. E Kikka é vassalo do Rei Dragão: o vale que o vassalo dele tinha perdido, a Coroa de Asura devolveu. O favor está escrito com o sinete do meu pai, não com o meu nome.\n\nPor um momento, ninguém mexe nada.\n\nO primeiro é o Darius. As mãos cheias de anéis se desfazem sobre a barriga e se abrem para a mesa, palmas para cima.\n\n— Vejamos, vejamos… — Ele sorri como se o príncipe tivesse acabado de lhe servir vinho. — Escama de dragão vendida pela Coroa, e o caixa da Coroa agradece, Alteza. A casa Purplebull pede, se Sua Majestade permitir, para ser a primeira da fila. Bem pertinho da frente.\n\nO rei não responde ao marquês. Olha o filho, e o canto da boca dele se mexe, tão pouco que só quem está à direita vê.\n\n— O Rei Dragão já tem a carta. Escrevi ontem. — Ele põe as duas mãos na mesa. — O resto da pauta é trigo e estrada e espera até amanhã. O conselho acabou.\n\nAs cadeiras arrastam na pedra. O Darius se levanta devagar, faz ao herdeiro a mesma inclinação de cabeça que faz ao rei, e já está calculando alguma coisa nos dedos. O Lorde Bruno se levanta depressa demais, ajeita o colarinho e olha, pela terceira vez nesta manhã, a cadeira vazia do Gustav. Depois olha a porta.\n\nLá embaixo, nos pátios, o sino toca, e a voz do arauto começa a subir pelas janelas estreitas, plana e alta, lendo o Édito da Mão Direita para quem estiver na pedra.\n\nO rei fica sentado. O sinete do herdeiro continua na mesa, diante do Don.\n\n1. Pôr o sinete no dedo e selar, ali mesmo, antes de as casas saírem, a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.\n2. Segurar o Lorde Bruno na saída, diante do Darius, e perguntar quanto a casa Redbat pagou pelo voto dele.\n3. Ficar com o pai na sala, depois que as casas saírem.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne antes da audiência da tarde.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_sinete_mao_direita"
+      ]
+    }
+  ],
+  "revision_after": 190,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 550,
+    "label": "K450 Primavera 13, 09:10"
+  },
+  "assigned": {
+    "events": [
+      "E000331"
+    ],
+    "knowledge": [
+      "K1207",
+      "K1208",
+      "K1209",
+      "K1210",
+      "K1211",
+      "K1212"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0020"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T05:54:40+00:00",
+  "seal": "8448e48ce08d29ea2fc8e628c8d13680c5043422bd7ca1e0925e8f6acf237e95"
+}

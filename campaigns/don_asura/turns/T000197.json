@@ -1,0 +1,287 @@
+{
+  "turn": "T000197",
+  "session": "S0003",
+  "base_revision": 190,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 550
+  },
+  "player_input": "A decisão de Gustav e da Consorte é do Rei não minha. Eu vou ficar esperando até o próximo, que é o que Rei mandou eu ficar.",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deixa ao rei a decisão do Gustav e da Consorte e espera no gabinete até a audiência da tarde, como o rei pediu; turno composto até a audiência"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "sem dado: pulo de horas até a audiência marcada; o Erik recebe a carta (SCH0018) e espera na antecâmara; na audiência o rei põe a escolha e o Gustav decide pelo papel NPC",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Diz ao herdeiro que ele não selou nada e espera; ouve que a decisão do Gustav e da Consorte é do rei, solta os ombros, diz bom e que ele fique até a tarde; passa a manhã em outros papéis sem perguntar nada",
+      "uses_knowledge": [
+        "K1212"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "aliviado por dentro: o filho tem a mão da Coroa e a deixou na mesa do pai"
+      }
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Recebe a carta do pai, lê duas vezes, ri alto e vai à antecâmara da ala do rei esperar o primo sem se anunciar, com a carta no gibão",
+      "uses_knowledge": [
+        "K1044"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "a casa disse sim: pode jurar ao primo diante da corte; só falta o primo dizer o dia",
+        "intentions": [
+          "mostrar ao primo a carta do pai",
+          "jurar diante da corte quando o primo disser o dia"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa o Don, sem pedido, de que o Erik espera na antecâmara desde o meio da manhã com uma carta lacrada da casa Bluewolf, de batimento alto, sem pedir para entrar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Na audiência, não manda o Gustav sentar; põe diante dele a escolha: as casas ouvem a queixa e a gaveta inteira, ou a gaveta fica fechada com ele; ouve o filho retirar o pedido, diz então foi ouvido, nega a cadeira até ele dizer, guarda a chave da gaveta no manto e dá ao herdeiro o resto da tarde",
+      "uses_knowledge": [
+        "K0798",
+        "K0844",
+        "K1184"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G4"
+      ],
+      "agent_state": {
+        "mood": "frio e satisfeito: o Gustav retirou o pedido e a gaveta continua corda na mão dele",
+        "plan": {
+          "goal": "G4",
+          "steps": [
+            {
+              "text": "a criada interrogada antes do conselho",
+              "status": "done"
+            },
+            {
+              "text": "o conselho com o herdeiro à direita, sem explicar a cadeira vazia; o édito e o sinete da Mão Direita lidos diante das casas",
+              "status": "done"
+            },
+            {
+              "text": "a audiência do Gustav no gabinete, com o bispo e o herdeiro",
+              "status": "done"
+            },
+            {
+              "text": "conforme a escolha do Gustav, a carta e a gaveta continuam corda, ou ele julga diante das casas com a prova inteira",
+              "status": "done"
+            }
+          ],
+          "current_step": 3
+        },
+        "intentions": [
+          "a bandeja da Consorte pela copa da Coroa, por mão diferente a cada dia, e cada palavra dela anotada",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto",
+          "a cadeira do Gustav vazia até ele dizer",
+          "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Ouve que as casas ouviriam também a confissão do Otto e o Kurt, pergunta e se não pedir, e retira o pedido rindo baixo da própria frase; pergunta pela cadeira; na porta diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo",
+      "uses_knowledge": [
+        "K0799",
+        "K1186"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "encurralado e humilhado diante do bispo; a gaveta fechada é uma corda no pescoço dele, e o anel na mão do irmão dói mais que a cadeira",
+        "intentions": [
+          "a cadeira do conselho de volta antes do verão",
+          "um caminho até o trono que não passe pela gaveta do pai"
+        ]
+      }
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Diz ao Gustav que a Igreja já escreveu ao Templo que o chamado de Ars foi comprado, sem o nome de quem comprou, por enquanto; ao fim, diz ao rei que a paciência é da Igreja, inclina a cabeça ao herdeiro como ao rei e sai",
+      "uses_knowledge": [
+        "K1185"
+      ],
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa o Don, sem pedido, de que o batimento do Gustav subiu na palavra perdê-lo: orgulho ferido e intenção hostil, sem plano imediato, como dedução",
+      "uses_knowledge": [],
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, depois do conselho, o rei diz ao herdeiro que ele não selou nada; o Don responde que a decisão do Gustav e da Consorte é do rei, não dele. O rei diz bom e que ele fique, que o Gustav vem à tarde; passa a manhã lendo, assinando e selando papéis de outros assuntos e come pouco ao meio-dia sem perguntar nada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No Pátio do Poço, no meio da manhã, um cavaleiro Bluewolf chega da estrada com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. O Erik lê duas vezes, ri alto e vai à antecâmara da ala do rei esperar o primo",
+      "witnesses": [],
+      "actors": [
+        "npc_erik_bluewolf",
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0018",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "O Erik espera na ponta do banco da antecâmara da ala do rei, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar; o Grande Sábio informa o Don de que ele está ali desde o meio da manhã",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na audiência da tarde no gabinete, com o bispo Anselm e o herdeiro presentes, o rei diz ao Gustav que ele pode ser ouvido diante das casas, mas que as casas ouvem também a gaveta: a confissão do padre Otto, assinada por ele e pelo bispo, e o Kurt, que diz quem mandou a carroça buscar o padre. O Gustav pergunta e se não pedir; o rei diz que a gaveta fica fechada com ele. O bispo diz que a Igreja já escreveu ao Templo que o chamado foi comprado, sem o nome de quem comprou, por enquanto. O Gustav retira o pedido, pergunta pela cadeira e o rei diz que ela volta quando ele disser. Na porta, o Gustav diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo. O rei guarda a chave da gaveta no manto, o bispo sai e o rei dá ao herdeiro o resto da tarde",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0032",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 330
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Sair à antecâmara e ouvir o Erik e a carta do Lorde Roland.",
+      "Alcançar o Gustav na galeria, antes de os guardas o levarem de volta à ala, e responder na cara dele ao recado do anel.",
+      "Dizer ao pai, a sós, que o Gustav acabou de ameaçar o herdeiro diante do bispo, e perguntar se a gaveta ainda é corda ou já é sentença.",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 13 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO gabinete ainda cheira à vela da noite, que enfim apagou num toco de cera mole no castiçal. Lá embaixo, o arauto chega ao fim do édito, e o sino dá a última batida. Na antecâmara, a pena do secretário volta a arranhar o papel.\n\nO rei Aldric senta atrás da mesa, puxa um maço de folhas e não lê nenhuma. Olha a mão do filho.\n\n— Não selou nada.\n\nNão é pergunta. Ele espera.\n\n— A decisão do Gustav e da Consorte é do Rei. Não minha.\n\nO rei fica um tempo olhando o herdeiro, com aquela calma de quem pesa cada palavra antes de guardar. Depois os ombros dele descem um dedo, o primeiro gesto solto da manhã inteira.\n\n— Bom. — Ele molha a pena. — Fique. O Gustav vem à tarde.\n\nE a manhã passa assim. O rei lê, assina e sela. O secretário entra e sai com papéis que não são do Gustav nem da Consorte: o trigo do norte, uma ponte em Roa, a conta da cabeça do dragão em cima da porta do trono. Ao meio-dia, a copa da Coroa traz pão, carne fria e vinho aguado. O rei come pouco e não pergunta nada. Uma vez, com a pena parada no ar, olha o anel na mão do filho e volta ao papel.\n\n---\n\n*No Pátio do Poço, no meio da manhã*, um cavaleiro de capa azul-gelo apeia ainda com a lama da estrada nas botas e põe na mão do Erik uma carta lacrada com o lobo dos Bluewolf. O Erik lê ali mesmo, de pé, duas vezes. *Jure ao seu primo diante da corte, se o príncipe quiser. A casa manda as espadas que ele pedir.* Ele ri alto demais para o pátio vazio, enfia a carta dentro do gibão e sai quase correndo pela galeria.\n\n---\n\n🧠 · Fala (Grande Sábio): Informe: Erik Bluewolf está na antecâmara da ala do rei desde o meio da manhã, com uma carta lacrada da casa Bluewolf. Batimento alto; não pediu para entrar.\n\nPela porta entreaberta, quando o secretário passa, aparece um pedaço dele: sentado na ponta do banco da antecâmara, de costas retas, as duas mãos em cima do gibão, onde está a carta. Não se anuncia. Espera.\n\n---\n\nO bispo Anselm chega primeiro, com o sol já descendo pela janela, e se senta onde o rei aponta, de mãos juntas no colo de batina roxa, sem dizer nada além de *Majestade* e *Alteza*.\n\nDepois a porta abre, e o Príncipe Gustav entra entre dois guardas da Coroa.\n\nDezoito anos, o cabelo ruivo-escuro da mãe penteado para trás, os olhos âmbar dos Asura mais claros que os do irmão. O sorriso de quem já ganhou continua no rosto, mas mais fino do que era. Ele faz ao pai a reverência inteira, ao bispo meia e ao irmão nenhuma. Os olhos dele vão direto à mão direita do Don e ficam no anel um instante.\n\nO rei não o manda sentar.\n\n— Pediu para ser ouvido diante das casas. — A voz baixa, lenta. — Pode ser.\n\nO Gustav inclina a cabeça, como quem recebe o que lhe é devido.\n\n— As casas ouvem a sua queixa. — O rei põe a mão em cima da gaveta do sinete. — E ouvem também o que está aqui: a confissão do padre Otto, com a mão dele e a do bispo. E o Kurt, que diz quem mandou a carroça buscar o padre antes do sino.\n\nO sorriso do Gustav não cai. Só para de se mexer.\n\n— E se eu não pedir?\n\n— A gaveta fica fechada. Comigo.\n\nO bispo Anselm fala sem levantar a voz, os olhos cinzentos quietos no príncipe.\n\n— A Igreja já escreveu à Ordem do Templo que o chamado de Ars foi comprado, Alteza. Sem o nome de quem comprou. — Uma pausa curta. — Por enquanto.\n\nO Gustav olha o bispo. Olha o irmão. Olha o pai. O silêncio se estica até o secretário, na antecâmara, parar de escrever.\n\n— Retiro o pedido, Majestade. — E ri baixo, da própria frase. — As casas já ouviram o arauto o bastante por hoje.\n\n— Então foi ouvido.\n\n— E a minha cadeira?\n\n— Volta quando eu disser.\n\nO Gustav faz a reverência de novo, tão inteira quanto a primeira. Na porta, entre os guardas, ele para e se vira para o irmão. A voz sai clara e educada demais.\n\n— Parabéns pelo anel, irmão. Fica bem na sua mão. — O riso baixo de novo. — Cuidado para não perdê-lo.\n\n🧠 · Fala (Grande Sábio): Informe: o batimento dele subiu na palavra perdê-lo. Orgulho ferido e intenção hostil, sem plano imediato (provável).\n\nOs guardas o levam. A porta fecha. O rei gira a chave da gaveta uma vez e a guarda dentro do manto.\n\nO bispo Anselm se levanta devagar.\n\n— A paciência é da Igreja, Majestade. — Inclina a cabeça para o herdeiro, um grau, o mesmo que dá ao rei. — Alteza.\n\nE sai. O rei não se levanta. Puxa de novo o maço de folhas, molha a pena e fala sem erguer os olhos.\n\n— O resto da tarde é seu.\n\nNa antecâmara, o Erik continua na ponta do banco, com a carta no peito.\n\n1. Sair à antecâmara e ouvir o Erik e a carta do Lorde Roland.\n2. Alcançar o Gustav na galeria, antes de os guardas o levarem de volta à ala, e responder na cara dele ao recado do anel.\n3. Dizer ao pai, a sós, que o Gustav acabou de ameaçar o herdeiro diante do bispo, e perguntar se a gaveta ainda é corda ou já é sentença.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a viúva que vende o anel do marido; o velho que o inverno leva? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 191,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 880,
+    "label": "K450 Primavera 13, 14:40"
+  },
+  "assigned": {
+    "events": [
+      "E000332",
+      "E000333",
+      "E000334",
+      "E000335"
+    ],
+    "knowledge": [
+      "K1213",
+      "K1214",
+      "K1215",
+      "K1216",
+      "K1217",
+      "K1218",
+      "K1219",
+      "K1220",
+      "K1221",
+      "K1222",
+      "K1223",
+      "K1224",
+      "K1225",
+      "K1226",
+      "K1227",
+      "K1228"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T14:07:02+00:00",
+  "seal": "561fabd6fb3bd582fa19ed5e63bb8a0326d832fdc008e8b38dcf05a46b4a0e09"
+}

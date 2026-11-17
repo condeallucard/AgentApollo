@@ -882,6 +882,48 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0020",
+      "about_event": "E000331",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro aceitou o sinete da Mão Direita sem pedir nada, contou às casas que derrubou o King Dragon de Kikka com duas lanças de relâmpago e disse que quem quiser escama de dragão compra do rei; o Purplebull já pediu o primeiro lugar da fila",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162012,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162013
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162014
+        },
+        {
+          "to": "loc_asura",
+          "day": 162016
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162027
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162013
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162020
+        },
+        {
+          "to": "loc_roa",
+          "day": 162014
+        }
+      ],
+      "delivered": []
     }
   ]
 }

@@ -1,12 +1,19 @@
 {
   "npc": "npc_greta",
-  "goals": [],
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Voltar à Ala por conta própria, sem o pai, pela noite com o Don, pedida por ela e não mandada",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
   "plan": null,
   "intentions": [
     "chegar em casa antes do pai dar por falta",
     "voltar à ala outra noite, pedida por ela"
   ],
-  "mood": "voltando para casa com o guarda antes do sino do pai; vai voltar quando quiser",
+  "mood": "de volta à casa do pai desde a noite na Ala; vai voltar quando quiser",
   "next_initiative": {
     "day": 162012
   },

@@ -28,14 +28,12 @@
   },
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000184",
-    "decision": "Acha a mana do rei sem pedido; lê nele interesse sem desconfiança na palavra rédeas; indica o pátio das paradas, onde a carcaça cabe",
-    "uses_knowledge": [
-      "K1089"
-    ]
+    "turn": "T000197",
+    "decision": "Informa o Don, sem pedido, de que o batimento do Gustav subiu na palavra perdê-lo: orgulho ferido e intenção hostil, sem plano imediato, como dedução",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000187",
+  "last_appearance_turn": "T000205",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -47,6 +45,13 @@
       "from_knowledge": [
         "K0257"
       ]
+    },
+    {
+      "day": 162012,
+      "text": "Análise: o Don declarou que responde ao Gustav. O rei liberou a palavra diante de quem ouviu, e a mão se o Gustav levantar a dele.",
+      "from_knowledge": [
+        "K1229"
+      ]
     }
   ],
   "sage_told": {
@@ -55,6 +60,9 @@
     ],
     "agenda": [
       "SCH0014"
+    ],
+    "objeto": [
+      "item_sinete_mao_direita"
     ]
   }
 }

@@ -736,6 +736,147 @@
         "day": 162011,
         "turn": "T000185"
       }
+    },
+    {
+      "belief": "O herdeiro aceitou o sinete da Mão Direita sem preço diante das casas, contou a queda do King Dragon de Kikka em duas lanças de relâmpago e disse que a escama e o osso do dragão se compram da Coroa, não dele",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000331",
+      "confidence": "high",
+      "id": "K1210",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000196"
+      }
+    },
+    {
+      "belief": "No gabinete, depois do conselho, o rei diz ao herdeiro que ele não selou nada; o Don responde que a decisão do Gustav e da Consorte é do rei, não dele. O rei diz bom e que ele fique, que o Gustav vem à tarde; passa a manhã lendo, assinando e selando papéis de outros assuntos e come pouco ao meio-dia sem perguntar nada",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000332",
+      "confidence": "high",
+      "id": "K1214",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "O Erik espera na ponta do banco da antecâmara da ala do rei, com a carta lacrada da casa Bluewolf no gibão, sem se anunciar; o Grande Sábio informa o Don de que ele está ali desde o meio da manhã",
+      "about": [
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000334",
+      "confidence": "high",
+      "id": "K1221",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "Na audiência da tarde no gabinete, com o bispo Anselm e o herdeiro presentes, o rei diz ao Gustav que ele pode ser ouvido diante das casas, mas que as casas ouvem também a gaveta: a confissão do padre Otto, assinada por ele e pelo bispo, e o Kurt, que diz quem mandou a carroça buscar o padre. O Gustav pergunta e se não pedir; o rei diz que a gaveta fica fechada com ele. O bispo diz que a Igreja já escreveu ao Templo que o chamado foi comprado, sem o nome de quem comprou, por enquanto. O Gustav retira o pedido, pergunta pela cadeira e o rei diz que ela volta quando ele disser. Na porta, o Gustav diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo. O rei guarda a chave da gaveta no manto, o bispo sai e o rei dá ao herdeiro o resto da tarde",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000335",
+      "confidence": "high",
+      "id": "K1224",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000197"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós com o rei, o herdeiro diz que não aceita mais: é a terceira ameaça do Gustav diante de outros, daqui para frente é por conta e risco dele, e se ninguém o ensina quem vai ensinar é ele. O rei diz que ouviu; que o Gustav está há quatro dias na ala sem sair, sem cadeira, com a mãe sem recado e a Igreja sabendo do chamado comprado; que castigá-lo diante das casas dá à Redbat o mártir que ela procura. Manda o secretário escrever a frase da porta, palavra por palavra, com a hora e quem ouviu, sela e põe na gaveta: três papéis. Manda dizer ao capitão que esta noite a espada do Gustav sai da ala e fica com a guarda, e que ele não entra na audiência do salão do trono, debaixo da cabeça do dragão. Ao herdeiro diz que ensinar não é bater primeiro: o que o Gustav disser na frente dele, ele responde ali, diante de quem ouviu, e o rei não corrige; se o Gustav levantar a mão, ou mandar outro levantar, não espere pelo rei; o primeiro sangue o rei julga, o dele também. E manda o filho sair: o Erik espera desde a manhã",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000336",
+      "confidence": "high",
+      "id": "K1230",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Na antecâmara da ala do rei, o Erik se levanta de um salto; conta que o Gustav passou por ali rindo, com os dois guardas no braço; dá ao primo a carta do Lorde Roland: que jure diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir. Diz que o cavaleiro que a trouxe desceu pela estrada do norte e viu carroças de famílias descendo para Ars com fome depois do inverno, e que uma mulher lhe pediu pão no estribo com o filho no colo. Diz que o pai disse sim e que jura quando o primo disser o dia, diante da corte inteira, e espera",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000337",
+      "confidence": "high",
+      "id": "K1234",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000198"
+      }
+    },
+    {
+      "belief": "Na antecâmara da ala do rei, o Don pega a carta do Lorde Roland e diz ao Erik que o juramento é no conselho de amanhã, diante das casas. O Erik ri alto, diz que estará lá antes do sino, de joelho diante das casas, e que o que jurar cumpre; faz a reverência de cavaleiro e sai para contar à guarda Bluewolf",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000338",
+      "confidence": "high",
+      "id": "K1241",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000204"
+      }
     }
   ]
 }

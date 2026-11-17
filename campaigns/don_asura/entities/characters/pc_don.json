@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000187"
+        "last_relevant_turn": "T000197"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -598,7 +598,7 @@
         "name": "Carcaça inteira do Dragão Vermelho ancião (no Estômago: escamas, presas, ossos, coração e o cristal de mana)",
         "qty": 1,
         "weight_kg": 0,
-        "value_copper": 0
+        "value_copper": 9000000
       },
       {
         "id": "item_chifre_king_dragon",

@@ -1,0 +1,252 @@
+{
+  "turn": "T000203",
+  "session": "S0003",
+  "base_revision": 196,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 910
+  },
+  "player_input": "OOC (autor, pop-up 17/11): detalhe do rei (sinete), detalhe da Greta (botas), técnicas do Gerd e do Roland, feitos do Sábio, pergunta ao Bruno não é feito",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon aprovado pelo autor: o detalhe do rei e o da Greta, as técnicas Deus-Norte do Gerd e do Roland, os feitos casuais do Grande Sábio e a pergunta ao Bruno marcada como não-feito"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: retcon do GM com a aprovação do autor em pop-up (17/11).",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "path": "profile.unique",
+      "value": "Gira o sinete dos Asura no dedo enquanto pesa uma palavra, e o anel para quando ele decide",
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.unique",
+      "value": "Usa botas de montaria por baixo do vestido de corte, e ninguém na corte a convence a trocar",
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerd.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Roubo de Ritmo",
+          "rank": "avancado",
+          "effect": "finta composta; próximo ataque com vantagem dupla",
+          "mechanics": {
+            "advantage": {
+              "when": "ataque logo depois de uma finta que o alvo comprou",
+              "counter": "não reagir à finta: quem só defende ou lê a mana",
+              "dice": 3
+            }
+          },
+          "source": "escola:deus_norte"
+        },
+        {
+          "name": "Arsenal do Mundo",
+          "rank": "avancado",
+          "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+          "mechanics": {
+            "advantage": {
+              "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+              "counter": "terreno limpo, ou alvo que já viu o truque"
+            }
+          },
+          "source": "escola:deus_norte"
+        }
+      ],
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_roland_bluewolf.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Roubo de Ritmo",
+          "rank": "avancado",
+          "effect": "finta composta; próximo ataque com vantagem dupla",
+          "mechanics": {
+            "advantage": {
+              "when": "ataque logo depois de uma finta que o alvo comprou",
+              "counter": "não reagir à finta: quem só defende ou lê a mana",
+              "dice": 3
+            }
+          },
+          "source": "escola:deus_norte"
+        },
+        {
+          "name": "Arsenal do Mundo",
+          "rank": "avancado",
+          "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+          "mechanics": {
+            "advantage": {
+              "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+              "counter": "terreno limpo, ou alvo que já viu o truque"
+            }
+          },
+          "source": "escola:deus_norte"
+        }
+      ],
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "stats.casual_feats.INT",
+      "value": [
+        "Transcreve em segundos, palavra por palavra, uma conversa inteira que o Don ouviu através de duas paredes",
+        "Guarda uma noite inteira de conversa, frase por frase e com o batimento de quem falou em cada uma, pronta para testemunho",
+        "Lê cinco fontes de mana pela porta fechada e diz o tamanho de cada uma antes de a porta abrir"
+      ],
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "stats.casual_feats.CON",
+      "value": [
+        "Segura o pensamento mil vezes mais rápido a luta inteira sem perder um fio da mana do Don",
+        "Ancora o Movimento Espacial na mana de outra pessoa e põe o Don ao lado dela num estalo, sem errar um palmo",
+        "Corta o canto de um feitiço alheio no meio da sílaba, sem o mago saber o que o calou"
+      ],
+      "reason": "retcon: revisão do mundo aprovada pelo autor (pop-up 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerd.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Roubo de Ritmo",
+          "rank": "avancado",
+          "effect": "finta composta; próximo ataque com vantagem dupla",
+          "mechanics": {
+            "advantage": {
+              "when": "ataque logo depois de uma finta que o alvo comprou",
+              "counter": "não reagir à finta: quem só defende ou lê a mana",
+              "dice": 3
+            }
+          },
+          "source": "treino:espada"
+        },
+        {
+          "name": "Arsenal do Mundo",
+          "rank": "avancado",
+          "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+          "mechanics": {
+            "advantage": {
+              "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+              "counter": "terreno limpo, ou alvo que já viu o truque"
+            }
+          },
+          "source": "treino:espada"
+        }
+      ],
+      "reason": "retcon: as técnicas do nível dele na escola Deus-Norte, aprendidas no treino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_roland_bluewolf.json",
+      "path": "abilities.techniques",
+      "value": [
+        {
+          "name": "Roubo de Ritmo",
+          "rank": "avancado",
+          "effect": "finta composta; próximo ataque com vantagem dupla",
+          "mechanics": {
+            "advantage": {
+              "when": "ataque logo depois de uma finta que o alvo comprou",
+              "counter": "não reagir à finta: quem só defende ou lê a mana",
+              "dice": 3
+            }
+          },
+          "source": "treino:espada"
+        },
+        {
+          "name": "Arsenal do Mundo",
+          "rank": "avancado",
+          "effect": "qualquer coisa é arma, sem penalidade e com bônus de surpresa",
+          "mechanics": {
+            "advantage": {
+              "when": "golpe com objeto do ambiente que o alvo não viu como arma",
+              "counter": "terreno limpo, ou alvo que já viu o truque"
+            }
+          },
+          "source": "treino:espada"
+        }
+      ],
+      "reason": "retcon: as técnicas do nível dele na escola Deus-Norte, aprendidas no treino"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Marcar o juramento do Erik no conselho de amanhã, diante das casas",
+      "Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão do mundo (OOC, retcon aprovado): o rei gira o sinete enquanto pesa uma palavra e o anel para quando ele decide. A Greta usa botas de montaria por baixo do vestido. O Gerd e o Roland ganham as técnicas Deus-Norte do nível deles, e o Grande Sábio ganha as imagens dos feitos casuais. A pergunta ao Bruno no conselho não conta como feito.\n\n1. Marcar o juramento do Erik no conselho de amanhã, diante das casas.\n2. Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data.\n3. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "event_amend": [
+    {
+      "event": "E000252",
+      "field": "feat",
+      "value": false,
+      "reason": "retcon: a pergunta ao Bruno no conselho não é feito público (autor, 17/11)"
+    }
+  ],
+  "revision_after": 197,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 910,
+    "label": "K450 Primavera 13, 15:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:10:01+00:00",
+  "seal": "cb673342a7484d2f0a5224cefdc003f0db4238c13debef17136eea7fe99aad48"
+}

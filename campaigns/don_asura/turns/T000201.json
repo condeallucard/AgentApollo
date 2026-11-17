@@ -1,0 +1,1038 @@
+{
+  "turn": "T000201",
+  "session": "S0003",
+  "base_revision": 194,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 910
+  },
+  "player_input": "OOC: revisar todos os NPCs: desejos, fetiches e objetivos dizem o Don (o PC), não o príncipe; o que ficou velho sai (pedido do jogador)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão de todos os NPCs a pedido do jogador: onde a ficha dizia o príncipe e era o PC, agora diz o Don; NPCs sem vida própria ganham objetivo; humores, intenções e o gancho da sucessão que tinham passado são atualizados"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do GM. O que o NPC fala em cena (Alteza, príncipe) não muda; muda só o texto que o Mestre lê. Gustav, Cassandra, Kurt e Bruno conferidos à mão: nenhum príncipe deles é o Don.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_anna.json",
+      "path": "goals[id=G1].text",
+      "value": "Que o Don a olhe, e muito",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "goals[id=G1].text",
+      "value": "O Don no salão dela e depois na cama dela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don: convidá-lo à noite do palacete, insistir e criar a ocasião a sós",
+        "evita": "tédio e rapaz que se intimida",
+        "oferece": "o salão mais disputado da corte e a fortuna dela"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "goals[id=G1].text",
+      "value": "Ser mandada pelo Don, só por ele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "mood",
+      "value": "cumpriu a ordem da rainha; o Don ficou",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "goals[id=G1].text",
+      "value": "Ser vista pelo Don de perto: ir ao quarto dele à noite com o vinho e a vela, e ficar até ele a chamar para junto",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "goals[id=G2].text",
+      "value": "Ser olhada pelo Don à luz da vela e ouvir dele o que ele quer dela, e de novo nas noites seguintes",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o olhar do Don e as noites dele: a vela posta onde ele a vê, na cama dele",
+        "evita": "ser vista por outro que não ele",
+        "oferece": "o vinho da noite, as velas, o corpo que ele descobriu e o carinho que ela nunca deu a ninguém"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "stance_vs_pc.text",
+      "value": "ser vista por outro homem que não o Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "goals[id=G1].text",
+      "value": "Cumprir a ordem do pai: a cama e o casamento com o Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
+        "evita": "decepcionar o pai",
+        "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "comprar o Don com ouro, poder e mulheres, a começar pela filha",
+        "evita": "quem mexe no caixa da Coroa ou no conselho",
+        "oferece": "presentes, votos do conselho e a filha"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "mood",
+      "value": "encantado: o Don aceitou o presente sem perguntar o preço e encheu o caixa da Coroa; quer a primeira escama e a filha de volta à Ala",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dora.json",
+      "path": "goals[id=G1].text",
+      "value": "O Don na cozinha de madrugada, comendo da mão dela, e depois o resto",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dora.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
+        "evita": "que ele recuse comida",
+        "oferece": "comida, a melhor de Ars, e o calor da cozinha"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dora.json",
+      "path": "intentions",
+      "value": [
+        "o Don na cozinha de madrugada",
+        "o desjejum da mão dela"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_flora.json",
+      "path": "goals[id=G1].text",
+      "value": "Ser desejada pelo Don de novo, e de novo, sem ficar esperando",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_flora.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don nos banhos: demorar as mãos, a camisa de linho molhada colada ao corpo, o olhar sem pressa; e dizer o que quer",
+        "evita": "que ele a veja como velha",
+        "oferece": "os óleos, a toalha quente e o corpo dela"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "goals[id=G1].text",
+      "value": "O Don na cama dela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don, a sós e logo: ela age primeiro e diz o que quer",
+        "evita": "que a rainha a veja deixar o serviço",
+        "oferece": "a experiência de mulher feita, sem pedir nada em troca"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "goals[id=G1].text",
+      "value": "Ser do Don, inteira",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
+        "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
+        "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "intentions",
+      "value": [
+        "a porta do quarto dele trancada com os dois dentro",
+        "o Don acordado de manhã, e ela já no quarto"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "goals[id=G1].text",
+      "value": "O Don no banho com ela, hoje à noite e amanhã; e da próxima vez quem chama é ela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "goals[id=G2].text",
+      "value": "O Don no banho com ela de novo, e desta vez quem chama é ela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nora.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
+        "evita": "perder a vez para as outras",
+        "oferece": "o banho, a roupa de cama e as fofocas da casa"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_solange.json",
+      "path": "goals[id=G1].text",
+      "value": "Uma noite com o Don, o Príncipe Anunciado, e que Ars inteira saiba",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_solange.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
+        "evita": "pressa: quem corre paga mais",
+        "oferece": "o salão, o vinho e os segredos da nobreza"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_solange.json",
+      "path": "intentions",
+      "value": [
+        "esperar o Don no salão sem correr atrás dele"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "goals[id=G1].text",
+      "value": "A cama do Don, a qualquer custo",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "goals[id=G3].text",
+      "value": "Ser criada da Ala do Herdeiro e leal ao Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
+        "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
+        "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "intentions",
+      "value": [
+        "contar ao Don o que a rainha perguntou dela",
+        "dizer a ele, sem a Mila no meio, o que a tia ainda quer dela"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "mood",
+      "value": "de volta à ala cedo, com a pergunta do Don respondida; quer que ele saiba que ela não volta ao anzol",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.wants",
+      "value": "Que o Don a olhe, a ela, e que a olhe muito",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.personality",
+      "value": "Curiosa, direta e atrevida, a mais nova da comitiva; gosta de ser vista e se mostra para o Don de propósito, e só para ele; obcecada por ele desde que ouviu a Voz, procura onde ele vai passar; ri de quem fica sem graça",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.background",
+      "value": "Filha da casa Velmar, vassala Bluewolf; a rainha a tomou como pupila aos dezesseis, nas terras, para a preparar para a corte. Nunca viu o Don; a rainha a traz para perto dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.fetish",
+      "value": "ser vista pelo Don: o decote fundo de propósito, o pano que cai, a luz onde ele vai olhar; é o olhar dele que a acende",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_anna.json",
+      "path": "profile.topics",
+      "value": [
+        "Ars",
+        "os vestidos da corte",
+        "o Don"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.wants",
+      "value": "O Don no salão dela e depois na cama dela, para provar o que ninguém provou",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.wants",
+      "value": "Ser mandada pelo Don, só por ele, e cuidar da casa dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.background",
+      "value": "Governanta do castelo Bluewolf, no norte, há quinze anos; veio com a rainha para cuidar da casa dela em Ars. Nunca serviu no Palácio de Prata, e não conhece o Don a não ser pela Voz e pelas histórias",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.unique",
+      "value": "Abre um botão da gola quando ninguém olha, e fecha antes de alguém olhar; com o Don, esquece de fechar",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "profile.voice",
+      "value": "Seca e firme, sem uma palavra a mais; com o Don, baixa e mais lenta",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.wants",
+      "value": "Que o Don olhe, e depois que a chame",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.personality",
+      "value": "Silenciosa e exibicionista; não diz nada, mostra: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar. A sós com o Don, carinhosa como nunca pôde ser com ninguém",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.fetish",
+      "value": "ser vista pelo Don: a camisola fina, a vela posta onde ele vai olhar, o xale que cai devagar; só o olhar dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.intimate",
+      "value": "Quer ser olhada antes de ser tocada: tira a roupa devagar na luz que ela escolhe, põe a vela onde ele a vê e só se entrega depois que ele diz o que quer. Nunca esteve com homem nem foi vista nua até o Don (dia 9 da primavera de K450). O peito é o que mais sente: o olhar dele a leva à beira, a boca dele no peito a faz chegar, mais de uma vez seguida, dizendo o nome dele. Depois de chegar, fica carinhosa: segura o rosto dele, beija devagar, chora e ri junto, e pede que ele não pare de olhar",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.marks",
+      "value": [
+        "nunca faz barulho: o Don só sabe que ela entrou quando ela já está perto",
+        "gosta do próprio corpo à luz de vela e se arruma para ser vista nela"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_clara.json",
+      "path": "profile.stance",
+      "value": {
+        "admira": "quem nota o que ninguém nota",
+        "teme": "ser vista por outro homem que não o Don"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.wants",
+      "value": "Por ordem do pai, a cama do Don e, depois, o casamento; por ela mesma, ainda não sabe",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.background",
+      "value": "Filha única do Grão-Chanceler Darius Purplebull, criada na corte para casar no topo; o pai a mandou ao Don na primeira semana da volta dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_darius_purplebull.json",
+      "path": "profile.wants",
+      "value": "Um rei jovem que lhe deva tudo: ouro, poder e mulheres na mão do Don, e a filha na cama dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.wants",
+      "value": "O Don na cozinha de madrugada, comendo da mão dela, e depois o resto",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.personality",
+      "value": "Calorosa, sensual e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão dormir, e diz",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dora.json",
+      "path": "profile.unique",
+      "value": "Guarda o melhor pedaço de tudo numa panela de cobre para o Don, mesmo que ele não peça",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.wants",
+      "value": "Ser desejada pelo Don, nem que seja uma noite; e depois, outra",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.personality",
+      "value": "Séria, calada e a mais obcecada da casa; quer o desejo do Don jovem nela, nem que seja uma vez, e já não esconde: olha, demora as mãos, diz",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.fetish",
+      "value": "o desejo do Don jovem nela, mulher mais velha: ser olhada com fome por um homem vinte anos mais novo",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.desire_line",
+      "value": "Calada e direta: olha o Don sem pressa e não desvia; demora as mãos no serviço dele (a toalha, o cabelo, a camisa) e diz, grave e baixo, o que quer; acende quando o olhar dele fica nela com fome, e então não se cobre nem pede desculpa.",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_flora.json",
+      "path": "profile.unique",
+      "value": "Aquece a toalha do Don contra o próprio corpo antes de entregá-la",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerd.json",
+      "path": "profile.wants",
+      "value": "Que o único Rank S do mundo pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.wants",
+      "value": "Falar com o Don por conta própria, sem ser enviada como a filha do chanceler",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.personality",
+      "value": "Direta e orgulhosa, sem jeito de corte; veio porque ouviu que o Don recusou uma noiva mandada pelo pai, e não aceita ser mandada do mesmo jeito",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_greta.json",
+      "path": "profile.voice",
+      "value": "Clara e seca, sem rodeio; trata o Don de senhor e não adoça o pedido",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.wants",
+      "value": "O Don, mais novo que ela, na cama dela, e ficar na casa dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.background",
+      "value": "Viúva há dois anos de um cavaleiro vassalo Bluewolf, Harl, vinte anos mais velho; entrou para o serviço da rainha nas terras e é a dama de companhia dela há dois anos. Nunca viu o Don adulto: ouviu a Voz e as histórias, e veio a Ars sabendo o que queria",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ingrid.json",
+      "path": "profile.unique",
+      "value": "Tirava um anel de luto do dedo cada vez que decidia uma coisa; tirou o último diante do Don, e os cinco estão num pires de estanho no quarto dela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.personality",
+      "value": "Exata, orgulhosa do serviço e obcecada pelo Don; exibicionista e sedutora sem rodeio: o botão que ela mesma abre, o corpo que se curva devagar quando ele está na sala, a porta que deixa aberta de propósito, o que quer dito na cara dele, baixinho; sem ciúme das outras mulheres dele: o que ela quer é ser dele e ter as chaves da casa dele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.background",
+      "value": "Filha de uma lavadeira do palácio; subiu de copeira a governanta, a mais nova que a ala leste já teve. Quando a Voz do Mundo anunciou o dragão abatido pelo herdeiro, o rei mandou preparar a ala dele, e ela a preparou por meses com as próprias mãos; ouviu tudo o que se contava do Don adulto, dormiu na cama nova dele nas noites antes da volta e, nesta madrugada, já cheirou a camisa de viagem que ele tirou ontem",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.marks",
+      "value": [
+        "o molho de chaves da ala do herdeiro preso ao cinto por uma corrente de prata, que ela toca quando o Don passa",
+        "passa o dedo em toda superfície para ver se tem pó, menos quando ele está olhando: aí passa a mão no próprio colo"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.voice",
+      "value": "Baixa e clara, de quem nunca repete uma ordem; com o Don, desce meio tom e se demora nas palavras",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.topics",
+      "value": [
+        "a ordem da ala",
+        "o que o Don gosta de comer e vestir",
+        "as criadas da casa"
+      ],
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.appearance",
+      "value": "Vinte e seis anos, rosto oval de queixo fino e boca cheia, sobrancelhas negras retas, olhos verde-escuros que não piscam quando olham para o Don; cabelo negro, liso e pesado, solto até a cintura quando ninguém da casa está vendo, numa trança longa quando está",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_mila.json",
+      "path": "profile.chest",
+      "value": {
+        "shape": "altos, cheios e pesados, de base larga, juntos e erguidos pelo corpete sob o uniforme; soltos, descem pesados até a altura dos últimos arcos das costelas, se abrem para os lados e balançam ainda um instante depois que ela para",
+        "size": "extremos para o corpo esguio dela: cada um com uns 26 cm de lado a lado e uns 15 cm de projeção, e duas mãos de homem abertas não cobrem um só; vestida, o peito passa da linha dos ombros vista de frente; ela já alargou a costura do uniforme três vezes",
+        "areolae": "largas, uns 8 cm, de um marrom-claro rosado, lisas e de borda nítida",
+        "nipples": "grossos, uns 1,5 cm, marrom-escuros, bem mais escuros que as aréolas; bico comum e cheio, que em repouso fica arredondado e liso; endurecem quando o Don olha: a aréola lisa se contrai e enruga em volta e o bico salta, duro, e o uniforme não esconde; sensíveis ao toque e ao olhar dele, e ela não disfarça"
+      },
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.wants",
+      "value": "O Don no banho, e ela dentro com ele",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.personality",
+      "value": "Alegre, mandona e sem vergonha nenhuma; trata o Don como quem trata o homem mais bonito que já viu, porque é; insiste no banho, entra junto, fecha a porta por dentro e se mostra",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nora.json",
+      "path": "profile.desire_line",
+      "value": "O olhar dos outros a acende: tira a roupa sem pressa e sem se virar, se inclina de propósito para o decote se abrir, chama o Don para olhar e quer que outra veja; ri alto quando o olhar dele fica, e se mostra mais.",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.wants",
+      "value": "Uma noite com o Don, o Príncipe Anunciado, e que Ars inteira saiba que foi no salão dela",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_solange.json",
+      "path": "profile.personality",
+      "value": "Sensual, segura e dona de si; conduz: decide o ritmo, o lugar e o quê; quer uma noite com o Don pelo prazer e pelo prestígio, e não esconde nenhum dos dois; inventa pretexto (o banho, o vinho, a sala de cima) e fecha a porta ela mesma",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.personality",
+      "value": "Atrevida, sensual e sem medo; espiã da facção Redbat por gosto, não por dever; quer a cama do Don e faz de tudo para chegar lá: o corpo, a ocasião, a mentira e a insistência",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=npc_lena_bluewolf].wants",
+      "value": "estar na coluna da Lena, com o nome dela na porta do Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=npc_gustav].wants",
+      "value": "que o Gustav nunca mais use um padre da diocese como mão",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Comprar o Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O Don de novo, e de novo, sem esperar muito",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Chamar o Don amanhã, e não perder a vez",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_solange.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "O Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.wants",
+      "value": "A cama do Don por ela mesma, sem a tia e sem anzol",
+      "reason": "revisão: largou o anzol da tia (G2 dropped)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_edda.json",
+      "path": "profile.wants",
+      "value": "Não ser mandada de volta para a copa por ter falado com o Don",
+      "reason": "revisão: o príncipe = o Don (o PC)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "intentions",
+      "value": [
+        "ir até o Don quando ela decidir, e dizer antes o que vai fazer"
+      ],
+      "reason": "revisão: a noite e a volta do sul já passaram"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "O Don de novo, na porta dela ou na dele, quando ela decidir, sem esperar ser chamada",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "revisão: G1 e G2 cumpridos"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "goals[id=G2].status",
+      "value": "done",
+      "reason": "descobriu o que quer (a noite na Ala, T000153)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "goals",
+      "value": {
+        "id": "G3",
+        "text": "Voltar à Ala do Herdeiro por vontade dela, com a harpa, e escolher a música para o Don",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "revisão: o que ela descobriu"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edda.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Não ser mandada de volta para a copa por ter falado com o Don",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "revisão: sem vida própria desde o dia 1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edda.json",
+      "path": "mood",
+      "value": "no serviço da rouparia; ainda com medo de ter falado demais com o Don no primeiro dia",
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Aposentar com as duas mãos inteiras e uma cama que não seja do palácio",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "revisão: sem vida própria desde o dia 1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hilda.json",
+      "path": "mood",
+      "value": "no serviço do linho, segurando as mais novas pelo avental",
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nessa.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Ser vista por alguém que não desvie; o Don não desviou no corredor do primeiro dia",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "revisão: sem vida própria desde o dia 1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_nessa.json",
+      "path": "mood",
+      "value": "de volta ao serviço; o corredor combinado com o Don no primeiro dia ficou no ar",
+      "reason": "revisão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "mood",
+      "value": "de volta à casa do pai desde a noite na Ala; vai voltar quando quiser",
+      "reason": "revisão: o humor era o da saída"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "mood",
+      "value": "o vestido feito e a noite do salão pronta; o Don voltou do sul com o dragão",
+      "reason": "revisão: o humor era o do dia 4"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "intentions",
+      "value": [
+        "cuidar da ala da rainha até o Don a chamar",
+        "esperar a primeira ordem dele"
+      ],
+      "reason": "revisão: o amanhã cedo já passou"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_gerd.json",
+      "path": "intentions",
+      "value": [
+        "fazer em Ars o leilão da carcaça do King Dragon, pelo dízimo da guilda",
+        "que o Rank S pegue os próximos pedidos por Ars"
+      ],
+      "reason": "revisão: o pedido S já foi pago (T000183)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "Cassandra e Gustav querem o herdeiro morto ou desonrado antes da coroação de maioridade, no verão. Desde o dia 10 estão presos nas alas com a guarda da Coroa; a confissão do Otto, o Kurt e a frase do Gustav estão na gaveta do rei; a casa Redbat, de fora do palácio, procura outra mão",
+      "reason": "revisão: o gancho era o da sessão zero"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Marcar o juramento do Erik no conselho de amanhã, diante das casas",
+      "Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão dos NPCs (OOC, sem tempo passado): nas fichas, os desejos, os fetiches e os objetivos que diziam \"o príncipe\" agora dizem \"o Don\". Ingrid, Cordelia, Edda, Hilda e Nessa ganharam objetivos de agora. Os humores e as intenções que já tinham passado foram atualizados.\n\n1. Marcar o juramento do Erik no conselho de amanhã, diante das casas.\n2. Marcar o juramento na audiência do salão do trono, debaixo da cabeça do dragão, quando o rei der a data.\n3. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_edda age fora de cena — lance: avança o próprio plano: Não ser mandada de volta para a copa por ter falado com o Don (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser posta para fora do palácio, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena — lance: avança o próprio plano: Aposentar com as duas mãos inteiras e uma cama que não seja do palácio (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: uma palavra que custe o pão de outra, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 195,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 910,
+    "label": "K450 Primavera 13, 15:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T20:58:46+00:00",
+  "seal": "d2f5b05e9c979c13bb350130b64a2092d0c2dc8f11d80055674eaed1d694ec79"
+}

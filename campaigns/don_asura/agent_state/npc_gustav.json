@@ -16,30 +16,31 @@
   ],
   "plan": null,
   "intentions": [
-    "ser ouvido diante das casas",
-    "a cadeira do conselho de volta antes do verão"
+    "a cadeira do conselho de volta antes do verão",
+    "um caminho até o trono que não passe pela gaveta do pai"
   ],
-  "mood": "a carta foi aberta de propósito: quer a corte olhando",
+  "mood": "encurralado e humilhado diante do bispo; a gaveta fechada é uma corda no pescoço dele, e o anel na mão do irmão dói mais que a cadeira",
   "trajectory": {
-    "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
-    "evita": "duelar com o irmão de verdade",
-    "oferece": "a Igreja de Milis e a nobreza velha"
+    "procura": "uma saída da gaveta: a Expulsão de Milis, que quer o herege, e a casa da mãe fora do palácio, que ainda tem homens e ouro",
+    "evita": "duelar com o irmão de verdade, e abrir a boca outra vez diante do pai e do bispo",
+    "oferece": "a Igreja da Expulsão e a nobreza velha que ainda espera por ele"
   },
-  "last_appearance_turn": "T000108",
+  "last_appearance_turn": "T000197",
   "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000190",
-    "decision": "Escreve ao pai, em carta aberta, pedindo para ser ouvido diante das casas da corte, e não a portas fechadas: quer a sala cheia, onde a palavra do irmão pese menos.",
+    "turn": "T000197",
+    "decision": "Ouve que as casas ouviriam também a confissão do Otto e o Kurt, pergunta e se não pedir, e retira o pedido rindo baixo da própria frase; pergunta pela cadeira; na porta diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo",
     "uses_knowledge": [
-      "K0871"
+      "K0799",
+      "K1186"
     ]
   },
   "static_decisions": 0,
   "stance_vs_pc": {
     "line": "teme",
     "text": "um poder que ele não consegue medir",
-    "turn": "T000147",
-    "day": 162009
+    "turn": "T000197",
+    "day": 162012
   },
   "next_initiative": {
     "day": 162011
@@ -50,6 +51,13 @@
       "text": "Ele disse que não toma o trono com o rei vivo. Isso não tira o caminho. Só adia.",
       "from_knowledge": [
         "K0135"
+      ]
+    },
+    {
+      "day": 162012,
+      "text": "O pai escolheu na frente do bispo. Com o pai vivo e a gaveta fechada, o trono não vem por mim. Vem se o irmão cair, e não pela minha mão.",
+      "from_knowledge": [
+        "K1227"
       ]
     }
   ]

@@ -1,0 +1,182 @@
+{
+  "turn": "T000204",
+  "session": "S0003",
+  "base_revision": 197,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 910
+  },
+  "player_input": "Opção 1: Marcar o juramento do Erik no conselho de amanhã, diante das casas",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [
+      "npc_erik_bluewolf"
+    ],
+    "summary": "O Don marca o juramento do Erik no conselho de amanhã, diante das casas"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do palácio?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "palácio grande com centenas de criados; a corte comprou criados para espiar (Cassandra, Kurt); roubo miúdo de serviço é comum",
+      "roll": 10,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000118"
+    }
+  ],
+  "resolution": "Sem resistência: o Erik quer exatamente isso; aceita pelo papel NPC, sem dado. Oráculo do crime: SIM excepcional (10 em 70): o mais é que o desvio da copa é de casa, com o porteiro da escada de serviço pago por moeda",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Aceita o dia, ri, promete estar no conselho antes do sino e cumprir o que jurar, e sai para contar à guarda Bluewolf",
+      "uses_knowledge": [
+        "K1237"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o primo disse o dia: amanhã, no conselho, diante das casas",
+        "intentions": [
+          "estar no conselho antes do sino e jurar ao primo diante das casas",
+          "contar à guarda Bluewolf"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0034",
+        "day": 162013,
+        "description": "No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_erik_bluewolf",
+            "pc_don"
+          ],
+          "importance": 6
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do palácio? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No Palácio de Prata, criados da copa e da rouparia levam o que sobra e o que não sobra para vender fora, e o porteiro da escada de serviço deixa passar por uma moeda: o desvio é de casa, não de um só (oráculo do T000204, SIM excepcional)",
+      "about": [],
+      "tags": [
+        "crime",
+        "palacio",
+        "copa"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na antecâmara da ala do rei, o Don pega a carta do Lorde Roland e diz ao Erik que o juramento é no conselho de amanhã, diante das casas. O Erik ri alto, diz que estará lá antes do sino, de joelho diante das casas, e que o que jurar cumpre; faz a reverência de cavaleiro e sai para contar à guarda Bluewolf",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "O Don marca o juramento do Erik no conselho de amanhã; o Erik sai correndo para contar à guarda Bluewolf",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Tarde do dia 13 da primavera, na antecâmara da ala do rei. O Erik jura amanhã no conselho, diante das casas. Esta noite a guarda leva a espada do Gustav",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, antecâmara da ala do rei · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don pega a carta da mão do primo.\n\n— No conselho de amanhã, Erik. Diante das casas.\n\nO Erik fica parado, a boca meio aberta. Depois ri, alto demais para a antecâmara, e o secretário levanta a cabeça do papel. Ele tapa a boca com o punho da luva, fica vermelho até as orelhas e ri de novo, mais baixo.\n\n— Amanhã. — Ele endireita o gibão, a carta já no peito de novo. — Eu estou lá antes do sino, primo. De joelho no chão de pedra, na frente do Darius, do bispo, de todos eles. — O sorriso some, e sobra o rosto sério do pai dele. — E o que eu jurar eu cumpro.\n\nEle faz a reverência de cavaleiro, a mão no punho da espada longa, e não espera ser dispensado para sair quase correndo pela galeria. Vai contar à guarda Bluewolf.\n\n🔮 Oráculo (provável, 70%): no Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do palácio? → d100 = 10 → SIM (excepcional)\n\nNo fim da galeria, ele quase esbarra num copeiro que desce com um cesto coberto por um pano. Lá embaixo, o porteiro da escada de serviço pega a moeda da mão dele sem olhar o cesto, como quem já fez isso mil vezes.\n\n1. Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento.\n2. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n3. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a fila da sopa dos pobres, maior quando o pão sobe? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 198,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 915,
+    "label": "K450 Primavera 13, 15:15"
+  },
+  "assigned": {
+    "events": [
+      "E000338"
+    ],
+    "knowledge": [
+      "K1240",
+      "K1241",
+      "K1242",
+      "K1243"
+    ],
+    "facts": [
+      "F0079",
+      "F0080"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:22:53+00:00",
+  "seal": "d837f85c31c9e5ef9fa31cedcf2b8326ba2cfa7ecf0cf743ff2defccf4147738"
+}

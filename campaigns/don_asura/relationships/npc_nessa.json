@@ -1,0 +1,21 @@
+{
+  "from": "npc_nessa",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Ser olhada por ele de novo, sem pedido de desculpa",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: o corredor combinado no primeiro dia"
+        }
+      ]
+    }
+  ]
+}

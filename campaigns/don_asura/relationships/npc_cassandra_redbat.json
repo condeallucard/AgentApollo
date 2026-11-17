@@ -65,6 +65,29 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "fica: o herdeiro passou na porta dela e não se curvou nem respondeu; ela fechou a porta no rosto dele"
+        },
+        {
+          "turn": "T000196",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "o recado à sobrinha não chegou e o herdeiro ganhou o sinete do rei; nada que ele fez a aproxima"
+        }
+      ]
+    },
+    {
+      "to": "npc_lorde_bruno",
+      "bond": 1,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "A boca dele no conselho, e o que ele ouvir",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000202",
+          "change": 0,
+          "why": "revisão: o que a história mostrou"
         }
       ]
     }

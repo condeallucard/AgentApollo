@@ -25,9 +25,9 @@
     ],
     "outfit": "uniforme de governanta de lã cinza-escura, gola alta fechada até o pescoço, botões de osso até a cintura, avental branco",
     "personality": "Severa em público, manda nas criadas Bluewolf com uma palavra; por dentro, o desejo por um homem mais novo que mande nela, e esse homem é o Don; não diz a ninguém, mas não esconde dele",
-    "voice": "Seca e firme, sem uma palavra a mais; com o príncipe, baixa e mais lenta",
-    "background": "Governanta do castelo Bluewolf, no norte, há quinze anos; veio com a rainha para cuidar da casa dela em Ars. Nunca serviu no Palácio de Prata, e não conhece o príncipe a não ser pela Voz e pelas histórias",
-    "wants": "Ser mandada pelo príncipe, só por ele, e cuidar da casa dele",
+    "voice": "Seca e firme, sem uma palavra a mais; com o Don, baixa e mais lenta",
+    "background": "Governanta do castelo Bluewolf, no norte, há quinze anos; veio com a rainha para cuidar da casa dela em Ars. Nunca serviu no Palácio de Prata, e não conhece o Don a não ser pela Voz e pelas histórias",
+    "wants": "Ser mandada pelo Don, só por ele, e cuidar da casa dele",
     "wound": "Mandou a vida inteira e nunca ninguém mandou nela",
     "topics": [
       "a casa da rainha",
@@ -38,7 +38,7 @@
       "admira": "quem dá uma ordem uma vez",
       "nao_suporta": "criada preguiçosa e homem indeciso"
     },
-    "unique": "Abre um botão da gola quando ninguém olha, e fecha antes de alguém olhar; com o príncipe, esquece de fechar",
+    "unique": "Abre um botão da gola quando ninguém olha, e fecha antes de alguém olhar; com o Don, esquece de fechar",
     "social_category": "profissional",
     "build": "1,74 m, corpo forte e cheio de mulher do norte, ombros retos, cintura apertada pelo uniforme, quadris largos; seios exagerados, uns 28 cm de lado a lado cada um, altos e pesados, que o uniforme fechado até o pescoço desenha inteiros e repuxa nos botões a cada respiração",
     "body": "Pele clara, avermelhada nas maçãs pelo frio; ventre firme; pelos castanho-escuros",

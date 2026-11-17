@@ -3,18 +3,18 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Uma noite com o Príncipe Anunciado, e que Ars inteira saiba",
+      "text": "Uma noite com o Don, o Príncipe Anunciado, e que Ars inteira saiba",
       "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "esperar o príncipe no salão sem correr atrás dele"
+    "esperar o Don no salão sem correr atrás dele"
   ],
   "mood": "o cartão foi; agora espera, sem pressa",
   "trajectory": {
-    "procura": "o príncipe: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
+    "procura": "o Don: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
     "evita": "pressa: quem corre paga mais",
     "oferece": "o salão, o vinho e os segredos da nobreza"
   },

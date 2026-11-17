@@ -401,6 +401,24 @@
         "day": 162011,
         "turn": "T000189"
       }
+    },
+    {
+      "belief": "O arauto leu diante das casas o édito: o rei deu ao filho o sinete gêmeo do dele e o veto no conselho, a Mão Direita, pelo King Dragon; o filho aceitou sem preço",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:arauto",
+      "id": "K1239",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000199"
+      }
     }
   ]
 }

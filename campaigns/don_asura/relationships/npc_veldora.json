@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 2,
+      "bond": 5,
       "attitude": "devoted",
       "romance": false,
       "wants": "Que o menino em volta do selo fale com ele e não fuja",
@@ -35,6 +35,11 @@
           "turn": "T000186",
           "change": 0,
           "why": "o Don o deixou de fora do relato à mãe, como sempre: segredo dividido, sem afastamento"
+        },
+        {
+          "turn": "T000202",
+          "change": 3,
+          "why": "revisão: irmão de nome, Tempest dividido; casa e família"
         }
       ]
     },
