@@ -34,6 +34,10 @@ o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 
 ## Medir na dante (abertos de recados já aplicados)
 
+- DA-20261117-01 (fechado sem regra, 17/11): turno composto que joga a cena marcada inteira (don T000197, 7
+  decisões). Se repetir em qualquer mesa: a cena marcada como parada do `gm_conduct.md` §7, troca de 0 byte.
+  Lição: o achado aponta o sintoma (a balança); a causa era o pulo que passou da parada.
+
 - Auditoria AM-05 (12/11), nas mesas reais e não em piloto novo: com PC overpower e histórico longo, o
   NPC sustenta interesse próprio, resiste com fundamento e a consequência passa de uma cena a outra?
   O check de capacidade falho fora de combate fica com o AM-01; a prestação de contas, com o AM-07.
