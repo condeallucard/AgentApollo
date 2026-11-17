@@ -414,6 +414,23 @@ class SessionTest(SandboxCase):
                                     {"session": sid, "text": "a vila tem quem a defenda", "from_knowledge": []})])
         self.assertEqual(minds(memory.session_review(self.reopen())), [])
 
+    def test_world_rot_lists_whole_world_left_behind(self):
+        """DA-20261117-04 (don_asura T000199–T000203, revisão à mão): quem decidiu em cena sem objetivo ativo, o humor preso
+        a 'amanhã' de outro dia e quem não tem aresta para o PC entram no pente fino; o recap conta."""
+        from support import create
+
+        self.play(npc_decisions=[{"npc": "npc_carla", "decision": "vigia a estrada com Ana", "uses_knowledge": [], "perceived": []}],
+                  state_changes=[create("npc:npc_carla", "agent_state/npc_carla.json",
+                                        {"npc": "npc_carla", "goals": [], "plan": None, "intentions": [],
+                                         "mood": "volta amanhã à estrada"})])
+        self.play(intent={"type": "meta.ledger"}, time={"advance_minutes": 24 * 60})
+        what = {w["what"].split(" (")[0].split(" com «")[0] for w in memory.world_rot(self.reopen()) if w["who"] == "npc_carla"}
+        self.assertEqual(what, {"sem objetivo ativo", "mood ou intentions", "decidiu em cena e não tem aresta para o PC"})
+        self.assertIn("🔎 Pente fino", memory.recap_text(memory.recap(self.reopen())))
+        self.play(state_changes=[op("npc:npc_carla", "set", "agent_state/npc_carla.json", "goals",
+                                    [{"id": "G1", "text": "subir na guarda", "priority": 3, "status": "active"}])])
+        self.assertNotIn("sem objetivo ativo (goals)", [w["what"] for w in memory.world_rot(self.reopen()) if w["who"] == "npc_carla"])
+
     def test_session_review_takes_edges_set_as_a_list(self):
         """Achado da don_asura T000011: `op set relationships/<npc> edges [{…}]` (a lista inteira) passava no apply e o
         `retomar` caía com AttributeError no session_review. A lista com a aresta para o PC é revisão como o append."""

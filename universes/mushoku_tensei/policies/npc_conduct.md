@@ -26,7 +26,8 @@ o traço leve que cresce até engolir a pessoa.
   `stance` falam de coisas diferentes. `wants` é uma coisa do mundo ("vender
   os fardos antes do verão"); `stance` é o que alguém faz ou é ("quem mente
   para o pai"), e o Carisma ganha o pedido sem apagá-la
-  (`rules/social.json#npc_stance`).
+  (`rules/social.json#npc_stance`). Na ficha, o PC vai pelo nome, nunca
+  pelo título que o NPC usa ("o príncipe"); o título fica na fala em cena.
 - **A raça é pano de fundo.** O que a raça dá (faro, toque como afeto,
   longevidade) aparece como capacidade e cultura, do jeito que um adulto
   daquele povo vive isso, e nunca como o assunto ou o tique da pessoa

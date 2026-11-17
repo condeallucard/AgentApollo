@@ -468,6 +468,7 @@ def recap(c: Campaign) -> dict:
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session, "last_turn": (meta.get("current") or {}).get("turn")},
         "session_long": session_long_line(c),
+        "world_rot": len(world_rot(c)),
         "date": cal_mod.label(cal, clock),
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
@@ -586,6 +587,9 @@ def recap_text(data: dict) -> str:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
     if data.get("session_long"):
         lines.append(data["session_long"])
+    if data.get("world_rot"):  # na retomada, com tempo; o /sair não espera a revisão (DA-20261117-04)
+        lines.append(f"🔎 Pente fino: {data['world_rot']} item(ns) velho(s) no mundo; python3 -m engine session review <c> lista, "
+                     f"e a revisão vai num turno world.revisao antes da primeira cena")
     for line in data.get("anomaly_reaction") or []:
         lines.append(f"⛪ {line}")
     for d in data.get("echoes_due") or []:
@@ -683,7 +687,39 @@ def session_review(c: Campaign) -> dict:
     rewards = [{"event": d["event"], "rank": d["rank"], "summary": d.get("summary"), "arc": d.get("arc")}
                for d in rewards_due(c, early=True) if d["event"] in born]
     return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards,
-            "stale": _stale_minds(c, sid, turns, scenes)}
+            "stale": _stale_minds(c, sid, turns, scenes), "world": world_rot(c)}
+
+
+RELATIVE_TIME = re.compile(r"\b(amanhã|esta noite|hoje à noite|esta tarde|esta manhã|logo mais|daqui a pouco)\b", re.I)
+
+
+def world_rot(c: Campaign) -> list[dict]:
+    """O pente fino do mundo inteiro, não só da sessão (DA-20261117-04, don_asura T000199–T000203: o autor revisou à mão).
+    Quem já decidiu em cena e não tem objetivo ativo nem aresta para o PC; humor e intenção presos a 'amanhã' ou 'esta
+    noite' de uma decisão de outro dia; atitude devoted com vínculo ≤ 1. O que pede leitura (premissa vencida, desejo,
+    bolsa) fica com o GM. Só lista."""
+    pc, today = c.meta.get("player_character"), c.today()
+    turns = [t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"]
+    day_of = {t.get("turn"): int((t.get("clock_after") or {}).get("absolute_day") or 0) for t in turns}
+    met = {d.get("npc") for t in turns for d in t.get("npc_decisions") or []}
+    out = []
+    for npc in sorted(met):
+        ch = c.character(npc or "")
+        if npc == pc or ch is None or ch.get("status") == "dead":
+            continue
+        st = c.load(f"agent_state/{npc}.json", {})
+        edge = next((e for e in c.load(f"relationships/{npc}.json", {}).get("edges", []) if e.get("to") == pc), None)
+        if not any(g.get("status", "active") == "active" for g in st.get("goals") or []):
+            out.append({"who": npc, "what": "sem objetivo ativo (goals)"})
+        last = (st.get("last_decision") or {}).get("turn")
+        when = RELATIVE_TIME.findall(" ".join([str(st.get("mood") or "")] + [str(i) for i in st.get("intentions") or []]))
+        if when and last and day_of.get(last, today) < today:
+            out.append({"who": npc, "what": f"mood ou intentions com «{when[0]}» desde o {last}"})
+        if edge is None:
+            out.append({"who": npc, "what": "decidiu em cena e não tem aresta para o PC"})
+        elif edge.get("attitude") == "devoted" and int(edge.get("bond") or 0) <= 1:
+            out.append({"who": npc, "what": f"devoted com vínculo {edge.get('bond')}: a história pede mais?"})
+    return out
 
 
 def _stale_minds(c: Campaign, sid: str, turns: list, scenes: dict) -> list[dict]:
@@ -734,6 +770,12 @@ def session_review_text(rev: dict) -> str:
         lines += [f"   {', '.join(who)}: soube de {news} sem reflexão da sessão" for news, who in groups.items()]
         lines += [f"   {s['who']}: plano todo feito" for s in rev["stale"] if s.get("plan_done")]
         lines += [f"   {s['who']}: relógio: {s['clock']}" for s in rev["stale"] if "clock" in s]
+    if rev.get("world"):
+        lines.append("🔎 Pente fino do mundo inteiro (revise num turno world.revisao; desejo, fetiche e vínculo vão antes ao jogador):")
+        by: dict = {}
+        for w in rev["world"]:
+            by.setdefault(w["what"], []).append(w["who"])
+        lines += [f"   {', '.join(who)}: {what}" for what, who in by.items()]
     return "\n".join(lines)
 
 
