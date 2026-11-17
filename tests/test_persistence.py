@@ -397,6 +397,23 @@ class SessionTest(SandboxCase):
         self.play(state_changes=[op("npc:npc_carla", "append", "relationships/npc_carla.json", "edges", edge)])
         self.assertEqual(memory.session_review(self.reopen())["bonds"], [])
 
+    def test_session_review_lists_minds_left_behind_by_big_news(self):
+        """DA-20261117-03 (don_asura T000199): no dia 13 o rei e o Gustav pensavam o do dia 1. Quem teve cena e soube de evento
+        ≥7 da sessão sem reflexão dela aparece no review; com a reflexão da sessão, sai."""
+        big = {"type": "world", "summary": "Ana derruba o ogro da ponte diante da vila", "actors": [PC], "location": "loc_vila",
+               "witnesses": ["npc_bruno"], "importance": 7}
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "vê o ogro cair", "uses_knowledge": [], "perceived": []}],
+                  events=[big])
+        rev = memory.session_review(self.reopen())
+        minds = lambda r: [s["who"] for s in r["stale"] if "clock" not in s]  # o sandbox grava o mapa político na sessão
+        self.assertEqual(minds(rev), ["npc_bruno"])
+        self.assertIn("npc_bruno: soube de", memory.session_review_text(rev))
+        self.assertIn("fac_guarda: relógio: se ninguém impedir: manter", memory.session_review_text(rev))
+        sid = self.c.meta["session"]["current"]
+        self.play(state_changes=[op("npc:npc_bruno", "append", "agent_state/npc_bruno.json", "reflections",
+                                    {"session": sid, "text": "a vila tem quem a defenda", "from_knowledge": []})])
+        self.assertEqual(minds(memory.session_review(self.reopen())), [])
+
     def test_session_review_takes_edges_set_as_a_list(self):
         """Achado da don_asura T000011: `op set relationships/<npc> edges [{…}]` (a lista inteira) passava no apply e o
         `retomar` caía com AttributeError no session_review. A lista com a aresta para o PC é revisão como o append."""

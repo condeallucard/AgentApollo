@@ -682,7 +682,34 @@ def session_review(c: Campaign) -> dict:
              if t.get("status") == "active" and t.get("hook") and any(f'"{x}"' in played for x in [t.get("id")] + list(t.get("related") or []))]
     rewards = [{"event": d["event"], "rank": d["rank"], "summary": d.get("summary"), "arc": d.get("arc")}
                for d in rewards_due(c, early=True) if d["event"] in born]
-    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards}
+    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards,
+            "stale": _stale_minds(c, sid, turns, scenes)}
+
+
+def _stale_minds(c: Campaign, sid: str, turns: list, scenes: dict) -> list[dict]:
+    """O mundo velho da sessão (DA-20261117-03, don_asura T000199: no dia 13 o rei, o Gustav e o bispo pensavam o do dia 1).
+    NPC com cena que soube de evento ≥7 da sessão sem reflexão dela (dia ou sessão), plano com todo passo feito e o relógio de
+    poder tocado na sessão. Só lista; o GM revisa num turno de mundo."""
+    start = min([int((t.get("clock_before") or {}).get("absolute_day") or 0) for t in turns] or [0])
+    big = {e["id"] for e in c.load(f"events/{sid}.json", {"events": []}).get("events", []) if int(e.get("importance") or 0) >= 7}
+    out = []
+    for npc in scenes:
+        if npc == c.meta.get("player_character") or c.character(npc) is None:
+            continue
+        st = c.load(f"agent_state/{npc}.json", {})
+        steps = (st.get("plan") or {}).get("steps") or []
+        fresh = any(r.get("session") == sid or int(r.get("day") or 0) >= start for r in st.get("reflections") or [])
+        news = [] if fresh else [k["event"] for k in c.load(f"knowledge/{npc}.json", {"items": []}).get("items", [])
+                                 if k.get("event") in big]
+        done = bool(steps) and all(s.get("status") == "done" for s in steps)
+        if news or done:
+            out.append({"who": npc, "news": news[-3:], "plan_done": done})
+    # tocado = no que o turno mudou ou decidiu (o cabeçalho do turno cita todo poder: pot_asura em todo sandbox)
+    acted = json.dumps([[t.get(k) for k in ("state_changes", "events", "npc_decisions")] for t in turns], ensure_ascii=False)
+    for p in c.load("world/political_map.json", {"powers": []}).get("powers", []):
+        if (p.get("clock") or {}).get("on_complete") and re.search(rf"\b{re.escape(str(p.get('id')))}\b", acted):
+            out.append({"who": p["id"], "clock": p["clock"]["on_complete"]})
+    return out
 
 
 def session_review_text(rev: dict) -> str:
@@ -697,6 +724,16 @@ def session_review_text(rev: dict) -> str:
     if rev.get("hooks"):
         lines.append("🧵 Ganchos dos fios tocados na sessão: ainda são verdade? (o que mudou vai por op set no hook)")
         lines += [f"   {h['id']}: {h['hook']}" for h in rev["hooks"]]
+    if rev.get("stale"):
+        lines.append("🌍 Mundo velho (cada um pelo que sabe; num turno world.revisao): trajetória, reflexão, goals e plano de quem "
+                     "soube de evento grande; o on_complete do relógio tocado ainda é verdade?")
+        groups: dict = {}  # quem soube das mesmas notícias vai numa linha (dante S0007: 15 NPCs, os mesmos 3 eventos)
+        for s in rev["stale"]:
+            if s.get("news"):
+                groups.setdefault(", ".join(s["news"]), []).append(s["who"])
+        lines += [f"   {', '.join(who)}: soube de {news} sem reflexão da sessão" for news, who in groups.items()]
+        lines += [f"   {s['who']}: plano todo feito" for s in rev["stale"] if s.get("plan_done")]
+        lines += [f"   {s['who']}: relógio: {s['clock']}" for s in rev["stale"] if "clock" in s]
     return "\n".join(lines)
 
 
