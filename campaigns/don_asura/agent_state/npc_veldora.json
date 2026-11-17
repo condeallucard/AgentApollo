@@ -29,7 +29,7 @@
     ]
   },
   "static_decisions": 1,
-  "last_appearance_turn": "T000204",
+  "last_appearance_turn": "T000209",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",

@@ -10,13 +10,15 @@
   ],
   "plan": null,
   "intentions": [],
-  "mood": "no serviço da rouparia; ainda com medo de ter falado demais com o Don no primeiro dia",
-  "next_initiative": null,
+  "mood": "aliviada e com medo de novo: amanhã leva lençol à ala do príncipe",
+  "next_initiative": {
+    "day": 162014
+  },
   "last_decision": {
-    "turn": "T000016",
-    "decision": "Começa a dizer onde fica a rouparia e morde o resto, com medo de ter falado",
+    "turn": "T000209",
+    "decision": "Pede à Hilda para ficar de vez no linho, longe da copa",
     "uses_knowledge": [
-      "K0088"
+      "K1019"
     ]
   },
   "reflections": [],
@@ -27,5 +29,7 @@
     "text": "ser posta para fora do palácio",
     "turn": "T000016",
     "day": 162000
-  }
+  },
+  "wants_checked": 162012,
+  "intent": "levar o linho à Ala do Herdeiro e calar a boca"
 }

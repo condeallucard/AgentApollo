@@ -13,19 +13,20 @@
   "mood": "no serviço do linho, segurando as mais novas pelo avental",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000016",
-    "decision": "Lembra que o linho tem hora e leva as duas, para a frase não custar o pão de ninguém",
+    "turn": "T000209",
+    "decision": "Aceita a Edda no linho das alas de cima, a começar pela Ala do Herdeiro",
     "uses_knowledge": [
-      "K0089"
+      "K1019"
     ]
   },
   "reflections": [],
-  "static_decisions": 0,
+  "static_decisions": 1,
   "last_appearance_turn": "T000016",
   "stance_vs_pc": {
     "line": "teme",
     "text": "uma palavra que custe o pão de outra",
     "turn": "T000016",
     "day": 162000
-  }
+  },
+  "wants_checked": 162012
 }

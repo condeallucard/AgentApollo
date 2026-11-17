@@ -1,0 +1,253 @@
+{
+  "turn": "T000209",
+  "session": "S0004",
+  "base_revision": 202,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 915
+  },
+  "player_input": "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce e avisar ao Rei que amanhã no conselho terá um juramento.",
+  "intent": {
+    "type": "social.order",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rei_aldric"
+    ],
+    "summary": "O Don volta ao gabinete, avisa o rei que o conselho de amanhã tem o juramento do Erik e dita ao secretário a primeira ordem da Mão Direita: um cavaleiro Bluewolf volta pela estrada do norte, conta as famílias que descem, leva a conta ao Lorde Roland e dá pão a quem desce, pago pelo caixa da Coroa; o Don a sela diante do pai"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o sinete obriga o caixa da Coroa pelo édito (E000329); o rei decide pelo papel NPC, sem dado: o juramento é o primeiro assunto do conselho e o primeiro selo do herdeiro se paga antes do dele. Um pajem leva a ordem ao alojamento Bluewolf; o cavaleiro sai pelo portão do norte antes do sino. Fora de cena, a Edda pede à Hilda para ficar de vez no linho, longe da copa, e a Hilda aceita.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o juramento sem surpresa; lê a ordem inteira antes de falar; diz ao secretário que o primeiro selo do herdeiro se paga no caixa antes do dele e que o juramento abre o conselho, antes das contas; não elogia e volta à pena",
+      "uses_knowledge": [
+        "K1212"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio com o Gustav; com o herdeiro, uma coisa que não diz: o primeiro selo foi pão, não espada",
+        "trajectory": {
+          "procura": "a coroação do herdeiro no verão com as casas dobradas, e as casas vendo amanhã a espada do lobo jurada ao filho",
+          "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
+          "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
+        },
+        "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete."
+      }
+    },
+    {
+      "npc": "npc_edda",
+      "decision": "Pede à Hilda para ficar de vez no linho, longe da copa",
+      "uses_knowledge": [
+        "K1019"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "aliviada e com medo de novo: amanhã leva lençol à ala do príncipe",
+        "intent": "levar o linho à Ala do Herdeiro e calar a boca"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_hilda",
+      "decision": "Aceita a Edda no linho das alas de cima, a começar pela Ala do Herdeiro",
+      "uses_knowledge": [
+        "K1019"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0035",
+        "day": 162013,
+        "description": "A Edda sobe com o linho limpo à Ala do Herdeiro, mandada pela Hilda; é a primeira vez que serve na ala",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_edda"
+          ],
+          "importance": 3
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0036",
+        "day": 162013,
+        "description": "Nas primeiras vilas da estrada do norte, o cavaleiro Bluewolf mostra o papel da Mão Direita, e as estalagens dão pão às famílias que descem, por conta do caixa da Coroa",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ars",
+          "importance": 5
+        }
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0037",
+        "day": 162017,
+        "description": "O cavaleiro Bluewolf chega ao castelo do lobo com a contagem das famílias da estrada do norte e conta ao Lorde Roland a ordem do herdeiro",
+        "status": "pending",
+        "event": {
+          "type": "travel",
+          "location": "loc_terras_bluewolf",
+          "actors": [
+            "npc_roland_bluewolf"
+          ],
+          "importance": 5
+        }
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, o herdeiro diz ao pai que o conselho de amanhã vai ter um juramento: o Erik Bluewolf jura ser o cavaleiro do primo diante das casas, com a palavra do Lorde Roland por carta. Depois dita ao secretário a primeira ordem da Mão Direita: o cavaleiro Bluewolf que trouxe a carta volta pela estrada do norte até as terras Bluewolf; em cada vila e estalagem do caminho, toda família que desce para Ars recebe pão, e o caixa da Coroa paga a quem mostrar o papel; o cavaleiro conta as famílias e leva a conta ao Lorde Roland. O herdeiro aperta o sinete gêmeo na cera diante do rei. O rei lê a folha inteira, diz ao secretário que o primeiro selo do herdeiro se paga no caixa antes do dele e que o juramento abre o conselho, antes das contas",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do rei leva a ordem selada ao alojamento da guarda Bluewolf no palácio, onde o Erik conta aos homens do pai o juramento de amanhã; o Erik lê o papel em voz alta, e o cavaleiro que trouxe a carta do Lorde Roland sela o cavalo e sai pelo portão do norte de Ars antes do sino da tarde, com o papel da Mão Direita no gibão",
+      "witnesses": [],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na rouparia do palácio, a Edda pede à Hilda para ficar de vez no linho, nos turnos de lençol e de passar, e nunca mais servir na copa, onde todo mundo ouve tudo; a Hilda olha para ela muito tempo, diz que boca solta não sobe escada, e aceita: põe a Edda no linho das alas de cima, a começar amanhã pela Ala do Herdeiro, onde a Mila manda",
+      "witnesses": [],
+      "actors": [
+        "npc_edda",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric"
+    ],
+    "situation": "Tarde do dia 13, no gabinete do rei. O juramento do Erik abre o conselho de amanhã; a primeira ordem da Mão Direita, pão para a estrada do norte, saiu selada com um cavaleiro Bluewolf. Esta noite a guarda leva a espada do Gustav"
+  },
+  "menu": {
+    "options": [
+      "— Pai, o que o senhor vai fazer com o Gustav depois da coroação?",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.",
+      "Selar o segundo papel ali mesmo: o Lorde Bruno, comprado pela Redbat, fora do conselho antes do juramento de amanhã.",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA antecâmara ficou vazia depois que o Erik saiu correndo. O banco ainda está torto, fora da linha da parede, e os dois guardas da porta do rei fingem que não viram. Quando o herdeiro passa por eles, endireitam as costas sem ninguém mandar, como quem sente o tempo mudar antes da chuva.\n\nNo gabinete, o sol da tarde entra de lado e corta a mesa em duas: de um lado a pena e o tinteiro, do outro a gaveta do sinete, fechada. O rei Aldric escreve. Não levanta os olhos logo.\n\n— Pai, amanhã no conselho vai ter um juramento. O Erik jura ser meu cavaleiro diante das casas. O Lorde Roland mandou dizer que sim, por carta.\n\nA pena termina a linha. Só então para.\n\n— Diante das casas — o rei repete, baixo, e fica olhando para um ponto entre o filho e a porta, como se já visse quem vai estar sentado ali amanhã. — O Darius vai contar as espadas do lobo. O Bruno também. Para outra pessoa.\n\nNão diz para quem. Não precisa.\n\n— E tem mais uma coisa. — O Don se vira para o secretário, que espera de pé na ponta da mesa, com a pena molhada desde a última ordem. — Escreva.\n\nO secretário puxa uma folha limpa e olha para o rei. O rei não faz sinal nenhum, e é isso que manda o homem baixar os olhos para o papel.\n\n— Pelo selo da Mão Direita. Nas vilas e estalagens da estrada do norte, das terras Bluewolf até Ars, toda família que desce para a cidade recebe pão. Quem der o pão mostra este papel ao caixa da Coroa e recebe. O portador conta as famílias, quantas e de onde, e leva a conta ao Lorde Roland Bluewolf.\n\nA pena corre. O secretário escreve depressa e com a letra redonda de chancelaria, e só uma vez a mão para no meio da palavra *pão*, como se esperasse uma palavra mais alta.\n\n— O portador é o cavaleiro Bluewolf que trouxe a carta hoje de manhã — o Don completa. — Sai ainda hoje.\n\nO secretário sopra a tinta e vira a folha para o príncipe. O Don tira do gibão o sinete gêmeo, irmão do que está na gaveta, e o rei estende o bastão de cera sem que ninguém peça. A cera pinga vermelha no pé da folha. O Don aperta o sinete, e o dragão dos Asura fica ali, com as asas ainda brilhando de quente.\n\nO rei puxa a folha para si e lê. Lê tudo, devagar, desde a primeira palavra, até o nome do Roland. Depois a empurra de volta pela mesa.\n\n— Pão.\n\nSó isso. Por um momento, o rosto dele fica como fica nas audiências, quando ele já decidiu e ainda não disse.\n\n— Diga ao caixa — o rei fala para o secretário, sem tirar os olhos do filho — que o primeiro selo do herdeiro se paga antes do meu. E o juramento abre o conselho. Antes das contas.\n\n— Sim, Majestade.\n\nO rei pega a pena de novo. A conversa acabou para ele, e ele não agradece nem elogia. Mas a pena fica parada no ar mais um instante antes de tocar o papel.\n\nO secretário bate duas vezes na porta lateral. Um pajem de gibão azul entra, recebe a folha dobrada e o recado, *ao alojamento Bluewolf, ao cavaleiro que veio do norte, da mão do herdeiro*, e some pela galeria com os passos ecoando na pedra.\n\n🧠 Informe: o pajem chegou ao alojamento Bluewolf. O Erik leu o papel em voz alta para os homens do pai. O cavaleiro selou o cavalo e passou agora pelo portão do norte, a galope. São quatro dias até o castelo do lobo.\n\nDentro do peito do Don, uma risada grossa e satisfeita, sem som para mais ninguém.\n\n— *Pão! O primeiro carimbo do meu irmão de nome foi pão! Kwahaha! Eu, o grande Veldora, teria escolhido um raio, mas… é, está certo. Gente com fome não come raio.*\n\nO sol se mexeu um palmo na mesa. Lá fora, longe, o sino da tarde ainda não tocou.\n\n1. — Pai, o que o senhor vai fazer com o Gustav depois da coroação?\n2. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n3. Selar o segundo papel ali mesmo: o Lorde Bruno, comprado pela Redbat, fora do conselho antes do juramento de amanhã.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 15 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o banho: a casa de banhos de horário misto, a porta errada, a fonte termal sem divisória): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 203,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 955,
+    "label": "K450 Primavera 13, 15:55"
+  },
+  "assigned": {
+    "events": [
+      "E000339",
+      "E000340",
+      "E000341"
+    ],
+    "knowledge": [
+      "K1245",
+      "K1246",
+      "K1247",
+      "K1248",
+      "K1249",
+      "K1250",
+      "K1251"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:37:34+00:00",
+  "seal": "a9a2a092ce4465369f2c90a9b55e9fbfd56ff708826bdca04fdc9a9c6773675d"
+}

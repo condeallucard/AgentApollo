@@ -45,6 +45,26 @@
         "day": 162000,
         "turn": "T000016"
       }
+    },
+    {
+      "belief": "Na rouparia do palácio, a Edda pede à Hilda para ficar de vez no linho, nos turnos de lençol e de passar, e nunca mais servir na copa, onde todo mundo ouve tudo; a Hilda olha para ela muito tempo, diz que boca solta não sobe escada, e aceita: põe a Edda no linho das alas de cima, a começar amanhã pela Ala do Herdeiro, onde a Mila manda",
+      "about": [
+        "npc_edda",
+        "npc_hilda"
+      ],
+      "source": "witnessed",
+      "event": "E000341",
+      "confidence": "high",
+      "id": "K1251",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000209"
+      }
     }
   ]
 }

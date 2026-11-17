@@ -1,0 +1,70 @@
+{
+  "session": "S0004",
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, o herdeiro diz ao pai que o conselho de amanhã vai ter um juramento: o Erik Bluewolf jura ser o cavaleiro do primo diante das casas, com a palavra do Lorde Roland por carta. Depois dita ao secretário a primeira ordem da Mão Direita: o cavaleiro Bluewolf que trouxe a carta volta pela estrada do norte até as terras Bluewolf; em cada vila e estalagem do caminho, toda família que desce para Ars recebe pão, e o caixa da Coroa paga a quem mostrar o papel; o cavaleiro conta as famílias e leva a conta ao Lorde Roland. O herdeiro aperta o sinete gêmeo na cera diante do rei. O rei lê a folha inteira, diz ao secretário que o primeiro selo do herdeiro se paga no caixa antes do dele e que o juramento abre o conselho, antes das contas",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000339",
+      "turn": "T000209",
+      "day": 162012,
+      "minute": 955,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Um pajem do rei leva a ordem selada ao alojamento da guarda Bluewolf no palácio, onde o Erik conta aos homens do pai o juramento de amanhã; o Erik lê o papel em voz alta, e o cavaleiro que trouxe a carta do Lorde Roland sela o cavalo e sai pelo portão do norte de Ars antes do sino da tarde, com o papel da Mão Direita no gibão",
+      "witnesses": [],
+      "actors": [
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000340",
+      "turn": "T000209",
+      "day": 162012,
+      "minute": 955,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na rouparia do palácio, a Edda pede à Hilda para ficar de vez no linho, nos turnos de lençol e de passar, e nunca mais servir na copa, onde todo mundo ouve tudo; a Hilda olha para ela muito tempo, diz que boca solta não sobe escada, e aceita: põe a Edda no linho das alas de cima, a começar amanhã pela Ala do Herdeiro, onde a Mila manda",
+      "witnesses": [],
+      "actors": [
+        "npc_edda",
+        "npc_hilda"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000341",
+      "turn": "T000209",
+      "day": 162012,
+      "minute": 955,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}
