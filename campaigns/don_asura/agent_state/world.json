@@ -587,17 +587,17 @@
       "agenda": true
     }
   ],
-  "turns_since_offstage_event": 7,
+  "turns_since_offstage_event": 8,
   "turns_since_theme": {
-    "slavery": 18,
-    "violence": 0,
-    "tragedy": 5,
-    "desire_price": 12,
-    "poverty": 27,
-    "crime": 2,
-    "prejudice": 16,
-    "sickness": 35,
-    "ecchi": 13
+    "slavery": 19,
+    "violence": 1,
+    "tragedy": 6,
+    "desire_price": 13,
+    "poverty": 28,
+    "crime": 3,
+    "prejudice": 17,
+    "sickness": 36,
+    "ecchi": 14
   },
   "theme_skips": {
     "violence": 0,

@@ -1,0 +1,21 @@
+{
+  "from": "npc_mira",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Nada por ora: um nome que a Voz disse, o humano que matou o ancião dos Dragões Vermelhos",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000207",
+          "change": 0,
+          "why": "revisão: conhece o Don só pela Voz"
+        }
+      ]
+    }
+  ]
+}

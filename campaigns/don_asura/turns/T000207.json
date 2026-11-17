@@ -1,0 +1,109 @@
+{
+  "turn": "T000207",
+  "session": "S0003",
+  "base_revision": 200,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 915
+  },
+  "player_input": "OOC: aresta da Mira para o Don (pente fino)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão do fechamento: a Mira ganha a aresta para o Don, que ela conhece só pela Voz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do GM.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_mira.json",
+      "value": {
+        "from": "npc_mira",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Nada por ora: um nome que a Voz disse, o humano que matou o ancião dos Dragões Vermelhos",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000207",
+                "change": 0,
+                "why": "revisão: conhece o Don só pela Voz"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "revisão do fechamento: a Mira sabe do Don pela Voz (T000206)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento",
+      "Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse",
+      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne"
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Revisão do fechamento (OOC): para a Mira, o Don por enquanto é só um nome que a Voz disse.\n\n1. Voltar ao gabinete e avisar o rei que o conselho de amanhã vai ter um juramento.\n2. Mandar um cavaleiro Bluewolf de volta pela estrada do norte contar as famílias e levar ao pai, como o primeiro selo da Mão Direita, pão para quem desce.\n3. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n4. Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_edda age fora de cena — lance: avança o próprio plano: Não ser mandada de volta para a copa por ter falado com o Don (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser posta para fora do palácio, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_hilda age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: uma palavra que custe o pão de outra, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13",
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Edda (npc_edda), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Não ser mandada de volta para a copa por ter falado com o Don (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser posta para fora do palácio, T000016): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 201,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 915,
+    "label": "K450 Primavera 13, 15:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T21:28:24+00:00",
+  "seal": "df5a67d086e1c926a9837cd33d2d16b0b6baee1b3f2618e8bb87aba4954e4e9c"
+}

@@ -1,10 +1,10 @@
 {
-  "agent_state/world.json": "6c8a9101ded325888fcaaf953463302ccebd65519b65c191039e76c4bacc6a4f",
+  "agent_state/world.json": "c375e21276eab9a103481565d557f6694ecdcb695e0aa66881b71822136bef5b",
   "entities/characters/npc_beatriz.json": "7dd1df19e4c63f6bc067a10294514c61ad36dac95160a40bbba402787fbdf452",
   "entities/characters/npc_clara.json": "d8179421438d6d1eaec0e817f0260c3228bb9330d3ed768327ce2a292499f941",
   "entities/characters/npc_mila.json": "d951ab3b2c77de45d32305b0c99289a4c30fc9d261a6351a9af6945b39c41b71",
   "events/S0001.json": "9564fb962641a21193eeb9cbe8fa8c0604dd65b68b7c2b1ae45d6e446529caa8",
-  "scene.json": "ec79dc0a2a5373a4ffe834a7ac330ba8dbac365e0828ea60aecedb3a607bb8fa",
+  "scene.json": "20ade0b86e8782ce988ea1d9c9632843e08d00b19c40c95990a352c62f866baf",
   "agent_state/npc_beatriz.json": "a5a32b18dbb46e06d00bebc91e203678d7832ea0c92de77d9af4b1bf36efce59",
   "agent_state/npc_grande_sabio.json": "77ffb063fbc4436af6382072e62f016322e28d6abaab5bc223ee26da9cccdc18",
   "entities/characters/pc_don.json": "22d83c3920307614fd9e8241853605123925a9217dfbd45fe25e049ed30422e2",
@@ -159,5 +159,6 @@
   "relationships/npc_gerd.json": "98b616625551b321c5caeca47392ff0b0bf05095062c5be5fb934dc571f601c9",
   "relationships/npc_hilda.json": "e78e12168b48e71e736b45c1d31f47dfe1f49b2937da5ccd7c8e5ee8bf7578a5",
   "relationships/npc_nessa.json": "9d1110d44afe586741f82006d238f03e9f3b115ef117d09675854adbdc9b7a9d",
-  "knowledge/npc_mira.json": "c31cbc3ae42e715f16f9c698b801c5b0967211c2961d213170be1f10835dd5f2"
+  "knowledge/npc_mira.json": "c31cbc3ae42e715f16f9c698b801c5b0967211c2961d213170be1f10835dd5f2",
+  "relationships/npc_mira.json": "bf1b7c7bab05e77f98157de6fd64f7138c0f83b9630955b43a37b8997d593931"
 }
