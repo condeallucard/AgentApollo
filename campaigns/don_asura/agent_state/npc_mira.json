@@ -3,18 +3,18 @@
   "goals": [
     {
       "id": "G1",
-      "text": "Ver com os próprios olhos o dragão que não é deste mundo",
-      "priority": 5,
+      "text": "Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum",
+      "priority": 4,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [],
-  "mood": "quatrocentos anos no pico, em silêncio; ainda não sentiu a aura dele",
+  "mood": "quatrocentos anos no pico, em silêncio; ouviu a Voz falar do ancião morto e não desceu; ainda não sentiu aura nenhuma",
   "trajectory": {
-    "procura": "o dragão que não é deste mundo e o homem que o carrega: medir a força dele com a aura e, se ele não se curvar, querê-lo inteiro, sem disfarce e sem pressa, como quem mata uma sede de séculos",
+    "procura": "nada fora do pico; da Voz, guardou que um humano de Asura matou aos dezenove o ancião dos Dragões Vermelhos, os bichos que Laplace soltou",
     "evita": "a corte, os breves que bajulam e quem se curva rápido",
-    "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, e a primeira companhia de sangue de dragão que ela tem em séculos"
+    "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, a quem um dia subir até ela"
   },
   "wants_checked": 162011,
   "next_initiative": {

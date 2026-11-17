@@ -30,7 +30,11 @@
       "wants": "Ver com os próprios olhos o dragão que não é deste mundo; saber se ainda existe sangue de dragão além do dela",
       "wound": "Séculos achando que é a última; todo dragão que encontra é bicho de Laplace",
       "unique": "As escamas da nuca e dos pulsos brilham quando algo a move, e ela não consegue escondê-las",
-      "topics": ["Laplace e o que ele fez com o nome dos dragões", "como era o Mundo Dragão, pelo que os avós contaram", "o que é o Don: dragão de que sangue"],
+      "topics": [
+        "Laplace e o que ele fez com o nome dos dragões",
+        "como era o Mundo Dragão, pelo que os avós contaram",
+        "o que é o Don: dragão de que sangue"
+      ],
       "power": "lendária, no porte de Imperador: abaixo das Sete Potências (não é figura do topo, não conta no 'um por arco'); a ficha sai pelas tabelas de rules/ na 1ª aparição, sem escalar pelo Don (AGENTS §13.5)",
       "interest": "Decisão do autor 14/11 (T000135, author_override): desire_match SIM (excepcional) e pc_interest quer. Ela vai atrás do Don; não faz sentido não querer. O temperamento e a guarda rolam na 1ª aparição; a guarda pouco_interesse não vale para ela (decisão do autor: vai atrás do Don). Se o dado der pouco_interesse, no mesmo turno: meta.retcon com engine roll entre as outras guardas pelos pesos (rules/social.json#npc_temperament.guards) e op set npc_mira profile.guard com reason retcon:autor:sem pouco interesse.",
       "desire": "Por não ser humana, ela não vê o sexo como tabu nem tem o pudor humano, como o povo bestial. Séculos sem ninguém fizeram dele sede: ela não disfarça o que quer e não pede licença à corte para querer. Quer o Don como dragão e como homem, e diz isso no tempo dela, sem pressa de breve. O 'não' dela, se vier, é 'não'."
@@ -50,6 +54,20 @@
       "do": "no mesmo turno: know npc_mira com o que ela sentiu (--source perceived) e schedule +N 'A Mira chega perto de onde o Don está e o observa antes de se mostrar' --type npc_offscreen --actors npc_mira, com N pela distância do pico ao lugar do Don no ritmo dela (anda e salta pela pedra; não voa)",
       "first_contact": "ela observa um dia antes; aparece quando o Don está sem a corte em volta e o mede com a aura antes da primeira palavra. Não é ataque: quem não se curva ganha conversa. O mesmo turno completa a ficha (set profile/stats/abilities/inventory/location, stub false) a partir deste arquivo; o corpo segue o SIM (excepcional) do gosto do Don, e o engine rola temperamento e guarda."
     },
-    "veldora": "Quando o Veldora estiver livre (ou falando por dentro, se o Don contar), os dois são dragões solitários de mundos diferentes: ele barulhento, ela de pedra. O que surgir entre eles é deles."
+    "veldora": "Quando o Veldora estiver livre (ou falando por dentro, se o Don contar), os dois são dragões solitários de mundos diferentes: ele barulhento, ela de pedra. O que surgir entre eles é deles.",
+    "after_trigger": {
+      "note": "no turno do gatilho: op set agent_state/npc_mira goals e trajectory com isto (guardado na revisão de 17/11, quando o estado tinha isto antes da hora)",
+      "goal": {
+        "id": "G1",
+        "text": "Ver com os próprios olhos o dragão que não é deste mundo",
+        "priority": 5,
+        "status": "active"
+      },
+      "trajectory": {
+        "procura": "o dragão que não é deste mundo e o homem que o carrega: medir a força dele com a aura e, se ele não se curvar, querê-lo inteiro, sem disfarce e sem pressa, como quem mata uma sede de séculos",
+        "evita": "a corte, os breves que bajulam e quem se curva rápido",
+        "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, e a primeira companhia de sangue de dragão que ela tem em séculos"
+      }
+    }
   }
 }
