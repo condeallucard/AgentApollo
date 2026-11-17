@@ -290,6 +290,8 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_bond_review(c, turn, rep)  # depois da cena: quem está nela no fim do turno (rules/social.json#bond_review)
     _check_attitude_review(c, turn, rep)  # a cena do contato que fechou (rules/social.json#attitude_review)
     _check_intimate_review(c, turn, rep)  # a cena íntima com o PC que fechou (rules/social.json#intimate_review)
+    if intent.get("type") == "world.revisao":
+        _stamp_review(c, turn, end_abs)
     stale = [f"scene.{k}" for k in ("time_label", "situation") if k not in (turn.get("scene") or {}) and not (relabeled and k == "time_label")]
     if end_abs > start_abs and relevant and stale:  # a retomada lê a cena
         rep.warn("SCENE_STALE", f"o dia virou neste turno e a cena segue sem {' nem '.join(stale)} novo: regrave com set "
@@ -415,6 +417,29 @@ class ValidationFailed(EngineError):
 
 def _fail(rep: Report) -> ValidationFailed:
     return ValidationFailed(rep)
+
+
+def _stamp_review(c: Campaign, turn: dict, day: int) -> None:
+    """O turno world.revisao carimba o dia em quem ele tocou (DA-20261117-04): o NPC pelo agent_state, o relógio pelo
+    powers[id=…] do mapa político. O pente fino (memory.world_due) conta desde o carimbo; o 'fica' é o review.why."""
+    from .memory import power_ids_in
+
+    stamp = {"day": day, "turn": turn.get("turn")}
+    powers = set()
+    pm = c.load_copy("world/political_map.json", {"powers": []})
+    for s in turn.get("state_changes") or []:
+        rel = str(s.get("file", ""))
+        if rel.startswith("agent_state/npc_") and (rel in c.staged_files() or c.exists(rel)):
+            doc = c.load_copy(rel)
+            doc["review"] = {**(doc.get("review") or {}), **stamp}
+            c.stage(rel, doc)
+        elif rel == "world/political_map.json":
+            powers.update(power_ids_in(s, pm.get("powers", [])))
+    if powers:
+        for p in pm.get("powers", []):
+            if p.get("id") in powers and isinstance(p.get("clock"), dict):
+                p["clock"]["review"] = {**(p["clock"].get("review") or {}), **stamp}
+        c.stage("world/political_map.json", pm)
 
 
 # ---------------------------------------------------------------- diais

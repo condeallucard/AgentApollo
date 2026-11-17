@@ -397,39 +397,72 @@ class SessionTest(SandboxCase):
         self.play(state_changes=[op("npc:npc_carla", "append", "relationships/npc_carla.json", "edges", edge)])
         self.assertEqual(memory.session_review(self.reopen())["bonds"], [])
 
-    def test_session_review_lists_minds_left_behind_by_big_news(self):
-        """DA-20261117-03 (don_asura T000199): no dia 13 o rei e o Gustav pensavam o do dia 1. Quem teve cena e soube de evento
-        ≥7 da sessão sem reflexão dela aparece no review; com a reflexão da sessão, sai."""
-        big = {"type": "world", "summary": "Ana derruba o ogro da ponte diante da vila", "actors": [PC], "location": "loc_vila",
-               "witnesses": ["npc_bruno"], "importance": 7}
-        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "vê o ogro cair", "uses_knowledge": [], "perceived": []}],
-                  events=[big])
-        rev = memory.session_review(self.reopen())
-        minds = lambda r: [s["who"] for s in r["stale"] if "clock" not in s]  # o sandbox grava o mapa político na sessão
-        self.assertEqual(minds(rev), ["npc_bruno"])
-        self.assertIn("npc_bruno: soube de", memory.session_review_text(rev))
-        self.assertIn("fac_guarda: relógio: se ninguém impedir: manter", memory.session_review_text(rev))
-        sid = self.c.meta["session"]["current"]
-        self.play(state_changes=[op("npc:npc_bruno", "append", "agent_state/npc_bruno.json", "reflections",
-                                    {"session": sid, "text": "a vila tem quem a defenda", "from_knowledge": []})])
-        self.assertEqual(minds(memory.session_review(self.reopen())), [])
-
-    def test_world_rot_lists_whole_world_left_behind(self):
-        """DA-20261117-04 (don_asura T000199–T000203, revisão à mão): quem decidiu em cena sem objetivo ativo, o humor preso
-        a 'amanhã' de outro dia e quem não tem aresta para o PC entram no pente fino; o recap conta."""
+    def _world_npc(self, mood: str = "vigia a estrada"):
         from support import create
 
         self.play(npc_decisions=[{"npc": "npc_carla", "decision": "vigia a estrada com Ana", "uses_knowledge": [], "perceived": []}],
                   state_changes=[create("npc:npc_carla", "agent_state/npc_carla.json",
-                                        {"npc": "npc_carla", "goals": [], "plan": None, "intentions": [],
-                                         "mood": "volta amanhã à estrada"})])
+                                        {"npc": "npc_carla", "goals": [], "plan": None, "intentions": [], "mood": mood})])
+
+    def _due(self, who: str) -> list[str]:
+        return next((d["why"] for d in memory.world_due(self.reopen()) if d["who"] == who), [])
+
+    def test_world_due_lists_what_the_world_left_behind(self):
+        """DA-20261117-03 e 04 (don_asura T000199–T000203, revisão à mão): a notícia grande sem revisão, o humor preso a
+        'amanhã' de outro dia, sem objetivo e sem aresta para o PC entram no pente fino; o relógio tocado também."""
+        big = {"type": "world", "summary": "Ana derruba o ogro da ponte diante da vila", "actors": [PC], "location": "loc_vila",
+               "witnesses": ["npc_bruno"], "importance": 7}
+        self.play(npc_decisions=[{"npc": "npc_bruno", "decision": "vê o ogro cair", "uses_knowledge": [], "perceived": []}],
+                  events=[big])
+        self.assertTrue(any(w.startswith("soube de E") for w in self._due("npc_bruno")))
+        self._world_npc(mood="volta amanhã à estrada")
         self.play(intent={"type": "meta.ledger"}, time={"advance_minutes": 24 * 60})
-        what = {w["what"].split(" (")[0].split(" com «")[0] for w in memory.world_rot(self.reopen()) if w["who"] == "npc_carla"}
-        self.assertEqual(what, {"sem objetivo ativo", "mood ou intentions", "decidiu em cena e não tem aresta para o PC"})
-        self.assertIn("🔎 Pente fino", memory.recap_text(memory.recap(self.reopen())))
-        self.play(state_changes=[op("npc:npc_carla", "set", "agent_state/npc_carla.json", "goals",
-                                    [{"id": "G1", "text": "subir na guarda", "priority": 3, "status": "active"}])])
-        self.assertNotIn("sem objetivo ativo (goals)", [w["what"] for w in memory.world_rot(self.reopen()) if w["who"] == "npc_carla"])
+        self.assertEqual({w.split(" desde")[0] for w in self._due("npc_carla")},
+                         {"sem objetivo ativo", "sem aresta para o PC", "«amanhã»"})
+        self.assertEqual(self._due("fac_guarda"), [])  # a criação montou o mapa: já é a revisão do relógio
+        self.play(events=[{"type": "faction", "summary": "A guarda prende Ana por engano", "actors": [], "location": "loc_vila",
+                           "faction": "fac_guarda", "hostile_to": PC, "importance": 5}])
+        self.assertEqual(self._due("fac_guarda"), ["relógio: se ninguém impedir: manter a estrada segura"])
+        self.assertIn("🔎 Pente fino do mundo", memory.session_review_text(memory.session_review(self.c)))
+        self.assertIn("🔎 Pente fino:", memory.recap_text(memory.recap(self.c)))
+
+    def test_world_review_stamps_and_the_fica_needs_a_why(self):
+        """O turno world.revisao carimba o dia em quem tocou; o 'fica' é o review.why, e o item só volta com notícia nova."""
+        self._world_npc()
+        self.play(intent={"type": "world.revisao"}, resolution="revisão do mundo",
+                  state_changes=[op("npc:npc_carla", "set", "agent_state/npc_carla.json", "review.why",
+                                    "guarda de estrada: o ofício é a vida dela; a aresta vem na próxima cena com Ana")])
+        st = self.reopen().load("agent_state/npc_carla.json")
+        self.assertEqual(st["review"]["day"], self.c.today())
+        self.assertEqual(self._due("npc_carla"), [])
+        self.play(intent={"type": "world.revisao"}, resolution="revisão do relógio",
+                  state_changes=[op("world", "set", "world/political_map.json", "powers[id=fac_guarda].clock.review.why",
+                                    "a estrada segue o calendário")])
+        self.assertEqual(self._due("fac_guarda"), [])
+
+    def test_turn_new_refuses_game_until_the_world_review(self):
+        """Decisão do autor (17/11): na retomada e na virada de dia, com o pente fino pendente, o turno de jogo novo recusa
+        (WORLD_REVIEW_DUE); meta, world e o turno já proposto passam, e o combate ativo não trava."""
+        import contextlib
+        import io
+
+        from engine import cli
+
+        def turn_new(kind: str) -> tuple[int, dict]:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                code = cli.main(["turn", "new", CID, "--input", "ação", "--type", kind, "--json"])
+            return code, json.loads(out.getvalue() or "{}")
+
+        self._world_npc()
+        code, env = turn_new("social.conversa")
+        self.assertNotEqual(code, 0, env)
+        self.assertEqual(env["errors"][0]["code"], "WORLD_REVIEW_DUE")
+        self.assertIn("npc_carla", env["errors"][0]["message"])
+        self.assertEqual(turn_new("meta.ledger")[0], 0)  # o proposto de antes passa: o mesmo turno, retomado
+        self.assertEqual(turn_new("social.conversa")[0], 0)
+        self.reopen().write_now("world/encounter.json", {"active": True})
+        self.assertIsNone(memory.world_review_gate(self.reopen()))
 
     def test_session_review_takes_edges_set_as_a_list(self):
         """Achado da don_asura T000011: `op set relationships/<npc> edges [{…}]` (a lista inteira) passava no apply e o

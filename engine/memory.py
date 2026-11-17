@@ -305,6 +305,43 @@ def session_long_line(c: Campaign, every: int = 0) -> str | None:
             f"é decisão dele")
 
 
+def turns_after_cursor(c: Campaign) -> list[tuple[str, dict]]:
+    """Os turnos aplicados depois do cursor da mesa (o /salvar e o /fechar o regravam); sem cursor, todos."""
+    path = c.root / CURSOR
+    fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m) \
+        if path.exists() else {}
+    try:
+        since = datetime.strptime(fields.get("Escrito em", "").strip(), "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    except ValueError:  # sem cursor: conta desde o primeiro turno
+        since = None
+    return [(rel, t) for rel, t in ((rel, c.load(rel)) for rel in c.listdir("turns")) if t.get("status") == "applied"
+            and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
+                 and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since)]
+
+
+def world_review_gate(c: Campaign) -> str | None:
+    """A trava do pente fino (decisões do autor, 17/11): na retomada (nenhum turno de jogo depois do cursor) e na virada de
+    dia (hoje passou do último world.revisao), com algo em world_due, o turno de jogo novo recusa. Nunca no combate ativo
+    nem com a cena íntima aberta: a revisão espera a cena fechar. Devolve a mensagem da recusa, ou None."""
+    from .world import intimate_due
+
+    if (c.load("world/encounter.json", {}) or {}).get("active") or intimate_due(c, now=("?", None)):
+        return None
+    due = world_due(c)
+    if not due:
+        return None
+    game = lambda t: not str((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world."))  # noqa: E731
+    played = [t for _, t in turns_after_cursor(c) if game(t)]
+    reviews = [int((t.get("clock_after") or {}).get("absolute_day") or 0) for t in (c.load(rel) for rel in c.listdir("turns"))
+               if t.get("status") == "applied" and (t.get("intent") or {}).get("type") == "world.revisao"]
+    if played and reviews and c.today() <= max(reviews):
+        return None
+    why = "retomada" if not played else "virada de dia"
+    lines = "; ".join(f"{d['who']}: {', '.join(d['why'])}" for d in due[:12]) + (f"; +{len(due) - 12}" if len(due) > 12 else "")
+    return (f"pente fino do mundo pendente ({why}, {len(due)}): revise antes do turno de jogo, {REVIEW_HOW}. A lista inteira: "
+            f"python3 -m engine session review <c>. {lines}")
+
+
 def checkpoint_line(c: Campaign) -> str | None:
     """Turnos de jogo aplicados depois do cursor da mesa, acima de config.checkpoint_turns (recado nº 11 do Designer,
     dante T000046: 23 e 20 turnos por chat sem cursor nem commit; o ⏳ da sessão não vê, porque a sessão atravessa chats).
@@ -315,16 +352,7 @@ def checkpoint_line(c: Campaign) -> str | None:
     acima de um dos tetos; o /salvar regrava o cursor e zera a conta."""
     cfg = c.meta.get("config") or {}
     limit, kb_limit = int(cfg.get("checkpoint_turns", 12)), int(cfg.get("checkpoint_kb", 120))
-    path = c.root / CURSOR
-    fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m) \
-        if path.exists() else {}
-    try:
-        since = datetime.strptime(fields.get("Escrito em", "").strip(), "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
-    except ValueError:  # sem cursor: conta desde o primeiro turno
-        since = None
-    after = [(rel, t) for rel, t in ((rel, c.load(rel)) for rel in c.listdir("turns")) if t.get("status") == "applied"
-             and (since is None or bool(t.get("applied_at"))  # aplicado à mão, sem hora: não se sabe se veio depois
-                  and datetime.fromisoformat(t["applied_at"]).replace(second=0, microsecond=0) > since)]
+    after = turns_after_cursor(c)
     kind = lambda t: str((t.get("intent") or {}).get("type") or "")  # noqa: E731
     lead = next((i for i, (_, t) in enumerate(after) if not kind(t).startswith(("meta.", "creation."))), len(after))
     if any(kind(t).startswith("creation.") for _, t in after[:lead]):  # a sessão zero não é peso do chat de jogo (don_asura T000007)
@@ -468,7 +496,7 @@ def recap(c: Campaign) -> dict:
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session, "last_turn": (meta.get("current") or {}).get("turn")},
         "session_long": session_long_line(c),
-        "world_rot": len(world_rot(c)),
+        "world_due": len(world_due(c)),
         "date": cal_mod.label(cal, clock),
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
@@ -587,9 +615,9 @@ def recap_text(data: dict) -> str:
         lines.append("⚠️ Turnos propostos não aplicados: " + ", ".join(data["pending_turns"]))
     if data.get("session_long"):
         lines.append(data["session_long"])
-    if data.get("world_rot"):  # na retomada, com tempo; o /sair não espera a revisão (DA-20261117-04)
-        lines.append(f"🔎 Pente fino: {data['world_rot']} item(ns) velho(s) no mundo; python3 -m engine session review <c> lista, "
-                     f"e a revisão vai num turno world.revisao antes da primeira cena")
+    if data.get("world_due"):  # na retomada, com tempo; o /sair não espera a revisão (DA-20261117-04)
+        lines.append(f"🔎 Pente fino: {data['world_due']} pendente(s) no mundo; python3 -m engine session review <c> lista. Na "
+                     f"retomada e na virada de dia, o turno de jogo recusa até um turno world.revisao (WORLD_REVIEW_DUE)")
     for line in data.get("anomaly_reaction") or []:
         lines.append(f"⛪ {line}")
     for d in data.get("echoes_due") or []:
@@ -686,65 +714,82 @@ def session_review(c: Campaign) -> dict:
              if t.get("status") == "active" and t.get("hook") and any(f'"{x}"' in played for x in [t.get("id")] + list(t.get("related") or []))]
     rewards = [{"event": d["event"], "rank": d["rank"], "summary": d.get("summary"), "arc": d.get("arc")}
                for d in rewards_due(c, early=True) if d["event"] in born]
-    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards,
-            "stale": _stale_minds(c, sid, turns, scenes), "world": world_rot(c)}
+    return {"session": sid, "bonds": bonds, "fame": fame, "hooks": hooks, "rewards": rewards, "world": world_due(c)}
 
 
 RELATIVE_TIME = re.compile(r"\b(amanhã|esta noite|hoje à noite|esta tarde|esta manhã|logo mais|daqui a pouco)\b", re.I)
+REVIEW_HOW = ("num turno world.revisao, a mudança no campo, ou o que fica com o porquê: op set agent_state/<npc>.json "
+              "review.why \"…\" (no relógio: world/political_map.json powers[id=<id>].clock.review.why); o apply carimba o dia")
 
 
-def world_rot(c: Campaign) -> list[dict]:
-    """O pente fino do mundo inteiro, não só da sessão (DA-20261117-04, don_asura T000199–T000203: o autor revisou à mão).
-    Quem já decidiu em cena e não tem objetivo ativo nem aresta para o PC; humor e intenção presos a 'amanhã' ou 'esta
-    noite' de uma decisão de outro dia; atitude devoted com vínculo ≤ 1. O que pede leitura (premissa vencida, desejo,
-    bolsa) fica com o GM. Só lista."""
+def power_ids_in(op: dict, powers: list) -> list[str]:
+    """Os poderes que uma op no mapa político toca: o powers[id=…] do caminho ou o id na lista inteira (o set powers)."""
+    blob = json.dumps(op, ensure_ascii=False)
+    return [str(p.get("id")) for p in powers if p.get("id") and re.search(rf"\b{re.escape(str(p['id']))}\b", blob)]
+
+
+def world_due(c: Campaign) -> list[dict]:
+    """O pente fino do mundo (DA-20261117-03 e 04, don_asura T000199–T000203, revisão à mão; decisões do autor em 17/11).
+    Todo NPC vivo com ficha que já decidiu em cena, e o relógio de poder. Desde a última revisão dele (`review.day`, que o
+    apply carimba no turno world.revisao; sem ela, desde o início da sessão): soube de evento ≥7; humor ou intenção presos a
+    'amanhã' de uma decisão de outro dia. Sem revisão, ou com notícia nova: sem objetivo ativo, plano todo feito, sem aresta
+    para o PC, devoted com vínculo ≤ 1. Relógio: o turno mudou ou decidiu algo do poder depois da revisão dele. O que pede
+    leitura (premissa, desejo, bolsa, teia da casa) vem junto, para o GM ler na mesma revisão."""
     pc, today = c.meta.get("player_character"), c.today()
-    turns = [t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"]
+    turns = sorted((t for t in (c.load(rel) for rel in c.listdir("turns")) if t.get("status") == "applied"),
+                   key=lambda t: str(t.get("turn")))
     day_of = {t.get("turn"): int((t.get("clock_after") or {}).get("absolute_day") or 0) for t in turns}
-    met = {d.get("npc") for t in turns for d in t.get("npc_decisions") or []}
+    sid = c.meta["session"]["current"]
+    first = min([str(t.get("turn")) for t in turns if t.get("session") == sid] or [str(turns[-1].get("turn")) if turns else "T000001"])
+    start = f"T{int(first[1:]) - 1:06d}"  # sem revisão: desde o início da sessão (a ordem do turno, não o dia)
+    big = {e["id"] for rel in c.listdir("events") for e in c.load(rel, {"events": []}).get("events", [])
+           if int(e.get("importance") or 0) >= 7}
+    powers = c.load("world/political_map.json", {"powers": []}).get("powers", [])
+    retro: dict = {}  # o world.revisao de antes do carimbo também conta (don_asura T000199 e T000205–T000207, à mão),
+    for t in turns:  # e a criação, que monta o mapa: o 1º turno de jogo da campanha nova travava nos relógios recém-criados
+        kind = str((t.get("intent") or {}).get("type") or "")
+        if kind == "world.revisao" or kind.startswith("creation."):
+            for s in t.get("state_changes") or []:
+                f = str(s.get("file", ""))
+                keys = [f[12:-5]] if f.startswith("agent_state/npc_") else power_ids_in(s, powers) \
+                    if f == "world/political_map.json" else []
+                for k in keys:
+                    retro[k] = max(retro.get(k, ""), str(t.get("turn")))
     out = []
-    for npc in sorted(met):
-        ch = c.character(npc or "")
-        if npc == pc or ch is None or ch.get("status") == "dead":
+    for npc in sorted({d.get("npc") for t in turns for d in t.get("npc_decisions") or []} - {pc, None}):
+        ch = c.character(npc)
+        if ch is None or ch.get("status") == "dead":
             continue
         st = c.load(f"agent_state/{npc}.json", {})
-        edge = next((e for e in c.load(f"relationships/{npc}.json", {}).get("edges", []) if e.get("to") == pc), None)
-        if not any(g.get("status", "active") == "active" for g in st.get("goals") or []):
-            out.append({"who": npc, "what": "sem objetivo ativo (goals)"})
+        seen = (st.get("review") or {}).get("turn", retro.get(npc))
+        since = str(seen) if seen else start
+        news = list(dict.fromkeys(k["event"] for k in c.load(f"knowledge/{npc}.json", {"items": []}).get("items", [])
+                                  if k.get("event") in big and str((k.get("learned") or {}).get("turn") or "") > since))
+        why = [f"soube de {', '.join(news[-3:])}" + (f" (+{len(news) - 3})" if len(news) > 3 else "")] if news else []
+        if not seen or news:
+            steps = (st.get("plan") or {}).get("steps") or []
+            edge = next((e for e in c.load(f"relationships/{npc}.json", {}).get("edges", []) if e.get("to") == pc), None)
+            why += ["sem agent_state (create)"] if not st else []
+            why += ["plano todo feito"] if steps and all(s.get("status") == "done" for s in steps) else []
+            why += ["sem objetivo ativo"] if st and not any(g.get("status", "active") == "active" for g in st.get("goals") or []) else []
+            why += ["sem aresta para o PC"] if edge is None else []
+            why += [f"devoted com vínculo {edge.get('bond')}"] if edge and edge.get("attitude") == "devoted" and int(edge.get("bond") or 0) <= 1 else []
         last = (st.get("last_decision") or {}).get("turn")
         when = RELATIVE_TIME.findall(" ".join([str(st.get("mood") or "")] + [str(i) for i in st.get("intentions") or []]))
-        if when and last and day_of.get(last, today) < today:
-            out.append({"who": npc, "what": f"mood ou intentions com «{when[0]}» desde o {last}"})
-        if edge is None:
-            out.append({"who": npc, "what": "decidiu em cena e não tem aresta para o PC"})
-        elif edge.get("attitude") == "devoted" and int(edge.get("bond") or 0) <= 1:
-            out.append({"who": npc, "what": f"devoted com vínculo {edge.get('bond')}: a história pede mais?"})
-    return out
-
-
-def _stale_minds(c: Campaign, sid: str, turns: list, scenes: dict) -> list[dict]:
-    """O mundo velho da sessão (DA-20261117-03, don_asura T000199: no dia 13 o rei, o Gustav e o bispo pensavam o do dia 1).
-    NPC com cena que soube de evento ≥7 da sessão sem reflexão dela (dia ou sessão), plano com todo passo feito e o relógio de
-    poder tocado na sessão. Só lista; o GM revisa num turno de mundo."""
-    start = min([int((t.get("clock_before") or {}).get("absolute_day") or 0) for t in turns] or [0])
-    big = {e["id"] for e in c.load(f"events/{sid}.json", {"events": []}).get("events", []) if int(e.get("importance") or 0) >= 7}
-    out = []
-    for npc in scenes:
-        if npc == c.meta.get("player_character") or c.character(npc) is None:
-            continue
-        st = c.load(f"agent_state/{npc}.json", {})
-        steps = (st.get("plan") or {}).get("steps") or []
-        fresh = any(r.get("session") == sid or int(r.get("day") or 0) >= start for r in st.get("reflections") or [])
-        news = [] if fresh else [k["event"] for k in c.load(f"knowledge/{npc}.json", {"items": []}).get("items", [])
-                                 if k.get("event") in big]
-        done = bool(steps) and all(s.get("status") == "done" for s in steps)
-        if news or done:
-            out.append({"who": npc, "news": news[-3:], "plan_done": done})
+        if when and last in day_of and day_of[last] < today and since <= str(last):
+            why.append(f"«{when[0].lower()}» desde o {last}")
+        if why:
+            out.append({"who": npc, "why": why})
     # tocado = no que o turno mudou ou decidiu (o cabeçalho do turno cita todo poder: pot_asura em todo sandbox)
-    acted = json.dumps([[t.get(k) for k in ("state_changes", "events", "npc_decisions")] for t in turns], ensure_ascii=False)
-    for p in c.load("world/political_map.json", {"powers": []}).get("powers", []):
-        if (p.get("clock") or {}).get("on_complete") and re.search(rf"\b{re.escape(str(p.get('id')))}\b", acted):
-            out.append({"who": p["id"], "clock": p["clock"]["on_complete"]})
+    for p in powers:
+        clk = p.get("clock") or {}
+        if not clk.get("on_complete"):
+            continue
+        since = str((clk.get("review") or {}).get("turn", retro.get(p.get("id"))) or start)
+        pat = re.compile(rf"\b{re.escape(str(p.get('id')))}\b")
+        if any(str(t.get("turn")) > since and pat.search(json.dumps([t.get(k) for k in ("state_changes", "events", "npc_decisions")],
+                                                                    ensure_ascii=False)) for t in turns):
+            out.append({"who": p["id"], "why": [f"relógio: {clk['on_complete']}"]})
     return out
 
 
@@ -760,22 +805,13 @@ def session_review_text(rev: dict) -> str:
     if rev.get("hooks"):
         lines.append("🧵 Ganchos dos fios tocados na sessão: ainda são verdade? (o que mudou vai por op set no hook)")
         lines += [f"   {h['id']}: {h['hook']}" for h in rev["hooks"]]
-    if rev.get("stale"):
-        lines.append("🌍 Mundo velho (cada um pelo que sabe; num turno world.revisao): trajetória, reflexão, goals e plano de quem "
-                     "soube de evento grande; o on_complete do relógio tocado ainda é verdade?")
-        groups: dict = {}  # quem soube das mesmas notícias vai numa linha (dante S0007: 15 NPCs, os mesmos 3 eventos)
-        for s in rev["stale"]:
-            if s.get("news"):
-                groups.setdefault(", ".join(s["news"]), []).append(s["who"])
-        lines += [f"   {', '.join(who)}: soube de {news} sem reflexão da sessão" for news, who in groups.items()]
-        lines += [f"   {s['who']}: plano todo feito" for s in rev["stale"] if s.get("plan_done")]
-        lines += [f"   {s['who']}: relógio: {s['clock']}" for s in rev["stale"] if "clock" in s]
     if rev.get("world"):
-        lines.append("🔎 Pente fino do mundo inteiro (revise num turno world.revisao; desejo, fetiche e vínculo vão antes ao jogador):")
-        by: dict = {}
+        lines.append(f"🔎 Pente fino do mundo ({REVIEW_HOW}; desejo, fetiche e vínculo vão antes ao jogador):")
+        by: dict = {}  # o mesmo porquê numa linha (dante S0007: 15 NPCs com as mesmas 3 notícias)
         for w in rev["world"]:
-            by.setdefault(w["what"], []).append(w["who"])
-        lines += [f"   {', '.join(who)}: {what}" for what, who in by.items()]
+            for why in w["why"]:
+                by.setdefault(why, []).append(w["who"])
+        lines += [f"   {', '.join(who)}: {why}" for why, who in by.items()]
     return "\n".join(lines)
 
 

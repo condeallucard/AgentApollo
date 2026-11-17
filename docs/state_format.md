@@ -648,6 +648,11 @@ O passo atual é o `active` ou o primeiro `pending`; objetivo que a história cu
 (`goals[id=G…].status` `done`) e leva o plano junto (o 🫂 e o lance deixam de citá-lo).
 `wants_checked` é do engine: o dia em que o GM conferiu o que o NPC quer com a história (`npc … --checked`); sem ele ou
 com `rules/social.json#npc_in_scene.review_days` dias, a decisão do NPC recusa (`NPC_WANTS_UNCHECKED`) e o 🫂 o marca 🔎.
+`review` (`{day, turn, why}`) é o carimbo do pente fino do mundo (DA-20261117-04): o apply do turno `world.revisao` grava
+`day` e `turn` em todo `agent_state/npc_*` que ele toca, e em `world/political_map.json powers[id=…].clock.review` do
+relógio tocado. O `why` é do GM: o porquê do que fica (`op set … review.why "…"`). `memory.world_due` conta desde o
+carimbo, e sem ele desde o último `world.revisao` que tocou o NPC ou desde o início da sessão. Com pendência, na retomada
+e na virada de dia, o `turn new` de jogo recusa (`WORLD_REVIEW_DUE`), salvo em combate ativo ou com cena íntima aberta.
 O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o último turno em que uma decisão do NPC o
 citou em `motive`; desempate: `priority`). Em cena, a linha da iniciativa traz o mesmo avanço. Objetivo de procurar leva
 `"seeks": {"what": "…", "where": "<local>"}` (a linha lembra o oráculo e o check da busca; `rules/social.json#npc_initiative.seeks`). Ordem do PC que o NPC aceita é objetivo,

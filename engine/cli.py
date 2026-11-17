@@ -100,6 +100,10 @@ def cmd_turn_new(args) -> int:
     turns.refuse_outside_edits(c)
     if args.option is not None:
         args.input = turns.option_input(c, args.option, args.input or "")
+    nxt = f"turns/{turns.next_turn_id(c)}.json"
+    if not (args.type or "").startswith(("meta.", "creation.", "world.")) and not c.exists(nxt):  # o proposto de antes passa
+        if gate := memory.world_review_gate(c):
+            raise EngineError("WORLD_REVIEW_DUE", gate)
     tid, existed = turns.new_turn(c, args.input or "", args.type or "")
     path = c.path(f"turns/{tid}.json")
     if existed:
