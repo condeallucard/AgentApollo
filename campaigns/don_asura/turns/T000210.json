@@ -1,0 +1,97 @@
+{
+  "turn": "T000210",
+  "session": "S0004",
+  "base_revision": 203,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 955
+  },
+  "player_input": "Pente fino pendente (WORLD_REVIEW_DUE): relógios da Igreja de Milis em Ars e da casa Bluewolf",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Pente fino dos relógios da Igreja de Milis em Ars e da casa Bluewolf, pelo que aconteceu até o dia 13"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do GM. A Igreja fica: o Templo ainda não respondeu à carta do bispo, e o inquisidor chamado com dinheiro da Redbat não foi desconvocado. Bluewolf: o fim do relógio passa a contar com a Mão Direita, porque quem decide quem entra na corte agora é o sinete do herdeiro, filho da rainha, e a casa dela senta ao lado dele.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_igreja_milis_ars].clock.review.why",
+      "value": "fica: o Templo ainda não respondeu à carta do bispo (o chamado foi comprado, a Voz fala do herdeiro); o inquisidor chamado com dinheiro da Redbat não foi desconvocado; o Otto preso e o pão do herdeiro na estrada dão argumento à Aceitação, mas não param o Templo",
+      "reason": "pente fino (WORLD_REVIEW_DUE)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_bluewolf].clock.on_complete",
+      "value": "se ninguém impedir: os Bluewolf recolhem os votos que a Redbat comprou, e a casa da rainha senta ao lado da cadeira à direita: o sinete do herdeiro e a palavra do lobo decidem juntos quem entra na corte",
+      "reason": "pente fino: desde o Édito da Mão Direita (E000329), quem decide quem entra na corte é o sinete do herdeiro, não a rainha sozinha"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_bluewolf].clock.review.why",
+      "value": "muda o fim: com o Édito da Mão Direita, a rainha já não decide sozinha quem entra na corte; o juramento do Erik amanhã é a espada do lobo ao lado do sinete",
+      "reason": "pente fino (WORLD_REVIEW_DUE)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "🌍 Revisão do mundo (OOC, sem tempo passado): a Igreja de Milis em Ars fica como está, porque o Templo ainda não respondeu à carta do bispo. A casa Bluewolf ajusta o alvo: com o sinete da Mão Direita, quem decide quem entra na corte é o herdeiro, com a casa da rainha ao lado.",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nessa age fora de cena — lance: avança o próprio plano: Ser vista por alguém que não desvie; o Don não desviou no corredor do primeiro dia (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 12"
+    ],
+    "events": []
+  },
+  "revision_after": 204,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 955,
+    "label": "K450 Primavera 13, 15:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T22:07:52+00:00",
+  "seal": "3db8d74c828a21a78a4eca919af15969ec816a352ceb8b2d8544a645829ea28e"
+}

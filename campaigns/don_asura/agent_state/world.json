@@ -1,7 +1,7 @@
 {
   "last_tick": {
     "day": 162012,
-    "minute": 915
+    "minute": 955
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -625,19 +625,34 @@
         ],
         "importance": 5
       }
+    },
+    {
+      "id": "SCH0038",
+      "day": 162012,
+      "description": "O secretário põe na mesa do rei a carta curta do Gustav: o perdão pela palavra na porta e a espada entregue por ele mesmo",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 5
+      },
+      "at": "noite"
     }
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 20,
-    "violence": 2,
-    "tragedy": 7,
-    "desire_price": 14,
-    "poverty": 0,
-    "crime": 4,
-    "prejudice": 18,
-    "sickness": 37,
-    "ecchi": 15
+    "slavery": 22,
+    "violence": 4,
+    "tragedy": 9,
+    "desire_price": 16,
+    "poverty": 2,
+    "crime": 6,
+    "prejudice": 20,
+    "sickness": 39,
+    "ecchi": 17
   },
   "theme_skips": {
     "violence": 0,

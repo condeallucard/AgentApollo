@@ -229,7 +229,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000185"
+        "last_relevant_turn": "T000211"
       },
       {
         "id": "punho_do_soberano",
@@ -622,7 +622,7 @@
   "money": {
     "copper": 3912000
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [

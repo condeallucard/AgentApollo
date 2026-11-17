@@ -65,6 +65,98 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No caminho do gabinete do rei para a Ala do Herdeiro, por dentro, o Don pergunta ao Veldora se ele está gostando das histórias desenhadas da outra vida que o Grande Sábio reproduziu da memória do Don. O Veldora diz que sim, aos berros e sem pausa: leu tudo, umas três vezes, e briga com os heróis que demoram a bater; e pede, mais baixo, que o Don as conte também em voz, as que se mexem, porque no Estômago o volume não tem som",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "id": "E000342",
+      "turn": "T000211",
+      "day": 162012,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Mila recebe o Don na porta e conta, palavra por palavra, a resposta da Vivienne: que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada; que, na boca da tia, não esquecer quer dizer cobrar; que ela não dá nenhum dos dois, porque é da ala; e que, se o príncipe quiser, ela diz isso à tia na cara",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000343",
+      "turn": "T000211",
+      "day": 162012,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A Vivienne, que ouviu na escada que o príncipe voltou, entra na sala de estar da Ala do Herdeiro sem ser chamada; diz que ainda deve a ele duas coisas: o que a rainha perguntou dela ontem e o que a tia quer dela de verdade; e pede para dizer sem a Mila no meio",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000344",
+      "turn": "T000211",
+      "day": 162012,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ala do Príncipe Gustav, com o guarda da Coroa na porta, o Gustav escreve ao pai, pelo secretário, uma carta curta: pede perdão pela palavra na porta e diz que entrega a espada ele mesmo esta noite, sem precisar da guarda",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000345",
+      "turn": "T000211",
+      "day": 162012,
+      "minute": 975,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

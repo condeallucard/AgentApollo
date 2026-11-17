@@ -1,31 +1,32 @@
 {
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "time_label": "tarde do dia 13",
   "present": [
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_rei_aldric"
+    "npc_mila",
+    "npc_vivienne_redbat"
   ],
-  "situation": "Tarde do dia 13, no gabinete do rei. O juramento do Erik abre o conselho de amanhã; a primeira ordem da Mão Direita, pão para a estrada do norte, saiu selada com um cavaleiro Bluewolf. Esta noite a guarda leva a espada do Gustav",
+  "situation": "Fim da tarde do dia 13, na sala de estar da Ala do Herdeiro. A Mila deu a resposta da Vivienne; a Vivienne entrou e pede para falar com o Don sem a Mila. O juramento do Erik abre o conselho de amanhã; esta noite a guarda leva a espada do Gustav",
   "recent": [
-    "O Don marca o juramento do Erik no conselho de amanhã; o Erik sai correndo para contar à guarda Bluewolf",
-    "Revisão do fechamento: reflexões de quem soube de evento grande, objetivo para a Greta e o Gerd, e o amanhã da Nora tirado",
     "Revisão do fechamento: a Mira passa a saber pela Voz do ancião morto, como diz o caderno da mesa, e fica sem o objetivo de depois do gatilho, que ainda não disparou",
     "Revisão do fechamento: a Mira ganha a aresta para o Don, que ela conhece só pela Voz",
-    "O Don volta ao gabinete, avisa o rei que o conselho de amanhã tem o juramento do Erik e dita ao secretário a primeira ordem da Mão Direita: um cavaleiro Bluewolf volta pela estrada do norte, conta as famílias que descem, leva a conta ao Lorde Roland e dá pão a quem desce, pago pelo caixa da Coroa; o Don a sela diante do pai"
+    "O Don volta ao gabinete, avisa o rei que o conselho de amanhã tem o juramento do Erik e dita ao secretário a primeira ordem da Mão Direita: um cavaleiro Bluewolf volta pela estrada do norte, conta as famílias que descem, leva a conta ao Lorde Roland e dá pão a quem desce, pago pelo caixa da Coroa; o Don a sela diante do pai",
+    "Pente fino dos relógios da Igreja de Milis em Ars e da casa Bluewolf, pelo que aconteceu até o dia 13",
+    "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila"
   ],
-  "last_image": "O sol se mexeu um palmo na mesa. Lá fora, longe, o sino da tarde ainda não tocou.",
+  "last_image": "🧠 Confirmado. Sem mentira; o pulso dela subiu na palavra *tia*, e é medo.",
   "pending_menu": {
     "options": [
-      "— Pai, o que o senhor vai fazer com o Gustav depois da coroação?",
-      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.",
-      "Selar o segundo papel ali mesmo: o Lorde Bruno, comprado pela Redbat, fora do conselho antes do juramento de amanhã.",
-      "Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne."
+      "Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.",
+      "— Fala aqui mesmo, Vivienne. A Mila fica.",
+      "Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000209"
+    "served_turn": "T000211"
   },
   "pending_question": null,
-  "updated_turn": "T000209"
+  "updated_turn": "T000211"
 }

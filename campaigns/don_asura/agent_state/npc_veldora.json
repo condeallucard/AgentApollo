@@ -20,16 +20,16 @@
     "sair do selo e mostrar ao Don um dragão de verdade"
   ],
   "mood": "orgulho de irmão e uma ponta de ciúme do bronze no Estômago",
-  "wants_checked": 162011,
+  "wants_checked": 162012,
   "last_decision": {
-    "turn": "T000182",
-    "decision": "Por dentro, encantado com o fogo negro: diz que agora o Don quase parece um dragão",
+    "turn": "T000211",
+    "decision": "Responde aos berros que leu tudo três vezes e briga com os heróis que demoram a bater; pede, mais baixo, as histórias que se mexem, com som",
     "uses_knowledge": [
-      "K1079"
+      "K0749"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000209",
+  "static_decisions": 2,
+  "last_appearance_turn": "T000211",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",

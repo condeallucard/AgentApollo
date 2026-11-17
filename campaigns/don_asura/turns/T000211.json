@@ -1,0 +1,273 @@
+{
+  "turn": "T000211",
+  "session": "S0004",
+  "base_revision": 204,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 955
+  },
+  "player_input": "Opção 4 do T000209: Voltar à Ala do Herdeiro e ouvir da Mila a resposta da Vivienne. Cena, por dentro: E aí Veldora, tá gostando de ver os animes?",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila",
+      "npc_veldora"
+    ],
+    "summary": "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa sem resistência. O Veldora responde pelo papel NPC (G2: alguém que não foge dele). A Mila dá a resposta que guardou (E000327). A Vivienne, que ouviu que ele voltou, vem por iniciativa própria (a intenção dela: contar o que a rainha perguntou e dizer, sem a Mila no meio, o que a tia ainda quer). Fora de cena, o Gustav escreve ao pai pedindo perdão e oferecendo a espada ele mesmo, antes que a guarda a leve: quer parecer limpo na ala (G2, não pela própria mão).",
+  "npc_decisions": [
+    {
+      "npc": "npc_veldora",
+      "decision": "Responde aos berros que leu tudo três vezes e briga com os heróis que demoram a bater; pede, mais baixo, as histórias que se mexem, com som",
+      "uses_knowledge": [
+        "K0749"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Escreve ao pai pedindo perdão pela palavra na porta e oferece entregar a espada ele mesmo esta noite: limpo na ala, sem levantar a mão",
+      "uses_knowledge": [
+        "K0709"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "humilhado e frio; aprendeu que a palavra o prende e a mão o perde",
+        "intent": "parecer limpo e arrependido na ala enquanto a casa da mãe procura outra mão"
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o Don na porta com a gola aberta mais um botão do que de manhã e dá a resposta da Vivienne palavra por palavra, perto o bastante para ele sentir o calor dela; quando a Vivienne entra, não sai do lugar e espera a ordem dele, com o olho na porta do quarto",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ordem cumprida; quer a porta trancada esta noite e não gosta de ser mandada para fora",
+        "intentions": [
+          "a porta do quarto dele trancada com os dois dentro",
+          "o Don acordado de manhã, e ela já no quarto"
+        ]
+      },
+      "perceived": [
+        "@1",
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ouve que ele voltou e entra sem ser chamada; senta no braço da poltrona dele com a fenda da saia aberta na coxa; diz que deve a ele duas coisas, o que a rainha perguntou dela e o que a tia quer de verdade, e pede para dizer sem a Mila no meio, rindo rouca, com a mão no ombro dele",
+      "uses_knowledge": [
+        "K1138"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "atrevida e nervosa por baixo: vai dizer coisa que a tia mata para não ouvir",
+        "intentions": [
+          "dizer ao Don, a sós, o que a rainha perguntou dela e o que a tia quer de verdade"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0038",
+        "day": 162012,
+        "description": "O secretário põe na mesa do rei a carta curta do Gustav: o perdão pela palavra na porta e a espada entregue por ele mesmo",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 5
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta a pé do gabinete do rei à Ala do Herdeiro, dentro do palácio"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No caminho do gabinete do rei para a Ala do Herdeiro, por dentro, o Don pergunta ao Veldora se ele está gostando das histórias desenhadas da outra vida que o Grande Sábio reproduziu da memória do Don. O Veldora diz que sim, aos berros e sem pausa: leu tudo, umas três vezes, e briga com os heróis que demoram a bater; e pede, mais baixo, que o Don as conte também em voz, as que se mexem, porque no Estômago o volume não tem som",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Mila recebe o Don na porta e conta, palavra por palavra, a resposta da Vivienne: que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada; que, na boca da tia, não esquecer quer dizer cobrar; que ela não dá nenhum dos dois, porque é da ala; e que, se o príncipe quiser, ela diz isso à tia na cara",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "A Vivienne, que ouviu na escada que o príncipe voltou, entra na sala de estar da Ala do Herdeiro sem ser chamada; diz que ainda deve a ele duas coisas: o que a rainha perguntou dela ontem e o que a tia quer dela de verdade; e pede para dizer sem a Mila no meio",
+      "witnesses": [
+        "pc_don",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na ala do Príncipe Gustav, com o guarda da Coroa na porta, o Gustav escreve ao pai, pelo secretário, uma carta curta: pede perdão pela palavra na porta e diz que entrega a espada ele mesmo esta noite, sem precisar da guarda",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Fim da tarde do dia 13, na sala de estar da Ala do Herdeiro. A Mila deu a resposta da Vivienne; a Vivienne entrou e pede para falar com o Don sem a Mila. O juramento do Erik abre o conselho de amanhã; esta noite a guarda leva a espada do Gustav"
+  },
+  "menu": {
+    "options": [
+      "Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.",
+      "— Fala aqui mesmo, Vivienne. A Mila fica.",
+      "Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "escravidao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, fim da tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA galeria que desce da ala do rei está cheia de luz cor de mel e de gente ocupada. Dois pajens carregam um tapete enrolado no ombro, rindo baixo. Uma criada passa com uma bandeja de jarros vazios. No degrau da escada de serviço, um homem de joelhos esfrega a pedra com escova de cerdas, e a plaqueta de cobre no pescoço dele bate no degrau a cada esfregada. É dívida com o palácio, e ninguém olha para ela.\n\nO Don desce entre eles, e por dentro fala com o outro.\n\n— *E aí, Veldora, tá gostando de ver os animes?*\n\nA resposta vem com tanta força que, se tivesse som, os vidros da galeria teriam tremido.\n\n— *Gostando?! Eu, o grande Veldora, li TUDO! Três vezes! Aquele do garoto que treina debaixo da cachoeira, aquele dos piratas, aquele em que o herói passa dez volumes gritando antes de bater! Dez volumes, irmão! Eu gritava junto com ele: bate logo! Kwahaha!*\n\nEle toma fôlego, se é que um dragão selado precisa de fôlego, e a voz desce, quase envergonhada.\n\n— *Mas… você disse \"ver\". No Estômago os volumes não se mexem e não têm som. Na sua outra vida eles se mexiam, não é? Com música e com as vozes. Eu queria esses também. Se não for pedir demais. Eu, o grande Veldora, pedindo! Hmph.*\n\nA porta da Ala do Herdeiro já está aberta antes de ele chegar.\n\nA Mila espera no vão, de mãos cruzadas na frente do avental. A gola branca está aberta um botão abaixo do que estava de manhã. A lã negra do uniforme, ajustada de propósito, faz o que pode contra o peito dela e perde: os botões repuxam cada vez que ela respira, e o peso alto e cheio se mexe por baixo do tecido quando ela dá o passo para o lado e deixa o príncipe entrar. Ela fica perto, mais perto do que uma governanta fica, o bastante para ele sentir o calor dela e o cheiro de sabão de lavanda.\n\n— Perguntei, Alteza. — A voz baixa, meio tom abaixo do que ela usa com o resto da casa. — Do jeito que o senhor mandou.\n\nEla não consulta papel nenhum. Diz de memória, palavra por palavra.\n\n— A tia quer de volta os ouvidos que tinha na ala. Ou a boca dela fechada. Uma das duas.\n\nOs olhos verde-escuros não piscam.\n\n— Disse que, na boca da Consorte, *não esquecer* quer dizer *cobrar*. Que ela não dá nenhuma das duas coisas, porque é da ala. — Uma pausa curta, e o queixo fino sobe um pouco. — E que, se o senhor quiser, ela diz isso à tia na cara. Riu quando disse. Mas disse.\n\nNa escada de serviço, sapatilhas de dança batem na pedra, depressa, de dois em dois degraus.\n\nA Vivienne entra na sala de estar sem bater e sem ser chamada. O cabelo ruivo vem solto até a cintura e ainda balança da corrida. A seda verde-escura do vestido gruda no corpo longo de dançarina, e o decote fundo mostra quase inteiros os seios pequenos e altos, que a seda fina não esconde. Ela atravessa a sala sem olhar para a Mila e senta no braço da poltrona do príncipe, e a fenda da saia se abre na coxa até onde abre.\n\n— Ouvi na escada que o senhor voltou. — A voz rouca, com o riso já por baixo. — A Mila já contou a parte dela, aposto. Bonita, palavra por palavra.\n\nEla põe a mão no ombro dele, leve, e não tira.\n\n— Mas eu ainda devo duas coisas ao senhor. O que a rainha me perguntou ontem, quando me chamou. E o que a tia quer de mim de verdade, que não é ouvido nem boca.\n\nO riso some. Os olhos verdes de pálpebra pesada ficam sérios, e é a primeira vez nesta tarde que ela não está brincando.\n\n— Isso eu quero dizer sem a Mila no meio.\n\nA Mila não sai do lugar. Continua no vão da porta, de mãos cruzadas, olhando para a Vivienne como se olha para uma janela que alguém deixou aberta no inverno. Depois olha para o príncipe e espera.\n\n🧠 Confirmado. Sem mentira; o pulso dela subiu na palavra *tia*, e é medo.\n\n1. Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.\n2. — Fala aqui mesmo, Vivienne. A Mila fica.\n3. Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 205,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 975,
+    "label": "K450 Primavera 13, 16:15"
+  },
+  "assigned": {
+    "events": [
+      "E000342",
+      "E000343",
+      "E000344",
+      "E000345"
+    ],
+    "knowledge": [
+      "K1252",
+      "K1253",
+      "K1254",
+      "K1255",
+      "K1256",
+      "K1257",
+      "K1258",
+      "K1259",
+      "K1260",
+      "K1261",
+      "K1262",
+      "K1263",
+      "K1264"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T22:11:19+00:00",
+  "seal": "7edc6ff813343d15572bcd88158b0ca940e2851095c0e0b881440f6f47644fdd"
+}

@@ -60,3 +60,16 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
+
+### DON-20261117-01 · [DEV] A peça fome não nasceu quando o Predador devorou o King Dragon inteiro
+
+2026-11-17 · `don_asura`, T000180 (achado no T000211, ao responder ao jogador sobre o Festival) · **o que aconteceu:** o Don
+devorou a carcaça inteira do King Dragon, um chefe lutado em rodadas, e o turno gravou só o Sopro de Dragão. Não nasceu o
+traço com `mechanics.piece: fome`, e o Predador continua Predador, sem virar Gula. **O que se esperava:** pelo
+`gm/festival.json#pecas` da mesa, "no turno em que o Predador devora inteiro alguém ou algo do rank dele ou acima (um chefe,
+como um King Dragon)", a peça fome entra e o Predador vira Gula no mesmo turno. Nada recusou o apply: a regra vive só no
+caderno da mesa, sem trava no engine. **Ambiguidade:** "do rank dele ou acima" com o Don Rank S faz quase nada
+qualificar, mas o exemplo do caderno é o próprio King Dragon; a régua precisa ser uma só. **Suspeitos:**
+`campaigns/don_asura/gm/festival.json#pecas` (o texto), `rules/combat.json#outside_powers.festival` e o apply da Predação
+(`steals_power`), que não confere a peça. **Campanha:** a correção é um `/retcon` com o OK do autor (pergunta feita no
+T000211); o Dev só fecha a trava.

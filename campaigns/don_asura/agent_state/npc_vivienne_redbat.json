@@ -22,10 +22,9 @@
   ],
   "plan": null,
   "intentions": [
-    "contar ao Don o que a rainha perguntou dela",
-    "dizer a ele, sem a Mila no meio, o que a tia ainda quer dela"
+    "dizer ao Don, a sós, o que a rainha perguntou dela e o que a tia quer de verdade"
   ],
-  "mood": "de volta à ala cedo, com a pergunta do Don respondida; quer que ele saiba que ela não volta ao anzol",
+  "mood": "atrevida e nervosa por baixo: vai dizer coisa que a tia mata para não ouvir",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -33,16 +32,15 @@
   },
   "wants_checked": 162012,
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Volta cedo à Ala; à pergunta da Mila responde rindo e sem baixar a voz: que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada, e que, na boca da tia, não esquecer quer dizer cobrar; que ela não dá nenhum dos dois, é da ala; e que se o príncipe quiser, ela diz isso à tia na cara",
+    "turn": "T000211",
+    "decision": "Ouve que ele voltou e entra sem ser chamada; senta no braço da poltrona dele com a fenda da saia aberta na coxa; diz que deve a ele duas coisas, o que a rainha perguntou dela e o que a tia quer de verdade, e pede para dizer sem a Mila no meio, rindo rouca, com a mão no ombro dele",
     "uses_knowledge": [
-      "K1157",
-      "K0578"
+      "K1138"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000189"
+  "last_appearance_turn": "T000211"
 }

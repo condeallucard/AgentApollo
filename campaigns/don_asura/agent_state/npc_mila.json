@@ -19,7 +19,7 @@
     "a porta do quarto dele trancada com os dois dentro",
     "o Don acordado de manhã, e ela já no quarto"
   ],
-  "mood": "mandada por ele, com a ordem na boca; vai perguntar à Vivienne e esperar a volta dele com a resposta",
+  "mood": "ordem cumprida; quer a porta trancada esta noite e não gosta de ser mandada para fora",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -30,12 +30,12 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000195",
-    "decision": "Fecha a porta atrás do pajem, acerta a gola do gibão do príncipe para o conselho com as duas mãos e deixa o próprio botão da gola aberto, perto demais; diz baixinho que pergunta à moça e que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
+    "turn": "T000211",
+    "decision": "Recebe o Don na porta com a gola aberta mais um botão do que de manhã e dá a resposta da Vivienne palavra por palavra, perto o bastante para ele sentir o calor dela; quando a Vivienne entra, não sai do lugar e espera a ordem dele, com o olho na porta do quarto",
     "uses_knowledge": [
-      "K1188"
+      "K1191"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000195"
+  "last_appearance_turn": "T000211"
 }

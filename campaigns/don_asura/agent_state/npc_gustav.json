@@ -19,20 +19,19 @@
     "a cadeira do conselho de volta antes do verão",
     "um caminho até o trono que não passe pela gaveta do pai"
   ],
-  "mood": "encurralado e humilhado diante do bispo; a gaveta fechada é uma corda no pescoço dele, e o anel na mão do irmão dói mais que a cadeira",
+  "mood": "humilhado e frio; aprendeu que a palavra o prende e a mão o perde",
   "trajectory": {
     "procura": "uma saída da gaveta: a Expulsão de Milis, que quer o herege, e a casa da mãe fora do palácio, que ainda tem homens e ouro",
     "evita": "duelar com o irmão de verdade, e abrir a boca outra vez diante do pai e do bispo",
     "oferece": "a Igreja da Expulsão e a nobreza velha que ainda espera por ele"
   },
   "last_appearance_turn": "T000197",
-  "wants_checked": 162011,
+  "wants_checked": 162012,
   "last_decision": {
-    "turn": "T000197",
-    "decision": "Ouve que as casas ouviriam também a confissão do Otto e o Kurt, pergunta e se não pedir, e retira o pedido rindo baixo da própria frase; pergunta pela cadeira; na porta diz ao irmão: parabéns pelo anel, fica bem na sua mão, cuidado para não perdê-lo",
+    "turn": "T000211",
+    "decision": "Escreve ao pai pedindo perdão pela palavra na porta e oferece entregar a espada ele mesmo esta noite: limpo na ala, sem levantar a mão",
     "uses_knowledge": [
-      "K0799",
-      "K1186"
+      "K0709"
     ]
   },
   "static_decisions": 0,
@@ -43,7 +42,7 @@
     "day": 162012
   },
   "next_initiative": {
-    "day": 162011
+    "day": 162014
   },
   "reflections": [
     {
@@ -60,5 +59,6 @@
         "K1227"
       ]
     }
-  ]
+  ],
+  "intent": "parecer limpo e arrependido na ala enquanto a casa da mãe procura outra mão"
 }
