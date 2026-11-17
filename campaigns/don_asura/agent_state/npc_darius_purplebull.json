@@ -26,16 +26,16 @@
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000155",
+  "last_appearance_turn": "T000195",
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000155",
-    "decision": "Aceita na frente do conselho as contas da passagem com os livros abertos para o rei; o batimento sobe na palavra abertos e volta; agradece e diz que os livros vão estar sempre abertos para o rei, e sai com uma reverência mais funda que a de ontem",
+    "turn": "T000195",
+    "decision": "Ouve o édito com as mãos cheias de anéis cruzadas na barriga e é o primeiro a inclinar a cabeça para o herdeiro: diz, melado, que a chancelaria cumpre o que o sinete de Sua Alteza selar, como cumpre o de Sua Majestade",
     "uses_knowledge": [
-      "K0885"
+      "K0892"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "next_initiative": {
     "day": 162013
   },

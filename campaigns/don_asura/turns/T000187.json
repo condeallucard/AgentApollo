@@ -1,0 +1,217 @@
+{
+  "turn": "T000187",
+  "session": "S0003",
+  "base_revision": 180,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 715
+  },
+  "player_input": "Sentar e ler as listas da Lena ali mesmo, coluna por coluna, e perguntar quem da casa tem a porta dele; o Grande Sábio analisa em paralelo",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [
+      "npc_lena_bluewolf"
+    ],
+    "summary": "O Don senta e lê as listas da Lena coluna por coluna e pergunta quem tem a porta dele; o Grande Sábio cruza as listas com o que o Don sabe, em paralelo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, na coluna nova da Lena, as moças de outras casas que passaram pela Ala do Herdeiro, a Cordelia Purplebull e a Vivienne Redbat, sabidas pela copa?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a harpa chegou por lacaios de libré púrpura à vista do palácio e a Vivienne serve na ala desde o dia 9; a copa corre o palácio inteiro e a Lena faz listas de tudo",
+      "roll": 26,
+      "answer": "SIM",
+      "log_id": "D000113"
+    }
+  ],
+  "resolution": "Leitura sem teste. O oráculo (provável, 26: SIM) diz que a coluna nova da Lena tem, pela copa, a Cordelia Purplebull e a Vivienne Redbat. O Sábio compara com a versão do dia 8 que guarda na memória do Don e com o que o Don viveu: a lista não tem o conselho do dia 11.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Explica as colunas na ordem dela, com os números, sem esperar pergunta; quando ele pergunta da porta, mostra a coluna nova por casa e diz o que acha: cada moça na porta dele é uma casa contando com ela, e a Redbat é a única com gente dentro da ala todo dia. Não sabe do conselho do dia 11.",
+      "uses_knowledge": [
+        "K1101",
+        "K0601"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "ele sentou e leu tudo, coluna por coluna; ela falou até o fim e espera o que ele vai riscar",
+        "intentions": [
+          "ser a conselheira do primo",
+          "saber o que ele risca na coluna da porta",
+          "refazer a Purplebull quando souber o voto"
+        ],
+        "last_appearance_turn": "T000187"
+      }
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Senta do outro lado da mesa, serve-se do chá da Berta e deixa a sobrinha falar sem corrigir nada; olha o filho ler, não a lista.",
+      "uses_knowledge": [
+        "K1116"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho lê a Lena até o fim; ela quer ver o que ele faz com a coluna da porta",
+        "last_appearance_turn": "T000187"
+      }
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Puxa um banco para o lado da cadeira dele, de onde se lê por cima do ombro, e se inclina para ler o próprio nome que não está na coluna; o cacho ruivo encosta no ombro dele e ela não o tira.",
+      "uses_knowledge": [
+        "K1118"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o nome dela não está na coluna da porta; quer estar",
+        "intentions": [
+          "entrar na Ala do Herdeiro",
+          "estar na coluna da Lena"
+        ],
+        "last_appearance_turn": "T000187"
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Enche a xícara do príncipe toda vez que ela baixa da metade, sem pedido, e fica ao lado da cadeira dele.",
+      "uses_knowledge": [
+        "K1119"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "serve o príncipe e fica perto; espera a ordem",
+        "last_appearance_turn": "T000187"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_lena_bluewolf",
+        "bond": 2,
+        "attitude": "friendly",
+        "wants": "estar na coluna da Lena, com o nome dela na porta do príncipe"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há, na coluna nova da Lena, as moças de outras casas que passaram pela Ala do Herdeiro, a Cordelia Purplebull e a Vivienne Redbat, sabidas pela copa? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don senta e lê as listas da Lena coluna por coluna. A Lena explica: as vassalas Bluewolf com ele; a nobreza velha com a Redbat; a Igreja de Ars dividida; a Purplebull refeita como casa sem lado, porque o Darius manda a filha e não diz o voto. Quando ele pergunta quem tem a porta dele, ela mostra a coluna nova, por casa: da Bluewolf, a Ingrid, que a tia cedeu e dorme na Ala do Herdeiro; da Purplebull, a Cordelia, a harpa trazida por lacaios de libré púrpura e a noite do dia 10; da Redbat, a Vivienne, criada da ala desde o dia 9. Diz que cada moça na porta dele é uma casa contando com ela, e que a Redbat é a única que tem gente dentro da ala todo dia.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— A Purplebull não está sem lado, Lena. No conselho do dia 11 o Darius votou comigo, e primeiro. Pode mudar a coluna.",
+      "— A Vivienne é da minha ala, não da Redbat. Risque a Redbat dessa coluna. Ela largou a tia.",
+      "Perguntar à Lena o que ela faria com a coluna da porta, se fosse ela quem escolhesse quem entra e quem não entra.",
+      "Olhar a Anna, ali no ombro dele, e perguntar a ela, na frente da rainha, por que o nome dela não está na coluna."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, meio-dia · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don puxa a cadeira, aquela onde a Berta pôs o chá, e senta. Põe as listas na frente dele e as abre uma por uma, na ordem em que a Lena as empilhou.\n\nA Lena não espera pergunta. Fica de pé ao lado dele, com o dedo manchado de tinta azul em cima da primeira folha.\n\n— As vassalas Bluewolf. Todas com você, nenhuma mudou. — O dedo desce. — A nobreza velha, com a Redbat. A tia escreveu a elas ontem de manhã; nenhuma respondeu ainda, e isso também é resposta. — Outra folha. — A Igreja de Ars, dividida ao meio, como no dia 8. Metade quer você santo, a outra metade quer saber de quem é a Voz.\n\nDo outro lado da mesa, a rainha senta, serve-se do chá que a Berta trouxe e não corrige nada. Olha o filho ler, não a lista.\n\nA Berta passa por trás da cadeira dele e enche a xícara, que ainda estava pela metade. Fica ali, ao lado do encosto, com as mãos juntas na frente do avental.\n\n— A Purplebull. — A Lena bate na folha com a unha. — Eu tinha riscado no dia 9, quando você me disse que não estava com você. Refiz como casa sem lado. O Darius manda a filha e não diz o voto. Enquanto não disser, é a única coluna que ainda anda até o verão.\n\nEnquanto os olhos dele correm as linhas, outra coisa corre por dentro, ao mesmo tempo, sem que ele peça.\n\n🧠 · Fala (Grande Sábio): Análise concluída. Comparadas com a versão do dia 8, guardada na memória.\nRelatório:\n– Purplebull: a lista não tem o conselho do dia 11. O Darius votou com o Don ali, e primeiro, diante do rei.\n– Lorde Bruno: mentiu no mesmo conselho sobre para quem mandava recado. A lista não sabe disso.\n– Nobreza velha: as cartas da rainha saíram há um dia; o silêncio ainda não é resposta.\n– Lena: batimento acelerado. Quer ser ouvida até o fim.\n\nO Don chega à última folha. É nova, escrita hoje, com a tinta ainda brilhando no traço mais grosso. Uma coluna só.\n\n— E quem tem a minha porta, Lena?\n\nEla não precisa olhar a folha.\n\n— Por casa. — O dedo desce, uma linha por vez. — Da Bluewolf, a Ingrid. Dorme na Ala do Herdeiro. — Não há nada na voz dela quando diz o nome. — Da Purplebull, a Cordelia. A harpa chegou à sua ala nos braços de dois lacaios de libré púrpura, no dia 10, e o palácio inteiro viu. E de noite ela foi sozinha, e voltou para casa perto da meia-noite cantando, a copa diz.\n\nO dedo para na última linha.\n\n— Da Redbat, a Vivienne. Criada da sua ala desde o dia 9. — A Lena levanta os olhos do papel, por cima dos óculos. — Cada moça na sua porta é uma casa contando com ela, primo. E a Redbat é a única que tem gente dentro da sua ala todo dia.\n\nAo lado da cadeira, a Anna puxou um banco baixo sem que ninguém visse e sentou ali, onde se lê por cima do ombro dele. Inclina-se para a folha da porta, procura a linha da Bluewolf e lê de novo o único nome que está lá. O cacho ruivo de cobre novo escorrega e encosta no ombro do príncipe. Ela não o tira.\n\nA rainha baixa a xícara no pires sem fazer barulho e espera.\n\n🔮 Oráculo (provável, 70%): Há, na coluna nova da Lena, as moças de outras casas que passaram pela Ala do Herdeiro, a Cordelia Purplebull e a Vivienne Redbat, sabidas pela copa? → d100 = 26 → SIM\n⚙️ faixa provável: a harpa chegou por lacaios de libré púrpura à vista do palácio e a Vivienne serve na ala desde o dia 9; a copa corre o palácio inteiro e a Lena faz listas de tudo\n\n1. — A Purplebull não está sem lado, Lena. No conselho do dia 11 o Darius votou comigo, e primeiro. Pode mudar a coluna.\n2. — A Vivienne é da minha ala, não da Redbat. Risque a Redbat dessa coluna. Ela largou a tia.\n3. Perguntar à Lena o que ela faria com a coluna da porta, se fosse ela quem escolhesse quem entra e quem não entra.\n4. Olhar a Anna, ali no ombro dele, e perguntar a ela, na frente da rainha, por que o nome dela não está na coluna.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 60 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 181,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 765,
+    "label": "K450 Primavera 12, 12:45"
+  },
+  "assigned": {
+    "events": [
+      "E000305"
+    ],
+    "knowledge": [
+      "K1120",
+      "K1121",
+      "K1122",
+      "K1123",
+      "K1124"
+    ],
+    "facts": [
+      "F0075"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T01:31:29+00:00",
+  "seal": "b05a869163da7754b17d280c180298d516b0c26763dba82547f01105b64541e7"
+}

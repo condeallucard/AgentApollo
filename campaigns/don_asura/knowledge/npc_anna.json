@@ -310,6 +310,120 @@
         "day": 162010,
         "turn": "T000160"
       }
+    },
+    {
+      "belief": "O Don entra na sala azul e prata da ala da rainha ao meio-dia, um dia depois de partir ao sul. A rainha Isolde termina a linha da carta e diz que ele disse uma semana; a Lena corrige que nem um dia, que ele saiu ontem; a Anna, no banco da janela, pede o chifre antes de pensar e pede perdão à rainha. A rainha espera que o filho fale",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1113",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don ergue a mão e o chifre maior do King Dragon aparece nela, inteiro, maior que o braço dele, e some de novo um instante depois. Ele conta que achou o King Dragon hoje de manhã no vale do olival, em Kikka, e o derrubou no ar com relâmpago; que a guilda de Ars pagou o chifre; que vendeu a carcaça à Coroa por um milhão de cobres, como favor, para o leilão não mostrar quem segura as rédeas do único Rank S; e que a cabeça vai para cima da porta do salão do trono. Não diz como achou o bicho nem como o chifre voltou inteiro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000304",
+      "confidence": "high",
+      "id": "K1118",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don senta e lê as listas da Lena coluna por coluna. A Lena explica: as vassalas Bluewolf com ele; a nobreza velha com a Redbat; a Igreja de Ars dividida; a Purplebull refeita como casa sem lado, porque o Darius manda a filha e não diz o voto. Quando ele pergunta quem tem a porta dele, ela mostra a coluna nova, por casa: da Bluewolf, a Ingrid, que a tia cedeu e dorme na Ala do Herdeiro; da Purplebull, a Cordelia, a harpa trazida por lacaios de libré púrpura e a noite do dia 10; da Redbat, a Vivienne, criada da ala desde o dia 9. Diz que cada moça na porta dele é uma casa contando com ela, e que a Redbat é a única que tem gente dentro da ala todo dia.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1123",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don diz à Lena que a Purplebull não está sem lado: no conselho do dia 11 o Darius votou com ele, e primeiro, diante do rei. E que a Vivienne é da ala dele, não da Redbat; largou a tia; a não ser que a casa Redbat queira ficar do lado dela, e aí ela deixaria de ser criada para ser da família de novo, o que ele acha incerto e não conta com isso. A Lena passa a Purplebull para a coluna do herdeiro e tira a Vivienne da linha da Redbat. A rainha diz que a Redbat é a Cassandra: enquanto ela for a cabeça, a casa não troca de lado, troca de cabeça.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1128",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don diz à mãe que deixa a Redbat com ela, que chame a Vivienne se precisar, e que ele tem coisas a fazer. A rainha diz que vá, e que, se precisar da moça, manda a Berta.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1133",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
     }
   ]
 }

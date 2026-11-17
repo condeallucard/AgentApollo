@@ -1,0 +1,195 @@
+{
+  "turn": "T000188",
+  "session": "S0003",
+  "base_revision": 181,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 765
+  },
+  "player_input": "Corrigir a Lena: a Purplebull votou com ele no conselho do dia 11; a Vivienne é da ala dele, não da Redbat, a não ser que a Redbat fique do lado dela, o que é incerto",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [
+      "npc_lena_bluewolf",
+      "npc_rainha_isolde"
+    ],
+    "summary": "O Don corrige as duas colunas da Lena: a Purplebull votou com ele no conselho do dia 11, e a Vivienne é da ala dele, salvo se a Redbat ficar do lado dela, o que ele acha incerto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem teste. O Don conta o voto do conselho e a escolha da Vivienne; a Lena refaz as duas colunas; a rainha responde à hipótese da Redbat pelo que sabe da casa: a cabeça é a Cassandra.",
+  "npc_decisions": [
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Risca a Purplebull de sem lado e a escreve na coluna do herdeiro, em cima das vassalas, e diz que isso muda a conta do verão; na folha da porta, tira a Vivienne da linha da Redbat e a escreve embaixo, com a Ala do Herdeiro do lado. Pergunta, sem levantar a cabeça, quem na Redbat ficaria com a Vivienne, porque ela não tem esse nome.",
+      "uses_knowledge": [
+        "K1121"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "duas colunas refeitas na frente dele; a conta do verão mudou",
+        "intentions": [
+          "ser a conselheira do primo",
+          "saber quem na Redbat não é a Cassandra"
+        ],
+        "last_appearance_turn": "T000188"
+      }
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Responde à hipótese da Redbat com o que sabe da casa: a Redbat é a Cassandra; enquanto ela for a cabeça, a casa não troca de lado, troca de cabeça. E não diz mais nada sobre como.",
+      "uses_knowledge": [
+        "K1122"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho pensou na Redbat sem a Cassandra; ela já pensou nisso antes dele, e calou o como",
+        "intentions": [
+          "segurar a corte até a coroação",
+          "a Redbat sem a Cassandra na cabeça"
+        ],
+        "last_appearance_turn": "T000188"
+      }
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Ri baixinho no ombro dele quando ele fala da comédia da Redbat, e não sai do banco.",
+      "uses_knowledge": [
+        "K1123"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ficou no ombro dele a conversa inteira",
+        "last_appearance_turn": "T000188"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_cassandra_redbat",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "que a Redbat perca os votos que a Cassandra comprou"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "No conselho do dia 11 da primavera de K450, a casa Purplebull, pela boca do chanceler Darius, votou com o herdeiro, e primeiro, diante do rei; nas listas da Lena ela passa à coluna do herdeiro",
+      "about": [
+        "fac_casa_purplebull",
+        "npc_lena_bluewolf"
+      ],
+      "tags": [
+        "listas",
+        "votos"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don diz à Lena que a Purplebull não está sem lado: no conselho do dia 11 o Darius votou com ele, e primeiro, diante do rei. E que a Vivienne é da ala dele, não da Redbat; largou a tia; a não ser que a casa Redbat queira ficar do lado dela, e aí ela deixaria de ser criada para ser da família de novo, o que ele acha incerto e não conta com isso. A Lena passa a Purplebull para a coluna do herdeiro e tira a Vivienne da linha da Redbat. A rainha diz que a Redbat é a Cassandra: enquanto ela for a cabeça, a casa não troca de lado, troca de cabeça.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Troca de cabeça, mãe. É isso que a senhora está dizendo? Então quem vem depois da Cassandra na Redbat?",
+      "Mandar a Berta buscar a Vivienne na Ala do Herdeiro agora, para a Lena perguntar a ela, ali, quem da casa Redbat ainda a chama de sobrinha.",
+      "Pegar a folha da porta da mão da Lena e escrever, com a letra dele, o nome da Anna na linha da Bluewolf, embaixo do da Ingrid.",
+      "Levantar e encerrar a leitura: dizer à Lena que, de hoje em diante, ela traz as listas à Ala do Herdeiro toda manhã, como conselheira dele."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, meio-dia · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don põe o dedo na folha da Purplebull, em cima da palavra que a Lena escreveu por cima do risco.\n\n— A Purplebull não está sem lado, Lena. No conselho do dia 11 o Darius votou comigo, e primeiro. Pode mudar a coluna.\n\nA pena da Lena para no ar.\n\n— Primeiro — ela repete. — Diante do tio?\n\n— Diante do rei. Antes de qualquer outra casa abrir a boca.\n\nEla não diz nada por um momento. Depois risca de novo, uma linha reta e funda em cima do sem lado, e escreve Purplebull na coluna do herdeiro, em cima das vassalas Bluewolf. A mancha de tinta azul do dedo dela aumenta.\n\n— Isso muda a conta do verão — diz, baixo e rápido, mais para o papel do que para ele. — A chancelaria com você. A passagem da Cordilheira com você. Sobra a nobreza velha e a metade da Igreja.\n\nEle puxa a última folha, a da porta, e bate com o nó do dedo na linha de baixo.\n\n— A Vivienne é da minha ala, não da Redbat. Risque a Redbat dessa coluna. Ela largou a tia. — Ele se encosta na cadeira. — A não ser que a família Redbat queira ficar do lado dela. Aí ela deixa de ser criada e volta a ser alguma coisa da família, naturalmente. É incerto. Uma Redbat sem apoiar a Cassandra seria uma comédia, uma ironia do destino. Mas não dá para contar com isso.\n\nNo banco baixo, a Anna ri. É um riso curto e baixo, que ela mesma não esperava, e sai com o rosto ainda perto do ombro dele. Não pede perdão desta vez, e não sai dali.\n\nA Lena tira a Vivienne da linha da Redbat. Escreve o nome de novo embaixo, sozinho, e do lado dele: Ala do Herdeiro. Não levanta a cabeça da folha para perguntar.\n\n— Quem na Redbat ficaria com ela, primo? Eu não tenho esse nome.\n\nDo outro lado da mesa, a rainha Isolde pousa a xícara.\n\n— Não tem porque não existe — diz. — A Redbat é a Cassandra, Don. Enquanto ela for a cabeça, a casa não troca de lado.\n\nUma pausa, do tamanho de um gole de chá.\n\n— Troca de cabeça.\n\nEla não diz como. Os olhos azul-gelo voltam para o filho e ficam ali, à espera.\n\nPela janela aberta, no terraço mais baixo dos jardins, um ajudante de jardineiro de pele cinzenta e chifres curtos come o pão sozinho na ponta do muro, longe dos outros: a cozinha da ala não serve a mestiço de demônio na mesa dos criados.\n\nA Berta, ao lado da cadeira, enche de novo a xícara dele, que ninguém tinha tocado.\n\n1. — Troca de cabeça, mãe. É isso que a senhora está dizendo? Então quem vem depois da Cassandra na Redbat?\n2. Mandar a Berta buscar a Vivienne na Ala do Herdeiro agora, para a Lena perguntar a ela, ali, quem da casa Redbat ainda a chama de sobrinha.\n3. Pegar a folha da porta da mão da Lena e escrever, com a letra dele, o nome da Anna na linha da Bluewolf, embaixo do da Ingrid.\n4. Levantar e encerrar a leitura: dizer à Lena que, de hoje em diante, ela traz as listas à Ala do Herdeiro toda manhã, como conselheira dele.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o povo sem o pudor humano: a bestial adulta no cio, a raça que se banha no rio sem cerimônia): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 182,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 775,
+    "label": "K450 Primavera 12, 12:55"
+  },
+  "assigned": {
+    "events": [
+      "E000306"
+    ],
+    "knowledge": [
+      "K1125",
+      "K1126",
+      "K1127",
+      "K1128",
+      "K1129"
+    ],
+    "facts": [
+      "F0076"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T02:07:45+00:00",
+  "seal": "bde17393b5d9572c9ab3b1c769a39732eea661d26f8513fe3dc42cab9f140f1c"
+}

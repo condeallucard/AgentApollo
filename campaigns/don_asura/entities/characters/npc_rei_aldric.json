@@ -80,7 +80,15 @@
   },
   "training": {},
   "inventory": {
-    "carried": [],
+    "carried": [
+      {
+        "id": "item_king_dragon",
+        "name": "Carcaça do King Dragon de Kikka (a cabeça vai à parede do salão do trono; asas, patas, costelas, escamas de bronze e o cristal de mana ficam com a Coroa, no pátio das paradas)",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 1000000
+      }
+    ],
     "equipped": {}
   },
   "location": "loc_palacio_de_prata",

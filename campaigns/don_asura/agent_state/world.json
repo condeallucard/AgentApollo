@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162011,
-    "minute": 320
+    "day": 162012,
+    "minute": 470
   },
-  "turns_since_npc_initiative": 6,
+  "turns_since_npc_initiative": 0,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -303,7 +303,7 @@
       "id": "SCH0018",
       "day": 162012,
       "description": "Chega a Ars o cavaleiro Bluewolf com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "npc_offscreen",
         "location": "loc_palacio_de_prata",
@@ -311,7 +311,8 @@
           "npc_erik_bluewolf"
         ],
         "importance": 4
-      }
+      },
+      "reminder": true
     },
     {
       "id": "SCH0019",
@@ -517,38 +518,69 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0031",
+      "day": 162018,
+      "description": "A Lena Bluewolf vai à Ala do Herdeiro com as listas das casas, mandada pela rainha, para ser ouvida pelo primo",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_lena_bluewolf"
+        ],
+        "importance": 3
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0032",
+      "day": 162012,
+      "description": "Audiência do Príncipe Gustav no gabinete do rei, de portas fechadas, depois do conselho, com o rei e o bispo Anselm; o rei pediu que o herdeiro venha",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric",
+          "npc_gustav",
+          "npc_bispo_anselm"
+        ],
+        "importance": 6
+      },
+      "at": "tarde",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 5,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 56,
-    "violence": 0,
-    "tragedy": 0,
-    "desire_price": 24,
-    "poverty": 3,
-    "crime": 36,
-    "prejudice": 53,
-    "sickness": 28,
-    "ecchi": 8
+    "slavery": 9,
+    "violence": 1,
+    "tragedy": 15,
+    "desire_price": 3,
+    "poverty": 18,
+    "crime": 51,
+    "prejudice": 7,
+    "sickness": 26,
+    "ecchi": 4
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 2,
-    "desire_price": 2,
+    "prejudice": 0,
+    "desire_price": 0,
     "poverty": 0,
     "crime": 2,
-    "sickness": 0,
-    "slavery": 2
+    "sickness": 1,
+    "slavery": 0
   },
   "theme_clear": {},
-  "theme_due": [
-    "desire_price"
-  ],
+  "theme_due": [],
   "theme_face": {
-    "ecchi": 5,
-    "crime": 6,
+    "ecchi": 7,
+    "crime": 2,
     "prejudice": 3,
     "poverty": 3
   },

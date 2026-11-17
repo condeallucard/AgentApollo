@@ -17,22 +17,25 @@
   "plan": null,
   "intentions": [
     "ser Veldora Tempest com o Don, irmão de nome",
-    "ver mais da tempestade dele no mundo pelos olhos do Don"
+    "sair do selo e mostrar ao Don um dragão de verdade"
   ],
-  "mood": "viu a tempestade dele derrubar um King Dragon e engolir uma montanha pelas mãos do Don; orgulho de irmão",
+  "mood": "orgulho de irmão e uma ponta de ciúme do bronze no Estômago",
   "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000179",
-    "decision": "Por dentro, ri até quase não caber: a tempestade dele engoliu a montanha; ele, o grande Veldora, aprova totalmente.",
+    "turn": "T000182",
+    "decision": "Por dentro, encantado com o fogo negro: diz que agora o Don quase parece um dragão",
     "uses_knowledge": [
-      "K1069"
+      "K1079"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000179",
+  "static_decisions": 1,
+  "last_appearance_turn": "T000185",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
     "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
+  },
+  "next_initiative": {
+    "day": 162013
   }
 }

@@ -1,0 +1,218 @@
+{
+  "turn": "T000186",
+  "session": "S0003",
+  "base_revision": 179,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 695
+  },
+  "player_input": "Mostrar o chifre rapidamente e contar o resto da história à rainha, à Lena e à Anna, tudo menos os poderes (segredo do reencarnado)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [
+      "npc_rainha_isolde",
+      "npc_lena_bluewolf",
+      "npc_anna"
+    ],
+    "summary": "O Don mostra o chifre do King Dragon por um instante e conta à rainha, à Lena e à Anna o abate e o que veio depois, sem dizer nada dos poderes"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Conversa sem teste: o Don conta o que quer e cala o resto. O chifre aparece na mão dele e some de novo; a origem dos poderes fica com ele.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Ouve tudo sem interromper e não pergunta de onde o chifre veio nem para onde foi. Diz que o pai vai revender por cinco e chamar a ideia de dele, e que deixe: a cabeça sobre a porta do trono, antes da coroação, fala mais alto que qualquer leilão. Depois manda o filho ler as listas da Lena.",
+      "uses_knowledge": [
+        "K1111",
+        "K0354"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho fez a Coroa dever a ele diante das seis casas, e não pediu nada; ela não pergunta o que ele cala",
+        "intentions": [
+          "que o filho leia as listas da Lena hoje",
+          "a cabeça sobre a porta do trono antes da coroação",
+          "segurar a corte até a coroação"
+        ],
+        "last_appearance_turn": "T000186"
+      }
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Faz a conta em voz alta: um milhão é o que a Redbat gastou nos votos da nobreza velha num ano; e vira as listas para o primo, com a coluna nova por cima.",
+      "uses_knowledge": [
+        "K1112"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a conta fechou na frente da tia; agora ele lê as listas",
+        "last_appearance_turn": "T000186"
+      }
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Levanta do banco quando o chifre aparece, chega perto antes de pensar e estica a mão para tocá-lo; ele some antes. O xale escorrega do ombro e ela não o puxa de volta: fica ali, perto dele, na luz da janela, olhando para ele em vez do lugar onde o chifre estava.",
+      "uses_knowledge": [
+        "K1113"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu o chifre primeiro, quase o tocou; ficou perto dele e não voltou ao banco",
+        "last_appearance_turn": "T000186"
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Troca o bule frio por um quente sem que ninguém mande e serve o príncipe primeiro, de olhos baixos, com a gola aberta; fica ao lado da cadeira dele esperando a próxima ordem.",
+      "uses_knowledge": [
+        "K0976"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "serviu o chá dele primeiro e ficou perto; espera a ordem",
+        "last_appearance_turn": "T000186"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage[24].effect",
+      "value": "as mãos se juntam e se abrem e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo; empunhada, corta e perfura como lança; arremessada, explode no impacto na escala de uma cidade, e é difícil de guiar depois que sai da mão; o Don a carrega com o Relâmpago Negro da tempestade do Veldora, e a luz sai verde e negra",
+      "reason": "cânone de Bleach (Ulquiorra, Segunda Etapa): a lança também se empunha e é difícil de controlar; OOC do jogador T000186"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000186",
+        "change": 0,
+        "why": "o Don o deixou de fora do relato à mãe, como sempre: segredo dividido, sem afastamento"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000186",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho vendeu o dragão à Coroa como favor e pediu licença para ir à mãe; o rei já o tinha como filho e herdeiro, e o favor confirma, não muda"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don ergue a mão e o chifre maior do King Dragon aparece nela, inteiro, maior que o braço dele, e some de novo um instante depois. Ele conta que achou o King Dragon hoje de manhã no vale do olival, em Kikka, e o derrubou no ar com relâmpago; que a guilda de Ars pagou o chifre; que vendeu a carcaça à Coroa por um milhão de cobres, como favor, para o leilão não mostrar quem segura as rédeas do único Rank S; e que a cabeça vai para cima da porta do salão do trono. Não diz como achou o bicho nem como o chifre voltou inteiro.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Sentar e ler as listas da Lena ali mesmo, coluna por coluna, e perguntar quem da casa tem a porta dele.",
+      "— Mãe, a senhora escolhe o dia da cabeça. Eu quero as seis casas da Cassandra embaixo dela, todas no mesmo dia.",
+      "Olhar a Anna de frente, ali na luz da janela, e tirar o chifre de novo, só para ela, deixando que o toque.",
+      "Mandar a Berta chamar o Roland e o Erik à ala da rainha agora, para ouvirem o mesmo relato e a mesma conta."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, meio-dia · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don ergue a mão direita, aberta, à altura do peito.\n\nO chifre está nela. Não chega, não cai do ar: num instante não há nada, no outro ele está ali, inteiro, mais comprido que o braço do príncipe, curvo como uma lua nova, cor de osso velho na base e escuro como ferro molhado na ponta, sem uma rachadura de lado a lado. O peso dele faz a luz da janela escorregar pela curva.\n\nA Anna levanta do banco antes de pensar. O bordado cai no chão, e ela já está a dois passos dele, com a mão esticada, as pontas dos dedos a um palmo da ponta escura.\n\nO chifre some.\n\nA mão dela fica no ar, vazia, e volta para junto do corpo. O xale verde escorregou do ombro na pressa e ficou pendurado no cotovelo; o decote quadrado do vestido de seda, mais fundo do que a rainha aprovaria, está todo na luz branca da janela, e ela não puxa o xale de volta. Fica ali, perto dele, olhando para ele e não para o lugar onde o chifre estava.\n\nA rainha não se mexeu. Os olhos azul-gelo foram da mão do filho para o rosto dele, e ficaram.\n\n— O King Dragon estava no vale do olival, em Kikka — diz o Don. — Achei hoje de manhã. Ele subiu quando me viu, e eu o derrubei no ar, com relâmpago.\n\nA Lena para de mexer a pena.\n\n— Hoje de manhã — ela repete, baixo. — Kikka fica a…\n\n— Fica. — Ele não deixa a conta terminar. — A guilda de Ars pagou o chifre. O Gerd pôs o rol na mesa e fechou o pedido. O S da sede.\n\nA rainha inclina a cabeça um dedo, e espera o resto.\n\n— A carcaça eu levei ao pai. Inteira, sem guilda e sem leilão. Vendi à Coroa por um milhão de cobres.\n\n— Um milhão — diz a Lena, e a pena volta a andar, agora no canto da lista, sem ela olhar o papel.\n\n— Como favor. Leilão de um dragão desse mostra quem tem dinheiro para comprá-lo, e mostra que a Coroa não segura as rédeas do único Rank S do reino. Um milhão para não sair de graça. O resto o pai revende como quiser. — Ele olha a mãe. — A cabeça vai para cima da porta do salão do trono. O mestre de obras já está medindo.\n\nNa porta lateral, a Berta entrou sem barulho com um bule novo. Troca o frio pelo quente, enche a primeira xícara e a põe na frente da cadeira do príncipe antes da da rainha, de olhos baixos. A gola do vestido cinza de governanta está aberta um botão além do que fica na ala. Ela não volta para a porta: fica ao lado da cadeira dele, de mãos juntas na frente do avental, esperando.\n\nA rainha Isolde deixa a carta dobrada sobre a mesa dos mapas. Não pergunta de onde o chifre veio, nem para onde foi.\n\n— Seu pai vai revender por cinco milhões — diz. — E vai chamar a ideia de dele.\n\n— Eu sei.\n\n— Deixe. — Ela passa os dedos pela borda das listas, sem olhá-las. — Uma cabeça de dragão em cima da porta do trono, antes da coroação, fala mais alto que qualquer leilão. Toda casa que entrar para te ver coroado vai passar embaixo dela. E a Coroa te deve, na frente das seis da Cassandra, sem você ter pedido nada. — Uma pausa curta. — Foi bem feito, Don.\n\n— Um milhão — diz a Lena, de novo, e agora levanta os olhos do papel, por cima dos óculos. — É o que a Redbat gastou num ano inteiro para comprar os votos da nobreza velha, primo. Eu tenho a conta. Você deu de favor o que ela paga para ter.\n\nEla vira as listas na mesa, com a mancha de tinta azul no dedo, para que fiquem do lado dele. Por cima de todas, numa folha nova, uma coluna escrita hoje.\n\n— Agora leia — diz a rainha. — O que a Lena escreveu enquanto você matava dragões.\n\n🧠 · Fala (Grande Sábio): Informe: nenhuma das quatro olhou para o lugar de onde o chifre saiu.\n\n1. Sentar e ler as listas da Lena ali mesmo, coluna por coluna, e perguntar quem da casa tem a porta dele.\n2. — Mãe, a senhora escolhe o dia da cabeça. Eu quero as seis casas da Cassandra embaixo dela, todas no mesmo dia.\n3. Olhar a Anna de frente, ali na luz da janela, e tirar o chifre de novo, só para ela, deixando que o toque.\n4. Mandar a Berta chamar o Roland e o Erik à ala da rainha agora, para ouvirem o mesmo relato e a mesma conta.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 30 cenas narradas — quem a carrega: Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 180,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 715,
+    "label": "K450 Primavera 12, 11:55"
+  },
+  "assigned": {
+    "events": [
+      "E000304"
+    ],
+    "knowledge": [
+      "K1115",
+      "K1116",
+      "K1117",
+      "K1118",
+      "K1119"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T23:58:44+00:00",
+  "seal": "eba0d00118c93ad164b1b84852df46d6782d54bf34c60f3275351de7800f2371"
+}

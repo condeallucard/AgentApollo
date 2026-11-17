@@ -1,0 +1,210 @@
+{
+  "turn": "T000191",
+  "session": "S0003",
+  "base_revision": 184,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1006
+  },
+  "player_input": "Dizer à Flora que ela pediu primeiro e vai ter o que pediu, olhando-a com fome; à Nora, que espere a vez olhando, livre para tomar iniciativa. Corte para o depois (escolha do jogador)",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora",
+      "npc_nora"
+    ],
+    "summary": "O Don diz à Flora que ela pediu primeiro e vai ter o que pediu, olhando-a com fome; diz à Nora que espere a vez olhando, livre para tomar iniciativa. O jogador escolhe o corte para o depois"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Corte para o depois, escolhido pelo jogador depois do limiar do T000190. O ato fica fora da página; a página abre no depois, com o que cada uma faz e diz.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Recebe o olhar com fome que pediu e se solta por inteiro; depois encosta a testa no ombro dele e fica calada um tempo, e o enxuga com a toalha aquecida no próprio corpo, sem pressa de terminar. Diz, grave e baixo, que não foi a última vez, e não pergunta: afirma.",
+      "uses_knowledge": [
+        "K1143"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "olhada com a fome que queria; disse que não foi a última vez, e não perguntou",
+        "intentions": [
+          "ser desejada de novo",
+          "nunca ser coisa de uma vez só"
+        ],
+        "last_appearance_turn": "T000191"
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Olha enquanto é a vez da Flora, como ele mandou, e depois toma a dela sem esperar ordem, rindo alto. Depois tira do baú roupa limpa, veste o príncipe com as próprias mãos e diz que a água fica quente para amanhã, e que quem chama é ela de novo.",
+      "uses_knowledge": [
+        "K1142"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "olhou, tomou a vez dela e o vestiu; amanhã quem chama é ela",
+        "intentions": [
+          "a água quente amanhã",
+          "quem chama é ela"
+        ],
+        "last_appearance_turn": "T000191",
+        "next_initiative": {
+          "day": 162013
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "o primo leu as listas até o fim e corrigiu duas colunas com o que sabia; ela admira quem lê antes de falar"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000191",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "sentou e leu as listas coluna por coluna, e deu a ela o voto da Purplebull e a escolha da Vivienne: a conselheira foi ouvida"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "devoted",
+      "reason": "o filho fez a Coroa dever a ele diante das seis casas sem pedir nada e calou o que devia calar; ela admira quem pensa três lances adiante e cala o que sabe"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000191",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "devoted",
+        "why": "voltou em um dia com o dragão, vendeu-o à Coroa como favor e deixou a Redbat na mão dela: foi bem feito"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No banho trancado da Ala do Herdeiro, o Don diz à Flora que ela pediu primeiro e vai ter o que pediu, e a olha com a fome que ela queria; à Nora, que espere a vez olhando. Ele tem relação com a Flora e depois com a Nora, as duas adultas, que consentem e tomam a iniciativa; a Nora não espera ordem para tomar a vez dela. Depois a Flora encosta a testa no ombro dele, calada, e o enxuga com a toalha aquecida no corpo dela; diz que não foi a última vez. A Nora o veste com roupa limpa do baú, rindo, e diz que a água fica quente para amanhã e que quem chama é ela de novo.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 70
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Ir à cozinha da ala antes do sino da ceia, onde a Dora já acendeu o fogo, e comer ali, na mesa dela.",
+      "Voltar ao gabinete e esperar a Vivienne, que disse que volta à noite para ouvir o sul inteiro.",
+      "Ir ao gabinete do pai antes da ceia, saber o que a corte já diz do dragão no pátio e da cabeça sobre a porta.",
+      "Passar pela porta da Mila no corredor e dizer a ela que a porta do quarto dele fica destrancada esta noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, fim da tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don segura o olhar dela de perto, sem pressa.\n\n— Você pediu primeiro, Flora — diz baixo, só para ela. — E vai ter o que pediu.\n\nE a olha como ela queria ser olhada. A respiração dela muda na hora.\n\nEle vira o rosto um palmo para a borda da tina.\n\n— E você, Nora, espera a sua vez olhando.\n\nA Nora ri, alta e contente, e não fecha os olhos.\n\n---\n\nA água esfriou.\n\nO vapor que enchia os banhos baixou até virar uma névoa rala junto ao ladrilho, e a luz da janela alta ficou cor de mel e cai de lado agora, comprida, no cobre da tina. Há água no chão até a porta, e um frasco de óleo de amêndoa tombado no banco de pedra, sem tampa.\n\nA Flora está sentada de lado no colo dele, ainda dentro da água, com a testa encostada no ombro do príncipe. Não diz nada há um bom tempo. O coque baixo se desfez por inteiro, e o cabelo louro-escuro com fios de prata cola molhado nas costas magras dela, por cima das sardas antigas dos ombros, e a pele clara e fina está toda arrepiada. De vez em quando um tremor curto ainda passa pelo corpo comprido, das costas até os joelhos, e ela não tenta esconder.\n\nFoi olhada com fome do começo ao fim. Ele viu isso acontecer no rosto dela, e ela sabe que ele viu.\n\nA Nora não esperou ordem nenhuma quando a vez dela chegou. Tomou a vez rindo e saiu da tina primeiro, com a pele corada do sol dos braços e do colo mais vermelha ainda, o resto do corpo branco e o ventre macio subindo e descendo, com o cabelo acobreado solto até o meio das costas, sem um grampo. Agora anda nua pelo ladrilho molhado, de um lado para o outro, cantarolando desafinada uma música de aldeia, abrindo o baú de roupa limpa encostado na parede.\n\nA Flora levanta a cabeça do ombro dele.\n\nSai da água sem falar, pega a toalha grossa do banco e a aperta contra o próprio corpo, contra o peito e a barriga, até o linho ficar quente da pele dela. Depois volta e o enxuga com ela: o pescoço, os ombros, as costas, o cabelo negro e comprido, mecha por mecha, sem nenhuma pressa de terminar. Não tira os olhos cinza-azulados do que está fazendo.\n\nQuando acaba, segura a toalha dobrada no colo e o olha de frente.\n\n— Não foi a última vez. — A voz grave falha no meio, e ela a termina mesmo assim. Não é pergunta.\n\nA Nora volta do baú com os braços cheios: camisa de linho branco, gibão azul-escuro de botões de prata, calças limpas, as botas que alguém da copa já escovou.\n\n— Levanta, meu príncipe. — Ela ri. — O senhor não vai sair daqui com a roupa do dragão, que essa eu vou ter de ferver.\n\nVeste-o com as próprias mãos, peça por peça, como o despiu: a camisa por cima da cabeça, os cordões da gola, os botões de prata do gibão de baixo para cima. Demora no último, de propósito.\n\n— A água fica quente para amanhã. — Ela dá um tapinha no peito dele, por cima do gibão. — E amanhã quem chama sou eu de novo, ouviu? Não vou perder a vez para nenhuma.\n\nLá fora, pelo corredor de serviço, chega o cheiro de pão e de gordura no fogo. A cozinha da ala está acesa. O sino da ceia ainda não bateu.\n\n1. Ir à cozinha da ala antes do sino da ceia, onde a Dora já acendeu o fogo, e comer ali, na mesa dela.\n2. Voltar ao gabinete e esperar a Vivienne, que disse que volta à noite para ouvir o sul inteiro.\n3. Ir ao gabinete do pai antes da ceia, saber o que a corte já diz do dragão no pátio e da cabeça sobre a porta.\n4. Passar pela porta da Mila no corredor e dizer a ela que a porta do quarto dele fica destrancada esta noite.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "act_cut": true,
+  "content_participants": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "theme_skip": {
+    "disease": "banho trancado da ala, sem rua nem estrada; quem carrega a febre (a Dora, o fato da hortelã da estrada do norte) não está em cena"
+  },
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 35 cenas narradas — quem a carrega: Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 185,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1076,
+    "label": "K450 Primavera 12, 17:56"
+  },
+  "assigned": {
+    "events": [
+      "E000315"
+    ],
+    "knowledge": [
+      "K1151",
+      "K1152",
+      "K1153"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T03:44:54+00:00",
+  "seal": "28d6e38102a3f13355b8081a8b663cb09d2b820f1ffe15c52430b655442c6107"
+}

@@ -1,0 +1,372 @@
+{
+  "turn": "T000194",
+  "session": "S0003",
+  "base_revision": 187,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 420
+  },
+  "player_input": "Manhã do dia 13: o rei decide sobre a Cassandra, o Gustav e o padre Otto (papel NPC do rei rodado à parte, pedido do jogador)",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Manhã do dia 13: o rei Aldric decide sobre a tentativa da Cassandra, a carta aberta do Gustav e a oferta do padre Otto, e manda um pajem pedir ao herdeiro o conselho e a audiência"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_rei_aldric",
+      "purpose": "a criada conta ao rei o recado da Cassandra e a quem era",
+      "attribute": "CAR",
+      "dc": 9,
+      "dc_basis": "CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "persuasao",
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        11
+      ],
+      "kept": 11,
+      "modifier": 7,
+      "total": 18,
+      "margin": 9,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000115",
+      "provenance": "Persuasão → CAR (rules/checks.json#skills) · CAR 17 → mod +3 (ficha npc_rei_aldric) · ofício elite_mortal +4 (ficha npc_rei_aldric; rules/checks.json#forms.social_vs_sheet) · CD 9 = passiva de quem resiste: comum 9 (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "A carta aberta do Príncipe Gustav vazou para a copa do palácio antes da manhã?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "carta aberta de propósito, passou pelo guarda da porta e pelo secretário; o secretário do rei é discreto, mas o guarda não é do gabinete",
+      "roll": 14,
+      "answer": "SIM",
+      "log_id": "D000116"
+    }
+  ],
+  "resolution": "A decisão do rei saiu do papel NPC rodado à parte, só com a ficha, o estado e o conhecimento dele (pedido do jogador). A criada do chá conta o recado ao rei (persuasão 18 contra a passiva 9: sucesso limpo). O oráculo (incerto, 14: SIM) diz que a carta aberta do Gustav vazou para a copa antes da manhã.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Interroga a criada do chá e prende a Consorte de fato: a bandeja pela copa da Coroa, por mão diferente a cada dia, cada palavra anotada. Recusa a confissão do Otto diante da corte e pede que o altar espere. Nega ao Gustav as casas e o ouve hoje de portas fechadas, com o bispo e o herdeiro, para pôr diante dele a escolha: portas fechadas, ou as casas com o padre e o Kurt e a sentença ali. Manda um pajem pedir ao herdeiro o conselho e a audiência, e avisar do recado à Vivienne.",
+      "uses_knowledge": [
+        "K1159",
+        "K0855",
+        "K0803",
+        "K0655",
+        "K0536",
+        "K0741",
+        "K0763",
+        "K0735",
+        "K0758",
+        "K0798",
+        "K0844",
+        "K0850",
+        "K0628",
+        "K1100"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e atento; a consorte mexeu a mão dentro da gaiola e o filho pediu plateia; os dois querem a corte, e a corte é dele",
+        "intentions": [
+          "a bandeja da Consorte pela copa da Coroa, por mão diferente a cada dia, e cada palavra dela anotada",
+          "ouvir o Gustav hoje, de portas fechadas, com o bispo e o herdeiro, e pôr diante dele a escolha: portas fechadas ou as casas com o padre e o Kurt",
+          "a confissão do Otto escrita e guardada, nunca repetida diante da corte sem a palavra dele",
+          "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência"
+        ],
+        "plan": {
+          "goal": "G4",
+          "steps": [
+            {
+              "text": "a criada interrogada antes do conselho",
+              "status": "done"
+            },
+            {
+              "text": "o conselho com o herdeiro à direita, se ele vier, sem explicar nada",
+              "status": "pending"
+            },
+            {
+              "text": "a audiência do Gustav depois do conselho",
+              "status": "pending"
+            },
+            {
+              "text": "conforme a escolha do Gustav, a carta e a gaveta continuam corda, ou ele julga diante das casas com a prova inteira",
+              "status": "pending"
+            }
+          ],
+          "current_step": 1
+        },
+        "last_appearance_turn": "T000194"
+      }
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Aceita segurar o altar do Portão Velho até a palavra do rei, dizendo que a paciência é da Igreja e não ordem da Coroa, e volta depois do conselho para ouvir o Gustav.",
+      "uses_knowledge": [
+        "K1160"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o rei recusou o padre diante das casas e o chamou à audiência: a Igreja está na sala do rei sem ser mão de ninguém",
+        "intentions": [
+          "voltar ao gabinete depois do conselho para ouvir o Gustav",
+          "o altar do Portão Velho espera a palavra do rei"
+        ],
+        "last_appearance_turn": "T000194"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals",
+      "value": {
+        "id": "G4",
+        "text": "Que o Gustav retire o pedido de ser ouvido diante das casas, ou que, se insistir, as casas ouçam a prova, não a queixa",
+        "priority": 4,
+        "status": "active"
+      },
+      "reason": "decisão do rei na manhã do dia 13 (papel NPC)"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "trajectory.procura",
+      "value": "atar o herdeiro à Coroa à vista da corte e da Igreja, e manter a prova na gaveta, não na boca de padre comprado",
+      "reason": "decisão do rei na manhã do dia 13 (papel NPC)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0032",
+        "day": 162012,
+        "description": "Audiência do Príncipe Gustav no gabinete do rei, de portas fechadas, depois do conselho, com o rei e o bispo Anselm; o rei pediu que o herdeiro venha",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric",
+            "npc_gustav",
+            "npc_bispo_anselm"
+          ],
+          "importance": 6
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_kurt",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "a boca do criado guardada como prova, sob a guarda da Coroa"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_padre_otto",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "a confissão escrita guardada; a boca dele nunca comprada de novo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_gustav",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "que o príncipe nunca mais use um padre da diocese como mão"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A carta aberta do Príncipe Gustav vazou para a copa do palácio antes da manhã? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "O Príncipe Gustav, confinado na ala dele, mandou ao rei uma carta aberta pedindo para ser ouvido diante das casas da corte, e não a portas fechadas",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "accurate": true,
+      "about_event": "@2"
+    }
+  ],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "No gabinete do rei, antes do conselho, o rei Aldric relê a nota do guarda e manda o secretário trazer a criada da bandeja do chá. Promete que ninguém sangra por um recado que não chegou e pergunta só o que a Consorte mandou dizer, e a quem. A criada conta: era para a sobrinha Vivienne, e o recado era que a tia não esquece. O rei manda que desde hoje a bandeja da Consorte saia da copa da Coroa, por mão diferente a cada dia, e que ninguém da casa Redbat a sirva; que o guarda anote cada palavra que ela disser a quem entrar; e tira a criada do serviço da Consorte, para a copa da Coroa, à vista do secretário. Não manda recado à Consorte: ela vai saber pelo chá que muda de mão.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O bispo Anselm chega ao gabinete com a oferta do padre Otto de repetir a confissão diante da corte. O rei recusa: escrita, a confissão é a corda dele; dita diante das casas, vira a guerra do filho. Diz que o altar é da Igreja, mas que um padre que fala para ganhar altar fala o que pagarem, e pede que o altar espere a palavra dele; o Otto fica no bispado com a guarda da Coroa. Manda o bispo voltar depois do conselho, para ouvir o Gustav junto com ele. O bispo aceita segurar o altar: a paciência é da Igreja, não ordem da Coroa.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O secretário leva ao Príncipe Gustav, pelo guarda da porta, a resposta do rei, curta e com o sinete: será ouvido, pelo rei, no gabinete, hoje, depois do conselho; as casas ouvem o que o rei disser depois.",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, de manhã, chega um pajem do rei com um pedido, não uma ordem: o rei pede que o herdeiro sente à direita no conselho e fique depois, no gabinete, porque o irmão pediu para ser ouvido. E manda dizer que a Consorte tentou mandar recado à sobrinha, que o recado não chegou, e que a moça é da ala dele: o que se pergunta a ela, ele decide.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete.",
+      "Mandar a Mila buscar a Vivienne agora, antes do conselho, e perguntar a ela, ali mesmo, o que a tia ainda quer dela.",
+      "Ir à porta da Consorte antes do conselho, sem ser chamado, e dizer a ela na cara, com o guarda ouvindo, que o recado não chegou e que não vai chegar.",
+      "Responder ao pajem que vai à audiência do irmão, mas não ao conselho, e passar a manhã na Ala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, manhã · 📅 Audiência do Príncipe Gustav no gabinete do rei, de portas fechadas, depois do conselho (dia 13, tarde) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nNo gabinete do rei, a vela da noite ainda não acabou quando o rei Aldric volta à mesa.\n\nOs dois papéis do secretário estão onde ficaram, um em cima do outro. Ele lê a nota do guarda de novo, inteira, e gira o sinete no dedo uma vez.\n\n— A criada do chá. Aqui. Agora.\n\nO secretário sai. A moça entra pouco depois, de touca torta e mãos enroladas no avental, e para no meio do tapete sem saber onde pôr os olhos. O rei não a manda sentar.\n\n— Ninguém sangra por um recado que não chegou. — A voz não sobe. — O que ela mandou dizer. E a quem.\n\nA criada olha o chão. Olha a porta. Olha o rei, e o rei espera, sem pressa nenhuma, como quem já sabe a resposta e só quer ouvi-la.\n\n🎲 CAR 1d20+7 = [11]+7 = 18 vs CD 9 → SUCESSO (margem +9) · limpo\n⚙️ Persuasão → CAR 17, +3 · ofício elite_mortal +4 · CD 9 = passiva de quem resiste (comum)\n\n— Para a sobrinha, Majestade. A Lady Vivienne. — A voz dela quase não sai. — Que a tia não esquece.\n\nO rei não diz nada por um momento. Depois fala para o secretário, sem olhar para a moça:\n\n— Desde hoje a bandeja da Consorte sai da copa da Coroa. Cada dia por uma mão diferente. Ninguém da casa Redbat serve a ela. — O sinete gira mais uma vez. — O guarda escreve cada palavra que ela disser a quem entrar. Cada uma. E esta moça fica na copa da Coroa, onde o senhor a veja.\n\nNão manda recado à Consorte. Não vai vê-la.\n\n— Ela vai saber pelo chá que muda de mão.\n\nO bispo Anselm chega com o sol já na janela, de batina roxa e mãos juntas, e põe na mesa a oferta do padre Otto: a confissão repetida diante da corte, com a mão dele, contra o Príncipe Gustav.\n\n— Não.\n\nO bispo espera o resto. O rei dá.\n\n— Escrita, a confissão é a minha corda. Dita diante das casas, vira a guerra do meu filho. — Ele empurra o papel de volta para o bispo, um dedo. — O altar é da Igreja, bispo. Mas um padre que fala para ganhar altar fala o que pagarem. Ele já vendeu a pena uma vez. Não compre a boca dele de novo. Que o altar espere a minha palavra.\n\nO bispo Anselm inclina a cabeça um grau.\n\n— O altar espera, Majestade. A paciência é da Igreja.\n\n— Volte depois do conselho. O Gustav quer ser ouvido. O senhor ouve também, junto comigo.\n\nA resposta ao Gustav vai pelo secretário, curta e com o sinete, sem uma palavra a mais: *Será ouvido. Pelo rei, no gabinete, hoje, depois do conselho. As casas ouvem o que o rei disser depois.*\n\nA carta que o Gustav mandou ontem à noite não ficou no gabinete. Era aberta, e passou por mãos demais: antes de o sol subir, a copa do palácio inteira já sabe que o Príncipe Gustav pediu ao pai para ser ouvido diante das casas.\n\n🔮 Oráculo (incerto, 50%): A carta aberta do Príncipe Gustav vazou para a copa do palácio antes da manhã? → d100 = 14 → SIM\n⚙️ faixa incerto: carta aberta de propósito, passou pelo guarda da porta e pelo secretário; o secretário do rei é discreto, mas o guarda não é do gabinete\n\n---\n\nNa Ala do Herdeiro, o Don ainda tem o pão da Dora na mão quando batem à porta do quarto.\n\nA Mila abre só o bastante para ver quem é, e depois abre inteira. É um pajem do rei, de libré de prata e azul, um menino de pescoço comprido que faz a reverência funda demais e começa a falar antes de se endireitar.\n\n— Alteza. O rei pede, não manda: que o herdeiro sente à direita dele no conselho desta manhã. E que fique depois, no gabinete. O irmão pediu para ser ouvido.\n\nEle engole em seco e continua, porque decorou o resto.\n\n— E manda dizer que a Consorte tentou mandar recado à sobrinha. O recado não chegou. A moça é da ala de Vossa Alteza. — Ele baixa os olhos. — O que se pergunta a ela, Vossa Alteza decide.\n\nO pajem espera a resposta com o chapéu na mão. A Mila, na porta, não se mexe.\n\n1. — Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete.\n2. Mandar a Mila buscar a Vivienne agora, antes do conselho, e perguntar a ela, ali mesmo, o que a tia ainda quer dela.\n3. Ir à porta da Consorte antes do conselho, sem ser chamado, e dizer a ela na cara, com o guarda ouvindo, que o recado não chegou e que não vai chegar.\n4. Responder ao pajem que vai à audiência do irmão, mas não ao conselho, e passar a manhã na Ala.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_bispo_anselm age fora de cena — lance: situação dramática com Otto (npc_padre_otto): vingança, súplica, rivalidade ou revolta, pelo que um quer do outro (motivo: npc_padre_otto); se os dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está em jogo>\" --contest <caso> --actors npc_bispo_anselm,npc_padre_otto) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: ser vista por outro homem que não o príncipe, T000058): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_erik_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser o cavaleiro do primo, jurado diante da corte (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Rei Aldric Asura (npc_rei_aldric), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rei_aldric) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Cassandra Redbat (npc_cassandra_redbat), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_cassandra_redbat) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) — o 🏠 do teto de iniciativa está ativo: reage à cena, e o avanço (Ter as chaves da casa dele para sempre (motivo: G2)) roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 9",
+      "🌑 Mundo limpo: crime ('present') não aparece há 50 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o agiota que quebra dedos, e a dívida que passa ao filho? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 188,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 470,
+    "label": "K450 Primavera 13, 07:50"
+  },
+  "assigned": {
+    "events": [
+      "E000321",
+      "E000322",
+      "E000323",
+      "E000324"
+    ],
+    "knowledge": [
+      "K1183",
+      "K1184",
+      "K1185",
+      "K1186",
+      "K1187",
+      "K1188"
+    ],
+    "facts": [
+      "F0077"
+    ],
+    "rumors": [
+      "R0019"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T04:18:43+00:00",
+  "seal": "63fee2fcb0192a3b40dbc34f533903432af8b61b9fb219a9d12c533a8be94d30"
+}

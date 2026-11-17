@@ -1,0 +1,10 @@
+{
+  "id": "loc_filial_guilda_ars",
+  "canon_ref": "org_guilda_aventureiros",
+  "name": "Filial da Guilda de Aventureiros de Ars",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Prédio de pedra de três andares perto do mercado de Ars: embaixo, o salão do quadro de pedidos, o balcão das atendentes e a taverna da guilda, cheia de manhã; em cima, o gabinete do mestre da filial, com uma janela de vidro grosso que dá para o salão, mesa de carvalho riscada, estantes de rol e a porta de ferro da caixa forte",
+  "changes": []
+}

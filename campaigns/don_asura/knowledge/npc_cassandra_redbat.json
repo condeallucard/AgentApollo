@@ -256,6 +256,25 @@
         "day": 162009,
         "turn": "T000148"
       }
+    },
+    {
+      "belief": "Na ala da Consorte, com o guarda da Coroa na porta, a Cassandra Redbat manda pela criada da bandeja do chá da tarde um recado falado à sobrinha Vivienne, sem carta. A criada demora na porta e o guarda a para e pergunta; ela não diz nada, mas o guarda anota para o secretário do rei que a Consorte tentou mandar palavra à Vivienne.",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000312",
+      "confidence": "high",
+      "id": "K1147",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000190"
+      }
     }
   ]
 }

@@ -79,6 +79,46 @@
         "day": 162010,
         "turn": "T000159"
       }
+    },
+    {
+      "belief": "O príncipe herdeiro apareceu do ar no gabinete do mestre da filial de Ars com um chifre de dragão que passa da mesa",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1088",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O mestre da filial abriu a caixa forte e pôs três sacos de ouro na mesa do príncipe herdeiro, ao lado do chifre de dragão",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1092",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000183"
+      }
     }
   ]
 }

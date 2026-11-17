@@ -16,24 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "não dar ao pai a outra metade: a carta e o dinheiro da mãe",
-    "achar mão fora das paredes, sem a mãe",
+    "ser ouvido diante das casas",
     "a cadeira do conselho de volta antes do verão"
   ],
-  "mood": "confinado na ala, a gaveta mostrada e fechada; o pai não acreditou na metade que ele deu",
+  "mood": "a carta foi aberta de propósito: quer a corte olhando",
   "trajectory": {
     "procura": "provar na frente da corte que o irmão é um bárbaro de guilda",
     "evita": "duelar com o irmão de verdade",
     "oferece": "a Igreja de Milis e a nobreza velha"
   },
   "last_appearance_turn": "T000108",
-  "wants_checked": 162009,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Com o padre no chão e a confissão na mesa, não mente o que o papel já diz: assume a carroça, por pena, e nega a carta ao Templo; não ri, não ensaia, e sai com os guardas sem pedir pela mãe",
+    "turn": "T000190",
+    "decision": "Escreve ao pai, em carta aberta, pedindo para ser ouvido diante das casas da corte, e não a portas fechadas: quer a sala cheia, onde a palavra do irmão pese menos.",
     "uses_knowledge": [
-      "K0709",
-      "K0719"
+      "K0871"
     ]
   },
   "static_decisions": 0,

@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 5,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "Que o filho seja rei, e que pense três lances antes de usar a espada",
       "wound": "",
@@ -30,6 +30,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ouviu a Lena até o fim e foi ao pai como ela pediu; a mãe já está no teto"
+        },
+        {
+          "turn": "T000191",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "voltou em um dia com o dragão, vendeu-o à Coroa como favor e deixou a Redbat na mão dela: foi bem feito"
         }
       ]
     },
@@ -131,6 +138,12 @@
       "wants": "Que o Darius ponha de novo a Purplebull do lado do filho, por uma cadeira perto do trono e não pela cama da Cordelia",
       "wound": "",
       "history": []
+    },
+    {
+      "to": "npc_vivienne_redbat",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "ouvir dela quem na Redbat não é a Cassandra"
     }
   ]
 }

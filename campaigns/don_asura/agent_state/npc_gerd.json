@@ -2,17 +2,22 @@
   "npc": "npc_gerd",
   "goals": [],
   "plan": null,
-  "intentions": [],
-  "mood": null,
+  "intentions": [
+    "pagar o pedido S na hora e escrever à sede que a filial de Ars o fechou",
+    "fazer em Ars o leilão da carcaça do King Dragon, pelo dízimo da guilda",
+    "que o Rank S pegue os próximos pedidos por Ars"
+  ],
+  "mood": "a cabeça já no leilão; quer o dragão passando pela filial dele",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000159",
-    "decision": "Corrige o príncipe sem baixar a voz: no papel da sede é ameaça regional, um vale de vassalo, não o continente; escreve à sede ainda hoje que o pedido é do Rank S de Asura, pela filial de Ars, e vai embora com o rol",
+    "turn": "T000183",
+    "decision": "Escreve o relato, assina e paga da caixa forte; perguntado da carcaça inteira, dá o palpite honesto de dois a cinco milhões, diz que a filial não tem caixa para isso e oferece o leilão pela guilda pelo dízimo, para a venda passar por Ars e não por outra filial",
     "uses_knowledge": [
-      "K0942"
+      "K1088"
     ]
   },
   "reflections": [],
-  "static_decisions": 2,
-  "last_appearance_turn": "T000159"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000183",
+  "wants_checked": 162011
 }

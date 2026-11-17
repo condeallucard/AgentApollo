@@ -827,6 +827,68 @@
         "day": 162010,
         "turn": "T000161"
       }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Vivienne vem ao gabinete do Don antes de qualquer outra, sem ser chamada, para ser a primeira a ouvir como foi o sul; senta no braço da poltrona dele e pede a história. Pouco depois a Berta chega da ala da rainha: a rainha chama a Vivienne. A Vivienne vai, e diz que volta à noite para ouvir o resto.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1138",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Depois da ceia, o Don se recolhe e dorme no quarto dele na Ala do Herdeiro. À noite a Vivienne volta para ouvir o sul; a Mila, na porta do quarto, diz que o príncipe dorme e não a deixa entrar, e fica ela mesma de guarda na porta. A Vivienne diz que volta de manhã cedo.",
+      "about": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000317",
+      "confidence": "high",
+      "id": "K1157",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Vivienne volta cedo e a Mila pergunta a ela, pelo príncipe, o que a Cassandra ainda quer dela. A Vivienne ri e diz que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada; que, na boca da tia, não esquecer quer dizer cobrar; que não dá nenhum dos dois, é da ala; e que se o príncipe quiser, diz isso à tia na cara. A Mila guarda a resposta para quando ele voltar.",
+      "about": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000327",
+      "confidence": "high",
+      "id": "K1194",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
     }
   ]
 }

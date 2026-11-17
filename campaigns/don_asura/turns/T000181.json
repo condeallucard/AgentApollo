@@ -1,0 +1,67 @@
+{
+  "turn": "T000181",
+  "session": "S0003",
+  "base_revision": 174,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 610
+  },
+  "player_input": "OOC: E para mim eu já tinha o sopro do dragão",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: E para mim eu já tinha o sopro do dragão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: E para mim eu já tinha o sopro do dragão",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage[name=Sopro de Dragão]",
+      "reason": "ooc: E para mim eu já tinha o sopro do dragão"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 175,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 610,
+    "label": "K450 Primavera 12, 10:10"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T02:24:43+00:00",
+  "seal": "6149f86d0f53361fb8d4503dd77a221c70c6627bf701a4fb017c0be5c5f2fffd"
+}

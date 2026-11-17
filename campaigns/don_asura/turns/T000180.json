@@ -1,0 +1,265 @@
+{
+  "turn": "T000180",
+  "session": "S0003",
+  "base_revision": 173,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 590
+  },
+  "player_input": "Procurar a parte do Chifre que escapou, engolir com Gula o Dragão, e tirar o chifre que ficou.",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don arranca a metade da base do chifre maior do crânio, acha pelo Grande Sábio os pedaços da outra metade na avalanche e os tira pela Predação, e devora toda a carcaça do King Dragon; o Sábio analisa e adquire o Sopro de Dragão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A metade do chifre maior que caiu na avalanche chega inteira ao fundo da neve?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "F0071 diz só que ela se perdeu na avalanche, não em que estado; chifre de dragão é a parte mais dura do corpo e rachou no comprimento, não esfarelou; mas caiu de centenas de metros dentro de uma avalanche de pedra e neve",
+      "roll": 77,
+      "answer": "NÃO",
+      "log_id": "D000112"
+    }
+  ],
+  "resolution": "Sem resistência: o King Dragon está morto e o chifre sai pela força do Don. O oráculo diz que a metade perdida quebrou na queda (NÃO, 77 em 70%); o Sábio, que viu a explosão pela Percepção Mágica e conhece a mana do bicho, marca os quatro pedaços sem dado. A Predação engole a neve por cima e depois a carcaça inteira; a análise do devorado dá o sopro (Predador: o poder do devorado vem para o Don). O Degenerado entra pela primeira vez como Pergunta do Sábio (fundir o chifre; fundir o sopro às Chamas Negras), que vira opção do menu.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa sem pedido onde caíram os quatro pedaços da metade perdida; analisa o King Dragon devorado e adquire o Sopro de Dragão; dá o Relatório (forma pelo Mimetismo, o estômago) e faz as duas primeiras Perguntas pelo Degenerado: fundir o chifre num só e fundir o sopro às Chamas Negras",
+      "uses_knowledge": [
+        "K1071"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Por dentro, ri e aprova que o Don devore o King Dragon inteiro; depois, mais baixo, diz que aquilo era só um lagarto grande e que, quando sair do selo, mostra ao Don o que é um dragão de verdade",
+      "uses_knowledge": [
+        "K1072"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "orgulho de irmão e uma ponta de ciúme do bronze no Estômago",
+        "intentions": [
+          "ser Veldora Tempest com o Don, irmão de nome",
+          "sair do selo e mostrar ao Don um dragão de verdade"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage",
+      "value": {
+        "name": "Sopro de Dragão",
+        "discipline": "fogo",
+        "stage": "total",
+        "effect": "o fogo sobe do fundo do peito e sai pela boca num cone largo que derrete pedra e vidra a neve; o do King Dragon, devorado e analisado pelo Grande Sábio",
+        "canon": "Tensei Shitara Slime Datta Ken: Predator (o devorado o Grande Sábio analisa e o poder dele passa ao Rimuru, vol. 1); o sopro do King Dragon visto em cena (T000178–T000179)",
+        "anchor": "grande_sabio"
+      },
+      "reason": "o Don devora o King Dragon; o Grande Sábio analisa o devorado e monta o sopro dele (o que ele analisa o Don aprende na hora; Predador: o poder do devorado vem para o Don)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_chifre_king_dragon",
+        "name": "Chifre maior do King Dragon, em cinco pedaços (a metade da base, arrancada do crânio com a raiz, e a outra metade quebrada em quatro na avalanche); no Estômago",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "a metade da base arrancada do crânio e os quatro pedaços da outra metade tirados da avalanche (T000180)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_king_dragon",
+        "name": "Carcaça do King Dragon (no Estômago: a cabeça, as asas, as patas, costelas, escamas de bronze e o cristal de mana)",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      "reason": "o Don devora pela Predação toda a carcaça do King Dragon (T000180)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/locations/loc_vale_kikka.json",
+      "path": "state",
+      "value": "Vale de olivais e pasto ao pé da Cordilheira do Rei Dragão, no Reino de Kikka; a aldeia de pedra e os lagares estão vazios, a gente na vila da boca do vale. No alto do olival, uma cratera de bordas vidradas onde o King Dragon comia; acima, nos picos, uma crista de pedra derrubada e avalanches em três encostas, uma delas com quatro funis lisos abertos na neve; do King Dragon não sobra nada no vale",
+      "reason": "o Don tira o chifre da avalanche e devora a carcaça (T000180)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Grande Sábio pode, pelo Degenerado, fundir os cinco pedaços do chifre maior num só e fundir o Sopro de Dragão às Chamas Negras; espera o Sim",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A metade do chifre maior que caiu na avalanche chega inteira ao fundo da neve? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A metade do chifre maior do King Dragon que caiu na avalanche quebrou em quatro pedaços na queda; o Don os tirou da neve da encosta norte e os guarda no Estômago com a metade da base",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "tags": [
+        "king_dragon",
+        "prova"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No estômago do King Dragon havia ossos de gado, uma vaca inteira e o que sobrou das duas caravanas: fivelas, ferragens de carroça e um anel de prata com um nome gravado por dentro",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "tags": [
+        "king_dragon",
+        "caravanas"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Na encosta da cabeça, o Don arranca do crânio do King Dragon a metade da base do chifre maior, com a raiz. O Grande Sábio marca na avalanche da encosta norte os quatro pedaços em que a outra metade quebrou na queda; o Don aparece lá pelo Movimento Espacial, engole pela Predação a neve por cima de cada um e os tira. Depois devora a carcaça inteira, de asa a cabeça, tocando cada pedaço a 350 m/s; no vale do olival só sobram a cratera, os funis na neve e o cheiro",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5
+    },
+    {
+      "type": "world",
+      "summary": "A Voz do Mundo anuncia só para o Don o sopro que o Grande Sábio terminou de montar do King Dragon devorado",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Sopro de Dragão adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O Don arrancou a metade da base do chifre maior, tirou da avalanche os quatro pedaços da outra metade e devorou o King Dragon inteiro; a Voz do Mundo anunciou o Sopro de Dragão, e o Sábio ofereceu pela primeira vez o Degenerado: refazer o chifre e fundir o sopro às Chamas Negras.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "No olival vazio do vale, logo depois de devorar o King Dragon: o chifre maior em cinco pedaços e a carcaça no Estômago, o Sopro de Dragão adquirido; o Grande Sábio espera o Sim às duas fusões pelo Degenerado. Mana 5150/6000."
+  },
+  "menu": {
+    "options": [
+      "Responder Sim às duas Perguntas do Sábio: o chifre refeito inteiro pelo Degenerado e o Sopro de Dragão fundido nas Chamas Negras.",
+      "Testar o Sopro de Dragão ali mesmo, do ar, contra a crista de pedra que sobrou acima do vale.",
+      "Aparecer sem aviso na corte do Rei Dragão, para onde o rei escreveu que o herdeiro iria, com o chifre e a cabeça do King Dragon na mão.",
+      "Voltar a Ars num instante pelo Movimento Espacial e pôr o chifre na mesa do Gerd, na guilda."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Vale do olival, em Kikka · 🕰️ Dia 12 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA neve ainda está assentando. Dos três picos desce um pó branco fino, brilhando contra o sol da manhã, e o vale inteiro cheira a pedra partida, a gelo e a carne de dragão chamuscada. No fim do olival, a cratera de bordas vidradas ainda fumega. Escamas de bronze espetadas na neve aqui e ali chiam onde o metal ainda está quente, e um corvo, o primeiro a voltar, já anda por cima de uma costela do tamanho de uma viga.\n\nO Don desce até a encosta da cabeça.\n\nDe perto, ela é maior do que parecia do céu: uma carroça de bronze e osso afundada de lado na neve, o olho dourado apagado e coberto de geada, os dentes da boca entreaberta mais compridos que o braço dele. O chifre esquerdo, o maior, termina numa racha limpa no comprimento, como lenha aberta no machado; a metade da base sai do crânio grossa, escura, polida pelo vento de séculos.\n\nEle fecha a mão em volta dela e puxa.\n\nO osso do crânio estala antes do chifre ceder. A raiz sai inteira, com um naco de osso branco grudado embaixo, e o som que faz se ouve até o fim do olival. O Don sopesa a metade na mão, como quem sopesa uma espada.\n\n🔮 A metade do chifre maior que caiu na avalanche chega inteira ao fundo da neve? · provável (70%) · d100 = 77 · NÃO\n\n🧠 · Fala (Grande Sábio): Informe: a outra metade caiu na encosta norte, a cento e quarenta metros abaixo daqui, e quebrou na queda. Quatro pedaços, entre oito e doze metros de neve e pedra; as posições estão marcadas.\n\nEle não precisou procurar. O Sábio viu a explosão inteira pela Percepção Mágica, mil vezes mais lento do que ela aconteceu, e acompanhou cada pedaço que voou até a neve o engolir; o resto do King Dragon ainda cheira à mana dele, e o chifre também.\n\nO Don some da encosta e aparece no meio da avalanche, em cima da neve revolta, onde não há nada além de branco e pedra solta. Encosta a palma no chão.\n\nA neve na frente dele simplesmente deixa de existir. Um funil se abre de cima para baixo, liso como se cortado, dez metros de neve e cascalho sumindo para dentro dele sem som, e lá no fundo aparece a ponta do chifre, escura, partida em diagonal. Ele desce, pega, e o funil vira outro funil a vinte passos dali. E outro. E outro. Quatro buracos perfeitos na encosta, e em cada um ele tira um pedaço do chifre maior. A neve que ele engoliu, ele solta de volta no fundo de uma ravina, longe de onde alguém passe.\n\nDepois, o resto.\n\nEle não junta os pedaços com as mãos. Passa por eles. A trezentos e cinquenta metros por segundo, a asa rasgada pendurada numa crista, a pata cravada no olival, as costelas espalhadas pela neve, as escamas que ainda chiam, tudo some quando ele toca, como água que o chão bebe. A cabeça vai por último, com o chifre direito, o de ponta quebrada desde antes. Em menos tempo do que o corvo leva para levantar voo, o vale do olival só tem a cratera, os buracos na neve e o cheiro.\n\nO Don para de pé no meio do olival, de mãos vazias.\n\n🧠 · Fala (Grande Sábio): Iniciando análise do King Dragon devorado…\n\nA janela da análise abre por dentro dos olhos dele, quieta, e corre. Escama, osso, o cristal de mana, a fornalha no fundo do peito do bicho, desmontada camada por camada.\n\nConfirmado. Sopro de Dragão adquirido.\n\nA outra voz, a que não é do Sábio, sem dono e sem pressa, soa uma vez só, para ninguém além dele.\n\n🧠 · Fala (Grande Sábio): Informe: o sopro do King Dragon agora é seu. O fogo sobe do fundo do peito e sai pela boca, num cone que derrete pedra.\n\n🧠 · Fala (Grande Sábio): Relatório:\nForma do King Dragon disponível pelo Mimetismo.\nNo estômago dele: ossos de gado, uma vaca inteira, e o que sobrou das duas caravanas. Fivelas de cinto, ferragens de carroça, um anel de prata com um nome gravado por dentro.\n\n🧠 · Fala (Grande Sábio): Pergunta: fundir os cinco pedaços do chifre maior num chifre só, inteiro, pelo Degenerado? Sim / Não\n\n🧠 · Fala (Grande Sábio): Pergunta: fundir o Sopro de Dragão às Chamas Negras, para o fogo negro sair da garganta, no corpo dracônico e fora dele? Sim / Não\n\nÉ a primeira vez que o Sábio oferece usar aquilo. O Degenerado estava ali dentro desde sempre, quieto, como uma ferramenta que ninguém tirou da caixa: Fundir e Separar. Agora a análise tem com o que trabalhar.\n\n— KUHAHAHA! Comeu o lagartão inteiro! — O Veldora quase faz a cabeça do Don zumbir. — Bem pensado, bem pensado! Assim ele fica com você para sempre, e ninguém mais põe a mão no bronze dele. Eu, o grande Veldora, aprovo!\n\nEle ri mais um pouco. Depois a voz desce, ainda grande, mas sem o trovão.\n\n— Mas olha. Esse aí era um lagarto grande, só isso. Quando eu sair daqui, Don, eu te mostro o que é um dragão de verdade. Esse não cabia nem na minha sombra.\n\nO vento de altitude passa pelo olival vazio e leva o cheiro de queimado para o sul. Na boca do vale, lá embaixo, fumaça de fogão sobe da vila de janelas quebradas: alguém já está acendendo o fogo de novo.\n\n1. Responder Sim às duas Perguntas do Sábio: o chifre refeito inteiro pelo Degenerado e o Sopro de Dragão fundido nas Chamas Negras.\n2. Testar o Sopro de Dragão ali mesmo, do ar, contra a crista de pedra que sobrou acima do vale.\n3. Aparecer sem aviso na corte do Rei Dragão, para onde o rei escreveu que o herdeiro iria, com o chifre e a cabeça do King Dragon na mão.\n4. Voltar a Ars num instante pelo Movimento Espacial e pôr o chifre na mesa do Gerd, na guilda.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 25 cenas narradas — quem a carrega: Dora (npc_dora) «…direta; alimenta o príncipe como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0015 «…Algum amante já levou Beatriz Whitestag ao orgasmo? …». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 174,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 610,
+    "label": "K450 Primavera 12, 10:10"
+  },
+  "assigned": {
+    "events": [
+      "E000294",
+      "E000295"
+    ],
+    "knowledge": [
+      "K1073",
+      "K1074",
+      "K1075",
+      "K1076",
+      "K1077",
+      "K1078",
+      "K1079",
+      "K1080"
+    ],
+    "facts": [
+      "F0072",
+      "F0073",
+      "F0074"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T01:47:18+00:00",
+  "seal": "336488f5cf65efad416091959390ace3dfe45f79569c9cad086569397c8429fe"
+}

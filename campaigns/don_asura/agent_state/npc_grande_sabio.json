@@ -28,12 +28,14 @@
   },
   "wants_checked": 162010,
   "last_decision": {
-    "turn": "T000179",
-    "decision": "Informa sem pedido: alvo abatido; o chifre maior rachou, e a metade da base está no crânio, na encosta abaixo.",
-    "uses_knowledge": []
+    "turn": "T000184",
+    "decision": "Acha a mana do rei sem pedido; lê nele interesse sem desconfiança na palavra rédeas; indica o pátio das paradas, onde a carcaça cabe",
+    "uses_knowledge": [
+      "K1089"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000179",
+  "last_appearance_turn": "T000187",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009

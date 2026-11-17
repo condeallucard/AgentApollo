@@ -1,0 +1,450 @@
+{
+  "turn": "T000195",
+  "session": "S0003",
+  "base_revision": 188,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 470
+  },
+  "player_input": "Me deixa depois o que Cassandra ainda quer com a Vivienne, pergunte por mim, Mila, e me diga. Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete. E ir.",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila",
+      "npc_rei_aldric"
+    ],
+    "summary": "O Don manda a Mila perguntar à Vivienne o que a Cassandra ainda quer dela e contar depois; responde ao pajem que vai, à direita no conselho e depois no gabinete; e vai ao conselho",
+    "resolution": "sem dado: ordem à governanta e resposta ao pedido do rei; o rei decide o conselho pelo papel NPC (subagente isolado)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Fecha a porta atrás do pajem, acerta a gola do gibão do príncipe para o conselho com as duas mãos e deixa o próprio botão da gola aberto, perto demais; diz baixinho que pergunta à moça e que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
+      "uses_knowledge": [
+        "K1188"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "mandada por ele, com a ordem na boca; vai perguntar à Vivienne e esperar a volta dele com a resposta"
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Volta cedo à Ala; à pergunta da Mila responde rindo e sem baixar a voz: que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada, e que, na boca da tia, não esquecer quer dizer cobrar; que ela não dá nenhum dos dois, é da ala; e que se o príncipe quiser, ela diz isso à tia na cara",
+      "uses_knowledge": [
+        "K1157",
+        "K0578"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "de volta à ala cedo, com a pergunta do príncipe respondida; quer que ele saiba que ela não volta ao anzol"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Abre o conselho com o herdeiro à direita e diz uma linha só da cadeira vazia do Gustav: vazia porque ele quis, e quem quiser saber pergunta a ele. Põe o King Dragon na pauta: o milhão pagou o couro, não o feito; manda o secretário ler o Édito da Mão Direita, empurra pela mesa o sinete gêmeo do dele, diz que não há preço nem pedido, manda o arauto ler o édito nos pátios ao sino, e passa a palavra ao herdeiro diante das casas, esperando",
+      "uses_knowledge": [
+        "K1096",
+        "K1100",
+        "K0628",
+        "K0631",
+        "K0689",
+        "K0672",
+        "K0874",
+        "K0884",
+        "K0891",
+        "K0855",
+        "K0798",
+        "K1159",
+        "K1184",
+        "K0154",
+        "K0137",
+        "K0001"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "frio e decidido; deu ao filho a mão da Coroa diante das casas e agora mede o que ela sela primeiro",
+        "plan": {
+          "goal": "G4",
+          "steps": [
+            {
+              "text": "a criada interrogada antes do conselho",
+              "status": "done"
+            },
+            {
+              "text": "o conselho com o herdeiro à direita, sem explicar a cadeira vazia; o édito e o sinete da Mão Direita lidos diante das casas",
+              "status": "done"
+            },
+            {
+              "text": "a audiência do Gustav no gabinete, com o bispo e o herdeiro",
+              "status": "pending"
+            },
+            {
+              "text": "conforme a escolha do Gustav, a carta e a gaveta continuam corda, ou ele julga diante das casas com a prova inteira",
+              "status": "pending"
+            }
+          ],
+          "current_step": 2
+        },
+        "trajectory": {
+          "procura": "ver o que o sinete do herdeiro sela primeiro, e pôr diante do Gustav a escolha com o bispo e o herdeiro presentes",
+          "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
+          "oferece": "o gabinete, a audiência do Gustav e a gaveta do sinete"
+        }
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Ouve o édito com as mãos cheias de anéis cruzadas na barriga e é o primeiro a inclinar a cabeça para o herdeiro: diz, melado, que a chancelaria cumpre o que o sinete de Sua Alteza selar, como cumpre o de Sua Majestade",
+      "uses_knowledge": [
+        "K0892"
+      ],
+      "perceived": [
+        "@4"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Diz que é sábia decisão de Sua Majestade, e a voz afina no meio da frase; não olha o sinete na mesa, olha a cadeira vazia do Gustav",
+      "uses_knowledge": [
+        "K0893"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "o sinete do herdeiro vale o do rei e a cadeira do Gustav está vazia; o ouro da Consorte não compra mais o voto que decide"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.renome",
+      "value": 100,
+      "reason": "R0017 chegou a Asura: o chifre na filial de Ars, a cidade inteira, centenas (+2, no teto)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000195",
+        "line": "que pedir primeiro dá, e que ele cumpre o que diz na água"
+      },
+      "reason": "revisão da cena íntima de T000190–T000191"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000195",
+        "change": 0,
+        "why": "fica: o vínculo de confiança já cobre o que a tina deu; ela quer ser desejada de novo, e isso ainda não veio"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000195",
+        "line": "que esperar a vez olhando também é ser olhada com fome"
+      },
+      "reason": "revisão da cena íntima de T000190–T000191"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_nora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000195",
+        "change": 0,
+        "why": "fica: a água quente é dela e quem chama é ela; o vínculo segue o mesmo até ela chamar"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "travel: 0.002 dia(s) do mundo em 0.0 h de corrida a 50× (rules/travel.json#pc_speed)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_ala_herdeiro.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_palacio_de_prata",
+          "days": 0.002
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta cedo à Ala do Herdeiro, como disse"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_sinete_mao_direita",
+        "name": "Sinete do Herdeiro, gêmeo do sinete do rei (o leão dos Asura): o que ele sela, a Coroa fez",
+        "qty": 1,
+        "weight_kg": 0.02,
+        "value_copper": 0
+      },
+      "reason": "recompensa do King Dragon (E000293): o Édito da Mão Direita"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "titles",
+      "value": {
+        "name": "Mão Direita da Coroa",
+        "reason": "concedido:npc_rei_aldric",
+        "from": "Édito da Mão Direita, conselho do dia 13 da primavera de K450",
+        "power": "ordem selada com o sinete do herdeiro obriga a guarda da Coroa, a chancelaria, o arauto e o caixa da Coroa como ordem do rei; só a contra-ordem do rei, às claras, a desfaz; no conselho da Coroa, o não dele derruba a decisão e só o rei o desfaz"
+      },
+      "reason": "concedido:npc_rei_aldric"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0016",
+      "fame_settled": "no sul central o feito é de quem o viu, sem nome: a conta do continente central sobe quando o R0016 chegar lá, no dia 15"
+    },
+    {
+      "rumor": "R0018",
+      "fame_settled": "o renome de Ars está no teto (100) desde o R0017; a corte já tinha ouvido"
+    },
+    {
+      "rumor": "R0013",
+      "fame_settled": "pegar um pedido na guilda é notícia pequena: na conta de Ars (98) e de Asura (75) o público é dezenas, já acima do ignored_from"
+    },
+    {
+      "rumor": "R0014",
+      "fame_settled": "sair a pé pelo portão sul é notícia de rua: dezenas, com Ars e Asura acima do ignored_from (60)"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, o Don manda a Mila perguntar à Vivienne, por ele, o que a Cassandra ainda quer dela, e contar a ele depois; ao pajem, diz: Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete. O pajem sai correndo.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Antes de o príncipe sair, a Mila acerta a gola do gibão dele com as duas mãos, deixa o botão da própria gola aberto e diz baixinho que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Vivienne volta cedo e a Mila pergunta a ela, pelo príncipe, o que a Cassandra ainda quer dela. A Vivienne ri e diz que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada; que, na boca da tia, não esquecer quer dizer cobrar; que não dá nenhum dos dois, é da ala; e que se o príncipe quiser, diz isso à tia na cara. A Mila guarda a resposta para quando ele voltar.",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "faction",
+      "summary": "No conselho da manhã do dia 13, com o herdeiro à direita, o rei diz que a cadeira do Príncipe Gustav está vazia porque ele quis, e que quem quiser saber por quê pergunta ao rei. Não fala da carta nem da prova.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, o rei diz que o milhão pagou o couro do King Dragon, não o feito, e manda o secretário ler o Édito da Mão Direita: o herdeiro leva o sinete gêmeo do rei; o que ele selar obriga a guarda, a chancelaria, o arauto e o caixa da Coroa como se o rei selasse; no conselho da Coroa, o não da cadeira à direita só o rei desfaz; nada se pede em troca. O rei tira de uma caixa de prata o sinete do herdeiro, irmão do dele, e o empurra pela mesa até o filho, e manda o arauto ler o édito nos pátios ao sino.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, pelo King Dragon",
+      "importance": 9,
+      "reward_of": "E000293",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "S",
+        "item": "Sinete da Mão Direita (Édito da Mão Direita)",
+        "uso_hoje": "no gabinete, com o Gustav e o bispo, o herdeiro pode selar sem pedir ao pai: mudar a guarda das portas do Gustav e da Consorte, pôr alguém sob guarda da Coroa, mandar o arauto convocar ou recusar as casas, pagar do caixa da Coroa; no conselho, vetar na hora o que for posto na mesa"
+      }
+    },
+    {
+      "type": "social",
+      "summary": "Depois da leitura, o Darius Purplebull inclina a cabeça para o herdeiro e diz que a chancelaria cumpre o que o sinete de Sua Alteza selar; o Lorde Bruno diz que é sábia decisão, com a voz afinando, e olha a cadeira vazia do Gustav. O rei passa a palavra ao herdeiro diante das casas e espera.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric",
+      "npc_darius_purplebull",
+      "npc_lorde_bruno"
+    ],
+    "situation": "Manhã do dia 13, na sala do conselho do palácio de prata: o herdeiro à direita do rei, a cadeira do Gustav vazia; o secretário leu o Édito da Mão Direita e o rei empurrou pela mesa o sinete gêmeo do dele; passou a palavra ao herdeiro diante das casas e espera. Na Ala, a Mila já tem a resposta da Vivienne. Depois do conselho, o gabinete: o Gustav e o bispo"
+  },
+  "menu": {
+    "options": [
+      "— Aceito, meu pai. Sem preço e sem pedido, como o senhor disse.",
+      "Pôr o sinete no dedo e, ali mesmo, diante das casas, selar a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.",
+      "Perguntar ao Lorde Bruno, diante da mesa, quanto vale hoje um voto vendido à casa Redbat, agora que o não da cadeira à direita só o rei desfaz.",
+      "Guardar o sinete sem uma palavra, inclinar a cabeça ao pai e esperar o fim do conselho para ir ao gabinete."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 13 da primavera de K450, manhã · 📅 Audiência do Príncipe Gustav no gabinete do rei, de portas fechadas, depois do conselho, com o rei e o bispo Anselm (hoje) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO pão da Dora ainda está quente na mão do Don quando ele fala para a porta, sem levantar a voz.\n\n— Me deixa depois o que a Cassandra ainda quer com a Vivienne. Pergunte por mim, Mila, e me diga.\n\n— Pergunto, Alteza.\n\nEle olha o pajem, que ainda segura o chapéu contra o peito como um escudo.\n\n— Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete.\n\nO menino faz a reverência funda demais outra vez e sai quase correndo pelo corredor, as botas batendo na pedra. A Mila fecha a porta atrás dele e não volta para o batente: vem até o príncipe, pega a gola do gibão com as duas mãos e a acerta para o conselho, dobra por dobra, mais perto do que o serviço pede. O botão da gola dela fica aberto. Ela não o fecha.\n\n— Pergunto à moça e conto tudo quando o senhor voltar. — A voz desce meio tom e se demora. — E o quarto continua, Alteza. Para quando o senhor quiser.\n\n---\n\nA sala do conselho cheira a cera nova e a tinta. A luz entra alta pelas janelas estreitas e corta a mesa comprida em faixas, e os criados da água recuam para as paredes quando a porta se abre. Não é a porta que os faz recuar. É quem entra. As cadeiras arrastam na pedra: o Marquês Darius Purplebull se levanta primeiro, a barriga redonda empurrando a borda da mesa; o Lorde Bruno se levanta tarde, olhando o próprio colarinho. Ninguém fala até o Don sentar à direita da cadeira do rei.\n\nA cadeira do Príncipe Gustav, do outro lado, está vazia.\n\nO rei Aldric entra pouco depois, de manto cinza, com o secretário atrás. Vê o filho à direita e não diz nada sobre isso. Senta e põe as duas mãos na mesa.\n\n— A cadeira do Príncipe Gustav está vazia porque eu quis. Quem quiser saber por quê, pergunta a mim.\n\nNinguém pergunta. O Lorde Bruno ajeita o colarinho que aperta o pescoço curto.\n\n— A cabeça do dragão vai para cima da porta do trono. O couro, eu paguei. — O rei não olha o filho; olha as casas. — O feito, ainda não. Secretário. Leia.\n\nO secretário desenrola o papel e lê com a voz plana de quem lê editos há trinta anos:\n\n— *Por feito que só se paga uma vez: o herdeiro de Asura leva o sinete gêmeo do rei. O que ele selar obriga a guarda, a chancelaria, o arauto e o caixa da Coroa como se o rei selasse. No conselho da Coroa, o não da cadeira à direita só o rei desfaz. Nada se pede em troca.*\n\nO rei tira de dentro do manto uma caixa de prata do tamanho de uma mão fechada, abre a tampa com o polegar e empurra pela mesa um anel de sinete. O leão dos Asura, o mesmo do anel que ele tem no dedo. O anel desliza pela madeira encerada e para diante do Don.\n\n— Este é o sinete do herdeiro. É irmão do meu. O que ele selar, a Coroa fez. — Uma pausa curta. — Nesta mesa, o que a cadeira à direita disser não, não passa. Por cima dela, só a minha palavra.\n\nO Darius Purplebull cruza as mãos cheias de anéis sobre a barriga.\n\n— Vejamos… — diz, melado, e inclina a cabeça para o herdeiro antes de qualquer outro. — A chancelaria cumpre o que o sinete de Sua Alteza selar, Alteza. Como cumpre o de Sua Majestade.\n\nO Lorde Bruno abre a boca e a fecha. Depois fala:\n\n— Sábia decisão de Sua Majestade.\n\nA voz dele afina no meio da frase. Ele não olha o anel na mesa. Olha a cadeira vazia do Gustav.\n\n🧠 Informe: a voz do Lorde Bruno afinou na palavra sábia. Confirmado: ele mente. O que ele teme não é o sinete; é a cadeira vazia, e quem sabe o que ele vendeu.\n\n— Não há preço. Não há pedido. — O rei fala para o secretário, mas a sala inteira ouve. — É seu desde que o secretário calou. O arauto lê o édito nos pátios ao sino.\n\nEntão ele se vira para o filho, diante das casas, pela primeira vez desde que sentou.\n\n— A palavra é sua, se quiser dizê-la.\n\nE espera. A sala inteira espera com ele.\n\n---\n\n*Na Ala do Herdeiro, enquanto isso*, a Vivienne chega cedo, como disse, de uniforme de criada e cabelo ainda úmido. A Mila a para no corredor de serviço e pergunta, pelo príncipe, o que a Consorte ainda quer dela. A Vivienne ri, sem baixar a voz.\n\n— Os ouvidos que ela tinha nesta ala de volta. Ou a minha boca fechada. — Dá de ombros. — Quando a tia diz que não esquece, quer dizer que cobra. Não dou nenhum dos dois. Sou da ala. — E, já virando as costas para o trabalho: — Diga a ele que, se quiser, eu falo isso a ela na cara.\n\nA Mila guarda a resposta inteira para quando ele voltar.\n\n1. — Aceito, meu pai. Sem preço e sem pedido, como o senhor disse.\n2. Pôr o sinete no dedo e, ali mesmo, diante das casas, selar a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.\n3. Perguntar ao Lorde Bruno, diante da mesa, quanto vale hoje um voto vendido à casa Redbat, agora que o não da cadeira à direita só o rei desfaz.\n4. Guardar o sinete sem uma palavra, inclinar a cabeça ao pai e esperar o fim do conselho para ir ao gabinete.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 26 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 189,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 510,
+    "label": "K450 Primavera 13, 08:30"
+  },
+  "assigned": {
+    "events": [
+      "E000325",
+      "E000326",
+      "E000327",
+      "E000328",
+      "E000329",
+      "E000330"
+    ],
+    "knowledge": [
+      "K1189",
+      "K1190",
+      "K1191",
+      "K1192",
+      "K1193",
+      "K1194",
+      "K1195",
+      "K1196",
+      "K1197",
+      "K1198",
+      "K1199",
+      "K1200",
+      "K1201",
+      "K1202",
+      "K1203",
+      "K1204",
+      "K1205",
+      "K1206"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T05:27:19+00:00",
+  "seal": "65a1d8b3157864cb706c17aa0bc88b2602114bdcf07b2fb2250bdc1a3f96eb7d"
+}

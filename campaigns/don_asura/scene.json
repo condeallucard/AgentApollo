@@ -1,30 +1,33 @@
 {
-  "location": "loc_vale_kikka",
-  "time_label": "manhã do dia 12",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 13",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_veldora"
+    "npc_veldora",
+    "npc_rei_aldric",
+    "npc_darius_purplebull",
+    "npc_lorde_bruno"
   ],
-  "situation": "Logo depois do abate, no ar acima dos picos do vale do olival: o King Dragon morto em pedaços na neve; a cabeça numa encosta, com metade do chifre maior presa ao crânio. Mana 5150/6000.",
+  "situation": "Manhã do dia 13, na sala do conselho do palácio de prata: o herdeiro à direita do rei, a cadeira do Gustav vazia; o secretário leu o Édito da Mão Direita e o rei empurrou pela mesa o sinete gêmeo do dele; passou a palavra ao herdeiro diante das casas e espera. Na Ala, a Mila já tem a resposta da Vivienne. Depois do conselho, o gabinete: o Gustav e o bispo",
   "recent": [
-    "A rainha leva à Purplebull uma cadeira vazia no conselho do herdeiro, para quem votar nele na coroação, à vista das seis casas da Cassandra; segura a corte uma semana (até o dia 19) e mandou o filho matar o dragão.",
-    "O Don saiu a pé pelo portão sul de Ars à vista da cidade, correu ao sul em pouco mais de três horas, soube pelos fugitivos da estrada de Kikka do vale do olival e chegou ao vale vazio: ninguém vivo, ninguém armado; o King Dragon come no alto do vale e não o notou.",
-    "O Don subiu o vale furtivo, de aura contida, até trinta metros do King Dragon, que come uma vaca ao pé da pedra sem notá-lo (escamas de bronze escuro, dois chifres de carneiro: o esquerdo inteiro e maior, o direito quebrado). O Veldora disse por dentro que aquilo é lagarto de asa, não parente dele, e pediu para ver a tempestade.",
-    "Rodada 1: o Don arremessou a Lanza del Relámpago (técnica do Ulquiorra, adquirida na hora; a Voz anunciou) carregada do Relâmpago Negro do Veldora. O King Dragon sentiu e saltou para o céu; a lança abriu uma cratera onde ele comia, queimou a ponta da asa esquerda dele, e ele foge para os picos.",
-    "Rodada 2: o Don apareceu pelo Movimento Espacial nas costas do King Dragon e cravou à queima-roupa uma Lanza del Relámpago imperial; o bicho morreu no ar, a vila viu um segundo sol verde e negro. O chifre maior rachou: a metade da base está no crânio, na encosta de neve."
+    "O Don diz à Flora que ela pediu primeiro e vai ter o que pediu, olhando-a com fome; diz à Nora que espere a vez olhando, livre para tomar iniciativa. O jogador escolhe o corte para o depois",
+    "O Don vai à cozinha da ala antes do sino da ceia e come ali, na mesa da Dora",
+    "A noite passa até a manhã do dia 13: o Don dorme na Ala do Herdeiro; o secretário leva ao rei o recado barrado da Cassandra e a carta aberta do Gustav; o bispo responde ao padre Otto",
+    "Manhã do dia 13: o rei Aldric decide sobre a tentativa da Cassandra, a carta aberta do Gustav e a oferta do padre Otto, e manda um pajem pedir ao herdeiro o conselho e a audiência",
+    "O Don manda a Mila perguntar à Vivienne o que a Cassandra ainda quer dela e contar depois; responde ao pajem que vai, à direita no conselho e depois no gabinete; e vai ao conselho"
   ],
-  "last_image": "O vento de altitude volta a soprar, levando a fumaça para o sul.",
+  "last_image": "A Mila guarda a resposta inteira para quando ele voltar.",
   "pending_menu": {
     "options": [
-      "Descer até a cabeça, arrancar o que sobrou do chifre maior e guardar a cabeça inteira no Estômago, como prova.",
-      "Guardar no Estômago tudo o que sobrou do King Dragon, escamas, ossos e cabeça, para o Grande Sábio analisar depois.",
-      "Procurar na avalanche a outra metade do chifre maior antes que a neve a enterre de vez.",
-      "Ir à vila da boca do vale com a cabeça e mostrar que o vale está livre, para ter testemunhas do abate."
+      "— Aceito, meu pai. Sem preço e sem pedido, como o senhor disse.",
+      "Pôr o sinete no dedo e, ali mesmo, diante das casas, selar a primeira ordem: a guarda da Coroa dobra nas portas da Consorte e do Gustav até a sentença.",
+      "Perguntar ao Lorde Bruno, diante da mesa, quanto vale hoje um voto vendido à casa Redbat, agora que o não da cadeira à direita só o rei desfaz.",
+      "Guardar o sinete sem uma palavra, inclinar a cabeça ao pai e esperar o fim do conselho para ir ao gabinete."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000179"
+    "served_turn": "T000195"
   },
   "pending_question": null,
-  "updated_turn": "T000179"
+  "updated_turn": "T000195"
 }

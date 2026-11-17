@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 5150,
+      "current": 5070,
       "max": 6000,
       "category": "calamidade"
     },
@@ -144,9 +144,9 @@
         }
       },
       {
-        "name": "Sopro do Ancião",
+        "name": "Sopro das Chamas Negras",
         "rank": "deus",
-        "effect": "um sopro de fogo de dragão ancião na escala deus, sem canto, uma vez por cena, pela boca; a carcaça continua no Estômago",
+        "effect": "o Sopro do Ancião fundido às Chamas Negras pelo Degenerado, com o sopro do King Dragon somado na análise: um cone de fogo negro que sai pela boca, na escala deus, sem canto, uma vez por cena; queima o que o fogo comum não queima e não apaga na água nem na neve, no corpo dracônico e fora dele",
         "source": "recompensa:E000003",
         "mechanics": {
           "limit": "1x/cena, sem canto"
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000179"
+        "last_relevant_turn": "T000187"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -229,7 +229,7 @@
           "Gula"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000179"
+        "last_relevant_turn": "T000185"
       },
       {
         "id": "punho_do_soberano",
@@ -337,7 +337,7 @@
           "piece": "fundir_separar"
         },
         "canon": "Tensei Shitara Slime Datta Ken: Degenerate (変質者), a habilidade única da Shizu que o Rimuru ganhou ao devorá-la; Fundir e Separar passam ao Raphael no Festival (wiki Raphael); entra na ficha do Don a pedido do autor (14/11), a peça do estágio em que ele está",
-        "last_relevant_turn": null
+        "last_relevant_turn": "T000182"
       },
       {
         "id": "fator_dragao",
@@ -553,8 +553,16 @@
         "name": "Lanza del Relámpago",
         "discipline": "vento",
         "stage": "total",
-        "effect": "as mãos se juntam e se abrem e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo; arremessada, explode no impacto na escala de uma cidade; o Don a carrega com o Relâmpago Negro da tempestade do Veldora, e a luz sai verde e negra",
+        "effect": "as mãos se juntam e se abrem e entre elas nasce uma haste de relâmpago com uma ponta de flecha em cada extremo; empunhada, corta e perfura como lança; arremessada, explode no impacto na escala de uma cidade, e é difícil de guiar depois que sai da mão; o Don a carrega com o Relâmpago Negro da tempestade do Veldora, e a luz sai verde e negra",
         "canon": "Bleach (mangá e anime): Ulquiorra Cifer, Segunda Etapa, Lanza del Relámpago",
+        "anchor": "grande_sabio"
+      },
+      {
+        "name": "Water Cutter",
+        "discipline": "agua",
+        "stage": "total",
+        "effect": "um fio de água da grossura de um cabelo, sob pressão absurda, sai da ponta do dedo e corta pedra, osso e metal num plano liso, de lado a lado, com um assobio",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Water Blade, a lâmina de água pressurizada do Rimuru",
         "anchor": "grande_sabio"
       }
     ],
@@ -591,6 +599,20 @@
         "qty": 1,
         "weight_kg": 0,
         "value_copper": 0
+      },
+      {
+        "id": "item_chifre_king_dragon",
+        "name": "Chifre maior do King Dragon, inteiro, com a raiz e um naco do crânio; os cinco pedaços refeitos num só pelo Degenerado, sem emenda",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 0
+      },
+      {
+        "id": "item_sinete_mao_direita",
+        "name": "Sinete do Herdeiro, gêmeo do sinete do rei (o leão dos Asura): o que ele sela, a Coroa fez",
+        "qty": 1,
+        "weight_kg": 0.02,
+        "value_copper": 0
       }
     ],
     "equipped": {
@@ -598,12 +620,19 @@
     }
   },
   "money": {
-    "copper": 2400000
+    "copper": 3912000
   },
-  "location": "loc_vale_kikka",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
-  "titles": [],
+  "titles": [
+    {
+      "name": "Mão Direita da Coroa",
+      "reason": "concedido:npc_rei_aldric",
+      "from": "Édito da Mão Direita, conselho do dia 13 da primavera de K450",
+      "power": "ordem selada com o sinete do herdeiro obriga a guarda da Coroa, a chancelaria, o arauto e o caixa da Coroa como ordem do rei; só a contra-ordem do rei, às claras, a desfaz; no conselho da Coroa, o não dele derruba a decisão e só o rei o desfaz"
+    }
+  ],
   "guild": {
     "rank": "S",
     "completed": {
@@ -613,9 +642,9 @@
       "C": 12,
       "B": 9,
       "A": 6,
-      "S": 1
+      "S": 2
     },
-    "consecutive": 38
+    "consecutive": 39
   },
   "faction_ids": []
 }

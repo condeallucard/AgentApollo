@@ -1,0 +1,247 @@
+{
+  "turn": "T000182",
+  "session": "S0003",
+  "base_revision": 175,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 610
+  },
+  "player_input": "Responder Sim às duas Perguntas do Sábio: o chifre refeito inteiro pelo Degenerado e o Sopro de Dragão fundido nas Chamas Negras. Voltar a Ars num instante pelo Movimento Espacial e pôr o chifre na mesa do Gerd, na guilda.",
+  "intent": {
+    "type": "quest.deliver",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don responde Sim às duas Perguntas: o Degenerado refaz o chifre maior inteiro e funde o Sopro do Ancião (com o sopro do King Dragon) às Chamas Negras; depois volta a Ars pelo Movimento Espacial e põe o chifre na mesa do Gerd, na filial da guilda"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: as fusões são o Grande Sábio trabalhando com o Degenerado na ficha do Don, sem dado (o Sábio soma habilidades que o Don tem numa melhor). O Movimento Espacial vai à Ala do Herdeiro, que ele conhece, e de lá à mana do Gerd, que o Sábio já leu (assinatura conhecida, alcance cidade). O Gerd decide pagar da caixa da filial e pede o relato para o livro da sede.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Funde pelo Degenerado o chifre e o sopro, como o Don mandou; informa o que o sopro novo faz; no gabinete, lê no Gerd espanto e cálculo, sem mentira",
+      "uses_knowledge": [
+        "K1080"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Por dentro, encantado com o fogo negro: diz que agora o Don quase parece um dragão",
+      "uses_knowledge": [
+        "K1079"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerd",
+      "decision": "Examina o chifre, reconhece osso de crânio arrancado e a distância impossível em um dia; decide pagar da caixa forte da filial na hora, para o Rank S seguir pegando pedidos por Ars, e pede o relato em três frases para o livro da sede",
+      "uses_knowledge": [
+        "K0940",
+        "K0948"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "espanto contido de ex-aventureiro; conta os dias que não fecham",
+        "intentions": [
+          "pagar o pedido S na hora e escrever à sede que a filial de Ars o fechou",
+          "que o Rank S pegue os próximos pedidos por Ars"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_filial_guilda_ars.json",
+      "value": {
+        "id": "loc_filial_guilda_ars",
+        "canon_ref": "org_guilda_aventureiros",
+        "name": "Filial da Guilda de Aventureiros de Ars",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Prédio de pedra de três andares perto do mercado de Ars: embaixo, o salão do quadro de pedidos, o balcão das atendentes e a taverna da guilda, cheia de manhã; em cima, o gabinete do mestre da filial, com uma janela de vidro grosso que dá para o salão, mesa de carvalho riscada, estantes de rol e a porta de ferro da caixa forte",
+        "changes": []
+      },
+      "reason": "o Don vai à filial da guilda pela primeira vez em cena (T000182)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.techniques[1]",
+      "value": {
+        "name": "Sopro das Chamas Negras",
+        "effect": "o Sopro do Ancião fundido às Chamas Negras pelo Degenerado, com o sopro do King Dragon somado na análise: um cone de fogo negro que sai pela boca, na escala deus, sem canto, uma vez por cena; queima o que o fogo comum não queima e não apaga na água nem na neve, no corpo dracônico e fora dele"
+      },
+      "reason": "fundir:degenerado — o Grande Sábio funde o Sopro do Ancião às Chamas Negras, com o sopro do King Dragon analisado somado (o Sim do Don, T000182)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_chifre_king_dragon]",
+      "value": {
+        "name": "Chifre maior do King Dragon, inteiro, com a raiz e um naco do crânio; os cinco pedaços refeitos num só pelo Degenerado, sem emenda"
+      },
+      "reason": "fundir:degenerado — os cinco pedaços do chifre refeitos num só (o Sim do Don, T000182)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_filial_guilda_ars",
+      "reason": "Movimento Espacial: Kikka → Ala do Herdeiro → a mana do Gerd na filial (T000182)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gerd.json",
+      "path": "location",
+      "value": "loc_filial_guilda_ars",
+      "reason": "o mestre da filial está no gabinete dele de manhã (T000182)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro apareceu do nada no gabinete do mestre da filial de Ars, na manhã do dia 12, com um chifre de dragão maior que a mesa: o King Dragon do sul, que ele foi caçar na véspera",
+      "origin": "loc_ars",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@1",
+      "weight": "extraordinario"
+    }
+  ],
+  "events": [
+    {
+      "type": "world",
+      "summary": "No Estômago do Don, o Grande Sábio funde pelo Degenerado os cinco pedaços do chifre maior do King Dragon num chifre só, sem emenda, e funde o Sopro do Ancião às Chamas Negras, somando o sopro do King Dragon; a Voz do Mundo anuncia só para o Don o Sopro das Chamas Negras",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5,
+      "world_voice": {
+        "says": "Confirmado. Sopro do Ancião e Chamas Negras fundidos. Sopro das Chamas Negras adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    },
+    {
+      "type": "quest",
+      "summary": "O Don aparece do nada no gabinete do Gerd, na filial da guilda de Ars, e põe na mesa o chifre maior do King Dragon, inteiro, com a raiz e osso do crânio. O Gerd o examina, diz que é osso arrancado e que ontem à tarde o príncipe estava em Ars, a três meses de caravana do vale; diz que paga os 512.000 cobres da caixa forte da filial, a sede reembolsa, e pede o relato para o livro da sede: onde, quando e como",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_gerd"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "public_summary": "O príncipe herdeiro apareceu do ar no gabinete do mestre da filial de Ars com um chifre de dragão que passa da mesa",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "O Sábio fundiu pelo Degenerado o chifre do King Dragon num só e o Sopro do Ancião às Chamas Negras (Sopro das Chamas Negras, anunciado pela Voz). O Don voltou a Ars pelo Movimento Espacial e pôs o chifre na mesa do Gerd, que paga da caixa forte e pede o relato.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "location": "loc_filial_guilda_ars",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_gerd"
+    ],
+    "situation": "No gabinete do Gerd, na filial da guilda de Ars, de manhã: o chifre maior do King Dragon inteiro na mesa; o Gerd, de pena molhada, espera o relato para pagar os 512.000 cobres da caixa forte. No salão de baixo, já olham para a janela. Mana 5150/6000."
+  },
+  "menu": {
+    "options": [
+      "— Vale do olival, em Kikka. Hoje de manhã. Duas lanças de relâmpago: a primeira ele esquivou, a segunda eu cravei nas costas dele, no ar.",
+      "Dar o relato e, antes de pegar a bolsa, oferecer à guilda a carcaça inteira do King Dragon que está no Estômago, escamas, ossos e cristal, e perguntar quanto a filial paga.",
+      "Descer ao salão com o chifre no ombro, à vista de todo mundo, e deixar que Ars inteira saiba ainda hoje quem matou o King Dragon.",
+      "Dar o relato, pegar a bolsa e voltar à Ala do Herdeiro pelo Movimento Espacial, onde a casa ainda acha que ele está no sul."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Filial da Guilda de Aventureiros de Ars · 🕰️ Dia 12 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n*Sim. As duas.*\n\n🧠 · Fala (Grande Sábio): Entendido. Iniciando a fusão.\n\nNo Estômago, os cinco pedaços do chifre maior se encostam um no outro. Não há calor nem som: as bordas quebradas se procuram como água procura água, e a racha no comprimento, a diagonal da ponta, as lascas do meio, tudo se fecha de dentro para fora até não sobrar emenda. O que fica é um chifre só, inteiro, escuro e polido da ponta à raiz, com o naco de osso branco do crânio ainda preso embaixo.\n\nDepois a janela da análise abre de novo, e o Sábio põe lado a lado o Sopro do Ancião, o fogo que veio do Dragão Vermelho da passagem, o sopro do King Dragon que ele acabou de desmontar, e as Chamas Negras. Fundir. O fogo de dragão muda de cor por dentro do peito do Don, e ele sente: a fornalha que estava lá desde o Ancião agora queima preta.\n\n*Confirmado. Sopro do Ancião e Chamas Negras fundidos. Sopro das Chamas Negras adquirido.*\n\nA voz sem dono, só para ele.\n\n🧠 · Fala (Grande Sábio): Informe: o sopro que você já tinha absorveu o do King Dragon e agora sai negro. Queima o que o fogo comum não queima, e nem a água nem a neve o apagam.\n\n— KUHAHA! Fogo preto pela boca! — O Veldora está encantado. — Agora sim você parece um dragão, Don. Quase. Um pouco. Eu, o grande Veldora, digo que está quase!\n\nO Don some do olival.\n\nAparece na sala de estar da Ala do Herdeiro, num lugar que ele conhece de olhos fechados, e por um instante o cheiro muda de neve e queimado para cera de assoalho e pão do desjejum que ainda não foi tirado da mesa. Ninguém na sala. A Percepção Mágica abre sobre Ars inteira, e o Sábio acha em menos de uma batida de coração a mana que ele já leu uma vez: grossa, cansada, pesada da perna direita, num prédio de pedra perto do mercado.\n\nO Don some de novo.\n\nO gabinete do mestre da filial cheira a tinta, a couro velho e a vela de sebo. A janela de vidro grosso dá para o salão lá embaixo, onde a manhã de Ars está no meio: aventureiros de bronze em fila no quadro de pedidos, a atendente de tranças contando moedas no balcão, e, na mesa do canto da taverna, uma moça de corpete apertado ri sentada no colo de um espadachim de prata enquanto ele põe moeda por moeda na palma aberta dela, e ela conta sem disfarçar.\n\nGerd está atrás da mesa de carvalho, de pena na mão, com o rol da sede aberto. Cinquenta e cinco anos, barba grisalha rente, um metro e oitenta de ombro e barriga, e a bengala de freixo encostada na cadeira. Ele vê o príncipe aparecer do nada a dois passos da mesa e não derruba a pena. Só para de escrever.\n\nO Don põe o chifre na mesa.\n\nA madeira geme. O chifre ocupa a mesa de ponta a ponta e passa dela, escuro e polido, com a raiz e o osso branco do crânio virados para o mestre da filial. A tinta do tinteiro treme.\n\nGerd olha o chifre. Depois olha o príncipe. Depois olha o chifre de novo, com mais calma, da raiz até a ponta, como quem lê um contrato.\n\n— Quinhentos e doze mil.\n\nEle estende a mão dos dedos tortos e encosta a palma no osso da raiz. Fica um tempo assim.\n\n— Isso é osso de crânio. Arrancado, não serrado. — Tira a mão. — Eu fui rank A dezoito anos, Alteza, e nunca cheguei perto de um bicho com um chifre desses.\n\n🧠 · Fala (Grande Sábio): Informe: espanto e cálculo, sem mentira. Ele já sabe que vai pagar; está contando os dias.\n\n— Ontem, no meio da tarde, o senhor estava na sua sala de estar me dizendo que saía quando tivesse tempo. — A voz dele não sobe. — O vale de Kikka fica a três meses de caravana daqui.\n\nEle deixa a frase no ar só o bastante para o príncipe ouvir o que ela quer dizer. Depois puxa uma folha em branco do monte e molha a pena.\n\n— A caixa forte tem o dinheiro. Eu pago da filial agora e a sede de Millishion me reembolsa. — Ele bate a pena na borda do tinteiro. — Só me falta o relato, para o livro da sede. Onde, quando e como. Três frases bastam, e o senhor sai daqui com a bolsa.\n\nLá embaixo, no salão, alguém olhou para cima, para a janela do gabinete, e cutucou o do lado.\n\n1. — Vale do olival, em Kikka. Hoje de manhã. Duas lanças de relâmpago: a primeira ele esquivou, a segunda eu cravei nas costas dele, no ar.\n2. Dar o relato e, antes de pegar a bolsa, oferecer à guilda a carcaça inteira do King Dragon que está no Estômago, escamas, ossos e cristal, e perguntar quanto a filial paga.\n3. Descer ao salão com o chifre no ombro, à vista de todo mundo, e deixar que Ars inteira saiba ainda hoje quem matou o King Dragon.\n4. Dar o relato, pegar a bolsa e voltar à Ala do Herdeiro pelo Movimento Espacial, onde a casa ainda acha que ele está no sul.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 55 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a troca de roupa: a cortina que não fecha, a costureira tirando a medida): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 176,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 615,
+    "label": "K450 Primavera 12, 10:15"
+  },
+  "assigned": {
+    "events": [
+      "E000296",
+      "E000297"
+    ],
+    "knowledge": [
+      "K1081",
+      "K1082",
+      "K1083",
+      "K1084",
+      "K1085",
+      "K1086",
+      "K1087",
+      "K1088"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0017"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T02:26:51+00:00",
+  "seal": "ee393ea8cc0fd0ae2a2eb44de3e83bedc937aca236b42bf37541700bfec9ce3b"
+}

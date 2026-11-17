@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "levar à Purplebull a cadeira vazia do conselho, com o preço de escolher tarde",
-    "segurar a corte uma semana"
+    "ouvir da Vivienne quem na Redbat não é a Cassandra",
+    "segurar a corte até a coroação"
   ],
-  "mood": "o filho deu o lance e o prazo; a cadeira vazia trabalha por ela até ele voltar",
+  "mood": "o filho deixou a Redbat na mão dela; ela quer ouvir a Vivienne sobre a casa",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
@@ -31,12 +31,11 @@
   "static_decisions": 0,
   "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000175",
-    "decision": "Ouve e responde que é o lance certo: a cadeira não vai ao Darius, vai à mesa. Ela diz à Purplebull que há uma cadeira no conselho do herdeiro e que quem senta nela é quem levantar a mão por ele na coroação; até lá a cadeira fica vazia, à vista das seis casas a quem ela escreveu, para que todas vejam o preço de escolher tarde. Aceita a semana, diz que o rei ter posto a guarda vale mais do que se fosse o filho, e o manda ir.",
+    "turn": "T000189",
+    "decision": "Diz ao filho que vá; se precisar da Vivienne, manda a Berta. Depois que ele sai, manda a Berta buscá-la na Ala do Herdeiro.",
     "uses_knowledge": [
-      "K1045",
-      "K0469"
+      "K1127"
     ]
   },
-  "last_appearance_turn": "T000175"
+  "last_appearance_turn": "T000189"
 }

@@ -10,11 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "refazer a coluna da Purplebull como casa sem lado",
-    "ser ouvida de novo quando a corte mexer",
-    "contar ao primo quem da casa tem a porta dele, quando ele ler as listas"
+    "ser a conselheira do primo",
+    "saber quem na Redbat não é a Cassandra"
   ],
-  "mood": "uma coluna nova na lista: quem da casa tem a porta do primo",
+  "mood": "duas colunas refeitas na frente dele; a conta do verão mudou",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
@@ -24,13 +23,13 @@
     "day": 162012
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000096",
-  "wants_checked": 162007,
+  "last_appearance_turn": "T000189",
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000116",
-    "decision": "Sabe pelas criadas da ala da rainha que a Ingrid passou a noite com o primo. Não procura ninguém por isso: anota na lista da casa Bluewolf, ao lado da tia, a dama de companhia que agora tem a porta do herdeiro, e vira a página para a Purplebull.",
+    "turn": "T000188",
+    "decision": "Risca a Purplebull de sem lado e a escreve na coluna do herdeiro, em cima das vassalas, e diz que isso muda a conta do verão; na folha da porta, tira a Vivienne da linha da Redbat e a escreve embaixo, com a Ala do Herdeiro do lado. Pergunta, sem levantar a cabeça, quem na Redbat ficaria com a Vivienne, porque ela não tem esse nome.",
     "uses_knowledge": [
-      "K0601"
+      "K1121"
     ]
   }
 }

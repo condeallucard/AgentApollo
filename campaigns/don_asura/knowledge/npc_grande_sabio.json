@@ -4757,6 +4757,185 @@
         "day": 162011,
         "turn": "T000179"
       }
+    },
+    {
+      "belief": "Na encosta da cabeça, o Don arranca do crânio do King Dragon a metade da base do chifre maior, com a raiz. O Grande Sábio marca na avalanche da encosta norte os quatro pedaços em que a outra metade quebrou na queda; o Don aparece lá pelo Movimento Espacial, engole pela Predação a neve por cima de cada um e os tira. Depois devora a carcaça inteira, de asa a cabeça, tocando cada pedaço a 350 m/s; no vale do olival só sobram a cratera, os funis na neve e o cheiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1074",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anuncia só para o Don o sopro que o Grande Sábio terminou de montar do King Dragon devorado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000295",
+      "confidence": "high",
+      "id": "K1078",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "No Estômago do Don, o Grande Sábio funde pelo Degenerado os cinco pedaços do chifre maior do King Dragon num chifre só, sem emenda, e funde o Sopro do Ancião às Chamas Negras, somando o sopro do King Dragon; a Voz do Mundo anuncia só para o Don o Sopro das Chamas Negras",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1083",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O príncipe herdeiro apareceu do ar no gabinete do mestre da filial de Ars com um chifre de dragão que passa da mesa",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1086",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O mestre da filial abriu a caixa forte e pôs três sacos de ouro na mesa do príncipe herdeiro, ao lado do chifre de dragão",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1090",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "O Don se despede do Gerd na filial e aparece no gabinete do rei, na ala do rei; põe o chifre maior sobre o mapa do sul e oferece à Coroa a carcaça inteira do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do único Rank S do mundo e a Coroa revenda como quiser. O rei diz que é o melhor favor que alguém lhe fez desde que sentou no trono, e que por isso paga, e na frente da corte",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1094",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "No pátio das paradas, o herdeiro tirou do ar um dragão inteiro, e o rei pagou a ele um milhão de cobres pelo King Dragon na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1098",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "O herdeiro cortou o pescoço do dragão morto com um assobio, sem tocar nele, e a laje de baixo ficou cortada junto",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1105",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Don entra na sala azul e prata da ala da rainha ao meio-dia, um dia depois de partir ao sul. A rainha Isolde termina a linha da carta e diz que ele disse uma semana; a Lena corrige que nem um dia, que ele saiu ontem; a Anna, no banco da janela, pede o chifre antes de pensar e pede perdão à rainha. A rainha espera que o filho fale",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1109",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
     }
   ]
 }

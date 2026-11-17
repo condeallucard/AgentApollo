@@ -1,0 +1,198 @@
+{
+  "turn": "T000183",
+  "session": "S0003",
+  "base_revision": 176,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 615
+  },
+  "player_input": "Vale do olival, em Kikka. Hoje de manhã. Duas lanças de relâmpago: a primeira ele esquivou, a segunda eu cravei nas costas dele, no ar. Perguntar ao Grande Sábio se ele ainda precisa da carcaça do King Dragon; se não precisar, perguntar ao Gerd quanto vale a carcaça.",
+  "intent": {
+    "type": "quest.deliver",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don dá o relato do abate ao Gerd, que paga os 512.000 cobres da caixa forte; pergunta ao Grande Sábio se ele ainda precisa da carcaça (não) e pergunta ao Gerd quanto vale a carcaça inteira do King Dragon"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o relato fecha a prova e o Gerd paga da caixa da filial, como decidiu no turno anterior. O Sábio responde que a análise está concluída. O valor da carcaça é palpite do Gerd (não há preço na tabela para um dragão inteiro: a venda de material vale mais que o pedido, economy.json#quest_rewards.plus): entre dois e cinco milhões de cobres, só em leilão; ele oferece o leilão pela guilda pelo dízimo de costume.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Responde ao Don que não precisa da carcaça: a análise está concluída, o sopro e a forma já são dele; lê no palpite do Gerd uma faixa honesta, sem mentira",
+      "uses_knowledge": [
+        "K1085"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerd",
+      "decision": "Escreve o relato, assina e paga da caixa forte; perguntado da carcaça inteira, dá o palpite honesto de dois a cinco milhões, diz que a filial não tem caixa para isso e oferece o leilão pela guilda pelo dízimo, para a venda passar por Ars e não por outra filial",
+      "uses_knowledge": [
+        "K1088"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "i2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a cabeça já no leilão; quer o dragão passando pela filial dele",
+        "intentions": [
+          "pagar o pedido S na hora e escrever à sede que a filial de Ars o fechou",
+          "fazer em Ars o leilão da carcaça do King Dragon, pelo dízimo da guilda",
+          "que o Rank S pegue os próximos pedidos por Ars"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "money.copper",
+      "value": 512000,
+      "reason": "recompensa do pedido S quest_king_dragon_sul, paga pela filial de Ars (T000183)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "objectives[id=o2].done",
+      "value": true,
+      "reason": "o chifre maior e o relato entregues ao Gerd (T000183)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "reward.paid",
+      "value": true,
+      "reason": "o Gerd paga da caixa forte da filial (T000183)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "status",
+      "value": "completed",
+      "reason": "abate e prova entregues (T000179–T000183)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_king_dragon_sul.json",
+      "path": "resolved_by",
+      "value": "vento",
+      "reason": "a Lanza del Relámpago, vento deus, contra um pedido S"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "guild.completed.S",
+      "value": 1,
+      "reason": "quest_king_dragon_sul concluída (T000183)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "guild.consecutive",
+      "value": 1,
+      "reason": "quest_king_dragon_sul concluída (T000183)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "quest",
+      "summary": "No gabinete da filial de Ars, o Don dá o relato do abate ao Gerd: vale do olival, em Kikka, hoje de manhã, duas lanças de relâmpago, a primeira esquivada e a segunda cravada nas costas do King Dragon, no ar. O Gerd escreve, assina e paga da caixa forte os 512.000 cobres (256 Ouros de Asura). O Don pergunta quanto vale a carcaça inteira do King Dragon; o Gerd diz entre dois e cinco milhões de cobres, que a filial não tem isso em caixa, que só se vende em leilão (a Coroa, as Companhias de Comércio, uma ou duas casas grandes, a Guilda dos Magos) e oferece fazer o leilão pela guilda, pelo dízimo de costume, escrevendo a Millishion ainda hoje",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_gerd"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "public_summary": "O mestre da filial abriu a caixa forte e pôs três sacos de ouro na mesa do príncipe herdeiro, ao lado do chifre de dragão",
+      "importance": 6,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "O Don deu o relato e o Gerd pagou os 512.000 cobres do pedido S. Perguntado, o Gerd avaliou a carcaça inteira do King Dragon entre dois e cinco milhões de cobres, só em leilão, e ofereceu fazê-lo pela guilda pelo dízimo.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "situation": "No gabinete do Gerd, na filial de Ars, de manhã: o pedido S pago (três sacos de ouro na mesa), o chifre ao lado; o Gerd espera a resposta sobre o leilão da carcaça do King Dragon pela guilda. O salão de baixo olha para a janela. Mana 5150/6000."
+  },
+  "menu": {
+    "options": [
+      "Aceitar o leilão pela guilda, pelo dízimo, com a carcaça inteira, e deixar que o Gerd escreva a Millishion ainda hoje.",
+      "Não vender inteira: separar as escamas para uma armadura e um escudo para a casa dele e leiloar só o resto, com o cristal.",
+      "Levar a carcaça direto ao rei, sem guilda e sem leilão, e pôr o preço na mesa da Coroa ou dar o dragão de presente ao pai.",
+      "Pegar os sacos de ouro, deixar a carcaça no Estômago e voltar à Ala do Herdeiro pelo Movimento Espacial: a venda pode esperar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Filial da Guilda de Aventureiros de Ars · 🕰️ Dia 12 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Vale do olival, em Kikka. Hoje de manhã. Duas lanças de relâmpago: a primeira ele esquivou, a segunda eu cravei nas costas dele, no ar.\n\nA pena de Gerd corre enquanto o príncipe fala e para junto com ele. Três linhas, letra grossa e torta da mão dos dedos quebrados. Ele relê em voz baixa, mexendo só a boca, e na palavra *ar* levanta os olhos por um instante, sem dizer nada. Depois assina embaixo, sopra a tinta e apoia o peso na bengala para se levantar.\n\nA porta de ferro da caixa forte fica atrás das estantes do rol. A chave está no cinto dele, junto da placa de prata. A fechadura range, e lá dentro, à luz da vela, há prateleiras de sacos de couro amarrados e lacrados com a cera da guilda. Gerd conta com o dedo, tira dois sacos grandes e um menor, e os põe na mesa ao lado do chifre, um de cada vez. O baque do ouro na madeira é baixo e pesado.\n\n— Duzentos e cinquenta e seis Ouros de Asura. Quinhentos e doze mil cobres. — Ele bate com os nós dos dedos no saco menor. — Conte se quiser.\n\n💰 cobres 2.400.000 → 2.912.000\n\nNa janela de vidro grosso, lá embaixo, a fila do quadro de pedidos já não olha para o quadro. Metade do salão está virada para cima. No balcão, a atendente de tranças se recusa a pegar a ficha de um rapaz migurd de cabelo azul, e manda ele esperar o outro atendente, que não está lá. Ele espera, de cabeça baixa, e ninguém na fila chega perto dele.\n\n*Grande Sábio, você ainda precisa da carcaça do King Dragon?*\n\n🧠 · Fala (Grande Sábio): Resposta: não. A análise está concluída; o sopro e a forma já são seus, e a carcaça não acrescenta mais nada.\n\n— Gerd. E a carcaça inteira do King Dragon? Quanto vale?\n\nGerd, que estava amarrando de novo o cordão da caixa forte, para com as duas pontas do cordão na mão.\n\n— Inteira.\n\n— Inteira.\n\nEle senta, estica a perna ruim e olha o chifre na mesa como se agora o visse de outro jeito.\n\n— Entre dois e cinco milhões de cobres. Talvez mais. — Diz o número primeiro, como sempre, e só depois o resto. — Nunca passou um dragão inteiro por esta mesa, Alteza, nem por nenhuma que eu conheça. O que chega é escama solta, um dente, um pedaço de osso que algum caçador de sorte achou no pé de uma montanha. Escama de dragão vira armadura que espada comum não corta. O osso vira cajado. E o cristal de mana de um bicho desses… — Ele balança a cabeça. — A Guilda dos Magos vende a mãe por ele.\n\n🧠 · Fala (Grande Sábio): Informe: sem mentira. A faixa é o palpite honesto dele; ele não sabe o teto.\n\n— A filial não tem isso em caixa. Nem metade. — Gerd aponta com o queixo para os sacos na mesa. — Esse dinheiro aí já era quase tudo o que havia lá dentro. Uma carcaça dessas só se vende em leilão, e em Ars quem dá lance nessa faixa é pouca gente: a Coroa, as Companhias de Comércio, uma ou duas casas grandes, a Guilda dos Magos se juntar o dinheiro das filiais dela. — Ele pousa as duas mãos na bengala. — Se o senhor quiser, a guilda faz o leilão, pelo dízimo de costume. Eu escrevo a Millishion ainda hoje, e em um mês tem comprador de três reinos aqui na porta.\n\nEle espera, as mãos paradas na bengala, olhando o príncipe e não o chifre.\n\n1. Aceitar o leilão pela guilda, pelo dízimo, com a carcaça inteira, e deixar que o Gerd escreva a Millishion ainda hoje.\n2. Não vender inteira: separar as escamas para uma armadura e um escudo para a casa dele e leiloar só o resto, com o cristal.\n3. Levar a carcaça direto ao rei, sem guilda e sem leilão, e pôr o preço na mesa da Coroa ou dar o dragão de presente ao pai.\n4. Pegar os sacos de ouro, deixar a carcaça no Estômago e voltar à Ala do Herdeiro pelo Movimento Espacial: a venda pode esperar.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "ecchi": "gabinete do mestre da guilda numa negociação curta, só o Don e o Gerd: exposição aqui seria cena solta"
+  },
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Lena Bluewolf (npc_lena_bluewolf), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: mexe com Rainha Isolde Asura, nascida Bluewolf (npc_rainha_isolde), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_rainha_isolde) — se contraria o que ele quer, o próximo: descobre o que não viu: E000253 «No Pátio do Poço, praça comum de Ars, o herdeiro treina o Erik na frente do bairro inteiro e dos pad…» (motivo: E000253); grave como ele soube (depois: avanco); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 31 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 177,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 630,
+    "label": "K450 Primavera 12, 10:30"
+  },
+  "assigned": {
+    "events": [
+      "E000298"
+    ],
+    "knowledge": [
+      "K1089",
+      "K1090",
+      "K1091",
+      "K1092"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T02:44:47+00:00",
+  "seal": "75ddbffabf5d2dde06358885b1dc00127f5531f6d8d15cd354149ba0e5be4f77"
+}

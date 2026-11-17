@@ -11,9 +11,9 @@
   "plan": null,
   "intentions": [
     "entrar na Ala do Herdeiro",
-    "a sala sem chá e sem a rainha"
+    "estar na coluna da Lena"
   ],
-  "mood": "ele agradeceu e ela ficou perto dele a manhã inteira; agora quer a porta",
+  "mood": "ficou no ombro dele a conversa inteira",
   "trajectory": {
     "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
     "evita": "ser tratada como menina",
@@ -22,14 +22,14 @@
   "next_initiative": {
     "day": 162014
   },
-  "static_decisions": 2,
-  "wants_checked": 162010,
+  "static_decisions": 0,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000160",
-    "decision": "Sai com a Berta porque é a pupila da rainha e a ceia é da rainha; para no batente, olha para trás e diz que quer ser a primeira a ver o chifre",
+    "turn": "T000188",
+    "decision": "Ri baixinho no ombro dele quando ele fala da comédia da Redbat, e não sai do banco.",
     "uses_knowledge": [
-      "K0944"
+      "K1123"
     ]
   },
-  "last_appearance_turn": "T000160"
+  "last_appearance_turn": "T000189"
 }

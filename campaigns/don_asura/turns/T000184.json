@@ -1,0 +1,287 @@
+{
+  "turn": "T000184",
+  "session": "S0003",
+  "base_revision": 177,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 630
+  },
+  "player_input": "Obrigado Gerd, vou levar ao meu pai para ver o que ele fala! Levar a carcaça direto ao rei, sem guilda e sem leilão, e pôr o preço na mesa da Coroa: ajudar a Coroa, leilão demonstraria poder político; a Coroa tem as rédeas do único Rank S do mundo; só quer 1 milhão de cobres, para não sair de graça e não ser favor.",
+  "intent": {
+    "type": "trade.sell",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don se despede do Gerd e leva a carcaça do King Dragon ao rei, sem guilda nem leilão: oferece à Coroa por um milhão de cobres, para que se veja que a Coroa tem as rédeas do único Rank S, e a Coroa revenda como quiser"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a oferta serve ao que o rei quer (atar o herdeiro à Coroa à vista da corte) e ele aceita pelo papel NPC, sem dado. Um milhão de cobres é pouco para o tesouro da Coroa do reino mais rico; o tesoureiro traz 500 Ouros. O Movimento Espacial vai à mana do rei, que o Sábio já leu; a carcaça é tirada do Estômago no pátio das paradas, à vista do palácio.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Aceita a carcaça por um milhão de cobres e chama o favor de favor; paga do tesouro na frente da corte, no pátio, manda a cabeça para cima da porta do salão do trono, para quem vier falar com a Coroa passar embaixo dela, guarda o resto na Coroa e escreve à corte do Rei Dragão que o herdeiro foi",
+      "uses_knowledge": [
+        "K0956",
+        "K0955"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho trouxe o dragão à Coroa e pôs o preço baixo de propósito; orgulho frio e uma ponta do medo de sempre",
+        "intentions": [
+          "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência",
+          "a carta à corte do Rei Dragão: o herdeiro de Asura foi, e o dragão é da Coroa",
+          "o resto da carcaça na Coroa, vendido quando e a quem ele quiser",
+          "conter a Cassandra e o Gustav com a corte vendo o herdeiro atado à Coroa"
+        ]
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Acha a mana do rei sem pedido; lê nele interesse sem desconfiança na palavra rédeas; indica o pátio das paradas, onde a carcaça cabe",
+      "uses_knowledge": [
+        "K1089"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Pede à tia rainha que a mande ao primo com as listas das casas quando ele voltar do sul, para ser ouvida como conselheira",
+      "uses_knowledge": [
+        "K0601"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_rainha_isolde"
+      ],
+      "checked": true
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_king_dragon]",
+      "reason": "vendida à Coroa por um milhão de cobres (T000184)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_king_dragon",
+        "name": "Carcaça do King Dragon de Kikka (a cabeça vai à parede do salão do trono; asas, patas, costelas, escamas de bronze e o cristal de mana ficam com a Coroa, no pátio das paradas)",
+        "qty": 1,
+        "weight_kg": 0,
+        "value_copper": 1000000
+      },
+      "reason": "a Coroa compra do herdeiro a carcaça do King Dragon (T000184)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "money.copper",
+      "value": 1000000,
+      "reason": "a Coroa paga ao herdeiro a carcaça do King Dragon: 500 Ouros de Asura (T000184)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "Movimento Espacial: da filial da guilda ao gabinete do rei (T000184)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "selado no Don (T000184)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0031",
+        "day": 162018,
+        "description": "A Lena Bluewolf vai à Ala do Herdeiro com as listas das casas, mandada pela rainha, para ser ouvida pelo primo",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_lena_bluewolf"
+          ],
+          "importance": 3
+        },
+        "at": "manhã"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "O herdeiro voltou do sul em um dia com um dragão inteiro, o King Dragon de Kikka, e o rei pagou a ele um milhão de cobres no pátio das paradas, na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "accurate": true,
+      "about_event": "@1",
+      "weight": "extraordinario"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O Don se despede do Gerd na filial e aparece no gabinete do rei, na ala do rei; põe o chifre maior sobre o mapa do sul e oferece à Coroa a carcaça inteira do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do único Rank S do mundo e a Coroa revenda como quiser. O rei diz que é o melhor favor que alguém lhe fez desde que sentou no trono, e que por isso paga, e na frente da corte",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "trade",
+      "summary": "No pátio das paradas do Palácio de Prata, o Don tira do Estômago a carcaça inteira do King Dragon, peça por peça, à vista das janelas das três alas; o rei recebe do tesoureiro o cofre com 500 Ouros e o entrega ao herdeiro na frente de todos: um milhão de cobres pagos pela Coroa pelo King Dragon de Kikka. Manda pôr a cabeça na parede do salão do trono, em cima da porta, para a próxima audiência; o resto fica com a Coroa, e ele escreve à corte do Rei Dragão que o herdeiro foi",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No pátio das paradas, o herdeiro tirou do ar um dragão inteiro, e o rei pagou a ele um milhão de cobres pelo King Dragon na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala da rainha, a Lena Bluewolf pede à tia, a rainha Isolde, que diga ao primo para recebê-la com as listas das casas quando ele voltar do sul: quer ser a conselheira dele, e as listas já têm a coluna nova de quem da casa tem a porta do herdeiro. A rainha diz que manda a sobrinha à Ala do Herdeiro na manhã do prazo",
+      "witnesses": [
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde"
+      ],
+      "actors": [
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "O Don vendeu à Coroa a carcaça do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do Rank S. O rei chamou de favor, pagou no pátio das paradas na frente do palácio e mandou a cabeça para cima da porta do salão do trono.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 50
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric"
+    ],
+    "situation": "No pátio das paradas do Palácio de Prata, perto do meio-dia: a carcaça do King Dragon espalhada nas lajes, à vista das janelas; o rei acabou de pagar ao herdeiro um milhão de cobres na frente da corte, mandou a cabeça para o salão do trono e vai escrever à corte do Rei Dragão. Mana 5150/6000."
+  },
+  "menu": {
+    "options": [
+      "Pedir ao pai uma parte das escamas de volta, para o ferreiro do palácio fazer a armadura da guarda da Ala do Herdeiro.",
+      "Ir agora à ala da rainha, mostrar à mãe que voltou antes do prazo e contar do King Dragon.",
+      "Voltar à Ala do Herdeiro, onde a Mila e a casa ainda acham que ele está no sul, com o ouro e a notícia.",
+      "— Escreva a carta, pai. E diga ao Rei Dragão que, se tiver mais um desses, é só mandar avisar."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 12 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Obrigado, Gerd. Vou levar ao meu pai, para ver o que ele fala.\n\nGerd tira as mãos da bengala como quem guarda uma conta que não fechou.\n\n— A Coroa. — Ele faz que sim com a cabeça, uma vez. — Faz sentido, Alteza. Se o rei não quiser, a mesa continua aqui.\n\nOs três sacos de ouro somem da mesa no toque do príncipe, e o chifre junto. Quando o Gerd pisca, a cadeira na frente dele está vazia e só a tinta no tinteiro ainda balança.\n\nA mana do pai o Sábio acha antes de o Don pedir: baixa, contida, sentada, no alto da ala do rei.\n\nO gabinete cheira a cera de lacre e a lenha de carvalho. A janela alta dá para os telhados de prata de Ars, e a luz da manhã cai inteira sobre a mesa larga, onde há um mapa do sul aberto com pesos de chumbo nas pontas. O rei Aldric está atrás dela, de gibão azul-escuro bordado de prata, sem a coroa, uma carta na mão. Cinquenta e quatro anos, um metro e oitenta e oito, ainda reto na cadeira. Os olhos âmbar-dourados sobem da carta para o filho que acabou de aparecer no meio do tapete e não mostram nada.\n\nDo lado de fora da porta, a lança do guarda bate no chão uma vez, tarde demais, e para.\n\nO rei pousa a carta.\n\n— Kikka.\n\nNão é pergunta. O Don põe o chifre maior em cima do mapa do sul. A raiz e o naco do crânio cobrem o vale do olival inteiro, e a ponta sai da mesa.\n\nO rei olha um bom tempo. Estica a mão larga e encosta dois dedos no osso, exatamente como o Gerd fez, e tira.\n\n— A guilda pagou?\n\n— Pagou. Quinhentos e doze mil. — O Don apoia a mão na mesa, ao lado do chifre. — O resto do dragão está comigo. Inteiro. O Gerd diz que vale entre dois e cinco milhões, talvez mais, e que só a Coroa e mais meia dúzia em Ars têm dinheiro para dar lance.\n\nO rei não diz nada. Espera.\n\n— Eu não quero leilão. Leilão disso é a nobreza velha, as Companhias e a Guilda dos Magos brigando em público pelo dragão do herdeiro. — O Don olha o pai nos olhos. — Prefiro que seja da Coroa. Que todo mundo veja que a Coroa tem as rédeas do único Rank S do mundo. Fora os que nem entram na conta, como o Deus Dragão.\n\n🧠 · Fala (Grande Sábio): Informe: o batimento dele subiu na palavra rédeas e voltou. Interesse, sem desconfiança.\n\n— Um milhão de cobres. Para não sair de graça, e para ninguém dizer que foi favor. A Coroa revende quando quiser e pelo preço que quiser.\n\nO rei fica em silêncio tanto tempo que a lenha da lareira estala duas vezes. Depois se levanta, contorna a mesa sem pressa e para ao lado do filho, de frente para o chifre.\n\n— Um milhão. — Ele diz o número como quem experimenta o peso de uma espada. — E você me diz que não é favor.\n\n— Não é.\n\n— É. — A boca fina quase não se mexe. — É o melhor favor que alguém me fez desde que eu sentei nessa cadeira. Por isso eu pago, e pago na frente da corte.\n\nEle vai até a porta e a abre. O guarda do lado de fora endireita a lança tão rápido que bate o capacete no batente.\n\n— O tesoureiro. Mil Ouros de Asura… — O rei para. — Quinhentos. Quinhentos Ouros, aqui, agora. E o mestre de obras do salão do trono.\n\nA porta fecha. O rei volta para a janela.\n\n— Onde está o resto?\n\n🧠 · Fala (Grande Sábio): Informe: o pátio interno de baixo, das paradas, cabe a carcaça inteira. Ninguém nele agora além de dois cavalariços.\n\nMeia hora depois, o pátio de pedra das paradas da guarda tem um dragão.\n\nO Don o tira do Estômago peça por peça, e o pátio vai enchendo: a asa rasgada, que cobre metade das lajes; as patas; as costelas do tamanho de vigas, empilhadas contra o muro; as escamas de bronze, que tilintam quando caem umas sobre as outras; o cristal de mana, do tamanho de um barril, com uma luz alaranjada que pulsa lá dentro como brasa soprada. A cabeça por último, de lado, o olho dourado apagado, maior que a carroça de feno que os cavalariços largaram no meio do pátio quando saíram correndo.\n\nDas janelas das três alas, cabeças aparecem. Criadas com cestos de roupa param no alto da escada de serviço e não descem mais. Um pajem deixa cair uma bandeja e ninguém briga com ele. Dois guardas da Coroa que estavam de folga sobem no muro para ver por cima. No meio deles todos, o tesoureiro, um homem magro de óculos de arame, segura contra o peito o cofre pequeno com os quinhentos Ouros e não consegue andar.\n\nO rei desce os últimos degraus do pátio e para diante da cabeça do King Dragon. Fica ali, as mãos atrás das costas, sem dizer nada, enquanto o pátio inteiro olha para ele e para o filho.\n\nDepois estende a mão para o tesoureiro sem virar o rosto. O tesoureiro entende na terceira vez e entrega o cofre. O rei o abre e o vira para o herdeiro, na frente de todo mundo.\n\n— Quinhentos Ouros. Um milhão de cobres. Pago pela Coroa ao herdeiro, pelo King Dragon de Kikka.\n\nA voz não sobe, mas o pátio é de pedra e ela chega a todas as janelas.\n\n💰 cobres 2.912.000 → 3.912.000\n\n— A cabeça vai para a parede do salão do trono, em cima da porta. — Ele diz ao mestre de obras, que chegou suando e de chapéu na mão. — Para a próxima audiência. Quem entrar para falar com a Coroa passa embaixo dela.\n\nO mestre de obras olha a cabeça, olha a porta lá em cima, calcula, e fica pálido. Faz que sim.\n\n— O resto fica na Coroa. — O rei se vira para o filho, e por um instante o âmbar dos olhos dele se mexe. — A corte do Rei Dragão recebeu uma carta minha dizendo que o herdeiro de Asura ia. Agora vai receber outra, dizendo que ele foi.\n\n1. Pedir ao pai uma parte das escamas de volta, para o ferreiro do palácio fazer a armadura da guarda da Ala do Herdeiro.\n2. Ir agora à ala da rainha, mostrar à mãe que voltou antes do prazo e contar do King Dragon.\n3. Voltar à Ala do Herdeiro, onde a Mila e a casa ainda acham que ele está no sul, com o ouro e a notícia.\n4. — Escreva a carta, pai. E diga ao Rei Dragão que, se tiver mais um desses, é só mandar avisar.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "gabinete do rei e pátio interno do palácio numa venda à Coroa: febre aqui seria cena solta"
+  },
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 60 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 178,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 680,
+    "label": "K450 Primavera 12, 11:20"
+  },
+  "assigned": {
+    "events": [
+      "E000299",
+      "E000300",
+      "E000301"
+    ],
+    "knowledge": [
+      "K1093",
+      "K1094",
+      "K1095",
+      "K1096",
+      "K1097",
+      "K1098",
+      "K1099",
+      "K1100",
+      "K1101",
+      "K1102"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0018"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T22:22:43+00:00",
+  "seal": "00be5e02b62dab6423b84ec23778e7252bc74f47270b1e80af678265ba702776"
+}

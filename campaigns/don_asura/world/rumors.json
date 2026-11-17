@@ -411,7 +411,8 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ]
     },
     {
@@ -505,7 +506,8 @@
         "loc_ars",
         "loc_regiao_do_rei",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "weight": "notavel"
     },
@@ -547,7 +549,8 @@
         "loc_ars",
         "loc_regiao_do_rei",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "weight": "notavel"
     },
@@ -594,12 +597,14 @@
       "delivered": [
         "loc_palacio_de_prata",
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ],
       "fame_settled": {
-        "day": 162011,
-        "turn": "T000173",
-        "reason": "o rumor conta a intenção de ir ao sul; a fama paga vem do abate do King Dragon, quando houver"
+        "day": 162012,
+        "turn": "T000195",
+        "reason": "pegar um pedido na guilda é notícia pequena: na conta de Ars (98) e de Asura (75) o público é dezenas, já acima do ignored_from"
       }
     },
     {
@@ -642,7 +647,15 @@
           "day": 162013
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ],
+      "fame_settled": {
+        "day": 162012,
+        "turn": "T000195",
+        "reason": "sair a pé pelo portão sul é notícia de rua: dezenas, com Ars e Asura acima do ignored_from (60)"
+      }
     },
     {
       "id": "R0015",
@@ -702,8 +715,173 @@
           "day": 162015
         }
       ],
-      "delivered": [],
+      "delivered": [
+        "loc_kikka",
+        "loc_reino_rei_dragao",
+        "loc_sul_central"
+      ],
+      "weight": "extraordinario",
+      "fame_settled": {
+        "day": 162012,
+        "turn": "T000195",
+        "reason": "no sul central o feito é de quem o viu, sem nome: a conta do continente central sobe quando o R0016 chegar lá, no dia 15"
+      }
+    },
+    {
+      "id": "R0017",
+      "about_event": "E000297",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "O herdeiro apareceu do nada no gabinete do mestre da filial de Ars, na manhã do dia 12, com um chifre de dragão maior que a mesa: o King Dragon do sul, que ele foi caçar na véspera",
+      "accurate": true,
+      "origin": "loc_ars",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_ars",
+          "day": 162012
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162012
+        },
+        {
+          "to": "loc_asura",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162015
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162012
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162013
+        },
+        {
+          "to": "loc_roa",
+          "day": 162012
+        }
+      ],
+      "delivered": [
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_asura",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
       "weight": "extraordinario"
+    },
+    {
+      "id": "R0018",
+      "about_event": "E000300",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "statement": "O herdeiro voltou do sul em um dia com um dragão inteiro, o King Dragon de Kikka, e o rei pagou a ele um milhão de cobres no pátio das paradas, na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162011,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162012
+        },
+        {
+          "to": "loc_ars",
+          "day": 162012
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162012
+        },
+        {
+          "to": "loc_asura",
+          "day": 162012
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162015
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162012
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162013
+        },
+        {
+          "to": "loc_roa",
+          "day": 162012
+        }
+      ],
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_asura",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
+      "weight": "extraordinario",
+      "fame_settled": {
+        "day": 162012,
+        "turn": "T000195",
+        "reason": "o renome de Ars está no teto (100) desde o R0017; a corte já tinha ouvido"
+      }
+    },
+    {
+      "id": "R0019",
+      "about_event": "E000323",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "statement": "O Príncipe Gustav, confinado na ala dele, mandou ao rei uma carta aberta pedindo para ser ouvido diante das casas da corte, e não a portas fechadas",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162012,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162013
+        },
+        {
+          "to": "loc_ars",
+          "day": 162013
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162014
+        },
+        {
+          "to": "loc_asura",
+          "day": 162016
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162027
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162013
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162020
+        },
+        {
+          "to": "loc_roa",
+          "day": 162014
+        }
+      ],
+      "delivered": []
     }
   ]
 }

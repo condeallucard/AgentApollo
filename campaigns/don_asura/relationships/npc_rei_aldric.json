@@ -92,6 +92,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o filho vai ao sul pelo pedido que o rei já sabia e apoiou por carta"
+        },
+        {
+          "turn": "T000186",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o filho vendeu o dragão à Coroa como favor e pediu licença para ir à mãe; o rei já o tinha como filho e herdeiro, e o favor confirma, não muda"
         }
       ]
     },
@@ -139,6 +146,18 @@
       "wound": "",
       "last_scene": "T000155",
       "history": []
+    },
+    {
+      "to": "npc_kurt",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "a boca do criado guardada como prova, sob a guarda da Coroa"
+    },
+    {
+      "to": "npc_padre_otto",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "a confissão escrita guardada; a boca dele nunca comprada de novo"
     }
   ]
 }

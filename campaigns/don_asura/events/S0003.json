@@ -1335,6 +1335,879 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na encosta da cabeça, o Don arranca do crânio do King Dragon a metade da base do chifre maior, com a raiz. O Grande Sábio marca na avalanche da encosta norte os quatro pedaços em que a outra metade quebrou na queda; o Don aparece lá pelo Movimento Espacial, engole pela Predação a neve por cima de cada um e os tira. Depois devora a carcaça inteira, de asa a cabeça, tocando cada pedaço a 350 m/s; no vale do olival só sobram a cratera, os funis na neve e o cheiro",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5,
+      "id": "E000294",
+      "turn": "T000180",
+      "day": 162011,
+      "minute": 610,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "A Voz do Mundo anuncia só para o Don o sopro que o Grande Sábio terminou de montar do King Dragon devorado",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Sopro de Dragão adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000295",
+      "turn": "T000180",
+      "day": 162011,
+      "minute": 610,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "No Estômago do Don, o Grande Sábio funde pelo Degenerado os cinco pedaços do chifre maior do King Dragon num chifre só, sem emenda, e funde o Sopro do Ancião às Chamas Negras, somando o sopro do King Dragon; a Voz do Mundo anuncia só para o Don o Sopro das Chamas Negras",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_vale_kikka",
+      "importance": 5,
+      "world_voice": {
+        "says": "Confirmado. Sopro do Ancião e Chamas Negras fundidos. Sopro das Chamas Negras adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000296",
+      "turn": "T000182",
+      "day": 162011,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "O Don aparece do nada no gabinete do Gerd, na filial da guilda de Ars, e põe na mesa o chifre maior do King Dragon, inteiro, com a raiz e osso do crânio. O Gerd o examina, diz que é osso arrancado e que ontem à tarde o príncipe estava em Ars, a três meses de caravana do vale; diz que paga os 512.000 cobres da caixa forte da filial, a sede reembolsa, e pede o relato para o livro da sede: onde, quando e como",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_gerd"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "public_summary": "O príncipe herdeiro apareceu do ar no gabinete do mestre da filial de Ars com um chifre de dragão que passa da mesa",
+      "importance": 6,
+      "id": "E000297",
+      "turn": "T000182",
+      "day": 162011,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "quest",
+      "summary": "No gabinete da filial de Ars, o Don dá o relato do abate ao Gerd: vale do olival, em Kikka, hoje de manhã, duas lanças de relâmpago, a primeira esquivada e a segunda cravada nas costas do King Dragon, no ar. O Gerd escreve, assina e paga da caixa forte os 512.000 cobres (256 Ouros de Asura). O Don pergunta quanto vale a carcaça inteira do King Dragon; o Gerd diz entre dois e cinco milhões de cobres, que a filial não tem isso em caixa, que só se vende em leilão (a Coroa, as Companhias de Comércio, uma ou duas casas grandes, a Guilda dos Magos) e oferece fazer o leilão pela guilda, pelo dízimo de costume, escrevendo a Millishion ainda hoje",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_gerd"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "public_summary": "O mestre da filial abriu a caixa forte e pôs três sacos de ouro na mesa do príncipe herdeiro, ao lado do chifre de dragão",
+      "importance": 6,
+      "feat": false,
+      "id": "E000298",
+      "turn": "T000183",
+      "day": 162011,
+      "minute": 630,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Don se despede do Gerd na filial e aparece no gabinete do rei, na ala do rei; põe o chifre maior sobre o mapa do sul e oferece à Coroa a carcaça inteira do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do único Rank S do mundo e a Coroa revenda como quiser. O rei diz que é o melhor favor que alguém lhe fez desde que sentou no trono, e que por isso paga, e na frente da corte",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000299",
+      "turn": "T000184",
+      "day": 162011,
+      "minute": 680,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "trade",
+      "summary": "No pátio das paradas do Palácio de Prata, o Don tira do Estômago a carcaça inteira do King Dragon, peça por peça, à vista das janelas das três alas; o rei recebe do tesoureiro o cofre com 500 Ouros e o entrega ao herdeiro na frente de todos: um milhão de cobres pagos pela Coroa pelo King Dragon de Kikka. Manda pôr a cabeça na parede do salão do trono, em cima da porta, para a próxima audiência; o resto fica com a Coroa, e ele escreve à corte do Rei Dragão que o herdeiro foi",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No pátio das paradas, o herdeiro tirou do ar um dragão inteiro, e o rei pagou a ele um milhão de cobres pelo King Dragon na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "importance": 7,
+      "feat": false,
+      "id": "E000300",
+      "turn": "T000184",
+      "day": 162011,
+      "minute": 680,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala da rainha, a Lena Bluewolf pede à tia, a rainha Isolde, que diga ao primo para recebê-la com as listas das casas quando ele voltar do sul: quer ser a conselheira dele, e as listas já têm a coluna nova de quem da casa tem a porta do herdeiro. A rainha diz que manda a sobrinha à Ala do Herdeiro na manhã do prazo",
+      "witnesses": [
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde"
+      ],
+      "actors": [
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000301",
+      "turn": "T000184",
+      "day": 162011,
+      "minute": 680,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No pátio das paradas, o Don grita Water Cutter e um fio de água da grossura de um cabelo sai do indicador dele e corta, rente ao crânio do King Dragon, o toco rasgado do pescoço num plano liso como mármore, e um palmo da laje embaixo; o mestre de obras diz que assim encaixa na parede. O Don pede licença ao pai para ver a mãe, e o rei diz que vá, que ela vai querer ouvir dele antes de ouvir da copa",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro cortou o pescoço do dragão morto com um assobio, sem tocar nele, e a laje de baixo ficou cortada junto",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Water Cutter adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000302",
+      "turn": "T000185",
+      "day": 162011,
+      "minute": 695,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Don entra na sala azul e prata da ala da rainha ao meio-dia, um dia depois de partir ao sul. A rainha Isolde termina a linha da carta e diz que ele disse uma semana; a Lena corrige que nem um dia, que ele saiu ontem; a Anna, no banco da janela, pede o chifre antes de pensar e pede perdão à rainha. A rainha espera que o filho fale",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 4,
+      "id": "E000303",
+      "turn": "T000185",
+      "day": 162011,
+      "minute": 695,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don ergue a mão e o chifre maior do King Dragon aparece nela, inteiro, maior que o braço dele, e some de novo um instante depois. Ele conta que achou o King Dragon hoje de manhã no vale do olival, em Kikka, e o derrubou no ar com relâmpago; que a guilda de Ars pagou o chifre; que vendeu a carcaça à Coroa por um milhão de cobres, como favor, para o leilão não mostrar quem segura as rédeas do único Rank S; e que a cabeça vai para cima da porta do salão do trono. Não diz como achou o bicho nem como o chifre voltou inteiro.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6,
+      "id": "E000304",
+      "turn": "T000186",
+      "day": 162011,
+      "minute": 715,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don senta e lê as listas da Lena coluna por coluna. A Lena explica: as vassalas Bluewolf com ele; a nobreza velha com a Redbat; a Igreja de Ars dividida; a Purplebull refeita como casa sem lado, porque o Darius manda a filha e não diz o voto. Quando ele pergunta quem tem a porta dele, ela mostra a coluna nova, por casa: da Bluewolf, a Ingrid, que a tia cedeu e dorme na Ala do Herdeiro; da Purplebull, a Cordelia, a harpa trazida por lacaios de libré púrpura e a noite do dia 10; da Redbat, a Vivienne, criada da ala desde o dia 9. Diz que cada moça na porta dele é uma casa contando com ela, e que a Redbat é a única que tem gente dentro da ala todo dia.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5,
+      "id": "E000305",
+      "turn": "T000187",
+      "day": 162011,
+      "minute": 765,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don diz à Lena que a Purplebull não está sem lado: no conselho do dia 11 o Darius votou com ele, e primeiro, diante do rei. E que a Vivienne é da ala dele, não da Redbat; largou a tia; a não ser que a casa Redbat queira ficar do lado dela, e aí ela deixaria de ser criada para ser da família de novo, o que ele acha incerto e não conta com isso. A Lena passa a Purplebull para a coluna do herdeiro e tira a Vivienne da linha da Redbat. A rainha diz que a Redbat é a Cassandra: enquanto ela for a cabeça, a casa não troca de lado, troca de cabeça.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 5,
+      "id": "E000306",
+      "turn": "T000188",
+      "day": 162011,
+      "minute": 775,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don diz à mãe que deixa a Redbat com ela, que chame a Vivienne se precisar, e que ele tem coisas a fazer. A rainha diz que vá, e que, se precisar da moça, manda a Berta.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 3,
+      "id": "E000307",
+      "turn": "T000189",
+      "day": 162011,
+      "minute": 981,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O Don volta à Ala do Herdeiro no começo da tarde; a Mila o recebe na porta e diz que ninguém veio enquanto ele esteve fora, e que a copa já fala do dragão no pátio.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2,
+      "id": "E000308",
+      "turn": "T000189",
+      "day": 162011,
+      "minute": 981,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Vivienne vem ao gabinete do Don antes de qualquer outra, sem ser chamada, para ser a primeira a ouvir como foi o sul; senta no braço da poltrona dele e pede a história. Pouco depois a Berta chega da ala da rainha: a rainha chama a Vivienne. A Vivienne vai, e diz que volta à noite para ouvir o resto.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000309",
+      "turn": "T000189",
+      "day": 162011,
+      "minute": 981,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No meio da tarde, a Nora vem ao gabinete do Don com as mangas arregaçadas: a água dos banhos da ala já está quente, ele tem pó de pátio e sangue preto de dragão na roupa, e desta vez quem chama é ela. Leva-o aos banhos, onde a Flora espera com os óleos e a camisa de linho; a Nora fecha a porta por dentro, tira o vestido e o avental na frente dele e entra na água primeiro.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000310",
+      "turn": "T000189",
+      "day": 162011,
+      "minute": 981,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nos banhos trancados da Ala do Herdeiro, a Nora tira a roupa do Don peça por peça, na frente da Flora, e o puxa para a tina de cobre. Ele manda a Flora tirar a camisa de linho e entrar também; ela tira e entra. Ele deixa as duas à vontade. A Nora o lava com as mãos e o corpo e o beija primeiro; a Flora unta os ombros dele por trás, diz baixo que o quer nela antes da Nora e sobe no colo dele na água. A Nora ri e deixa.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000311",
+      "turn": "T000190",
+      "day": 162011,
+      "minute": 1006,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala da Consorte, com o guarda da Coroa na porta, a Cassandra Redbat manda pela criada da bandeja do chá da tarde um recado falado à sobrinha Vivienne, sem carta. A criada demora na porta e o guarda a para e pergunta; ela não diz nada, mas o guarda anota para o secretário do rei que a Consorte tentou mandar palavra à Vivienne.",
+      "witnesses": [],
+      "actors": [
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000312",
+      "turn": "T000190",
+      "day": 162011,
+      "minute": 1006,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala do Príncipe Gustav, confinado, ele pede papel ao guarda e escreve ao pai uma carta aberta, que passa pelo secretário: pede para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000313",
+      "turn": "T000190",
+      "day": 162011,
+      "minute": 1006,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No bispado de Ars, preso com guarda da Coroa na porta, o padre Otto pede audiência ao bispo Anselm e oferece repetir a confissão diante da corte, contra o Príncipe Gustav, se puder voltar ao altar do Portão Velho.",
+      "witnesses": [],
+      "actors": [
+        "npc_padre_otto",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000314",
+      "turn": "T000190",
+      "day": 162011,
+      "minute": 1006,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No banho trancado da Ala do Herdeiro, o Don diz à Flora que ela pediu primeiro e vai ter o que pediu, e a olha com a fome que ela queria; à Nora, que espere a vez olhando. Ele tem relação com a Flora e depois com a Nora, as duas adultas, que consentem e tomam a iniciativa; a Nora não espera ordem para tomar a vez dela. Depois a Flora encosta a testa no ombro dele, calada, e o enxuga com a toalha aquecida no corpo dela; diz que não foi a última vez. A Nora o veste com roupa limpa do baú, rindo, e diz que a água fica quente para amanhã e que quem chama é ela de novo.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000315",
+      "turn": "T000191",
+      "day": 162011,
+      "minute": 1076,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na cozinha da Ala do Herdeiro, antes do sino da ceia, o Don senta à mesa grande da Dora e come com vontade: pão quente, guisado de carneiro, queijo. A Dora o alimenta da mão dela, limpa o canto da boca dele com o polegar e diz na cara dele que o quer de volta ali de madrugada, depois que todos forem dormir, comendo da mão dela, e depois o resto.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000316",
+      "turn": "T000192",
+      "day": 162011,
+      "minute": 1111,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois da ceia, o Don se recolhe e dorme no quarto dele na Ala do Herdeiro. À noite a Vivienne volta para ouvir o sul; a Mila, na porta do quarto, diz que o príncipe dorme e não a deixa entrar, e fica ela mesma de guarda na porta. A Vivienne diz que volta de manhã cedo.",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000317",
+      "turn": "T000193",
+      "day": 162012,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cozinha da Ala do Herdeiro, a Dora deixa o fogo aceso de madrugada, como disse; o príncipe não desce. Quando a vela acaba, ela cobre as brasas e guarda o melhor pão para o desjejum dele.",
+      "witnesses": [],
+      "actors": [
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000318",
+      "turn": "T000193",
+      "day": 162012,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "De noite, no gabinete do rei, o secretário põe na mesa do rei Aldric dois papéis: a nota do guarda da Coroa de que a Consorte Cassandra tentou mandar, pela criada da bandeja do chá, um recado falado à sobrinha Vivienne, sem carta, e a criada não disse para quem era; e a carta aberta do Príncipe Gustav, que pede ao pai para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000319",
+      "turn": "T000193",
+      "day": 162012,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No bispado, o bispo Anselm ouve o padre Otto e responde: leva a oferta ao rei pela manhã; o altar do Portão Velho é da Igreja e não da Coroa, e volta ao Otto se ele repetir diante da corte, com a mão dele, a verdade que já assinou.",
+      "witnesses": [],
+      "actors": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000320",
+      "turn": "T000193",
+      "day": 162012,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No gabinete do rei, antes do conselho, o rei Aldric relê a nota do guarda e manda o secretário trazer a criada da bandeja do chá. Promete que ninguém sangra por um recado que não chegou e pergunta só o que a Consorte mandou dizer, e a quem. A criada conta: era para a sobrinha Vivienne, e o recado era que a tia não esquece. O rei manda que desde hoje a bandeja da Consorte saia da copa da Coroa, por mão diferente a cada dia, e que ninguém da casa Redbat a sirva; que o guarda anote cada palavra que ela disser a quem entrar; e tira a criada do serviço da Consorte, para a copa da Coroa, à vista do secretário. Não manda recado à Consorte: ela vai saber pelo chá que muda de mão.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000321",
+      "turn": "T000194",
+      "day": 162012,
+      "minute": 470,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O bispo Anselm chega ao gabinete com a oferta do padre Otto de repetir a confissão diante da corte. O rei recusa: escrita, a confissão é a corda dele; dita diante das casas, vira a guerra do filho. Diz que o altar é da Igreja, mas que um padre que fala para ganhar altar fala o que pagarem, e pede que o altar espere a palavra dele; o Otto fica no bispado com a guarda da Coroa. Manda o bispo voltar depois do conselho, para ouvir o Gustav junto com ele. O bispo aceita segurar o altar: a paciência é da Igreja, não ordem da Coroa.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000322",
+      "turn": "T000194",
+      "day": 162012,
+      "minute": 470,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "O secretário leva ao Príncipe Gustav, pelo guarda da porta, a resposta do rei, curta e com o sinete: será ouvido, pelo rei, no gabinete, hoje, depois do conselho; as casas ouvem o que o rei disser depois.",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000323",
+      "turn": "T000194",
+      "day": 162012,
+      "minute": 470,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, de manhã, chega um pajem do rei com um pedido, não uma ordem: o rei pede que o herdeiro sente à direita no conselho e fique depois, no gabinete, porque o irmão pediu para ser ouvido. E manda dizer que a Consorte tentou mandar recado à sobrinha, que o recado não chegou, e que a moça é da ala dele: o que se pergunta a ela, ele decide.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000324",
+      "turn": "T000194",
+      "day": 162012,
+      "minute": 470,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, o Don manda a Mila perguntar à Vivienne, por ele, o que a Cassandra ainda quer dela, e contar a ele depois; ao pajem, diz: Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete. O pajem sai correndo.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000325",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Antes de o príncipe sair, a Mila acerta a gola do gibão dele com as duas mãos, deixa o botão da própria gola aberto e diz baixinho que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000326",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Vivienne volta cedo e a Mila pergunta a ela, pelo príncipe, o que a Cassandra ainda quer dela. A Vivienne ri e diz que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada; que, na boca da tia, não esquecer quer dizer cobrar; que não dá nenhum dos dois, é da ala; e que se o príncipe quiser, diz isso à tia na cara. A Mila guarda a resposta para quando ele voltar.",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000327",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "faction",
+      "summary": "No conselho da manhã do dia 13, com o herdeiro à direita, o rei diz que a cadeira do Príncipe Gustav está vazia porque ele quis, e que quem quiser saber por quê pergunta ao rei. Não fala da carta nem da prova.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000328",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, o rei diz que o milhão pagou o couro do King Dragon, não o feito, e manda o secretário ler o Édito da Mão Direita: o herdeiro leva o sinete gêmeo do rei; o que ele selar obriga a guarda, a chancelaria, o arauto e o caixa da Coroa como se o rei selasse; no conselho da Coroa, o não da cadeira à direita só o rei desfaz; nada se pede em troca. O rei tira de uma caixa de prata o sinete do herdeiro, irmão do dele, e o empurra pela mesa até o filho, e manda o arauto ler o édito nos pátios ao sino.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, pelo King Dragon",
+      "importance": 9,
+      "reward_of": "E000293",
+      "reward": {
+        "category": "poder_politico",
+        "rank": "S",
+        "item": "Sinete da Mão Direita (Édito da Mão Direita)",
+        "uso_hoje": "no gabinete, com o Gustav e o bispo, o herdeiro pode selar sem pedir ao pai: mudar a guarda das portas do Gustav e da Consorte, pôr alguém sob guarda da Coroa, mandar o arauto convocar ou recusar as casas, pagar do caixa da Coroa; no conselho, vetar na hora o que for posto na mesa"
+      },
+      "id": "E000329",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Depois da leitura, o Darius Purplebull inclina a cabeça para o herdeiro e diz que a chancelaria cumpre o que o sinete de Sua Alteza selar; o Lorde Bruno diz que é sábia decisão, com a voz afinando, e olha a cadeira vazia do Gustav. O rei passa a palavra ao herdeiro diante das casas e espera.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000330",
+      "turn": "T000195",
+      "day": 162012,
+      "minute": 510,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

@@ -19,25 +19,25 @@
     "não dizer nada no almoço do rei",
     "achar outro jeito de chegar à Consorte depois"
   ],
-  "mood": "pego mentindo diante do rei, sem saber o quanto sabem; preso num almoço de que não pode fugir",
+  "mood": "o sinete do herdeiro vale o do rei e a cadeira do Gustav está vazia; o ouro da Consorte não compra mais o voto que decide",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000155",
-    "decision": "Mente diante do rei e do herdeiro: diz que vai mandar recado à esposa, que se preocupa quando o conselho demora; a voz afina e ele pigarreia; depois aceita o almoço do rei sem poder recusar e fica no palácio",
+    "turn": "T000195",
+    "decision": "Diz que é sábia decisão de Sua Majestade, e a voz afina no meio da frase; não olha o sinete na mesa, olha a cadeira vazia do Gustav",
     "uses_knowledge": [
-      "K0887"
+      "K0893"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000155",
+  "last_appearance_turn": "T000195",
   "wants_checked": 162010,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pode saber o que ele vendeu",
-    "turn": "T000155",
-    "day": 162010
+    "turn": "T000195",
+    "day": 162012
   }
 }

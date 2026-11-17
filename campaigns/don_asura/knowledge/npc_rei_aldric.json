@@ -1311,6 +1311,190 @@
         "day": 162010,
         "turn": "T000159"
       }
+    },
+    {
+      "belief": "O Don se despede do Gerd na filial e aparece no gabinete do rei, na ala do rei; põe o chifre maior sobre o mapa do sul e oferece à Coroa a carcaça inteira do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do único Rank S do mundo e a Coroa revenda como quiser. O rei diz que é o melhor favor que alguém lhe fez desde que sentou no trono, e que por isso paga, e na frente da corte",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1096",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "No pátio das paradas, o herdeiro tirou do ar um dragão inteiro, e o rei pagou a ele um milhão de cobres pelo King Dragon na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1100",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "O herdeiro cortou o pescoço do dragão morto com um assobio, sem tocar nele, e a laje de baixo ficou cortada junto",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1107",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "De noite, no gabinete do rei, o secretário põe na mesa do rei Aldric dois papéis: a nota do guarda da Coroa de que a Consorte Cassandra tentou mandar, pela criada da bandeja do chá, um recado falado à sobrinha Vivienne, sem carta, e a criada não disse para quem era; e a carta aberta do Príncipe Gustav, que pede ao pai para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000319",
+      "confidence": "high",
+      "id": "K1159",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000193"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, antes do conselho, o rei Aldric relê a nota do guarda e manda o secretário trazer a criada da bandeja do chá. Promete que ninguém sangra por um recado que não chegou e pergunta só o que a Consorte mandou dizer, e a quem. A criada conta: era para a sobrinha Vivienne, e o recado era que a tia não esquece. O rei manda que desde hoje a bandeja da Consorte saia da copa da Coroa, por mão diferente a cada dia, e que ninguém da casa Redbat a sirva; que o guarda anote cada palavra que ela disser a quem entrar; e tira a criada do serviço da Consorte, para a copa da Coroa, à vista do secretário. Não manda recado à Consorte: ela vai saber pelo chá que muda de mão.",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000321",
+      "confidence": "high",
+      "id": "K1183",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "O bispo Anselm chega ao gabinete com a oferta do padre Otto de repetir a confissão diante da corte. O rei recusa: escrita, a confissão é a corda dele; dita diante das casas, vira a guerra do filho. Diz que o altar é da Igreja, mas que um padre que fala para ganhar altar fala o que pagarem, e pede que o altar espere a palavra dele; o Otto fica no bispado com a guarda da Coroa. Manda o bispo voltar depois do conselho, para ouvir o Gustav junto com ele. O bispo aceita segurar o altar: a paciência é da Igreja, não ordem da Coroa.",
+      "about": [
+        "npc_rei_aldric",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000322",
+      "confidence": "high",
+      "id": "K1184",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "No conselho da manhã do dia 13, com o herdeiro à direita, o rei diz que a cadeira do Príncipe Gustav está vazia porque ele quis, e que quem quiser saber por quê pergunta ao rei. Não fala da carta nem da prova.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1195",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, pelo King Dragon",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1199",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "Depois da leitura, o Darius Purplebull inclina a cabeça para o herdeiro e diz que a chancelaria cumpre o que o sinete de Sua Alteza selar; o Lorde Bruno diz que é sábia decisão, com a voz afinando, e olha a cadeira vazia do Gustav. O rei passa a palavra ao herdeiro diante das casas e espera.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1203",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
     }
   ]
 }

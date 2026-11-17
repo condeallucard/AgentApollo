@@ -1,0 +1,136 @@
+{
+  "turn": "T000192",
+  "session": "S0003",
+  "base_revision": 185,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1076
+  },
+  "player_input": "Ir à cozinha da ala antes do sino da ceia, onde a Dora já acendeu o fogo, e comer ali, na mesa dela",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dora"
+    ],
+    "summary": "O Don vai à cozinha da ala antes do sino da ceia e come ali, na mesa da Dora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Cena sem teste. A Dora o alimenta da mão dela e diz o que quer: ele de volta na cozinha de madrugada, depois que todos dormirem.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dora",
+      "decision": "Põe na frente dele o melhor que tem no fogo e, quando ele come com vontade, ri e passa a alimentá-lo da mão dela: o pão molhado no caldo, o queijo. Limpa o canto da boca dele com o polegar, encosta o peito no ombro dele ao se inclinar e diz na cara dele, sem baixar a voz, que o quer de volta ali de madrugada, depois que todos forem dormir.",
+      "uses_knowledge": [
+        "K0673",
+        "K0304"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "ele comeu com vontade da mão dela; disse o que quer para a madrugada",
+        "intentions": [
+          "o príncipe de volta na cozinha de madrugada",
+          "alimentá-lo da mão dela, e depois o resto"
+        ],
+        "last_appearance_turn": "T000192",
+        "next_initiative": {
+          "day": 162013
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000192",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "veio à cozinha antes do sino e comeu com vontade da mão dela: o que ela admira; o vínculo espera a madrugada"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na cozinha da Ala do Herdeiro, antes do sino da ceia, o Don senta à mesa grande da Dora e come com vontade: pão quente, guisado de carneiro, queijo. A Dora o alimenta da mão dela, limpa o canto da boca dele com o polegar e diz na cara dele que o quer de volta ali de madrugada, depois que todos forem dormir, comendo da mão dela, e depois o resto.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 35
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_dora"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— De madrugada, então, Dora. Deixe o fogo aceso. Eu desço quando a ala dormir.",
+      "Puxar a Dora pelo avental para o colo dele, ali mesmo, entre as panelas, e comer o resto da mão dela sentada nele.",
+      "Perguntar à Dora o que o mercado de Ars está dizendo do dragão, e quanto subiu a carne desde que a passagem da Cordilheira abriu.",
+      "Agradecer a ceia, beijar a mão suja de farinha dela e voltar ao gabinete para esperar a Vivienne, que disse que volta à noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, fim da tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA cozinha da ala é o lugar mais quente do palácio. O forno de pedra ocupa a parede inteira do fundo, com a boca vermelha aberta, e o calor bate no rosto de quem entra como uma mão. Das vigas pendem réstias de cebola e de alho, presuntos inteiros e maços de ervas secando de cabeça para baixo. Na mesa grande de carvalho, gasta no meio de tanto sovar, há pão saindo do forno em fileiras, uma panela de guisado fumegando e uma roda de queijo amarelo já aberta.\n\nA Dora está de costas, com os braços enfiados até o cotovelo numa gamela de massa. O lenço vermelho prende o cabelo crespo, negro e riscado de branco, e as mangas do vestido marrom estão amarradas acima dos cotovelos, mostrando os braços grossos e morenos, brilhando de suor. Cada vez que ela empurra a massa contra a madeira, o corpo inteiro vai junto: os ombros, o quadril, e o peito enorme sob o avental de farinha, que balança pesado a cada golpe.\n\nEla não precisa se virar. Sente quem entrou pelo jeito como as duas ajudantes de panela, no canto, param de falar.\n\n— Meu menino bonito. — Vira-se, e as covinhas afundam no rosto redondo e vermelho do forno. — Antes do sino. Eu disse que acendia antes do sino para quando você viesse, e você veio.\n\nLimpa as mãos no avental, sem limpar direito, e puxa o banco da cabeceira da mesa com o pé.\n\n— Senta.\n\nO Don senta. Ela põe na frente dele uma tigela funda de guisado de carneiro, grosso de cebola e de cevada, um pão inteiro ainda estalando de quente e uma fatia de queijo do tamanho da mão dele. Fica de pé ao lado do banco, com os braços cruzados por baixo do peito, olhando.\n\nEle come com vontade. A primeira colherada, depois a segunda, depois rasga o pão com as mãos e o afunda no caldo.\n\nO riso da Dora sai do fundo da barriga.\n\n— Assim. — Ela se inclina sobre ele. — É assim que se come comida minha.\n\nTira o pão da mão dele. Rasga ela mesma um pedaço, molha-o no guisado até pingar e leva-o à boca dele com os próprios dedos. Ele morde. Ela não tira a mão: espera ele mastigar e dá o pedaço seguinte, e depois o queijo, partido com o polegar. Quando um fio de caldo escorre no canto da boca dele, ela o limpa com o polegar e lambe o próprio dedo, sem pressa, olhando-o.\n\nAo se inclinar para alcançar a tigela do outro lado, o peito dela pousa inteiro no ombro dele, quente, pesado, cheirando a farinha e a fumaça de lenha. Ela não se afasta.\n\nNo canto, as ajudantes de panela voltaram a esfregar e a cochichar, de costas, achando que ninguém ouve: falam da filha da lavadeira, criada numa casa da cidade baixa, despedida sem a paga do mês quando a barriga apareceu.\n\nA Dora dá a última colherada na boca dele e larga a colher na tigela vazia. Fica ali, com a mão no ombro dele, e o diz na cara, sem baixar a voz cheia, como quem anuncia o cardápio:\n\n— De madrugada eu quero você aqui de novo, meu menino bonito. Depois que a ala inteira for dormir. O fogo fica aceso. Você come da minha mão. — As covinhas afundam. — E depois o resto.\n\nAtrás dela, uma das ajudantes deixa cair uma panela de cobre no chão.\n\n1. — De madrugada, então, Dora. Deixe o fogo aceso. Eu desço quando a ala dormir.\n2. Puxar a Dora pelo avental para o colo dele, ali mesmo, entre as panelas, e comer o resto da mão dela sentada nele.\n3. Perguntar à Dora o que o mercado de Ars está dizendo do dragão, e quanto subiu a carne desde que a passagem da Cordilheira abriu.\n4. Agradecer a ceia, beijar a mão suja de farinha dela e voltar ao gabinete para esperar a Vivienne, que disse que volta à noite.\n5. Outra ação (descreva)",
+  "revision_after": 186,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1111,
+    "label": "K450 Primavera 12, 18:31"
+  },
+  "assigned": {
+    "events": [
+      "E000316"
+    ],
+    "knowledge": [
+      "K1154",
+      "K1155"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T03:51:25+00:00",
+  "seal": "b35936d2b1e27bc7fd82325bc1a3602d0c635d09c4144ad2ab19fbe3fb36aeac"
+}

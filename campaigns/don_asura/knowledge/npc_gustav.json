@@ -424,6 +424,44 @@
         "day": 162010,
         "turn": "T000153"
       }
+    },
+    {
+      "belief": "Na ala do Príncipe Gustav, confinado, ele pede papel ao guarda e escreve ao pai uma carta aberta, que passa pelo secretário: pede para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000313",
+      "confidence": "high",
+      "id": "K1148",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "O secretário leva ao Príncipe Gustav, pelo guarda da porta, a resposta do rei, curta e com o sinete: será ouvido, pelo rei, no gabinete, hoje, depois do conselho; as casas ouvem o que o rei disser depois.",
+      "about": [
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000323",
+      "confidence": "high",
+      "id": "K1186",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000194"
+      }
     }
   ]
 }

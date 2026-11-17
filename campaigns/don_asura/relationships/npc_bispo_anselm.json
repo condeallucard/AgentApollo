@@ -35,6 +35,12 @@
       "wound": "",
       "last_scene": "T000147",
       "history": []
+    },
+    {
+      "to": "npc_gustav",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "que o príncipe nunca mais use um padre da diocese como mão"
     }
   ]
 }

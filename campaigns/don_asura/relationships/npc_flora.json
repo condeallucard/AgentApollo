@@ -31,6 +31,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o banho do dia 9 a satisfez e a deixou querendo mais; fica"
+        },
+        {
+          "turn": "T000195",
+          "change": 0,
+          "why": "fica: o vínculo de confiança já cobre o que a tina deu; ela quer ser desejada de novo, e isso ainda não veio"
         }
       ],
       "intimate": [
@@ -41,6 +46,10 @@
         {
           "turn": "T000029",
           "line": "No banho depois do baile, foi olhada com fome, guiou as mãos dele e pediu mais"
+        },
+        {
+          "turn": "T000195",
+          "line": "que pedir primeiro dá, e que ele cumpre o que diz na água"
         }
       ]
     }

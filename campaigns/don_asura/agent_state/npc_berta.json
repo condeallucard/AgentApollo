@@ -19,7 +19,7 @@
     "cuidar da ala da rainha amanhã cedo",
     "esperar a primeira ordem dele"
   ],
-  "mood": "o obrigado no lugar da ordem: serviu mesmo assim, e a gola ficou aberta",
+  "mood": "cumpriu a ordem da rainha; o príncipe ficou",
   "trajectory": {
     "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
     "evita": "que as criadas a vejam fraca",
@@ -28,14 +28,14 @@
   "next_initiative": {
     "day": 162014
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000160",
-  "wants_checked": 162010,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000189",
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000160",
-    "decision": "Vem buscar a Anna para a ceia da rainha, como governanta; diante dele, um botão da gola aberto e a voz mais baixa, oferece cuidar das coisas dele enquanto ele estiver fora, só se ele mandar, e espera a ordem de olhos baixos",
+    "turn": "T000189",
+    "decision": "Chega à Ala do Herdeiro com o recado da rainha e leva a Vivienne; antes de sair, olha o príncipe uma vez, de olhos baixos, com a gola aberta, e fica um instante a mais na porta, como quem espera uma ordem que não vem.",
     "uses_knowledge": [
-      "K0976"
+      "K1129"
     ]
   }
 }

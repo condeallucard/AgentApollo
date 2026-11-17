@@ -16,25 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "que o rei saiba que o herdeiro passou e que ela não se curvou",
-    "achar a falha do herdeiro por outra mão, antes do verão",
-    "nenhuma carta que o secretário leia",
-    "uma mão de fora do palácio que não passe pela porta"
+    "uma mão de fora do palácio que não passe pela porta",
+    "a sobrinha de volta à casa ou calada"
   ],
-  "mood": "presa sem razão dita; mostrou ao herdeiro que não está quebrada e que o filho não é tudo",
+  "mood": "o recado à sobrinha parou no guarda; o rei vai saber que ela tentou",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
   "last_appearance_turn": "T000148",
-  "wants_checked": 162009,
+  "wants_checked": 162011,
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000148",
-    "decision": "Ouve o corredor parar e abre ela mesma a porta: mostra-se inteira, sem carta e sem nada que sirva de prova, e diz ao herdeiro, em jardinagem, que o galho cortado não é a raiz; manda lembranças ao rei e fecha",
+    "turn": "T000190",
+    "decision": "Manda à Vivienne um recado falado pela criada do chá, sem carta que o secretário leia: a tia não esquece. A criada é parada pelo guarda, e o recado não chega.",
     "uses_knowledge": [
       "K0802"
     ]

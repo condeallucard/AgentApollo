@@ -1,0 +1,281 @@
+{
+  "turn": "T000193",
+  "session": "S0003",
+  "base_revision": 186,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 1111
+  },
+  "player_input": "Skip até a manhã seguinte (pedido do jogador: dar um skip até a manhã e ver como o rei age)",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "A noite passa até a manhã do dia 13: o Don dorme na Ala do Herdeiro; o secretário leva ao rei o recado barrado da Cassandra e a carta aberta do Gustav; o bispo responde ao padre Otto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Skip pedido pelo jogador. Sem teste: o que cada NPC faz na noite é decisão dele, e os recados chegam pelos caminhos que já existem (o guarda anota para o secretário; a carta do Gustav passa pelo secretário).",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Fica na porta do quarto do príncipe a noite inteira; quando a Vivienne volta, diz que ele dorme e não a deixa entrar. Não entra ela mesma sem ser chamada.",
+      "uses_knowledge": [
+        "K1140"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "guardou a porta dele a noite inteira; a noite que pediu não veio, e ela não entrou sem ser chamada",
+        "intentions": [
+          "a porta do quarto dele trancada com os dois dentro",
+          "o príncipe acordado de manhã, e ela já no quarto"
+        ],
+        "last_appearance_turn": "T000189"
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Volta à noite para ouvir o sul, como disse; a Mila a barra na porta e ela não briga: diz que volta de manhã cedo, antes de qualquer uma.",
+      "uses_knowledge": [
+        "K1138"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a governanta a barrou na porta; volta de manhã cedo",
+        "intentions": [
+          "ouvir o sul antes de qualquer uma",
+          "contar ao príncipe o que a rainha perguntou dela"
+        ],
+        "last_appearance_turn": "T000189",
+        "next_initiative": {
+          "day": 162012
+        }
+      }
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Deixa o fogo aceso de madrugada; ele não desce. Guarda o melhor pão para o desjejum dele, sem rancor, e de manhã cedo o manda pela Mila com o recado de que o fogo acende de novo esta noite, para o menino bonito dela comer da mão dela.",
+      "uses_knowledge": [
+        "K1155"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o fogo ficou aceso e ele dormiu; mandou o desjejum e o recado de que acende de novo",
+        "intentions": [
+          "o príncipe na cozinha de madrugada",
+          "o desjejum da mão dela"
+        ],
+        "last_appearance_turn": "T000192"
+      }
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Ouve o Otto e decide: leva a oferta ao rei de manhã; o altar é da Igreja, não da Coroa, e volta ao Otto se ele repetir diante da corte a verdade que assinou. Assim a Igreja fala na sala do rei sem ser mão de casa nenhuma.",
+      "uses_knowledge": [
+        "K1150"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a confissão do Otto diante da corte põe a Igreja no meio da sala do rei, sem dono",
+        "intentions": [
+          "levar ao rei a oferta do Otto pela manhã",
+          "a Igreja acima de qualquer casa"
+        ],
+        "last_appearance_turn": "T000146",
+        "next_initiative": {
+          "day": 162012
+        }
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Depois da ceia, o Don se recolhe e dorme no quarto dele na Ala do Herdeiro. À noite a Vivienne volta para ouvir o sul; a Mila, na porta do quarto, diz que o príncipe dorme e não a deixa entrar, e fica ela mesma de guarda na porta. A Vivienne diz que volta de manhã cedo.",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cozinha da Ala do Herdeiro, a Dora deixa o fogo aceso de madrugada, como disse; o príncipe não desce. Quando a vela acaba, ela cobre as brasas e guarda o melhor pão para o desjejum dele.",
+      "witnesses": [],
+      "actors": [
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "De noite, no gabinete do rei, o secretário põe na mesa do rei Aldric dois papéis: a nota do guarda da Coroa de que a Consorte Cassandra tentou mandar, pela criada da bandeja do chá, um recado falado à sobrinha Vivienne, sem carta, e a criada não disse para quem era; e a carta aberta do Príncipe Gustav, que pede ao pai para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No bispado, o bispo Anselm ouve o padre Otto e responde: leva a oferta ao rei pela manhã; o altar do Portão Velho é da Igreja e não da Coroa, e volta ao Otto se ele repetir diante da corte, com a mão dele, a verdade que já assinou.",
+      "witnesses": [],
+      "actors": [
+        "npc_bispo_anselm",
+        "npc_padre_otto"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 749
+  },
+  "scene": {
+    "situation": "Manhã do dia 13 da primavera de K450, na Ala do Herdeiro: o Don acorda depois da noite que dormiu inteira; a Vivienne disse que volta cedo, a Mila guardou a porta, a Dora mandou o desjejum. No gabinete do rei estão, desde a noite, a nota do guarda sobre o recado barrado da Cassandra e a carta aberta do Gustav; o bispo traz ao rei, pela manhã, a oferta do padre Otto."
+  },
+  "menu": {
+    "options": [
+      "Comer o desjejum da Dora ali mesmo na cama, com a Mila de pé ao lado, e perguntar a ela o que a copa diz desta manhã.",
+      "Vestir-se e ir ao gabinete do pai antes do conselho, sem ser chamado.",
+      "Mandar a Mila deixar a Vivienne entrar assim que ela chegar, para ouvir o sul e contar o que a rainha perguntou dela.",
+      "Puxar a Mila pela mão para a beira da cama: ela guardou a porta a noite inteira."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA noite passa.\n\nO Don sobe da cozinha com o gosto do guisado ainda na boca, deita no quarto dele e dorme a noite inteira, sem sonho, como quem matou um dragão de manhã.\n\nA ala não dorme com ele.\n\nQuando os sinos da noite batem, a Vivienne volta pelo corredor de serviço, de seda verde-escura, como disse que voltaria. Encontra a Mila na porta do quarto, de pé, com a trança negra por cima do ombro e as chaves na cintura.\n\n— Ele dorme.\n\nA Vivienne olha a porta fechada e depois a governanta. Não discute. Ri rouco, baixo, para não acordar ninguém.\n\n— Então eu volto de manhã cedo. Antes de qualquer uma.\n\nA Mila não sai dali. Fica a noite inteira encostada no batente, com a porta às costas, sem entrar.\n\nEmbaixo, na cozinha, o fogo da Dora fica aceso de madrugada, como ela prometeu. Ninguém desce. Quando a vela da mesa acaba, ela cobre as brasas com cinza, embrulha num pano o melhor pão da fornada e vai dormir sem rancor nenhum.\n\nDo outro lado do palácio, no gabinete do rei, o secretário espera o rei Aldric voltar da ceia para pôr na mesa dois papéis, um em cima do outro. O primeiro é a nota do guarda da porta da Consorte. O segundo é uma carta aberta, de propósito, com o selo do Príncipe Gustav.\n\nE no bispado, do outro lado de Ars, o bispo Anselm ouve o padre Otto até o fim e responde antes de deitar: de manhã, leva a oferta ao rei.\n\nA manhã chega clara pela janela do quarto. Na mesa ao lado da cama há uma bandeja coberta com um pano: o pão da Dora, ainda morno, queijo, mel e um jarro de leite. A Mila está ao pé da cama, de uniforme fechado e a gola aberta um botão a mais, olhando para ele acordar.\n\n— Bom dia, Alteza. — A voz é exata. — A Dora mandou o desjejum e o recado de que esta noite o fogo acende de novo. A Vivienne veio à noite; eu disse que o senhor dormia. Ela disse que volta cedo.\n\n1. Comer o desjejum da Dora ali mesmo na cama, com a Mila de pé ao lado, e perguntar a ela o que a copa diz desta manhã.\n2. Vestir-se e ir ao gabinete do pai antes do conselho, sem ser chamado.\n3. Mandar a Mila deixar a Vivienne entrar assim que ela chegar, para ouvir o sul e contar o que a rainha perguntou dela.\n4. Puxar a Mila pela mão para a beira da cama: ela guardou a porta a noite inteira.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162012,
+    "report": [
+      "📅 venceu sem quem o faz no lugar (npc_erik_bluewolf em loc_patio_do_poco, longe de loc_palacio_de_prata): Chega a Ars o cavaleiro Bluewolf com a carta do Lorde Roland ao Erik: que jure ao primo diante da corte se o príncipe quiser, e que a casa manda as espadas que ele pedir — espera a volta: o evento ou a decisão que o joga leva --fulfills SCH0018; o dia virando com ele longe, não aconteceu",
+      "🗣️ rumor R0009 chegou a loc_asura",
+      "🗣️ rumor R0011 chegou a loc_asura",
+      "🗣️ rumor R0012 chegou a loc_asura",
+      "🗣️ rumor R0013 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0013 chegou a loc_roa",
+      "🗣️ rumor R0014 espalhou-se em loc_ars, a origem",
+      "🗣️ rumor R0014 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0016 espalhou-se em loc_kikka, a origem",
+      "🗣️ rumor R0016 chegou a loc_reino_rei_dragao",
+      "🗣️ rumor R0016 chegou a loc_sul_central",
+      "🗣️ rumor R0017 espalhou-se em loc_ars, a origem",
+      "🗣️ rumor R0017 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0017 chegou a loc_asura",
+      "🗣️ rumor R0017 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0017 chegou a loc_roa",
+      "🗣️ rumor R0018 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0018 chegou a loc_ars",
+      "🗣️ rumor R0018 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0018 chegou a loc_asura",
+      "🗣️ rumor R0018 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0018 chegou a loc_roa"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_clara age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: ser vista por outro homem que não o príncipe, T000058): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_erik_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser o cavaleiro do primo, jurado diante da corte (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Cassandra Redbat (npc_cassandra_redbat), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_cassandra_redbat) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 12"
+    ],
+    "events": []
+  },
+  "revision_after": 187,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 420,
+    "label": "K450 Primavera 13, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000317",
+      "E000318",
+      "E000319",
+      "E000320"
+    ],
+    "knowledge": [
+      "K1156",
+      "K1157",
+      "K1158",
+      "K1159",
+      "K1160",
+      "K1161",
+      "K1162",
+      "K1163",
+      "K1164",
+      "K1165",
+      "K1166",
+      "K1167",
+      "K1168",
+      "K1169",
+      "K1170",
+      "K1171",
+      "K1172",
+      "K1173",
+      "K1174",
+      "K1175",
+      "K1176",
+      "K1177",
+      "K1178",
+      "K1179",
+      "K1180",
+      "K1181",
+      "K1182"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T04:13:27+00:00",
+  "seal": "db1ce5b302e46528346733b146431a9e98ff99798618a346375585f73306cf3a"
+}

@@ -16,19 +16,18 @@
   ],
   "plan": null,
   "intentions": [
-    "ouvir o Lenz e o Hubert e saber quem mais comeu do dinheiro da Redbat",
-    "o padre Otto vivo sob a guarda da Igreja e da Coroa",
-    "mandar à Ala do Herdeiro os padres que acendem vela, quando ele quiser"
+    "voltar ao gabinete depois do conselho para ouvir o Gustav",
+    "o altar do Portão Velho espera a palavra do rei"
   ],
-  "mood": "a resposta de Ars é dele e já foi ao Templo; a diocese comprada está diante dele",
+  "mood": "o rei recusou o padre diante das casas e o chamou à audiência: a Igreja está na sala do rei sem ser mão de ninguém",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Leva o Otto ao bispado com a guarda da Coroa, escreve hoje ao Templo, e chama o Lenz e o Hubert diante dele",
+    "turn": "T000194",
+    "decision": "Aceita segurar o altar do Portão Velho até a palavra do rei, dizendo que a paciência é da Igreja e não ordem da Coroa, e volta depois do conselho para ouvir o Gustav.",
     "uses_knowledge": [
-      "K0764"
+      "K1160"
     ]
   },
   "reflections": [],
@@ -38,6 +37,6 @@
     "oferece": "a palavra da Igreja de Ars: santo ou heresia"
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000146",
-  "wants_checked": 162009
+  "last_appearance_turn": "T000194",
+  "wants_checked": 162012
 }

@@ -4,7 +4,7 @@
   "type": "guild",
   "rank": "S",
   "giver": "npc_gerd",
-  "status": "accepted",
+  "status": "completed",
   "accepted_by": "pc_don",
   "party": [],
   "objectives": [
@@ -16,16 +16,17 @@
     {
       "id": "o2",
       "text": "Entregar o chifre maior e o relato do abate à filial que der o pedido por cumprido",
-      "done": false
+      "done": true
     }
   ],
   "reward": {
     "copper": 512000,
     "other": [],
-    "paid": false
+    "paid": true
   },
   "deadline_day": null,
   "on_fail": "Sem prova não há pagamento; o pedido volta ao rol da sede",
   "on_ignore": "O King Dragon segue caçando no vale e nas estradas do vassalo; o pedido fica no rol da sede, que ninguém mais pega",
-  "briefing": "Do rol de pedidos difíceis que a sede de Millishion manda às filiais grandes; a carta saiu de Millishion há cerca de um mês. Um King Dragon, monstro de topo da Cordilheira do Rei Dragão, desceu dos picos e caça no vale de um dos quatro estados vassalos do Reino do Rei Dragão: gado, duas caravanas e a gente delas. A coroa do Rei Dragão paga e a sede soma: 512.000 cobres. Prova: o chifre maior e o relato do abate. Perigo rank S: um cartão por ano, às vezes. Ninguém pegou."
+  "briefing": "Do rol de pedidos difíceis que a sede de Millishion manda às filiais grandes; a carta saiu de Millishion há cerca de um mês. Um King Dragon, monstro de topo da Cordilheira do Rei Dragão, desceu dos picos e caça no vale de um dos quatro estados vassalos do Reino do Rei Dragão: gado, duas caravanas e a gente delas. A coroa do Rei Dragão paga e a sede soma: 512.000 cobres. Prova: o chifre maior e o relato do abate. Perigo rank S: um cartão por ano, às vezes. Ninguém pegou.",
+  "resolved_by": "vento"
 }

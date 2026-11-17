@@ -453,6 +453,69 @@
         "day": 162008,
         "turn": "T000119"
       }
+    },
+    {
+      "belief": "No meio da tarde, a Nora vem ao gabinete do Don com as mangas arregaçadas: a água dos banhos da ala já está quente, ele tem pó de pátio e sangue preto de dragão na roupa, e desta vez quem chama é ela. Leva-o aos banhos, onde a Flora espera com os óleos e a camisa de linho; a Nora fecha a porta por dentro, tira o vestido e o avental na frente dele e entra na água primeiro.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1142",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, a Nora tira a roupa do Don peça por peça, na frente da Flora, e o puxa para a tina de cobre. Ele manda a Flora tirar a camisa de linho e entrar também; ela tira e entra. Ele deixa as duas à vontade. A Nora o lava com as mãos e o corpo e o beija primeiro; a Flora unta os ombros dele por trás, diz baixo que o quer nela antes da Nora e sobe no colo dele na água. A Nora ri e deixa.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000311",
+      "confidence": "high",
+      "id": "K1145",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "No banho trancado da Ala do Herdeiro, o Don diz à Flora que ela pediu primeiro e vai ter o que pediu, e a olha com a fome que ela queria; à Nora, que espere a vez olhando. Ele tem relação com a Flora e depois com a Nora, as duas adultas, que consentem e tomam a iniciativa; a Nora não espera ordem para tomar a vez dela. Depois a Flora encosta a testa no ombro dele, calada, e o enxuga com a toalha aquecida no corpo dela; diz que não foi a última vez. A Nora o veste com roupa limpa do baú, rindo, e diz que a água fica quente para amanhã e que quem chama é ela de novo.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1152",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000191"
+      }
     }
   ]
 }

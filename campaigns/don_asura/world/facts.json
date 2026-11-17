@@ -1049,6 +1049,100 @@
         "day": 162011,
         "by": "world"
       }
+    },
+    {
+      "id": "F0072",
+      "statement": "A metade do chifre maior que caiu na avalanche chega inteira ao fundo da neve? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000180",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0073",
+      "statement": "A metade do chifre maior do King Dragon que caiu na avalanche quebrou em quatro pedaços na queda; o Don os tirou da neve da encosta norte e os guarda no Estômago com a metade da base",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "tags": [
+        "king_dragon",
+        "prova"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000180",
+        "day": 162011,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0074",
+      "statement": "No estômago do King Dragon havia ossos de gado, uma vaca inteira e o que sobrou das duas caravanas: fivelas, ferragens de carroça e um anel de prata com um nome gravado por dentro",
+      "about": [
+        "quest_king_dragon_sul"
+      ],
+      "tags": [
+        "king_dragon",
+        "caravanas"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000180",
+        "day": 162011,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0075",
+      "statement": "Há, na coluna nova da Lena, as moças de outras casas que passaram pela Ala do Herdeiro, a Cordelia Purplebull e a Vivienne Redbat, sabidas pela copa? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000187",
+        "day": 162011,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0076",
+      "statement": "No conselho do dia 11 da primavera de K450, a casa Purplebull, pela boca do chanceler Darius, votou com o herdeiro, e primeiro, diante do rei; nas listas da Lena ela passa à coluna do herdeiro",
+      "about": [
+        "fac_casa_purplebull",
+        "npc_lena_bluewolf"
+      ],
+      "tags": [
+        "listas",
+        "votos"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000188",
+        "day": 162011,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0077",
+      "statement": "A carta aberta do Príncipe Gustav vazou para a copa do palácio antes da manhã? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000194",
+        "day": 162012,
+        "by": "oracle"
+      }
     }
   ]
 }

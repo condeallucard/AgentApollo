@@ -5258,6 +5258,604 @@
         "day": 162011,
         "turn": "T000179"
       }
+    },
+    {
+      "belief": "Na encosta da cabeça, o Don arranca do crânio do King Dragon a metade da base do chifre maior, com a raiz. O Grande Sábio marca na avalanche da encosta norte os quatro pedaços em que a outra metade quebrou na queda; o Don aparece lá pelo Movimento Espacial, engole pela Predação a neve por cima de cada um e os tira. Depois devora a carcaça inteira, de asa a cabeça, tocando cada pedaço a 350 m/s; no vale do olival só sobram a cratera, os funis na neve e o cheiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000294",
+      "confidence": "high",
+      "id": "K1073",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «Confirmado. Sopro de Dragão adquirido.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000295",
+      "confidence": "high",
+      "id": "K1076",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anuncia só para o Don o sopro que o Grande Sábio terminou de montar do King Dragon devorado",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000295",
+      "confidence": "high",
+      "id": "K1077",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "O Grande Sábio pode, pelo Degenerado, fundir os cinco pedaços do chifre maior num só e fundir o Sopro de Dragão às Chamas Negras; espera o Sim",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_grande_sabio",
+      "id": "K1080",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000180"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «Confirmado. Sopro do Ancião e Chamas Negras fundidos. Sopro das Chamas Negras adquirido.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1081",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "No Estômago do Don, o Grande Sábio funde pelo Degenerado os cinco pedaços do chifre maior do King Dragon num chifre só, sem emenda, e funde o Sopro do Ancião às Chamas Negras, somando o sopro do King Dragon; a Voz do Mundo anuncia só para o Don o Sopro das Chamas Negras",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000296",
+      "confidence": "high",
+      "id": "K1082",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O príncipe herdeiro apareceu do ar no gabinete do mestre da filial de Ars com um chifre de dragão que passa da mesa",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000297",
+      "confidence": "high",
+      "id": "K1085",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000182"
+      }
+    },
+    {
+      "belief": "O mestre da filial abriu a caixa forte e pôs três sacos de ouro na mesa do príncipe herdeiro, ao lado do chifre de dragão",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000298",
+      "confidence": "high",
+      "id": "K1089",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000183"
+      }
+    },
+    {
+      "belief": "O Don se despede do Gerd na filial e aparece no gabinete do rei, na ala do rei; põe o chifre maior sobre o mapa do sul e oferece à Coroa a carcaça inteira do King Dragon por um milhão de cobres, sem leilão, para que se veja que a Coroa tem as rédeas do único Rank S do mundo e a Coroa revenda como quiser. O rei diz que é o melhor favor que alguém lhe fez desde que sentou no trono, e que por isso paga, e na frente da corte",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000299",
+      "confidence": "high",
+      "id": "K1093",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "No pátio das paradas, o herdeiro tirou do ar um dragão inteiro, e o rei pagou a ele um milhão de cobres pelo King Dragon na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000300",
+      "confidence": "high",
+      "id": "K1097",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000184"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «Confirmado. Water Cutter adquirido.»",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "magic",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1103",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O herdeiro cortou o pescoço do dragão morto com um assobio, sem tocar nele, e a laje de baixo ficou cortada junto",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000302",
+      "confidence": "high",
+      "id": "K1104",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "O Don entra na sala azul e prata da ala da rainha ao meio-dia, um dia depois de partir ao sul. A rainha Isolde termina a linha da carta e diz que ele disse uma semana; a Lena corrige que nem um dia, que ele saiu ontem; a Anna, no banco da janela, pede o chifre antes de pensar e pede perdão à rainha. A rainha espera que o filho fale",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna"
+      ],
+      "source": "witnessed",
+      "event": "E000303",
+      "confidence": "high",
+      "id": "K1108",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000185"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don ergue a mão e o chifre maior do King Dragon aparece nela, inteiro, maior que o braço dele, e some de novo um instante depois. Ele conta que achou o King Dragon hoje de manhã no vale do olival, em Kikka, e o derrubou no ar com relâmpago; que a guilda de Ars pagou o chifre; que vendeu a carcaça à Coroa por um milhão de cobres, como favor, para o leilão não mostrar quem segura as rédeas do único Rank S; e que a cabeça vai para cima da porta do salão do trono. Não diz como achou o bicho nem como o chifre voltou inteiro.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000304",
+      "confidence": "high",
+      "id": "K1115",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000186"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don senta e lê as listas da Lena coluna por coluna. A Lena explica: as vassalas Bluewolf com ele; a nobreza velha com a Redbat; a Igreja de Ars dividida; a Purplebull refeita como casa sem lado, porque o Darius manda a filha e não diz o voto. Quando ele pergunta quem tem a porta dele, ela mostra a coluna nova, por casa: da Bluewolf, a Ingrid, que a tia cedeu e dorme na Ala do Herdeiro; da Purplebull, a Cordelia, a harpa trazida por lacaios de libré púrpura e a noite do dia 10; da Redbat, a Vivienne, criada da ala desde o dia 9. Diz que cada moça na porta dele é uma casa contando com ela, e que a Redbat é a única que tem gente dentro da ala todo dia.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000305",
+      "confidence": "high",
+      "id": "K1120",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000187"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don diz à Lena que a Purplebull não está sem lado: no conselho do dia 11 o Darius votou com ele, e primeiro, diante do rei. E que a Vivienne é da ala dele, não da Redbat; largou a tia; a não ser que a casa Redbat queira ficar do lado dela, e aí ela deixaria de ser criada para ser da família de novo, o que ele acha incerto e não conta com isso. A Lena passa a Purplebull para a coluna do herdeiro e tira a Vivienne da linha da Redbat. A rainha diz que a Redbat é a Cassandra: enquanto ela for a cabeça, a casa não troca de lado, troca de cabeça.",
+      "about": [
+        "pc_don",
+        "npc_lena_bluewolf",
+        "npc_rainha_isolde",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000306",
+      "confidence": "high",
+      "id": "K1125",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000188"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o Don diz à mãe que deixa a Redbat com ela, que chame a Vivienne se precisar, e que ele tem coisas a fazer. A rainha diz que vá, e que, se precisar da moça, manda a Berta.",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000307",
+      "confidence": "high",
+      "id": "K1130",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "O Don volta à Ala do Herdeiro no começo da tarde; a Mila o recebe na porta e diz que ninguém veio enquanto ele esteve fora, e que a copa já fala do dragão no pátio.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000308",
+      "confidence": "high",
+      "id": "K1135",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Vivienne vem ao gabinete do Don antes de qualquer outra, sem ser chamada, para ser a primeira a ouvir como foi o sul; senta no braço da poltrona dele e pede a história. Pouco depois a Berta chega da ala da rainha: a rainha chama a Vivienne. A Vivienne vai, e diz que volta à noite para ouvir o resto.",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000309",
+      "confidence": "high",
+      "id": "K1137",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "No meio da tarde, a Nora vem ao gabinete do Don com as mangas arregaçadas: a água dos banhos da ala já está quente, ele tem pó de pátio e sangue preto de dragão na roupa, e desta vez quem chama é ela. Leva-o aos banhos, onde a Flora espera com os óleos e a camisa de linho; a Nora fecha a porta por dentro, tira o vestido e o avental na frente dele e entra na água primeiro.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000310",
+      "confidence": "high",
+      "id": "K1141",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000189"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, a Nora tira a roupa do Don peça por peça, na frente da Flora, e o puxa para a tina de cobre. Ele manda a Flora tirar a camisa de linho e entrar também; ela tira e entra. Ele deixa as duas à vontade. A Nora o lava com as mãos e o corpo e o beija primeiro; a Flora unta os ombros dele por trás, diz baixo que o quer nela antes da Nora e sobe no colo dele na água. A Nora ri e deixa.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000311",
+      "confidence": "high",
+      "id": "K1144",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000190"
+      }
+    },
+    {
+      "belief": "No banho trancado da Ala do Herdeiro, o Don diz à Flora que ela pediu primeiro e vai ter o que pediu, e a olha com a fome que ela queria; à Nora, que espere a vez olhando. Ele tem relação com a Flora e depois com a Nora, as duas adultas, que consentem e tomam a iniciativa; a Nora não espera ordem para tomar a vez dela. Depois a Flora encosta a testa no ombro dele, calada, e o enxuga com a toalha aquecida no corpo dela; diz que não foi a última vez. A Nora o veste com roupa limpa do baú, rindo, e diz que a água fica quente para amanhã e que quem chama é ela de novo.",
+      "about": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "source": "witnessed",
+      "event": "E000315",
+      "confidence": "high",
+      "id": "K1151",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000191"
+      }
+    },
+    {
+      "belief": "Na cozinha da Ala do Herdeiro, antes do sino da ceia, o Don senta à mesa grande da Dora e come com vontade: pão quente, guisado de carneiro, queijo. A Dora o alimenta da mão dela, limpa o canto da boca dele com o polegar e diz na cara dele que o quer de volta ali de madrugada, depois que todos forem dormir, comendo da mão dela, e depois o resto.",
+      "about": [
+        "pc_don",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000316",
+      "confidence": "high",
+      "id": "K1154",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162011,
+        "turn": "T000192"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, de manhã, chega um pajem do rei com um pedido, não uma ordem: o rei pede que o herdeiro sente à direita no conselho e fique depois, no gabinete, porque o irmão pediu para ser ouvido. E manda dizer que a Consorte tentou mandar recado à sobrinha, que o recado não chegou, e que a moça é da ala dele: o que se pergunta a ela, ele decide.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000324",
+      "confidence": "high",
+      "id": "K1187",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000194"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don manda a Mila perguntar à Vivienne, por ele, o que a Cassandra ainda quer dela, e contar a ele depois; ao pajem, diz: Diga ao meu pai que eu vou. À direita no conselho, e depois no gabinete. O pajem sai correndo.",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000325",
+      "confidence": "high",
+      "id": "K1189",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "Antes de o príncipe sair, a Mila acerta a gola do gibão dele com as duas mãos, deixa o botão da própria gola aberto e diz baixinho que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000326",
+      "confidence": "high",
+      "id": "K1192",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "No conselho da manhã do dia 13, com o herdeiro à direita, o rei diz que a cadeira do Príncipe Gustav está vazia porque ele quis, e que quem quiser saber por quê pergunta ao rei. Não fala da carta nem da prova.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1196",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, pelo King Dragon",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1200",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "Depois da leitura, o Darius Purplebull inclina a cabeça para o herdeiro e diz que a chancelaria cumpre o que o sinete de Sua Alteza selar; o Lorde Bruno diz que é sábia decisão, com a voz afinando, e olha a cadeira vazia do Gustav. O rei passa a palavra ao herdeiro diante das casas e espera.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1204",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
     }
   ]
 }

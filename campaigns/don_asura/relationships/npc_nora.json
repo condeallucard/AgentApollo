@@ -31,6 +31,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o banho a satisfez; a próxima quem chama é ela; fica"
+        },
+        {
+          "turn": "T000195",
+          "change": 0,
+          "why": "fica: a água quente é dela e quem chama é ela; o vínculo segue o mesmo até ela chamar"
         }
       ],
       "intimate": [
@@ -41,6 +46,10 @@
         {
           "turn": "T000029",
           "line": "No banho depois do baile, mandou a vez e pediu amanhã"
+        },
+        {
+          "turn": "T000195",
+          "line": "que esperar a vez olhando também é ser olhada com fome"
         }
       ]
     },

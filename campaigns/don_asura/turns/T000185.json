@@ -1,0 +1,296 @@
+{
+  "turn": "T000185",
+  "session": "S0003",
+  "base_revision": 178,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 680
+  },
+  "player_input": "Fazer um corte de magia totalmente preciso para tirar a cabeça do Dragão, tipo água altamente pressurizada. Dizer: Só para ajudar o Mestre de Obras e assim o corte fica mais limpo. Estou indo ver minha mãe, com sua licença, meu pai. Ir à ala da Rainha, mostrar à mãe que voltou antes do prazo e contar do King Dragon.",
+  "intent": {
+    "type": "magic.cast",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "No pátio das paradas, o Don corta com um fio de água pressurizada (Water Cutter) o toco rasgado do pescoço do King Dragon, rente ao crânio, para o mestre de obras pôr a cabeça na parede; pede licença ao pai e vai à ala da rainha contar à mãe que voltou antes do prazo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o corte é obra de água avançada na mão de um mago de água deus (cast c1, 40 mana); a carcaça está morta. O rei dá licença. Na ala da rainha, ninguém ainda sabe do pátio (o Sábio lê os batimentos); a rainha espera o filho falar, a Lena corrige o prazo com número e a Anna pede o chifre antes de pensar.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Dá licença ao filho e diz que a rainha vai querer ouvir dele antes de ouvir da copa",
+      "uses_knowledge": [
+        "K1100"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Termina a linha antes de olhar; mede o filho e diz só que ele disse uma semana; não pergunta, espera que ele conte",
+      "uses_knowledge": [
+        "K1049",
+        "K1102"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho voltou em um dia; ela espera saber o que ele traz antes de mover a próxima peça",
+        "intentions": [
+          "saber do sul pela boca do filho antes da copa",
+          "segurar a corte até a coroação",
+          "a cadeira vazia do conselho à vista das seis casas"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Corrige o prazo com o número: nem um dia; está de pé com as listas abertas, querendo que o primo as leia",
+      "uses_knowledge": [
+        "K1101"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Larga o bordado e pede o chifre antes de pensar, procurando-o nas mãos dele; cobre a boca e pede perdão à rainha",
+      "uses_knowledge": [
+        "K0949"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele voltou e as mãos estão vazias; ela quer ser a primeira a ver o chifre",
+        "intentions": [
+          "ser a primeira a ver o chifre",
+          "entrar na Ala do Herdeiro"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.heritage",
+      "value": {
+        "name": "Water Cutter",
+        "discipline": "agua",
+        "stage": "total",
+        "effect": "um fio de água da grossura de um cabelo, sob pressão absurda, sai da ponta do dedo e corta pedra, osso e metal num plano liso, de lado a lado, com um assobio",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Water Blade, a lâmina de água pressurizada do Rimuru",
+        "anchor": "grande_sabio"
+      },
+      "reason": "o Don conjura pela primeira vez o corte de água pressurizada que conhece da vida antes desta; o Grande Sábio o monta na hora (autodidata absoluto)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "a pé, do pátio das paradas à ala da rainha (T000185)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "selado no Don (T000185)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No pátio das paradas, o Don grita Water Cutter e um fio de água da grossura de um cabelo sai do indicador dele e corta, rente ao crânio do King Dragon, o toco rasgado do pescoço num plano liso como mármore, e um palmo da laje embaixo; o mestre de obras diz que assim encaixa na parede. O Don pede licença ao pai para ver a mãe, e o rei diz que vá, que ela vai querer ouvir dele antes de ouvir da copa",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rei_aldric"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O herdeiro cortou o pescoço do dragão morto com um assobio, sem tocar nele, e a laje de baixo ficou cortada junto",
+      "importance": 4,
+      "world_voice": {
+        "says": "Confirmado. Water Cutter adquirido.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    },
+    {
+      "type": "social",
+      "summary": "O Don entra na sala azul e prata da ala da rainha ao meio-dia, um dia depois de partir ao sul. A rainha Isolde termina a linha da carta e diz que ele disse uma semana; a Lena corrige que nem um dia, que ele saiu ontem; a Anna, no banco da janela, pede o chifre antes de pensar e pede perdão à rainha. A rainha espera que o filho fale",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Don cortou com Water Cutter o toco do pescoço do King Dragon, para a cabeça encaixar na parede do salão do trono, e foi à ala da rainha; a mãe, a Lena e a Anna ainda não sabem de nada.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "location": "loc_ala_rainha",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rainha_isolde",
+      "npc_lena_bluewolf",
+      "npc_anna",
+      "npc_berta"
+    ],
+    "situation": "Na sala azul e prata da ala da rainha, ao meio-dia: a rainha, a Lena com as listas e a Anna no banco da janela esperam o Don contar do sul; ninguém ali sabe ainda do pátio das paradas. Mana 5110/6000."
+  },
+  "menu": {
+    "options": [
+      "Contar à mãe tudo de uma vez: o King Dragon morto no ar sobre Kikka, o chifre pago pela guilda, e o dragão vendido à Coroa no pátio das paradas, com a cabeça indo para cima da porta do salão do trono.",
+      "Tirar o chifre maior do Estômago e pô-lo sobre a mesa dos mapas, em cima das listas da Lena, na frente da Anna, e deixar que ele conte o resto.",
+      "— Mãe, a cabeça do King Dragon vai para cima da porta do salão do trono. As seis casas da Cassandra vão passar embaixo dela. Quero que a senhora escolha quando.",
+      "Contar o abate em poucas palavras e pedir à Lena as listas, ali mesmo, para ler quem mudou de coluna enquanto ele esteve fora."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 12 da primavera de K450, meio-dia · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO mestre de obras ainda está calculando a porta do salão do trono quando o Don passa por ele e vai até a cabeça. O toco do pescoço que ficou preso ao crânio está rasgado e irregular, da explosão, osso lascado e tendão pendurado, e mancha de preto as lajes onde encosta.\n\n— Só para ajudar o mestre de obras. Assim o corte fica mais limpo.\n\nEle ergue o indicador da mão direita na altura do pescoço do bicho.\n\n— Water Cutter!\n\nDa ponta do dedo sai um fio de água tão fino que quem está nas janelas não o vê, só ouve: um assobio agudo, curto como um estalo de dedos, que corta o ar do pátio em dois. O fio passa uma vez de um lado ao outro, rente ao crânio, e some.\n\n✨ Water Cutter · água, rank efetivo avançado · canto: o nome · custo 40 mana\n⚙️ água deus na ficha · custo pela tabela do avançado, sobrecarga ×1\n📐 obra do tamanho de uma muralha ou de um poço: um corte limpo de lado a lado\n\n💧 mana 5150 → 5110\n\n*Confirmado. Water Cutter adquirido.*\n\nA voz sem dono passa por dentro dele e some, e ninguém no pátio ouve.\n\nPor um momento nada acontece. Depois o toco rasgado escorrega do crânio e cai nas lajes com um baque pesado. O que fica na cabeça é um plano perfeito, liso como mármore polido, escama, osso e tendão cortados na mesma linha. A borda da laje embaixo também está cortada, um palmo para dentro da pedra.\n\nO mestre de obras se agacha, passa o polegar no corte e tira a mão como se tivesse queimado.\n\n— Assim encaixa na parede, Alteza. — A voz sai baixa. — Assim encaixa.\n\nNa escada de serviço, entre as criadas que não descem mais, um serviçal de cabelo raspado segura um balde de cinzas com as duas mãos. No pescoço dele, presa num cordão, balança a plaqueta de cobre dos que devem ao palácio uma dívida que não fecham nunca, e ele olha o dragão como olha tudo, sem ter onde guardar.\n\nO Don se vira para o pai.\n\n— Estou indo ver minha mãe. Com sua licença, meu pai.\n\nO rei Aldric olha o corte na cabeça do dragão, depois o filho.\n\n— Vá. — Uma pausa curta. — Ela vai querer ouvir de você antes de ouvir da copa.\n\nA ala da rainha cheira a cera de abelha e a lavanda seca. A sala azul e prata tem a janela aberta para os jardins em terraço, e a luz do meio-dia entra branca e bate na mesa dos mapas, onde há listas abertas, uma pilha de cartas lacradas com o lobo de prata e um bule de chá esfriando.\n\nA rainha Isolde está de pé ao lado da mesa, de veludo azul-noite com lobos de prata correndo na barra e a coroa fina de safiras sobre as tranças, e lê uma carta. Quando a porta se abre, não levanta os olhos de imediato: termina a linha. Depois olha o filho, e os olhos azul-gelo o medem da cabeça aos pés uma vez só.\n\n— Don. — Ela dobra a carta. — Você disse uma semana.\n\nNa ponta da mesa, a Lena já está de pé, com a pena ainda na mão e uma mancha de tinta azul no dedo. Empurra os óculos para cima com o nó do dedo.\n\n— Nem um dia, tia. Ele saiu ontem.\n\nNo canto da sala, sentada no banco da janela com um bordado no colo, a Anna larga a agulha. O rosto em coração fica vermelho até as orelhas e os olhos verdes vão direto para as mãos do príncipe, vazias, como quem procura alguma coisa nelas.\n\n— O chifre. — Ela diz antes de pensar, e depois cobre a boca com a mão. — Perdão, Majestade.\n\nA rainha não olha para a pupila. Continua olhando o filho, e espera.\n\n🧠 · Fala (Grande Sábio): Informe: a rainha não sabe do pátio; o batimento dela está calmo. A Lena e a Anna também não.\n\n1. Contar à mãe tudo de uma vez: o King Dragon morto no ar sobre Kikka, o chifre pago pela guilda, e o dragão vendido à Coroa no pátio das paradas, com a cabeça indo para cima da porta do salão do trono.\n2. Tirar o chifre maior do Estômago e pô-lo sobre a mesa dos mapas, em cima das listas da Lena, na frente da Anna, e deixar que ele conte o resto.\n3. — Mãe, a cabeça do King Dragon vai para cima da porta do salão do trono. As seis casas da Cassandra vão passar embaixo dela. Quero que a senhora escolha quando.\n4. Contar o abate em poucas palavras e pedir à Lena as listas, ali mesmo, para ler quem mudou de coluna enquanto ele esteve fora.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "agua",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 5150,
+      "mana_after": 5110,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.1,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "um fio de água da grossura de um cabelo, sob pressão absurda, sai da ponta do indicador e passa uma vez pelo toco do pescoço do King Dragon, rente ao crânio, cortando escama, osso e tendão num plano perfeito",
+      "velocidade": "um passe de um instante, de um lado ao outro",
+      "verso": null,
+      "nome": "Water Cutter",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 41 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars onde a lei proíbe a escravidão: o traficante escondido, a carroça fechada que passa de noite? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 179,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 695,
+    "label": "K450 Primavera 12, 11:35"
+  },
+  "assigned": {
+    "events": [
+      "E000302",
+      "E000303"
+    ],
+    "knowledge": [
+      "K1103",
+      "K1104",
+      "K1105",
+      "K1106",
+      "K1107",
+      "K1108",
+      "K1109",
+      "K1110",
+      "K1111",
+      "K1112",
+      "K1113",
+      "K1114"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-16T22:33:17+00:00",
+  "seal": "bfd67b29f2af9faa5c1acbd79bb074a1d59cc3186fd4dbea191696ff77a81f14"
+}

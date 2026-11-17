@@ -1,0 +1,328 @@
+{
+  "turn": "T000189",
+  "session": "S0003",
+  "base_revision": 182,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 775
+  },
+  "player_input": "Deixar a rainha resolver a Redbat, chamando a Vivienne se precisar; ir à Ala do Herdeiro e esperar o mundo girar um pouco, para ver quem deve iniciativa ao Don",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deixa a Redbat com a rainha, que pode chamar a Vivienne, volta à Ala do Herdeiro e espera a tarde passar; quem devia procurá-lo procura"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Passagem de tempo sem teste. Vencidas desde antes do sul, a iniciativa da Vivienne (ser a primeira a ouvir do sul) e a da Nora (desta vez quem chama é ela) chegam nesta tarde; a rainha manda a Berta buscar a Vivienne.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Diz ao filho que vá; se precisar da Vivienne, manda a Berta. Depois que ele sai, manda a Berta buscá-la na Ala do Herdeiro.",
+      "uses_knowledge": [
+        "K1127"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho deixou a Redbat na mão dela; ela quer ouvir a Vivienne sobre a casa",
+        "intentions": [
+          "ouvir da Vivienne quem na Redbat não é a Cassandra",
+          "segurar a corte até a coroação"
+        ],
+        "last_appearance_turn": "T000189"
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe o príncipe na porta da ala e diz o que é dela dizer: ninguém veio enquanto ele esteve fora, e a copa já fala do dragão no pátio. Abre ela mesma o primeiro botão da gola enquanto fala e diz baixo, na cara dele, que quer a porta do quarto trancada com os dois dentro esta noite.",
+      "uses_knowledge": [
+        "K1042"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele voltou em um dia; a ala está em ordem",
+        "last_appearance_turn": "T000189"
+      }
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Vem ao gabinete antes de qualquer outra, sem ser chamada, senta no braço da poltrona dele e pede a história do sul. Quando a Berta a chama à rainha, vai sem discutir e diz na porta que volta à noite para ouvir o resto.",
+      "uses_knowledge": [
+        "K0982"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "foi a primeira a chegar, e a rainha a tirou dali; volta à noite",
+        "intentions": [
+          "voltar à noite para ouvir o sul",
+          "a cama dele, sincera"
+        ],
+        "last_appearance_turn": "T000189",
+        "next_initiative": {
+          "day": 162012
+        }
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Chega à Ala do Herdeiro com o recado da rainha e leva a Vivienne; antes de sair, olha o príncipe uma vez, de olhos baixos, com a gola aberta, e fica um instante a mais na porta, como quem espera uma ordem que não vem.",
+      "uses_knowledge": [
+        "K1129"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "cumpriu a ordem da rainha; o príncipe ficou",
+        "last_appearance_turn": "T000189"
+      }
+    },
+    {
+      "npc": "npc_nora",
+      "decision": "Desta vez é ela quem chama: vem ao gabinete, diz que a água está quente e que ele está sujo de pátio e de dragão, leva-o aos banhos, fecha a porta por dentro, tira o vestido na frente dele e entra na água primeiro, rindo, para que ele a veja.",
+      "uses_knowledge": [
+        "K0621"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desta vez quem chamou foi ela; está na água e ele na porta",
+        "intentions": [
+          "o príncipe na água com ela",
+          "não perder a vez para as outras"
+        ],
+        "last_appearance_turn": "T000189",
+        "next_initiative": {
+          "day": 162013
+        }
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Espera nos banhos com os óleos e a toalha aquecida, de camisa de linho; quando ele entra, olha-o sem pressa e diz, grave e baixo, que a água é dela também, e que esperou por ele.",
+      "uses_knowledge": [
+        "K0622"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele voltou aos banhos; ela não espera ser a última vez",
+        "last_appearance_turn": "T000189",
+        "next_initiative": {
+          "day": 162013
+        }
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "travel: 0.01 dia(s) do mundo em 0.0 h de corrida a 50× (rules/travel.json#pc_speed)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "location",
+      "value": "loc_ala_rainha",
+      "reason": "a rainha a chamou pela Berta"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_vivienne_redbat",
+        "bond": 0,
+        "attitude": "neutral",
+        "wants": "ouvir dela quem na Redbat não é a Cassandra"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o Don diz à mãe que deixa a Redbat com ela, que chame a Vivienne se precisar, e que ele tem coisas a fazer. A rainha diz que vá, e que, se precisar da moça, manda a Berta.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "O Don volta à Ala do Herdeiro no começo da tarde; a Mila o recebe na porta e diz que ninguém veio enquanto ele esteve fora, e que a copa já fala do dragão no pátio.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Vivienne vem ao gabinete do Don antes de qualquer outra, sem ser chamada, para ser a primeira a ouvir como foi o sul; senta no braço da poltrona dele e pede a história. Pouco depois a Berta chega da ala da rainha: a rainha chama a Vivienne. A Vivienne vai, e diz que volta à noite para ouvir o resto.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No meio da tarde, a Nora vem ao gabinete do Don com as mangas arregaçadas: a água dos banhos da ala já está quente, ele tem pó de pátio e sangue preto de dragão na roupa, e desta vez quem chama é ela. Leva-o aos banhos, onde a Flora espera com os óleos e a camisa de linho; a Nora fecha a porta por dentro, tira o vestido e o avental na frente dele e entra na água primeiro.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 206
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila",
+      "npc_nora",
+      "npc_flora"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Deixar a Nora tirar a roupa dele ali, na frente das duas, e entrar na tina com ela.",
+      "Mandar a Flora tirar a camisa de linho antes que ele entre: — A água é sua também, Flora. Então entre nela comigo.",
+      "Sentar na borda da tina, ainda vestido, e mandar que as duas o lavem como quiserem, a Nora na frente e a Flora atrás.",
+      "Rir da Nora, dizer que hoje quem manda no banho é ela, e entrar na água sem pressa, deixando que ela decida o resto."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO Don se levanta da cadeira.\n\n— Vou deixar a senhora resolver, mãe. Se precisar, chame a Vivienne. Eu tenho coisas a fazer.\n\nA rainha não discute.\n\n— Vá. Se eu precisar da moça, mando a Berta.\n\nA Anna o segue com os olhos até a porta, sem sair do banco baixo. A Lena já voltou às listas.\n\nA porta da Ala do Herdeiro está aberta quando ele chega, e a Mila está nela, como se soubesse a hora. Trança negra, a gola branca engomada aberta um botão abaixo do que a casa manda.\n\n— Ninguém veio enquanto o senhor esteve fora. — A voz é exata, de governanta. — A copa já fala do dragão no pátio. Dizem que a cabeça é maior que a porta das cozinhas.\n\nDepois abre mais um botão com dois dedos, sem baixar os olhos verde-escuros, e diz baixo, só para ele:\n\n— E esta noite eu quero a porta do seu quarto trancada, com nós dois do lado de dentro.\n\nEla dá um passo para o lado e o deixa entrar.\n\nO gabinete está como ele deixou. A tarde entra pela janela em faixas compridas de poeira dourada. O Don senta, e o mundo gira.\n\nNão demora. A primeira a vir é a Vivienne, sem ser chamada, de seda verde-escura e com o cabelo ruivo solto até a cintura. Não bate na porta: encosta no batente, ri rouca e já está sentada no braço da poltrona dele antes que ele diga entre. A fenda da saia se abre até o meio da coxa e ela não a fecha.\n\n— Eu quero ser a primeira — diz. — A primeira a ouvir como foi o sul. Antes da copa, antes da rainha, antes de qualquer uma. — Inclina-se para ele, e o decote fundo mostra o que a seda fina não esconde. — Conta. Do começo.\n\nOs passos de alguém no corredor chegam antes da história. É a Berta, de lã cinza-escura, que para na porta do gabinete, com as mãos juntas na frente do avental.\n\n— A rainha chama a Vivienne. Agora.\n\nA Vivienne não discute. Levanta do braço da poltrona e alisa a seda no quadril. Na porta, vira-se, com o carmim da boca num meio sorriso.\n\n— Eu volto à noite, para ouvir o resto. Inteiro.\n\nA Berta olha o príncipe uma vez, de olhos baixos e com a gola aberta, e fica um instante a mais na porta, como quem espera uma ordem que não vem. Depois as duas somem pelo corredor.\n\nO sino da tarde ainda não bateu quando a Nora aparece. Vem de mangas arregaçadas até os cotovelos, a touca branca torta e as bochechas vermelhas do vapor. Não pede licença para entrar.\n\n— Meu príncipe! — A voz enche o gabinete. — A água está quente. O senhor tem pó de pátio até nas orelhas e sangue preto de dragão na barra da roupa, e da última vez eu disse: quem chama agora sou eu. — Ela ri alto. — Estou chamando.\n\nEla o leva pelo corredor de serviço até os banhos da ala. O vapor sai pela porta antes de ela abri-la. A tina de cobre fumega no meio do ladrilho, e ao lado dela a Flora espera, de pé, com os frascos de óleo enfileirados no banco de pedra e a toalha dobrada sobre o braço. Está só com a camisa de linho fina dos banhos, que o vapor já começou a colar nos ombros.\n\nOs olhos cinza-azulados da Flora encontram os dele e não desviam.\n\n— A água é minha também — diz, grave e baixo. A voz falha no meio. — Eu esperei pelo senhor.\n\nAtrás dele, a Nora fecha a porta e passa a tranca por dentro. O estalo do ferro ecoa no ladrilho.\n\nEla não vai para o canto. Fica de frente para ele, no meio da luz que entra pela janela alta, e desamarra o avental sem pressa. Depois desabotoa o vestido azul-claro de cima a baixo, um botão de cada vez, rindo baixo da cara dele, e deixa o algodão cair aos pés junto com os tamancos.\n\nO corpo largo de aldeia fica todo à vista: os braços cheios e o colo corados do sol, e o resto mais branco, onde o vestido cobria. Os seios são grandes e pesados para o corpo dela, cheios e baixos, de base larga. Soltos do decote, caem um pouco pelo próprio peso e se abrem para os lados quando ela respira. As aréolas são largas, castanho-rosadas, de borda irregular, e os mamilos são grossos e curtos, de tipo estufado, num montinho macio. O vapor os encontra e eles endurecem: a aréola franze em volta e o bico se ergue firme e castanho-escuro. Ela prende o fôlego e ri. O ventre é macio e redondo, e embaixo dele os pelos castanho-acobreados são cheios e sem aparar.\n\nA Nora se inclina de propósito para tirar a touca, para que ele veja os seios descerem e balançarem. Depois sobe na borda da tina e entra na água primeiro, até a cintura, com o cabelo acobreado se soltando do coque na nuca.\n\n— Olha para mim, meu príncipe — diz, alto e contente. — E a Flora também está olhando.\n\nA Flora não desviou os olhos dele nem um momento.\n\n1. Deixar a Nora tirar a roupa dele ali, na frente das duas, e entrar na tina com ela.\n2. Mandar a Flora tirar a camisa de linho antes que ele entre: — A água é sua também, Flora. Então entre nela comigo.\n3. Sentar na borda da tina, ainda vestido, e mandar que as duas o lavem como quiserem, a Nora na frente e a Flora atrás.\n4. Rir da Nora, dizer que hoje quem manda no banho é ela, e entrar na água sem pressa, deixando que ela decida o resto.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "npc_nora"
+  ],
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_cassandra_redbat age fora de cena — lance: avança o próprio plano: Gustav no trono (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Vivienne Redbat (npc_vivienne_redbat), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vivienne_redbat) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age fora de cena — lance: avança o próprio plano: O irmão desonrado ou morto antes da coroação (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Vivienne Redbat (npc_vivienne_redbat), ligado pela fac_casa_redbat: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_vivienne_redbat) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Príncipe Gustav Asura (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 1",
+      "🌑 Mundo limpo: crime ('present') não aparece há 45 cenas narradas — quem a carrega: ninguém no estado; cânone char_bagurahagura «Rei Demônio que governa Kurasuma, a cidade de intercâmbio com a Raça do Mar; todo contrabando marítimo do Demônio passa pelo humor dele.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o batedor de carteira da feira; o ladrão de cavalos? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 183,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 981,
+    "label": "K450 Primavera 12, 16:21"
+  },
+  "assigned": {
+    "events": [
+      "E000307",
+      "E000308",
+      "E000309",
+      "E000310"
+    ],
+    "knowledge": [
+      "K1130",
+      "K1131",
+      "K1132",
+      "K1133",
+      "K1134",
+      "K1135",
+      "K1136",
+      "K1137",
+      "K1138",
+      "K1139",
+      "K1140",
+      "K1141",
+      "K1142",
+      "K1143"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T02:22:26+00:00",
+  "seal": "58bdd7c7270adb8cc01a12dcb7094569b29855773aac02df665306b3cdff3371"
+}

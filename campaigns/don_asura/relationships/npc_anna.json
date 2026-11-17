@@ -35,6 +35,12 @@
           "why": "fica: não houve contato novo com ela desde a sala do dia 8"
         }
       ]
+    },
+    {
+      "to": "npc_lena_bluewolf",
+      "bond": 2,
+      "attitude": "friendly",
+      "wants": "estar na coluna da Lena, com o nome dela na porta do príncipe"
     }
   ]
 }

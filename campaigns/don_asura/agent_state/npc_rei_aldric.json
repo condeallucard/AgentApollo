@@ -18,31 +18,73 @@
       "text": "Conter a Cassandra e o Gustav antes que a Igreja de Milis seja posta para julgar a Voz, e com ela a Coroa",
       "priority": 4,
       "status": "active"
+    },
+    {
+      "id": "G4",
+      "text": "Que o Gustav retire o pedido de ser ouvido diante das casas, ou que, se insistir, as casas ouçam a prova, não a queixa",
+      "priority": 4,
+      "status": "active"
     }
   ],
-  "plan": null,
-  "intentions": [
-    "o Lorde Bruno no almoço e na tarde, longe da Consorte",
-    "a passagem da Coroa, com as contas na chancelaria e os livros abertos",
-    "a cadeira do Gustav vazia sem explicação",
-    "a carta à corte do Rei Dragão: o herdeiro de Asura vai ao King Dragon"
-  ],
-  "mood": "satisfeito por dentro: o herdeiro achou o homem da Redbat à mesa sem derramar nada, e a passagem ficou com a Coroa",
-  "trajectory": {
-    "procura": "atar o herdeiro à Coroa à vista da corte e da Igreja",
-    "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
-    "oferece": "a lei da Coroa sobre o que é do herdeiro (o édito), a cadeira à direita e a gaveta do sinete"
+  "plan": {
+    "goal": "G4",
+    "steps": [
+      {
+        "text": "a criada interrogada antes do conselho",
+        "status": "done"
+      },
+      {
+        "text": "o conselho com o herdeiro à direita, sem explicar a cadeira vazia; o édito e o sinete da Mão Direita lidos diante das casas",
+        "status": "done"
+      },
+      {
+        "text": "a audiência do Gustav no gabinete, com o bispo e o herdeiro",
+        "status": "pending"
+      },
+      {
+        "text": "conforme a escolha do Gustav, a carta e a gaveta continuam corda, ou ele julga diante das casas com a prova inteira",
+        "status": "pending"
+      }
+    ],
+    "current_step": 2
   },
-  "last_appearance_turn": "T000155",
-  "wants_checked": 162010,
+  "intentions": [
+    "a bandeja da Consorte pela copa da Coroa, por mão diferente a cada dia, e cada palavra dela anotada",
+    "ouvir o Gustav hoje, de portas fechadas, com o bispo e o herdeiro, e pôr diante dele a escolha: portas fechadas ou as casas com o padre e o Kurt",
+    "a confissão do Otto escrita e guardada, nunca repetida diante da corte sem a palavra dele",
+    "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência"
+  ],
+  "mood": "frio e decidido; deu ao filho a mão da Coroa diante das casas e agora mede o que ela sela primeiro",
+  "trajectory": {
+    "procura": "ver o que o sinete do herdeiro sela primeiro, e pôr diante do Gustav a escolha com o bispo e o herdeiro presentes",
+    "evita": "tornar a traição pública ou derramar sangue Redbat antes da hora",
+    "oferece": "o gabinete, a audiência do Gustav e a gaveta do sinete"
+  },
+  "last_appearance_turn": "T000195",
+  "wants_checked": 162012,
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000159",
-    "decision": "Responde por escrito, sem sair da tarde com o Bruno: já sabia pela carta do embaixador; que o herdeiro vá como príncipe de Asura, e ele escreve hoje à corte do Rei Dragão que o herdeiro vai: o feito fica com a Coroa à vista de outro reino",
+    "turn": "T000195",
+    "decision": "Abre o conselho com o herdeiro à direita e diz uma linha só da cadeira vazia do Gustav: vazia porque ele quis, e quem quiser saber pergunta a ele. Põe o King Dragon na pauta: o milhão pagou o couro, não o feito; manda o secretário ler o Édito da Mão Direita, empurra pela mesa o sinete gêmeo do dele, diz que não há preço nem pedido, manda o arauto ler o édito nos pátios ao sino, e passa a palavra ao herdeiro diante das casas, esperando",
     "uses_knowledge": [
-      "K0956"
+      "K1096",
+      "K1100",
+      "K0628",
+      "K0631",
+      "K0689",
+      "K0672",
+      "K0874",
+      "K0884",
+      "K0891",
+      "K0855",
+      "K0798",
+      "K1159",
+      "K1184",
+      "K0154",
+      "K0137",
+      "K0001"
     ]
   },
   "static_decisions": 0,

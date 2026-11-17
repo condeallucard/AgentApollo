@@ -4,7 +4,7 @@
     {
       "to": "pc_don",
       "bond": 3,
-      "attitude": "friendly",
+      "attitude": "devoted",
       "romance": false,
       "wants": "Ser a conselheira dele, e que ele leia as listas",
       "wound": "",
@@ -23,6 +23,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ele leu as listas antes de falar, o que ela admira, mas já a tinha amistosa; sobe no vínculo se a ouvir de novo"
+        },
+        {
+          "turn": "T000191",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "devoted",
+          "why": "sentou e leu as listas coluna por coluna, e deu a ela o voto da Purplebull e a escolha da Vivienne: a conselheira foi ouvida"
         }
       ]
     },
@@ -55,6 +62,12 @@
       "wound": "",
       "last_scene": null,
       "history": []
+    },
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "que a Redbat perca os votos que a Cassandra comprou"
     }
   ]
 }

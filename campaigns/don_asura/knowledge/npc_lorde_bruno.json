@@ -61,6 +61,72 @@
         "day": 162010,
         "turn": "T000155"
       }
+    },
+    {
+      "belief": "No conselho da manhã do dia 13, com o herdeiro à direita, o rei diz que a cadeira do Príncipe Gustav está vazia porque ele quis, e que quem quiser saber por quê pergunta ao rei. Não fala da carta nem da prova.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000328",
+      "confidence": "high",
+      "id": "K1198",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "o rei deu ao herdeiro o sinete gêmeo do dele e o veto no conselho, pelo King Dragon",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000329",
+      "confidence": "high",
+      "id": "K1202",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
+    },
+    {
+      "belief": "Depois da leitura, o Darius Purplebull inclina a cabeça para o herdeiro e diz que a chancelaria cumpre o que o sinete de Sua Alteza selar; o Lorde Bruno diz que é sábia decisão, com a voz afinando, e olha a cadeira vazia do Gustav. O rei passa a palavra ao herdeiro diante das casas e espera.",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno"
+      ],
+      "source": "witnessed",
+      "event": "E000330",
+      "confidence": "high",
+      "id": "K1206",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162012,
+        "turn": "T000195"
+      }
     }
   ]
 }

@@ -1,0 +1,287 @@
+{
+  "turn": "T000190",
+  "session": "S0003",
+  "base_revision": 183,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162011,
+    "minute": 981
+  },
+  "player_input": "Deixar a Nora tirar a roupa dele e entrar na tina; mandar a Flora tirar a camisa e entrar também; deixar as duas à vontade para ter iniciativa",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_nora",
+      "npc_flora"
+    ],
+    "summary": "Nos banhos da Ala do Herdeiro, a Nora tira a roupa do Don e ele entra na tina com ela; ele manda a Flora tirar a camisa e entrar também, e deixa as duas à vontade para ter a iniciativa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_cassandra_redbat",
+      "purpose": "o recado da Cassandra chega à Vivienne sem o guarda saber",
+      "attribute": "CAR",
+      "dc": 13,
+      "dc_basis": "CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "enganacao",
+      "formula": "1d20+7",
+      "mode": "normal",
+      "dice": [
+        5
+      ],
+      "kept": 5,
+      "modifier": 7,
+      "total": 12,
+      "margin": -1,
+      "degree": "failure",
+      "source": "engine",
+      "log_id": "D000114",
+      "provenance": "Enganação → CAR (rules/checks.json#skills) · CAR 17 → mod +3 (ficha npc_cassandra_redbat) · ofício elite_mortal +4 (ficha npc_cassandra_redbat; rules/checks.json#forms.social_vs_sheet) · CD 13 = passiva de quem resiste: profissional 13 (rules/checks.json#forms)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Cena íntima entre adultos, sem teste. As duas tomam a iniciativa, e o beat para no limiar do ato. Fora de cena, venceram três iniciativas: o recado falado da Cassandra à Vivienne falha (enganação 12 contra a passiva 13 do guarda da Coroa), o Gustav escreve ao pai e o padre Otto pede ao bispo para repetir a confissão diante da corte.",
+  "npc_decisions": [
+    {
+      "npc": "npc_nora",
+      "decision": "Tira a roupa dele peça por peça, rindo, na frente da Flora, e o puxa para a água; lava-o com as mãos e com o corpo, encosta os seios no peito dele, beija-o primeiro e quer que a Flora veja. Quando a Flora sobe no colo dele, ri e deixa: a vez é dela também.",
+      "uses_knowledge": [
+        "K1142"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "chamou, despiu e beijou primeiro; deu a vez à Flora rindo, sem ciúme",
+        "intentions": [
+          "a vez dela depois da Flora",
+          "o príncipe no banho de novo amanhã"
+        ],
+        "last_appearance_turn": "T000190"
+      }
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Tira a camisa quando ele manda, sem se cobrir, e entra; unta os ombros dele por trás, demora as mãos, diz grave e baixo que o quer nela antes da Nora, e sobe no colo dele na água, olhando para ele.",
+      "uses_knowledge": [
+        "K1143"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "pediu primeiro e subiu no colo dele; não é a última vez",
+        "intentions": [
+          "ser desejada de novo",
+          "não ser a última vez"
+        ],
+        "last_appearance_turn": "T000190"
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Manda à Vivienne um recado falado pela criada do chá, sem carta que o secretário leia: a tia não esquece. A criada é parada pelo guarda, e o recado não chega.",
+      "uses_knowledge": [
+        "K0802"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o recado à sobrinha parou no guarda; o rei vai saber que ela tentou",
+        "intentions": [
+          "uma mão de fora do palácio que não passe pela porta",
+          "a sobrinha de volta à casa ou calada"
+        ],
+        "last_appearance_turn": "T000148"
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Escreve ao pai, em carta aberta, pedindo para ser ouvido diante das casas da corte, e não a portas fechadas: quer a sala cheia, onde a palavra do irmão pese menos.",
+      "uses_knowledge": [
+        "K0871"
+      ],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a carta foi aberta de propósito: quer a corte olhando",
+        "intentions": [
+          "ser ouvido diante das casas",
+          "a cadeira do conselho de volta antes do verão"
+        ],
+        "last_appearance_turn": "T000108"
+      }
+    },
+    {
+      "npc": "npc_padre_otto",
+      "decision": "Pede audiência ao bispo e oferece repetir a confissão diante da corte, contra o Gustav, em troca de voltar ao altar do Portão Velho.",
+      "uses_knowledge": [
+        "K0805"
+      ],
+      "perceived": [
+        "@3"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ofereceu ao bispo a única coisa que tem: a boca dele diante da corte",
+        "intentions": [
+          "o altar do Portão Velho de volta",
+          "longe do Príncipe Gustav"
+        ],
+        "last_appearance_turn": "T000146"
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos banhos trancados da Ala do Herdeiro, a Nora tira a roupa do Don peça por peça, na frente da Flora, e o puxa para a tina de cobre. Ele manda a Flora tirar a camisa de linho e entrar também; ela tira e entra. Ele deixa as duas à vontade. A Nora o lava com as mãos e o corpo e o beija primeiro; a Flora unta os ombros dele por trás, diz baixo que o quer nela antes da Nora e sobe no colo dele na água. A Nora ri e deixa.",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_nora",
+        "npc_flora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala da Consorte, com o guarda da Coroa na porta, a Cassandra Redbat manda pela criada da bandeja do chá da tarde um recado falado à sobrinha Vivienne, sem carta. A criada demora na porta e o guarda a para e pergunta; ela não diz nada, mas o guarda anota para o secretário do rei que a Consorte tentou mandar palavra à Vivienne.",
+      "witnesses": [],
+      "actors": [
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na ala do Príncipe Gustav, confinado, ele pede papel ao guarda e escreve ao pai uma carta aberta, que passa pelo secretário: pede para ser ouvido diante das casas da corte, e não a portas fechadas.",
+      "witnesses": [],
+      "actors": [
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No bispado de Ars, preso com guarda da Coroa na porta, o padre Otto pede audiência ao bispo Anselm e oferece repetir a confissão diante da corte, contra o Príncipe Gustav, se puder voltar ao altar do Portão Velho.",
+      "witnesses": [],
+      "actors": [
+        "npc_padre_otto",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Segurar a Flora pela cintura e deixar que ela desça, no ritmo dela, olhando nos olhos dela.",
+      "Puxar a Nora pela nuca e beijá-la enquanto a Flora se acomoda no colo dele, as duas ao mesmo tempo.",
+      "Dizer à Flora, baixo, que ela pediu primeiro, e que vai ter o que pediu; e à Nora, que espere a vez olhando."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 12 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA Nora não espera que ele se mexa. Sai da tina pingando, com a água escorrendo pelo ventre macio e redondo e pelas coxas largas, a pele corada só nos braços e no colo e branca no resto, os pelos castanho-acobreados cheios e escuros de água, e vem até ele descalça no ladrilho molhado.\n\n— Deixa comigo, meu príncipe.\n\nComeça pela gola. Os dedos grossos de quem esfrega lençol desatam os cordões um por um e puxam a camisa por cima da cabeça dele, e ela ri quando o cabelo negro e liso cai de novo até o fim das costas. Passa a palma aberta no peito dele, no músculo seco de espadachim, sem uma marca, e desce até o ventre definido. Ajoelha no ladrilho para soltar as botas e depois as calças, com o pó de pátio e o sangue preto de dragão na barra, e as joga para o canto sem olhar onde caem.\n\nQuando ele fica nu na frente dela, a Nora ergue os olhos castanhos e ri alto, contente.\n\n— Flora. — Ela vira a cabeça para trás, sem se levantar. — Olha só para ele.\n\nA Flora está olhando desde a porta. Não disfarça.\n\nO Don olha para ela por cima da cabeça da Nora.\n\n— A água é sua também, Flora. Então entre nela comigo.\n\nEla não pede que ele vire o rosto. Leva as mãos à barra da camisa de linho e a tira de uma vez, por cima da cabeça, e fica com ela pendurada na mão, sem se cobrir com ela.\n\nNa luz branca da janela alta ela é toda comprida: os ombros retos e sardentos, o tronco estreito onde quase não há cintura. O peito, livre do linho, cai pesado e longo pela frente dela, muito maior do que um corpo tão magro parece poder carregar, e se abre para os lados quando ela respira fundo. Debaixo da pele clara e fina do colo correm veias azuis, e o vapor marca as rugas leves do pescoço. As aréolas largas quase se confundem com a pele em volta, e no centro delas os bicos compridos e claros já estão duros do vapor. Mais embaixo, o ventre cede um pouco sob o umbigo, e o louro-escuro do sexo tem os mesmos fios de prata do coque.\n\nEla larga a camisa no banco de pedra, ao lado dos óleos, e entra na tina sem tirar os olhos dele.\n\nA Nora puxa o príncipe pela mão e entra atrás. A água quente sobe até o peito dele quando ele senta, e o cobre da tina estala com o peso dos três.\n\nEle não manda mais nada. Deixa as duas.\n\nA Nora é a primeira. Pega a esponja, desiste dela no meio do caminho e o lava com as mãos: o pescoço, os ombros, o peito, a nuca debaixo do cabelo molhado. Depois o lava com o corpo, encostando nele os seios grandes e pesados, que se abrem contra o peito dele e escorregam na água a cada vez que ela se mexe. O bico estufado de cada um roça na pele dele, e ela prende o fôlego e ri de novo. Então segura o rosto dele com as duas mãos molhadas e o beija, na boca, primeiro, sem perguntar.\n\n— Isso é por ter ido ao sul sem tomar banho — diz contra a boca dele. — E isso é por ter voltado.\n\nE beija de novo.\n\nPor trás dele, a Flora destampou um frasco de óleo. O cheiro de amêndoa sobe com o vapor. As mãos dela pousam nos ombros dele, compridas e firmes, e demoram: descem pelas costas, pelo músculo, voltam, sobem até a nuca. Ela não tem pressa nenhuma de terminar. O peito dela encosta nas costas dele quando se inclina, pesado e quente sob a água.\n\nA boca dela chega ao ouvido dele.\n\n— Eu quero o senhor em mim — diz, grave e baixa, e a voz falha no meio. — Antes da Nora.\n\nA Nora ouve. Afasta o rosto do dele um palmo, olha a Flora por cima do ombro do príncipe e ri, sem um grama de ciúme.\n\n— Pediu primeiro, leva primeiro. — Ela recua para a borda da tina e se encosta no cobre, com os braços abertos na borda e os seios fora d'água. — Eu fico olhando.\n\nA Flora dá a volta pela água. Para na frente dele, de pé, com a água pela cintura, os olhos cinza-azulados nos dele, e não pede licença. Põe uma mão no ombro dele, depois a outra, e sobe no colo dele, com um joelho de cada lado do quadril, até o corpo comprido e magro ficar inteiro na frente dele e o peito pesado encostado no rosto dele.\n\nO corpo dele já respondeu às duas, e ela sente. Prende o fôlego, firma as mãos nos ombros dele e para ali, a um fio, sem descer, olhando-o de perto, esperando que ele a olhe com a fome que ela quer ver.\n\nNa borda, a Nora não pisca.\n\nLonge dos banhos, o palácio também se mexe.\n\nNa galeria da Consorte, a criada que leva a bandeja do chá da tarde demora na porta mais do que uma bandeja pede. O guarda da Coroa a segura pelo braço antes que ela saia e pergunta para quem é o recado que a Consorte deu de boca. A moça não diz nada. O guarda não precisa que ela diga: escreve no papel do secretário do rei que a Consorte Cassandra tentou mandar palavra à sobrinha.\n\n🎲 CAR 1d20+7 = [5]+7 = 12 vs CD 13 → FALHA (margem -1)\n⚙️ Enganação → CAR 17, +3 · ofício elite_mortal +4 · CD 13 = passiva do guarda da Coroa (profissional)\n\nDuas portas adiante, o Príncipe Gustav pede papel ao guarda e escreve ao pai uma carta aberta, de propósito, para o secretário ler: quer ser ouvido diante das casas da corte, e não a portas fechadas.\n\nE no bispado, do outro lado de Ars, o padre Otto pede audiência ao bispo Anselm e oferece a única coisa que ainda tem: repetir a confissão diante da corte, contra o Gustav, se puder voltar ao altar do Portão Velho.\n\n1. Segurar a Flora pela cintura e deixar que ela desça, no ritmo dela, olhando nos olhos dela.\n2. Puxar a Nora pela nuca e beijá-la enquanto a Flora se acomoda no colo dele, as duas ao mesmo tempo.\n3. Dizer à Flora, baixo, que ela pediu primeiro, e que vai ter o que pediu; e à Nora, que espere a vez olhando.\n4. Outra ação (descreva)",
+  "content_participants": [
+    "npc_nora",
+    "npc_flora"
+  ],
+  "at_threshold": true,
+  "world_tick": {
+    "from_day": 162011,
+    "to_day": 162011,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 21 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 184,
+  "clock_after": {
+    "absolute_day": 162011,
+    "minute": 1006,
+    "label": "K450 Primavera 12, 16:46"
+  },
+  "assigned": {
+    "events": [
+      "E000311",
+      "E000312",
+      "E000313",
+      "E000314"
+    ],
+    "knowledge": [
+      "K1144",
+      "K1145",
+      "K1146",
+      "K1147",
+      "K1148",
+      "K1149",
+      "K1150"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T03:02:44+00:00",
+  "seal": "bcc27acfd617be5f5a9c3ae3e45cde883e4f661c4212858a2e8f5aa90c257cf9"
+}

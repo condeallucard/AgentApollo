@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "a ala em ordem enquanto ele estiver no sul",
-    "a noite da volta do sul"
+    "a porta do quarto dele trancada com os dois dentro",
+    "o príncipe acordado de manhã, e ela já no quarto"
   ],
-  "mood": "a moça saiu na ordem, e o príncipe se veste pela mão dela para o sul",
+  "mood": "mandada por ele, com a ordem na boca; vai perguntar à Vivienne e esperar a volta dele com a resposta",
   "trajectory": {
     "procura": "o príncipe acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao príncipe; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162011,
+  "wants_checked": 162012,
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000174",
-    "decision": "Manda um lacaio da ala ao Pátio do Poço com o recado do príncipe ao Erik, na hora, e fica na porta da ala vendo ele ir para a ala da rainha.",
+    "turn": "T000195",
+    "decision": "Fecha a porta atrás do pajem, acerta a gola do gibão do príncipe para o conselho com as duas mãos e deixa o próprio botão da gola aberto, perto demais; diz baixinho que pergunta à moça e que conta tudo quando ele voltar, e que o quarto continua para quando ele quiser",
     "uses_knowledge": [
-      "K1038"
+      "K1188"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000174"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000195"
 }

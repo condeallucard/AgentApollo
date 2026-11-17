@@ -16,26 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "da próxima vez quem chama é ela",
-    "a água quente amanhã"
+    "a água quente amanhã",
+    "quem chama é ela"
   ],
-  "mood": "duas vezes e a Flora olhando; a próxima quem chama é ela",
+  "mood": "olhou, tomou a vez dela e o vestiu; amanhã quem chama é ela",
   "trajectory": {
     "procura": "o príncipe no banho: insistir que ele se lave, entrar junto, fechar a porta por dentro e se mostrar",
     "evita": "perder a vez para as outras",
     "oferece": "o banho, a roupa de cama e as fofocas da casa"
   },
-  "wants_checked": 162008,
+  "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000119",
-    "decision": "Chega a segunda, alta, e chama a Flora para a água, rindo; fica encostada na borda olhando, contente. Depois balança a chave no ar e diz que da próxima vez quem chama é ela e que a água vai estar quente; veste o príncipe com a touca torta.",
+    "turn": "T000191",
+    "decision": "Olha enquanto é a vez da Flora, como ele mandou, e depois toma a dela sem esperar ordem, rindo alto. Depois tira do baú roupa limpa, veste o príncipe com as próprias mãos e diz que a água fica quente para amanhã, e que quem chama é ela de novo.",
     "uses_knowledge": [
-      "K0614"
+      "K1142"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000119",
+  "last_appearance_turn": "T000191",
   "next_initiative": {
-    "day": 162003
+    "day": 162013
   }
 }

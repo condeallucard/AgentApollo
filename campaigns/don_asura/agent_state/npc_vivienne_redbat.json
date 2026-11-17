@@ -22,26 +22,27 @@
   ],
   "plan": null,
   "intentions": [
-    "ser a primeira a ouvir como foi o sul",
-    "a cama dele, sincera, quando ele voltar"
+    "ouvir o sul antes de qualquer uma",
+    "contar ao príncipe o que a rainha perguntou dela"
   ],
-  "mood": "mais uma noite que não foi a dela; ela conta e espera a volta",
+  "mood": "de volta à ala cedo, com a pergunta do príncipe respondida; quer que ele saiba que ela não volta ao anzol",
   "trajectory": {
     "procura": "o príncipe de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
-  "wants_checked": 162010,
+  "wants_checked": 162012,
   "next_initiative": {
-    "day": 162009
+    "day": 162012
   },
   "last_decision": {
-    "turn": "T000161",
-    "decision": "Sai com a Mila sem resistir, mas da porta diz, rindo rouca, que contou mais uma noite na conta dos dias",
+    "turn": "T000195",
+    "decision": "Volta cedo à Ala; à pergunta da Mila responde rindo e sem baixar a voz: que a tia quer de volta os ouvidos que tinha na ala ou a boca dela fechada, e que, na boca da tia, não esquecer quer dizer cobrar; que ela não dá nenhum dos dois, é da ala; e que se o príncipe quiser, ela diz isso à tia na cara",
     "uses_knowledge": [
-      "K0972"
+      "K1157",
+      "K0578"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000161"
+  "last_appearance_turn": "T000189"
 }

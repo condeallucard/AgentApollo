@@ -16,22 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "pedir perdão ao bispo",
-    "ficar longe do Príncipe Gustav"
+    "o altar do Portão Velho de volta",
+    "longe do Príncipe Gustav"
   ],
-  "mood": "preso no bispado, com guarda da Coroa na porta; vivo, e com medo de que isso mude",
+  "mood": "ofereceu ao bispo a única coisa que tem: a boca dele diante da corte",
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000147",
-    "decision": "Vai preso ao bispado sem resistir, pedindo perdão ao bispo na carruagem",
+    "turn": "T000190",
+    "decision": "Pede audiência ao bispo e oferece repetir a confissão diante da corte, contra o Gustav, em troca de voltar ao altar do Portão Velho.",
     "uses_knowledge": [
-      "K0765"
+      "K0805"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
   "last_appearance_turn": "T000146",
-  "wants_checked": 162009
+  "wants_checked": 162011
 }
