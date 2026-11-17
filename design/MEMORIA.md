@@ -37,6 +37,11 @@ o `PORTRAIT_COPY` recusando demais no primeiro turno com a Magda ou a Liesel.
 - DA-20261117-01 (fechado sem regra, 17/11): turno composto que joga a cena marcada inteira (don T000197, 7
   decisões). Se repetir em qualquer mesa: a cena marcada como parada do `gm_conduct.md` §7, troca de 0 byte.
   Lição: o achado aponta o sintoma (a balança); a causa era o pulo que passou da parada.
+- DA-20261117-02, 03 e 04 (leva 184, 17/11, o Designer e o Dev no mesmo chat): a ameaça ou o insulto de NPC fecha
+  o beat (`narration.md` §1)? Algum NPC repete o temor como trava (§7)? O 🔎 do recap leva o Mestre a um turno
+  `world.revisao` na retomada, e o 🌍 do `session review` sai no ⏳? Ruído: na dante, 15 NPCs numa linha e 17 sem
+  objetivo noutra. Se o Mestre pular a lista, a recusa fica para depois, com medida. O que a lista não mede (premissa
+  vencida, desejo, bolsa, teia da casa, a conduta contra a ficha) é a parte do Designer: medir nas revisões.
 
 - Auditoria AM-05 (12/11), nas mesas reais e não em piloto novo: com PC overpower e histórico longo, o
   NPC sustenta interesse próprio, resiste com fundamento e a consequência passa de uma cena a outra?
