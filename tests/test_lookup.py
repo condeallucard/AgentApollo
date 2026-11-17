@@ -109,7 +109,7 @@ class PointerTest(unittest.TestCase):
                             ("fala do PC", "policies/narration.md §6"), ("nome de NPC novo", "policies/narration.md §5"),
                             ("conhecer alguém", "policies/narration.md §5"),
                             ("sessão zero", ".agents/skills/rpg-start-campaign/SKILL.md"),
-                            ("limite do modelo", "AGENTS.md §13"), ("nêmesis", "policies/gm_conduct.md §3")):
+                            ("nêmesis", "policies/gm_conduct.md §3")):
             top = lookup.search(words, "mushoku_tensei")["index"]
             self.assertIn(want, top[0]["see"] if top else [], words)
 

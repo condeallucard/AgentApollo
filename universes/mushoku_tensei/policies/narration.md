@@ -56,10 +56,7 @@ pode reagir ao que não viu acontecer.
   atravessar o clímax (M12): o engine recusa com `BEAT_SKIPPED` o turno
   `intimidade`/`sexual` que avança mais que
   `rules/narration.json#scene_altitude.beat_max_minutes`.
-  - **Sem teto** (`content.md` §1.1): o ato roda em beats; o corte, se
-    escolhido, para no limiar (`at_threshold`) e o turno seguinte
-    (`act_cut`), o único que salta o tempo, uma vez por cena, começa no
-    **depois** (sem o limiar: `ACT_CUT_EARLY`; dois: `ACT_CUT_TWICE`).
+  - **Sem teto** (`content.md` §1.1): o ato roda em beats até o fim.
   - **Exceção, só a pedido:** se o jogador pedir a cena resolvida ("pula
     para a manhã", "faz direto"), grave as palavras dele em
     `skip_requested` e entregue a cena inteira.

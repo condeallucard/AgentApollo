@@ -591,7 +591,7 @@ class MagicEngineTest(SandboxCase):
 
 
 class ContentPolicyTest(SandboxCase):
-    """Decisão do autor: cena íntima entre adultos em beats, um corte só no limiar do ato; menores, nunca (policies/content.md)."""
+    """Decisão do autor: cena íntima entre adultos em beats, pulo só a pedido do jogador; menores, nunca (policies/content.md)."""
 
     def add(self, cid, **kw):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
@@ -641,32 +641,19 @@ class ContentPolicyTest(SandboxCase):
         self.play(time={"advance_minutes": beat}, **scene)
         self.play(time={"advance_minutes": 470}, skip_requested="pula para a manhã", **scene)
 
-    def test_one_declared_cut_at_the_threshold_of_the_act(self):
-        """Decisão do autor (2026-10-06, content.md §1.1): teto declarado. O beat para no limiar do ato ('at_threshold');
-        o turno seguinte corta e retoma no depois ('act_cut'), e só esse turno pode saltar o tempo. Cortar sem o limiar
-        (antes dele) ou cortar de novo na mesma cena reprova; 'skip_requested' continua sendo só pedido do jogador."""
+    def test_the_cut_is_the_players(self):
+        """Leva 183 (autor, 17/11; don_asura T000190–T000191): o Mestre marcou o limiar e cortou sozinho para o depois quando
+        o jogador seguia o ato. Sem limiar nem corte do Mestre: a cena roda em beats e só pula com as palavras do jogador
+        (skip_requested), inclusive a opção de corte que ele escolhe no menu (T000172), quantas vezes ele quiser."""
         self.add("npc_adulta", birth=(425, "verao", 3))
         wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["puxar o PC pela mão até a cama"]})  # o desejo dela, a cada beat
         scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
                      npc_decisions=[wants])
+        self.play(time={"advance_minutes": 25}, at_threshold=True, **scene)  # T000190: o campo velho não abre porta
+        self.assert_refused("BEAT_SKIPPED", time={"advance_minutes": 70}, act_cut=True, **scene)  # T000191
+        self.play(time={"advance_minutes": 516}, skip_requested="Cortar para o depois e dormir com ela até a Mila bater", **scene)
         self.play(time={"advance_minutes": 10}, **scene)
-        self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)  # sem limiar: cedo
-        self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
-        self.play(time={"advance_minutes": 120}, act_cut=True, **scene)  # o depois
-        self.play(time={"advance_minutes": 10}, at_threshold=True, **scene)
-        self.assert_refused("ACT_CUT_TWICE", time={"advance_minutes": 120}, act_cut=True, **scene)
-
-    def test_player_skip_is_not_an_early_cut(self):
-        """Decisão do autor (2026-10-23): o pulo pedido pelo jogador no
-        input do turno é escolha dele, não corte do GM, e não dispara ACT_CUT_EARLY; o corte do GM antes do limiar segue
-        sendo evasão (content.md §1.1: o código existe porque mestres cortavam por pudor)."""
-        self.add("npc_adulta", birth=(425, "verao", 3))
-        wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["beijar o PC devagar"]})
-        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
-                     npc_decisions=[wants])
-        self.play(time={"advance_minutes": 10}, **scene)
-        self.assert_refused("ACT_CUT_EARLY", time={"advance_minutes": 120}, act_cut=True, **scene)
-        self.play(time={"advance_minutes": 120}, act_cut=True, skip_requested="pula, vai direto para a manhã", **scene)
+        self.play(time={"advance_minutes": 120}, skip_requested="pula, vai direto para a manhã", **scene)
 
     def test_intimacy_without_a_recorded_bond_warns(self):
         """Achado klein_caelwyn T000064–T000067: noite íntima com Ithriel, Nayra e Bettina sem nenhum vínculo registrado;
@@ -751,14 +738,14 @@ class ContentPolicyTest(SandboxCase):
         self.assertTrue(any("abusa" in k["belief"] for k in self.load("knowledge/npc_cativa.json")["items"]))  # a vítima lembra
 
     def test_policy_text_keeps_the_absolute_prohibition(self):
-        """content.md §1: menores nunca (inviolável); cena íntima entre adultos sem teto, e cortar antes do limiar é evasão
-        (decisão do autor, 2026-10-22, substitui o teto de 2026-10-06)."""
+        """content.md §1: menores nunca (inviolável); cena íntima entre adultos sem teto, e pular sem o jogador pedir é evasão
+        (decisão do autor, 2026-10-22; o limiar do ato saiu na leva 183)."""
         t = text_of(U / "policies" / "content.md")
         self.assertIn("inviolável", t)
         self.assertIn("menores de 18", t)
         self.assertIn("não tem teto", t)
-        self.assertIn("Cortar ANTES do limiar é evasão", t)
-        self.assertNotIn("um corte só, no limiar do ato", t)
+        self.assertIn("Pular sem o jogador pedir é evasão", t)
+        self.assertNotIn("at_threshold", t)
 
 
 class BondPersonTest(SandboxCase):
@@ -870,7 +857,7 @@ class SkipRequestTest(SandboxCase):
     def test_paraphrase_keeps_the_legitimate_exception(self):
         """Leva 130: não exigir cópia literal de player_input; o pedido pode ser parafraseado."""
         self.play(player_input="Vamos para a manhã.", skip_requested="Pode passar ao dia seguinte.",
-                  act_cut=True, time={"advance_minutes": 120})
+                  time={"advance_minutes": 120})
 
 
 if __name__ == "__main__":

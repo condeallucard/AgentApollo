@@ -14,11 +14,10 @@
      desejo, a conversa, a decisão, o beijo, o toque, o despir e o corpo
      adulto descrito com concretude, inclusive seios, aréolas e mamilos, e a
      descrição íntima de como é cada pessoa (`profile.intimate`).
-   - **O ato** é cena como o resto: em beats, o jogador conduz. Cortar no
-     limiar (`at_threshold`) e retomar no **depois** (`act_cut`) é escolha,
-     não obrigação; o depois também roda em beats.
-   - Cortar ANTES do limiar é evasão (M12; `ACT_CUT_EARLY`). O pulo que o
-     jogador pede (`skip_requested`) é escolha dele, não corte do GM.
+   - **O ato** é cena como o resto: em beats, até o fim, o jogador conduz.
+     O pulo é só dele (`skip_requested`, as palavras dele, também a opção
+     de corte que ele escolhe no menu). Pular sem o jogador pedir é evasão
+     (M12; `BEAT_SKIPPED`).
 2. **Romance, sensualidade e sexo somente entre adultos (inviolável).**
    Personagens menores de 18 anos, ou com corpo fisicamente
    infantil/adolescente, **nunca** participam de conteúdo romântico,

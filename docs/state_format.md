@@ -901,10 +901,7 @@ Turno `intimidade`/`sexual` avança no máximo
 `rules/narration.json#scene_altitude.beat_max_minutes` (`BEAT_SKIPPED`);
 `skip_requested` (texto não vazio com as palavras do jogador pedindo para pular;
 outro tipo ou texto vazio recusa: `SKIP_REQUEST_TEXT`; paráfrase é aceita) libera a cena
-inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; o corte
-é escolha: `at_threshold: true` no beat que para no limiar do ato; `act_cut: true` no turno seguinte, que corta
-e retoma no depois — só ele salta o tempo, uma vez por cena (`ACT_CUT_EARLY`,
-`ACT_CUT_TWICE`); com `skip_requested`, o pulo é do jogador e não é corte cedo.
+inteira num turno. Sem teto (`policies/content.md` §1.1): o ato roda em beats; o pulo é só do jogador.
 `theme_skip` (`{"<tema>": "<motivo>"}`): o tema `present` não cabe nesta cena; adia o 🌑 Mundo limpo
 `clean_world.skip_rearm` cenas (não zera) e só vale num turno de cena, com alguém no estado que carregue o tema
 (`THEME_SKIP_NO_SCENE`; `THEME_SKIP_NO_CARRIER` quando o cânone da região o tem; `rules/narration.json#clean_world`).

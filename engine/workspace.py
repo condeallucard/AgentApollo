@@ -51,4 +51,4 @@ def dirty_warning(c: Campaign) -> dict | None:
     shown = ", ".join(changed[:5]) + (f" (+{len(changed) - 5})" if len(changed) > 5 else "")
     return {"code": "WORKSPACE_DIRTY", "message": f"arquivos técnicos sem commit neste checkout: {shown}. "
             "Em JOGO não edite engine, regras ou cânone; informe em OOC e deixe o conserto para o Dev em worktree "
-            "(gm/limite_do_modelo.md). O aviso não bloqueia o turno nem impede escrita direta.", "where": str(root)}
+            "(AGENTS.md §2). O aviso não bloqueia o turno nem impede escrita direta.", "where": str(root)}

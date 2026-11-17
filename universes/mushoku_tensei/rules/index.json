@@ -60,7 +60,7 @@
     {"when": "pessoa narrativa, tempo verbal, presente ou pretérito, 2ª ou 3ª pessoa, estilo da mesa", "see": ["policies/narration.md §1"]},
     {"when": "quem está em cena, elenco, raças do lugar, conhecer alguém, gente nova na taverna, retrato na primeira aparição, nome de NPC novo", "see": ["policies/narration.md §5", "rules/races.json#cast_rule", "policies/npc_conduct.md §1"]},
     {"when": "sessão zero, campanha nova, criar personagem, build, perguntas da criação, o que o GM decide sozinho", "see": [".agents/skills/rpg-start-campaign/SKILL.md", "gm/character_creation.md §2", "rules/origins.json#character_creation_steps"]},
-    {"when": "limite do modelo que narra, o modelo recusa, mundo cruel, vilão, achatamento moral", "see": ["AGENTS.md §13", "policies/content.md §3"]},
+    {"when": "mundo cruel, vilão, achatamento moral", "see": ["AGENTS.md §13", "policies/content.md §3"]},
     {"when": "tom adulto, registro, noitada, taverna, bordel, poligamia, ecchi, descrever corpo, compleição, sanitizar, campanha limpa, lado pior, escravidão, fome, crime", "see": ["policies/content.md §2", "policies/content.md §3", "rules/narration.json#clean_world"]},
     {"when": "por que algo acontece ao PC, nêmesis, ameaça, drama, causa, PC parado, fio do mundo, mundo vivo", "see": ["policies/gm_conduct.md §3", "policies/gm_conduct.md §4"]},
     {"when": "anúncio, chamado, recrutar, recrutamento, pregão, cartaz na guilda, procurar voluntários, contratar gente, quantos respondem, adesão da multidão, quantos da praça se levantam (engine crowd), seguidores, aprendizes", "see": ["rules/social.json#recruitment_call", "rules/social.json#scene_cast.rings"]},
@@ -94,6 +94,6 @@
     {"when": "trilha sonora, música da cena, som, coro", "see": ["rules/narration.json#soundtrack"]},
     {"when": "grimório, memorizar o que vê, copiar feitiço ou técnica", "see": ["rules/origins.json#grimoire"]},
     {"when": "estação, clima da região, chuva, inverno, calendário", "see": ["rules/calendar.json#regional_seasons", "rules/calendar.json#notation"]},
-    {"when": "/externa, cena íntima em outro agente ou modelo, voltar da cena externa", "see": ["gm/limite_do_modelo.md", "docs/state_format.md"]}
+    {"when": "/externa, cena íntima em outro agente ou modelo, voltar da cena externa", "see": ["docs/player_guide.md", "docs/state_format.md"]}
   ]
 }

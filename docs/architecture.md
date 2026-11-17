@@ -229,7 +229,7 @@ autoria. Impedir escrita de fato depende das permissões do host; esse controle
 o apply avisa `WORKSPACE_DIRTY` se há mudanças sem commit em engine, agents,
 gm, policies ou nas políticas, regras e cânone do universo; não bloqueia.
 Sem Git não há aviso. Rascunho do Mestre na `gm/` da mesa com nome que o git guarda gera `GM_SCRATCH` (o nome certo
-é `gm/.tmp-*`). Limite do modelo: `gm/limite_do_modelo.md`.
+é `gm/.tmp-*`).
 
 Contratos em `agents/`. O agente de terminal executa os papéis em
 sequência; com subagentes, pode delegar entregando **só** os arquivos que o

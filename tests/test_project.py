@@ -39,7 +39,6 @@ def cli(*args, root=None):
 RULE_BUDGET = {
     "AGENTS.md": 13300, "gm/canon_and_sources.md": 3000, "gm/character_creation.md": 8700, "gm/checklist.md": 2700,
     "gm/combat.md": 8800, "gm/dice.md": 7300, "gm/oracle.md": 7700, "gm/governance.md": 3900, "gm/domain.md": 6500,
-    "gm/limite_do_modelo.md": 2300,  # leva 130: roteiro autorizado fora do caminho quente
     "gm/knowledge.md": 2400, "gm/memory.md": 2700, "gm/narration_review.md": 4200, "gm/patron.md": 5400, "gm/README.md": 1650,
     "gm/save_and_resume.md": 5200, "gm/state_changes.md": 4900, "gm/time_and_world.md": 5500, "gm/turn.md": 2000,
     "agents/_template.md": 500, "agents/gm_orchestrator.md": 2100, "agents/narrator.md": 2400, "agents/npc.md": 2800,
@@ -60,7 +59,7 @@ RULE_BUDGET = {
 # governance.md (+ domain.md) e gm_conduct.md (+ npc_conduct.md) sobe o que os títulos e ponteiros pedem (+310, OK do autor)
 # 2026-11-10 (don_asura T000008–T000009): o autor pede a regra inteira, sem enxugar («não precisa enxugar se for resolver
 # de vez»): content.md 8400 (o mamilo de verdade) e narration.md 15100 (o PC que conversa)
-RULE_TOTAL = 209_550  # leva 130: +2 KB para gm/limite_do_modelo.md; leva 132: +50 para "nem lê engine/" (AGENTS §2, autor)
+RULE_TOTAL = 209_550  # leva 130: +2 KB para gm/limite_do_modelo.md (saiu na leva 183: a folga fica para regra nova); leva 132: +50 para "nem lê engine/" (AGENTS §2, autor)
 # Caminho quente: o que entra em toda conversa de jogo (AGENTS.md §3, skill rpg-turn). Leva 73: 43,3 -> 38,1 KB com o
 # protocolo do turno numa versão só (era AGENTS §6 + rpg-turn + gm/turn.md); sobe só com o OK do autor.
 HOT_PATH = ("AGENTS.md", ".agents/skills/rpg-turn/SKILL.md", "gm/turn.md",

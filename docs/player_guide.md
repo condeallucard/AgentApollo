@@ -98,6 +98,6 @@ são skills e levam a barra.
 ## Limites de conteúdo
 
 Tom adulto, com peso e humor. Cenas íntimas entre adultos (18+) rodam em turnos,
-com você conduzindo, e têm um corte só: no limiar do ato, retomando no depois. Qualquer conteúdo romântico ou sexual envolvendo menores, ou
+com você conduzindo, e só pulam quando você pede. Qualquer conteúdo romântico ou sexual envolvendo menores, ou
 personagens de corpo infantil, é impossível — sem exceção. Na sessão zero você escolhe a exposição a temas pesados
 (escravidão, violência, tragédia).

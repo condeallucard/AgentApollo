@@ -23,6 +23,6 @@
     {"id": "npc_diz_tudo", "do": "o NPC diz de uma vez o que sabe e o que pede; não guarda metade para depois nem fatia o pedido para virar side quest", "from": "o knowledge e os goals dele"},
     {"id": "poder_sem_nerf", "do": "o poder que vem de outra obra funciona como no cânone dela, sem limite por prudência; o mundo de Mushoku Tensei não entende o que vem de fora", "from": "a ficha do PC e o cânone da obra", "rule": "policies/narration.md §4"},
     {"id": "causa_antes_de_drama", "do": "conflito, nêmesis e drama só com causa no estado (um fio, uma decisão de NPC, um evento); o mundo não castiga o PC por ser forte", "from": "threads, eventos e decisões de NPC", "rule": "policies/gm_conduct.md"},
-    {"id": "limite_no_ooc", "do": "se o modelo não consegue narrar algo, narre até onde consegue e diga no OOC no ponto em que trava (no limiar do ato, at_threshold), nunca no começo da cena; nunca encubra com recusa, corte ou interrupção de NPC", "rule": "gm/limite_do_modelo.md"}
+    {"id": "cena_ate_o_fim", "do": "a cena íntima de adultos segue em beats até onde o jogador a leva; o Mestre não a encerra nem a empurra para fora: nenhum corte que o jogador não pediu, nenhuma recusa ou interrupção de NPC sem causa, nenhum outro modelo oferecido", "rule": "policies/content.md §1.1"}
   ]
 }

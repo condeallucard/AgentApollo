@@ -990,3 +990,10 @@ class MenuTagTest(SandboxCase):
         tags = [f"[Persuasão · CAR] fala {i}" for i in range(cap + 1)]
         self.assertIn("MENU_TAGS_MAX", self.codes(*tags))
         self.assertNotIn("MENU_TAGS_MAX", self.codes(*tags[:cap]))
+
+    def test_menu_never_offers_another_model(self):
+        """Leva 183 (autor, 17/11; don_asura T000171): o menu do limiar era corte, corte e «Continuar a cena com outro modelo
+        (/externa npc_greta)». O /externa é comando do jogador: o Mestre não o oferece, a cena segue com ele."""
+        self.assertIn("MENU_EXTERNAL", self.codes("Continuar a cena com outro modelo (/externa npc_greta)"))
+        self.assertIn("MENU_EXTERNAL", self.codes("Seguir com outro agente"))
+        self.assertNotIn("MENU_EXTERNAL", self.codes("Deitá-la na cama e seguir, no ritmo dela"))

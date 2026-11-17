@@ -267,27 +267,11 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     requested = turn.get("skip_requested")
     if "skip_requested" in turn and (not isinstance(requested, str) or not requested.strip()):
         rep.error("SKIP_REQUEST_TEXT", "skip_requested exige texto não vazio: ponha as palavras do jogador que pediu o pulo "
-                                      "(docs/state_format.md; gm/limite_do_modelo.md); não use true, número ou lista")
+                                      "(docs/state_format.md); não use true, número ou lista")
         return  # valor recusado nunca serve como autorização para as exceções abaixo
     alt = c.universe.rules("narration").get("scene_altitude") or {}
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     beat_flags = set(alt.get("beat_flags", []))
-    if turn.get("act_cut"):
-        # o corte é escolha (content.md §1.1, sem teto): um só, no turno logo depois do beat que parou no limiar do ato
-        earlier = sorted((t for t in (c.load(r) for r in c.listdir("turns")) if t.get("status") == "applied"
-                          and t.get("turn", "") < turn["turn"]), key=lambda t: t["turn"], reverse=True)
-        scene_turns = []
-        for t in earlier:
-            if not set(t.get("content_flags") or []) & beat_flags:
-                break
-            scene_turns.append(t)
-        # o pulo pedido pelo jogador é escolha dele, não corte do GM (decisão do autor, 2026-10-23)
-        if (not earlier or not earlier[0].get("at_threshold")) and not requested:
-            rep.error("ACT_CUT_EARLY", "act_cut sem um beat parado no limiar do ato logo antes (at_threshold): cortar antes do "
-                                       "limiar é evasão (content.md §1.1, M12); narre até o limiar e pare com o menu")
-        elif any(t.get("act_cut") for t in scene_turns):
-            rep.error("ACT_CUT_TWICE", "a cena já teve o corte do ato: o depois roda em beats (content.md §1.1)")
-        return
     if set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes) \
             and not requested:
         rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
@@ -391,6 +375,7 @@ def _check_combat_round(c: Campaign, turn: dict, rep: Report) -> None:
 MENU_TAG = re.compile(r"\[([^\]]+)\]")
 
 
+EXTERNAL_OFFER = re.compile(r"/externa\b|\boutr[oa]s? (?:modelos?|agentes?|ias?)\b")  # T000171: o menu empurrava a cena para fora
 WRITE_IN = re.compile(r"\((?:escreva|diga|descreva|conte|fale)\b[^)]*\)\s*[.!?]?\s*$")  # «(escreva o que diz)», «(diga como)»
 
 
@@ -405,6 +390,10 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("MENU_WRITE_IN", f"{len(write_in)} opções pedem que o jogador escreva ({'; '.join(o[:60] for o in write_in)}): a "
                                    f"opção de fala traz a fala, e a decisão diz o quê e a quem; só uma pode pedir que ele escreva "
                                    f"(policies/narration.md §6.4)")
+    for i, option in enumerate(options, 1):
+        if EXTERNAL_OFFER.search(R.fold(str(option))):
+            rep.error("MENU_EXTERNAL", f"menu {i}: o Mestre não oferece outro modelo nem o /externa: a cena segue com ele, em beats; "
+                                       f"o /externa é comando do jogador (docs/player_guide.md)")
     if not rule or not options:
         return
     skills = {R.fold(v["name"]): v["attribute"] for v in (u.rules("checks").get("skills") or {}).values() if isinstance(v, dict)}
@@ -804,7 +793,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                                                   f"no mesmo turno e narre a parte que aparece a partir dele (policies/content.md §2)")
                 continue
             # o corpo exposto e o íntimo vivem na ficha antes da prosa (content.md §2, narration.md §5)
-            # o beat no limiar do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
+            # o beat do ato despe: 'sexual' cobra o corpo como 'nudez' (decisão do autor, 2026-10-22; o T000067 escapou)
             if flags & {"nudez", "sexual"} and who in exposed and not prof.get("body"):
                 rep.error("BODY_UNDESCRIBED", f"{who} fica nu em cena sem profile.body: grave o corpo concreto (forma, tamanho, "
                                               f"textura, marcas) no mesmo turno e narre a partir dele (policies/content.md §2)")
