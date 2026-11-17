@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 183 no main: na cena íntima o Mestre não tem saída pronta. Saíram gm/limite_do_modelo.md e a linha limite_no_ooc do perfil (agora cena_ate_o_fim); MENU_EXTERNAL recusa o menu que oferece /externa ou outro modelo; saíram at_threshold/act_cut: a cena roda em beats e só pula pelas palavras do jogador (skip_requested; o corte pode seguir no menu, decisão do autor). Medir na mesa se os modelos vão até o fim. Leva 182: combate com corpo. RULE_TOTAL com ~2,3 KB de folga. O autor traz achados novos (dev/achados.md tem mudança da mesa sem commit no main). Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 181–183).
-- **Escrito em:** 2026-11-17 20:50 UTC
+- **Próximo passo:** Leva 184 no main: a provocação de NPC para na vez do PC (narration.md §1) e o temor do NPC não é trava (§7, gm_conduct §3); FACTION_CLOCK_KEY recusa 'clock' na ficha da facção; o session review lista o mundo velho (🌍 da sessão) e o pente fino do mundo inteiro (world_rot), e o recap conta (🔎) e pede um turno world.revisao na retomada. Leva 183: sem saída pronta na cena íntima. RULE_TOTAL com ~2,1 KB de folga. Em aberto: medir na mesa o 🔎 e o ruído da dante (17 sem objetivo); AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 183–184).
+- **Escrito em:** 2026-11-17 21:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
