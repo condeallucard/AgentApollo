@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 182 no main e no origin: o golpe que acerta tem corpo, reação e depois em toda luta (narration.md §1-A); sai o 'sem espetáculo' (content.md §1.4) e o 'PC vilão' (§1.5). Leva 181: a impiedade nasce só quando as almas do Don fecham as 10.000 (PIECE_BEFORE_SOULS). Leva 180: travel pela ficha de 3× em diante; monstro pesa 0 nas almas; a fome nasce num feito de devorar. Regras do Mestre no teto do RULE_BUDGET (sobram 2 bytes no total): regra nova tem de substituir. Em aberto, se o autor quiser: recusa para a fome; medir na mesa se o combate ganhou corpo. Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 180–182).
-- **Escrito em:** 2026-11-16 22:15 UTC
+- **Próximo passo:** Leva 183 no main: na cena íntima o Mestre não tem saída pronta. Saíram gm/limite_do_modelo.md e a linha limite_no_ooc do perfil (agora cena_ate_o_fim); MENU_EXTERNAL recusa o menu que oferece /externa ou outro modelo; saíram at_threshold/act_cut: a cena roda em beats e só pula pelas palavras do jogador (skip_requested; o corte pode seguir no menu, decisão do autor). Medir na mesa se os modelos vão até o fim. Leva 182: combate com corpo. RULE_TOTAL com ~2,3 KB de folga. O autor traz achados novos (dev/achados.md tem mudança da mesa sem commit no main). Aberto antigo: AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 181–183).
+- **Escrito em:** 2026-11-17 20:50 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
