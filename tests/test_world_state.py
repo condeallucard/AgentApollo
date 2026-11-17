@@ -164,6 +164,12 @@ class PoliticsAndFaunaTest(SandboxCase):
         self.assert_refused("POLITICAL_DISCIPLINE", events=[hostile])
         self.play(events=[dict(hostile, faction="fac_guarda", summary="A guarda prende Ana por engano")])
 
+    def test_faction_clock_lives_in_clocks_or_the_political_map(self):
+        """don_asura T000199: 'set clock.filled' na ficha da facção criou um relógio que o tick nunca anda."""
+        self.assert_refused("FACTION_CLOCK_KEY",
+                            state_changes=[op("world", "set", "entities/factions/fac_guarda.json", "clock.filled", 3)])
+        self.play(state_changes=[op("world", "set", "entities/factions/fac_guarda.json", "clocks[0].filled", 1)])
+
     def test_fauna_band(self):
         """SM §45: monstro acima da faixa da região exige causa registrada."""
         wolf = {"type": "encounter", "summary": "Um urso-coruja ataca", "actors": [PC], "location": "loc_vila", "importance": 4}

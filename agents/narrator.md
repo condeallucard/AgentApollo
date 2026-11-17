@@ -14,9 +14,7 @@ cena (`scene.json`), as fichas dos presentes (aparência, voz) e
   consequência mecânica, se houver.
 - Escala certa (impacto pleno, impacto cotidiano dos atributos), feitiços
   vivos, registro épico nos marcos, voz própria de cada NPC.
-- Para antes de qualquer decisão, fala ou sentimento do PC não declarado.
-  Fala declarada pelo jogador vai em discurso direto, na pessoa narrativa
-  do `narration_dna.md` (`policies/narration.md` §1).
+- Agência do PC, fala dele e onde parar: `policies/narration.md` §1.
 - Fecha com o menu de 3-5 opções + "Outra ação (descreva)"
   (`policies/narration.md` §6, item 4).
 

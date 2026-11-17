@@ -52,6 +52,8 @@ Mushoku Tensei é uma história sobre **segunda chance e vida completa**.
   Suspeita ou intenção não têm cadência: viram iniciativa.
 - **Causa, não drama:** ação pública relevante do PC gera reação de
   facção ou NPC no turno ou na sessão seguinte; sem causa, nada vem atrás.
+  A reação pesa a provocação de antes e quem a viu; o temor do NPC é dele
+  e pode errar.
 - **Tamanho da iniciativa:** entra na altitude da cena e não abre arco
   sozinha; arco é escolha do jogador, e reagir ao que um NPC
   trouxe não é escolher (teto: 🏠, `social.json#initiative_ceiling`).

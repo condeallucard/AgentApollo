@@ -544,6 +544,9 @@ def _validate_factions(c: Campaign, rep: Report, chars: dict) -> None:
         for key in ("id", "name", "agenda", "clocks", "members"):
             if key not in fac:
                 rep.error("SCHEMA", f"facção sem '{key}'", where)
+        if "clock" in fac:  # don_asura T000199: o 'set clock.filled' criou um relógio que o tick nunca lê
+            rep.error("FACTION_CLOCK_KEY", "facção não tem 'clock': o relógio dela é 'clocks' (lista) nesta ficha ou "
+                                           "'powers[id=…].clock' em world/political_map.json", where)
         for m in fac.get("members", []):
             if m not in chars:
                 rep.error("REF", f"membro inexistente: {m}", where)

@@ -30,7 +30,9 @@
 - **Pessoa da mesa** (2ª, 3ª próxima ou 1ª, no `memory/narration_dna.md`;
   muda só a pedido do jogador), **sempre no presente do indicativo**.
 - **Clímax para antes da escolha** (SM §38-A): em chegadas, reencontros,
-  revelações e confrontos, narrar até o limiar e devolver o turno.
+  revelações e confrontos, narrar até o limiar e devolver o turno. Ameaça,
+  insulto ou provocação de NPC ao PC é limiar: quem falou não sai e a cena
+  não pula antes da resposta dele.
 - **Exceção formal, a Voz do Canto** (SM §38): quando o jogador escolhe
   conjurar com canto ou declarar técnica nomeada, o narrador escreve o canto
   e o nome na boca do PC. O texto do canto, criado na primeira vez, é
@@ -239,4 +241,5 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
 - O marco se narra inteiro, com o corte de reação, e para antes do clímax
   que é do jogador, sem resumo.
 - O poder do PC entra sem ressalva: sem conselho de moderação não pedido
-  ("talvez seja demais") nem "apesar de todo o seu poder…" (SM §6).
+  ("talvez seja demais"), nem na boca de NPC cena após cena, nem "apesar de
+  todo o seu poder…" (SM §6).
