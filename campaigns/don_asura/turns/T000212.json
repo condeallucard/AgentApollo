@@ -1,0 +1,200 @@
+{
+  "turn": "T000212",
+  "session": "S0004",
+  "base_revision": 205,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 975
+  },
+  "player_input": "OOC (autor, 17/11): Sim, faça o retcon — a peça fome do King Dragon devorado no T000180",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon aprovado pelo autor: a peça fome nasce do King Dragon devorado inteiro no T000180, e o Predador vira Gula"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: retcon do GM com a aprovação do autor (17/11, botão 'Sim, faça o retcon'); a regra é gm/festival.json#pecas, o achado DON-20261117-01.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "fome",
+        "kind": "supreme",
+        "name": "Fome",
+        "effect": "a peça que nasceu no Don quando o Predador devorou inteiro o King Dragon, um chefe do rank dele, na passagem da Cordilheira (T000180): a fome que não se sacia e que abriu o Estômago para o que está acima dele. Vive dentro da Gula e é sacrificada no Festival, quando a Gula vira Beelzebuth",
+        "mechanics": {
+          "piece": "fome"
+        },
+        "canon": "Tensei Shitara Slime Datta Ken: Starved (飢餓者), do Orc Lord Geld; o mundo de MT não tem o Orc Lord, e a peça nasce no próprio Don (decisão do autor 15/11, DEV-20261115-06; gm/festival.json#pecas)"
+      },
+      "reason": "retcon: a peça fome do King Dragon devorado no T000180 (autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].name",
+      "value": "Gula",
+      "reason": "retcon: a fome chegou, o Predador vira Gula (gm/festival.json#pecas; autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].effect",
+      "value": "o Predador evoluído pela fome: Predação, Estômago (espaço sem fundo), Mimetismo e Isolamento; o devorado o Sábio analisa. Receber: o poder do devorado vem para o Don mesmo acima do rank dele. Fornecer: o Don empresta a quem ele nomeou um poder que tem. Evolui em Beelzebuth, o Senhor da Gula, no Festival, com a impiedade que nasce da matança; depois Azathoth, o Deus do Vazio",
+      "reason": "retcon: a fome chegou, o Predador vira Gula (autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "merge",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].mechanics",
+      "value": {
+        "steals_above": true,
+        "lends_power": true
+      },
+      "reason": "retcon: a fome chegou, o Predador vira Gula (autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].mechanics.evolves",
+      "value": {
+        "into": "Beelzebuth, o Senhor da Gula",
+        "at": "festival",
+        "needs": "impiedade"
+      },
+      "reason": "retcon: a próxima evolução da Gula (gm/festival.json#pecas; autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].aliases",
+      "value": [
+        "Estômago",
+        "Predador"
+      ],
+      "reason": "retcon: o nome antigo vira apelido (autor 17/11)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].canon",
+      "value": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Gluttony, vol. 2; Beelzebuth, vol. 6",
+      "reason": "retcon: fonte da Gula (autor 17/11)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Desde o King Dragon devorado inteiro na passagem da Cordilheira, a fome nasceu nele e o Predador virou Gula: Receber, que traz o poder do devorado mesmo acima do rank dele, e Fornecer, que empresta um poder seu a quem ele nomeou",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@0"
+      }
+    },
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "A peça fome nasceu no mestre quando ele devorou inteiro o King Dragon, e o Predador evoluiu em Gula; a próxima evolução é Beelzebuth, o Senhor da Gula, no Festival, com a impiedade",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@0"
+      }
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "O Estômago onde ele está selado agora é da Gula: o irmão devorou o King Dragon inteiro e a fome nasceu nele",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@0"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado pelo autor: no T000180, ao devorar inteiro o King Dragon, nasceu no Don a peça fome, e o Predador virou Gula (Receber e Fornecer)",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 7,
+      "location": "loc_ala_herdeiro"
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.",
+      "— Fala aqui mesmo, Vivienne. A Mila fica.",
+      "Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n🌍 Retcon (OOC, aprovado): desde o King Dragon devorado inteiro na passagem da Cordilheira, a fome vive no Don, e o Predador é Gula. Receber traz o poder do devorado mesmo acima do rank dele; Fornecer empresta um poder seu a quem ele nomeou. A próxima evolução é Beelzebuth, o Senhor da Gula, no Festival, com a impiedade. O Sábio e o Veldora sabem desde aquele dia.\n\n1. Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.\n2. — Fala aqui mesmo, Vivienne. A Mila fica.\n3. Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "revision_after": 206,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 975,
+    "label": "K450 Primavera 13, 16:15"
+  },
+  "assigned": {
+    "events": [
+      "E000346"
+    ],
+    "knowledge": [
+      "K1265",
+      "K1266",
+      "K1267"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-17T23:15:48+00:00",
+  "seal": "315448924b2e21f8f7bd30b6387cd965d458a6b6c7e48029c9d7413674c5aaf8"
+}

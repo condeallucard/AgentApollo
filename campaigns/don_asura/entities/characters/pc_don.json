@@ -208,27 +208,25 @@
       {
         "id": "predador",
         "kind": "supreme",
-        "name": "Predador",
-        "effect": "Predação, Estômago (espaço sem fundo), Mimetismo e Isolamento; o devorado o Sábio analisa; o poder do devorado vem para o Don até o rank dele. Evolui em Gula (Receber e Fornecer) no turno em que devorar um poder de fome (o Faminto do Orc Lord, na obra); a Gula, em Beelzebuth, o Senhor da Gula, no Festival, com a impiedade que nasce da matança; depois Azathoth, o Deus do Vazio",
+        "name": "Gula",
+        "effect": "o Predador evoluído pela fome: Predação, Estômago (espaço sem fundo), Mimetismo e Isolamento; o devorado o Sábio analisa. Receber: o poder do devorado vem para o Don mesmo acima do rank dele. Fornecer: o Don empresta a quem ele nomeou um poder que tem. Evolui em Beelzebuth, o Senhor da Gula, no Festival, com a impiedade que nasce da matança; depois Azathoth, o Deus do Vazio",
         "mechanics": {
           "dimensional_storage": true,
           "steals_power": true,
           "awakens": true,
           "evolves": {
-            "into": "Gula",
-            "at": "peca",
-            "needs": "fome",
-            "mechanics": {
-              "steals_above": true,
-              "lends_power": true
-            }
-          }
+            "into": "Beelzebuth, o Senhor da Gula",
+            "at": "festival",
+            "needs": "impiedade"
+          },
+          "steals_above": true,
+          "lends_power": true
         },
         "aliases": [
           "Estômago",
-          "Gula"
+          "Predador"
         ],
-        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Beelzebuth, vol. 6",
+        "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Gluttony, vol. 2; Beelzebuth, vol. 6",
         "last_relevant_turn": "T000211"
       },
       {
@@ -365,6 +363,16 @@
         "canon": "Tensei Shitara Slime Datta Ken (light novel vol. 1 e anime ep. 1): a troca de nomes com o Veldora e o Storm Crest (Storm Dragon's Divine Protection); a proteção de um Dragão Verdadeiro grava o nome na alma e deixa o protegido usar a magia do dragão (tensura.fandom.com/wiki/Divine_protection)",
         "last_relevant_turn": "T000151",
         "narrative_only": true
+      },
+      {
+        "id": "fome",
+        "kind": "supreme",
+        "name": "Fome",
+        "effect": "a peça que nasceu no Don quando o Predador devorou inteiro o King Dragon, um chefe do rank dele, na passagem da Cordilheira (T000180): a fome que não se sacia e que abriu o Estômago para o que está acima dele. Vive dentro da Gula e é sacrificada no Festival, quando a Gula vira Beelzebuth",
+        "mechanics": {
+          "piece": "fome"
+        },
+        "canon": "Tensei Shitara Slime Datta Ken: Starved (飢餓者), do Orc Lord Geld; o mundo de MT não tem o Orc Lord, e a peça nasce no próprio Don (decisão do autor 15/11, DEV-20261115-06; gm/festival.json#pecas)"
       }
     ],
     "heritage": [

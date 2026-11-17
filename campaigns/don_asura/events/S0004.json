@@ -157,6 +157,29 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Retcon aprovado pelo autor: no T000180, ao devorar inteiro o King Dragon, nasceu no Don a peça fome, e o Predador virou Gula (Receber e Fornecer)",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "importance": 7,
+      "location": "loc_ala_herdeiro",
+      "id": "E000346",
+      "turn": "T000212",
+      "day": 162012,
+      "minute": 975,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
