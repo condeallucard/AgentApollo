@@ -60,13 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DON-20261117-02 · [DEV] Fala de NPC inventou fato do mundo que contradiz a escala do lugar
-
-2026-11-17 · `don_asura`, T000213 · **o que aconteceu:** a Vivienne fechou a fala com "lá a porta não tranca" (o quarto das
-criadas da Ala do Herdeiro). Nada no estado diz isso, e no palácio da coroa mais rica do mundo é falso; o jogador cobrou
-(T000214). A mesma fala apoiou um medo dela (morrer na ala como escândalo) deduzido de uma intenção da Cassandra que a
-Vivienne não sabe; o jogador o achou forçado. **O que se esperava:** fala de NPC afirma só fato gravado ou o que o NPC
-sabe; o resto é opinião dita como opinião, coerente com a riqueza e a lei do lugar. **Suspeitos:** o 💗 "age primeiro"
-empurra a NPC a criar um gancho de cama; nenhuma checagem lê fato físico novo na fala (`apply_narrative`), como o
-`NAME_UNREGISTERED` faz com nomes. **Campanha:** fato corrigido no T000214 (as portas da ala trancam).

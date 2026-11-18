@@ -187,7 +187,9 @@ def npc_lines(c: Campaign, present: list[str] | None = None, dress: set[str] | N
                 lead = ("age primeiro, sem esperar o PC pedir nem convidar (sem guarda)" if prof.get("pc_interest") == "quer"
                         and prof.get("guard") in (None, "nenhuma") else "na medida da guarda")
                 line += (f"\n      💗 o desejo {'dele' if grammatical_gender(prof) == 'm' else 'dela'} aparece nesta cena, explícito "
-                         f"(gesto, olhar, palavra, corpo); {lead}; a decisão que ele move leva --motive desejo")
+                         f"(gesto, olhar, palavra, corpo); {lead}; o pretexto e o medo saem do que existe (o lugar, a ficha, o que "
+                         f"{'ele' if grammatical_gender(prof) == 'm' else 'ela'} sabe), sem fato novo; "  # achado DON-20261117-02: a porta que não tranca
+                         f"a decisão que ele move leva --motive desejo")
         if (ch.get("profile") or {}).get("voice"):  # a fala sai na voz da ficha, não na do narrador (leva 45)
             line += f"\n      voz: {ch['profile']['voice']}"
         own = [i for i in mem if i.get("event") not in together]

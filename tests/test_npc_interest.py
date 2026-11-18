@@ -394,6 +394,7 @@ class DesireShownTest(SandboxCase):
         self.assertIn("💗 o desejo", block)
         self.assertIn("--motive desejo", block)
         self.assertIn("age primeiro, sem esperar o PC", block)  # sem guarda: direção, em linha própria (leva 136)
+        self.assertIn("o pretexto e o medo saem do que existe", block)  # achado DON-20261117-02: nada de porta que não tranca
         shows = c.universe.rules("social")["npc_temperament"]["shows"]["libido_alta"]
         self.assertIn(shows, block)  # sem a linha dela, o que o temperamento faz e o pedido de gravá-la
         self.assertIn("grave profile.desire_line", block)

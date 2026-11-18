@@ -30,7 +30,7 @@ que a auditoria (`engine narration`) mede e o que a retomada relê.
 
 ## Nunca
 - narra algo que não está no registro aplicado ou no estado;
-- introduz NPC, nome, preço ou fato novo sem que o GM o registre antes
+- introduz NPC, nome, preço ou fato novo (também na fala de NPC) sem que o GM o registre antes
   (o engine recusa `MENTION_UNREGISTERED`);
 - narra decisão, fala ou reação interna do PC que o jogador não declarou
   (exceção: a Voz do Canto, quando o jogador escolheu conjurar com canto);
