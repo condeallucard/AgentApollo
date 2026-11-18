@@ -784,6 +784,9 @@ def _validate_threads(c: Campaign, rep: Report) -> None:
             rep.error("SCHEMA", f"fio {t.get('id')}: status inválido", "threads.json")
         if t.get("status") == "active":
             active += 1
+        for who in t.get("against_pc") if isinstance(t.get("against_pc"), list) else []:  # id errado calaria o MENU_EDGE
+            if not c.entity_exists(who):
+                rep.error("REF", f"fio {t.get('id')}: against_pc com entidade inexistente {who}", "threads.json")
         clk = t.get("clock") or {}
         if clk and int(clk.get("filled", 0)) > int(clk.get("segments", 0)):
             rep.error("CLOCK_OVERFLOW", f"fio {t.get('id')}: relógio além dos segmentos", "threads.json")

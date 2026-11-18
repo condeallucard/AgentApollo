@@ -425,6 +425,38 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
                                    f"marca o ponto disputado (narration.md §6.5)")
 
 
+def _check_menu_edge(c: Campaign, turn: dict, rep: Report) -> None:
+    """Cena de fio against_pc declara a opção mais dura ou por que nenhuma cabe (rules/narration.json#menu_edge;
+    achado DON-20261118-05: o menu diante de quem mandou o dragão só trazia exílio e esperar na cela)."""
+    rule = c.universe.rules("narration").get("menu_edge") or {}
+    menu = turn.get("menu") or {}
+    options = menu.get("options") or []
+    if not rule or not options or ((turn.get("intent") or {}).get("type") or "").startswith(tuple(rule.get("skip_types") or ())):
+        return
+    edge = menu.get("edge")
+    if edge is not None and not (isinstance(edge, int) and 1 <= edge <= len(options)):
+        rep.error("MENU_EDGE", f"menu --edge {edge}: não é opção do menu (1 a {len(options)})")
+        return
+    if edge is not None or str(menu.get("edge_skip") or "").strip():
+        return
+    from .validate import turn_touches
+
+    named = (turn.get("intent") or {}).get("thread")
+    ops = " ".join(str(o.get("path") or "") for o in turn.get("state_changes") or [] if o.get("file") == "threads.json")
+    for t in c.load("threads.json", {"threads": []}).get("threads", []):
+        tid, who = t.get("id"), t.get("against_pc")
+        if not who or t.get("status") != "active":
+            continue
+        # as âncoras do fio não servem: o rei está em toda cena da corte (replay don_asura: 61 de 159 menus contra 5)
+        culprits = set(who) if isinstance(who, list) else set()
+        if named == tid or f"[id={tid}]" in ops or turn_touches(turn, culprits):
+            rep.error("MENU_EDGE", f"fio {tid} é contra o PC: o menu traz a opção mais dura que o PC justifica (castigar, ferir, "
+                                   f"matar, passar por cima de quem manda; a palavra de NPC não trava o PC) e a marca com "
+                                   f"menu --edge <n>, ou diz por que nenhuma cabe agora com --edge-skip \"<porquê>\" "
+                                   f"(rules/narration.json#menu_edge)")
+            return
+
+
 def _menu_only(c: Campaign, turn: dict, who: str) -> bool:
     """O nome só está no menu ou em linha de dados, não na prosa: citar não é aparecer (SM §38; leva 129).
     Quem está num evento do turno apareceu."""

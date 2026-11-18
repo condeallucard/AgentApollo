@@ -222,7 +222,10 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    grava a rota nova; a cena é montagem)
                                    --training "quem:arte,…" [--hours-per-day H] (treino na estrada: H h por dia, teto 3)
   thread <id> <título> --nature <n> --hook <…>   --clock N --cadence D --on-complete <…> --related a,b
+                                   --against-pc [quem,…] (alguém tentou matar, ferir ou derrubar o PC; com quem, a cena
+                                   com ele também conta; fio velho: op set no against_pc, true ou a lista)
   menu <1> <2> <3> [<4> <5>]       --free ["<texto>"] (de 3 a 5 opções; a livre leva o número seguinte; sem texto, "Outra ação (descreva)")
+                                   --edge <n> | --edge-skip "<porquê>" (cena de fio against_pc: a opção mais dura; MENU_EDGE)
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
@@ -312,9 +315,12 @@ def piece_parser() -> argparse.ArgumentParser:
         th.add_argument(flag)
     th.add_argument("--clock", type=int)
     th.add_argument("--cadence", type=int)
+    th.add_argument("--against-pc", nargs="?", const=True)
     m = sub.add_parser("menu", add_help=False)
     m.add_argument("options", nargs="+")
     m.add_argument("--free", nargs="?")  # --free sozinho = a livre de sempre (achado dante_silbern T000200)
+    m.add_argument("--edge", type=int)  # a opção mais dura, no fio against_pc (rules/narration.json#menu_edge)
+    m.add_argument("--edge-skip")
     s = sub.add_parser("set", add_help=False)
     s.add_argument("field")
     s.add_argument("value", nargs="?")
@@ -905,6 +911,8 @@ def _thread(c: Campaign, turn: dict, a) -> tuple:
             t["clock"].update(cadence_days=a.cadence, next_tick_day=c.today() + a.cadence)
     if a.on_complete:
         t["on_complete"] = a.on_complete
+    if a.against_pc:
+        t["against_pc"] = True if a.against_pc is True else _ids(a.against_pc)
     return _world_op(turn, "threads.json", "threads", t)
 
 
@@ -916,6 +924,10 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
         raise EngineError("MENU_SIZE", f"menu com {len(a.options)} opções: a faixa é de {lo} a {hi} + a livre, que leva o "
                                        f"número seguinte (rules/narration.json#menu_size)")
     turn["menu"] = {"options": a.options, "free": free_line(len(a.options), a.free)}
+    if a.edge is not None:
+        turn["menu"]["edge"] = a.edge
+    if a.edge_skip:
+        turn["menu"]["edge_skip"] = a.edge_skip
     return "menu", None, None
 
 

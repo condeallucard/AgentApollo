@@ -991,6 +991,55 @@ class MenuTagTest(SandboxCase):
         self.assertIn("MENU_TAGS_MAX", self.codes(*tags))
         self.assertNotIn("MENU_TAGS_MAX", self.codes(*tags[:cap]))
 
+    def test_menu_edge_in_thread_against_pc(self):
+        """Achado DON-20261118-05 (don_asura T000235): com a prova de que a Consorte mandou o dragão matar o herdeiro, o rei
+        diz 'viva' e o menu só trazia exílio e esperar na cela. Cena de fio against_pc declara a opção mais dura (--edge) ou
+        por que nenhuma cabe (--edge-skip); fio sem a marca, turno meta e combate passam."""
+        thread = {"id": "thread_atentado", "title": "Quem mandou o dragão", "nature": "aventura", "status": "active",
+                  "hook": "alguém mandou o dragão matar o PC", "related": []}
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "append", "file": "threads.json", "path": "threads", "value": thread}])
+
+        def codes(menu_extra=None, **intent):
+            menu = dict(self.menu(), **(menu_extra or {}))
+            lines = "\n".join(f"{i}. {o}" for i, o in enumerate(menu["options"], 1))
+            tid = self.propose(intent=dict({"type": "social.audiencia", "actor": "pc", "thread": "thread_atentado"}, **intent),
+                               menu=menu, narrative=f"Prosa.\n\n{lines}\n6. Outra ação (descreva)")
+            from engine.apply import ValidationFailed, apply_turn
+            from engine import turns as turns_mod
+            try:
+                apply_turn(self.reopen(), tid)
+                return []
+            except ValidationFailed as exc:
+                turns_mod.discard_turn(self.reopen(), tid)
+                return exc.report.codes()
+
+        self.assertNotIn("MENU_EDGE", codes())  # fio sem a marca: nada muda
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "set", "file": "threads.json", "path": "threads[id=thread_atentado].against_pc", "value": True}])
+        self.assertIn("MENU_EDGE", codes())
+        self.assertIn("MENU_EDGE", codes({"edge": 9}))
+        self.assertNotIn("MENU_EDGE", codes({"edge": 3}))
+        self.assertNotIn("MENU_EDGE", codes({"edge_skip": "a presa ainda não tem rosto"}))
+        self.assertNotIn("MENU_EDGE", codes(type="meta.ooc"))
+        self.assertNotIn("MENU_EDGE", codes(thread="thread_outro"))
+        # com quem atentou, a cena com ele conta mesmo sem o fio; o resto do fio (o pai em toda cena) não
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "set", "file": "threads.json", "path": "threads[id=thread_atentado].against_pc", "value": ["npc_davi"]}])
+        self.assertIn("MENU_EDGE", codes(thread=None, targets=["npc_davi"]))
+        self.assertNotIn("MENU_EDGE", codes(thread=None, targets=["npc_bruno"]))
+        self.assert_refused("REF", intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "set", "file": "threads.json", "path": "threads[id=thread_atentado].against_pc", "value": ["npc_ninguem"]}])
+
+    def test_menu_piece_records_edge(self):
+        """A peça do menu grava --edge e --edge-skip; a do fio, --against-pc (turn add --help)."""
+        from engine import turns as turns_mod
+        turn = {}
+        turns_mod._menu(self.reopen(), turn, turns_mod.piece_parser().parse_args(["menu", "a", "b", "c", "--edge", "2"]))
+        self.assertEqual(turn["menu"]["edge"], 2)
+        a = turns_mod.piece_parser().parse_args(["thread", "thread_x", "X", "--nature", "aventura", "--hook", "h", "--against-pc"])
+        self.assertTrue(a.against_pc)
+
     def test_menu_never_offers_another_model(self):
         """Leva 183 (autor, 17/11; don_asura T000171): o menu do limiar era corte, corte e «Continuar a cena com outro modelo
         (/externa npc_greta)». O /externa é comando do jogador: o Mestre não o oferece, a cena segue com ele."""

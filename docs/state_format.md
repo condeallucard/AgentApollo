@@ -736,7 +736,8 @@ a faixa não é cobrada até a quest fechar, e concluir com `pending` é recusad
   "on_complete": "A estrada fecha", "related": ["fac_corvo_cinzento"]}]}
 ```
 
-`nature`: `politico | pessoal | economico | aventura | cosmico`.
+`nature`: `politico | pessoal | economico | aventura | cosmico`. `against_pc` (`true` ou a lista de quem): alguém tentou matar, ferir ou
+derrubar o PC; a cena do fio ou com quem atentou declara a opção mais dura do menu (`menu --edge`, `rules/narration.json#menu_edge`).
 
 Fio de **mistério** leva `mystery` (`rules/checks.json#mystery`, `gm/oracle.md` §3-A):
 

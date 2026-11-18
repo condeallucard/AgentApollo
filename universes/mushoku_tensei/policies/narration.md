@@ -190,8 +190,8 @@ frase curta; 5. o corte de reação (quem viu e o que entendeu); 6. o depois
    capacidade viva do PC, o que vem, o que o lugar oferece; com 🚪 ou 🏠 no
    turn new, uma saída, com o que fica e o que anda); duas opções com a
    mesma página seguinte são uma só. Em cena social
-   ou de corte, uma opção lê as facções. Título que serve a dois na
-   cena ("Pai") vai pelo nome.
+   ou de corte, uma opção lê as facções. Palavra de NPC não trava o PC
+   (`MENU_EDGE`). Título que serve a dois na cena ("Pai") vai pelo nome.
    **Opção é decisão (o quê, a quem) sobre o que já está gravado, nunca
    resultado nem pedaço;** só uma pede que o jogador escreva
    (`MENU_WRITE_IN`). Opção ou pergunta com fato que não existe ("tenho novidade")
