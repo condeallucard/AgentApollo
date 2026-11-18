@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** S0003 fechada no T000208; abrir a S0004 e jogar a escolha do jogador: o cavaleiro Bluewolf ao norte com pão e o aviso ao rei do juramento
-- **Escrito em:** 2026-11-17 21:33 UTC
+- **Próximo passo:** Dia 14, manhã, diante das portas fechadas da sala do conselho (T000220, menu em aberto). Ao entrar, narrar em cena o juramento do Erik (o E000358 fica no ledger, sem retcon). Pendentes: a Nessa na galeria esperando resposta; a Clara quer a vela desta noite; o rei leu as cartas do Gustav e do herdeiro; o segundo cavaleiro do Roland chega no dia 19 (tarde). Sessão S0004 aberta.
+- **Escrito em:** 2026-11-18 03:13 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

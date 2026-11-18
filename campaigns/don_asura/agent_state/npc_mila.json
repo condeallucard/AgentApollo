@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "o Don acordado de manhã, e ela já no quarto"
+    "a ala em ordem até ele voltar do conselho",
+    "a porta do quarto trancada outra noite"
   ],
-  "mood": "a noite que esperou desde que ele voltou, e obedeceu a cada palavra; dormiu na cama dele",
+  "mood": "vestiu o príncipe depois da noite que esperou; a ala em ordem",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -29,12 +30,12 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000217",
-    "decision": "Recebe a primeira ordem e obedece a cada palavra, sem pressa e sem vergonha, olhando para ele; chega quando ele manda, com a voz baixa que falha uma vez só, e de novo quando ele manda outra; no fim fica de joelhos de frente para a Vivienne, como ele quer, sem desviar os olhos dela nem dele; dorme encostada nele, com a mão no peito do príncipe",
+    "turn": "T000220",
+    "decision": "Veste o príncipe para o conselho, peça por peça, a camisa de linho, o gibão azul-escuro e o cinto, ajoelhada para as botas; aperta a camisa da véspera contra o rosto antes de guardá-la, e não para porque ele vê; diz que a ala fica em ordem até ele voltar",
     "uses_knowledge": [
-      "K1300"
+      "K1309"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000217"
+  "last_appearance_turn": "T000220"
 }

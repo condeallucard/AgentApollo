@@ -10,21 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "passar pela galeria da Ala do Herdeiro na hora em que ele desce"
+    "passar pela galeria da Ala do Herdeiro toda manhã, na hora em que ele desce"
   ],
-  "mood": "trocou de ronda; a da manhã passa pela galeria do príncipe",
+  "mood": "foi vista de novo por quem não desvia; a ronda é dela",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000218",
-    "decision": "Pede à mestra da rouparia a ronda da manhã que passa pela galeria da Ala do Herdeiro, a hora em que o príncipe desce, para ser vista de novo por quem não desviou",
+    "turn": "T000220",
+    "decision": "Na galeria que desce da Ala do Herdeiro, na ronda que pediu, para com o cesto de lençóis no quadril quando o príncipe passa e não baixa os olhos; faz a reverência devagar, o corpete aberto no primeiro botão, e diz com a voz arrastada que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo",
     "uses_knowledge": [
-      "K0100"
+      "K0100",
+      "K1333"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000016",
+  "last_appearance_turn": "T000220",
   "wants_checked": 162013
 }

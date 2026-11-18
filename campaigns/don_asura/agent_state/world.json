@@ -671,15 +671,15 @@
   ],
   "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 17,
-    "violence": 4,
-    "tragedy": 15,
-    "desire_price": 16,
-    "poverty": 8,
-    "crime": 12,
-    "prejudice": 15,
-    "sickness": 4,
-    "ecchi": 1
+    "slavery": 18,
+    "violence": 5,
+    "tragedy": 16,
+    "desire_price": 17,
+    "poverty": 9,
+    "crime": 13,
+    "prejudice": 16,
+    "sickness": 5,
+    "ecchi": 2
   },
   "theme_skips": {
     "violence": 0,

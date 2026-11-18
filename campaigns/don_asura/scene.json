@@ -1,32 +1,30 @@
 {
-  "location": "loc_ala_herdeiro",
-  "time_label": "alvorada do dia 14",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 14",
   "present": [
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_vivienne_redbat",
-    "npc_mila"
+    "npc_nessa"
   ],
-  "situation": "Alvorada do dia 14, no quarto de dossel azul da Ala do Herdeiro: o Don acorda; a Vivienne dorme; a Mila, já de uniforme, recebe da Edda o linho na porta; o juramento do Erik é no conselho desta manhã",
+  "situation": "Manhã do dia 14, diante das portas fechadas da sala do conselho no Palácio de Prata: lá dentro as casas esperam o juramento do Erik; o Don acabou de chegar",
   "recent": [
-    "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete",
-    "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto",
     "O Don chama a Vivienne e a Mila para a cama e deixa que as duas tomem a iniciativa",
     "O Don toma a Mila primeiro e depois a Vivienne, manda as duas chegarem, e termina entre elas, uma de frente para a outra; depois dormem, e a mesa corta para a manhã",
-    "O mundo roda na virada do dia 14: a mana do Don volta no sono; o Roland, a Lena e a Nessa agem fora de cena; o Veldora fala com o Don ao acordar; a Mila já está de pé"
+    "O mundo roda na virada do dia 14: a mana do Don volta no sono; o Roland, a Lena e a Nessa agem fora de cena; o Veldora fala com o Don ao acordar; a Mila já está de pé",
+    "Pente fino do mundo na virada do dia 14: o humor da Edda e o do Erik saem do «amanhã»; o Sábio e o Veldora com a Gula",
+    "O Don promete ao Veldora os animes com som e o Grande Sábio projeta no Estômago as memórias da outra vida; o Don se arruma, pergunta à Vivienne o que ela mais gostou da noite e desce ao conselho"
   ],
-  "last_image": "A luz da alvorada sobe pela janela alta e pega a seda verde largada no tapete.",
+  "last_image": "Mais adiante, a galeria termina nas portas altas de carvalho da sala do conselho, fechadas, com dois guardas da Coroa de alabarda. Do lado de dentro vem o murmúrio das casas sentadas.",
   "pending_menu": {
     "options": [
-      "Descer para o conselho e o juramento do Erik.",
-      "Acordar a Vivienne antes de sair.",
-      "Pedir o banho antes do conselho.",
-      "Responder ao Veldora."
+      "Entrar no conselho e tomar a cadeira à direita do rei.",
+      "Entrar e chamar o Erik para o juramento antes de qualquer assunto.",
+      "Responder à Nessa antes de entrar."
     ],
-    "free": "5. Outra ação (descreva)",
-    "served_turn": "T000218"
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000220"
   },
   "pending_question": null,
-  "updated_turn": "T000218"
+  "updated_turn": "T000220"
 }

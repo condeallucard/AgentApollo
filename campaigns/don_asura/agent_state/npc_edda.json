@@ -9,8 +9,10 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "aliviada e com medo de novo: amanhã leva lençol à ala do príncipe",
+  "intentions": [
+    "servir a ala do príncipe sem errar, para não voltar à copa"
+  ],
+  "mood": "subiu com o linho à ala do príncipe pela primeira vez; a governanta disse que estava bom",
   "next_initiative": {
     "day": 162014
   },
@@ -31,5 +33,9 @@
     "day": 162000
   },
   "wants_checked": 162012,
-  "intent": "levar o linho à Ala do Herdeiro e calar a boca"
+  "intent": "levar o linho à Ala do Herdeiro e calar a boca",
+  "review": {
+    "day": 162013,
+    "turn": "T000219"
+  }
 }

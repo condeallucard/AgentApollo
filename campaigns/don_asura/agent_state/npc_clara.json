@@ -16,23 +16,23 @@
   ],
   "plan": null,
   "intentions": [
-    "a vela da noite onde ele vai olhar"
+    "levar o vinho e a vela ao quarto dele esta noite"
   ],
-  "mood": "ficou até o sino; a boca dele ainda na dela; à copa",
+  "mood": "soube da noite da Mila e da Redbat; quer a vela desta noite",
   "trajectory": {
     "procura": "o olhar do Don e as noites dele: a vela posta onde ele a vê, na cama dele",
     "evita": "ser vista por outro que não ele",
     "oferece": "o vinho da noite, as velas, o corpo que ele descobriu e o carinho que ela nunca deu a ninguém"
   },
-  "wants_checked": 162009,
+  "wants_checked": 162013,
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Acorda ao sino, cora ao ver a Mila, beija o príncipe e vai à copa sem barulho",
+    "turn": "T000220",
+    "decision": "Sabe pela copa que a Mila passou a noite no quarto do príncipe com a Redbat; não desiste: pede à Mila, quando a vir, o serviço do vinho e da vela desta noite, que é dela",
     "uses_knowledge": [
-      "K0656"
+      "K1347"
     ]
   },
   "static_decisions": 0,

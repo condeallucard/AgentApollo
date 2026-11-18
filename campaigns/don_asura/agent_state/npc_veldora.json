@@ -16,20 +16,20 @@
   ],
   "plan": null,
   "intentions": [
-    "ser Veldora Tempest com o Don, irmão de nome",
-    "ver, liberto, os animes que se mexem e têm som"
+    "ver todos os animes da outra vida do Don, um atrás do outro",
+    "sair do selo e mostrar ao Don um dragão de verdade"
   ],
-  "mood": "noite longa de volumes relidos; quer o juramento do primo e os animes com som",
+  "mood": "a tela no Estômago, com som; o irmão cumpriu",
   "wants_checked": 162012,
   "last_decision": {
-    "turn": "T000218",
-    "decision": "No pensamento do Don, quando ele acorda: reclama que passou a noite inteira relendo os volumes do Estômago para não ouvir nada, pergunta se hoje é o dia do juramento do primo e se, quando ele sair do selo, vai poder ver os animes que se mexem e têm som",
+    "turn": "T000220",
+    "decision": "Grita de alegria dentro da cabeça do Don quando a imagem se mexe e a música começa; jura que é o melhor presente que um Dragão Verdadeiro já ganhou, e pergunta qual vem depois daquele",
     "uses_knowledge": [
       "K1307"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000218",
+  "last_appearance_turn": "T000220",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
@@ -46,5 +46,10 @@
         "K1230"
       ]
     }
-  ]
+  ],
+  "review": {
+    "why": "o Estômago agora é da Gula, e ele continua selado nele até o Festival; sair do selo e ter com quem falar ficam",
+    "day": 162013,
+    "turn": "T000219"
+  }
 }

@@ -12,20 +12,22 @@
   "intentions": [
     "esperar o Don no salão sem correr atrás dele"
   ],
-  "mood": "o cartão foi; agora espera, sem pressa",
+  "mood": "a sala de cima guardada para ele; Ars vai saber",
   "trajectory": {
     "procura": "o Don: convidá-lo ao salão, inventar o pretexto (o banho, o vinho, a sala de cima) e fechar a porta ela mesma",
     "evita": "pressa: quem corre paga mais",
     "oferece": "o salão, o vinho e os segredos da nobreza"
   },
-  "wants_checked": 162009,
+  "wants_checked": 162013,
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000130",
-    "decision": "Manda um cartão à Ala do Herdeiro: a sala de cima pronta, vinho, banho e os segredos da nobreza, sem pressa e sem esperar resposta",
-    "uses_knowledge": []
+    "turn": "T000220",
+    "decision": "No Salão das Camélias, manda dizer às moças e aos clientes que a sala de cima não se aluga mais: fica pronta para o Príncipe Anunciado, e ela não corre atrás dele",
+    "uses_knowledge": [
+      "K0674"
+    ]
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000051"

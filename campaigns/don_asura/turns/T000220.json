@@ -1,0 +1,407 @@
+{
+  "turn": "T000220",
+  "session": "S0004",
+  "base_revision": 213,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 380
+  },
+  "player_input": "Veldora: Vai sim, e tou tentar colocar uma TV aí para você ver animes se movimentando. Me arrumar e perguntar à Vivienne qual parte ela gostou mais de ontem antes de descer pro conselho; depois dela responder, o Don desce para o conselho.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_veldora",
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "O Don promete ao Veldora os animes com som e o Grande Sábio projeta no Estômago as memórias da outra vida; o Don se arruma, pergunta à Vivienne o que ela mais gostou da noite e desce ao conselho"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o Sábio guarda tudo o que o Don viveu, a outra vida também, e o Estômago é dele; reproduzir ali dentro imagem e som que o Don já viu é o poder dele trabalhando (como o Rimuru na obra). Pedido do jogador: só narrativo, sem traço novo; selado, o Veldora tem anime e mangá; liberto, só o mangá.",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Executa o pedido do Don sem esperar segunda ordem: reproduz no Estômago, como uma tela, as memórias de imagem e som que o Don guardou da outra vida, com a música e as vozes, e informa que a projeção está estável e só existe dentro do selo",
+      "uses_knowledge": [
+        "K1306"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Grita de alegria dentro da cabeça do Don quando a imagem se mexe e a música começa; jura que é o melhor presente que um Dragão Verdadeiro já ganhou, e pergunta qual vem depois daquele",
+      "uses_knowledge": [
+        "K1307"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "a tela no Estômago, com som; o irmão cumpriu",
+        "intentions": [
+          "ver todos os animes da outra vida do Don, um atrás do outro",
+          "sair do selo e mostrar ao Don um dragão de verdade"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Veste o príncipe para o conselho, peça por peça, a camisa de linho, o gibão azul-escuro e o cinto, ajoelhada para as botas; aperta a camisa da véspera contra o rosto antes de guardá-la, e não para porque ele vê; diz que a ala fica em ordem até ele voltar",
+      "uses_knowledge": [
+        "K1309"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "vestiu o príncipe depois da noite que esperou; a ala em ordem",
+        "intentions": [
+          "a ala em ordem até ele voltar do conselho",
+          "a porta do quarto trancada outra noite"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Acorda com a pergunta e ri antes de responder, ainda nua no lençol; diz sem pudor que o melhor foi ele segurar os pulsos dela e mandar que olhasse e chegasse, e que o fim, de joelhos de frente para a Mila, ela vai rir dele o dia inteiro; pede que ele volte cedo do conselho",
+      "uses_knowledge": [
+        "K1310"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "a melhor noite, e disse qual parte; quer ele de volta cedo",
+        "intentions": [
+          "dançar para ele outra noite, quando ele mandar"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_kurt",
+      "decision": "Na cocheira da Coroa, sob a guarda, ouve dos cavalariços que a guarda levou a espada do Gustav à noite e pede ao sargento que o mandem para longe de Ars, a qualquer serviço da Coroa, antes que o Gustav saia da ala",
+      "uses_knowledge": [
+        "K0852"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a espada do Gustav saiu, e ele pediu para ir para longe",
+        "intentions": [
+          "sair de Ars a serviço da Coroa antes que o Gustav saia da ala"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Sabe pela copa que a Mila passou a noite no quarto do príncipe com a Redbat; não desiste: pede à Mila, quando a vir, o serviço do vinho e da vela desta noite, que é dela",
+      "uses_knowledge": [
+        "K1347"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "soube da noite da Mila e da Redbat; quer a vela desta noite",
+        "intentions": [
+          "levar o vinho e a vela ao quarto dele esta noite"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_solange",
+      "decision": "No Salão das Camélias, manda dizer às moças e aos clientes que a sala de cima não se aluga mais: fica pronta para o Príncipe Anunciado, e ela não corre atrás dele",
+      "uses_knowledge": [
+        "K0674"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a sala de cima guardada para ele; Ars vai saber",
+        "intentions": [
+          "esperar o Don no salão sem correr atrás dele"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_nessa",
+      "decision": "Na galeria que desce da Ala do Herdeiro, na ronda que pediu, para com o cesto de lençóis no quadril quando o príncipe passa e não baixa os olhos; faz a reverência devagar, o corpete aberto no primeiro botão, e diz com a voz arrastada que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo",
+      "uses_knowledge": [
+        "K0100",
+        "K1333"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "foi vista de novo por quem não desvia; a ronda é dela",
+        "intentions": [
+          "passar pela galeria da Ala do Herdeiro toda manhã, na hora em que ele desce"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "desce da Ala do Herdeiro ao conselho (T000220)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_clara",
+      "item": {
+        "belief": "A Mila passou a noite trancada no quarto do príncipe com a Redbat, e trocou ela mesma os lençóis de manhã",
+        "about": [
+          "npc_mila"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:as moças da copa"
+      },
+      "label": "clara_soube"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Desde a alvorada do dia 14, o Grande Sábio projeta dentro do Estômago, para o Veldora selado, os animes que o Don viu na outra vida, com imagem que se mexe, música e vozes, ao lado dos volumes de mangá; fora do selo, o Veldora fica só com o mangá",
+      "about": [
+        "npc_veldora"
+      ],
+      "tags": [
+        "veldora",
+        "estomago",
+        "anime"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "No Salão das Camélias, a Solange não aluga mais a sala de cima a ninguém: guarda-a pronta para o príncipe herdeiro",
+      "origin": "loc_salao_camelias",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true
+    },
+    {
+      "rumor": "R0002",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0003",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0004",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0005",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0006",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0007",
+      "fame_settled": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+    },
+    {
+      "rumor": "R0008",
+      "fame_settled": "a aura no corredor e a saída a pé para o sul já pesam na fama de Asura (renome 75); chegar às terras do lobo e a Roa não soma feito novo"
+    },
+    {
+      "rumor": "R0014",
+      "fame_settled": "a aura no corredor e a saída a pé para o sul já pesam na fama de Asura (renome 75); chegar às terras do lobo e a Roa não soma feito novo"
+    },
+    {
+      "rumor": "R0015",
+      "fame_settled": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+    },
+    {
+      "rumor": "R0017",
+      "fame_settled": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+    },
+    {
+      "rumor": "R0018",
+      "fame_settled": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+    },
+    {
+      "rumor": "R0020",
+      "fame_settled": "o sinete da Mão Direita chega a Ars (renome 100, o teto) e às terras do lobo, onde a casa Bluewolf já é dele; sem degrau novo"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, o Don responde ao Veldora, em pensamento, que vai sim ver os animes que se mexem, e que vai tentar pôr uma tela dentro do Estômago; o Grande Sábio reproduz ali as memórias de imagem e som da outra vida do Don, e o Veldora assiste ao primeiro episódio",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, a Mila veste o príncipe para o conselho; ele pergunta à Vivienne, que acorda, de que parte da noite ela mais gostou; ela diz que foi quando ele segurou os pulsos dela e mandou que olhasse para ele e chegasse, e que o fim, de frente para a Mila, a fez rir o dia inteiro por dentro; ele desce para o conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cocheira da Coroa, o cocheiro Kurt, sob a guarda, sabe pelos cavalariços que a espada do Gustav foi levada e pede ao sargento que o mandem para longe de Ars",
+      "witnesses": [],
+      "actors": [
+        "npc_kurt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria que desce da Ala do Herdeiro, a criada Nessa, da rouparia, para com o cesto de lençóis quando o príncipe passa a caminho do conselho, faz a reverência sem baixar os olhos e diz que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo. Ele segue até as portas fechadas da sala do conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_palacio_de_prata",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_nessa"
+    ],
+    "situation": "Manhã do dia 14, diante das portas fechadas da sala do conselho no Palácio de Prata: lá dentro as casas esperam o juramento do Erik; o Don acabou de chegar"
+  },
+  "menu": {
+    "options": [
+      "Entrar no conselho e tomar a cadeira à direita do rei.",
+      "Entrar e chamar o Erik para o juramento antes de qualquer assunto.",
+      "Responder à Nessa antes de entrar."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, alvorada\n\n— *Vai sim. E vou tentar pôr uma TV aí dentro, para você ver os animes se mexendo.*\n\n— *Uma… tê-vê?*\n\n🧠 Informe: as imagens e os sons da outra vida estão guardados inteiros. Reprodução no Estômago concluída, estável, só dentro do selo.\n\nNo escuro sem fundo do Estômago, entre as pilhas de volumes que o Veldora relê há dias, acende-se um retângulo de luz do tamanho de uma parede. A primeira imagem se mexe. Depois vem a música de abertura, com guitarra, e as vozes.\n\nO grito do dragão sacode a cabeça do príncipe por dentro.\n\n— *SE MEXE! TEM SOM! Irmão, irmão, ele está CORRENDO e a música está TOCANDO! Kwahahaha! Eu, o grande Veldora, juro pelo meu nome Tempest: este é o melhor presente que um Dragão Verdadeiro já ganhou em toda a história do mundo!* — Uma pausa curta, e o tom muda. — *…Quantos episódios esse tem? E qual vem depois?*\n\nA Mila já tem a roupa dele separada no braço do baú. Veste o príncipe peça por peça: a camisa de linho branco, o gibão azul-escuro de botões de prata, o cinto. Ajoelha para as botas e as aperta com as duas mãos. Antes de guardar a camisa da véspera, aperta o linho contra o rosto e respira fundo, de olhos fechados, e não para porque ele está vendo.\n\n— A ala fica em ordem até o senhor voltar, Alteza.\n\nNa cama, a Vivienne abre um olho ao som da voz da Mila. O príncipe se vira para ela.\n\n— Qual parte de ontem você mais gostou?\n\nEla ri antes de responder, rouca de sono, e se espreguiça no lençol, nua, as sardas do ombro pegando a luz da janela.\n\n— Quando o senhor segurou meus pulsos e mandou eu olhar para o senhor e chegar. — Diz sem nenhum pudor, olhando para ele. — Eu cheguei porque o senhor mandou, Alteza. Nunca tinha sido assim. — O sorriso cresce. — E o fim. De joelhos, de frente para a Mila. Vou rir disso o dia inteiro por dentro.\n\nA Mila, de costas, dobrando o lençol, não diz nada. A orelha dela fica vermelha.\n\n— Volta cedo do conselho — pede a Vivienne, e enfia a cara no travesseiro dele.\n\n---\n\n📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA galeria que desce da Ala do Herdeiro está cheia da luz branca da manhã.\n\nNo meio dela, uma criada da rouparia para com o cesto de lençóis apoiado no quadril. Vinte e sete anos, rosto oval, olhos verde-escuros, a boca larga segurando o sorriso no canto. O cabelo castanho-avermelhado vai num rabo baixo, solto, e o pescoço longo já está corado. O vestido de lã verde-musgo de criada tem o primeiro botão do corpete aberto, como sempre, e o corpete não dá conta dos seios cheios e pesados, exagerados para ele: quando ela se curva na reverência, o peso vai para a frente, e as sardas miúdas e claras do colo aparecem até onde o botão aberto deixa. No lóbulo esquerdo, um brinco de latão só. É a Nessa, das criadas dos lençóis do primeiro dia no corredor do rei.\n\nEla não baixa os olhos.\n\n— Bom dia, Alteza. — A voz é macia e arrastada, de quem tem tempo. — Agora a minha ronda passa por aqui. Toda manhã, nesta hora. — O sorriso escapa do canto da boca. — O senhor disse no primeiro dia que a gente podia procurar o senhor.\n\nEla levanta o cesto no quadril e espera.\n\nMais adiante, a galeria termina nas portas altas de carvalho da sala do conselho, fechadas, com dois guardas da Coroa de alabarda. Do lado de dentro vem o murmúrio das casas sentadas.\n\n1. Entrar no conselho e tomar a cadeira à direita do rei.\n2. Entrar e chamar o Erik para o juramento antes de qualquer assunto.\n3. Responder à Nessa antes de entrar.\n4. Outra ação (descreva)",
+  "revision_after": 214,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 420,
+    "label": "K450 Primavera 14, 07:00"
+  },
+  "assigned": {
+    "events": [
+      "E000364",
+      "E000365",
+      "E000366",
+      "E000367"
+    ],
+    "knowledge": [
+      "K1334",
+      "K1335",
+      "K1336",
+      "K1337",
+      "K1338",
+      "K1339",
+      "K1340",
+      "K1341",
+      "K1342",
+      "K1343",
+      "K1344",
+      "K1345",
+      "K1346",
+      "K1347"
+    ],
+    "facts": [
+      "F0084"
+    ],
+    "rumors": [
+      "R0021"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T03:13:42+00:00",
+  "seal": "7914d6815c32b3816761245d9fb3efde1273ad0a6fa158ff6c386103940c8116"
+}

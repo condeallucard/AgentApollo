@@ -1237,6 +1237,25 @@
         "day": 162012,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0084",
+      "statement": "Desde a alvorada do dia 14, o Grande Sábio projeta dentro do Estômago, para o Veldora selado, os animes que o Don viu na outra vida, com imagem que se mexe, música e vozes, ao lado dos volumes de mangá; fora do selo, o Veldora fica só com o mangá",
+      "about": [
+        "npc_veldora"
+      ],
+      "tags": [
+        "veldora",
+        "estomago",
+        "anime"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000220",
+        "day": 162013,
+        "by": "gm"
+      }
     }
   ]
 }

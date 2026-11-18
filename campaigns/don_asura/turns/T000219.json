@@ -1,0 +1,122 @@
+{
+  "turn": "T000219",
+  "session": "S0004",
+  "base_revision": 212,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 380
+  },
+  "player_input": "(pente fino do mundo na virada do dia 14)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Pente fino do mundo na virada do dia 14: o humor da Edda e o do Erik saem do «amanhã»; o Sábio e o Veldora com a Gula"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: revisão do mundo (WORLD_REVIEW_DUE).",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edda.json",
+      "path": "mood",
+      "value": "subiu com o linho à ala do príncipe pela primeira vez; a governanta disse que estava bom",
+      "reason": "revisão: o «amanhã» do T000209 foi hoje de manhã (E000359)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_edda.json",
+      "path": "intentions",
+      "value": [
+        "servir a ala do príncipe sem errar, para não voltar à copa"
+      ],
+      "reason": "revisão: o «amanhã» do T000209 foi hoje de manhã (E000359)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "mood",
+      "value": "o dia do juramento: hoje, no conselho, diante das casas, com a fórmula da casa que a Lena escreveu",
+      "reason": "revisão: o «amanhã» do T000204 é hoje"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "a Gula muda o que o Don pode receber, não o que o Sábio quer: servir com a resposta certa e não decidir por ele ficam",
+      "reason": "revisão do E000346"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "o Estômago agora é da Gula, e ele continua selado nele até o Festival; sair do selo e ter com quem falar ficam",
+      "reason": "revisão do E000346"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Descer para o conselho e o juramento do Erik.",
+      "Acordar a Vivienne antes de sair.",
+      "Pedir o banho antes do conselho.",
+      "Responder ao Veldora."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_clara age fora de cena — lance: descobre o que não viu: E000247 «Na Ala do Herdeiro, depois que a Cordelia sai, a Mila tranca a porta do quarto do príncipe com ela d…» (motivo: E000247); grave como ele soube — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser vista por outro homem que não o Don, T000058): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: procura_pc, nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_kurt age fora de cena — lance: mexe com Príncipe Gustav Asura (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) — se contraria o que ele quer, o próximo: descobre o que não viu: E000227 «No gabinete, o Gustav encontra o padre Otto de joelhos, com a confissão assinada pelo Otto e pelo bi…» (motivo: E000227); grave como ele soube (depois: dramatica, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 14"
+    ],
+    "events": []
+  },
+  "revision_after": 213,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 380,
+    "label": "K450 Primavera 14, 06:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T03:11:26+00:00",
+  "seal": "32650f7763348aad72691273d1be3999907d1324f7eac7c09dbaa926c1b4d95c"
+}

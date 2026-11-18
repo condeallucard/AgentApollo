@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000197"
+        "last_relevant_turn": "T000220"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -227,7 +227,7 @@
           "Predador"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Gluttony, vol. 2; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000211"
+        "last_relevant_turn": "T000220"
       },
       {
         "id": "punho_do_soberano",
@@ -630,7 +630,7 @@
   "money": {
     "copper": 3912000
   },
-  "location": "loc_ala_herdeiro",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
   "titles": [

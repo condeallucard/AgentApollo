@@ -13,7 +13,7 @@
     "estar no conselho antes do sino e jurar ao primo diante das casas",
     "contar à guarda Bluewolf"
   ],
-  "mood": "o primo disse o dia: amanhã, no conselho, diante das casas",
+  "mood": "o dia do juramento: hoje, no conselho, diante das casas, com a fórmula da casa que a Lena escreveu",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -31,5 +31,9 @@
     "uses_knowledge": [
       "K1237"
     ]
+  },
+  "review": {
+    "day": 162013,
+    "turn": "T000219"
   }
 }

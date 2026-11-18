@@ -6258,6 +6258,66 @@
         "day": 162013,
         "turn": "T000217"
       }
+    },
+    {
+      "belief": "No quarto de dossel azul, o Don responde ao Veldora, em pensamento, que vai sim ver os animes que se mexem, e que vai tentar pôr uma tela dentro do Estômago; o Grande Sábio reproduz ali as memórias de imagem e som da outra vida do Don, e o Veldora assiste ao primeiro episódio",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000364",
+      "confidence": "high",
+      "id": "K1336",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
+    },
+    {
+      "belief": "No quarto de dossel azul, a Mila veste o príncipe para o conselho; ele pergunta à Vivienne, que acorda, de que parte da noite ela mais gostou; ela diz que foi quando ele segurou os pulsos dela e mandou que olhasse para ele e chegasse, e que o fim, de frente para a Mila, a fez rir o dia inteiro por dentro; ele desce para o conselho",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000365",
+      "confidence": "high",
+      "id": "K1339",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
+    },
+    {
+      "belief": "Na galeria que desce da Ala do Herdeiro, a criada Nessa, da rouparia, para com o cesto de lençóis quando o príncipe passa a caminho do conselho, faz a reverência sem baixar os olhos e diz que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo. Ele segue até as portas fechadas da sala do conselho",
+      "about": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000367",
+      "confidence": "high",
+      "id": "K1345",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
     }
   ]
 }

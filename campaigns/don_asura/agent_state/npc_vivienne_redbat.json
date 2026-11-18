@@ -24,7 +24,7 @@
   "intentions": [
     "dançar para ele outra noite, quando ele mandar"
   ],
-  "mood": "segurada e mandada, e dormiu sem medo na cama dele",
+  "mood": "a melhor noite, e disse qual parte; quer ele de volta cedo",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -35,12 +35,12 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000217",
-    "decision": "Oferece os pulsos e, segura, para de conduzir; chega rindo, rouca, de olhos abertos nele, e chega de novo quando ele manda, mais fundo; no fim ajoelha de frente para a Mila e ri para ela, sem rivalidade; dorme do outro lado dele, sem medo",
+    "turn": "T000220",
+    "decision": "Acorda com a pergunta e ri antes de responder, ainda nua no lençol; diz sem pudor que o melhor foi ele segurar os pulsos dela e mandar que olhasse e chegasse, e que o fim, de joelhos de frente para a Mila, ela vai rir dele o dia inteiro; pede que ele volte cedo do conselho",
     "uses_knowledge": [
-      "K1299"
+      "K1310"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000217"
+  "last_appearance_turn": "T000220"
 }

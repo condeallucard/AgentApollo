@@ -281,6 +281,24 @@
         "day": 162009,
         "turn": "T000130"
       }
+    },
+    {
+      "belief": "A Mila passou a noite trancada no quarto do príncipe com a Redbat, e trocou ela mesma os lençóis de manhã",
+      "about": [
+        "npc_mila"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:as moças da copa",
+      "id": "K1347",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
     }
   ]
 }

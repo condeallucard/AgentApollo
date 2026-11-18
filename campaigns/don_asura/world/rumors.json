@@ -84,9 +84,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162001,
-        "turn": "T000030",
-        "reason": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
       }
     },
     {
@@ -131,9 +131,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162001,
-        "turn": "T000030",
-        "reason": "renome 90 em loc_ars já ignora público de dezenas; a copa do palácio não move o número"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
       }
     },
     {
@@ -178,9 +178,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162001,
-        "turn": "T000030",
-        "reason": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
       }
     },
     {
@@ -225,9 +225,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162001,
-        "turn": "T000030",
-        "reason": "renome 90 em loc_ars já ignora público de dezenas; o corredor da ala não move o número"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
       }
     },
     {
@@ -273,9 +273,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162001,
-        "turn": "T000030",
-        "reason": "renome 90 em loc_ars já ignora público de dezenas; o plano do chanceler não move o número"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
       }
     },
     {
@@ -320,7 +320,12 @@
         "loc_palacio_de_prata",
         "loc_ars",
         "loc_roa"
-      ]
+      ],
+      "fame_settled": {
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "fofoca da copa do palácio chegando a Roa, sem feito novo: a fama de Asura (renome 75, o Príncipe Anunciado) já a conta"
+      }
     },
     {
       "id": "R0008",
@@ -368,9 +373,9 @@
         "loc_terras_bluewolf"
       ],
       "fame_settled": {
-        "day": 162009,
-        "turn": "T000130",
-        "reason": "renome 98 em Ars: o corredor que parou diante da aura confirma a fama que ele já tem, sem subir a escala"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "a aura no corredor e a saída a pé para o sul já pesam na fama de Asura (renome 75); chegar às terras do lobo e a Roa não soma feito novo"
       }
     },
     {
@@ -663,9 +668,9 @@
         "loc_roa"
       ],
       "fame_settled": {
-        "day": 162012,
-        "turn": "T000195",
-        "reason": "sair a pé pelo portão sul é notícia de rua: dezenas, com Ars e Asura acima do ignored_from (60)"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "a aura no corredor e a saída a pé para o sul já pesam na fama de Asura (renome 75); chegar às terras do lobo e a Roa não soma feito novo"
       }
     },
     {
@@ -698,7 +703,12 @@
       ],
       "delivered": [
         "loc_sul_central"
-      ]
+      ],
+      "fame_settled": {
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+      }
     },
     {
       "id": "R0016",
@@ -788,7 +798,12 @@
         "loc_roa",
         "loc_vale_kikka"
       ],
-      "weight": "extraordinario"
+      "weight": "extraordinario",
+      "fame_settled": {
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+      }
     },
     {
       "id": "R0018",
@@ -846,9 +861,9 @@
       ],
       "weight": "extraordinario",
       "fame_settled": {
-        "day": 162012,
-        "turn": "T000195",
-        "reason": "o renome de Ars está no teto (100) desde o R0017; a corte já tinha ouvido"
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
       }
     },
     {
@@ -945,7 +960,58 @@
       "delivered": [
         "loc_ars",
         "loc_terras_bluewolf"
-      ]
+      ],
+      "fame_settled": {
+        "day": 162013,
+        "turn": "T000220",
+        "reason": "o sinete da Mão Direita chega a Ars (renome 100, o teto) e às terras do lobo, onde a casa Bluewolf já é dele; sem degrau novo"
+      }
+    },
+    {
+      "id": "R0021",
+      "about_event": null,
+      "about": [
+        "pc_don"
+      ],
+      "statement": "No Salão das Camélias, a Solange não aluga mais a sala de cima a ninguém: guarda-a pronta para o príncipe herdeiro",
+      "accurate": true,
+      "origin": "loc_salao_camelias",
+      "started_day": 162013,
+      "reach": [
+        {
+          "to": "loc_salao_camelias",
+          "day": 162014
+        },
+        {
+          "to": "loc_ars",
+          "day": 162014
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162015
+        },
+        {
+          "to": "loc_asura",
+          "day": 162017
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162028
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162014
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162021
+        },
+        {
+          "to": "loc_roa",
+          "day": 162015
+        }
+      ],
+      "delivered": []
     }
   ]
 }

@@ -10,16 +10,15 @@
   ],
   "plan": null,
   "intentions": [
-    "dizer tudo o que sabe ao rei e ao herdeiro",
-    "ficar sob a guarda da Coroa e não voltar à ala do Gustav"
+    "sair de Ars a serviço da Coroa antes que o Gustav saia da ala"
   ],
-  "mood": "esvaziado depois de dizer tudo; amarrado, mas sob a guarda da Coroa e não do Gustav, e respira",
+  "mood": "a espada do Gustav saiu, e ele pediu para ir para longe",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "last_decision": {
-    "turn": "T000151",
-    "decision": "Diz tudo de uma vez, sem mentir: o próprio Gustav o mandou hoje de manhã, antes do sino, buscar o padre na capela e levá-lo a Hald até a pergunta do rei passar; o padre não procurou ninguém; e depois da estrada ele voltou e se escondeu na cocheira, com medo do Gustav",
+    "turn": "T000220",
+    "decision": "Na cocheira da Coroa, sob a guarda, ouve dos cavalariços que a guarda levou a espada do Gustav à noite e pede ao sargento que o mandem para longe de Ars, a qualquer serviço da Coroa, antes que o Gustav saia da ala",
     "uses_knowledge": [
       "K0852"
     ]
@@ -35,7 +34,7 @@
   ],
   "static_decisions": 0,
   "last_appearance_turn": "T000151",
-  "wants_checked": 162009,
+  "wants_checked": 162013,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem sabe o que ele fez",

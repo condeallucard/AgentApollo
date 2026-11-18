@@ -2108,6 +2108,27 @@
         "day": 162013,
         "turn": "T000217"
       }
+    },
+    {
+      "belief": "No quarto de dossel azul, a Mila veste o príncipe para o conselho; ele pergunta à Vivienne, que acorda, de que parte da noite ela mais gostou; ela diz que foi quando ele segurou os pulsos dela e mandou que olhasse para ele e chegasse, e que o fim, de frente para a Mila, a fez rir o dia inteiro por dentro; ele desce para o conselho",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000365",
+      "confidence": "high",
+      "id": "K1340",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
     }
   ]
 }

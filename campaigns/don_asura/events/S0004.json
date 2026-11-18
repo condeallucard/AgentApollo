@@ -558,6 +558,98 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, o Don responde ao Veldora, em pensamento, que vai sim ver os animes que se mexem, e que vai tentar pôr uma tela dentro do Estômago; o Grande Sábio reproduz ali as memórias de imagem e som da outra vida do Don, e o Veldora assiste ao primeiro episódio",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000364",
+      "turn": "T000220",
+      "day": 162013,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, a Mila veste o príncipe para o conselho; ele pergunta à Vivienne, que acorda, de que parte da noite ela mais gostou; ela diz que foi quando ele segurou os pulsos dela e mandou que olhasse para ele e chegasse, e que o fim, de frente para a Mila, a fez rir o dia inteiro por dentro; ele desce para o conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "id": "E000365",
+      "turn": "T000220",
+      "day": 162013,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na cocheira da Coroa, o cocheiro Kurt, sob a guarda, sabe pelos cavalariços que a espada do Gustav foi levada e pede ao sargento que o mandem para longe de Ars",
+      "witnesses": [],
+      "actors": [
+        "npc_kurt"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000366",
+      "turn": "T000220",
+      "day": 162013,
+      "minute": 420,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria que desce da Ala do Herdeiro, a criada Nessa, da rouparia, para com o cesto de lençóis quando o príncipe passa a caminho do conselho, faz a reverência sem baixar os olhos e diz que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo. Ele segue até as portas fechadas da sala do conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "id": "E000367",
+      "turn": "T000220",
+      "day": 162013,
+      "minute": 420,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

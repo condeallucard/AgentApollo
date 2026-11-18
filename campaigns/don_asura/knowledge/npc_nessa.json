@@ -64,6 +64,26 @@
         "day": 162013,
         "turn": "T000218"
       }
+    },
+    {
+      "belief": "Na galeria que desce da Ala do Herdeiro, a criada Nessa, da rouparia, para com o cesto de lençóis quando o príncipe passa a caminho do conselho, faz a reverência sem baixar os olhos e diz que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo. Ele segue até as portas fechadas da sala do conselho",
+      "about": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000367",
+      "confidence": "high",
+      "id": "K1346",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000220"
+      }
     }
   ]
 }

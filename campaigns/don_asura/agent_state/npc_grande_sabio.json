@@ -26,14 +26,16 @@
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162010,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000197",
-    "decision": "Informa o Don, sem pedido, de que o batimento do Gustav subiu na palavra perdê-lo: orgulho ferido e intenção hostil, sem plano imediato, como dedução",
-    "uses_knowledge": []
+    "turn": "T000220",
+    "decision": "Executa o pedido do Don sem esperar segunda ordem: reproduz no Estômago, como uma tela, as memórias de imagem e som que o Don guardou da outra vida, com a música e as vozes, e informa que a projeção está estável e só existe dentro do selo",
+    "uses_knowledge": [
+      "K1306"
+    ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000217",
+  "last_appearance_turn": "T000220",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -64,5 +66,10 @@
     "objeto": [
       "item_sinete_mao_direita"
     ]
+  },
+  "review": {
+    "why": "a Gula muda o que o Don pode receber, não o que o Sábio quer: servir com a resposta certa e não decidir por ele ficam",
+    "day": 162013,
+    "turn": "T000219"
   }
 }
