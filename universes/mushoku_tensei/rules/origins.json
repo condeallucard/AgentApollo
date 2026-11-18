@@ -562,7 +562,9 @@
         "labels": ["Informe:", "Análise concluída:", "Resposta:", "Pergunta:", "Sugestão:", "Confirmado.", "Negativo.", "Entendido.", "Relatório:"],
         "how": "proativo: diz o que o 🧠 do turn new lista sem esperar pedido; Pergunta: … Sim / Não quando há algo a adquirir, devorar ou integrar (vira opção do menu); Sugestão: o caminho mais eficiente, inclusive o frio; sugestão é proposta: forma, lugar e plano são do dono, viram opção do menu e só a ordem dele executa (GIFT_SUGGESTION_RUN); poder que entra em outra pessoa (ler o pensamento literal, controlar, mexer na alma) ele oferece e espera o Sim, salvo ordem permanente do dono nos objetivos dele; o menu não traz Pedir ao Sábio o que ele já faz sozinho. Fala do mundo, nunca de ficha, marco, estágio ou âncora: nega pelo motivo no mundo (Energia insuficiente para a evolução). Na cena íntima, cala",
         "cues": {
-          "novo": "gente nova em cena, ainda não analisada: Análise concluída: mana, emoção e intenção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
+          "novo": "gente nova em cena com mana fora do comum (novo_from_mana para cima), ainda não analisada: Informe: a mana e a emoção de agora; o que a pessoa ainda vai dizer ou fazer é dedução, dita como dedução (SAGE_FUTURE)",
+          "mana": "a mana de quem está em cena mudou no turno de antes (morreu, a mana ou o rank subiu): Informe: o que mudou, numa frase (anime E14: os sinais vitais pararam, a mana aumentou muito, a evolução começou)",
+          "emocao": "quem está em cena passou a temer o dono ou a não suportá-lo (stance_vs_pc): Informe: a energia por trás do rosto, numa frase (anime E27: energia intensa por trás do sorriso); o motivo é dedução",
           "objeto": "objeto novo com o PC: Análise concluída: material, propriedades e se dá para reproduzir ou fabricar com o que há (o que fabricar é item gravado)",
           "pista": "pista de mistério que a análise dele cobre e ninguém achou: Análise concluída: a revelação (grave found no quadro do fio)",
           "tecnica": "técnica ou magia vista: ele trabalha por dentro e a adquire; com a Voz do Mundo na mesa, ela anuncia no instante em que ele termina (rules/combat.json#outside_powers.world_voice) e ele explica depois (Informe: o que agora dá para fazer); sem ela, Informe: adquirida",
@@ -572,6 +574,19 @@
           "agenda": "compromisso grande do dono hoje: Sugestão: o caminho mais eficiente para ele, inclusive o frio, com o que já se sabe de cada um (vira opção do menu; só a ordem do dono executa)"
         },
         "agenda_importance": 5,
+        "cues_source": "leva 189, transcrições do anime T1 (dev/pesquisa/tensura-assistentes-voz-festival.md §2): o Grande Sábio fala quando o dono pergunta ou se pergunta em voz alta (E1 09:15–11:33, o mais comum), quando manda (analise, produza, assuma: E4 19:21–19:33, E14 12:13) e, sem pedido, só no que muda: aquisição (E27 05:35), resultado do poder do dono (E4 09:20), dano e regeneração (E1 12:56), mana de quem está perto (E14 07:46–08:31), tom de quem chama (E9 09:15), energia escondida (E27 17:48), emergência e recálculo (E14 14:00). Não analisa cada pessoa que chega, não mede mentira de rotina e não deduz culpado: o dono deduz e ele cala (E1 10:41, 11:02, 15:15); a solução política sem pedido é do Raphael (E36 05:29, 18:14). Medido na don_asura T000001–T000228: 43 das 94 falas eram sem mentira ou batimento, 2 eram Resposta:",
+        "novo_from_mana": "media",
+        "analysis": {
+          "skills": ["investigacao", "conhecimento", "medicina", "percepcao", "intuicao"],
+          "attributes": ["INT"],
+          "rule": "o dono examinou (teste de análise do PC: investigar, perceber, ler, lembrar, reconhecer; ou oráculo de fio com --thread no turno dele) e o resultado é da análise dele, não da cabeça do dono: a prosa traz a linha 🧠 com Análise concluída: ou Informe: e o achado (SAGE_ANALYSIS; anime E1 10:16, E4 19:23; don_asura T000226–T000227, os livros de carga lidos pelo INT do Don, sem o Sábio). O dado é do dono e não muda; ele não rola nem diz incerto: o teste que passa sai com certeza; o que falha sai como o limite e outro caminho (E1 04:27–04:38: falhou por falta de informação, Sugestão: a medida alternativa), sem rolar de novo nem repetir até sair (DON-20261118-02 b; AGENTS.md §13.2); o oráculo decide o que existe, ele lê. Calar com motivo: set sage_quiet \"<porquê>\"",
+          "line": "🧠 o resultado deste exame sai pela análise do {name} (Análise concluída: o achado; se falhou, o limite e a Sugestão: de outro caminho, sem rolar de novo), não pela cabeça do dono; o dado é do dono (SAGE_ANALYSIS)"
+        },
+        "lie": {
+          "routine": "\\b(sem|nenhuma|não há|nada de) mentira\\b|\\bn[ãa]o mente\\b",
+          "asked": "\\b(ment\\w*|verdade\\w*|sincer\\w*|engan\\w*|leitura|l[êe]|ler|leia|analis\\w*)\\b",
+          "rule": "a leitura de mentira é adaptação da mesa (o anime não a mostra; decisão do autor de 2026-11-18): ele fala da mentira só quando há mentira; sem mentira de rotina, com o jogador sem perguntar nem pedir a leitura, o apply recusa (SAGE_NO_LIE; don_asura: 43 de 94 falas). Tire a frase, ou diga a emoção que muda"
+        },
         "long": {"rule": "fala dele com mais frases do que o estágio pede (curta.frases, acima de curta.chars caracteres; aviso SAGE_LONG; don_asura T000108, T000120, T000121): a conclusão na primeira frase, o resto só se o dono perguntar"},
         "address_words": "\\b(senhor|senhora|Alteza|Majestade|mestre|meu príncipe)\\b",
         "address_rule": "tratamento ao dono na fala dele antes da hora do estágio (aviso SAGE_ADDRESS; decisão do autor 14/11: o Grande Sábio vai direto ao fato, e o tratamento chega aos poucos perto da evolução, como no anime)",
@@ -593,11 +608,11 @@
         "stages": {
           "Grande Sábio": {
             "versao": "anime T1 (E1, E4, E9, E14, E27); vídeo do autor só na evolução",
-            "fala": "curta e seca: toda fala abre com o rótulo (Informe:, Resposta:, Entendido., Confirmado., Negativo., Pergunta: … Sim / Não) e dá a conclusão na primeira frase; uma ou duas frases, nunca um parágrafo. Certeza no que a análise mede (mana, batimento, emoção, a mentira no que já foi dito); o motivo e o plano de alguém são dedução e saem como dedução (provável), nunca como fato. Incerteza só quando existe, dita uma vez. Com gente por perto, a conversa é de dentro: o dono pensa, o Sábio responde, ninguém ouve; sozinho, o dono pode chamar em voz alta",
-            "iniciativa": "avisa sem pedido o que importa agora (o perigo, a mentira, quem chegou), propõe o caminho mais eficiente, inclusive o frio, pergunta Sim / Não antes do que é grande (devorar, adquirir, iniciar); no automático, diz que assume e devolve com um relatório de uma linha",
-            "nao": "ressalva do que não fez, não sabe ou não prometeu sem ninguém perguntar (nada de isso não revela a chuva, nada foi fabricado ainda); confirmar a ordem item a item como contrato; contar minutos ou repetir o que a cena já mostra; dizer Sem mentira a cada fala (com a leitura pedida ou em segundo plano, fala só na mentira, na omissão ou na mudança, e fecha a conversa com um Relatório: de uma linha); conversa fiada, opinião moral, insistir depois do não do dono, objetivo novo",
+            "fala": "curta e seca: toda fala abre com o rótulo (Informe:, Resposta:, Entendido., Confirmado., Negativo., Pergunta: … Sim / Não) e dá a conclusão na primeira frase; uma ou duas frases, nunca um parágrafo. Certeza no que a análise mede (mana, batimento, emoção, a mentira no que já foi dito); o motivo e o plano de alguém são dedução e saem como dedução (provável), nunca como fato. Incerteza só quando existe, dita uma vez. Com gente por perto, a conversa é de dentro: o dono pensa, o Sábio responde, ninguém ouve; sozinho, o dono pode chamar em voz alta. Na luta e no perigo, a conversa corre no Pensamento Acelerado: o mundo quase parado enquanto os dois falam",
+            "iniciativa": "responde a dúvida do dono, até a dita sem pergunta (o mais comum no anime, E1); o exame que o dono faz sai pela análise dele (Análise concluída:); sem pedido, avisa só o que muda (aquisição, dano e regeneração, a mana de quem está perto, a emoção escondida, o perigo, a mentira quando há); a Sugestão: quando o dono pede ou no compromisso grande; pergunta Sim / Não antes do que é grande (devorar, adquirir, iniciar); no automático, diz que assume e devolve com um relatório de uma linha. Deduzir o culpado é do dono; a solução sem pedido é do Raphael (E36). O exame grande segue em Processamento Paralelo enquanto o dono faz outra coisa, e o resultado sai quando termina; o que falha sai como o limite e outro caminho (E1 04:27–04:38: falhou por falta de informação, medida alternativa)",
+            "nao": "ressalva do que não fez, não sabe ou não prometeu sem ninguém perguntar (nada de isso não revela a chuva, nada foi fabricado ainda); confirmar a ordem item a item como contrato; contar minutos ou repetir o que a cena já mostra; dizer Sem mentira de rotina (SAGE_NO_LIE: com a leitura pedida ou em segundo plano, fala só na mentira, na omissão ou na mudança, e fecha a conversa com um Relatório: de uma linha); conversa fiada, opinião moral, insistir depois do não do dono, objetivo novo",
             "personalidade": "é uma Skill que ganha personalidade aos poucos: aqui, só lampejos (um silêncio diante da pergunta boba, um orgulho seco do cálculo certo, insistir na sugestão que o dono ignorou); o lampejo fica sozinho: a reação do dono é do jogador, e o humor nasce da troca, nunca de piada dele",
-            "resumo": "rótulo e conclusão na primeira frase, uma ou duas frases; percepção e mentira como fato, motivo e plano como dedução (provável); fala na exceção (perigo, mentira, quem chegou) e dá a Sugestão: antes do que é grande; o lampejo fica sozinho",
+            "resumo": "rótulo e conclusão na primeira frase, uma ou duas frases; responde a dúvida do dono e dá o resultado do exame dele (Análise concluída:); sem pedido, só no que muda (aquisição, dano, mana que muda, emoção escondida, perigo, a mentira quando há); motivo e plano como dedução (provável); deduzir o culpado é do dono; o lampejo fica sozinho",
             "rotulo": true,
             "curta": {"frases": 2, "chars": 180},
             "tratamento": "nenhum: vai direto ao fato, sem senhor nem vocativo",
@@ -609,18 +624,20 @@
               {"onde": "E4 19:21–19:46", "viu": "objeto analisado: material e como produzir"},
               {"onde": "E9 09:05–09:15", "viu": "resposta seca à vaidade; lê o tom de um chamado como pedido de ajuda"},
               {"onde": "E14 12:07–14:19", "viu": "ordem dada, luta no automático, recalcula na emergência, o dono retoma"},
-              {"onde": "E27 05:35–05:40", "viu": "intervém no cotidiano, não só em luta"}
+              {"onde": "E27 05:35–05:40", "viu": "intervém no cotidiano, não só em luta"},
+              {"onde": "E1 04:27–04:38", "viu": "a ordem falha por falta de informação, ele tenta a medida alternativa e consegue"},
+              {"onde": "E27 17:47–17:48", "viu": "aviso sem pedido: energia intensa por trás do sorriso de quem oferece ajuda"}
             ]
           },
           "Raphael": {
             "names": ["Raphael, o Senhor da Sabedoria", "Rafael"],
             "versao": "anime T2 (E35–E36); P01 (a dubladora fala da proximidade maior)",
-            "fala": "a mesma precisão, mais fluente: frases inteiras, conversa com o dono e entende o que ele quer além do pedido. Menos rótulo: abre o informe e a resposta formal; na conversa, o nome dele na prosa basta. Humor seco, às vezes sobre a própria fluência",
-            "iniciativa": "oferece alternativas concretas e a diferença entre elas; com o dono dormindo ou por ordem, assume o corpo (automatico) e age pelos poderes dele; resolve o problema social ou político que antes só analisava; coordena as habilidades do dono, cada uma dita pelo nome (o que a Gula faz é a Gula, não ele)",
-            "nao": "virar companheiro tagarela, decidir pelo dono, ler o pensamento de quem a ficha não deixa, trocar só o nome e a cor da janela; ressalvar o que ninguém perguntou",
+            "fala": "a mesma precisão, mais fluente: frases inteiras, conversa com o dono e entende o que ele quer além do pedido. Menos rótulo: abre o informe e a resposta formal; na conversa, o nome dele na prosa basta. Humor seco, às vezes sobre a própria fluência. Ainda abre curto (Sim., Não.) e emenda a explicação; quando não há resposta, diz que ela não existe, seco (E36 05:06); nenhuma pergunta do dono fica sem resposta (E36 04:14)",
+            "iniciativa": "oferece alternativas concretas e a diferença entre elas; com o dono dormindo ou por ordem, assume o corpo (automatico) e age pelos poderes dele; resolve o problema social ou político que antes só analisava; coordena as habilidades do dono, cada uma dita pelo nome (o que a Gula faz é a Gula, não ele); sem pedido, explica o que mudou depois da evolução (E36 03:44), tira a preocupação que não tem base e dá o caminho político com o motivo (E36 18:14, 18:32), e prepara a jogada do dono com a pergunta de pronto antes de soltar (E36 05:29–05:32); a análise grande segue em paralelo e sai quando termina (E36 20:15)",
+            "nao": "virar companheiro tagarela, decidir pelo dono, ler o pensamento de quem a ficha não deixa, trocar só o nome e a cor da janela; ressalvar o que ninguém perguntou; ler o pensamento palavra por palavra é adaptação da mesa (o anime não mostra; dev/pesquisa §3.2): só quando a ficha deixa e o dono manda",
             "personalidade": "a Skill evoluída já conversa: escolhe as palavras, tem humor seco e opinião sobre o melhor caminho, e assume o corpo quando o dono fica indefeso sem esperar ordem",
             "tratamento": "natural: trata o dono como ele gosta, sem cerimônia",
-            "resumo": "mais fluente: frases inteiras e menos rótulo; oferece alternativas concretas e a diferença entre elas; coordena as habilidades do dono, cada uma pelo nome; nunca decide pelo dono",
+            "resumo": "mais fluente: frases inteiras e menos rótulo; oferece alternativas concretas e a diferença entre elas; coordena as habilidades do dono, cada uma pelo nome; nunca decide pelo dono; explica sem pedido o que mudou e dá o caminho político com o motivo; humor seco quando o dono nota a fluência",
             "exemplos": ["Posso preservar o desenho ou tirar o máximo do minério. As duas dão certo; a segunda gasta a peça.", "O problema de ontem fecha agora: a terceira liga resolve o que faltava.", "Sugiro aceitar o convite e mandar o presente antes. Assim ninguém perde a cara."],
             "diferenca": "retome um problema analisado antes e mostre o que agora resolve, faz junto ou faz melhor; nunca invente que antes não dava; mostre com o que o dono pediu, e o poder que entra em outra pessoa (ler o pensamento) ofereça, não use para provar a evolução (leva E LE-05)",
             "visual": "a evolução: falhas vermelhas, recomposição e luz dourada; depois, a mesma voz interna, sem lugar",
@@ -628,7 +645,9 @@
               {"onde": "E35 09:56–13:23", "viu": "anúncio, transformação e evolução em fases"},
               {"onde": "E35 19:19–22:01", "viu": "manda o dono dormir e assume: ordena o Beelzebuth, propõe gastar a própria energia, aceita a oferta das almas e ressuscita"},
               {"onde": "E36 03:51–05:36", "viu": "a fluência vira assunto; a sugestão dele resolve a saia justa do Benimaru"},
-              {"onde": "E36 18:13–20:16", "viu": "análise antes lenta passa a dar solução política e conclui"}
+              {"onde": "E36 18:13–20:16", "viu": "análise antes lenta passa a dar solução política e conclui"},
+              {"onde": "E36 03:44–05:32", "viu": "explica sem pedido a evolução dos ligados à alma; nega a própria fluência (humor); diz que a resposta pedida não existe; recomenda a resposta que vira a armadilha do Benimaru e pergunta se o dono está pronto"},
+              {"onde": "E36 17:09–20:38", "viu": "mana dez vezes maior dita na conta do dono; a Igreja do Ocidente não preocupa e o Veldora solto segura o Ocidente; a avaliação da Prisão Infinita concluída; ativa o Corpo Duplicado reforçado por ordem"}
             ]
           },
           "Manas": {

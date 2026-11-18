@@ -504,6 +504,29 @@ def _sage_voice(c: Campaign, turn: dict, rep: Report) -> None:
     c.stage(rel, state)
 
 
+def _sage_analysis(c: Campaign, turn: dict, rep: Report) -> None:
+    """O exame do dono sai pela análise da dádiva viva (SAGE_ANALYSIS), e a mentira só quando há (SAGE_NO_LIE): leva 189,
+    transcrições do anime (origins.json#patron.gift.voice.cues_source); don_asura T000226–T000227, os livros de carga lidos
+    pelo INT do Don sem o Sábio, e 43 de 94 falas dele com sem mentira de rotina."""
+    from .grimoire import analysis_due
+
+    pid = _patron_id(c)
+    if not pid or not ((c.meta.get("config") or {}).get("patron") or {}).get("gift") \
+            or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) \
+            or {"nudez", "sexual"} & set(turn.get("content_flags") or []):
+        return
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    prose = "\n".join(s for s in (turn.get("narrative") or "").splitlines() if not re.match(r"\s*\d\.\s", s))
+    lines = [s.strip() for s in prose.splitlines() if s.strip().startswith("🧠") or any(s.strip().startswith(lb) for lb in voice.get("labels") or [])]
+    if (why := analysis_due(c, turn)) and not lines and not str(turn.get("sage_quiet") or "").strip():
+        rep.error("SAGE_ANALYSIS", f"{'; '.join(why)}: {(voice.get('analysis') or {}).get('rule')}")
+    lie = voice.get("lie") or {}
+    if lie.get("routine") and not re.search(lie.get("asked") or r"(?!)", str(turn.get("player_input") or ""), re.I):
+        for line in lines:
+            if re.search(lie["routine"], line, re.I):
+                rep.error("SAGE_NO_LIE", f"«{line[:90]}»: {lie.get('rule')}")
+
+
 def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
     """A dádiva viva fala do mundo, nunca da mesa (SAGE_META), e o menu não pede a ela o que ela já faz sozinha (SAGE_MENU)
     (origins.json#patron.gift.voice; decisão do autor 2026-11-11, don_asura T000011–T000017)."""
@@ -738,6 +761,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 _patron_owes(c, turn, rep, m, state)
             c.stage(rel, state)
     _sage_voice(c, turn, rep)
+    _sage_analysis(c, turn, rep)
     _sage_words(c, turn, rep)
     _check_build(c, turn, rep, set(turn.get("mentions", []) or []) | set(acted))
     _check_race_said(c, turn, rep, introduced)

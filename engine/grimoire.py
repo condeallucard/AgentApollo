@@ -167,12 +167,30 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
         return []
     pid = patron.get("id")
     told = (c.load(f"agent_state/{pid}.json", {}) or {}).get("sage_told") or {}
-    known = {a for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or [] for a in k.get("about") or []}
+    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    # conhecido = o que ela sabia antes do turno em que a pessoa entrou: o apply desse turno já a grava como testemunha, e o
+    # gancho nunca saía (don_asura: 27 NPCs em cena, 0 ganchos; leva 189)
+    since = str((prev or {}).get("turn") or "~")
+    known = {a for k in (c.load(f"knowledge/{pid}.json", {}) or {}).get("items") or []
+             if str((k.get("learned") or {}).get("turn") or "") < since for a in k.get("about") or []}
     others = [p for p in present if p not in (pc_id, pid) and (c.character(p) or {}).get("kind") == "npc"]
+    cats = [k for k, v in (c.universe.rules("magic").get("mana_categories") or {}).items() if isinstance(v, int)]
+    least = cats.index(voice["novo_from_mana"]) if voice.get("novo_from_mana") in cats else 0
+    loud = lambda p: (cats.index(cat) if (cat := (((c.character(p) or {}).get("stats") or {}).get("mana") or {}).get("category")) in cats  # noqa: E731
+                      else 0) >= least  # só a mana fora do comum: o anime não analisa cada um que chega (cues_source)
     out = []
-    new = [p for p in others if p not in known and p not in (told.get("novo") or [])]
+    new = [p for p in others if p not in known and p not in (told.get("novo") or []) and loud(p)]
     if new:
         out.append({"cue": "novo", "who": new})
+    # a mana de quem está em cena mudou no turno de antes: morte, mana ou rank (anime E14; leva 189)
+    moved = [p for p in others for o in (prev or {}).get("state_changes") or [] if o.get("file") == f"entities/characters/{p}.json"
+             and (str(o.get("path")) == "status" and o.get("value") == "dead" or str(o.get("path")).startswith(("stats.mana.max", "stats.mana.category", "abilities.disciplines", "abilities.sword.rank")))]
+    if moved := [f"{p}:{(prev or {}).get('turn')}" for p in dict.fromkeys(moved) if f"{p}:{(prev or {}).get('turn')}" not in (told.get("mana") or [])]:
+        out.append({"cue": "mana", "who": moved})
+    # quem passou a temer o dono ou a não suportá-lo: a energia por trás do rosto, uma vez por linha (anime E27; leva 189)
+    felt = [f"{p}:{line}" for p in others if (line := ((c.load(f"agent_state/{p}.json", {}) or {}).get("stance_vs_pc") or {}).get("line"))]
+    if felt := [f for f in felt if f not in (told.get("emocao") or [])]:
+        out.append({"cue": "emocao", "who": felt})
     pcf = f"entities/characters/{pc_id}.json"
     got = [str(v.get("id") or v.get("name")) for o in (prev or {}).get("state_changes") or []  # o E4 do anime: analisa e reproduz
            if o.get("file") == pcf and o.get("op") == "append" and str(o.get("path") or "").startswith("inventory")
@@ -214,7 +232,6 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
     enc = c.load("world/encounter.json", {}) or {}
     if enc.get("active") and enc.get("id") not in (told.get("luta") or []):
         out.append({"cue": "luta", "who": [enc.get("id")]})
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
     if "agenda" in (voice.get("cues") or {}):  # o compromisso grande de hoje pede a Sugestão (don_asura T000121, o conselho)
         least, today = int(voice.get("agenda_importance") or 0), c.today()
         due = [s["id"] for s in (c.load("agent_state/world.json", {}) or {}).get("scheduled") or []
@@ -224,6 +241,32 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
         if due:
             out.append({"cue": "agenda", "who": due})
     return out
+
+
+def analysis_due(c, turn: dict) -> list[str]:
+    """O que no turno é exame do dono com a dádiva viva: teste de análise do PC (voice.analysis) e oráculo de fio (--thread).
+    O apply cobra a fala dela (SAGE_ANALYSIS); o check e o oracle avisam na hora (analysis_note)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    pc = c.meta.get("player_character") or ""
+    if not isinstance(patron, dict) or R.patron_gift(c.character(pc), patron) is None:
+        return []
+    an = (c.universe.rules("origins")["patron"]["gift"].get("voice") or {}).get("analysis") or {}
+    out = [f"teste de {r.get('skill') or r.get('attribute')} do dono ({r.get('id')})" for r in turn.get("rolls") or []
+           if isinstance(r, dict) and r.get("actor") == pc
+           and (r.get("skill") in (an.get("skills") or []) or (not r.get("skill") and r.get("attribute") in (an.get("attributes") or [])))]
+    return out + [f"oráculo do fio {o['thread']} ({o.get('log_id')})" for o in turn.get("oracle") or [] if isinstance(o, dict) and o.get("thread")]
+
+
+def analysis_note(c, actor: str | None = None, skill: str | None = None, attr: str | None = None, thread: str | None = None) -> str | None:
+    """A linha 🧠 do check e do oracle quando o exame é do dono com a dádiva viva (origins.json#patron.gift.voice.analysis)."""
+    patron = (c.meta.get("config") or {}).get("patron")
+    pc = c.meta.get("player_character") or ""
+    an = (c.universe.rules("origins")["patron"]["gift"].get("voice") or {}).get("analysis") or {}
+    if not isinstance(patron, dict) or not an.get("line") or R.patron_gift(c.character(pc), patron) is None:
+        return None
+    if thread or (actor == pc and (skill in (an.get("skills") or []) or (not skill and attr in (an.get("attributes") or [])))):
+        return an["line"].format(name=patron.get("name"))
+    return None
 
 
 def sage_line(c, cues: list[dict]) -> str:

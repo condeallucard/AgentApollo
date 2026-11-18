@@ -75,8 +75,8 @@ class SageVoiceTest(GiftBase):
     T000006–T000040: corpo em cena pela régua do 'presente' e 1 fala em 18 turnos)."""
 
     def meet(self):
-        self.play(intent={"type": "creation.npc"}, scene={"present": [PC, "npc_bruno", "npc_carla", "npc_dora"]},
-                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora"))])
+        self.play(intent={"type": "creation.npc"}, scene={"present": [PC, "npc_bruno", "npc_carla", "npc_dora"]},  # mana média: fora do comum
+                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora", mana=(80, 80)))])
 
     def test_no_body_and_no_closing_rule(self):
         c = self.reopen()
@@ -226,7 +226,7 @@ class SageAnalysisTest(SageVoiceTest):
     def test_analysis_does_not_read_the_future(self):
         """T000097/T000098: «Ele não mente em nada do que vai dizer» (SAGE_FUTURE)."""
         self.assert_refused("SAGE_FUTURE", narrative="Análise concluída: calmo. Ele não mente em nada do que vai dizer.")
-        self.play(narrative="Análise concluída: calmo, sem mentira no que disse. Pelo pulso, deve seguir assim.")
+        self.play(narrative="Análise concluída: calmo. Pelo pulso, deve seguir assim.")  # sem «sem mentira» de rotina (SAGE_NO_LIE)
 
     def test_new_object_is_analysed(self):
         """O E4 do anime: a espada analisada e reproduzida; o objeto novo com o PC é cue."""
@@ -282,7 +282,7 @@ class SageStageTest(GiftBase):
         long = ("🧠 Informe: há uma omissão, não uma mentira. A cadeira à direita também o põe onde o rei o vê e onde a corte "
                 "o vê ao lado da Coroa. Intenção imediata: prender o herdeiro ao trono em público, antes que a casa o pinte de monstro.")
         self.assertIn("SAGE_LONG", self.warns("O rei fala.\n\n" + long))
-        self.assertNotIn("SAGE_LONG", self.warns("🧠 Confirmado. Sem mentira. Ela acredita no que diz, agora."))
+        self.assertNotIn("SAGE_LONG", self.warns("🧠 Confirmado. Ela acredita no que diz, agora."))
         sir = "🧠 Informe: medo, quando ela fala da tia. Não é do senhor."
         self.assertIn("SAGE_ADDRESS", self.warns(sir))
         self.stage(name="Grande Sábio", mechanics={"evolves": {"into": "Raphael", "at": "festival", "near": True}})
@@ -300,7 +300,7 @@ class SageStageTest(GiftBase):
     def test_his_name_alone_is_not_his_speech(self):
         """Codex na revisão da leva 170: «O Grande Sábio permanece calado.» passava no SAGE_SILENT e marcava o gatilho."""
         self.play(intent={"type": "creation.npc"}, scene={"present": [PC, "npc_dora"]},
-                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora")),
+                  state_changes=[create("gm", "entities/characters/npc_dora.json", character("npc_dora", name="Dora", mana=(80, 80))),
                                  op("gm", "set", "entities/characters/npc_patrono.json", "profile.name", "Grande Sábio")])
         self.assert_refused("SAGE_SILENT", narrative="Dora entra. O Grande Sábio permanece calado.")
         self.play(narrative="Dora entra.\n\n🧠 Análise concluída: mana baixa, calma.")
@@ -481,6 +481,73 @@ class GiftSuggestionIsNotAnOrderTest(GiftBase):
         ask = "Don vai fazer uma magia, silenciosa, perguntando pro Sábio qual fazer para ouvir o rei."
         self.assert_refused("GIFT_SUGGESTION_MISSING", player_input=ask, narrative="*Wind Whisper.* O fio de vento sai.")
         self.play(player_input=ask, narrative="🧠 Sugestão: um fio de vento até a ala da rainha.\n\n*Wind Whisper.*")
+
+
+class SageCanonTest(GiftBase):
+    """Leva 189: os ganchos do Grande Sábio pelas transcrições do anime (origins.json#patron.gift.voice.cues_source)."""
+
+    def enter(self, cid: str, mana: int) -> None:
+        """Entra em cena como na mesa: com evento, e o apply grava o que o Sábio testemunhou (don_asura: 0 ganchos em 27 NPCs)."""
+        self.play(intent={"type": "social.talk"}, scene={"present": [PC, "npc_patrono", cid]},  # como na don_asura: ele testemunha
+                  state_changes=[create("gm", f"entities/characters/{cid}.json", character(cid, name=cid[4:].title(), mana=(mana, mana)))],
+                  events=[{"type": "social", "summary": f"{cid} entra no pátio", "actors": [cid], "witnesses": [PC, "npc_patrono"], "location": "loc_vila", "importance": 2}],
+                  narrative="Alguém entra no pátio.")
+
+    def test_new_person_with_strong_mana_is_a_cue_even_after_the_witness_write(self):
+        self.enter("npc_greta", 80)
+        self.assert_refused("SAGE_SILENT", narrative="Greta para na porta.")
+        self.play(narrative="Greta para na porta.\n\n🧠 Informe: mana média, calma.")
+
+    def test_common_mana_does_not_ask_for_analysis(self):
+        self.enter("npc_hans", 30)
+        self.play(narrative="Hans para na porta.")
+
+    def test_the_owner_examining_speaks_through_him(self):
+        """don_asura T000226–T000227: o Don leu os livros de carga pelo INT dele, sem o Sábio."""
+        from engine import checks
+
+        def examined(narrative: str, skill: str = "investigacao", actor: str = PC):
+            tid = self.propose(narrative=narrative)
+            checks.run_check(self.reopen(), actor, None, "mundo:C", skill=skill, turn=tid)
+            return tid
+
+        from engine.apply import apply_turn
+        from engine.apply import ValidationFailed
+
+        tid = examined("Ele vira as folhas do livro.")
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn("SAGE_ANALYSIS", str(ctx.exception))
+        c = self.reopen()
+        t = c.load_copy(f"turns/{tid}.json")
+        c.write_now(f"turns/{tid}.json", dict(t, narrative="Ele vira as folhas.\n\n🧠 Análise concluída: falta uma cabeça na volta."))
+        apply_turn(self.reopen(), tid)
+        forced = examined("Ele força a porta.", skill="atletismo")  # força não é exame
+        apply_turn(self.reopen(), forced)
+        from engine.grimoire import analysis_due, analysis_note
+        self.assertTrue(analysis_due(self.reopen(), {"oracle": [{"thread": "thread_x", "log_id": "D1"}]}))
+        self.assertIn("SAGE_ANALYSIS", analysis_note(self.reopen(), PC, "percepcao", None))
+        self.assertIsNone(analysis_note(self.reopen(), "npc_bruno", "percepcao", None))
+
+    def test_mana_change_of_someone_in_scene_is_a_cue(self):
+        self.play(scene={"present": [PC, "npc_bruno"]},
+                  state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "abilities.disciplines.fogo", "avancado")])
+        self.assert_refused("SAGE_SILENT", narrative="Bruno respira fundo.")
+        self.play(narrative="Bruno respira fundo.\n\n🧠 Informe: a mana dele subiu.")
+        self.play(narrative="Bruno anda.")
+
+    def test_hidden_fear_is_said_once(self):
+        c = self.reopen()
+        c.write_now("agent_state/npc_bruno.json", {"npc": "npc_bruno", "stance_vs_pc": {"line": "teme", "text": "o fogo", "turn": "T000001"}})
+        self.play(scene={"present": [PC, "npc_bruno"]}, narrative="Bruno chega.", sage_quiet="teste da entrada")
+        self.assert_refused("SAGE_SILENT", narrative="Bruno sorri.")
+        self.play(narrative="Bruno sorri.\n\n🧠 Informe: medo forte por trás do sorriso.")
+        self.play(narrative="Bruno senta.")
+
+    def test_no_lie_only_when_asked(self):
+        self.assert_refused("SAGE_NO_LIE", narrative="Bruno fala.\n\n🧠 Informe: sem mentira, batimento firme.")
+        self.play(player_input="*Ele mente?*", narrative="Bruno fala.\n\n🧠 Resposta: sem mentira.")
+        self.play(narrative="Bruno fala.\n\n🧠 Confirmado: mentira. A voz afinou na palavra esposa.")
 
 
 if __name__ == "__main__":

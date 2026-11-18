@@ -636,10 +636,11 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
  "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
 
-Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta|agenda: [ids]}` (`pista`: `<fio>:R<n>`; `agenda`: o `SCH…` grande de hoje com o PC) é do engine, o que ela já disse; o `turn new`
+Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta|agenda|mana|emocao: [ids]}` (`pista`: `<fio>:R<n>`; `agenda`: o `SCH…` grande de hoje com o PC; `mana`: `<npc>:<turno>`; `emocao`: `<npc>:<linha do stance_vs_pc>`) é do engine, o que ela já disse; o `turn new`
 grava no turno `sage_cues` (o 🧠 do que ela diz agora) e o apply recusa a prosa sem a fala dela (`SAGE_SILENT`; turno
 `sage_quiet: "<porquê>"` cala; `rules/origins.json#patron.gift.voice`); ela não tem lugar na cena (`SAGE_BODY`) e não
-afirma o futuro (`SAGE_FUTURE`). Com o 🧠 sai a 🎭, a atuação do estágio em que ela está (o `name` do traço ou um
+afirma o futuro (`SAGE_FUTURE`). O exame do PC (teste de `voice.analysis.skills`, ou oráculo com `--thread`) sai pela fala
+dela (`SAGE_ANALYSIS`), e o sem mentira de rotina, sem o jogador perguntar, é recusado (`SAGE_NO_LIE`; leva 189). Com o 🧠 sai a 🎭, a atuação do estágio em que ela está (o `name` do traço ou um
 alias, `rules/origins.json#patron.gift.acting.stages`; TNS-20261113-13): o GM que não vê o vídeo atua por ela, não pelos rótulos.
 A fala, o não e o tratamento do estágio vão em todo turno na 🧠 Dádiva viva (leva 170); o tratamento de perto vale com
 `mechanics.evolves.near: true` no traço ou as almas na metade do Festival. Avisos: `SAGE_LONG`, `SAGE_ADDRESS`, `SAGE_SURPRISE`.

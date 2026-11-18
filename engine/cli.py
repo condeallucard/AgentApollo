@@ -426,8 +426,10 @@ def cmd_check(args) -> int:
              and {args.actor, pc} <= present)
     res["shared"] = f"👁️ {pc} está na cena: pode ler o mesmo, se o jogador quiser (pergunte ou ponha no menu; rules/checks.json#shared_reading)" \
         if share else None
+    from .grimoire import analysis_note  # o exame do dono sai pela dádiva viva (SAGE_ANALYSIS; leva 189)
+    res["sage"] = analysis_note(c, args.actor, args.skill, args.attr)
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("band"), res.get("casual"),
-                                                       res["scale"], res.get("failure"), res["shared"]) if x), warnings=_loose(c, args))
+                                                       res["scale"], res.get("failure"), res["shared"], res["sage"]) if x), warnings=_loose(c, args))
 
 
 def cmd_cast(args) -> int:
@@ -551,7 +553,9 @@ def cmd_oracle(args) -> int:
     c = Campaign.open(args.campaign)
     res = oracle.run_oracle(c, args.likelihood, args.question, why=args.why, turn=args.turn, seen=args.seen,
                             thread=args.thread, serves=args.serves, fame=args.fame)
-    return _out(args, True, res, res["line"], warnings=res["warnings"] + _loose(c, args))
+    from .grimoire import analysis_note  # o fio investigado com a dádiva viva: ela lê o que o oráculo pôs no mundo (leva 189)
+    note = analysis_note(c, thread=args.thread)
+    return _out(args, True, res, res["line"] + (f"\n{note}" if note else ""), warnings=res["warnings"] + _loose(c, args))
 
 
 def cmd_time_advance(args) -> int:
