@@ -278,6 +278,116 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala de estar da Ala do Herdeiro, ao anoitecer, o Don ceia com a Vivienne e a Mila na mesma mesa e diz às duas que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000351",
+      "turn": "T000215",
+      "day": 162012,
+      "minute": 1200,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "À noite, no quarto de dossel azul da Ala do Herdeiro, o Don se deita; a Vivienne entra primeiro, de camisola e descalça; depois a Mila, de camisola, com o molho de chaves da ala, entra e tranca a porta por dentro",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000352",
+      "turn": "T000215",
+      "day": 162012,
+      "minute": 1200,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_gustav"
+      ],
+      "importance": 5,
+      "summary": "A guarda da Coroa entra na ala do Príncipe Gustav, leva a espada dele e dá o recado do rei: ele não entra na audiência do salão do trono",
+      "offscreen": true,
+      "day": 162012,
+      "id": "E000353",
+      "turn": "T000215",
+      "minute": 1200,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "importance": 5,
+      "summary": "O secretário põe na mesa do rei a carta curta do Gustav: o perdão pela palavra na porta e a espada entregue por ele mesmo",
+      "offscreen": true,
+      "day": 162012,
+      "id": "E000354",
+      "turn": "T000215",
+      "minute": 1200,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "importance": 5,
+      "summary": "O secretário põe na mesa do rei a carta do herdeiro, com o sinete da Mão Direita: o que a Vivienne contou a sós, o nome do pai dela como cabeça de sangue da casa Redbat e o medo dela de ser feita escândalo na ala",
+      "offscreen": true,
+      "day": 162012,
+      "id": "E000355",
+      "turn": "T000215",
+      "minute": 1200,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

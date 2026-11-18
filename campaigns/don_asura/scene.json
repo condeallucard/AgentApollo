@@ -1,6 +1,6 @@
 {
   "location": "loc_ala_herdeiro",
-  "time_label": "tarde do dia 13",
+  "time_label": "noite do dia 13",
   "present": [
     "pc_don",
     "npc_grande_sabio",
@@ -8,25 +8,25 @@
     "npc_vivienne_redbat",
     "npc_mila"
   ],
-  "situation": "Fim da tarde do dia 13, na sala de estar da Ala do Herdeiro. A Mila deu a resposta da Vivienne; a Vivienne entrou e pede para falar com o Don sem a Mila. O juramento do Erik abre o conselho de amanhã; esta noite a guarda leva a espada do Gustav",
+  "situation": "Noite do dia 13, no quarto de dossel azul da Ala do Herdeiro: o Don deitado; a Vivienne e a Mila de camisola dentro do quarto, a porta trancada por dentro e a chave na mão da Mila",
   "recent": [
-    "O Don volta ao gabinete, avisa o rei que o conselho de amanhã tem o juramento do Erik e dita ao secretário a primeira ordem da Mão Direita: um cavaleiro Bluewolf volta pela estrada do norte, conta as famílias que descem, leva a conta ao Lorde Roland e dá pão a quem desce, pago pelo caixa da Coroa; o Don a sela diante do pai",
     "Pente fino dos relógios da Igreja de Milis em Ars e da casa Bluewolf, pelo que aconteceu até o dia 13",
     "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila",
     "O Don manda a Mila esperar do lado de fora e ouve a Vivienne a sós; diz a ela que, pelo édito do rei, quem puser a mão nela responde à Coroa",
-    "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete"
+    "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete",
+    "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto"
   ],
-  "last_image": "O menino sai correndo pela galeria, fungando, de nariz vermelho e testa quente de febre de primavera. A Mila volta para dentro. Os olhos verde-escuros passam uma vez pela Vivienne enroscada no colo do príncipe, e ela não diz nada sobre isso. Leva a mão à gola e abre mais um botão, sem disfarçar, ol…",
+  "last_image": "A chave fica na mão dela.",
   "pending_menu": {
     "options": [
-      "Mandar a ceia agora, na sala de estar, para os três.",
-      "Dizer à Vivienne onde ela dorme esta noite.",
-      "Mandar a Mila trancar a porta do quarto dele, com ela do lado de dentro.",
-      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
+      "Chamar as duas para a cama.",
+      "Chamar uma de cada vez: primeiro a Mila.",
+      "Chamar uma de cada vez: primeiro a Vivienne.",
+      "Dizer às duas que deitem e durmam, só isso, esta noite."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000214"
+    "served_turn": "T000215"
   },
   "pending_question": null,
-  "updated_turn": "T000214"
+  "updated_turn": "T000215"
 }

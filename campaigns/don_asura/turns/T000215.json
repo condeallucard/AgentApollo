@@ -1,0 +1,210 @@
+{
+  "turn": "T000215",
+  "session": "S0004",
+  "base_revision": 208,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1020
+  },
+  "player_input": "Don come, pede a ceia para os três. Depois ele dorme com quem quiser dormir perto dele somente hoje, pela área de Don, se ficarem com medo. O Mestre só para se alguma entrar no quarto de Don.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste. A Vivienne e a Mila decidem pelo que querem; a cena para quando entram no quarto dele, como o jogador pediu.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Na ceia, senta à mesa porque ele mandou os três, ereta, e serve primeiro o prato dele; não diz nada quando a Vivienne encosta o joelho no dele. Ouve o convite e não pergunta se é para ela: depois da ceia faz a ronda, tranca as portas da ala, e vem ao quarto dele com o molho de chaves na mão, de camisola, entra e tranca a porta por dentro",
+      "uses_knowledge": [
+        "K1300",
+        "K1288"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "dentro do quarto dele, com a chave na mão; a Redbat também está, e ela não sai",
+        "intentions": [
+          "a noite com ele, com a porta trancada"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Na ceia, come pouco, rindo, o joelho encostado no dele por baixo da mesa. No convite, diz que está com medo, sim, e não disfarça o sorriso; vai primeiro, de camisola fina e descalça, e entra no quarto dele antes de a Mila terminar a ronda",
+      "uses_knowledge": [
+        "K1299",
+        "K1283"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "no quarto dele, sem medo nenhum agora",
+        "intentions": [
+          "dormir com ele esta noite"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "Na ceia, o príncipe disse que só esta noite quem tiver medo pode dormir perto dele, na parte dele da ala",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@0"
+      },
+      "label": "convite_v"
+    },
+    {
+      "holder": "npc_mila",
+      "item": {
+        "belief": "Na ceia, o príncipe disse que só esta noite quem tiver medo pode dormir perto dele, na parte dele da ala",
+        "about": [
+          "pc_don"
+        ],
+        "source": "witnessed",
+        "confidence": "high",
+        "event": "@0"
+      },
+      "label": "convite_m"
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de estar da Ala do Herdeiro, ao anoitecer, o Don ceia com a Vivienne e a Mila na mesma mesa e diz às duas que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "À noite, no quarto de dossel azul da Ala do Herdeiro, o Don se deita; a Vivienne entra primeiro, de camisola e descalça; depois a Mila, de camisola, com o molho de chaves da ala, entra e tranca a porta por dentro",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 180
+  },
+  "scene": {
+    "situation": "Noite do dia 13, no quarto de dossel azul da Ala do Herdeiro: o Don deitado; a Vivienne e a Mila de camisola dentro do quarto, a porta trancada por dentro e a chave na mão da Mila"
+  },
+  "menu": {
+    "options": [
+      "Chamar as duas para a cama.",
+      "Chamar uma de cada vez: primeiro a Mila.",
+      "Chamar uma de cada vez: primeiro a Vivienne.",
+      "Dizer às duas que deitem e durmam, só isso, esta noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, noite · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Mila, a ceia. Para os três, aqui.\n\nOs pajens trazem a ceia em duas viagens da cozinha da ala: o caldo de alho-poró ainda fumegando, o pão escuro da Dora, perdiz assada com ameixa, queijo de cabra e uma jarra de vinho tinto do sul. A Mila põe a mesa sozinha, exata, garfo por garfo, e só senta porque ele mandou os três. Senta ereta e serve primeiro o prato dele.\n\nA Vivienne come pouco e ri muito. Por baixo da mesa, o joelho dela encontra o dele e fica ali. A Mila vê, porque vê tudo, e não diz nada: corta o pão do príncipe e empurra o prato um dedo mais perto dele.\n\nLá fora a noite cai sobre os pátios, e a luz das tochas sobe pelas janelas da galeria.\n\n— Só hoje: quem tiver medo e quiser dormir perto de mim, na minha parte da ala, pode.\n\nA Vivienne baixa a taça sem pressa.\n\n— Medo eu tenho, Alteza. — E não disfarça o sorriso. — Muito.\n\nA Mila não diz se tem ou não. Levanta, recolhe os pratos e sai para a ronda.\n\nO príncipe se recolhe ao quarto de dossel azul. A cama já está aberta, os lençóis cheiram a lavanda e há uma vela só na mesa de cabeceira.\n\nEle mal se deita quando o trinco gira.\n\nA Vivienne entra descalça, de camisola de linho tão fina que a vela atravessa. O cabelo ruivo vem solto até a cintura, e as sardas descem do colo para os ombros nus. Os bicos pequenos e escuros marcam o tecido, e ela não se importa. Fecha a porta com o calcanhar e encosta as costas nela, rindo baixo, olhando para ele.\n\n— Com medo — diz. — Como prometi.\n\nPassos no corredor, medidos, e o tilintar de ferro contra prata.\n\nA porta abre outra vez. A Mila entra com o molho de chaves da ala na mão, e a trança desfeita: o cabelo negro e pesado cai solto até a cintura, coisa que ninguém da casa vê. A camisola branca é de algodão, comprida e de gola fechada, e mesmo assim não esconde nada do peito exagerado para o corpo esguio dela: o tecido estica sobre o peso alto e cheio, e ele balança a cada passo e ainda um pouco depois que ela para. Os olhos verde-escuros passam pela Vivienne uma vez e voltam para o príncipe, sem piscar.\n\nEla vira, enfia a chave na fechadura e tranca a porta por dentro. O clique ecoa no quarto.\n\n— As portas da ala estão trancadas, Alteza. — A voz baixa, meio tom abaixo. — Todas. E esta também.\n\nA chave fica na mão dela.\n\n1. Chamar as duas para a cama.\n2. Chamar uma de cada vez: primeiro a Mila.\n3. Chamar uma de cada vez: primeiro a Vivienne.\n4. Dizer às duas que deitem e durmam, só isso, esta noite.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [
+      "📅 agendado: A guarda da Coroa entra na ala do Príncipe Gustav, leva a espada dele e dá o recado do rei: ele não entra na audiência do salão do trono",
+      "📅 agendado: O secretário põe na mesa do rei a carta curta do Gustav: o perdão pela palavra na porta e a espada entregue por ele mesmo",
+      "📅 agendado: O secretário põe na mesa do rei a carta do herdeiro, com o sinete da Mão Direita: o que a Vivienne contou a sós, o nome do pai dela como cabeça de sangue da casa Redbat e o medo dela de ser feita escândalo na ala"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 20 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a queda: a escada ou o tropeço que derruba alguém por cima, com a roupa fora do lugar): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000353",
+      "E000354",
+      "E000355"
+    ]
+  },
+  "revision_after": 209,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1200,
+    "label": "K450 Primavera 13, 20:00"
+  },
+  "assigned": {
+    "events": [
+      "E000351",
+      "E000352",
+      "E000353",
+      "E000354",
+      "E000355"
+    ],
+    "knowledge": [
+      "K1289",
+      "K1290",
+      "K1291",
+      "K1292",
+      "K1293",
+      "K1294",
+      "K1295",
+      "K1296",
+      "K1297",
+      "K1298",
+      "K1299",
+      "K1300"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T02:13:07+00:00",
+  "seal": "d5064fee60038451beb8d2d8196aea3375ca06e96290f684d3d28f4eb8d47f3b"
+}

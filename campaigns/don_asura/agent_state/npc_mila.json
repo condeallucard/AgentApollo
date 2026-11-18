@@ -16,10 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "a porta do quarto dele trancada com os dois dentro",
-    "o Don acordado de manhã, e ela já no quarto"
+    "a noite com ele, com a porta trancada"
   ],
-  "mood": "a Redbat no colo dele, e ela de fora da conversa; quer a porta do quarto trancada esta noite, com a chave na mão dela",
+  "mood": "dentro do quarto dele, com a chave na mão; a Redbat também está, e ela não sai",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -30,12 +29,13 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000214",
-    "decision": "Entra no primeiro chamado, recebe a carta selada sem olhar o que diz e chama da porta o pajem da ala, que leva ao secretário do rei com ordem de entregar só na mão dele; ao voltar, passa os olhos pela Vivienne no colo do príncipe, abre mais um botão da gola sem disfarçar e diz que a ceia sai na hora que ele mandar",
+    "turn": "T000215",
+    "decision": "Na ceia, senta à mesa porque ele mandou os três, ereta, e serve primeiro o prato dele; não diz nada quando a Vivienne encosta o joelho no dele. Ouve o convite e não pergunta se é para ela: depois da ceia faz a ronda, tranca as portas da ala, e vem ao quarto dele com o molho de chaves na mão, de camisola, entra e tranca a porta por dentro",
     "uses_knowledge": [
-      "K1272"
+      "K1300",
+      "K1288"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000214"
+  "last_appearance_turn": "T000215"
 }

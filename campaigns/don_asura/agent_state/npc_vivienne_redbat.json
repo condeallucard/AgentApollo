@@ -22,9 +22,9 @@
   ],
   "plan": null,
   "intentions": [
-    "dormir onde ele mandar, perto dele, e não sozinha na ala das criadas enquanto a tia cobrar"
+    "dormir com ele esta noite"
   ],
-  "mood": "aliviada de ter dito e com medo do que disse; quer o colo dele e a porta trancada",
+  "mood": "no quarto dele, sem medo nenhum agora",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -35,13 +35,13 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000214",
-    "decision": "O medo cede à certeza dele: ri de verdade, rouca, com a testa encostada na dele; diz que a tia não é burra e por isso mesmo não vai tentar com ele de olho; corrige a si mesma, a porta das criadas tranca e a chave é da Mila, foi o medo falando; e, ainda no colo dele, diz que não quer dormir trancada longe dele, quer onde ele mandar",
+    "turn": "T000215",
+    "decision": "Na ceia, come pouco, rindo, o joelho encostado no dele por baixo da mesa. No convite, diz que está com medo, sim, e não disfarça o sorriso; vai primeiro, de camisola fina e descalça, e entra no quarto dele antes de a Mila terminar a ronda",
     "uses_knowledge": [
-      "K1278",
-      "K0669"
+      "K1299",
+      "K1283"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000214"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000215"
 }
