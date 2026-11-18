@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162012,
-    "minute": 955
+    "day": 162013,
+    "minute": 380
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -573,7 +573,7 @@
       "id": "SCH0034",
       "day": 162013,
       "description": "No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -590,7 +590,7 @@
       "id": "SCH0035",
       "day": 162013,
       "description": "A Edda sobe com o linho limpo à Ala do Herdeiro, mandada pela Hilda; é a primeira vez que serve na ala",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_palacio_de_prata",
@@ -605,7 +605,7 @@
       "id": "SCH0036",
       "day": 162013,
       "description": "Nas primeiras vilas da estrada do norte, o cavaleiro Bluewolf mostra o papel da Mão Direita, e as estalagens dão pão às famílias que descem, por conta do caixa da Coroa",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ars",
@@ -655,26 +655,38 @@
         "importance": 5
       },
       "at": "noite"
+    },
+    {
+      "id": "SCH0040",
+      "day": 162018,
+      "description": "O segundo cavaleiro do Lorde Roland chega à Ala do Herdeiro com a carta curta ao sobrinho: notícia da irmã e dos filhos, e as espadas esperando a palavra dele",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_ala_herdeiro",
+        "importance": 3
+      },
+      "at": "tarde"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 15,
-    "violence": 2,
-    "tragedy": 13,
-    "desire_price": 20,
-    "poverty": 6,
-    "crime": 10,
-    "prejudice": 24,
-    "sickness": 2,
-    "ecchi": 0
+    "slavery": 17,
+    "violence": 4,
+    "tragedy": 15,
+    "desire_price": 16,
+    "poverty": 8,
+    "crime": 12,
+    "prejudice": 15,
+    "sickness": 4,
+    "ecchi": 1
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 0,
-    "desire_price": 0,
+    "prejudice": 1,
+    "desire_price": 1,
     "poverty": 0,
     "crime": 0,
     "sickness": 0,

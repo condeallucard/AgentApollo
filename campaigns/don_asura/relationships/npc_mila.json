@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 3,
+      "bond": 4,
       "attitude": "devoted",
       "romance": false,
       "wants": "Ser dele e ficar com as chaves da casa dele",
@@ -80,12 +80,23 @@
           "turn": "T000202",
           "change": 2,
           "why": "revisão: devotada, o beijo, as chaves e dez cenas com ele"
+        },
+        {
+          "turn": "T000217",
+          "change": 1,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "disse tremendo que esperava esta noite desde que ele voltou, e ele a tomou primeiro: a vulnerabilidade dita e cumprida"
         }
       ],
       "intimate": [
         {
           "turn": "T000069",
           "line": "Com o Don, entrega o peito na mão dele e pede o quarto baixinho; interrompida, não fecha a gola e diz que o quarto continua (K0386)"
+        },
+        {
+          "turn": "T000217",
+          "line": "Descobriu que obedecer à voz dele, ordem por ordem, a desfaz mais do que tocar; chega quando ele manda e quer ser mandada de novo"
         }
       ]
     },

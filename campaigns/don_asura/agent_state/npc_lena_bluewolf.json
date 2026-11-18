@@ -13,23 +13,23 @@
     "ser a conselheira do primo",
     "saber quem na Redbat não é a Cassandra"
   ],
-  "mood": "duas colunas refeitas na frente dele; a conta do verão mudou",
+  "mood": "o juramento do Erik escrito à mão por ela; quer estar na sala do conselho",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
     "oferece": "as listas das casas e a magia de água"
   },
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000189",
   "wants_checked": 162011,
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Risca a Purplebull de sem lado e a escreve na coluna do herdeiro, em cima das vassalas, e diz que isso muda a conta do verão; na folha da porta, tira a Vivienne da linha da Redbat e a escreve embaixo, com a Ala do Herdeiro do lado. Pergunta, sem levantar a cabeça, quem na Redbat ficaria com a Vivienne, porque ela não tem esse nome.",
+    "turn": "T000218",
+    "decision": "Antes do sino, vai do lado da rainha aos aposentos Bluewolf com a fórmula do juramento da casa escrita à mão, para o Erik dizer as palavras certas diante das casas, e fica para ver o primo de manhã",
     "uses_knowledge": [
-      "K1121"
+      "K1132"
     ]
   }
 }

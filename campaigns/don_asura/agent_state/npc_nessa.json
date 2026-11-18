@@ -9,17 +9,22 @@
     }
   ],
   "plan": null,
-  "intentions": [],
-  "mood": "de volta ao serviço; o corredor combinado com o Don no primeiro dia ficou no ar",
-  "next_initiative": null,
+  "intentions": [
+    "passar pela galeria da Ala do Herdeiro na hora em que ele desce"
+  ],
+  "mood": "trocou de ronda; a da manhã passa pela galeria do príncipe",
+  "next_initiative": {
+    "day": 162017
+  },
   "last_decision": {
-    "turn": "T000016",
-    "decision": "Deixa o botão aberto, recebe o olhar sem pedido de desculpa e diz que acha o corredor quando ele quiser",
+    "turn": "T000218",
+    "decision": "Pede à mestra da rouparia a ronda da manhã que passa pela galeria da Ala do Herdeiro, a hora em que o príncipe desce, para ser vista de novo por quem não desviou",
     "uses_knowledge": [
-      "K0090"
+      "K0100"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000016"
+  "last_appearance_turn": "T000016",
+  "wants_checked": 162013
 }

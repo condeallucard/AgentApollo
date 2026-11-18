@@ -22,26 +22,25 @@
   ],
   "plan": null,
   "intentions": [
-    "que ele segure e mande"
+    "dançar para ele outra noite, quando ele mandar"
   ],
-  "mood": "dançou nua para ele, enfim; quer ser segurada",
+  "mood": "segurada e mandada, e dormiu sem medo na cama dele",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
-  "wants_checked": 162012,
+  "wants_checked": 162013,
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000216",
-    "decision": "Ri quando ele chama, tira a camisola pela cabeça e, em vez de ir para a cama, dança nua para ele ao pé dela, à luz da vela, como pediu na primeira noite; depois sobe na cama pelo outro lado, encosta o corpo no dele e oferece os pulsos juntos",
+    "turn": "T000217",
+    "decision": "Oferece os pulsos e, segura, para de conduzir; chega rindo, rouca, de olhos abertos nele, e chega de novo quando ele manda, mais fundo; no fim ajoelha de frente para a Mila e ri para ela, sem rivalidade; dorme do outro lado dele, sem medo",
     "uses_knowledge": [
-      "K0597",
       "K1299"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000216"
+  "last_appearance_turn": "T000217"
 }

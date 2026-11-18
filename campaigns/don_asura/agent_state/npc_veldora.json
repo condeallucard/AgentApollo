@@ -17,26 +17,26 @@
   "plan": null,
   "intentions": [
     "ser Veldora Tempest com o Don, irmão de nome",
-    "sair do selo e mostrar ao Don um dragão de verdade"
+    "ver, liberto, os animes que se mexem e têm som"
   ],
-  "mood": "orgulho de irmão e uma ponta de ciúme do bronze no Estômago",
+  "mood": "noite longa de volumes relidos; quer o juramento do primo e os animes com som",
   "wants_checked": 162012,
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Responde aos berros que leu tudo três vezes e briga com os heróis que demoram a bater; pede, mais baixo, as histórias que se mexem, com som",
+    "turn": "T000218",
+    "decision": "No pensamento do Don, quando ele acorda: reclama que passou a noite inteira relendo os volumes do Estômago para não ouvir nada, pergunta se hoje é o dia do juramento do primo e se, quando ele sair do selo, vai poder ver os animes que se mexem e têm som",
     "uses_knowledge": [
-      "K0749"
+      "K1307"
     ]
   },
-  "static_decisions": 2,
-  "last_appearance_turn": "T000216",
+  "static_decisions": 0,
+  "last_appearance_turn": "T000218",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
     "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
   },
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "reflections": [
     {

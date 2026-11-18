@@ -31,7 +31,7 @@
     },
     {
       "to": "pc_don",
-      "bond": 2,
+      "bond": 3,
       "attitude": "devoted",
       "romance": false,
       "wants": "A cama dele de verdade: sem a mentira e sem a tia no meio, do jeito que ele disse que aceitaria",
@@ -77,6 +77,19 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "ele mandou a governanta sair para ouvi-la e pôs a Coroa entre ela e a tia; já é dele, e agora diz o que tem medo de dizer"
+        },
+        {
+          "turn": "T000217",
+          "change": 1,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "contou a sós o medo da tia, ele a acalmou e a deixou dormir perto dele: a primeira noite em que dormiu sem medo"
+        }
+      ],
+      "intimate": [
+        {
+          "turn": "T000217",
+          "line": "Dançou nua para ele, enfim, e quer de novo; e descobriu que dividir a cama dele com a Mila, de frente para ela, não a incomoda: a faz rir"
         }
       ]
     },

@@ -1,0 +1,287 @@
+{
+  "turn": "T000217",
+  "session": "S0004",
+  "base_revision": 210,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1220
+  },
+  "player_input": "Don vai tomar Mila primeiro e depois Vivienne. Vai mandar as duas terem orgasmos. E vai terminar da mesma forma que termina com Flora e Nora, no mesmo estilo, não igual da última vez, mas da vez anterior a última, que é com uma de frente da outra. E aí pode cortar pro outro dia. E deixar o mundo rodar também.",
+  "intent": {
+    "type": "social.intimate",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "O Don toma a Mila primeiro e depois a Vivienne, manda as duas chegarem, e termina entre elas, uma de frente para a outra; depois dormem, e a mesa corta para a manhã"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: as duas querem e consentem. A cena inteira num turno, a pedido do jogador (skip_requested); o fim no estilo do T000051. Dormem, e o turno corta para a manhã do dia 14.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Recebe a primeira ordem e obedece a cada palavra, sem pressa e sem vergonha, olhando para ele; chega quando ele manda, com a voz baixa que falha uma vez só, e de novo quando ele manda outra; no fim fica de joelhos de frente para a Vivienne, como ele quer, sem desviar os olhos dela nem dele; dorme encostada nele, com a mão no peito do príncipe",
+      "uses_knowledge": [
+        "K1300"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a noite que esperou desde que ele voltou, e obedeceu a cada palavra; dormiu na cama dele",
+        "intentions": [
+          "o Don acordado de manhã, e ela já no quarto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Oferece os pulsos e, segura, para de conduzir; chega rindo, rouca, de olhos abertos nele, e chega de novo quando ele manda, mais fundo; no fim ajoelha de frente para a Mila e ri para ela, sem rivalidade; dorme do outro lado dele, sem medo",
+      "uses_knowledge": [
+        "K1299"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "segurada e mandada, e dormiu sem medo na cama dele",
+        "intentions": [
+          "dançar para ele outra noite, quando ele mandar"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "npc:npc_mila",
+      "op": "set",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 4,
+      "reason": "a noite que ela esperou desde a volta dele e pediu tremendo (T000216–T000217)"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000217",
+        "change": 1,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "disse tremendo que esperava esta noite desde que ele voltou, e ele a tomou primeiro: a vulnerabilidade dita e cumprida"
+      },
+      "reason": "revisão íntima (rules/social.json#intimate_review)"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000217",
+        "line": "Descobriu que obedecer à voz dele, ordem por ordem, a desfaz mais do que tocar; chega quando ele manda e quer ser mandada de novo"
+      },
+      "reason": "revisão íntima (rules/social.json#intimate_review)"
+    },
+    {
+      "by": "npc:npc_vivienne_redbat",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 3,
+      "reason": "disse o medo a sós, ele pôs a Coroa entre ela e a tia, e ela dormiu na cama dele sem medo (T000213–T000217)"
+    },
+    {
+      "by": "npc:npc_vivienne_redbat",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000217",
+        "change": 1,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "contou a sós o medo da tia, ele a acalmou e a deixou dormir perto dele: a primeira noite em que dormiu sem medo"
+      },
+      "reason": "revisão íntima (rules/social.json#intimate_review)"
+    },
+    {
+      "by": "npc:npc_vivienne_redbat",
+      "op": "set",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": [
+        {
+          "turn": "T000217",
+          "line": "Dançou nua para ele, enfim, e quer de novo; e descobriu que dividir a cama dele com a Mila, de frente para ela, não a incomoda: a faz rir"
+        }
+      ],
+      "reason": "revisão íntima (rules/social.json#intimate_review)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, com a porta trancada, o Don toma a Mila primeiro, mandando, e ela obedece e chega quando ele manda; depois a Vivienne, com os pulsos presos numa mão dele, e ela chega rindo, olhando para ele. Ele manda as duas chegarem de novo, e chegam. No fim, as duas ajoelhadas na cama uma de frente para a outra, ele termina entre elas. Dormem os três na cama dele, a chave na mesa de cabeceira",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 600,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "situation": "Manhã do dia 14, no quarto de dossel azul da Ala do Herdeiro: o Don acorda entre a Mila e a Vivienne; o juramento do Erik é no conselho desta manhã"
+  },
+  "menu": {
+    "options": [
+      "Acordar as duas e mandar preparar o banho antes do conselho.",
+      "Levantar sem acordá-las e ir ao conselho do juramento.",
+      "Ficar mais um pouco na cama com as duas antes do sino."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, noite\n\n— Mila. Deita de costas e olha para mim.\n\nEla obedece na hora. Deita, o cabelo negro aberto no travesseiro, e não tira os olhos dele. Ele a toma primeiro, e cada ordem que ele dá ela cumpre antes de ele terminar a frase. O peito pesado sobe e desce sob a mão dele, e os bicos grossos, marrom-escuros, estão duros como pedra. A voz baixa e clara que nunca repete uma ordem perde o tom.\n\n— Agora. Chega para mim.\n\nEla chega. A voz falha uma vez só, e os olhos verde-escuros não fecham.\n\n🤝 Mila: íntimo → declarado\n\nA Vivienne olha do lado, os pulsos ainda estendidos, rindo baixo. Ele os segura numa mão só, por cima da cabeça dela, e ela para de conduzir no mesmo segundo. A pele sardenta arrepia do colo aos ombros. Ele a toma assim, segura e mandada, como ela pediu.\n\n— Olha para mim. E chega.\n\nEla chega rindo, rouca, de olhos abertos nele.\n\n🤝 Vivienne: confiança → íntimo\n\n— Agora as duas vão ter orgasmos para mim. De novo.\n\nE chegam de novo, a Mila em silêncio, a Vivienne rindo, uma depois da outra, porque ele mandou.\n\nNo fim, ele as põe de joelhos na cama, uma de frente para a outra. A Mila, ereta, as mãos nas coxas, e a Vivienne a um palmo dela, sem rir agora. As duas se olham. Os seios pequenos e altos da Vivienne quase tocam o peito largo da Mila. Ele termina entre elas.\n\nA Vivienne ri primeiro, baixo. A Mila não ri, mas não desvia os olhos dela.\n\nA vela já está no fim quando os três deitam. A Mila dorme encostada nele, com a mão no peito do príncipe, e a Vivienne do outro lado, com uma perna por cima da dele. A chave fica na mesa de cabeceira.\n\n---\n\n📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, alvorada · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (hoje, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA luz cinza da alvorada entra pela janela alta. Na Ala do Herdeiro, o primeiro sino ainda não bateu.\n\nO Don acorda entre as duas.\n\n1. Acordar as duas e mandar preparar o banho antes do conselho.\n2. Levantar sem acordá-las e ir ao conselho do juramento.\n3. Ficar mais um pouco na cama com as duas antes do sino.\n4. Outra ação (descreva)",
+  "skip_requested": "Don vai tomar Mila primeiro e depois Vivienne... E aí pode cortar pro outro dia.",
+  "content_participants": [
+    "pc_don",
+    "npc_vivienne_redbat",
+    "npc_mila"
+  ],
+  "theme_skip": {
+    "desire_price": "noite consentida entre ele e as duas da casa dele; desejo sem preço aqui, e não cabe quadro de fundo num quarto trancado"
+  },
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162013,
+    "report": [
+      "📅 agendado: No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo",
+      "📅 agendado: A Edda sobe com o linho limpo à Ala do Herdeiro, mandada pela Hilda; é a primeira vez que serve na ala",
+      "📅 agendado: Nas primeiras vilas da estrada do norte, o cavaleiro Bluewolf mostra o papel da Mão Direita, e as estalagens dão pão às famílias que descem, por conta do caixa da Coroa",
+      "🗣️ rumor R0001 chegou a loc_roa",
+      "🗣️ rumor R0002 chegou a loc_roa",
+      "🗣️ rumor R0003 chegou a loc_roa",
+      "🗣️ rumor R0004 chegou a loc_roa",
+      "🗣️ rumor R0005 chegou a loc_roa",
+      "🗣️ rumor R0006 chegou a loc_roa",
+      "🗣️ rumor R0007 chegou a loc_roa",
+      "🗣️ rumor R0008 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0010 chegou a loc_asura",
+      "🗣️ rumor R0014 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0014 chegou a loc_roa",
+      "🗣️ rumor R0015 chegou a loc_sul_central",
+      "🗣️ rumor R0017 chegou a loc_vale_kikka",
+      "🗣️ rumor R0018 chegou a loc_vale_kikka",
+      "🗣️ rumor R0019 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0019 chegou a loc_ars",
+      "🗣️ rumor R0019 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0020 espalhou-se em loc_ars, a origem",
+      "🗣️ rumor R0020 chegou a loc_terras_bluewolf"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000228 «O secretário do rei põe um guarda da Coroa na porta da Consorte Cassandra; as cartas dela passam por…» (motivo: E000228); grave como ele soube (depois: procura_pc, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nessa age fora de cena — lance: avança o próprio plano: Ser vista por alguém que não desvie; o Don não desviou no corredor do primeiro dia (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_veldora age em cena (está presente) — pelo que quer: Sair do selo e ver o mundo de novo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 17",
+      "Recuperação em 10h de descanso: pc_don mana 5070/6000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000358",
+      "E000359",
+      "E000360"
+    ]
+  },
+  "revision_after": 211,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 380,
+    "label": "K450 Primavera 14, 06:20"
+  },
+  "assigned": {
+    "events": [
+      "E000357",
+      "E000358",
+      "E000359",
+      "E000360"
+    ],
+    "knowledge": [
+      "K1306",
+      "K1307",
+      "K1308",
+      "K1309",
+      "K1310",
+      "K1311",
+      "K1312",
+      "K1313",
+      "K1314",
+      "K1315",
+      "K1316",
+      "K1317",
+      "K1318",
+      "K1319",
+      "K1320",
+      "K1321",
+      "K1322",
+      "K1323",
+      "K1324",
+      "K1325",
+      "K1326",
+      "K1327",
+      "K1328",
+      "K1329"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T02:45:25+00:00",
+  "seal": "dc8cdec05e32f374eb80113a05a1dedbac0848e84aa10759b8a986f89d050454"
+}

@@ -16,26 +16,25 @@
   ],
   "plan": null,
   "intentions": [
-    "obedecer à primeira ordem dele esta noite"
+    "o Don acordado de manhã, e ela já no quarto"
   ],
-  "mood": "nua na cama dele, enfim; espera a ordem",
+  "mood": "a noite que esperou desde que ele voltou, e obedeceu a cada palavra; dormiu na cama dele",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162012,
+  "wants_checked": 162013,
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000216",
-    "decision": "Deixa a chave na mesa de cabeceira, de frente para ele, e desabotoa a camisola de algodão botão por botão sem pressa, olhando para ele, até ela cair; deita ao lado dele, nua, e diz baixinho o que guardou: que espera esta noite desde que ele voltou, e que quer a primeira ordem dele, e obedecer",
+    "turn": "T000217",
+    "decision": "Recebe a primeira ordem e obedece a cada palavra, sem pressa e sem vergonha, olhando para ele; chega quando ele manda, com a voz baixa que falha uma vez só, e de novo quando ele manda outra; no fim fica de joelhos de frente para a Vivienne, como ele quer, sem desviar os olhos dela nem dele; dorme encostada nele, com a mão no peito do príncipe",
     "uses_knowledge": [
-      "K0386",
       "K1300"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000216"
+  "last_appearance_turn": "T000217"
 }

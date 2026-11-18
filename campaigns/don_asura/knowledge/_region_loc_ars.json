@@ -290,6 +290,43 @@
         "day": 162012,
         "turn": "T000193"
       }
+    },
+    {
+      "belief": "O Príncipe Gustav, confinado na ala dele, mandou ao rei uma carta aberta pedindo para ser ouvido diante das casas da corte, e não a portas fechadas",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "source": "rumor",
+      "via": "R0019",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1326",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000217"
+      }
+    },
+    {
+      "belief": "O herdeiro aceitou o sinete da Mão Direita sem pedir nada, contou às casas que derrubou o King Dragon de Kikka com duas lanças de relâmpago e disse que quem quiser escama de dragão compra do rei; o Purplebull já pediu o primeiro lugar da fila",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0020",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1328",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000217"
+      }
     }
   ]
 }

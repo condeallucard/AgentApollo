@@ -45,6 +45,25 @@
         "day": 162000,
         "turn": "T000016"
       }
+    },
+    {
+      "belief": "Na rouparia do palácio, a criada Nessa pede a ronda da manhã que passa pela galeria da Ala do Herdeiro, e a mestra dá",
+      "about": [
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000363",
+      "confidence": "high",
+      "id": "K1333",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000218"
+      }
     }
   ]
 }

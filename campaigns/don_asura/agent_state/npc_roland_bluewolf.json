@@ -16,23 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "mandar as espadas quando o sobrinho ou a irmã pedirem"
+    "mandar as espadas quando o sobrinho ou a irmã pedirem",
+    "saber da irmã e dos filhos"
   ],
-  "mood": "a carta a caminho de Ars; o filho perto do sobrinho",
+  "mood": "a segunda carta a caminho; espera a contagem da estrada",
   "trajectory": {
     "procura": "notícia da irmã e dos filhos",
     "evita": "ir a Ars sem ser chamado",
     "oferece": "as espadas da casa"
   },
   "next_initiative": {
-    "day": 162012
+    "day": 162017
   },
   "static_decisions": 0,
-  "wants_checked": 162008,
+  "wants_checked": 162013,
   "last_appearance_turn": "T000093",
   "last_decision": {
-    "turn": "T000128",
-    "decision": "Escreve ao filho por um cavaleiro da casa: que jure ao primo diante da corte se o príncipe quiser, e que as espadas Bluewolf vão aonde o príncipe pedir",
-    "uses_knowledge": []
+    "turn": "T000218",
+    "decision": "Nas terras do lobo, manda um segundo cavaleiro a Ars com uma carta curta ao sobrinho: pergunta pela irmã e pelos filhos, e diz que as espadas da casa esperam só a palavra dele; não vai a Ars sem ser chamado",
+    "uses_knowledge": [
+      "K1218"
+    ]
   }
 }

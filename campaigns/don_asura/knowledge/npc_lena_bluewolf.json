@@ -263,6 +263,26 @@
         "day": 162011,
         "turn": "T000189"
       }
+    },
+    {
+      "belief": "Antes do sino, a Lena Bluewolf leva ao Erik, nos aposentos Bluewolf do palácio, a fórmula do juramento da casa escrita à mão, para ele dizer as palavras certas diante das casas",
+      "about": [
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000362",
+      "confidence": "high",
+      "id": "K1331",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000218"
+      }
     }
   ]
 }

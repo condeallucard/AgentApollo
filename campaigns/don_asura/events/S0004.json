@@ -413,6 +413,151 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, com a porta trancada, o Don toma a Mila primeiro, mandando, e ela obedece e chega quando ele manda; depois a Vivienne, com os pulsos presos numa mão dele, e ela chega rindo, olhando para ele. Ele manda as duas chegarem de novo, e chegam. No fim, as duas ajoelhadas na cama uma de frente para a outra, ele termina entre elas. Dormem os três na cama dele, a chave na mesa de cabeceira",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000357",
+      "turn": "T000217",
+      "day": 162013,
+      "minute": 380,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_erik_bluewolf",
+        "pc_don"
+      ],
+      "importance": 6,
+      "summary": "No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo",
+      "offscreen": true,
+      "day": 162013,
+      "id": "E000358",
+      "turn": "T000217",
+      "minute": 380,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_edda"
+      ],
+      "importance": 3,
+      "summary": "A Edda sobe com o linho limpo à Ala do Herdeiro, mandada pela Hilda; é a primeira vez que serve na ala",
+      "offscreen": true,
+      "day": 162013,
+      "id": "E000359",
+      "turn": "T000217",
+      "minute": 380,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_ars",
+      "importance": 5,
+      "summary": "Nas primeiras vilas da estrada do norte, o cavaleiro Bluewolf mostra o papel da Mão Direita, e as estalagens dão pão às famílias que descem, por conta do caixa da Coroa",
+      "offscreen": true,
+      "day": 162013,
+      "id": "E000360",
+      "turn": "T000217",
+      "minute": 380,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Nas terras Bluewolf, o Lorde Roland manda um segundo cavaleiro a Ars com uma carta curta ao herdeiro: pergunta pela irmã e pelos filhos e diz que as espadas da casa esperam a palavra dele",
+      "witnesses": [],
+      "actors": [
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_terras_bluewolf",
+      "offscreen": true,
+      "importance": 3,
+      "id": "E000361",
+      "turn": "T000218",
+      "day": 162013,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Antes do sino, a Lena Bluewolf leva ao Erik, nos aposentos Bluewolf do palácio, a fórmula do juramento da casa escrita à mão, para ele dizer as palavras certas diante das casas",
+      "witnesses": [],
+      "actors": [
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 2,
+      "id": "E000362",
+      "turn": "T000218",
+      "day": 162013,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na rouparia do palácio, a criada Nessa pede a ronda da manhã que passa pela galeria da Ala do Herdeiro, e a mestra dá",
+      "witnesses": [],
+      "actors": [
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 1,
+      "id": "E000363",
+      "turn": "T000218",
+      "day": 162013,
+      "minute": 380,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

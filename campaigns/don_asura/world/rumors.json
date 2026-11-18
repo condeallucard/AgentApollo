@@ -38,7 +38,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ]
     },
     {
@@ -79,7 +80,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162001,
@@ -125,7 +127,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162001,
@@ -171,7 +174,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162001,
@@ -217,7 +221,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162001,
@@ -264,7 +269,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162001,
@@ -312,7 +318,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_roa"
       ]
     },
     {
@@ -357,7 +364,8 @@
       ],
       "delivered": [
         "loc_palacio_de_prata",
-        "loc_ars"
+        "loc_ars",
+        "loc_terras_bluewolf"
       ],
       "fame_settled": {
         "day": 162009,
@@ -460,7 +468,8 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ]
     },
     {
@@ -649,7 +658,9 @@
       ],
       "delivered": [
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ],
       "fame_settled": {
         "day": 162012,
@@ -685,7 +696,9 @@
           "day": 162026
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_sul_central"
+      ]
     },
     {
       "id": "R0016",
@@ -772,7 +785,8 @@
         "loc_regiao_do_rei",
         "loc_asura",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_vale_kikka"
       ],
       "weight": "extraordinario"
     },
@@ -827,7 +841,8 @@
         "loc_regiao_do_rei",
         "loc_asura",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_vale_kikka"
       ],
       "weight": "extraordinario",
       "fame_settled": {
@@ -881,7 +896,11 @@
           "day": 162014
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ]
     },
     {
       "id": "R0020",
@@ -923,7 +942,10 @@
           "day": 162014
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_ars",
+        "loc_terras_bluewolf"
+      ]
     }
   ]
 }

@@ -1,0 +1,239 @@
+{
+  "turn": "T000218",
+  "session": "S0004",
+  "base_revision": 211,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 380
+  },
+  "player_input": "(mundo roda: o jogador pediu para cortar para o outro dia e deixar o mundo rodar)",
+  "intent": {
+    "type": "world.tick",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O mundo roda na virada do dia 14: a mana do Don volta no sono; o Roland, a Lena e a Nessa agem fora de cena; o Veldora fala com o Don ao acordar; a Mila já está de pé"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: decisões de NPC pelo que cada um quer. Recuperação do sono de 10 h: mana ao máximo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_roland_bluewolf",
+      "decision": "Nas terras do lobo, manda um segundo cavaleiro a Ars com uma carta curta ao sobrinho: pergunta pela irmã e pelos filhos, e diz que as espadas da casa esperam só a palavra dele; não vai a Ars sem ser chamado",
+      "uses_knowledge": [
+        "K1218"
+      ],
+      "initiative": true,
+      "motive": [
+        "pc_don"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a segunda carta a caminho; espera a contagem da estrada",
+        "intentions": [
+          "mandar as espadas quando o sobrinho ou a irmã pedirem",
+          "saber da irmã e dos filhos"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Antes do sino, vai do lado da rainha aos aposentos Bluewolf com a fórmula do juramento da casa escrita à mão, para o Erik dizer as palavras certas diante das casas, e fica para ver o primo de manhã",
+      "uses_knowledge": [
+        "K1132"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_erik_bluewolf"
+      ],
+      "agent_state": {
+        "mood": "o juramento do Erik escrito à mão por ela; quer estar na sala do conselho",
+        "intentions": [
+          "ser a conselheira do primo",
+          "saber quem na Redbat não é a Cassandra"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_nessa",
+      "decision": "Pede à mestra da rouparia a ronda da manhã que passa pela galeria da Ala do Herdeiro, a hora em que o príncipe desce, para ser vista de novo por quem não desviou",
+      "uses_knowledge": [
+        "K0100"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "trocou de ronda; a da manhã passa pela galeria do príncipe",
+        "intentions": [
+          "passar pela galeria da Ala do Herdeiro na hora em que ele desce"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "No pensamento do Don, quando ele acorda: reclama que passou a noite inteira relendo os volumes do Estômago para não ouvir nada, pergunta se hoje é o dia do juramento do primo e se, quando ele sair do selo, vai poder ver os animes que se mexem e têm som",
+      "uses_knowledge": [
+        "K1307"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "noite longa de volumes relidos; quer o juramento do primo e os animes com som",
+        "intentions": [
+          "ser Veldora Tempest com o Don, irmão de nome",
+          "ver, liberto, os animes que se mexem e têm som"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 6000,
+      "reason": "repouso: 10 h de sono (rules/magic.json#recovery)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0040",
+        "day": 162018,
+        "description": "O segundo cavaleiro do Lorde Roland chega à Ala do Herdeiro com a carta curta ao sobrinho: notícia da irmã e dos filhos, e as espadas esperando a palavra dele",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_ala_herdeiro",
+          "importance": 3
+        },
+        "at": "tarde"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "npc_offscreen",
+      "summary": "Nas terras Bluewolf, o Lorde Roland manda um segundo cavaleiro a Ars com uma carta curta ao herdeiro: pergunta pela irmã e pelos filhos e diz que as espadas da casa esperam a palavra dele",
+      "witnesses": [],
+      "actors": [
+        "npc_roland_bluewolf"
+      ],
+      "location": "loc_terras_bluewolf",
+      "offscreen": true,
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Antes do sino, a Lena Bluewolf leva ao Erik, nos aposentos Bluewolf do palácio, a fórmula do juramento da casa escrita à mão, para ele dizer as palavras certas diante das casas",
+      "witnesses": [],
+      "actors": [
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 2
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na rouparia do palácio, a criada Nessa pede a ronda da manhã que passa pela galeria da Ala do Herdeiro, e a mestra dá",
+      "witnesses": [],
+      "actors": [
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Alvorada do dia 14, no quarto de dossel azul da Ala do Herdeiro: o Don acorda; a Vivienne dorme; a Mila, já de uniforme, recebe da Edda o linho na porta; o juramento do Erik é no conselho desta manhã"
+  },
+  "menu": {
+    "options": [
+      "Descer para o conselho e o juramento do Erik.",
+      "Acordar a Vivienne antes de sair.",
+      "Pedir o banho antes do conselho.",
+      "Responder ao Veldora."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, alvorada · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA Vivienne ainda dorme, de bruços, o cabelo ruivo espalhado no travesseiro e uma perna por cima da dele.\n\nO lado da Mila já está frio. Ela está de pé junto da porta, de uniforme de lã negra abotoado até a gola, a trança refeita e o molho de chaves de volta no cinto, como se a noite não tivesse passado por ela. Abre a porta só um palmo. Do lado de fora, uma moça magra de touca branca segura nos braços uma pilha de linho dobrado, de olhos baixos e mãos tremendo um pouco: a Edda, que a Hilda mandou subir pela primeira vez à ala. A Mila recebe o linho, confere a dobra de cima com a ponta do dedo e diz baixo que está bom. A porta fecha.\n\nEla se vira e vê que ele acordou.\n\n— Bom dia, Alteza. — A voz voltou ao tom de governanta, menos o meio tom que desce no fim. — O conselho é nesta manhã. O primo espera o senhor lá.\n\nPor dentro, outra voz, trovejante e mal-humorada.\n\n— *Finalmente acordou! Eu, o grande Veldora, passei a noite INTEIRA relendo aquele do garoto da cachoeira, do começo ao fim, para não ouvir nada. Nada! Hmph.* — Uma pausa. — *Hoje é o juramento do primo, não é? E escuta, irmão: quando eu sair desse selo, vou poder ver os que se mexem e têm som? Com a música? Prometa, hein.*\n\nA luz da alvorada sobe pela janela alta e pega a seda verde largada no tapete.\n\n⚙️ Mana 6.000/6.000: o sono de dez horas encheu o que o dia gastou.\n\n1. Descer para o conselho e o juramento do Erik.\n2. Acordar a Vivienne antes de sair.\n3. Pedir o banho antes do conselho.\n4. Responder ao Veldora.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "prejudice": "o Don acorda no quarto trancado da ala; a rua da loja de panos não está à vista sem forçar"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_clara age fora de cena — lance: descobre o que não viu: E000247 «Na Ala do Herdeiro, depois que a Cordelia sai, a Mila tranca a porta do quarto do príncipe com ela d…» (motivo: E000247); grave como ele soube — se contraria o que ele quer, o próximo: situação dramática com o PC (pc_don) por a stance (teme: ser vista por outro homem que não o Don, T000058): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) (depois: procura_pc, nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_kurt age fora de cena — lance: mexe com Príncipe Gustav Asura (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) — se contraria o que ele quer, o próximo: descobre o que não viu: E000227 «No gabinete, o Gustav encontra o padre Otto de joelhos, com a confissão assinada pelo Otto e pelo bi…» (motivo: E000227); grave como ele soube (depois: dramatica, nada, avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_solange age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 14"
+    ],
+    "events": []
+  },
+  "revision_after": 212,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 380,
+    "label": "K450 Primavera 14, 06:20"
+  },
+  "assigned": {
+    "events": [
+      "E000361",
+      "E000362",
+      "E000363"
+    ],
+    "knowledge": [
+      "K1330",
+      "K1331",
+      "K1332",
+      "K1333"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T02:47:48+00:00",
+  "seal": "72876b20fdefb8245b0bb9d3b980085f983488c7d582adfaa400bb0b001eb24d"
+}

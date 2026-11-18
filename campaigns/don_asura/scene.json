@@ -1,6 +1,6 @@
 {
   "location": "loc_ala_herdeiro",
-  "time_label": "noite do dia 13",
+  "time_label": "alvorada do dia 14",
   "present": [
     "pc_don",
     "npc_grande_sabio",
@@ -8,25 +8,25 @@
     "npc_vivienne_redbat",
     "npc_mila"
   ],
-  "situation": "Noite do dia 13, no quarto de dossel azul da Ala do Herdeiro: o Don deitado; a Vivienne e a Mila de camisola dentro do quarto, a porta trancada por dentro e a chave na mão da Mila",
+  "situation": "Alvorada do dia 14, no quarto de dossel azul da Ala do Herdeiro: o Don acorda; a Vivienne dorme; a Mila, já de uniforme, recebe da Edda o linho na porta; o juramento do Erik é no conselho desta manhã",
   "recent": [
-    "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila",
-    "O Don manda a Mila esperar do lado de fora e ouve a Vivienne a sós; diz a ela que, pelo édito do rei, quem puser a mão nela responde à Coroa",
     "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete",
     "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto",
-    "O Don chama a Vivienne e a Mila para a cama e deixa que as duas tomem a iniciativa"
+    "O Don chama a Vivienne e a Mila para a cama e deixa que as duas tomem a iniciativa",
+    "O Don toma a Mila primeiro e depois a Vivienne, manda as duas chegarem, e termina entre elas, uma de frente para a outra; depois dormem, e a mesa corta para a manhã",
+    "O mundo roda na virada do dia 14: a mana do Don volta no sono; o Roland, a Lena e a Nessa agem fora de cena; o Veldora fala com o Don ao acordar; a Mila já está de pé"
   ],
-  "last_image": "A vela queima na mesa de cabeceira, ao lado da chave. Uma de cada lado dele, as duas esperam.",
+  "last_image": "A luz da alvorada sobe pela janela alta e pega a seda verde largada no tapete.",
   "pending_menu": {
     "options": [
-      "Dar à Mila a primeira ordem que ela pediu.",
-      "Segurar os pulsos da Vivienne com uma mão e puxar a Mila com a outra.",
-      "Mandar a Vivienne olhar enquanto ele toma a Mila primeiro.",
-      "Mandar as duas se beijarem antes, na frente dele."
+      "Descer para o conselho e o juramento do Erik.",
+      "Acordar a Vivienne antes de sair.",
+      "Pedir o banho antes do conselho.",
+      "Responder ao Veldora."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000216"
+    "served_turn": "T000218"
   },
   "pending_question": null,
-  "updated_turn": "T000216"
+  "updated_turn": "T000218"
 }
