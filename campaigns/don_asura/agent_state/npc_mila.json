@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "a ala em ordem até ele voltar do conselho",
-    "a porta do quarto trancada outra noite"
+    "esperar no quarto até ele terminar",
+    "a porta do quarto trancada outra noite, com ele dentro"
   ],
-  "mood": "vestiu o príncipe depois da noite que esperou; a ala em ordem",
+  "mood": "ele pediu para ficar sozinho com uma coisa grande; ela espera no quarto, de porta encostada",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -30,12 +30,25 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000220",
-    "decision": "Veste o príncipe para o conselho, peça por peça, a camisa de linho, o gibão azul-escuro e o cinto, ajoelhada para as botas; aperta a camisa da véspera contra o rosto antes de guardá-la, e não para porque ele vê; diz que a ala fica em ordem até ele voltar",
+    "turn": "T000232",
+    "decision": "Ouve da porta do quarto que ele está resolvendo uma coisa extremamente importante e precisa ficar sozinho; não insiste: diz que a porta fica só encostada e que ela não sai dali, e a fecha devagar",
     "uses_knowledge": [
-      "K1309"
+      "K1340"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000220"
+  "last_appearance_turn": "T000230",
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Ele tem uma coisa grande na cabeça e me pediu para esperar. Eu espero. A porta está encostada e eu estou do lado de dentro.",
+      "from_knowledge": [
+        "K1340"
+      ]
+    }
+  ],
+  "review": {
+    "day": 162013,
+    "turn": "T000233"
+  }
 }

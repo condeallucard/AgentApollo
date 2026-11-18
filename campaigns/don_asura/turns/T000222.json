@@ -1,0 +1,348 @@
+{
+  "turn": "T000222",
+  "session": "S0004",
+  "base_revision": 215,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 435
+  },
+  "player_input": "OOC respondido (cristal-isca). Cena: aceitar o juramento do Erik de forma teatral, com poder controlado e sem ferir ninguém, na estética Quincy (o sino, a badalada, asas de luz como um anjo Quincy), por ser o primeiro leal; depois o conselho segue",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don aceita o juramento do Erik de forma teatral: canta e grita Himmelsglocke, abre asas de luz de barreira sagrada com um anel e uma coluna que sai pelas janelas, e três badaladas de sino de vento rolam sobre Ars, sem ferir ninguém; levanta o Erik como primeiro cavaleiro do herdeiro; o rei manda sentar e abre as contas, e o Darius pede a primeira escama pela chancelaria Purplebull"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado de resistência: ninguém resiste a uma demonstração sem golpe. Dois casts pela ficha (barreira deus no tamanho avançado, um cômodo; vento deus no tamanho rei, o som sobre a cidade). Estética Quincy pedida pelo jogador, com o nome em alemão por ser a estética de Bleach; é magia do Don (barreira e vento), não poder Quincy. As reações vêm de quem cada um é: o rei teme um filho mais forte que o trono e segue as contas; o Darius vê voto e lucro; o Bruno teme; o bispo, no palácio, ouve o sino",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Levanta-se de um salto quando o primo aceita, rindo alto e de olhos molhados; recebe a espada de volta e diz que o palácio e a cidade inteira ouviram",
+      "uses_knowledge": [
+        "K1357"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "primeiro cavaleiro do herdeiro, diante das casas e com o sino sobre Ars",
+        "intentions": [
+          "contar à guarda Bluewolf e escrever ao pai",
+          "ficar ao lado do primo no conselho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Pousa a pena pela primeira vez, olha a fagulha sobre as contas em silêncio, diz que o palácio inteiro ouviu e manda o filho sentar para as contas; não elogia",
+      "uses_knowledge": [
+        "K1358"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "ouviu o sino do filho sobre a cidade inteira; guardou o que sentiu e seguiu as contas",
+        "intentions": [
+          "as contas do conselho antes de qualquer outra coisa",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Bate palmas devagar e diz, melado, que depois desse sino nenhuma casa da mesa vai querer ficar longe do herdeiro; e emenda o pedido: a primeira escama do dragão vendida pela Coroa, pela chancelaria Purplebull",
+      "uses_knowledge": [
+        "K1352",
+        "K1207"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu o sino e as asas e contou os votos que vêm com eles; pediu a escama na hora",
+        "intentions": [
+          "a primeira escama do dragão pela chancelaria",
+          "a filha de volta à Ala do Herdeiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Não diz nada; puxa a gola com dois dedos e olha a porta e a cadeira vazia do Gustav",
+      "uses_knowledge": [
+        "K1353"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o sino lhe gelou a nuca; quer sair da sala antes que o herdeiro fale com ele",
+        "intentions": [
+          "não dizer nada no conselho",
+          "achar outro jeito de chegar à Consorte depois"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Ouve as três badaladas e vê a coluna de luz das janelas do conselho; decide esperar o herdeiro à saída do conselho para vê-lo de perto antes de responder qualquer coisa sobre a Voz",
+      "uses_knowledge": [
+        "K1164"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ouviu um sino sem torre sobre Ars e viu a luz sair do conselho; precisa ver o herdeiro de perto",
+        "intentions": [
+          "esperar o herdeiro na galeria à saída do conselho",
+          "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -250,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "set",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 4,
+      "reason": "o primo aceitou o juramento diante das casas com o sino sobre Ars (T000222)"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000222",
+        "change": 1,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "o primo aceitou a espada diante das casas e o fez primeiro cavaleiro do herdeiro, com asas de luz e um sino sobre a cidade"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_erik_bluewolf.json",
+      "path": "titles",
+      "value": "Primeiro cavaleiro do herdeiro de Asura",
+      "reason": "concedido:pc_don"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Um sino sem torre tocou três vezes sobre Ars de manhã, e uma coluna de luz azul subiu do Palácio de Prata: dizem que o herdeiro abriu asas de luz no conselho quando o primo Bluewolf jurou a espada a ele",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0",
+      "weight": "notavel"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don aceita o juramento do Erik Bluewolf: canta e grita Himmelsglocke, e das costas dele se abrem asas de penas de luz azul-branca até as paredes, com um anel de luz sobre a cabeça e uma coluna que sobe pelas janelas; três badaladas de sino, sem torre, vibram no ar do palácio e rolam sobre Ars, sem ferir ninguém nem apagar uma vela; ele levanta o Erik como primeiro cavaleiro do herdeiro de Asura. O rei diz que o palácio inteiro ouviu e manda o filho sentar para as contas; o Darius Purplebull diz que nenhuma casa vai querer ficar longe do herdeiro e pede a primeira escama do dragão pela chancelaria dele",
+      "witnesses": [
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro aceitou o juramento do Erik Bluewolf com asas de luz e um sino sem torre que tocou três vezes sobre Ars",
+      "importance": 6
+    },
+    {
+      "type": "world",
+      "summary": "Três badaladas de sino sem torre rolam sobre Ars a partir do Palácio de Prata, e uma coluna de luz azul-branca sobe das janelas da sala do conselho e some no céu da manhã",
+      "witnesses": [
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Erik Bluewolf é o primeiro cavaleiro jurado do Don, aceito diante das casas com o Himmelsglocke (T000222)",
+        "importance": 7
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Manhã do dia 14, sala do conselho: o Erik é o primeiro cavaleiro do herdeiro; o sino do Himmelsglocke tocou sobre Ars; o rei mandou sentar para as contas e o Darius pediu a primeira escama pela chancelaria Purplebull"
+  },
+  "menu": {
+    "options": [
+      "— Vejamos, Darius. A escama sai pela sua chancelaria, mas o preço quem marca sou eu.",
+      "Tomar a cadeira à direita do rei e pôr na mesa, diante das casas, os fragmentos do cristal-isca achados no estômago do dragão da passagem.",
+      "Cobrar do Lorde Bruno, diante das casas, o medo que o Sábio leu nele: para quem ele olha a porta.",
+      "Pôr o Erik de pé atrás da cadeira do herdeiro durante o conselho, como cavaleiro de guarda."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA luz das janelas altas cai em faixas sobre a mesa do conselho, e a poeira dança nela. Ninguém se mexe. O secretário segura a pena no ar, com uma gota de tinta pendurada na ponta.\n\nO sorriso do príncipe começa no canto da boca e depois abre inteiro, largo, de quem acabou de ganhar um presente. Ele não pega a espada logo. Abre os braços diante das casas.\n\n— Primeiro de todos, Erik. — A voz enche a sala sem esforço. — Então que Ars inteira ouça.\n\nE canta.\n\n— *Sino do céu que ninguém fundiu, toca por quem se ajoelhou primeiro. Asas de quem não pede licença, abram-se sobre a espada que me foi dada.* — Ele ergue o rosto para as janelas. — **Himmelsglocke!**\n\n✨ barreira (deus na ficha) · canto pleno · tamanho narrado: avançado, um cômodo inteiro\n✨ vento (deus na ficha) · em silêncio, junto do canto · tamanho narrado: rei, escala de cidade\n💧 mana 6000 → 5750\n⚙️ barreira e vento pela ficha do Don; o efeito vem sem força de golpe, como ele pediu: ninguém é ferido\n\nDas costas dele se abre uma luz azul-branca, e a luz tem forma. São penas, centenas delas, finas como vidro e afiadas na borda, que se estendem em duas asas até tocarem as paredes de um lado e do outro da sala. Sobre a cabeça dele se fecha um anel de luz, e uma coluna da mesma luz sobe pelas janelas altas e atravessa o céu da manhã. Nenhuma vela se apaga. Nenhum papel voa da mesa.\n\nEntão vem a primeira badalada.\n\nNão há torre nem bronze, mas o ar inteiro do palácio vibra como um sino imenso, grave e limpo. O som atravessa a pedra, passa pela galeria, pelas copas e pelos pátios, e rola por cima dos telhados de Ars. A segunda badalada vem mais funda. Lá fora, em algum lugar da cidade, um cachorro começa a latir e para. A terceira fica no ar muito depois de acabar, e os vidros das janelas cantam baixinho com ela, sem trincar.\n\nO príncipe estende a mão e pega a espada do primo pelo punho.\n\n— Levante-se, Erik Bluewolf. Primeiro cavaleiro do herdeiro de Asura.\n\nO Erik se levanta de um salto, e o riso que tinha sumido volta de uma vez, alto demais para a sala, com os olhos molhados e sem nenhuma vergonha disso.\n\n🤝 Erik: íntimo → declarado Recebe a espada de volta com as duas mãos e a embainha errando a boca da bainha na primeira tentativa.\n\n— Primo. — Ele ri e funga ao mesmo tempo. — Primo, o palácio todo ouviu. A cidade toda ouviu!\n\nAs penas de luz se desfazem em fagulhas que flutuam sobre a mesa e somem antes de tocar os papéis. O anel apaga por último.\n\n🧠 Relatório: nenhuma intenção hostil na mesa. Medo só no Lorde Bruno, que olhou a porta duas vezes.\n\nNa cabeceira, o Rei Aldric pousa a pena pela primeira vez desde que o filho entrou. Olha a fagulha que some em cima da folha das contas e fica um tempo em silêncio.\n\n— O palácio inteiro ouviu — diz, baixo e lento. Depois levanta os olhos para o filho. — Senta. As contas.\n\nAntes que o secretário abra o livro, o Darius Purplebull já está batendo palmas devagar, com as mãos cheias de anéis, e se inclina para a frente na cadeira.\n\n— Alteza, Alteza… — A voz sai melada como mel quente. — Depois de um sino desses, não vai ter casa nesta mesa que não queira estar perto do senhor. — Ele sorri para os lados, como quem conta votos. — E por isso mesmo, vejamos: a primeira escama do dragão, quando a Coroa vender, que saia pela chancelaria da casa Purplebull. É a mais segura. O senhor sabe disso.\n\nO Lorde Bruno não diz nada. Puxa a gola de renda com dois dedos e olha para a cadeira vazia do Gustav.\n\nA cadeira à direita do rei espera o príncipe.\n\n1. — Vejamos, Darius. A escama sai pela sua chancelaria, mas o preço quem marca sou eu.\n2. Tomar a cadeira à direita do rei e pôr na mesa, diante das casas, os fragmentos do cristal-isca achados no estômago do dragão da passagem.\n3. Cobrar do Lorde Bruno, diante das casas, o medo que o Sábio leu nele: para quem ele olha a porta.\n4. Pôr o Erik de pé atrás da cadeira do herdeiro durante o conselho, como cavaleiro de guarda.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "barreira",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 6000,
+      "mana_after": 5960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 2.5,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "Barreira sagrada moldada em luz azul-branca: asas de penas de luz que se abrem das costas do Don até as paredes da sala, um anel de luz sobre a cabeça e uma coluna que sobe pelas janelas altas; sem força de golpe, ninguém é ferido nem empurrado, nem uma vela se apaga",
+      "velocidade": "abre em um instante e dura três badaladas",
+      "verso": "Sino do céu que ninguém fundiu, toca por quem se ajoelhou primeiro. Asas de quem não pede licença, abram-se sobre a espada que me foi dada.",
+      "nome": "Himmelsglocke",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_don",
+      "discipline": "vento",
+      "spell_rank": "rei",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 250,
+      "mana_before": 6000,
+      "mana_after": 5750,
+      "effective_rank": "rei",
+      "potency_multiplier": 1.0,
+      "damage": "12d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "O ar da coluna de luz vibra como bronze: três badaladas de sino que rolam sobre Ars inteira, graves e limpas, sem quebrar vidro nem derrubar ninguém",
+      "velocidade": "três badaladas espaçadas, junto com as asas",
+      "verso": null,
+      "nome": "Himmelsglocke",
+      "id": "c2"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 216,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 445,
+    "label": "K450 Primavera 14, 07:25"
+  },
+  "assigned": {
+    "events": [
+      "E000370",
+      "E000371"
+    ],
+    "knowledge": [
+      "K1359",
+      "K1360",
+      "K1361",
+      "K1362",
+      "K1363",
+      "K1364",
+      "K1365",
+      "K1366",
+      "K1367"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0022"
+    ],
+    "memory": [
+      "M0012"
+    ]
+  },
+  "applied_at": "2026-11-18T05:42:20+00:00",
+  "seal": "22dc12e7625a2da91ffcc5945fce8a802c231d2ad92cc8bf69d0cbc34d68ec47"
+}

@@ -1,0 +1,42 @@
+{
+  "npc": "npc_konrad",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Sair vivo das celas da Coroa",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "seguir com a caravana, se o herdeiro deixar",
+    "não voltar a Ars"
+  ],
+  "mood": "pego na estrada pelo herdeiro; contou tudo e espera a forca",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000229",
+    "decision": "Quando o herdeiro aparece do nada na frente da carroça, na estrada da passagem, para a caravana, desce e cai de joelhos na lama; diante da ordem selada do rei, conta tudo o que sabe: o Rolf o procurou na feitoria com prata, pagou para comprar o cristal em nome da caravana e subir junto sem perguntas, disse que servia gente que não se diz; ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca. Jura que não sabe para quem o Rolf trabalhava",
+    "uses_knowledge": [
+      "K1441"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Eu sabia para que servia o cristal e calei. Agora estou numa cela da Coroa, vivo, e o mago que pagou está nos ossos da trilha.",
+      "from_knowledge": [
+        "K1447"
+      ]
+    }
+  ],
+  "wants_checked": 162013,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000230",
+  "review": {
+    "why": "soube que o Rolf está nos ossos e que está preso: quer sair vivo",
+    "day": 162013,
+    "turn": "T000233"
+  }
+}

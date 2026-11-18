@@ -10,22 +10,29 @@
   ],
   "plan": null,
   "intentions": [
-    "passar pela galeria da Ala do Herdeiro toda manhã, na hora em que ele desce"
+    "passar pela galeria toda manhã na hora em que ele desce",
+    "ir quando ele mandar chamar, sem perder a rouparia"
   ],
-  "mood": "foi vista de novo por quem não desvia; a ronda é dela",
+  "mood": "disse em voz alta o que quer e ele chamou isso de admirável; vai se ele mandar",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000220",
-    "decision": "Na galeria que desce da Ala do Herdeiro, na ronda que pediu, para com o cesto de lençóis no quadril quando o príncipe passa e não baixa os olhos; faz a reverência devagar, o corpete aberto no primeiro botão, e diz com a voz arrastada que agora a ronda dela passa por ali toda manhã, porque ele disse no primeiro dia que podiam procurá-lo",
+    "turn": "T000221",
+    "decision": "Responde com atitude, de uma vez: diz que gosta de ser olhada como ele a olha, sem desviar e sem pedir perdão, que o botão aberto nunca abriu sozinho, e que, se ele quiser mais que olhar, é só mandar chamá-la, na rouparia ou no quarto dele, que ela vai; e diz o mas: não quer que isso lhe custe o lugar na rouparia, o único que tem fora da vila",
     "uses_knowledge": [
       "K0100",
-      "K1333"
+      "K1346"
     ]
   },
   "reflections": [],
   "static_decisions": 0,
-  "last_appearance_turn": "T000220",
-  "wants_checked": 162013
+  "last_appearance_turn": "T000221",
+  "wants_checked": 162013,
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "voltar para a vila e para o noivo",
+    "turn": "T000221",
+    "day": 162013
+  }
 }

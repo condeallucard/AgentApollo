@@ -1,0 +1,774 @@
+{
+  "turn": "T000230",
+  "session": "S0004",
+  "base_revision": 223,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 885
+  },
+  "player_input": "O clone leva ao rei o Konrad vivo, o bilhete do Rolf e o papel de casa grande, com o contexto escrito para ele; e logo se teletransporta aos banhos do Portão Velho para saber quem cuida da casa e quem aparece lá em noite de lua nova.",
+  "intent": {
+    "type": "investigacao.busca",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O clone leva ao rei o Konrad vivo, o bilhete do Rolf e uma folha com o contexto escrito; depois vai aos banhos do Portão Velho e ouve o banhista sobre quem cuida da casa e quem esperou ali na lua nova do outono"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Quem cuida dos banhos do Portão Velho lembra de quem esperou ali, na lua nova depois que a passagem fechou no outono, alguém que não veio?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "casa de banhos pequena junto ao portão do norte, de freguesia de bairro: quem paga a noite inteira para esperar e sai sem banho fica na memória do banhista; seis meses é pouco para esquecer um estranho de bolsa cheia",
+      "roll": 57,
+      "answer": "SIM",
+      "log_id": "D000132",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    },
+    {
+      "question": "Nas noites de lua nova, a sala dos fundos dos banhos do Portão Velho é alugada sempre pela mesma gente?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o bilhete marca o pagamento 'na lua nova, nos banhos' como quem fala de um costume, não de uma vez; quem paga gente de aluguel por ali tem um lugar e uma noite certos",
+      "roll": 79,
+      "answer": "NÃO",
+      "log_id": "D000133",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    },
+    {
+      "question": "O banhista do Portão Velho sabe de que casa era quem esperou ali na lua nova do outono?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "quem veio pagar não vinha de libré, mas banhista de bairro do portão do norte conhece criado de casa grande pelo andar, pelas mãos e pelo que deixa escapar; o homem esperou a noite inteira, tempo de sobra para ser notado: incerto",
+      "roll": 27,
+      "answer": "SIM",
+      "log_id": "D000134",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    }
+  ],
+  "resolution": "Dois Movimentos Espaciais do clone (com o Konrad ao gabinete; ao Portão Velho). Rei (NPC): Konrad às celas, bilhete na gaveta com as três folhas; o Portão Velho é o portão do Otto e do Kurt (K0844). Oráculos: o banhista lembra de quem esperou na lua nova do outono (provável, d100 57, SIM); a sala dos fundos não é alugada por costume (provável, d100 79, NÃO); o banhista sabe de que casa era (incerto, d100 27, SIM). A verdade do fio decide a casa: Redbat. O Hans serviu dez anos lá e conhece o Ulf. R3 achada. A pergunta aberta segue: quem na casa mandou e o que queria.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Recebe no gabinete o clone do filho com o Konrad de joelhos, o bilhete do Rolf e a folha do contexto na letra do herdeiro; lê as duas; ao ler Portão Velho, para, porque é o mesmo portão do padre Otto e da carroça do Kurt; manda a guarda levar o Konrad às celas da Coroa, vivo e calado; guarda o bilhete na gaveta do sinete junto das três folhas e manda dizer ao filho que a gaveta está mais pesada",
+      "uses_knowledge": [
+        "K1412"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o Portão Velho de novo: o mesmo portão do Otto e da carroça do Kurt; a gaveta ficou mais pesada",
+        "intentions": [
+          "o Konrad vivo e calado nas celas da Coroa até o filho trazer quem mandou",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto",
+          "receber do filho, vivo, quem mandou chamar o dragão"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_hans",
+      "decision": "Quando o herdeiro aparece na sala das tinas, larga o balde e diz Alteza duas vezes; ouve a pergunta da lua nova e conta, de olho no chão, o que viu: o Ulf, criado de confiança da casa Redbat, que ele conhece dos dez anos em que serviu na casa, alugou a sala dos fundos, esperou a noite inteira com uma bolsa pesada alguém que não veio e saiu antes da alva; nas outras luas novas, ninguém de costume. Pede que a casa Redbat não saiba quem falou",
+      "uses_knowledge": [
+        "K1453"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "falou ao herdeiro do Ulf e da casa Redbat; tem medo de a casa lembrar dele",
+        "intentions": [
+          "que a casa Redbat não saiba quem falou",
+          "não alugar mais a sala dos fundos a ninguém da casa"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Vê os olhos dele saírem de novo para longe; tira a taça intacta da mão dele, pousa na bandeja, pega a mão dele e a põe na cintura dela, por dentro do avental, e diz baixinho que ele pode caçar o que quiser lá fora, mas que aqui dentro quem espera é ela",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele foi para longe outra vez com os olhos; ela o puxa de volta",
+        "intentions": [
+          "ficar com ele na sala enquanto ele pensa",
+          "a porta do quarto trancada outra noite"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.pc_interest",
+      "value": "segura",
+      "reason": "dado do interesse pelo PC (D000131; rules/social.json#npc_interest)"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_banhos_portao_velho.json",
+      "value": {
+        "id": "loc_banhos_portao_velho",
+        "canon_ref": null,
+        "name": "Banhos do Portão Velho",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa de banhos pequena de pedra e madeira escura, encostada à muralha velha de Ars, a trinta passos da Capela do Portão Velho: sala das tinas com vapor e cheiro de sabão de cinza e lenha molhada, e uma sala dos fundos de porta grossa, que se aluga por noite",
+        "changes": []
+      },
+      "reason": "os banhos do bilhete do Rolf, junto à Capela do Portão Velho (T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_hans.json",
+      "value": {
+        "id": "npc_hans",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Hans",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 389,
+            "season": "inverno",
+            "day": 2
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o banhista do Portão Velho"
+          ],
+          "appearance": "Sessenta e um anos, rosto redondo e corado de vapor, careca lisa com uma coroa de cabelo branco ralo acima das orelhas, olhos castanhos lacrimejantes de quem vive no vapor",
+          "build": "1,65 m, baixo e barrigudo, braços fortes de esfregar e carregar balde, mãos enrugadas e brancas de água",
+          "marks": [
+            "os dedos das duas mãos sempre enrugados e esbranquiçados da água, mesmo de manhã",
+            "fala de olho no chão diante de casa grande e endireita as costas por hábito, como quem serviu anos em palácio"
+          ],
+          "outfit": "camisa de linho cru de mangas arregaçadas até o cotovelo, avental de couro molhado até os joelhos, calça de lã curta e tamancos de madeira",
+          "personality": "Banhista velho do Portão Velho, que serviu dez anos de criado de banho na casa Redbat antes de abrir a casa dele; lembra de cara e de mão, e tem medo de casa grande",
+          "voice": "Mansa e molhada, de quem fala baixo para não ecoar no vapor; diz 'Alteza' duas vezes seguidas quando tem medo",
+          "background": "Criado de banho na casa Redbat por dez anos; abriu os banhos do Portão Velho com o que juntou. Na lua nova depois que a passagem fechou, no outono de K449, alugou a sala dos fundos ao Ulf, criado de confiança da casa Redbat, que esperou a noite inteira alguém que não veio",
+          "wants": "Que a casa grande não lembre que ele existe",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "casa grande que lembra de quem saiu dela",
+            "admira": "quem paga o banho e não suja a água"
+          },
+          "unique": "serviu dez anos na casa Redbat e conhece de vista toda a criadagem de confiança dela",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_banhos_portao_velho",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o banhista do Portão Velho (T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_ulf.json",
+      "value": {
+        "id": "npc_ulf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Ulf",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 411,
+            "season": "primavera",
+            "day": 23
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o criado de confiança da Redbat"
+          ],
+          "appearance": "Trinta e nove anos, rosto magro e bem barbeado, cabelo castanho cortado rente à moda de criado de casa, olhos cinzentos pequenos e atentos",
+          "build": "1,78 m, magro e reto, de mãos limpas e unhas aparadas de quem não trabalha com elas",
+          "marks": [
+            "uma cicatriz branca de 2 cm na sobrancelha esquerda, que a parte ao meio",
+            "usa o capote de lã comum por cima e o gibão bom de casa grande por baixo, e a gola do gibão aparece quando ele se senta"
+          ],
+          "outfit": "capote de lã parda comum até o joelho sobre gibão de veludo cinza-escuro de casa grande, calça de lã fina e botas de couro macio bem engraxadas",
+          "personality": "Criado de confiança da casa Redbat; o resto se sabe quando alguém o achar",
+          "voice": "Baixa e educada, sem sotaque de rua",
+          "background": "Criado de confiança da casa Redbat; na lua nova depois que a passagem fechou, no outono de K449, alugou a sala dos fundos dos banhos do Portão Velho e esperou a noite inteira alguém que não veio, com uma bolsa pesada",
+          "wants": "",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "quem pergunta pela lua nova do outono",
+            "admira": "quem cumpre a ordem sem perguntar"
+          },
+          "unique": "levou ao Portão Velho o resto do pagamento do Rolf",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": null,
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_casa_redbat"
+        ]
+      },
+      "reason": "o criado da Redbat que esperou o Rolf na lua nova do outono (oráculos T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_hans.json",
+      "value": {
+        "from": "npc_hans",
+        "edges": [
+          {
+            "to": "npc_ulf",
+            "bond": 0,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "Que o Ulf nunca mais alugue a sala dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Que o herdeiro não diga à casa Redbat quem falou",
+            "wound": "",
+            "last_scene": "T000230",
+            "history": []
+          }
+        ]
+      },
+      "reason": "o banhista conhece o Ulf dos anos de casa Redbat (T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_bilhete_rolf"
+      },
+      "reason": "o clone entregou o bilhete ao rei; está na gaveta do sinete (T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_konrad.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "preso nas celas da Coroa por ordem do rei (T000230)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations[id=R3].found",
+      "value": "T000230",
+      "reason": "quem levou o resto do pagamento do Rolf aos banhos do Portão Velho foi o Ulf, criado de confiança da casa Redbat: o mago trabalhava para a casa Redbat"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_konrad",
+        "bond": 0,
+        "attitude": "hostile",
+        "romance": false,
+        "wants": "Vivo e calado nas celas até o filho trazer quem mandou",
+        "wound": "",
+        "last_scene": "T000230",
+        "history": []
+      },
+      "reason": "o rei prendeu o Konrad (T000230)"
+    },
+    {
+      "by": "npc:npc_bispo_anselm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: depois da resposta da galeria, nada novo do herdeiro chegou a ele; escreve ao Templo"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_darius_purplebull",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o herdeiro usou a chancelaria e deixou a casa fora da linha do cristal; é o que ele queria"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_erik_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: primeiro cavaleiro, viu o primo caçar pela lei; nada que mude o que já é inteiro"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_lorde_bruno",
+      "op": "append",
+      "file": "relationships/npc_lorde_bruno.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "cold",
+        "attitude": "cold",
+        "why": "fica: não esteve com o herdeiro desde o conselho; o medo é o mesmo"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_mila",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele voltou à ala e ela está com ele; nada mudou entre os dois"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_nessa",
+      "op": "append",
+      "file": "relationships/npc_nessa.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: não viu mais o herdeiro desde a galeria; espera ser chamada"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_rei_aldric",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho trouxe o Konrad vivo e o bilhete pela lei, como prometeu; é o que ele pediu"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_vivienne_redbat",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000230",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: não esteve com ele desde a manhã; nada chegou a ela que mude o que sente"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "set",
+      "file": "agent_state/npc_marta.json",
+      "path": "trajectory",
+      "value": {
+        "procura": "voltar à estrada quando o braço sarar, com o lugar nas Companhias",
+        "evita": "casa grande que pergunta pela carga, e perder o lugar por ter falado",
+        "oferece": "o que viu na estrada, dito sem enfeite"
+      },
+      "reason": "o interesse rolado segura: o que a segura é o lugar nas Companhias"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Serviu dez anos de criado de banho na casa Redbat antes de abrir os banhos do Portão Velho, e conhece de vista e de nome a criadagem de confiança da casa",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "hans_casa"
+    },
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Na lua nova depois que a passagem fechou, no outono de K449, o Ulf, criado de confiança da casa Redbat, de capote comum por cima do gibão bom da casa, alugou a sala dos fundos dos banhos, pagou adiantado e esperou a noite inteira, com uma bolsa pesada no colo, alguém que não veio; saiu antes do sino da alva com a bolsa e nunca mais voltou. Nas outras luas novas a sala foi de quem pagou, sem costume nenhum",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "hans_lua"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Quem cuida dos banhos do Portão Velho lembra de quem esperou ali, na lua nova depois que a passagem fechou no outono, alguém que não veio? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nas noites de lua nova, a sala dos fundos dos banhos do Portão Velho é alugada sempre pela mesma gente? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O banhista do Portão Velho sabe de que casa era quem esperou ali na lua nova do outono? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O mestre Konrad está preso nas celas da Coroa no Palácio de Prata, vivo e calado, por ordem do rei, até o herdeiro trazer quem mandou chamar o dragão; o bilhete do Rolf está na gaveta do sinete, com as três folhas",
+      "about": [
+        "npc_konrad"
+      ],
+      "tags": [
+        "konrad",
+        "thread_dragao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o clone do Don entrega ao rei o Konrad de joelhos, o bilhete do Rolf e uma folha com o contexto na letra do herdeiro; o rei lê, para em Portão Velho, manda o Konrad às celas da Coroa, vivo e calado, guarda o bilhete na gaveta do sinete com as três folhas e manda dizer ao filho que a gaveta está mais pesada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_konrad"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "discovery",
+      "summary": "Nos banhos do Portão Velho, o clone do Don ouve o banhista Hans, que serviu dez anos na casa Redbat: na lua nova depois que a passagem fechou, o Ulf, criado de confiança da casa Redbat, alugou a sala dos fundos e esperou a noite inteira, com uma bolsa pesada, alguém que não veio, e saiu antes da alva; nas outras luas novas, ninguém de costume. O Hans pede que a casa Redbat não saiba quem falou",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_hans"
+      ],
+      "location": "loc_banhos_portao_velho",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "R3 achada: o resto do pagamento do Rolf foi levado aos banhos do Portão Velho pelo Ulf, criado de confiança da casa Redbat, na lua nova depois que a passagem fechou; o Rolf trabalhava para a casa Redbat. Em aberto: quem na casa Redbat mandou o Ulf, e se queria o herdeiro morto ou só a passagem fechada",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "situation": "Na sala da Ala do Herdeiro, tarde: o Don na poltrona, com a mão posta pela Mila na cintura dela; o clone nos banhos do Portão Velho com o banhista Hans, que acabou de dizer o nome do Ulf, criado de confiança da casa Redbat; o Konrad nas celas da Coroa; a Cordelia vem à noite com a harpa",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Mandar o clone atrás do Ulf, onde ele estiver na casa Redbat, e trazê-lo vivo ao rei.",
+      "Levar o nome do Ulf ao rei e pedir que a Coroa o chame ao gabinete, pela lei.",
+      "Perguntar à Vivienne, que é da casa Redbat e mora na ala, quem é o Ulf e a quem ele serve.",
+      "Deixar o clone de vigia nos banhos e ficar com a Mila até a noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nNa estrada da Cordilheira, o clone apoia o bilhete do Rolf na lona da carroça e escreve embaixo, numa folha limpa, na letra do príncipe: o cristal, a caravana, as catorze cabeças e as treze, a trilha dos pastores, os ossos, o bilhete. Dobra as duas folhas juntas.\n\n🧠 Análise concluída: papel de linho prensado, o mesmo das casas grandes de Ars; tinta de galha do outono passado; letra de quem escreve o recado de outro. Dá para reproduzir; não há por quê.\n\nO Konrad ainda está de joelhos na lama quando o clone o pega pelo ombro.\n\n— *Spatial Motion.*\n\n✨ herança (deus na ficha) · em silêncio · tamanho narrado: avançado\n\n---\n\nNo gabinete, a pena do rei para no meio de uma linha. O filho está de pé do outro lado da mesa, onde não estava um instante antes, com um caravaneiro sujo de lama ajoelhado aos pés dele.\n\nO clone põe as duas folhas na mesa e não diz nada.\n\nO Rei Aldric lê o contexto primeiro, inteiro, sem pressa e sem levantar os olhos. Depois o bilhete. Na terceira linha ele para, e o dedo fica parado em cima de duas palavras: *Portão Velho*.\n\n— O mesmo portão. — Baixo. — O do padre Otto. O da carroça do Kurt.\n\nEle não olha para o Konrad. Toca a sineta, e dois guardas entram.\n\n— Às celas da Coroa. Vivo e calado. — O Konrad é levado de joelhos mesmo, sem forças para se pôr de pé.\n\nO rei abre a gaveta do sinete com a chave do pescoço. As três folhas estão lá, amarradas com fita. Ele põe o bilhete do Rolf por cima, fecha a gaveta e gira a chave.\n\n— Diga a ele que a gaveta está mais pesada.\n\nO clone inclina a cabeça.\n\n— *Spatial Motion.*\n\n✨ herança (deus na ficha) · em silêncio · tamanho narrado: avançado\n💧 mana 5630 → 5550\n\n---\n\nOs banhos do Portão Velho ficam a trinta passos da capela do Otto, encostados na muralha velha: pedra embaixo, madeira escura em cima, vapor saindo pelas frestas do telhado. Lá dentro, a sala das tinas cheira a sabão de cinza e a lenha molhada, e o chão de tábua está escorregadio.\n\nO clone aparece no meio do vapor.\n\nO banhista larga o balde. É um homem de sessenta e um anos e 1,65 m, baixo e barrigudo, careca lisa com uma coroa de cabelo branco ralo acima das orelhas, de rosto redondo e corado de vapor, num avental de couro molhado até os joelhos e tamancos de madeira. As mãos dele estão enrugadas e brancas de água. Ele endireita as costas de um jeito que não é de banhista, é de criado de palácio, e baixa os olhos para o chão.\n\n— Alteza. Alteza.\n\n— Quem cuida desta casa?\n\n— Eu, Alteza. Hans. — Ele engole. — É minha. Abri com o que juntei em dez anos de criado de banho na casa Redbat.\n\nO clone não se mexe. Por dentro dele, o Sábio já leu o homem inteiro.\n\n🔮 Quem cuida dos banhos do Portão Velho lembra de quem esperou ali, na lua nova depois que a passagem fechou no outono, alguém que não veio? → provável (70%) · d100 = 57 → SIM\n🔮 Nas noites de lua nova, a sala dos fundos dos banhos do Portão Velho é alugada sempre pela mesma gente? → provável (70%) · d100 = 79 → NÃO\n🔮 O banhista do Portão Velho sabe de que casa era quem esperou ali na lua nova do outono? → incerto (50%) · d100 = 27 → SIM\n\n— A lua nova do outono — diz o clone. — Depois que a passagem fechou.\n\nO Hans fica branco por baixo do vermelho do vapor.\n\n— Uma vez só, Alteza. Nas outras luas, a sala dos fundos é de quem pagar, não tem costume nenhum. — Ele aperta o avental com as duas mãos. — Mas naquela veio o Ulf. Criado de confiança da casa Redbat, eu conheço dos meus anos lá. Veio de capote comum, mas por baixo era o gibão bom da casa, que eu passei a ferro por dez anos. Alugou a sala dos fundos, pagou adiantado, e esperou a noite inteira com uma bolsa pesada no colo.\n\nEle olha para a porta grossa dos fundos, do outro lado do vapor.\n\n— Ninguém veio. Ele saiu antes do sino da alva, com a bolsa, e nunca mais voltou.\n\n🧠 Análise concluída: o Ulf existe na memória dele com rosto e gibão; o medo que ele tem é da casa Redbat.\n\nO banhista levanta os olhos, por um instante só.\n\n— Alteza… Que a casa não saiba quem falou. Por misericórdia.\n\n---\n\nNa poltrona, o príncipe recebe as duas notícias de uma vez: a gaveta mais pesada, e um nome.\n\n🧠 Relatório:\nO Konrad está nas celas da Coroa, vivo; o bilhete, na gaveta do sinete.\nQuem levou o resto do pagamento do Rolf ao Portão Velho foi o Ulf, criado de confiança da casa Redbat.\nO mago trabalhava para a casa Redbat. Quem na casa mandou o Ulf, ainda não se sabe.\n\nA Mila vê os olhos dele saírem para longe outra vez. Tira a taça intacta da mão dele e a pousa na bandeja, sem barulho. Depois pega a mão dele e a põe na cintura dela, por dentro do avental, sobre a lã negra quente do corpo, e não solta.\n\n— O senhor pode caçar o que quiser lá fora, Alteza — diz baixinho, a boca perto do ouvido dele, com a gola aberta e os seios quase inteiros à mostra contra o ombro dele. — Mas aqui dentro quem espera sou eu.\n\n1. Mandar o clone atrás do Ulf, onde ele estiver na casa Redbat, e trazê-lo vivo ao rei.\n2. Levar o nome do Ulf ao rei e pedir que a Coroa o chame ao gabinete, pela lei.\n3. Perguntar à Vivienne, que é da casa Redbat e mora na ala, quem é o Ulf e a quem ele serve.\n4. Deixar o clone de vigia nos banhos e ficar com a Mila até a noite.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_bilhete_rolf"
+      ]
+    }
+  ],
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5630,
+      "mana_after": 5590,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "o clone some e aparece no gabinete do rei com o Konrad",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Movimento Espacial",
+      "nome": "Spatial Motion",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5590,
+      "mana_after": 5550,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "o clone some e aparece no banhos do Portão Velho",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Movimento Espacial",
+      "nome": "Spatial Motion",
+      "id": "c2"
+    }
+  ],
+  "content_participants": [
+    "npc_mila"
+  ],
+  "revision_after": 224,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 925,
+    "label": "K450 Primavera 14, 15:25"
+  },
+  "assigned": {
+    "events": [
+      "E000386",
+      "E000387"
+    ],
+    "knowledge": [
+      "K1443",
+      "K1444",
+      "K1445",
+      "K1446",
+      "K1447",
+      "K1448",
+      "K1449",
+      "K1450",
+      "K1451",
+      "K1452",
+      "K1453"
+    ],
+    "facts": [
+      "F0103",
+      "F0104",
+      "F0105",
+      "F0106"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0017"
+    ]
+  },
+  "applied_at": "2026-11-18T17:30:46+00:00",
+  "seal": "e2adc6afa2531032f307392b802f0b158dfb12957cac193c462ba218930accc2"
+}

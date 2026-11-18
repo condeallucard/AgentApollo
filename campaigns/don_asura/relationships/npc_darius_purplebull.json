@@ -50,6 +50,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "votou com o herdeiro e viu o sinete da Mão Direita; segue do lado dele sem dar a filha nem o voto de graça"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o herdeiro usou a chancelaria e deixou a casa fora da linha do cristal; é o que ele queria"
         }
       ]
     },
@@ -68,6 +75,16 @@
           "why": "revisão: o que a história mostrou"
         }
       ]
+    },
+    {
+      "to": "npc_konrad",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que a linha do Konrad fique com as Companhias e longe da casa dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
     }
   ]
 }

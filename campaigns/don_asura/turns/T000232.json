@@ -1,0 +1,240 @@
+{
+  "turn": "T000232",
+  "session": "S0004",
+  "base_revision": 225,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 985
+  },
+  "player_input": "Magia Mental no Ulf só para ter como provar quem fez de verdade; anotar e copiar todas as provas para apresentar ao rei. Dizer à Mila que está resolvendo uma coisa extremamente importante e precisa ficar sozinho, focado no clone.",
+  "intent": {
+    "type": "magia.mental",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O clone usa Magia Mental no Ulf só para tirar dele o que prova quem deu a ordem, deixa nele a memória de uma tarde contando prata, e escreve as provas: as linhas do livro de contas copiadas de memória e o que o Ulf disse. O Don pede à Mila para ficar sozinho, focado no clone"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A Consorte disse ao Ulf, de boca, para que era o serviço da montanha?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "senhora de casa grande não explica a criado o que manda; mas o Ulf é o de confiança, levou a prata duas vezes e esperou a noite inteira nos banhos, e quem manda matar gosta de ter um que entenda o recado: incerto",
+      "roll": 75,
+      "answer": "NÃO",
+      "log_id": "D000137",
+      "thread": "thread_dragao",
+      "serves": "Q1"
+    }
+  ],
+  "resolution": "Magia Mental (herança, 40 de mana) no Ulf: escala sem dado (deus contra gente comum). Ler o pensamento palavra por palavra ainda não é do Sábio; a Magia Mental hipnotiza e ele responde. Oráculo (incerto, d100 75, NÃO): a Consorte nunca disse ao Ulf para que era o serviço. O Ulf dá o quem (a boca da Consorte, nos aposentos dela), não o porquê. Memória dele só da prata. Provas escritas no inventário. A Mila aceita e espera de porta encostada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulf",
+      "decision": "Sob a Magia Mental, de olhos parados, responde ao que o clone pergunta: a ordem das duas bolsas veio da boca da própria Consorte, nos aposentos dela no palácio, o adiantado do serviço da montanha para o mago do Portão Velho e o resto na lua nova, com a ordem de trazer de volta se ele não viesse e não falar disso; para que era o serviço ela nunca disse. Depois volta a contar a prata, lembrando só da prata",
+      "uses_knowledge": [
+        "K1461"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "uma tarde contando prata com o mordomo; esperando ordem da senhora",
+        "intentions": [
+          "esperar ordem da senhora",
+          "não sair do palacete sem ela"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve da porta do quarto que ele está resolvendo uma coisa extremamente importante e precisa ficar sozinho; não insiste: diz que a porta fica só encostada e que ela não sai dali, e a fecha devagar",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele pediu para ficar sozinho com uma coisa grande; ela espera no quarto, de porta encostada",
+        "intentions": [
+          "esperar no quarto até ele terminar",
+          "a porta do quarto trancada outra noite, com ele dentro"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_copia_contas_redbat",
+        "name": "Cópia, de memória e na letra do herdeiro, das linhas do livro de contas do Palacete Redbat: as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "o clone copiou de memória o livro que leu no cofre (T000232)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_depoimento_ulf",
+        "name": "O que o Ulf disse sob Magia Mental, escrito pelo clone: as duas bolsas por ordem da boca da Consorte, nos aposentos dela",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "o clone escreveu o que o Ulf disse (T000232)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ulf",
+      "item": {
+        "belief": "No fim do verão de K449, nos aposentos dela no palácio, a própria Consorte lhe deu a bolsa e a ordem: leve ao mago do Portão Velho, é o adiantado do serviço da montanha. Na lua nova depois que a passagem fechou, de novo da boca dela: leve o resto aos banhos; se ele não vier, traga de volta e não fale disso. Ela nunca disse para que era o serviço",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ulf_ordens"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "A Consorte disse ao Ulf, de boca, para que era o serviço da montanha? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na escada de serviço do Palacete Redbat, o mordomo entrega a bolsa da semana à criada mais nova da casa com a mão na cintura dela, e ela não se afasta",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No Palacete Redbat, o clone do Don, sem ser visto, prende o Ulf com Magia Mental e o ouve: as duas bolsas do serviço da montanha saíram da boca da própria Consorte, nos aposentos dela no palácio, com a ordem de trazer de volta se o mago não viesse e não falar disso; para que era o serviço ela nunca disse. O clone deixa nele só a memória da prata, sai do palacete e escreve as provas: a cópia das linhas do livro de contas e o que o Ulf disse",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacete_redbat",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Q1 do dragão, quem: a ordem das duas bolsas do Rolf saiu da boca da própria Consorte Cassandra, nos aposentos dela (o Ulf sob Magia Mental, sem lembrar depois). O porquê ela nunca disse ao Ulf. O Don tem a cópia das contas e o depoimento escrito; o livro original segue no cofre do Palacete Redbat",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Na sala da Ala do Herdeiro, começo da noite: o Don sozinho, com a cópia das contas da Redbat e o depoimento do Ulf; a Mila no quarto de porta encostada; o livro original no cofre do Palacete Redbat; a Cordelia vem à noite com a harpa"
+  },
+  "menu": {
+    "options": [
+      "Levar agora ao rei a cópia das contas e o que o Ulf disse, e pedir a ordem para tirar o livro original do cofre da Redbat pela lei.",
+      "Mandar o clone tirar o livro original do cofre esta noite, sem ninguém ver, e deixar o cofre fechado como estava.",
+      "Ir aos aposentos da Consorte e perguntar a ela, de frente, o que ela nunca disse ao Ulf: se o dragão era para a passagem ou para o herdeiro.",
+      "Guardar as duas folhas, chamar o clone de volta e abrir a porta do quarto da Mila."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Mila. — O príncipe não levanta a voz, nem se vira para a porta entreaberta do quarto. — Estou resolvendo uma coisa extremamente importante. Preciso ficar sozinho, focado nisso.\n\nUm silêncio curto do outro lado da porta.\n\n— Então eu espero, Alteza. — A voz dela vem baixa e sem mágoa. — A porta fica só encostada. Eu não saio daqui.\n\nA porta se fecha devagar, sem trinco.\n\n---\n\nNo Palacete Redbat, a escada de serviço range sob os passos do mordomo, que desce com as bolsas da semana. Num patamar, ele entrega a de uma criada nova com a mão demorada na cintura dela, e ela não se afasta.\n\nO clone não olha para os dois. Está no salão de cima, de pé atrás da porta, sem ser visto, e o Ulf está sozinho com a prata, contando colheres.\n\nO clone sai da sombra. O Ulf levanta os olhos, e eles param.\n\n— *Mind Magic.*\n\n✨ herança (deus na ficha) · em silêncio · tamanho narrado: avançado\n💧 mana 5550 → 5510\n⚙️ Magia Mental contra o Ulf, gente comum: a distância de rank decide, sem dado\n\nA colher fica no ar, na mão dele. O rosto não muda; só os olhos cinzentos ficam vazios, como janela de casa fechada.\n\n— A prata do serviço da montanha — diz o clone. — Quem mandou?\n\n🔮 A Consorte disse ao Ulf, de boca, para que era o serviço da montanha? → incerto (50%) · d100 = 75 → NÃO\n\n— A senhora. — A voz sai plana, educada, sem sotaque de rua. — Nos aposentos dela, no palácio, no fim do verão. Ela mesma me deu a bolsa. Leve ao mago do Portão Velho. É o adiantado do serviço da montanha.\n\n— E a lua nova?\n\n— Da boca dela, de novo. Leve o resto aos banhos. Se ele não vier, traga de volta e não fale disso. Eu trouxe. Ele não veio.\n\n— Para que era o serviço?\n\n— Ela não disse. — Nenhuma pausa. — A senhora não diz para que é. Diz o que é para levar.\n\n🧠 Análise concluída: a ordem das duas bolsas saiu da boca da própria Consorte, nos aposentos dela. O porquê, ela não deu ao Ulf; não está nele.\n\nO clone faz a última coisa: deixa na cabeça do Ulf uma tarde inteira de colheres contadas, e nada mais. Os olhos dele voltam. Ele pousa a colher na pilha certa, franze a testa para a conta e recomeça do zero, sozinho na sala.\n\nO clone já está no telhado.\n\n---\n\nNa sala da ala, à luz que agora é de começo de noite, o príncipe tem papel na frente dele, e a mão do clone escreve longe dali o que a dele copia aqui: as três linhas do serviço da montanha, letra por letra, na ordem do livro do mordomo; a linha do inverno, à mão do Gustav; e, embaixo, o que o Ulf disse, palavra por palavra.\n\nSão duas folhas. Ele as dobra.\n\n🧠 Sugestão: a cópia convence o rei; o livro original, no cofre da Redbat, é o que as casas não podem negar. Com a ordem do rei, sai do cofre pela lei. Sem ela, só pela mão.\n\n1. Levar agora ao rei a cópia das contas e o que o Ulf disse, e pedir a ordem para tirar o livro original do cofre da Redbat pela lei.\n2. Mandar o clone tirar o livro original do cofre esta noite, sem ninguém ver, e deixar o cofre fechado como estava.\n3. Ir aos aposentos da Consorte e perguntar a ela, de frente, o que ela nunca disse ao Ulf: se o dragão era para a passagem ou para o herdeiro.\n4. Guardar as duas folhas, chamar o clone de volta e abrir a porta do quarto da Mila.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5550,
+      "mana_after": 5510,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "o clone olha o Ulf nos olhos do outro lado da sala e os olhos dele param; ele responde ao que lhe perguntam e depois só lembra da prata",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Magia Mental",
+      "nome": "Mind Magic",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 226,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1015,
+    "label": "K450 Primavera 14, 16:55"
+  },
+  "assigned": {
+    "events": [
+      "E000389"
+    ],
+    "knowledge": [
+      "K1458",
+      "K1459",
+      "K1460",
+      "K1461"
+    ],
+    "facts": [
+      "F0114",
+      "F0115"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0019"
+    ]
+  },
+  "applied_at": "2026-11-18T18:14:02+00:00",
+  "seal": "42f584ebf6d2e88b14bcc1aa66a0730a64433dbf3b6c4ea8d845e3204148a0bc"
+}

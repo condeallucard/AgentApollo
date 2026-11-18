@@ -1,0 +1,188 @@
+{
+  "turn": "T000224",
+  "session": "S0004",
+  "base_revision": 217,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 455
+  },
+  "player_input": "— Obrigado. Deixe-me ver os livros de carga das Companhias, Darius. Hoje, depois do conselho. Recolher os fragmentos. (OOC: o cristal é caro assim, se tenho 3?)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don agradece ao Darius e marca ver os livros de carga das Companhias hoje, depois do conselho; recolhe os fragmentos do cristal-isca; o rei diz que depois do conselho o filho lhe conta de onde vieram e abre as contas, a começar pela ordem do pão do herdeiro"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o Darius quer estar do lado certo quando os livros falarem e aceita na hora; o rei segue o plano dele (as contas antes de tudo) e guarda a pergunta para depois. OOC: os fragmentos são restos de um único cristal-isca engolido e corroído; sem valor de mercadoria (value 0 na ficha), valem como prova",
+  "npc_decisions": [
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Aceita sem discutir: manda o escrivão separar os livros de carga do outono antes do almoço, abertos na chancelaria quando o herdeiro chegar depois do conselho; lança a ordem do pão no livro sem pestanejar",
+      "uses_knowledge": [
+        "K1374"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "os livros de carga vão se abrir para o herdeiro; quer que o nome que estiver ali não seja de amigo dele",
+        "intentions": [
+          "os livros de carga do outono abertos na chancelaria para o herdeiro, hoje depois do conselho",
+          "a primeira escama do dragão pela chancelaria",
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Guarda a pergunta: diz ao filho que depois do conselho ele conta de onde vieram as lascas, e manda o secretário abrir as contas pelo primeiro lançamento, a ordem do pão do herdeiro paga antes de qualquer outra despesa",
+      "uses_knowledge": [
+        "K1368"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "lascas de cristal-isca na mesa dele e o filho não disse de onde; vai perguntar a sós",
+        "intentions": [
+          "as contas do conselho antes de qualquer outra coisa",
+          "ouvir do filho, depois do conselho, de onde vieram as lascas",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0041",
+        "day": 162013,
+        "description": "O Don lê com o Darius os livros de carga do outono das Companhias de Comércio, abertos na chancelaria, depois do conselho",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "actors": [
+            "pc_don",
+            "npc_darius_purplebull"
+          ],
+          "importance": 5
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don agradece ao Darius e diz que quer ver os livros de carga das Companhias hoje, depois do conselho; o Darius promete os do outono abertos na chancelaria; o Don recolhe os fragmentos; o rei diz que depois do conselho o filho lhe conta de onde vieram e abre as contas; o secretário lê o primeiro lançamento: a ordem do pão selada pelo herdeiro, paga pelo caixa antes de qualquer outra despesa",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Manhã do dia 14, sala do conselho: as contas abertas pela ordem do pão do herdeiro; os livros de carga das Companhias esperam o Don na chancelaria depois do conselho; o rei quer saber, a sós, de onde vieram as lascas"
+  },
+  "menu": {
+    "options": [
+      "Deixar o conselho seguir até o fim, ouvindo, e depois ir com o Darius à chancelaria.",
+      "Pôr na mesa a próxima ordem do herdeiro, já que a primeira foi o pão: a primeira ideia de engenharia da outra vida para Asura.",
+      "Pedir ao secretário que lance nos livros da Coroa o Erik Bluewolf como primeiro cavaleiro do herdeiro, jurado diante das casas.",
+      "Propor ao rei, diante das casas, que a cadeira vazia do Gustav saia do conselho até ele responder pelo que fez."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã) · Livros de carga das Companhias na chancelaria, com o Darius (hoje, depois do conselho)\n\n— Obrigado, Darius. — O príncipe nem levanta a voz. — Quero ver os livros de carga das Companhias. Hoje, depois do conselho.\n\n— Hoje, Alteza. — O Darius inclina a cabeça, e o Alteza volta à boca dele, mas sem o mel. — Mando o escrivão separar os do outono antes do almoço. Estarão abertos na chancelaria quando o senhor chegar.\n\nO príncipe estende a mão sobre a mesa. As três lascas somem na palma dele, de volta ao Estômago, e a madeira fica limpa, só com o círculo úmido que a jarra deixou. Ninguém viu para onde foram.\n\n🧠 Informe: as três lascas são de um único cristal, partido e corroído no estômago do dragão; como isca, não servem mais. Como prova, estão inteiras.\n\nO secretário pigarreia. O Rei Aldric ainda olha para o lugar vazio onde as lascas estavam, e depois para o filho, um olhar comprido, de quem guarda a pergunta.\n\n— Depois do conselho, você me conta de onde vieram. — Baixo, lento, sem pergunta na voz. Ele vira a cabeça para o secretário. — As contas.\n\nO secretário molha a pena e lê em voz alta, firme, como quem já ensaiou a frase.\n\n— Primeiro lançamento do dia, por ordem do rei: a ordem do pão selada pelo herdeiro com o sinete da Mão Direita, paga pelo caixa da Coroa antes de qualquer outra despesa.\n\nNas cadeiras do fundo, duas casas trocam um olhar. O Darius lança a linha no livro dele sem pestanejar. O Lorde Bruno aperta os lábios e fica olhando para a mesa.\n\n1. Deixar o conselho seguir até o fim, ouvindo, e depois ir com o Darius à chancelaria.\n2. Pôr na mesa a próxima ordem do herdeiro, já que a primeira foi o pão: a primeira ideia de engenharia da outra vida para Asura.\n3. Pedir ao secretário que lance nos livros da Coroa o Erik Bluewolf como primeiro cavaleiro do herdeiro, jurado diante das casas.\n4. Propor ao rei, diante das casas, que a cadeira vazia do Gustav saia do conselho até ele responder pelo que fez.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_fragmentos_cristal_isca"
+      ]
+    },
+    {
+      "cue": "tecnica"
+    }
+  ],
+  "theme_skip": {
+    "desire_price": "sala do conselho do rei, sessão de contas; ninguém que carrega o tema está em cena"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «…a copa por ter falado com o Don · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 218,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 465,
+    "label": "K450 Primavera 14, 07:45"
+  },
+  "assigned": {
+    "events": [
+      "E000373"
+    ],
+    "knowledge": [
+      "K1375",
+      "K1376",
+      "K1377",
+      "K1378",
+      "K1379",
+      "K1380",
+      "K1381"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T06:37:18+00:00",
+  "seal": "6af848b702d75c90b10dd41b29fcb79e7ffcb9c3b0b1d7253be9b65467a000d7"
+}

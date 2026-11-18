@@ -1,0 +1,581 @@
+{
+  "turn": "T000233",
+  "session": "S0004",
+  "base_revision": 226,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1015
+  },
+  "player_input": "Revisão do fechamento da sessão S0004",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão do fechamento da sessão S0004: vínculos e fama da sessão, reflexões de quem teve papel, pente fino dos que souberam e o quadro do fio do dragão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Revisão do fechamento da S0004. Vínculos da sessão: todos ficam, com o porquê. Konrad e Ulf ganham aresta. Fama: Ars reputação 80 → 85 pelo sino (R0022); R0021 (a sala da Solange) fica, porque não é feito do PC. Reflexões de quem teve papel. Pente fino dos que souberam e dos relógios da Redbat e das Companhias. O fio do dragão ganha a R4 (as bolsas da boca da Consorte), e o gancho diz o que já se sabe; falta o porquê.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "npc:npc_edda",
+      "op": "append",
+      "file": "relationships/npc_edda.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: serve a ala sem errar; nada do herdeiro mudou para ela hoje"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_roland_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_roland_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho jurou diante das casas, como ele pediu na carta; a resposta dele ainda não chegou"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_lena_bluewolf",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o juramento do irmão saiu como ela escreveu; está no sul com a rainha"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_grande_sabio",
+      "op": "append",
+      "file": "relationships/npc_grande_sabio.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: serviu a caçada inteira pelo clone e deu ao dono o que achou; é o que ele é"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_kurt",
+      "op": "append",
+      "file": "relationships/npc_kurt.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "fica: nas mãos da Coroa, longe do Gustav; não esteve com o herdeiro hoje"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_clara",
+      "op": "append",
+      "file": "relationships/npc_clara.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: espera a vela; nada do herdeiro chegou a ela hoje"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_solange",
+      "op": "append",
+      "file": "relationships/npc_solange.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: guarda a sala de cima pronta para ele; ele não foi ao Salão das Camélias"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_cordelia_purplebull",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: soube que o milhão pagou o couro e não o feito; vem por ela à noite, com a harpa"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "npc:npc_hans",
+      "op": "append",
+      "file": "relationships/npc_hans.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000233",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "fica: falou com medo da Redbat e ninguém da casa sabe; o herdeiro não prometeu nem ameaçou"
+      },
+      "reason": "revisão do fechamento (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_konrad.json",
+      "value": {
+        "from": "npc_konrad",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Não ir à forca pelo cristal que carregou",
+            "wound": "",
+            "last_scene": "T000230",
+            "history": [
+              {
+                "turn": "T000233",
+                "change": 0,
+                "from": "neutral",
+                "attitude": "neutral",
+                "why": "o herdeiro o pegou na estrada e o deu ao rei vivo; ele espera a forca e não sabe se vem"
+              }
+            ]
+          },
+          {
+            "to": "npc_rolf",
+            "bond": 0,
+            "attitude": "cold",
+            "romance": false,
+            "wants": "Nunca ter carregado a caixa dele",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "o Konrad diante do herdeiro e preso pela Coroa (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_ulf.json",
+      "value": {
+        "from": "npc_ulf",
+        "edges": [
+          {
+            "to": "npc_cassandra_redbat",
+            "bond": 4,
+            "attitude": "devoted",
+            "romance": false,
+            "wants": "Uma ordem da senhora, de novo",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          },
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Nada: não sabe que o herdeiro esteve na casa",
+            "wound": "",
+            "last_scene": null,
+            "history": [
+              {
+                "turn": "T000233",
+                "change": 0,
+                "from": "neutral",
+                "attitude": "neutral",
+                "why": "não lembra da tarde; para ele o herdeiro é o inimigo da senhora"
+              }
+            ]
+          }
+        ]
+      },
+      "reason": "o Ulf, criado de confiança da Redbat (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hans.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Que a casa Redbat nunca saiba que ele falou",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "pente fino: sem objetivo ativo (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_konrad.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Sair vivo das celas da Coroa",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "pente fino: sem objetivo ativo (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_marta.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Voltar à estrada quando o braço sarar, com o lugar nas Companhias",
+          "priority": 4,
+          "status": "active"
+        }
+      ],
+      "reason": "pente fino: sem objetivo ativo (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Servir a senhora, a Consorte, e esperar a ordem dela",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "pente fino: sem objetivo ativo (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162013,
+          "text": "Jurei diante das casas e o céu de Ars tocou por mim. Agora o primo caça quem mandou o dragão, e eu vou estar do lado dele quando ele for.",
+          "from_knowledge": [
+            "K1427"
+          ]
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "Ele negou o céu com a luz ainda nos vidros. Um homem que não quer ser santo é o único que a Igreja pode chamar de santo sem medo.",
+        "from_knowledge": [
+          "K1398"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "A linha do cristal passou pela minha chancelaria e saiu das Companhias. Melhor estar do lado de quem caça do que no livro que ele lê.",
+        "from_knowledge": [
+          "K1426"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "O Portão Velho de novo. A gaveta está pesada, e o filho traz a prova pela lei, como prometeu. Falta ele decidir quando abrir.",
+        "from_knowledge": [
+          "K1446"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_marta.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "Falei diante do chanceler e do feitor, e o herdeiro disse que ninguém me tira o lugar. Se for verdade, foi a primeira vez que falar valeu mais que calar.",
+        "from_knowledge": [
+          "K1431"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_konrad.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "Eu sabia para que servia o cristal e calei. Agora estou numa cela da Coroa, vivo, e o mago que pagou está nos ossos da trilha.",
+        "from_knowledge": [
+          "K1447"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_hans.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "Eu disse o nome do Ulf ao herdeiro. Se a casa souber que foi o banhista do Portão Velho, não tem muralha que me esconda.",
+        "from_knowledge": [
+          "K1453"
+        ]
+      },
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162013,
+          "text": "Ele tem uma coisa grande na cabeça e me pediu para esperar. Eu espero. A porta está encostada e eu estou do lado de dentro.",
+          "from_knowledge": [
+            "K1340"
+          ]
+        }
+      ],
+      "reason": "revisão do fechamento (sessão S0004, dia 14)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cordelia_purplebull.json",
+      "path": "review.why",
+      "value": "soube do E000329 e já agiu: vem à Ala do Herdeiro à noite com a harpa (agendado)",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "soube da linha do Konrad, da Marta e do Rolf: quer a casa longe da Redbat e do lado do herdeiro; o plano fica",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "soube da chancelaria e do mago: primeiro cavaleiro, quer contar à guarda e escrever ao pai; fica",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "soube de tudo pelo clone; servir com a resposta certa e não decidir pelo dono ficam",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "soube da caçada pelo Estômago; quer os animes e sair do selo, nada disso muda",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "soube do Konrad, do Rolf e do bilhete: o Konrad preso, a gaveta mais pesada; espera o filho com quem mandou, vivo",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_marta.json",
+      "path": "review.why",
+      "value": "soube do Konrad fugido e do lugar garantido: quer a estrada quando o braço sarar",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_konrad.json",
+      "path": "review.why",
+      "value": "soube que o Rolf está nos ossos e que está preso: quer sair vivo",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_hans.json",
+      "path": "review.why",
+      "value": "soube do que contou: quer que a Redbat nunca saiba",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "a Consorte não recebe recado desde o dia 10 e o Ulf, a mão de fora da casa, está sem ordem; o relógio fica, mas a mão que ele pede não tem quem mande",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_companhias_asura].clock.review.why",
+      "value": "o Konrad está nas celas da Coroa e a ordem selada do rei abre as casas das Companhias ao herdeiro; o pedágio com a nobreza velha fica, sem passo novo hoje",
+      "reason": "pente fino (S0004)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].hook",
+      "value": "O Dragão Vermelho ancião foi chamado à passagem com um cristal-isca que o Rolf, mago de aluguel, levou pela trilha dos pastores, pago pela casa Redbat; as bolsas saíram da boca da Consorte. Falta o porquê, e o livro de contas original está no cofre do Palacete Redbat",
+      "reason": "o gancho mudou na sessão S0004"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations",
+      "value": {
+        "id": "R4",
+        "text": "As bolsas do serviço da montanha saíram da boca da própria Consorte Cassandra, nos aposentos dela, e o livro de contas da casa Redbat as lança por ordem dela",
+        "paths": [
+          "o livro de contas do cofre do Palacete Redbat",
+          "o Ulf, criado de confiança, sob Magia Mental"
+        ],
+        "found": "T000232"
+      },
+      "reason": "o quadro anda: as contas do cofre e o Ulf sob Magia Mental (T000231, T000232)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.reputacao",
+      "value": 85,
+      "reason": "R0022: o sino sem torre e as asas de luz no juramento do Erik, sem ferir ninguém, correm Ars como festa; metade da Igreja fala do céu (revisão S0004)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Revisão do fechamento da sessão S0004: vínculos, fama, reflexões, pente fino e o quadro do fio do dragão (sem cena).",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_copia_contas_redbat",
+        "item_depoimento_ulf"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ingrid age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 14"
+    ],
+    "events": []
+  },
+  "revision_after": 227,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1015,
+    "label": "K450 Primavera 14, 16:55"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T18:17:10+00:00",
+  "seal": "569ced2dd80566d46806736daa8be17e0b502a5baf7d0af4e1bdfb2d618a4d57"
+}

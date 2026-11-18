@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 6000,
+      "current": 5510,
       "max": 6000,
       "category": "calamidade"
     },
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000220"
+        "last_relevant_turn": "T000232"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -227,7 +227,7 @@
           "Predador"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Gluttony, vol. 2; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000220"
+        "last_relevant_turn": "T000227"
       },
       {
         "id": "punho_do_soberano",
@@ -621,6 +621,37 @@
         "qty": 1,
         "weight_kg": 0.02,
         "value_copper": 0
+      },
+      {
+        "id": "item_fragmentos_cristal_isca",
+        "name": "Três fragmentos de cristal-isca de dragão, tirados do estômago da carcaça do Dragão Vermelho ancião: vermelho turvo, borda corroída, do tamanho de uma unha",
+        "qty": 3,
+        "weight_kg": 0.01,
+        "value_copper": 0
+      },
+      {
+        "id": "item_ordem_rei_companhias",
+        "name": "Ordem selada do rei às Companhias de Comércio: abrir ao herdeiro as casas, os livros e a gente",
+        "qty": 1,
+        "value": 0
+      },
+      {
+        "id": "item_copia_livro_carga",
+        "name": "Folha com o selo da chancelaria: as linhas do cristal-isca e das cabeças da caravana do Konrad, outono de K449",
+        "qty": 1,
+        "value": 0
+      },
+      {
+        "id": "item_copia_contas_redbat",
+        "name": "Cópia, de memória e na letra do herdeiro, das linhas do livro de contas do Palacete Redbat: as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav",
+        "qty": 1,
+        "value": 0
+      },
+      {
+        "id": "item_depoimento_ulf",
+        "name": "O que o Ulf disse sob Magia Mental, escrito pelo clone: as duas bolsas por ordem da boca da Consorte, nos aposentos dela",
+        "qty": 1,
+        "value": 0
       }
     ],
     "equipped": {
@@ -630,7 +661,7 @@
   "money": {
     "copper": 3912000
   },
-  "location": "loc_palacio_de_prata",
+  "location": "loc_ala_herdeiro",
   "conditions": [],
   "injuries": [],
   "titles": [

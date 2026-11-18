@@ -650,6 +650,554 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria que desce da Ala do Herdeiro, o Don diz à Nessa que admira mulher de atitude e iniciativa, madura para dizer o que procura e do que gosta, até na intimidade; ela diz que gosta de ser olhada sem que peçam desculpa, que o botão aberto nunca abriu sozinho, e que vai se ele mandar chamá-la, na rouparia ou no quarto dele, desde que não lhe custe o lugar na rouparia; ele sorri, diz que tem de ir e segue para o conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "id": "E000368",
+      "turn": "T000221",
+      "day": 162013,
+      "minute": 435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, as casas se levantam quando o Don entra; o rei diz ao secretário que o juramento abre o conselho, antes das contas; o Erik Bluewolf se ajoelha diante do primo, oferece a espada deitada nas mãos e diz a fórmula da casa: põe a espada, o nome e o sangue aos pés do herdeiro, vai aonde ele for, e quem levantar a mão contra ele terá a dele primeiro; fica de joelho esperando a resposta",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, diante das casas, o Erik Bluewolf se ajoelhou e jurou a espada ao herdeiro",
+      "importance": 5,
+      "id": "E000369",
+      "turn": "T000221",
+      "day": 162013,
+      "minute": 435,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don aceita o juramento do Erik Bluewolf: canta e grita Himmelsglocke, e das costas dele se abrem asas de penas de luz azul-branca até as paredes, com um anel de luz sobre a cabeça e uma coluna que sobe pelas janelas; três badaladas de sino, sem torre, vibram no ar do palácio e rolam sobre Ars, sem ferir ninguém nem apagar uma vela; ele levanta o Erik como primeiro cavaleiro do herdeiro de Asura. O rei diz que o palácio inteiro ouviu e manda o filho sentar para as contas; o Darius Purplebull diz que nenhuma casa vai querer ficar longe do herdeiro e pede a primeira escama do dragão pela chancelaria dele",
+      "witnesses": [
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro aceitou o juramento do Erik Bluewolf com asas de luz e um sino sem torre que tocou três vezes sobre Ars",
+      "importance": 6,
+      "id": "E000370",
+      "turn": "T000222",
+      "day": 162013,
+      "minute": 445,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Três badaladas de sino sem torre rolam sobre Ars a partir do Palácio de Prata, e uma coluna de luz azul-branca sobe das janelas da sala do conselho e some no céu da manhã",
+      "witnesses": [
+        "npc_bispo_anselm"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "id": "E000371",
+      "turn": "T000222",
+      "day": 162013,
+      "minute": 445,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don diz ao Chanceler Darius que a escama sai pela chancelaria dele, mas o preço já está marcado, e o Darius aceita; o Don senta à direita do rei e deixa sobre a mesa, sem dizer nada, três fragmentos de cristal-isca de dragão; o Darius os reconhece e diz que só as Companhias de Comércio de Asura têm licença para trazer esse cristal, que cada peça entra no livro de carga com o nome do comprador e que os livros estão com ele",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_erik_bluewolf",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro pôs lascas de cristal-isca de dragão na mesa do rei, e o Chanceler disse que esse cristal só entra pelas Companhias de Comércio",
+      "importance": 6,
+      "id": "E000372",
+      "turn": "T000223",
+      "day": 162013,
+      "minute": 455,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don agradece ao Darius e diz que quer ver os livros de carga das Companhias hoje, depois do conselho; o Darius promete os do outono abertos na chancelaria; o Don recolhe os fragmentos; o rei diz que depois do conselho o filho lhe conta de onde vieram e abre as contas; o secretário lê o primeiro lançamento: a ordem do pão selada pelo herdeiro, paga pelo caixa antes de qualquer outra despesa",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000373",
+      "turn": "T000224",
+      "day": 162013,
+      "minute": 465,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "O conselho do dia 14 segue até o fim pelas contas; a escama do dragão é lançada pela chancelaria Purplebull pelo preço que o herdeiro marcou; a cadeira do Gustav fica vazia; o Lorde Bruno sai primeiro; o Darius vai na frente abrir os livros de carga do outono; o rei diz ao filho que primeiro os livros, depois o gabinete",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3,
+      "id": "E000374",
+      "turn": "T000225",
+      "day": 162013,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria, à saída do conselho, o bispo Anselm espera o herdeiro; diz que a luz era barreira sagrada, a arte de Milis, maior que a de qualquer mago da Igreja que ele conhece, que metade de Ars vai dizer que foi o céu e a outra vai escrever ao Templo que foi o herdeiro fingindo o céu, e pergunta da boca dele o que foi aquilo antes de escrever de novo ao Templo",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5,
+      "id": "E000375",
+      "turn": "T000225",
+      "day": 162013,
+      "minute": 615,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria, o Don diz ao bispo Anselm que a luz e o sino foram magia dele, barreira e vento, e que o céu não tem nada a ver com isso; o bispo diz que vai escrever isso ao Templo da boca do herdeiro e que santo não é quem se diz santo, é o que a Igreja vê no que o homem faz, e quem diz o que o herdeiro é, em Ars, é ele",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000376",
+      "turn": "T000226",
+      "day": 162013,
+      "minute": 675,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria da Coroa, o Don olha uma vez o livro de carga do outono e aponta a linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias, para a caravana que saiu de Ars pela rota da passagem, com a taxa conferida pela chancelaria; e no livro da volta da mesma caravana o cristal não aparece. O Darius lê, diz que a caravana é das Companhias e que a chancelaria só conferiu e cobrou, e oferece mandar chamar ainda hoje a gente das Companhias que fez a rota do outono",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0041",
+      "importance": 7,
+      "id": "E000377",
+      "turn": "T000226",
+      "day": 162013,
+      "minute": 675,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria, o Don manda o Darius chamar ainda hoje a gente das Companhias que subiu com o Konrad no outono, e aponta nos livros, sem reler, as cabeças da caravana: subiu com catorze e desceu com treze; a que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana no dia em que o cristal foi carregado, com a taxa da passagem paga à parte, em prata. O Darius manda o escrivão às Companhias e outro copiar as linhas numa folha com o selo da chancelaria",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000378",
+      "turn": "T000227",
+      "day": 162013,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don conta ao rei de onde vêm as lascas, do estômago do Dragão Vermelho da passagem, e mostra a folha da chancelaria: o cristal-isca comprado pelo Konrad, das Companhias, que subiu e não desceu, e o Rolf, mago de aluguel, que subiu com ele e não desceu, com a passagem paga à parte em prata. O rei diz que a passagem é palavra do herdeiro desde o dia 11, então quem a fechou é dele para achar; sela uma ordem para que as Companhias abram ao herdeiro as casas, os livros e a gente; e pergunta quem ganhou com a passagem fechada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "id": "E000379",
+      "turn": "T000227",
+      "day": 162013,
+      "minute": 720,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don diz ao rei que era disso que falava quando dizia que havia gente que o queria morto ou exilado; que pode ser qualquer um e quem ganhou ainda não está no papel; que vai ser uma caçada, porque quem mandou um monstro daqueles para cima dele tentou matá-lo, e ele não vai atrás para conversar. O rei não proíbe; cobra a palavra dada no gabinete, primeiro a ele, antes da mão, e quer quem mandou vivo diante da Coroa, porque morto não diz quem pagou",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000380",
+      "turn": "T000228",
+      "day": 162013,
+      "minute": 840,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria, à tarde, o feitor das Companhias diz ao Darius e ao herdeiro que o Konrad saiu de Ars com caravana pela passagem na madrugada do dia 12, mais cedo do que o marcado, e traz só a Marta, tropeira da subida do outono que ficou por causa do braço quebrado. A Marta conta que o Rolf ia na carroça do Konrad em cima de uma caixa de fecho de ferro, pagando em prata à parte; que na última noite antes do topo ele desceu com a caixa e subiu a pé, sozinho, pela trilha dos pastores; que o Konrad mandou seguir sem esperar e esquecer; e pede para não perder o lugar por ter falado",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_marta",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0042",
+      "importance": 8,
+      "id": "E000381",
+      "turn": "T000228",
+      "day": 162013,
+      "minute": 840,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na chancelaria, o Don diz à Marta que está tranquilo e que ninguém vai tirá-la de lugar nenhum, diante do Darius e do feitor das Companhias; ela agradece",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_marta"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4,
+      "id": "E000382",
+      "turn": "T000229",
+      "day": 162013,
+      "minute": 885,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava. O Sábio confirma: sem mentira",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_konrad"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "importance": 8,
+      "id": "E000383",
+      "turn": "T000229",
+      "day": 162013,
+      "minute": 885,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na trilha dos pastores acima da última parada, o clone do Don acha, debaixo da neve, num curral de pedra, os ossos do Rolf queimados por fogo de dragão, virados para a descida, o cajado partido e a caixa do cristal aberta e vazia, de fecho derretido; na bolsa dele, meio queimada, um bilhete sem assinatura em papel de casa grande sem marca: o resto, na lua nova, nos banhos do Portão Velho; queime isto",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "importance": 8,
+      "id": "E000384",
+      "turn": "T000229",
+      "day": 162013,
+      "minute": 885,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na casa Purplebull, a Cordelia ouve da criada que no conselho o rei disse que o milhão pagou o couro do King Dragon, não o feito, e decide ir hoje à noite à Ala do Herdeiro com a harpa, por vontade dela",
+      "witnesses": [],
+      "actors": [
+        "npc_cordelia_purplebull"
+      ],
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000385",
+      "turn": "T000229",
+      "day": 162013,
+      "minute": 885,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o clone do Don entrega ao rei o Konrad de joelhos, o bilhete do Rolf e uma folha com o contexto na letra do herdeiro; o rei lê, para em Portão Velho, manda o Konrad às celas da Coroa, vivo e calado, guarda o bilhete na gaveta do sinete com as três folhas e manda dizer ao filho que a gaveta está mais pesada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_konrad"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000386",
+      "turn": "T000230",
+      "day": 162013,
+      "minute": 925,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Nos banhos do Portão Velho, o clone do Don ouve o banhista Hans, que serviu dez anos na casa Redbat: na lua nova depois que a passagem fechou, o Ulf, criado de confiança da casa Redbat, alugou a sala dos fundos e esperou a noite inteira, com uma bolsa pesada, alguém que não veio, e saiu antes da alva; nas outras luas novas, ninguém de costume. O Hans pede que a casa Redbat não saiba quem falou",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_hans"
+      ],
+      "location": "loc_banhos_portao_velho",
+      "importance": 9,
+      "id": "E000387",
+      "turn": "T000230",
+      "day": 162013,
+      "minute": 925,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No Palacete Redbat, em Ars, o clone do Don vigia o Ulf sem ser visto e sem agir; pela casa inteira, entra no gabinete do mordomo e lê o livro de contas do cofre: três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte (o adiantado do Rolf no fim do verão, o resto na lua nova e a bolsa devolvida intacta com a nota não veio), e, no inverno, prata à mão do Príncipe Gustav por ordem da Consorte, sem serviço escrito. Deixa o livro no cofre como estava",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacete_redbat",
+      "importance": 9,
+      "id": "E000388",
+      "turn": "T000231",
+      "day": 162013,
+      "minute": 985,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No Palacete Redbat, o clone do Don, sem ser visto, prende o Ulf com Magia Mental e o ouve: as duas bolsas do serviço da montanha saíram da boca da própria Consorte, nos aposentos dela no palácio, com a ordem de trazer de volta se o mago não viesse e não falar disso; para que era o serviço ela nunca disse. O clone deixa nele só a memória da prata, sai do palacete e escreve as provas: a cópia das linhas do livro de contas e o que o Ulf disse",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacete_redbat",
+      "importance": 9,
+      "id": "E000389",
+      "turn": "T000232",
+      "day": 162013,
+      "minute": 1015,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

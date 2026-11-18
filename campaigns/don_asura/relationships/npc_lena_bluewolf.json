@@ -30,6 +30,13 @@
           "from": "friendly",
           "attitude": "devoted",
           "why": "sentou e leu as listas coluna por coluna, e deu a ela o voto da Purplebull e a escolha da Vivienne: a conselheira foi ouvida"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: o juramento do irmão saiu como ela escreveu; está no sul com a rainha"
         }
       ]
     },

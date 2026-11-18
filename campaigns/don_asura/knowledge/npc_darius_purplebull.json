@@ -625,6 +625,194 @@
         "day": 162012,
         "turn": "T000196"
       }
+    },
+    {
+      "belief": "No conselho, diante das casas, o Erik Bluewolf se ajoelhou e jurou a espada ao herdeiro",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000369",
+      "confidence": "high",
+      "id": "K1352",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000221"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro aceitou o juramento do Erik Bluewolf com asas de luz e um sino sem torre que tocou três vezes sobre Ars",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000370",
+      "confidence": "high",
+      "id": "K1365",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro pôs lascas de cristal-isca de dragão na mesa do rei, e o Chanceler disse que esse cristal só entra pelas Companhias de Comércio",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000372",
+      "confidence": "high",
+      "id": "K1374",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000223"
+      }
+    },
+    {
+      "belief": "Na sala do conselho, o Don agradece ao Darius e diz que quer ver os livros de carga das Companhias hoje, depois do conselho; o Darius promete os do outono abertos na chancelaria; o Don recolhe os fragmentos; o rei diz que depois do conselho o filho lhe conta de onde vieram e abre as contas; o secretário lê o primeiro lançamento: a ordem do pão selada pelo herdeiro, paga pelo caixa antes de qualquer outra despesa",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000373",
+      "confidence": "high",
+      "id": "K1380",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000224"
+      }
+    },
+    {
+      "belief": "O conselho do dia 14 segue até o fim pelas contas; a escama do dragão é lançada pela chancelaria Purplebull pelo preço que o herdeiro marcou; a cadeira do Gustav fica vazia; o Lorde Bruno sai primeiro; o Darius vai na frente abrir os livros de carga do outono; o rei diz ao filho que primeiro os livros, depois o gabinete",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K1386",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000225"
+      }
+    },
+    {
+      "belief": "Na chancelaria da Coroa, o Don olha uma vez o livro de carga do outono e aponta a linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias, para a caravana que saiu de Ars pela rota da passagem, com a taxa conferida pela chancelaria; e no livro da volta da mesma caravana o cristal não aparece. O Darius lê, diz que a caravana é das Companhias e que a chancelaria só conferiu e cobrou, e oferece mandar chamar ainda hoje a gente das Companhias que fez a rota do outono",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000377",
+      "confidence": "high",
+      "id": "K1403",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000226"
+      }
+    },
+    {
+      "belief": "Na chancelaria, o Don manda o Darius chamar ainda hoje a gente das Companhias que subiu com o Konrad no outono, e aponta nos livros, sem reler, as cabeças da caravana: subiu com catorze e desceu com treze; a que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana no dia em que o cristal foi carregado, com a taxa da passagem paga à parte, em prata. O Darius manda o escrivão às Companhias e outro copiar as linhas numa folha com o selo da chancelaria",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K1408",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000227"
+      }
+    },
+    {
+      "belief": "Na chancelaria, à tarde, o feitor das Companhias diz ao Darius e ao herdeiro que o Konrad saiu de Ars com caravana pela passagem na madrugada do dia 12, mais cedo do que o marcado, e traz só a Marta, tropeira da subida do outono que ficou por causa do braço quebrado. A Marta conta que o Rolf ia na carroça do Konrad em cima de uma caixa de fecho de ferro, pagando em prata à parte; que na última noite antes do topo ele desceu com a caixa e subiu a pé, sozinho, pela trilha dos pastores; que o Konrad mandou seguir sem esperar e esquecer; e pede para não perder o lugar por ter falado",
+      "about": [
+        "pc_don",
+        "npc_marta",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K1422",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na chancelaria, o Don diz à Marta que está tranquilo e que ninguém vai tirá-la de lugar nenhum, diante do Darius e do feitor das Companhias; ela agradece",
+      "about": [
+        "pc_don",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1426",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
     }
   ]
 }

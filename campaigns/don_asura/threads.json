@@ -24,7 +24,7 @@
       "title": "O dragão da passagem",
       "nature": "aventura",
       "status": "active",
-      "hook": "A passagem da Cordilheira estava aberta havia gerações; ninguém sabe por que um Dragão Vermelho ancião desceu para ela e a fechou",
+      "hook": "O Dragão Vermelho ancião foi chamado à passagem com um cristal-isca que o Rolf, mago de aluguel, levou pela trilha dos pastores, pago pela casa Redbat; as bolsas saíram da boca da Consorte. Falta o porquê, e o livro de contas original está no cofre do Palacete Redbat",
       "related": [
         "loc_cordilheira_dragao_vermelho"
       ],
@@ -52,7 +52,8 @@
               "os livros de carga das Companhias",
               "um caravaneiro que fez a rota da passagem no outono",
               "quem vende cristal de mana proibido no mercado de Ars"
-            ]
+            ],
+            "found": "T000226"
           },
           {
             "id": "R3",
@@ -61,7 +62,17 @@
               "o mago, se for achado e falar",
               "a criadagem da casa Redbat, que viu quem saiu no outono",
               "o pagamento ao mago nas contas da casa"
-            ]
+            ],
+            "found": "T000230"
+          },
+          {
+            "id": "R4",
+            "text": "As bolsas do serviço da montanha saíram da boca da própria Consorte Cassandra, nos aposentos dela, e o livro de contas da casa Redbat as lança por ordem dela",
+            "paths": [
+              "o livro de contas do cofre do Palacete Redbat",
+              "o Ulf, criado de confiança, sob Magia Mental"
+            ],
+            "found": "T000232"
           }
         ],
         "open": [

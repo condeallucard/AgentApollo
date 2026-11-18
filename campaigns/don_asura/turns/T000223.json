@@ -1,0 +1,237 @@
+{
+  "turn": "T000223",
+  "session": "S0004",
+  "base_revision": 216,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 445
+  },
+  "player_input": "— Chanceler Darius. A escama sai pela sua chancelaria, mas o preço já foi bem marcado por mim. (educado, sem hostilidade) Sentar na cadeira, tirar do Estômago os fragmentos do cristal-isca e deixá-los à mostra na mesa sem dizer nada; o Grande Sábio lê quem olha e como (quem reconhece está envolvido)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz ao Chanceler Darius, educado, que a escama sai pela chancelaria dele mas o preço já está marcado; senta à direita do rei e deixa os fragmentos do cristal-isca sobre a mesa sem dizer nada, para o Sábio ler quem os reconhece"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_darius_purplebull",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Darius reconhece, pelo ofício de quem confere os livros de carga da Coroa, o cristal-isca em fragmentos sobre a mesa",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": "1d20+3",
+      "mode": "normal",
+      "dice": [
+        16
+      ],
+      "kept": 16,
+      "modifier": 3,
+      "total": 19,
+      "margin": 4,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000121",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 16 → mod +3 (ficha npc_darius_purplebull) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o Darius reconhece, pelo ofício de quem confere os livros de carga da Coroa, o cristal-isca em fragmentos sobre a mesa",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O cristal-isca de dragão é mercadoria que entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o Grão-Chanceler Darius segura o caixa da Coroa há quinze anos; cristal de caça a dragão é mercadoria rara e cara, que paga taxa e passa por livro de carga; a pergunta é de ofício, não de culpa; F0060 fala da passagem, não da mercadoria",
+      "roll": 11,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000120",
+      "thread": "thread_dragao",
+      "serves": "R2"
+    }
+  ],
+  "resolution": "Sem dado do Don: a leitura do Sábio é poder dele, sem falha (ninguém à mesa tem no estado o mago nem a isca: ninguém reage com culpa). Oráculo provável, SIM excepcional: o cristal-isca entra pelos livros de carga conferidos pela chancelaria; o mais, no escopo: só as Companhias de Comércio de Asura têm licença da Coroa para trazê-lo, e cada peça entra no livro com o nome de quem comprou. Check do Darius (conhecimento, CD 15, C): sucesso limpo, reconhece o objeto pelo ofício. R2 não está achada: o caminho dela, os livros de carga, está com o Darius",
+  "npc_decisions": [
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Aceita o preço do herdeiro sem discutir; depois reconhece pelo ofício o cristal-isca de dragão nos fragmentos e diz de uma vez o que sabe: só as Companhias de Comércio de Asura têm licença para trazê-lo, cada peça entra no livro de carga com o nome do comprador, a chancelaria confere e cobra, e os livros estão com ele",
+      "uses_knowledge": [
+        "K1365"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu o cristal-isca na mesa do rei e entendeu que é do dragão da passagem; quer estar do lado certo quando os livros falarem",
+        "intentions": [
+          "a primeira escama do dragão pela chancelaria",
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra",
+          "ter os livros de carga das Companhias à mão do herdeiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Olha os fragmentos sem saber o que são e depois olha a porta; não diz nada",
+      "uses_knowledge": [
+        "K1359"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "lascas de cristal na mesa do rei, e ele não sabe o que são; o medo de quem vendeu o voto só cresce"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Olha o Darius e depois o filho, e espera em silêncio que o herdeiro diga o que é aquilo",
+      "uses_knowledge": [
+        "K1364"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_fragmentos_cristal_isca",
+        "name": "Três fragmentos de cristal-isca de dragão, tirados do estômago da carcaça do Dragão Vermelho ancião: vermelho turvo, borda corroída, do tamanho de uma unha",
+        "qty": 3,
+        "weight_kg": 0.01,
+        "value_copper": 0
+      },
+      "reason": "tirados do Estômago e postos na mesa do conselho (T000223)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O cristal-isca de dragão é mercadoria que entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O cristal-isca de dragão entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa; só as Companhias de Comércio de Asura têm licença da Coroa para trazê-lo, e cada peça é lançada no livro com o nome de quem comprou",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "chancelaria"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, o Don diz ao Chanceler Darius que a escama sai pela chancelaria dele, mas o preço já está marcado, e o Darius aceita; o Don senta à direita do rei e deixa sobre a mesa, sem dizer nada, três fragmentos de cristal-isca de dragão; o Darius os reconhece e diz que só as Companhias de Comércio de Asura têm licença para trazer esse cristal, que cada peça entra no livro de carga com o nome do comprador e que os livros estão com ele",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_erik_bluewolf",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro pôs lascas de cristal-isca de dragão na mesa do rei, e o Chanceler disse que esse cristal só entra pelas Companhias de Comércio",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Manhã do dia 14, sala do conselho: os fragmentos do cristal-isca estão na mesa; o Darius os reconheceu e disse que só as Companhias de Comércio trazem esse cristal, com o comprador nos livros de carga que estão com ele; o rei espera o filho falar"
+  },
+  "menu": {
+    "options": [
+      "— Então abra os livros de carga das Companhias para mim, Chanceler. Hoje, antes do almoço.",
+      "Contar à mesa, diante de todas as casas, de onde vêm as lascas: do estômago do Dragão Vermelho que fechou a passagem.",
+      "Recolher os fragmentos sem explicar nada e mandar o secretário seguir com as contas, deixando a mesa pensar.",
+      "Ir à chancelaria Purplebull com o Darius logo depois do conselho e abrir ali os livros de carga do outono."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO secretário abre o livro das contas, e o couro estala. Um criado de libré cinza contorna a mesa enchendo as taças de água; no pescoço dele, por baixo da gola, aparece a plaqueta de cobre dos serviçais presos ao palácio por dívida, e ninguém à mesa olha para ela.\n\nO príncipe se vira para o Darius, educado, sem pressa nenhuma na voz.\n\n— Chanceler Darius. A escama sai pela sua chancelaria. — Um sorriso cortês. — Mas o preço já foi bem marcado por mim.\n\nO Darius abre as duas mãos, como quem recebe um presente maior do que o pedido.\n\n— Vejamos, vejamos… e está mais do que bem marcado, Alteza. A chancelaria cuida do resto. — Ele se recosta, satisfeito, e já mexe os lábios fazendo conta.\n\nO príncipe puxa a cadeira à direita do rei e se senta. Não diz nada. Estende a mão sobre a mesa, entre o livro das contas e a jarra de água, e da palma dele, saídos do Estômago, caem três fragmentos de cristal na madeira escura, com um tilintar seco. São lascas do tamanho de uma unha, de um vermelho turvo que puxa ao alaranjado por dentro, com a borda fosca e corroída de quem passou tempo num estômago de dragão. Pegam a luz da janela e a devolvem suja.\n\nEle recolhe a mão e se recosta, sem uma palavra.\n\nTodos olham. O secretário, de pena parada. O Erik, de pé atrás do primo, se inclina para ver melhor. As casas do fundo da mesa esticam o pescoço. O Lorde Bruno olha também, e depois olha para a porta.\n\n🧠 Análise concluída: todos olharam, e só o Darius reconheceu o objeto, de ofício e sem culpa. O Lorde Bruno tem o mesmo medo de antes e não sabe o que está vendo.\n\n🎲 INT 1d20+3 = [16]+3 = 19 vs CD 15 → SUCESSO (margem +4) · limpo\n⚙️ Conhecimento → INT 16 do Darius · CD 15, ameaça C: reconhecer uma mercadoria rara pelo ofício de quem confere os livros da Coroa\n\nO sorriso do Darius some. Pela primeira vez desde que o príncipe entrou, ele não diz Alteza antes de falar. Inclina o corpo sobre a mesa e aproxima o rosto dos fragmentos, sem tocá-los.\n\n— Isso é cristal-isca. — A voz melosa ficou seca. — De dragão.\n\nO rei não se mexe. Só olha para o Darius, esperando.\n\n🔮 O cristal-isca de dragão é mercadoria que entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa? → provável (70%) · d100 = 11 → SIM (excepcional)\n\n— Coisa de caçador de dragão, e cara, das mais caras que passam pela alfândega. — O Darius levanta os olhos para o príncipe, e agora calcula outra coisa. — Só as Companhias de Comércio de Asura têm licença da Coroa para trazer, Alteza. Cada peça entra no livro de carga da caravana, com o nome de quem comprou, e a chancelaria confere o livro e cobra a taxa. — Ele junta as mãos sobre a barriga. — Se esse cristal entrou em Asura pela porta da frente, o nome está nos livros. E os livros estão comigo.\n\nEle não pergunta de onde vieram as lascas. Já olhou para a janela, na direção da Cordilheira.\n\nNa cabeceira, o Rei Aldric pousa os olhos nos fragmentos e depois no filho, e espera em silêncio.\n\n1. — Então abra os livros de carga das Companhias para mim, Chanceler. Hoje, antes do almoço.\n2. Contar à mesa, diante de todas as casas, de onde vêm as lascas: do estômago do Dragão Vermelho que fechou a passagem.\n3. Recolher os fragmentos sem explicar nada e mandar o secretário seguir com as contas, deixando a mesa pensar.\n4. Ir à chancelaria Purplebull com o Darius logo depois do conselho e abrir ali os livros de carga do outono.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 217,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 455,
+    "label": "K450 Primavera 14, 07:35"
+  },
+  "assigned": {
+    "events": [
+      "E000372"
+    ],
+    "knowledge": [
+      "K1368",
+      "K1369",
+      "K1370",
+      "K1371",
+      "K1372",
+      "K1373",
+      "K1374"
+    ],
+    "facts": [
+      "F0085",
+      "F0086"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T06:20:30+00:00",
+  "seal": "d2e516a16e430ef1f66048a59cdd7953e0cb8046dd0f8a21c12f70269d627834"
+}

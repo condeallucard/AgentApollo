@@ -46,6 +46,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: de longe, manda a carta ao Erik (SCH0018); nada do sobrinho chegou a ele nesta sessão que mude o laço"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o filho jurou diante das casas, como ele pediu na carta; a resposta dele ainda não chegou"
         }
       ]
     }

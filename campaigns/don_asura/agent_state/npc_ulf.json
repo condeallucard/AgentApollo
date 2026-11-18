@@ -1,0 +1,38 @@
+{
+  "npc": "npc_ulf",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Servir a senhora, a Consorte, e esperar a ordem dela",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "esperar ordem da senhora",
+    "não sair do palacete sem ela"
+  ],
+  "mood": "uma tarde contando prata com o mordomo; esperando ordem da senhora",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000232",
+    "decision": "Sob a Magia Mental, de olhos parados, responde ao que o clone pergunta: a ordem das duas bolsas veio da boca da própria Consorte, nos aposentos dela no palácio, o adiantado do serviço da montanha para o mago do Portão Velho e o resto na lua nova, com a ordem de trazer de volta se ele não viesse e não falar disso; para que era o serviço ela nunca disse. Depois volta a contar a prata, lembrando só da prata",
+    "uses_knowledge": [
+      "K1461"
+    ]
+  },
+  "reflections": [],
+  "wants_checked": 162013,
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "quem pergunta pela lua nova do outono",
+    "turn": "T000231",
+    "day": 162013
+  },
+  "static_decisions": 0,
+  "review": {
+    "day": 162013,
+    "turn": "T000233"
+  }
+}

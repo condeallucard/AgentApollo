@@ -1,0 +1,79 @@
+{
+  "holder": "npc_konrad",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava. O Sábio confirma: sem mentira",
+      "about": [
+        "pc_don",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000383",
+      "confidence": "high",
+      "id": "K1435",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "No fim do verão de K449, o Rolf, mago de aluguel, o procurou na feitoria das Companhias em Ars com uma bolsa de prata: pagou para ele comprar um cristal-isca de dragão em nome da caravana e para subir junto até a última parada antes do topo, sem perguntas; disse que servia a gente que não se diz",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1440",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "Sabia para que serve cristal-isca de dragão; quando o Dragão Vermelho ancião desceu à passagem e a fechou no outono, entendeu o que tinha carregado, e calou; fugiu de Ars na madrugada do dia 12 com medo da forca quando a passagem virou da Coroa com os livros abertos ao rei",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1441",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "No gabinete, o clone do Don entrega ao rei o Konrad de joelhos, o bilhete do Rolf e uma folha com o contexto na letra do herdeiro; o rei lê, para em Portão Velho, manda o Konrad às celas da Coroa, vivo e calado, guarda o bilhete na gaveta do sinete com as três folhas e manda dizer ao filho que a gaveta está mais pesada",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000386",
+      "confidence": "high",
+      "id": "K1447",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    }
+  ]
+}

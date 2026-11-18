@@ -3,12 +3,12 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que a resposta sobre a Voz siga saindo de Ars e da boca dele, com o herdeiro do lado da Igreja e de nenhuma casa",
       "wound": "",
-      "last_scene": "T000145",
+      "last_scene": "T000226",
       "history": [
         {
           "turn": "T000150",
@@ -30,6 +30,20 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "desde a carta ao Templo, nada do herdeiro chegou a ele que mude o que pensa; espera a resposta do Templo"
+        },
+        {
+          "turn": "T000226",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "a pergunta direta teve resposta direta: foi magia dele, e ele não quis o céu para si"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: depois da resposta da galeria, nada novo do herdeiro chegou a ele; escreve ao Templo"
         }
       ]
     },

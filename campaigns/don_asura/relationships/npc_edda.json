@@ -14,6 +14,13 @@
           "turn": "T000202",
           "change": 0,
           "why": "revisão: falou com ele no primeiro dia"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: serve a ala sem errar; nada do herdeiro mudou para ela hoje"
         }
       ]
     }

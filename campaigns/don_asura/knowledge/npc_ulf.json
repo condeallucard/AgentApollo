@@ -1,0 +1,38 @@
+{
+  "holder": "npc_ulf",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Desde o fim da tarde do dia 10 a Consorte não recebe gente, carta nem recado, e ele não tem ordem nova da senhora; a última foi a do serviço da montanha, no outono",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1457",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000231"
+      }
+    },
+    {
+      "belief": "No fim do verão de K449, nos aposentos dela no palácio, a própria Consorte lhe deu a bolsa e a ordem: leve ao mago do Portão Velho, é o adiantado do serviço da montanha. Na lua nova depois que a passagem fechou, de novo da boca dela: leve o resto aos banhos; se ele não vier, traga de volta e não fale disso. Ela nunca disse para que era o serviço",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1461",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000232"
+      }
+    }
+  ]
+}

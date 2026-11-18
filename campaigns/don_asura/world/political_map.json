@@ -55,7 +55,12 @@
         "filled": 2,
         "cadence_days": 7,
         "next_tick_day": 162014,
-        "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas"
+        "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas",
+        "review": {
+          "why": "o Konrad está nas celas da Coroa e a ordem selada do rei abre as casas das Companhias ao herdeiro; o pedágio com a nobreza velha fica, sem passo novo hoje",
+          "day": 162013,
+          "turn": "T000233"
+        }
       }
     },
     {
@@ -77,7 +82,12 @@
         "filled": 3,
         "cadence_days": 5,
         "next_tick_day": 162015,
-        "on_complete": "se ninguém impedir: uma mão de fora do palácio, paga pela casa Redbat, tenta matar o herdeiro antes do verão, e o Gustav, limpo na ala, é apresentado no lugar dele"
+        "on_complete": "se ninguém impedir: uma mão de fora do palácio, paga pela casa Redbat, tenta matar o herdeiro antes do verão, e o Gustav, limpo na ala, é apresentado no lugar dele",
+        "review": {
+          "why": "a Consorte não recebe recado desde o dia 10 e o Ulf, a mão de fora da casa, está sem ordem; o relógio fica, mas a mão que ele pede não tem quem mande",
+          "day": 162013,
+          "turn": "T000233"
+        }
       }
     },
     {

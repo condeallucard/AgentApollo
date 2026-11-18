@@ -3,7 +3,7 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 3,
+      "bond": 4,
       "attitude": "devoted",
       "romance": false,
       "wants": "Ser o cavaleiro dele, jurado diante da corte",
@@ -51,6 +51,20 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "o primo marcou o juramento para o conselho diante das casas; já é dele"
+        },
+        {
+          "turn": "T000222",
+          "change": 1,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "o primo aceitou a espada diante das casas e o fez primeiro cavaleiro do herdeiro, com asas de luz e um sino sobre a cidade"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: primeiro cavaleiro, viu o primo caçar pela lei; nada que mude o que já é inteiro"
         }
       ]
     },

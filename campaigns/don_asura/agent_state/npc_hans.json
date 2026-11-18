@@ -1,0 +1,48 @@
+{
+  "npc": "npc_hans",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Que a casa Redbat nunca saiba que ele falou",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "que a casa Redbat não saiba quem falou",
+    "não alugar mais a sala dos fundos a ninguém da casa"
+  ],
+  "mood": "falou ao herdeiro do Ulf e da casa Redbat; tem medo de a casa lembrar dele",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000230",
+    "decision": "Quando o herdeiro aparece na sala das tinas, larga o balde e diz Alteza duas vezes; ouve a pergunta da lua nova e conta, de olho no chão, o que viu: o Ulf, criado de confiança da casa Redbat, que ele conhece dos dez anos em que serviu na casa, alugou a sala dos fundos, esperou a noite inteira com uma bolsa pesada alguém que não veio e saiu antes da alva; nas outras luas novas, ninguém de costume. Pede que a casa Redbat não saiba quem falou",
+    "uses_knowledge": [
+      "K1453"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Eu disse o nome do Ulf ao herdeiro. Se a casa souber que foi o banhista do Portão Velho, não tem muralha que me esconda.",
+      "from_knowledge": [
+        "K1453"
+      ]
+    }
+  ],
+  "wants_checked": 162013,
+  "stance_vs_pc": {
+    "line": "teme",
+    "text": "casa grande que lembra de quem saiu dela",
+    "turn": "T000230",
+    "day": 162013
+  },
+  "static_decisions": 0,
+  "last_appearance_turn": "T000230",
+  "review": {
+    "why": "soube do que contou: quer que a Redbat nunca saiba",
+    "day": 162013,
+    "turn": "T000233"
+  }
+}

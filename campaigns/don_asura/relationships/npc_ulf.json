@@ -1,0 +1,33 @@
+{
+  "from": "npc_ulf",
+  "edges": [
+    {
+      "to": "npc_cassandra_redbat",
+      "bond": 4,
+      "attitude": "devoted",
+      "romance": false,
+      "wants": "Uma ordem da senhora, de novo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Nada: não sabe que o herdeiro esteve na casa",
+      "wound": "",
+      "last_scene": null,
+      "history": [
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "não lembra da tarde; para ele o herdeiro é o inimigo da senhora"
+        }
+      ]
+    }
+  ]
+}

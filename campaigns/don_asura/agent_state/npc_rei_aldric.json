@@ -34,28 +34,26 @@
   ],
   "plan": null,
   "intentions": [
-    "a bandeja da Consorte pela copa da Coroa, por mão diferente a cada dia, e cada palavra dela anotada",
-    "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto; agora com a frase da porta escrita e selada",
-    "a cadeira do Gustav vazia até ele dizer",
-    "a espada do Gustav com a guarda da Coroa e ele fora da audiência do salão do trono",
-    "a cabeça do King Dragon em cima da porta do salão do trono na próxima audiência"
+    "o Konrad vivo e calado nas celas da Coroa até o filho trazer quem mandou",
+    "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto",
+    "receber do filho, vivo, quem mandou chamar o dragão"
   ],
-  "mood": "frio com o Gustav; com o herdeiro, uma coisa que não diz: o primeiro selo foi pão, não espada",
+  "mood": "o Portão Velho de novo: o mesmo portão do Otto e da carroça do Kurt; a gaveta ficou mais pesada",
   "trajectory": {
     "procura": "a coroação do herdeiro no verão com as casas dobradas, e as casas vendo amanhã a espada do lobo jurada ao filho",
     "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
     "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
   },
-  "last_appearance_turn": "T000209",
-  "wants_checked": 162012,
+  "last_appearance_turn": "T000230",
+  "wants_checked": 162013,
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000209",
-    "decision": "Ouve o juramento sem surpresa; lê a ordem inteira antes de falar; diz ao secretário que o primeiro selo do herdeiro se paga no caixa antes do dele e que o juramento abre o conselho, antes das contas; não elogia e volta à pena",
+    "turn": "T000230",
+    "decision": "Recebe no gabinete o clone do filho com o Konrad de joelhos, o bilhete do Rolf e a folha do contexto na letra do herdeiro; lê as duas; ao ler Portão Velho, para, porque é o mesmo portão do padre Otto e da carroça do Kurt; manda a guarda levar o Konrad às celas da Coroa, vivo e calado; guarda o bilhete na gaveta do sinete junto das três folhas e manda dizer ao filho que a gaveta está mais pesada",
     "uses_knowledge": [
-      "K1212"
+      "K1412"
     ]
   },
   "static_decisions": 0,
@@ -74,14 +72,26 @@
         "K1216",
         "K1226"
       ]
+    },
+    {
+      "day": 162013,
+      "text": "O Portão Velho de novo. A gaveta está pesada, e o filho traz a prova pela lei, como prometeu. Falta ele decidir quando abrir.",
+      "from_knowledge": [
+        "K1446"
+      ]
     }
   ],
   "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel",
   "stance_vs_pc": {
     "line": "teme",
     "text": "um filho mais forte que o trono",
-    "turn": "T000198",
-    "day": 162012
+    "turn": "T000222",
+    "day": 162013
   },
-  "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete."
+  "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete.",
+  "review": {
+    "why": "soube do Konrad, do Rolf e do bilhete: o Konrad preso, a gaveta mais pesada; espera o filho com quem mandou, vivo",
+    "day": 162013,
+    "turn": "T000233"
+  }
 }

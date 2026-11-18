@@ -3,10 +3,10 @@
   "edges": [
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
-      "wants": "Ser olhada por ele de novo, sem pedido de desculpa",
+      "wants": "Ser chamada por ele, sem perder o lugar na rouparia",
       "wound": "",
       "last_scene": null,
       "history": [
@@ -14,6 +14,20 @@
           "turn": "T000202",
           "change": 0,
           "why": "revisão: o corredor combinado no primeiro dia"
+        },
+        {
+          "turn": "T000221",
+          "change": 1,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "disse em voz alta o que gosta e ele chamou de admirável, sem desviar o olhar"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: não viu mais o herdeiro desde a galeria; espera ser chamada"
         }
       ]
     }

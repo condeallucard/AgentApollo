@@ -1,0 +1,233 @@
+{
+  "turn": "T000221",
+  "session": "S0004",
+  "base_revision": 214,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 420
+  },
+  "player_input": "Responder à Nessa: o Don gosta de mulheres com atitude e iniciativa, maduras para dizer o que buscam e o que gostam, até intimamente; cortês, carismático, levemente flertivo. Depois da resposta dela, sorri, diz que tem de ir e vai para a sala do Rei (o conselho).",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don responde à Nessa na galeria que admira mulher de atitude e iniciativa, madura para dizer o que busca e do que gosta, até na intimidade; ela diz que gosta de ser olhada sem desculpa, que o botão nunca abriu sozinho e que vai se ele mandar chamar, desde que não custe o lugar na rouparia; ele sorri, diz que tem de ir e entra no conselho, onde o Erik se ajoelha e jura"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: conversa sem resistência; a Nessa é SIM, mas, sem guarda, e diz de uma vez o que quer e o mas (o lugar na rouparia). No conselho, o rei abre pelo juramento (a decisão dele já gravada) e o Erik jura em cena com a fórmula da Lena: é o E000358 narrado, sem retcon; a resposta do Don fica para o jogador",
+  "npc_decisions": [
+    {
+      "npc": "npc_nessa",
+      "decision": "Responde com atitude, de uma vez: diz que gosta de ser olhada como ele a olha, sem desviar e sem pedir perdão, que o botão aberto nunca abriu sozinho, e que, se ele quiser mais que olhar, é só mandar chamá-la, na rouparia ou no quarto dele, que ela vai; e diz o mas: não quer que isso lhe custe o lugar na rouparia, o único que tem fora da vila",
+      "uses_knowledge": [
+        "K0100",
+        "K1346"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "disse em voz alta o que quer e ele chamou isso de admirável; vai se ele mandar",
+        "intentions": [
+          "passar pela galeria toda manhã na hora em que ele desce",
+          "ir quando ele mandar chamar, sem perder a rouparia"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Não espera ser chamado: atravessa a sala, põe um joelho na pedra diante do primo e das casas, oferece a espada deitada nas mãos com o punho para ele e diz de cor a fórmula da casa que a Lena escreveu; fica de joelho, sério, esperando o primo aceitar",
+      "uses_knowledge": [
+        "K1243",
+        "K1332"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de joelho diante das casas, a palavra dita; espera o primo pegar a espada",
+        "intentions": [
+          "ouvir o primo aceitar o juramento",
+          "contar à guarda Bluewolf"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.fetish_kind",
+      "value": "ser_vista",
+      "reason": "a mesa mostrou: o botão aberto de propósito e o olhar sem desculpa (T000220–T000221)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_nessa.json",
+      "path": "profile.desire_line",
+      "value": "Com ele, se mostra de propósito: o botão aberto, o pescoço que cora e não esconde, o corpo parado para ser visto; diz o que quer em voz alta e espera ele mandar. Com os outros, a criada lenta de propósito no corredor.",
+      "reason": "fetiche gravado pelo que a mesa mostrou (T000221)"
+    },
+    {
+      "by": "npc:npc_nessa",
+      "op": "set",
+      "file": "relationships/npc_nessa.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "ele chamou de admirável ela dizer o que quer, e olhou sem pedir desculpa (T000221)"
+    },
+    {
+      "by": "npc:npc_nessa",
+      "op": "append",
+      "file": "relationships/npc_nessa.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000221",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "disse em voz alta o que gosta e ele chamou de admirável, sem desviar o olhar"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_nessa",
+      "op": "set",
+      "file": "relationships/npc_nessa.json",
+      "path": "edges[to=pc_don].wants",
+      "value": "Ser chamada por ele, sem perder o lugar na rouparia",
+      "reason": "o mas que ela disse (T000221)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000221",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "assiste à tela no Estômago que o irmão deu; nada mudou entre os dois"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na galeria que desce da Ala do Herdeiro, o Don diz à Nessa que admira mulher de atitude e iniciativa, madura para dizer o que procura e do que gosta, até na intimidade; ela diz que gosta de ser olhada sem que peçam desculpa, que o botão aberto nunca abriu sozinho, e que vai se ele mandar chamá-la, na rouparia ou no quarto dele, desde que não lhe custe o lugar na rouparia; ele sorri, diz que tem de ir e segue para o conselho",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na sala do conselho, as casas se levantam quando o Don entra; o rei diz ao secretário que o juramento abre o conselho, antes das contas; o Erik Bluewolf se ajoelha diante do primo, oferece a espada deitada nas mãos e diz a fórmula da casa: põe a espada, o nome e o sangue aos pés do herdeiro, vai aonde ele for, e quem levantar a mão contra ele terá a dele primeiro; fica de joelho esperando a resposta",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, diante das casas, o Erik Bluewolf se ajoelhou e jurou a espada ao herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric",
+      "npc_erik_bluewolf",
+      "npc_darius_purplebull",
+      "npc_lorde_bruno"
+    ],
+    "situation": "Manhã do dia 14, sala do conselho do Palácio de Prata: as casas de pé; o rei abriu pelo juramento; o Erik está de joelho diante do primo com a espada deitada nas mãos, esperando a resposta do Don"
+  },
+  "menu": {
+    "options": [
+      "— Levante-se, Erik. Aceito a sua espada, o seu nome e o seu sangue.",
+      "Aceitar o juramento e dar ao Erik, ali mesmo, a primeira ordem como cavaleiro diante das casas.",
+      "Depois do juramento, tomar a cadeira à direita do rei e pôr na mesa, diante das casas, os fragmentos do cristal-isca achados no estômago do dragão da passagem.",
+      "Ler as casas da mesa enquanto o Erik espera de joelho: quem olha a cadeira vazia do Gustav, quem olha a porta."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nPelas janelas altas da galeria entra o ar frio da manhã, com cheiro de pedra lavada e de lavanda dos lençóis do cesto. Lá no fim, os dois guardas da Coroa trocam o peso de uma perna para a outra, de alabarda em pé, e fingem que não estão vendo nada.\n\nO príncipe para diante da Nessa. Sorri primeiro, sem pressa.\n\n— Sabe o que eu gosto numa mulher, Nessa? Atitude. Iniciativa.\n\nEla não se mexe. Só o canto da boca sobe mais um pouco, e o cesto escorrega um dedo no quadril.\n\n— E maturidade para dizer o que procura e do que gosta. Até na intimidade. — Ele inclina a cabeça, o olhar onde ela quer que fique, e não pede desculpa por isso. — Isso, para mim, é admirável. E você acabou de fazer exatamente isso, aqui no meio da galeria.\n\nA cor sobe do colo para o pescoço e chega às orelhas. Com o frio que vem da janela, o linho do corpete repuxa no botão aberto, e o bico se marca na borda do pano sem que ela faça nada para esconder. A respiração dela fica mais funda, e os seios, pesados e soltos dentro da lã verde-musgo, sobem e descem com ela; as sardas miúdas do colo somem e voltam na luz.\n\n— Então eu digo, Alteza. — A voz sai ainda mais arrastada, de quem saboreia. — Eu gosto de ser olhada. Assim, do jeito que o senhor está me olhando agora, sem desviar e sem pedir perdão. — Ela passa o polegar devagar pela borda do botão aberto. — Esse botão não abre sozinho. Nunca abriu.\n\nUma pausa curta. Ela sustenta o olhar.\n\n— E se um dia o senhor quiser mais do que olhar, é só mandar me chamar. Na rouparia ou no quarto do senhor, onde quiser. Eu vou. — O sorriso perde um pouco da graça e fica sério no fundo. — Só não queria que isso me custasse o lugar na rouparia. É o único que eu tenho fora da vila.\n\n🤝 Nessa: conhecido → afinidade\n\nO príncipe sorri de novo, devagar.\n\n— Agora tenho que ir, Nessa. Bom dia.\n\n— Bom dia, Alteza. — Ela faz a reverência outra vez, mais funda que a primeira, e não baixa os olhos enquanto ele passa.\n\n---\n\nOs guardas da Coroa batem o cabo das alabardas na pedra e abrem as portas de carvalho.\n\nA sala do conselho tem o cheiro de cera de vela e de tinta fresca. A mesa longa vai de ponta a ponta, coberta de papéis e selos. O murmúrio das casas morre de uma vez quando ele cruza o batente: as cadeiras arrastam, e todo mundo fica de pé sem que ninguém mande. O Lorde Darius Purplebull já tem as mãos abertas sobre a mesa. O Lorde Bruno se levanta depressa demais e olha de novo para a cadeira vazia do Gustav. Ninguém sustenta o olhar do herdeiro por mais de um segundo; a pressão que ele traz contida ainda pesa no peito de quem está perto da porta.\n\nNa cabeceira, o Rei Aldric não larga a pena.\n\n— O juramento abre o conselho — diz o rei ao secretário, sem levantar os olhos do papel. — Antes das contas.\n\nO Erik Bluewolf já está de pé junto à parede, de gibão azul da casa, a espada longa na cintura e um papel dobrado apertado na mão esquerda: a letra da Lena. Ele não espera ser chamado. Atravessa a sala em quatro passadas largas, para a um passo do primo e põe um joelho na pedra, diante das casas.\n\nPuxa a espada da bainha e a apoia nas duas mãos espalmadas, deitada, com o punho virado para o príncipe.\n\n— Eu, Erik, da casa Bluewolf, filho de Roland, ponho a minha espada, o meu nome e o meu sangue aos pés de Don Aurel Asura, herdeiro de Asura. — A voz sai alta e firme; ele nem olha para o papel. — Onde ele for, eu vou. Quem levantar a mão contra ele, vai ter a minha primeiro. Que a casa Bluewolf me tire o nome se eu faltar a esta palavra.\n\nEle levanta o rosto. O riso de sempre não aparece: está sério, a respiração presa, a espada parada nas mãos, esperando o primo pegá-la ou mandá-lo levantar.\n\nA sala inteira espera junto.\n\n1. — Levante-se, Erik. Aceito a sua espada, o seu nome e o seu sangue.\n2. Aceitar o juramento e dar ao Erik, ali mesmo, a primeira ordem como cavaleiro diante das casas.\n3. Depois do juramento, tomar a cadeira à direita do rei e pôr na mesa, diante das casas, os fragmentos do cristal-isca achados no estômago do dragão da passagem.\n4. Ler as casas da mesa enquanto o Erik espera de joelho: quem olha a cadeira vazia do Gustav, quem olha a porta.\n5. Outra ação (descreva)",
+  "revision_after": 215,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 435,
+    "label": "K450 Primavera 14, 07:15"
+  },
+  "assigned": {
+    "events": [
+      "E000368",
+      "E000369"
+    ],
+    "knowledge": [
+      "K1348",
+      "K1349",
+      "K1350",
+      "K1351",
+      "K1352",
+      "K1353",
+      "K1354",
+      "K1355",
+      "K1356",
+      "K1357",
+      "K1358"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T04:27:25+00:00",
+  "seal": "082de52f08ade4ce2966294e4ab0b1c796ef62e8e21643e8ea8de47c75147dee"
+}

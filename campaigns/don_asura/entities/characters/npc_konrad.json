@@ -1,0 +1,94 @@
+{
+  "id": "npc_konrad",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Konrad",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 405,
+      "season": "inverno",
+      "day": 11
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o mestre Konrad",
+      "o caravaneiro das Companhias"
+    ],
+    "appearance": "Quarenta e quatro anos, rosto largo e queimado de estrada, barba castanha cheia com dois fios brancos no queixo, cabelo castanho preso numa trança curta na nuca, olhos castanhos apertados de quem olha longe contra o sol",
+    "build": "1,76 m, atarracado e de ombros largos, barriga dura de quem come na sela, mãos grossas de corda e arreio",
+    "marks": [
+      "falta a ponta do dedo mínimo da mão direita, levada por uma corda de carga que correu",
+      "a pele das maçãs do rosto rachada e vermelha do vento frio da Cordilheira, que não sara nem no verão"
+    ],
+    "outfit": "capote de lã parda de caravaneiro até o joelho, com o selo de cera das Companhias costurado no ombro; gibão de couro curtido, calça de lã grossa e botas altas de sola pregada",
+    "personality": "Mestre caravaneiro das Companhias de Comércio de Asura, de estrada antiga e boca fechada sobre a carga dos outros",
+    "voice": "Grossa e rouca de gritar com mula, curta, de quem fala em preço e em légua",
+    "background": "Fez a rota da passagem da Cordilheira no outono de K449 com a caravana dele, e comprou para a carga um cristal-isca de dragão que não voltou no livro",
+    "wants": "",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "admira": "quem paga adiantado e não pergunta pela carga",
+      "nao_suporta": "estrada fechada no meio da estação"
+    },
+    "unique": "o nome dele está no livro de carga, na linha do cristal-isca que não voltou",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_companhias_asura"
+  ]
+}

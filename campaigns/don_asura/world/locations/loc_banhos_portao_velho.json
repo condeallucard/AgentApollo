@@ -1,0 +1,10 @@
+{
+  "id": "loc_banhos_portao_velho",
+  "canon_ref": null,
+  "name": "Banhos do Portão Velho",
+  "kind": "edificio",
+  "parent": "loc_ars",
+  "fauna_band": null,
+  "state": "Casa de banhos pequena de pedra e madeira escura, encostada à muralha velha de Ars, a trinta passos da Capela do Portão Velho: sala das tinas com vapor e cheiro de sabão de cinza e lenha molhada, e uma sala dos fundos de porta grossa, que se aluga por noite",
+  "changes": []
+}

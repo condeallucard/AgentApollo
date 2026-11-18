@@ -1,0 +1,33 @@
+{
+  "from": "npc_konrad",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Não ir à forca pelo cristal que carregou",
+      "wound": "",
+      "last_scene": "T000230",
+      "history": [
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "o herdeiro o pegou na estrada e o deu ao rei vivo; ele espera a forca e não sabe se vem"
+        }
+      ]
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 0,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "Nunca ter carregado a caixa dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

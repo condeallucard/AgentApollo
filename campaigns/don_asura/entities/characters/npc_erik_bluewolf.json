@@ -104,7 +104,9 @@
   "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
-  "titles": [],
+  "titles": [
+    "Primeiro cavaleiro do herdeiro de Asura"
+  ],
   "guild": {
     "rank": null,
     "completed": {},

@@ -1,0 +1,454 @@
+{
+  "turn": "T000228",
+  "session": "S0004",
+  "base_revision": 221,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 720
+  },
+  "player_input": "Ao rei: lembra quando eu dizia que tinha gente querendo me ver morto ou exilado? Era disso que eu falava. Pode ser qualquer um; quem ganhou ainda não está no papel. Mas isso vai ser uma caçada: quem mandou um monstro descomunal daquele para cima de mim tentou me matar, e eu não vou atrás para conversar. Depois seguir para a investigação com a gente das Companhias que o Don mandou chamar.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz ao rei que é disso que falava quando dizia que o queriam morto ou exilado; que pode ser qualquer um e quem ganhou não está no papel, mas que vai ser uma caçada e ele não vai atrás para conversar; depois desce à chancelaria para ouvir a gente das Companhias que mandou chamar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O mestre Konrad está em Ars hoje, e não na estrada com uma caravana?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "caravaneiro das Companhias no começo da primavera, com a passagem reaberta e da Coroa desde o dia 11: as caravanas voltam à estrada, mas a primeira subida da estação ainda pode estar se juntando em Ars",
+      "roll": 91,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000125",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    }
+  ],
+  "resolution": "Rei (NPC): aceita a caçada e cobra a palavra do gabinete (K0631): primeiro a ele, quem mandou vivo. Oráculo D (incerto, d100 91, NÃO excepcional): o Konrad não está em Ars, e pior, no escopo: saiu com caravana pela passagem na madrugada do dia 12, na noite seguinte ao conselho que deu a passagem à Coroa com os livros abertos ao rei, três dias antes do marcado. Vem só a Marta, tropeira da subida do outono, testemunha do que viu (knowledge gravado). O Sábio fala pelos gatilhos objeto, agenda e gente nova.",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve que vai ser caçada e não conversa; não proíbe. Lembra ao filho a palavra do gabinete: primeiro a ele, antes da mão; quer quem mandou vivo e diante da Coroa, porque morto não diz o nome de quem pagou; o mago e o caravaneiro são do filho. Volta à pena e o deixa ir",
+      "uses_knowledge": [
+        "K1412"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho chamou de caçada; ele aceitou e cobrou a palavra: primeiro a mim, antes da mão",
+        "intentions": [
+          "receber do filho, vivo, quem mandou chamar o dragão",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_marta",
+      "decision": "Chega com o braço na tipoia e medo de casa grande; diante do herdeiro, conta o que viu, porque mentir dá mais trabalho: o Rolf na carroça do Konrad em cima da caixa de fecho de ferro, a prata à parte, a última noite antes do topo em que ele subiu a pé, sozinho, pela trilha dos pastores, e a ordem do Konrad de seguir sem esperar e esquecer; e que o Konrad saiu de novo na madrugada do dia 12, mais cedo do que o marcado. Pede para não perder o lugar nas Companhias por ter falado",
+      "uses_knowledge": [
+        "K1425"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "falou ao herdeiro diante do chanceler; tem medo de perder o lugar nas Companhias",
+        "intentions": [
+          "voltar à estrada quando o braço sarar, sem perder o lugar",
+          "não falar com mais ninguém do que disse"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Recebe a gente das Companhias na chancelaria à tarde e avisa o herdeiro; ouve o feitor dizer que o Konrad saiu de Ars na madrugada do dia 12, mais cedo do que o marcado, e só trouxe a tropeira que ficou por causa do braço; ouve a Marta calado, e no fim diz que a chancelaria não lança o que acontece em cima da montanha",
+      "uses_knowledge": [
+        "K1408"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o caravaneiro fugiu na noite em que a passagem virou da Coroa; quer a linha longe da casa dele mais do que nunca",
+        "intentions": [
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra",
+          "ficar do lado do herdeiro na caçada sem pôr o nome da casa nela"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_marta.json",
+      "value": {
+        "id": "npc_marta",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Marta",
+          "race": "race_humano",
+          "sex": "f",
+          "birth": {
+            "year": 420,
+            "season": "outono",
+            "day": 19
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "a tropeira do Konrad"
+          ],
+          "appearance": "Trinta anos, rosto quadrado e curtido de sol, sardas cor de ferrugem do tamanho de grão de arroz espalhadas pelo nariz e pelas maçãs, cabelo ruivo-escuro cortado curto à faca, olhos verdes miúdos e desconfiados",
+          "build": "1,68 m, larga de ombros e de quadril, braços grossos de puxar mula, seios pequenos apertados sob o colete; o braço esquerdo numa tipoia",
+          "marks": [
+            "uma cicatriz branca de 5 cm atravessando o queixo, do lado esquerdo, do coice de uma mula no primeiro ano de estrada",
+            "amarra o colete de couro com corda de tropa em vez de laço, e dá o nó de carga por hábito, apertado demais"
+          ],
+          "outfit": "colete de couro de carneiro sobre camisa de lã parda, saia-calça de lã grossa até a canela, botas de tropeiro com sola pregada, a tipoia de pano cru amarrada no ombro direito",
+          "personality": "Tropeira das Companhias, de boca suja e mão firme; fala a verdade quando tem medo, porque mentir dá mais trabalho",
+          "voice": "Rouca e direta, de quem grita com mula; diz 'senhor' sem saber o resto do tratamento",
+          "background": "Tropeira da caravana do mestre Konrad na subida do outono de K449; quebrou o braço no inverno e ficou em Ars quando o Konrad saiu de novo, na madrugada do dia 12",
+          "wants": "Voltar à estrada quando o braço sarar, sem perder o lugar nas Companhias",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "gente de casa grande que pergunta pela carga",
+            "admira": "quem paga o tropeiro no dia"
+          },
+          "unique": "viu o mago descer da carroça com a caixa, na última noite antes do topo",
+          "social_category": "comum",
+          "fixed": [],
+          "body": "Pele clara curtida de sol no rosto e nos braços, branca onde a roupa cobre; ventre firme e um pouco cheio; pelos ruivos ralos nos antebraços",
+          "chest": {
+            "shape": "pequenos e altos, firmes, de base estreita, achatados pelo colete apertado",
+            "size": "pequenos para os ombros largos: cada um cabe inteiro na palma de uma mão de homem, uns 10 cm de lado a lado, e o colete de couro os aperta quase sem volume",
+            "areolae": "pequenas, uns 3 cm, castanho-rosadas, um tom mais escuras que a pele branca do peito",
+            "nipples": "curtos, uns 0,5 cm, castanho-rosados; endurecem no frio da estrada contra a lã da camisa; ela não presta atenção neles"
+          },
+          "desire_match": "NÃO",
+          "pc_interest": "nem_nota",
+          "temperament": "exibicionista",
+          "guard": "nenhuma"
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_palacio_de_prata",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_companhias_asura"
+        ]
+      },
+      "reason": "a tropeira da caravana do Konrad no outono que ficou em Ars; vem à chancelaria chamada pelo Darius (T000228)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_marta.json",
+      "value": {
+        "from": "npc_marta",
+        "edges": [
+          {
+            "to": "npc_konrad",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "Que o mestre pague o que deve do outono e a leve de novo quando o braço sarar",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "tropeira da caravana do Konrad (T000228)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que o herdeiro não a faça perder o lugar nas Companhias por ter falado",
+        "wound": "",
+        "last_scene": "T000228",
+        "history": []
+      },
+      "reason": "falou ao herdeiro (T000228)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_marta.json",
+      "path": "profile.desire_line",
+      "value": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha; com o braço na tipoia, deixa a camisa aberta até o meio do peito e não fecha, nem diante de casa grande",
+      "reason": "temperamento rolado no T000228 (exibicionista, guarda nenhuma)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Na subida do outono de K449, o Rolf, mago de aluguel, ia na carroça do mestre Konrad, sentado em cima de uma caixa de madeira com fecho de ferro que ninguém da tropa podia tocar; pagava em prata ao mestre, à parte",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "marta_caixa"
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Na última noite antes do topo da passagem, o Rolf desceu da carroça com a caixa e subiu a pé, sozinho, pela trilha dos pastores; não voltou, e o Konrad mandou a tropa seguir de madrugada sem esperar e esquecer que ele tinha existido",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "marta_noite"
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "O mestre Konrad saiu de Ars de novo com caravana pela passagem na madrugada do dia 12 da primavera, mais cedo do que as Companhias tinham marcado, e não a levou por causa do braço",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "marta_saida"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O mestre Konrad está em Ars hoje, e não na estrada com uma caravana? → NÃO (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O mestre Konrad saiu de Ars na madrugada do dia 12 da primavera de K450 com uma caravana das Companhias pela passagem da Cordilheira, na noite seguinte ao conselho que deu a passagem à Coroa com os livros abertos ao rei, e três dias antes da data que as Companhias tinham marcado para a primeira subida da estação",
+      "about": [
+        "npc_konrad"
+      ],
+      "tags": [
+        "konrad",
+        "companhias",
+        "thread_dragao"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "As Companhias de Comércio de Asura usam escravo de coleira de ferro com o brasão delas para carregar papel e carga; na chancelaria, o rapaz fica de pé no canto e ninguém lhe diz para sentar",
+      "about": [
+        "fac_companhias_asura"
+      ],
+      "tags": [
+        "slavery"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don diz ao rei que era disso que falava quando dizia que havia gente que o queria morto ou exilado; que pode ser qualquer um e quem ganhou ainda não está no papel; que vai ser uma caçada, porque quem mandou um monstro daqueles para cima dele tentou matá-lo, e ele não vai atrás para conversar. O rei não proíbe; cobra a palavra dada no gabinete, primeiro a ele, antes da mão, e quer quem mandou vivo diante da Coroa, porque morto não diz quem pagou",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria, à tarde, o feitor das Companhias diz ao Darius e ao herdeiro que o Konrad saiu de Ars com caravana pela passagem na madrugada do dia 12, mais cedo do que o marcado, e traz só a Marta, tropeira da subida do outono que ficou por causa do braço quebrado. A Marta conta que o Rolf ia na carroça do Konrad em cima de uma caixa de fecho de ferro, pagando em prata à parte; que na última noite antes do topo ele desceu com a caixa e subiu a pé, sozinho, pela trilha dos pastores; que o Konrad mandou seguir sem esperar e esquecer; e pede para não perder o lugar por ter falado",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_marta",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0042",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "R3 do dragão: o Rolf subiu a pé com a caixa do cristal, sozinho, pela trilha dos pastores, na última noite antes do topo; o Konrad mandou a tropa esquecer e fugiu de Ars com caravana pela passagem na madrugada do dia 12, na noite seguinte ao conselho que abriu os livros ao rei. A Marta, tropeira, é a testemunha",
+        "importance": 8
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 120
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_erik_bluewolf",
+      "npc_darius_purplebull",
+      "npc_marta"
+    ],
+    "situation": "Na chancelaria da Coroa, à tarde: a Marta acabou de contar o que viu na subida do outono e pede para não perder o lugar; o Konrad está na estrada da passagem desde o dia 12; o Darius e o Erik na sala; a ordem selada do rei no bolso do herdeiro"
+  },
+  "menu": {
+    "options": [
+      "— Ninguém tira o seu lugar, Marta. Você vem comigo até a última parada antes do topo e me mostra a trilha dos pastores.",
+      "Ir atrás do Konrad na estrada da passagem agora, com o Erik e a ordem selada do rei, e alcançar a caravana antes de anoitecer.",
+      "Subir sozinho à última parada antes do topo e seguir pela trilha dos pastores o caminho que o Rolf fez com a caixa.",
+      "Voltar à Ala do Herdeiro e deixar a caçada para amanhã cedo, com a noite de hoje para quem espera por ele lá."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nLá fora, no pátio, um cavalo relincha, e alguém grita com ele. No gabinete, só se ouve a pena do rei, que não escreve; está parada na mão dele.\n\n— Lembra quando eu dizia que tinha gente querendo me ver morto ou exilado, pai? — O príncipe olha para as lascas na mesa. — Era disso que eu estava falando. E infelizmente pode ser qualquer um. Quem ganhou ainda não está no papel.\n\nEle levanta os olhos.\n\n— Mas uma coisa eu sei. Isso vai ser uma caçada. Não importa quem seja: quem mandou um monstro descomunal daqueles para cima de mim tentou me matar. Eu não estou indo atrás para conversar.\n\nO rei não responde logo. Pousa a pena no tinteiro e cruza as mãos sobre a mesa, uma sobre a outra, o anel do sinete por cima.\n\n— Caçada. — Ele prova a palavra como o bispo provou a dele. — Não vou proibir.\n\nOs olhos âmbar não se mexem.\n\n— Mas você me deu uma palavra nesta sala: primeiro a mim, antes da mão. Eu a guardei. — Uma pausa. — O mago e o caravaneiro são seus. Quem mandou, você me traz vivo, diante da Coroa. Morto não diz quem pagou.\n\nEle pega a pena de novo e baixa os olhos para os papéis, e é assim que o rei de Asura diz que a conversa acabou.\n\n---\n\nQuando o sino da tarde bate, o Darius manda avisar, e o príncipe desce de novo à chancelaria.\n\nQuem veio das Companhias são três. Um feitor de meia-idade, de casaco cor de vinho com o selo de cera da casa no ombro, que tira o chapéu e não sabe onde pôr as mãos. Atrás dele, um rapaz magro de coleira de ferro com o brasão das Companhias carrega a caixa de papéis, e fica de pé no canto, sem que ninguém lhe diga para sentar. E uma mulher de braço na tipoia, que entra por último e para perto da porta, como quem quer a saída à mão.\n\nO feitor fala primeiro, curvado, para o Darius e para o herdeiro ao mesmo tempo.\n\n🔮 O mestre Konrad está em Ars hoje, e não na estrada com uma caravana? → incerto (50%) · d100 = 91 → NÃO (excepcional)\n\n— O mestre Konrad não está, Alteza. Saiu com caravana pela passagem na madrugada do dia 12. — Ele amassa o chapéu. — Três dias antes do que as Companhias tinham marcado. Disse que queria ser o primeiro a subir na estrada da Coroa.\n\nO Darius faz a conta em silêncio: o dia 12 de madrugada é a noite depois do conselho que deu a passagem à Coroa e abriu os livros ao rei. Ele não diz nada. Só olha para o herdeiro.\n\n— Da subida do outono, a única que ficou em Ars foi a Marta. — O feitor aponta para a mulher sem olhar para ela. — Tropeira. Quebrou o braço no inverno.\n\nA Marta tem uns trinta anos e 1,68 m, uma cabeça abaixo do príncipe; rosto quadrado curtido de sol, sardas cor de ferrugem espalhadas pelo nariz, o cabelo ruivo-escuro cortado curto à faca e uma cicatriz branca atravessando o queixo. É larga de ombros e de quadril, de braços grossos de puxar mula, num colete de couro de carneiro amarrado com corda de tropa, de nó de carga apertado demais; por baixo, a camisa de lã está aberta até o meio do peito, e ela não se dá ao trabalho de fechar. Os olhos verdes miúdos vão do príncipe para a corrente de ouro do chanceler e voltam, desconfiados.\n\n💗 Marta: d100 70 contra 30% → NÃO\n💞 Marta: d100 74 → nem_nota\n🌹 Marta: exibicionista, guarda nenhuma\n\n🧠 Análise concluída: as duas folhas têm selo autêntico, do rei e da chancelaria. A tropeira tem medo, sem intenção hostil; o feitor não mente.\n🧠 Sugestão: a caravana do Konrad tem dois dias e meio de estrada e, carregada, sobe a passo de mula (provável). Pela velocidade do dono, ela é alcançada antes de anoitecer.\n\n— O Rolf — diz o príncipe para a Marta, sem levantar a voz. — Conte o que viu.\n\nEla engole. Ajeita a tipoia no ombro com a mão boa.\n\n— Senhor… Alteza. — Rouca, de quem grita com mula. — O mago ia na carroça do mestre. Sentado em cima de uma caixa de madeira de fecho de ferro, a subida inteira, e ninguém da tropa podia encostar nela. Pagava o mestre em prata, à parte, eu vi a bolsa passar.\n\nEla olha para o Darius e depois para o chão.\n\n— Na última noite antes do topo, ele desceu da carroça com a caixa nas costas e subiu a pé, sozinho, pela trilha dos pastores. Não voltou. De madrugada o mestre mandou a tropa seguir sem esperar. — A voz falha um pouco e volta. — E mandou a gente esquecer que ele tinha existido.\n\nO Erik, na porta, solta o ar pelo nariz, comprido.\n\nA Marta aperta a corda do colete com a mão boa, sem precisar.\n\n— Eu falei porque o senhor perguntou, e mentir dá mais trabalho. — Levanta o queixo, a cicatriz branca contra a pele queimada. — Só não me tire o lugar nas Companhias por isso, Alteza. É a estrada que eu tenho.\n\nO Darius junta as mãos sobre a barriga.\n\n— A chancelaria não lança o que acontece em cima da montanha, Alteza — diz, baixo, mais para si do que para a sala.\n\n1. — Ninguém tira o seu lugar, Marta. Você vem comigo até a última parada antes do topo e me mostra a trilha dos pastores.\n2. Ir atrás do Konrad na estrada da passagem agora, com o Erik e a ordem selada do rei, e alcançar a caravana antes de anoitecer.\n3. Subir sozinho à última parada antes do topo e seguir pela trilha dos pastores o caminho que o Rolf fez com a caixa.\n4. Voltar à Ala do Herdeiro e deixar a caçada para amanhã cedo, com a noite de hoje para quem espera por ele lá.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_ordem_rei_companhias",
+        "item_copia_livro_carga"
+      ]
+    },
+    {
+      "cue": "agenda",
+      "who": [
+        "SCH0042"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Cordelia Purplebull (npc_cordelia_purplebull), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: descobre o que não viu: E000329 «No conselho, o rei diz que o milhão pagou o couro do King Dragon, não o feito, e manda o secretário …» (motivo: E000329); grave como ele soube — se contraria o que ele quer, o próximo: avança o próprio plano: Voltar à Ala do Herdeiro por vontade dela, com a harpa, e escolher a música para o Don (motivo: G3); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: crime ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0079 «…No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o calor: a aventureira que tira a armadura e fica de camisa encharcada de suor, a forja, a cozinha): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 222,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 840,
+    "label": "K450 Primavera 14, 14:00"
+  },
+  "assigned": {
+    "events": [
+      "E000380",
+      "E000381"
+    ],
+    "knowledge": [
+      "K1413",
+      "K1414",
+      "K1415",
+      "K1416",
+      "K1417",
+      "K1418",
+      "K1419",
+      "K1420",
+      "K1421",
+      "K1422",
+      "K1423",
+      "K1424",
+      "K1425"
+    ],
+    "facts": [
+      "F0095",
+      "F0096",
+      "F0097"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0015"
+    ]
+  },
+  "applied_at": "2026-11-18T16:07:37+00:00",
+  "seal": "870f6e28290aee833fbbb3c6add955c66980b6793fd28bd0c2a970b3847d39a2"
+}

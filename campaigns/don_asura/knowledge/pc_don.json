@@ -6318,6 +6318,431 @@
         "day": 162013,
         "turn": "T000220"
       }
+    },
+    {
+      "belief": "Na galeria que desce da Ala do Herdeiro, o Don diz à Nessa que admira mulher de atitude e iniciativa, madura para dizer o que procura e do que gosta, até na intimidade; ela diz que gosta de ser olhada sem que peçam desculpa, que o botão aberto nunca abriu sozinho, e que vai se ele mandar chamá-la, na rouparia ou no quarto dele, desde que não lhe custe o lugar na rouparia; ele sorri, diz que tem de ir e segue para o conselho",
+      "about": [
+        "pc_don",
+        "npc_nessa"
+      ],
+      "source": "witnessed",
+      "event": "E000368",
+      "confidence": "high",
+      "id": "K1350",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000221"
+      }
+    },
+    {
+      "belief": "No conselho, diante das casas, o Erik Bluewolf se ajoelhou e jurou a espada ao herdeiro",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000369",
+      "confidence": "high",
+      "id": "K1356",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000221"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro aceitou o juramento do Erik Bluewolf com asas de luz e um sino sem torre que tocou três vezes sobre Ars",
+      "about": [
+        "pc_don",
+        "npc_erik_bluewolf",
+        "npc_rei_aldric",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000370",
+      "confidence": "high",
+      "id": "K1362",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "Três badaladas de sino sem torre rolam sobre Ars a partir do Palácio de Prata, e uma coluna de luz azul-branca sobe das janelas da sala do conselho e some no céu da manhã",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000371",
+      "confidence": "high",
+      "id": "K1367",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000222"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro pôs lascas de cristal-isca de dragão na mesa do rei, e o Chanceler disse que esse cristal só entra pelas Companhias de Comércio",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000372",
+      "confidence": "high",
+      "id": "K1373",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000223"
+      }
+    },
+    {
+      "belief": "Na sala do conselho, o Don agradece ao Darius e diz que quer ver os livros de carga das Companhias hoje, depois do conselho; o Darius promete os do outono abertos na chancelaria; o Don recolhe os fragmentos; o rei diz que depois do conselho o filho lhe conta de onde vieram e abre as contas; o secretário lê o primeiro lançamento: a ordem do pão selada pelo herdeiro, paga pelo caixa antes de qualquer outra despesa",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000373",
+      "confidence": "high",
+      "id": "K1379",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000224"
+      }
+    },
+    {
+      "belief": "O conselho do dia 14 segue até o fim pelas contas; a escama do dragão é lançada pela chancelaria Purplebull pelo preço que o herdeiro marcou; a cadeira do Gustav fica vazia; o Lorde Bruno sai primeiro; o Darius vai na frente abrir os livros de carga do outono; o rei diz ao filho que primeiro os livros, depois o gabinete",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000374",
+      "confidence": "high",
+      "id": "K1384",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000225"
+      }
+    },
+    {
+      "belief": "Na galeria, à saída do conselho, o bispo Anselm espera o herdeiro; diz que a luz era barreira sagrada, a arte de Milis, maior que a de qualquer mago da Igreja que ele conhece, que metade de Ars vai dizer que foi o céu e a outra vai escrever ao Templo que foi o herdeiro fingindo o céu, e pergunta da boca dele o que foi aquilo antes de escrever de novo ao Templo",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000375",
+      "confidence": "high",
+      "id": "K1392",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000225"
+      }
+    },
+    {
+      "belief": "Na galeria, o Don diz ao bispo Anselm que a luz e o sino foram magia dele, barreira e vento, e que o céu não tem nada a ver com isso; o bispo diz que vai escrever isso ao Templo da boca do herdeiro e que santo não é quem se diz santo, é o que a Igreja vê no que o homem faz, e quem diz o que o herdeiro é, em Ars, é ele",
+      "about": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "source": "witnessed",
+      "event": "E000376",
+      "confidence": "high",
+      "id": "K1397",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000226"
+      }
+    },
+    {
+      "belief": "Na chancelaria da Coroa, o Don olha uma vez o livro de carga do outono e aponta a linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias, para a caravana que saiu de Ars pela rota da passagem, com a taxa conferida pela chancelaria; e no livro da volta da mesma caravana o cristal não aparece. O Darius lê, diz que a caravana é das Companhias e que a chancelaria só conferiu e cobrou, e oferece mandar chamar ainda hoje a gente das Companhias que fez a rota do outono",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000377",
+      "confidence": "high",
+      "id": "K1402",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000226"
+      }
+    },
+    {
+      "belief": "Na chancelaria, o Don manda o Darius chamar ainda hoje a gente das Companhias que subiu com o Konrad no outono, e aponta nos livros, sem reler, as cabeças da caravana: subiu com catorze e desceu com treze; a que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana no dia em que o cristal foi carregado, com a taxa da passagem paga à parte, em prata. O Darius manda o escrivão às Companhias e outro copiar as linhas numa folha com o selo da chancelaria",
+      "about": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000378",
+      "confidence": "high",
+      "id": "K1407",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000227"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o Don conta ao rei de onde vêm as lascas, do estômago do Dragão Vermelho da passagem, e mostra a folha da chancelaria: o cristal-isca comprado pelo Konrad, das Companhias, que subiu e não desceu, e o Rolf, mago de aluguel, que subiu com ele e não desceu, com a passagem paga à parte em prata. O rei diz que a passagem é palavra do herdeiro desde o dia 11, então quem a fechou é dele para achar; sela uma ordem para que as Companhias abram ao herdeiro as casas, os livros e a gente; e pergunta quem ganhou com a passagem fechada",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000379",
+      "confidence": "high",
+      "id": "K1411",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000227"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o Don diz ao rei que era disso que falava quando dizia que havia gente que o queria morto ou exilado; que pode ser qualquer um e quem ganhou ainda não está no papel; que vai ser uma caçada, porque quem mandou um monstro daqueles para cima dele tentou matá-lo, e ele não vai atrás para conversar. O rei não proíbe; cobra a palavra dada no gabinete, primeiro a ele, antes da mão, e quer quem mandou vivo diante da Coroa, porque morto não diz quem pagou",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000380",
+      "confidence": "high",
+      "id": "K1415",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na chancelaria, à tarde, o feitor das Companhias diz ao Darius e ao herdeiro que o Konrad saiu de Ars com caravana pela passagem na madrugada do dia 12, mais cedo do que o marcado, e traz só a Marta, tropeira da subida do outono que ficou por causa do braço quebrado. A Marta conta que o Rolf ia na carroça do Konrad em cima de uma caixa de fecho de ferro, pagando em prata à parte; que na última noite antes do topo ele desceu com a caixa e subiu a pé, sozinho, pela trilha dos pastores; que o Konrad mandou seguir sem esperar e esquecer; e pede para não perder o lugar por ter falado",
+      "about": [
+        "pc_don",
+        "npc_marta",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K1420",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na chancelaria, o Don diz à Marta que está tranquilo e que ninguém vai tirá-la de lugar nenhum, diante do Darius e do feitor das Companhias; ela agradece",
+      "about": [
+        "pc_don",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1430",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava. O Sábio confirma: sem mentira",
+      "about": [
+        "pc_don",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000383",
+      "confidence": "high",
+      "id": "K1434",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "Na trilha dos pastores acima da última parada, o clone do Don acha, debaixo da neve, num curral de pedra, os ossos do Rolf queimados por fogo de dragão, virados para a descida, o cajado partido e a caixa do cristal aberta e vazia, de fecho derretido; na bolsa dele, meio queimada, um bilhete sem assinatura em papel de casa grande sem marca: o resto, na lua nova, nos banhos do Portão Velho; queime isto",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000384",
+      "confidence": "high",
+      "id": "K1438",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "No gabinete, o clone do Don entrega ao rei o Konrad de joelhos, o bilhete do Rolf e uma folha com o contexto na letra do herdeiro; o rei lê, para em Portão Velho, manda o Konrad às celas da Coroa, vivo e calado, guarda o bilhete na gaveta do sinete com as três folhas e manda dizer ao filho que a gaveta está mais pesada",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_konrad"
+      ],
+      "source": "witnessed",
+      "event": "E000386",
+      "confidence": "high",
+      "id": "K1445",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Nos banhos do Portão Velho, o clone do Don ouve o banhista Hans, que serviu dez anos na casa Redbat: na lua nova depois que a passagem fechou, o Ulf, criado de confiança da casa Redbat, alugou a sala dos fundos e esperou a noite inteira, com uma bolsa pesada, alguém que não veio, e saiu antes da alva; nas outras luas novas, ninguém de costume. O Hans pede que a casa Redbat não saiba quem falou",
+      "about": [
+        "pc_don",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000387",
+      "confidence": "high",
+      "id": "K1450",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "No Palacete Redbat, em Ars, o clone do Don vigia o Ulf sem ser visto e sem agir; pela casa inteira, entra no gabinete do mordomo e lê o livro de contas do cofre: três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte (o adiantado do Rolf no fim do verão, o resto na lua nova e a bolsa devolvida intacta com a nota não veio), e, no inverno, prata à mão do Príncipe Gustav por ordem da Consorte, sem serviço escrito. Deixa o livro no cofre como estava",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000388",
+      "confidence": "high",
+      "id": "K1456",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000231"
+      }
+    },
+    {
+      "belief": "No Palacete Redbat, o clone do Don, sem ser visto, prende o Ulf com Magia Mental e o ouve: as duas bolsas do serviço da montanha saíram da boca da própria Consorte, nos aposentos dela no palácio, com a ordem de trazer de volta se o mago não viesse e não falar disso; para que era o serviço ela nunca disse. O clone deixa nele só a memória da prata, sai do palacete e escreve as provas: a cópia das linhas do livro de contas e o que o Ulf disse",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000389",
+      "confidence": "high",
+      "id": "K1460",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000232"
+      }
     }
   ]
 }

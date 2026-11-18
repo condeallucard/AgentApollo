@@ -52,6 +52,13 @@
           "turn": "T000202",
           "change": 1,
           "why": "revisão: a noite da vela no quarto dele"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: espera a vela; nada do herdeiro chegou a ela hoje"
         }
       ]
     },

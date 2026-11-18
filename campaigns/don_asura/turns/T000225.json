@@ -1,0 +1,275 @@
+{
+  "turn": "T000225",
+  "session": "S0004",
+  "base_revision": 218,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 465
+  },
+  "player_input": "Opção 1: Deixar o conselho seguir até o fim, ouvindo, e depois ir com o Darius à chancelaria.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deixa o conselho seguir até o fim, ouvindo, e sai para a chancelaria com o Darius; o rei diz que primeiro os livros, depois o gabinete; na galeria, o bispo Anselm o espera e pergunta o que foi o sino e a luz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "npc_bispo_anselm",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o bispo de Milis reconhece, só pela coluna de luz vista de longe pelas janelas, que a luz era barreira sagrada, a arte da Igreja",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "conhecimento",
+      "formula": "1d20+2",
+      "mode": "normal",
+      "dice": [
+        15
+      ],
+      "kept": 15,
+      "modifier": 2,
+      "total": 17,
+      "margin": 2,
+      "degree": "success",
+      "source": "engine",
+      "band": "limpo",
+      "log_id": "D000122",
+      "provenance": "Conhecimento → INT (rules/checks.json#skills) · INT 15 → mod +2 (ficha npc_bispo_anselm) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o bispo de Milis reconhece, só pela coluna de luz vista de longe pelas janelas, que a luz era barreira sagrada, a arte da Igreja",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Turno composto: a montagem do conselho até o fim (as contas, a escama lançada pela chancelaria pelo preço do herdeiro, o Bruno sai primeiro); para em quem procura o PC e importa: o bispo Anselm, que esperava na galeria desde as badaladas (intenção gravada no T000222). Check do bispo (conhecimento, CD 15, C): sucesso limpo, reconhece a luz como barreira sagrada, a arte de Milis",
+  "npc_decisions": [
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Lança a escama pela chancelaria pelo preço que o herdeiro marcou; no fim do conselho diz que o escrivão já separou os livros do outono e vai na frente abrir a chancelaria",
+      "uses_knowledge": [
+        "K1380"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "foi na frente abrir os livros do outono; quer o nome lá dentro longe da casa dele",
+        "intentions": [
+          "os livros de carga do outono abertos na chancelaria para o herdeiro, hoje",
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "No fim do conselho é o primeiro de pé: faz as reverências e sai sem esperar ninguém, de passo largo demais",
+      "uses_knowledge": [
+        "K1376"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "saiu do conselho antes de todos; as lascas e o sino não lhe saem da cabeça",
+        "intentions": [
+          "achar outro jeito de chegar à Consorte depois",
+          "não dizer nada a ninguém do conselho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Levanta-se por último e, ao passar pela cadeira do filho, diz sem olhar para ele: os livros primeiro, depois no gabinete",
+      "uses_knowledge": [
+        "K1381"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "deixou o filho ir aos livros primeiro; espera-o no gabinete para saber das lascas",
+        "intentions": [
+          "ouvir do filho, no gabinete, depois dos livros, de onde vieram as lascas",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Fica de pé atrás do primo o conselho inteiro, de mão no punho da espada, e sai com ele",
+      "uses_knowledge": [
+        "K1375"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Espera o herdeiro na galeria desde as badaladas; reconhece que a luz era barreira sagrada, a arte de Milis, maior do que qualquer mago da Igreja que ele conhece; diz de uma vez que metade de Ars vai dizer que foi o céu e a outra vai escrever ao Templo que foi o herdeiro fingindo o céu, que ele escreveu que a Voz fala do herdeiro e não pelo herdeiro, e pergunta direto o que foi aquilo antes de escrever de novo",
+      "uses_knowledge": [
+        "K1366",
+        "K1164"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu barreira sagrada maior que a da Igreja sair do conselho; precisa da resposta da boca do herdeiro",
+        "intentions": [
+          "ouvir do herdeiro o que foi o sino e a luz",
+          "escrever de novo ao Templo depois da resposta dele",
+          "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "O conselho do dia 14 segue até o fim pelas contas; a escama do dragão é lançada pela chancelaria Purplebull pelo preço que o herdeiro marcou; a cadeira do Gustav fica vazia; o Lorde Bruno sai primeiro; o Darius vai na frente abrir os livros de carga do outono; o rei diz ao filho que primeiro os livros, depois o gabinete",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_darius_purplebull",
+        "npc_lorde_bruno",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "Na galeria, à saída do conselho, o bispo Anselm espera o herdeiro; diz que a luz era barreira sagrada, a arte de Milis, maior que a de qualquer mago da Igreja que ele conhece, que metade de Ars vai dizer que foi o céu e a outra vai escrever ao Templo que foi o herdeiro fingindo o céu, e pergunta da boca dele o que foi aquilo antes de escrever de novo ao Templo",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "situation": "Fim da manhã do dia 14, galeria à saída do conselho: o bispo Anselm pergunta ao Don o que foi o sino e a luz; o Darius espera na chancelaria com os livros do outono; o rei espera o filho no gabinete depois dos livros",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_erik_bluewolf",
+      "npc_bispo_anselm"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Foi magia minha, Excelência. Barreira e vento. O céu não tem nada a ver com isso.",
+      "Responder que foi a festa de um juramento, e deixar que a Igreja chame do que quiser.",
+      "Perguntar ao bispo, antes de responder, o que o Templo ganha se for o céu, e o que perde se não for.",
+      "Dizer ao bispo que responde depois da chancelaria, e seguir para os livros com o Erik."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, manhã · 📅 O Don lê com o Darius os livros de carga do outono das Companhias de Comércio, abertos na chancelaria, depois do conselho (hoje, tarde) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO conselho anda devagar, linha por linha, no ritmo da pena do secretário. A taxa da passagem da Cordilheira, agora da Coroa. O soldo da guarda do palácio. O trigo da primavera nos celeiros do norte. A escama do dragão, lançada em nome da chancelaria Purplebull, sem preço no papel: \"pelo que o herdeiro marcou\", lê o secretário, e o Darius sorri para a própria mão.\n\nO príncipe escuta tudo sem interromper, recostado na cadeira à direita do rei. O sol sai das faixas da mesa e sobe pela parede. O Erik não se senta nenhuma vez; fica de pé atrás do primo a manhã inteira, de mão no punho da espada, como se a sala fosse uma estrada.\n\nA cadeira do Gustav fica vazia até o fim, e ninguém fala dela.\n\nQuando o secretário fecha o livro, o Lorde Bruno é o primeiro de pé. Faz a reverência ao rei, outra mais curta ao herdeiro, e sai sem esperar ninguém, de passo largo demais para um homem da idade dele. O Darius se levanta mais devagar e ajeita a corrente de ouro do cargo no peito.\n\n— O escrivão já separou os do outono, Alteza. Vou na frente abrir a chancelaria. — Ele inclina a cabeça e sai.\n\nO rei se levanta por último. Passa pela cadeira do filho e para um instante, sem olhar para ele.\n\n— Os livros primeiro. Depois, no gabinete. — E segue com o secretário atrás.\n\n🧠 Informe: hoje, os livros do outono na chancelaria com o Darius; depois, o rei no gabinete.\n\n---\n\nNa galeria, a luz agora vem de lado e deixa o chão de pedra quente. Os guardas da porta batem as alabardas quando o herdeiro passa.\n\nJunto à terceira janela, de costas para a vidraça, um homem de batina branca espera sozinho, de mãos cruzadas na frente do corpo. É o bispo Anselm, de Milis: rosto comprido e magro, pele clara curtida, o cabelo grisalho rente sob o solidéu branco, a faixa azul da Igreja na cintura e a cruz de prata no peito. Os olhos cinzentos e quietos não piscam enquanto o príncipe se aproxima. Pela posição, estava ali desde as badaladas.\n\n🎲 INT 1d20+2 = [15]+2 = 17 vs CD 15 → SUCESSO (margem +2) · limpo\n⚙️ Conhecimento → INT 15 do bispo · CD 15, ameaça C: reconhecer, pela coluna de luz vista da janela, a natureza do que subiu\n\nEle faz a reverência sem pressa e sem doçura.\n\n— Alteza. — A voz é baixa e pausada, de quem prega para uma sala cheia sem precisar levantar o tom. — Eu estava nesta galeria quando o sino tocou. Vi a luz sair das janelas do conselho e subir.\n\nEle vira um pouco a cabeça para a janela, para o pedaço de céu onde a coluna esteve.\n\n— Aquela luz era barreira. Barreira sagrada, a arte que Milis guarda, e nenhum mago da Igreja que eu conheço a ergue daquele tamanho. — Os olhos voltam para o príncipe, diretos. — Até o sol se pôr, metade de Ars vai dizer que foi o céu falando pelo herdeiro. A outra metade vai escrever ao Templo que foi o herdeiro falando como se fosse o céu.\n\nUma pausa. Ele não desvia.\n\n— Eu escrevi ao Templo que a Voz fala do senhor, não pelo senhor. Antes de escrever de novo, preciso ouvir da sua boca, Alteza: o que foi aquilo?\n\nO Erik, um passo atrás, olha do bispo para o primo e não diz nada.\n\n1. — Foi magia minha, Excelência. Barreira e vento. O céu não tem nada a ver com isso.\n2. Responder que foi a festa de um juramento, e deixar que a Igreja chame do que quiser.\n3. Perguntar ao bispo, antes de responder, o que o Templo ganha se for o céu, e o que perde se não for.\n4. Dizer ao bispo que responde depois da chancelaria, e seguir para os livros com o Erik.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "agenda",
+      "who": [
+        "SCH0041"
+      ]
+    }
+  ],
+  "theme_skip": {
+    "tragedy": "conselho de contas e galeria; ninguém que carrega o tema está em cena"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 219,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 615,
+    "label": "K450 Primavera 14, 10:15"
+  },
+  "assigned": {
+    "events": [
+      "E000374",
+      "E000375"
+    ],
+    "knowledge": [
+      "K1382",
+      "K1383",
+      "K1384",
+      "K1385",
+      "K1386",
+      "K1387",
+      "K1388",
+      "K1389",
+      "K1390",
+      "K1391",
+      "K1392",
+      "K1393"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T06:55:34+00:00",
+  "seal": "f140a2e4591e6eff4e6983e771723181605c4464b96eddf640e16534aafcc4a2"
+}

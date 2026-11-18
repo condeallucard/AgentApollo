@@ -1,0 +1,47 @@
+{
+  "npc": "npc_marta",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Voltar à estrada quando o braço sarar, com o lugar nas Companhias",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "voltar à estrada quando o braço sarar",
+    "não falar com mais ninguém do que disse"
+  ],
+  "mood": "o herdeiro disse que ninguém tira o lugar dela; aliviada",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000229",
+    "decision": "Ouve do herdeiro que ninguém tira o lugar dela; solta o ar, ri curto, de nervoso, e agradece do jeito de tropeira, sem saber o resto do tratamento",
+    "uses_knowledge": [
+      "K1425"
+    ]
+  },
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Falei diante do chanceler e do feitor, e o herdeiro disse que ninguém me tira o lugar. Se for verdade, foi a primeira vez que falar valeu mais que calar.",
+      "from_knowledge": [
+        "K1431"
+      ]
+    }
+  ],
+  "wants_checked": 162013,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000229",
+  "trajectory": {
+    "procura": "voltar à estrada quando o braço sarar, com o lugar nas Companhias",
+    "evita": "casa grande que pergunta pela carga, e perder o lugar por ter falado",
+    "oferece": "o que viu na estrada, dito sem enfeite"
+  },
+  "review": {
+    "why": "soube do Konrad fugido e do lugar garantido: quer a estrada quando o braço sarar",
+    "day": 162013,
+    "turn": "T000233"
+  }
+}

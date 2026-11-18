@@ -225,6 +225,42 @@
         "day": 162010,
         "turn": "T000153"
       }
+    },
+    {
+      "belief": "Na casa Purplebull, a Cordelia ouve da criada que no conselho o rei disse que o milhão pagou o couro do King Dragon, não o feito, e decide ir hoje à noite à Ala do Herdeiro com a harpa, por vontade dela",
+      "about": [
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000385",
+      "confidence": "high",
+      "id": "K1439",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    },
+    {
+      "belief": "A criada dela ouviu na copa que, no conselho, o rei disse que o milhão pagou o couro do King Dragon, não o feito do herdeiro",
+      "about": [],
+      "source": "told",
+      "confidence": "high",
+      "via": "fora:a criada da Cordelia",
+      "event": "E000329",
+      "id": "K1442",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
     }
   ]
 }

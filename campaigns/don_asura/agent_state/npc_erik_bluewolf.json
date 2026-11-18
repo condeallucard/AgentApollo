@@ -10,10 +10,10 @@
   ],
   "plan": null,
   "intentions": [
-    "estar no conselho antes do sino e jurar ao primo diante das casas",
-    "contar à guarda Bluewolf"
+    "guardar a porta do gabinete enquanto o primo fala com o rei",
+    "contar à guarda Bluewolf e escrever ao pai"
   ],
-  "mood": "o dia do juramento: hoje, no conselho, diante das casas, com a fórmula da casa que a Lena escreveu",
+  "mood": "primeiro cavaleiro de guarda na porta do rei; o nome do mago na cabeça",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -23,17 +23,27 @@
     "day": 162015
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000204",
-  "wants_checked": 162012,
+  "last_appearance_turn": "T000229",
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000204",
-    "decision": "Aceita o dia, ri, promete estar no conselho antes do sino e cumprir o que jurar, e sai para contar à guarda Bluewolf",
+    "turn": "T000227",
+    "decision": "Vai com o primo até a porta do gabinete e fica de guarda do lado de fora, de mão no punho, sem pedir para entrar",
     "uses_knowledge": [
-      "K1237"
+      "K1399"
     ]
   },
   "review": {
     "day": 162013,
-    "turn": "T000219"
-  }
+    "turn": "T000233",
+    "why": "soube da chancelaria e do mago: primeiro cavaleiro, quer contar à guarda e escrever ao pai; fica"
+  },
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Jurei diante das casas e o céu de Ars tocou por mim. Agora o primo caça quem mandou o dragão, e eu vou estar do lado dele quando ele for.",
+      "from_knowledge": [
+        "K1427"
+      ]
+    }
+  ]
 }

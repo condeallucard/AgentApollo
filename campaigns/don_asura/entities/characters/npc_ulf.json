@@ -1,0 +1,93 @@
+{
+  "id": "npc_ulf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Ulf",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 411,
+      "season": "primavera",
+      "day": 23
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o criado de confiança da Redbat"
+    ],
+    "appearance": "Trinta e nove anos, rosto magro e bem barbeado, cabelo castanho cortado rente à moda de criado de casa, olhos cinzentos pequenos e atentos",
+    "build": "1,78 m, magro e reto, de mãos limpas e unhas aparadas de quem não trabalha com elas",
+    "marks": [
+      "uma cicatriz branca de 2 cm na sobrancelha esquerda, que a parte ao meio",
+      "usa o capote de lã comum por cima e o gibão bom de casa grande por baixo, e a gola do gibão aparece quando ele se senta"
+    ],
+    "outfit": "capote de lã parda comum até o joelho sobre gibão de veludo cinza-escuro de casa grande, calça de lã fina e botas de couro macio bem engraxadas",
+    "personality": "Criado de confiança da casa Redbat; o resto se sabe quando alguém o achar",
+    "voice": "Baixa e educada, sem sotaque de rua",
+    "background": "Criado de confiança da casa Redbat; na lua nova depois que a passagem fechou, no outono de K449, alugou a sala dos fundos dos banhos do Portão Velho e esperou a noite inteira alguém que não veio, com uma bolsa pesada",
+    "wants": "",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "quem pergunta pela lua nova do outono",
+      "admira": "quem cumpre a ordem sem perguntar"
+    },
+    "unique": "levou ao Portão Velho o resto do pagamento do Rolf",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacete_redbat",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_casa_redbat"
+  ]
+}

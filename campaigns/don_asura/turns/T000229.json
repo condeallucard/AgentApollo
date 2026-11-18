@@ -1,0 +1,563 @@
+{
+  "turn": "T000229",
+  "session": "S0004",
+  "base_revision": 222,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 840
+  },
+  "player_input": "Dizer à Marta que está tranquilo, ninguém vai tirar ela de lugar nenhum. Voltar à Ala do Herdeiro e se sentar. Usar Corpo Duplicado: um clone do Don, com o Grande Sábio, vai fazer a caçada de forma delegada e só avisa por pensamento o que achar de importante; deslocamento instantâneo; o clone rola igual ao Don.",
+  "intent": {
+    "type": "magia.invocacao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don tranquiliza a Marta, volta à Ala do Herdeiro e se senta; com Corpo Duplicado faz um clone que, com o Sábio em paralelo, caça por ele e só avisa por pensamento o que importa: o clone vai pelo Movimento Espacial ao alto da passagem, acha a caravana do Konrad e o ouve, e depois acha na trilha dos pastores o que sobrou do Rolf"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o clone do Don, com o Sábio, procura na trilha dos pastores acima da última parada o que sobrou do Rolf e da caixa, debaixo de um inverno de neve, seis meses depois",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 32 → mod +11 (ficha pc_don) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o clone do Don, com o Sábio, procura na trilha dos pastores acima da última parada o que sobrou do Rolf e da caixa, debaixo de um inverno de neve, seis meses depois · faixa: INT 32 (divindade encarnada) vs tarefa 'teto mortal (lendário humano)' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O mestre Konrad sabe para quem o Rolf trabalhava, quem pagou a prata e o cristal?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "o livro lança o cristal comprado em nome do Konrad, para a carga dele, e a prata do Rolf passava pela mão dele: o negócio foi feito com o caravaneiro, e ele fugiu na noite em que os livros se abriram ao rei, o que diz que sabia o tamanho da coisa; mas mago de aluguel esconde o patrão: incerto",
+      "roll": 62,
+      "answer": "NÃO",
+      "log_id": "D000129",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    },
+    {
+      "question": "O Rolf saiu vivo da trilha dos pastores depois de levar o cristal-isca ao Dragão Vermelho ancião?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "quem carrega a isca chama o dragão para si, e o dragão engoliu o cristal; um mago de aluguel que topou o serviço teria um jeito de largar o cristal e fugir, mas era um Dragão Vermelho ancião, no outono, na montanha: incerto",
+      "roll": 54,
+      "answer": "NÃO, mas",
+      "log_id": "D000130",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    }
+  ],
+  "resolution": "Marta tranquilizada (bond 0→1). Corpo Duplicado (invocação, 40 de mana) e Movimento Espacial (40) gravados; a força repartida da ficha não muda nada contra caravaneiro e trilha. Oráculo (incerto, d100 62, NÃO): o Konrad não sabe para quem o Rolf trabalhava; conta o que sabe, sem mentira. Oráculo (incerto, d100 54, NÃO, mas): o Rolf morreu na trilha; o menor que aparece e já cabe no estado é o bilhete, que leva ao Portão Velho, onde ficava a capela do Otto do dinheiro da Redbat. Investigação do clone na trilha: feito casual por escala (3 faixas acima): a cena inteira lida, ossos, fuga, caixa, bilhete e o papel de casa grande. Cordelia age fora de cena e vem à noite. Mila toma a iniciativa na sala.",
+  "npc_decisions": [
+    {
+      "npc": "npc_marta",
+      "decision": "Ouve do herdeiro que ninguém tira o lugar dela; solta o ar, ri curto, de nervoso, e agradece do jeito de tropeira, sem saber o resto do tratamento",
+      "uses_knowledge": [
+        "K1425"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "o herdeiro disse que ninguém tira o lugar dela; aliviada",
+        "intentions": [
+          "voltar à estrada quando o braço sarar",
+          "não falar com mais ninguém do que disse"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_konrad",
+      "decision": "Quando o herdeiro aparece do nada na frente da carroça, na estrada da passagem, para a caravana, desce e cai de joelhos na lama; diante da ordem selada do rei, conta tudo o que sabe: o Rolf o procurou na feitoria com prata, pagou para comprar o cristal em nome da caravana e subir junto sem perguntas, disse que servia gente que não se diz; ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca. Jura que não sabe para quem o Rolf trabalhava",
+      "uses_knowledge": [
+        "K1441"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "pego na estrada pelo herdeiro; contou tudo e espera a forca",
+        "intentions": [
+          "seguir com a caravana, se o herdeiro deixar",
+          "não voltar a Ars"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Na casa Purplebull, ouve da criada a frase do rei no conselho: o milhão pagou o couro, não o feito. Entende que ninguém comprou o herdeiro, nem o pai dela; decide que hoje à noite vai à Ala do Herdeiro com a harpa, por vontade dela, escolher a música",
+      "uses_knowledge": [
+        "K1442"
+      ],
+      "initiative": true,
+      "motive": [
+        "G3"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ninguém compra o herdeiro, nem o pai; ela vai por ela, com a harpa",
+        "intentions": [
+          "ir à Ala do Herdeiro hoje à noite com a harpa e escolher a música",
+          "não contar à mãe o que foi a noite"
+        ]
+      },
+      "perceived": [
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Vê o príncipe entrar na ala e se sentar com os olhos longe; tranca a porta da sala, traz vinho, senta no braço da poltrona sem pedir licença e abre mais um botão da gola, perto do rosto dele, e diz baixinho que a ala está em ordem e ela não",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o príncipe voltou do conselho e está longe, de olhos parados; ela o quer de volta para ela",
+        "intentions": [
+          "ficar com ele na sala enquanto ele pensa",
+          "a porta do quarto trancada outra noite"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c2"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "set",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "o herdeiro garantiu o lugar dela nas Companhias (T000229)"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000229",
+        "change": 1,
+        "from": "neutral",
+        "attitude": "friendly",
+        "why": "falou com medo e ele garantiu o lugar dela, diante do chanceler e do feitor"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "npc:npc_marta",
+      "op": "set",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_don].attitude",
+      "value": "friendly",
+      "reason": "o herdeiro garantiu o lugar dela (T000229)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_konrad.json",
+      "path": "location",
+      "value": "loc_cordilheira_dragao_vermelho",
+      "reason": "a caravana dele está na estrada da passagem (T000229)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "oráculo T000229 (incerto, d100 54, NÃO, mas): o Rolf não saiu vivo da trilha dos pastores"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rolf.json",
+      "path": "location",
+      "value": "loc_cordilheira_dragao_vermelho",
+      "reason": "o que sobrou dele está na trilha dos pastores (T000229)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_bilhete_rolf",
+        "name": "Bilhete meio queimado da bolsa do Rolf: O resto, na lua nova, nos banhos do Portão Velho. Queime isto.",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "o clone achou na bolsa do Rolf (T000229)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0043",
+        "day": 162013,
+        "description": "A Cordelia Purplebull chega à Ala do Herdeiro com a harpa, por vontade dela, para escolher a música para o Don",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_cordelia_purplebull",
+            "pc_don"
+          ],
+          "importance": 5
+        },
+        "at": "noite"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "No fim do verão de K449, o Rolf, mago de aluguel, o procurou na feitoria das Companhias em Ars com uma bolsa de prata: pagou para ele comprar um cristal-isca de dragão em nome da caravana e para subir junto até a última parada antes do topo, sem perguntas; disse que servia a gente que não se diz",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "konrad_rolf"
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Sabia para que serve cristal-isca de dragão; quando o Dragão Vermelho ancião desceu à passagem e a fechou no outono, entendeu o que tinha carregado, e calou; fugiu de Ars na madrugada do dia 12 com medo da forca quando a passagem virou da Coroa com os livros abertos ao rei",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "konrad_medo"
+    },
+    {
+      "holder": "npc_cordelia_purplebull",
+      "item": {
+        "belief": "A criada dela ouviu na copa que, no conselho, o rei disse que o milhão pagou o couro do King Dragon, não o feito do herdeiro",
+        "about": [],
+        "source": "told",
+        "confidence": "high",
+        "via": "fora:a criada da Cordelia",
+        "event": "E000329"
+      },
+      "label": "cord_milhao"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O mestre Konrad sabe para quem o Rolf trabalhava, quem pagou a prata e o cristal? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Rolf saiu vivo da trilha dos pastores depois de levar o cristal-isca ao Dragão Vermelho ancião? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Num marco de légua da estrada da passagem da Cordilheira, abaixo da última parada, pende um enforcado de corda velha com uma tábua no peito: ladrão de estrada",
+      "about": [
+        "loc_cordilheira_dragao_vermelho"
+      ],
+      "tags": [
+        "crime"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Na trilha dos pastores acima da última parada antes do topo da passagem, num curral de pedra de pastor, estão os ossos do Rolf, queimados até o branco por fogo de dragão, debaixo da neve do inverno; ao lado, a caixa de madeira aberta e vazia, com o fecho de ferro derretido. Os ossos estão virados para a descida e o cajado partido em dois: ele largou o cristal e correu, e o fogo o pegou de cima",
+      "about": [
+        "npc_rolf"
+      ],
+      "tags": [
+        "thread_dragao",
+        "rolf"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Na bolsa de couro do Rolf, meio queimada, há um bilhete dobrado sem assinatura, em letra caprichada, num papel grosso e liso de casa grande, sem marca de água: O resto, na lua nova, nos banhos do Portão Velho. Queime isto.",
+      "about": [
+        "npc_rolf"
+      ],
+      "tags": [
+        "thread_dragao",
+        "rolf",
+        "portao_velho"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na chancelaria, o Don diz à Marta que está tranquilo e que ninguém vai tirá-la de lugar nenhum, diante do Darius e do feitor das Companhias; ela agradece",
+      "witnesses": [
+        "npc_darius_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_marta"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 4
+    },
+    {
+      "type": "discovery",
+      "summary": "Na estrada da passagem da Cordilheira, o clone do Don aparece diante da caravana do Konrad com a ordem selada do rei; o Konrad cai de joelhos e conta que o Rolf o procurou na feitoria de Ars com prata, pagou para comprar o cristal-isca em nome da caravana e subir junto sem perguntas, dizendo que servia gente que não se diz; que ele sabia para que servia o cristal, calou quando o dragão fechou a passagem e fugiu no dia 12 com medo da forca; e que não sabe para quem o Rolf trabalhava. O Sábio confirma: sem mentira",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_konrad"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "importance": 8
+    },
+    {
+      "type": "discovery",
+      "summary": "Na trilha dos pastores acima da última parada, o clone do Don acha, debaixo da neve, num curral de pedra, os ossos do Rolf queimados por fogo de dragão, virados para a descida, o cajado partido e a caixa do cristal aberta e vazia, de fecho derretido; na bolsa dele, meio queimada, um bilhete sem assinatura em papel de casa grande sem marca: o resto, na lua nova, nos banhos do Portão Velho; queime isto",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_cordilheira_dragao_vermelho",
+      "importance": 8
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "Na casa Purplebull, a Cordelia ouve da criada que no conselho o rei disse que o milhão pagou o couro do King Dragon, não o feito, e decide ir hoje à noite à Ala do Herdeiro com a harpa, por vontade dela",
+      "witnesses": [],
+      "actors": [
+        "npc_cordelia_purplebull"
+      ],
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "R3 do dragão: o Rolf morreu na trilha dos pastores pelo fogo do dragão que ele chamou; o Konrad não sabe o patrão. O caminho agora é o bilhete da bolsa do Rolf, em papel de casa grande sem marca: o resto do pagamento, na lua nova, nos banhos do Portão Velho (onde ficava a capela do padre Otto)",
+        "importance": 8
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila"
+    ],
+    "location": "loc_ala_herdeiro",
+    "situation": "Na sala da Ala do Herdeiro, de tarde, o Don sentado na poltrona com a Mila no braço dela, de vinho e gola aberta; o clone na Cordilheira, entre a caravana do Konrad e os ossos do Rolf, com o bilhete dos banhos do Portão Velho; a Cordelia vem à noite com a harpa"
+  },
+  "menu": {
+    "options": [
+      "Mandar o clone a Ars, aos banhos do Portão Velho, saber quem cuida da casa e quem aparece lá em noite de lua nova.",
+      "Mandar o clone trazer o Konrad a Ars, vivo, para responder ao rei pelo cristal que carregou.",
+      "Levar ao rei, ainda hoje, o bilhete do Rolf e o papel de casa grande.",
+      "Deixar o clone esperar na Cordilheira, pôr a taça de lado e responder à Mila."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Está tranquilo, Marta. — O príncipe nem olha para o feitor quando fala. — Ninguém vai tirar você de lugar nenhum.\n\nA tropeira solta o ar de uma vez, como quem larga um fardo do ombro, e ri curto, de nervoso, com a mão boa no peito.\n\n— Deus lhe pague, senhor. Alteza. — Ela se embaralha e desiste. — Deus lhe pague.\n\n🤝 Marta: conhecido → afinidade\n\nO feitor faz que sim com a cabeça, depressa, e amassa o chapéu outra vez.\n\n---\n\nA sala da Ala do Herdeiro está fresca e quieta, de cortinas meio fechadas contra o sol da tarde. O príncipe atravessa o tapete, se senta na poltrona de espaldar alto junto à lareira apagada e estende as pernas.\n\n— *Body Double* — diz, baixo, quase para si.\n\n✨ invocação (imperial na ficha) · em silêncio · tamanho narrado: avançado\n\nDo corpo dele sai outro corpo, como um reflexo que ganha peso ao sair da água: o mesmo rosto, a mesma roupa, os mesmos olhos dourados, de pé ao lado da poltrona. O segundo Don não respira mais fundo nem pisca diferente. Por dentro dele, em paralelo, o Sábio já está trabalhando.\n\nO príncipe tira do gibão a ordem selada do rei e a estende sem se levantar. O outro a pega e a guarda.\n\n— *Spatial Motion.*\n\n✨ herança (deus na ficha) · em silêncio · tamanho narrado: avançado\n💧 mana 5710 → 5670\n\nE o clone não está mais na sala.\n\nO príncipe fica com a cabeça encostada no espaldar, de olhos abertos e parados no teto.\n\nA chave gira na porta da sala. É a Mila: ela entra sem bater, tranca por dentro e traz uma jarra de vinho e uma taça numa bandeja, no uniforme de lã negra ajustado de propósito, a trança longa nas costas. Põe a bandeja na mesinha ao lado dele e não se afasta. Senta no braço da poltrona sem pedir licença, tão perto que o quadril dela encosta no ombro dele, serve o vinho e põe a taça na mão dele.\n\nDepois, sem pressa, abre mais um botão da gola branca, e mais um, perto do rosto dele. A lã negra se afasta sobre a pele clara, e os seios dela, pesados e altos, ficam quase inteiros à mostra na fresta aberta, subindo com a respiração.\n\n— A ala está em ordem, Alteza — diz baixinho, meio tom abaixo, os olhos verde-escuros sem piscar nele. — Eu não.\n\n---\n\nNa Cordilheira, o vento do alto da passagem corta como faca e cheira a neve velha. O clone aparece em pé na pedra onde o Dragão Vermelho caiu no outono, olha uma vez para a estrada que desce em curvas para Asura e já a está descendo, rápido demais para quem visse.\n\nNum marco de légua, abaixo da última parada, um enforcado de corda velha balança com uma tábua no peito: ladrão de estrada. Os corvos já levaram os olhos.\n\nDuas curvas abaixo, a caravana sobe a passo de mula: seis carroças cobertas de lona, os tropeiros a pé ao lado, as rodas afundando na lama da neve derretida. O clone aparece no meio da estrada, na frente da primeira carroça.\n\nAs mulas empacam. Na boleia, um homem de uns quarenta e quatro anos e 1,76 m, atarracado e largo de ombros, de barba castanha cheia com dois fios brancos no queixo, rosto queimado de estrada e as maçãs do rosto rachadas de vermelho pelo vento frio, larga as rédeas. A mão direita que solta a corda não tem a ponta do dedo mínimo. Ele conhece aquele rosto; Ars inteira conhece.\n\nO mestre Konrad desce da boleia e cai de joelhos na lama.\n\nO clone mostra a ordem selada do rei. Não precisa dizer mais nada.\n\n🔮 O mestre Konrad sabe para quem o Rolf trabalhava, quem pagou a prata e o cristal? → incerto (50%) · d100 = 62 → NÃO\n\n— Foi o Rolf, Alteza, foi ele que me procurou. — A voz grossa racha. — No fim do verão, na feitoria, com uma bolsa de prata. Pagou para eu comprar o cristal em nome da caravana e para subir junto até a última parada. Sem perguntas. Disse que servia gente que não se diz.\n\nEle aperta a lama com as duas mãos.\n\n— Eu sabia para que serve um cristal desses. Quando o dragão desceu e fechou a passagem, eu entendi o que tinha carregado, e calei. E quando a passagem virou da Coroa, com os livros abertos para o rei, eu fugi. — Ele levanta o rosto. — Por Deus, Alteza, eu não sei de quem ele era. Nunca soube. Só sei da prata.\n\n🧠 Confirmado. Sem mentira, e medo de forca. O patrão do Rolf não está nele.\n\n---\n\nA trilha dos pastores sobe de lado, acima da última parada, estreita entre as pedras. A neve do inverno ainda está ali, suja e dura. O clone sobe por ela sem procurar: lê a encosta inteira de uma vez.\n\n🔮 O Rolf saiu vivo da trilha dos pastores depois de levar o cristal-isca ao Dragão Vermelho ancião? → incerto (50%) · d100 = 54 → NÃO, mas\n\n🎲 INT: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 15 · escala (3 faixas acima)\n⚙️ Investigação → INT 32 (mod +11) · CD 15, ameaça C: achar o que sobrou do Rolf e da caixa debaixo de um inverno de neve, seis meses depois · escala: a cena inteira lida, não só o achado\n\nNum curral de pedra de pastor, de muro baixo, a neve cobre um monte que não é pedra. Debaixo dela estão os ossos de um homem de 1,72 m, queimados até o branco, deitados de bruços com a cabeça virada para a descida. Ao lado deles, um cajado partido em dois. Três passos atrás, uma caixa de madeira aberta e vazia, com o fecho de ferro derretido e escorrido.\n\nO clone vê a noite inteira naquele chão. O Rolf abriu a caixa, largou o cristal na pedra e correu. O fogo veio de cima e o pegou no muro do curral. O dragão engoliu a isca e ficou na passagem.\n\nA bolsa de couro do morto está meio queimada, presa ainda ao osso do quadril pela fivela. Dentro, dobrado em quatro, um bilhete sem assinatura, em letra caprichada:\n\n*O resto, na lua nova, nos banhos do Portão Velho. Queime isto.*\n\nO papel é grosso e liso, de casa grande, sem marca de água. O Rolf não o queimou.\n\n---\n\nNa poltrona, com a taça intacta na mão e a Mila no braço dela, o príncipe recebe tudo de uma vez.\n\n🧠 Relatório:\nO Konrad está na estrada da passagem, de joelhos; contou tudo e não sabe o patrão.\nO Rolf morreu na trilha, queimado pelo dragão que chamou.\nO bilhete dele marca o resto do pagamento na lua nova, nos banhos do Portão Velho, em papel de casa grande sem marca.\nO Portão Velho é onde ficava a capela do padre Otto.\n\nA Mila não sabe de nada disso. Só vê os olhos dele voltarem do teto, e se inclina mais um pouco.\n\n1. Mandar o clone a Ars, aos banhos do Portão Velho, saber quem cuida da casa e quem aparece lá em noite de lua nova.\n2. Mandar o clone trazer o Konrad a Ars, vivo, para responder ao rei pelo cristal que carregou.\n3. Levar ao rei, ainda hoje, o bilhete do Rolf e o papel de casa grande.\n4. Deixar o clone esperar na Cordilheira, pôr a taça de lado e responder à Mila.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "invocacao",
+      "spell_rank": "avancado",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5710,
+      "mana_after": 5670,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "um segundo Don, inteiro, que sai de dentro dele como reflexo que ganha peso, com metade da força e o Sábio correndo nele em paralelo",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Corpo Duplicado",
+      "nome": "Body Double",
+      "id": "c1"
+    },
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5710,
+      "mana_after": 5670,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "o clone some do quarto e aparece no alto da passagem da Cordilheira, onde o Dragão Vermelho caiu",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Movimento Espacial",
+      "nome": "Spatial Motion",
+      "id": "c2"
+    }
+  ],
+  "content_participants": [
+    "npc_mila"
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 223,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 885,
+    "label": "K450 Primavera 14, 14:45"
+  },
+  "assigned": {
+    "events": [
+      "E000382",
+      "E000383",
+      "E000384",
+      "E000385"
+    ],
+    "knowledge": [
+      "K1426",
+      "K1427",
+      "K1428",
+      "K1429",
+      "K1430",
+      "K1431",
+      "K1432",
+      "K1433",
+      "K1434",
+      "K1435",
+      "K1436",
+      "K1437",
+      "K1438",
+      "K1439",
+      "K1440",
+      "K1441",
+      "K1442"
+    ],
+    "facts": [
+      "F0098",
+      "F0099",
+      "F0100",
+      "F0101",
+      "F0102"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0016"
+    ]
+  },
+  "applied_at": "2026-11-18T17:07:50+00:00",
+  "seal": "db9063e1e44e5c5fa12914f36bb38e64829c3101d50b07d9ee56d5a9e1027578"
+}

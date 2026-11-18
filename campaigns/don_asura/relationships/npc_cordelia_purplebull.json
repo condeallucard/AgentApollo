@@ -52,6 +52,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "ele pediu a harpa, ouviu, e ela escolheu ficar a noite (T000153): a primeira coisa que ela quis sem o pai"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: soube que o milhão pagou o couro e não o feito; vem por ela à noite, com a harpa"
         }
       ]
     }

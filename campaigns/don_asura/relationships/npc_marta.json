@@ -1,0 +1,33 @@
+{
+  "from": "npc_marta",
+  "edges": [
+    {
+      "to": "npc_konrad",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o mestre pague o que deve do outono e a leve de novo quando o braço sarar",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "Que o herdeiro não a faça perder o lugar nas Companhias por ter falado",
+      "wound": "",
+      "last_scene": "T000228",
+      "history": [
+        {
+          "turn": "T000229",
+          "change": 1,
+          "from": "neutral",
+          "attitude": "friendly",
+          "why": "falou com medo e ele garantiu o lugar dela, diante do chanceler e do feitor"
+        }
+      ]
+    }
+  ]
+}

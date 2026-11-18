@@ -1,0 +1,449 @@
+{
+  "turn": "T000227",
+  "session": "S0004",
+  "base_revision": 220,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 675
+  },
+  "player_input": "Mande chamar, Darius. Quero aqui, ainda hoje, quem subiu com o Konrad no outono. Depois ir ao gabinete do rei com a linha do livro e os fragmentos, como ele pediu depois do conselho.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda o Darius chamar ainda hoje a gente das Companhias que subiu com o Konrad no outono; a escala da leitura do T000226 entrega as cabeças da caravana: o Rolf, mago de aluguel, subiu e não desceu; depois o Don leva ao rei, no gabinete, a cópia das linhas e os fragmentos"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Os livros de carga do outono lançam, por nome, alguém que subiu a passagem com a caravana do Konrad e não desceu com ela?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "o livro lança a carga e a taxa da passagem; se lança as cabeças da caravana é costume que o estado não diz (provável), e que o homem do cristal subiu junto com a caravana também não está dito (provável): as duas juntas, incerto",
+      "roll": 7,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000124",
+      "thread": "thread_dragao",
+      "serves": "R3"
+    }
+  ],
+  "resolution": "A escala da leitura do T000226 (INT 32 contra tarefa D, 4 faixas acima = escala: muda a categoria), que a narração daquele turno entregou só como sobra (a ausência na volta), sai inteira aqui: dos quatro volumes, o Don tem também as cabeças da caravana. Oráculo (incerto, d100 7, SIM excepcional): o livro lança por nome quem subiu e não desceu, e mais, no escopo: entrou em Ars no dia do cristal e a taxa da cabeça dele foi paga à parte, em prata. O Darius chama as Companhias para a tarde. O rei dá ao filho a caça e a ordem selada e pergunta quem ganhou com a passagem fechada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Manda um escrivão às Companhias, agora, chamar à chancelaria ainda esta tarde a gente que subiu com o Konrad no outono; ouve o nome do Rolf e da prata paga à parte e não reconhece nenhum dos dois; manda o escrivão copiar as linhas numa folha com o selo da chancelaria para o herdeiro levar ao rei",
+      "uses_knowledge": [
+        "K1403"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a linha leva a um mago de aluguel e a uma prata paga à parte, longe da casa dele; quer a gente das Companhias na sala antes do sino da tarde",
+        "intentions": [
+          "receber na chancelaria, esta tarde, a gente das Companhias que subiu com o Konrad, e mandar avisar o herdeiro",
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Vai com o primo até a porta do gabinete e fica de guarda do lado de fora, de mão no punho, sem pedir para entrar",
+      "uses_knowledge": [
+        "K1399"
+      ],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "primeiro cavaleiro de guarda na porta do rei; o nome do mago na cabeça",
+        "intentions": [
+          "guardar a porta do gabinete enquanto o primo fala com o rei",
+          "contar à guarda Bluewolf e escrever ao pai"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho sem interromper: as lascas do estômago do dragão da passagem, a linha do Konrad, o Rolf que subiu e não desceu, a prata paga à parte. Pega uma lasca, gira na luz e a põe de volta. Diz que a passagem é palavra do herdeiro desde o conselho do dia 11, então quem a fechou é dele para achar; escreve e sela uma ordem do rei para que as Companhias abram ao herdeiro as casas, os livros e a gente; e faz uma pergunta só: quem ganhou com a passagem fechada. Espera em silêncio",
+      "uses_knowledge": [
+        "K1385"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o dragão que fechou a passagem foi chamado; deu ao filho a caça e a ordem selada, e espera a resposta dele",
+        "intentions": [
+          "ouvir do filho quem ganhou com a passagem fechada",
+          "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto",
+          "ver o filho achar o Rolf pela lei da Coroa, não pela mão"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_rolf.json",
+      "value": {
+        "id": "npc_rolf",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Rolf",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 419,
+            "season": "verao",
+            "day": 4
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o mago de aluguel",
+            "Rolf, mago de aluguel"
+          ],
+          "appearance": "Trinta anos, rosto estreito e pálido de quem passa pouco tempo ao sol, cabelo louro-palha comprido preso atrás, olhos azul-claros fundos e olheiras escuras",
+          "build": "1,72 m, magro e de ombros caídos, dedos longos com as unhas roídas",
+          "marks": [
+            "uma queimadura de mana lisa e rosada, de 3 cm, no dorso da mão esquerda, entre o polegar e o indicador, de um feitiço que voltou",
+            "cheira a giz de círculo e a fumo de vela de sebo"
+          ],
+          "outfit": "capa de viagem cinza-escura com capuz, túnica de lã azul desbotada até o joelho, cinto com bolsas de pano de componentes, botas de cano baixo gastas",
+          "personality": "Mago de aluguel de Ars; o resto se sabe quando alguém o achar",
+          "voice": "Baixa e rápida, de quem não gosta de ser lembrado",
+          "background": "Mago de aluguel de Ars; subiu a passagem da Cordilheira com a caravana do mestre Konrad no outono de K449, entrou na caravana em Ars no dia em que o cristal-isca foi carregado, e não desceu com ela",
+          "wants": "",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "quem pergunta pelo outono",
+            "admira": "quem paga em prata e não pede recibo"
+          },
+          "unique": "é o homem que subiu com o cristal e não desceu",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": null,
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o nome que os livros de carga do outono lançam: subiu a passagem com a caravana do Konrad e não desceu (oráculo do T000227, SIM excepcional)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0042",
+        "day": 162013,
+        "description": "A gente das Companhias de Comércio que subiu a passagem com o mestre Konrad no outono chega à chancelaria da Coroa, chamada pelo Darius a pedido do herdeiro",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_darius_purplebull",
+            "pc_don"
+          ],
+          "importance": 6
+        },
+        "at": "tarde",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_ordem_rei_companhias",
+        "name": "Ordem selada do rei às Companhias de Comércio: abrir ao herdeiro as casas, os livros e a gente",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "o rei escreve e sela a ordem no gabinete (T000227)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_copia_livro_carga",
+        "name": "Folha com o selo da chancelaria: as linhas do cristal-isca e das cabeças da caravana do Konrad, outono de K449",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "o escrivão copia as linhas a mando do Darius (T000227)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_rolf.json",
+      "value": {
+        "from": "npc_rolf",
+        "edges": [
+          {
+            "to": "npc_konrad",
+            "bond": 0,
+            "attitude": "neutral",
+            "romance": false,
+            "wants": "Lugar na caravana até a passagem, sem perguntas sobre a carga",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      },
+      "reason": "subiu com a caravana do Konrad no outono (T000227)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_rolf",
+        "bond": 0,
+        "attitude": "hostile",
+        "romance": false,
+        "wants": "Que o filho o ache pela lei da Coroa e o traga vivo",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "o rei soube do Rolf pelo filho (T000227)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges",
+      "value": {
+        "to": "npc_konrad",
+        "bond": 0,
+        "attitude": "neutral",
+        "romance": false,
+        "wants": "Que a linha do Konrad fique com as Companhias e longe da casa dele",
+        "wound": "",
+        "last_scene": null,
+        "history": []
+      },
+      "reason": "a caravana do Konrad passou pela chancelaria dele (T000227)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Os livros de carga do outono lançam, por nome, alguém que subiu a passagem com a caravana do Konrad e não desceu com ela? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Nos livros de carga do outono de K449, a caravana do mestre Konrad subiu a passagem da Cordilheira com catorze cabeças e desceu com treze. A que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana em Ars no mesmo dia em que o cristal-isca foi carregado; a taxa da passagem da cabeça dele não saiu da conta da caravana: foi paga à parte, em prata",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "rolf"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Na escada de serviço entre a chancelaria e a ala do rei, a copa sabe que a chave da despensa vem pela porta do mordomo, e de que jeito se paga por ela",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria, o Don manda o Darius chamar ainda hoje a gente das Companhias que subiu com o Konrad no outono, e aponta nos livros, sem reler, as cabeças da caravana: subiu com catorze e desceu com treze; a que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana no dia em que o cristal foi carregado, com a taxa da passagem paga à parte, em prata. O Darius manda o escrivão às Companhias e outro copiar as linhas numa folha com o selo da chancelaria",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don conta ao rei de onde vêm as lascas, do estômago do Dragão Vermelho da passagem, e mostra a folha da chancelaria: o cristal-isca comprado pelo Konrad, das Companhias, que subiu e não desceu, e o Rolf, mago de aluguel, que subiu com ele e não desceu, com a passagem paga à parte em prata. O rei diz que a passagem é palavra do herdeiro desde o dia 11, então quem a fechou é dele para achar; sela uma ordem para que as Companhias abram ao herdeiro as casas, os livros e a gente; e pergunta quem ganhou com a passagem fechada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "R3 do dragão em aberto: o Rolf, mago de aluguel de Ars, subiu a passagem com a caravana do Konrad no dia em que o cristal foi carregado e não desceu; a passagem dele foi paga à parte, em prata. O rei deu ao Don a caça e uma ordem selada para as Companhias abrirem casas, livros e gente",
+        "importance": 8
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric"
+    ],
+    "situation": "No gabinete do rei, a sós, com as lascas e a folha da chancelaria na mesa e a ordem selada às Companhias; o rei perguntou quem ganhou com a passagem fechada e espera; o Erik de guarda na porta; a gente das Companhias chega à chancelaria à tarde"
+  },
+  "menu": {
+    "options": [
+      "— Quem queria o herdeiro longe de Ars, pai. Ou morto na estrada da montanha.",
+      "Responder ao rei com o que os livros mostram e nada mais: as Companhias e a Coroa perderam; quem ganhou ainda não está no papel.",
+      "Voltar à chancelaria e esperar ali, à tarde, a gente das Companhias que subiu com o Konrad.",
+      "Sair do palácio com o Erik e a ordem selada, às casas das Companhias em Ars, atrás de quem conhece o Rolf."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, meio-dia · 📅 A gente das Companhias de Comércio que subiu a passagem com o mestre Konrad no outono chega à chancelaria da Coroa, chamada pelo Darius a pedido do herdeiro (hoje, tarde) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Mande chamar, Darius. — O príncipe ainda tem o dedo na linha. — Quero aqui, ainda hoje, quem subiu com o Konrad no outono.\n\n— Hoje, Alteza. — O Darius estala os dedos cheios de anéis, e um dos escrivães já está pegando a capa no gancho. — Às Companhias, rapaz. Toda a gente da rota do outono, aqui, antes do sino da tarde.\n\nO escrivão sai quase correndo. O príncipe tira o dedo do terceiro volume e não abre mais nenhum.\n\nEle não precisa. Os quatro livros entraram inteiros na cabeça dele naquela única passada de folhas: cada coluna, cada caravana, cada taxa. Não só a carga. As cabeças também.\n\n⚙️ escala da leitura (INT 32 contra tarefa D, 4 faixas acima): muda a categoria, da carga da caravana para a gente dela\n\n🔮 Os livros de carga do outono lançam, por nome, alguém que subiu a passagem com a caravana do Konrad e não desceu com ela? → incerto (50%) · d100 = 7 → SIM (excepcional)\n\n— Terceiro volume, a folha depois da do cristal, coluna da passagem. — Ele fala sem olhar para os livros, no tom de quem lê uma lista de compras. — A caravana do Konrad subiu com catorze cabeças. No quarto volume, na volta, desceu com treze.\n\nO Darius abre o terceiro livro na folha seguinte, desce o dedo gordo pela coluna e para. Abre o quarto. Conta, movendo os lábios. A cor some devagar do rosto redondo dele.\n\n— A que falta é o Rolf — continua o príncipe. — Humano, mago de aluguel, de Ars. Entrou na caravana em Ars no mesmo dia em que o cristal foi carregado. E a taxa da passagem da cabeça dele não saiu da conta da caravana, como a dos outros treze. Foi paga à parte. Em prata.\n\nO escrivão que ficou na sala tira a pena de trás da orelha e não a molha na tinta. O Darius fecha os dois livros com cuidado, como quem fecha uma porta atrás de si.\n\n— Vejamos… — Ele engole. — Não conheço nenhum Rolf, Alteza. E prata à parte, na passagem, não é coisa que a chancelaria pergunte. — Ele se vira para o escrivão. — Copie as linhas. As duas, as do cristal e as das cabeças, numa folha só, com o selo. O herdeiro leva ao rei.\n\nO escrivão copia em silêncio, e a areia que ele joga sobre a tinta escorre para o chão. O Darius aperta o selo da chancelaria na cera e entrega a folha com as duas mãos.\n\nO Erik, na estante da porta, está com a mão fechada no punho da espada.\n\n— Um mago — diz baixo, para o primo, e pela primeira vez no dia não fala alto demais.\n\n---\n\nA escada de serviço que sobe da chancelaria para a ala do rei é estreita e cheira a pão. No patamar, uma criada de copa sai da porta do mordomo ajeitando o laço do corpete, de rosto baixo, com uma chave de despensa nova presa no cinto, e se encosta na parede para o herdeiro passar.\n\nO guarda da porta do gabinete abre sem perguntar. O Erik para do lado de fora, de costas para a porta, de mão no punho.\n\nO Rei Aldric está sentado à mesa larga, com a janela atrás dele, no gibão de veludo azul-escuro bordado de prata, sem a coroa. A pena está deitada. Ele não diz nada, só aponta com os olhos a mesa vazia na frente dele.\n\nO príncipe põe as três lascas na madeira, ao lado da folha da chancelaria, e conta. Que vieram do estômago do Dragão Vermelho ancião da passagem, que ele guarda inteiro. Que são cristal-isca de dragão, e que o Darius reconheceu. Que o livro de carga do outono tem a linha: comprado pelo Konrad, das Companhias, subiu a passagem e não desceu. E que com ele subiu o Rolf, mago de aluguel, com a passagem paga à parte, em prata, e o Rolf também não desceu.\n\nO rei ouve sem interromper. Quando o filho termina, ele pega uma das lascas entre dois dedos e a gira contra a luz da janela. O vermelho turvo pega o sol e o devolve sujo. Ele a põe de volta, no mesmo lugar, alinhada às outras.\n\n— O dragão não desceu. — Baixo e lento. — Chamaram.\n\nEle puxa uma folha limpa, molha a pena e escreve três linhas sem parar. Pinga a cera, aperta o sinete do anel e empurra a folha pela mesa até o filho.\n\n— A passagem é sua palavra desde o conselho do dia 11. Quem a fechou é seu para achar. — Bate uma vez com o dedo na folha. — As Companhias abrem ao herdeiro as casas, os livros e a gente. Pela lei da Coroa, não pela mão.\n\nEle se recosta. Os olhos âmbar ficam no filho, frios e pesados.\n\n— Uma pergunta só. — Uma pausa. — Quem ganhou com a passagem fechada?\n\nE espera, em silêncio.\n\n1. — Quem queria o herdeiro longe de Ars, pai. Ou morto na estrada da montanha.\n2. Responder ao rei com o que os livros mostram e nada mais: as Companhias e a Coroa perderam; quem ganhou ainda não está no papel.\n3. Voltar à chancelaria e esperar ali, à tarde, a gente das Companhias que subiu com o Konrad.\n4. Sair do palácio com o Erik e a ordem selada, às casas das Companhias em Ars, atrás de quem conhece o Rolf.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [
+      "📅 venceu, com o PC no lugar: A gente das Companhias de Comércio que subiu a passagem com o mestre Konrad no outono chega à chancelaria da Coroa, chamada pelo Darius a pedido do herdeiro — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0042 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 221,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 720,
+    "label": "K450 Primavera 14, 12:00"
+  },
+  "assigned": {
+    "events": [
+      "E000378",
+      "E000379"
+    ],
+    "knowledge": [
+      "K1404",
+      "K1405",
+      "K1406",
+      "K1407",
+      "K1408",
+      "K1409",
+      "K1410",
+      "K1411",
+      "K1412"
+    ],
+    "facts": [
+      "F0092",
+      "F0093",
+      "F0094"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0014"
+    ]
+  },
+  "applied_at": "2026-11-18T15:24:36+00:00",
+  "seal": "c61991308e717d8105fd1c443b50d410c832229699544a301ef6111d73299ac1"
+}

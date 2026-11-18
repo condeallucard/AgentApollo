@@ -219,6 +219,126 @@
       ],
       "created_turn": "T000160",
       "resolved_turn": null
+    },
+    {
+      "id": "M0012",
+      "kind": "decision",
+      "text": "Erik Bluewolf é o primeiro cavaleiro jurado do Don, aceito diante das casas com o Himmelsglocke (T000222)",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000370",
+        "E000371"
+      ],
+      "created_turn": "T000222",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0013",
+      "kind": "mystery",
+      "text": "R2 do dragão: o cristal-isca saiu de Ars na caravana do mestre Konrad, das Companhias, pela rota da passagem, no outono de K449; a taxa foi conferida pela chancelaria; na volta, o cristal não está no livro",
+      "importance": 7,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000376",
+        "E000377"
+      ],
+      "created_turn": "T000226",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0014",
+      "kind": "mystery",
+      "text": "R3 do dragão em aberto: o Rolf, mago de aluguel de Ars, subiu a passagem com a caravana do Konrad no dia em que o cristal foi carregado e não desceu; a passagem dele foi paga à parte, em prata. O rei deu ao Don a caça e uma ordem selada para as Companhias abrirem casas, livros e gente",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000378",
+        "E000379"
+      ],
+      "created_turn": "T000227",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0015",
+      "kind": "mystery",
+      "text": "R3 do dragão: o Rolf subiu a pé com a caixa do cristal, sozinho, pela trilha dos pastores, na última noite antes do topo; o Konrad mandou a tropa esquecer e fugiu de Ars com caravana pela passagem na madrugada do dia 12, na noite seguinte ao conselho que abriu os livros ao rei. A Marta, tropeira, é a testemunha",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000380",
+        "E000381"
+      ],
+      "created_turn": "T000228",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0016",
+      "kind": "mystery",
+      "text": "R3 do dragão: o Rolf morreu na trilha dos pastores pelo fogo do dragão que ele chamou; o Konrad não sabe o patrão. O caminho agora é o bilhete da bolsa do Rolf, em papel de casa grande sem marca: o resto do pagamento, na lua nova, nos banhos do Portão Velho (onde ficava a capela do padre Otto)",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000382",
+        "E000383",
+        "E000384",
+        "E000385"
+      ],
+      "created_turn": "T000229",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0017",
+      "kind": "mystery",
+      "text": "R3 achada: o resto do pagamento do Rolf foi levado aos banhos do Portão Velho pelo Ulf, criado de confiança da casa Redbat, na lua nova depois que a passagem fechou; o Rolf trabalhava para a casa Redbat. Em aberto: quem na casa Redbat mandou o Ulf, e se queria o herdeiro morto ou só a passagem fechada",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000386",
+        "E000387"
+      ],
+      "created_turn": "T000230",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0018",
+      "kind": "mystery",
+      "text": "Q1 do dragão: o livro de contas do cofre do Palacete Redbat lança o adiantado e o resto do serviço da montanha à mão do Ulf, por ordem de Sua Alteza a Consorte, e a bolsa devolvida com a nota não veio; no inverno, prata à mão do Gustav por ordem dela. O livro ficou no cofre; o Don o tem de memória. Falta dizer se ela queria o herdeiro morto ou só a passagem fechada",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000388"
+      ],
+      "created_turn": "T000231",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0019",
+      "kind": "mystery",
+      "text": "Q1 do dragão, quem: a ordem das duas bolsas do Rolf saiu da boca da própria Consorte Cassandra, nos aposentos dela (o Ulf sob Magia Mental, sem lembrar depois). O porquê ela nunca disse ao Ulf. O Don tem a cópia das contas e o depoimento escrito; o livro original segue no cofre do Palacete Redbat",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000389"
+      ],
+      "created_turn": "T000232",
+      "resolved_turn": null
     }
   ]
 }

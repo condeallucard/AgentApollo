@@ -41,6 +41,13 @@
           "from": "cold",
           "attitude": "cold",
           "why": "foi exposto no conselho e o rei sabe dele; o herdeiro não o procurou desde então"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "cold",
+          "attitude": "cold",
+          "why": "fica: não esteve com o herdeiro desde o conselho; o medo é o mesmo"
         }
       ]
     }

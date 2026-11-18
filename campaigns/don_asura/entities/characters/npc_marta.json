@@ -1,0 +1,105 @@
+{
+  "id": "npc_marta",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Marta",
+    "race": "race_humano",
+    "sex": "f",
+    "birth": {
+      "year": 420,
+      "season": "outono",
+      "day": 19
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "a tropeira do Konrad"
+    ],
+    "appearance": "Trinta anos, rosto quadrado e curtido de sol, sardas cor de ferrugem do tamanho de grão de arroz espalhadas pelo nariz e pelas maçãs, cabelo ruivo-escuro cortado curto à faca, olhos verdes miúdos e desconfiados",
+    "build": "1,68 m, larga de ombros e de quadril, braços grossos de puxar mula, seios pequenos apertados sob o colete; o braço esquerdo numa tipoia",
+    "marks": [
+      "uma cicatriz branca de 5 cm atravessando o queixo, do lado esquerdo, do coice de uma mula no primeiro ano de estrada",
+      "amarra o colete de couro com corda de tropa em vez de laço, e dá o nó de carga por hábito, apertado demais"
+    ],
+    "outfit": "colete de couro de carneiro sobre camisa de lã parda, saia-calça de lã grossa até a canela, botas de tropeiro com sola pregada, a tipoia de pano cru amarrada no ombro direito",
+    "personality": "Tropeira das Companhias, de boca suja e mão firme; fala a verdade quando tem medo, porque mentir dá mais trabalho",
+    "voice": "Rouca e direta, de quem grita com mula; diz 'senhor' sem saber o resto do tratamento",
+    "background": "Tropeira da caravana do mestre Konrad na subida do outono de K449; quebrou o braço no inverno e ficou em Ars quando o Konrad saiu de novo, na madrugada do dia 12",
+    "wants": "Voltar à estrada quando o braço sarar, sem perder o lugar nas Companhias",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "gente de casa grande que pergunta pela carga",
+      "admira": "quem paga o tropeiro no dia"
+    },
+    "unique": "viu o mago descer da carroça com a caixa, na última noite antes do topo",
+    "social_category": "comum",
+    "fixed": [],
+    "body": "Pele clara curtida de sol no rosto e nos braços, branca onde a roupa cobre; ventre firme e um pouco cheio; pelos ruivos ralos nos antebraços",
+    "chest": {
+      "shape": "pequenos e altos, firmes, de base estreita, achatados pelo colete apertado",
+      "size": "pequenos para os ombros largos: cada um cabe inteiro na palma de uma mão de homem, uns 10 cm de lado a lado, e o colete de couro os aperta quase sem volume",
+      "areolae": "pequenas, uns 3 cm, castanho-rosadas, um tom mais escuras que a pele branca do peito",
+      "nipples": "curtos, uns 0,5 cm, castanho-rosados; endurecem no frio da estrada contra a lã da camisa; ela não presta atenção neles"
+    },
+    "desire_match": "NÃO",
+    "pc_interest": "segura",
+    "temperament": "exibicionista",
+    "guard": "nenhuma",
+    "desire_line": "Não se cobre por ninguém: troca a camisa no pátio da estalagem na frente da tropa e ri de quem olha; com o braço na tipoia, deixa a camisa aberta até o meio do peito e não fecha, nem diante de casa grande"
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_companhias_asura"
+  ]
+}

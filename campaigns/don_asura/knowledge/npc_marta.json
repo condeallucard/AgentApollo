@@ -1,0 +1,95 @@
+{
+  "holder": "npc_marta",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Na chancelaria, à tarde, o feitor das Companhias diz ao Darius e ao herdeiro que o Konrad saiu de Ars com caravana pela passagem na madrugada do dia 12, mais cedo do que o marcado, e traz só a Marta, tropeira da subida do outono que ficou por causa do braço quebrado. A Marta conta que o Rolf ia na carroça do Konrad em cima de uma caixa de fecho de ferro, pagando em prata à parte; que na última noite antes do topo ele desceu com a caixa e subiu a pé, sozinho, pela trilha dos pastores; que o Konrad mandou seguir sem esperar e esquecer; e pede para não perder o lugar por ter falado",
+      "about": [
+        "pc_don",
+        "npc_marta",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000381",
+      "confidence": "high",
+      "id": "K1421",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na subida do outono de K449, o Rolf, mago de aluguel, ia na carroça do mestre Konrad, sentado em cima de uma caixa de madeira com fecho de ferro que ninguém da tropa podia tocar; pagava em prata ao mestre, à parte",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1423",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na última noite antes do topo da passagem, o Rolf desceu da carroça com a caixa e subiu a pé, sozinho, pela trilha dos pastores; não voltou, e o Konrad mandou a tropa seguir de madrugada sem esperar e esquecer que ele tinha existido",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1424",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "O mestre Konrad saiu de Ars de novo com caravana pela passagem na madrugada do dia 12 da primavera, mais cedo do que as Companhias tinham marcado, e não a levou por causa do braço",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1425",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000228"
+      }
+    },
+    {
+      "belief": "Na chancelaria, o Don diz à Marta que está tranquilo e que ninguém vai tirá-la de lugar nenhum, diante do Darius e do feitor das Companhias; ela agradece",
+      "about": [
+        "pc_don",
+        "npc_marta"
+      ],
+      "source": "witnessed",
+      "event": "E000382",
+      "confidence": "high",
+      "id": "K1431",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000229"
+      }
+    }
+  ]
+}

@@ -1256,6 +1256,504 @@
         "day": 162013,
         "by": "gm"
       }
+    },
+    {
+      "id": "F0085",
+      "statement": "O cristal-isca de dragão é mercadoria que entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0086",
+      "statement": "O cristal-isca de dragão entra em Asura pelos livros de carga das caravanas, conferidos pela chancelaria da Coroa; só as Companhias de Comércio de Asura têm licença da Coroa para trazê-lo, e cada peça é lançada no livro com o nome de quem comprou",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "chancelaria"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000223",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0087",
+      "statement": "A chancelaria da Coroa fica no Palácio de Prata, no andar de baixo da galeria do conselho: uma sala comprida de estantes com os livros de carga, as contas da Coroa e os escrivães do Darius",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "chancelaria"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0088",
+      "statement": "Na porta da chancelaria da Coroa, o porteiro não deixa carregador mestiço de demônio passar da soleira: a carga fica no degrau, e quem a leva para dentro é um escrivão",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0089",
+      "statement": "Os escrivães da chancelaria da Coroa são homens que trabalham por dívida com a casa Purplebull: pagam com o trabalho de pena e não saem da sala antes do sino da tarde",
+      "about": [
+        "npc_darius_purplebull"
+      ],
+      "tags": [
+        "chancelaria",
+        "divida"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0090",
+      "statement": "No livro de carga do outono de K449, conferido pela chancelaria da Coroa, há uma linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias de Comércio de Asura, para a carga da caravana dele, que saiu de Ars pela rota da passagem da Cordilheira; a taxa foi paga e conferida com o selo da chancelaria. No livro da volta da mesma caravana, o cristal não aparece: não foi vendido, nem devolvido, nem declarado",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "chancelaria"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0091",
+      "statement": "Há na chancelaria da Coroa, hoje, alguém cujo desejo tem preço à vista (favor de cama trocado por cargo, vaga ou dívida)? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000226",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0092",
+      "statement": "Os livros de carga do outono lançam, por nome, alguém que subiu a passagem com a caravana do Konrad e não desceu com ela? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000227",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0093",
+      "statement": "Nos livros de carga do outono de K449, a caravana do mestre Konrad subiu a passagem da Cordilheira com catorze cabeças e desceu com treze. A que falta é o Rolf, mago de aluguel de Ars, que entrou na caravana em Ars no mesmo dia em que o cristal-isca foi carregado; a taxa da passagem da cabeça dele não saiu da conta da caravana: foi paga à parte, em prata",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "rolf"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000227",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0094",
+      "statement": "Na escada de serviço entre a chancelaria e a ala do rei, a copa sabe que a chave da despensa vem pela porta do mordomo, e de que jeito se paga por ela",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000227",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0095",
+      "statement": "O mestre Konrad está em Ars hoje, e não na estrada com uma caravana? → NÃO (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000228",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0096",
+      "statement": "O mestre Konrad saiu de Ars na madrugada do dia 12 da primavera de K450 com uma caravana das Companhias pela passagem da Cordilheira, na noite seguinte ao conselho que deu a passagem à Coroa com os livros abertos ao rei, e três dias antes da data que as Companhias tinham marcado para a primeira subida da estação",
+      "about": [
+        "npc_konrad"
+      ],
+      "tags": [
+        "konrad",
+        "companhias",
+        "thread_dragao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000228",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0097",
+      "statement": "As Companhias de Comércio de Asura usam escravo de coleira de ferro com o brasão delas para carregar papel e carga; na chancelaria, o rapaz fica de pé no canto e ninguém lhe diz para sentar",
+      "about": [
+        "fac_companhias_asura"
+      ],
+      "tags": [
+        "slavery"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000228",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0098",
+      "statement": "O mestre Konrad sabe para quem o Rolf trabalhava, quem pagou a prata e o cristal? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0099",
+      "statement": "O Rolf saiu vivo da trilha dos pastores depois de levar o cristal-isca ao Dragão Vermelho ancião? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0100",
+      "statement": "Num marco de légua da estrada da passagem da Cordilheira, abaixo da última parada, pende um enforcado de corda velha com uma tábua no peito: ladrão de estrada",
+      "about": [
+        "loc_cordilheira_dragao_vermelho"
+      ],
+      "tags": [
+        "crime"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0101",
+      "statement": "Na trilha dos pastores acima da última parada antes do topo da passagem, num curral de pedra de pastor, estão os ossos do Rolf, queimados até o branco por fogo de dragão, debaixo da neve do inverno; ao lado, a caixa de madeira aberta e vazia, com o fecho de ferro derretido. Os ossos estão virados para a descida e o cajado partido em dois: ele largou o cristal e correu, e o fogo o pegou de cima",
+      "about": [
+        "npc_rolf"
+      ],
+      "tags": [
+        "thread_dragao",
+        "rolf"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0102",
+      "statement": "Na bolsa de couro do Rolf, meio queimada, há um bilhete dobrado sem assinatura, em letra caprichada, num papel grosso e liso de casa grande, sem marca de água: O resto, na lua nova, nos banhos do Portão Velho. Queime isto.",
+      "about": [
+        "npc_rolf"
+      ],
+      "tags": [
+        "thread_dragao",
+        "rolf",
+        "portao_velho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000229",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0103",
+      "statement": "Quem cuida dos banhos do Portão Velho lembra de quem esperou ali, na lua nova depois que a passagem fechou no outono, alguém que não veio? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0104",
+      "statement": "Nas noites de lua nova, a sala dos fundos dos banhos do Portão Velho é alugada sempre pela mesma gente? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0105",
+      "statement": "O banhista do Portão Velho sabe de que casa era quem esperou ali na lua nova do outono? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0106",
+      "statement": "O mestre Konrad está preso nas celas da Coroa no Palácio de Prata, vivo e calado, por ordem do rei, até o herdeiro trazer quem mandou chamar o dragão; o bilhete do Rolf está na gaveta do sinete, com as três folhas",
+      "about": [
+        "npc_konrad"
+      ],
+      "tags": [
+        "konrad",
+        "thread_dragao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000230",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0107",
+      "statement": "O Ulf está hoje em Ars, numa casa da Redbat fora do palácio? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0108",
+      "statement": "As contas da casa Redbat no palacete de Ars lançam a prata que foi para o serviço do Rolf no outono? → SIM (excepcional)",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0109",
+      "statement": "O Palacete Redbat, casa da Redbat em Ars, fica na rua alta que sobe para o Palácio de Prata; o Ulf, criado de confiança da casa, está lá hoje",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "ulf"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0110",
+      "statement": "Quem mandou o Ulf pagar o Rolf foi a Consorte Cassandra Redbat, chefe da casa; o cristal na passagem era para matar o herdeiro na estrada da volta, antes da coroação",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0111",
+      "statement": "Na cozinha do Palacete Redbat, a ajudante meio-fera come de pé, à parte da mesa da criadagem, e ninguém lhe abre lugar no banco",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0112",
+      "statement": "No livro de contas do cofre do Palacete Redbat, na letra do mordomo, há três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte: no fim do verão de K449, prata à mão do Ulf para o Rolf, adiantado do serviço da montanha; na lua nova depois que a passagem fechou, prata à mão do Ulf, o resto do serviço da montanha; e na alva seguinte, a mesma bolsa devolvida pelo Ulf ao cofre, intacta, com a nota: não veio",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat",
+        "contas"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0113",
+      "statement": "No mesmo livro de contas do Palacete Redbat, no inverno de K449, há outra linha por ordem de Sua Alteza a Consorte: prata à mão do Príncipe Gustav, sem serviço escrito",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "redbat",
+        "contas",
+        "portao_velho"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000231",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0114",
+      "statement": "A Consorte disse ao Ulf, de boca, para que era o serviço da montanha? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000232",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0115",
+      "statement": "Na escada de serviço do Palacete Redbat, o mordomo entrega a bolsa da semana à criada mais nova da casa com a mão na cintura dela, e ela não se afasta",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000232",
+        "day": 162013,
+        "by": "event"
+      }
     }
   ]
 }

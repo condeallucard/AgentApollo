@@ -35,7 +35,7 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000220",
+  "last_appearance_turn": "T000232",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -61,15 +61,21 @@
       "thread_dragao:R1"
     ],
     "agenda": [
-      "SCH0014"
+      "SCH0014",
+      "SCH0041",
+      "SCH0042"
     ],
     "objeto": [
-      "item_sinete_mao_direita"
+      "item_sinete_mao_direita",
+      "item_fragmentos_cristal_isca",
+      "item_ordem_rei_companhias",
+      "item_copia_livro_carga",
+      "item_bilhete_rolf"
     ]
   },
   "review": {
-    "why": "a Gula muda o que o Don pode receber, não o que o Sábio quer: servir com a resposta certa e não decidir por ele ficam",
+    "why": "soube de tudo pelo clone; servir com a resposta certa e não decidir pelo dono ficam",
     "day": 162013,
-    "turn": "T000219"
+    "turn": "T000233"
   }
 }

@@ -1,0 +1,92 @@
+{
+  "id": "npc_rolf",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "dead",
+  "profile": {
+    "name": "Rolf",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 419,
+      "season": "verao",
+      "day": 4
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o mago de aluguel",
+      "Rolf, mago de aluguel"
+    ],
+    "appearance": "Trinta anos, rosto estreito e pálido de quem passa pouco tempo ao sol, cabelo louro-palha comprido preso atrás, olhos azul-claros fundos e olheiras escuras",
+    "build": "1,72 m, magro e de ombros caídos, dedos longos com as unhas roídas",
+    "marks": [
+      "uma queimadura de mana lisa e rosada, de 3 cm, no dorso da mão esquerda, entre o polegar e o indicador, de um feitiço que voltou",
+      "cheira a giz de círculo e a fumo de vela de sebo"
+    ],
+    "outfit": "capa de viagem cinza-escura com capuz, túnica de lã azul desbotada até o joelho, cinto com bolsas de pano de componentes, botas de cano baixo gastas",
+    "personality": "Mago de aluguel de Ars; o resto se sabe quando alguém o achar",
+    "voice": "Baixa e rápida, de quem não gosta de ser lembrado",
+    "background": "Mago de aluguel de Ars; subiu a passagem da Cordilheira com a caravana do mestre Konrad no outono de K449, entrou na caravana em Ars no dia em que o cristal-isca foi carregado, e não desceu com ela",
+    "wants": "",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "quem pergunta pelo outono",
+      "admira": "quem paga em prata e não pede recibo"
+    },
+    "unique": "é o homem que subiu com o cristal e não desceu",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 12,
+      "AGI": 10,
+      "VIT": 12,
+      "INT": 11,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 20,
+      "max": 20,
+      "category": "pequena"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_cordilheira_dragao_vermelho",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

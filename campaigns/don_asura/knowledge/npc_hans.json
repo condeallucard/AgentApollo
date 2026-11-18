@@ -1,0 +1,58 @@
+{
+  "holder": "npc_hans",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "Nos banhos do Portão Velho, o clone do Don ouve o banhista Hans, que serviu dez anos na casa Redbat: na lua nova depois que a passagem fechou, o Ulf, criado de confiança da casa Redbat, alugou a sala dos fundos e esperou a noite inteira, com uma bolsa pesada, alguém que não veio, e saiu antes da alva; nas outras luas novas, ninguém de costume. O Hans pede que a casa Redbat não saiba quem falou",
+      "about": [
+        "pc_don",
+        "npc_hans"
+      ],
+      "source": "witnessed",
+      "event": "E000387",
+      "confidence": "high",
+      "id": "K1451",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Serviu dez anos de criado de banho na casa Redbat antes de abrir os banhos do Portão Velho, e conhece de vista e de nome a criadagem de confiança da casa",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1452",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    },
+    {
+      "belief": "Na lua nova depois que a passagem fechou, no outono de K449, o Ulf, criado de confiança da casa Redbat, de capote comum por cima do gibão bom da casa, alugou a sala dos fundos dos banhos, pagou adiantado e esperou a noite inteira, com uma bolsa pesada no colo, alguém que não veio; saiu antes do sino da alva com a bolsa e nunca mais voltou. Nas outras luas novas a sala foi de quem pagou, sem costume nenhum",
+      "about": [],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1453",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000230"
+      }
+    }
+  ]
+}

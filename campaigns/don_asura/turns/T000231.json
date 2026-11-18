@@ -1,0 +1,328 @@
+{
+  "turn": "T000231",
+  "session": "S0004",
+  "base_revision": 224,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 925
+  },
+  "player_input": "Espionar o Ulf para saber quem na casa Redbat poderia ser quem mandou; esperar pacientemente, sem agir ainda: quando for, vai de vez.",
+  "intent": {
+    "type": "investigacao.espionagem",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O clone vigia o Ulf no palacete Redbat em Ars, sem ser visto e sem agir, para saber quem na casa mandou; pela escala da vigia entra no gabinete do mordomo e lê o livro de contas do cofre"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "AGI",
+      "dc": 10,
+      "dc_basis": "CD 10 = passiva de quem resiste: npc_ulf Percepção 10 (CON 10) (rules/checks.json#forms)",
+      "manual": false,
+      "form": "pessoa",
+      "derived": true,
+      "skill": "furtividade",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 12,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Furtividade → AGI (rules/checks.json#skills) · AGI 28 +6 Touki pleno → mod +12 (ficha pc_don) · CD 10 = passiva de quem resiste: npc_ulf Percepção 10 (CON 10) (rules/checks.json#forms) · faixa: AGI 34 (divindade encarnada) vs tarefa 'gente comum' → 5 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    },
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 15,
+      "dc_basis": "CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o clone, sem ser visto, acha e lê no gabinete do mordomo do palacete Redbat o livro de contas do cofre e as linhas da prata do serviço da montanha",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 32 → mod +11 (ficha pc_don) · CD 15 = ameaça C padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: o clone, sem ser visto, acha e lê no gabinete do mordomo do palacete Redbat o livro de contas do cofre e as linhas da prata do serviço da montanha · faixa: INT 32 (divindade encarnada) vs tarefa 'teto mortal (lendário humano)' → 3 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O Ulf está hoje em Ars, numa casa da Redbat fora do palácio?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "casa grande do reino tem casa em Ars (os Whitestag têm palacete); a Consorte está presa na ala com guarda da Coroa e quer uma mão de fora do palácio; o criado de confiança dela fica do lado de fora: provável",
+      "roll": 35,
+      "answer": "SIM",
+      "log_id": "D000135",
+      "thread": "thread_dragao",
+      "serves": "Q1"
+    },
+    {
+      "question": "As contas da casa Redbat no palacete de Ars lançam a prata que foi para o serviço do Rolf no outono?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "casa grande lança toda prata que sai do cofre, até a secreta, com uma palavra no lugar do nome; o Ulf levou uma bolsa pesada aos banhos e voltou com ela: a saída e a volta ficam no livro do mordomo",
+      "roll": 14,
+      "answer": "SIM (excepcional)",
+      "log_id": "D000136",
+      "thread": "thread_dragao",
+      "serves": "Q1"
+    }
+  ],
+  "resolution": "Oráculo (provável, d100 35, SIM): o Ulf está no palacete da Redbat em Ars. F0057 responde sem dado: a Consorte não recebe recado desde o dia 10, e o Ulf está sem ordem. Furtividade contra o Ulf: feito casual, escala (5 faixas): a casa inteira sem ser visto. Oráculo (provável, d100 14, SIM excepcional): as contas lançam a prata do Rolf, e mais, no escopo: as três linhas (adiantado, resto, bolsa devolvida com a nota não veio), todas por ordem da Consorte. Investigação: feito casual, escala: o livro inteiro de memória, com a linha do inverno à mão do Gustav. A verdade da Q1 foi gravada como segredo pela agenda da casa (fac_casa_redbat: o herdeiro morto antes da coroação). O clone não agiu. A Mila vai esperar no quarto.",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulf",
+      "decision": "Passa a tarde no palacete sem ordem nova desde que a Consorte foi trancada: confere a prataria com o mordomo, vai duas vezes à janela da rua alta olhar o Palácio de Prata e não sai de casa",
+      "uses_knowledge": [
+        "K1457"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "sem ordem da senhora desde o dia 10; espera, olhando o palácio da janela",
+        "intentions": [
+          "esperar ordem da senhora",
+          "não sair do palacete sem ela"
+        ]
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Vê que os olhos dele não voltam; tira a mão dele da cintura dela, beija-lhe a palma, levanta do braço da poltrona e diz baixinho que vai esperar no quarto, de porta destrancada, até ele lembrar que ela existe",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele está longe; ela vai esperar no quarto, de porta destrancada",
+        "intentions": [
+          "esperar no quarto, de porta destrancada",
+          "a porta do quarto trancada outra noite, com ele dentro"
+        ]
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "world/locations/loc_palacete_redbat.json",
+      "value": {
+        "id": "loc_palacete_redbat",
+        "canon_ref": null,
+        "name": "Palacete Redbat",
+        "kind": "edificio",
+        "parent": "loc_ars",
+        "fauna_band": null,
+        "state": "Casa da Redbat em Ars, na rua alta que sobe para o Palácio de Prata: três andares de pedra clara com janelas de vidro vermelho e o morcego de ferro sobre o portão; criadagem de casa grande, cozinha no térreo, e no segundo andar o gabinete do mordomo com o cofre e o livro de contas da casa",
+        "changes": []
+      },
+      "reason": "a casa da Redbat em Ars, onde o Ulf está hoje (oráculo T000231)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_ulf.json",
+      "path": "location",
+      "value": "loc_palacete_redbat",
+      "reason": "oráculo T000231: o Ulf está hoje em Ars, na casa da Redbat fora do palácio"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_ulf",
+      "item": {
+        "belief": "Desde o fim da tarde do dia 10 a Consorte não recebe gente, carta nem recado, e ele não tem ordem nova da senhora; a última foi a do serviço da montanha, no outono",
+        "about": [],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "ulf_sem_ordem"
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O Ulf está hoje em Ars, numa casa da Redbat fora do palácio? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "As contas da casa Redbat no palacete de Ars lançam a prata que foi para o serviço do Rolf no outono? → SIM (excepcional)",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O Palacete Redbat, casa da Redbat em Ars, fica na rua alta que sobe para o Palácio de Prata; o Ulf, criado de confiança da casa, está lá hoje",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "ulf"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Quem mandou o Ulf pagar o Rolf foi a Consorte Cassandra Redbat, chefe da casa; o cristal na passagem era para matar o herdeiro na estrada da volta, antes da coroação",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "secret": true
+    },
+    {
+      "statement": "Na cozinha do Palacete Redbat, a ajudante meio-fera come de pé, à parte da mesa da criadagem, e ninguém lhe abre lugar no banco",
+      "about": [
+        "loc_palacete_redbat"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No livro de contas do cofre do Palacete Redbat, na letra do mordomo, há três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte: no fim do verão de K449, prata à mão do Ulf para o Rolf, adiantado do serviço da montanha; na lua nova depois que a passagem fechou, prata à mão do Ulf, o resto do serviço da montanha; e na alva seguinte, a mesma bolsa devolvida pelo Ulf ao cofre, intacta, com a nota: não veio",
+      "about": [
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat",
+        "contas"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No mesmo livro de contas do Palacete Redbat, no inverno de K449, há outra linha por ordem de Sua Alteza a Consorte: prata à mão do Príncipe Gustav, sem serviço escrito",
+      "about": [
+        "npc_gustav"
+      ],
+      "tags": [
+        "redbat",
+        "contas",
+        "portao_velho"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No Palacete Redbat, em Ars, o clone do Don vigia o Ulf sem ser visto e sem agir; pela casa inteira, entra no gabinete do mordomo e lê o livro de contas do cofre: três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte (o adiantado do Rolf no fim do verão, o resto na lua nova e a bolsa devolvida intacta com a nota não veio), e, no inverno, prata à mão do Príncipe Gustav por ordem da Consorte, sem serviço escrito. Deixa o livro no cofre como estava",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacete_redbat",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Q1 do dragão: o livro de contas do cofre do Palacete Redbat lança o adiantado e o resto do serviço da montanha à mão do Ulf, por ordem de Sua Alteza a Consorte, e a bolsa devolvida com a nota não veio; no inverno, prata à mão do Gustav por ordem dela. O livro ficou no cofre; o Don o tem de memória. Falta dizer se ela queria o herdeiro morto ou só a passagem fechada",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora"
+    ],
+    "situation": "Na sala da Ala do Herdeiro, fim da tarde: o Don sozinho na poltrona; a Mila espera no quarto de porta destrancada; o clone no Palacete Redbat, invisível, com o livro de contas do cofre de memória e o Ulf à janela sem ordem; a Cordelia vem à noite com a harpa"
+  },
+  "menu": {
+    "options": [
+      "Sim: entrar na cabeça do Ulf com Magia Mental, arrancar tudo o que a Consorte disse de boca e deixar nele a memória de uma tarde contando prata.",
+      "Pôr na cabeça do Ulf, com Magia Mental, que ele serve ao herdeiro sem saber, e deixar a Consorte achar que ainda tem uma mão do lado de fora.",
+      "Copiar o livro de memória e esperar com ele na gaveta do rei até a Consorte não ter mais para onde correr.",
+      "Ir agora aos aposentos da Consorte, passar pelos guardas do rei e recitar para ela, palavra por palavra, as linhas do livro dela."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, tarde · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO clone sai do vapor dos banhos sem uma palavra ao Hans e sobe a rua alta de Ars pelos telhados.\n\n🔮 O Ulf está hoje em Ars, numa casa da Redbat fora do palácio? → provável (70%) · d100 = 35 → SIM\n\n🧠 Análise concluída: o Palacete Redbat, na rua alta, a três ruas do Palácio de Prata. Um homem lá dentro bate com a descrição do banhista.\n\nÉ uma casa de três andares de pedra clara, com janelas de vidro vermelho e um morcego de ferro sobre o portão. O clone não entra pelo portão. Entra pela sombra de uma chaminé, por uma janela de sótão que ninguém tranca, e anda pela casa como o vento anda por uma casa: por onde há fresta.\n\n🎲 AGI: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 10 · escala (5 faixas acima)\n⚙️ Furtividade → AGI 34 (mod +12) contra a passiva do Ulf (Percepção 10) · feito casual · escala: não só o Ulf sem ver, a casa inteira sem ver\n\nNa cozinha do térreo, a criadagem come no banco comprido, e a ajudante meio-fera, de orelhas de raposa encolhidas sob a touca, come de pé num canto, à parte, sem que ninguém lhe abra lugar.\n\nO Ulf está no salão de cima, com o mordomo, contando a prataria da casa peça por peça. Tem uns trinta e nove anos e 1,78 m, magro e reto, de rosto bem barbeado e cabelo castanho cortado rente à moda de criado de casa, com uma cicatriz branca que parte a sobrancelha esquerda ao meio. As mãos são limpas e de unha aparada, de quem não trabalha com elas. Duas vezes ele larga a colher que está contando e vai à janela que dá para a rua alta, para olhar o Palácio de Prata.\n\n🧠 Informe: a energia dele é a de quem espera ordem e não recebe. Desde o dia 10, a porta da Consorte não deixa passar nem gente nem recado.\n\nO clone não o toca. Deixa-o na janela e sobe mais um andar.\n\nO gabinete do mordomo fica no segundo andar, de porta trancada. O cofre está atrás de um painel de nogueira, e o livro de contas da casa, encadernado em couro vermelho, está dentro dele, ao lado das bolsas. Nada disso é tranca para quem não precisa abrir a porta.\n\n🔮 As contas da casa Redbat no palacete de Ars lançam a prata que foi para o serviço do Rolf no outono? → provável (70%) · d100 = 14 → SIM (excepcional)\n\n🎲 INT: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 15 · escala (3 faixas acima)\n⚙️ Investigação → INT 32 (mod +11) · CD 15, ameaça C: ler o livro de contas do cofre · escala: o livro inteiro de memória, não só a linha\n\nO clone folheia o livro uma vez, de capa a capa, e o põe de volta no cofre como estava, na mesma inclinação, com a fita no mesmo lugar.\n\n🧠 Análise concluída: a letra é a do mordomo. Há três linhas do serviço da montanha, todas por ordem de Sua Alteza a Consorte:\n— fim do verão de K449: prata à mão do Ulf, para o Rolf, adiantado do serviço da montanha;\n— lua nova depois que a passagem fechou: prata à mão do Ulf, o resto do serviço da montanha;\n— na alva seguinte: a mesma bolsa devolvida pelo Ulf ao cofre, intacta, com a nota *não veio*.\nNo inverno, outra linha, por ordem da mesma Alteza: prata à mão do Príncipe Gustav, sem serviço escrito.\n\n---\n\nNa Ala do Herdeiro, o fim da tarde entra amarelo pelas cortinas meio fechadas. O príncipe não se mexeu da poltrona.\n\nA Mila vê que os olhos dele não voltam. Tira a mão dele da cintura dela, devagar, e beija a palma, uma vez. Depois se levanta do braço da poltrona e ajeita o avental sobre a lã negra, sem fechar a gola.\n\n— Vou esperar no quarto, Alteza. De porta destrancada. — Baixinho, já de costas. — Até o senhor lembrar que eu existo.\n\nA porta do quarto fica entreaberta atrás dela.\n\nO príncipe fica sozinho com o que o clone viu.\n\n🧠 Sugestão: o livro prova a ordem; o Ulf prova a mão. Copiado de memória, o livro sai da casa sem sair do cofre, e ninguém lá dentro sabe que foi lido.\n🧠 Pergunta: Magia Mental no Ulf, para tirar dele o que a Consorte disse de boca e não está no livro? Sim / Não\n\n1. Sim: entrar na cabeça do Ulf com Magia Mental, arrancar tudo o que a Consorte disse de boca e deixar nele a memória de uma tarde contando prata.\n2. Pôr na cabeça do Ulf, com Magia Mental, que ele serve ao herdeiro sem saber, e deixar a Consorte achar que ainda tem uma mão do lado de fora.\n3. Copiar o livro de memória e esperar com ele na gaveta do rei até a Consorte não ter mais para onde correr.\n4. Ir agora aos aposentos da Consorte, passar pelos guardas do rei e recitar para ela, palavra por palavra, as linhas do livro dela.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 225,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 985,
+    "label": "K450 Primavera 14, 16:25"
+  },
+  "assigned": {
+    "events": [
+      "E000388"
+    ],
+    "knowledge": [
+      "K1454",
+      "K1455",
+      "K1456",
+      "K1457"
+    ],
+    "facts": [
+      "F0107",
+      "F0108",
+      "F0109",
+      "F0110",
+      "F0111",
+      "F0112",
+      "F0113"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0018"
+    ]
+  },
+  "applied_at": "2026-11-18T18:04:17+00:00",
+  "seal": "25190a888c3a04f132b7cdeb15c65be3d1156072157a07f2b79467379fdba7b6"
+}

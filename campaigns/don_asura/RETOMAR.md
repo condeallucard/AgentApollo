@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Dia 14, manhã, diante das portas fechadas da sala do conselho (T000220, menu em aberto). Ao entrar, narrar em cena o juramento do Erik (o E000358 fica no ledger, sem retcon). Pendentes: a Nessa na galeria esperando resposta; a Clara quer a vela desta noite; o rei leu as cartas do Gustav e do herdeiro; o segundo cavaleiro do Roland chega no dia 19 (tarde). Sessão S0004 aberta.
-- **Escrito em:** 2026-11-18 03:13 UTC
+- **Próximo passo:** Dia 14, fim da tarde, sala da Ala do Herdeiro: o Don sozinho com a cópia das contas da Redbat e o depoimento do Ulf; o clone em Ars; a Mila no quarto de porta encostada; a Cordelia chega à noite com a harpa. Servir o menu em aberto do T000232 igual.
+- **Escrito em:** 2026-11-18 18:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

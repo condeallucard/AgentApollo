@@ -40,6 +40,13 @@
           "turn": "T000202",
           "change": 3,
           "why": "revisão: irmão de nome, Tempest dividido; casa e família"
+        },
+        {
+          "turn": "T000221",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "assiste à tela no Estômago que o irmão deu; nada mudou entre os dois"
         }
       ]
     },

@@ -1,0 +1,33 @@
+{
+  "from": "npc_hans",
+  "edges": [
+    {
+      "to": "npc_ulf",
+      "bond": 0,
+      "attitude": "cold",
+      "romance": false,
+      "wants": "Que o Ulf nunca mais alugue a sala dele",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "romance": false,
+      "wants": "Que o herdeiro não diga à casa Redbat quem falou",
+      "wound": "",
+      "last_scene": "T000230",
+      "history": [
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "fica: falou com medo da Redbat e ninguém da casa sabe; o herdeiro não prometeu nem ameaçou"
+        }
+      ]
+    }
+  ]
+}

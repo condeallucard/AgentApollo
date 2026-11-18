@@ -106,6 +106,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o primeiro selo foi pão e o filho avisou do juramento; o rei aprova e guarda, sem subir de degrau num dia"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o filho trouxe o Konrad vivo e o bilhete pela lei, como prometeu; é o que ele pediu"
         }
       ]
     },
@@ -197,6 +204,26 @@
           "why": "revisão: o que a história mostrou"
         }
       ]
+    },
+    {
+      "to": "npc_rolf",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "Que o filho o ache pela lei da Coroa e o traga vivo",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    },
+    {
+      "to": "npc_konrad",
+      "bond": 0,
+      "attitude": "hostile",
+      "romance": false,
+      "wants": "Vivo e calado nas celas até o filho trazer quem mandou",
+      "wound": "",
+      "last_scene": "T000230",
+      "history": []
     }
   ]
 }

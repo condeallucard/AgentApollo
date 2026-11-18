@@ -22,28 +22,27 @@
   ],
   "plan": null,
   "intentions": [
-    "voltar à Ala do Herdeiro e escolher a música",
+    "ir à Ala do Herdeiro hoje à noite com a harpa e escolher a música",
     "não contar à mãe o que foi a noite"
   ],
-  "mood": "descobriu uma coisa que quer, e é dela; corada, sem o ensaio",
+  "mood": "ninguém compra o herdeiro, nem o pai; ela vai por ela, com a harpa",
   "trajectory": {
     "procura": "o Don, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
     "oferece": "a si mesma, ensaiada; e, sem ensaio, a harpa"
   },
-  "wants_checked": 162010,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000153",
-    "decision": "Vem sozinha à Ala do Herdeiro com a primeira hora da noite e toca a harpa como quando está sozinha; quando o herdeiro pergunta o que ela quer, e não o pai, solta a fita do pulso e diz que quer ficar, porque quer saber como é quando é ela que quer, e pede que ele diga o que fazer; passa a noite com ele até perto da meia-noite, volta para casa sozinha e diz que volta e que na próxima escolhe a música",
+    "turn": "T000229",
+    "decision": "Na casa Purplebull, ouve da criada a frase do rei no conselho: o milhão pagou o couro, não o feito. Entende que ninguém comprou o herdeiro, nem o pai dela; decide que hoje à noite vai à Ala do Herdeiro com a harpa, por vontade dela, escolher a música",
     "uses_knowledge": [
-      "K0816",
-      "K0189"
+      "K1442"
     ]
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000153",
   "next_initiative": {
-    "day": 162012
+    "day": 162015
   },
   "reflections": [
     {
@@ -53,5 +52,10 @@
         "K0865"
       ]
     }
-  ]
+  ],
+  "review": {
+    "why": "soube do E000329 e já agiu: vem à Ala do Herdeiro à noite com a harpa (agendado)",
+    "day": 162013,
+    "turn": "T000233"
+  }
 }

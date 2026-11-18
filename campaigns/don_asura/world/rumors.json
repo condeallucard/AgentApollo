@@ -1012,6 +1012,57 @@
         }
       ],
       "delivered": []
+    },
+    {
+      "id": "R0022",
+      "about_event": "E000370",
+      "about": [
+        "pc_don"
+      ],
+      "statement": "Um sino sem torre tocou três vezes sobre Ars de manhã, e uma coluna de luz azul subiu do Palácio de Prata: dizem que o herdeiro abriu asas de luz no conselho quando o primo Bluewolf jurou a espada a ele",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162013,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162014
+        },
+        {
+          "to": "loc_ars",
+          "day": 162014
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162014
+        },
+        {
+          "to": "loc_asura",
+          "day": 162015
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162021
+        },
+        {
+          "to": "loc_ala_herdeiro",
+          "day": 162014
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162014
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162017
+        },
+        {
+          "to": "loc_roa",
+          "day": 162014
+        }
+      ],
+      "delivered": [],
+      "weight": "notavel"
     }
   ]
 }

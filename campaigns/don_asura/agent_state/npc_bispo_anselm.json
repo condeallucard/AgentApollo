@@ -16,19 +16,19 @@
   ],
   "plan": null,
   "intentions": [
-    "o altar do Portão Velho espera a palavra do rei",
-    "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer",
-    "ver o herdeiro de perto antes de responder sobre a Voz"
+    "escrever ao Templo hoje: a luz e o sino foram magia do herdeiro, barreira e vento, dita da boca dele e sem pedir o céu",
+    "ser ele, e não o Templo nem uma casa, quem diz um dia se o herdeiro é santo",
+    "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer"
   ],
-  "mood": "viu o Gustav retirar o pedido e ameaçar o irmão na porta; a Igreja esteve na sala do rei sem ser mão de ninguém",
+  "mood": "ouviu da boca do herdeiro que a luz foi magia dele; respeita a resposta e guarda a palavra da Igreja de Ars para ele",
   "next_initiative": {
     "day": 162012
   },
   "last_decision": {
-    "turn": "T000197",
-    "decision": "Diz ao Gustav que a Igreja já escreveu ao Templo que o chamado de Ars foi comprado, sem o nome de quem comprou, por enquanto; ao fim, diz ao rei que a paciência é da Igreja, inclina a cabeça ao herdeiro como ao rei e sai",
+    "turn": "T000226",
+    "decision": "Ouve que foi magia do herdeiro, barreira e vento, sem o céu; diz que nunca ouviu um homem negar o céu com a luz ainda nos vidros, que vai escrever isso ao Templo da boca do herdeiro; e lembra que santo não é quem se diz santo: é o que a Igreja vê no que o homem faz, e quando a Igreja de Ars tiver de dizer o que o herdeiro é, quem diz é ele. Deixa o herdeiro ir",
     "uses_knowledge": [
-      "K1185"
+      "K0736"
     ]
   },
   "reflections": [
@@ -38,6 +38,13 @@
       "from_knowledge": [
         "K1228"
       ]
+    },
+    {
+      "day": 162013,
+      "text": "Ele negou o céu com a luz ainda nos vidros. Um homem que não quer ser santo é o único que a Igreja pode chamar de santo sem medo.",
+      "from_knowledge": [
+        "K1398"
+      ]
     }
   ],
   "trajectory": {
@@ -45,7 +52,11 @@
     "evita": "virar a mão de uma casa contra a Coroa, ou que o Templo decida por cima dele",
     "oferece": "a palavra da Igreja de Ars: santo ou heresia"
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000197",
-  "wants_checked": 162012
+  "static_decisions": 0,
+  "last_appearance_turn": "T000226",
+  "wants_checked": 162013,
+  "review": {
+    "day": 162013,
+    "turn": "T000233"
+  }
 }

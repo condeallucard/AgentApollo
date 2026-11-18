@@ -1,0 +1,402 @@
+{
+  "turn": "T000226",
+  "session": "S0004",
+  "base_revision": 219,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 615
+  },
+  "player_input": "Dizer ao bispo que foi magia mesmo, barreira e vento, e que o céu não tem nada a ver com isso; seguir para os livros (o Don gosta da ideia de virar santo, mas não sabe dizer sem estragar)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz ao bispo Anselm que a luz e o sino foram magia dele, barreira e vento, sem o céu; depois segue com o Erik para a chancelaria e lê com o Darius os livros de carga do outono"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "actor": "pc_don",
+      "purpose": "",
+      "attribute": "INT",
+      "dc": 12,
+      "dc_basis": "CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: achar, nos livros de carga do outono separados pelo escrivão, a linha do cristal-isca de dragão entre centenas de cargas",
+      "manual": false,
+      "form": "mundo",
+      "derived": true,
+      "skill": "investigacao",
+      "formula": null,
+      "dice": [],
+      "kept": null,
+      "modifier": 11,
+      "total": null,
+      "margin": null,
+      "degree": "auto_success",
+      "source": "scale",
+      "band": "escala",
+      "provenance": "Investigação → INT (rules/checks.json#skills) · INT 32 → mod +11 (ficha pc_don) · CD 12 = ameaça D padrão (rules/checks.json#threat_dc) · contra o mundo: ninguém resiste (se alguém resiste: --dc vs:<quem>) · porquê: achar, nos livros de carga do outono separados pelo escrivão, a linha do cristal-isca de dragão entre centenas de cargas · faixa: INT 32 (divindade encarnada) vs tarefa 'profissional treinado' → 4 faixas acima: feito casual, sem dado (SM §6; rules/attributes.json#task_bands)",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há na chancelaria da Coroa, hoje, alguém cujo desejo tem preço à vista (favor de cama trocado por cargo, vaga ou dívida)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "sala de escrivães e porteiro do Grão-Chanceler, num palácio onde a criadagem se prende por dívida (plaqueta de cobre, T000223); incerto: é sala de trabalho ao meio-dia",
+      "roll": 93,
+      "answer": "NÃO (excepcional)",
+      "log_id": "D000123"
+    }
+  ],
+  "resolution": "Resposta direta ao bispo: ele respeita e guarda a palavra da Igreja de Ars (bond 1→2). Leitura dos livros sem dado (INT 32 contra tarefa D, 4 faixas acima: feito casual): o Don acha a linha de uma vez e, pela escala, também a ausência na volta. R2 revelada pelo caminho dos livros. O Darius, aliviado, oferece chamar a gente das Companhias. Oráculo D000123 (desejo com preço na chancelaria): NÃO excepcional; o pior, no escopo: os escrivães trabalham por dívida com a casa do Darius, sem folga nem para o desejo.",
+  "npc_decisions": [
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Ouve que foi magia do herdeiro, barreira e vento, sem o céu; diz que nunca ouviu um homem negar o céu com a luz ainda nos vidros, que vai escrever isso ao Templo da boca do herdeiro; e lembra que santo não é quem se diz santo: é o que a Igreja vê no que o homem faz, e quando a Igreja de Ars tiver de dizer o que o herdeiro é, quem diz é ele. Deixa o herdeiro ir",
+      "uses_knowledge": [
+        "K0736"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "ouviu da boca do herdeiro que a luz foi magia dele; respeita a resposta e guarda a palavra da Igreja de Ars para ele",
+        "intentions": [
+          "escrever ao Templo hoje: a luz e o sino foram magia do herdeiro, barreira e vento, dita da boca dele e sem pedir o céu",
+          "ser ele, e não o Templo nem uma casa, quem diz um dia se o herdeiro é santo",
+          "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Recebe o herdeiro na chancelaria com os livros do outono abertos na mesa comprida; quando o herdeiro aponta a linha do cristal-isca, lê, solta o ar e diz que a caravana é do mestre Konrad, das Companhias, que a chancelaria conferiu e cobrou a taxa e é só isso que a chancelaria faz; oferece mandar chamar ainda hoje a gente das Companhias que fez a rota do outono",
+      "uses_knowledge": [
+        "K1201"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a linha do cristal é das Companhias, não da casa dele; aliviado, mas sabe que a taxa saiu com o selo da chancelaria",
+        "intentions": [
+          "mandar chamar a gente das Companhias que fez a rota do outono, se o herdeiro quiser",
+          "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_konrad.json",
+      "value": {
+        "id": "npc_konrad",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Konrad",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 405,
+            "season": "inverno",
+            "day": 11
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o mestre Konrad",
+            "o caravaneiro das Companhias"
+          ],
+          "appearance": "Quarenta e quatro anos, rosto largo e queimado de estrada, barba castanha cheia com dois fios brancos no queixo, cabelo castanho preso numa trança curta na nuca, olhos castanhos apertados de quem olha longe contra o sol",
+          "build": "1,76 m, atarracado e de ombros largos, barriga dura de quem come na sela, mãos grossas de corda e arreio",
+          "marks": [
+            "falta a ponta do dedo mínimo da mão direita, levada por uma corda de carga que correu",
+            "a pele das maçãs do rosto rachada e vermelha do vento frio da Cordilheira, que não sara nem no verão"
+          ],
+          "outfit": "capote de lã parda de caravaneiro até o joelho, com o selo de cera das Companhias costurado no ombro; gibão de couro curtido, calça de lã grossa e botas altas de sola pregada",
+          "personality": "Mestre caravaneiro das Companhias de Comércio de Asura, de estrada antiga e boca fechada sobre a carga dos outros",
+          "voice": "Grossa e rouca de gritar com mula, curta, de quem fala em preço e em légua",
+          "background": "Fez a rota da passagem da Cordilheira no outono de K449 com a caravana dele, e comprou para a carga um cristal-isca de dragão que não voltou no livro",
+          "wants": "",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "admira": "quem paga adiantado e não pergunta pela carga",
+            "nao_suporta": "estrada fechada no meio da estação"
+          },
+          "unique": "o nome dele está no livro de carga, na linha do cristal-isca que não voltou",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 12,
+            "AGI": 10,
+            "VIT": 12,
+            "INT": 11,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 20,
+            "max": 20,
+            "category": "pequena"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": null,
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_companhias_asura"
+        ]
+      },
+      "reason": "o caravaneiro das Companhias cujo nome está na linha do cristal-isca do livro de carga do outono (T000226)"
+    },
+    {
+      "by": "npc:npc_bispo_anselm",
+      "op": "set",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "respondeu direto, de novo, e negou o céu com a luz ainda nos vidros (T000226)"
+    },
+    {
+      "by": "npc:npc_bispo_anselm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000226",
+        "change": 1,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "a pergunta direta teve resposta direta: foi magia dele, e ele não quis o céu para si"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].last_scene",
+      "value": "T000226",
+      "reason": "cena com o herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations[id=R2].found",
+      "value": "T000226",
+      "reason": "o Don achou nos livros de carga do outono a linha do cristal-isca comprado pela caravana do mestre Konrad, das Companhias, que saiu de Ars pela rota da passagem"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A chancelaria da Coroa fica no Palácio de Prata, no andar de baixo da galeria do conselho: uma sala comprida de estantes com os livros de carga, as contas da Coroa e os escrivães do Darius",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "chancelaria"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Na porta da chancelaria da Coroa, o porteiro não deixa carregador mestiço de demônio passar da soleira: a carga fica no degrau, e quem a leva para dentro é um escrivão",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "prejudice"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Os escrivães da chancelaria da Coroa são homens que trabalham por dívida com a casa Purplebull: pagam com o trabalho de pena e não saem da sala antes do sino da tarde",
+      "about": [
+        "npc_darius_purplebull"
+      ],
+      "tags": [
+        "chancelaria",
+        "divida"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No livro de carga do outono de K449, conferido pela chancelaria da Coroa, há uma linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias de Comércio de Asura, para a carga da caravana dele, que saiu de Ars pela rota da passagem da Cordilheira; a taxa foi paga e conferida com o selo da chancelaria. No livro da volta da mesma caravana, o cristal não aparece: não foi vendido, nem devolvido, nem declarado",
+      "about": [
+        "thread_dragao"
+      ],
+      "tags": [
+        "cristal-isca",
+        "companhias",
+        "chancelaria"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na galeria, o Don diz ao bispo Anselm que a luz e o sino foram magia dele, barreira e vento, e que o céu não tem nada a ver com isso; o bispo diz que vai escrever isso ao Templo da boca do herdeiro e que santo não é quem se diz santo, é o que a Igreja vê no que o homem faz, e quem diz o que o herdeiro é, em Ars, é ele",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "discovery",
+      "summary": "Na chancelaria da Coroa, o Don olha uma vez o livro de carga do outono e aponta a linha: um cristal-isca de dragão comprado pelo mestre Konrad, caravaneiro das Companhias, para a caravana que saiu de Ars pela rota da passagem, com a taxa conferida pela chancelaria; e no livro da volta da mesma caravana o cristal não aparece. O Darius lê, diz que a caravana é das Companhias e que a chancelaria só conferiu e cobrou, e oferece mandar chamar ainda hoje a gente das Companhias que fez a rota do outono",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0041",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "R2 do dragão: o cristal-isca saiu de Ars na caravana do mestre Konrad, das Companhias, pela rota da passagem, no outono de K449; a taxa foi conferida pela chancelaria; na volta, o cristal não está no livro",
+        "importance": 7
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_erik_bluewolf",
+      "npc_bispo_anselm",
+      "npc_darius_purplebull"
+    ],
+    "situation": "Na chancelaria da Coroa, com os livros do outono abertos: a linha do cristal-isca da caravana do mestre Konrad, das Companhias; o Darius oferece chamar a gente da rota do outono; o rei espera no gabinete"
+  },
+  "menu": {
+    "options": [
+      "— Mande chamar, Darius. Quero aqui, ainda hoje, quem subiu com o Konrad no outono.",
+      "Ir ao gabinete do rei com a linha do livro e os fragmentos, como ele pediu depois do conselho.",
+      "Pedir ao Darius os livros das outras caravanas que subiram a rota da passagem no outono, para ver quem mais estava na estrada.",
+      "Mandar o Erik levar ao bispo um recado: o herdeiro quer falar com ele de novo, sem pressa, sobre o que a Igreja vê."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, meio-dia · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nUm pombo pousa no parapeito da terceira janela, do lado de fora, e sai de novo. O bispo não olha para ele.\n\n— Foi magia minha, Excelência. — O príncipe responde sem rodeio, no mesmo tom baixo do bispo. — Barreira e vento. O céu não tem nada a ver com isso.\n\nO Anselm fica um tempo calado. Os olhos cinzentos descem do rosto do herdeiro para as mãos dele e voltam.\n\n— Magia. — Ele repete a palavra devagar, como quem a prova. — Nunca ouvi um homem negar o céu com aquela luz ainda nos vidros, Alteza. A maioria pediria o céu emprestado e agradeceria a Deus pelo empréstimo.\n\nEle desfaz o cruzar das mãos e toca a cruz de prata no peito, de leve.\n\n— Vou escrever isso ao Templo hoje: da sua boca, pela minha mão. — Uma pausa curta. — Mas o senhor precisa saber de uma coisa. A Igreja não pergunta ao santo se ele é santo. Santo é o que a Igreja vê no que o homem faz. Ars já viu o Otto sair do gabinete sem sangue, viu o dragão no pátio, e agora ouviu o sino.\n\nEle inclina a cabeça, sem doçura nenhuma.\n\n— Quando a Igreja de Ars tiver de dizer o que o senhor é, Alteza, quem vai dizer sou eu. Não o Templo, e não uma casa. — Dá um passo para o lado, abrindo a galeria. — Vá aos seus livros. Eu tenho uma carta para escrever.\n\n🤝 Anselm: afinidade → próximo\n\nO Erik espera os dois estarem a dez passos do bispo para falar, e mesmo assim fala alto demais.\n\n— Primo, ele quase te chamou de santo ali.\n\n---\n\nA chancelaria da Coroa fica no andar de baixo da galeria do conselho, uma sala comprida de estantes até o teto, com cheiro de pó, de cera e de couro velho. Na porta, um carregador mestiço de demônio, de pele cinzenta e chifres curtos lixados rente, espera no degrau com um caixote de selos nos braços; o porteiro não o deixa passar da soleira. Um escrivão sai, pega o caixote das mãos dele sem olhar para o rosto e entra. O carregador desce a escada de volta.\n\nLá dentro, o Darius já está de pé atrás da mesa comprida, com os livros do outono abertos em fila, quatro volumes de capa de couro marrom e as folhas amareladas cheias de colunas. Dois escrivães de pena atrás da orelha se afastam para a parede quando o herdeiro entra.\n\n🔮 Há na chancelaria da Coroa, hoje, alguém cujo desejo tem preço à vista? → incerto (50%) · d100 = 93 → NÃO (excepcional)\n\nSão homens magros de dedos manchados de tinta, que pagam com a pena a dívida que têm com a casa Purplebull e não saem dali antes do sino da tarde. Nenhum deles levanta os olhos para mais nada que não seja a coluna da folha.\n\n— Alteza, Alteza. — A voz voltou a ser de mel, só um pouco mais rala. — Os do outono, todos. Vejamos por onde o senhor quer começar…\n\nO príncipe não se senta. Passa os olhos pelo primeiro volume, vira as folhas uma vez, rápido, sem parar em nenhuma, e faz o mesmo com o segundo. No terceiro, para e põe o dedo numa linha.\n\n🎲 INT: sem rolagem — SUCESSO AUTOMÁTICO (escala) vs CD 12 · escala (4 faixas acima)\n⚙️ Investigação → INT 32 do Don (mod +11) · CD 12, ameaça D: achar a linha do cristal-isca entre centenas de cargas · feito casual, sem dado\n\nA linha está escrita na letra apertada de um escrivão, igual a todas as outras: um cristal-isca de dragão, comprado pelo mestre Konrad, caravaneiro das Companhias de Comércio de Asura, para a carga da caravana dele, de saída de Ars pela rota da passagem da Cordilheira. Taxa paga. Ao lado, o selo da chancelaria, conferido.\n\nSem tirar o dedo dali, o príncipe abre o quarto volume, o da volta das caravanas, e o vira até a mesma caravana. A carga do mestre Konrad está lá, linha por linha: sal, peles, o ferro da montanha. O cristal não está. Não foi vendido, nem devolvido, nem declarado. Ele subiu a passagem e não desceu.\n\nO Darius se debruça sobre o terceiro livro, lê a linha de perto e solta o ar devagar, como quem tira um peso da barriga.\n\n— A caravana do Konrad. — Ele endireita o corpo e ajeita a corrente de ouro no peito. — É das Companhias, Alteza. A chancelaria conferiu a carga e cobrou a taxa, como confere e cobra todas. É só isso que a chancelaria faz.\n\nEle junta as mãos cheias de anéis e olha do livro para o príncipe, já fazendo outra conta.\n\n— Mas, vejamos… se o senhor quiser, mando chamar a gente das Companhias que fez a rota do outono. Hoje ainda. Aqui, nesta sala.\n\nO Erik, encostado na estante da porta, olha a linha por cima do ombro do primo e depois olha para o Darius, sem dizer nada.\n\n1. — Mande chamar, Darius. Quero aqui, ainda hoje, quem subiu com o Konrad no outono.\n2. Ir ao gabinete do rei com a linha do livro e os fragmentos, como ele pediu depois do conselho.\n3. Pedir ao Darius os livros das outras caravanas que subiram a rota da passagem no outono, para ver quem mais estava na estrada.\n4. Mandar o Erik levar ao bispo um recado: o herdeiro quer falar com ele de novo, sem pressa, sobre o que a Igreja vê.\n5. Outra ação (descreva)",
+  "sage_quiet": "o bispo não usou técnica nem magia diante do Don; só falou, e o Sábio não tem o que adquirir",
+  "theme_skip": {
+    "desire_price": "D000123: o oráculo disse NÃO (excepcional): na chancelaria, hoje, ninguém tem desejo com preço à vista; e pior, os escrivães trabalham por dívida com a casa do Darius, sem folga nem para isso"
+  },
+  "revision_after": 220,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 675,
+    "label": "K450 Primavera 14, 11:15"
+  },
+  "assigned": {
+    "events": [
+      "E000376",
+      "E000377"
+    ],
+    "knowledge": [
+      "K1394",
+      "K1395",
+      "K1396",
+      "K1397",
+      "K1398",
+      "K1399",
+      "K1400",
+      "K1401",
+      "K1402",
+      "K1403"
+    ],
+    "facts": [
+      "F0087",
+      "F0088",
+      "F0089",
+      "F0090",
+      "F0091"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0013"
+    ]
+  },
+  "applied_at": "2026-11-18T15:02:57+00:00",
+  "seal": "0da2f8832ac34fcec061c2d9f72247606e99df26fe951f230b686fa1c53b250c"
+}

@@ -84,6 +84,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "contou a sós o medo da tia, ele a acalmou e a deixou dormir perto dele: a primeira noite em que dormiu sem medo"
+        },
+        {
+          "turn": "T000230",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: não esteve com ele desde a manhã; nada chegou a ela que mude o que sente"
         }
       ],
       "intimate": [

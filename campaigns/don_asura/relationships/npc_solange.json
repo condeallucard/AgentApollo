@@ -16,6 +16,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: uma cena só, e o cartão dela ainda espera resposta"
+        },
+        {
+          "turn": "T000233",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: guarda a sala de cima pronta para ele; ele não foi ao Salão das Camélias"
         }
       ]
     }

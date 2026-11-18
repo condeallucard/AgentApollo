@@ -16,23 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "a filha de volta à Ala do Herdeiro",
     "afastar a casa de qualquer linha da Redbat antes que a gaveta do rei se abra",
-    "a primeira escama do dragão pela chancelaria"
+    "ficar do lado do herdeiro na caçada sem pôr o nome da casa nela"
   ],
-  "mood": "encantado: o Don aceitou o presente sem perguntar o preço e encheu o caixa da Coroa; quer a primeira escama e a filha de volta à Ala",
+  "mood": "o caravaneiro fugiu na noite em que a passagem virou da Coroa; quer a linha longe da casa dele mais do que nunca",
   "trajectory": {
     "procura": "comprar o Don com ouro, poder e mulheres, a começar pela filha",
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000196",
-  "wants_checked": 162010,
+  "last_appearance_turn": "T000229",
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000196",
-    "decision": "Abre as mãos para a mesa e pede, melado, que a casa Purplebull seja a primeira da fila da escama de dragão vendida pela Coroa; inclina a cabeça ao herdeiro como ao rei e sai calculando nos dedos",
+    "turn": "T000228",
+    "decision": "Recebe a gente das Companhias na chancelaria à tarde e avisa o herdeiro; ouve o feitor dizer que o Konrad saiu de Ars na madrugada do dia 12, mais cedo do que o marcado, e só trouxe a tropeira que ficou por causa do braço; ouve a Marta calado, e no fim diz que a chancelaria não lança o que acontece em cima da montanha",
     "uses_knowledge": [
-      "K0892"
+      "K1408"
     ]
   },
   "static_decisions": 0,
@@ -46,6 +45,18 @@
       "from_knowledge": [
         "K1201"
       ]
+    },
+    {
+      "day": 162013,
+      "text": "A linha do cristal passou pela minha chancelaria e saiu das Companhias. Melhor estar do lado de quem caça do que no livro que ele lê.",
+      "from_knowledge": [
+        "K1426"
+      ]
     }
-  ]
+  ],
+  "review": {
+    "why": "soube da linha do Konrad, da Marta e do Rolf: quer a casa longe da Redbat e do lado do herdeiro; o plano fica",
+    "day": 162013,
+    "turn": "T000233"
+  }
 }
