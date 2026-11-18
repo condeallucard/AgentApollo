@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 190 no main: DON-20261118-03 fechado (a mana de dois feitiços no turno sai em cadeia; a linha 💧 soma os custos). Leva 189: o Grande Sábio pelo anime (SAGE_ANALYSIS, SAGE_NO_LIE, ganchos novo/mana/emocao, Raphael pelo E36). Próximo: medir na mesa se o Sábio passa a falar no exame e se o SAGE_NO_LIE trava demais; AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 186–190).
-- **Escrito em:** 2026-11-18 17:24 UTC
+- **Próximo passo:** Leva 191 no main: DON-20261118-04 fechado (o SAGE_ADDRESS ignora título de terceiro citado, «Sua Alteza a Consorte», «o mestre Dorn»; só dado em origins.json). Levas 189–190: o Grande Sábio pelo anime e a 💧 em cadeia. Próximo: medir na mesa se o Sábio passa a falar no exame e se o SAGE_NO_LIE trava demais; AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 186–191).
+- **Escrito em:** 2026-11-18 18:12 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
