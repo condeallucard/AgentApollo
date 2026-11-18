@@ -1,0 +1,312 @@
+{
+  "turn": "T000241",
+  "session": "S0005",
+  "base_revision": 234,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1195
+  },
+  "player_input": "Responder: Infelizmente, não foi só sobre isso que ele se envolveu. Teve outros crimes e conspirações. O Dragão foi só uma das suas, mas teve as outras também. E dizer na cara dela as outras coisas que o Gustav fez a mando dela, em que foi pego, e que fez porque queria, com intenção de fazer mal e conspirar. Quem decide é o Rei, mas eu não vou prometer nada. Afinal, ele mesmo me queria morto ou exilado também, herdou isso de você. Desfazer o urso. Subir para a ala da rainha e dar a ordem à guarda: ninguém chega perto dela além do herdeiro e do rei, e ela fica viva até o julgamento; nem o Gustav entra.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Na cela, o Don diz à Consorte que o Gustav não se envolveu só nisso: a carta comprada ao Templo com o dinheiro dela, o padre Otto tirado de Ars e a mentira ao rei sobre a carroça, as três ameaças ao herdeiro diante de outros; que quem decide é o rei e ele não promete nada, porque o Gustav também o queria morto ou exilado e herdou isso dela. Desfaz o urso, dá a ordem à guarda e sobe à ala da rainha com a notícia"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. A Consorte ouve e solta a grade sem dizer nada (a carta ao Templo foi com o dinheiro dela; ela sabe). O urso volta ao barro. A guarda da Coroa obedece à Mão Direita: ninguém chega perto dela além do herdeiro e do rei, viva até o julgamento, nem o Gustav. Na ala da rainha, de noite, as quatro estão acordadas e agem antes de ele falar: a Berta na porta, a Lena com as listas da Redbat, a Anna que vem correndo de camisola e cujo roupão abre no caminho, e a rainha, que vê o rosto do filho e faz a pergunta certa",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve a lista do Gustav sem levantar a testa do ferro; na carta ao Templo, paga com o dinheiro dela, os dedos se abrem e soltam a grade; quando ele diz que o Gustav herdou dela o querer, vira o rosto para a parede e não diz mais nada",
+      "uses_knowledge": [
+        "K0558"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de costas para a grade, calada; o filho perdido com ela",
+        "intentions": [
+          "sobreviver até ver o filho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Abre a porta da ala da rainha antes que ele bata, de uniforme; diante dele abre o primeiro botão da gola alta, de olhos baixos, e vê o barro nas botas e a manga dele, diz baixo que a rainha está acordada e que a Lena também, e se afasta para ele passar, perto dele, esperando a ordem que não vem",
+      "uses_knowledge": [
+        "K1139"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele veio de noite, com barro nas botas; ela abriu antes de ele bater"
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Está na mesa da sala azul com as listas da Redbat espalhadas, a tinta fresca; levanta os óculos e, antes de qualquer cumprimento, pergunta se é a Consorte, porque tem o nome do Lorde Conrad Redbat na lista de quem não é ela",
+      "uses_knowledge": [
+        "K1331"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "acordada com as listas da Redbat; quer saber o que o primo trouxe das celas",
+        "intentions": [
+          "mostrar ao primo quem na Redbat não é a Cassandra"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Ouve a voz dele no corredor e vem correndo do quarto das damas de camisola e roupão, descalça, para ser a primeira a vê-lo; o nó do roupão solta no meio da sala azul e ele abre inteiro sobre a camisola fina; ela para debaixo da lamparina, ri, e fica parada para ele ver antes de fechar",
+      "uses_knowledge": [
+        "K1133"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "correu para ser vista por ele, e o roupão abriu sozinho no caminho; não fechou logo",
+        "intentions": [
+          "que o Don a olhe, e muito"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Está à janela da sala azul, de vestido de noite e xale; vira-se, olha o rosto do filho, o barro nas botas e a hora, e faz a pergunta certa antes de todas: se a Cassandra está viva",
+      "uses_knowledge": [
+        "K1279"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho veio das celas de noite; ela já sabe que é a Cassandra antes de ele dizer",
+        "intentions": [
+          "pesar o Lorde Conrad Redbat, o irmão nas terras, contra a irmã na corte",
+          "saber do filho o que muda até a coroação"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_rainha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_ala_rainha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_rainha"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/locations/loc_palacio_de_prata.json",
+      "path": "routes",
+      "value": [
+        {
+          "to": "loc_ala_rainha",
+          "days": 0.01,
+          "mode": "a_pe"
+        }
+      ]
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Por ordem do herdeiro, como Mão Direita, a guarda da Coroa não deixa ninguém chegar perto da Consorte nas celas além do herdeiro e do rei, nem o Príncipe Gustav, e a mantém viva até o julgamento",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, o herdeiro diz à Consorte que o Gustav não se envolveu só no dragão: a carta ao Templo comprada com o dinheiro dela e escrita pela mão dele, o padre Otto tirado de Ars no carro do Kurt e a mentira ao rei de que foi por pena, as três ameaças ao herdeiro diante de outros; que quem decide é o rei e ele não promete nada, porque o Gustav também o queria morto ou exilado e herdou isso dela. Ela solta a grade, vira o rosto para a parede e não diz mais nada. O urso de barro se desfaz em barro no chão da cela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "No alto da escada das celas da Coroa, o herdeiro dá aos dois guardas a ordem da Mão Direita: ninguém chega perto da Consorte além do herdeiro e do rei; ela fica viva até o julgamento; nem o Príncipe Gustav entra. Os guardas batem a alabarda e obedecem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Na ala da rainha, de noite, a Berta abre a porta ao herdeiro antes de ele bater; a Lena, na mesa com as listas da Redbat, pergunta se é a Consorte e diz que tem o nome do Lorde Conrad Redbat; a Anna vem correndo de camisola e roupão, e o nó do roupão solta no meio da sala azul; a rainha, à janela, olha o filho e pergunta se a Cassandra está viva",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rainha_isolde",
+      "npc_lena_bluewolf",
+      "npc_anna",
+      "npc_berta"
+    ],
+    "location": "loc_ala_rainha",
+    "situation": "Na sala azul da ala da rainha, de noite: a rainha à janela perguntou se a Cassandra está viva e espera; a Lena na mesa com as listas da Redbat e o nome do Lorde Conrad; a Anna de camisola, o roupão aberto; a Berta na porta; a Consorte nas celas, guardada por ordem do herdeiro; a Cordelia esperando na Ala do Herdeiro com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— Viva, mãe. Até depois de amanhã. O rei dá a sentença no conselho, e a mão no pátio vai ser a minha.",
+      "Contar tudo à rainha e às três de uma vez, das contas da Redbat ao urso de barro na cela, e pedir à Lena o nome que ela tem do Lorde Conrad.",
+      "Perguntar à rainha, antes de qualquer coisa, o que ela quer que a casa Bluewolf faça com os votos da Redbat quando a Consorte cair.",
+      "Dizer à Anna que feche o roupão ou que fique como está, antes de responder à mãe."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "exposicao"
+  ],
+  "narrative": "📍 Ala da Rainha · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA testa da Cassandra continua encostada no ferro.\n\n— Infelizmente, não foi só sobre isso que ele se envolveu — diz o príncipe. — Teve outros crimes e conspirações. O Dragão foi só uma das suas, mas teve as outras também.\n\nEla não se mexe.\n\n— A carta à Ordem do Templo, comprada com o seu dinheiro e escrita pela mão dele, com dois padres postos na assinatura. — Ele não sobe a voz. — O padre Otto tirado de Ars na carroça do Kurt, antes do sino, para o rei não perguntar. E a mentira na cara do rei: que foi por pena. Três ameaças a mim, diante de outros. Ninguém mandou ele fazer isso. Ele fez porque queria. Queria fazer mal, e conspirou.\n\nNa palavra Templo, os dedos dela se abrem e soltam a grade.\n\n— Quem decide é o rei. Mas eu não vou prometer nada. — Ele olha para ela até ela levantar os olhos. — Afinal, ele mesmo me queria morto ou exilado também. Herdou isso de você.\n\nA Cassandra vira o rosto para a parede e não diz mais nada.\n\nO príncipe olha para o urso. O urso de barro faz uma última reverência de campeão, as luvas contra o peito, e se desfaz: primeiro as luvas, que viram pedrisco, depois o resto, num monte de barro escuro que escorre para as juntas das lajes de onde veio. Os dois olhos âmbar são os últimos a apagar.\n\n---\n\nNo alto da escada, os dois guardas se endireitam quando ele aparece.\n\n— Ordem da Mão Direita. — O príncipe não para de andar. — Ninguém chega perto dela além de mim e do rei. Ela fica viva até o julgamento. Nem o Príncipe Gustav entra aqui.\n\nAs duas alabardas batem no chão ao mesmo tempo.\n\n— Sim, Alteza.\n\n---\n\nA ala da rainha está escura nos corredores e acesa na sala azul. A porta se abre antes de ele bater.\n\nA Berta está ali, ainda de uniforme cinza, de lamparina na mão. Os olhos cinza-claros descem até o barro nas botas dele e voltam. Então, de olhos baixos, a mão livre sobe até a gola alta e abre o primeiro botão de osso, e depois o segundo, sem pressa, como quem cumpre uma ordem que ninguém deu.\n\n— A senhora rainha está acordada, Alteza. — A voz seca baixa e fica lenta, só para ele. — A Lady Lena também.\n\nEla se afasta para ele passar, perto, mais perto do que a porta pede, e fica ali, esperando a ordem que não vem.\n\nNa sala azul, as velas da mesa dos mapas estão pela metade. A Lena Bluewolf está curvada sobre folhas espalhadas, listas de nomes e somas em tinta ainda fresca, e levanta os óculos redondos para a testa quando o vê.\n\n— É a Consorte. — Não é pergunta. — Tenho aqui o nome do Lorde Conrad Redbat, o irmão nas terras. A lista de quem na Redbat não é ela.\n\nAntes que alguém responda, passos descalços correm pelo corredor das damas.\n\nA Anna entra na sala azul quase derrapando, de camisola branca e roupão de seda verde por cima, os cachos cor de cobre novo soltos e desarrumados de travesseiro. Vem para ser a primeira a vê-lo. No meio da sala, debaixo da lamparina, o nó do roupão solta sozinho, e a seda verde abre inteira e escorrega pelos ombros dela.\n\nPor baixo, só a camisola de linho fino, que a luz atravessa. O peito é o que o linho não segura: alto, redondo e cheio demais para o corpo pequeno dela, mais largo que as costelas, balançando ainda da corrida. O pêssego claro das aréolas aparece por baixo do pano, e os bicos, pequenos e cor de coral, endurecem sob o olhar dele e marcam o linho na hora. O rosado da pele sobe do colo até as orelhas.\n\nEla para. Ri, aquele riso torto. E não fecha o roupão logo. Fica ali, parada debaixo da luz, para ele ver.\n\nA rainha não olha para a Anna.\n\nA Rainha Isolde está à janela, de vestido de noite azul-escuro e um xale de lã sobre os ombros, o cabelo loiro-prateado solto das tranças pela primeira vez no dia. Ela se vira. Os olhos azul-gelo leem o filho inteiro de uma vez: o rosto, o barro nas botas, a hora.\n\n— Ela está viva, Don?\n\nE espera.\n\n1. — Viva, mãe. Até depois de amanhã. O rei dá a sentença no conselho, e a mão no pátio vai ser a minha.\n2. Contar tudo à rainha e às três de uma vez, das contas da Redbat ao urso de barro na cela, e pedir à Lena o nome que ela tem do Lorde Conrad.\n3. Perguntar à rainha, antes de qualquer coisa, o que ela quer que a casa Bluewolf faça com os votos da Redbat quando a Consorte cair.\n4. Dizer à Anna que feche o roupão ou que fique como está, antes de responder à mãe.\n5. Outra ação (descreva)",
+  "exposed": [
+    "npc_anna"
+  ],
+  "theme_skip": {},
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 30 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 235,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1220,
+    "label": "K450 Primavera 14, 20:20"
+  },
+  "assigned": {
+    "events": [
+      "E000401",
+      "E000402",
+      "E000403"
+    ],
+    "knowledge": [
+      "K1499",
+      "K1500",
+      "K1501",
+      "K1502",
+      "K1503",
+      "K1504",
+      "K1505",
+      "K1506",
+      "K1507",
+      "K1508",
+      "K1509",
+      "K1510",
+      "K1511",
+      "K1512"
+    ],
+    "facts": [
+      "F0126"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T20:26:38+00:00",
+  "seal": "58c4e1b3c993f40a2426335af07df5d6b7501e38113840d989b5d796ae72a6df"
+}

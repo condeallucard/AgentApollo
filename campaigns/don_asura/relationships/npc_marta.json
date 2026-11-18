@@ -26,6 +26,13 @@
           "from": "neutral",
           "attitude": "friendly",
           "why": "falou com medo e ele garantiu o lugar dela, diante do chanceler e do feitor"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o herdeiro ouviu a tropeira e não a pôs em perigo; nada novo desde então"
         }
       ]
     }

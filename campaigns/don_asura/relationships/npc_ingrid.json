@@ -70,6 +70,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: ele prometeu a casa na volta do sul e deixou ela conduzir; nada novo desde que ela saiu"
+        },
+        {
+          "turn": "T000243",
+          "change": 0,
+          "why": "fica: disse ao Erik que bate à porta dele amanhã; ainda não o viu"
         }
       ],
       "intimate": [

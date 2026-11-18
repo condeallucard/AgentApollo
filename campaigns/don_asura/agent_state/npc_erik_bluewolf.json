@@ -13,7 +13,7 @@
     "guardar a porta do gabinete enquanto o primo fala com o rei",
     "contar à guarda Bluewolf e escrever ao pai"
   ],
-  "mood": "primeiro cavaleiro de guarda na porta do rei; o nome do mago na cabeça",
+  "mood": "vermelho e sem jeito: a dama da tia vai à porta do primo amanhã, e ele prometeu calar",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -26,11 +26,9 @@
   "last_appearance_turn": "T000229",
   "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000227",
-    "decision": "Vai com o primo até a porta do gabinete e fica de guarda do lado de fora, de mão no punho, sem pedir para entrar",
-    "uses_knowledge": [
-      "K1399"
-    ]
+    "turn": "T000238",
+    "decision": "Fica vermelho até as orelhas, gagueja que a porta do primo não é dele para guardar, pede desculpa por ter dito isso e promete não contar à rainha",
+    "uses_knowledge": []
   },
   "review": {
     "day": 162013,

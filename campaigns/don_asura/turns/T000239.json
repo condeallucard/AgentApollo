@@ -1,0 +1,201 @@
+{
+  "turn": "T000239",
+  "session": "S0005",
+  "base_revision": 232,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1180
+  },
+  "player_input": "O urso mostra para mim a base do Ali; é cômico, faz shadow boxing cheio de energia e se achando campeão. Dizer: Diferente de você, eu não sinto prazer nisso. Ou você me diz quem mais sabia do Dragão, ou o campeão aí vai continuar. Se o urso tiver que continuar, é só tortura, sem perda de vida, sem matar.",
+  "intent": {
+    "type": "social.interrogatorio",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O urso de barro faz a base do Ali e shadow boxing, cômico, se achando campeão; o Don diz à Consorte que, diferente dela, não sente prazer nisso: ou ela diz quem mais sabia do dragão, ou o campeão continua; se continuar, é só dor, sem perda de vida e sem matar"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Além da Consorte, alguém sabia que o serviço da montanha era chamar o dragão contra o herdeiro?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "ela dá ordem de boca e não explica (o Ulf não sabia), admira quem não deixa rastro e o livro só diz serviço da montanha; mas a prata do inverno foi à mão do Gustav, e a facção dela é da nobreza velha: improvável",
+      "roll": 83,
+      "answer": "NÃO",
+      "log_id": "D000140"
+    }
+  ],
+  "resolution": "Oráculo (improvável, d100 83, NÃO): ninguém além da Consorte sabia que o serviço da montanha era o dragão contra o herdeiro. Papel NPC: o orgulho primeiro, ela chama o herdeiro de mentiroso e cala; o urso continua, só dor e sem dano (a luva pesando nas costelas machucadas, tapas no rosto inchado), PV seguem 2; ela quebra e diz a verdade: ninguém, ela não conta a ninguém, nem ao filho. O urso volta ao shadow boxing",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Vê o urso de barro dançar a base do Ali e socar o ar; ouve que o herdeiro não sente prazer nisso; ri com a boca sangrando, chama-o de mentiroso e cala, de queixo erguido. Quando a luva de pedra pesa nas costelas machucadas e depois bate de leve no rosto inchado, sem quebrar nada, aguenta duas vezes; na terceira, grita que ninguém: ela não conta a ninguém, nem ao filho, e ninguém sabia para que era o serviço da montanha além dela",
+      "uses_knowledge": [
+        "K0558"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "no chão da cela, quebrada de dor e de orgulho; disse a verdade porque não tinha outra coisa para dar; o ódio inteiro",
+        "intentions": [
+          "sobreviver até ver o filho"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.open",
+      "value": {
+        "q": "Além da Consorte, quem mais sabia que o serviço da montanha era o dragão contra o herdeiro?",
+        "link": "liga o dragão à sucessão e à casa Redbat"
+      },
+      "reason": "o herdeiro pergunta na cela (T000239)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000239",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "o urso a fez dizer a verdade, e ele disse que não sentia prazer nisso: ela não acredita, e odeia mais"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.open",
+      "value": [],
+      "reason": "a pergunta do cúmplice respondida na cela (T000239)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations",
+      "value": {
+        "id": "R6",
+        "text": "Ninguém além da Consorte sabia que o serviço da montanha era o dragão contra o herdeiro: ela não contou a ninguém, nem ao Gustav",
+        "paths": [
+          "a Consorte, nas celas, sob o urso de barro"
+        ],
+        "found": "T000239"
+      },
+      "reason": "o oráculo diz NÃO e ela confessa (T000239)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Além da Consorte, alguém sabia que o serviço da montanha era chamar o dragão contra o herdeiro? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Ninguém além da Consorte Cassandra sabia que o serviço da montanha era chamar o dragão contra o herdeiro; ela não contou a ninguém, nem ao Gustav",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, o urso de barro do herdeiro faz a base do Ali e soca o ar diante da Consorte; o herdeiro diz a ela que, diferente dela, não sente prazer nisso, e que ou ela diz quem mais sabia do dragão ou o campeão continua. Ela o chama de mentiroso e cala; o urso pesa a luva de pedra nas costelas machucadas e bate de leve no rosto inchado, sem quebrar nada; na terceira vez ela grita que ninguém: não conta a ninguém, nem ao filho, e só ela sabia para que era o serviço da montanha",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "Nas celas da Coroa, de noite: a Consorte encolhida contra a parede da cela, com 2 PV, depois de dizer que ninguém mais sabia do dragão; o urso de barro dançando e socando o ar diante dela; o Don no corredor; os guardas no alto da escada; o Konrad na cela do fundo; a Cordelia esperando na ala com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— Ninguém. Então a cova é só sua. Depois de amanhã, no pátio.",
+      "Deixar o urso na cela, de guarda, dançando diante dela até o conselho, e subir sem mais uma palavra.",
+      "Subir e passar pela guarda no alto da escada encarando os dois, para que saibam quem estava lá embaixo e por quê.",
+      "Ir agora à ala do Gustav, por cima da palavra do rei, e perguntar a ele de frente pela prata do inverno."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO urso de barro vira para o príncipe e se planta.\n\nAbre as patas de trás na largura dos ombros que não tem, sobe na ponta dos pés de barro e começa a quicar no lugar, leve, as luvas de pedra erguidas na altura do focinho. Desliza para a esquerda. Para a direita. Faz o arrasto dos pés no chão de pedra, rápido, um borrão de barro, e solta no ar uma sequência de jabs que assobiam: um, dois, um-dois, gancho. Depois para, beija a própria luva e ergue a pata para o teto, como quem ouve um estádio inteiro gritar o nome dele.\n\nOs olhos âmbar brilham, satisfeitos.\n\nDo chão da cela, a Cassandra olha para aquilo com o sangue secando no queixo e uma cara de quem não sabe se ri ou se grita.\n\nO príncipe espera o urso terminar a volta da vitória.\n\n— Diferente de você, eu não sinto prazer nisso. — Ele olha para ela, não para o urso. — Ou você me diz quem mais sabia do Dragão, ou o campeão aí vai continuar.\n\nEla ri. Dói; dá para ver na mão que aperta as costelas. Mas ela ri.\n\n— Mentiroso. — O sangue faz a palavra sair molhada. — Todo homem diz isso.\n\nE ergue o queixo, e cala.\n\nO urso olha para o príncipe. O príncipe não diz nada. O urso entende.\n\nEle entra na sombra dela, quicando, e encosta a luva de pedra nas costelas machucadas. Não soca. Só pesa. A Cassandra arqueja e se dobra em volta da luva, os dedos da luva negra arranhando a laje.\n\n⚙️ só dor, sem dano: a ordem de não tirar vida (PV seguem 2)\n\nEla aguenta. Os olhos ficam molhados e não descem.\n\nO urso tira a luva, dá dois passinhos para trás, faz um jab no ar só por estilo, e bate de leve, com a outra luva, na maçã do rosto inchada. É um tapa de nada. Ela grita como se fosse um martelo.\n\nAguenta de novo.\n\nNa terceira, quando a luva volta a pesar nas costelas, ela quebra.\n\n— Ninguém! — O grito bate nas paredes e sobe a escada. — Ninguém, ninguém sabia! Eu não conto a ninguém. Nem ao meu filho. — A voz desaba no fim. — Era meu. Só meu.\n\n🔮 Além da Consorte, alguém sabia que o serviço da montanha era chamar o dragão contra o herdeiro? → improvável (30%) · d100 = 83 → NÃO\n\n🧠 Análise concluída: a resposta sai sem cálculo, como a pergunta pelo filho. Só ela sabia.\n\nO urso recua, quicando, até o meio da cela, e volta ao shadow boxing, socando o ar entre ela e a grade, como quem guarda o ringue até o próximo round.\n\nA Cassandra encosta a cabeça na parede e fecha os olhos. Lá em cima, os guardas não se mexem.\n\n1. — Ninguém. Então a cova é só sua. Depois de amanhã, no pátio.\n2. Deixar o urso na cela, de guarda, dançando diante dela até o conselho, e subir sem mais uma palavra.\n3. Subir e passar pela guarda no alto da escada encarando os dois, para que saibam quem estava lá embaixo e por quê.\n4. Ir agora à ala do Gustav, por cima da palavra do rei, e perguntar a ele de frente pela prata do inverno.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 233,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1190,
+    "label": "K450 Primavera 14, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000399"
+    ],
+    "knowledge": [
+      "K1491",
+      "K1492",
+      "K1493",
+      "K1494"
+    ],
+    "facts": [
+      "F0122",
+      "F0123"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T20:00:00+00:00",
+  "seal": "4695f10c3416b73cd521d30a431ec307cab7ff5a9b2005c8131857597bb382c4"
+}

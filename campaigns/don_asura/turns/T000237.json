@@ -1,0 +1,215 @@
+{
+  "turn": "T000237",
+  "session": "S0005",
+  "base_revision": 230,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1100
+  },
+  "player_input": "Então a mão é minha, pai. Depois de amanhã, no pátio, diante das casas. Quero ser o primeiro a ver ela: Don desce para ficar cara a cara com ela quando ela recebe a notícia, a cela separando os dois. Só fica no lugar e vê o que ela fala e como reage.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "No gabinete, o Don diz ao rei que a mão é dele, depois de amanhã, no pátio, diante das casas. Depois desce às celas da Coroa e espera a Consorte no corredor, do lado de fora da grade, sem falar, para ver o que ela diz e como reage quando a guarda a traz"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste. O rei aceita a mão do filho. A guarda traz a Consorte às celas por ordem do rei, sem tocha e sem arauto (SCH0044); a notícia que ela recebe é a da guarda: celas da Coroa, por ordem do rei; da sentença ela não sabe. Ela acha o herdeiro já lá, parado. Papel NPC: sorri, procura nele o medo que deseja ver e não acha; mente que nunca soube de dragão (o Sábio confirma a mentira); fere pela rainha e pela ferida dela (segunda, nunca rainha); oferece a Igreja e a nobreza velha como ameaça; pergunta pelo filho; quando o silêncio dele não quebra, cala",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho dizer que a mão é dele, depois de amanhã, no pátio, diante das casas; responde que então é dele, e volta os olhos para a brasa; não o retém",
+      "uses_knowledge": [
+        "K1471"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Entra na cela entre dois guardas, de luvas e vestido vinho; acha o herdeiro do outro lado da grade e sorri para ele; procura no rosto dele o medo que quer ver e não acha; diz que nunca soube de dragão nenhum além do que a Voz anunciou (mente); diz que a mãe dele nunca soube segurar um rei e ela segurou vinte anos; diz que a raiz fica, e que a Igreja vai perguntar de quem é a Voz que tranca a mulher do rei numa cela; pergunta onde está o filho dela; o silêncio dele não quebra, e ela cala e senta no catre de costas retas, abrindo e fechando o leque",
+      "uses_knowledge": [
+        "K0834",
+        "K1238",
+        "K0558"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "nas celas da Coroa, sem saber a sentença; o herdeiro estava lá antes dela e não disse uma palavra; o medo dela começa a vazar pelo leque",
+        "intentions": [
+          "saber o que ele achou",
+          "notícia do filho",
+          "uma mão de fora do palácio que não passe pela porta"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000237",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "ele a esperou na cela sem uma palavra e sem medo: o ódio fica, agora com medo por baixo"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A Consorte Cassandra Redbat está nas celas da Coroa, no Palácio de Prata, desde a noite do dia 14, por ordem do rei, sem saber ainda a sentença",
+      "about": [
+        "npc_cassandra_redbat",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No patamar da ala da guarda do Palácio de Prata, uma lavadeira sai com a moeda de um guarda na mão e o laço do corpete por amarrar",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o Don diz ao rei que a mão é dele, depois de amanhã, no pátio, diante das casas; o rei responde que então é dele, e não o retém",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, à noite, dois guardas da Coroa trazem a Consorte Cassandra de lanterna, sem tocha, e dizem a ela só que é por ordem do rei; no corredor, do lado de fora da grade, o herdeiro já está parado, esperando, e não diz nada. Ela sorri para ele, diz que nunca soube de dragão nenhum além do que a Voz anunciou, que a mãe dele nunca soube segurar um rei e ela segurou vinte anos, que a raiz fica e a Igreja vai perguntar de quem é a Voz que tranca a mulher do rei numa cela; pergunta onde está o filho dela; quando ele segue calado, ela também cala e senta no catre, de costas retas",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0044",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_cassandra_redbat"
+    ],
+    "situation": "Nas celas da Coroa, à noite: a Consorte sentada no catre, de costas retas, do lado de dentro da grade, calada depois de falar; o Don no corredor, parado; os dois guardas no alto da escada; o Konrad numa cela no fundo; ela não sabe a sentença; a Cordelia esperando na ala com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— A senhora tem até depois de amanhã. No pátio das paradas, diante das casas. E a mão vai ser a minha.",
+      "Soltar, ali do corredor, a aura inteira do Rank S, a pressão de mana toda, até a cela tremer e ela ter o medo que procurou no rosto dele.",
+      "Abrir a grade, entrar e arrancar dela, com a mão, quem mais da Redbat sabia do dragão.",
+      "Virar as costas sem uma palavra e deixá-la sozinha no escuro até o conselho."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Então a mão é minha, pai. — O príncipe não desvia os olhos dele. — Depois de amanhã, no pátio, diante das casas.\n\nO rei sustenta o olhar um instante. Depois faz que sim, uma vez só.\n\n— Então é sua.\n\nEle volta os olhos para a brasa e não diz mais nada. Não o retém.\n\n---\n\nNo patamar da ala da guarda, uma lavadeira passa por ele com a moeda de um guarda ainda fechada na mão e o laço do corpete por amarrar, sem olhar para trás.\n\nAs celas da Coroa ficam embaixo da ala da guarda, no fim de uma escada de pedra que desce em caracol e fica mais fria a cada volta. Lá embaixo, o ar cheira a palha velha, ferrugem e água parada nas juntas das lajes. Uma lanterna pendurada num gancho faz o único círculo de luz do corredor. No fundo, atrás da última grade, alguém se vira no catre: o Konrad, que não levanta a cabeça.\n\nO príncipe para diante da cela do meio, a que está vazia e com a grade aberta, e espera do lado de fora, no corredor.\n\nNão espera muito. Lá em cima, uma porta range; depois vêm passos, dois pares de botas e um salto de cetim que bate na pedra com cuidado, degrau por degrau. Sem tocha: só uma lanterna balançando na mão de um dos guardas.\n\n— Por ordem do rei, Alteza. — O guarda da frente diz isso à Consorte, não ao príncipe, e baixa a cabeça quando o vê. — Às celas da Coroa.\n\nA Cassandra Redbat chega ao pé da escada e para.\n\nEla ainda está com o vestido vinho do dia, as luvas negras até o cotovelo e os pentes de ouro no cabelo cor de sangue seco, como se tivesse descido para um baile. O leque fechado vai na mão esquerda. Ela vê o príncipe parado do outro lado da grade, e o rosto dela não se mexe por um instante inteiro.\n\n💗 Cassandra Redbat: d100 54 contra 30% → NÃO\n\nDepois sorri.\n\nEla entra na cela sozinha, sem que ninguém a empurre. O guarda fecha a grade e a tranca, e o ferro soa no corredor. Os dois sobem de volta e ficam no alto da escada, fora da vista.\n\n— Alteza. — A voz é rouca, baixa, doce por cima. — O senhor chegou antes de mim. Que gentileza.\n\nEla o olha de cima a baixo, sem pressa, como quem procura alguma coisa no rosto dele. Os olhos verdes param nos dele e ficam ali.\n\n🧠 Informe: ela procura medo. Não acha. O pulso dela sobe.\n\n— Não vai me dizer por que estou aqui? — Ela inclina a cabeça. — Não importa. Eu sei o que dizem de mim na copa. Que eu sei de dragões. — Um riso pequeno. — Eu nunca soube de dragão nenhum, Alteza, além do que a Voz anunciou para todo mundo.\n\n🧠 Confirmado: mentira.\n\nO príncipe não responde. O silêncio dele fica no corredor, entre os dois, junto com o cheiro de ferrugem.\n\nO sorriso dela se estreita.\n\n— Sua mãe nunca soube segurar um rei. — Ela diz isso como quem comenta o tempo. — Eu segurei vinte anos. Vinte anos sendo a segunda, e eu segurei mesmo assim.\n\nEla dá um passo até a grade e fecha a mão enluvada num dos ferros.\n\n— Corte a mim, se quiser. A raiz fica. A raiz sempre fica. — A voz baixa mais meio tom. — E a Igreja vai perguntar de quem é a Voz que tranca a mulher do rei numa cela, no escuro.\n\nNada. O príncipe continua onde está.\n\nA mão dela solta o ferro.\n\n— Onde está o meu filho?\n\nÉ a primeira frase dela que sai sem doce nenhum por cima.\n\nO príncipe não diz.\n\nEla espera. Espera mais do que espera qualquer pessoa. Depois recua, senta no catre de palha, de costas retas como num trono, e abre o leque um palmo. Fecha. Abre de novo. O osso das varetas estala baixo, cada vez mais rápido.\n\n🧠 Análise concluída: medo, agora por cima da raiva. A pergunta pelo filho foi a única coisa que ela disse sem cálculo.\n\nEla não fala mais.\n\n1. — A senhora tem até depois de amanhã. No pátio das paradas, diante das casas. E a mão vai ser a minha.\n2. Soltar, ali do corredor, a aura inteira do Rank S, a pressão de mana toda, até a cela tremer e ela ter o medo que procurou no rosto dele.\n3. Abrir a grade, entrar e arrancar dela, com a mão, quem mais da Redbat sabia do dragão.\n4. Virar as costas sem uma palavra e deixá-la sozinha no escuro até o conselho.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "emocao",
+      "who": [
+        "npc_rei_aldric:nao_suporta"
+      ]
+    }
+  ],
+  "theme_skip": {},
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Ingrid (npc_ingrid), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: mexe com Erik Bluewolf (npc_erik_bluewolf), ligado pela fac_casa_bluewolf: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_erik_bluewolf) — se contraria o que ele quer, o próximo: descobre o que não viu: E000370 «Na sala do conselho, o Don aceita o juramento do Erik Bluewolf: canta e grita Himmelsglocke, e das c…» (motivo: E000370); grave como ele soube (depois: avanco); grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)"
+    ],
+    "events": []
+  },
+  "revision_after": 231,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1160,
+    "label": "K450 Primavera 14, 19:20"
+  },
+  "assigned": {
+    "events": [
+      "E000394",
+      "E000395"
+    ],
+    "knowledge": [
+      "K1476",
+      "K1477",
+      "K1478",
+      "K1479",
+      "K1480",
+      "K1481",
+      "K1482",
+      "K1483"
+    ],
+    "facts": [
+      "F0119",
+      "F0120"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T19:16:47+00:00",
+  "seal": "12ea083a1f19d215f3fe193a9f210230100745a43aa82beb34971d314f764899"
+}

@@ -1754,6 +1754,212 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0116",
+      "statement": "Há na ala da Consorte algum papel escrito sobre o serviço da montanha, o Rolf ou a passagem? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000234",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0117",
+      "statement": "No fundo forrado da gaveta da escrivaninha da Consorte, no Palácio de Prata, há uma página na letra dela, sem assinatura: o calendário da corte com a coroação de maioridade do herdeiro marcada no verão de K450 e, na margem, a montanha antes do verão, no caminho da volta ele passa por ela, dragão não vai a julgamento; dentro dela, prensada, uma flor branca seca. A tinta é do fim do verão de K449",
+      "about": [
+        "npc_cassandra_redbat",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000234",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0118",
+      "statement": "Na gaveta do sinete do rei, trancada, estão o livro de contas original do cofre do Palacete Redbat, a página da Consorte com a flor branca, a cópia das contas, o depoimento do Ulf e a fala da Consorte escrita pelo herdeiro",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000235",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0119",
+      "statement": "A Consorte Cassandra Redbat está nas celas da Coroa, no Palácio de Prata, desde a noite do dia 14, por ordem do rei, sem saber ainda a sentença",
+      "about": [
+        "npc_cassandra_redbat",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000237",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0120",
+      "statement": "No patamar da ala da guarda do Palácio de Prata, uma lavadeira sai com a moeda de um guarda na mão e o laço do corpete por amarrar",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000237",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0121",
+      "statement": "Na cela da Consorte, nas celas da Coroa, um urso de barro do tamanho de um gato, de luvas de boxe de pedra e olhos de mana âmbar, feito pelo herdeiro, obedece só a ele",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "golem"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000238",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0122",
+      "statement": "Além da Consorte, alguém sabia que o serviço da montanha era chamar o dragão contra o herdeiro? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000239",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0123",
+      "statement": "Ninguém além da Consorte Cassandra sabia que o serviço da montanha era chamar o dragão contra o herdeiro; ela não contou a ninguém, nem ao Gustav",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "domain": "world",
+      "secret": true,
+      "established": {
+        "turn": "T000239",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0124",
+      "statement": "A prata do inverno à mão do Gustav era para os cavalos e as dívidas dele, sem nada a ver com o dragão? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000240",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0125",
+      "statement": "A prata do inverno lançada à mão do Gustav no livro da Redbat era para os cavalos e as dívidas dele, sem nada a ver com o dragão",
+      "about": [
+        "npc_gustav",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000240",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0126",
+      "statement": "Por ordem do herdeiro, como Mão Direita, a guarda da Coroa não deixa ninguém chegar perto da Consorte nas celas além do herdeiro e do rei, nem o Príncipe Gustav, e a mantém viva até o julgamento",
+      "about": [
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000241",
+        "day": 162013,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0127",
+      "statement": "Num vão de escada da galeria do palácio, uma criada da copa recebe a moeda de um guarda e sai arrumando a saia",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000242",
+        "day": 162013,
+        "by": "event"
+      }
     }
   ]
 }

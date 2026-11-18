@@ -72,6 +72,41 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "o recado à sobrinha não chegou e o herdeiro ganhou o sinete do rei; nada que ele fez a aproxima"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "não sabe que ele a ouviu nem que levou a página; segue o herdeiro que passou à frente do filho dela"
+        },
+        {
+          "turn": "T000237",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "ele a esperou na cela sem uma palavra e sem medo: o ódio fica, agora com medo por baixo"
+        },
+        {
+          "turn": "T000238",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "ele riu dela e mandou o urso bater até ela confessar: o ódio fica, e agora o medo também"
+        },
+        {
+          "turn": "T000239",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "o urso a fez dizer a verdade, e ele disse que não sentia prazer nisso: ela não acredita, e odeia mais"
+        },
+        {
+          "turn": "T000240",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "ele disse que ela cavou a cova e levou o filho junto: ela odeia, e mesmo assim suplica a ele pelo filho"
         }
       ]
     },

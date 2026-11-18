@@ -65,6 +65,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: primeiro cavaleiro, viu o primo caçar pela lei; nada que mude o que já é inteiro"
+        },
+        {
+          "turn": "T000242",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "o primo a quem jurou a espada caçou quem mandou o dragão; nada que o Erik soubesse o fez mudar"
         }
       ]
     },

@@ -1,0 +1,262 @@
+{
+  "turn": "T000236",
+  "session": "S0005",
+  "base_revision": 229,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1090
+  },
+  "player_input": "Pode colocar no turno seguinte: o rei diz a decisão revista, e o que é a mão da Coroa com o sinete.",
+  "intent": {
+    "type": "social.audiencia",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O rei, ainda com a flor branca na mão, diz ao filho a sentença que vem: a Consorte morre por traição ao sangue do trono; não esta noite, porque as casas veem o livro primeiro; a sentença é dele; e, se o caçador quer ser a mão que a mata, mata, como Mão Direita, com o sinete, diante das casas. O Gustav fica com o rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: decisão do rei (revista por subagente, sem viés: o porquê do K1416 caducou com a prova do K1471). Traição ao sangue do trono tem pena de morte. O G2 (sem mártir para a Redbat) e o combinado do gabinete (K0631, K0527, K1232: o primeiro sangue a Coroa julga) dão os limites: viva até as casas verem a prova, depois de amanhã no conselho; a sentença é do rei; a execução pode ser do Don, como Mão Direita (K1199), no pátio das paradas, diante das casas. A Redbat: cofre confiscado, e a cabeça da casa renega a Consorte diante das casas ou responde junto. O Gustav é do rei (G5): a prata do inverno ele pergunta. Nada proíbe o Don de vê-la antes",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Gira o anel na flor branca e para. Diz que morto não diz quem pagou, e ela já disse; que traição ao sangue do trono tem uma pena só; que não é esta noite: depois de amanhã as casas veem o livro no conselho, e a sentença sai ali, da boca dele; que, se o caçador quer ser a mão que a mata, a mão é dele, como Mão Direita, com o sinete, no pátio das paradas, diante das casas, na mesma manhã; que o cofre da Redbat é da Coroa e a cabeça da casa renega a Consorte diante das casas ou responde junto; e que o Gustav é dele: a prata do inverno ele pergunta. Espera",
+      "uses_knowledge": [
+        "K1471",
+        "K1416",
+        "K0628",
+        "K0631",
+        "K0527",
+        "K1232",
+        "K1199"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "a sentença decidida: a mãe do outro filho morre; frio, a chave da gaveta na mão",
+        "intentions": [
+          "as casas vendo o livro no conselho, depois de amanhã, e a sentença saindo da boca dele",
+          "a Consorte viva nas celas da Coroa até a sentença",
+          "a Redbat renegando a Consorte diante das casas ou respondendo junto",
+          "perguntar ele mesmo ao Gustav pela prata do inverno"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_rei_aldric.json",
+      "path": "profile.stance.nao_suporta",
+      "value": "quem mata pela mão de outro: veneno, dragão",
+      "reason": "a ferida dele, revista pela decisão do T000236"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals[id=G3].status",
+      "value": "done",
+      "reason": "a Cassandra contida de fato: celas da Coroa e sentença marcada (T000236)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0046",
+        "day": 162015,
+        "description": "No conselho, diante das casas, o rei mostra o livro de contas da Redbat e as provas do dragão e diz a sentença da Consorte Cassandra; a execução no pátio das paradas na mesma manhã, pela mão do herdeiro se ele quiser",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "pc_don",
+            "npc_rei_aldric"
+          ],
+          "importance": 9
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "não sabe que ele a ouviu nem que levou a página; segue o herdeiro que passou à frente do filho dela"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_konrad.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "nas celas, vivo e calado, como o herdeiro o entregou: nem mais medo nem menos"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o herdeiro ouviu a tropeira e não a pôs em perigo; nada novo desde então"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "ele pediu para ficar sozinho com uma coisa grande e ela esperou; nada a fez mudar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho trouxe a prova primeiro a ele, como prometeu; o medo de um filho mais forte que o trono continua o mesmo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ulf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "não lembra de nada além da prata contada"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o rei diz ao filho a sentença que vem: a Consorte Cassandra morre por traição ao sangue do trono; não esta noite, porque depois de amanhã as casas veem o livro no conselho e a sentença sai ali, da boca do rei; se o herdeiro quer ser a mão que a mata, a mão é dele, como Mão Direita, com o sinete, no pátio das paradas, diante das casas, na mesma manhã; o cofre da Redbat é da Coroa, e a cabeça da casa renega a Consorte diante das casas ou responde junto; o Gustav é do rei, que vai perguntar ele mesmo pela prata do inverno",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "A Consorte Cassandra vai morrer por traição: no conselho do dia 16, manhã, as casas veem o livro e o rei diz a sentença; a execução no pátio das paradas na mesma manhã, e a mão pode ser do Don, como Mão Direita. Até lá, viva nas celas da Coroa. A Redbat renega a Consorte ou responde junto; o Gustav é do rei (a prata do inverno)",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [
+      "M0021"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {
+    "situation": "No gabinete do rei, a sós, à noite: o rei disse a sentença que vem (a Consorte morre; conselho e pátio das paradas no dia 16, manhã; a mão pode ser do Don) e espera; a guarda vai buscar a Consorte às celas da Coroa esta noite; a Cordelia vem à ala com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— Então a mão é minha, pai. Depois de amanhã, no pátio, diante das casas.",
+      "Ir às celas esta noite, quando a guarda a trouxer, e fazer a Consorte ter medo dele, de frente, do jeito que ela fazia com ele.",
+      "Descer às celas e arrancar dela, com a mão, quem mais da Redbat sabia do dragão, antes de as casas a verem.",
+      "Ir à ala do Gustav esta noite, por cima da palavra do rei, e perguntar a ele de frente pela prata do inverno."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO fogo do gabinete baixa até virar brasa. Lá fora, no pátio, um cavalariço puxa dois cavalos para a cocheira, e os cascos soam no calçamento, um atrás do outro, até sumir. A chave da gaveta continua na mão do rei.\n\nEle não tranca a flor junto com o resto. Ela ficou na mesa, e ele a vira com a ponta do anel, uma vez, e para.\n\n— Morto não diz quem pagou. — A voz sai baixa. — Ela já disse.\n\nEle levanta os olhos para o filho.\n\n— Traição ao sangue do trono. A pena é uma só.\n\nO fogo estala. O rei não se mexe na cadeira.\n\n— Não esta noite. Depois de amanhã, de manhã, as casas veem o livro no conselho. Cada linha. A sentença sai ali. Da minha boca.\n\nEle empurra a flor dois dedos para o lado do filho, sobre a madeira.\n\n— E se o caçador quer ser a mão que a mata, a mão é sua. Como Mão Direita, com o sinete que eu lhe dei. No pátio das paradas, diante das casas, na mesma manhã. — Uma pausa curta. — Assim o sangue é da Coroa, e ninguém em Asura diz que o herdeiro matou a mulher do pai no escuro.\n\nEle guarda a chave no gibão.\n\n— O cofre da Redbat é da Coroa desde amanhã. A cabeça da casa renega a Consorte diante das casas, ou responde junto com ela.\n\nOs olhos dele endurecem um grau.\n\n— O Gustav é meu. A prata do inverno, eu pergunto a ele.\n\nEle espera.\n\n🧠 Informe: batimento estável. A decisão já estava tomada antes da primeira linha do livro; a flor foi o que a fechou.\n\n1. — Então a mão é minha, pai. Depois de amanhã, no pátio, diante das casas.\n2. Ir às celas esta noite, quando a guarda a trouxer, e fazer a Consorte ter medo dele, de frente, do jeito que ela fazia com ele.\n3. Descer às celas e arrancar dela, com a mão, quem mais da Redbat sabia do dragão, antes de as casas a verem.\n4. Ir à ala do Gustav esta noite, por cima da palavra do rei, e perguntar a ele de frente pela prata do inverno.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "gabinete do rei, a sós, sentença de traição: nenhum quadro de fundo de doença cabe aqui"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 25 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 230,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1100,
+    "label": "K450 Primavera 14, 18:20"
+  },
+  "assigned": {
+    "events": [
+      "E000393"
+    ],
+    "knowledge": [
+      "K1472",
+      "K1473",
+      "K1474",
+      "K1475"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0022"
+    ]
+  },
+  "applied_at": "2026-11-18T19:10:07+00:00",
+  "seal": "46515a5f44b0e4486b85a024b8cd4b29173d560e02e0d91172344109aead0a85"
+}

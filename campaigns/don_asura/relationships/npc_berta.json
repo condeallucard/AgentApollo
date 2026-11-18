@@ -13,7 +13,7 @@
     },
     {
       "to": "pc_don",
-      "bond": 0,
+      "bond": 1,
       "attitude": "friendly",
       "romance": false,
       "wants": "Que ele mande nela",
@@ -33,6 +33,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: foi mandada pela rainha, mas ainda não recebeu ordem dele"
+        },
+        {
+          "turn": "T000243",
+          "change": 1,
+          "from": 0,
+          "to": 1,
+          "why": "sobe: ele a pediu à rainha, diante de todas, para os aposentos dele"
         }
       ]
     }

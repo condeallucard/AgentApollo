@@ -255,7 +255,7 @@
       "kind": "mystery",
       "text": "R3 do dragão em aberto: o Rolf, mago de aluguel de Ars, subiu a passagem com a caravana do Konrad no dia em que o cristal foi carregado e não desceu; a passagem dele foi paga à parte, em prata. O rei deu ao Don a caça e uma ordem selada para as Companhias abrirem casas, livros e gente",
       "importance": 8,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
@@ -263,14 +263,14 @@
         "E000379"
       ],
       "created_turn": "T000227",
-      "resolved_turn": null
+      "resolved_turn": "T000235"
     },
     {
       "id": "M0015",
       "kind": "mystery",
       "text": "R3 do dragão: o Rolf subiu a pé com a caixa do cristal, sozinho, pela trilha dos pastores, na última noite antes do topo; o Konrad mandou a tropa esquecer e fugiu de Ars com caravana pela passagem na madrugada do dia 12, na noite seguinte ao conselho que abriu os livros ao rei. A Marta, tropeira, é a testemunha",
       "importance": 8,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
@@ -278,7 +278,7 @@
         "E000381"
       ],
       "created_turn": "T000228",
-      "resolved_turn": null
+      "resolved_turn": "T000235"
     },
     {
       "id": "M0016",
@@ -302,7 +302,7 @@
       "kind": "mystery",
       "text": "R3 achada: o resto do pagamento do Rolf foi levado aos banhos do Portão Velho pelo Ulf, criado de confiança da casa Redbat, na lua nova depois que a passagem fechou; o Rolf trabalhava para a casa Redbat. Em aberto: quem na casa Redbat mandou o Ulf, e se queria o herdeiro morto ou só a passagem fechada",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
@@ -310,34 +310,77 @@
         "E000387"
       ],
       "created_turn": "T000230",
-      "resolved_turn": null
+      "resolved_turn": "T000234"
     },
     {
       "id": "M0018",
       "kind": "mystery",
       "text": "Q1 do dragão: o livro de contas do cofre do Palacete Redbat lança o adiantado e o resto do serviço da montanha à mão do Ulf, por ordem de Sua Alteza a Consorte, e a bolsa devolvida com a nota não veio; no inverno, prata à mão do Gustav por ordem dela. O livro ficou no cofre; o Don o tem de memória. Falta dizer se ela queria o herdeiro morto ou só a passagem fechada",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
         "E000388"
       ],
       "created_turn": "T000231",
-      "resolved_turn": null
+      "resolved_turn": "T000234"
     },
     {
       "id": "M0019",
       "kind": "mystery",
       "text": "Q1 do dragão, quem: a ordem das duas bolsas do Rolf saiu da boca da própria Consorte Cassandra, nos aposentos dela (o Ulf sob Magia Mental, sem lembrar depois). O porquê ela nunca disse ao Ulf. O Don tem a cópia das contas e o depoimento escrito; o livro original segue no cofre do Palacete Redbat",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
         "E000389"
       ],
       "created_turn": "T000232",
+      "resolved_turn": "T000234"
+    },
+    {
+      "id": "M0020",
+      "kind": "mystery",
+      "text": "Q1 do dragão fechada: a Consorte Cassandra mandou as duas bolsas do Rolf e queria o herdeiro morto: o dragão era para comê-lo na estrada da volta, antes da coroação. Provas: a cópia das contas e o depoimento do Ulf com o Don; o livro original no cofre do Palacete Redbat; a página na letra dela, com a flor branca seca, no fundo forrado da gaveta da escrivaninha dela; o que ela disse sozinha à janela, ouvido pelo clone. O rei ainda não sabe o porquê",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000390"
+      ],
+      "created_turn": "T000234",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0021",
+      "kind": "goal",
+      "text": "O rei tem na gaveta do sinete todas as provas do dragão (livro original, página com a flor branca, cópia, Ulf, a fala da Consorte); a Consorte vai às celas da Coroa na noite do dia 14; o Palacete Redbat é selado na manhã do dia 15; as casas vão ver a prova. Antes da sentença o rei perguntou ao Don o que o caçador quer da presa, com uma linha: viva",
+      "importance": 9,
+      "status": "resolved",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000391",
+        "E000392"
+      ],
+      "created_turn": "T000235",
+      "resolved_turn": "T000236"
+    },
+    {
+      "id": "M0022",
+      "kind": "goal",
+      "text": "A Consorte Cassandra vai morrer por traição: no conselho do dia 16, manhã, as casas veem o livro e o rei diz a sentença; a execução no pátio das paradas na mesma manhã, e a mão pode ser do Don, como Mão Direita. Até lá, viva nas celas da Coroa. A Redbat renega a Consorte ou responde junto; o Gustav é do rei (a prata do inverno)",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000393"
+      ],
+      "created_turn": "T000236",
       "resolved_turn": null
     }
   ]

@@ -10,10 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "ser a conselheira do primo",
-    "saber quem na Redbat não é a Cassandra"
+    "mostrar ao primo quem na Redbat não é a Cassandra"
   ],
-  "mood": "o juramento do Erik escrito à mão por ela; quer estar na sala do conselho",
+  "mood": "o primo levou a lista dela; ser a conselheira dele começa assim",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
@@ -23,13 +22,13 @@
     "day": 162015
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000189",
-  "wants_checked": 162011,
+  "last_appearance_turn": "T000242",
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000218",
-    "decision": "Antes do sino, vai do lado da rainha aos aposentos Bluewolf com a fórmula do juramento da casa escrita à mão, para o Erik dizer as palavras certas diante das casas, e fica para ver o primo de manhã",
+    "turn": "T000242",
+    "decision": "Junta as folhas da lista da Redbat sem a Cassandra, enrola e põe na mão do primo antes de ele sair: que leia antes do conselho, que o Lorde Conrad está no alto e os votos dele embaixo",
     "uses_knowledge": [
-      "K1132"
+      "K1331"
     ]
   }
 }

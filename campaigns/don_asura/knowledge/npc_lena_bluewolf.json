@@ -283,6 +283,52 @@
         "day": 162013,
         "turn": "T000218"
       }
+    },
+    {
+      "belief": "Na ala da rainha, de noite, a Berta abre a porta ao herdeiro antes de ele bater; a Lena, na mesa com as listas da Redbat, pergunta se é a Consorte e diz que tem o nome do Lorde Conrad Redbat; a Anna vem correndo de camisola e roupão, e o nó do roupão solta no meio da sala azul; a rainha, à janela, olha o filho e pergunta se a Cassandra está viva",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000403",
+      "confidence": "high",
+      "id": "K1510",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000241"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o herdeiro diz à mãe que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele. A rainha diz que as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo escreve ao Lorde Conrad Redbat antes do conselho. Ele pede a Berta emprestada para ajudá-lo com uma leitura nos aposentos dele esta noite; a rainha empresta. A Lena põe na mão dele a lista da Redbat sem a Cassandra. A Anna fecha o roupão olhando para ele e fica na porta vendo-o ir com a Berta",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000404",
+      "confidence": "high",
+      "id": "K1517",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000242"
+      }
     }
   ]
 }

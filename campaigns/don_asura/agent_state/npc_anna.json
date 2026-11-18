@@ -10,10 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "entrar na Ala do Herdeiro",
-    "estar na coluna da Lena"
+    "que o Don a olhe, e muito"
   ],
-  "mood": "ficou no ombro dele a conversa inteira",
+  "mood": "ele levou a Berta e não ela; fechou o roupão devagar para ele ver até o fim",
   "trajectory": {
     "procura": "ser vista por ele: o decote fundo de propósito, o xale que cai, a luz onde ele vai olhar",
     "evita": "ser tratada como menina",
@@ -23,13 +22,13 @@
     "day": 162014
   },
   "static_decisions": 0,
-  "wants_checked": 162011,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000188",
-    "decision": "Ri baixinho no ombro dele quando ele fala da comédia da Redbat, e não sai do banco.",
+    "turn": "T000242",
+    "decision": "Fecha o roupão sem pressa, olhando para ele o tempo todo, e quando ouve que ele leva a Berta, morde o lábio e não diz nada, mas fica na porta da sala azul olhando ele ir",
     "uses_knowledge": [
-      "K1123"
+      "K1133"
     ]
   },
-  "last_appearance_turn": "T000189"
+  "last_appearance_turn": "T000242"
 }

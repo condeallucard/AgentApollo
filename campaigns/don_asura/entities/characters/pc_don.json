@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 5510,
+      "current": 5455,
       "max": 6000,
       "category": "calamidade"
     },
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000232"
+        "last_relevant_turn": "T000237"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -642,14 +642,8 @@
         "value": 0
       },
       {
-        "id": "item_copia_contas_redbat",
-        "name": "Cópia, de memória e na letra do herdeiro, das linhas do livro de contas do Palacete Redbat: as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav",
-        "qty": 1,
-        "value": 0
-      },
-      {
-        "id": "item_depoimento_ulf",
-        "name": "O que o Ulf disse sob Magia Mental, escrito pelo clone: as duas bolsas por ordem da boca da Consorte, nos aposentos dela",
+        "id": "item_lista_redbat_lena",
+        "name": "A lista da Lena Bluewolf, na letra dela: quem na casa Redbat não é a Cassandra, com o Lorde Conrad no alto e os votos dele embaixo",
         "qty": 1,
         "value": 0
       }

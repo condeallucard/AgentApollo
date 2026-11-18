@@ -17,7 +17,7 @@
       "id": "G3",
       "text": "Conter a Cassandra e o Gustav antes que a Igreja de Milis seja posta para julgar a Voz, e com ela a Coroa",
       "priority": 4,
-      "status": "active"
+      "status": "done"
     },
     {
       "id": "G4",
@@ -34,29 +34,30 @@
   ],
   "plan": null,
   "intentions": [
-    "o Konrad vivo e calado nas celas da Coroa até o filho trazer quem mandou",
-    "a gaveta fechada e a chave com ele enquanto o Gustav ficar quieto",
-    "receber do filho, vivo, quem mandou chamar o dragão"
+    "as casas vendo o livro no conselho, depois de amanhã, e a sentença saindo da boca dele",
+    "a Consorte viva nas celas da Coroa até a sentença",
+    "a Redbat renegando a Consorte diante das casas ou respondendo junto",
+    "perguntar ele mesmo ao Gustav pela prata do inverno"
   ],
-  "mood": "o Portão Velho de novo: o mesmo portão do Otto e da carroça do Kurt; a gaveta ficou mais pesada",
+  "mood": "a sentença decidida: a mãe do outro filho morre; frio, a chave da gaveta na mão",
   "trajectory": {
     "procura": "a coroação do herdeiro no verão com as casas dobradas, e as casas vendo amanhã a espada do lobo jurada ao filho",
     "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
     "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
   },
-  "last_appearance_turn": "T000230",
+  "last_appearance_turn": "T000237",
   "wants_checked": 162013,
   "next_initiative": {
     "day": 162013
   },
   "last_decision": {
-    "turn": "T000230",
-    "decision": "Recebe no gabinete o clone do filho com o Konrad de joelhos, o bilhete do Rolf e a folha do contexto na letra do herdeiro; lê as duas; ao ler Portão Velho, para, porque é o mesmo portão do padre Otto e da carroça do Kurt; manda a guarda levar o Konrad às celas da Coroa, vivo e calado; guarda o bilhete na gaveta do sinete junto das três folhas e manda dizer ao filho que a gaveta está mais pesada",
+    "turn": "T000237",
+    "decision": "Ouve o filho dizer que a mão é dele, depois de amanhã, no pátio, diante das casas; responde que então é dele, e volta os olhos para a brasa; não o retém",
     "uses_knowledge": [
-      "K1412"
+      "K1471"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "reflections": [
     {
       "day": 162001,
@@ -79,19 +80,24 @@
       "from_knowledge": [
         "K1446"
       ]
+    },
+    {
+      "day": 162013,
+      "text": "A mãe do outro filho mandou o dragão. Eu dou a sentença; ele dá a mão. Assim o trono fica acima dele mais uma manhã.",
+      "from_knowledge": []
     }
   ],
   "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel",
-  "stance_vs_pc": {
-    "line": "teme",
-    "text": "um filho mais forte que o trono",
-    "turn": "T000222",
-    "day": 162013
-  },
   "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete.",
   "review": {
-    "why": "soube do Konrad, do Rolf e do bilhete: o Konrad preso, a gaveta mais pesada; espera o filho com quem mandou, vivo",
+    "why": "soube de tudo da caçada: decidiu a morte da Consorte no conselho do dia 16 e deu a mão ao filho; o Gustav fica com ele",
     "day": 162013,
-    "turn": "T000233"
+    "turn": "T000243"
+  },
+  "stance_vs_pc": {
+    "line": "nao_suporta",
+    "text": "quem mata pela mão de outro: veneno, dragão",
+    "turn": "T000236",
+    "day": 162013
   }
 }

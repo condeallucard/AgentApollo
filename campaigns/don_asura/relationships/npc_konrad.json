@@ -16,6 +16,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "o herdeiro o pegou na estrada e o deu ao rei vivo; ele espera a forca e não sabe se vem"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "nas celas, vivo e calado, como o herdeiro o entregou: nem mais medo nem menos"
         }
       ]
     },

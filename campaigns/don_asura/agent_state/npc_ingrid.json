@@ -22,25 +22,25 @@
   ],
   "plan": null,
   "intentions": [
-    "ir até o Don quando ela decidir, e dizer antes o que vai fazer"
+    "ir à porta do herdeiro amanhã à noite, por vontade dela"
   ],
-  "mood": "saiu porque a noite fechou; viu o que queria ver e a casa na volta continua dita",
+  "mood": "disse ao Erik o que vai fazer; amanhã à noite é ela quem bate",
   "trajectory": {
     "procura": "o Don, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
     "oferece": "a experiência de mulher feita, sem pedir nada em troca"
   },
   "next_initiative": {
-    "day": 162013
+    "day": 162016
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000167",
-  "wants_checked": 162010,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000167",
-    "decision": "Veste o vestido, olha a cara dele uma vez e sai do quarto. Diz para ele dormir, que ela viu. Não pede para ficar esta noite.",
+    "turn": "T000238",
+    "decision": "Na porta da Ala do Herdeiro, na troca da guarda, para o Erik Bluewolf, primo do Don e homem da casa do marido morto dela, e diz a ele de uma vez o que vai fazer: amanhã à noite vai à porta do herdeiro, por vontade dela, sem esperar ser chamada, e não quer guarda Bluewolf contando à rainha antes dela mesma",
     "uses_knowledge": [
-      "K0994"
+      "K0997"
     ]
   }
 }

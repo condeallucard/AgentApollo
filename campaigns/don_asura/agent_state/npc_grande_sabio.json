@@ -35,7 +35,7 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000232",
+  "last_appearance_turn": "T000242",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -71,11 +71,18 @@
       "item_ordem_rei_companhias",
       "item_copia_livro_carga",
       "item_bilhete_rolf"
+    ],
+    "emocao": [
+      "npc_rei_aldric:nao_suporta",
+      "npc_cassandra_redbat:nao_suporta"
+    ],
+    "hostil": [
+      "npc_cassandra_redbat"
     ]
   },
   "review": {
-    "why": "soube de tudo pelo clone; servir com a resposta certa e não decidir pelo dono ficam",
+    "why": "soube de tudo pela cela e pelo clone; servir e não decidir pelo dono ficam",
     "day": 162013,
-    "turn": "T000233"
+    "turn": "T000243"
   }
 }

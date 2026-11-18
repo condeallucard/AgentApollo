@@ -2129,6 +2129,28 @@
         "day": 162013,
         "turn": "T000220"
       }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, de noite, a Lady Cordelia Purplebull chegou com a harpa por vontade dela e esperou na sala; quando o herdeiro volta com a Berta, a Mila avisa que ela está ali e que a porta do quarto segue encostada; a Cordelia levanta, diz que veio por ela mesma, não pelo pai, e que veio escolher a música para ele, se ele deixar",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_mila",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000405",
+      "confidence": "high",
+      "id": "K1524",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000242"
+      }
     }
   ]
 }

@@ -16,26 +16,43 @@
   ],
   "plan": null,
   "intentions": [
-    "uma mão de fora do palácio que não passe pela porta",
-    "a sobrinha de volta à casa ou calada"
+    "sobreviver até ver o filho"
   ],
-  "mood": "presa na ala com a bandeja da Coroa; o arauto leu a Mão Direita do herdeiro, e a corte não vai ouvir escândalo contra o sinete do rei",
+  "mood": "de costas para a grade, calada; o filho perdido com ela",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
-  "last_appearance_turn": "T000148",
-  "wants_checked": 162011,
+  "last_appearance_turn": "T000241",
+  "wants_checked": 162013,
   "next_initiative": {
     "day": 162011
   },
   "last_decision": {
-    "turn": "T000190",
-    "decision": "Manda à Vivienne um recado falado pela criada do chá, sem carta que o secretário leia: a tia não esquece. A criada é parada pelo guarda, e o recado não chega.",
+    "turn": "T000241",
+    "decision": "Ouve a lista do Gustav sem levantar a testa do ferro; na carta ao Templo, paga com o dinheiro dela, os dedos se abrem e soltam a grade; quando ele diz que o Gustav herdou dela o querer, vira o rosto para a parede e não diz mais nada",
     "uses_knowledge": [
-      "K0802"
+      "K0558"
     ]
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "stance_vs_pc": {
+    "line": "nao_suporta",
+    "text": "quem passa à frente do filho dela",
+    "turn": "T000239",
+    "day": 162013
+  },
+  "reflections": [
+    {
+      "day": 162013,
+      "text": "Paguei por um dragão e ele virou o sinete dele. Agora ele me bate com um brinquedo de barro e diz que não sente prazer. Que o Gustav fique com o nome. É a única coisa que eu pedi na vida.",
+      "from_knowledge": []
+    }
+  ],
+  "review": {
+    "why": "soube nas celas que vai morrer pela mão do herdeiro e que o filho está perdido com ela: quer só o Gustav vivo, com o nome e em Asura",
+    "day": 162013,
+    "turn": "T000243"
+  }
 }

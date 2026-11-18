@@ -1,7 +1,7 @@
 {
   "last_tick": {
     "day": 162013,
-    "minute": 1015
+    "minute": 1240
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -708,7 +708,7 @@
       "id": "SCH0043",
       "day": 162013,
       "description": "A Cordelia Purplebull chega à Ala do Herdeiro com a harpa, por vontade dela, para escolher a música para o Don",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -718,36 +718,101 @@
         ],
         "importance": 5
       },
+      "at": "noite",
+      "reminder": true
+    },
+    {
+      "id": "SCH0044",
+      "day": 162013,
+      "description": "A guarda da Coroa leva a Consorte Cassandra dos aposentos às celas da Coroa, longe do Konrad, por ordem do rei, sem tocha no pátio",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_cassandra_redbat"
+        ],
+        "importance": 8
+      },
+      "at": "noite",
+      "reminder": true,
+      "fulfilled_by": "E000395"
+    },
+    {
+      "id": "SCH0045",
+      "day": 162014,
+      "description": "A Coroa sela o Palacete Redbat e o cofre da casa, por ordem do rei",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_palacete_redbat",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 7
+      },
+      "at": "manhã"
+    },
+    {
+      "id": "SCH0046",
+      "day": 162015,
+      "description": "No conselho, diante das casas, o rei mostra o livro de contas da Redbat e as provas do dragão e diz a sentença da Consorte Cassandra; a execução no pátio das paradas na mesma manhã, pela mão do herdeiro se ele quiser",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "pc_don",
+          "npc_rei_aldric"
+        ],
+        "importance": 9
+      },
+      "at": "manhã",
+      "agenda": true
+    },
+    {
+      "id": "SCH0047",
+      "day": 162014,
+      "description": "A Ingrid vai à porta da Ala do Herdeiro, por vontade dela, sem ser chamada",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_ala_herdeiro",
+        "actors": [
+          "npc_ingrid"
+        ],
+        "importance": 6
+      },
       "at": "noite"
     }
   ],
-  "turns_since_offstage_event": 4,
+  "turns_since_offstage_event": 5,
   "turns_since_theme": {
-    "slavery": 5,
-    "violence": 4,
-    "tragedy": 4,
-    "desire_price": 22,
-    "poverty": 3,
+    "slavery": 15,
+    "violence": 1,
+    "tragedy": 14,
+    "desire_price": 32,
+    "poverty": 13,
     "crime": 4,
-    "prejudice": 29,
-    "sickness": 18,
-    "ecchi": 3
+    "prejudice": 18,
+    "sickness": 22,
+    "ecchi": 2
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 1,
+    "prejudice": 2,
     "desire_price": 3,
     "poverty": 0,
     "crime": 0,
-    "sickness": 0,
+    "sickness": 1,
     "slavery": 0
   },
   "theme_clear": {},
   "theme_due": [],
   "theme_face": {
-    "ecchi": 4,
+    "ecchi": 5,
     "crime": 3,
     "prejudice": 3,
     "poverty": 5

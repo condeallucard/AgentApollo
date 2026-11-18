@@ -59,6 +59,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: soube que o milhão pagou o couro e não o feito; vem por ela à noite, com a harpa"
+        },
+        {
+          "turn": "T000243",
+          "change": 0,
+          "why": "fica: veio por ela e espera a resposta dele com a harpa"
         }
       ]
     }

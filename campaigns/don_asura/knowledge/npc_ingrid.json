@@ -454,6 +454,26 @@
         "day": 162010,
         "turn": "T000167"
       }
+    },
+    {
+      "belief": "Na porta da Ala do Herdeiro, na troca da guarda, a Ingrid para o Erik Bluewolf e diz que amanhã à noite vai à porta do herdeiro, por vontade dela, e que não quer guarda Bluewolf contando à rainha antes dela; o Erik fica vermelho, diz que a porta do primo não é dele para guardar e promete calar",
+      "about": [
+        "npc_ingrid",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000398",
+      "confidence": "high",
+      "id": "K1489",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000238"
+      }
     }
   ]
 }

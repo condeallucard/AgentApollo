@@ -7,5 +7,12 @@
   "fauna_band": null,
   "source_layer": "project",
   "state": "No alto da colina de Ars: muralha de pedra clara, torres de telhado de ardósia prateada, jardins em terraço, o Salão Grande, a capela de Milis, a ala do rei, as alas das consortes e a ala do herdeiro; centenas de criados, guardas da coroa em azul e prata",
-  "changes": []
+  "changes": [],
+  "routes": [
+    {
+      "to": "loc_ala_rainha",
+      "days": 0.01,
+      "mode": "a_pe"
+    }
+  ]
 }

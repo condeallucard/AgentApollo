@@ -19,7 +19,7 @@
     "esperar no quarto até ele terminar",
     "a porta do quarto trancada outra noite, com ele dentro"
   ],
-  "mood": "ele pediu para ficar sozinho com uma coisa grande; ela espera no quarto, de porta encostada",
+  "mood": "ele voltou com a Berta e a Cordelia está na sala; a porta do quarto continua encostada para ele",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -30,14 +30,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000232",
-    "decision": "Ouve da porta do quarto que ele está resolvendo uma coisa extremamente importante e precisa ficar sozinho; não insiste: diz que a porta fica só encostada e que ela não sai dali, e a fecha devagar",
+    "turn": "T000242",
+    "decision": "Ouve os passos dele no corredor e sai do quarto antes que ele chegue à porta, de vestido de casa, descalça; diz baixo que a Lady Cordelia Purplebull chegou com a harpa há uma hora, por conta dela, e espera na sala; e, mais baixo, que a porta do quarto continua só encostada, olhando para ele e não para a Berta",
     "uses_knowledge": [
       "K1340"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000230",
+  "last_appearance_turn": "T000242",
   "reflections": [
     {
       "day": 162013,

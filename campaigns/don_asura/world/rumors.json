@@ -1063,6 +1063,57 @@
       ],
       "delivered": [],
       "weight": "notavel"
+    },
+    {
+      "id": "R0023",
+      "about_event": "E000396",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "statement": "Nas celas da Coroa, de noite, a guarda ouviu a Consorte Cassandra gritar, e o herdeiro estava lá embaixo com ela, sozinho",
+      "accurate": true,
+      "origin": "loc_palacio_de_prata",
+      "started_day": 162013,
+      "reach": [
+        {
+          "to": "loc_palacio_de_prata",
+          "day": 162014
+        },
+        {
+          "to": "loc_ars",
+          "day": 162014
+        },
+        {
+          "to": "loc_regiao_do_rei",
+          "day": 162015
+        },
+        {
+          "to": "loc_asura",
+          "day": 162017
+        },
+        {
+          "to": "loc_continente_central",
+          "day": 162028
+        },
+        {
+          "to": "loc_ala_herdeiro",
+          "day": 162014
+        },
+        {
+          "to": "loc_terras_bluewolf",
+          "day": 162014
+        },
+        {
+          "to": "loc_vale_kikka",
+          "day": 162021
+        },
+        {
+          "to": "loc_roa",
+          "day": 162015
+        }
+      ],
+      "delivered": []
     }
   ]
 }

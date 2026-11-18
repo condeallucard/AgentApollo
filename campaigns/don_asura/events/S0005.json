@@ -1,0 +1,388 @@
+{
+  "session": "S0005",
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Na ala da Consorte, no Palácio de Prata, o clone do Don entra sem ser visto pelo guarda da Coroa e acha no fundo forrado da gaveta da escrivaninha uma página na letra dela: o calendário da corte com a coroação de maioridade marcada, na margem a montanha antes do verão, o caminho da volta e que dragão não vai a julgamento, e uma flor branca seca dentro; deixa a página onde estava. Com um fio de Magia Mental, solta a língua dela, e a Consorte, sozinha à janela, diz em voz alta que o dragão era para comer o herdeiro na estrada da volta, antes da coroação, que ninguém enforca um dragão, que a Voz contou o contrário ao continente, que o mago nem veio buscar o resto, e que ver não é provar. Ela não sente nada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9,
+      "id": "E000390",
+      "turn": "T000234",
+      "day": 162013,
+      "minute": 1045,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No começo da noite, o clone do Don, sem ser visto e com o sinete gêmeo da Mão Direita, tira do cofre do Palacete Redbat o livro de contas original e, da gaveta forrada da escrivaninha da Consorte, a página com a flor branca, e fecha cofre e gaveta como estavam. Na Ala do Herdeiro, o Don escreve, palavra por palavra, o que a Consorte disse sozinha à janela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000391",
+      "turn": "T000235",
+      "day": 162013,
+      "minute": 1090,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don põe diante do rei tudo o que a caçada juntou: a cópia das linhas do livro e o livro original do cofre da Redbat, as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav; o depoimento do Ulf; a página na letra dela com a flor branca seca e a margem da montanha no caminho da volta; e, escrito pelo Don, o que ela disse sozinha à janela: que o dragão era para comer o herdeiro na estrada da volta, antes da coroação. Lembra ao pai que é uma caçada. O rei lê tudo, para na flor, guarda tudo na gaveta do sinete e diz que a caça foi do filho e a presa veio viva, como ele pediu; manda a guarda levar a Consorte às celas da Coroa esta noite, longe do Konrad, e a Coroa selar amanhã cedo o Palacete Redbat; as casas vão ver a prova, não a queixa. Antes da sentença, pergunta ao filho o que o caçador quer da presa, e diz a única linha dele: viva",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9,
+      "id": "E000392",
+      "turn": "T000235",
+      "day": 162013,
+      "minute": 1090,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o rei diz ao filho a sentença que vem: a Consorte Cassandra morre por traição ao sangue do trono; não esta noite, porque depois de amanhã as casas veem o livro no conselho e a sentença sai ali, da boca do rei; se o herdeiro quer ser a mão que a mata, a mão é dele, como Mão Direita, com o sinete, no pátio das paradas, diante das casas, na mesma manhã; o cofre da Redbat é da Coroa, e a cabeça da casa renega a Consorte diante das casas ou responde junto; o Gustav é do rei, que vai perguntar ele mesmo pela prata do inverno",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9,
+      "id": "E000393",
+      "turn": "T000236",
+      "day": 162013,
+      "minute": 1100,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, o Don diz ao rei que a mão é dele, depois de amanhã, no pátio, diante das casas; o rei responde que então é dele, e não o retém",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000394",
+      "turn": "T000237",
+      "day": 162013,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, à noite, dois guardas da Coroa trazem a Consorte Cassandra de lanterna, sem tocha, e dizem a ela só que é por ordem do rei; no corredor, do lado de fora da grade, o herdeiro já está parado, esperando, e não diz nada. Ela sorri para ele, diz que nunca soube de dragão nenhum além do que a Voz anunciou, que a mãe dele nunca soube segurar um rei e ela segurou vinte anos, que a raiz fica e a Igreja vai perguntar de quem é a Voz que tranca a mulher do rei numa cela; pergunta onde está o filho dela; quando ele segue calado, ela também cala e senta no catre, de costas retas",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "fulfills": "SCH0044",
+      "importance": 8,
+      "id": "E000395",
+      "turn": "T000237",
+      "day": 162013,
+      "minute": 1160,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, de noite, o herdeiro ri da mentira da Consorte, diz que não precisa dizer nada sobre o filho dela, que vai fazê-la lembrar do dragão e que a Igreja já sabe que a Voz não é dele; canta e molda das lajes um urso de barro do tamanho de um gato, de luvas de boxe de pedra, e o manda: não matar, mas fazê-la lembrar do dragão. O urso passa entre os ferros e bate; ela grita e cai; com a boca sangrando, diz que lembra, que mandou, que a montanha devia ter comido ele na estrada da volta e que ele vai ser coroado em cima de uma cova",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9,
+      "id": "E000396",
+      "turn": "T000238",
+      "day": 162013,
+      "minute": 1180,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Os dois guardas da Coroa no alto da escada das celas ouvem os gritos da Consorte e a voz do herdeiro lá embaixo, e não descem",
+      "witnesses": [],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "actors": [
+        "pc_don"
+      ],
+      "id": "E000397",
+      "turn": "T000238",
+      "day": 162013,
+      "minute": 1180,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, na troca da guarda, a Ingrid para o Erik Bluewolf e diz que amanhã à noite vai à porta do herdeiro, por vontade dela, e que não quer guarda Bluewolf contando à rainha antes dela; o Erik fica vermelho, diz que a porta do primo não é dele para guardar e promete calar",
+      "witnesses": [],
+      "actors": [
+        "npc_ingrid",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 4,
+      "id": "E000398",
+      "turn": "T000238",
+      "day": 162013,
+      "minute": 1180,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, o urso de barro do herdeiro faz a base do Ali e soca o ar diante da Consorte; o herdeiro diz a ela que, diferente dela, não sente prazer nisso, e que ou ela diz quem mais sabia do dragão ou o campeão continua. Ela o chama de mentiroso e cala; o urso pesa a luva de pedra nas costelas machucadas e bate de leve no rosto inchado, sem quebrar nada; na terceira vez ela grita que ninguém: não conta a ninguém, nem ao filho, e só ela sabia para que era o serviço da montanha",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "id": "E000399",
+      "turn": "T000239",
+      "day": 162013,
+      "minute": 1190,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, o herdeiro diz à Consorte que ela não sabia com quem mexia, que ele avisou, que ela cavou a própria cova e levou o Gustav junto, que se tivesse feito do filho um aliado dele o Gustav teria credibilidade, e que ela vai morrer por causa de si mesma e o filho pode ir para longe da Coroa. Ela se arrasta até a grade e suplica pela primeira vez, pelo filho: que o Gustav não sabia de nada, que a prata do inverno era para os cavalos e as dívidas dele, que faça dela o que quiser no pátio, mas o deixe com o nome e com Asura",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "id": "E000400",
+      "turn": "T000240",
+      "day": 162013,
+      "minute": 1195,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, o herdeiro diz à Consorte que o Gustav não se envolveu só no dragão: a carta ao Templo comprada com o dinheiro dela e escrita pela mão dele, o padre Otto tirado de Ars no carro do Kurt e a mentira ao rei de que foi por pena, as três ameaças ao herdeiro diante de outros; que quem decide é o rei e ele não promete nada, porque o Gustav também o queria morto ou exilado e herdou isso dela. Ela solta a grade, vira o rosto para a parede e não diz mais nada. O urso de barro se desfaz em barro no chão da cela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000401",
+      "turn": "T000241",
+      "day": 162013,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No alto da escada das celas da Coroa, o herdeiro dá aos dois guardas a ordem da Mão Direita: ninguém chega perto da Consorte além do herdeiro e do rei; ela fica viva até o julgamento; nem o Príncipe Gustav entra. Os guardas batem a alabarda e obedecem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "id": "E000402",
+      "turn": "T000241",
+      "day": 162013,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na ala da rainha, de noite, a Berta abre a porta ao herdeiro antes de ele bater; a Lena, na mesa com as listas da Redbat, pergunta se é a Consorte e diz que tem o nome do Lorde Conrad Redbat; a Anna vem correndo de camisola e roupão, e o nó do roupão solta no meio da sala azul; a rainha, à janela, olha o filho e pergunta se a Cassandra está viva",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6,
+      "id": "E000403",
+      "turn": "T000241",
+      "day": 162013,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o herdeiro diz à mãe que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele. A rainha diz que as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo escreve ao Lorde Conrad Redbat antes do conselho. Ele pede a Berta emprestada para ajudá-lo com uma leitura nos aposentos dele esta noite; a rainha empresta. A Lena põe na mão dele a lista da Redbat sem a Cassandra. A Anna fecha o roupão olhando para ele e fica na porta vendo-o ir com a Berta",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6,
+      "id": "E000404",
+      "turn": "T000242",
+      "day": 162013,
+      "minute": 1240,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, de noite, a Lady Cordelia Purplebull chegou com a harpa por vontade dela e esperou na sala; quando o herdeiro volta com a Berta, a Mila avisa que ela está ali e que a porta do quarto segue encostada; a Cordelia levanta, diz que veio por ela mesma, não pelo pai, e que veio escolher a música para ele, se ele deixar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_mila",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6,
+      "id": "E000405",
+      "turn": "T000242",
+      "day": 162013,
+      "minute": 1240,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

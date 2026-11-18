@@ -40,6 +40,11 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "ele a viu e agradeceu por ela ter ido ao treino (T000157) e mostrou o chifre e contou o abate na sala da rainha (T000186): ele olhou para ela"
+        },
+        {
+          "turn": "T000243",
+          "change": 0,
+          "why": "fica: ele a viu e levou a Berta; ela continua na porta"
         }
       ]
     },

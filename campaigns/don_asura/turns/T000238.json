@@ -1,0 +1,325 @@
+{
+  "turn": "T000238",
+  "session": "S0005",
+  "base_revision": 231,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1160
+  },
+  "player_input": "Rir. Você é hilária. Parece que não sabe a hora de parar de mentir, né? Eu não preciso dizer merda nenhuma sobre o seu filho. Mas vou te fazer relembrar do Dragão. E outra, a Igreja já sabe da Voz e sabem que eu não controlo a Voz, não é minha. Usar magia para modelar um boneco tipo Tsukamoto, Boxing Bear, de terra e mana, um mini golem; dizer ao boneco que só não pode matar, mas pode relembrar ela do Dragão: vai lá e mostra para que servem essas luvas de boxe. Se lembrou agora?",
+  "intent": {
+    "type": "magia.criacao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don ri da mentira dela, diz que não precisa dizer nada sobre o filho dela, que vai fazê-la lembrar do dragão e que a Igreja já sabe que a Voz não é dele; molda com terra e mana um urso de barro do tamanho de um gato, de luvas de boxe de pedra, e manda: não pode matar, mas pode fazê-la lembrar do dragão. Depois pergunta se ela se lembrou"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "2d4",
+      "mode": "normal",
+      "dice": [
+        4,
+        4
+      ],
+      "kept": 8,
+      "modifier": 0,
+      "total": 8,
+      "source": "engine",
+      "purpose": "dano não letal do urso de barro na Consorte",
+      "why": "os socos do urso de barro, contidos pela ordem de não matar: dói e marca, não quebra o que mata (a Consorte tem 10 PV)",
+      "log_id": "D000139",
+      "id": "r1"
+    }
+  ],
+  "oracle": [],
+  "resolution": "Create Golem (terra, imperial na ficha, intermediário, canto pleno, 15 de mana): o urso de barro nasce das lajes e obedece. Ninguém resiste: deus contra gente comum. Os socos, contidos pela ordem de não matar: 2d4 = 8 de dano não letal (PV 10 → 2): o lábio aberto, a maçã do rosto inchada, as costelas machucadas. Papel NPC: com dor e medo, a Consorte para de mentir: diz que lembra, que mandou, e que a montanha devia ter comido ele. Os guardas no alto da escada ouvem os gritos e não descem; a copa vai saber",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve o herdeiro rir dela e dizer que a Igreja já sabe que a Voz não é dele; vê o urso de barro passar entre os ferros e não acredita até o primeiro soco; grita, cai do catre, tenta o leque como escudo; no terceiro soco, com a boca sangrando, para de mentir: diz que lembra, que mandou, que a montanha devia ter comido ele na estrada da volta, e que ele vai ser coroado em cima de uma cova; depois só respira, encolhida contra a parede, olhando o urso",
+      "uses_knowledge": [
+        "K0834",
+        "K0558"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "stance": "nao_suporta",
+      "checked": true,
+      "agent_state": {
+        "mood": "machucada no chão da cela, com medo do herdeiro e do urso de barro; o orgulho rachado, o ódio inteiro",
+        "intentions": [
+          "sobreviver até ver o filho",
+          "uma mão de fora do palácio que não passe pela porta"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Na porta da Ala do Herdeiro, na troca da guarda, para o Erik Bluewolf, primo do Don e homem da casa do marido morto dela, e diz a ele de uma vez o que vai fazer: amanhã à noite vai à porta do herdeiro, por vontade dela, sem esperar ser chamada, e não quer guarda Bluewolf contando à rainha antes dela mesma",
+      "uses_knowledge": [
+        "K0997"
+      ],
+      "initiative": true,
+      "motive": [
+        "npc_erik_bluewolf"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "disse ao Erik o que vai fazer; amanhã à noite é ela quem bate",
+        "intentions": [
+          "ir à porta do herdeiro amanhã à noite, por vontade dela"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Fica vermelho até as orelhas, gagueja que a porta do primo não é dele para guardar, pede desculpa por ter dito isso e promete não contar à rainha",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vermelho e sem jeito: a dama da tia vai à porta do primo amanhã, e ele prometeu calar"
+      },
+      "perceived": [
+        "@2"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -15,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "stats.hp.current",
+      "value": 2,
+      "reason": "socos do urso de barro do herdeiro, não letais (T000238)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "injuries",
+      "value": {
+        "what": "lábio aberto, maçã do rosto esquerda inchada e roxa, costelas machucadas do lado direito: os socos do urso de barro",
+        "turn": "T000238",
+        "lethal": false
+      },
+      "reason": "T000238"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000238",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "ele riu dela e mandou o urso bater até ela confessar: o ódio fica, e agora o medo também"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0047",
+        "day": 162014,
+        "description": "A Ingrid vai à porta da Ala do Herdeiro, por vontade dela, sem ser chamada",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_ala_herdeiro",
+          "actors": [
+            "npc_ingrid"
+          ],
+          "importance": 6
+        },
+        "at": "noite"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na cela da Consorte, nas celas da Coroa, um urso de barro do tamanho de um gato, de luvas de boxe de pedra e olhos de mana âmbar, feito pelo herdeiro, obedece só a ele",
+      "about": [
+        "loc_palacio_de_prata",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "golem"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "statement": "Nas celas da Coroa, de noite, a guarda ouviu a Consorte Cassandra gritar, e o herdeiro estava lá embaixo com ela, sozinho",
+      "origin": "loc_palacio_de_prata",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@0"
+    }
+  ],
+  "events": [
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, de noite, o herdeiro ri da mentira da Consorte, diz que não precisa dizer nada sobre o filho dela, que vai fazê-la lembrar do dragão e que a Igreja já sabe que a Voz não é dele; canta e molda das lajes um urso de barro do tamanho de um gato, de luvas de boxe de pedra, e o manda: não matar, mas fazê-la lembrar do dragão. O urso passa entre os ferros e bate; ela grita e cai; com a boca sangrando, diz que lembra, que mandou, que a montanha devia ter comido ele na estrada da volta e que ele vai ser coroado em cima de uma cova",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9
+    },
+    {
+      "type": "social",
+      "summary": "Os dois guardas da Coroa no alto da escada das celas ouvem os gritos da Consorte e a voz do herdeiro lá embaixo, e não descem",
+      "witnesses": [],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5,
+      "actors": [
+        "pc_don"
+      ]
+    },
+    {
+      "type": "social",
+      "summary": "Na porta da Ala do Herdeiro, na troca da guarda, a Ingrid para o Erik Bluewolf e diz que amanhã à noite vai à porta do herdeiro, por vontade dela, e que não quer guarda Bluewolf contando à rainha antes dela; o Erik fica vermelho, diz que a porta do primo não é dele para guardar e promete calar",
+      "witnesses": [],
+      "actors": [
+        "npc_ingrid",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Nas celas da Coroa, de noite: a Consorte encolhida no chão da cela, de boca sangrando e 2 PV, depois de confessar que mandou o dragão; o urso de barro sentado diante dela, de luvas erguidas, esperando ordem; o Don no corredor; os guardas no alto da escada ouviram e não desceram; o Konrad na cela do fundo; a Cordelia esperando na ala com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— Ótimo. Guarda essa lembrança até depois de amanhã. No pátio das paradas, diante das casas, a mão vai ser a minha.",
+      "Mandar o urso continuar, sem matar, até ela dizer quem mais da Redbat sabia do dragão.",
+      "Deixar o urso sentado na cela, de luvas erguidas, vigiando ela até o conselho, e subir sem uma palavra.",
+      "Subir e passar pela guarda no alto da escada, encarando os dois, para que saibam quem estava lá embaixo e por quê."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nA lanterna do gancho chia baixo. Uma gota cai do teto em algum lugar do corredor, no mesmo ritmo, desde que ele desceu.\n\nO príncipe ri.\n\nNão é alto. É um riso curto, de verdade, que bate na pedra e volta. O leque dela para no meio do caminho.\n\n— Você é hilária. — Ele ainda sorri. — Parece que não sabe a hora de parar de mentir, né?\n\nEla não responde. Os olhos verdes ficam presos nele.\n\n— Eu não preciso dizer merda nenhuma sobre o seu filho. — A voz dele não sobe. — Mas vou te fazer relembrar do Dragão.\n\nEle dá um passo até a grade.\n\n— E outra: a Igreja já sabe da Voz. E sabem que eu não controlo a Voz. Ela não é minha.\n\nA Cassandra abre a boca. Fecha. Pela primeira vez, ela não tem a frase pronta.\n\nO príncipe baixa a mão aberta para as lajes do corredor, e a mana sobe da palma dele como calor de forja.\n\n— Barro que dorme debaixo da pedra, levanta na forma que eu te dou. Punho de rocha, olho de brasa: acorda e obedece. — E então, mais alto, a voz enchendo o corredor inteiro: — *Create Golem: Boxing Bear!*\n\n✨ terra (imperial na ficha) · canto pleno · tamanho narrado: intermediário\n💧 mana 5470 → 5455\n\nAs juntas das lajes rangem. O barro escuro que estava entre as pedras sobe como massa que alguém puxa de baixo, se junta, se dobra e ganha forma: um urso do tamanho de um gato, barrigudo, de orelhas redondas, com dois olhos de mana âmbar acesos no meio da cara. Nas patas da frente, duas luvas de boxe redondas de pedra polida, que batem uma na outra com um estalo seco.\n\nO urso olha para o príncipe e espera.\n\n— Só não pode matar. — O príncipe aponta a grade com o queixo. — Mas pode relembrar ela do Dragão. Vai lá e mostra para que servem essas luvas de boxe.\n\nO urso vira a cabeça para a cela.\n\nA Cassandra se levanta do catre de um salto e recua até a parede.\n\n— Isso é... — Ela ri, mas o riso sai errado, alto demais. — Isso é um brinquedo.\n\nO urso passa de lado entre dois ferros da grade, sem pressa, e a pedra das luvas raspa no metal.\n\n⚙️ o urso de barro contra a Consorte, gente comum: a distância de rank decide, sem dado\n\nO primeiro soco pega a boca dela. Não é o soco de um bicho do tamanho de um gato; é o de um homem que sabe bater. A cabeça dela vai para o lado, os pentes de ouro voam e tilintam nas lajes, e o cabelo cor de sangue seco desaba sobre o ombro. Ela ergue o leque como escudo; o segundo soco o arranca da mão dela e o quebra na parede, as varetas de osso espalhadas pelo chão. O terceiro entra nas costelas, do lado direito, e ela cai de joelhos com um som que não é grito, é ar saindo.\n\n🎲 2d4 = [4, 4] = 8 · dano não letal, contido pela ordem de não matar (PV 10 → 2)\n\nO urso para. Fica de pé diante dela, as luvas erguidas na altura do rosto, esperando.\n\nEla está no chão, apoiada numa mão enluvada, com a outra apertando o lado do corpo. O lábio está aberto, e o sangue escorre pelo queixo até a seda vinho, onde quase não se vê. A maçã do rosto esquerda já começa a inchar e a escurecer.\n\nLá em cima, no alto da escada, as botas dos dois guardas se mexem na pedra. Não descem.\n\n— Se lembrou agora? — pergunta o príncipe.\n\nA Cassandra levanta a cabeça. Por um momento, só respira, rápido e curto, olhando o urso e não ele.\n\n— Lembro. — A voz rouca sai rasgada, sem doce nenhum. — Eu mandei.\n\nEla cospe sangue nas lajes.\n\n— A montanha devia ter te comido. Na estrada da volta. Era só isso. — Os olhos dela sobem até o rosto dele, e o ódio está inteiro ali dentro, por baixo do medo. — E você vai ser coroado em cima de uma cova.\n\nDepois ela se arrasta até a parede, encolhe as pernas contra o peito e fica ali, respirando, sem tirar os olhos do urso.\n\n🧠 Análise concluída: duas costelas machucadas, nenhuma partida; o lábio aberto; ela vai sobreviver. Medo alto, o ódio intacto. Desta vez, a lembrança é dela.\n\n1. — Ótimo. Guarda essa lembrança até depois de amanhã. No pátio das paradas, diante das casas, a mão vai ser a minha.\n2. Mandar o urso continuar, sem matar, até ela dizer quem mais da Redbat sabia do dragão.\n3. Deixar o urso sentado na cela, de luvas erguidas, vigiando ela até o conselho, e subir sem uma palavra.\n4. Subir e passar pela guarda no alto da escada, encarando os dois, para que saibam quem estava lá embaixo e por quê.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "emocao",
+      "who": [
+        "npc_cassandra_redbat:nao_suporta"
+      ]
+    },
+    {
+      "cue": "hostil",
+      "who": [
+        "npc_cassandra_redbat"
+      ]
+    }
+  ],
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "terra",
+      "spell_rank": "intermediario",
+      "caster_rank": "imperial",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 15,
+      "mana_before": 5470,
+      "mana_after": 5455,
+      "effective_rank": "intermediario",
+      "potency_multiplier": 2.5,
+      "damage": "2d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "um urso de terra do tamanho de um gato, de barro escuro das lajes, com luvas de boxe redondas de pedra polida nas patas e dois olhos de mana âmbar; anda sozinho, obedece à ordem dada e passa entre os ferros da grade",
+      "velocidade": null,
+      "verso": "Barro que dorme debaixo da pedra, levanta na forma que eu te dou. Punho de rocha, olho de brasa: acorda e obedece.",
+      "nome": "Create Golem: Boxing Bear",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 232,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1180,
+    "label": "K450 Primavera 14, 19:40"
+  },
+  "assigned": {
+    "events": [
+      "E000396",
+      "E000397",
+      "E000398"
+    ],
+    "knowledge": [
+      "K1484",
+      "K1485",
+      "K1486",
+      "K1487",
+      "K1488",
+      "K1489",
+      "K1490"
+    ],
+    "facts": [
+      "F0121"
+    ],
+    "rumors": [
+      "R0023"
+    ],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T19:52:27+00:00",
+  "seal": "e6a2539162659bca74d2a0dcf2b4af1f14040f8b4a5233e08cb0d71d629815db"
+}

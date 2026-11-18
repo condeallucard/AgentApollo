@@ -1,0 +1,272 @@
+{
+  "turn": "T000235",
+  "session": "S0005",
+  "base_revision": 228,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1045
+  },
+  "player_input": "Levar todas as provas irrefutáveis para o Rei, tudo o que foi juntado. Transcrever o que a Consorte falou. Levar tudo o que for necessário pro Rei. E relembrar a ele que é uma caçada.",
+  "intent": {
+    "type": "social.audiencia",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don escreve o que a Consorte disse sozinha; o clone, com o sinete gêmeo da Mão Direita, tira sem ser visto o livro de contas original do cofre da Redbat e a página com a flor branca da gaveta dela; o Don leva tudo ao rei no gabinete e o lembra de que é uma caçada"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste (o clone invisível, deus contra gente comum; o rei recebe). O Don cumpre a palavra do gabinete (K1416): primeiro ao rei, antes da mão, e quem mandou vivo. O rei, pelo G3 e pela intenção de conter a Cassandra de fato, sem mártir nem guerra de casas: manda a guarda levar a Consorte às celas da Coroa esta noite, longe do Konrad; a Coroa sela o Palacete Redbat e o cofre amanhã cedo; as casas vão ver a prova, não a queixa; e antes da sentença pergunta ao filho o que o caçador quer da presa, com a única linha dele: viva",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Lê tudo na ordem em que o filho põe; para na flor branca, que conhece; guarda livro, página, cópias e a fala dela na gaveta do sinete e a tranca. Ao ouvir que é uma caçada, diz que a caça foi do filho, que ele cumpriu a palavra do gabinete e trouxe a presa viva; chama o secretário e manda a guarda levar a Consorte às celas da Coroa esta noite, longe do Konrad, sem tocha no pátio, e a Coroa selar amanhã cedo o Palacete Redbat e o cofre; as casas vão ver a prova, não a queixa. Antes da sentença, pergunta ao filho o que o caçador quer da presa; a linha dele é uma só: viva",
+      "uses_knowledge": [
+        "K1416",
+        "K1446"
+      ],
+      "motive": [
+        "G3"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "a gaveta cheia: a mãe do outro filho mandou o dragão ao herdeiro; frio, sem pressa, a mão firme na chave",
+        "intentions": [
+          "a Consorte viva nas celas da Coroa, e a Redbat contida sem mártir",
+          "ouvir o que o caçador quer da presa antes da sentença",
+          "as casas vendo a prova, não a queixa"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_copia_contas_redbat"
+      },
+      "reason": "entregue ao rei, na gaveta do sinete (T000235)"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "match": {
+        "id": "item_depoimento_ulf"
+      },
+      "reason": "entregue ao rei, na gaveta do sinete (T000235)"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0044",
+        "day": 162013,
+        "description": "A guarda da Coroa leva a Consorte Cassandra dos aposentos às celas da Coroa, longe do Konrad, por ordem do rei, sem tocha no pátio",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_cassandra_redbat"
+          ],
+          "importance": 8
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0045",
+        "day": 162014,
+        "description": "A Coroa sela o Palacete Redbat e o cofre da casa, por ordem do rei",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacete_redbat",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 7
+        },
+        "at": "manhã"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].hook",
+      "value": "A Consorte Cassandra mandou chamar o Dragão Vermelho à passagem para comer o herdeiro na estrada da volta. O Don entregou tudo ao rei; a Consorte vai às celas da Coroa esta noite e o Palacete Redbat será selado; antes da sentença o rei quer saber o que o caçador quer da presa, viva",
+      "reason": "a caçada entregue ao rei (T000235)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Na gaveta do sinete do rei, trancada, estão o livro de contas original do cofre do Palacete Redbat, a página da Consorte com a flor branca, a cópia das contas, o depoimento do Ulf e a fala da Consorte escrita pelo herdeiro",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "secret": true
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No começo da noite, o clone do Don, sem ser visto e com o sinete gêmeo da Mão Direita, tira do cofre do Palacete Redbat o livro de contas original e, da gaveta forrada da escrivaninha da Consorte, a página com a flor branca, e fecha cofre e gaveta como estavam. Na Ala do Herdeiro, o Don escreve, palavra por palavra, o que a Consorte disse sozinha à janela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete, a sós, o Don põe diante do rei tudo o que a caçada juntou: a cópia das linhas do livro e o livro original do cofre da Redbat, as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav; o depoimento do Ulf; a página na letra dela com a flor branca seca e a margem da montanha no caminho da volta; e, escrito pelo Don, o que ela disse sozinha à janela: que o dragão era para comer o herdeiro na estrada da volta, antes da coroação. Lembra ao pai que é uma caçada. O rei lê tudo, para na flor, guarda tudo na gaveta do sinete e diz que a caça foi do filho e a presa veio viva, como ele pediu; manda a guarda levar a Consorte às celas da Coroa esta noite, longe do Konrad, e a Coroa selar amanhã cedo o Palacete Redbat; as casas vão ver a prova, não a queixa. Antes da sentença, pergunta ao filho o que o caçador quer da presa, e diz a única linha dele: viva",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "O rei tem na gaveta do sinete todas as provas do dragão (livro original, página com a flor branca, cópia, Ulf, a fala da Consorte); a Consorte vai às celas da Coroa na noite do dia 14; o Palacete Redbat é selado na manhã do dia 15; as casas vão ver a prova. Antes da sentença o rei perguntou ao Don o que o caçador quer da presa, com uma linha: viva",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [
+      "M0014",
+      "M0015"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 45
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric"
+    ],
+    "location": "loc_palacio_de_prata",
+    "situation": "No gabinete do rei, a sós, à noite: a gaveta do sinete trancada com todas as provas do dragão; o secretário saiu com a ordem de levar a Consorte às celas da Coroa; o rei perguntou o que o caçador quer da presa, viva, e espera; a Mila na ala, a Cordelia vem à noite com a harpa"
+  },
+  "menu": {
+    "options": [
+      "— Viva, como o senhor pediu. Mas diante das casas, e quem lê a sentença sou eu.",
+      "Pedir ao rei que a Consorte saia de Asura para sempre, sem nome, sem casa e sem o filho, e que a Redbat pague o dragão com a passagem.",
+      "Ir agora às celas, antes de a guarda chegar com ela, e esperar a Consorte lá dentro, de pé.",
+      "Perguntar ao rei o que ele vai fazer com o Gustav, agora que a linha do inverno está na gaveta."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "prejudice"
+  ],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nNo Palacete Redbat, a criadagem janta. A mesa comprida da cozinha está cheia de cotovelos e de pão, e a ajudante meio-fera come de pé, encostada no forno, à parte, com a tigela na mão; ninguém chega para o lado no banco. O clone passa por trás dela sem que as orelhas dela se mexam.\n\nO cofre do gabinete do mordomo abre para quem já viu como ele abre. O clone tira o livro de contas inteiro, encadernado em couro vermelho, gasto nas quinas, e fecha a porta de ferro na mesma volta da chave. Lá em cima, no palácio, a gaveta da escrivaninha da Consorte se abre e se fecha sem que ela, de costas, sentada diante do espelho, ouça a madeira. O forro de veludo volta ao lugar, sem nada embaixo.\n\nNa Ala do Herdeiro, a pena do príncipe corre sobre uma terceira folha. Ele escreve o que a Consorte disse à janela, palavra por palavra, na ordem em que ela disse, até o leque fechado: *Ver não é provar.*\n\n---\n\nO gabinete do rei cheira a lenha de carvalho e a lacre. O fogo está baixo. O Rei Aldric está à mesa, sem a coroa, com o gibão azul-escuro aberto no pescoço, e o secretário recolhe as últimas folhas do dia quando a guarda da porta anuncia o herdeiro.\n\nO rei levanta os olhos e faz um gesto curto. O secretário sai e fecha a porta.\n\nO príncipe põe as coisas na mesa uma a uma, na ordem da caçada. O livro de couro vermelho, aberto nas linhas do serviço da montanha. A cópia delas, na letra dele, e embaixo a linha do inverno, à mão do Gustav. O depoimento do Ulf. A página dobrada em quatro. E a folha com a voz da Consorte.\n\nO rei lê devagar, sem pular nada. Quando desdobra a página, a flor branca seca escorrega para a madeira, e ele fica olhando para ela mais tempo do que para qualquer linha.\n\n— Conheço essa flor. — A voz sai baixa, lenta. — Ela manda na véspera.\n\nEle lê a margem duas vezes. Depois a folha da janela, até o fim.\n\n— É uma caçada, pai. — O príncipe não senta. — Eu disse ao senhor, neste gabinete: quem mandou aquele monstro atrás de mim tentou me matar. Aqui está quem mandou.\n\nO rei não responde logo. Recolhe o livro, a página, as folhas e a flor, guarda tudo na gaveta do sinete e gira a chave. A chave fica na mão dele.\n\n— A caça foi sua. — Ele levanta os olhos. — E você fez o que prometeu aqui: primeiro a mim, antes da mão. A presa veio viva.\n\nEle toca o sino da mesa. O secretário volta e fica na porta.\n\n— A guarda da Coroa vai buscar a Consorte nos aposentos dela, esta noite. Às celas da Coroa, longe do Konrad. Sem tocha no pátio e sem arauto. — Uma pausa. — Amanhã cedo, a Coroa sela o Palacete Redbat e o cofre da casa.\n\nO secretário se curva e sai sem uma palavra. A porta se fecha.\n\n— As casas vão ver isto. — O rei bate de leve com dois dedos na gaveta. — A prova, não a queixa. Eu não dou à Redbat um mártir, e não dou à corte uma guerra dentro do meu palácio.\n\nEle se recosta. O fogo estala uma vez.\n\n— Antes da sentença, quero ouvir o caçador. — Ele olha o filho de frente, sem piscar. — O que você quer da presa? Eu tenho uma linha só: viva.\n\nO rei espera, em silêncio.\n\n1. — Viva, como o senhor pediu. Mas diante das casas, e quem lê a sentença sou eu.\n2. Pedir ao rei que a Consorte saia de Asura para sempre, sem nome, sem casa e sem o filho, e que a Redbat pague o dragão com a passagem.\n3. Ir agora às celas, antes de a guarda chegar com ela, e esperar a Consorte lá dentro, de pé.\n4. Perguntar ao rei o que ele vai fazer com o Gustav, agora que a linha do inverno está na gaveta.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [
+      "📅 venceu, e o PC é parte dele (longe de loc_ala_herdeiro): A Cordelia Purplebull chega à Ala do Herdeiro com a harpa, por vontade dela, para escolher a música para o Don — espera o PC: o evento ou a decisão que o joga leva --fulfills SCH0043; o dia virando sem a cena, não aconteceu",
+      "📅 venceu, com o PC no lugar: A guarda da Coroa leva a Consorte Cassandra dos aposentos às celas da Coroa, longe do Konrad, por ordem do rei, sem tocha no pátio — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0044 (fica no recap até lá; o dia virando, acontece sem o PC)"
+    ],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 229,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1090,
+    "label": "K450 Primavera 14, 18:10"
+  },
+  "assigned": {
+    "events": [
+      "E000391",
+      "E000392"
+    ],
+    "knowledge": [
+      "K1465",
+      "K1466",
+      "K1467",
+      "K1468",
+      "K1469",
+      "K1470",
+      "K1471"
+    ],
+    "facts": [
+      "F0118"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0021"
+    ]
+  },
+  "applied_at": "2026-11-18T18:51:58+00:00",
+  "seal": "4bdf3ad66bbf904eb48b4805e5212dab3019180d78ffeb51e7472e1e3a380dfa"
+}

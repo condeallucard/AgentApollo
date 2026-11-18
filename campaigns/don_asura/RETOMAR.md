@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Dia 14, fim da tarde, sala da Ala do Herdeiro: o Don sozinho com a cópia das contas da Redbat e o depoimento do Ulf; o clone em Ars; a Mila no quarto de porta encostada; a Cordelia chega à noite com a harpa. Servir o menu em aberto do T000232 igual.
-- **Escrito em:** 2026-11-18 18:17 UTC
+- **Próximo passo:** Dia 14, noite, sala da Ala do Herdeiro: a Cordelia com a harpa pedindo para tocar e ficar; a Berta emprestada pela rainha para a leitura nos aposentos; a Mila na porta do quarto encostada. Servir o menu em aberto do T000242 igual. Conselho e execução da Consorte no dia 16, manhã.
+- **Escrito em:** 2026-11-18 21:02 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

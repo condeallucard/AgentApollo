@@ -1,0 +1,342 @@
+{
+  "turn": "T000242",
+  "session": "S0005",
+  "base_revision": 235,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1220
+  },
+  "player_input": "— Viva, mãe. Até depois de amanhã. O rei dá a sentença no conselho, e a mão no pátio vai ser a minha. Dizer que vou para a ala e que quero a Berta emprestada hoje para me ajudar a resolver uma leitura nos meus aposentos. Depois ela volta.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don responde à rainha que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele; diz que vai para a ala e pede a Berta emprestada esta noite para ajudá-lo com uma leitura nos aposentos dele, e que depois ela volta"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado. A rainha ouve e responde pelo que quer (os votos e o Lorde Conrad antes do conselho); empresta a Berta. A Lena entrega a lista da Redbat sem a Cassandra para o primo ler. A Anna fecha o roupão devagar, olhando para ele. A Berta vai com ele. Na Ala do Herdeiro, a Cordelia chegou com a harpa por vontade dela e espera na sala; a Mila, que vigia a porta, avisa",
+  "npc_decisions": [
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Ouve que a mão no pátio vai ser do filho e não pisca; diz que então as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo ela escreve ao Lorde Conrad Redbat antes do conselho, para a Redbat escolher de que lado da cova fica; ao pedido da Berta, diz que leve, e que ela volta quando ele mandar",
+      "uses_knowledge": [
+        "K1279"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a Cassandra cai depois de amanhã pela mão do filho; agora é o Lorde Conrad e os votos",
+        "intentions": [
+          "escrever ao Lorde Conrad Redbat amanhã cedo, antes do conselho",
+          "as casas Bluewolf inteiras no pátio"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Junta as folhas da lista da Redbat sem a Cassandra, enrola e põe na mão do primo antes de ele sair: que leia antes do conselho, que o Lorde Conrad está no alto e os votos dele embaixo",
+      "uses_knowledge": [
+        "K1331"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o primo levou a lista dela; ser a conselheira dele começa assim"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_anna",
+      "decision": "Fecha o roupão sem pressa, olhando para ele o tempo todo, e quando ouve que ele leva a Berta, morde o lábio e não diz nada, mas fica na porta da sala azul olhando ele ir",
+      "uses_knowledge": [
+        "K1133"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele levou a Berta e não ela; fechou o roupão devagar para ele ver até o fim"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Ouve o pedido sem levantar os olhos, e a cor sobe pelo pescoço onde a gola está aberta; pega a lamparina e vai atrás dele um passo atrás, a voz que some, só sim, Alteza",
+      "uses_knowledge": [
+        "K1139"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele pediu por ela, na frente da rainha; vai à ala dele esta noite",
+        "intentions": [
+          "fazer o que ele mandar nos aposentos dele"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve os passos dele no corredor e sai do quarto antes que ele chegue à porta, de vestido de casa, descalça; diz baixo que a Lady Cordelia Purplebull chegou com a harpa há uma hora, por conta dela, e espera na sala; e, mais baixo, que a porta do quarto continua só encostada, olhando para ele e não para a Berta",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele voltou com a Berta e a Cordelia está na sala; a porta do quarto continua encostada para ele"
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Na sala da ala, com a harpa de pé ao lado da poltrona, levanta quando ele entra e chega mais perto do que a etiqueta deixa; diz que veio por vontade dela, não do pai, que ninguém compra o herdeiro, e que veio escolher a música para ele e ficar enquanto ele ouve, se ele deixar; os dedos tremem nas cordas, e os olhos castanho-mel ficam nele, sem o sorriso ensaiado, descendo até a boca dele e voltando",
+      "uses_knowledge": [
+        "K1439"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "esperou uma hora com a harpa; ele chegou com a governanta da rainha; ela quer tocar e ficar",
+        "intentions": [
+          "escolher a música para o Don esta noite e ficar enquanto ele ouve",
+          "não contar à mãe o que foi a noite"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "set",
+      "file": "entities/characters/npc_cordelia_purplebull.json",
+      "path": "profile.pc_interest",
+      "value": "nota",
+      "reason": "dado do interesse pelo PC (D000142; rules/social.json#npc_interest)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried",
+      "value": {
+        "id": "item_lista_redbat_lena",
+        "name": "A lista da Lena Bluewolf, na letra dela: quem na casa Redbat não é a Cassandra, com o Lorde Conrad no alto e os votos dele embaixo",
+        "qty": 1,
+        "value": 0
+      },
+      "reason": "a Lena entregou ao primo (T000242)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "entities/characters/npc_berta.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000242",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "o primo a quem jurou a espada caçou quem mandou o dragão; nada que o Erik soubesse o fez mudar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000242",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho aceitou a mão como Mão Direita e trouxe tudo primeiro a ele; o medo de um filho mais forte que o trono segue o mesmo"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Num vão de escada da galeria do palácio, uma criada da copa recebe a moeda de um guarda e sai arrumando a saia",
+      "about": [
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "desire_price"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o herdeiro diz à mãe que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele. A rainha diz que as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo escreve ao Lorde Conrad Redbat antes do conselho. Ele pede a Berta emprestada para ajudá-lo com uma leitura nos aposentos dele esta noite; a rainha empresta. A Lena põe na mão dele a lista da Redbat sem a Cassandra. A Anna fecha o roupão olhando para ele e fica na porta vendo-o ir com a Berta",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_anna",
+        "npc_berta"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, de noite, a Lady Cordelia Purplebull chegou com a harpa por vontade dela e esperou na sala; quando o herdeiro volta com a Berta, a Mila avisa que ela está ali e que a porta do quarto segue encostada; a Cordelia levanta, diz que veio por ela mesma, não pelo pai, e que veio escolher a música para ele, se ele deixar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull",
+        "npc_mila",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_berta",
+      "npc_cordelia_purplebull",
+      "npc_mila"
+    ],
+    "location": "loc_ala_herdeiro",
+    "situation": "Na sala da Ala do Herdeiro, de noite: a Cordelia de pé ao lado da harpa, esperando ele deixar ela tocar; a Berta com a lamparina, emprestada pela rainha para a leitura nos aposentos dele; a Mila na porta do quarto, que segue encostada; a lista da Lena na mão do Don; a Consorte nas celas sob a guarda dele; a Ingrid vem amanhã à noite"
+  },
+  "menu": {
+    "options": [
+      "— Toque, Cordelia. Escolha você a música. A Berta e eu temos uma leitura para depois.",
+      "Agradecer à Cordelia, dizer que hoje não, e levar a Berta direto aos aposentos para a leitura.",
+      "Pedir à Cordelia que toque nos aposentos, enquanto a Berta lê com ele a lista da Lena.",
+      "Mandar a Mila trancar a porta do quarto e chamar a Berta para dentro, deixando a Cordelia com a harpa na sala."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Viva, mãe. — O príncipe não se senta. — Até depois de amanhã. O rei dá a sentença no conselho, e a mão no pátio vai ser a minha.\n\nA rainha não pisca. Os olhos azul-gelo ficam nele um instante a mais, contando alguma coisa que só ela conta.\n\n— Então as casas Bluewolf estarão no pátio. Inteiras. — A voz é clara e baixa, medida. — Amanhã cedo eu escrevo ao Lorde Conrad Redbat, antes do conselho. A Redbat vai escolher de que lado da cova fica.\n\nA Lena já está enrolando as folhas da mesa.\n\n— Agora eu vou para a ala. — O príncipe se vira um pouco, e o olhar dele passa pela porta. — E quero a Berta emprestada hoje, para me ajudar a resolver uma leitura nos meus aposentos. Depois ela volta.\n\nNa porta, a cor sobe pelo pescoço da Berta, ali onde a gola está aberta, e não para.\n\nA rainha olha para a governanta, depois para o filho, e não pergunta que leitura.\n\n— Leve. — Uma pausa curta. — Ela volta quando você mandar.\n\n— Primo. — A Lena põe o rolo de papel na mão dele antes que ele saia. — Leia antes do conselho. O Lorde Conrad está no alto, e os votos dele embaixo.\n\nNo meio da sala azul, a Anna fecha o roupão de seda verde sem pressa nenhuma, olhando para ele o tempo todo, e só amarra o nó quando ele já está à porta. Quando entende que ele leva a Berta, morde o lábio de baixo e não diz nada. Fica na porta da sala azul, de braços cruzados sobre o peito, olhando ele ir.\n\n— Sim, Alteza — diz a Berta, só isso, com a voz que some. Pega a lamparina e vai atrás dele, um passo atrás.\n\n---\n\nNa galeria, num vão de escada, uma criada da copa recebe a moeda de um guarda e sai dali arrumando a saia, sem olhar para os dois.\n\nA Ala do Herdeiro cheira a cera nova e a lenha de pinho. Antes que ele chegue à porta do quarto, a Mila já está no corredor, de vestido de casa e descalça, como se tivesse ouvido os passos dele desde a escada.\n\n— Alteza. — A voz desce meio tom, como sempre com ele. — A Lady Cordelia Purplebull chegou com a harpa há uma hora. Por conta dela. Está esperando na sala.\n\nOs olhos dela passam pela Berta e voltam para ele, e ficam.\n\n— E a porta do quarto continua só encostada.\n\nNa sala, a harpa está de pé ao lado da poltrona dele, o arco de madeira clara pegando a luz das velas. A Cordelia levanta quando ele entra, e chega mais perto do que a etiqueta deixa. Os cachos castanho-dourados estão presos de um lado só, e o decote baixo do vestido cor de pêssego aperta o peito pequeno para cima, para parecer o que não é.\n\n— Eu vim por mim, Alteza. — A voz doce perde o ensaio no meio da frase e fica rápida e baixa. — Não pelo meu pai. Ninguém compra o herdeiro, nem ele.\n\nOs dedos dela pousam nas cordas e tremem ali, sem tirar som.\n\n— Vim escolher a música para o senhor. E ficar enquanto o senhor ouve. — Os olhos castanho-mel ficam nele, sem o sorriso de corte, e descem até a boca dele antes de voltar. — Se o senhor deixar.\n\n💞 Cordelia Purplebull: d100 45 → nota\n🌹 Cordelia Purplebull: entrega, guarda nenhuma\n\nAtrás dele, a Berta segura a lamparina e espera. Na porta do quarto, a Mila não se mexe.\n\n1. — Toque, Cordelia. Escolha você a música. A Berta e eu temos uma leitura para depois.\n2. Agradecer à Cordelia, dizer que hoje não, e levar a Berta direto aos aposentos para a leitura.\n3. Pedir à Cordelia que toque nos aposentos, enquanto a Berta lê com ele a lista da Lena.\n4. Mandar a Mila trancar a porta do quarto e chamar a Berta para dentro, deixando a Cordelia com a harpa na sala.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 21 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 236,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1240,
+    "label": "K450 Primavera 14, 20:40"
+  },
+  "assigned": {
+    "events": [
+      "E000404",
+      "E000405"
+    ],
+    "knowledge": [
+      "K1513",
+      "K1514",
+      "K1515",
+      "K1516",
+      "K1517",
+      "K1518",
+      "K1519",
+      "K1520",
+      "K1521",
+      "K1522",
+      "K1523",
+      "K1524",
+      "K1525"
+    ],
+    "facts": [
+      "F0127"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T21:01:10+00:00",
+  "seal": "4701e28ae8798f69398fa5d3f494507c8420ae18046671fdf56c751bb36e0d27"
+}

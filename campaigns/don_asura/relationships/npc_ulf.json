@@ -26,6 +26,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "não lembra da tarde; para ele o herdeiro é o inimigo da senhora"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "não lembra de nada além da prata contada"
         }
       ]
     }

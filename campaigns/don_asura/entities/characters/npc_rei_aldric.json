@@ -36,7 +36,8 @@
     ],
     "stance": {
       "admira": "quem mostra força sem pedir licença",
-      "teme": "um filho mais forte que o trono"
+      "teme": "um filho mais forte que o trono",
+      "nao_suporta": "quem mata pela mão de outro: veneno, dragão"
     },
     "social_category": "elite_mortal",
     "fixed": [

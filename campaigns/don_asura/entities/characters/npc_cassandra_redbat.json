@@ -67,7 +67,7 @@
       "CAR": 17
     },
     "hp": {
-      "current": 10,
+      "current": 2,
       "max": 10
     },
     "mana": {
@@ -99,7 +99,13 @@
   },
   "location": "loc_palacio_de_prata",
   "conditions": [],
-  "injuries": [],
+  "injuries": [
+    {
+      "what": "lábio aberto, maçã do rosto esquerda inchada e roxa, costelas machucadas do lado direito: os socos do urso de barro",
+      "turn": "T000238",
+      "lethal": false
+    }
+  ],
   "titles": [],
   "guild": {
     "rank": null,

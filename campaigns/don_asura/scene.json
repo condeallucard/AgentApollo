@@ -1,21 +1,24 @@
 {
   "location": "loc_ala_herdeiro",
-  "time_label": "tarde do dia 14",
+  "time_label": "noite do dia 14",
   "present": [
     "pc_don",
     "npc_grande_sabio",
-    "npc_veldora"
+    "npc_veldora",
+    "npc_berta",
+    "npc_cordelia_purplebull",
+    "npc_mila"
   ],
-  "situation": "Na sala da Ala do Herdeiro, começo da noite: o Don sozinho, com a cópia das contas da Redbat e o depoimento do Ulf; a Mila no quarto de porta encostada; o livro original no cofre do Palacete Redbat; a Cordelia vem à noite com a harpa",
+  "situation": "Na sala da Ala do Herdeiro, de noite: a Cordelia de pé ao lado da harpa, esperando ele deixar ela tocar; a Berta com a lamparina, emprestada pela rainha para a leitura nos aposentos dele; a Mila na porta do quarto, que segue encostada; a lista da Lena na mão do Don; a Consorte nas celas sob a guarda dele; a Ingrid vem amanhã à noite",
   "recent": [
-    "O Don tranquiliza a Marta, volta à Ala do Herdeiro e se senta; com Corpo Duplicado faz um clone que, com o Sábio em paralelo, caça por ele e só avisa por pensamento o que importa: o clone vai pelo Movimento Espacial ao alto da passagem, acha a caravana do Konrad e o ouve, e depois acha na trilha dos pastores o que sobrou do Rolf",
-    "O clone leva ao rei o Konrad vivo, o bilhete do Rolf e uma folha com o contexto escrito; depois vai aos banhos do Portão Velho e ouve o banhista sobre quem cuida da casa e quem esperou ali na lua nova do outono",
-    "O clone vigia o Ulf no palacete Redbat em Ars, sem ser visto e sem agir, para saber quem na casa mandou; pela escala da vigia entra no gabinete do mordomo e lê o livro de contas do cofre",
-    "O clone usa Magia Mental no Ulf só para tirar dele o que prova quem deu a ordem, deixa nele a memória de uma tarde contando prata, e escreve as provas: as linhas do livro de contas copiadas de memória e o que o Ulf disse. O Don pede à Mila para ficar sozinho, focado no clone",
-    "Revisão do fechamento da sessão S0004: vínculos e fama da sessão, reflexões de quem teve papel, pente fino dos que souberam e o quadro do fio do dragão"
+    "O urso de barro faz a base do Ali e shadow boxing, cômico, se achando campeão; o Don diz à Consorte que, diferente dela, não sente prazer nisso: ou ela diz quem mais sabia do dragão, ou o campeão continua; se continuar, é só dor, sem perda de vida e sem matar",
+    "O Don diz à Consorte que ela não sabia com quem mexia, que cavou a própria cova e levou o Gustav junto, que vai morrer por causa de si mesma e o filho pode ir para longe da Coroa. Se ela calar, ele sai e dá ordem à guarda; se ela falar ou suplicar, a cena para nela",
+    "Na cela, o Don diz à Consorte que o Gustav não se envolveu só nisso: a carta comprada ao Templo com o dinheiro dela, o padre Otto tirado de Ars e a mentira ao rei sobre a carroça, as três ameaças ao herdeiro diante de outros; que quem decide é o rei e ele não promete nada, porque o Gustav também o queria morto ou exilado e herdou isso dela. Desfaz o urso, dá a ordem à guarda e sobe à ala da rainha com a notícia",
+    "O Don responde à rainha que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele; diz que vai para a ala e pede a Berta emprestada esta noite para ajudá-lo com uma leitura nos aposentos dele, e que depois ela volta",
+    "Revisão do fechamento da sessão S0005: vínculos e fama da sessão, reflexões de quem teve papel, pente fino dos que souberam e os ganchos dos fios"
   ],
-  "last_image": "Revisão do fechamento da sessão S0004: vínculos, fama, reflexões, pente fino e o quadro do fio do dragão (sem cena).",
+  "last_image": "Revisão do fechamento da sessão S0005: vínculos, fama, reflexões, pente fino e os ganchos dos fios (sem cena).",
   "pending_menu": null,
   "pending_question": null,
-  "updated_turn": "T000233"
+  "updated_turn": "T000243"
 }

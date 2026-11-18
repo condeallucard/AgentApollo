@@ -1,0 +1,171 @@
+{
+  "turn": "T000240",
+  "session": "S0005",
+  "base_revision": 233,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1190
+  },
+  "player_input": "No fim, você não sabia com quem estava mexendo. E eu ainda avisei que isso daria merda. Você mesma cavou sua própria cova. E levou Gustav junto. Se tivesse feito sozinha e tivesse feito Gustav ser aliado meu, ele hoje teria alguma credibilidade. Você queria me matar ou me exilar, eu sei bem. Por causa de você mesma, você vai morrer e seu filho pode ir para longe da Coroa. Ironia do destino, né? Se ela não falar nada, Don sai e manda os guardas proibirem qualquer pessoa de chegar perto, tirando o herdeiro e o rei, e manterem ela viva até o julgamento; nem o Gustav. Se ela falar ou suplicar, o Mestre para.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don diz à Consorte que ela não sabia com quem mexia, que cavou a própria cova e levou o Gustav junto, que vai morrer por causa de si mesma e o filho pode ir para longe da Coroa. Se ela calar, ele sai e dá ordem à guarda; se ela falar ou suplicar, a cena para nela"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "A prata do inverno à mão do Gustav era para os cavalos e as dívidas dele, sem nada a ver com o dragão?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "ninguém além da Consorte sabia do dragão (R6, F gravado) e a prata veio depois de a passagem fechar; mas mãe que paga o filho às escondidas no inverno pode estar comprando outra coisa para ele: provável",
+      "roll": 29,
+      "answer": "SIM",
+      "log_id": "D000141"
+    }
+  ],
+  "resolution": "Sem dado. Papel NPC: ouvir que vai morrer não a move; ouvir que o filho vai para longe da Coroa por causa dela, sim. Pelo G1 (o Gustav) e pela pergunta sem cálculo de antes, ela fala: não suplica por si, suplica pelo filho, que não sabia de nada (R6). A condição do jogador vale: ela falou, a cena para nela, antes de o Don sair",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ouve sem levantar a cabeça até a palavra cova; quando ouve que o filho vai para longe da Coroa por causa dela, se arrasta até a grade, agarra o ferro com a luva rasgada e suplica, pela primeira vez na vida, e não por si: que o Gustav não sabia de nada, que a prata do inverno era para os cavalos e as dívidas dele, que ele é só um menino que quis o que ela pôs na mão dele; que faça dela o que quiser no pátio, mas o deixe com o nome e com Asura",
+      "uses_knowledge": [
+        "K0558",
+        "K1325"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "de joelhos na grade, a primeira súplica da vida: não por ela, pelo filho",
+        "intentions": [
+          "o Gustav vivo, com o nome e em Asura",
+          "morrer de pé no pátio, se tiver de morrer"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000240",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "ele disse que ela cavou a cova e levou o filho junto: ela odeia, e mesmo assim suplica a ele pelo filho"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A prata do inverno à mão do Gustav era para os cavalos e as dívidas dele, sem nada a ver com o dragão? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "A prata do inverno lançada à mão do Gustav no livro da Redbat era para os cavalos e as dívidas dele, sem nada a ver com o dragão",
+      "about": [
+        "npc_gustav",
+        "npc_cassandra_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "thread_sucessao"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nas celas da Coroa, o herdeiro diz à Consorte que ela não sabia com quem mexia, que ele avisou, que ela cavou a própria cova e levou o Gustav junto, que se tivesse feito do filho um aliado dele o Gustav teria credibilidade, e que ela vai morrer por causa de si mesma e o filho pode ir para longe da Coroa. Ela se arrasta até a grade e suplica pela primeira vez, pelo filho: que o Gustav não sabia de nada, que a prata do inverno era para os cavalos e as dívidas dele, que faça dela o que quiser no pátio, mas o deixe com o nome e com Asura",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "situation": "Nas celas da Coroa, de noite: a Consorte de joelhos na grade, a mão na barra, suplicando pelo Gustav, que não sabia de nada; o urso de barro parado no meio da cela; o Don no corredor; os guardas no alto da escada; o Konrad na cela do fundo"
+  },
+  "menu": {
+    "options": [
+      "— Quem decide o Gustav é o rei. Você decidiu a sua cova sozinha.",
+      "Virar as costas sem responder, subir e dar à guarda a ordem: ninguém chega perto dela além do herdeiro e do rei, viva até o julgamento, nem o Gustav.",
+      "Mandar o urso de volta ao barro e prometer a ela, de frente, que o Gustav fica com o nome se ela disser no conselho, diante das casas, tudo o que disse aqui.",
+      "Subir direto à ala da rainha com a notícia, deixando a Consorte falando sozinha para a grade."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 14 da primavera de K450, anoitecer · 📅 Conselho, sentença e execução da Consorte (dia 16 da primavera, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nO urso de barro para de socar o ar e fica parado no meio da cela, as luvas baixas, como quem sabe que o round acabou.\n\nO príncipe chega mais perto da grade. A lanterna põe metade do rosto dele na luz.\n\n— No fim, você não sabia com quem estava mexendo. — A voz é calma. — E eu ainda avisei que isso daria merda.\n\nA Cassandra não levanta a cabeça da parede.\n\n— Você mesma cavou sua própria cova. E levou o Gustav junto.\n\nOs olhos dela se abrem.\n\n— Se tivesse feito sozinha e tivesse feito o Gustav ser aliado meu, ele hoje teria alguma credibilidade. — Ele inclina a cabeça. — Você queria me matar ou me exilar, eu sei bem. Por causa de você mesma, você vai morrer, e o seu filho pode ir para longe da Coroa.\n\nUma pausa.\n\n— Ironia do destino, né?\n\nA palavra morrer passa por ela sem deixar marca. A outra, não.\n\nEla se arrasta pelo chão até a grade, de joelhos, a mão apertando as costelas, e fecha a outra mão num ferro. A luva negra está rasgada no nó dos dedos. O cabelo solto cai no rosto inchado, e ela não o afasta.\n\n— Ele não sabia. — A voz sai baixa e rouca, sem doce, sem veneno, sem nada. — O Gustav não sabia de nada. Eu juro pelo que você quiser.\n\nEla respira, curto.\n\n— A prata do inverno era para os cavalos dele. E as dívidas. Ele joga mal e perde bem, sempre perdeu. — Algo que quase é um riso. — Eu pagava para ninguém na corte saber.\n\n🔮 A prata do inverno à mão do Gustav era para os cavalos e as dívidas dele, sem nada a ver com o dragão? → provável (70%) · d100 = 29 → SIM\n\n🧠 Análise concluída: a mão dela treme no ferro. Medo, e não por ela.\n\n— Ele é um menino que quis o que eu pus na mão dele. — Os olhos verdes sobem até os do príncipe, molhados, e ficam. — Faça de mim o que quiser no pátio. Na frente das casas, com a sua mão, como o rei mandar.\n\nA testa dela encosta no ferro frio.\n\n— Mas deixe o nome com ele. E deixe ele em Asura.\n\nÉ a primeira vez, em vinte anos de corte, que a Cassandra Redbat pede alguma coisa a alguém.\n\n1. — Quem decide o Gustav é o rei. Você decidiu a sua cova sozinha.\n2. Virar as costas sem responder, subir e dar à guarda a ordem: ninguém chega perto dela além do herdeiro e do rei, viva até o julgamento, nem o Gustav.\n3. Mandar o urso de volta ao barro e prometer a ela, de frente, que o Gustav fica com o nome se ela disser no conselho, diante das casas, tudo o que disse aqui.\n4. Subir direto à ala da rainha com a notícia, deixando a Consorte falando sozinha para a grade.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "prejudice": "celas da Coroa à noite, só o herdeiro e a Consorte de joelhos na grade: não cabe quadro de fundo de preconceito de raça"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o vento ou o aperto: a saia que sobe, a costura que estoura, o corpete que não fecha): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 234,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1195,
+    "label": "K450 Primavera 14, 19:55"
+  },
+  "assigned": {
+    "events": [
+      "E000400"
+    ],
+    "knowledge": [
+      "K1495",
+      "K1496",
+      "K1497",
+      "K1498"
+    ],
+    "facts": [
+      "F0124",
+      "F0125"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T20:12:24+00:00",
+  "seal": "88cd9ccbc0d993d494dfb76f82426350897c07b94b5d740ea8e7eb0d822960b6"
+}

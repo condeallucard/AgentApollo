@@ -1765,6 +1765,66 @@
         "day": 162013,
         "turn": "T000230"
       }
+    },
+    {
+      "belief": "No gabinete, a sós, o Don põe diante do rei tudo o que a caçada juntou: a cópia das linhas do livro e o livro original do cofre da Redbat, as três do serviço da montanha por ordem da Consorte e a do inverno à mão do Gustav; o depoimento do Ulf; a página na letra dela com a flor branca seca e a margem da montanha no caminho da volta; e, escrito pelo Don, o que ela disse sozinha à janela: que o dragão era para comer o herdeiro na estrada da volta, antes da coroação. Lembra ao pai que é uma caçada. O rei lê tudo, para na flor, guarda tudo na gaveta do sinete e diz que a caça foi do filho e a presa veio viva, como ele pediu; manda a guarda levar a Consorte às celas da Coroa esta noite, longe do Konrad, e a Coroa selar amanhã cedo o Palacete Redbat; as casas vão ver a prova, não a queixa. Antes da sentença, pergunta ao filho o que o caçador quer da presa, e diz a única linha dele: viva",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000392",
+      "confidence": "high",
+      "id": "K1471",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000235"
+      }
+    },
+    {
+      "belief": "No gabinete, a sós, o rei diz ao filho a sentença que vem: a Consorte Cassandra morre por traição ao sangue do trono; não esta noite, porque depois de amanhã as casas veem o livro no conselho e a sentença sai ali, da boca do rei; se o herdeiro quer ser a mão que a mata, a mão é dele, como Mão Direita, com o sinete, no pátio das paradas, diante das casas, na mesma manhã; o cofre da Redbat é da Coroa, e a cabeça da casa renega a Consorte diante das casas ou responde junto; o Gustav é do rei, que vai perguntar ele mesmo pela prata do inverno",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000393",
+      "confidence": "high",
+      "id": "K1475",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000236"
+      }
+    },
+    {
+      "belief": "No gabinete, o Don diz ao rei que a mão é dele, depois de amanhã, no pátio, diante das casas; o rei responde que então é dele, e não o retém",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000394",
+      "confidence": "high",
+      "id": "K1479",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000237"
+      }
     }
   ]
 }

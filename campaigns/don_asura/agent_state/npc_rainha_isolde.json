@@ -16,10 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "pesar o Lorde Conrad Redbat, o irmão nas terras, contra a irmã na corte",
-    "segurar a corte até a coroação"
+    "escrever ao Lorde Conrad Redbat amanhã cedo, antes do conselho",
+    "as casas Bluewolf inteiras no pátio"
   ],
-  "mood": "o filho tem o sinete da Mão Direita e a Redbat está presa nas alas dela; agora é segurar a corte até o verão sem dar à Cassandra uma briga pública",
+  "mood": "a Cassandra cai depois de amanhã pela mão do filho; agora é o Lorde Conrad e os votos",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
@@ -29,13 +29,13 @@
     "day": 162014
   },
   "static_decisions": 0,
-  "wants_checked": 162011,
+  "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000189",
-    "decision": "Diz ao filho que vá; se precisar da Vivienne, manda a Berta. Depois que ele sai, manda a Berta buscá-la na Ala do Herdeiro.",
+    "turn": "T000242",
+    "decision": "Ouve que a mão no pátio vai ser do filho e não pisca; diz que então as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo ela escreve ao Lorde Conrad Redbat antes do conselho, para a Redbat escolher de que lado da cova fica; ao pedido da Berta, diz que leve, e que ela volta quando ele mandar",
     "uses_knowledge": [
-      "K1127"
+      "K1279"
     ]
   },
-  "last_appearance_turn": "T000189"
+  "last_appearance_turn": "T000242"
 }

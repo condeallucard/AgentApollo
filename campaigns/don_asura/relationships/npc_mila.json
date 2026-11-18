@@ -94,6 +94,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: ele voltou à ala e ela está com ele; nada mudou entre os dois"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "ele pediu para ficar sozinho com uma coisa grande e ela esperou; nada a fez mudar"
         }
       ],
       "intimate": [

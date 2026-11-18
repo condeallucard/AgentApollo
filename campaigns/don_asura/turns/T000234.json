@@ -1,0 +1,227 @@
+{
+  "turn": "T000234",
+  "session": "S0005",
+  "base_revision": 227,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1015
+  },
+  "player_input": "Don usa o clone para fechar o que falta: o porquê de a Consorte ter feito o que fez; ela queria ver o herdeiro morto? Investigação antes de dizer qualquer coisa ao Rei. O clone vasculha a ala dela sem tocá-la; magia só furtiva: induzir a mente dela a falar sozinha, como ela reclamaria a sós, achando que está sozinha.",
+  "intent": {
+    "type": "investigacao.busca",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O clone entra invisível na ala da Consorte, vasculha a escrivaninha sem tocar nela e, com um fio de Magia Mental, solta a língua dela: sozinha, ela pensa em voz alta. O Don quer o porquê antes de falar com o rei"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há na ala da Consorte algum papel escrito sobre o serviço da montanha, o Rolf ou a passagem?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "ela admira quem não deixa rastro, deu as duas ordens de boca e o livro que lança as bolsas fica no cofre do Palacete, não com ela; desde o dia 10 as cartas dela passam pelo guarda: improvável",
+      "roll": 15,
+      "answer": "SIM",
+      "log_id": "D000138",
+      "thread": "thread_dragao",
+      "serves": "Q1"
+    }
+  ],
+  "resolution": "Oráculo (improvável, d100 15, SIM): há papel na ala. No fundo forrado da gaveta da escrivaninha, uma página na letra dela: o calendário da corte com a coroação de maioridade marcada e, na margem, a montanha antes do verão, o caminho da volta e que dragão não vai a julgamento; dentro, uma flor branca seca. O Sábio data a tinta no fim do verão de K449. O clone lê e deixa a página onde estava. Magia Mental furtiva (herança, 40 de mana, deus contra gente comum, sem dado): ela fala sozinha à janela e confirma o segredo F0110: o dragão era para matar o herdeiro na estrada da volta, antes da coroação; a passagem fechada era só o lugar. Ela não sente nada e não sabe de nada. Q1 do dragão respondida",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Sozinha à janela da ala, com o leque fechado na mão, sem saber do fio de mana na nuca, pensa em voz alta como pensaria a sós: o dragão era para comer o herdeiro na estrada da volta, antes da coroação, e ninguém enforca um dragão; no verão o Gustav seria o único filho para coroar. Em vez disso a Voz contou ao continente que ele matou o dragão; o mago nem veio buscar o resto; agora o herdeiro tem o sinete do pai; e o Gustav escreve carta aberta. Fecha o leque de um golpe e diz que ver não é provar",
+      "uses_knowledge": [
+        "K1238",
+        "K0558"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "presa na ala, sozinha à janela, pensando em voz alta no dragão que não comeu o herdeiro; não sentiu nada entrar"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.revelations",
+      "value": {
+        "id": "R5",
+        "text": "A Consorte queria o herdeiro morto: o dragão era para comê-lo na estrada da volta, antes da coroação de maioridade, e a passagem fechada era só o lugar; a página da escrivaninha, na letra dela, diz o mesmo",
+        "paths": [
+          "a Consorte falando sozinha, sob Magia Mental furtiva",
+          "a página com a flor branca no fundo da gaveta da escrivaninha dela"
+        ],
+        "found": "T000234"
+      },
+      "reason": "o clone fecha a Q1 na ala da Consorte (T000234)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].mystery.open",
+      "value": [],
+      "reason": "Q1 respondida: a Consorte mandou, e queria o herdeiro morto (T000234)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].hook",
+      "value": "O Dragão Vermelho ancião foi chamado à passagem pela Consorte Cassandra, com um cristal-isca que o Rolf levou pela trilha dos pastores, para comer o herdeiro na estrada da volta, antes da coroação. O Don sabe tudo; o rei ainda não ouviu o porquê. O livro de contas está no cofre do Palacete Redbat e a página com a flor branca na escrivaninha dela",
+      "reason": "o quadro fecha (T000234)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há na ala da Consorte algum papel escrito sobre o serviço da montanha, o Rolf ou a passagem? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No fundo forrado da gaveta da escrivaninha da Consorte, no Palácio de Prata, há uma página na letra dela, sem assinatura: o calendário da corte com a coroação de maioridade do herdeiro marcada no verão de K450 e, na margem, a montanha antes do verão, no caminho da volta ele passa por ela, dragão não vai a julgamento; dentro dela, prensada, uma flor branca seca. A tinta é do fim do verão de K449",
+      "about": [
+        "npc_cassandra_redbat",
+        "loc_palacio_de_prata"
+      ],
+      "tags": [
+        "thread_dragao",
+        "redbat"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "Na ala da Consorte, no Palácio de Prata, o clone do Don entra sem ser visto pelo guarda da Coroa e acha no fundo forrado da gaveta da escrivaninha uma página na letra dela: o calendário da corte com a coroação de maioridade marcada, na margem a montanha antes do verão, o caminho da volta e que dragão não vai a julgamento, e uma flor branca seca dentro; deixa a página onde estava. Com um fio de Magia Mental, solta a língua dela, e a Consorte, sozinha à janela, diz em voz alta que o dragão era para comer o herdeiro na estrada da volta, antes da coroação, que ninguém enforca um dragão, que a Voz contou o contrário ao continente, que o mago nem veio buscar o resto, e que ver não é provar. Ela não sente nada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [
+      {
+        "kind": "mystery",
+        "text": "Q1 do dragão fechada: a Consorte Cassandra mandou as duas bolsas do Rolf e queria o herdeiro morto: o dragão era para comê-lo na estrada da volta, antes da coroação. Provas: a cópia das contas e o depoimento do Ulf com o Don; o livro original no cofre do Palacete Redbat; a página na letra dela, com a flor branca seca, no fundo forrado da gaveta da escrivaninha dela; o que ela disse sozinha à janela, ouvido pelo clone. O rei ainda não sabe o porquê",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [
+      "M0017",
+      "M0018",
+      "M0019"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Na sala da Ala do Herdeiro, começo da noite: o Don sozinho, com a cópia das contas e o depoimento do Ulf, sabendo agora o porquê da Consorte; o clone na ala dela, invisível; a página com a flor branca no fundo da gaveta dela; o livro original no cofre do Palacete Redbat; a Mila no quarto de porta encostada; a Cordelia vem à noite com a harpa"
+  },
+  "menu": {
+    "options": [
+      "Levar agora ao rei tudo o que o clone juntou — a cópia das contas, o depoimento do Ulf, a página com a flor branca e o que ela disse sozinha — e pedir a ordem para tirar o livro e a página pela lei.",
+      "Mandar o clone tirar a página da gaveta dela e o livro do cofre da Redbat esta noite, sem ninguém ver, e pôr os dois na mesa do rei.",
+      "Entrar na ala da Consorte em pessoa, de rosto aberto, pelo guarda da Coroa, e pôr a flor branca seca na mão dela.",
+      "Chamar o clone de volta, guardar as folhas e abrir a porta do quarto da Mila."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, entardecer · 📅 Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\nNa galeria da Consorte, os lampiões ainda não foram acesos. A luz que entra pelas janelas altas é cor de cobre velho e se deita comprida no tapete. O guarda da Coroa está na porta, com a alabarda no ombro, e boceja com a boca fechada. Uma criada passa com a bandeja do chá vazia, xícaras batendo de leve, e ele nem olha para ela.\n\nO clone passa entre os dois. Ninguém sente o ar se mexer.\n\nLá dentro, os aposentos cheiram a cera de abelha e a pó de arroz. A Cassandra Redbat está de costas para a sala, à janela, de luvas negras até o cotovelo, com o leque de osso fechado na mão. O cabelo ruivo-escuro, cor de sangue seco, segue preso alto nos pentes de ouro, como se ainda fosse receber alguém. Ninguém vem receber ninguém aqui desde o dia 10.\n\nO clone vai primeiro à escrivaninha, no canto em que ela não olha.\n\n🔮 Há na ala da Consorte algum papel escrito sobre o serviço da montanha, o Rolf ou a passagem? → improvável (30%) · d100 = 15 → SIM\n\nAs gavetas de cima estão limpas: papel de carta em branco, lacre vermelho, uma lista de chás. A de baixo tem forro de veludo, e o forro é um dedo mais alto do que a madeira pede. O clone o levanta pela borda sem fazer barulho.\n\nEmbaixo, uma única folha dobrada em quatro. Dentro dela, prensada, uma flor branca, seca, de pétalas marrons nas pontas.\n\nÉ o calendário da corte, copiado na letra dela, inclinada e fina. No verão de K450, a coroação de maioridade do herdeiro está marcada com um traço. E, na margem, com a mesma tinta:\n\n*A montanha antes do verão. No caminho da volta ele passa por ela. Dragão não vai a julgamento.*\n\nSem assinatura. Ela nunca assina nada.\n\n🧠 Análise concluída: tinta de noz-de-galha, escrita no fim do verão de K449, na mesma semana da primeira bolsa do Ulf. A flor é das que ela manda na véspera, e esta não foi mandada.\n\nO clone dobra a folha nas mesmas quatro dobras, devolve a flor ao meio, abaixa o forro e fecha a gaveta. Depois fica no canto da sala, atrás dela, e solta um fio de mana fino como cabelo até a nuca da Consorte.\n\n— *Mind Magic.* — Só a boca se mexe, sem som.\n\n✨ herança (deus na ficha) · em silêncio · tamanho narrado: avançado\n💧 mana 5510 → 5470\n⚙️ Magia Mental contra a Consorte, gente comum: a distância de rank decide, sem dado\n\nO fio não manda nada. Só solta a língua dela. Ela não sente nada entrar; só respira fundo, como quem está sozinha há quatro dias e cansou de calar.\n\n— Um dragão ancião. — A voz rouca sai baixa, quase doce, para o vidro. — E eu o pus na estrada dele.\n\nEla abre o leque um palmo e o fecha de novo, devagar.\n\n— Era tão simples. A montanha come o príncipe no caminho da volta, e ninguém enforca um dragão. No verão, o rei olha em volta e só tem o Gustav para coroar. — Um sorriso pequeno, para ninguém. — Jardinagem. Corta-se o que cresce torto, e ninguém pergunta à tesoura.\n\nO sorriso some.\n\n— E a Voz. — Os nós dos dedos ficam brancos dentro da luva. — Para o continente inteiro. *O Soberano abateu o Dragão Vermelho.* Eu paguei pelo dragão, e o dragão virou o sinete dele.\n\nEla encosta a testa no vidro frio por um instante.\n\n— O mago nem veio buscar o resto. Fugiu, ou a montanha comeu o homem errado. — Uma risada curta, sem graça. — E o meu filho escrevendo carta aberta ao pai, pedindo para ser ouvido diante das casas. Diante das casas. Como se a gente quisesse ser ouvida.\n\nDo lado de fora, o guarda troca a alabarda de ombro. Ela não se vira.\n\n— Ele vê. Que veja. — O leque fecha de um golpe, seco como osso quebrando. — Ver não é provar.\n\n🧠 Análise concluída: nenhuma mentira; não há a quem mentir. Raiva e, por baixo dela, medo. O dragão era para o herdeiro, na estrada da volta, antes da coroação. A passagem fechada era só o lugar.\n\nO clone recolhe o fio. Ela pisca, se endireita e chama a criada pelo nome para acender os lampiões, com a voz de sempre, como se nada tivesse sido dito na sala.\n\n---\n\nNa Ala do Herdeiro, o príncipe continua à mesa, com as duas folhas dobradas na frente dele. Lá fora já é quase noite. Do quarto da Mila, pela porta encostada, vem só o som de uma página virada, e depois mais nada.\n\n1. Levar agora ao rei tudo o que o clone juntou — a cópia das contas, o depoimento do Ulf, a página com a flor branca e o que ela disse sozinha — e pedir a ordem para tirar o livro e a página pela lei.\n2. Mandar o clone tirar a página da gaveta dela e o livro do cofre da Redbat esta noite, sem ninguém ver, e pôr os dois na mesa do rei.\n3. Entrar na ala da Consorte em pessoa, de rosto aberto, pelo guarda da Coroa, e pôr a flor branca seca na mão dela.\n4. Chamar o clone de volta, guardar as folhas e abrir a porta do quarto da Mila.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": null,
+      "silent": true,
+      "amplifies": false,
+      "cost": 40,
+      "mana_before": 5510,
+      "mana_after": 5470,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "silenciosa",
+      "forma": "um fio de mana fino como cabelo, do clone invisível no canto da sala até a nuca dela: não manda nada, só solta a língua; ela pensa em voz alta como pensaria sozinha, e não sente nada entrar",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Magia Mental",
+      "nome": "Mind Magic",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 30 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 228,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1045,
+    "label": "K450 Primavera 14, 17:25"
+  },
+  "assigned": {
+    "events": [
+      "E000390"
+    ],
+    "knowledge": [
+      "K1462",
+      "K1463",
+      "K1464"
+    ],
+    "facts": [
+      "F0116",
+      "F0117"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0020"
+    ]
+  },
+  "applied_at": "2026-11-18T18:29:25+00:00",
+  "seal": "a750168d80dd7ac2c4b16d8235ad3f104ecd633230f4c072292016503558e8e7"
+}

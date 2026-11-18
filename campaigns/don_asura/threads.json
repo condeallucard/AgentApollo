@@ -5,7 +5,7 @@
       "title": "A sucessão",
       "nature": "politico",
       "status": "active",
-      "hook": "Cassandra e Gustav querem o herdeiro morto ou desonrado antes da coroação de maioridade, no verão. Desde o dia 10 estão presos nas alas com a guarda da Coroa; a confissão do Otto, o Kurt e a frase do Gustav estão na gaveta do rei; a casa Redbat, de fora do palácio, procura outra mão",
+      "hook": "A Consorte Cassandra, condenada por traição, está nas celas da Coroa até o conselho do dia 16, quando morre pela mão do herdeiro diante das casas. O Gustav, confinado, fica com o rei (a prata do inverno era dívida e cavalos; a carta ao Templo e as ameaças, não). A rainha escreve ao Lorde Conrad Redbat antes do conselho",
       "clock": {
         "segments": 6,
         "filled": 3,
@@ -24,7 +24,7 @@
       "title": "O dragão da passagem",
       "nature": "aventura",
       "status": "active",
-      "hook": "O Dragão Vermelho ancião foi chamado à passagem com um cristal-isca que o Rolf, mago de aluguel, levou pela trilha dos pastores, pago pela casa Redbat; as bolsas saíram da boca da Consorte. Falta o porquê, e o livro de contas original está no cofre do Palacete Redbat",
+      "hook": "Fechado: a Consorte Cassandra mandou o dragão para comer o herdeiro na estrada da volta, sozinha (ninguém mais sabia). Confessou nas celas. O rei dá a sentença no conselho do dia 16 e a mão no pátio é do herdeiro",
       "related": [
         "loc_cordilheira_dragao_vermelho"
       ],
@@ -73,14 +73,26 @@
               "o Ulf, criado de confiança, sob Magia Mental"
             ],
             "found": "T000232"
+          },
+          {
+            "id": "R5",
+            "text": "A Consorte queria o herdeiro morto: o dragão era para comê-lo na estrada da volta, antes da coroação de maioridade, e a passagem fechada era só o lugar; a página da escrivaninha, na letra dela, diz o mesmo",
+            "paths": [
+              "a Consorte falando sozinha, sob Magia Mental furtiva",
+              "a página com a flor branca no fundo da gaveta da escrivaninha dela"
+            ],
+            "found": "T000234"
+          },
+          {
+            "id": "R6",
+            "text": "Ninguém além da Consorte sabia que o serviço da montanha era o dragão contra o herdeiro: ela não contou a ninguém, nem ao Gustav",
+            "paths": [
+              "a Consorte, nas celas, sob o urso de barro"
+            ],
+            "found": "T000239"
           }
         ],
-        "open": [
-          {
-            "q": "Quem na casa Redbat mandou o mago, e se queria o herdeiro morto ou só a passagem fechada?",
-            "link": "liga o dragão à sucessão"
-          }
-        ]
+        "open": []
       }
     },
     {

@@ -1,0 +1,224 @@
+{
+  "turn": "T000243",
+  "session": "S0005",
+  "base_revision": 236,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1240
+  },
+  "player_input": "/sair: revisão do fechamento da sessão S0005",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Revisão do fechamento da sessão S0005: vínculos e fama da sessão, reflexões de quem teve papel, pente fino dos que souberam e os ganchos dos fios"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem cena. Vínculos: a Berta sobe 1 (ele a pediu diante da rainha); os outros ficam. Fama: o grito da Consorte nas celas fica na copa como rumor, sem mexer a reputação ainda (as casas veem a prova no conselho). Fios: o dragão fechado e entregue ao rei; a sucessão com a Consorte condenada",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 1,
+        "from": 0,
+        "to": 1,
+        "why": "sobe: ele a pediu à rainha, diante de todas, para os aposentos dele"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 1,
+      "reason": "vínculo sobe na cena da sala azul (T000242)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 0,
+        "why": "fica: o primo levou a lista dela; a conselheira começa, mas ainda não foi ouvida"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 0,
+        "why": "fica: ele a viu e levou a Berta; ela continua na porta"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 0,
+        "why": "fica: o filho veio primeiro a ela com a notícia; já era o máximo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 0,
+        "why": "fica: disse ao Erik que bate à porta dele amanhã; ainda não o viu"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000243",
+        "change": 0,
+        "why": "fica: veio por ela e espera a resposta dele com a harpa"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "reflections",
+      "value": [
+        {
+          "day": 162013,
+          "text": "Paguei por um dragão e ele virou o sinete dele. Agora ele me bate com um brinquedo de barro e diz que não sente prazer. Que o Gustav fique com o nome. É a única coisa que eu pedi na vida.",
+          "from_knowledge": []
+        }
+      ]
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "review.why",
+      "value": "soube nas celas que vai morrer pela mão do herdeiro e que o filho está perdido com ela: quer só o Gustav vivo, com o nome e em Asura"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "reflections",
+      "value": {
+        "day": 162013,
+        "text": "A mãe do outro filho mandou o dragão. Eu dou a sentença; ele dá a mão. Assim o trono fica acima dele mais uma manhã.",
+        "from_knowledge": []
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "soube de tudo da caçada: decidiu a morte da Consorte no conselho do dia 16 e deu a mão ao filho; o Gustav fica com ele"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "soube de tudo pela cela e pelo clone; servir e não decidir pelo dono ficam"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "soube da cela e do urso pelo Estômago; quer os animes e sair do selo, nada muda"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].hook",
+      "value": "Fechado: a Consorte Cassandra mandou o dragão para comer o herdeiro na estrada da volta, sozinha (ninguém mais sabia). Confessou nas celas. O rei dá a sentença no conselho do dia 16 e a mão no pátio é do herdeiro",
+      "reason": "fechamento da S0005"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "A Consorte Cassandra, condenada por traição, está nas celas da Coroa até o conselho do dia 16, quando morre pela mão do herdeiro diante das casas. O Gustav, confinado, fica com o rei (a prata do inverno era dívida e cavalos; a carta ao Templo e as ameaças, não). A rainha escreve ao Lorde Conrad Redbat antes do conselho",
+      "reason": "fechamento da S0005"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Revisão do fechamento da sessão S0005: vínculos, fama, reflexões, pente fino e os ganchos dos fios (sem cena).",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_lista_redbat_lena"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rei_aldric age fora de cena — lance: situação dramática com Konrad (npc_konrad): vingança, súplica, rivalidade ou revolta, pelo que um quer do outro (motivo: npc_konrad); se os dois querem a mesma coisa, marque a disputa com prazo (schedule <prazo> \"<o que está em jogo>\" --contest <caso> --actors npc_rei_aldric,npc_konrad) — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 13"
+    ],
+    "events": []
+  },
+  "revision_after": 237,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1240,
+    "label": "K450 Primavera 14, 20:40"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T21:02:05+00:00",
+  "seal": "ebca619ae45a5b05d6f3a7076c75059ce5632f0cf5296a41661391000642b27c"
+}

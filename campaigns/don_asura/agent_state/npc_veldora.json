@@ -29,7 +29,7 @@
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000232",
+  "last_appearance_turn": "T000242",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
@@ -48,8 +48,8 @@
     }
   ],
   "review": {
-    "why": "soube da caçada pelo Estômago; quer os animes e sair do selo, nada disso muda",
+    "why": "soube da cela e do urso pelo Estômago; quer os animes e sair do selo, nada muda",
     "day": 162013,
-    "turn": "T000233"
+    "turn": "T000243"
   }
 }
