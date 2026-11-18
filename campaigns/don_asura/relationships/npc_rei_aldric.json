@@ -99,6 +99,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o filho vendeu o dragão à Coroa como favor e pediu licença para ir à mãe; o rei já o tinha como filho e herdeiro, e o favor confirma, não muda"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o primeiro selo foi pão e o filho avisou do juramento; o rei aprova e guarda, sem subir de degrau num dia"
         }
       ]
     },

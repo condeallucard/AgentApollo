@@ -1186,6 +1186,38 @@
         "day": 162012,
         "by": "event"
       }
+    },
+    {
+      "id": "F0081",
+      "statement": "Há na casa Redbat, nas terras da casa e fora da corte, um parente de sangue da Cassandra vivo, adulto e com peso para ser cabeça da casa no lugar dela? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000213",
+        "day": 162012,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0082",
+      "statement": "Criado pelo Mestre (oráculo T000213): o Lorde Conrad Redbat, irmão mais velho da Cassandra e pai da Vivienne, vive nas terras da casa e é o cabeça de sangue dos Redbat; nunca vem à corte: manda o ouro das terras e deixa a corte com a irmã",
+      "about": [
+        "fac_casa_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "casa",
+        "conrad"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000213",
+        "day": 162012,
+        "by": "world"
+      }
     }
   ]
 }

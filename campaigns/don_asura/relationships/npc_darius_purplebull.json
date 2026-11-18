@@ -43,6 +43,13 @@
           "turn": "T000202",
           "change": 1,
           "why": "revisão: o presente aceito sem preço e o voto com ele no conselho"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "votou com o herdeiro e viu o sinete da Mão Direita; segue do lado dele sem dar a filha nem o voto de graça"
         }
       ]
     },

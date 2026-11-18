@@ -30,12 +30,12 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Recebe o Don na porta com a gola aberta mais um botão do que de manhã e dá a resposta da Vivienne palavra por palavra, perto o bastante para ele sentir o calor dela; quando a Vivienne entra, não sai do lugar e espera a ordem dele, com o olho na porta do quarto",
+    "turn": "T000213",
+    "decision": "Obedece na hora, sem gostar: passa rente a ele no caminho da porta, a gola aberta roçando o braço dele, e diz baixinho que fica do lado de fora e que a porta do quarto continua para quando ele quiser; sai, fecha a porta por fora e fica de guarda",
     "uses_knowledge": [
       "K1191"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000211"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000213"
 }

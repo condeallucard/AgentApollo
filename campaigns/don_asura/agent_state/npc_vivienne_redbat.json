@@ -22,9 +22,9 @@
   ],
   "plan": null,
   "intentions": [
-    "dizer ao Don, a sós, o que a rainha perguntou dela e o que a tia quer de verdade"
+    "dormir onde ele mandar, perto dele, e não sozinha na ala das criadas enquanto a tia cobrar"
   ],
-  "mood": "atrevida e nervosa por baixo: vai dizer coisa que a tia mata para não ouvir",
+  "mood": "aliviada de ter dito e com medo do que disse; quer o colo dele e a porta trancada",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -35,12 +35,14 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Ouve que ele voltou e entra sem ser chamada; senta no braço da poltrona dele com a fenda da saia aberta na coxa; diz que deve a ele duas coisas, o que a rainha perguntou dela e o que a tia quer de verdade, e pede para dizer sem a Mila no meio, rindo rouca, com a mão no ombro dele",
+    "turn": "T000213",
+    "decision": "Com ele sozinho na sala, desce do braço da poltrona para o colo dele; ri do édito e diz que a tia nunca põe a mão: manda. Conta o que a rainha perguntou e que respondeu o nome do pai. Depois lambe o polegar e apaga a vela, e diz o medo: viva ela é uma criada; machucada ou morta na ala dele, é o escândalo que a tia procura. Pede que ele não a mande dormir longe dele",
     "uses_knowledge": [
-      "K1138"
+      "K1277",
+      "K1278",
+      "K0669"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000211"
+  "last_appearance_turn": "T000213"
 }

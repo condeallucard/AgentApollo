@@ -5,28 +5,27 @@
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_mila",
     "npc_vivienne_redbat"
   ],
   "situation": "Fim da tarde do dia 13, na sala de estar da Ala do Herdeiro. A Mila deu a resposta da Vivienne; a Vivienne entrou e pede para falar com o Don sem a Mila. O juramento do Erik abre o conselho de amanhã; esta noite a guarda leva a espada do Gustav",
   "recent": [
-    "Revisão do fechamento: a Mira passa a saber pela Voz do ancião morto, como diz o caderno da mesa, e fica sem o objetivo de depois do gatilho, que ainda não disparou",
     "Revisão do fechamento: a Mira ganha a aresta para o Don, que ela conhece só pela Voz",
     "O Don volta ao gabinete, avisa o rei que o conselho de amanhã tem o juramento do Erik e dita ao secretário a primeira ordem da Mão Direita: um cavaleiro Bluewolf volta pela estrada do norte, conta as famílias que descem, leva a conta ao Lorde Roland e dá pão a quem desce, pago pelo caixa da Coroa; o Don a sela diante do pai",
     "Pente fino dos relógios da Igreja de Milis em Ars e da casa Bluewolf, pelo que aconteceu até o dia 13",
-    "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila"
+    "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila",
+    "O Don manda a Mila esperar do lado de fora e ouve a Vivienne a sós; diz a ela que, pelo édito do rei, quem puser a mão nela responde à Coroa"
   ],
-  "last_image": "🧠 Confirmado. Sem mentira; o pulso dela subiu na palavra *tia*, e é medo.",
+  "last_image": "Ela solta o ar e encosta a testa na dele. A mão que estava no pescoço desce pelo peito do príncipe e para no cinto, e fica.",
   "pending_menu": {
     "options": [
-      "Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós.",
-      "— Fala aqui mesmo, Vivienne. A Mila fica.",
+      "Dizer à Vivienne que esta noite ela dorme no quarto dele, com a porta trancada.",
+      "Mandar ao Lorde Conrad Redbat, nas terras da casa, uma carta com o sinete da Mão Direita.",
       "Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.",
       "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000212"
+    "served_turn": "T000213"
   },
   "pending_question": null,
-  "updated_turn": "T000212"
+  "updated_turn": "T000213"
 }

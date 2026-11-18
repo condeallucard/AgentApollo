@@ -44,6 +44,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: o primo mandou avisar do treino adiado em vez de sumir; o Erik treina sozinho à espera"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "o primo marcou o juramento para o conselho diante das casas; já é dele"
         }
       ]
     },

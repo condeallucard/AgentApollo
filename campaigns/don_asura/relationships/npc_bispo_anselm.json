@@ -23,6 +23,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: não esteve mais com o herdeiro desde o Otto entregue sem sangue"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "desde a carta ao Templo, nada do herdeiro chegou a ele que mude o que pensa; espera a resposta do Templo"
         }
       ]
     },

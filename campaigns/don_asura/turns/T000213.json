@@ -1,0 +1,373 @@
+{
+  "turn": "T000213",
+  "session": "S0004",
+  "base_revision": 206,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 975
+  },
+  "player_input": "Opção 1: Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós. — Mandar a Mila esperar do lado de fora e ouvir a Vivienne a sós. E dizer a ela que se Cassandra tocar nela é crime novamente dela contra a Coroa. Porque agora ela é da Coroa, o que o Rei falou, que se mexer com ela, quem responde é a Coroa. Isso deve deixar ela mais tranquila.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "O Don manda a Mila esperar do lado de fora e ouve a Vivienne a sós; diz a ela que, pelo édito do rei, quem puser a mão nela responde à Coroa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há na casa Redbat, nas terras da casa e fora da corte, um parente de sangue da Cassandra vivo, adulto e com peso para ser cabeça da casa no lugar dela?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "a favor: a Cassandra é filha da casa, não cabeça por sangue; uma sobrinha pede um irmão ou irmã; casa vassala de Asura tem lorde nas terras. Contra: a facção lista a Cassandra como líder e ninguém mais da casa apareceu em treze dias de corte",
+      "roll": 25,
+      "answer": "SIM",
+      "log_id": "D000119"
+    }
+  ],
+  "resolution": "Sem dado: a ordem à governanta é dele na ala dele, e a Vivienne quer falar. Oráculo (provável, 25 → SIM): há na casa Redbat, nas terras, um parente de sangue da Cassandra com peso para ser cabeça da casa. O édito citado é o do sino do dia 9 (K0669): quem puser a mão em criada da Ala do Herdeiro responde à Coroa.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Obedece na hora, sem gostar: passa rente a ele no caminho da porta, a gola aberta roçando o braço dele, e diz baixinho que fica do lado de fora e que a porta do quarto continua para quando ele quiser; sai, fecha a porta por fora e fica de guarda",
+      "uses_knowledge": [
+        "K1191"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Com ele sozinho na sala, desce do braço da poltrona para o colo dele; ri do édito e diz que a tia nunca põe a mão: manda. Conta o que a rainha perguntou e que respondeu o nome do pai. Depois lambe o polegar e apaga a vela, e diz o medo: viva ela é uma criada; machucada ou morta na ala dele, é o escândalo que a tia procura. Pede que ele não a mande dormir longe dele",
+      "uses_knowledge": [
+        "K1277",
+        "K1278",
+        "K0669"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_bispo_anselm.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "desde a carta ao Templo, nada do herdeiro chegou a ele que mude o que pensa; espera a resposta do Templo"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "votou com o herdeiro e viu o sinete da Mão Direita; segue do lado dele sem dar a filha nem o voto de graça"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "o primo marcou o juramento para o conselho diante das casas; já é dele"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "preso na ala e perdendo a espada esta noite por causa do herdeiro; a carta ao pai pede perdão ao rei, não ao irmão"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_hilda.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "recebeu a ordem do pão pelo sinete e cumpre; ainda não viu o pão chegar para pesar o herdeiro"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lorde_bruno.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "cold",
+        "attitude": "cold",
+        "why": "foi exposto no conselho e o rei sabe dele; o herdeiro não o procurou desde então"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o primeiro selo foi pão e o filho avisou do juramento; o rei aprova e guarda, sem subir de degrau num dia"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000213",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "ele mandou a governanta sair para ouvi-la e pôs a Coroa entre ela e a tia; já é dele, e agora diz o que tem medo de dizer"
+      },
+      "reason": "revisão de atitude (rules/social.json#attitude_review)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "intentions",
+      "value": [
+        "dormir onde ele mandar, perto dele, e não sozinha na ala das criadas enquanto a tia cobrar"
+      ],
+      "reason": "a dívida dita: as duas coisas contadas ao Don a sós (T000213)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "mood",
+      "value": "aliviada de ter dito e com medo do que disse; quer o colo dele e a porta trancada",
+      "reason": "T000213"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "intentions",
+      "value": [
+        "pesar o Lorde Conrad Redbat, o irmão nas terras, contra a irmã na corte",
+        "segurar a corte até a coroação"
+      ],
+      "reason": "ouviu da Vivienne quem na Redbat não é a Cassandra (T000213)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "O pai dela, o Lorde Conrad Redbat, irmão mais velho da tia, é o cabeça de sangue da casa nas terras; nunca vem à corte, manda o ouro e deixa a corte com a irmã",
+        "about": [
+          "fac_casa_redbat"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      },
+      "label": "pai"
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "A tia não põe a mão em ninguém: manda; e uma sobrinha Redbat machucada ou morta dentro da Ala do Herdeiro, depois de o rei ouvir que foi mandada à cama dele, é o escândalo que a tia procura contra ele",
+        "about": [
+          "npc_cassandra_redbat"
+        ],
+        "source": "deduced",
+        "confidence": "medium"
+      },
+      "label": "medo"
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "Ontem, na ala da rainha, a Vivienne disse que fora a Cassandra quem tem o sangue da casa Redbat é o pai dela, o Lorde Conrad, irmão mais velho da Consorte, que fica nas terras, manda o ouro e nunca veio à corte",
+        "about": [
+          "fac_casa_redbat"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_vivienne_redbat"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há na casa Redbat, nas terras da casa e fora da corte, um parente de sangue da Cassandra vivo, adulto e com peso para ser cabeça da casa no lugar dela? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Criado pelo Mestre (oráculo T000213): o Lorde Conrad Redbat, irmão mais velho da Cassandra e pai da Vivienne, vive nas terras da casa e é o cabeça de sangue dos Redbat; nunca vem à corte: manda o ouro das terras e deixa a corte com a irmã",
+      "about": [
+        "fac_casa_redbat"
+      ],
+      "tags": [
+        "redbat",
+        "casa",
+        "conrad"
+      ],
+      "secret": false,
+      "by": "world"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de estar da Ala do Herdeiro, o Don manda a Mila esperar do lado de fora; ela passa por ele perto, diz baixinho que fica na porta, sai e fecha a porta por fora",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "social",
+      "summary": "A sós na sala de estar da Ala do Herdeiro, o Don diz à Vivienne que, se a Cassandra puser a mão nela, é crime de novo da tia contra a Coroa: ela é criada da ala, e pelo édito do rei quem mexer com ela responde à Coroa. A Vivienne ri e diz que a tia nunca pôs a mão em ninguém: manda. Conta que ontem a rainha perguntou quem na casa Redbat não é a Cassandra, e ela disse o pai, o Lorde Conrad, irmão mais velho da tia, cabeça de sangue da casa, que fica nas terras, manda o ouro e nunca veio à corte. E diz o que acha que a tia quer dela de verdade: uma sobrinha Redbat machucada ou morta dentro da ala dele, depois de o rei ouvir que ela foi mandada à cama dele, é o escândalo que a tia procura; o édito pune a mão, e a tia não tem mão",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_vivienne_redbat"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Dizer à Vivienne que esta noite ela dorme no quarto dele, com a porta trancada.",
+      "Mandar ao Lorde Conrad Redbat, nas terras da casa, uma carta com o sinete da Mão Direita.",
+      "Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Mila. Espera lá fora.\n\nA governanta não discute. Descruza as mãos e atravessa a sala, e o caminho da porta passa rente à poltrona. A gola aberta roça o braço dele quando ela se curva para ajeitar a almofada que ninguém desarrumou.\n\n— Fico na porta, Alteza. — Baixinho, só para ele. — E o quarto continua. Para quando o senhor quiser.\n\nA porta fecha por fora. Do outro lado, o passo dela para logo depois do batente e não vai embora.\n\nA Vivienne espera o trinco cair. Então desce do braço da poltrona para o colo dele, de lado, as pernas longas por cima do braço do móvel, a fenda da seda aberta até a liga e a adaga de prata à mostra na coxa sardenta. Passa um braço pelo pescoço dele e fica ali, quente, o coração batendo rápido contra o ombro do príncipe.\n\n— Se a Cassandra puser a mão em você, é crime de novo dela, e contra a Coroa. Você é criada da ala. O rei disse: quem mexer com você responde à Coroa.\n\nEla ri, rouca, com o rosto no pescoço dele.\n\n— Eu ouvi o arauto, Alteza. Ri tanto que a Mila me olhou feio a manhã inteira. — O riso acaba, e ela levanta o rosto. — É bonito. Me deixa dormir melhor, juro. Mas a tia nunca pôs a mão em ninguém. Ela manda.\n\n🧠 Verdade. O pulso dela desceu na palavra *Coroa* e subiu de novo em *manda*.\n\nEla ergue um dedo.\n\n— A primeira coisa. Ontem a rainha me chamou para me perguntar uma coisa só: quem na casa Redbat não é a Cassandra. — Sorri torto. — Eu disse o meu pai. O Lorde Conrad, irmão mais velho da tia. Ele é o sangue da casa, não ela. Fica nas terras, manda o ouro, e nunca veio à corte. Deixa a corte com a irmã, porque a irmã gasta e ele não precisa olhar. A rainha não disse mais nada. Só agradeceu e me mandou de volta para cá.\n\n🔮 Oráculo (provável, 70%): há na casa Redbat, nas terras, um parente de sangue da Cassandra com peso para ser cabeça da casa? → d100 = 25 → SIM\n⚙️ a Cassandra é filha da casa, não a cabeça por sangue, e uma sobrinha pede um irmão; contra, ninguém mais da casa apareceu em treze dias de corte. O Lorde Conrad é criado pelo Mestre.\n\nEla estica o braço até a mesinha ao lado da poltrona, onde a vela da tarde já está acesa contra a luz que cai na janela. Lambe o polegar e aperta o pavio. A chama morre com um chiado, e um fio de fumaça sobe entre os dois.\n\n— A segunda. — A voz desce. — O senhor acha que ela me quer de volta para ser ouvido. Não quer. Ouvido ela compra em qualquer copa. — Os olhos verdes não saem dos dele. — O rei ouviu, no gabinete, que a tia me mandou à cama do senhor. A corte inteira sabe que eu durmo na ala do senhor. Viva, eu sou uma criada bonita. Machucada ou morta aqui dentro, numa escada, num banho, numa noite… eu sou o escândalo que ela procura desde o dia em que o senhor voltou. \"A moça Redbat que o herdeiro levou para a cama apareceu morta na ala dele.\" O édito pune a mão, Alteza. E a tia não tem mão.\n\n🧠 Confirmado. Não é coisa que ela saiba, é coisa que ela pensou, e acredita. É medo, e é a primeira vez hoje que ela não sorri depois de dizer.\n\nEla solta o ar e encosta a testa na dele. A mão que estava no pescoço desce pelo peito do príncipe e para no cinto, e fica.\n\n— Pronto. Não devo mais nada. — Um meio riso, sem força. — Não me manda dormir no quarto das criadas hoje, Alteza. Lá a porta não tranca.\n\n1. Dizer à Vivienne que esta noite ela dorme no quarto dele, com a porta trancada.\n2. Mandar ao Lorde Conrad Redbat, nas terras da casa, uma carta com o sinete da Mão Direita.\n3. Levar a Vivienne agora à porta da Consorte e deixar que ela diga à tia, na cara, o que disse à Mila, com ele ao lado.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 40 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 207,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1000,
+    "label": "K450 Primavera 13, 16:40"
+  },
+  "assigned": {
+    "events": [
+      "E000347",
+      "E000348"
+    ],
+    "knowledge": [
+      "K1268",
+      "K1269",
+      "K1270",
+      "K1271",
+      "K1272",
+      "K1273",
+      "K1274",
+      "K1275",
+      "K1276",
+      "K1277",
+      "K1278",
+      "K1279"
+    ],
+    "facts": [
+      "F0081",
+      "F0082"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T01:55:51+00:00",
+  "seal": "75710e13edc062c1a94204a8053e1d6c9c583940ebfd017522135dbf1bcfd8d9"
+}

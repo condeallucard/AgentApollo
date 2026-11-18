@@ -70,6 +70,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: não houve contato novo; ela espera ouvir primeiro como foi o sul"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "ele mandou a governanta sair para ouvi-la e pôs a Coroa entre ela e a tia; já é dele, e agora diz o que tem medo de dizer"
         }
       ]
     },

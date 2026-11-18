@@ -62,6 +62,13 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "a cadeira dele vazia e o sinete na mão do irmão: o ódio só tem mais motivo"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "preso na ala e perdendo a espada esta noite por causa do herdeiro; a carta ao pai pede perdão ao rei, não ao irmão"
         }
       ]
     }

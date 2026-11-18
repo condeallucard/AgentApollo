@@ -14,6 +14,13 @@
           "turn": "T000202",
           "change": 0,
           "why": "revisão: viu-o no primeiro dia"
+        },
+        {
+          "turn": "T000213",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "recebeu a ordem do pão pelo sinete e cumpre; ainda não viu o pão chegar para pesar o herdeiro"
         }
       ]
     },
