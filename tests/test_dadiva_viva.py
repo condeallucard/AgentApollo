@@ -285,6 +285,10 @@ class SageStageTest(GiftBase):
         self.assertNotIn("SAGE_LONG", self.warns("🧠 Confirmado. Ela acredita no que diz, agora."))
         sir = "🧠 Informe: medo, quando ela fala da tia. Não é do senhor."
         self.assertIn("SAGE_ADDRESS", self.warns(sir))
+        # título de terceiro citado não é tratamento ao dono (don_asura T000231, DON-20261118-04)
+        for other in ("🧠 Análise concluída: três linhas, todas por ordem de Sua Alteza a Consorte.",
+                      "🧠 Informe: o mestre Dorn sobe amanhã."):
+            self.assertNotIn("SAGE_ADDRESS", self.warns(other), other)
         self.stage(name="Grande Sábio", mechanics={"evolves": {"into": "Raphael", "at": "festival", "near": True}})
         self.assertNotIn("SAGE_ADDRESS", self.warns(sir))  # perto da evolução, o tratamento entra aos poucos
 

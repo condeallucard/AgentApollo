@@ -588,8 +588,8 @@
           "rule": "a leitura de mentira é adaptação da mesa (o anime não a mostra; decisão do autor de 2026-11-18): ele fala da mentira só quando há mentira; sem mentira de rotina, com o jogador sem perguntar nem pedir a leitura, o apply recusa (SAGE_NO_LIE; don_asura: 43 de 94 falas). Tire a frase, ou diga a emoção que muda"
         },
         "long": {"rule": "fala dele com mais frases do que o estágio pede (curta.frases, acima de curta.chars caracteres; aviso SAGE_LONG; don_asura T000108, T000120, T000121): a conclusão na primeira frase, o resto só se o dono perguntar"},
-        "address_words": "\\b(senhor|senhora|Alteza|Majestade|mestre|meu príncipe)\\b",
-        "address_rule": "tratamento ao dono na fala dele antes da hora do estágio (aviso SAGE_ADDRESS; decisão do autor 14/11: o Grande Sábio vai direto ao fato, e o tratamento chega aos poucos perto da evolução, como no anime)",
+        "address_words": "(?<![Ss]ua )\\b(senhor|senhora|Alteza|Majestade|mestre|meu príncipe)\\b(?!\\s+(?:[ao]s?\\s+)?[A-ZÀ-Ý])",
+        "address_rule": "tratamento ao dono na fala dele antes da hora do estágio (aviso SAGE_ADDRESS; decisão do autor 14/11: o Grande Sábio vai direto ao fato, e o tratamento chega aos poucos perto da evolução, como no anime). Título de terceiro citado («Sua Alteza a Consorte», «o mestre Dorn») não conta",
         "never_surprise": "n[ãa]o (ouve|ouviu|percebe|percebeu|sente|sentiu|nota|notou|v[êe]|viu)\\b",
         "surprise_rule": "o PC com a dádiva viva sente quem tem mana no alcance dela: ninguém chega sem ele saber, e ela avisa quem chegou (Informe:). A frase que diz que o PC não ouviu ou não percebeu alguém chegar é aviso (SAGE_SURPRISE; don_asura T000122, a Clara na porta)",
         "quiet": "linha no 🧠 sem a fala dele (o nome ou um rótulo na prosa) o apply recusa (SAGE_SILENT); calar com motivo no turno: set sage_quiet \"<porquê>\"",

@@ -4,6 +4,13 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 191 (Dev, 2026-11-18) · **DON-20261118-04: o SAGE_ADDRESS acusava título de terceiro citado.** Na don_asura T000231 o Sábio leu uma linha do livro de contas («por ordem de Sua Alteza a Consorte») e levou o aviso de tratamento ao dono. Correção só de dado: o `address_words` (`origins.json`) ignora a palavra depois de «Sua» e antes de um nome próprio, com ou sem artigo («Alteza a Consorte», «o mestre Dorn»); o vocativo segue acusado. Medido nas falas 🧠 da don e da dante: os 9 avisos certos (T000095–T000110) ficam, só o T000231 sai. Teste: `test_dadiva_viva.SageStageTest.test_long_speech_and_early_address_warn` (reprova no dado antigo).
+
+> ### DON-20261118-04 · [DEV] SAGE_ADDRESS acusa título de terceiro citado pelo Sábio
+>
+> Mesa `don_asura`, T000231 (revisão 225). O Sábio cita uma linha de livro de contas, "por ordem de Sua Alteza a Consorte", e o
+> `apply` avisa SAGE_ADDRESS. **Proposta:** ignorar «Alteza» precedido de «Sua» ou seguido do nome ou título de outra entidade.
+
 Leva 190 (Dev, 2026-11-18, pedido do autor) · **DON-20261118-03: a linha 💧 com dois feitiços no turno.** Na don_asura T000229 dois casts de 40 do Don saíram 5710→5670 os dois, a recusa pediu «💧 mana 5710 → 5670» e a ficha ficou em 5630 (o certo). Causa: o `plan_cast` partia sempre da ficha de antes do turno. Correção: o `cast_on_turn` passa ao `plan_cast` a mana dos feitiços já anexados ao turno por quem lança (`spent`; `engine/magic.py`), e o antes e o depois saem em cadeia, com a falta de mana do segundo recusada na hora; a linha cobrada é o antes do primeiro menos a soma dos custos (`engine/apply_narrative.py`). Teste: `tests/test_consequence_lines.py#test_two_casts_chain_the_mana` (reprova no código antigo). Campanha: o T000229 fica (a ficha está certa; só a linha que o jogador leu saiu 5670). Achado original:
 
 > ### DON-20261118-03 · [DEV] A linha 💧 cobrada soma só um feitiço quando o turno tem dois
