@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 188 no main: DON-20261118-01 fechado (a linha 🤝 precisa do nome e dos dois níveis de bond_levels; nível inventado é recusado). Leva 187: DON-20261117-03 (o agendado com o PC não sai fora de cena). Em aberto: medir na mesa se os modelos vão até o fim na cena íntima, a proporção de 'fica' nas revisões e o custo da 1ª trava da dante (36 itens); AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 184–188).
-- **Escrito em:** 2026-11-18 15:17 UTC
+- **Próximo passo:** Leva 189 no main: o Grande Sábio pelo anime (DON-20261118-02 fechado; dev/achados_feitos.md, leva 189): gancho novo consertado e só para mana fora do comum, exame do Don pela voz dele (SAGE_ANALYSIS), ganchos mana e emocao, sem mentira de rotina recusado (SAGE_NO_LIE), Grande Sábio e Raphael revistos pelas transcrições (origins.json#patron.gift.voice.cues_source). Próximo: DON-20261118-03 (a linha 💧 com dois feitiços no turno) em dev/achados.md; medir na mesa se o Sábio passa a falar no exame e se o SAGE_NO_LIE trava demais; AM-07.
+- **Escrito em:** 2026-11-18 17:11 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
