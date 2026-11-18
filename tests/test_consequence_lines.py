@@ -92,6 +92,19 @@ class ConsequenceLineTest(SandboxCase):
         c.write_now(f"turns/{tid}.json", dict(t, narrative=f"A água sobe da mão de Ana.\n\n💧 mana {rec['mana_before']} → {rec['mana_after']}"))
         apply_turn(self.reopen(), tid)
 
+    def test_two_casts_chain_the_mana(self):
+        """DON-20261118-03 (don_asura T000229): dois casts de 40 saíram 5710→5670 os dois, e a recusa pedia 5710 → 5670 com a
+        ficha gravada em 5630."""
+        tid = self.propose(narrative="A água sobe duas vezes.")
+        for forma in ("um jato fino", "um segundo jato"):
+            magic.cast_on_turn(self.reopen(), tid, PC, "agua", "iniciante", forma=forma, sem_nome="o teste é do 💧")
+        one, two = self.reopen().load(f"turns/{tid}.json")["casts"]
+        self.assertEqual(two["mana_before"], one["mana_after"])
+        self.assertEqual(two["mana_after"], one["mana_before"] - one["cost"] - two["cost"])
+        with self.assertRaises(Exception) as ctx:
+            apply_turn(self.reopen(), tid)
+        self.assertIn(f"💧 mana {one['mana_before']} → {two['mana_after']}", str(ctx.exception))
+
 
 class TasteWordTest(SandboxCase):
     TASTE = {"attracted_to": ["f"], "taste": "mulheres adultas com seios extremamente grandes",

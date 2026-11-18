@@ -941,7 +941,7 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
     casts = [x for x in turn.get("casts") or [] if x.get("caster") == pc and (x.get("cost") or 0) > 0]
     if casts and not _has_line(text, "💧"):
         rep.error("CONSEQUENCE_LINE", f"feitiço com custo e a narração sem a linha da mana: ponha «💧 mana {casts[0].get('mana_before')} → "
-                                      f"{casts[-1].get('mana_after')}» no ponto da prosa em que ele sai (policies/narration.md §6.3)")
+                                      f"{int(casts[0].get('mana_before') or 0) - sum(int(x.get('cost') or 0) for x in casts)}» no ponto da prosa em que ele sai (policies/narration.md §6.3)")
 
 
 def check_taste_word(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

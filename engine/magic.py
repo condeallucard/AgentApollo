@@ -164,9 +164,10 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
               afford: bool = True, verso: str | None = None, power_required: bool = True, nome: str | None = None,
-              sem_nome: str | None = None) -> dict:
+              sem_nome: str | None = None, spent: int = 0) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
-    sem recusar por mana (sondagem do ``route_cast``)."""
+    sem recusar por mana (sondagem do ``route_cast``). ``spent``: a mana dos feitiços já anexados ao mesmo turno por quem
+    lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
     u = c.universe
     mr = u.rules("magic")
     ch = c.character(caster)
@@ -269,7 +270,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
         effective_rank, damage, narrative = None, None, False
 
     mana = (ch.get("stats") or {}).get("mana") or {}
-    current = int(mana.get("current", 0))
+    current = int(mana.get("current", 0)) - int(spent)
     if afford and cost > current:
         raise EngineError("MANA_INSUFFICIENT", f"custo {cost} > mana atual {current} (SM §18)")
     after = current - cost
@@ -404,6 +405,7 @@ def cast_on_turn(c: Campaign, turn: str, caster: str, discipline: str, spell_ran
     from .apply import turn_rel
     from .checks import run_check
 
+    kw["spent"] = sum(int(x.get("cost") or 0) for x in c.load(turn_rel(c, turn)).get("casts") or [] if x.get("caster") == caster)
     plan = plan_cast(c, caster, discipline, spell_rank, **kw)  # recusa antes de rolar
     if verse_missing(plan["cast"]):
         raise EngineError("CAST_NO_VERSE", verse_missing(plan["cast"]))
