@@ -388,6 +388,31 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, com a porta trancada, o Don chama as duas para a cama. A Vivienne tira a camisola e dança nua para ele ao pé da cama, como tinha dito que queria; a Mila deixa a chave na mesa de cabeceira, desabotoa a camisola diante dele botão por botão e se deita ao lado dele, nua, e pede baixinho que ele dê a ela a primeira ordem da noite; a Vivienne termina a dança e sobe na cama pelo outro lado",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000356",
+      "turn": "T000216",
+      "day": 162012,
+      "minute": 1220,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

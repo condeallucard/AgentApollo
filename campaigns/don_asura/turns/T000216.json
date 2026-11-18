@@ -1,0 +1,162 @@
+{
+  "turn": "T000216",
+  "session": "S0004",
+  "base_revision": 209,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1200
+  },
+  "player_input": "Opção 1: Chamar as duas para a cama. — Chamar as duas para a cama. E elas podem ter as iniciativas delas",
+  "intent": {
+    "type": "social.intimate",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ],
+    "summary": "O Don chama a Vivienne e a Mila para a cama e deixa que as duas tomem a iniciativa"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: as duas querem e consentem. Primeiro beat da cena íntima (≤ 30 min): cada uma toma a iniciativa pelo que quer.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ri quando ele chama, tira a camisola pela cabeça e, em vez de ir para a cama, dança nua para ele ao pé dela, à luz da vela, como pediu na primeira noite; depois sobe na cama pelo outro lado, encosta o corpo no dele e oferece os pulsos juntos",
+      "uses_knowledge": [
+        "K0597",
+        "K1299"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "dançou nua para ele, enfim; quer ser segurada",
+        "intentions": [
+          "que ele segure e mande"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Deixa a chave na mesa de cabeceira, de frente para ele, e desabotoa a camisola de algodão botão por botão sem pressa, olhando para ele, até ela cair; deita ao lado dele, nua, e diz baixinho o que guardou: que espera esta noite desde que ele voltou, e que quer a primeira ordem dele, e obedecer",
+      "uses_knowledge": [
+        "K0386",
+        "K1300"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "nua na cama dele, enfim; espera a ordem",
+        "intentions": [
+          "obedecer à primeira ordem dele esta noite"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul, com a porta trancada, o Don chama as duas para a cama. A Vivienne tira a camisola e dança nua para ele ao pé da cama, como tinha dito que queria; a Mila deixa a chave na mesa de cabeceira, desabotoa a camisola diante dele botão por botão e se deita ao lado dele, nua, e pede baixinho que ele dê a ela a primeira ordem da noite; a Vivienne termina a dança e sobe na cama pelo outro lado",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Dar à Mila a primeira ordem que ela pediu.",
+      "Segurar os pulsos da Vivienne com uma mão e puxar a Mila com a outra.",
+      "Mandar a Vivienne olhar enquanto ele toma a Mila primeiro.",
+      "Mandar as duas se beijarem antes, na frente dele."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, noite · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Venham. As duas.\n\nA Vivienne ri primeiro, rouca. Puxa a camisola de linho pela cabeça de uma vez e a deixa cair no tapete, mas não vem para a cama. Fica ao pé dela, nua à luz da vela, e começa a dançar.\n\nÉ dança de corte, a pavana lenta dos salões, só que sem música e sem roupa. Os braços sobem, a cintura fina gira, as pernas longas e fortes marcam o passo no tapete sem fazer barulho. A pele clara é toda salpicada de sardas castanho-avermelhadas, pequenas, de um a três milímetros, que descem do colo para os ombros e se espalham pelas costas quando ela vira. O ventre é chato e duro de anos de dança. Os seios pequenos e altos quase não se mexem com o passo, de tão firmes, e os bicos marrom-escuros estão duros, a aréola rosa-escura franzida em volta. Embaixo, os pelos ruivo-vivos fazem um triângulo pequeno e bem aparado. Ela olha para ele o tempo todo, rindo com a boca larga, como prometeu na primeira noite: dançar nua só para ele.\n\nDo outro lado da cama, a Mila não ri.\n\nEla põe o molho de chaves na mesa de cabeceira, virado para ele, e leva os dedos à gola da camisola de algodão. Abre o primeiro botão sem pressa, olhando para ele e não para a dança. Depois o segundo, e o terceiro. A gola fechada cede, e a pele clara de quem vive dentro do palácio aparece, com a pinta castanho-escura de três milímetros na base do pescoço, que ele nunca tinha visto sem a gola. No quarto botão, o tecido já não segura nada, e o peito exagerado para o corpo esguio dela escapa da camisola de uma vez: pesado, de base larga, desce até os últimos arcos das costelas, se abre para os lados e balança ainda depois que ela para. As aréolas são largas, de um marrom-claro rosado, e com o olhar dele se contraem e enrugam em volta dos bicos grossos, muito mais escuros, que saltam duros na frente dele. Ela não disfarça. Deixa ele olhar.\n\nA camisola desce pelo ventre liso e firme, pelos quadris largos, e cai no chão. Os pelos negros estão aparados curtos. Ela fica de pé ao lado da cama por um momento, inteira, as mãos abertas ao lado do corpo, como quem apresenta a casa em ordem.\n\nDepois se deita ao lado dele, perto o bastante para ele sentir o cheiro de lavanda da pele e o calor do corpo dela, e fala baixinho, meio tom abaixo, junto do ouvido dele.\n\n— Eu espero esta noite desde o dia em que o senhor voltou, Alteza. — A respiração dela treme, a única coisa nela que treme. — Me dá a primeira ordem. Eu obedeço.\n\nA Vivienne termina a dança com uma reverência de corte, nua, e sobe na cama pelo outro lado. Encosta o corpo comprido e quente no dele, a boca no pescoço do príncipe, e estende os pulsos juntos por cima do peito dele, oferecidos.\n\n— E eu quero ser segurada — sussurra, rindo. — Como da outra vez.\n\nA vela queima na mesa de cabeceira, ao lado da chave. Uma de cada lado dele, as duas esperam.\n\n1. Dar à Mila a primeira ordem que ela pediu.\n2. Segurar os pulsos da Vivienne com uma mão e puxar a Mila com a outra.\n3. Mandar a Vivienne olhar enquanto ele toma a Mila primeiro.\n4. Mandar as duas se beijarem antes, na frente dele.\n5. Outra ação (descreva)",
+  "content_participants": [
+    "pc_don",
+    "npc_vivienne_redbat",
+    "npc_mila"
+  ],
+  "theme_skip": {
+    "slavery": "quarto trancado, cena íntima de três; não há serviçal nem plaqueta à vista sem forçar",
+    "ecchi": "cena íntima consentida; ecchi de situação é acidente, e aqui não há acaso"
+  },
+  "world_tick": {
+    "from_day": 162012,
+    "to_day": 162012,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 210,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1220,
+    "label": "K450 Primavera 13, 20:20"
+  },
+  "assigned": {
+    "events": [
+      "E000356"
+    ],
+    "knowledge": [
+      "K1301",
+      "K1302",
+      "K1303",
+      "K1304",
+      "K1305"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T02:37:50+00:00",
+  "seal": "d3262f5e8bc4c915c14694cf0e3cba50e3a0ec3afae90ae2ecc3049ac17a09b1"
+}

@@ -16,9 +16,9 @@
   ],
   "plan": null,
   "intentions": [
-    "a noite com ele, com a porta trancada"
+    "obedecer à primeira ordem dele esta noite"
   ],
-  "mood": "dentro do quarto dele, com a chave na mão; a Redbat também está, e ela não sai",
+  "mood": "nua na cama dele, enfim; espera a ordem",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -29,13 +29,13 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000215",
-    "decision": "Na ceia, senta à mesa porque ele mandou os três, ereta, e serve primeiro o prato dele; não diz nada quando a Vivienne encosta o joelho no dele. Ouve o convite e não pergunta se é para ela: depois da ceia faz a ronda, tranca as portas da ala, e vem ao quarto dele com o molho de chaves na mão, de camisola, entra e tranca a porta por dentro",
+    "turn": "T000216",
+    "decision": "Deixa a chave na mesa de cabeceira, de frente para ele, e desabotoa a camisola de algodão botão por botão sem pressa, olhando para ele, até ela cair; deita ao lado dele, nua, e diz baixinho o que guardou: que espera esta noite desde que ele voltou, e que quer a primeira ordem dele, e obedecer",
     "uses_knowledge": [
-      "K1300",
-      "K1288"
+      "K0386",
+      "K1300"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000215"
+  "last_appearance_turn": "T000216"
 }

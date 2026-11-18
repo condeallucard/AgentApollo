@@ -22,9 +22,9 @@
   ],
   "plan": null,
   "intentions": [
-    "dormir com ele esta noite"
+    "que ele segure e mande"
   ],
-  "mood": "no quarto dele, sem medo nenhum agora",
+  "mood": "dançou nua para ele, enfim; quer ser segurada",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
@@ -35,13 +35,13 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000215",
-    "decision": "Na ceia, come pouco, rindo, o joelho encostado no dele por baixo da mesa. No convite, diz que está com medo, sim, e não disfarça o sorriso; vai primeiro, de camisola fina e descalça, e entra no quarto dele antes de a Mila terminar a ronda",
+    "turn": "T000216",
+    "decision": "Ri quando ele chama, tira a camisola pela cabeça e, em vez de ir para a cama, dança nua para ele ao pé dela, à luz da vela, como pediu na primeira noite; depois sobe na cama pelo outro lado, encosta o corpo no dele e oferece os pulsos juntos",
     "uses_knowledge": [
-      "K1299",
-      "K1283"
+      "K0597",
+      "K1299"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000215"
+  "last_appearance_turn": "T000216"
 }

@@ -10,23 +10,23 @@
   ],
   "situation": "Noite do dia 13, no quarto de dossel azul da Ala do Herdeiro: o Don deitado; a Vivienne e a Mila de camisola dentro do quarto, a porta trancada por dentro e a chave na mão da Mila",
   "recent": [
-    "Pente fino dos relógios da Igreja de Milis em Ars e da casa Bluewolf, pelo que aconteceu até o dia 13",
     "O Don volta a pé do gabinete do rei à Ala do Herdeiro conversando por dentro com o Veldora sobre as histórias desenhadas que o Sábio reproduziu; na ala, a Mila conta a resposta da Vivienne; a Vivienne chega e pede para falar com ele sem a Mila",
     "O Don manda a Mila esperar do lado de fora e ouve a Vivienne a sós; diz a ela que, pelo édito do rei, quem puser a mão nela responde à Coroa",
     "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete",
-    "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto"
+    "O Don ceia com a Vivienne e a Mila na sala de estar e diz que, só esta noite, quem tiver medo pode dormir perto dele, na parte dele da ala; depois se recolhe ao quarto",
+    "O Don chama a Vivienne e a Mila para a cama e deixa que as duas tomem a iniciativa"
   ],
-  "last_image": "A chave fica na mão dela.",
+  "last_image": "A vela queima na mesa de cabeceira, ao lado da chave. Uma de cada lado dele, as duas esperam.",
   "pending_menu": {
     "options": [
-      "Chamar as duas para a cama.",
-      "Chamar uma de cada vez: primeiro a Mila.",
-      "Chamar uma de cada vez: primeiro a Vivienne.",
-      "Dizer às duas que deitem e durmam, só isso, esta noite."
+      "Dar à Mila a primeira ordem que ela pediu.",
+      "Segurar os pulsos da Vivienne com uma mão e puxar a Mila com a outra.",
+      "Mandar a Vivienne olhar enquanto ele toma a Mila primeiro.",
+      "Mandar as duas se beijarem antes, na frente dele."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000215"
+    "served_turn": "T000216"
   },
   "pending_question": null,
-  "updated_turn": "T000215"
+  "updated_turn": "T000216"
 }
