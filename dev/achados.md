@@ -61,13 +61,3 @@ testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudan�
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
 
-### DON-20261118-03 · [DEV] A linha 💧 cobrada soma só um feitiço quando o turno tem dois
-
-Mesa `don_asura`, T000229 (revisão 223). O turno tem dois `cast` do Don, de 40 de mana cada
-(Corpo Duplicado e Movimento Espacial). O `apply` recusou a narração com CONSEQUENCE_LINE e
-pediu `💧 mana 5710 → 5670`. O Mestre copiou a linha, e o `apply` gravou a ficha em 5630, que é o
-certo (5710 − 80). A linha que o jogador leu ficou errada. Cada `cast` impresso também mostra
-`5710→5670`, porque cada um parte da ficha antes do apply.
-**Proposta:** a linha cobrada (e a do `cast`, quando já há outro feitiço no mesmo turno) usa a
-soma dos custos do turno: o antes é o da ficha e o depois é a ficha menos tudo. Teste com dois casts
-no mesmo turno: a recusa pede `5710 → 5630`.
