@@ -60,13 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-### DON-20261117-03 · [DEV] O tick da virada do dia disparou na alvorada o agendado da manhã que espera o PC
-
-2026-11-17 · `don_asura`, T000217 · **o que aconteceu:** o turno que cortou para a alvorada do dia 14 rodou o tick, e o
-SCH0034 (`--agenda`, `at: manhã`: "no conselho da manhã, diante das casas, o Erik jura ser o cavaleiro do primo") virou o
-E000358 `offscreen`, antes da manhã e sem o Don, que é parte do juramento. O SCH0035 (a Edda com o linho, manhã) também
-saiu na alvorada. **O que se esperava:** o agendado do dia espera o período do `at`; o de agenda com o PC espera o PC
-chegar (vira cena, não evento de fora). **Suspeitos:** o tick do `apply` que muda o dia (agendados do dia novo sem olhar
-`at` nem `agenda`). **Campanha:** o fato do E000358 está certo, só adiantado; o Mestre narra o juramento quando o Don
-chegar ao conselho, sem retcon.

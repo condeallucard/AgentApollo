@@ -4,6 +4,18 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 187 (Dev, 2026-11-18, OK do autor nos dois pontos) · **DON-20261117-03: o agendado com o PC saiu fora de cena.** Na don_asura T000217 o SCH0034 (o juramento do Erik no conselho, `at: manhã`, com o Don em `event.actors`) virou o E000358 `offscreen` às 06:20. O horário estava certo (a `manhã` do calendário começa às 6). A causa foi o lugar: o `_fire_scheduled` só via o PC no lugar com o local exato (o Don na `loc_ala_herdeiro`, o evento no `loc_palacio_de_prata`, que a contém), e nada olhava o PC como ator. Correção (`engine/world.py`): o PC dentro do local do evento, abaixo da povoação ou da terra aberta (`_inside`, `OPEN_KINDS`), está no lugar, e o agendado vira lembrete; o PC em `event.actors` nunca sai fora de cena: longe fica `due` e, o dia virando ou pulando sem a cena, não aconteceu (`missed`, sem evento). Docs: `docs/state_format.md` (agendado) e `gm/time_and_world.md`. Teste: `tests/test_world_tick.py#test_pc_inside_the_place_and_pc_as_actor_wait_for_the_pc` (reprova no código antigo). Nenhuma mesa tinha agendado em aberto com o PC como ator. Campanha: o E000358 fica (ledger imutável), e o Mestre narra o juramento quando o Don chegar ao conselho. Achado original:
+
+> ### DON-20261117-03 · [DEV] O tick da virada do dia disparou na alvorada o agendado da manhã que espera o PC
+>
+> 2026-11-17 · `don_asura`, T000217 · **o que aconteceu:** o turno que cortou para a alvorada do dia 14 rodou o tick, e o
+> SCH0034 (`--agenda`, `at: manhã`: "no conselho da manhã, diante das casas, o Erik jura ser o cavaleiro do primo") virou o
+> E000358 `offscreen`, antes da manhã e sem o Don, que é parte do juramento. O SCH0035 (a Edda com o linho, manhã) também
+> saiu na alvorada. **O que se esperava:** o agendado do dia espera o período do `at`; o de agenda com o PC espera o PC
+> chegar (vira cena, não evento de fora). **Suspeitos:** o tick do `apply` que muda o dia (agendados do dia novo sem olhar
+> `at` nem `agenda`). **Campanha:** o fato do E000358 está certo, só adiantado; o Mestre narra o juramento quando o Don
+> chegar ao conselho, sem retcon.
+
 Leva 186 (Dev, 2026-11-17, decisão do autor no pop-up) · **DON-20261117-02: a fala de NPC inventou fato do mundo.** Na don_asura T000213 a Vivienne pediu para não dormir no quarto das criadas porque «lá a porta não tranca», o que é falso no palácio da coroa mais rica; o medo dela (o escândalo) saiu de uma intenção da Cassandra que ela não sabe (K1278 gravado no próprio turno). Causa: a linha 💗 manda a NPC sem guarda «agir primeiro» e não diz de onde vem o pretexto. Correção no ponto de uso: a linha 💗 (`engine/memory.py#npc_lines`) diz agora «o pretexto e o medo saem do que existe (o lugar, a ficha, o que ela sabe), sem fato novo»; `agents/narrator.md` estende o «fato novo» à fala de NPC. Detector de fato físico na fala ficou de fora (sem padrão confiável). Teste: `tests/test_npc_interest.py#test_the_card_says_what_the_desire_does_not_only_the_label` (reprova sem a linha). Campanha já corrigida no T000214. Achado original:
 
 > ### DON-20261117-02 · [DEV] Fala de NPC inventou fato do mundo que contradiz a escala do lugar

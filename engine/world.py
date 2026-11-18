@@ -1013,13 +1013,19 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
     começo do período; sem ``at``, na virada do dia. Vencido hoje onde o PC está (ficha, ou cena com ele presente) é
     cena: vira lembrete e o evento sai do turno que a joga (achado klein_caelwyn T000125: o conselho "de manhã" fechado à meia-noite).
     NPC de ``event.actors`` com a ficha noutro lugar também segura o agendado: o ledger não grava quem não estava lá
-    (achado dante_silbern T000115: o relato de Frida a Gerard na guilda, com Gerard na residência de Walter)."""
+    (achado dante_silbern T000115: o relato de Frida a Gerard na guilda, com Gerard na residência de Walter). O PC dentro do
+    local do evento (a ala dentro do palácio) está no lugar; o PC em ``event.actors`` nunca sai fora de cena: espera por ele e,
+    o dia virando sem a cena, não aconteceu (achado don_asura DON-20261117-03: o juramento do Erik na alvorada, sem o Don)."""
     periods = c.universe.calendar().get("day_periods", {})
     paid = rewards_paid(c)
     pc = c.meta.get("player_character")
     scene = c.load("scene.json", {})
     here = {(c.character(pc) or {}).get("location")} | ({scene.get("location")} if pc in scene.get("present", []) else set())
+    here |= {x for h in here if h for x in _inside(c, h)}  # o PC na ala está no palácio; na cidade, não em todo lugar dela
     fired = False
+
+    def with_pc(s: dict) -> bool:  # o PC é ator: o ledger não grava o que ele não fez
+        return pc in ((s.get("event") or {}).get("actors") or [])
 
     def away(s: dict) -> list:  # NPC do agendado com a ficha fora do local do evento (nem dentro dele, nem num local maior)
         ev = s.get("event") or {}
@@ -1039,6 +1045,11 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
         day = int(s.get("day", 10**9))
         if s.get("status") == "due" and s.get("contest") and s.get("stake"):
             continue  # espera o PC até a cena que a joga (--fulfills)
+        if s.get("status") in ("due", "pending") and day < end_abs and with_pc(s):  # o dia virou sem a cena com o PC
+            s["status"], s["missed"], fired = "done", True, True
+            report.append(f"📅 não aconteceu (sem a cena com o PC, que é parte dele): {s.get('description')} ({s.get('id')}); "
+                          f"o que cada um quer segue no agent_state dele")
+            continue
         if s.get("status") == "due" and day < end_abs and away(s):  # o dia virou e quem faz segue longe: não aconteceu
             s["status"], s["missed"], fired = "done", True, True
             report.append(f"📅 não aconteceu ({'; '.join(away(s))}, longe de {(s.get('event') or {}).get('location')}): "
@@ -1069,6 +1080,11 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
                           + (f"; a disputa: check --disputa {s['contest']} --actor {ev['actors'][0]} --vs {ev['actors'][1]}"
                              if s.get("contest") and len(ev.get("actors") or []) == 2 else ""))
             continue
+        if with_pc(s):
+            s["status"], s["reminder"] = "due", True
+            report.append(f"📅 venceu, e o PC é parte dele (longe de {ev.get('location')}): {s.get('description')} — espera o PC: "
+                          f"o evento ou a decisão que o joga leva --fulfills {s.get('id')}; o dia virando sem a cena, não aconteceu")
+            continue
         if away(s):
             s["status"], s["reminder"] = "due", True
             report.append(f"📅 venceu sem quem o faz no lugar ({'; '.join(away(s))}, longe de {ev.get('location')}): "
@@ -1089,6 +1105,19 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
             _contest(c, s, report, pending)
         _offscreen(s, day, events)
     return fired
+
+
+OPEN_KINDS = CITY_KINDS | REGION_KINDS | REALM_KINDS | CONTINENT_KINDS | {"aldeia", "vale", "feudo", "face", "mundo"}
+
+
+def _inside(c: Campaign, lid: str) -> list[str]:
+    """O local e os que o contêm até antes da povoação ou da terra aberta: o quarto, a ala e o palácio, nunca a cidade."""
+    out = []
+    for x in c.location_chain(lid)[1:]:
+        if (c.location(x) or {}).get("kind") in OPEN_KINDS:
+            break
+        out.append(x)
+    return out
 
 
 def _offscreen(s: dict, day: int, events: list) -> None:

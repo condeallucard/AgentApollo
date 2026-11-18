@@ -676,15 +676,18 @@ Agendado com `consequence_of` é criado pelo tick para o relógio cheio, não ex
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
 sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
-`SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente) é cena: o
+`SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente, ou um local que os contém abaixo
+da povoação: a ala dentro do palácio, nunca a cidade inteira) é cena: o
 tick o marca `"status": "due"` com `"reminder": true` e lembra "📅 venceu, com o PC no lugar"; ele fica no
 recap até o evento ou a decisão de NPC que joga a cena levar `fulfills: "SCH…"` (`turn add event|npc … --fulfills
 SCH…`), que o fecha (`done`, `fulfilled_by`); o mesmo vale para um pendente que um NPC cumpre antes do dia. Se o dia
 vira sem a cena, ele acontece sem o PC (`done`, `missed: true`, evento fora de cena; decisão do autor, 2026-10-19).
 NPC de `event.actors` com a ficha fora do local do evento (nem dentro dele, nem num local que o contém) também o segura
 em `due`: o ledger não grava quem não estava lá; se o dia vira com ele longe, não aconteceu (`missed`, sem evento), e o que ele
-queria segue no `agent_state`. Condição ("quando Gerard voltar") não é agendado: é intenção do NPC.
-Num salto de dias, o agendado que passou vira evento, como sempre.
+queria segue no `agent_state`. Com o **PC** em `event.actors` ele nunca sai fora de cena: longe do PC fica `due` ("o PC é
+parte dele") e, o dia virando ou pulando sem a cena, não aconteceu (`missed`, sem evento; achado DON-20261117-03).
+Condição ("quando Gerard voltar") não é agendado: é intenção do NPC.
+Num salto de dias, o agendado que passou vira evento, como sempre (salvo o que tem o PC entre os atores).
 Disputa entre NPCs com prazo leva `"contest": "<caso>"` (`rules/checks.json#contests`) e os dois lados em `event.actors`
 (`turn add schedule … --contest <caso> --actors a,b`; senão `CONTEST_SCHEDULE`). Com o PC no lugar no dia, é cena como
 qualquer agendado (`check --disputa`). Sem ele, o tick rola a disputa com a ficha dos dois, com semente fixa pelo id

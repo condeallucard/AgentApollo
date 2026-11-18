@@ -1013,6 +1013,39 @@ class ScheduledHourTest(SandboxCase):
         self.play(time={"advance_minutes": DAY})  # a vila fica em Roa: Bruno está lá
         self.assertEqual(len(self.council_events()), 1)
 
+    def test_pc_inside_the_place_and_pc_as_actor_wait_for_the_pc(self):
+        """Achado don_asura DON-20261117-03: o juramento do Erik no conselho do palácio, com o Don na ala do palácio e ator
+        do agendado, saiu fora de cena. O PC dentro do local do evento está no lugar (lembrete); o PC ator nunca sai fora de
+        cena: espera por ele e, o dia virando ou pulando sem a cena, não aconteceu (sem evento)."""
+        self.play(state_changes=[create("world", "world/locations/loc_paco.json", {"id": "loc_paco", "name": "Paço",
+                                         "kind": "edificio", "parent": "loc_vila", "fauna_band": None}),
+                                 create("world", "world/locations/loc_sala.json", {"id": "loc_sala", "name": "Sala do paço",
+                                         "kind": "sala", "parent": "loc_paco", "fauna_band": None})])
+        self.play(state_changes=[op("gm", "set", f"entities/characters/{PC}.json", "location", "loc_sala")],
+                  scene={"location": "loc_sala", "present": [PC]})
+        self.schedule(location="loc_paco")  # Ana na sala, dentro do paço
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.council_events()), ("due", []))
+        self.assertTrue(any("com o PC no lugar" in r for r in res["world_tick"]["report"]))
+        ws = self.load("agent_state/world.json")
+        oath = {"type": "social", "summary": "O conselho da vila se reúne com Ana", "location": "loc_mata", "importance": 4,
+                "actors": [PC]}
+        ws["scheduled"] = [x for x in ws["scheduled"] if x["id"] != "SCH0009"]
+        self.reopen().write_now("agent_state/world.json", ws)
+        self.schedule(event=oath)  # amanhã, na mata, longe de Ana
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.council_events()), ("due", []))
+        self.assertTrue(any("o PC é parte dele" in r for r in res["world_tick"]["report"]))
+        res = self.play(time={"advance_minutes": DAY})
+        self.assertEqual((self.sched()["status"], self.sched().get("missed"), self.council_events()), ("done", True, []))
+        self.assertTrue(any("não aconteceu (sem a cena com o PC" in r for r in res["world_tick"]["report"]))
+        ws = self.load("agent_state/world.json")
+        ws["scheduled"] = [x for x in ws["scheduled"] if x["id"] != "SCH0009"]
+        self.reopen().write_now("agent_state/world.json", ws)
+        self.schedule(event=oath)
+        self.play(time={"advance_minutes": 3 * DAY})  # o salto passa por cima do dia
+        self.assertEqual((self.sched()["status"], self.sched().get("missed"), self.council_events()), ("done", True, []))
+
     def test_the_scheduled_that_the_road_cannot_bring_in_time_is_refused(self):
         """Achado don_asura AC-20261112-03: a comitiva da rainha marcada para esta noite em Ars, e o mesmo turno deixou a
         ficha dela a 4 dias de estrada. Bruno (vila, em Roa) a 12 dias de Ars: amanhã é recusado; daqui a 12 dias, vale."""
