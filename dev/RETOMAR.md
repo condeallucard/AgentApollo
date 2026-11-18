@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 192 no main: DON-20261118-05 fechado (o fio ganha against_pc, true ou quem atentou; a cena do fio ou com quem atentou declara menu --edge <n> ou --edge-skip, senão MENU_EDGE; limite de NPC com porquê caduca, gm_conduct §3). Próximo: medir na mesa se o Mestre marca o thread_dragao (OOC da leva 192) e se o --edge-skip vira fuga; o Sábio no exame e o SAGE_NO_LIE (levas 189–190); AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 186–192).
-- **Escrito em:** 2026-11-18 19:25 UTC
+- **Próximo passo:** Leva 193 no main: DON-20261118-06 fechado (memória aberta com resolvida mais nova do mesmo assunto sai no recap com ⚠️, e o turno que resolve avisa MEMORY_SUPERSEDED) e os riscos da 192 (3º --edge-skip seguido recusa MENU_EDGE_LOOP; fio against_pc true com revelação achada avisa AGAINST_PC_WHO; recap ⚔️). Próximo: medir na mesa se o MEMORY_SUPERSEDED fecha a M0013 e a M0016 e se o 5+ palavras dá falso positivo; o Sábio no exame e o SAGE_NO_LIE (levas 189–190); AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 186–193).
+- **Escrito em:** 2026-11-18 23:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
