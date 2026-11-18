@@ -864,8 +864,9 @@ def _has_line(text: str, mark: str, *words: str) -> bool:
     return any(ln.lstrip(" `>*-_").startswith(mark) and all(w in ln for w in words) for ln in (text or "").splitlines())
 
 
-def bond_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
-    """Os vínculos de NPC para o PC que mudaram no lote: (primeiro nome, a linha 🤝 pronta). A aresta nova não é mudança."""
+def bond_changes(c: Campaign, originals: dict) -> list[tuple[tuple[str, str, str], str]]:
+    """Os vínculos de NPC para o PC que mudaram no lote: ((primeiro nome, nível de, nível para), a linha 🤝 pronta). A aresta
+    nova não é mudança."""
     pc, levels = c.meta.get("player_character"), c.universe.rules("social").get("bond_levels") or {}
     out = []
     for rel, before in sorted(originals.items()):
@@ -876,7 +877,8 @@ def bond_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
         if isinstance(old, int) and isinstance(new, int) and old != new and 0 <= new <= 5:  # fora de 0–5 é do POST_STATE
             npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
             first = (((c.character(npc) or {}).get("profile") or {}).get("name") or npc).split()[0]
-            out.append((first, f"🤝 {first}: {levels.get(str(old), old)} → {levels.get(str(new), new)}"))
+            de, para = str(levels.get(str(old), old)), str(levels.get(str(new), new))
+            out.append(((first, de, para), f"🤝 {first}: {de} → {para}"))
     return out
 
 
@@ -907,10 +909,10 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
                                           f"no ponto da prosa (policies/narration.md §6.3; recado nº 39 F)")
     if not text or itype.startswith("world."):
         return
-    for first, line in bonds:
-        if not _has_line(text, "🤝", first):
-            rep.error("CONSEQUENCE_LINE", f"o vínculo mudou e a narração não tem a linha: ponha «{line}» no ponto da prosa em que "
-                                          f"muda (policies/narration.md §6.3)")
+    for words, line in bonds:  # os dois níveis pelo nome das regras: «afinidade → próximo» passava (DON-20261118-01)
+        if not _has_line(text, "🤝", *words):
+            rep.error("CONSEQUENCE_LINE", f"o vínculo mudou e a narração não tem a linha com os níveis das regras: ponha «{line}» "
+                                          f"no ponto da prosa em que muda (policies/narration.md §6.3)")
     pc = c.meta.get("player_character")
     casts = [x for x in turn.get("casts") or [] if x.get("caster") == pc and (x.get("cost") or 0) > 0]
     if casts and not _has_line(text, "💧"):

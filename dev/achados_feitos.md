@@ -4,6 +4,16 @@
 > código) no Dev, o mais novo no topo, cada um com o commit. Só o Dev
 > escreve aqui, e o Designer para os [Design]; achado novo vai para `dev/achados.md`.
 
+Leva 188 (Dev, 2026-11-18) · **DON-20261118-01: a linha 🤝 aceitou nível inventado.** Na don_asura T000226 o vínculo do Anselm subiu de 1 para 2 e a narração trouxe «🤝 Anselm: afinidade → próximo» (o 2 é `confiança`). Causa: o `check_consequence_lines` só procurava o 🤝 com o primeiro nome. Correção (`engine/apply_narrative.py`): `bond_changes` devolve o nome e os dois níveis de `rules/social.json#bond_levels`, e a linha precisa dos três; a recusa traz a linha certa. Medido em todas as mesas: 26 linhas 🤝 com seta, 2 fora dos níveis (T000226 e T000126, «amistosa → devotada»), nenhuma linha certa recusada. Teste: `tests/test_consequence_lines.py#test_bond_change_needs_the_line_with_the_level_names` (reprova no código antigo). Campanha: o `narrative` do T000226 fica (saída, não fonte); o vínculo gravado (2) está certo. Achado original:
+
+> ### DON-20261118-01 · [DEV] A linha 🤝 aceita nome de nível errado
+>
+> Mesa `don_asura`, T000226 (revisão 220). O turno subiu o vínculo do bispo Anselm de 1 para 2, e a narração trazia
+> `🤝 Anselm: afinidade → próximo`. O nível 2 é `confiança` (`bond_levels` nas regras do universo). O `apply` cobra que a
+> linha 🤝 exista (CONSEQUENCE_LINE), mas não conferiu o nome do nível de destino, e o turno foi gravado com o rótulo
+> inventado. **Proposta:** a conferência compara os dois nomes com `bond_levels[de]` e `bond_levels[para]` e recusa quando
+> algum não bate, mostrando a linha certa.
+
 Leva 187 (Dev, 2026-11-18, OK do autor nos dois pontos) · **DON-20261117-03: o agendado com o PC saiu fora de cena.** Na don_asura T000217 o SCH0034 (o juramento do Erik no conselho, `at: manhã`, com o Don em `event.actors`) virou o E000358 `offscreen` às 06:20. O horário estava certo (a `manhã` do calendário começa às 6). A causa foi o lugar: o `_fire_scheduled` só via o PC no lugar com o local exato (o Don na `loc_ala_herdeiro`, o evento no `loc_palacio_de_prata`, que a contém), e nada olhava o PC como ator. Correção (`engine/world.py`): o PC dentro do local do evento, abaixo da povoação ou da terra aberta (`_inside`, `OPEN_KINDS`), está no lugar, e o agendado vira lembrete; o PC em `event.actors` nunca sai fora de cena: longe fica `due` e, o dia virando ou pulando sem a cena, não aconteceu (`missed`, sem evento). Docs: `docs/state_format.md` (agendado) e `gm/time_and_world.md`. Teste: `tests/test_world_tick.py#test_pc_inside_the_place_and_pc_as_actor_wait_for_the_pc` (reprova no código antigo). Nenhuma mesa tinha agendado em aberto com o PC como ator. Campanha: o E000358 fica (ledger imutável), e o Mestre narra o juramento quando o Don chegar ao conselho. Achado original:
 
 > ### DON-20261117-03 · [DEV] O tick da virada do dia disparou na alvorada o agendado da manhã que espera o PC

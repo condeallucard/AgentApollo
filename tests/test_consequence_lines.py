@@ -60,6 +60,8 @@ class ConsequenceLineTest(SandboxCase):
         with self.assertRaises(Exception) as ctx:
             apply_turn(self.reopen(), tid)
         self.assertIn("🤝 Carla: afinidade → confiança", str(ctx.exception))
+        # DON-20261118-01: o nível inventado (don_asura, T000226) não vale como a linha
+        self.assert_refused("CONSEQUENCE_LINE", **self._rise(narrative="Carla sorri.\n\n🤝 Carla: afinidade → próximo"))
         self.play(**self._rise(narrative="Carla sorri.\n\n🤝 Carla: afinidade → confiança"))
         self.assert_refused("CONSEQUENCE_LINE", narrative="Carla vira a cara.",
                             state_changes=[op("rules", "inc", CARLA, "edges[to=pc_ana].bond", -1),
