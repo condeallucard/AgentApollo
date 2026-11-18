@@ -1,0 +1,197 @@
+{
+  "turn": "T000214",
+  "session": "S0004",
+  "base_revision": 207,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162012,
+    "minute": 1000
+  },
+  "player_input": "Dizer à Vivienne para se acalmar: como o pai disse, se a Cassandra tocar nela, ele tem liberação para agir; a Cassandra teria de ser muito burra; duvida que faça, e se fizer ele vai saber, impedir, e será a melhor coisa que ela fez por ele; tomara que faça; pode ficar tranquila. Enviar uma carta ao Rei com a confissão da Vivienne, só para ele saber. (OOC: é óbvio que as portas das criadas trancam.)",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_vivienne_redbat",
+      "npc_mila",
+      "npc_rei_aldric"
+    ],
+    "summary": "O Don acalma a Vivienne: pelo édito e pela palavra do rei, se a Cassandra tocar nela ele age, e duvida que a tia seja tão burra; depois escreve ao rei a confissão dela, só para o rei saber, e a Mila manda por pajem com o sinete"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: ninguém resiste. A carta vai por pajem dentro do palácio. Correção de fato pedida pelo jogador (OOC): as portas da Ala do Herdeiro, o quarto das criadas inclusive, trancam; a fala da Vivienne no T000213 estava errada.",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "O medo cede à certeza dele: ri de verdade, rouca, com a testa encostada na dele; diz que a tia não é burra e por isso mesmo não vai tentar com ele de olho; corrige a si mesma, a porta das criadas tranca e a chave é da Mila, foi o medo falando; e, ainda no colo dele, diz que não quer dormir trancada longe dele, quer onde ele mandar",
+      "uses_knowledge": [
+        "K1278",
+        "K0669"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Entra no primeiro chamado, recebe a carta selada sem olhar o que diz e chama da porta o pajem da ala, que leva ao secretário do rei com ordem de entregar só na mão dele; ao voltar, passa os olhos pela Vivienne no colo do príncipe, abre mais um botão da gola sem disfarçar e diz que a ceia sai na hora que ele mandar",
+      "uses_knowledge": [
+        "K1272"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0039",
+        "day": 162012,
+        "description": "O secretário põe na mesa do rei a carta do herdeiro, com o sinete da Mão Direita: o que a Vivienne contou a sós, o nome do pai dela como cabeça de sangue da casa Redbat e o medo dela de ser feita escândalo na ala",
+        "status": "pending",
+        "event": {
+          "type": "social",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 5
+        },
+        "at": "noite"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "mood",
+      "value": "a Redbat no colo dele, e ela de fora da conversa; quer a porta do quarto trancada esta noite, com a chave na mão dela",
+      "reason": "viu a Vivienne no colo do príncipe ao entregar a carta (T000214)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "As portas da Ala do Herdeiro trancam, o quarto das criadas inclusive, com chave de ferro e tranca por dentro; a Mila guarda as chaves de todas",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "ala",
+        "portas",
+        "correcao"
+      ],
+      "secret": false,
+      "by": "gm"
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "A sós na sala de estar da Ala do Herdeiro, o Don diz à Vivienne que se acalme: como o rei disse, se a Cassandra tocar nela ele tem liberação para agir; a tia teria de ser muito burra; ele duvida que ela faça, e se fizer ele vai saber e impedir, e será a melhor coisa que ela já fez por ele; tomara que faça; mas que fique tranquila, nada vai acontecer. A Vivienne ri de novo, de verdade, e diz que a porta das criadas tranca e que a chave quem tem é a Mila, e que quer dormir onde ele mandar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na mesa da sala de estar da Ala do Herdeiro, o Don escreve ao rei, de próprio punho, o que a Vivienne contou a sós: que a rainha perguntou a ela quem na casa Redbat não é a Cassandra e ela deu o nome do pai, o cabeça de sangue da casa, que fica nas terras; e o medo dela, de que a tia a queira machucada ou morta na ala dele para fazer escândalo contra o herdeiro; só para o rei saber. Fecha com o sinete do herdeiro e chama a Mila, que manda um pajem levar a carta ao secretário do rei",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_vivienne_redbat",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "Mandar a ceia agora, na sala de estar, para os três.",
+      "Dizer à Vivienne onde ela dorme esta noite.",
+      "Mandar a Mila trancar a porta do quarto dele, com ela do lado de dentro.",
+      "Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 13 da primavera de K450, tarde · 📅 No conselho da manhã, diante das casas, o Erik Bluewolf jura ser o cavaleiro do primo (amanhã, manhã) · Prazo que o herdeiro deu à rainha para voltar do sul (dia 19 da primavera, manhã)\n\n— Se acalma. Meu pai disse: se ela tocar em você, eu tenho liberação para agir. A Cassandra teria que ser muito burra para isso, e eu duvido que faça. Se fizer, eu vou saber, vou impedir, e vai ser a melhor coisa que ela já fez por mim. Tomara que faça. Mas pode ficar tranquila: nada vai acontecer.\n\nA Vivienne fica parada um momento, com a testa ainda encostada na dele. Depois o riso volta, rouco e baixo, e desta vez chega aos olhos.\n\n— *Tomara que faça.* — Ela repete devagar, saboreando. — A tia ia ter um desmaio se ouvisse isso dito assim, sem medo nenhum.\n\n🧠 O pulso dela está caindo. O medo cedeu. O que fica é vontade.\n\n— Ela não é burra, Alteza. Por isso mesmo não vai tentar, não com o senhor olhando. — Ela morde o lábio pintado e faz uma careta para si mesma. — E a porta do quarto das criadas tranca, eu sei. Tranca por dentro, com chave de ferro, e quem tem as chaves todas é a Mila. Aquilo foi o medo falando, não eu.\n\nEla se ajeita no colo dele, sem pressa de sair, a seda verde subindo na coxa.\n\n— Mas não é a tranca que eu quero esta noite. É o senhor. Durmo onde o senhor mandar.\n\nO príncipe estica a mão para a mesa, puxa papel e tinta e escreve ao rei de próprio punho, com ela ainda no colo, lendo por cima do ombro dele. Põe o que ouviu a sós: a pergunta da rainha sobre quem na casa Redbat não é a Cassandra; o nome que a Vivienne deu, o pai dela, cabeça de sangue da casa, que fica nas terras e nunca veio à corte; e o medo dela, de que a tia a queira machucada ou morta dentro da ala do herdeiro, para fazer escândalo. Só para o rei saber. Dobra a carta e fecha com o sinete da Mão Direita.\n\n— Mila.\n\nA porta abre no primeiro chamado. A Mila estava a um palmo dela. Entra, recebe a carta selada com as duas mãos e não olha para o lacre. Da porta, chama o pajem da ala.\n\n— Para o secretário do rei. Na mão dele, e de mais ninguém.\n\nO menino sai correndo pela galeria, fungando, de nariz vermelho e testa quente de febre de primavera. A Mila volta para dentro. Os olhos verde-escuros passam uma vez pela Vivienne enroscada no colo do príncipe, e ela não diz nada sobre isso. Leva a mão à gola e abre mais um botão, sem disfarçar, olhando para ele.\n\n— A ceia sai na hora que o senhor mandar, Alteza.\n\n1. Mandar a ceia agora, na sala de estar, para os três.\n2. Dizer à Vivienne onde ela dorme esta noite.\n3. Mandar a Mila trancar a porta do quarto dele, com ela do lado de dentro.\n4. Ir à ala do Gustav esta noite, quando a guarda levar a espada, e dizer na cara dele o que o pai não disse.\n5. Outra ação (descreva)",
+  "theme_skip": {},
+  "revision_after": 208,
+  "clock_after": {
+    "absolute_day": 162012,
+    "minute": 1020,
+    "label": "K450 Primavera 13, 17:00"
+  },
+  "assigned": {
+    "events": [
+      "E000349",
+      "E000350"
+    ],
+    "knowledge": [
+      "K1280",
+      "K1281",
+      "K1282",
+      "K1283",
+      "K1284",
+      "K1285",
+      "K1286",
+      "K1287",
+      "K1288"
+    ],
+    "facts": [
+      "F0083"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T02:05:53+00:00",
+  "seal": "bb6516242dd6505ba80daa0ddb6f2795f8076e407a4b295509501f77b8f82922"
+}

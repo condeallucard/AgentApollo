@@ -19,7 +19,7 @@
     "a porta do quarto dele trancada com os dois dentro",
     "o Don acordado de manhã, e ela já no quarto"
   ],
-  "mood": "ordem cumprida; quer a porta trancada esta noite e não gosta de ser mandada para fora",
+  "mood": "a Redbat no colo dele, e ela de fora da conversa; quer a porta do quarto trancada esta noite, com a chave na mão dela",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
@@ -30,12 +30,12 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000213",
-    "decision": "Obedece na hora, sem gostar: passa rente a ele no caminho da porta, a gola aberta roçando o braço dele, e diz baixinho que fica do lado de fora e que a porta do quarto continua para quando ele quiser; sai, fecha a porta por fora e fica de guarda",
+    "turn": "T000214",
+    "decision": "Entra no primeiro chamado, recebe a carta selada sem olhar o que diz e chama da porta o pajem da ala, que leva ao secretário do rei com ordem de entregar só na mão dele; ao voltar, passa os olhos pela Vivienne no colo do príncipe, abre mais um botão da gola sem disfarçar e diz que a ceia sai na hora que ele mandar",
     "uses_knowledge": [
-      "K1191"
+      "K1272"
     ]
   },
-  "static_decisions": 1,
-  "last_appearance_turn": "T000213"
+  "static_decisions": 0,
+  "last_appearance_turn": "T000214"
 }

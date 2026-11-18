@@ -35,14 +35,13 @@
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000213",
-    "decision": "Com ele sozinho na sala, desce do braço da poltrona para o colo dele; ri do édito e diz que a tia nunca põe a mão: manda. Conta o que a rainha perguntou e que respondeu o nome do pai. Depois lambe o polegar e apaga a vela, e diz o medo: viva ela é uma criada; machucada ou morta na ala dele, é o escândalo que a tia procura. Pede que ele não a mande dormir longe dele",
+    "turn": "T000214",
+    "decision": "O medo cede à certeza dele: ri de verdade, rouca, com a testa encostada na dele; diz que a tia não é burra e por isso mesmo não vai tentar com ele de olho; corrige a si mesma, a porta das criadas tranca e a chave é da Mila, foi o medo falando; e, ainda no colo dele, diz que não quer dormir trancada longe dele, quer onde ele mandar",
     "uses_knowledge": [
-      "K1277",
       "K1278",
       "K0669"
     ]
   },
-  "static_decisions": 0,
-  "last_appearance_turn": "T000213"
+  "static_decisions": 1,
+  "last_appearance_turn": "T000214"
 }

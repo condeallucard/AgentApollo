@@ -1218,6 +1218,25 @@
         "day": 162012,
         "by": "world"
       }
+    },
+    {
+      "id": "F0083",
+      "statement": "As portas da Ala do Herdeiro trancam, o quarto das criadas inclusive, com chave de ferro e tranca por dentro; a Mila guarda as chaves de todas",
+      "about": [
+        "loc_ala_herdeiro"
+      ],
+      "tags": [
+        "ala",
+        "portas",
+        "correcao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000214",
+        "day": 162012,
+        "by": "gm"
+      }
     }
   ]
 }

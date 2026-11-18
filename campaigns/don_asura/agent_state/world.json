@@ -3,7 +3,7 @@
     "day": 162012,
     "minute": 955
   },
-  "turns_since_npc_initiative": 1,
+  "turns_since_npc_initiative": 2,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -640,19 +640,34 @@
         "importance": 5
       },
       "at": "noite"
+    },
+    {
+      "id": "SCH0039",
+      "day": 162012,
+      "description": "O secretário põe na mesa do rei a carta do herdeiro, com o sinete da Mão Direita: o que a Vivienne contou a sós, o nome do pai dela como cabeça de sangue da casa Redbat e o medo dela de ser feita escândalo na ala",
+      "status": "pending",
+      "event": {
+        "type": "social",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 5
+      },
+      "at": "noite"
     }
   ],
-  "turns_since_offstage_event": 1,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 23,
+    "slavery": 24,
     "violence": 0,
-    "tragedy": 10,
-    "desire_price": 17,
-    "poverty": 3,
-    "crime": 7,
-    "prejudice": 21,
-    "sickness": 40,
-    "ecchi": 18
+    "tragedy": 11,
+    "desire_price": 18,
+    "poverty": 4,
+    "crime": 8,
+    "prejudice": 22,
+    "sickness": 0,
+    "ecchi": 19
   },
   "theme_skips": {
     "violence": 0,
@@ -662,7 +677,7 @@
     "desire_price": 0,
     "poverty": 0,
     "crime": 0,
-    "sickness": 1,
+    "sickness": 0,
     "slavery": 0
   },
   "theme_clear": {},

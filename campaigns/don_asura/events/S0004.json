@@ -229,6 +229,55 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "A sós na sala de estar da Ala do Herdeiro, o Don diz à Vivienne que se acalme: como o rei disse, se a Cassandra tocar nela ele tem liberação para agir; a tia teria de ser muito burra; ele duvida que ela faça, e se fizer ele vai saber e impedir, e será a melhor coisa que ela já fez por ele; tomara que faça; mas que fique tranquila, nada vai acontecer. A Vivienne ri de novo, de verdade, e diz que a porta das criadas tranca e que a chave quem tem é a Mila, e que quer dormir onde ele mandar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4,
+      "id": "E000349",
+      "turn": "T000214",
+      "day": 162012,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "Na mesa da sala de estar da Ala do Herdeiro, o Don escreve ao rei, de próprio punho, o que a Vivienne contou a sós: que a rainha perguntou a ela quem na casa Redbat não é a Cassandra e ela deu o nome do pai, o cabeça de sangue da casa, que fica nas terras; e o medo dela, de que a tia a queira machucada ou morta na ala dele para fazer escândalo contra o herdeiro; só para o rei saber. Fecha com o sinete do herdeiro e chama a Mila, que manda um pajem levar a carta ao secretário do rei",
+      "witnesses": [
+        "npc_vivienne_redbat",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000350",
+      "turn": "T000214",
+      "day": 162012,
+      "minute": 1020,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }
