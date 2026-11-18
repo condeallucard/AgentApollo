@@ -437,24 +437,54 @@ def _check_menu_edge(c: Campaign, turn: dict, rep: Report) -> None:
     if edge is not None and not (isinstance(edge, int) and 1 <= edge <= len(options)):
         rep.error("MENU_EDGE", f"menu --edge {edge}: não é opção do menu (1 a {len(options)})")
         return
-    if edge is not None or str(menu.get("edge_skip") or "").strip():
-        return
+    skip = str(menu.get("edge_skip") or "").strip()
     from .validate import turn_touches
 
     named = (turn.get("intent") or {}).get("thread")
-    ops = " ".join(str(o.get("path") or "") for o in turn.get("state_changes") or [] if o.get("file") == "threads.json")
+    ops = [str(o.get("path") or "") for o in turn.get("state_changes") or [] if o.get("file") == "threads.json"]
     for t in c.load("threads.json", {"threads": []}).get("threads", []):
         tid, who = t.get("id"), t.get("against_pc")
         if not who or t.get("status") != "active":
             continue
         # as âncoras do fio não servem: o rei está em toda cena da corte (replay don_asura: 61 de 159 menus contra 5)
         culprits = set(who) if isinstance(who, list) else set()
-        if named == tid or f"[id={tid}]" in ops or turn_touches(turn, culprits):
-            rep.error("MENU_EDGE", f"fio {tid} é contra o PC: o menu traz a opção mais dura que o PC justifica (castigar, ferir, "
-                                   f"matar, passar por cima de quem manda; a palavra de NPC não trava o PC) e a marca com "
-                                   f"menu --edge <n>, ou diz por que nenhuma cabe agora com --edge-skip \"<porquê>\" "
-                                   f"(rules/narration.json#menu_edge)")
+        mine = [p for p in ops if f"[id={tid}]" in p]
+        if not (named == tid or mine or turn_touches(turn, culprits)):
+            continue
+        if who is True and any(p.endswith(".found") for p in mine):  # leva 193: o true não acha o culpado em cena
+            rep.warn("AGAINST_PC_WHO", f"fio {tid}: o turno achou uma revelação; se ela diz quem atentou contra o PC, grave-o "
+                                       f"(op set threads.json \"threads[id={tid}].against_pc\" '[\"<id>\"]'): a cena com ele "
+                                       f"passa a pedir o --edge")
+        if edge is not None:
             return
+        if skip:
+            limit = int(rule.get("skip_in_row", 2))
+            row = _edge_skips_in_a_row(c, limit)
+            if row >= limit:
+                rep.error("MENU_EDGE_LOOP", f"fio {tid}: {row} --edge-skip seguidos; este menu traz a opção dura (--edge <n>). "
+                                            f"O pulo é para cena em que nenhuma cabe, não para toda cena do fio "
+                                            f"(rules/narration.json#menu_edge.skip_in_row)")
+            elif row:
+                rep.warn("MENU_EDGE_REPEAT", f"fio {tid}: 2º --edge-skip seguido; o próximo é recusado (skip_in_row {limit})")
+            return
+        rep.error("MENU_EDGE", f"fio {tid} é contra o PC: o menu traz a opção mais dura que o PC justifica (castigar, ferir, "
+                               f"matar, passar por cima de quem manda; a palavra de NPC não trava o PC) e a marca com "
+                               f"menu --edge <n>, ou diz por que nenhuma cabe agora com --edge-skip \"<porquê>\" "
+                               f"(rules/narration.json#menu_edge)")
+        return
+
+
+def _edge_skips_in_a_row(c: Campaign, limit: int) -> int:
+    """Quantos dos últimos menus marcados (edge ou edge_skip) pularam a opção dura sem um --edge no meio (até o limit).
+    shortcut: conta todos os fios juntos; separar por fio quando a mesa tiver dois against_pc ativos ao mesmo tempo."""
+    row = 0
+    for rel in sorted(c.listdir("turns"), reverse=True):
+        t = c.load(rel)
+        menu = (t.get("menu") or {}) if t.get("status") == "applied" else {}
+        if menu.get("edge") is not None or row >= limit:
+            break
+        row += bool(str(menu.get("edge_skip") or "").strip())
+    return row
 
 
 def _menu_only(c: Campaign, turn: dict, who: str) -> bool:

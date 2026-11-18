@@ -616,6 +616,28 @@ class ConsequencesPersistTest(SandboxCase):
         item = next(m for m in self.reopen().load("memory/persistent.json")["items"] if m["id"] == mid)
         self.assertEqual(item["status"], "resolved")
 
+    def test_open_memory_superseded_by_newer_resolved(self):
+        """Achado DON-20261118-06 (don_asura T000244–T000247): a M0020 aberta dizia o livro no cofre do palacete; a M0021,
+        mais nova e resolvida, já o punha na gaveta do rei, e o menu ofereceu o cofre. O turno que resolve a nova avisa
+        da velha (MEMORY_SUPERSEDED), e o recap mostra a nova ao lado; assunto diferente fica calado."""
+        old = "As provas do dragão: o livro original no cofre do palacete, a página com a flor branca na gaveta da consorte"
+        new = "O rei guarda na gaveta do sinete as provas do dragão: o livro original, a página com a flor branca"
+        self.play(memory={"episodic": "provas", "persistent": [{"kind": "mystery", "text": old, "importance": 9},
+                                                               {"kind": "goal", "text": "Ana quer comprar uma égua mansa", "importance": 3},
+                                                               {"kind": "goal", "text": new, "importance": 9}]})
+        items = self.reopen().load("memory/persistent.json")["items"]
+        m_old, m_other, m_new = (i["id"] for i in items[-3:])
+        res = self.play(memory={"episodic": "as provas com o rei", "resolve_persistent": [m_new]})
+        warns = [w["message"] for w in res["warnings"] if w["code"] == "MEMORY_SUPERSEDED"]
+        self.assertEqual(len(warns), 1, warns)
+        self.assertIn(m_old, warns[0])
+        text = memory.recap_text(memory.recap(self.reopen()))
+        self.assertIn(f"⚠️ mais nova e resolvida, do mesmo assunto: {m_new}", text)
+        self.assertEqual(text.count("⚠️ mais nova e resolvida"), 1, text)  # a égua não tem nada mais novo
+        res = self.play(memory={"episodic": "fecha a velha", "resolve_persistent": [m_old]})
+        self.assertNotIn("MEMORY_SUPERSEDED", [w["code"] for w in res["warnings"]])
+        self.assertNotIn(m_other, [w["message"] for w in res["warnings"]])
+
     def test_low_importance_event_stays_out_of_chronicle(self):
         res = self.play(events=[{"type": "social", "summary": "Ana compra pão", "actors": [PC], "location": "loc_vila", "importance": 2}])
         self.assertNotIn(res["assigned"]["events"][0], self.reopen().load_text("memory/chronicle.md"))

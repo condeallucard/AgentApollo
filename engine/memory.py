@@ -447,6 +447,20 @@ def temperament_bit(c: Campaign, cid: str, ch: dict, bond) -> str | None:
     return out
 
 
+SUPERSEDE_WORDS = 5  # medido (leva 193): don_asura 4 avisos, todos memórias velhas de verdade; dante_silbern 0
+
+
+def superseded(items: list, mem: dict) -> dict | None:
+    """A memória resolvida mais nova que fala do mesmo que a aberta (5+ palavras de 5+ letras em comum; achado
+    DON-20261118-06: a M0020 dizia o livro no cofre, a M0021 resolvida já o punha na gaveta do rei, e o menu ofereceu o cofre)."""
+    from .apply_base import _words
+
+    later = items[next((n for n, x in enumerate(items) if x.get("id") == mem.get("id")), len(items)) + 1:]
+    w = _words(str(mem.get("text") or ""))
+    hits = [b for b in later if b.get("status") == "resolved" and len(w & _words(str(b.get("text") or ""))) >= SUPERSEDE_WORDS]
+    return hits[-1] if hits else None
+
+
 def recap(c: Campaign) -> dict:
     meta = c.meta
     u = c.universe
@@ -455,9 +469,8 @@ def recap(c: Campaign) -> dict:
     pc_id = meta["player_character"]
     pc = c.character(pc_id) or {}
     scene = c.load("scene.json", {})
-    persistent = sorted(
-        (i for i in c.load("memory/persistent.json", {"items": []}).get("items", []) if i.get("status") == "open"),
-        key=lambda i: -int(i.get("importance", 0)))
+    items = c.load("memory/persistent.json", {"items": []}).get("items", [])
+    persistent = sorted((i for i in items if i.get("status") == "open"), key=lambda i: -int(i.get("importance", 0)))
     threads = [t for t in c.load("threads.json", {"threads": []}).get("threads", []) if t.get("status") == "active"]
     quests = [q for q in c.quests().values() if q.get("status") in ("open", "accepted")]
     pending_turns = [rel for rel in c.listdir("turns") if c.load(rel).get("status") == "proposed"]
@@ -512,7 +525,7 @@ def recap(c: Campaign) -> dict:
                "location": pc.get("location"), "conditions": pc.get("conditions", []), "injuries": pc.get("injuries", []),
                "speed": R.speed(u, pc) if pc.get("stats") else None},
         "scene": scene,
-        "open_memory": persistent[:6],
+        "open_memory": [dict(m, superseded=superseded(items, m)) for m in persistent[:6]],
         "threads": threads,
         "quests": quests,
         "npc_initiative_due": due,
@@ -582,11 +595,19 @@ def recap_text(data: dict) -> str:
         for m in data["open_memory"]:
             lines.append(f"   [{m['importance']}] {m['kind']}: {m['text']} ({m['id']})")
             lines += [f"      ↳ {n.get('note')} ({n.get('turn')})" for n in m.get("notes") or []]
+            if m.get("superseded"):
+                b = m["superseded"]
+                lines.append(f"      ↳ ⚠️ mais nova e resolvida, do mesmo assunto: {b['id']} ({b.get('resolved_turn')}): "
+                             f"{str(b.get('text') or '')[:200]} — o que a {m['id']} diz ainda vale? resolva ou amende")
     if data["threads"]:
         lines.append("🧵 Fios vivos:")
         for t in data["threads"]:
             clk = t.get("clock") or {}
             lines.append(f"   {t['title']} [{t['nature']}] {clk.get('filled', '?')}/{clk.get('segments', '?')} — {t.get('hook', '')}")
+            who = t.get("against_pc")
+            if who:  # rules/narration.json#menu_edge: com quem, a cena com ele pede o --edge
+                lines.append(f"      ⚔️ contra o PC: {', '.join(who)}" if isinstance(who, list) else
+                             "      ⚔️ contra o PC, ainda sem quem: quando o estado souber, op set no against_pc com a lista")
             m = t.get("mystery")
             if m:  # o quadro do mistério (checks.json#mystery); /fios mostra ao jogador tudo menos a verdade
                 lines.append(f"      ❓ {m.get('question', '')}")

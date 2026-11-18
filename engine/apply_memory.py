@@ -567,6 +567,14 @@ def _apply_memory(c: Campaign, turn: dict, rep: Report, event_ids: list[str], cl
                 continue
             target["status"] = "resolved"
             target["resolved_turn"] = turn["turn"]
+        from .memory import superseded
+
+        for old in [x for x in data["items"] if x.get("status") == "open" and x.get("id") not in resolve]:
+            newer = superseded(data["items"], old)  # DON-20261118-06: a M0020 ficou aberta com o livro no cofre
+            if newer and newer.get("id") in resolve:
+                rep.warn("MEMORY_SUPERSEDED", f"{old['id']} segue aberta e fala do mesmo que a {newer['id']}, resolvida agora: o "
+                                              f"que ela diz ainda vale? Resolva no mesmo turno (memory.resolve_persistent) ou "
+                                              f"anote o que mudou (memory.amend); o recap a mostra ao lado da nova")
         for i, a in enumerate(amend):  # o texto nunca muda; a nota se acrescenta, como evento compensatório
             target = next((x for x in data["items"] if isinstance(a, dict) and x.get("id") == a.get("id")), None)
             if target is None or not a.get("note"):

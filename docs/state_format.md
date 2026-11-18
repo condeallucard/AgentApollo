@@ -980,6 +980,8 @@ chave recusa (`SCHEMA`), para nada sumir calado.
 O `text` nunca se reescreve; um esclarecimento entra por `memory.amend: [{"id": "M0003", "note": "…"}]` no
 turno, e o apply acrescenta `notes: [{"turn", "note"}]`, que o recap mostra embaixo da memória. O mesmo amend
 leva `related` e `tags` opcionais, que só se acrescentam aos da memória.
+Memória aberta com uma resolvida mais nova do mesmo assunto (5+ palavras de 5+ letras em comum) é superada: o
+recap a mostra com a nova embaixo (⚠️), e o turno que resolve a nova avisa (`MEMORY_SUPERSEDED`): resolva ou amende.
 
 - `chronicle.md`: `## K450 — Primavera` → `- dia 12: … (E000005)`.
 - `external_scene.json` (só enquanto aberta): a cena íntima jogada em outro agente, `{"with": [ids], "from_turn",

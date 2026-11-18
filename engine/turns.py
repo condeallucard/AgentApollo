@@ -225,7 +225,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    --against-pc [quem,…] (alguém tentou matar, ferir ou derrubar o PC; com quem, a cena
                                    com ele também conta; fio velho: op set no against_pc, true ou a lista)
   menu <1> <2> <3> [<4> <5>]       --free ["<texto>"] (de 3 a 5 opções; a livre leva o número seguinte; sem texto, "Outra ação (descreva)")
-                                   --edge <n> | --edge-skip "<porquê>" (cena de fio against_pc: a opção mais dura; MENU_EDGE)
+                                   --edge <n> | --edge-skip "<porquê>" (cena de fio against_pc: a opção mais dura; MENU_EDGE; o 3º pulo seguido recusa)
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado

@@ -1031,6 +1031,41 @@ class MenuTagTest(SandboxCase):
         self.assert_refused("REF", intent={"type": "meta.config"}, state_changes=[
             {"by": "gm", "op": "set", "file": "threads.json", "path": "threads[id=thread_atentado].against_pc", "value": ["npc_ninguem"]}])
 
+    def test_edge_skip_loop_and_who(self):
+        """Leva 193 (os dois riscos da 192, decisão do autor): o 2º --edge-skip seguido avisa e o 3º é recusado, um --edge no
+        meio zera; fio true cuja revelação é achada no turno avisa para gravar quem atentou, e o recap mostra ⚔️."""
+        thread = {"id": "thread_atentado", "title": "Quem mandou o dragão", "nature": "aventura", "status": "active",
+                  "hook": "alguém mandou o dragão matar o PC", "related": [], "against_pc": True,
+                  "mystery": {"question": "Quem mandou?", "revelations": [{"id": "R1", "text": "foi o Davi"}]}}
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "append", "file": "threads.json", "path": "threads", "value": thread}])
+        self.assertIn("⚔️ contra o PC, ainda sem quem", memory.recap_text(memory.recap(self.reopen())))
+
+        def run(menu_extra, **fields):
+            menu = dict(self.menu(), **menu_extra)
+            lines = "\n".join(f"{i}. {o}" for i, o in enumerate(menu["options"], 1))
+            tid = self.propose(intent={"type": "social.audiencia", "thread": "thread_atentado"}, menu=menu,
+                               narrative=f"Prosa.\n\n{lines}\n6. Outra ação (descreva)", **fields)
+            from engine.apply import ValidationFailed, apply_turn
+            from engine import turns as turns_mod
+            try:
+                return [w["code"] for w in apply_turn(self.reopen(), tid)["warnings"]]
+            except ValidationFailed as exc:
+                turns_mod.discard_turn(self.reopen(), tid)
+                return exc.report.codes()
+
+        found = [{"by": "gm", "op": "set", "file": "threads.json",
+                  "path": "threads[id=thread_atentado].mystery.revelations[id=R1].found", "value": "T000001"}]
+        self.assertIn("AGAINST_PC_WHO", run({"edge": 1}, state_changes=found))
+        self.assertNotIn("MENU_EDGE_REPEAT", run({"edge_skip": "a presa ainda não tem rosto"}))
+        self.assertIn("MENU_EDGE_REPEAT", run({"edge_skip": "a presa ainda não tem rosto"}))
+        self.assertIn("MENU_EDGE_LOOP", run({"edge_skip": "a presa ainda não tem rosto"}))
+        self.assertNotIn("MENU_EDGE_LOOP", run({"edge": 2}))
+        self.assertNotIn("MENU_EDGE_REPEAT", run({"edge_skip": "de novo, depois do --edge"}))
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            {"by": "gm", "op": "set", "file": "threads.json", "path": "threads[id=thread_atentado].against_pc", "value": ["npc_davi"]}])
+        self.assertIn("⚔️ contra o PC: npc_davi", memory.recap_text(memory.recap(self.reopen())))
+
     def test_menu_piece_records_edge(self):
         """A peça do menu grava --edge e --edge-skip; a do fio, --against-pc (turn add --help)."""
         from engine import turns as turns_mod
