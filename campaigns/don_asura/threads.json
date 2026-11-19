@@ -5,12 +5,12 @@
       "title": "A sucessão",
       "nature": "politico",
       "status": "active",
-      "hook": "A Consorte Cassandra, condenada por traição, está nas celas da Coroa até o conselho do dia 16, quando morre pela mão do herdeiro diante das casas. O Gustav, confinado, fica com o rei (a prata do inverno era dívida e cavalos; a carta ao Templo e as ameaças, não). A rainha escreve ao Lorde Conrad Redbat antes do conselho",
+      "hook": "A Consorte Cassandra foi condenada no conselho do dia 16, diante das casas, à morte por traição, hoje, no pátio das paradas, pela mão do herdeiro; disse às casas que o Gustav não sabia do dragão. O Gustav, confinado e sem a espada, fica com o rei. A carta da rainha ao Lorde Conrad Redbat foi para as terras da Redbat no dia 15",
       "clock": {
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 7,
-        "next_tick_day": 162014
+        "next_tick_day": 162021
       },
       "on_complete": "Gustav é apresentado às casas como herdeiro no lugar do irmão",
       "related": [
@@ -93,7 +93,10 @@
           }
         ],
         "open": []
-      }
+      },
+      "against_pc": [
+        "npc_cassandra_redbat"
+      ]
     },
     {
       "id": "thread_reino_novo",
@@ -114,9 +117,9 @@
       "hook": "Metade da Igreja de Milis em Ars queria santificar o Príncipe Anunciado e a outra chamou um inquisidor da Ordem do Templo, com dinheiro da Redbat; o bispo Anselm respondeu ao Templo que a Voz fala do herdeiro, não pelo herdeiro, e que o chamado foi comprado. Falta saber o que o Templo faz com a carta",
       "clock": {
         "segments": 6,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 7,
-        "next_tick_day": 162014
+        "next_tick_day": 162021
       },
       "on_complete": "O inquisidor chega a Ars e abre o processo contra a Voz",
       "related": [

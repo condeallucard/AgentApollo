@@ -64,6 +64,13 @@
           "turn": "T000243",
           "change": 0,
           "why": "fica: veio por ela e espera a resposta dele com a harpa"
+        },
+        {
+          "turn": "T000252",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele elogiou o que ela é e não o que mandaram ela ser; deixou a harpa para voltar"
         }
       ]
     }

@@ -1,0 +1,24 @@
+{
+  "holder": "_region_loc_salao_camelias",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "No Salão das Camélias, a Solange não aluga mais a sala de cima a ninguém: guarda-a pronta para o príncipe herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0021",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1614",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    }
+  ]
+}

@@ -283,6 +283,26 @@
         "day": 162013,
         "turn": "T000242"
       }
+    },
+    {
+      "belief": "Na sala da Ala do Herdeiro, a Cordelia Purplebull toca para o Don a música que toca quando está sozinha; ele olha atento e elogia, gentil e flertando, as mãos dela nas cordas, os olhos castanho-mel, a boca, as sardas dos ombros e a música; ela perde o ensaio, ri de verdade e, quando ele pede licença porque tem o que resolver com a Berta, diz que deixa a harpa ali, na sala dele, para ter por que voltar, e sai",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000406",
+      "confidence": "high",
+      "id": "K1531",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000244"
+      }
     }
   ]
 }

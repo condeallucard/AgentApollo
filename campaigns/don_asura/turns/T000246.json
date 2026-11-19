@@ -1,0 +1,210 @@
+{
+  "turn": "T000246",
+  "session": "S0006",
+  "base_revision": 239,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1305
+  },
+  "player_input": "Pedir para Berta falar com Mila para enviar o recado para a Rainha resolver isso, e que pode falar com Vivienne a qualquer momento. Então depois disso: — Então tire o resto, Berta. Devagar, que eu quero ver.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda a Berta falar com a Mila para levar à rainha o recado sobre a carta ao Lorde Conrad Redbat, e que a rainha pode falar com a Vivienne quando quiser; depois manda a Berta tirar o resto da roupa, devagar, para ele ver"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, entre as criadas e os guardas da Ala do Herdeiro, alguém que carrega preconceito de raça no serviço de todo dia?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a ala é a casa do herdeiro, que escolhe quem serve nela e tem gente de várias casas; o preconceito de Ars está na rua de baixo (F0022), não na casa dele",
+      "roll": 43,
+      "answer": "NÃO",
+      "log_id": "D000143"
+    }
+  ],
+  "resolution": "Sem resistência: a Mila leva ela mesma o recado à ala da rainha; a Berta se despe devagar diante dele e espera a próxima ordem",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve da Berta o recado à porta, repete as palavras uma vez para não errar nenhuma e diz que leva ela mesma, que é palavra dele à rainha; olha para ele por cima do ombro da Berta antes de ir e diz baixo que volta para o corredor",
+      "uses_knowledge": [
+        "K1536"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "levou à rainha a palavra dele, ela mesma; volta para o corredor dele",
+        "intentions": [
+          "voltar ao corredor dos aposentos dele e esperar ser chamada",
+          "a porta do quarto trancada outra noite, com ele dentro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Passa o recado à Mila na porta, palavra por palavra, com a voz de governanta, e passa a tranca sem ninguém mandar; à ordem dele, se despe devagar, de frente para ele, sem baixar os olhos: os botões da gola um por um, o corpete que ela mandou refazer duas vezes, a saia, a combinação; dobra cada peça na cadeira como dobra a roupa da casa; nua, de cabelo solto, deixa as mãos abertas e pede a próxima ordem",
+      "uses_knowledge": [
+        "K1544"
+      ],
+      "perceived": [
+        "@0",
+        "@2"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nua diante dele, de cabelo solto, mandada por ele; espera a próxima ordem",
+        "intentions": [
+          "fazer o que ele mandar, peça por peça",
+          "que as criadas não a vejam fraca"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há, entre as criadas e os guardas da Ala do Herdeiro, alguém que carrega preconceito de raça no serviço de todo dia? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos aposentos, o Don manda a Berta falar com a Mila: que a Mila leve à rainha o recado de que a carta ao Lorde Conrad Redbat diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não, e que a rainha pode falar com a Vivienne a qualquer momento; a Berta abre a porta e passa o recado palavra por palavra; a Mila diz que leva ela mesma e vai para a ala da rainha",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na ala da rainha, a Mila entrega à rainha, de noite, o recado do herdeiro: que a carta ao Lorde Conrad Redbat diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não, e que a rainha pode falar com a Vivienne a qualquer momento",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_rainha_isolde"
+      ],
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos do Don, de porta trancada, ele manda a Berta tirar o resto, devagar, que ele quer ver; ela se despe peça por peça diante dele, dobrando cada uma na cadeira como faz com a roupa da casa, até ficar nua, de cabelo solto, e pede a próxima ordem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 15
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_berta",
+      "npc_mila"
+    ]
+  },
+  "menu": {
+    "options": [
+      "— Venha até aqui, Berta, e se deite na minha cama.",
+      "Ir até ela e pôr as mãos nos seios dela, sentindo o peso.",
+      "Mandar ela se virar, para ver tudo antes de tocar.",
+      "Esperar a Mila voltar da ala da rainha e chamá-la para dentro, para mandar nas duas.",
+      "Deixar a Berta assim, parada, ir de Movimento Espacial ao Palacete Redbat, tirar do cofre o livro original de contas e voltar antes que ela se mexa."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "nudez",
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho e sentença da Consorte Cassandra (dia 16, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nUma acha cede na lareira e solta uma chuva curta de faíscas. A touca branca continua na mesa, em cima do rolo da Lena, ao lado da lamparina.\n\n— Berta. Fale com a Mila. — A voz dele não sobe. — Que ela leve o recado à rainha, para a mãe resolver isso: a carta ao Lorde Conrad diz que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não.\n\nA Berta faz que sim uma vez, curta, a cabeça já de governanta mesmo com o cabelo solto.\n\n— E que a rainha pode falar com a Vivienne a qualquer momento.\n\n— Sim, Alteza.\n\nEla vai até a porta e abre só um palmo. A Mila já está ali, a meio passo, como se não tivesse saído do lugar. A Berta passa o recado na voz de sempre, seca, palavra por palavra, sem uma a mais, e a Mila repete baixo, uma vez, para não errar nenhuma.\n\n— Eu mesma levo. — A Mila olha por cima do ombro da governanta, para ele, e o segundo botão do vestido continua aberto. — É palavra do senhor à rainha. Depois eu volto para o corredor.\n\nOs pés descalços somem na direção da escada. Lá embaixo, a ala inteira já foi escolhida por ele, criada por criada e guarda por guarda, e a Mila passa por todos sem que ninguém torça a boca para nada.\n\n🔮 Há, entre as criadas e os guardas da Ala do Herdeiro, alguém que carrega preconceito de raça no serviço de todo dia? (improvável, 30%) → d100 43 → NÃO\n\nA Berta fecha a porta e passa a tranca sem que ninguém mande.\n\nQuando ela se vira, ele está olhando para ela.\n\n— Então tire o resto, Berta. Devagar, que eu quero ver.\n\nEla não responde. Fica de frente para ele, a dois passos, e leva os dedos à gola.\n\nOs botões descem um por um. O primeiro já estava aberto desde a sala azul, o segundo desde a mesa, e o resto ela solta com a mesma mão firme com que conta as chaves da casa, olhando para ele e não para os dedos. A gola alta abre até o meio do peito, e o pano começa a ceder. Por baixo, o corpete de lã escura, apertado nas costelas, está segurando um peso grande demais para ele.\n\n— A costureira da rainha já desfez este corpete e fez de novo. Duas vezes. — A voz sai baixa, quase sem ar. — Ele não aguenta.\n\nSolta os laços das costas, um nó de cada vez, e o corpete afrouxa. Os seios descem para fora da lã de uma vez, pesados, sem nada segurando, e o corpo inteiro dela acompanha o peso. Soltos, são outra coisa do que o uniforme deixava ver. Transbordam para os lados do tronco, além de onde o corpo dela acaba, e caem pesados até a altura do umbigo, encostados um no outro no meio do peito, com a pele ali mais fina e as veias azuis leves que só a luz da lamparina mostra. O círculo em volta de cada bico tem a cor de uma rosa já seca, sem um grão, recortado limpo na pele branca. Os bicos são grossos e baixos, de um rosa mais fundo que o círculo, e estão duros e erguidos, do mesmo jeito que já estavam por baixo da lã desde a primeira palavra dele.\n\nEla dobra o corpete e a blusa e põe na cadeira ao lado da mesa, alisando com a palma, como faz com a roupa da casa. Depois volta para o mesmo lugar diante dele.\n\nOs dedos acham o cordão da saia. A lã pesada cai até os tornozelos, e ela passa por cima e se abaixa para pegá-la; o peito balança com o movimento, e ela não tenta segurar. Dobra a saia em três. Sobra a combinação de linho branco, fina, que gruda na curva dos quadris.\n\nEla sobe a bainha pelas coxas, pela barriga, pelas costelas, e tira pela cabeça. O cabelo grisalho se embaraça no linho e cai de novo nas costas. A combinação vai para a cadeira, dobrada como as outras.\n\nFica nua na luz amarela. A pele branca de quem passa o inverno dentro de casa, corada só no rosto e agora também no colo, a bacia larga de mulher do norte, a barriga lisa e dura de quem sobe e desce escada o dia inteiro, e embaixo o triângulo escuro, da cor do cabelo antes dos fios brancos. Os braços caídos junto do corpo, as mãos abertas. Ela não se cobre. Não abaixa os olhos.\n\n— Era isso que o senhor queria ver, Alteza. — Não é pergunta. A respiração dela está curta, e o peito sobe e desce com ela. — Agora mande o resto.\n\n1. — Venha até aqui, Berta, e se deite na minha cama.\n2. Ir até ela e pôr as mãos nos seios dela, sentindo o peso.\n3. Mandar ela se virar, para ver tudo antes de tocar.\n4. Esperar a Mila voltar da ala da rainha e chamá-la para dentro, para mandar nas duas.\n5. Deixar a Berta assim, parada, ir de Movimento Espacial ao Palacete Redbat, tirar do cofre o livro original de contas e voltar antes que ela se mexa.\n6. Outra ação (descreva)",
+  "theme_skip": {
+    "prejudice": "D000143: ninguém na Ala do Herdeiro carrega o preconceito; a cena é fechada nos aposentos, sem rua"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 35 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 240,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1320,
+    "label": "K450 Primavera 14, 22:00"
+  },
+  "assigned": {
+    "events": [
+      "E000410",
+      "E000411",
+      "E000412"
+    ],
+    "knowledge": [
+      "K1545",
+      "K1546",
+      "K1547",
+      "K1548",
+      "K1549",
+      "K1550",
+      "K1551",
+      "K1552",
+      "K1553",
+      "K1554",
+      "K1555"
+    ],
+    "facts": [
+      "F0128"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T22:07:10+00:00",
+  "seal": "3d0ae6056e11ae2e82f3facab846e25e92d2c9b59add509b707f9e4bf42d0d09"
+}

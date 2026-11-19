@@ -26,16 +26,16 @@
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000220",
-    "decision": "Executa o pedido do Don sem esperar segunda ordem: reproduz no Estômago, como uma tela, as memórias de imagem e som que o Don guardou da outra vida, com a música e as vozes, e informa que a projeção está estável e só existe dentro do selo",
+    "turn": "T000252",
+    "decision": "Confirma ao Don, em pensamento, que a Consorte não mentiu no que disse do dragão, e que ela parou ali de propósito, sem falar do resto",
     "uses_knowledge": [
-      "K1306"
+      "K1598"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000242",
+  "last_appearance_turn": "T000252",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -63,7 +63,8 @@
     "agenda": [
       "SCH0014",
       "SCH0041",
-      "SCH0042"
+      "SCH0042",
+      "SCH0046"
     ],
     "objeto": [
       "item_sinete_mao_direita",
@@ -74,15 +75,18 @@
     ],
     "emocao": [
       "npc_rei_aldric:nao_suporta",
-      "npc_cassandra_redbat:nao_suporta"
+      "npc_cassandra_redbat:nao_suporta",
+      "npc_gustav:teme",
+      "npc_lorde_bruno:teme"
     ],
     "hostil": [
-      "npc_cassandra_redbat"
+      "npc_cassandra_redbat",
+      "npc_gustav"
     ]
   },
   "review": {
-    "why": "soube de tudo pela cela e pelo clone; servir e não decidir pelo dono ficam",
-    "day": 162013,
-    "turn": "T000243"
+    "why": "fica: trabalha no que o Don pede; a vigia do clone acabou",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

@@ -1,0 +1,549 @@
+{
+  "turn": "T000250",
+  "session": "S0006",
+  "base_revision": 243,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1380
+  },
+  "player_input": "Deixo a Berta escolher onde ela quer dormir. O Mestre pode passar para o julgamento da Consorte.",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deixa a Berta escolher onde dormir; o dia 15 passa em montagem até o conselho do dia 16, de manhã, onde o rei abre a gaveta diante das casas e diz a sentença da Consorte"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Berta escolhe dormir na cama dele e sai antes de as criadas acordarem, com a camisa dele dobrada; a Mila traz a resposta da rainha ao amanhecer; a rainha manda a carta ao Lorde Conrad com as palavras do filho; a Coroa sela o Palacete Redbat; a Ingrid bate à porta à noite e fica; no conselho, o rei abre a gaveta, as casas veem as provas, a Consorte diz que o Gustav não sabia, e o rei diz a sentença de morte por traição e dá a mão ao herdeiro",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta",
+      "decision": "Escolhe a cama dele: dorme no peito dele e acorda sozinha antes do amanhecer, antes das criadas; dobra a camisa dele que ficou no chão e a deixa em cima da cadeira, se veste, prende o coque sob a touca e volta à ala da rainha com a lamparina, sem acordá-lo",
+      "uses_knowledge": [
+        "K1566"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "dormiu na cama dele; voltou antes das criadas, de coque preso, e a camisa dele dobrada",
+        "intentions": [
+          "voltar à ala dele quando ele mandar",
+          "que as criadas não a vejam fraca"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Ao amanhecer, entra no quarto com a água quente e diz o que a rainha respondeu: que escreve ao Lorde Conrad com as palavras dele, ela mesma, antes do sino da manhã; olha a camisa dobrada na cadeira e não diz nada dela",
+      "uses_knowledge": [
+        "K1550"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "deu a resposta da rainha; a Berta dormiu aqui e saiu antes dela entrar",
+        "intentions": [
+          "a porta do quarto trancada outra noite, com ele dentro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Escreve ao Lorde Conrad Redbat de próprio punho, com as palavras do filho e sem tirar nenhuma, e manda um cavaleiro Bluewolf às terras da Redbat; no conselho do dia 16 fica de pé ao lado da cadeira do rei, de rosto fechado, olhando a Consorte",
+      "uses_knowledge": [
+        "K1551"
+      ],
+      "perceived": [
+        "@2",
+        "@6"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a carta ao Conrad foi com as palavras do filho; hoje a Cassandra morre",
+        "intentions": [
+          "a resposta do Lorde Conrad",
+          "as casas Bluewolf inteiras no pátio"
+        ]
+      }
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Na noite do dia 15 bate à porta da Ala do Herdeiro por vontade dela, sem ser chamada, e fica com ele até o amanhecer; sai antes do sino, de xale na mão",
+      "uses_knowledge": [
+        "K1489"
+      ],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "bateu ela mesma e ficou até o amanhecer",
+        "intentions": [
+          "o Don de novo, quando ela decidir"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Manda trazer a Consorte das celas e o Gustav confinado, para as casas verem que o filho não está com ela; abre a gaveta do sinete diante de todos, põe as provas na mesa e manda ler o depoimento do Ulf; ouve a Consorte sem interromper e diz a sentença de morte por traição, hoje, no pátio; diz que a mão é do herdeiro, como ele disse no gabinete, e espera",
+      "uses_knowledge": [
+        "K1475",
+        "K1479"
+      ],
+      "perceived": [
+        "@5",
+        "@6"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a sentença dita diante das casas; o filho mais velho com a mão",
+        "intentions": [
+          "a execução no pátio das paradas hoje, pela mão do herdeiro",
+          "decidir o destino do Gustav sem guerra de casas"
+        ]
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Entra entre dois guardas de cabeça erguida, olha só para o filho; quando o rei a deixa falar, diz às casas, rouca e doce, que o Gustav não sabia do dragão, que ninguém sabia, que foi ela sozinha; depois olha o herdeiro e sorri",
+      "uses_knowledge": [
+        "K1502"
+      ],
+      "perceived": [
+        "@5",
+        "@6"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu o filho; disse que ele não sabia; vai morrer hoje",
+        "intentions": [
+          "que o Gustav saia limpo do salão"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Vem confinado, com a guarda do rei, e fica de pé sem a espada; ouve a mãe dizer que ele não sabia e não diz nada; aperta o queixo e não olha para ela nem para o irmão",
+      "uses_knowledge": [
+        "K1264"
+      ],
+      "perceived": [
+        "@5",
+        "@6"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a mãe disse às casas que ele não sabia; vai vê-la morrer",
+        "intentions": [
+          "um caminho até o trono que não passe pela gaveta do pai"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Não levanta os olhos do livro aberto; sua na testa quando o secretário lê as somas e não diz uma palavra pela Consorte",
+      "uses_knowledge": [
+        "K1387"
+      ],
+      "perceived": [
+        "@5",
+        "@6"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o livro aberto na mesa; o voto que vendeu está numa daquelas linhas",
+        "intentions": [
+          "não dizer nada a ninguém do conselho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Diz, meloso, antes de qualquer outro, que a casa Purplebull não tem linha nenhuma com aquilo e que a chancelaria cumpre o que Sua Majestade decidir",
+      "uses_knowledge": [
+        "K1380"
+      ],
+      "perceived": [
+        "@5"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "disse antes de todos que a casa não tem linha com a Redbat",
+        "intentions": [
+          "ficar do lado do herdeiro sem pôr o nome da casa na linha da Redbat"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 6000,
+      "reason": "duas noites inteiras de sono até o conselho"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_palacio_de_prata",
+      "reason": "vai da ala ao conselho, no mesmo palácio"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos aposentos do Don, ele deixa a Berta escolher onde dormir; ela escolhe a cama dele, dorme no peito dele e acorda antes do amanhecer, antes das criadas; dobra a camisa dele, que ficou no chão, põe em cima da roupa dela, se veste, prende o coque e volta à ala da rainha",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 15, a Mila acorda o Don com a resposta da rainha ao recado: a rainha disse que escreve ao Lorde Conrad Redbat com as palavras do filho, ela mesma, antes do sino da manhã",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 15, a rainha escreve ao Lorde Conrad Redbat, de próprio punho, com as palavras do herdeiro: os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não; manda um cavaleiro Bluewolf às terras da Redbat com a carta",
+      "witnesses": [],
+      "actors": [
+        "npc_rainha_isolde"
+      ],
+      "location": "loc_ala_rainha",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na manhã do dia 15, a guarda da Coroa sela o Palacete Redbat e o cofre da casa, por ordem do rei, com o sinete na porta",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacete_redbat",
+      "public_summary": "Na manhã do dia 15, a guarda da Coroa sela o Palacete Redbat e o cofre da casa, por ordem do rei, com o sinete na porta",
+      "offscreen": true,
+      "fulfills": "SCH0045",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na noite do dia 15, a Ingrid bate à porta da Ala do Herdeiro, por vontade dela, sem ser chamada; o Don a deixa entrar e ela fica com ele até o amanhecer",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_ingrid"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0047",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No conselho da manhã do dia 16, no Palácio de Prata, diante das casas, o rei abre a gaveta do sinete e põe na mesa o livro de contas original da Redbat, a página da Consorte com a flor branca e a cópia das linhas, e manda ler o depoimento do Ulf; a Consorte é trazida das celas entre dois guardas e o Gustav vem confinado, com a guarda do rei; o Lorde Bruno não levanta os olhos; o Darius diz que a casa Purplebull não tem linha nenhuma com aquilo",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho da manhã do dia 16, no Palácio de Prata, diante das casas, o rei abre a gaveta do sinete e põe na mesa o livro de contas original da Redbat, a página da Consorte com a flor branca e a cópia das linhas, e manda ler o depoimento do Ulf; a Consorte é trazida das celas entre dois guardas e o Gustav vem confinado, com a guarda do rei; o Lorde Bruno não levanta os olhos; o Darius diz que a casa Purplebull não tem linha nenhuma com aquilo",
+      "fulfills": "SCH0048",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "No conselho, a Consorte Cassandra olha o filho e diz às casas que o Gustav não sabia do dragão, que ninguém sabia, que foi ela sozinha; o rei diz a sentença: a Consorte Cassandra morre por traição ao sangue do trono, hoje, no pátio das paradas; e diz, diante das casas, que a mão é do herdeiro, como Mão Direita, como ele disse",
+      "witnesses": [
+        "npc_gustav",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, a Consorte Cassandra olha o filho e diz às casas que o Gustav não sabia do dragão, que ninguém sabia, que foi ela sozinha; o rei diz a sentença: a Consorte Cassandra morre por traição ao sangue do trono, hoje, no pátio das paradas; e diz, diante das casas, que a mão é do herdeiro, como Mão Direita, como ele disse",
+      "importance": 9,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [
+      "M0013",
+      "M0016",
+      "M0020"
+    ],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1980,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rainha_isolde",
+      "npc_rei_aldric",
+      "npc_cassandra_redbat",
+      "npc_gustav",
+      "npc_lorde_bruno",
+      "npc_darius_purplebull",
+      "npc_lena_bluewolf",
+      "npc_erik_bluewolf"
+    ],
+    "location": "loc_palacio_de_prata",
+    "situation": "Na sala do conselho do Palácio de Prata, manhã do dia 16: as provas do dragão na mesa, tiradas da gaveta do sinete; a Consorte entre dois guardas, condenada à morte por traição, hoje, no pátio das paradas; o Gustav confinado, sem a espada; o rei disse que a mão é do herdeiro e espera; as casas olhando"
+  },
+  "menu": {
+    "options": [
+      "Descer com a Consorte ao pátio das paradas e ser a mão, como disse ao rei.",
+      "— A mão é minha, pai. Mas antes ela diz, diante das casas, quais votos deste conselho a Redbat comprou.",
+      "Deixar a execução ao carrasco da Coroa e assistir do pátio, ao lado da rainha.",
+      "Ler as casas: quem mais, além do Lorde Bruno, baixa os olhos quando o livro abre.",
+      "Pedir ao rei, diante das casas, que troque a morte da Consorte pelo exílio."
+    ],
+    "free": "6. Outra ação (descreva)",
+    "edge": 1
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho · 🕰️ Dia 16 da primavera de K450, manhã · 📅 Execução da Consorte no pátio das paradas (hoje, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\n— Durma onde você quiser, Berta.\n\nEla fica quieta um instante no peito dele. Depois puxa o lençol até a cintura e não se levanta.\n\n— Aqui, Alteza. — Baixo. — Até antes das criadas.\n\nDorme assim, com a mão espalmada no peito dele. Quando ele acorda, a cama ainda está morna do lado dela e o quarto, vazio. Na cadeira, em cima da pilha que ela não levou, está a camisa dele: dobrada em três, alisada com a palma, sem uma ruga.\n\n---\n\nAo amanhecer do dia 15, a Mila entra com a água quente antes de ele chamar. Os olhos dela passam pela camisa dobrada na cadeira e não param ali.\n\n— A rainha mandou dizer, Alteza: ela mesma escreve ao Lorde Conrad, com as suas palavras. Antes do sino da manhã.\n\nE escreveu. Antes do sino, um cavaleiro Bluewolf sai pelo portão norte com a carta da rainha costurada no forro do gibão, rumo às terras da Redbat. Na rua alta, a guarda da Coroa põe o sinete do rei na porta do Palacete Redbat e no cofre da casa. Pela manhã inteira, as criadas de Ars passam devagar na frente do portão para ver a cera vermelha, e na copa do palácio ninguém fala de outra coisa. A ala do herdeiro segue no ritmo dela: o pão da Dora, as camisas que a Mila recolhe, a harpa da Cordelia de pé ao lado da poltrona, sem ninguém tocar.\n\nNa noite do dia 15, a Ingrid bate à porta da ala ela mesma, sem ser chamada, de xale na mão e não nos ombros. Ele abre. Ela sai antes do sino, com o mesmo xale na mão, e o cheiro dela fica no travesseiro até a Mila trocar o linho.\n\n---\n\nA sala do conselho cheira a cera de vela e a lã molhada: choveu de madrugada, e as capas das casas ainda pingam nos encostos das cadeiras. Pelas janelas altas entra uma luz cinza e lisa, que não faz sombra.\n\nAs casas estão todas sentadas. O Darius Purplebull, de veludo púrpura, com as mãos cruzadas na barriga. O Lorde Bruno, mais pálido do que a luz explica. A Lena e o Erik Bluewolf, de pé atrás da cadeira vazia do tio Roland. A rainha, de pé ao lado da cadeira do rei, de vestido cinza-escuro, sem uma joia. A cadeira da Redbat, vazia.\n\nO rei põe a chave na gaveta do sinete diante de todos.\n\n🧠 Informe: a gaveta não foi tocada desde que o clone chegou. Vigia encerrada.\n\nEle abre a gaveta e põe as provas na mesa uma por uma, sem pressa nenhuma: o livro de contas do cofre da Redbat, de capa de couro vermelho; a página na letra da Consorte, com a flor branca seca ainda presa entre as linhas; a cópia das contas na letra do herdeiro. Depois faz sinal ao secretário, que lê de pé o depoimento do Ulf. O papel treme um pouco na mão dele.\n\nQuando o secretário lê as somas das bolsas do serviço da montanha, o Lorde Bruno abaixa os olhos para o livro aberto e não os levanta mais. Uma gota de suor desce da testa dele até a papada.\n\n— Sua Majestade. — O Darius fala antes de qualquer outro, meloso, inclinando a cabeça. — A casa Purplebull não tem linha nenhuma com isso. Nenhuma. A chancelaria cumpre o que Sua Majestade decidir.\n\nO rei não responde a ele. Levanta dois dedos.\n\nAs portas do fundo abrem. A Consorte Cassandra entra entre dois guardas da Coroa, sem os pentes de ouro, com o cabelo ruivo-escuro solto pelas costas e ainda bem penteado, como se ela mesma o tivesse escovado na cela, fio por fio. O vestido é o mesmo das celas, escuro, amassado nos joelhos. Ela vem de cabeça erguida, e os olhos verdes estreitos passam pelas casas sem parar em nenhuma.\n\nParam no filho.\n\nO Gustav está de pé perto da parede, entre dois guardas do rei, sem a espada no cinto. O rosto bonito e afiado está duro. Ele vê a mãe entrar e aperta o queixo.\n\n— Fale — diz o rei. Uma palavra só.\n\nA Consorte não olha para o rei. Olha para as casas.\n\n— O Gustav não sabia. — A voz é rouca e baixa, doce por cima, como sempre. — Nem do dragão, nem da montanha, nem das bolsas. Ninguém sabia. — Ela deixa as palavras assentarem na sala. — Fui eu. Sozinha.\n\nO Gustav não se mexe. Não olha para ela nem para o irmão. Fica olhando um ponto da parede acima da cabeça do Darius.\n\nA Consorte vira o rosto devagar até o herdeiro, sentado à direita do rei com o sinete gêmeo na mão. E sorri. O mesmo sorriso de quem vai cortar uma rosa.\n\nO rei se levanta.\n\n— A Consorte Cassandra, da casa Redbat, morre por traição ao sangue do trono. — A voz enche a sala sem subir. — Hoje. No pátio das paradas.\n\nNinguém respira alto. Lá fora, a chuva volta, fina, nas janelas.\n\nO rei vira a cabeça para o filho.\n\n— A mão é sua, como Mão Direita. Como você disse no meu gabinete.\n\nE espera, de pé, diante das casas.\n\n1. Descer com a Consorte ao pátio das paradas e ser a mão, como disse ao rei.\n2. — A mão é minha, pai. Mas antes ela diz, diante das casas, quais votos deste conselho a Redbat comprou.\n3. Deixar a execução ao carrasco da Coroa e assistir do pátio, ao lado da rainha.\n4. Ler as casas: quem mais, além do Lorde Bruno, baixa os olhos quando o livro abre.\n5. Pedir ao rei, diante das casas, que troque a morte da Consorte pelo exílio.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162015,
+    "report": [
+      "⏰ Coroa de Asura: 'A coroação de maioridade' 3/6",
+      "⏰ Igreja de Milis em Ars: 'Santo ou herege' 3/6",
+      "⏰ Companhias de Comércio de Asura: 'A passagem' 3/4",
+      "⏰ Casa Redbat: 'Derrubar o herdeiro' 4/6",
+      "⏰ Casa Purplebull: 'O noivado' 2/4",
+      "⏰ Casa Bluewolf: 'Retomar a corte' 2/4",
+      "🧵 fio 'A sucessão' 4/6",
+      "🧵 fio 'A Voz do Mundo' 3/6",
+      "📅 venceu, com o PC no lugar: No conselho, diante das casas, o rei mostra o livro de contas da Redbat e as provas do dragão e diz a sentença da Consorte Cassandra; a execução no pátio das paradas na mesma manhã, pela mão do herdeiro se ele quiser — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0046 (fica no recap até lá; o dia virando, acontece sem o PC)",
+      "🗣️ rumor R0013 chegou a loc_asura",
+      "🗣️ rumor R0014 chegou a loc_asura",
+      "🗣️ rumor R0015 espalhou-se em loc_kikka, a origem",
+      "🗣️ rumor R0015 chegou a loc_reino_rei_dragao",
+      "🗣️ rumor R0016 chegou a loc_continente_central",
+      "🗣️ rumor R0017 chegou a loc_continente_central",
+      "🗣️ rumor R0018 chegou a loc_continente_central",
+      "🗣️ rumor R0019 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0019 chegou a loc_roa",
+      "🗣️ rumor R0020 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0020 chegou a loc_roa",
+      "🗣️ rumor R0021 espalhou-se em loc_salao_camelias, a origem",
+      "🗣️ rumor R0021 chegou a loc_ars",
+      "🗣️ rumor R0021 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0021 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0021 chegou a loc_roa",
+      "🗣️ rumor R0022 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0022 chegou a loc_ars",
+      "🗣️ rumor R0022 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0022 chegou a loc_asura",
+      "🗣️ rumor R0022 chegou a loc_ala_herdeiro",
+      "🗣️ rumor R0022 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0022 chegou a loc_roa",
+      "🗣️ rumor R0023 espalhou-se em loc_palacio_de_prata, a origem",
+      "🗣️ rumor R0023 chegou a loc_ars",
+      "🗣️ rumor R0023 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0023 chegou a loc_ala_herdeiro",
+      "🗣️ rumor R0023 chegou a loc_terras_bluewolf",
+      "🗣️ rumor R0023 chegou a loc_roa"
+    ],
+    "pending": [
+      "FAME_DRAW loc_ars: 1 semana(s) com notícia nova (R0002, R0003, R0004, R0005, R0006, R0007, R0008, R0013, R0014, R0017, R0018, R0020, R0021, R0022, R0023). Por semana: oracle --fame loc_ars --question \"alguém em Ars procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 100 × 2 = 90%\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "FAME_DRAW loc_asura: 1 semana(s) com notícia nova (R0013, R0017, R0018). Por semana: oracle --fame loc_asura --question \"alguém em Reino de Asura procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 75 × 2 = 90%\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "Iniciativa vencida: npc_beatriz age fora de cena — lance: avança o próprio plano: O Don no salão dela e depois na cama dela (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_cassandra_redbat age em cena (está presente) — pelo que quer: O herdeiro morto ou desonrado antes da coroação de maioridade, no verão (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_darius_purplebull age em cena (está presente) — pelo que quer: A filha casada com o herdeiro (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_erik_bluewolf age em cena (está presente) — pelo que quer: Ser o cavaleiro do primo, jurado diante da corte (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age em cena (está presente) — pelo que quer: O trono (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age em cena (está presente) — pelo que quer: Ser a conselheira do primo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorde_bruno age em cena (está presente) — pelo que quer: A casa dele do lado que ganhar (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rainha_isolde age em cena (está presente) — pelo que quer: O filho no trono, a coroação de maioridade segura no verão (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rei_aldric age em cena (está presente) — pelo que quer: Decidir o destino do Gustav sem guerra de casas: o mosteiro, a fronteira ou um casamento longe de Ars, antes ou logo depois da coroação (motivo: G5); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 20",
+      "Recuperação em 1 dia(s): npc_cassandra_redbat PV 2/10 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "🌑 Mundo limpo: tragédia ('present') não aparece há 20 cenas narradas — quem a carrega: Beatriz Whitestag (npc_beatriz) «…a graça em tudo; chama os rapazes de 'meu caro' · Viúva do velho Conde Whitestag, que lhe deixo…»; Dora (npc_dora) «…uém · Cozinheira-chefe da ala leste há oito anos, viúva de um padeiro; veio para a ala do herde…»; Edda (npc_edda) «…a copa por ter falado com o Don · A mãe lavadeira morreu no inverno passado e ela ainda conta as…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.tragedy \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 244,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 480,
+    "label": "K450 Primavera 16, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000416",
+      "E000417",
+      "E000418",
+      "E000419",
+      "E000420",
+      "E000421",
+      "E000422"
+    ],
+    "knowledge": [
+      "K1567",
+      "K1568",
+      "K1569",
+      "K1570",
+      "K1571",
+      "K1572",
+      "K1573",
+      "K1574",
+      "K1575",
+      "K1576",
+      "K1577",
+      "K1578",
+      "K1579",
+      "K1580",
+      "K1581",
+      "K1582",
+      "K1583",
+      "K1584",
+      "K1585",
+      "K1586",
+      "K1587",
+      "K1588",
+      "K1589",
+      "K1590",
+      "K1591",
+      "K1592",
+      "K1593",
+      "K1594",
+      "K1595",
+      "K1596",
+      "K1597",
+      "K1598",
+      "K1599",
+      "K1600",
+      "K1601",
+      "K1602",
+      "K1603",
+      "K1604",
+      "K1605",
+      "K1606",
+      "K1607",
+      "K1608",
+      "K1609",
+      "K1610",
+      "K1611",
+      "K1612",
+      "K1613",
+      "K1614",
+      "K1615",
+      "K1616",
+      "K1617",
+      "K1618",
+      "K1619",
+      "K1620",
+      "K1621",
+      "K1622",
+      "K1623",
+      "K1624",
+      "K1625",
+      "K1626",
+      "K1627",
+      "K1628",
+      "K1629",
+      "K1630",
+      "K1631"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T00:01:19+00:00",
+  "seal": "5c729c82f8cccbf223eba1bad18048fcb5398194f7fba6f1debf14c36f512936"
+}

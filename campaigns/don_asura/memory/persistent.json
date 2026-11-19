@@ -240,7 +240,7 @@
       "kind": "mystery",
       "text": "R2 do dragão: o cristal-isca saiu de Ars na caravana do mestre Konrad, das Companhias, pela rota da passagem, no outono de K449; a taxa foi conferida pela chancelaria; na volta, o cristal não está no livro",
       "importance": 7,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
@@ -248,7 +248,7 @@
         "E000377"
       ],
       "created_turn": "T000226",
-      "resolved_turn": null
+      "resolved_turn": "T000250"
     },
     {
       "id": "M0014",
@@ -285,7 +285,7 @@
       "kind": "mystery",
       "text": "R3 do dragão: o Rolf morreu na trilha dos pastores pelo fogo do dragão que ele chamou; o Konrad não sabe o patrão. O caminho agora é o bilhete da bolsa do Rolf, em papel de casa grande sem marca: o resto do pagamento, na lua nova, nos banhos do Portão Velho (onde ficava a capela do padre Otto)",
       "importance": 8,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
@@ -295,7 +295,7 @@
         "E000385"
       ],
       "created_turn": "T000229",
-      "resolved_turn": null
+      "resolved_turn": "T000250"
     },
     {
       "id": "M0017",
@@ -345,14 +345,20 @@
       "kind": "mystery",
       "text": "Q1 do dragão fechada: a Consorte Cassandra mandou as duas bolsas do Rolf e queria o herdeiro morto: o dragão era para comê-lo na estrada da volta, antes da coroação. Provas: a cópia das contas e o depoimento do Ulf com o Don; o livro original no cofre do Palacete Redbat; a página na letra dela, com a flor branca seca, no fundo forrado da gaveta da escrivaninha dela; o que ela disse sozinha à janela, ouvido pelo clone. O rei ainda não sabe o porquê",
       "importance": 9,
-      "status": "open",
+      "status": "resolved",
       "related": [],
       "tags": [],
       "events": [
         "E000390"
       ],
       "created_turn": "T000234",
-      "resolved_turn": null
+      "resolved_turn": "T000250",
+      "notes": [
+        {
+          "turn": "T000247",
+          "note": "Desde o T000235 o livro original não está mais no cofre do Palacete Redbat: o clone o tirou e ele está na gaveta trancada do sinete do rei, com as outras provas (F0118, M0021)"
+        }
+      ]
     },
     {
       "id": "M0021",

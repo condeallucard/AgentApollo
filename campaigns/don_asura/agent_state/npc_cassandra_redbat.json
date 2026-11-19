@@ -16,24 +16,24 @@
   ],
   "plan": null,
   "intentions": [
-    "sobreviver até ver o filho"
+    "morrer com o rosto inteiro, diante do filho"
   ],
-  "mood": "de costas para a grade, calada; o filho perdido com ela",
+  "mood": "o herdeiro disse o resto às casas; vai morrer no pátio; quer o rosto inteiro",
   "trajectory": {
     "procura": "a falha do herdeiro: uma mulher, uma dívida, um escândalo, um veneno; agora que ele vê a mão dela, por outra mão",
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
-  "last_appearance_turn": "T000241",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000252",
+  "wants_checked": 162015,
   "next_initiative": {
-    "day": 162011
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000241",
-    "decision": "Ouve a lista do Gustav sem levantar a testa do ferro; na carta ao Templo, paga com o dinheiro dela, os dedos se abrem e soltam a grade; quando ele diz que o Gustav herdou dela o querer, vira o rosto para a parede e não diz mais nada",
+    "turn": "T000252",
+    "decision": "Quando o herdeiro diz o resto, o sorriso dela falha um instante e volta; não responde; no pátio, debaixo da chuva, as mãos começam a tremer e ela as esconde na saia; para no meio das lajes, olha a galeria onde está o filho e pede ao herdeiro, rouca e baixa, que seja na garganta, e não no rosto",
     "uses_knowledge": [
-      "K0558"
+      "K1601"
     ]
   },
   "static_decisions": 0,
@@ -51,8 +51,8 @@
     }
   ],
   "review": {
-    "why": "soube nas celas que vai morrer pela mão do herdeiro e que o filho está perdido com ela: quer só o Gustav vivo, com o nome e em Asura",
-    "day": 162013,
-    "turn": "T000243"
+    "why": "fica: condenada no conselho, quer o Gustav limpo; morre hoje",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

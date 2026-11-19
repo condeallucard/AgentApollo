@@ -107,6 +107,60 @@
         "day": 162013,
         "turn": "T000217"
       }
+    },
+    {
+      "belief": "O herdeiro pegou na guilda o pedido de um King Dragon no sul, e o rei escreveu à corte do Rei Dragão que ele vai",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0013",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1603",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "O herdeiro saiu sozinho e a pé pelo portão sul de Ars, sem escolta nem cavalo, rumo ao King Dragon do sul",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0014",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1604",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Um sino sem torre tocou três vezes sobre Ars de manhã, e uma coluna de luz azul subiu do Palácio de Prata: dizem que o herdeiro abriu asas de luz no conselho quando o primo Bluewolf jurou a espada a ele",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0022",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1622",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
     }
   ]
 }

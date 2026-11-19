@@ -613,12 +613,13 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "fame_settled": {
-        "day": 162012,
-        "turn": "T000195",
-        "reason": "pegar um pedido na guilda é notícia pequena: na conta de Ars (98) e de Asura (75) o público é dezenas, já acima do ignored_from"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
       }
     },
     {
@@ -665,12 +666,13 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "fame_settled": {
-        "day": 162013,
-        "turn": "T000220",
-        "reason": "a aura no corredor e a saída a pé para o sul já pesam na fama de Asura (renome 75); chegar às terras do lobo e a Roa não soma feito novo"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
       }
     },
     {
@@ -702,7 +704,9 @@
         }
       ],
       "delivered": [
-        "loc_sul_central"
+        "loc_sul_central",
+        "loc_kikka",
+        "loc_reino_rei_dragao"
       ],
       "fame_settled": {
         "day": 162013,
@@ -741,13 +745,14 @@
       "delivered": [
         "loc_kikka",
         "loc_reino_rei_dragao",
-        "loc_sul_central"
+        "loc_sul_central",
+        "loc_continente_central"
       ],
       "weight": "extraordinario",
       "fame_settled": {
-        "day": 162012,
-        "turn": "T000195",
-        "reason": "no sul central o feito é de quem o viu, sem nome: a conta do continente central sobe quando o R0016 chegar lá, no dia 15"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
       }
     },
     {
@@ -796,13 +801,14 @@
         "loc_asura",
         "loc_terras_bluewolf",
         "loc_roa",
-        "loc_vale_kikka"
+        "loc_vale_kikka",
+        "loc_continente_central"
       ],
       "weight": "extraordinario",
       "fame_settled": {
-        "day": 162013,
-        "turn": "T000220",
-        "reason": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
       }
     },
     {
@@ -857,13 +863,14 @@
         "loc_asura",
         "loc_terras_bluewolf",
         "loc_roa",
-        "loc_vale_kikka"
+        "loc_vale_kikka",
+        "loc_continente_central"
       ],
       "weight": "extraordinario",
       "fame_settled": {
-        "day": 162013,
-        "turn": "T000220",
-        "reason": "o King Dragon já está pago na fama: o Matador do Dragão no continente central e em Asura"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
       }
     },
     {
@@ -914,7 +921,9 @@
       "delivered": [
         "loc_palacio_de_prata",
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ]
     },
     {
@@ -959,12 +968,14 @@
       ],
       "delivered": [
         "loc_ars",
-        "loc_terras_bluewolf"
+        "loc_terras_bluewolf",
+        "loc_regiao_do_rei",
+        "loc_roa"
       ],
       "fame_settled": {
-        "day": 162013,
-        "turn": "T000220",
-        "reason": "o sinete da Mão Direita chega a Ars (renome 100, o teto) e às terras do lobo, onde a casa Bluewolf já é dele; sem degrau novo"
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100); no reino, o King Dragon e a Mão Direita já estão no renome (75) desde o pagamento no pátio (R0018)"
       }
     },
     {
@@ -1011,7 +1022,18 @@
           "day": 162015
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_salao_camelias",
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
+      "fame_settled": {
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "fofoca de salão sobre a sala da Solange: não muda renome nem reputação"
+      }
     },
     {
       "id": "R0022",
@@ -1061,8 +1083,21 @@
           "day": 162014
         }
       ],
-      "delivered": [],
-      "weight": "notavel"
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_asura",
+        "loc_ala_herdeiro",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
+      "weight": "notavel",
+      "fame_settled": {
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "renome em Ars no teto (100)"
+      }
     },
     {
       "id": "R0023",
@@ -1113,7 +1148,19 @@
           "day": 162015
         }
       ],
-      "delivered": []
+      "delivered": [
+        "loc_palacio_de_prata",
+        "loc_ars",
+        "loc_regiao_do_rei",
+        "loc_ala_herdeiro",
+        "loc_terras_bluewolf",
+        "loc_roa"
+      ],
+      "fame_settled": {
+        "day": 162015,
+        "turn": "T000252",
+        "reason": "boato da guarda das celas, sem testemunha do que houve: não muda renome nem reputação"
+      }
     }
   ]
 }

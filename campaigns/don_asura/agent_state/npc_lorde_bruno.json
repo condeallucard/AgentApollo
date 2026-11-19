@@ -16,18 +16,17 @@
   ],
   "plan": null,
   "intentions": [
-    "achar outro jeito de chegar à Consorte depois",
-    "não dizer nada a ninguém do conselho"
+    "a casa dele do lado que ganhar"
   ],
-  "mood": "saiu do conselho antes de todos; as lascas e o sino não lhe saem da cabeça",
+  "mood": "o voto vendido está no livro; fica atrás de todos",
   "next_initiative": {
-    "day": 162012
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000225",
-    "decision": "No fim do conselho é o primeiro de pé: faz as reverências e sai sem esperar ninguém, de passo largo demais",
+    "turn": "T000252",
+    "decision": "Ouve o herdeiro dizer a carta ao Templo e não respira; na galeria, fica atrás de todos, de capuz, e não olha o pátio",
     "uses_knowledge": [
-      "K1376"
+      "K1387"
     ]
   },
   "reflections": [
@@ -41,12 +40,17 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000225",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000252",
+  "wants_checked": 162015,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pode saber o que ele vendeu",
     "turn": "T000225",
     "day": 162013
+  },
+  "review": {
+    "why": "fica: o voto vendido está no livro; quer a casa do lado que ganhar",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

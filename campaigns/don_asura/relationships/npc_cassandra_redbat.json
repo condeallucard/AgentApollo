@@ -107,6 +107,20 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "ele disse que ela cavou a cova e levou o filho junto: ela odeia, e mesmo assim suplica a ele pelo filho"
+        },
+        {
+          "turn": "T000244",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "nas celas, ele a interrogou com o urso de barro e saiu sem prometer nada; ela continua querendo o herdeiro morto e vai ao conselho do dia 16 condenada"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "não sabe que ele a ouviu nem que levou a página; segue o herdeiro que passou à frente do filho dela"
         }
       ]
     },

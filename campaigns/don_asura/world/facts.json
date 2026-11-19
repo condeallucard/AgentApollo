@@ -1960,6 +1960,32 @@
         "day": 162013,
         "by": "event"
       }
+    },
+    {
+      "id": "F0128",
+      "statement": "Há, entre as criadas e os guardas da Ala do Herdeiro, alguém que carrega preconceito de raça no serviço de todo dia? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000246",
+        "day": 162013,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0129",
+      "statement": "Há, entre as criadas e os guardas da Ala do Herdeiro, quem troque o corpo por moeda? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000247",
+        "day": 162013,
+        "by": "oracle"
+      }
     }
   ]
 }

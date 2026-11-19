@@ -1,0 +1,43 @@
+{
+  "holder": "_region_loc_ala_herdeiro",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Um sino sem torre tocou três vezes sobre Ars de manhã, e uma coluna de luz azul subiu do Palácio de Prata: dizem que o herdeiro abriu asas de luz no conselho quando o primo Bluewolf jurou a espada a ele",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0022",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1623",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Nas celas da Coroa, de noite, a guarda ouviu a Consorte Cassandra gritar, e o herdeiro estava lá embaixo com ela, sozinho",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0023",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1629",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    }
+  ]
+}

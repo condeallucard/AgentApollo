@@ -16,22 +16,22 @@
   ],
   "plan": null,
   "intentions": [
-    "a cadeira do conselho de volta antes do verão",
+    "achar o que dizer ao pai depois do pátio",
     "um caminho até o trono que não passe pela gaveta do pai"
   ],
-  "mood": "humilhado e frio; aprendeu que a palavra o prende e a mão o perde",
+  "mood": "o irmão disse o resto diante das casas; o pai o ouve depois do pátio",
   "trajectory": {
     "procura": "uma saída da gaveta: a Expulsão de Milis, que quer o herege, e a casa da mãe fora do palácio, que ainda tem homens e ouro",
     "evita": "duelar com o irmão de verdade, e abrir a boca outra vez diante do pai e do bispo",
     "oferece": "a Igreja da Expulsão e a nobreza velha que ainda espera por ele"
   },
-  "last_appearance_turn": "T000197",
-  "wants_checked": 162012,
+  "last_appearance_turn": "T000252",
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000211",
-    "decision": "Escreve ao pai pedindo perdão pela palavra na porta e oferece entregar a espada ele mesmo esta noite: limpo na ala, sem levantar a mão",
+    "turn": "T000252",
+    "decision": "Quando o irmão diz a carroça e as ameaças, vira o rosto para ele pela primeira vez, pálido, e não fala; desce à galeria do pátio entre os guardas e fica ao lado do pai, olhando a mãe",
     "uses_knowledge": [
-      "K0709"
+      "K1592"
     ]
   },
   "static_decisions": 0,
@@ -42,7 +42,7 @@
     "day": 162012
   },
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "reflections": [
     {
@@ -60,5 +60,10 @@
       ]
     }
   ],
-  "intent": "parecer limpo e arrependido na ala enquanto a casa da mãe procura outra mão"
+  "intent": "parecer limpo e arrependido na ala enquanto a casa da mãe procura outra mão",
+  "review": {
+    "why": "fica: ouviu a mãe dizer que ele não sabia; quer o trono sem passar pela gaveta",
+    "day": 162015,
+    "turn": "T000251"
+  }
 }

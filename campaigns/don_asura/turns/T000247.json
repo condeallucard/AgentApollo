@@ -1,0 +1,178 @@
+{
+  "turn": "T000247",
+  "session": "S0006",
+  "base_revision": 240,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1320
+  },
+  "player_input": "Delegar ao clone que pegue o livro original antes que mexam. — Venha até aqui, Berta, e se deite na minha cama. E Don deixa Berta ter a iniciativa: já que ela gosta de ser mandada, a ordem vai ser fique satisfeita e tenha várias vezes.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda o clone, pelo Grande Sábio, buscar o livro original de contas da Redbat antes que mexam nele; manda a Berta se deitar na cama dele e dá a ordem de que ela tome a iniciativa: que fique satisfeita, e várias vezes"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há, entre as criadas e os guardas da Ala do Herdeiro, quem troque o corpo por moeda?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "a ala é a casa do herdeiro, com gente escolhida por ele e paga por ele; a moeda trocada por corpo foi vista na galeria do palácio (T000242), fora da ala",
+      "roll": 46,
+      "answer": "NÃO",
+      "log_id": "D000144"
+    }
+  ],
+  "resolution": "O Grande Sábio nega a ordem do clone pelo fato: o livro original já saiu do cofre e está na gaveta trancada do sinete do rei desde o começo da noite (T000235, F0118); o clone não sai. A Berta, mandada a se satisfazer, conduz e goza três vezes, e para pedindo a próxima ordem",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "À ordem do Don em pensamento, de mandar o clone ao cofre do Palacete Redbat pelo livro original, responde Negativo pelo fato: o livro já saiu do cofre e está na gaveta trancada do sinete do rei desde o começo da noite; o clone fica",
+      "uses_knowledge": [
+        "K1465"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "refused": [
+        {
+          "basis": "resposta",
+          "what": "mandar o clone ao cofre do Palacete Redbat: o livro original já não está lá, está na gaveta do sinete do rei"
+        }
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Deita na cama dele quando ele manda; à ordem de se satisfazer, hesita uma vez, governanta que nunca tomou nada para si, e depois toma: tira a camisa dele e a larga no chão sem dobrar; põe a mão e a boca dele nos seios, guia a mão dele para baixo e goza a primeira vez mordendo o lábio para as criadas não ouvirem; lembra da tranca, monta nele e acha o ritmo dela, falando baixo do que sente no meio, e goza a segunda alto e a terceira mais funda; desaba no peito dele, ofegante, e pede a próxima ordem",
+      "uses_knowledge": [
+        "K1555"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "obedeceu à ordem de se satisfazer, três vezes, na cama dele; espera a próxima, sem medo de quem ouve",
+        "intentions": [
+          "fazer o que ele mandar, na cama dele",
+          "que as criadas não a vejam fraca"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há, entre as criadas e os guardas da Ala do Herdeiro, quem troque o corpo por moeda? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos aposentos do Don, de porta trancada, ele manda a Berta se deitar na cama dele e dá a ordem de que ela fique satisfeita, e várias vezes, do jeito dela; ela tira a camisa dele e a deixa no chão sem dobrar, leva a mão e a boca dele aos seios e a mão dele para baixo, e goza a primeira vez mordendo o lábio para não fazer barulho; lembra da tranca e goza a segunda alto, montada nele no ritmo dela; a terceira vem no mesmo ritmo, mais funda, e ela desaba no peito dele e pede a próxima ordem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0020",
+        "note": "Desde o T000235 o livro original não está mais no cofre do Palacete Redbat: o clone o tirou e ele está na gaveta trancada do sinete do rei, com as outras provas (F0118, M0021)"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_berta"
+    ],
+    "situation": "Nos aposentos do Don na Ala do Herdeiro, de noite, porta trancada: a Berta nua na cama dele, de cabelo solto, depois de gozar três vezes pela ordem dele, esperando a próxima; a roupa dela dobrada na cadeira e a camisa dele no chão; a Mila foi levar o recado à rainha e volta ao corredor; o livro original na gaveta do sinete do rei"
+  },
+  "menu": {
+    "options": [
+      "— Mais uma, Berta. Agora de costas para mim.",
+      "Virar a Berta na cama e tomar o ritmo dele, até o fim.",
+      "Deixar ela seguir do jeito dela até cansar, e só então terminar.",
+      "Mandar o clone vigiar, sem ser visto, a gaveta do sinete do rei até o conselho do dia 16."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "nudez",
+    "intimidade",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho e sentença da Consorte Cassandra (dia 16, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nO fogo baixou para brasa. O cheiro de pinho queimado se mistura com o do linho da cama, que a Mila trocou de tarde e esticou sem uma ruga. Lá embaixo, a ala dorme: cada criada é paga por ele e deita onde quer, sem moeda de guarda no vão de escada.\n\n🔮 Há, entre as criadas e os guardas da Ala do Herdeiro, quem troque o corpo por moeda? (improvável, 30%) → d100 46 → NÃO\n\n*Grande Sábio, manda o clone ao Palacete Redbat. Que tire o livro original do cofre antes que mexam nele.*\n\n🧠 Negativo. O livro original já saiu do cofre: está na gaveta trancada do sinete do rei desde o começo da noite, com as outras provas.\n\nO clone fica onde está.\n\n— Venha até aqui, Berta, e se deite na minha cama.\n\nEla vai. Os pés descalços no assoalho frio, os quadris balançando a cada passo, o cabelo grisalho solto nas costas. Senta na beira do colchão e deita de costas como quem entra em água fria, e o linho afunda debaixo dela. Os seios escorregam para os lados com o peso, e ela não os ajeita. Fica olhando o dossel, depois ele.\n\nEle senta ao lado dela, ainda vestido.\n\n— A ordem é esta, Berta. Fique satisfeita. E tenha várias vezes. Do seu jeito.\n\nEla fica parada um instante, de olhos abertos, e o rosto severo não entende. A vida inteira de casa Bluewolf, as chaves, as criadas, a roupa dos outros dobrada na cadeira. Ninguém nunca mandou ela tomar nada para si.\n\n— Do meu jeito. — Repete baixo, como a Mila repete um recado, para não errar. — Sim, Alteza.\n\nEntão ela senta na cama e vai até ele.\n\nOs dedos acham os laços da camisa dele, e dessa vez tremem. Ela abre o linho pelo peito e puxa pelos braços, e quando a camisa sai ela a segura um instante, a mão já indo dobrar. Para. Solta a camisa no chão, amarrotada, e olha para ela ali caída como quem olha uma coisa proibida.\n\n— Depois eu dobro.\n\nPega a mão direita dele com as duas mãos e a põe no seio esquerdo dela. A palma dele não cobre metade. Ela aperta a mão dele por cima da dela, para ele sentir o peso, e solta o ar pela boca, longo. Com a outra mão, puxa a nuca dele para baixo, até a boca dele chegar ao outro seio. O bico é curto e grosso, de um rosa-escuro de framboesa amassada, mais forte que o círculo em volta, e na língua dele estica e endurece ainda mais. Ela estremece inteira a cada toque.\n\n— Aí. — A voz de governanta sumiu. — Fica aí.\n\nEla guia a mão dele, que estava no seio, pelo ventre até o meio das coxas, que se abrem sozinhas. Põe os dedos dele onde quer, aperta, mostra o ritmo com os dela por cima. Já está molhada. A respiração encurta, sobe, e o quadril começa a vir de encontro à mão dele sem ela mandar.\n\nA primeira vem rápido demais para ela. O corpo inteiro trava, as coxas fecham na mão dele, e ela morde o lábio de baixo com força para não sair som nenhum. Sai só um gemido preso no nariz, e as costas arqueiam no linho.\n\nQuando abre os olhos, ainda ofegante, olha para a porta.\n\n— A tranca… — Ri, curto, sem graça nenhuma, o primeiro riso dela que ele ouve. — Eu passei a tranca.\n\nE então ela se ergue, empurra o peito dele com as duas mãos até ele deitar de costas, e sobe nele.\n\nAbre os laços da calça dele sem olhar, com a pressa que nunca deixa as criadas terem, e desce sobre ele de uma vez, só freando no fim. Para ali, sentada, as mãos espalmadas no peito dele, o cabelo caindo dos dois lados do rosto como uma cortina, e fecha os olhos.\n\n— Eu… — A frase quebra, e ela não recomeça.\n\nComeça a se mexer.\n\nNo começo, procurando, para a frente e para trás, os seios balançando pesados acima dele, batendo de leve no peito dele quando ela se inclina. Depois ela acha. O ritmo vira dela: curto, fundo, o quadril rodando no fim de cada descida.\n\n— Assim. — Baixo, entre os dentes. — Assim é que eu… não, não para, Alteza, eu… é aqui, é bem aqui…\n\nA segunda vem e ela não segura nada. Grita. Um som rouco, alto, que a ala inteira podia ouvir, e ela não se importa, as unhas no peito dele, a cabeça jogada para trás e o pescoço vermelho até a raiz do cabelo. O corpo aperta em volta dele em ondas.\n\nEla não para. Desce o peito até o dele, o peso dos seios esmagado entre os dois, a boca no ombro dele, e continua, mais lento, mais fundo, como quem não quer que acabe.\n\n— De novo. — Quase sem voz, no ouvido dele. — Vem de novo, eu sinto… está vindo de novo…\n\nA terceira é mais funda e mais longa. Ela não grita dessa vez. Treme inteira, as coxas apertando os lados dele, um gemido comprido e baixo contra o pescoço dele, e o quadril ainda se mexendo sozinho, cada vez menos, até parar.\n\nFica deitada em cima dele, pesada e quente, a respiração batendo no pescoço dele, o cabelo grisalho espalhado no peito dos dois. O coração dela bate contra o dele, forte, descompassado.\n\nLeva um tempo para falar.\n\n— Três. — Uma risada pequena, rouca, quase de menina. — A governanta da rainha. Três vezes.\n\nLevanta a cabeça. Os olhos cinza-claros estão molhados nos cantos e não piscam. Ainda está com ele dentro, e não sai.\n\n— Mande a próxima, Alteza.\n\n1. — Mais uma, Berta. Agora de costas para mim.\n2. Virar a Berta na cama e tomar o ritmo dele, até o fim.\n3. Deixar ela seguir do jeito dela até cansar, e só então terminar.\n4. Mandar o clone vigiar, sem ser visto, a gaveta do sinete do rei até o conselho do dia 16.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "desire_price": "D000144: ninguém na Ala do Herdeiro troca o corpo por moeda; íntima fechada nos aposentos do herdeiro; quem carrega o tema (Dora, Solange) não está aqui, e na casa dele desejo não é preço (TR0002)"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 26 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 241,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1350,
+    "label": "K450 Primavera 14, 22:30"
+  },
+  "assigned": {
+    "events": [
+      "E000413"
+    ],
+    "knowledge": [
+      "K1556",
+      "K1557",
+      "K1558",
+      "K1559"
+    ],
+    "facts": [
+      "F0129"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T23:01:35+00:00",
+  "seal": "43d46f6e05fa319428b9382f2a5ee7bb27ed83107f68e2db27705a67ed7f45b3"
+}

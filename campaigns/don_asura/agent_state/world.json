@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162013,
-    "minute": 1240
+    "day": 162015,
+    "minute": 480
   },
   "turns_since_npc_initiative": 0,
   "scheduled": [
@@ -708,7 +708,7 @@
       "id": "SCH0043",
       "day": 162013,
       "description": "A Cordelia Purplebull chega à Ala do Herdeiro com a harpa, por vontade dela, para escolher a música para o Don",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -719,7 +719,8 @@
         "importance": 5
       },
       "at": "noite",
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000406"
     },
     {
       "id": "SCH0044",
@@ -742,7 +743,7 @@
       "id": "SCH0045",
       "day": 162014,
       "description": "A Coroa sela o Palacete Redbat e o cofre da casa, por ordem do rei",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacete_redbat",
@@ -751,13 +752,14 @@
         ],
         "importance": 7
       },
-      "at": "manhã"
+      "at": "manhã",
+      "fulfilled_by": "E000419"
     },
     {
       "id": "SCH0046",
       "day": 162015,
       "description": "No conselho, diante das casas, o rei mostra o livro de contas da Redbat e as provas do dragão e diz a sentença da Consorte Cassandra; a execução no pátio das paradas na mesma manhã, pela mão do herdeiro se ele quiser",
-      "status": "pending",
+      "status": "due",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -768,13 +770,14 @@
         "importance": 9
       },
       "at": "manhã",
-      "agenda": true
+      "agenda": true,
+      "reminder": true
     },
     {
       "id": "SCH0047",
       "day": 162014,
       "description": "A Ingrid vai à porta da Ala do Herdeiro, por vontade dela, sem ser chamada",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -783,30 +786,48 @@
         ],
         "importance": 6
       },
-      "at": "noite"
+      "at": "noite",
+      "fulfilled_by": "E000420"
+    },
+    {
+      "id": "SCH0048",
+      "day": 162015,
+      "description": "O clone do Don termina a vigia da gaveta do sinete do rei no conselho, quando o rei abre a gaveta diante das casas",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "pc_don"
+        ],
+        "importance": 5
+      },
+      "at": "manhã",
+      "agenda": true,
+      "fulfilled_by": "E000421"
     }
   ],
-  "turns_since_offstage_event": 5,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 15,
-    "violence": 1,
-    "tragedy": 14,
-    "desire_price": 32,
-    "poverty": 13,
-    "crime": 4,
-    "prejudice": 18,
-    "sickness": 22,
-    "ecchi": 2
+    "slavery": 23,
+    "violence": 0,
+    "tragedy": 0,
+    "desire_price": 19,
+    "poverty": 21,
+    "crime": 12,
+    "prejudice": 20,
+    "sickness": 18,
+    "ecchi": 3
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
-    "prejudice": 2,
-    "desire_price": 3,
+    "prejudice": 3,
+    "desire_price": 4,
     "poverty": 0,
     "crime": 0,
-    "sickness": 1,
+    "sickness": 2,
     "slavery": 0
   },
   "theme_clear": {},
@@ -815,11 +836,11 @@
     "ecchi": 5,
     "crime": 3,
     "prejudice": 3,
-    "poverty": 5
+    "poverty": 6
   },
   "fame_draw_last": {
-    "loc_ars": 162007,
-    "loc_asura": 162007,
-    "loc_continente_central": 162007
+    "loc_ars": 162014,
+    "loc_asura": 162014,
+    "loc_continente_central": 162014
   }
 }

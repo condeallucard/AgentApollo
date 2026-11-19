@@ -10,25 +10,30 @@
   ],
   "plan": null,
   "intentions": [
-    "mostrar ao primo quem na Redbat não é a Cassandra"
+    "mostrar ao primo quem na nobreza velha baixou os olhos"
   ],
-  "mood": "o primo levou a lista dela; ser a conselheira dele começa assim",
+  "mood": "o Bruno se escondeu atrás de todos; está no livro e na lista dela",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
     "oferece": "as listas das casas e a magia de água"
   },
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000242",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000252",
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000242",
-    "decision": "Junta as folhas da lista da Redbat sem a Cassandra, enrola e põe na mão do primo antes de ele sair: que leia antes do conselho, que o Lorde Conrad está no alto e os votos dele embaixo",
+    "turn": "T000252",
+    "decision": "Na galeria, ao lado da tia, olha o Lorde Bruno atrás de todos e risca uma linha no rolo que leva sob a capa",
     "uses_knowledge": [
-      "K1331"
+      "K1596"
     ]
+  },
+  "review": {
+    "why": "fica: viu as somas lidas no conselho; a lista dela é do primo",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

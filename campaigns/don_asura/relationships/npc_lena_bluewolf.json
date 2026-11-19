@@ -42,6 +42,13 @@
           "turn": "T000243",
           "change": 0,
           "why": "fica: o primo levou a lista dela; a conselheira começa, mas ainda não foi ouvida"
+        },
+        {
+          "turn": "T000252",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: ele leu a lista dela e mandou à rainha as palavras da margem"
         }
       ]
     },

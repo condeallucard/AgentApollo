@@ -330,6 +330,187 @@
         "day": 162013,
         "turn": "T000242"
       }
+    },
+    {
+      "belief": "Na sala da Ala do Herdeiro, a Cordelia Purplebull toca para o Don a música que toca quando está sozinha; ele olha atento e elogia, gentil e flertando, as mãos dela nas cordas, os olhos castanho-mel, a boca, as sardas dos ombros e a música; ela perde o ensaio, ri de verdade e, quando ele pede licença porque tem o que resolver com a Berta, diz que deixa a harpa ali, na sala dele, para ter por que voltar, e sai",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000406",
+      "confidence": "high",
+      "id": "K1526",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "O Don leva a Berta para os aposentos dele; lá dentro, ela põe a lamparina na mesa, abre mais um botão da gola sem ele pedir e diz que a rainha não perguntou que leitura, e que ela também não pergunta: espera a ordem dele; a Mila fica no corredor, com a gola aberta, e diz baixo que está ali se ele chamar",
+      "about": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000407",
+      "confidence": "high",
+      "id": "K1535",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Nos aposentos dele, o Don abre na mesa o rolo da Lena e lê: no alto, o Lorde Conrad Redbat, cabeça de sangue nas terras, que nunca vem à corte e manda o ouro; embaixo, casa por casa, os votos da nobreza velha que a Cassandra juntou em volta do Gustav nos quatro anos; na margem, na letra da Lena, que se o Conrad renegar a irmã antes do conselho os votos ficam com a Redbat e não caem com ela; o Grande Sábio cruza com as listas antigas guardadas na memória dele: os votos foram pagos com o ouro das terras, que é do Conrad, e a filha dele, a Vivienne, dorme na ala do herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000408",
+      "confidence": "high",
+      "id": "K1537",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000245"
+      }
+    },
+    {
+      "belief": "Nos aposentos, o Don diz à Berta que ela lhe parece com a Lady Ingrid, pergunta se ela gosta dele e o que ela quer de verdade com ele; ela diz que gosta, que é diferente da Ingrid: a Ingrid quer mandar nele e ela quer que ele mande nela; lembra a noite do corredor da ala da rainha em que a Ingrid o levou e ela ficou com a lamparina; diz que na casa só a rainha manda nela, e que quer ser dele, mandada por ele, quando ele quiser e onde ele quiser; tira a touca, solta o coque e espera a ordem",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000409",
+      "confidence": "high",
+      "id": "K1544",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000245"
+      }
+    },
+    {
+      "belief": "Nos aposentos, o Don manda a Berta falar com a Mila: que a Mila leve à rainha o recado de que a carta ao Lorde Conrad Redbat diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não, e que a rainha pode falar com a Vivienne a qualquer momento; a Berta abre a porta e passa o recado palavra por palavra; a Mila diz que leva ela mesma e vai para a ala da rainha",
+      "about": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000410",
+      "confidence": "high",
+      "id": "K1548",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Nos aposentos do Don, de porta trancada, ele manda a Berta tirar o resto, devagar, que ele quer ver; ela se despe peça por peça diante dele, dobrando cada uma na cadeira como faz com a roupa da casa, até ficar nua, de cabelo solto, e pede a próxima ordem",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000412",
+      "confidence": "high",
+      "id": "K1555",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Nos aposentos do Don, de porta trancada, ele manda a Berta se deitar na cama dele e dá a ordem de que ela fique satisfeita, e várias vezes, do jeito dela; ela tira a camisa dele e a deixa no chão sem dobrar, leva a mão e a boca dele aos seios e a mão dele para baixo, e goza a primeira vez mordendo o lábio para não fazer barulho; lembra da tranca e goza a segunda alto, montada nele no ritmo dela; a terceira vem no mesmo ritmo, mais funda, e ela desaba no peito dele e pede a próxima ordem",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000413",
+      "confidence": "high",
+      "id": "K1559",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000247"
+      }
+    },
+    {
+      "belief": "Na cama do Don, a Berta segue do jeito dela até cansar e goza a quarta vez; quando ele está perto, ela mesma desce, diz que é ali que gosta e o recebe na boca, até o fim; depois ele pergunta se foi bom e especial para ela, porque para ele foi; ela diz que foi, que ninguém nunca mandou ela tomar nada para si, e que ele mandou, e que foi a primeira noite em que ela não dobrou nada",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000415",
+      "confidence": "high",
+      "id": "K1566",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000248"
+      }
+    },
+    {
+      "belief": "Nos aposentos do Don, ele deixa a Berta escolher onde dormir; ela escolhe a cama dele, dorme no peito dele e acorda antes do amanhecer, antes das criadas; dobra a camisa dele, que ficou no chão, põe em cima da roupa dela, se veste, prende o coque e volta à ala da rainha",
+      "about": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "source": "witnessed",
+      "event": "E000416",
+      "confidence": "high",
+      "id": "K1570",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
     }
   ]
 }

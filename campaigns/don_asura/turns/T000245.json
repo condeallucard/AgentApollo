@@ -1,0 +1,152 @@
+{
+  "turn": "T000245",
+  "session": "S0006",
+  "base_revision": 238,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1280
+  },
+  "player_input": "Opção 2: Abrir na mesa o rolo da Lena e ler com a Berta, casa por casa, os votos que pendem do Lorde Conrad Redbat antes do conselho. — Ler o rolo da Lena para entender, já que ela pediu para ler. Dizer à Berta: Você me parece semelhante a Lady Ingrid. Você gosta de mim, não gosta? Me diga o que você quer de verdade comigo?",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don lê o rolo da Lena, como ela pediu, para entender os votos antes do conselho; depois diz à Berta que ela lhe parece com a Lady Ingrid, pergunta se ela gosta dele e o que ela quer de verdade com ele"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: ele lê a lista e o Grande Sábio cruza com as listas antigas; a Berta responde de uma vez o que quer",
+  "npc_decisions": [
+    {
+      "npc": "npc_berta",
+      "decision": "Espera de pé enquanto ele lê, segurando a lamparina mais perto do papel sem ele pedir; à pergunta, responde de uma vez, baixa e lenta, sem baixar os olhos: gosta; não é a Ingrid, que quer mandar nele; ela quer que ele mande nela; lembra que na noite do corredor a Ingrid o levou e ela ficou com a lamparina na mão; na casa só a rainha manda nela, e ela quer ser dele, mandada por ele, quando e onde ele quiser; tira a touca, solta os grampos do coque, o cabelo grisalho desce, e diz que é só ele mandar",
+      "uses_knowledge": [
+        "K0473",
+        "K1535"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "disse a ele o que quer, sem touca e de cabelo solto; espera a ordem",
+        "intentions": [
+          "ser dele, mandada por ele, quando e onde ele quiser",
+          "que as criadas não a vejam fraca"
+        ]
+      }
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos aposentos dele, o Don abre na mesa o rolo da Lena e lê: no alto, o Lorde Conrad Redbat, cabeça de sangue nas terras, que nunca vem à corte e manda o ouro; embaixo, casa por casa, os votos da nobreza velha que a Cassandra juntou em volta do Gustav nos quatro anos; na margem, na letra da Lena, que se o Conrad renegar a irmã antes do conselho os votos ficam com a Redbat e não caem com ela; o Grande Sábio cruza com as listas antigas guardadas na memória dele: os votos foram pagos com o ouro das terras, que é do Conrad, e a filha dele, a Vivienne, dorme na ala do herdeiro",
+      "witnesses": [
+        "npc_berta",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Nos aposentos, o Don diz à Berta que ela lhe parece com a Lady Ingrid, pergunta se ela gosta dele e o que ela quer de verdade com ele; ela diz que gosta, que é diferente da Ingrid: a Ingrid quer mandar nele e ela quer que ele mande nela; lembra a noite do corredor da ala da rainha em que a Ingrid o levou e ela ficou com a lamparina; diz que na casa só a rainha manda nela, e que quer ser dele, mandada por ele, quando ele quiser e onde ele quiser; tira a touca, solta o coque e espera a ordem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_berta"
+    ],
+    "situation": "Nos aposentos do Don na Ala do Herdeiro, de noite, porta fechada: o rolo da Lena lido e aberto na mesa ao lado da lamparina; a Berta sem a touca, de cabelo solto, esperando a ordem dele; a Mila no corredor; a harpa da Cordelia ficou na sala"
+  },
+  "menu": {
+    "options": [
+      "— Então tire o resto, Berta. Devagar, que eu quero ver.",
+      "Ditar à Berta um recado para a rainha, ainda esta noite: que a carta ao Lorde Conrad diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não.",
+      "Chamar a Mila do corredor para dentro e mandar nas duas.",
+      "Mandar chamar a Vivienne e perguntar a ela, filha do Conrad, na frente da Berta, para que lado o pai vai.",
+      "Ir de Movimento Espacial ao Palacete Redbat esta noite e tirar do cofre o livro original de contas antes que alguém da Redbat mexa nele."
+    ],
+    "free": "6. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho e sentença da Consorte Cassandra (dia 16, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nDo outro lado da porta, os passos descalços da Mila vão até o fim do corredor e voltam, uma vez só, e param. Na lareira dos aposentos, alguém deixou duas achas de pinho prontas, e o fogo baixo estala.\n\nO príncipe tira o rolo do cinto e desamarra a fita na mesa. A Berta não espera ordem: chega a lamparina mais perto, de modo que a luz caia inteira no papel e não nos olhos dele, e fica ali segurando, quieta.\n\nA letra da Lena é miúda e reta, sem um borrão. No alto da folha, sozinho e sublinhado duas vezes: *Lorde Conrad Redbat, irmão mais velho. Cabeça de sangue. Nas terras. Nunca vem à corte. Manda o ouro.* Embaixo, em coluna, casa por casa, os votos da nobreza velha que a Consorte juntou em volta do Gustav nos quatro anos em que o herdeiro andou pela guilda, cada um com uma soma ao lado. Na margem, em letra mais apertada, uma nota que ela escreveu depois:\n\n*Se o Conrad renegar a irmã antes do conselho, os votos ficam com a Redbat e não caem com ela. Se ele responder junto, caem todos. Primo: é ele que decide de que lado da cova a casa fica, não ela.*\n\n🧠 Análise concluída: os votos da coluna foram pagos com o ouro das terras, que é do Conrad. A filha dele, a Vivienne, dorme nesta ala.\n\nEle enrola o papel de novo e deixa o rolo na mesa, ao lado da lamparina. A Berta não se mexeu.\n\n— Você me parece semelhante à Lady Ingrid.\n\nA boca fina da governanta aperta, por hábito, e depois afrouxa. A cor que tinha descido do pescoço volta a subir, devagar, até as maçãs largas.\n\n— Você gosta de mim, não gosta? Me diga o que você quer de verdade comigo.\n\nEla não abaixa os olhos. Os olhos cinza-claros ficam nele, sem piscar, como ficam nas criadas quando ela manda. Só que agora é ela quem espera.\n\n— Gosto, Alteza. — Sem uma palavra a mais. Depois mais baixo, mais lento: — Mas não sou a Ingrid.\n\nEla respira, e a lã do uniforme estica no peito. Por baixo do pano escuro, os mamilos já marcam a lã, duros, desde que ele começou a falar com ela.\n\n— A Ingrid quer mandar no senhor. Eu vi. — Uma pausa curta. — Na noite do corredor, na ala da rainha, ela saiu da segunda porta descalça e disse que levava o senhor. E levou. Eu fiquei com a lamparina na mão.\n\nEla levanta a lamparina um dedo, como quem mostra a mesma, e põe na mesa.\n\n— Nesta casa, só a rainha manda em mim. Eu mando em todo o resto. — A voz de governanta quase volta e some de novo no meio da frase. — Eu não quero mandar no senhor. Quero que o senhor mande em mim. Quero ser sua. Do jeito que o senhor quiser, na hora que o senhor quiser, onde o senhor quiser.\n\nEla leva as duas mãos à cabeça. Os braços sobem, a lã do corpete repuxa em todos os botões, e ela tira a touca branca e a deixa cair na mesa, em cima do rolo da Lena. Depois os grampos, um por um, batendo na madeira. O coque se desfaz, e o cabelo castanho-escuro, com os fios grisalhos que a touca escondia, desce pesado até o meio das costas.\n\nSem a touca, o rosto severo fica outro. Mais novo e mais nu.\n\n🧠 Confirmado: sem mentira. Batimento alto, mãos firmes.\n\nEla deixa as mãos caírem junto da saia, abertas, e fica de pé diante dele, com o cabelo solto e a gola aberta.\n\n— É só o senhor mandar, Alteza.\n\n1. — Então tire o resto, Berta. Devagar, que eu quero ver.\n2. Ditar à Berta um recado para a rainha, ainda esta noite: que a carta ao Lorde Conrad diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não.\n3. Chamar a Mila do corredor para dentro e mandar nas duas.\n4. Mandar chamar a Vivienne e perguntar a ela, filha do Conrad, na frente da Berta, para que lado o pai vai.\n5. Ir de Movimento Espacial ao Palacete Redbat esta noite e tirar do cofre o livro original de contas antes que alguém da Redbat mexa nele.\n6. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 239,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1305,
+    "label": "K450 Primavera 14, 21:45"
+  },
+  "assigned": {
+    "events": [
+      "E000408",
+      "E000409"
+    ],
+    "knowledge": [
+      "K1537",
+      "K1538",
+      "K1539",
+      "K1540",
+      "K1541",
+      "K1542",
+      "K1543",
+      "K1544"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T21:17:44+00:00",
+  "seal": "e35e625af782d8fa48bcbf9192b7a3171bf39a6f1e7a6937f414049c77eaf618"
+}

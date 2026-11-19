@@ -1,0 +1,213 @@
+{
+  "turn": "T000248",
+  "session": "S0006",
+  "base_revision": 241,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1350
+  },
+  "player_input": "Opção 4: Mandar o clone vigiar, sem ser visto, a gaveta do sinete do rei até o conselho do dia 16. — Mandar o clone vigiar, sem ser visto, a gaveta do sinete do rei até o conselho do dia 16. Deixar ela seguir do jeito dela até cansar, e só então terminar, onde ela gosta, que é dentro da boca. Depois perguntar se foi bom e especial pra ela, porque para o Don foi.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don manda o clone vigiar sem ser visto a gaveta do sinete do rei até o conselho do dia 16; deixa a Berta seguir do jeito dela até cansar e só então termina, na boca dela, onde ela gosta; depois pergunta se foi bom e especial para ela, porque para ele foi"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O Grande Sábio recebe a ordem e o clone sai sem ser visto para o gabinete do rei; a Berta segue no ritmo dela até a quarta vez e cansar, desce e o recebe na boca; à pergunta, responde de uma vez que foi, e por quê",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Recebe em pensamento a ordem do Don de mandar o clone vigiar, sem ser visto, a gaveta do sinete do rei até o conselho do dia 16; responde Entendido e manda o clone, que sai da ala sem ninguém ver",
+      "uses_knowledge": [
+        "K1465"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Segue no ritmo dela até a quarta vez e as coxas tremerem de cansaço; quando sente que ele está perto, sai de cima dele por conta dela, desce pela cama, diz baixo que é ali que gosta e o recebe na boca até o fim, de olhos nele; à pergunta dele, deita no peito dele e responde de uma vez: que foi bom e especial, que ninguém nunca mandou ela tomar nada para si, que ele mandou, e que é a primeira noite em que ela não dobrou nada",
+      "uses_knowledge": [
+        "K1559"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "foi a noite dela, mandada por ele; deitada no peito dele, a camisa dele ainda no chão",
+        "intentions": [
+          "fazer o que ele mandar, na cama dele",
+          "que as criadas não a vejam fraca"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0048",
+        "day": 162015,
+        "description": "O clone do Don termina a vigia da gaveta do sinete do rei no conselho, quando o rei abre a gaveta diante das casas",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "pc_don"
+          ],
+          "importance": 5
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].bond",
+      "value": 2,
+      "reason": "sobe: a noite na cama dele, mandada a tomar para si, e a pergunta dele depois"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].romance",
+      "value": true,
+      "reason": "a noite na cama dele"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000248",
+        "change": 1,
+        "from": 1,
+        "to": 2,
+        "why": "sobe: ele a mandou tomar para si, na cama dele, e depois perguntou se foi bom e especial para ela"
+      },
+      "reason": "revisão do vínculo na cena"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Pela ordem do Don, o clone dele sai da Ala do Herdeiro sem ser visto e fica de vigia, escondido, junto da gaveta trancada do sinete do rei, no gabinete do rei no Palácio de Prata, até o conselho do dia 16",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "Na cama do Don, a Berta segue do jeito dela até cansar e goza a quarta vez; quando ele está perto, ela mesma desce, diz que é ali que gosta e o recebe na boca, até o fim; depois ele pergunta se foi bom e especial para ela, porque para ele foi; ela diz que foi, que ninguém nunca mandou ela tomar nada para si, e que ele mandou, e que foi a primeira noite em que ela não dobrou nada",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Durma aqui esta noite, Berta. A rainha disse que você volta quando eu mandar.",
+      "Mandar a Berta voltar à ala da rainha antes do amanhecer, antes que as criadas acordem.",
+      "Chamar a Mila do corredor para arrumar o quarto e dizer o que a rainha respondeu ao recado.",
+      "Perguntar à Berta, deitada no peito dele, o que a rainha vai fazer com a carta ao Lorde Conrad."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "nudez",
+    "intimidade",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, tarde da noite · 📅 Conselho e sentença da Consorte Cassandra (dia 16, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nUma brasa estala na lareira e se parte em duas. O resto do quarto é o som da respiração dela, ainda curta, no pescoço dele.\n\n*Grande Sábio. O clone vigia a gaveta do sinete do rei, sem ser visto, até o conselho.*\n\n🧠 Entendido.\n\nEm algum lugar da ala, uma sombra que ninguém vê passa pela janela da galeria e some na direção do gabinete do rei.\n\nA Berta não ouviu nada. Ela levanta o tronco, as mãos de novo no peito dele, e olha para baixo, para onde os dois ainda estão unidos. Mexe o quadril uma vez, como quem testa, e solta o ar.\n\n— Ainda não cansei, Alteza.\n\nEle não manda nada. Deixa.\n\nEla recomeça mais lenta. Não procura mais: já sabe. Roda o quadril em círculos largos, demorados, e cada volta termina com ela apertando em volta dele e parando um instante, de olhos fechados, antes da próxima. Os seios pesados acompanham, e ela pega a mão dele e põe de volta neles, como se fosse o lugar das mãos dele.\n\n— Assim, sem pressa… — Baixo, quase pensando alto. — Eu quero sentir cada… cada uma…\n\nO suor desce pela espinha dela e brilha na luz da brasa. O cabelo grisalho gruda nas costas. A quarta vem sem pressa, subindo de longe, e quando chega ela não grita: geme comprido, a testa encostada na dele, as coxas tremendo dos lados do corpo dele até não aguentarem mais.\n\n— Agora… — Ofegante. — Agora eu cansei.\n\nMas não para de se mexer de todo. Sente o corpo dele mudar debaixo dela, a respiração dele mudar, e abre os olhos.\n\nSai de cima dele por conta própria. Escorrega pelo corpo dele na cama, os seios arrastando pelo peito e pelo ventre dele, até ficar ajoelhada entre as pernas dele, o cabelo solto caindo para a frente. Afasta o cabelo com uma mão, por trás da orelha, e olha para cima.\n\n— Aqui. — A voz baixa, sem governanta nenhuma. — É aqui que eu gosto.\n\nE o toma na boca.\n\nNão tem pressa nenhuma também nisso. A boca fina, que ela aperta o dia inteiro diante das criadas, está aberta e macia, e os olhos cinza-claros ficam nele o tempo todo, sem piscar, como ficam quando ela espera uma ordem. Uma mão firme na coxa dele, a outra segurando a base. Quando ele chega, ela não se afasta. Fecha os olhos e fica, até o fim, até ele parar, e só então solta, e engole.\n\nFica um instante ali, ajoelhada, a respiração voltando. Limpa o canto da boca com o polegar.\n\nDepois sobe de novo pela cama e deita de lado no peito dele, o rosto no ombro, o seio pesado esparramado entre os dois, uma perna por cima da dele. A camisa dele continua amarrotada no chão.\n\n— Foi bom para você, Berta? Especial? — A voz dele é baixa. — Porque para mim foi.\n\nEla não responde logo. Os dedos dela andam pelo peito dele, para lá e para cá, como se contassem alguma coisa.\n\n— Foi. — Sem uma palavra a mais. E depois, mais baixo: — Ninguém nunca mandou eu tomar nada para mim, Alteza. Nem a rainha. A rainha manda eu cuidar.\n\nEla levanta a cabeça um pouco e olha para a cadeira, onde a roupa dela está dobrada em pilha, e depois para o chão, onde está a camisa dele.\n\n— O senhor mandou. — A boca fina quase sorri. — E é a primeira noite da minha vida em que eu não dobrei nada.\n\nEncosta de novo a cabeça no ombro dele. Não pede nada. Os olhos dela ficam abertos, olhando o dossel, e a mão para no peito dele, espalmada, ali onde o coração bate.\n\n🤝 Berta: afinidade → confiança\n\n1. — Durma aqui esta noite, Berta. A rainha disse que você volta quando eu mandar.\n2. Mandar a Berta voltar à ala da rainha antes do amanhecer, antes que as criadas acordem.\n3. Chamar a Mila do corredor para arrumar o quarto e dizer o que a rainha respondeu ao recado.\n4. Perguntar à Berta, deitada no peito dele, o que a rainha vai fazer com a carta ao Lorde Conrad.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "sickness": "cena íntima fechada nos aposentos do herdeiro; ninguém que carrega a febre (Dora, Roland, a hortelã da estrada) está aqui"
+  },
+  "world_tick": {
+    "from_day": 162013,
+    "to_day": 162013,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 242,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1380,
+    "label": "K450 Primavera 14, 23:00"
+  },
+  "assigned": {
+    "events": [
+      "E000414",
+      "E000415"
+    ],
+    "knowledge": [
+      "K1560",
+      "K1561",
+      "K1562",
+      "K1563",
+      "K1564",
+      "K1565",
+      "K1566"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T23:37:52+00:00",
+  "seal": "7b7cfe1fbc29d539c27be498d5bd5c9835092b3179bf3e54453bb51a440f1c1e"
+}

@@ -1,0 +1,274 @@
+{
+  "turn": "T000244",
+  "session": "S0006",
+  "base_revision": 237,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1240
+  },
+  "player_input": "Deixar Cordelia tocar e ver atentamente e elogiar a melhores partes dela, sendo gentil e flertivo. Depois pedir licença porque tenho que resolver coisas com Berta.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don deixa a Cordelia tocar, olha atento e elogia o melhor dela, gentil e flertando; depois pede licença porque tem o que resolver com a Berta e vai com ela para os aposentos"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a Cordelia toca a música que toca sozinha, ele a elogia, ela deixa a harpa na sala dele para voltar por ela e sai; a Berta entra com ele nos aposentos; a Mila fica no corredor",
+  "npc_decisions": [
+    {
+      "npc": "npc_cordelia_purplebull",
+      "decision": "Toca a música que toca quando está sozinha, sem o ensaio, de olhos nele; com o elogio, as mãos erram uma corda e ela ri de verdade, rápido e baixo; quando ele pede licença, obedece sem amuo e deixa a harpa de pé ao lado da poltrona dele, dizendo que ela fica ali para ter por que voltar, e sai sem olhar para a Berta",
+      "uses_knowledge": [
+        "K1439"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "checked": true,
+      "agent_state": {
+        "mood": "tocou para ele a música dela e ele olhou de verdade; deixou a harpa na sala dele",
+        "intentions": [
+          "voltar à Ala do Herdeiro pela harpa, outra noite, por vontade dela",
+          "não contar à mãe o que foi a noite"
+        ]
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Segura a lamparina durante a música sem tirar os olhos dele; quando ele pede licença à Cordelia, já está na porta dos aposentos; lá dentro, põe a lamparina na mesa, abre mais um botão da gola sem ele pedir e diz, baixa e lenta, que a rainha não perguntou que leitura e que ela também não pergunta; fica de pé perto dele, esperando a ordem",
+      "uses_knowledge": [
+        "K1139"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "está nos aposentos dele, a sós, de gola aberta, esperando a ordem",
+        "intentions": [
+          "fazer o que ele mandar nos aposentos dele"
+        ]
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica encostada na porta do quarto durante a música, olhando ele e não a harpa; quando ele entra nos aposentos com a Berta, abre a porta para os dois, solta o segundo botão do vestido de casa olhando para ele e diz baixo que fica no corredor, e que se ele chamar ela entra",
+      "uses_knowledge": [
+        "K1340"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ele entrou com a Berta; ela ficou no corredor, de gola aberta, esperando ser chamada",
+        "intentions": [
+          "esperar no corredor até ele chamar",
+          "a porta do quarto trancada outra noite, com ele dentro"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000244",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "nas celas, ele a interrogou com o urso de barro e saiu sem prometer nada; ela continua querendo o herdeiro morto e vai ao conselho do dia 16 condenada"
+      },
+      "reason": "revisão de atitude ao fechar a cena do contato"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cassandra_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "não sabe que ele a ouviu nem que levou a página; segue o herdeiro que passou à frente do filho dela"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_konrad.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "nas celas, vivo e calado, como o herdeiro o entregou: nem mais medo nem menos"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_marta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o herdeiro ouviu a tropeira e não a pôs em perigo; nada novo desde então"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "ele pediu para ficar sozinho com uma coisa grande e ela esperou; nada a fez mudar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "o filho trouxe a prova primeiro a ele, como prometeu; o medo de um filho mais forte que o trono continua o mesmo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ulf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000236",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "não lembra de nada além da prata contada"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala da Ala do Herdeiro, a Cordelia Purplebull toca para o Don a música que toca quando está sozinha; ele olha atento e elogia, gentil e flertando, as mãos dela nas cordas, os olhos castanho-mel, a boca, as sardas dos ombros e a música; ela perde o ensaio, ri de verdade e, quando ele pede licença porque tem o que resolver com a Berta, diz que deixa a harpa ali, na sala dele, para ter por que voltar, e sai",
+      "witnesses": [
+        "npc_berta",
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "location": "loc_ala_herdeiro",
+      "fulfills": "SCH0043",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "O Don leva a Berta para os aposentos dele; lá dentro, ela põe a lamparina na mesa, abre mais um botão da gola sem ele pedir e diz que a rainha não perguntou que leitura, e que ela também não pergunta: espera a ordem dele; a Mila fica no corredor, com a gola aberta, e diz baixo que está ali se ele chamar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "— Tranque a porta, Berta, e venha até aqui.",
+      "Abrir na mesa o rolo da Lena e ler com a Berta, casa por casa, os votos que pendem do Lorde Conrad Redbat antes do conselho.",
+      "Chamar a Mila do corredor para dentro e trancar a porta com as duas.",
+      "Ir de Movimento Espacial ao Palacete Redbat esta noite e tirar do cofre o livro original de contas antes que alguém da Redbat mexa nele."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 14 da primavera de K450, noite · 📅 Conselho e sentença da Consorte Cassandra (dia 16, manhã) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nAs velas da sala já baixaram um dedo desde que ela chegou. Lá fora, no pátio da ala, um guarda troca de posto e as botas soam duas vezes nas lajes, e depois só o pinho estalando na lareira.\n\nO príncipe se senta na poltrona, ao lado da harpa, e não diz nada além de um gesto curto da mão: toque.\n\nA Cordelia senta na banqueta de lado, puxa a saia cor de pêssego para não prender nos pedais e encosta o arco de madeira clara no ombro. Não começa pela peça de corte que todo salão de Ars conhece. Começa por uma coisa lenta, de notas soltas, que volta sempre ao mesmo lugar e não parece escrita para ninguém ouvir. Na terceira volta os ombros dela descem, e o sorriso ensaiado sai do rosto sem ela perceber.\n\nEle fica olhando. Não o decote: as mãos. Os dedos são curtos e brancos, de unhas rentes por causa das cordas, e se mexem com uma certeza que o resto dela não tem. A luz pega o antebraço quando ela estica até as cordas graves, e pega também as sardas cor de mel espalhadas nos ombros, que o vestido deixa de fora e que nenhum pó de corte cobriu.\n\nAtrás da poltrona, a Berta segura a lamparina parada, sem tirar os olhos dele. Na porta do quarto, a Mila também não olha para a harpa.\n\nA música acaba no meio de uma volta, como se ela tivesse esquecido de terminar. A Cordelia deixa as mãos nas cordas, abafando o som, e espera.\n\n— As suas mãos. — A voz dele é baixa, sem pressa. — Na corte ninguém olha para elas, porque todo mundo está ocupado olhando o vestido que mandaram você usar. Erro deles. São a coisa mais bonita que entrou nesta ala esta semana.\n\nOs dedos dela escorregam e uma corda solta um som torto. Ela leva a mão à boca.\n\n🧠 Informe: batimento dela de 88 para 126 ao primeiro elogio. Sem ensaio na reação.\n\n— E os olhos. — Ele inclina um pouco a cabeça, olhando. — Quando você toca, eles param de procurar o que eu quero e ficam no que você quer. Cor de mel. Combinam com as sardas dos ombros, que ninguém mandou pintar.\n\nEla ri. Não o riso da hora certa: um riso curto, rápido e baixo, que escapa antes de ela segurar.\n\n— Ninguém nunca… — Para. Recomeça mais baixo. — Ninguém nunca falou das sardas, Alteza. Minha mãe manda cobrir.\n\n— Sua mãe está errada. — Os olhos dele descem até a boca pequena e cheia dela e ficam ali um instante a mais. — A boca eu deixo para outra noite. Essa merece mais tempo que eu tenho hoje.\n\nA cor sobe pelo pescoço dela até as orelhas. Os cachos presos de um lado só balançam quando ela abaixa a cabeça e levanta de novo, sem conseguir decidir.\n\nO príncipe se levanta.\n\n— Eu tenho uma coisa para resolver com a Berta esta noite, Cordelia. Me desculpe. E não saia daqui achando que foi pouco, porque não foi.\n\nEla se levanta também, as mãos juntas na frente da saia. Não faz o amuo de corte. Olha para a harpa, depois para ele.\n\n— Então ela fica. — A voz rápida e baixa, sem ensaio nenhum. — A harpa. Aqui, do lado da poltrona do senhor. Assim eu tenho por que voltar.\n\nFaz a reverência, mais funda do que precisa, e sai sem olhar para a Berta. Os passos dela somem no corredor, depressa, quase correndo no fim.\n\n---\n\nQuando ele se vira, a Berta já está na porta dos aposentos, com a lamparina.\n\nA Mila desencosta do batente e abre a porta para os dois. Os dedos dela vão ao segundo botão do vestido de casa e o soltam devagar, olhando para ele e não para a governanta.\n\n— Eu fico no corredor, Alteza. — Meio tom abaixo, demorando nas palavras. — Se o senhor chamar, eu entro.\n\nA porta fecha atrás deles.\n\nOs aposentos cheiram a linho lavado e à cera que a Mila passou de manhã. A Berta põe a lamparina na mesa, ao lado do rolo de papel da Lena, e a luz sobe por ela de baixo para cima: o uniforme escuro da casa Bluewolf, fechado até o pescoço como sempre, menos ali onde a gola já estava aberta desde a sala azul. A lã do corpete puxa em cada botão do peito quando ela respira, e a respiração não está calma. Ela leva a mão à gola e abre mais um botão, sem que ele tenha dito nada, e deixa a mão cair.\n\n— A rainha não perguntou que leitura, Alteza. — A voz de governanta não está ali. Sobra uma voz baixa e lenta, que ela mesma parece estranhar. — Eu também não pergunto.\n\nOs olhos cinza-claros sobem até os dele e ficam. Ela não se senta, não se mexe para a porta. Fica de pé, perto dele, as mãos abertas junto da saia, esperando a ordem.\n\n1. — Tranque a porta, Berta, e venha até aqui.\n2. Abrir na mesa o rolo da Lena e ler com a Berta, casa por casa, os votos que pendem do Lorde Conrad Redbat antes do conselho.\n3. Chamar a Mila do corredor para dentro e trancar a porta com as duas.\n4. Ir de Movimento Espacial ao Palacete Redbat esta noite e tirar do cofre o livro original de contas antes que alguém da Redbat mexa nele.\n5. Outra ação (descreva)",
+  "revision_after": 238,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1280,
+    "label": "K450 Primavera 14, 21:20"
+  },
+  "assigned": {
+    "events": [
+      "E000406",
+      "E000407"
+    ],
+    "knowledge": [
+      "K1526",
+      "K1527",
+      "K1528",
+      "K1529",
+      "K1530",
+      "K1531",
+      "K1532",
+      "K1533",
+      "K1534",
+      "K1535",
+      "K1536"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T21:08:26+00:00",
+  "seal": "5d4dc73c33cf9047860bd0147f72121cfb4db8b07b35e5e39424e08bfe57f5ad"
+}

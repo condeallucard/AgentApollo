@@ -1,0 +1,61 @@
+{
+  "holder": "_region_loc_continente_central",
+  "kind": "region",
+  "items": [
+    {
+      "belief": "Acima dos picos do vale do olival nasceu um segundo sol verde e negro, e o King Dragon caiu do céu em pedaços; quem o matou estava sozinho no ar",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0016",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1607",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "O herdeiro apareceu do nada no gabinete do mestre da filial de Ars, na manhã do dia 12, com um chifre de dragão maior que a mesa: o King Dragon do sul, que ele foi caçar na véspera",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0017",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1608",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "O herdeiro voltou do sul em um dia com um dragão inteiro, o King Dragon de Kikka, e o rei pagou a ele um milhão de cobres no pátio das paradas, na frente do palácio; a cabeça vai para cima da porta do salão do trono",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "rumor",
+      "via": "R0018",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1609",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    }
+  ]
+}

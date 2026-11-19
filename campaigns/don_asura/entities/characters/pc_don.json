@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 5455,
+      "current": 6000,
       "max": 6000,
       "category": "calamidade"
     },
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000237"
+        "last_relevant_turn": "T000252"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -655,7 +655,7 @@
   "money": {
     "copper": 3912000
   },
-  "location": "loc_ala_herdeiro",
+  "location": "loc_palacio_de_prata",
   "conditions": [],
   "injuries": [],
   "titles": [

@@ -1,0 +1,70 @@
+{
+  "turn": "T000249",
+  "session": "S0006",
+  "base_revision": 242,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162013,
+    "minute": 1380
+  },
+  "player_input": "OOC: OOC: o Dev fechou o DON-20261118-05 (leva 192). Na don_asura, marcar o thread_dragao com against_pc da Consorte Cassandra, que mandou o dragão matar o herdeiro.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: OOC: o Dev fechou o DON-20261118-05 (leva 192). Na don_asura, marcar o thread_dragao com against_pc da Consorte Cassandra, que mandou o dragão matar o herdeiro."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: OOC: o Dev fechou o DON-20261118-05 (leva 192). Na don_asura, marcar o thread_dragao com against_pc da Consorte Cassandra, que mandou o dragão matar o herdeiro.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_dragao].against_pc",
+      "value": [
+        "npc_cassandra_redbat"
+      ],
+      "reason": "a Consorte mandou o dragão matar o herdeiro"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 243,
+  "clock_after": {
+    "absolute_day": 162013,
+    "minute": 1380,
+    "label": "K450 Primavera 14, 23:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-18T23:38:38+00:00",
+  "seal": "0f5f4c0dc7b64cd184ed6d2279716d44f0c1c123f582ea3b4846461d093b23af"
+}

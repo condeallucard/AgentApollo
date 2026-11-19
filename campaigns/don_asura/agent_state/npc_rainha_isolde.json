@@ -16,26 +16,30 @@
   ],
   "plan": null,
   "intentions": [
-    "escrever ao Lorde Conrad Redbat amanhã cedo, antes do conselho",
-    "as casas Bluewolf inteiras no pátio"
+    "a resposta do Lorde Conrad"
   ],
-  "mood": "a Cassandra cai depois de amanhã pela mão do filho; agora é o Lorde Conrad e os votos",
+  "mood": "os Bluewolf inteiros no pátio, vendo a Cassandra cair",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
     "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
   },
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "static_decisions": 0,
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000242",
-    "decision": "Ouve que a mão no pátio vai ser do filho e não pisca; diz que então as casas Bluewolf estarão no pátio, inteiras, e que amanhã cedo ela escreve ao Lorde Conrad Redbat antes do conselho, para a Redbat escolher de que lado da cova fica; ao pedido da Berta, diz que leve, e que ela volta quando ele mandar",
+    "turn": "T000252",
+    "decision": "Desce à galeria do pátio e põe a guarda Bluewolf inteira em fila debaixo da chuva, como disse que faria; fica de pé na frente deles, sem capa",
     "uses_knowledge": [
-      "K1279"
+      "K1595"
     ]
   },
-  "last_appearance_turn": "T000242"
+  "last_appearance_turn": "T000252",
+  "review": {
+    "why": "fica: a carta ao Conrad foi; espera a resposta e a execução",
+    "day": 162015,
+    "turn": "T000251"
+  }
 }

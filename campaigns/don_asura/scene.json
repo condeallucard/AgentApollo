@@ -1,24 +1,38 @@
 {
-  "location": "loc_ala_herdeiro",
-  "time_label": "noite do dia 14",
+  "location": "loc_palacio_de_prata",
+  "time_label": "manhã do dia 16",
   "present": [
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_berta",
-    "npc_cordelia_purplebull",
-    "npc_mila"
+    "npc_rainha_isolde",
+    "npc_rei_aldric",
+    "npc_cassandra_redbat",
+    "npc_gustav",
+    "npc_lorde_bruno",
+    "npc_darius_purplebull",
+    "npc_lena_bluewolf",
+    "npc_erik_bluewolf"
   ],
-  "situation": "Na sala da Ala do Herdeiro, de noite: a Cordelia de pé ao lado da harpa, esperando ele deixar ela tocar; a Berta com a lamparina, emprestada pela rainha para a leitura nos aposentos dele; a Mila na porta do quarto, que segue encostada; a lista da Lena na mão do Don; a Consorte nas celas sob a guarda dele; a Ingrid vem amanhã à noite",
+  "situation": "Na sala do conselho do Palácio de Prata, manhã do dia 16: as provas do dragão na mesa, tiradas da gaveta do sinete; a Consorte entre dois guardas, condenada à morte por traição, hoje, no pátio das paradas; o Gustav confinado, sem a espada; o rei disse que a mão é do herdeiro e espera; as casas olhando",
   "recent": [
-    "O urso de barro faz a base do Ali e shadow boxing, cômico, se achando campeão; o Don diz à Consorte que, diferente dela, não sente prazer nisso: ou ela diz quem mais sabia do dragão, ou o campeão continua; se continuar, é só dor, sem perda de vida e sem matar",
-    "O Don diz à Consorte que ela não sabia com quem mexia, que cavou a própria cova e levou o Gustav junto, que vai morrer por causa de si mesma e o filho pode ir para longe da Coroa. Se ela calar, ele sai e dá ordem à guarda; se ela falar ou suplicar, a cena para nela",
-    "Na cela, o Don diz à Consorte que o Gustav não se envolveu só nisso: a carta comprada ao Templo com o dinheiro dela, o padre Otto tirado de Ars e a mentira ao rei sobre a carroça, as três ameaças ao herdeiro diante de outros; que quem decide é o rei e ele não promete nada, porque o Gustav também o queria morto ou exilado e herdou isso dela. Desfaz o urso, dá a ordem à guarda e sobe à ala da rainha com a notícia",
-    "O Don responde à rainha que a Consorte está viva até depois de amanhã, que o rei dá a sentença no conselho e que a mão no pátio vai ser dele; diz que vai para a ala e pede a Berta emprestada esta noite para ajudá-lo com uma leitura nos aposentos dele, e que depois ela volta",
-    "Revisão do fechamento da sessão S0005: vínculos e fama da sessão, reflexões de quem teve papel, pente fino dos que souberam e os ganchos dos fios"
+    "O Don manda o clone, pelo Grande Sábio, buscar o livro original de contas da Redbat antes que mexam nele; manda a Berta se deitar na cama dele e dá a ordem de que ela tome a iniciativa: que fique satisfeita, e várias vezes",
+    "O Don manda o clone vigiar sem ser visto a gaveta do sinete do rei até o conselho do dia 16; deixa a Berta seguir do jeito dela até cansar e só então termina, na boca dela, onde ela gosta; depois pergunta se foi bom e especial para ela, porque para ele foi",
+    "O Don deixa a Berta escolher onde dormir; o dia 15 passa em montagem até o conselho do dia 16, de manhã, onde o rei abre a gaveta diante das casas e diz a sentença da Consorte",
+    "Pente fino do mundo na virada para o dia 16: quem soube do conselho e da noite, e as intenções velhas da Clara e do Erik",
+    "O Don rebate a Consorte diante das casas, respeitando o rei: do dragão é verdade, mas ela usa isso para lavar o Gustav do resto; depois desce com ela ao pátio das paradas para ser a mão"
   ],
-  "last_image": "Revisão do fechamento da sessão S0005: vínculos, fama, reflexões, pente fino e os ganchos dos fios (sem cena).",
-  "pending_menu": null,
+  "last_image": "Espera, no meio das lajes molhadas. Lá em cima, ninguém fala. Só se ouve a chuva nos ralos.",
+  "pending_menu": {
+    "options": [
+      "Uma estocada só com a espada longa, na garganta, como ela pediu.",
+      "Um golpe de mão nua do Deus-Norte no peito, que para o coração sem sangue e sem marca no rosto.",
+      "Queimá-la nas Chamas Negras diante das casas, até não sobrar nada para a Redbat enterrar.",
+      "Dizer a ela, antes do golpe, que o Gustav vive ou não pelo que o rei decidir, e não pelo que ela disse."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "served_turn": "T000252"
+  },
   "pending_question": null,
-  "updated_turn": "T000243"
+  "updated_turn": "T000252"
 }

@@ -22,10 +22,10 @@
   ],
   "plan": null,
   "intentions": [
-    "escolher a música para o Don esta noite e ficar enquanto ele ouve",
+    "voltar à Ala do Herdeiro pela harpa, outra noite, por vontade dela",
     "não contar à mãe o que foi a noite"
   ],
-  "mood": "esperou uma hora com a harpa; ele chegou com a governanta da rainha; ela quer tocar e ficar",
+  "mood": "tocou para ele a música dela e ele olhou de verdade; deixou a harpa na sala dele",
   "trajectory": {
     "procura": "o Don, por ordem do pai: aparecer onde ele está, sorrir, se oferecer",
     "evita": "decepcionar o pai",
@@ -33,14 +33,14 @@
   },
   "wants_checked": 162013,
   "last_decision": {
-    "turn": "T000242",
-    "decision": "Na sala da ala, com a harpa de pé ao lado da poltrona, levanta quando ele entra e chega mais perto do que a etiqueta deixa; diz que veio por vontade dela, não do pai, que ninguém compra o herdeiro, e que veio escolher a música para ele e ficar enquanto ele ouve, se ele deixar; os dedos tremem nas cordas, e os olhos castanho-mel ficam nele, sem o sorriso ensaiado, descendo até a boca dele e voltando",
+    "turn": "T000244",
+    "decision": "Toca a música que toca quando está sozinha, sem o ensaio, de olhos nele; com o elogio, as mãos erram uma corda e ela ri de verdade, rápido e baixo; quando ele pede licença, obedece sem amuo e deixa a harpa de pé ao lado da poltrona dele, dizendo que ela fica ali para ter por que voltar, e sai sem olhar para a Berta",
     "uses_knowledge": [
       "K1439"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000242",
+  "last_appearance_turn": "T000244",
   "next_initiative": {
     "day": 162015
   },

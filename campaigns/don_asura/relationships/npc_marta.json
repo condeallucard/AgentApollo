@@ -33,6 +33,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "o herdeiro ouviu a tropeira e não a pôs em perigo; nada novo desde então"
+        },
+        {
+          "turn": "T000236",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o herdeiro ouviu a tropeira e não a pôs em perigo; nada novo desde então"
         }
       ]
     }

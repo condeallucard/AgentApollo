@@ -272,6 +272,98 @@
         "day": 162013,
         "turn": "T000217"
       }
+    },
+    {
+      "belief": "O Príncipe Gustav, confinado na ala dele, mandou ao rei uma carta aberta pedindo para ser ouvido diante das casas da corte, e não a portas fechadas",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric"
+      ],
+      "source": "rumor",
+      "via": "R0019",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1611",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "O herdeiro aceitou o sinete da Mão Direita sem pedir nada, contou às casas que derrubou o King Dragon de Kikka com duas lanças de relâmpago e disse que quem quiser escama de dragão compra do rei; o Purplebull já pediu o primeiro lugar da fila",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0020",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1613",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "No Salão das Camélias, a Solange não aluga mais a sala de cima a ninguém: guarda-a pronta para o príncipe herdeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0021",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1618",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Um sino sem torre tocou três vezes sobre Ars de manhã, e uma coluna de luz azul subiu do Palácio de Prata: dizem que o herdeiro abriu asas de luz no conselho quando o primo Bluewolf jurou a espada a ele",
+      "about": [
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0022",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1625",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "Nas celas da Coroa, de noite, a guarda ouviu a Consorte Cassandra gritar, e o herdeiro estava lá embaixo com ela, sozinho",
+      "about": [
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "source": "rumor",
+      "via": "R0023",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1631",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
     }
   ]
 }

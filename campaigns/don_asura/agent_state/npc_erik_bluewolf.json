@@ -10,30 +10,32 @@
   ],
   "plan": null,
   "intentions": [
-    "guardar a porta do gabinete enquanto o primo fala com o rei",
-    "contar à guarda Bluewolf e escrever ao pai"
+    "ficar ao lado do primo no pátio",
+    "escrever ao pai depois da execução"
   ],
-  "mood": "vermelho e sem jeito: a dama da tia vai à porta do primo amanhã, e ele prometeu calar",
+  "mood": "desceu ao pátio ao lado do primo, como cavaleiro dele",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
     "oferece": "a espada e a lealdade inteira"
   },
   "next_initiative": {
-    "day": 162015
+    "day": 162018
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000229",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000252",
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000238",
-    "decision": "Fica vermelho até as orelhas, gagueja que a porta do primo não é dele para guardar, pede desculpa por ter dito isso e promete não contar à rainha",
-    "uses_knowledge": []
+    "turn": "T000252",
+    "decision": "Quando o primo levanta, sai de trás da cadeira do pai sem ninguém mandar e desce ao pátio um passo atrás dele, mão no punho da espada, como cavaleiro jurado",
+    "uses_knowledge": [
+      "K1597"
+    ]
   },
   "review": {
-    "day": 162013,
-    "turn": "T000233",
-    "why": "soube da chancelaria e do mago: primeiro cavaleiro, quer contar à guarda e escrever ao pai; fica"
+    "day": 162015,
+    "turn": "T000251",
+    "why": "muda: o «amanhã» do T000238 passou; o plano é o conselho e o pátio"
   },
   "reflections": [
     {

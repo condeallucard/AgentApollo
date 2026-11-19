@@ -1,0 +1,469 @@
+{
+  "turn": "T000252",
+  "session": "S0006",
+  "base_revision": 245,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 480
+  },
+  "player_input": "Opção 1 do menu do T000250 (descer com a Consorte ao pátio das paradas e ser a mão, como disse ao rei). Antes, o Don diz às casas que a palavra dela não é toda a verdade e rebate, respeitando o rei e o que pode ser dito: do dragão é verdade, mas ela usa isso para lavar o Gustav do resto.",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don rebate a Consorte diante das casas, respeitando o rei: do dragão é verdade, mas ela usa isso para lavar o Gustav do resto; depois desce com ela ao pátio das paradas para ser a mão"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O Grande Sábio confirma que ela não mentiu sobre o dragão e que parou ali; o Don diz o resto às casas e deixa o Gustav ao rei; o rei toma o Gustav para depois do pátio; no pátio, com as casas na galeria e os Bluewolf inteiros, a Consorte pede o golpe na garganta e não no rosto; a mão está com o herdeiro",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confirma ao Don, em pensamento, que a Consorte não mentiu no que disse do dragão, e que ela parou ali de propósito, sem falar do resto",
+      "uses_knowledge": [
+        "K1598"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho até o fim sem interromper; diz às casas que o Gustav responde a ele, hoje, depois do pátio, e manda descer; vai à galeria do pátio e fica de pé, sem capa, na chuva",
+      "uses_knowledge": [
+        "K1600"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G5"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho mais velho disse o resto às casas e deixou o Gustav para mim",
+        "intentions": [
+          "a execução no pátio pela mão do herdeiro",
+          "ouvir o Gustav hoje, depois do pátio, e decidir o destino dele sem guerra de casas"
+        ]
+      }
+    },
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Quando o herdeiro diz o resto, o sorriso dela falha um instante e volta; não responde; no pátio, debaixo da chuva, as mãos começam a tremer e ela as esconde na saia; para no meio das lajes, olha a galeria onde está o filho e pede ao herdeiro, rouca e baixa, que seja na garganta, e não no rosto",
+      "uses_knowledge": [
+        "K1601"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o herdeiro disse o resto às casas; vai morrer no pátio; quer o rosto inteiro",
+        "intentions": [
+          "morrer com o rosto inteiro, diante do filho"
+        ]
+      }
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Quando o irmão diz a carroça e as ameaças, vira o rosto para ele pela primeira vez, pálido, e não fala; desce à galeria do pátio entre os guardas e fica ao lado do pai, olhando a mãe",
+      "uses_knowledge": [
+        "K1592"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o irmão disse o resto diante das casas; o pai o ouve depois do pátio",
+        "intentions": [
+          "achar o que dizer ao pai depois do pátio",
+          "um caminho até o trono que não passe pela gaveta do pai"
+        ]
+      }
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Quando o primo levanta, sai de trás da cadeira do pai sem ninguém mandar e desce ao pátio um passo atrás dele, mão no punho da espada, como cavaleiro jurado",
+      "uses_knowledge": [
+        "K1597"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "desceu ao pátio ao lado do primo, como cavaleiro dele",
+        "intentions": [
+          "ficar ao lado do primo no pátio",
+          "escrever ao pai depois da execução"
+        ]
+      }
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Desce à galeria do pátio e põe a guarda Bluewolf inteira em fila debaixo da chuva, como disse que faria; fica de pé na frente deles, sem capa",
+      "uses_knowledge": [
+        "K1595"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "os Bluewolf inteiros no pátio, vendo a Cassandra cair",
+        "intentions": [
+          "a resposta do Lorde Conrad"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Ouve o herdeiro dizer a carta ao Templo e não respira; na galeria, fica atrás de todos, de capuz, e não olha o pátio",
+      "uses_knowledge": [
+        "K1387"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o voto vendido está no livro; fica atrás de todos",
+        "intentions": [
+          "a casa dele do lado que ganhar"
+        ]
+      }
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Na galeria, fica na primeira fila, bem visível, ao lado da guarda Bluewolf, para as casas verem de que lado a Purplebull está",
+      "uses_knowledge": [
+        "K1380"
+      ],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "na primeira fila do pátio, do lado do herdeiro",
+        "intentions": [
+          "a filha casada com o herdeiro"
+        ]
+      }
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Na galeria, ao lado da tia, olha o Lorde Bruno atrás de todos e risca uma linha no rolo que leva sob a capa",
+      "uses_knowledge": [
+        "K1596"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o Bruno se escondeu atrás de todos; está no livro e na lista dela",
+        "intentions": [
+          "mostrar ao primo quem na nobreza velha baixou os olhos"
+        ]
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_anna.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000252",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele levou a Berta e não ela, sem desfeita; ela quer ser a primeira de novo"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_cordelia_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000252",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: ele elogiou o que ela é e não o que mandaram ela ser; deixou a harpa para voltar"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000252",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele leu a lista dela e mandou à rainha as palavras da margem"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000252",
+        "change": 0,
+        "why": "fica: segue assistindo de dentro do selo, irmão de juramento, sem nada novo entre os dois"
+      },
+      "reason": "revisão do vínculo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000252",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele mandou as palavras da carta ao Conrad e desceu ao pátio como disse"
+      },
+      "reason": "revisão de atitude"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [
+    {
+      "rumor": "R0013",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0014",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0016",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0017",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0018",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0022",
+      "fame_settled": "renome em Ars no teto (100)"
+    },
+    {
+      "rumor": "R0020",
+      "fame_settled": "renome em Ars no teto (100); no reino, o King Dragon e a Mão Direita já estão no renome (75) desde o pagamento no pátio (R0018)"
+    },
+    {
+      "rumor": "R0021",
+      "fame_settled": "fofoca de salão sobre a sala da Solange: não muda renome nem reputação"
+    },
+    {
+      "rumor": "R0023",
+      "fame_settled": "boato da guarda das celas, sem testemunha do que houve: não muda renome nem reputação"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho, o herdeiro diz ao rei, diante das casas, que do dragão a Consorte diz a verdade, ninguém mais sabia; mas que ela disse só do dragão: a carta ao Templo que chamou o inquisidor contra ele foi paga com o dinheiro dela; o padre Otto saiu de Ars numa carroça mandada pelo Gustav, e o Gustav mentiu ao rei sobre essa carroça; e o Gustav o ameaçou três vezes diante de outros; que isso não é dela para lavar, é do rei para julgar. O rei diz que o Gustav responde a ele, hoje, depois do pátio",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_erik_bluewolf",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho, o herdeiro diz ao rei, diante das casas, que do dragão a Consorte diz a verdade, ninguém mais sabia; mas que ela disse só do dragão: a carta ao Templo que chamou o inquisidor contra ele foi paga com o dinheiro dela; o padre Otto saiu de Ars numa carroça mandada pelo Gustav, e o Gustav mentiu ao rei sobre essa carroça; e o Gustav o ameaçou três vezes diante de outros; que isso não é dela para lavar, é do rei para julgar. O rei diz que o Gustav responde a ele, hoje, depois do pátio",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "No pátio das paradas, debaixo da chuva fina, com as casas na galeria e a guarda Bluewolf inteira em fila, o herdeiro desce com a Consorte entre dois guardas e o Erik Bluewolf ao lado dele, como cavaleiro jurado; a Consorte para no meio do pátio, as mãos tremendo agora, e pede ao herdeiro que seja na garganta e não no rosto",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_rainha_isolde",
+        "npc_gustav",
+        "npc_lena_bluewolf",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No pátio das paradas, debaixo da chuva fina, com as casas na galeria e a guarda Bluewolf inteira em fila, o herdeiro desce com a Consorte entre dois guardas e o Erik Bluewolf ao lado dele, como cavaleiro jurado; a Consorte para no meio do pátio, as mãos tremendo agora, e pede ao herdeiro que seja na garganta e não no rosto",
+      "importance": 8,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Uma estocada só com a espada longa, na garganta, como ela pediu.",
+      "Um golpe de mão nua do Deus-Norte no peito, que para o coração sem sangue e sem marca no rosto.",
+      "Queimá-la nas Chamas Negras diante das casas, até não sobrar nada para a Redbat enterrar.",
+      "Dizer a ela, antes do golpe, que o Gustav vive ou não pelo que o rei decidir, e não pelo que ela disse."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 3
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, sala do conselho e pátio das paradas · 🕰️ Dia 16 da primavera de K450, manhã · 📅 Execução da Consorte (agora) · Prazo dado à rainha para voltar do sul (dia 19, manhã)\n\nA chuva fina bate nas janelas altas. Na mesa do conselho, a flor branca seca continua presa entre as linhas da página, e ninguém tira os olhos dela.\n\n🧠 Confirmado: sem mentira no que ela disse do dragão. Ela parou ali de propósito.\n\nO herdeiro não se levanta logo. Põe o sinete gêmeo na mesa, ao lado do livro vermelho, e só então fica de pé.\n\n— Majestade. — A voz não sobe, e a sala inteira ouve. — Do dragão, ela diz a verdade. Ninguém mais sabia.\n\nO sorriso da Consorte não se mexe. O Lorde Bruno solta o ar, devagar, como quem acha que passou.\n\n— Mas ela não disse que o Gustav não sabia de nada. Disse do dragão.\n\nO herdeiro vira o rosto para as casas, uma cadeira de cada vez.\n\n— A carta ao Templo, que chamou um inquisidor contra mim, foi paga com o dinheiro dela. O padre Otto saiu de Ars numa carroça que o Gustav mandou, e ele mentiu a Vossa Majestade sobre essa carroça. E três vezes, diante de outros, o Gustav me ameaçou.\n\nO Lorde Bruno para de respirar. Encosta as costas na cadeira até a madeira estalar.\n\nPerto da parede, o Gustav vira o rosto para o irmão pela primeira vez desde que entrou. Está branco. Abre a boca e não diz nada.\n\n— Isso não é dela para lavar. — O herdeiro olha o pai. — É de Vossa Majestade para julgar.\n\nO sorriso da Consorte falha. É um instante só, um canto da boca que desce e não sobe na hora certa. Depois volta, pintado, mas ela já não olha o herdeiro. Olha o filho.\n\nO rei não pisca.\n\n— O Gustav responde a mim. Hoje, depois do pátio. — Ele se volta para os guardas. — Desçam.\n\n---\n\nO pátio das paradas está cinza de chuva. As lajes brilham, e a água escorre entre elas para os ralos de ferro. Na galeria de cima, as casas se juntam debaixo dos arcos. A rainha desce primeiro e põe a guarda Bluewolf inteira em fila na beira do pátio, de capa azul-escura encharcada, e fica de pé na frente deles, sem capa nenhuma. O Darius Purplebull vai para a primeira fila, bem visível, ao lado dos Bluewolf. O Lorde Bruno fica atrás de todos, de capuz, e não olha para baixo. A Lena, ao lado da tia, olha o Bruno, tira o rolo de debaixo da capa e risca alguma coisa sem pressa.\n\nO rei para no alto da escada da galeria, sem capa, e a chuva molha o cabelo grisalho dele. O Gustav fica um passo atrás, entre os guardas, sem a espada.\n\nO herdeiro desce as escadas de pedra com a Consorte entre dois guardas da Coroa. Atrás dele, sem ninguém mandar, vem o Erik Bluewolf, um passo atrás, com a mão no punho da espada, como cavaleiro jurado.\n\nNo meio do pátio, a Consorte para.\n\nA chuva já colou o cabelo ruivo-escuro na testa e no pescoço dela. O vestido escuro das celas pesa nos ombros finos. E agora as mãos tremem. Começou na escada, e ela não consegue parar. Ela as esconde dentro das dobras da saia, apertando o pano, e o tremor sobe pelos braços mesmo assim.\n\n🧠 Informe: medo, não ódio, pela primeira vez. Batimento dela a 150. Sem mana, sem arma, sem plano.\n\nEla levanta o rosto para a galeria. Procura o filho. Acha.\n\nDepois olha o herdeiro. A voz sai rouca e baixa, e dessa vez não tem doce nenhum por cima.\n\n— Na garganta, Alteza. — Engole. — O rosto, não.\n\nEspera, no meio das lajes molhadas. Lá em cima, ninguém fala. Só se ouve a chuva nos ralos.\n\n1. Uma estocada só com a espada longa, na garganta, como ela pediu.\n2. Um golpe de mão nua do Deus-Norte no peito, que para o coração sem sangue e sem marca no rosto.\n3. Queimá-la nas Chamas Negras diante das casas, até não sobrar nada para a Redbat enterrar.\n4. Dizer a ela, antes do golpe, que o Gustav vive ou não pelo que o rei decidir, e não pelo que ela disse.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "emocao",
+      "who": [
+        "npc_gustav:teme",
+        "npc_lorde_bruno:teme"
+      ]
+    },
+    {
+      "cue": "hostil",
+      "who": [
+        "npc_gustav"
+      ]
+    },
+    {
+      "cue": "agenda",
+      "who": [
+        "SCH0046"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 20 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 246,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 500,
+    "label": "K450 Primavera 16, 08:20"
+  },
+  "assigned": {
+    "events": [
+      "E000423",
+      "E000424"
+    ],
+    "knowledge": [
+      "K1632",
+      "K1633",
+      "K1634",
+      "K1635",
+      "K1636",
+      "K1637",
+      "K1638",
+      "K1639",
+      "K1640",
+      "K1641",
+      "K1642",
+      "K1643",
+      "K1644",
+      "K1645",
+      "K1646",
+      "K1647",
+      "K1648",
+      "K1649",
+      "K1650",
+      "K1651",
+      "K1652",
+      "K1653"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T14:31:30+00:00",
+  "seal": "60ca5edbaba11f08c568a23fe2869c1e20ba430208214f06d9d0ee4c99a9bce2"
+}

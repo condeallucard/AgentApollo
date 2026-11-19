@@ -2151,6 +2151,108 @@
         "day": 162013,
         "turn": "T000242"
       }
+    },
+    {
+      "belief": "Na sala da Ala do Herdeiro, a Cordelia Purplebull toca para o Don a música que toca quando está sozinha; ele olha atento e elogia, gentil e flertando, as mãos dela nas cordas, os olhos castanho-mel, a boca, as sardas dos ombros e a música; ela perde o ensaio, ri de verdade e, quando ele pede licença porque tem o que resolver com a Berta, diz que deixa a harpa ali, na sala dele, para ter por que voltar, e sai",
+      "about": [
+        "pc_don",
+        "npc_cordelia_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000406",
+      "confidence": "high",
+      "id": "K1527",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "O Don leva a Berta para os aposentos dele; lá dentro, ela põe a lamparina na mesa, abre mais um botão da gola sem ele pedir e diz que a rainha não perguntou que leitura, e que ela também não pergunta: espera a ordem dele; a Mila fica no corredor, com a gola aberta, e diz baixo que está ali se ele chamar",
+      "about": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000407",
+      "confidence": "high",
+      "id": "K1536",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000244"
+      }
+    },
+    {
+      "belief": "Nos aposentos, o Don manda a Berta falar com a Mila: que a Mila leve à rainha o recado de que a carta ao Lorde Conrad Redbat diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não, e que a rainha pode falar com a Vivienne a qualquer momento; a Berta abre a porta e passa o recado palavra por palavra; a Mila diz que leva ela mesma e vai para a ala da rainha",
+      "about": [
+        "pc_don",
+        "npc_berta",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000410",
+      "confidence": "high",
+      "id": "K1549",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Na ala da rainha, a Mila entrega à rainha, de noite, o recado do herdeiro: que a carta ao Lorde Conrad Redbat diga que os votos ficam com a Redbat se ele renegar a irmã antes do conselho, e caem com ela se não, e que a rainha pode falar com a Vivienne a qualquer momento",
+      "about": [
+        "npc_mila",
+        "npc_rainha_isolde"
+      ],
+      "source": "witnessed",
+      "event": "E000411",
+      "confidence": "high",
+      "id": "K1550",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162013,
+        "turn": "T000246"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 15, a Mila acorda o Don com a resposta da rainha ao recado: a rainha disse que escreve ao Lorde Conrad Redbat com as palavras do filho, ela mesma, antes do sino da manhã",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000417",
+      "confidence": "high",
+      "id": "K1574",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
     }
   ]
 }

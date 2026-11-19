@@ -254,6 +254,94 @@
         "day": 162013,
         "turn": "T000225"
       }
+    },
+    {
+      "belief": "No conselho da manhã do dia 16, no Palácio de Prata, diante das casas, o rei abre a gaveta do sinete e põe na mesa o livro de contas original da Redbat, a página da Consorte com a flor branca e a cópia das linhas, e manda ler o depoimento do Ulf; a Consorte é trazida das celas entre dois guardas e o Gustav vem confinado, com a guarda do rei; o Lorde Bruno não levanta os olhos; o Darius diz que a casa Purplebull não tem linha nenhuma com aquilo",
+      "about": [
+        "npc_rei_aldric",
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_gustav",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull"
+      ],
+      "source": "witnessed",
+      "event": "E000421",
+      "confidence": "high",
+      "id": "K1590",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "No conselho, a Consorte Cassandra olha o filho e diz às casas que o Gustav não sabia do dragão, que ninguém sabia, que foi ela sozinha; o rei diz a sentença: a Consorte Cassandra morre por traição ao sangue do trono, hoje, no pátio das paradas; e diz, diante das casas, que a mão é do herdeiro, como Mão Direita, como ele disse",
+      "about": [
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000422",
+      "confidence": "high",
+      "id": "K1593",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000250"
+      }
+    },
+    {
+      "belief": "No conselho, o herdeiro diz ao rei, diante das casas, que do dragão a Consorte diz a verdade, ninguém mais sabia; mas que ela disse só do dragão: a carta ao Templo que chamou o inquisidor contra ele foi paga com o dinheiro dela; o padre Otto saiu de Ars numa carroça mandada pelo Gustav, e o Gustav mentiu ao rei sobre essa carroça; e o Gustav o ameaçou três vezes diante de outros; que isso não é dela para lavar, é do rei para julgar. O rei diz que o Gustav responde a ele, hoje, depois do pátio",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_cassandra_redbat",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000423",
+      "confidence": "high",
+      "id": "K1635",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000252"
+      }
+    },
+    {
+      "belief": "No pátio das paradas, debaixo da chuva fina, com as casas na galeria e a guarda Bluewolf inteira em fila, o herdeiro desce com a Consorte entre dois guardas e o Erik Bluewolf ao lado dele, como cavaleiro jurado; a Consorte para no meio do pátio, as mãos tremendo agora, e pede ao herdeiro que seja na garganta e não no rosto",
+      "about": [
+        "pc_don",
+        "npc_cassandra_redbat",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000424",
+      "confidence": "high",
+      "id": "K1647",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000252"
+      }
     }
   ]
 }

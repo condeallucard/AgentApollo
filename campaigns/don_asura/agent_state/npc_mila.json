@@ -16,28 +16,27 @@
   ],
   "plan": null,
   "intentions": [
-    "esperar no quarto até ele terminar",
     "a porta do quarto trancada outra noite, com ele dentro"
   ],
-  "mood": "ele voltou com a Berta e a Cordelia está na sala; a porta do quarto continua encostada para ele",
+  "mood": "deu a resposta da rainha; a Berta dormiu aqui e saiu antes dela entrar",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162013,
+  "wants_checked": 162015,
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000242",
-    "decision": "Ouve os passos dele no corredor e sai do quarto antes que ele chegue à porta, de vestido de casa, descalça; diz baixo que a Lady Cordelia Purplebull chegou com a harpa há uma hora, por conta dela, e espera na sala; e, mais baixo, que a porta do quarto continua só encostada, olhando para ele e não para a Berta",
+    "turn": "T000250",
+    "decision": "Ao amanhecer, entra no quarto com a água quente e diz o que a rainha respondeu: que escreve ao Lorde Conrad com as palavras dele, ela mesma, antes do sino da manhã; olha a camisa dobrada na cadeira e não diz nada dela",
     "uses_knowledge": [
-      "K1340"
+      "K1550"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000242",
+  "last_appearance_turn": "T000250",
   "reflections": [
     {
       "day": 162013,

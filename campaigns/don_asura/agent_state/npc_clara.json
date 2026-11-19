@@ -16,7 +16,7 @@
   ],
   "plan": null,
   "intentions": [
-    "levar o vinho e a vela ao quarto dele esta noite"
+    "levar o vinho e a vela ao quarto dele outra noite, quando a ala estiver quieta"
   ],
   "mood": "soube da noite da Mila e da Redbat; quer a vela desta noite",
   "trajectory": {
@@ -42,5 +42,10 @@
     "text": "ser vista por outro homem que não o Don",
     "turn": "T000058",
     "day": 162002
+  },
+  "review": {
+    "why": "muda: a vela daquela noite passou; ela quer outra noite",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

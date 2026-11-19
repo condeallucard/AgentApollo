@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
-    "fazer o que ele mandar nos aposentos dele"
+    "voltar à ala dele quando ele mandar",
+    "que as criadas não a vejam fraca"
   ],
-  "mood": "ele pediu por ela, na frente da rainha; vai à ala dele esta noite",
+  "mood": "dormiu na cama dele; voltou antes das criadas, de coque preso, e a camisa dele dobrada",
   "trajectory": {
     "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
     "evita": "que as criadas a vejam fraca",
@@ -28,13 +29,18 @@
     "day": 162014
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000242",
-  "wants_checked": 162013,
+  "last_appearance_turn": "T000250",
+  "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000242",
-    "decision": "Ouve o pedido sem levantar os olhos, e a cor sobe pelo pescoço onde a gola está aberta; pega a lamparina e vai atrás dele um passo atrás, a voz que some, só sim, Alteza",
+    "turn": "T000250",
+    "decision": "Escolhe a cama dele: dorme no peito dele e acorda sozinha antes do amanhecer, antes das criadas; dobra a camisa dele que ficou no chão e a deixa em cima da cadeira, se veste, prende o coque sob a touca e volta à ala da rainha com a lamparina, sem acordá-lo",
     "uses_knowledge": [
-      "K1139"
+      "K1566"
     ]
+  },
+  "review": {
+    "why": "fica: dormiu na cama dele e voltou antes das criadas; o que ela quer não mudou",
+    "day": 162015,
+    "turn": "T000251"
   }
 }

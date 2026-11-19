@@ -1,0 +1,222 @@
+{
+  "turn": "T000251",
+  "session": "S0006",
+  "base_revision": 244,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 480
+  },
+  "player_input": "pente fino do mundo (virada de dia)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Pente fino do mundo na virada para o dia 16: quem soube do conselho e da noite, e as intenções velhas da Clara e do Erik"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Clara e Erik com intenção nova; o resto fica, com o porquê; o gancho da sucessão atualizado para a sentença dita",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "intentions",
+      "value": [
+        "levar o vinho e a vela ao quarto dele outra noite, quando a ala estiver quieta"
+      ],
+      "reason": "a noite do T000220 passou; a Berta e a Ingrid tiveram as noites dele"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "review.why",
+      "value": "muda: a vela daquela noite passou; ela quer outra noite"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "intentions",
+      "value": [
+        "ficar ao lado do primo no conselho e no pátio, como cavaleiro jurado dele",
+        "escrever ao pai depois da execução"
+      ],
+      "reason": "a noite da Ingrid passou e ele calou; hoje é o conselho"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "mood",
+      "value": "calou sobre a Ingrid, como prometeu; hoje está no conselho atrás da cadeira do pai, perto do primo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "muda: o «amanhã» do T000238 passou; o plano é o conselho e o pátio"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "review.why",
+      "value": "fica: dormiu na cama dele e voltou antes das criadas; o que ela quer não mudou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "review.why",
+      "value": "fica: condenada no conselho, quer o Gustav limpo; morre hoje"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "fica: disse que a casa não tem linha com a Redbat; segue querendo a filha com o herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "review.why",
+      "value": "fica: ouviu a mãe dizer que ele não sabia; quer o trono sem passar pela gaveta"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: viu as somas lidas no conselho; a lista dela é do primo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "review.why",
+      "value": "fica: o voto vendido está no livro; quer a casa do lado que ganhar"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "review.why",
+      "value": "fica: a carta ao Conrad foi; espera a resposta e a execução"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "fica: disse a sentença e deu a mão ao filho; o Gustav é dele, depois"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: trabalha no que o Don pede; a vigia do clone acabou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: assiste do Estômago, quer sair do selo no Festival"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "A Consorte Cassandra foi condenada no conselho do dia 16, diante das casas, à morte por traição, hoje, no pátio das paradas, pela mão do herdeiro; disse às casas que o Gustav não sabia do dragão. O Gustav, confinado e sem a espada, fica com o rei. A carta da rainha ao Lorde Conrad Redbat foi para as terras da Redbat no dia 15",
+      "reason": "a sentença foi dita no T000250"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pente fino do mundo na virada para o dia 16: a Clara quer a vela em outra noite; o Erik fica ao lado do primo no conselho e no pátio; o resto fica como está, com o porquê gravado; o gancho da sucessão agora traz a sentença dita.",
+  "sage_cues": [
+    {
+      "cue": "emocao",
+      "who": [
+        "npc_gustav:teme",
+        "npc_lorde_bruno:teme"
+      ]
+    },
+    {
+      "cue": "hostil",
+      "who": [
+        "npc_gustav"
+      ]
+    },
+    {
+      "cue": "agenda",
+      "who": [
+        "SCH0046"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_beatriz age fora de cena — lance: avança o próprio plano: O Don no salão dela e depois na cama dela (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_cassandra_redbat age em cena (está presente) — pelo que quer: O herdeiro morto ou desonrado antes da coroação de maioridade, no verão (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_darius_purplebull age em cena (está presente) — pelo que quer: A filha casada com o herdeiro (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_erik_bluewolf age em cena (está presente) — pelo que quer: Ser o cavaleiro do primo, jurado diante da corte (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gustav age em cena (está presente) — pelo que quer: O irmão desonrado ou morto antes da coroação (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age em cena (está presente) — pelo que quer: Ser a conselheira do primo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lorde_bruno age em cena (está presente) — pelo que quer: A casa dele do lado que ganhar (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rainha_isolde age em cena (está presente) — pelo que quer: O filho no trono, a coroação de maioridade segura no verão (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_rei_aldric age em cena (está presente) — pelo que quer: Decidir o destino do Gustav sem guerra de casas: o mosteiro, a fronteira ou um casamento longe de Ars, antes ou logo depois da coroação (motivo: G5); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 20",
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 20 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o aventureiro que voltou aleijado e pede na porta da guilda? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 245,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 480,
+    "label": "K450 Primavera 16, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T14:29:12+00:00",
+  "seal": "a0b53e966a0a961dc016b0a0a4fe61e69f8b5268e0575569b49b2f982fd4c37b"
+}

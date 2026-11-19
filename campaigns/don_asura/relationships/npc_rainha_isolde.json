@@ -42,6 +42,13 @@
           "turn": "T000243",
           "change": 0,
           "why": "fica: o filho veio primeiro a ela com a notícia; já era o máximo"
+        },
+        {
+          "turn": "T000252",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: ele mandou as palavras da carta ao Conrad e desceu ao pátio como disse"
         }
       ]
     },

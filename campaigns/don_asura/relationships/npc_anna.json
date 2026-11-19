@@ -45,6 +45,13 @@
           "turn": "T000243",
           "change": 0,
           "why": "fica: ele a viu e levou a Berta; ela continua na porta"
+        },
+        {
+          "turn": "T000252",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: ele levou a Berta e não ela, sem desfeita; ela quer ser a primeira de novo"
         }
       ]
     },

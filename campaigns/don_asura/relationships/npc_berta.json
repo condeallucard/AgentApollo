@@ -13,9 +13,9 @@
     },
     {
       "to": "pc_don",
-      "bond": 1,
+      "bond": 2,
       "attitude": "friendly",
-      "romance": false,
+      "romance": true,
       "wants": "Que ele mande nela",
       "wound": "",
       "last_scene": null,
@@ -40,6 +40,13 @@
           "from": 0,
           "to": 1,
           "why": "sobe: ele a pediu à rainha, diante de todas, para os aposentos dele"
+        },
+        {
+          "turn": "T000248",
+          "change": 1,
+          "from": 1,
+          "to": 2,
+          "why": "sobe: ele a mandou tomar para si, na cama dele, e depois perguntou se foi bom e especial para ela"
         }
       ]
     }
