@@ -14,6 +14,7 @@ from pathlib import Path
 from . import calendar as cal_mod
 from . import rules as R
 from .campaign import Campaign
+from .festival import door_line
 from .genealogy import tree_line
 from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
 from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
@@ -516,6 +517,7 @@ def recap(c: Campaign) -> dict:
         "pc_ruler": R.scale_ruler(u, pc) if pc.get("stats") else [],
         "patron_ruler": R.patron_ruler(u, patron),
         "gift_ruler": R.gift_ruler(u, patron, pc),
+        "festival_door": door_line(u, pc),
         "soul_ruler": R.soul_ruler(u, cfg.get("background")),
         "fixed": fixed_lines(c),
         "genealogy": tree_line(c),
@@ -573,6 +575,8 @@ def recap_text(data: dict) -> str:
         lines.append(f"🧠 Dádiva viva: {data['gift_ruler']}")
     if data.get("soul_ruler"):
         lines.append(f"🎭 {data['soul_ruler']}")
+    if data.get("festival_door"):
+        lines.append(data["festival_door"])
     lines += data.get("fixed") or []
     if data.get("genealogy"):
         lines.append(data["genealogy"])

@@ -39,6 +39,20 @@ def soul_weight(u, ch: dict | None) -> int:
     return int(w["base"]) * int(w["per_rank"]) ** (u.rank_index(top) if top else 0)
 
 
+def door_line(u, ch: dict | None) -> str | None:
+    """A porta do Festival a cada turno e no recap, enquanto falta a evolução que ele traz (achado don_asura T000263: o menu
+    ofereceu caçar um Dragão Vermelho S como caminho do Festival, e monstro pesa 0)."""
+    if not ch or not trait_with(u, ch, "awakens")[0] or sleep_of(ch):
+        return None
+    if not any(not evolved(u, t, ev, ch) for t, ev in evolutions(u, ch, "festival")):
+        return None
+    w = u.rules("combat")["outside_powers"]["souls"]["weight"]
+    return (f"🌾 Festival de {(ch.get('profile') or {}).get('name') or ch.get('id')}: {int((ch.get('stats') or {}).get('souls') or 0)}/"
+            f"{int(rule(u).get('souls', 10000))} almas (só gente: pessoa comum {w['base']}, cada rank ×{w['per_rank']}; monstro e "
+            f"fauna 0) ou um marco {' ou '.join(rule(u).get('milestones') or [])} no turno. Caça de monstro não abre a porta: "
+            f"opção de menu ou fala de NPC não a promete ({RULE})")
+
+
 def evolutions(u, ch: dict | None, at: str) -> list[tuple[dict, dict]]:
     """(traço, evolves) de cada traço que declara mechanics.evolves com esse at."""
     return [(t, ev) for t in ((ch or {}).get("abilities") or {}).get("traits") or [] if isinstance(t, dict)

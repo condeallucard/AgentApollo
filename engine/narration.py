@@ -230,8 +230,11 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
             words = {w.lower() for w in WORD.findall(body)}
             need = min(len(words), max(3, math.ceil(share * len(words))))
             if (c.character(who) or {}).get("kind") == "npc" and len(words & seen_words) < need:
-                thin.append(who)
-        add("BODY_SHOWN", not thin, f"corpo de {', '.join(thin)} narrado sem o que a ficha descreve (profile.body)" if thin else "")
+                # o aviso dizia só 'sem o que a ficha descreve' e seguia depois da correção (achado don_asura T000268)
+                gone = [w for w in dict.fromkeys(x.lower() for x in WORD.findall(body)) if w not in seen_words]
+                thin.append(f"{who} ({len(words & seen_words)} de {need} palavras; faltam: {', '.join(gone[:8])})")
+        add("BODY_SHOWN", not thin, f"corpo de {'; '.join(thin)} narrado sem o que a ficha descreve (profile.body); o que a "
+                                    f"roupa da cena cobre não precisa sair" if thin else "")
     patron = (c.meta.get("config") or {}).get("patron")
     closing = (c.universe.rules("origins").get("patron") or {}).get("closing") or {}
     pname = re.split(r"[,(]", patron.get("name") or "")[0].strip() if isinstance(patron, dict) else ""

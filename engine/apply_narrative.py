@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from pathlib import PurePosixPath
 
 from . import rules as R
 from .campaign import Campaign
@@ -272,11 +273,29 @@ def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
     alt = c.universe.rules("narration").get("scene_altitude") or {}
     minutes = int((turn.get("time") or {}).get("advance_minutes", 0) or 0)
     beat_flags = set(alt.get("beat_flags", []))
-    if set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes) \
-            and not requested:
+    over = set(turn.get("content_flags") or []) & beat_flags and minutes > alt.get("beat_max_minutes", minutes)
+    stale = _stale_skip(c, turn) if over and requested else []
+    if stale:
+        rep.error("BEAT_SKIP_STALE", f"skip_requested traz palavras de um turno anterior («{stale[0]}»), fora do pedido deste: o "
+                                     f"pulo vale no turno em que o jogador o pede; sem pedido agora, narre o beat e pare com o menu "
+                                     f"(policies/narration.md §1-A)")
+    elif over and not requested:
         rep.error("BEAT_SKIPPED", f"cena íntima avançou {minutes} min num turno (máx. {alt['beat_max_minutes']}): narre até o próximo "
                                   f"gesto e pare com o menu, o jogador conduz (policies/narration.md §1-A); pular só se o jogador "
                                   f"pediu, com as palavras dele em 'skip_requested'")
+
+
+def _stale_skip(c: Campaign, turn: dict, back: int = 6) -> list[str]:
+    """Trechos do skip_requested (4+ palavras) que já estavam no pedido ou no input de um dos turnos anteriores e não estão no
+    player_input deste (achado don_asura T000267: a frase do pulo do T000266 autorizou o corte de 60 min sem o jogador pedir)."""
+    norm = lambda t: " ".join(re.findall(r"\w+", R.fold(t or "")))  # noqa: E731
+    frags = [norm(f) for f in re.split(r"\s+/\s+|\n|(?<=[.!?;])\s+", str(turn.get("skip_requested") or ""))]
+    frags = [f for f in frags if len(f.split()) >= 4]
+    own = norm(turn.get("player_input"))
+    rels = [r for r in c.listdir("turns") if PurePosixPath(r).stem < str(turn.get("turn") or "~")][-back:]
+    past = [norm(str(t.get("skip_requested") or "") + " " + str(t.get("player_input") or ""))
+            for t in map(c.load, rels) if t.get("status") == "applied"]
+    return [f for f in frags if f not in own and any(f in p for p in past)]
 
 
 def _check_skip_asked(c: Campaign, turn: dict, rep: Report) -> None:

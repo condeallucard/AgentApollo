@@ -17,7 +17,7 @@ from .errors import EngineError
 from .magic import heritage_cost_multiplier, heritage_power
 from . import outside_powers as outside
 from .checks import (BOSS_ROUNDS, DEGREE_PT, MODE_PT, SCALE_PT, _engine_roll, _school, _style, _who, _with_adv, _with_dis,
-                     actor_rank, attach_roll, is_boss, target_rank)
+                     actor_rank, attach_roll, floor_rank, is_boss, target_rank)
 
 
 def _check_engagement(c: Campaign, attacker: str, target: str, weapon: str | None, oportunidade: bool) -> None:
@@ -471,7 +471,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
         prov.append(f"{gtrait.get('name')}: {steps} degrau(s) pelo dano levado no encontro → acerto +{plus}"
                     + (f", +{k}d{max(groups)[1]} de dano" if k else "") + " (rules/combat.json#outside_powers.grows_when_hurt)")
     base_parts = list(dmg_parts)  # o golpe sem a folga: o contato de quem golpeia a lâmina (Hoffnung)
-    trank = target_rank(c, tgt, "espada", None)
+    trank = floor_rank(c, tgt, target_rank(c, tgt, "espada", None))
     bid, bdisc, brank = _barrier_of(u, target, tgt, prov)
     scale = R.attack_scale(u, rank, trank)
     prov.append(f"CA {ac} de {target} (ficha) · escala: {rank or '—'} vs {trank or '—'} → {scale}")

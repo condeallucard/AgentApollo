@@ -255,7 +255,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
                                 f"rules/social.json#npc_temperament", where)
         if temper and (prof.get("temperament") or prof.get("guard")) and ch.get("kind") == "npc":
             from .oracle import temperament_applies  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
-            if not temperament_applies(c, ch):
+            if not temperament_applies(c, ch) and ch.get("status") != "dead":  # a morta guarda a ficha (DON-20261119-02, T000254)
                 extra = [k for k in ("temperament", "guard", "guard_line", "fetish") if prof.get(k) is not None]
                 rep.warn("TEMPERAMENT_OFF_RULE", f"profile.{', profile.'.join(extra)} numa ficha fora do 🌹 (só a NPC adulta de um "
                                                  f"sexo do profile.desire.attracted_to do PC rola): tire com op remove em cada "

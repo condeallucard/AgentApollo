@@ -47,7 +47,7 @@ class TechniqueTest(SandboxCase):
     def test_sm_catalog_technique_brings_its_mechanics_to_the_attack(self):
         lilia = character("npc_lilia", attrs={"FOR": 15}, sword_rank="avancado", carried=ARMS)
         lilia["abilities"]["techniques"] = [{"name": "Golpe da Luz", "rank": "avancado", "source": "tutor:npc_bruno"}]
-        lobo = character("npc_lobo_x", hp=30, mana=(0, 0))
+        lobo = character("npc_lobo_x", hp=30, mana=(0, 0), sword_rank="avancado")  # sem rank seria o piso, narrativo (DON-20261119-02)
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_lilia.json", lilia),
                                                                  create("rules", "entities/characters/npc_lobo_x.json", lobo)])
         self.assertIn("advantage", R.technique_mechanics(self.u, lilia["abilities"]["techniques"][0]))  # SM §20 pelo nome

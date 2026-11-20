@@ -213,6 +213,17 @@ class CheckProvenanceTest(SandboxCase):
         res = checks.run_check(self.c, PC, "INT", "threat:B", rank_of="agua", vs="npc_davi", vs_rank="A")
         self.assertEqual(res["roll"]["mode"], "dis")
 
+    def test_target_without_rank_is_the_floor(self):
+        """Achado don_asura DON-20261119-02 (T000254): a Consorte, sem arte na ficha, contra a espada deus saiu 'mesmo rank:
+        combate pleno'. Pessoa com ficha e sem rank conta como o piso (rules/ranks.json#scale_resolution)."""
+        c = self.c
+        sheet = c.character("npc_bruno")
+        sheet["abilities"] = {"traits": []}
+        c.write_now("entities/characters/npc_bruno.json", sheet)
+        res = checks.run_scale(self.reopen(), PC, "agua", vs="npc_bruno")
+        self.assertEqual((res["scale"], res["target_rank"]), ("advantage", "iniciante"))
+        self.assertIn("sem arte na ficha: o piso", res["line"])
+
     def test_scale_query_rolls_nothing(self):
         """Achado klein_caelwyn T000189: para saber se a luta era narrada, o GM rolou atletismo contra mundo:B e o jogador viu
         uma CD sem sentido. `engine scale` responde a escala (ranks.json#scale_resolution) sem dado nem log."""

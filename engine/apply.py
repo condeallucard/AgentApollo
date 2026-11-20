@@ -711,7 +711,9 @@ def _apply_scene(c: Campaign, turn: dict, relevant: bool, rep: Report) -> bool:
         relabeled = True
     # sem o GM gravar, a retomada lia a cena de 23 turnos atrás: a imagem é o último
     # parágrafo narrado (sem fala), e a lembrança, o primeiro evento
-    table_turn = str((turn.get("intent") or {}).get("type") or "").startswith("meta.")
+    kind = str((turn.get("intent") or {}).get("type") or "")
+    # o pente fino não é cena: zerava o menu e virava a imagem do recap (achado don_asura DON-20261119-01, T000251)
+    table_turn = kind.startswith("meta.") or kind == "world.revisao"
     if "last_image" not in upd and relevant and turn.get("narrative") and not table_turn:  # a nota OOC do meta não é imagem
         paras = _prose(turn["narrative"])
         told = [p for p in paras if not p.lstrip().startswith(("—", "–", '"', "“"))] or paras

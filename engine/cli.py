@@ -134,6 +134,9 @@ def cmd_turn_new(args) -> int:
     if cues := c.load(f"turns/{tid}.json").get("sage_cues"):  # o que ela diz agora; o apply cobra (SAGE_SILENT)
         from .grimoire import sage_line
         text += "\n" + sage_line(c, cues)
+    from .festival import door_line
+    if door := (None if offstage else door_line(c.universe, pc)):
+        text += f"\n{door}"
     soul = None if offstage else R.soul_ruler(c.universe, cfg.get("background"))
     if soul:  # a voz da alma também (achado klein_caelwyn T000101)
         text += f"\n🎭 {soul}"

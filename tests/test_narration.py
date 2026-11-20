@@ -484,6 +484,18 @@ class NarrationAuditTest(SandboxCase):
         vague = GOOD.replace("A trilha some", "O linho molhado cola em Elsa e mostra o peito. A trilha some")
         self.assertFalse(self.audit(narrative=vague, content_flags=["exposicao"], **scene)["BODY_SHOWN"])
 
+    def test_body_shown_says_what_is_missing(self):
+        """Achado don_asura T000268: o BODY_SHOWN dizia só 'sem o que a ficha descreve' e o Mestre não via que faltavam os
+        pelos, que a roupa cobria. O aviso diz quantas palavras e quais faltam."""
+        elsa = character("npc_elsa", name="Elsa", location="loc_vila", birth=(420, "verao", 3))
+        elsa["profile"]["body"] = "pele clara, pinta castanha de 3 mm na base do pescoço, ventre liso e firme, pelos negros aparados curtos"
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_elsa.json", elsa)])
+        part = GOOD.replace("A trilha some", "Elsa abre o uniforme: pele clara, a pinta castanha no pescoço. A trilha some")
+        res = self.play(menu=MENU, narrative=part, content_flags=["nudez"], player_input="espero", mentions=[PC, "npc_elsa"],
+                        intent={"type": "social.talk", "targets": ["npc_elsa"]})
+        notes = {ch["code"]: ch.get("note") for ch in narration.audit(self.reopen(), [res["turn"]])["turns"][0]["checks"]}
+        self.assertIn("4 de 5 palavras; faltam: ventre, firme, pelos", notes["BODY_SHOWN"])
+
     def test_npc_in_the_scene_place_is_flagged_even_in_a_turn_of_many_events(self):
         """Achado dante_silbern T000176–T000180 (visto pelo Designer no recado nº 33; decisão do autor, 2026-11-07: "avisar só
         nos casos mais claros"): a Frida e o Konrad agiam e assistiam no palácio sem entrar em scene.present, e o

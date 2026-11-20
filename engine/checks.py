@@ -52,6 +52,14 @@ def target_rank(c: Campaign, target: dict, rank_of: str | None, explicit: str | 
     return max(ranks, key=u.rank_index) if ranks else None
 
 
+def floor_rank(c: Campaign, target: dict | None, trank: str | None) -> str | None:
+    """Pessoa com ficha e sem rank de arte é o piso da escala, nunca 'mesmo rank' (achado don_asura DON-20261119-02: a Consorte
+    sem arte contra a espada deus saiu 'combate pleno'). Grupo sem ficha e monstro sem rank seguem sem rank."""
+    if trank or not target or target.get("monster") is not None or target.get("kind") not in ("npc", "pc"):
+        return trank
+    return c.universe.ranks[0]
+
+
 def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None, rolls: bool) -> None:
     """Teste social do PC (CD social): quem pede o dado é o jogador, pela etiqueta que escolheu no menu, ou alguém que
     resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice.md, "Quando NÃO rolar"). Com
@@ -107,7 +115,8 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
         raise EngineError("REF", f"personagem inexistente: {actor if ch is None else vs}")
     guild = (ch.get("monster") or {}).get("guild_rank")  # monstro age pelo rank de guilda, como no attack
     rank = R.guild_rank_as_rank(c.universe, guild) if guild else actor_rank(ch, rank_of, c.universe)
-    trank = target_rank(c, target, rank_of, vs_rank)
+    raw = target_rank(c, target, rank_of, vs_rank)
+    trank = floor_rank(c, target, raw)
     scale = R.attack_scale(c.universe, rank, trank)
     if potency is not None and potency not in c.universe.ranks:
         raise EngineError("BAD_ARGS", f"--potencia: um rank ({', '.join(c.universe.ranks)}), o rank efetivo da linha do cast")
@@ -117,7 +126,7 @@ def run_scale(c: Campaign, actor: str, rank_of: str, vs: str | None = None, vs_r
         scale, climb = steps[steps.index(scale) + 1], f"; potência {potency} sobe um degrau, no máximo até vantagem"
     boss = boss or is_boss(target)
     said = SCALE_PT[scale] if scale != "auto_success" else BOSS_ROUNDS if boss else f"{SCALE_PT[scale]}; {BOSS_HINT}"
-    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}) → "
+    line = (f"⚖️ escala: {actor} ({rank_of} {rank or '—'}, rank da ficha{climb}) vs {vs or 'oponente'} ({trank or '—'}{'' if raw or not trank else ', sem arte na ficha: o piso'}) → "
             f"{said} (rules/ranks.json#scale_resolution; sem dado)")
     return {"line": line, "scale": scale, "actor_rank": rank, "target_rank": trank, "boss": boss and scale == "auto_success"}
 
@@ -387,7 +396,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         if target is None:
             raise EngineError("REF", f"alvo inexistente: {vs}" + ("" if not vs.startswith("_group_") else
                                                                  " (grupo sem saber gravado: know _group_<nome> … --group)"))
-        trank = target_rank(c, target, rank_of, vs_rank)
+        trank = floor_rank(c, target, target_rank(c, target, rank_of, vs_rank))
         scale = R.scale_resolution(u, rank, trank)
         if world and scale != "auto_success":  # sem oponente a CD já mede a tarefa (decisão do autor, 2026-10-20)
             scale = "normal"

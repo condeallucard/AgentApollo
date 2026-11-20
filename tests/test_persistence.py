@@ -78,6 +78,17 @@ class SaveLoadTest(SandboxCase):
         self.assertEqual(scene["pending_menu"]["options"], menu["options"])
         self.assertEqual(scene["last_image"], "A chuva aperta na ponte.")
 
+    def test_world_review_keeps_the_menu(self):
+        """Achado don_asura DON-20261119-01 (T000250–T000252): o pente fino (world.revisao, sem menu) zerou o menu do T000250, e
+        o --option 1 do jogador foi recusado. A revisão não é cena: o menu, a imagem e a lembrança ficam (docs/state_format.md)."""
+        menu = {"options": ["um", "dois", "três", "quatro", "cinco"], "free": "6. Outra ação (descreva)"}
+        self.play(menu=menu, narrative="A chuva aperta na ponte.\n\n1. um\n2. dois\n3. três\n4. quatro\n5. cinco\n6. Outra ação (descreva)")
+        self.play(intent={"type": "world.revisao", "summary": "pente fino"}, menu=None,
+                  narrative="Pente fino do mundo na virada do dia: o resto fica como está.")
+        scene = self.reopen().load("scene.json")
+        self.assertEqual(scene["pending_menu"]["options"], menu["options"])
+        self.assertEqual(scene["last_image"], "A chuva aperta na ponte.")
+
     def test_json_is_written_canonically(self):
         """Arquivos de estado são JSON legível e estável (indent 2, UTF-8 sem escapes)."""
         c = self.reopen()

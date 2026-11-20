@@ -336,6 +336,17 @@ class TemperamentTest(SandboxCase):
         self.assert_refused("TEMPERAMENT_ROLL_OVERRIDE", state_changes=[  # e não volta pela mão do Mestre
             op("gm", "set", "entities/characters/npc_gerard.json", "profile.temperament", "curiosa")])
 
+    def test_dead_npc_keeps_the_sheet_without_warning(self):
+        """Achado don_asura DON-20261119-02 (T000254): na cena da morte da Consorte, o validate mandou tirar o temperamento,
+        porque a morta sai da regra do 🌹. A ficha da morta é história: sem TEMPERAMENT_OFF_RULE."""
+        self.desire(["f"])
+        c = self.reopen()
+        sheet = character("npc_morta", name="Cassia")
+        sheet["profile"].update(sex="f", temperament="curiosa", guard="nenhuma")
+        sheet["status"] = "dead"
+        c.write_now("entities/characters/npc_morta.json", sheet)
+        self.assertNotIn("TEMPERAMENT_OFF_RULE", [w["code"] for w in validate_campaign(self.reopen()).warnings])
+
     def test_validate_knows_the_ids(self):
         c = self.reopen()
         sheet = character("npc_gerda", name="Gerda")

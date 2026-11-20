@@ -60,13 +60,3 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
-
-
-### DON-20261119-01 · [DEV] O turno world.revisao do pente fino apaga o menu em aberto
-
-2026-11-19 · `don_asura`, T000250–T000252 · **Observado:** o `turn new` do jogo foi recusado por WORLD_REVIEW_DUE (virada de dia);
-o Mestre fez o T000251 (`world.revisao`, só ops de review.why, intenção e gancho, sem menu); depois o `turn new --option 1` do
-jogador recusou com MENU_OPTION ("o menu em aberto tem 0 opções"): a revisão zerou o `scene.pending_menu` do T000250. O Mestre
-abriu por `--input` citando a opção. **Esperado:** como o `meta.*` (docs/state_format.md:108), o `world.revisao` sem narrativa
-de cena preserva o menu, para o `--option N` do jogador valer depois do pente fino. **Suspeito:** a regra de preservação do menu
-no apply (lista de tipos que consomem o menu).

@@ -655,6 +655,18 @@ class ContentPolicyTest(SandboxCase):
         self.play(time={"advance_minutes": 10}, **scene)
         self.play(time={"advance_minutes": 120}, skip_requested="pula, vai direto para a manhã", **scene)
 
+    def test_skip_request_is_from_this_turn(self):
+        """Achado don_asura T000267: o skip_requested trouxe a frase do pulo do T000266 e liberou 60 min de cena íntima sem o
+        jogador pedir. O pedido vale no turno em que ele o faz (BEAT_SKIP_STALE); o mesmo pedido, dito de novo, passa."""
+        self.add("npc_adulta", birth=(425, "verao", 3))
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"],
+                     npc_decisions=[self.yes("npc_adulta")])
+        asked = "Só precisa narrar como você fez da outra vez."
+        self.play(time={"advance_minutes": 90}, player_input="opção 1", skip_requested=asked, **scene)
+        self.assert_refused("BEAT_SKIP_STALE", time={"advance_minutes": 60}, player_input="deixo ela conduzir",
+                            skip_requested=asked + " / deixo ela conduzir", **scene)
+        self.play(time={"advance_minutes": 60}, player_input=f"deixo ela conduzir. {asked}", skip_requested=asked, **scene)
+
     def test_intimacy_without_a_recorded_bond_warns(self):
         """Achado klein_caelwyn T000064–T000067: noite íntima com Ithriel, Nayra e Bettina sem nenhum vínculo registrado;
         para o engine elas não eram NPC de vínculo (trajetória, rotação de elenco, iniciativa). Vínculo sobe por cena

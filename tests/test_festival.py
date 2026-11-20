@@ -378,5 +378,21 @@ class DevourCueTest(GiftBase):
         self.assertIn({"cue": "devoravel", "who": [RUI]}, grimoire.sage_cues(self.reopen(), None))
 
 
+class FestivalDoorLineTest(FestivalBase):
+    """Achado don_asura T000263: o menu ofereceu caçar um Dragão Vermelho S como caminho do Festival. O portador vê a porta a
+    cada turno e no recap: almas de gente ou marco maior/supremo; monstro pesa 0 (rules/combat.json#outside_powers.souls)."""
+
+    def test_the_door_shows_until_the_festival(self):
+        from engine import memory
+        from engine.festival import door_line
+
+        line = door_line(self.reopen().universe, self.char())
+        self.assertIn("0/10000 almas", line)
+        self.assertIn("monstro e fauna 0", line)
+        self.assertIn("🌾 Festival", memory.recap_text(memory.recap(self.reopen())))
+        self.initiate()
+        self.assertIsNone(door_line(self.reopen().universe, self.char()))
+
+
 if __name__ == "__main__":
     unittest.main()
