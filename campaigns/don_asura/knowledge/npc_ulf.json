@@ -33,6 +33,25 @@
         "day": 162013,
         "turn": "T000232"
       }
+    },
+    {
+      "belief": "A guarda real tira o Ulf, criado da Consorte, do Palacete Redbat antes da alva e o leva às celas da Coroa, a mando do rei, sem tocar na casa nem no mordomo",
+      "about": [
+        "npc_ulf"
+      ],
+      "source": "witnessed",
+      "event": "E000457",
+      "confidence": "high",
+      "id": "K1824",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000282"
+      }
     }
   ]
 }

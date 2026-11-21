@@ -1,0 +1,134 @@
+{
+  "turn": "T000265",
+  "session": "S0006",
+  "base_revision": 258,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1080
+  },
+  "player_input": "Opção 1: Ir aos banhos com a Flora, que veio buscá-lo.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora"
+    ],
+    "summary": "O Don vai aos banhos da ala com a Flora, que veio buscá-lo."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "A Flora age primeiro: tranca os banhos, despe o Don, entra na tina de camisa molhada e pede o olhar dele; a cena para no pedido dela.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Leva o Don aos banhos, tranca a porta e diz que o que acontece ali fica na água; tira a roupa dele com as mãos demoradas, entra na tina de camisa de linho, que molha e cola, não se cobre e pede que ele a olhe do jeito daquela vez",
+      "uses_knowledge": [
+        "K1153"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "trancada com ele na água; quer ser olhada com fome",
+        "intentions": [
+          "ser olhada com fome por ele de novo",
+          "ouvir dele, enquanto acontece, que é linda"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na sala de banho trancada da Ala do Herdeiro, a Flora tira a roupa do Don, entra na tina de cobre só com a camisa de linho molhada colada ao corpo e pede que ele a olhe do jeito da primeira vez",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Nos banhos trancados, a Flora despiu o Don, entrou na tina de camisa de linho molhada e pediu que ele a olhasse do jeito da primeira vez.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_flora"
+    ],
+    "situation": "Na sala de banho trancada da Ala do Herdeiro, no anoitecer do dia 17: a Flora despiu o Don, entrou na tina de camisa de linho e pediu que ele a olhe do jeito daquela vez"
+  },
+  "menu": {
+    "options": [
+      "Entrar no que ela pede e olhar para ela do jeito daquela vez.",
+      "— Vem cá, Flora. Tira essa camisa.",
+      "Adiantar a noite: o banho já aconteceu, e o Don volta ao quarto, onde a Mila espera para trancar a porta."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "exposicao"
+  ],
+  "narrative": "📍 Ala do Herdeiro, sala de banho · 🕰️ Dia 17 da primavera de K450, anoitecer · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nO corredor de serviço da ala é estreito e quente. O cheiro de pão da cozinha vai ficando para trás a cada passo, e chega outro no lugar: lenha de faia queimando debaixo das caldeiras, sabão de lavanda, óleo de rosa. A Flora vai na frente sem olhar para trás, a toalha no braço, os pés sem barulho no ladrilho.\n\nA sala de banho está cheia de vapor. As lamparinas de azeite nas paredes acendem o cobre da tina grande, que fumega até a borda, e na água boia uma película fina de óleo que brilha amarela. No banco de pedra ao lado estão os frascos dela em fila, as toalhas dobradas e uma escova de crina.\n\nEla fecha a porta e passa a tranca de ferro. Fica parada de costas para ele, a mão ainda na tranca, o anel de ferro do polegar encostado no ferro da porta.\n\n— Fica na água. — A voz grave falha no meio, e ela termina mesmo assim. — O que acontece aqui fica na água. Como da primeira vez.\n\nVira-se e vem até ele. Não pede licença. Abre os botões de prata do gibão de cima para baixo, um por um, e se demora em cada um mais do que o botão pede; tira o gibão pelos ombros dele e o dobra no banco. A camisa de linho sai depois, pela cabeça, e ela a segura perto do rosto antes de pôr de lado. As mãos dela são compridas e secas, de quem lida com água quente há anos, e passam pelo peito dele, pelos ombros, pelas costas, sem querer chegar a lugar nenhum. Os olhos cinza-azulados não saem dele.\n\nQuando ele está na água, ela recua um passo.\n\nDesamarra o avental e o pendura no gancho. Abre o vestido de lã cinza pela frente, colchete por colchete, e o deixa escorregar até a cintura e depois até o chão; sai de dentro dele e o empurra com o pé para longe da água. Fica só com a camisa de linho fina, que desce até o meio das coxas, e solta o coque: o cabelo louro-escuro cai pesado até as omoplatas, e os fios prateados acendem na luz das lamparinas.\n\nEntra na tina pelo degrau de madeira, um pé e depois o outro, e a água sobe pela camisa até o peito.\n\nO linho escurece e cola. Debaixo dele, o corpo comprido e magro aparece inteiro: a pele clara e fina, as sardas antigas castanho-claras nos ombros retos, as rugas leves no pescoço e no colo, a costela marcada. O peito longo e pesado, grande demais para o tronco estreito, a água levanta um pouco e afasta para os lados; as aréolas largas aparecem pelo pano molhado, um tom acima da pele, e os bicos compridos, de um rosa-bege claro, endurecem contra o linho enquanto ele olha, com a aréola franzindo junto. Ela não se cobre.\n\nSenta-se diante dele na água, os joelhos dela encostando nos dele debaixo da superfície. Pega a mão direita dele e a segura entre as dela, olhando.\n\n— Olha para mim, Alteza. — Quase sem voz. — Do jeito daquela vez.\n\nE espera, com a mão dele parada entre as dela, a um palmo do linho molhado.\n\n1. Entrar no que ela pede e olhar para ela do jeito daquela vez.\n2. — Vem cá, Flora. Tira essa camisa.\n3. Adiantar a noite: o banho já aconteceu, e o Don volta ao quarto, onde a Mila espera para trancar a porta.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 31 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 259,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1100,
+    "label": "K450 Primavera 17, 18:20"
+  },
+  "assigned": {
+    "events": [
+      "E000442"
+    ],
+    "knowledge": [
+      "K1754",
+      "K1755",
+      "K1756",
+      "K1757"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:24:01+00:00",
+  "seal": "14cd5708b3c9556e8a7dfb85170a3d782bd34e61548821788ea23977e67b88c8"
+}

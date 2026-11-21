@@ -5,8 +5,8 @@
 
 - **Modo:** JOGO
 - **Campanha:** don_asura
-- **Próximo passo:** Dia 16 da primavera, manhã, pátio das paradas do Palácio de Prata, na chuva: a Consorte Cassandra no meio das lajes, condenada à morte por traição, pediu ao Don que seja na garganta e não no rosto; o rei e o Gustav na galeria (o rei ouve o Gustav hoje, depois do pátio), a rainha com a guarda Bluewolf em fila, o Erik um passo atrás do Don. Servir igual o menu do T000252 (opção 3 é o --edge); a execução cumpre o SCH0046. Sessão S0006 aberta, não fechar. O pente fino de E000423–24 pode pedir um world.revisao antes do turno, e ele zera o menu (DON-20261119-01): abra o turno do jogador por --input citando a opção escolhida. Depois do golpe: pendências do tick (fama de Ars e do reino, iniciativa da Beatriz e da Greta), a resposta do Lorde Conrad à carta da rainha (foi no dia 15) e o destino do Gustav. Prosa: o Conrad ainda sem ficha (NAMES); fala do Don com marca de quem fala depois do gesto de outro (SPEAKER).
-- **Escrito em:** 2026-11-19 14:32 UTC
+- **Próximo passo:** Dia 19 da primavera, madrugada, no gabinete do rei no Palácio de Prata: o Ulf já está nas celas da Coroa; o Dirk, espadachim santo Deus-Norte, de pé sob a Magia Mental; o rei disse que a lei pede forca e que o Dirk é do herdeiro. Sirva o menu em aberto do T000282. O Dirk pesa sozinho as 10.000 almas do Festival (morte dele abre a Iniciação, 3 dias de sono). O ouro do contrato é da própria Consorte, não da casa Redbat, que fica com o Lorde Conrad, pai da Vivienne (retcon T000280). Correções desta sessão no DNA (T000277): o Grande Sábio vê inteiro, inclusive aura contida; erro de condução se resolve no turno, sem opções ao jogador. Filiais respondem no dia 27. Sessão S0006 aberta, não fechar.
+- **Escrito em:** 2026-11-21 00:32 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap don_asura`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

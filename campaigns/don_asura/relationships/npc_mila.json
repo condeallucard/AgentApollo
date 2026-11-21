@@ -108,6 +108,30 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "ele pediu para ficar sozinho com uma coisa grande e ela esperou; nada a fez mudar"
+        },
+        {
+          "turn": "T000258",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: ele tirou a Redbat da casa e ficou na ala; já era devoção"
+        },
+        {
+          "turn": "T000269",
+          "change": 0,
+          "why": "fica no 4 (declarado): ouvir que é importante para ele confirma o que ela já quer, sem mudar de patamar"
+        },
+        {
+          "turn": "T000271",
+          "change": 0,
+          "why": "fica no 4 (declarado): a noite inteira na cama dele confirma, sem mudar de patamar"
+        },
+        {
+          "turn": "T000273",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "ele disse que ela é importante para ele e a deixou ter tudo para si; já está no topo"
         }
       ],
       "intimate": [
@@ -118,6 +142,14 @@
         {
           "turn": "T000217",
           "line": "Descobriu que obedecer à voz dele, ordem por ordem, a desfaz mais do que tocar; chega quando ele manda e quer ser mandada de novo"
+        },
+        {
+          "turn": "T000269",
+          "line": "Descobriu que a ordem de ter prazer para si, dita porque ela é importante para ele, a desfaz mais que qualquer outra; ninguém nunca a mandou ter nada para si"
+        },
+        {
+          "turn": "T000271",
+          "line": "Escolheu o fim com a boca, o cheiro e o gosto dele; dormiu na cama dele com a camisa dele no rosto, e foi ela quem o acordou"
         }
       ]
     },

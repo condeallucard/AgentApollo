@@ -1,0 +1,217 @@
+{
+  "turn": "T000263",
+  "session": "S0006",
+  "base_revision": 256,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 540
+  },
+  "player_input": "Perguntar ao Gerd se não tem cartões com possíveis bandidos; provavelmente deve ter alguém de rank santo entre eles.",
+  "intent": {
+    "type": "social.talk",
+    "actor": "pc_don",
+    "targets": [
+      "npc_gerd"
+    ],
+    "summary": "O Don pergunta ao Gerd se não há cartão de bando de estrada, com alguém de rank santo no meio."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há hoje no quadro da filial de Ars um cartão contra bandidos, de letra D ou abaixo?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o quadro de hoje tem escolta de carroça até a vila do sul, sinal de estrada perigosa; nenhum cartão A ou S (oráculo do T000261), e o maior do dia é um D",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000147"
+    }
+  ],
+  "resolution": "Oráculo NÃO, mas: não há cartão de bandidos no quadro; o que há é a escolta de carroça até a vila do sul. O Grande Sábio diz o peso das almas: monstro zero, intermediário cem, santo dez mil.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerd",
+      "decision": "Diz que não há cartão contra bandidos no quadro esta semana; o mais perto é a escolta de carroça até a vila do sul, que um mercador de lã paga por medo da estrada, sem preço em cabeça de ninguém; bando com santo seria cartão A, e a carta às filiais já pede todo A e S",
+      "uses_knowledge": [
+        "K1740"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa sem pedido o peso das almas: monstro não conta (o King Dragon e o Dragão Vermelho da passagem não entraram), bandido intermediário cem, santo dez mil",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Ri da conta e empurra para a Potência, querendo vê-la de fora do selo",
+      "uses_knowledge": [
+        "K1714"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "impaciente: sem cartão, o caminho mais curto para fora do selo é a Potência",
+        "intentions": [
+          "empurrar o irmão para desafiar o Deus Norte e ver a luta de fora do selo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000263",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o irmão segue atrás do despertar, e o despertar é a porta do selo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000263",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "fica: saiu de Ars com o corpo da mãe que o meio-irmão executou"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_vivienne_redbat.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000263",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: livre por ele, foi ajudar o pai e mandou dizer até breve"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há hoje no quadro da filial de Ars um cartão contra bandidos, de letra D ou abaixo? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No quadro da filial de Ars, no dia 17 da primavera, não há cartão contra bandidos; o cartão de escolta de carroça até a vila do sul é de um mercador de lã que paga três homens por medo da estrada, sem preço na cabeça de ninguém",
+      "about": [
+        "loc_filial_guilda_ars"
+      ],
+      "tags": [
+        "guilda",
+        "estrada_do_sul"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por cartão de bando de estrada com gente de rank santo; o Gerd diz que não há bandido no quadro, só a escolta de carroça de um mercador de lã até a vila do sul, e que bando com santo seria cartão A, pedido na carta às filiais",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Na filial, o Don perguntou por cartão de bando com santo; não há (oráculo NÃO, mas), só a escolta de carroça do mercador de lã para o sul. O Sábio avisou que dragão não conta alma; só gente: intermediário 100, santo 10.000.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "summary": "Na filial da guilda de Ars, manhã do dia 17: nenhum cartão de bandidos; o Sábio diz que só alma de gente conta para o despertar; o Veldora empurra para a Potência"
+  },
+  "menu": {
+    "options": [
+      "Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo.",
+      "Correr até uma filial do Reino do Rei Dragão e ler o quadro de lá, sem esperar a carta do Gerd.",
+      "— Põe um cartão meu no quadro, Gerd: pago por todo bando de estrada que alguém me apontar, e eu mesmo vou buscar.",
+      "Voltar ao palácio e ler com a Lena as casas que se levantaram por último."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Filial da Guilda de Aventureiros de Ars · 🕰️ Dia 17 da primavera de K450, manhã · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nLá embaixo, o salão volta ao barulho devagar, como água que se fecha depois da pedra. Alguém arrasta um banco, um rapaz de couro remendado conta cobres na palma da mão em voz baixa, e a moça do balcão da frente arranca do quadro o cartão dos ratos do rio e o entrega a dois meninos que mal têm barba. No banco do canto, um mestiço de chifre curto come o pão dele sozinho, com um palmo de banco vazio de cada lado que ninguém ocupa.\n\nO Gerd espera. Não tem pressa, e já disse o que tinha para dizer.\n\n— E bandidos, Gerd? Não tem cartão de bando? Algum deve ter gente de rank santo no meio.\n\nO velho não responde logo. Olha por cima dos óculos para a parede de pedra lá embaixo, como se lesse o quadro de longe, papel por papel.\n\n🔮 Há hoje no quadro da filial de Ars um cartão contra bandidos, de letra D ou abaixo? · provável (70%) · d100 72 · NÃO, mas\n\n— Zero, Alteza. Bandido não entrou no meu quadro esta semana. O mais perto é aquele ali.\n\nEle aponta com o queixo, pela porta aberta do gabinete, o cartão da escolta de carroça até a vila do sul, letra baixa, a cera do selo ainda mole.\n\n— Um mercador de lã paga três homens para irem sentados na carroça dele. Não pôs preço na cabeça de ninguém. Tem medo da estrada, só isso, e medo não é pedido. — Tira os óculos e dobra as hastes, uma de cada vez. — E se houvesse santo no meio de um bando, o cartão era A, e A eu já disse que não tem. A carta que escrevi às filiais pede todo cartão A e S. Bando com santo no meio vem nela.\n\nDentro do Don, antes que a pergunta chegue a se formar, a voz sem pressa já fez a conta.\n\n🧠 Relatório:\nmonstro não tem a alma que o despertar pede: o King Dragon e o Dragão Vermelho da passagem não entraram na conta, só gente entra;\num bandido de rank intermediário pesa cem almas; para dez mil, cem deles;\num de rank santo pesa dez mil sozinho.\n\nO Estômago treme de riso.\n\n— Kuhahaha! Cem bandidos, irmão! Ou um só, se for dos grandes! — A voz trovejante cai meio tom, impaciente. — Mas o velho diz que não tem nenhum. Então é a Potência! Eu, o grande Veldora, já disse: essa eu quero ver da primeira fila, e de fora deste selo!\n\nO Gerd põe os óculos de volta. Não ouviu nada, e não pergunta nada. Espera.\n\n1. Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo.\n2. Correr até uma filial do Reino do Rei Dragão e ler o quadro de lá, sem esperar a carta do Gerd.\n3. — Põe um cartão meu no quadro, Gerd: pago por todo bando de estrada que alguém me apontar, e eu mesmo vou buscar.\n4. Voltar ao palácio e ler com a Lena as casas que se levantaram por último.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 21 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o mendigo da escadaria do templo? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 257,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 540,
+    "label": "K450 Primavera 17, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000439"
+    ],
+    "knowledge": [
+      "K1741",
+      "K1742",
+      "K1743",
+      "K1744"
+    ],
+    "facts": [
+      "F0133",
+      "F0134"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T20:37:44+00:00",
+  "seal": "7f60f8e81d6ae44e4237787901bc8a17f14af1e37c1dd38e5ef9cdadbbf8b199"
+}

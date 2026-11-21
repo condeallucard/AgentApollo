@@ -75,6 +75,13 @@
           "turn": "T000243",
           "change": 0,
           "why": "fica: disse ao Erik que bate à porta dele amanhã; ainda não o viu"
+        },
+        {
+          "turn": "T000258",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: não esteve com ele desde a noite; nada novo"
         }
       ],
       "intimate": [

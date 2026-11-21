@@ -10,10 +10,9 @@
   ],
   "plan": null,
   "intentions": [
-    "ficar ao lado do primo no pátio",
-    "escrever ao pai depois da execução"
+    "escrever ao pai antes do meio-dia: a Consorte morta e o Gustav sem nome"
   ],
-  "mood": "desceu ao pátio ao lado do primo, como cavaleiro dele",
+  "mood": "aliviado: o primo saiu do gabinete com tudo e sem guerra de casas",
   "trajectory": {
     "procura": "o primo: o treino lado a lado, a chance de jurar",
     "evita": "parecer pequeno perto do primo",
@@ -23,19 +22,19 @@
     "day": 162018
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000261",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Quando o primo levanta, sai de trás da cadeira do pai sem ninguém mandar e desce ao pátio um passo atrás dele, mão no punho da espada, como cavaleiro jurado",
+    "turn": "T000261",
+    "decision": "Fica um passo atrás do primo, ao lado do trono",
     "uses_knowledge": [
-      "K1597"
+      "K1674"
     ]
   },
   "review": {
-    "day": 162015,
-    "turn": "T000251",
-    "why": "muda: o «amanhã» do T000238 passou; o plano é o conselho e o pátio"
+    "day": 162016,
+    "turn": "T000262",
+    "why": "fica: esteve um passo atrás do primo no conselho; segue com ele"
   },
   "reflections": [
     {

@@ -1,0 +1,171 @@
+{
+  "turn": "T000268",
+  "session": "S0006",
+  "base_revision": 261,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1250
+  },
+  "player_input": "Opção 2: Ir ao quarto, onde a Mila espera para trancar a porta. — Don entra na porta do quarto.",
+  "intent": {
+    "type": "social.intimacy",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila"
+    ],
+    "summary": "O Don atravessa o corredor de serviço e entra pela porta do quarto de dossel azul, onde a Mila espera com a luz acesa."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o Don entra; a Mila, pela iniciativa dela, cheira nele o sabão da Flora sem ciúme, tranca a porta com a chave do molho, abre o uniforme na frente dele e pede que ele mande.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Encontra o Don na porta, cheira no pescoço dele o sabão de ervas da Flora e sorri sem ciúme; tranca a porta com a chave do molho, abre o uniforme botão por botão até a cintura na frente dele, sem pressa, e pede baixinho que ele mande nela",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "a porta trancada com ele dentro; quer ser mandada",
+        "intentions": [
+          "obedecer à voz dele ordem por ordem",
+          "dormir na cama dele esta noite"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000268",
+        "line": "Descobriu que pode pedir de novo e de novo, e que ele dá; e que mandá-lo à Mila depois não tira nada dela"
+      },
+      "reason": "a cena íntima da Flora fecha ao sair dos banhos"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000268",
+        "change": 0,
+        "why": "fica: a noite confirmou o que ela já sabia dele (vínculo 2); a frase que ela quer ouvir ele ainda não disse"
+      },
+      "reason": "revisão da cena íntima"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto de dossel azul da Ala do Herdeiro, a Mila, adulta, recebe o Don vindo dos banhos, sente nele o cheiro da Flora sem ciúme, tranca a porta com ele dentro, abre o uniforme na frente dele e pede, baixinho, que ele mande nela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "npc_offscreen",
+      "summary": "No pico da Cordilheira do Dragão Vermelho, a Mira repassa sozinha a memória da Raça Dragão, como faz há quatrocentos anos, e não desce: ainda não sentiu aura nenhuma que a chame",
+      "witnesses": [],
+      "actors": [
+        "npc_mira"
+      ],
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Vindo dos banhos, o Don entrou no quarto; a Mila sentiu nele o cheiro da Flora sem ciúme, trancou a porta, abriu o uniforme na frente dele e pediu que ele mandasse.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila"
+    ],
+    "situation": "No quarto de dossel azul da Ala do Herdeiro, noite do dia 17: a Mila trancou a porta com ele dentro, abriu o uniforme até a cintura na frente dele e pediu, baixinho, que ele mande"
+  },
+  "menu": {
+    "options": [
+      "— Tire o resto, Mila. Devagar, de frente para mim.",
+      "Pegar a corrente de prata das chaves e trazê-la por ela até a cama.",
+      "Não mandar nada e deixar que ela conduza, como a Flora.",
+      "Dormir com ela na cama dele e deixar a noite passar até a manhã."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 17 da primavera de K450, noite · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nO corredor de serviço cheira a pedra fria e a cera velha. Lá no fundo, do outro lado de uma parede, alguém da cozinha ainda arrasta um caldeirão, e o barulho chega abafado, de muito longe. Pela seteira do corredor, lá embaixo na rua, a lanterna da loja de panos ainda alumia a lousa com o preço dobrado para mestiço de demônio. A fresta de luz debaixo da porta azul fica maior a cada passo.\n\nEle empurra a porta, e ela já está ali.\n\nA Mila está de pé logo atrás dela, como se tivesse ouvido os passos desde a sala de banho, e talvez tenha. Duas velas no castiçal da mesa de cabeceira, a cama de dossel azul aberta e esticada sem uma ruga, a camisa de dormir dele dobrada no pé da cama. Ainda está de uniforme, a lã negra justa no corpo, o avental branco, mas o cabelo não está na trança: desce solto e pesado pelas costas até a cintura, negro e liso, como ela só deixa quando ninguém da casa vê.\n\nNão diz boa-noite. Chega perto, perto demais para uma governanta, e encosta o rosto no pescoço dele, embaixo da orelha. Respira fundo, uma vez só, longa, de olhos fechados.\n\n— Sabão de ervas. — A voz baixa e clara desce meio tom. — E a Flora.\n\nAbre os olhos verde-escuros e sorri, sem nenhuma sombra no sorriso, a boca cheia curvando só de um lado.\n\n— Ela cuidou bem do senhor. Agora é a minha vez.\n\nPassa por ele, tira do cinto o molho de chaves pela corrente de prata, escolhe a certa sem olhar e tranca a porta. Duas voltas. O ferro estala na fechadura, e ela deixa a chave ali, girada, e se vira de costas para a porta, de frente para ele.\n\nEntão começa pelo avental. Desfaz o laço atrás da cintura e o deixa cair no tapete. Depois a gola, o botão que já estava aberto e o de baixo, e o de baixo, um por um, sem pressa nenhuma, olhando para ele o tempo todo. A lã negra cede a cada botão como se estivesse esperando por isso desde a manhã. No terceiro, o peito já empurra a abertura para os lados; no quinto, a lã desiste. Os seios saem pesados e se assentam, fartos, mais largos que o próprio tronco estreito dela, e a luz das velas corre por eles e deixa embaixo uma sombra funda. A pele é branca de quem vive entre paredes, e a pinta escura na base do pescoço parece mais escura assim, sozinha no meio de tanto claro.\n\nAs aréolas são largas e lisas, de um marrom-claro rosado, de borda nítida. Os bicos, bem mais escuros, marrom-escuros, estão redondos e quietos no começo; ela sabe para onde ele está olhando, e não dura. A aréola franze toda em volta, aperta, e os bicos saltam, duros, grossos. Ela não se cobre. Solta o ar pela boca, comprido.\n\nDesce os botões até a cintura e para ali, com o uniforme aberto até o umbigo e o ventre liso e firme à mostra na fenda negra, a lã escorregando dos ombros estreitos, as mãos abertas ao lado do corpo.\n\n— Hoje eu não vou tomar nada do senhor. — Quase um sussurro. — Eu quero que o senhor mande.\n\nDá um passo, só um, e a corrente de prata das chaves balança no cinto dela.\n\n— Diga o que quer de mim, Alteza. Eu faço. E depois peço de novo.\n\n1. — Tire o resto, Mila. Devagar, de frente para mim.\n2. Pegar a corrente de prata das chaves e trazê-la por ela até a cama.\n3. Não mandar nada e deixar que ela conduza, como a Flora.\n4. Dormir com ela na cama dele e deixar a noite passar até a manhã.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 26 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a família que come o pão dormido e vende a cadeira no inverno? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 262,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1255,
+    "label": "K450 Primavera 17, 20:55"
+  },
+  "assigned": {
+    "events": [
+      "E000445",
+      "E000446"
+    ],
+    "knowledge": [
+      "K1766",
+      "K1767",
+      "K1768",
+      "K1769",
+      "K1770"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:51:14+00:00",
+  "seal": "3a52e3678e0015081a275cbf35b0ffebbce611e03f32ce7271b12f6330a90dfa"
+}

@@ -417,6 +417,89 @@
         "day": 162015,
         "turn": "T000252"
       }
+    },
+    {
+      "belief": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "about": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K1657",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "O rei diz que está feito, manda cobrir a Consorte e levá-la à capela, e chama o Gustav ao gabinete; o Gustav, que não desviou os olhos, sai calado entre os guardas; o Erik para ao lado do primo e diz que foi limpo",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000426",
+      "confidence": "high",
+      "id": "K1667",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o herdeiro conta à rainha e à Lena o decreto do rei: o Gustav assinou a renúncia, sai de Ars amanhã ao amanhecer com o corpo da mãe, os votos são da coroa e a Redbat fica com o Lorde Conrad quando ele responder à carta; a rainha diz que escreve outra vez ao Conrad hoje, com o decreto dentro; a Lena refaz a lista das casas para o conselho de amanhã",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000430",
+      "confidence": "high",
+      "id": "K1698",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "No conselho do dia 17, diante das casas, o rei diz de pé que o Gustav renunciou ao nome de príncipe e a todo direito à coroa, assinou com o sinete e saiu de Ars ao amanhecer com o corpo da mãe, como homem comum, e que os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro, ou não votam; o Bruno se levanta primeiro e diz que a casa dele vota pelo herdeiro, e as outras casas se levantam atrás; o herdeiro está ao lado do trono",
+      "about": [
+        "npc_rei_aldric",
+        "npc_lorde_bruno",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000437",
+      "confidence": "high",
+      "id": "K1729",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000261"
+      }
     }
   ]
 }

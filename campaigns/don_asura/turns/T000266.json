@@ -1,0 +1,196 @@
+{
+  "turn": "T000266",
+  "session": "S0006",
+  "base_revision": 259,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1100
+  },
+  "player_input": "Opção 1: Entrar no que ela pede e olhar para ela do jeito daquela vez.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora"
+    ],
+    "summary": "O Don entra no que a Flora pede e a olha com fome, do jeito da primeira vez; corte para o depois."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Corte para o depois, como no T000191: a Flora foi olhada com fome do começo ao fim; enxuga o Don e pede ouvir que foi bonita.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Leva a mão dele ao linho molhado sem pedir licença e chega mais perto; depois, aquece a toalha no corpo, o enxuga e pede, nua e sem se cobrir, ouvir que foi bonita",
+      "uses_knowledge": [
+        "K1756"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "olhada com fome do começo ao fim; quer ouvir dele que foi bonita",
+        "intentions": [
+          "ouvir dele que foi bonita",
+          "nunca ser coisa de uma vez só"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_darius_purplebull.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000266",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o herdeiro sem rival é o rei jovem que ele quer comprar"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000266",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: de pé atrás do primo no conselho, jurado"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000266",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: leva as listas ao primo, que as ouve"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lorde_bruno.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000266",
+        "change": 0,
+        "from": "cold",
+        "attitude": "cold",
+        "why": "fica: levantou-se primeiro pelo lado que ganhou, não por gosto do herdeiro"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000266",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho ao lado do trono, a casa em paz sem guerra de casas"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos banhos trancados da Ala do Herdeiro, o Don olha a Flora com fome, como ela pediu, e os dois têm relação na tina, ela adulta, consentindo e tomando a iniciativa; depois ela o enxuga com a toalha aquecida no corpo dela e pede ouvir que foi bonita",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Nos banhos, o Don olhou a Flora com fome, como ela pediu, e os dois tiveram a noite na tina. Depois ela o enxugou com a toalha aquecida no corpo e pediu ouvir que foi bonita; a Mila espera no quarto.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "situation": "Na sala de banho trancada, noite do dia 17: depois, a Flora o enxugou com a toalha aquecida no corpo dela e pediu ouvir que foi bonita; o quarto, com a Mila, tem luz por baixo da porta"
+  },
+  "menu": {
+    "options": [
+      "— Você é linda, Flora. E não foi a última vez.",
+      "Voltar ao quarto, onde a Mila espera para trancar a porta.",
+      "Deixar o tempo passar de novo, até o próximo que vier procurar o Don."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro, sala de banho · 🕰️ Dia 17 da primavera de K450, noite · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nEle a olha.\n\nNão desvia nem pede desculpa. O olhar desce do rosto dela ao linho molhado e volta, e fica, com a fome que ela pediu, sem esconder nada dela.\n\nA respiração dela muda na hora. Os dedos que seguravam a mão dele apertam, e a boca larga e firme se abre um pouco. Ela não diz nada. Leva a mão dele até o linho molhado, sem pedir licença, e a deixa lá, apertando por cima com a dela, o anel de ferro frio contra os dedos dele.\n\nDepois chega mais perto na água.\n\n---\n\nA água esfriou de novo.\n\nDas lamparinas, duas já se apagaram, e a que sobra deixa a sala de banho numa luz baixa e amarela, com o vapor reduzido a um fio que sobe da tina. Há água no ladrilho até a porta trancada. A camisa de linho está largada no degrau de madeira, torcida, e um dos frascos de óleo de rosa rolou para debaixo do banco.\n\nA Flora está sentada na borda da tina, nua, com os pés ainda dentro da água. A luz da última lamparina pega só um lado dela. No ombro reto, as sardas castanho-claras, antigas, ficaram mais escuras com o calor; o pescoço está vermelho até a clavícula, e o vermelho deixa mais fundas as rugas leves dali; a curva comprida do peito pende para o lado e sobe e desce com o fôlego que ainda não voltou. O ventre, liso em cima e um pouco frouxo abaixo do umbigo, treme quando ela ri sem som de alguma coisa que não diz, e mais embaixo os pelos louro-escuros, cheios, guardam uns fios prateados que a lamparina acende. A pele clara arrepia inteira quando o ar da porta passa por ela. O cabelo solto escorre pelas costas em cordas escuras de água.\n\nEle não tirou os olhos dela nenhuma vez. Ela contou.\n\nDesce da borda, apanha a toalha dobrada e a segura junto ao corpo, de olhos fechados, até o pano pegar o calor dela. Volta e o enxuga do jeito dela: a nuca, os braços, o cabelo negro, uma parte de cada vez, as mãos compridas parando um pouco em cada lugar antes de seguir.\n\nQuando acaba, fica de pé diante dele, a toalha pendurada na mão, sem se cobrir com ela.\n\n— Desta vez o senhor não disse nada. — A voz grave falha, e ela espera que volte. — Eu queria ouvir. Que eu fui bonita. Só isso, Alteza.\n\nNão abaixa os olhos. Espera.\n\nLá fora, pelo corredor de serviço, o sino da ceia já bateu e parou. A ala está quieta. No fim do corredor, a porta do quarto de dossel azul tem luz por baixo.\n\n1. — Você é linda, Flora. E não foi a última vez.\n2. Voltar ao quarto, onde a Mila espera para trancar a porta.\n3. Deixar o tempo passar de novo, até o próximo que vier procurar o Don.\n4. Outra ação (descreva)",
+  "skip_requested": "Só precisa narrar como você fez da outra vez que foi Nora com Flora.",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 26 cenas narradas — quem a carrega: fato F0079 «…No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do…»; fato F0100 «… enforcado de corda velha com uma tábua no peito: ladrão de estrada…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 260,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1190,
+    "label": "K450 Primavera 17, 19:50"
+  },
+  "assigned": {
+    "events": [
+      "E000443"
+    ],
+    "knowledge": [
+      "K1758",
+      "K1759",
+      "K1760",
+      "K1761"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:30:13+00:00",
+  "seal": "811afb38e9da510c194c00f57a359a97fdec05aedba5433b238e2e7559301889"
+}

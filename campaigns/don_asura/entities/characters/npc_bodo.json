@@ -1,0 +1,114 @@
+{
+  "id": "npc_bodo",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Bodo",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 416,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [],
+    "appearance": "Trinta e quatro anos, rosto quadrado de barba castanha por fazer, nariz quebrado duas vezes, olhos cinzentos pequenos que contam saídas antes de contar gente",
+    "build": "1,82 m, ombros largos de carregador, mãos grossas, barriga dura",
+    "marks": [
+      "uma cicatriz branco-rosada de uns 40 mm atravessando o dorso da mão esquerda, do nó do indicador ao pulso, de faca",
+      "anda com o peso nos calcanhares, pronto para recuar"
+    ],
+    "outfit": "gibão de couro gasto sem mangas, camisa de lã escura, botas de sola de feltro para não fazer barulho, faca longa no cinto",
+    "personality": "Chefe do bando pequeno do Portão Velho; frio, prático, divide a parte por igual e não deixa ninguém para trás se puder",
+    "voice": "Rouca e baixa, frases de três palavras",
+    "background": "Carregador do cais de lã até quebrar a mão numa briga; aprendeu a faca com um mercenário da escola Deus-Norte e a fechadura sozinho",
+    "wants": "Lã penteada que vira prata rápido, e a guarda longe",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "a guarda do bairro e a forca",
+      "admira": "quem divide a parte por igual"
+    },
+    "unique": "",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 14,
+      "AGI": 13,
+      "VIT": 13,
+      "INT": 11,
+      "CON": 11,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 12,
+      "max": 12
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "avancado"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_faca_longa_bodo",
+        "name": "faca longa",
+        "qty": 1,
+        "weight_kg": 0.4,
+        "value_copper": 30,
+        "weapon": "faca"
+      },
+      {
+        "id": "item_pe_de_cabra_curto_bodo",
+        "name": "pé de cabra curto",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 5
+      },
+      {
+        "id": "item_corda_bodo",
+        "name": "corda",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 5
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_faca_longa_bodo"
+    }
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

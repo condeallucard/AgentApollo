@@ -5,25 +5,30 @@
       "id": "G1",
       "text": "Servir a senhora, a Consorte, e esperar a ordem dela",
       "priority": 5,
+      "status": "dropped"
+    },
+    {
+      "id": "G2",
+      "text": "Vingar a senhora: o herdeiro morto por mão de fora, paga com o ouro dela que ele guardava",
+      "priority": 5,
       "status": "active"
     }
   ],
   "plan": null,
   "intentions": [
-    "esperar ordem da senhora",
-    "não sair do palacete sem ela"
+    "não dizer nada a ninguém"
   ],
-  "mood": "uma tarde contando prata com o mordomo; esperando ordem da senhora",
+  "mood": "nas celas da Coroa, de madrugada; veio sem uma palavra",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000232",
-    "decision": "Sob a Magia Mental, de olhos parados, responde ao que o clone pergunta: a ordem das duas bolsas veio da boca da própria Consorte, nos aposentos dela no palácio, o adiantado do serviço da montanha para o mago do Portão Velho e o resto na lua nova, com a ordem de trazer de volta se ele não viesse e não falar disso; para que era o serviço ela nunca disse. Depois volta a contar a prata, lembrando só da prata",
+    "turn": "T000282",
+    "decision": "Acordado e vestido na copa do palacete, vai com a guarda às celas sem uma palavra e sem resistir",
     "uses_knowledge": [
-      "K1461"
+      "K1457"
     ]
   },
   "reflections": [],
-  "wants_checked": 162013,
+  "wants_checked": 162018,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pergunta pela lua nova do outono",
@@ -33,6 +38,7 @@
   "static_decisions": 0,
   "review": {
     "day": 162013,
-    "turn": "T000233"
+    "turn": "T000233",
+    "why": "muda: com a Consorte morta (T000254), o Ulf deixa de esperar ordem e paga um espadachim santo para matar o herdeiro (T000278)"
   }
 }

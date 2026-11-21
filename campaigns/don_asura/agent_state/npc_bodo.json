@@ -1,0 +1,26 @@
+{
+  "npc": "npc_bodo",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Lã penteada que vira prata rápido, e a guarda longe",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "quatro fardos do fundo até a viela"
+  ],
+  "mood": "a terceira noite; o ferrolho novo não o preocupa",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000276",
+    "decision": "Carrega os quatro fardos para fora com o Lutz e o Tobi, sem saber que alguém esteve ali",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162017,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000274"
+}

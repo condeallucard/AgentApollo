@@ -1,0 +1,143 @@
+{
+  "turn": "T000253",
+  "session": "S0006",
+  "base_revision": 246,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 500
+  },
+  "player_input": "pente fino do mundo (retomada)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Todos ficam, com o porquê: a cena do pátio é a mesma do conselho, e nenhum plano venceu entre um e outro",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_cassandra_redbat.json",
+      "path": "review.why",
+      "value": "fica: no pátio, pediu a garganta e não o rosto; quer o Gustav limpo e morre agora"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "fica: olha da galeria; a casa dele não tem linha com a Redbat e quer a filha com o herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: está um passo atrás do primo no pátio, como cavaleiro jurado; escreve ao pai depois"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: trabalha no que o Don pede"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "review.why",
+      "value": "fica: na galeria, vê a mãe no pátio; responde ao rei depois do pátio"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: na galeria com as casas; a lista dela é do primo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "review.why",
+      "value": "fica: o voto vendido está no livro; quer a casa do lado que ganhar"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "review.why",
+      "value": "fica: com a guarda Bluewolf em fila; espera a execução e a resposta do Conrad"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "fica: deu a mão ao filho; ouve o Gustav depois do pátio"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: assiste de dentro do Don; quer sair do selo no Festival"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pente fino do mundo na retomada: ninguém muda de plano entre o conselho e o pátio; o porquê de cada um gravado.",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_beatriz age fora de cena — lance: avança o próprio plano: O Don no salão dela e depois na cama dela (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_greta age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 20",
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 20 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 247,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 500,
+    "label": "K450 Primavera 16, 08:20"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T15:18:04+00:00",
+  "seal": "26a92a810882557fad30667578beb61c09190faf49622e51c678460e5875cd85"
+}

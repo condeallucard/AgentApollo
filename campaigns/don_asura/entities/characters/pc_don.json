@@ -67,7 +67,7 @@
       "max": 300
     },
     "mana": {
-      "current": 6000,
+      "current": 5960,
       "max": 6000,
       "category": "calamidade"
     },
@@ -189,7 +189,7 @@
           "Daikenja"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Grande Sábio (Unique Skill), vol. 1; Rafael, vol. 6",
-        "last_relevant_turn": "T000252"
+        "last_relevant_turn": "T000278"
       },
       {
         "id": "absorcao_mana_ambiente",
@@ -227,7 +227,7 @@
           "Predador"
         ],
         "canon": "Tensei Shitara Slime Datta Ken (light novel e anime): Predator (Unique Skill), vol. 1; Gluttony, vol. 2; Beelzebuth, vol. 6",
-        "last_relevant_turn": "T000227"
+        "last_relevant_turn": "T000264"
       },
       {
         "id": "punho_do_soberano",
@@ -372,7 +372,8 @@
         "mechanics": {
           "piece": "fome"
         },
-        "canon": "Tensei Shitara Slime Datta Ken: Starved (飢餓者), do Orc Lord Geld; o mundo de MT não tem o Orc Lord, e a peça nasce no próprio Don (decisão do autor 15/11, DEV-20261115-06; gm/festival.json#pecas)"
+        "canon": "Tensei Shitara Slime Datta Ken: Starved (飢餓者), do Orc Lord Geld; o mundo de MT não tem o Orc Lord, e a peça nasce no próprio Don (decisão do autor 15/11, DEV-20261115-06; gm/festival.json#pecas)",
+        "last_relevant_turn": "T000274"
       }
     ],
     "heritage": [
@@ -646,6 +647,13 @@
         "name": "A lista da Lena Bluewolf, na letra dela: quem na casa Redbat não é a Cassandra, com o Lorde Conrad no alto e os votos dele embaixo",
         "qty": 1,
         "value": 0
+      },
+      {
+        "id": "item_bolsa_ouro_consorte",
+        "name": "bolsa com cem Ouros da Consorte Cassandra, com o sinete pessoal dela no cordão: o adiantado do Ulf ao Dirk; o rei a empurrou ao herdeiro",
+        "qty": 1,
+        "weight_kg": 1.0,
+        "value_copper": 200000
       }
     ],
     "equipped": {

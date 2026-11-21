@@ -1,0 +1,26 @@
+{
+  "npc": "npc_lutz",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "A parte dele e não voltar para as celas da guarda",
+      "priority": 4,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "pegar o fardo e correr primeiro"
+  ],
+  "mood": "medo do ferrolho novo",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000274",
+    "decision": "Abre a fechadura com a gazua e avisa o Bodo que o ferrolho novo quer dizer que o mercador chamou alguém; obedece mesmo com medo",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162017,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000274"
+}

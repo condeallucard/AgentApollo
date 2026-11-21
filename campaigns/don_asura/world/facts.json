@@ -1986,6 +1986,380 @@
         "day": 162013,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0130",
+      "statement": "Há na galeria do pátio, entre as casas, alguém que está ali por desejo com preço (amante paga ou cortesã levada por um lorde)? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000254",
+        "day": 162015,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0131",
+      "statement": "Por decreto do rei Aldric, no dia 16 da primavera de K450, a pedido do herdeiro: o Gustav renuncia ao nome de príncipe e a todo direito à coroa e vive longe da corte, nas terras da Redbat, como cidadão comum; os votos da nobreza velha juntados em volta dele votam pela sucessão natural da coroa, no tempo da coroa, ou não votam; a casa Redbat fica com o Lorde Conrad, pai da Vivienne, quando ele responder à carta da rainha",
+      "about": [
+        "npc_gustav",
+        "fac_casa_redbat",
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "sucessao",
+        "decreto",
+        "redbat"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000256",
+        "day": 162015,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0132",
+      "statement": "Há hoje na filial da guilda de Ars um pedido de rank A ou S? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000261",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0133",
+      "statement": "Há hoje no quadro da filial de Ars um cartão contra bandidos, de letra D ou abaixo? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000263",
+        "day": 162016,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0134",
+      "statement": "No quadro da filial de Ars, no dia 17 da primavera, não há cartão contra bandidos; o cartão de escolta de carroça até a vila do sul é de um mercador de lã que paga três homens por medo da estrada, sem preço na cabeça de ninguém",
+      "about": [
+        "loc_filial_guilda_ars"
+      ],
+      "tags": [
+        "guilda",
+        "estrada_do_sul"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000263",
+        "day": 162016,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0135",
+      "statement": "Há nesta semana luta no coliseu de Ars aberta a aventureiros que se inscrevem? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000273",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0136",
+      "statement": "Há hoje, dia 18, no quadro da filial de Ars um cartão novo contra ladrões (roubo, receptação ou bando na cidade ou perto dela)? → SIM, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000273",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0137",
+      "statement": "No dia 18 da primavera, no quadro da filial de Ars, há um cartão C: arrombadores do armazém de lã junto ao Portão Velho, duas noites seguidas; o mercador da escolta paga 404 cobres pelos ladrões vivos entregues à guarda do bairro",
+      "about": [
+        "loc_filial_guilda_ars"
+      ],
+      "tags": [
+        "guilda",
+        "quest_armazem_la"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000273",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0138",
+      "statement": "No coliseu de Ars não há, nesta semana do dia 18 da primavera, luta aberta a aventureiros que se inscrevem",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "coliseu"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000273",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0139",
+      "statement": "Os arrombadores voltam ao armazém de lã do Portão Velho esta noite, a do dia 18? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000274",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0140",
+      "statement": "Há em Ars alguém de nível santo ou acima ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000276",
+        "day": 162017,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000277",
+        "reason": "retcon:oráculo do crime refeito com a leitura inteira do Sábio no T000277"
+      }
+    },
+    {
+      "id": "F0141",
+      "statement": "Em Ars, no dia 18 da primavera de K450, vivem nove pessoas de nível santo ou acima: a Deusa-Água Reida Reia e cinco santos do estilo dela na sede da escola, dois cavaleiros santos da guarda do Palácio de Prata e um santo no quartel do portão norte; nenhum ligado a crime",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "festival"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000276",
+        "day": 162017,
+        "by": "event"
+      },
+      "retracted": {
+        "turn": "T000277",
+        "reason": "retcon:contagem dos santos refeita no T000277"
+      }
+    },
+    {
+      "id": "F0142",
+      "statement": "Entre os santos e reis de Ars, lidos por inteiro pelo Grande Sábio, inclusive quem esconde a aura, há algum ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)? → NÃO, mas",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000277",
+        "day": 162017,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0143",
+      "statement": "Ars tem cerca de um milhão de almas",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "populacao"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000277",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0144",
+      "statement": "Em Ars, no dia 19 da primavera de K450, vivem doze de nível santo ou acima: na sede da escola Deusa-Água, a Deusa-Água Reida Reia, um rei e quatro santos do estilo; no Palácio de Prata, o comandante da guarda real, de nível rei, e dois cavaleiros santos; um santo no quartel do portão norte; uma curadora santa no grande templo de Milis; e um espadachim santo do estilo Deus-Norte numa estalagem junto ao portão sul, de aura contida; nenhum ligado a crime no que faz agora",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "festival"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000277",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0145",
+      "statement": "Numa estalagem junto ao portão sul de Ars dorme um espadachim de nível santo do estilo Deus-Norte, humano, perto dos quarenta, que contém a aura até parecer homem comum; espadachim de aluguel pelo que carrega; quer dormir e partir cedo",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "deus_norte"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000277",
+        "day": 162017,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0146",
+      "statement": "O espadachim santo Deus-Norte da estalagem do portão sul está sob contrato para matar ou ferir alguém? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000278",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0147",
+      "statement": "Quem contratou o espadachim santo é uma casa da corte de Asura ou as Companhias de Comércio? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000278",
+        "day": 162018,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0148",
+      "statement": "O alvo do contrato da casa Redbat com o espadachim santo é o herdeiro? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000278",
+        "day": 162018,
+        "by": "oracle"
+      },
+      "retracted": {
+        "turn": "T000280",
+        "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+      }
+    },
+    {
+      "id": "F0149",
+      "statement": "Na noite do dia 17 da primavera, no quarto do fundo da estalagem do portão sul de Ars, o Ulf, criado de confiança da Consorte, contratou o Dirk, espadachim santo Deus-Norte, para matar o herdeiro: duzentos Ouros da casa Redbat, cem adiantados; o golpe seria na rua da filial da guilda, de aura contida",
+      "about": [
+        "npc_dirk",
+        "npc_ulf",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato",
+        "fac_casa_redbat"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000278",
+        "day": 162018,
+        "by": "event"
+      },
+      "retracted": {
+        "turn": "T000280",
+        "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+      }
+    },
+    {
+      "id": "F0150",
+      "statement": "O alvo do contrato do espadachim santo Dirk é o herdeiro",
+      "about": [
+        "npc_dirk",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000280",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0151",
+      "statement": "Na noite do dia 17 da primavera, no quarto do fundo da estalagem do portão sul de Ars, o Ulf, criado de confiança da Consorte, contratou o Dirk, espadachim santo Deus-Norte, para matar o herdeiro e vingar a senhora: duzentos Ouros do ouro da própria Consorte, que ele guardava, cem adiantados numa bolsa com o sinete pessoal dela; por conta própria, sem ordem do Lorde Conrad, que fica com a casa Redbat; o golpe seria na rua da filial da guilda, de aura contida",
+      "about": [
+        "npc_dirk",
+        "npc_ulf",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000280",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0152",
+      "statement": "O Ulf está no Palacete Redbat de Ars nesta madrugada do dia 19? → SIM",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000282",
+        "day": 162018,
+        "by": "oracle"
+      }
     }
   ]
 }

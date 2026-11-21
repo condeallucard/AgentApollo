@@ -1,0 +1,252 @@
+{
+  "turn": "T000276",
+  "session": "S0006",
+  "base_revision": 269,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1365
+  },
+  "player_input": "Don sai pela cidade, porque ele não pegou o papel da Guilda, e usa sua percepção gigante e seus poderes para mapear pessoas de Rank Santo e se alguma dela é mal, ligado a coisas ilegais, e etc. Agora quero ver se não vai ter. Em Ars a maior capital do mundo.",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don sai do armazém sem pegar o cartão e varre Ars inteira com a Percepção Mágica e a corrida, de telhado em telhado, para o Grande Sábio achar quem tem nível de santo ou mais e se algum está ligado a crime."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d6+2",
+      "mode": "normal",
+      "dice": [
+        6
+      ],
+      "kept": 6,
+      "modifier": 2,
+      "total": 8,
+      "source": "engine",
+      "purpose": "quantos de nível santo vivem em Ars além da Deusa-Água",
+      "why": "Ars é a sede da escola Deusa-Água, que treina os cavaleiros de Asura (org_escola_deusa_agua), e a maior capital do mundo; santo é raro, um em dezenas de milhares",
+      "log_id": "D000154",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há em Ars alguém de nível santo ou acima ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ars é a maior cidade do mundo e a nobreza de Asura faz o serviço sujo por mão contratada (a casa Redbat pagou um mago para atrair um dragão, R3), mas santo é raro e quase todo santo de Ars é da escola Deusa-Água ou da corte",
+      "roll": 66,
+      "answer": "NÃO",
+      "log_id": "D000155"
+    }
+  ],
+  "resolution": "Sem dado: ninguém resiste à percepção (passiva) nem vê o Don; em Ars vivem a Deusa-Água e mais oito de nível santo (1d6+2 = 8), e nenhum está ligado a crime (oráculo NÃO); não há santo a caçar na cidade.",
+  "npc_decisions": [
+    {
+      "npc": "npc_bodo",
+      "decision": "Carrega os quatro fardos para fora com o Lutz e o Tobi, sem saber que alguém esteve ali",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Expande a Percepção Mágica com o Processamento Paralelo enquanto o Don corre a cidade (a leitura inteira está no T000277)",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_veldora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000276",
+        "change": 0,
+        "why": "fica no 5: as cenas foram do Don com a casa e a cidade, com ele selado e quieto dentro; nada mudou entre os dois"
+      },
+      "reason": "revisão do vínculo"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Em Ars vivem nove de nível santo ou acima: a Deusa-Água Reida Reia e cinco santos na sede da escola Deusa-Água, dois cavaleiros santos na guarda do Palácio de Prata e um no quartel do portão norte; nenhum ligado a crime",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Há em Ars alguém de nível santo ou acima ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Em Ars, no dia 18 da primavera de K450, vivem nove pessoas de nível santo ou acima: a Deusa-Água Reida Reia e cinco santos do estilo dela na sede da escola, dois cavaleiros santos da guarda do Palácio de Prata e um santo no quartel do portão norte; nenhum ligado a crime",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "festival"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ars",
+      "importance": 4
+    },
+    {
+      "type": "crime",
+      "summary": "Os arrombadores levam quatro fardos de lã penteada do armazém do mercador junto ao Portão Velho, pela terceira noite",
+      "witnesses": [],
+      "actors": [
+        "npc_bodo",
+        "npc_lutz",
+        "npc_tobi"
+      ],
+      "location": "loc_ars",
+      "offscreen": true,
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "O Don não pegou o cartão; varreu Ars com a percepção: a Deusa-Água e oito santos, nenhum ligado a crime. Os ladrões levaram os fardos.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora"
+    ],
+    "situation": "Madrugada do dia 19, no alto do aqueduto de Ars: o Don varreu a cidade inteira; nove de nível santo ou mais, nenhum ligado a crime"
+  },
+  "menu": {
+    "options": [
+      "Voltar ao armazém do Portão Velho atrás do Bodo e dos fardos.",
+      "Ir de madrugada à sede da Deusa-Água e ver de perto a Reida Reia.",
+      "Voltar à Ala do Herdeiro e dormir o resto da noite.",
+      "Deixar os dias passarem até o dia 27, quando chegam os cartões A e S das filiais."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars, sobre os telhados · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nO Bodo amarra o primeiro fardo nas costas e o Lutz pega o segundo. Nenhum dos três ouve nada quando o ar entre as pilhas se dobra e volta ao lugar, vazio. O cartão continua na gaveta do Gerd. O armazém fica para eles.\n\nLá fora, o herdeiro está no alto do campanário da capela do Portão Velho, com o vento da madrugada na cara e a cidade inteira lá embaixo.\n\nArs não dorme de todo nunca. Os bulevares largos do bairro alto têm lanternas de vidro acesas até o fim, e as carruagens das casas ainda voltam dos salões. Lá em cima, na colina, o Palácio de Prata é uma mancha branca de luar. O aqueduto risca o céu em arcos negros, do norte ao centro. A oeste, a borda redonda do coliseu, escura. E, por baixo disso tudo, as vielas do Portão Velho e do rio, onde a luz é de sebo e as janelas são de pano.\n\n*Grande Sábio. Quero todo mundo nesta cidade com nível de santo ou mais. E se algum deles está metido em coisa ilegal.*\n\n🧠 Entendido. Percepção Mágica em expansão. Processamento Paralelo ativo.\n\nEle solta a percepção do jeito que solta o ar, e ela se abre em volta dele como um anel numa água parada: o campanário, a capela, a viela do armazém (três pontinhos fracos curvados sob a lã), os banhos do Portão Velho, o rio. Não basta. Ele salta. A trezentos e cinquenta metros por segundo, Ars é uma cidade de minutos: do Portão Velho ao aqueduto, do aqueduto ao bairro alto, da colina do palácio às muralhas do sul, parando um instante em cada telhado alto, o suficiente para o anel passar por cima de cada rua. Ninguém lá embaixo vê mais que uma sombra contra a lua, e muitos nem isso.\n\nCentenas de milhares de mana pequenas, como brasas: gente dormindo, gente bebendo, gente fazendo amor, gente morrendo de febre. Os magos, mais quentes. Os cavaleiros de guarda, com o Touki aceso por hábito. E, aqui e ali, uma coisa que não é brasa: é fogueira.\n\n(A contagem e a leitura do Grande Sábio foram refeitas no T000277.)\n\n1. Voltar ao armazém do Portão Velho atrás do Bodo e dos fardos.\n2. Ir de madrugada à sede da Deusa-Água e ver de perto a Reida Reia.\n3. Voltar à Ala do Herdeiro e dormir o resto da noite.\n4. Deixar os dias passarem até o dia 27, quando chegam os cartões A e S das filiais.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "mana",
+      "who": [
+        "npc_bodo:T000275",
+        "npc_lutz:T000275"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162017,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 31 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a criança que carrega água ou rouba fruta para o irmão? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 270,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1425,
+    "label": "K450 Primavera 18, 23:45"
+  },
+  "assigned": {
+    "events": [
+      "E000453",
+      "E000454"
+    ],
+    "knowledge": [
+      "K1796",
+      "K1797",
+      "K1798",
+      "K1799",
+      "K1800",
+      "K1801",
+      "K1802"
+    ],
+    "facts": [
+      "F0140",
+      "F0141"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:43:03+00:00",
+  "seal": "aa4dfedf8e21d0f03746231628320a7ad3d5a0ecd88c615e0a506b21cdcc8bed",
+  "amended": [
+    {
+      "turn": "T000277",
+      "field": "narrative",
+      "old": "🎲 de nível santo em Ars, além da Deusa-Água: 1d6+2 = 8\n\n🔮 Há em Ars alguém de nível santo ou acima ligado a crime? (incerto, 50%) → d100 66 → NÃO\n\n🧠 Análise concluída.\nRelatório:\n- Na sede da escola Deusa-Água: Reida Reia, a Deusa-Água. Mulher idosa, pequena, sono leve; mana contida como água num poço fundo. A mais forte da cidade depois do senhor e do Veldora.\n- Na mesma sede: cinco de nível santo do estilo Deusa-Água, dormindo nos alojamentos dos mestres.\n- No Palácio de Prata: dois cavaleiros de nível santo na guarda da noite, despertos, de serviço.\n- No quartel do portão norte: um de nível santo, dormindo.\nResposta: Nenhum dos nove tem sinal de crime: ninguém preso perto deles, nada escondido, nenhuma intenção fora da lei no que fazem agora. Em Ars, hoje, não há santo a caçar.\nInforme: os cartões A e S que o Gerd pediu às filiais chegam a Ars no dia 27.\n\nEle para no alto de um arco do aqueduto, onde a água corre num canal de pedra debaixo dos pés dele, fria e barulhenta. Lá embaixo, a cidade continua: um cachorro, uma carroça de padeiro, uma janela que acende no bairro do rio.\n\nNove fogueiras. Nenhuma suja.",
+      "new": "(A contagem e a leitura do Grande Sábio foram refeitas no T000277.)",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277",
+      "seal_was": "ed923536da35958a70dd2ff0f67beb9cdb55516aa6edf885da81f56811d124f1"
+    },
+    {
+      "turn": "T000277",
+      "field": "npc_decisions[1].decision",
+      "old": "Expande a Percepção Mágica com o Processamento Paralelo enquanto o Don corre a cidade e entrega o relatório: a Deusa-Água e cinco santos na sede da escola, dois santos de guarda no palácio, um no quartel do portão norte; nenhum com sinal de crime; lembra que os cartões A e S chegam no dia 27",
+      "new": "Expande a Percepção Mágica com o Processamento Paralelo enquanto o Don corre a cidade (a leitura inteira está no T000277)",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277",
+      "seal_was": "42abcebd4fa3aa52455dc27f60b36ad42cd36a83702ed5e930d9757e5faf354e"
+    },
+    {
+      "turn": "T000277",
+      "field": "events[0].summary",
+      "old": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado; o Grande Sábio acha a Deusa-Água e mais oito de nível santo, nenhum ligado a crime",
+      "new": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277",
+      "seal_was": "97e52bbe610f980c2dc5f98055bdfa8642e24a21024a56e698a1b6c7692e21af"
+    }
+  ]
+}

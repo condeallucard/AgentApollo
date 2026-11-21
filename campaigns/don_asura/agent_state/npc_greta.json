@@ -10,19 +10,16 @@
   ],
   "plan": null,
   "intentions": [
-    "chegar em casa antes do pai dar por falta",
-    "voltar à ala outra noite, pedida por ela"
+    "voltar à Ala do Herdeiro numa noite, pedida por ela, agora que ele disse que pode vir quando quiser"
   ],
   "mood": "de volta à casa do pai desde a noite na Ala; vai voltar quando quiser",
   "next_initiative": {
-    "day": 162012
+    "day": 162018
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Veste o vestido de qualquer jeito, calça as botas e aceita o guarda sem discutir. Na porta, olha uma vez para o príncipe e diz que vai voltar quando quiser, e sai atrás da Mila.",
-    "uses_knowledge": [
-      "K1016"
-    ]
+    "turn": "T000257",
+    "decision": "Manda uma menina da rua dela dizer na Ala do Herdeiro que volta quando o Don quiser, esta noite ou outra, pedido dela",
+    "uses_knowledge": []
   },
   "reflections": [],
   "trajectory": {
@@ -32,5 +29,10 @@
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000173",
-  "wants_checked": 162011
+  "wants_checked": 162015,
+  "review": {
+    "why": "muda: o «esta noite» passou; o recado dele abriu a porta",
+    "day": 162016,
+    "turn": "T000260"
+  }
 }

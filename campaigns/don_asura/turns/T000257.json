@@ -1,0 +1,365 @@
+{
+  "turn": "T000257",
+  "session": "S0006",
+  "base_revision": 250,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 565
+  },
+  "player_input": "Ver a assinatura e ir para a ala da rainha contar à mãe e à Lena o que o Rei decretou. Depois disso, Don vai para a Ala dele.",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don vê o Gustav assinar a renúncia, vai à ala da rainha contar à mãe e à Lena o decreto, e volta à Ala do Herdeiro",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a renúncia assinada e selada; a rainha escreve outra vez ao Conrad e a Lena refaz a lista; na ala, os recados da Beatriz e da Greta, e a Vivienne pergunta pelo pai",
+  "npc_decisions": [
+    {
+      "npc": "npc_gustav",
+      "decision": "Assina a renúncia com o nome inteiro e deixa em branco o espaço do título; sai entre os guardas",
+      "uses_knowledge": [
+        "K1686"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "a renúncia era o que ele aceitou; o luto e a raiva não mudaram",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Sela a renúncia com o sinete e a cera vermelha",
+      "uses_knowledge": [
+        "K1685"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "dizer às casas, no conselho de amanhã, a renúncia do Gustav e que os votos são da coroa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Pede licença ao primo depois da assinatura para escrever ao pai antes do meio-dia",
+      "uses_knowledge": [
+        "K1681"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "escrever ao pai antes do meio-dia: a Consorte morta e o Gustav sem nome"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Abre a porta da ala da rainha antes que ele bata",
+      "uses_knowledge": [],
+      "motive": [
+        "G2"
+      ],
+      "keeps": "o ofício dela na ala da rainha; o que quer não mudou",
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Ouve o decreto, diz que agora o Conrad decide se a casa dele vive, e que escreve a ele outra vez hoje com o decreto dentro",
+      "uses_knowledge": [
+        "K1575"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "o Gustav fora da coroa sem guerra; falta o Conrad",
+        "intentions": [
+          "escrever outra vez ao Lorde Conrad hoje, com o decreto do rei dentro",
+          "a resposta do Lorde Conrad"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Refaz a lista até amanhã cedo: quem obedece ao decreto no conselho e quem só baixa a cabeça",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "refazer a lista das casas até o conselho de amanhã: quem obedece ao decreto e quem só baixa a cabeça"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_beatriz",
+      "decision": "Manda à Ala do Herdeiro, por um criado da casa Whitestag, um cartão: o salão dela aberto esta noite, e o Don pedido à parte depois",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "o salão aberto esta noite e o Don à parte depois, se ele vier"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_greta",
+      "decision": "Manda uma menina da rua dela dizer na Ala do Herdeiro que volta quando o Don quiser, esta noite ou outra, pedido dela",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "voltar à ala esta noite ou outra, pedida por ela, quando o Don responder"
+        ]
+      },
+      "perceived": [
+        "@2"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Espera o Don na porta da sala de estar e diz, sem ele pedir, o que chegou: o cartão da Beatriz e o recado da Greta; tira a capa dele de perto, a gola aberta um botão abaixo, e diz baixo que a porta do quarto tranca por dentro, esta noite, se ele não for ao salão, ou depois",
+      "uses_knowledge": [
+        "K1549"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "intentions": [
+          "a porta do quarto trancada esta noite, com ele dentro, se ele não for ao salão, ou depois"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    },
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Sem riso, pega a mão direita do Don e a leva à própria garganta, onde foi o golpe na tia; diz que a tia nunca mais a manda para a cama de ninguém e pergunta o que acontece com o pai dela",
+      "uses_knowledge": [
+        "K1341"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "a tia morreu no pátio pela mão do Don; quer saber do pai",
+        "intentions": [
+          "saber do Don o que acontece com o pai dela"
+        ]
+      },
+      "perceived": [
+        "@2",
+        "@3"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "volta à Ala do Herdeiro depois da ala da rainha"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete, o Gustav assina a renúncia ao nome de príncipe e à coroa com o nome inteiro e deixa em branco o espaço do título; o rei a sela com o sinete; o Gustav sai entre os guardas; o Erik pede licença ao primo para escrever ao pai",
+      "witnesses": [
+        "pc_don",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_gustav",
+        "npc_rei_aldric",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Na sala azul da ala da rainha, o herdeiro conta à rainha e à Lena o decreto do rei: o Gustav assinou a renúncia, sai de Ars amanhã ao amanhecer com o corpo da mãe, os votos são da coroa e a Redbat fica com o Lorde Conrad quando ele responder à carta; a rainha diz que escreve outra vez ao Conrad hoje, com o decreto dentro; a Lena refaz a lista das casas para o conselho de amanhã",
+      "witnesses": [
+        "npc_berta",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf"
+      ],
+      "location": "loc_ala_rainha",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Enquanto o Don estava no pátio, um criado da casa Whitestag deixa na Ala do Herdeiro um cartão da Beatriz: o salão dela aberto esta noite, e o Don pedido à parte depois; e uma menina da rua da Greta diz que a Greta volta à ala quando o Don quiser, pedido dela",
+      "witnesses": [
+        "npc_mila",
+        "npc_vivienne_redbat"
+      ],
+      "actors": [
+        "npc_beatriz",
+        "npc_greta"
+      ],
+      "location": "loc_ala_herdeiro",
+      "offscreen": true,
+      "importance": 4
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, a Mila diz ao Don o cartão da Beatriz e o recado da Greta; a Mila diz baixo que a porta do quarto tranca por dentro esta noite; a Vivienne pega a mão dele e a leva à própria garganta, diz que a copa conta que foi ali e que o rosto da tia ficou inteiro, que a tia nunca mais a manda para a cama de ninguém, e pergunta o que acontece com o pai dela",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 90
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila",
+      "npc_vivienne_redbat"
+    ],
+    "situation": "Na Ala do Herdeiro, fim da manhã do dia 16: a Mila deu o cartão da Beatriz (salão esta noite, o Don à parte depois) e o recado da Greta (volta quando ele quiser); a Vivienne pergunta o que acontece com o pai dela, o Lorde Conrad"
+  },
+  "menu": {
+    "options": [
+      "— O seu pai fica com a casa, Vivienne, quando responder à carta da rainha. O resto quem decide é ele.",
+      "Levar a Vivienne para dentro e perguntar o que ela sabe do pai que a carta da rainha não diz.",
+      "Mandar a resposta ao cartão da Beatriz: esta noite, no salão dela, e depois à parte.",
+      "Mandar dizer à Greta que venha esta noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro · 🕰️ Dia 16 da primavera de K450, manhã · 📅 o Gustav sai de Ars com o corpo da mãe (amanhã, amanhecer) · o conselho ouve a renúncia (amanhã, manhã) · o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nO secretário molha a pena duas vezes antes de passá-la. O Gustav escreve o nome inteiro, sem tremer, e para no fim, onde antes ia o título. Deixa o espaço em branco. O rei aquece a cera vermelha na vela, aperta o sinete em cima e segura até a cera firmar. Ninguém fala enquanto ela esfria. Depois o Gustav sai entre os dois guardas da Coroa, e o Erik pede licença ao primo, porque tem uma carta a escrever ao pai antes do meio-dia.\n\nNo corredor da ala do conselho, um serviçal de libré gasta esfrega a cera pingada das lajes, de joelhos, e a plaqueta de cobre da dívida bate no pescoço dele a cada passada do pano. Não levanta a cabeça quando o herdeiro passa.\n\nNa ala da rainha, a Berta abre a porta antes que ele bata, com o coque preso e o rosto de quem já sabe do pátio pela copa. A rainha está à janela da sala azul. A Lena, à mesa, com as listas da Redbat abertas e o tinteiro destampado.\n\n— O Gustav assinou. Renunciou ao nome de príncipe e à coroa, com o sinete do pai em cima. Sai de Ars amanhã ao amanhecer, com o corpo da mãe, para as terras da Redbat, como homem comum. Os votos que juntaram em volta dele votam pela coroa, no tempo dela. E a Redbat fica com o Lorde Conrad, quando ele responder à carta.\n\nA Lena para a pena no meio de um nome. A rainha não se vira logo. Quando se vira, a voz é a de sempre, clara e baixa.\n\n— Então agora é o Conrad quem decide se a casa dele vive. — Ela atravessa a sala até a mesa da sobrinha. — Escrevo outra vez hoje, com o decreto do rei dentro. Ele vai ter de responder a duas cartas.\n\n— Refaço a lista até amanhã cedo, primo. — A Lena já está riscando e escrevendo na margem. — Quem obedece ao decreto no conselho, e quem só baixa a cabeça e continua contando.\n\nA rainha põe a mão no ombro do filho, um instante, e não diz mais nada. Para ela, isso já é dizer muito.\n\nA Ala do Herdeiro cheira a lenha nova e a pano lavado. Alguém abriu as janelas do corredor para a chuva entrar no ar sem entrar no chão. A Mila está na porta da sala de estar antes que ele chegue a ela, as mãos juntas na frente do uniforme de lã negra, e fala no tom de quem já arrumou a casa inteira na cabeça.\n\n— Alteza. Chegaram duas coisas enquanto o senhor estava no pátio. Um criado da casa Whitestag deixou um cartão da senhora Beatriz: o salão dela está aberto esta noite, e ela pede o senhor à parte, depois. — Uma pausa curta. — E a Greta mandou uma menina da rua dela dizer que volta à ala quando o senhor quiser, esta noite ou outra. Ela pede. Ninguém a mandou.\n\nEla chega mais perto para tirar dos ombros dele a capa molhada, e a gola branca está aberta um botão abaixo do que a casa manda. O peito alto e pesado sobe contra a lã negra quando ela respira fundo perto do pescoço dele, e ela fala mais baixo ainda, só para ele.\n\n— E a porta do quarto tranca por dentro, Alteza. Esta noite, se o senhor não for ao salão. Ou depois.\n\nAtrás da Mila, a Vivienne está junto da lareira da sala de estar, de seda verde-escura e sapatilhas de dança. Não ri. Atravessa a sala sem pedir licença, pega a mão direita dele, a mão vazia que segurou a espada no pátio, e a leva ao próprio pescoço, à garganta, devagar, até a palma dele cobrir o lugar. Fica assim um instante, os olhos nos dele, o pulso batendo rápido debaixo dos dedos.\n\n— Foi aqui, a copa diz. E o rosto dela ficou inteiro. — A voz rouca sai sem graça nenhuma, mas ela não solta a mão dele. — Ela nunca mais me manda para a cama de ninguém. — Engole. — E o meu pai, Alteza? O que acontece com o meu pai?\n\n1. — O seu pai fica com a casa, Vivienne, quando responder à carta da rainha. O resto quem decide é ele.\n2. Levar a Vivienne para dentro e perguntar o que ela sabe do pai que a carta da rainha não diz.\n3. Mandar a resposta ao cartão da Beatriz: esta noite, no salão dela, e depois à parte.\n4. Mandar dizer à Greta que venha esta noite.\n5. Outra ação (descreva)",
+  "theme_skip": {
+    "poverty": "dentro das alas reais do palácio, de gabinete em gabinete; ninguém que a carrega passa aqui"
+  },
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 251,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 655,
+    "label": "K450 Primavera 16, 10:55"
+  },
+  "assigned": {
+    "events": [
+      "E000429",
+      "E000430",
+      "E000431",
+      "E000432"
+    ],
+    "knowledge": [
+      "K1687",
+      "K1688",
+      "K1689",
+      "K1690",
+      "K1691",
+      "K1692",
+      "K1693",
+      "K1694",
+      "K1695",
+      "K1696",
+      "K1697",
+      "K1698",
+      "K1699",
+      "K1700",
+      "K1701",
+      "K1702",
+      "K1703",
+      "K1704",
+      "K1705",
+      "K1706",
+      "K1707"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T19:28:32+00:00",
+  "seal": "165ffea331a7aff61c14d8a4ecadc9f22aee35061b709e10eefa05437d06739f"
+}

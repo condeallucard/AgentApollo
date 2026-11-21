@@ -1,0 +1,83 @@
+{
+  "turn": "T000272",
+  "session": "S0006",
+  "base_revision": 265,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 405
+  },
+  "player_input": "pente fino da virada do dia 18",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_flora.json",
+      "path": "intentions",
+      "value": [
+        "ter a água quente para ele hoje à noite",
+        "ouvir dele, um dia, que é linda"
+      ],
+      "reason": "virou o dia 18: o amanhã da Flora é hoje"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162017,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 22"
+    ],
+    "events": []
+  },
+  "revision_after": 266,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 405,
+    "label": "K450 Primavera 18, 06:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:16:24+00:00",
+  "seal": "d5b96ac18c1097c4b2d30956fedda3f8adc4e58f30aeec1f888690cef6b5bcdc"
+}

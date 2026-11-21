@@ -1,0 +1,31 @@
+{
+  "id": "quest_armazem_la",
+  "title": "Os arrombadores do armazém de lã",
+  "type": "guild",
+  "rank": "C",
+  "giver": "npc_gerd",
+  "status": "open",
+  "accepted_by": null,
+  "party": [],
+  "objectives": [
+    {
+      "id": "o1",
+      "text": "Achar quem arrombou duas noites seguidas o armazém de lã do mercador, junto ao Portão Velho",
+      "done": false
+    },
+    {
+      "id": "o2",
+      "text": "Entregar os ladrões vivos à guarda do bairro e a lã que ainda houver de volta ao mercador",
+      "done": false
+    }
+  ],
+  "reward": {
+    "copper": 404,
+    "other": [],
+    "paid": false
+  },
+  "deadline_day": 162022,
+  "on_fail": "Sem os ladrões vivos não há pagamento; o mercador tira o cartão e paga a guarda do bairro, que não vem",
+  "on_ignore": "O armazém é arrombado de novo; o mercador deixa de mandar a carroça da lã ao sul",
+  "briefing": "Cartão C, novo desde ontem. O mesmo mercador de lã da escolta até a vila do sul (F0134): o armazém dele junto ao Portão Velho foi arrombado duas noites seguidas, pela porta dos fundos, e levaram fardos de lã penteada. Paga 404 cobres. Prova: os ladrões entregues vivos à guarda do bairro, que é quem o mercador quer na frente deles, e a lã que sobrar. Prazo: até o dia 23 da primavera, quando sai a próxima carroça."
+}

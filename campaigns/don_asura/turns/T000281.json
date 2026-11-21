@@ -1,0 +1,170 @@
+{
+  "turn": "T000281",
+  "session": "S0006",
+  "base_revision": 274,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 5
+  },
+  "player_input": "pente fino da virada do dia 19",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_bodo.json",
+      "value": {
+        "from": "npc_bodo",
+        "edges": [
+          {
+            "to": "pc_don",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "nada: não sabe que o herdeiro esteve no armazém"
+          }
+        ]
+      },
+      "reason": "pente fino: sem aresta para o PC"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lutz.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "neutral",
+        "wants": "nada: não sabe que o herdeiro esteve no armazém"
+      },
+      "reason": "pente fino: sem aresta para o PC"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_tobi.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "neutral",
+        "wants": "nada: não sabe que o herdeiro esteve no armazém"
+      },
+      "reason": "pente fino: sem aresta para o PC"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_dirk.json",
+      "path": "edges",
+      "value": {
+        "to": "pc_don",
+        "bond": 0,
+        "attitude": "cold",
+        "wants": "o alvo do contrato: um golpe só e o resto do ouro"
+      },
+      "reason": "pente fino: sem aresta para o PC"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dirk.json",
+      "path": "review.why",
+      "value": "fica: sob a Magia Mental, não sabe o que disse; o plano dele segue o mesmo até alguém o soltar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: o Sábio leu o Dirk e espera a próxima ordem do Don",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: selado e quieto dentro do Don, viu o que o Don viu",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.on_complete",
+      "value": "se ninguém impedir: o que sobrou da gente da Consorte morta, o Ulf e o ouro dela, paga uma mão de fora que tenta matar o herdeiro antes do verão; a casa, nas mãos do Lorde Conrad, não manda nada",
+      "reason": "pente fino: a Consorte morreu, o Gustav renunciou e a casa fica com o Conrad; o perigo que sobra é o Ulf (T000278, T000280)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "muda o fim: sem a Consorte e sem o Gustav, a casa fica com o Conrad; a mão de fora que resta é a do Ulf, com o ouro da Consorte (o Dirk, T000278)",
+      "reason": "pente fino"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_dirk age em cena (está presente) — pelo que quer: de manhã cedo, esperar na rua da filial da guilda (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser a conselheira do primo (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 28"
+    ],
+    "events": []
+  },
+  "revision_after": 275,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 5,
+    "label": "K450 Primavera 19, 00:05"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T00:29:58+00:00",
+  "seal": "616e1eac511199be9dd282cdb4c1f08e05fd16bc4d1995016745dacbc529e40b"
+}

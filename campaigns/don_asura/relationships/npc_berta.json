@@ -47,6 +47,13 @@
           "from": 1,
           "to": 2,
           "why": "sobe: ele a mandou tomar para si, na cama dele, e depois perguntou se foi bom e especial para ela"
+        },
+        {
+          "turn": "T000258",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: só abriu a porta da ala da rainha; nada do Don mudou o que ela sente"
         }
       ]
     }

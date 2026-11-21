@@ -69,6 +69,20 @@
           "from": "hostile",
           "attitude": "hostile",
           "why": "preso na ala e perdendo a espada esta noite por causa do herdeiro; a carta ao pai pede perdão ao rei, não ao irmão"
+        },
+        {
+          "turn": "T000258",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "fica: o irmão matou a mãe dele e lhe tirou o nome; a raiva contida segue no hostil"
+        },
+        {
+          "turn": "T000263",
+          "change": 0,
+          "from": "hostile",
+          "attitude": "hostile",
+          "why": "fica: saiu de Ars com o corpo da mãe que o meio-irmão executou"
         }
       ]
     }

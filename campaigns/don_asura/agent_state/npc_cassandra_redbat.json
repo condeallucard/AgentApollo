@@ -24,19 +24,20 @@
     "evita": "dar ao herdeiro prova da mão dela: ele já a vê, mas ver não é provar",
     "oferece": "a Igreja e a nobreza velha; a sobrinha, enquanto servir"
   },
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000254",
   "wants_checked": 162015,
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Quando o herdeiro diz o resto, o sorriso dela falha um instante e volta; não responde; no pátio, debaixo da chuva, as mãos começam a tremer e ela as esconde na saia; para no meio das lajes, olha a galeria onde está o filho e pede ao herdeiro, rouca e baixa, que seja na garganta, e não no rosto",
+    "turn": "T000254",
+    "decision": "Ao ouvir o próprio nome no verso, levanta o queixo e oferece a garganta, os olhos no filho na galeria",
     "uses_knowledge": [
-      "K1601"
+      "K1487",
+      "K1502"
     ]
   },
-  "static_decisions": 0,
+  "static_decisions": 1,
   "stance_vs_pc": {
     "line": "nao_suporta",
     "text": "quem passa à frente do filho dela",
@@ -51,8 +52,8 @@
     }
   ],
   "review": {
-    "why": "fica: condenada no conselho, quer o Gustav limpo; morre hoje",
+    "why": "fica: no pátio, pediu a garganta e não o rosto; quer o Gustav limpo e morre agora",
     "day": 162015,
-    "turn": "T000251"
+    "turn": "T000253"
   }
 }

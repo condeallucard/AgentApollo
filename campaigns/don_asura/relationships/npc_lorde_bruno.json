@@ -48,6 +48,13 @@
           "from": "cold",
           "attitude": "cold",
           "why": "fica: não esteve com o herdeiro desde o conselho; o medo é o mesmo"
+        },
+        {
+          "turn": "T000266",
+          "change": 0,
+          "from": "cold",
+          "attitude": "cold",
+          "why": "fica: levantou-se primeiro pelo lado que ganhou, não por gosto do herdeiro"
         }
       ]
     }

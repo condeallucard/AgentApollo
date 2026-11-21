@@ -2,7 +2,7 @@
   "id": "npc_cassandra_redbat",
   "kind": "npc",
   "canon_ref": null,
-  "status": "alive",
+  "status": "dead",
   "profile": {
     "name": "Cassandra Redbat",
     "race": "race_humano",

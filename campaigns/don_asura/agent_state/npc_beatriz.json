@@ -10,7 +10,7 @@
   ],
   "plan": null,
   "intentions": [
-    "A noite no palacete, se ele quiser, aparte"
+    "ir à Ala do Herdeiro numa noite destas, já que ele mandou dizer que ela pode vir quando quiser"
   ],
   "mood": "o vestido feito e a noite do salão pronta; o Don voltou do sul com o dragão",
   "trajectory": {
@@ -18,16 +18,16 @@
     "evita": "tédio e rapaz que se intimida",
     "oferece": "o salão mais disputado da corte e a fortuna dela"
   },
-  "wants_checked": 162011,
+  "wants_checked": 162015,
   "next_initiative": {
-    "day": 162014
+    "day": 162017
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "No palacete, prepara a noite do salão para quando o príncipe voltar do sul e manda fazer o vestido que vai usar nela; nada sai do palacete.",
+    "turn": "T000257",
+    "decision": "Manda à Ala do Herdeiro, por um criado da casa Whitestag, um cartão: o salão dela aberto esta noite, e o Don pedido à parte depois",
     "uses_knowledge": []
   },
-  "static_decisions": 1,
+  "static_decisions": 0,
   "last_appearance_turn": "T000083",
   "reflections": [
     {
@@ -37,5 +37,10 @@
         "K0256"
       ]
     }
-  ]
+  ],
+  "review": {
+    "why": "muda: o «esta noite» passou; ele disse que ela pode vir quando quiser",
+    "day": 162016,
+    "turn": "T000260"
+  }
 }

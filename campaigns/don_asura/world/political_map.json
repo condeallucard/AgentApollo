@@ -82,11 +82,11 @@
         "filled": 4,
         "cadence_days": 5,
         "next_tick_day": 162020,
-        "on_complete": "se ninguém impedir: uma mão de fora do palácio, paga pela casa Redbat, tenta matar o herdeiro antes do verão, e o Gustav, limpo na ala, é apresentado no lugar dele",
+        "on_complete": "se ninguém impedir: o que sobrou da gente da Consorte morta, o Ulf e o ouro dela, paga uma mão de fora que tenta matar o herdeiro antes do verão; a casa, nas mãos do Lorde Conrad, não manda nada",
         "review": {
-          "why": "a Consorte não recebe recado desde o dia 10 e o Ulf, a mão de fora da casa, está sem ordem; o relógio fica, mas a mão que ele pede não tem quem mande",
-          "day": 162013,
-          "turn": "T000233"
+          "why": "muda o fim: sem a Consorte e sem o Gustav, a casa fica com o Conrad; a mão de fora que resta é a do Ulf, com o ouro da Consorte (o Dirk, T000278)",
+          "day": 162018,
+          "turn": "T000281"
         }
       }
     },

@@ -1,0 +1,315 @@
+{
+  "turn": "T000280",
+  "session": "S0006",
+  "base_revision": 273,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 5
+  },
+  "player_input": "Como que é a Redbat se o pai da Vivienne tá em como o novo Líder? Não faz sentido o dinheiro ser da Redbat.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon do T000278 pedido pelo jogador: o ouro do contrato do Dirk é da própria Consorte, que o Ulf guardava, e não da casa Redbat, que fica com o Lorde Conrad, pai da Vivienne."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Servir a senhora, a Consorte, e esperar a ordem dela",
+          "priority": 5,
+          "status": "dropped"
+        },
+        {
+          "id": "G2",
+          "text": "Vingar a senhora: o herdeiro morto por mão de fora, paga com o ouro dela que ele guardava",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "mood",
+      "value": "a senhora morta no pátio; contratou a mão de fora com o ouro dela, sem a casa saber",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dirk.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Matar o herdeiro pelo contrato do Ulf e receber o resto do ouro",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dirk.json",
+      "path": "inventory.carried[id=item_bolsa_ouro_dirk].name",
+      "value": "bolsa com cem Ouros da Consorte Cassandra, com o sinete pessoal dela no cordão: o adiantado do Ulf",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dirk.json",
+      "path": "profile.wants",
+      "value": "O resto do ouro do Ulf e sair vivo de Ars",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "fica no 4/6: o Lorde Conrad, pai da Vivienne, fica com a casa e ainda não respondeu às cartas da rainha; a casa não mandou nada; o Dirk foi pago pelo Ulf, sozinho, com o ouro da própria Consorte que ele guardava (T000278, retcon T000280)",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "retract": "K1811",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Dirk, espadachim santo Deus-Norte, foi contratado pelo Ulf, criado da Consorte, com o ouro da própria Consorte, na noite do dia 17, para matar o herdeiro: duzentos Ouros, cem adiantados na bolsa debaixo do travesseiro, com o sinete pessoal da Consorte no cordão; de manhã ia esperar na rua da filial da guilda, de aura contida, para um golpe só",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_grande_sabio",
+      "retract": "K1807",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_veldora",
+      "retract": "K1808",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "retract": "K1809",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_dirk",
+      "retract": "K1810",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "holder": "npc_dirk",
+      "item": {
+        "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "retract": "F0148",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "retract": "F0149",
+      "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+    },
+    {
+      "statement": "O alvo do contrato do espadachim santo Dirk é o herdeiro",
+      "about": [
+        "npc_dirk",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Na noite do dia 17 da primavera, no quarto do fundo da estalagem do portão sul de Ars, o Ulf, criado de confiança da Consorte, contratou o Dirk, espadachim santo Deus-Norte, para matar o herdeiro e vingar a senhora: duzentos Ouros do ouro da própria Consorte, que ele guardava, cem adiantados numa bolsa com o sinete pessoal dela; por conta própria, sem ordem do Lorde Conrad, que fica com a casa Redbat; o golpe seria na rua da filial da guilda, de aura contida",
+      "about": [
+        "npc_dirk",
+        "npc_ulf",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0023",
+        "note": "Retcon T000280: o ouro era da própria Consorte, que o Ulf guardava, não da casa Redbat; o Ulf agiu por conta própria, sem o Lorde Conrad"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Matar o Dirk aqui mesmo, na cama, antes do galo cantar de novo.",
+      "Levar o Dirk vivo, ainda sob a Magia Mental, com a bolsa de Ouros, ao rei, como prova contra o Ulf.",
+      "Deixar o Dirk dormindo e ir agora ao Palacete Redbat atrás do Ulf.",
+      "Implantar no Dirk, pela Magia Mental, que ele vá cobrar o resto do Ouro do Ulf, e segui-lo sem ser visto."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 1
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars, estalagem junto ao portão sul · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\n*OOC: retcon do T000278. O ouro do contrato é da própria Consorte, que o Ulf guardava e levava por ela, como as bolsas do serviço da montanha. A casa Redbat fica com o Lorde Conrad, pai da Vivienne, que não mandou nada.*\n\n— O criado da Consorte, Ulf. Com o ouro dela. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro. O resto quando o príncipe estiver morto.\n\n🧠 Análise concluída: sem mentira, sob a Magia Mental; a bolsa debaixo do travesseiro tem cem Ouros, com o sinete pessoal da Consorte Cassandra no cordão, não o da casa.\n\n1. Matar o Dirk aqui mesmo, na cama, antes do galo cantar de novo.\n2. Levar o Dirk vivo, ainda sob a Magia Mental, com a bolsa de Ouros, ao rei, como prova contra o Ulf.\n3. Deixar o Dirk dormindo e ir agora ao Palacete Redbat atrás do Ulf.\n4. Implantar no Dirk, pela Magia Mental, que ele vá cobrar o resto do Ouro do Ulf, e segui-lo sem ser visto.\n5. Outra ação (descreva)",
+  "event_amend": [
+    {
+      "turn": "T000278",
+      "field": "narrative",
+      "old": "🎲 qual casa: 1d5 = 3 (Redbat)",
+      "new": "🎲 qual casa: 1d5 = 3 (Redbat: a gente da Consorte morta, não a casa do Lorde Conrad)",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "narrative",
+      "old": "🔮 O alvo do contrato da casa Redbat é o herdeiro?",
+      "new": "🔮 O alvo do contrato é o herdeiro?",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "narrative",
+      "old": "— A casa Redbat. O criado da Consorte, Ulf. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro.",
+      "new": "— O criado da Consorte, Ulf. Com o ouro dela. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro.",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "narrative",
+      "old": "com o selo da casa Redbat no cordão.",
+      "new": "com o sinete pessoal da Consorte Cassandra no cordão, não o da casa.",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "npc_decisions[0].decision",
+      "old": "pago pelo Ulf, criado da Consorte, da casa Redbat,",
+      "new": "pago pelo Ulf, criado da Consorte, com o ouro da própria Consorte,",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "npc_decisions[1].decision",
+      "old": "com o selo da casa Redbat no cordão",
+      "new": "com o sinete pessoal da Consorte no cordão",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    },
+    {
+      "turn": "T000278",
+      "field": "events[0].summary",
+      "old": "o contratou com a prata da casa Redbat para matar o herdeiro",
+      "new": "o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada"
+    }
+  ],
+  "revision_after": 274,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 5,
+    "label": "K450 Primavera 19, 00:05"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1814",
+      "K1815",
+      "K1816",
+      "K1817",
+      "K1818"
+    ],
+    "facts": [
+      "F0150",
+      "F0151"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T00:28:25+00:00",
+  "seal": "0dd8f4cf16685eb841a6f1c06c35d38b9a36a5775a8bdfd16d7cba4bd51169a4"
+}

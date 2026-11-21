@@ -10,20 +10,22 @@
   ],
   "plan": null,
   "intentions": [
-    "que o Rank S pegue os próximos pedidos por Ars",
-    "o próximo dragão leiloado pela filial, já que o King Dragon foi direto para a Coroa"
+    "escrever hoje às filiais do norte e do Reino do Rei Dragão pedindo os cartões A e S para Ars",
+    "mandar à Ala do Herdeiro o primeiro cartão A ou S que chegar"
   ],
-  "mood": "a cabeça já no leilão; quer o dragão passando pela filial dele",
-  "next_initiative": null,
+  "mood": "o Rank S voltou à filial no dia seguinte, e ele só tinha um C para dar",
+  "next_initiative": {
+    "day": 162019
+  },
   "last_decision": {
-    "turn": "T000183",
-    "decision": "Escreve o relato, assina e paga da caixa forte; perguntado da carcaça inteira, dá o palpite honesto de dois a cinco milhões, diz que a filial não tem caixa para isso e oferece o leilão pela guilda pelo dízimo, para a venda passar por Ars e não por outra filial",
+    "turn": "T000274",
+    "decision": "Escreve na margem do cartão que o herdeiro o aceitou e lembra, sem levantar os olhos, que o mercador paga por vivos",
     "uses_knowledge": [
-      "K1088"
+      "K1744"
     ]
   },
   "reflections": [],
-  "static_decisions": 0,
-  "last_appearance_turn": "T000183",
-  "wants_checked": 162011
+  "static_decisions": 1,
+  "last_appearance_turn": "T000273",
+  "wants_checked": 162017
 }

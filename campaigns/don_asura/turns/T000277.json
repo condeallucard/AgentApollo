@@ -1,0 +1,282 @@
+{
+  "turn": "T000277",
+  "session": "S0006",
+  "base_revision": 270,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1425
+  },
+  "player_input": "Pra mim ainda é estranho maior capital do mundo só ter isso de santo. Milhões e só ter 8? E se eu pedi pro Grande Sábio, ele deveria processar até quem esconde aura, porque ele já consegue passar isso. [...] vou pedir para você rolar ou dar retcon, só resolva.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon do T000276 pedido pelo jogador: Ars, a maior cidade do mundo, tem um milhão de almas e mais santos; o Grande Sábio lê também quem esconde a aura; contagem e oráculo refeitos."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "população de Ars em milhões",
+      "why": "loc_ars: a maior cidade do mundo; o projeto não dá o número; milhões, pelo jogador e pelo cânone",
+      "log_id": "D000156",
+      "id": "r1"
+    },
+    {
+      "formula": "3d6+5",
+      "mode": "normal",
+      "dice": [
+        1,
+        1,
+        2
+      ],
+      "kept": 4,
+      "modifier": 5,
+      "total": 9,
+      "source": "engine",
+      "purpose": "de nível santo em Ars (magos e espadachins)",
+      "why": "1 milhão de almas; mago avançado 1 em 40 mil (magic.json#rarity) dá 25, e santo é ~1 em 5 deles: 5 magos santos; espadachins santos o dobro ou o triplo, pela sede da Deusa-Água, a guarda real e as casas grandes",
+      "log_id": "D000157",
+      "id": "r2"
+    },
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "de nível rei em Ars",
+      "why": "rei é lenda de geração (progression.json#paths_to_top); a capital da escola Deusa-Água junta alguns",
+      "log_id": "D000158",
+      "id": "r3"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Entre os santos e reis de Ars, lidos por inteiro pelo Grande Sábio, inclusive quem esconde a aura, há algum ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "são duas dezenas de santos numa capital de um milhão, as casas de Asura pagam serviço sujo a quem tem a mão boa (R3, o mago da Redbat), e quem esconde a aura não se esconde do Sábio",
+      "roll": 72,
+      "answer": "NÃO, mas",
+      "log_id": "D000159"
+    }
+  ],
+  "resolution": "",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Lê os doze de nível santo ou acima de Ars, inclusive o espadachim de aura contida da estalagem do portão sul, e diz que nenhum está ligado a crime no que faz agora; avisa que o da estalagem é o único que se esconde, de aluguel pelo que carrega, e que quem o contratou não está no corpo dele",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": []
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "retract": "K1802",
+      "reason": "retcon:contagem dos santos refeita"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Em Ars vivem doze de nível santo ou acima: a Deusa-Água Reida Reia, um rei e quatro santos na sede da escola; o comandante da guarda real (rei) e dois cavaleiros santos no palácio; um santo no portão norte; uma curadora santa no grande templo; e um espadachim santo Deus-Norte de aura contida numa estalagem do portão sul, que quer partir cedo; nenhum ligado a crime no que faz agora",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_grande_sabio",
+      "retract": "K1796",
+      "reason": "retcon:leitura dos santos refeita no T000277"
+    },
+    {
+      "holder": "npc_grande_sabio",
+      "item": {
+        "belief": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "npc_veldora",
+      "retract": "K1797",
+      "reason": "retcon:leitura dos santos refeita no T000277"
+    },
+    {
+      "holder": "npc_veldora",
+      "item": {
+        "belief": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "retract": "K1798",
+      "reason": "retcon:leitura dos santos refeita no T000277"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+        "about": [
+          "loc_ars"
+        ],
+        "source": "witnessed",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Entre os santos e reis de Ars, lidos por inteiro pelo Grande Sábio, inclusive quem esconde a aura, há algum ligado a crime (contrabando, morte por encomenda, gente vendida fora da lei)? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "retract": "F0141",
+      "reason": "retcon:contagem dos santos refeita no T000277"
+    },
+    {
+      "retract": "F0140",
+      "reason": "retcon:oráculo do crime refeito com a leitura inteira do Sábio no T000277"
+    },
+    {
+      "statement": "Ars tem cerca de um milhão de almas",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "populacao"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Em Ars, no dia 19 da primavera de K450, vivem doze de nível santo ou acima: na sede da escola Deusa-Água, a Deusa-Água Reida Reia, um rei e quatro santos do estilo; no Palácio de Prata, o comandante da guarda real, de nível rei, e dois cavaleiros santos; um santo no quartel do portão norte; uma curadora santa no grande templo de Milis; e um espadachim santo do estilo Deus-Norte numa estalagem junto ao portão sul, de aura contida; nenhum ligado a crime no que faz agora",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "festival"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "Numa estalagem junto ao portão sul de Ars dorme um espadachim de nível santo do estilo Deus-Norte, humano, perto dos quarenta, que contém a aura até parecer homem comum; espadachim de aluguel pelo que carrega; quer dormir e partir cedo",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "santos",
+        "deus_norte"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "situation": "Madrugada do dia 19, no alto do aqueduto de Ars: o Sábio leu os doze de nível santo ou acima; nenhum ligado a crime agora; um espadachim santo Deus-Norte de aura contida dorme numa estalagem do portão sul e quer partir cedo"
+  },
+  "menu": {
+    "options": [
+      "Ir agora à estalagem do portão sul e acordar o espadachim santo.",
+      "Vigiar o espadachim de longe, sem ser visto, e ver para onde ele vai de manhã.",
+      "Ir de madrugada à sede da Deusa-Água e ver de perto a Reida Reia.",
+      "Voltar à Ala do Herdeiro e dormir o resto da noite."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars, no alto do aqueduto · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\n*OOC: retcon do T000276. Ars é a maior cidade do mundo, e o Grande Sábio lê todo mundo que a percepção do Don toca, inclusive quem contém a aura, do mesmo jeito que o Don contém a dele. Contagem refeita pela raridade das artes (magic.json#rarity).*\n\n🎲 população de Ars: 1d3 = 1 (um milhão de almas)\n🎲 de nível santo em Ars: 3d6+5 = 9\n🎲 de nível rei em Ars: 1d3 = 2\n\nA água do aqueduto corre fria debaixo dos pés dele, num canal de pedra da largura de um homem. A percepção ainda está aberta sobre a cidade inteira, um milhão de brasas, e o Sábio passou por cada uma delas, as que brilham e as que se apagam de propósito.\n\n🧠 Análise concluída.\nRelatório:\n- Sede da escola Deusa-Água: Reida Reia, a Deusa-Água, dormindo de sono leve; um rei do estilo Deusa-Água, o mestre dos mestres da casa; quatro santos do mesmo estilo nos alojamentos.\n- Palácio de Prata: um rei, o comandante da guarda real, desperto no quartel da colina; dois cavaleiros santos na ronda da noite.\n- Quartel do portão norte: um santo, dormindo.\n- Grande templo de Milis: uma curadora de nível santo, rezando sozinha na capela de baixo.\n- Estalagem junto ao portão sul: um espadachim santo do estilo Deus-Norte, de aura contida até parecer um homem comum. A contenção não esconde nada da análise: humano, perto dos quarenta, uma espada curta e duas facas debaixo do travesseiro, dormindo vestido e de botas.\nResposta: Nenhum dos doze está ligado a crime no que faz agora, nem no que tem em volta: ninguém preso, nada roubado, nenhuma intenção fora da lei.\n\n🔮 Entre os santos e reis de Ars, lidos por inteiro, inclusive quem esconde a aura, há algum ligado a crime? (provável, 70%) → d100 72 → NÃO, mas\n\n🧠 Informe: o da estalagem do portão sul é o único que esconde a aura. É espadachim de aluguel pelo que carrega e pelo jeito de dormir. A análise lê o que ele é e o que quer agora, que é dormir e partir cedo; quem já o contratou e para quê não está no corpo dele.\n\nDoze fogueiras, então. Onze acesas sem medo. Uma com tampa.\n\nLá embaixo, uma carroça de padeiro passa no bairro do rio, e o cheiro do primeiro pão sobe até o aqueduto.\n\n1. Ir agora à estalagem do portão sul e acordar o espadachim santo.\n2. Vigiar o espadachim de longe, sem ser visto, e ver para onde ele vai de manhã.\n3. Ir de madrugada à sede da Deusa-Água e ver de perto a Reida Reia.\n4. Voltar à Ala do Herdeiro e dormir o resto da noite.\n5. Outra ação (descreva)",
+  "event_amend": [
+    {
+      "turn": "T000276",
+      "field": "narrative",
+      "old": "🎲 de nível santo em Ars, além da Deusa-Água: 1d6+2 = 8\n\n🔮 Há em Ars alguém de nível santo ou acima ligado a crime? (incerto, 50%) → d100 66 → NÃO\n\n🧠 Análise concluída.\nRelatório:\n- Na sede da escola Deusa-Água: Reida Reia, a Deusa-Água. Mulher idosa, pequena, sono leve; mana contida como água num poço fundo. A mais forte da cidade depois do senhor e do Veldora.\n- Na mesma sede: cinco de nível santo do estilo Deusa-Água, dormindo nos alojamentos dos mestres.\n- No Palácio de Prata: dois cavaleiros de nível santo na guarda da noite, despertos, de serviço.\n- No quartel do portão norte: um de nível santo, dormindo.\nResposta: Nenhum dos nove tem sinal de crime: ninguém preso perto deles, nada escondido, nenhuma intenção fora da lei no que fazem agora. Em Ars, hoje, não há santo a caçar.\nInforme: os cartões A e S que o Gerd pediu às filiais chegam a Ars no dia 27.\n\nEle para no alto de um arco do aqueduto, onde a água corre num canal de pedra debaixo dos pés dele, fria e barulhenta. Lá embaixo, a cidade continua: um cachorro, uma carroça de padeiro, uma janela que acende no bairro do rio.\n\nNove fogueiras. Nenhuma suja.",
+      "new": "(A contagem e a leitura do Grande Sábio foram refeitas no T000277.)",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277"
+    },
+    {
+      "turn": "T000276",
+      "field": "npc_decisions[1].decision",
+      "old": "Expande a Percepção Mágica com o Processamento Paralelo enquanto o Don corre a cidade e entrega o relatório: a Deusa-Água e cinco santos na sede da escola, dois santos de guarda no palácio, um no quartel do portão norte; nenhum com sinal de crime; lembra que os cartões A e S chegam no dia 27",
+      "new": "Expande a Percepção Mágica com o Processamento Paralelo enquanto o Don corre a cidade (a leitura inteira está no T000277)",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277"
+    },
+    {
+      "turn": "T000276",
+      "field": "events[0].summary",
+      "old": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado; o Grande Sábio acha a Deusa-Água e mais oito de nível santo, nenhum ligado a crime",
+      "new": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+      "reason": "retcon:a capital de um milhão tem mais santos (magic.json#rarity) e o Grande Sábio lê quem esconde a aura; contagem e leitura refeitas no T000277"
+    }
+  ],
+  "revision_after": 271,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1425,
+    "label": "K450 Primavera 18, 23:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1803",
+      "K1804",
+      "K1805",
+      "K1806"
+    ],
+    "facts": [
+      "F0142",
+      "F0143",
+      "F0144",
+      "F0145"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T00:17:06+00:00",
+  "seal": "f3502a322f645a16ea91deb1ee4c668be69a76dc3fd54b0a6968fe4c4408d8ea"
+}

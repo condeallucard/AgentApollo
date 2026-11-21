@@ -1,9 +1,9 @@
 {
   "last_tick": {
-    "day": 162015,
-    "minute": 480
+    "day": 162018,
+    "minute": 5
   },
-  "turns_since_npc_initiative": 0,
+  "turns_since_npc_initiative": 1,
   "scheduled": [
     {
       "id": "SCH0001",
@@ -507,7 +507,7 @@
       "id": "SCH0030",
       "day": 162018,
       "description": "Prazo que o herdeiro deu à rainha para voltar do sul",
-      "status": "pending",
+      "status": "cancelled",
       "event": {
         "type": "world",
         "location": "loc_ala_rainha",
@@ -616,7 +616,7 @@
       "id": "SCH0037",
       "day": 162017,
       "description": "O cavaleiro Bluewolf chega ao castelo do lobo com a contagem das famílias da estrada do norte e conta ao Lorde Roland a ordem do herdeiro",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "travel",
         "location": "loc_terras_bluewolf",
@@ -759,7 +759,7 @@
       "id": "SCH0046",
       "day": 162015,
       "description": "No conselho, diante das casas, o rei mostra o livro de contas da Redbat e as provas do dragão e diz a sentença da Consorte Cassandra; a execução no pátio das paradas na mesma manhã, pela mão do herdeiro se ele quiser",
-      "status": "due",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_palacio_de_prata",
@@ -771,7 +771,8 @@
       },
       "at": "manhã",
       "agenda": true,
-      "reminder": true
+      "reminder": true,
+      "fulfilled_by": "E000425"
     },
     {
       "id": "SCH0047",
@@ -805,38 +806,89 @@
       "at": "manhã",
       "agenda": true,
       "fulfilled_by": "E000421"
+    },
+    {
+      "id": "SCH0049",
+      "day": 162016,
+      "description": "O Gustav sai de Ars com o corpo da Consorte Cassandra, sob a guarda da Coroa, até as terras da Redbat",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_gustav"
+        ],
+        "importance": 7
+      },
+      "at": "amanhecer",
+      "agenda": true,
+      "fulfilled_by": "E000436"
+    },
+    {
+      "id": "SCH0050",
+      "day": 162016,
+      "description": "No conselho, o rei diz às casas a renúncia do Gustav ao nome de príncipe e à coroa, e que os votos são da coroa, no tempo dela",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_rei_aldric"
+        ],
+        "importance": 8
+      },
+      "at": "manhã",
+      "agenda": true,
+      "reminder": true,
+      "fulfilled_by": "E000437"
+    },
+    {
+      "id": "SCH0051",
+      "day": 162026,
+      "description": "As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars: se houver cartão A ou S, o Gerd o manda à Ala do Herdeiro",
+      "status": "pending",
+      "event": {
+        "type": "world",
+        "location": "loc_filial_guilda_ars",
+        "actors": [
+          "npc_gerd"
+        ],
+        "importance": 6
+      },
+      "at": "manhã",
+      "agenda": true
     }
   ],
-  "turns_since_offstage_event": 2,
+  "turns_since_offstage_event": 0,
   "turns_since_theme": {
-    "slavery": 23,
+    "slavery": 46,
     "violence": 0,
-    "tragedy": 0,
-    "desire_price": 19,
-    "poverty": 21,
-    "crime": 12,
-    "prejudice": 20,
-    "sickness": 18,
-    "ecchi": 3
+    "tragedy": 11,
+    "desire_price": 21,
+    "poverty": 33,
+    "crime": 3,
+    "prejudice": 43,
+    "sickness": 2,
+    "ecchi": 5
   },
   "theme_skips": {
     "violence": 0,
     "ecchi": 0,
     "tragedy": 0,
     "prejudice": 3,
-    "desire_price": 4,
-    "poverty": 0,
+    "desire_price": 0,
+    "poverty": 1,
     "crime": 0,
-    "sickness": 2,
+    "sickness": 0,
     "slavery": 0
   },
   "theme_clear": {},
   "theme_due": [],
   "theme_face": {
-    "ecchi": 5,
+    "ecchi": 7,
     "crime": 3,
     "prejudice": 3,
-    "poverty": 6
+    "poverty": 3
   },
   "fame_draw_last": {
     "loc_ars": 162014,

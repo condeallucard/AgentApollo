@@ -1,0 +1,169 @@
+{
+  "turn": "T000275",
+  "session": "S0006",
+  "base_revision": 268,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1365
+  },
+  "player_input": "Sim, e também dê retcon. Outra coisa eu não disse que aceitaria o Papel da Guilda. Eu vim ver, se valesse a pena eu iria matar.",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Retcon do T000274 pedido pelo jogador: o bando de cartão C tem o chefe avançado e o Lutz intermediário; e o Don não aceitou o cartão, foi só ver."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_bodo.json",
+      "path": "abilities.sword.rank",
+      "value": "avancado",
+      "reason": "retcon: cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_lutz.json",
+      "path": "abilities.sword.rank",
+      "value": "intermediario",
+      "reason": "retcon: um nível abaixo do chefe avançado"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_armazem_la.json",
+      "path": "status",
+      "value": "open",
+      "reason": "retcon: o Don não aceitou o cartão"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_armazem_la.json",
+      "path": "accepted_by",
+      "value": null,
+      "reason": "retcon: o Don não aceitou o cartão"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "retract": "K1794",
+      "reason": "retcon:ranks do bando corrigidos"
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Os três arrombadores do armazém de lã são o Bodo (avançado com a faca, escola Deus-Norte), o Lutz (intermediário com o porrete) e o Tobi (sem arte, com fome de dias); juntos pesam 1.101 almas, e o Festival pede 10.000; um humano de nível santo pesaria sozinho as 10.000",
+        "about": [
+          "npc_bodo"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "event_amend": [
+    {
+      "turn": "T000274",
+      "field": "narrative",
+      "old": "— Fico com ele. — O herdeiro põe dois dedos no papel do mercador de lã.\n\nO Gerd não discute. Molha a pena e escreve na margem do cartão, numa letra grande e lenta: *aceito pelo herdeiro*. Depois sopra a tinta.\n\n— Vivos, Alteza. — Diz, sem levantar os olhos. — O homem paga por vivos.",
+      "new": "— Vou ver com os meus olhos primeiro. — O herdeiro não toca no papel.\n\nO Gerd não discute. Dobra o cartão em quatro de novo e o põe de volta na gaveta, sem nada escrito na margem.\n\n— Fica aqui, Alteza. — Diz, sem levantar os olhos. — E o homem paga por vivos.",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "narrative",
+      "old": "🎲 nível do chefe: 1d3 = 2 (intermediário)",
+      "new": "⚙️ nível do bando pelo cartão C: o chefe avançado (ranks.json#scale_resolution.guild_rank_to_rank; o 1d3 do chefe foi anulado no retcon)",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "narrative",
+      "old": "humano, nível intermediário com a faca",
+      "new": "humano, nível avançado com a faca",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "narrative",
+      "old": "humano, nível iniciante com o porrete",
+      "new": "humano, nível intermediário com o porrete",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "narrative",
+      "old": "pesam cento e onze almas",
+      "new": "pesam mil cento e uma almas",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "npc_decisions[0].decision",
+      "old": "Escreve na margem do cartão que o herdeiro o aceitou e lembra, sem levantar os olhos, que o mercador paga por vivos",
+      "new": "Dobra o cartão e o guarda de novo na gaveta quando o herdeiro diz que vai ver primeiro, e lembra, sem levantar os olhos, que o mercador paga por vivos",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "npc_decisions[4].decision",
+      "old": "o Bodo intermediário com a faca, o Lutz iniciante com o porrete",
+      "new": "o Bodo avançado com a faca, o Lutz intermediário com o porrete",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    },
+    {
+      "turn": "T000274",
+      "field": "npc_decisions[4].decision",
+      "old": "juntos 111 almas",
+      "new": "juntos 1.101 almas",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão"
+    }
+  ],
+  "revision_after": 269,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1365,
+    "label": "K450 Primavera 18, 22:45"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [
+      "K1795"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:40:40+00:00",
+  "seal": "24c28063635cc74e9922c162848825f4a4f6ba4d885f26fd19e0909719d97904"
+}

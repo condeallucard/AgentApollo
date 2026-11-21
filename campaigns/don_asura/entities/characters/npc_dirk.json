@@ -1,0 +1,128 @@
+{
+  "id": "npc_dirk",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Dirk",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 411,
+      "season": "outono",
+      "day": 3
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [
+      "o espadachim da estalagem do portão sul"
+    ],
+    "appearance": "Trinta e nove anos, rosto comprido e moreno de sol de estrada, barba preta aparada curta com fios grisalhos no queixo, olhos castanho-escuros parados, de quem mede a distância antes da pessoa",
+    "build": "1,80 m, enxuto e de ombros retos, antebraços cheios de veia, mãos secas e calejadas na palma e entre o polegar e o indicador",
+    "marks": [
+      "uma cicatriz branco-rosada de uns 60 mm do canto do olho esquerdo à orelha, fina, de lâmina",
+      "dorme de botas e de cinto afivelado, com a bainha da espada curta presa à coxa direita por uma correia de couro preto"
+    ],
+    "outfit": "gibão de couro escuro sem brasão, camisa de linho cinza, calça de lã grossa e botas de cano alto que ele não tira nem para dormir; capa marrom de viagem",
+    "personality": "Espadachim de aluguel da escola Deus-Norte; frio, paciente, profissional: vence como der, e o primeiro golpe é o único que importa",
+    "voice": "Seca e baixa, sem pressa; não faz pergunta que não precisa",
+    "background": "Espada santa de aluguel do norte; trabalha para quem paga em ouro e não pergunta o porquê. Chegou a Ars no dia 17 da primavera e alugou o quarto da estalagem do portão sul",
+    "wants": "O resto do ouro do Ulf e sair vivo de Ars",
+    "wound": "",
+    "topics": [
+      "o preço de cada trabalho, dito antes do resto",
+      "as estradas do norte e quem paga melhor nelas",
+      "a escola Deus-Norte: vence quem acerta primeiro"
+    ],
+    "stance": {
+      "teme": "o que não consegue medir",
+      "admira": "quem paga o que diz e não manda recado duas vezes"
+    },
+    "unique": "contém a aura até parecer homem comum, do jeito que a escola Deus-Norte ensina a chegar perto",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 16,
+      "AGI": 17,
+      "VIT": 15,
+      "INT": 12,
+      "CON": 12,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 160,
+      "max": 160
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 13,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "santo"
+    },
+    "touki": null,
+    "techniques": [
+      {
+        "name": "Roubo de Ritmo",
+        "rank": "avancado",
+        "effect": "finta composta; próximo ataque com vantagem dupla",
+        "mechanics": {
+          "advantage": {
+            "when": "ataque logo depois de uma finta que o alvo comprou",
+            "counter": "não reagir à finta: quem só defende ou lê a mana",
+            "dice": 3
+          }
+        },
+        "source": "treino:espada"
+      }
+    ],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_espada_curta_dirk",
+        "name": "espada curta de aço do norte, sem marca",
+        "qty": 1,
+        "weight_kg": 1.0,
+        "value_copper": 1500,
+        "weapon": "espada"
+      },
+      {
+        "id": "item_facas_dirk",
+        "name": "duas facas de arremesso",
+        "qty": 2,
+        "weight_kg": 0.3,
+        "value_copper": 40,
+        "weapon": "faca"
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_espada_curta_dirk"
+    }
+  },
+  "location": "loc_palacio_de_prata",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

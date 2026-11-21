@@ -53,8 +53,9 @@
     "guard": "nenhuma",
     "desire_line": "Provoca, mente e insiste até a porta da cama dele fechar, e então para de conduzir e se entrega: oferece o corpo, ri rouca e pede que ele mande, que ele segure, que ele decida o resto.",
     "intimate": "Experiente: foi à cama dos homens que a tia queria, sempre conduzindo, e fingia, porque quem conduz não chega. Com quem a segura e manda, chega rápido e várias vezes seguidas, se o homem não para; gosta de chegar olhando para quem a segura, e ri rouca antes de gozar. Os pulsos presos a desmancham; o pescoço e os dois bicos são sensíveis demais. Com o Don quer dançar nua só para ele, que ele nunca peça licença, e sentir a aura dele com ela deitada (T000101).",
-    "pc_decides": [
-      "se é da casa: onde ela fica o Don já decidiu (criada da Ala do Herdeiro, sob a Mila, T000111); o círculo interno espera a lealdade provada (K0537, M0006)"
+    "pc_decides": [],
+    "fixed": [
+      "livre desde o dia 16 da primavera de K450: o Don a dispensou do serviço da Ala do Herdeiro, porque o pai dela, o Lorde Conrad, fica com a casa Redbat; não é da casa do Don (T000258)"
     ]
   },
   "stats": {

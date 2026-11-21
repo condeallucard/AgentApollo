@@ -1,0 +1,213 @@
+{
+  "turn": "T000260",
+  "session": "S0006",
+  "base_revision": 253,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 390
+  },
+  "player_input": "pente fino do mundo (virada de dia)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Beatriz, Greta, Lena e rei com a intenção posta no dia; o resto fica, com o porquê",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "intentions",
+      "value": [
+        "ir à Ala do Herdeiro numa noite destas, já que ele mandou dizer que ela pode vir quando quiser"
+      ],
+      "reason": "o salão de ontem passou sem ele; o recado dele chegou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_beatriz.json",
+      "path": "review.why",
+      "value": "muda: o «esta noite» passou; ele disse que ela pode vir quando quiser"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "intentions",
+      "value": [
+        "voltar à Ala do Herdeiro numa noite, pedida por ela, agora que ele disse que pode vir quando quiser"
+      ],
+      "reason": "o recado dele chegou; a noite de ontem passou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_greta.json",
+      "path": "review.why",
+      "value": "muda: o «esta noite» passou; o recado dele abriu a porta"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "intentions",
+      "value": [
+        "levar ao conselho de hoje a lista refeita: quem obedece ao decreto e quem só baixa a cabeça"
+      ],
+      "reason": "o «amanhã» é hoje"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "review.why",
+      "value": "muda: a lista é para o conselho de hoje"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "intentions",
+      "value": [
+        "dizer às casas, no conselho de hoje, a renúncia do Gustav e que os votos são da coroa"
+      ],
+      "reason": "o «amanhã» é hoje"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "muda: o conselho é hoje"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "review.why",
+      "value": "fica: abriu a porta e soube do decreto; o que quer não mudou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "fica: viu a execução; segue querendo a filha com o herdeiro e mandar presente à ala"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "review.why",
+      "value": "fica: viu a execução; quer a casa do lado que ganhar, e o lado é o herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: escreveu ao pai; segue com o primo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: trabalha no que o Don pede"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: quer sair do selo, e o Festival é a porta"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_gustav.json",
+      "path": "review.why",
+      "value": "fica: na estrada da Redbat com o corpo da mãe"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "review.why",
+      "value": "fica: escreveu outra vez ao Conrad; espera a resposta"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "review.why",
+      "value": "fica: a ala é dela; o que quer não mudou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "review.why",
+      "value": "fica: na estrada com o pai em mente; quer voltar à cama dele como Redbat livre"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pente fino do mundo na virada para o dia 17: a Beatriz e a Greta podem vir quando quiserem e vão escolher a noite; a Lena e o rei têm o conselho hoje; o resto fica, com o porquê gravado.\\n\\nNenhuma cena muda com isso.",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) — pelo que quer: Ter as chaves da casa dele para sempre (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_veldora age em cena (está presente) — pelo que quer: Sair do selo e ver o mundo de novo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 18",
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 26 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 254,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 390,
+    "label": "K450 Primavera 17, 06:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T20:20:41+00:00",
+  "seal": "260f31220c8328c3003971b171258a0bb8d2bd628649867fe995e0fe8f1b6d58"
+}

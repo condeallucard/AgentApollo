@@ -4,7 +4,7 @@
   "canon_ref": null,
   "status": "alive",
   "profile": {
-    "name": "Príncipe Gustav Asura",
+    "name": "Gustav",
     "race": "race_humano",
     "sex": "m",
     "birth": {
@@ -45,7 +45,7 @@
       "npc_cassandra_redbat"
     ],
     "fixed": [
-      "segundo príncipe de Asura"
+      "filho do Rei Aldric e da Consorte Cassandra; por decreto do rei no dia 16 da primavera de K450, renunciou ao nome de príncipe e a todo direito à coroa: cidadão comum, longe da corte (T000256)"
     ]
   },
   "stats": {

@@ -56,6 +56,38 @@
         "day": 162015,
         "turn": "T000250"
       }
+    },
+    {
+      "belief": "No conselho, o herdeiro perguntou ao Lorde Bruno, na frente do rei, para quem ele ia mandar recado, e o rei o reteve para almoçar; e a passagem da Cordilheira ficou com a Coroa, com as contas na chancelaria Purplebull e os livros abertos para o rei",
+      "about": [],
+      "source": "rumor",
+      "via": "R0011",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1812",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000278"
+      }
+    },
+    {
+      "belief": "O herdeiro treinou o primo Bluewolf a pé, numa praça comum do bairro dos artesãos, e um padre de Milis se ajoelhou na pedra e o chamou de o Anunciado",
+      "about": [],
+      "source": "rumor",
+      "via": "R0012",
+      "accurate": true,
+      "confidence": "low",
+      "id": "K1813",
+      "fact": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000278"
+      }
     }
   ]
 }

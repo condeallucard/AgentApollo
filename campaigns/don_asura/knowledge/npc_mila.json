@@ -2253,6 +2253,248 @@
         "day": 162015,
         "turn": "T000250"
       }
+    },
+    {
+      "belief": "Enquanto o Don estava no pátio, um criado da casa Whitestag deixa na Ala do Herdeiro um cartão da Beatriz: o salão dela aberto esta noite, e o Don pedido à parte depois; e uma menina da rua da Greta diz que a Greta volta à ala quando o Don quiser, pedido dela",
+      "about": [
+        "npc_beatriz",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000431",
+      "confidence": "high",
+      "id": "K1699",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Mila diz ao Don o cartão da Beatriz e o recado da Greta; a Mila diz baixo que a porta do quarto tranca por dentro esta noite; a Vivienne pega a mão dele e a leva à própria garganta, diz que a copa conta que foi ali e que o rosto da tia ficou inteiro, que a tia nunca mais a manda para a cama de ninguém, e pergunta o que acontece com o pai dela",
+      "about": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000432",
+      "confidence": "high",
+      "id": "K1705",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don diz à Vivienne que ela é livre: não pode tê-la como criada nem ter a filha dos Redbat na casa dele, porque apoiou, de forma indireta, o pai dela para ficar com a casa; abraça-a, diz que espera que ela tenha gostado e que ninguém nunca mais vai mexer com ela, e que, se fosse ela, ajudaria o pai até ele se firmar. A Vivienne diz que sai amanhã com a guarda que leva a tia, beija-o na boca e diz que na casa dele não, mas que ele não disse nada da cama, e que uma Redbat livre vai aonde quiser",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000433",
+      "confidence": "high",
+      "id": "K1708",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000258"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don manda a Mila dizer à Greta e à Beatriz que podem vir quando quiserem, e que ele fica na ala por enquanto; a Mila manda a menina da rua da Greta e um criado de libré à casa Whitestag",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000434",
+      "confidence": "high",
+      "id": "K1716",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000258"
+      }
+    },
+    {
+      "belief": "À noite, na Ala do Herdeiro, o Don dorme com a Mila no quarto de dossel azul, de porta trancada por dentro",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000435",
+      "confidence": "high",
+      "id": "K1722",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 17, o Gustav sai de Ars pelo portão das carroças com a guarda da Coroa e a carroça coberta do corpo da Consorte Cassandra, para as terras da Redbat; a Vivienne Redbat vai junto, a cavalo, com duas arcas, e pede à Mila que diga ao Don: até breve",
+      "about": [
+        "npc_gustav",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000436",
+      "confidence": "high",
+      "id": "K1723",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "O Don volta pelo Movimento Espacial da filial ao quarto da Ala do Herdeiro e deixa a tarde passar; a Mila traz a refeição do meio-dia; nada chega da guilda",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000440",
+      "confidence": "high",
+      "id": "K1748",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "No entardecer, a Mila anuncia a Flora e diz ao ouvido do Don que vá com ela e que, quando voltar, a porta do quarto é dela; a Flora, no vão da porta, diz que a água dos banhos está quente e que não veio só pela água",
+      "about": [
+        "npc_mila",
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000441",
+      "confidence": "high",
+      "id": "K1751",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "No quarto de dossel azul da Ala do Herdeiro, a Mila, adulta, recebe o Don vindo dos banhos, sente nele o cheiro da Flora sem ciúme, tranca a porta com ele dentro, abre o uniforme na frente dele e pede, baixinho, que ele mande nela",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000445",
+      "confidence": "high",
+      "id": "K1768",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000268"
+      }
+    },
+    {
+      "belief": "No quarto trancado da Ala do Herdeiro, o Don manda a Mila, adulta, ter prazer quantas vezes quiser porque ela é importante para ele, e a deixa conduzir; ela, consentindo, cheira a camisa dele, se despe, conduz e chega ao prazer três vezes, diz que ninguém nunca a mandou ter nada para si e pede outra ordem",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000447",
+      "confidence": "high",
+      "id": "K1773",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000269"
+      }
+    },
+    {
+      "belief": "No quarto trancado da Ala do Herdeiro, a Mila, adulta e consentindo, conduz até o fim e o termina com a boca; dorme na cama dele e de manhã o acorda de uniforme",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000448",
+      "confidence": "high",
+      "id": "K1777",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000271"
+      }
+    },
+    {
+      "belief": "O Don dorme a noite inteira na Ala do Herdeiro, com a Mila",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000449",
+      "confidence": "high",
+      "id": "K1780",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000271"
+      }
     }
   ]
 }

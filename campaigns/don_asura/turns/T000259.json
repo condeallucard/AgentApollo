@@ -1,0 +1,243 @@
+{
+  "turn": "T000259",
+  "session": "S0006",
+  "base_revision": 252,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 675
+  },
+  "player_input": "Don dorme com Mila. Pode me acordar no outro dia. (OOC: puxar o fio do Festival da Colheita; a Cassandra conta como uma alma)",
+  "intent": {
+    "type": "rest.sleep",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don passa a noite com a Mila no quarto de dossel azul e acorda no dia 17; o Gustav e a Vivienne saíram ao amanhecer; o Sábio conta a alma colhida e o que o despertar pede"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a noite com a Mila; o Gustav e a Vivienne saem ao amanhecer (SCH0049); o Sábio diz as duas portas do despertar",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Sai de Ars ao amanhecer com a guarda que leva a tia e o Gustav, para ajudar o pai; no corredor da ala, deixa com a Mila um recado ao Don: até breve",
+      "uses_knowledge": [
+        "K1712",
+        "K1706"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "intentions": [
+          "ajudar o pai nas terras da Redbat até ele se firmar na casa",
+          "voltar à cama do Don quando quiser, como Redbat livre, fora da casa dele"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Sai de Ars ao amanhecer com a guarda da Coroa e o corpo da mãe, como homem comum",
+      "uses_knowledge": [],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "na estrada para as terras da Redbat, com o corpo da mãe; sem nome de príncipe",
+        "intentions": [
+          "enterrar a mãe nas terras da Redbat e ficar lá"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Passa a noite com o Don de porta trancada; de manhã, abotoa o uniforme com a marca no pescoço à mostra, deixa o botão de cima aberto e diz sem ele pedir: a saída do Gustav e da Vivienne, o recado dela, e o conselho depois do desjejum, com a pergunta da rainha",
+      "uses_knowledge": [
+        "K1549"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "teve a noite com ele de porta trancada; a ala é dela",
+        "intentions": [
+          "vestir o Don para o conselho e ter a casa em ordem quando ele voltar"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa ao Don, sem pedido, que o despertar pede dez mil, ou uma luta contra uma das Sete Potências",
+      "uses_knowledge": [
+        "K1661"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Ri dentro do Don e diz que luta contra uma Potência é luta de verdade, e que quer ver da primeira fila",
+      "uses_knowledge": [
+        "K1683"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 6000,
+      "reason": "noite inteira de sono (T000259)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "dorme na Ala do Herdeiro"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "À noite, na Ala do Herdeiro, o Don dorme com a Mila no quarto de dossel azul, de porta trancada por dentro",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Ao amanhecer do dia 17, o Gustav sai de Ars pelo portão das carroças com a guarda da Coroa e a carroça coberta do corpo da Consorte Cassandra, para as terras da Redbat; a Vivienne Redbat vai junto, a cavalo, com duas arcas, e pede à Mila que diga ao Don: até breve",
+      "witnesses": [
+        "npc_mila"
+      ],
+      "actors": [
+        "npc_gustav",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "SCH0049",
+      "importance": 7,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 1155,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila"
+    ],
+    "situation": "Amanhecer do dia 17, no quarto de dossel azul: a Mila contou a saída do Gustav e da Vivienne e o conselho depois do desjejum; o Sábio disse que o despertar pede dez mil almas ou uma luta contra uma Potência"
+  },
+  "menu": {
+    "options": [
+      "Ir ao conselho e ficar ao lado do trono quando o rei disser às casas a renúncia do Gustav.",
+      "Ir à filial da guilda, depois do conselho, e perguntar ao Gerd por um pedido de rank santo ou acima.",
+      "Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro · 🕰️ Dia 17 da primavera de K450, amanhecer · 📅 o conselho ouve a renúncia do Gustav (hoje, manhã) · o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nA chuva parou durante a noite. Pela fresta do dossel azul entra uma luz cinza e limpa, e do pátio das cozinhas sobe o barulho das primeiras panelas e de alguém rachando lenha. A vela da mesa de cabeceira morreu no próprio pavio, e a porta continua trancada por dentro.\n\nA Mila já está de pé, de costas para a cama, abotoando o uniforme de lã negra diante do espelho estreito. Os cabelos ainda estão soltos. Tem uma marca vermelha na curva do pescoço, onde a gola branca não vai cobrir de jeito nenhum, e ela não tenta cobrir. Quando vê no espelho que ele acordou, se vira, e a voz desce o meio tom que só desce para ele.\n\n— Bom dia, Alteza. — Prende o último botão, o de cima, e o deixa aberto. — O Gustav saiu ao amanhecer, pelo portão das carroças, com a guarda da Coroa e a carroça coberta da mãe. A Vivienne foi junto, a cavalo, com duas arcas. Parou no corredor da ala e pediu que eu dissesse ao senhor uma coisa só: até breve.\n\nEla pega da cadeira a camisa dele, dobrada, e a segura um instante antes de estender. Depois ajeita o avental, de novo a governanta inteira.\n\n— O conselho é depois do desjejum. O rei vai dizer às casas a renúncia. A rainha mandou perguntar se o senhor vai estar ao lado do trono.\n\n💧 mana 5995 → 6000 (noite inteira de sono)\n\nDentro dele, a voz sem pressa e sem emoção fala antes que ele peça.\n\n🧠 Informe: o despertar pede dez mil almas, ou uma luta contra uma das Sete Potências.\n\nE logo atrás, trovejando, a outra voz.\n\n— Kuhahaha! Dez mil almas é coisa de exército, irmão! Mas uma Potência… — O Veldora ri tanto que o Estômago parece tremer. — Isso, sim, é luta! Eu, o grande Veldora, quero ver essa da primeira fila!\n\n1. Ir ao conselho e ficar ao lado do trono quando o rei disser às casas a renúncia do Gustav.\n2. Ir à filial da guilda, depois do conselho, e perguntar ao Gerd por um pedido de rank santo ou acima.\n3. Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162016,
+    "report": [
+      "📅 venceu, com o PC no lugar: No conselho, o rei diz às casas a renúncia do Gustav ao nome de príncipe e à coroa, e que os votos são da coroa, no tempo dela — é cena: jogue quando couber; o evento ou a decisão que a joga leva --fulfills SCH0050 (fica no recap até lá; o dia virando, acontece sem o PC)",
+      "🗣️ rumor R0019 chegou a loc_asura",
+      "🗣️ rumor R0020 chegou a loc_asura"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) — pelo que quer: Ter as chaves da casa dele para sempre (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_veldora age em cena (está presente) — pelo que quer: Sair do selo e ver o mundo de novo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 18",
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 30 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a troca de roupa: a cortina que não fecha, a costureira tirando a medida): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 253,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 390,
+    "label": "K450 Primavera 17, 06:30"
+  },
+  "assigned": {
+    "events": [
+      "E000435",
+      "E000436"
+    ],
+    "knowledge": [
+      "K1719",
+      "K1720",
+      "K1721",
+      "K1722",
+      "K1723",
+      "K1724",
+      "K1725",
+      "K1726",
+      "K1727"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T20:01:11+00:00",
+  "seal": "68620b33a12215cab71fd46b2d46ed953972f728f0c0ec95f77d6d1bc017d7ed"
+}

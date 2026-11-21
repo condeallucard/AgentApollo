@@ -1,0 +1,154 @@
+{
+  "turn": "T000262",
+  "session": "S0006",
+  "base_revision": 255,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 540
+  },
+  "player_input": "pente fino do mundo na retomada (conselho do dia 17, E000437)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pente fino na retomada: o rei fecha o G5 (o Gustav renunciou) e procura a coroação sem rival; o Bruno larga o G1 (a Consorte morreu); o resto fica, com o porquê.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "goals[id=G5].status",
+      "value": "done",
+      "reason": "o Gustav renunciou ao nome e à coroa e saiu de Ars no dia 17 com o corpo da mãe, sem guerra de casas (E000437)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "trajectory.procura",
+      "value": "a coroação do herdeiro no verão, agora sem rival, com as casas que se levantaram por ele; e a Redbat nas mãos do Conrad quando ele responder à rainha",
+      "reason": "o conselho do dia 17 se levantou pelo herdeiro (E000437)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "muda: o destino do Gustav está decidido (G5 feito); procura a coroação sem rival"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "goals[id=G1].status",
+      "value": "dropped",
+      "reason": "a Consorte morreu no pátio (T000254); não há mais a quem continuar sendo dela"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lorde_bruno.json",
+      "path": "review.why",
+      "value": "muda: a Consorte morreu, o G1 cai; levantou-se primeiro pelo herdeiro no conselho, a casa dele do lado que ganhou"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_lena_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: tem a lista das casas que se levantaram por último; leva à tia hoje e depois ao primo"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_rainha_isolde.json",
+      "path": "review.why",
+      "value": "fica: o filho sem rival ao trono; espera a lista da Lena e a resposta do Conrad"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_darius_purplebull.json",
+      "path": "review.why",
+      "value": "fica: levantou-se antes de todos; segue querendo a filha com o herdeiro"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_erik_bluewolf.json",
+      "path": "review.why",
+      "value": "fica: esteve um passo atrás do primo no conselho; segue com ele"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: trabalha no que o Don pede; o Festival é a pergunta aberta"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: quer sair do selo, e o Festival é a porta"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "Pente fino do mundo na retomada: o rei tem o destino do Gustav decidido e procura a coroação sem rival; o Bruno não tem mais Consorte a quem servir; o resto fica, com o porquê gravado.\\n\\nNenhuma cena muda com isso.",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_flora age fora de cena — lance: procura o PC pelo que quer dele (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco, contato, descoberta); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_veldora age em cena (está presente) — pelo que quer: Sair do selo e ver o mundo de novo (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 18",
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 30 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 256,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 540,
+    "label": "K450 Primavera 17, 09:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T20:35:32+00:00",
+  "seal": "8ef028582afa7c6e91a26e252c287ab1f86cc19d134df1aed0f64b10ebfa3c16"
+}

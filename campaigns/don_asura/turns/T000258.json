@@ -1,0 +1,286 @@
+{
+  "turn": "T000258",
+  "session": "S0006",
+  "base_revision": 251,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 655
+  },
+  "player_input": "Vou te dar a maior notícia. No fim, você é livre. Não posso te deixar como criada. Eu apoiei indiretamente o seu pai para ficar com a casa. Então eu não posso ter a filha dos Redbat na minha casa. Dar um abraço em Vivienne e dizer: Espero que tenha gostado, e ninguém nunca mais vai mexer com você. Se eu fosse você iria ajudar ele nesse tempo, até ele se estabilizar lá. Dizer que Greta pode vim quando quiser e que Beatriz também pode vim quando quiser. Don fica na ala por enquanto. (OOC: autorizo mudar o 'meu caro' da Beatriz para algo mais íntimo com o Don)",
+  "intent": {
+    "type": "social.conversa",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don liberta a Vivienne do serviço da ala: o pai dela fica com a Redbat e ele não pode ter a filha dos Redbat na casa; abraça-a e aconselha que ajude o pai; manda dizer à Greta e à Beatriz que venham quando quiserem; fica na ala"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: a Vivienne aceita a liberdade, vai ajudar o pai e diz que a cama dele ela não larga; a Mila manda os recados; a voz da Beatriz com o Don muda para meu príncipe, pelo OOC",
+  "npc_decisions": [
+    {
+      "npc": "npc_vivienne_redbat",
+      "decision": "Ouve que está livre, ri pela primeira vez no dia, diz que sai amanhã com a guarda que leva a tia para ajudar o pai que não conhece a corte; beija o Don na boca sem pedir e diz que na casa dele não, mas que ele não disse nada da cama dele, e que uma Redbat livre vai aonde quiser; sai para arrumar as coisas",
+      "uses_knowledge": [
+        "K1341"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "livre da tia e da ala; vai ajudar o pai nas terras da Redbat; quer o Don, agora como Redbat livre",
+        "intentions": [
+          "sair de Ars amanhã ao amanhecer com a guarda da Coroa, para ajudar o pai até ele se firmar na casa",
+          "voltar à cama do Don quando quiser, como Redbat livre, fora da casa dele"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Fica calada e igual quando o Don liberta a Vivienne; espera os braceletes sumirem, entra, e manda na hora a menina da rua da Greta e um criado de libré à casa Whitestag com os recados; fecha a porta da sala de estar com o botão da gola aberto",
+      "uses_knowledge": [
+        "K1549"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "a Redbat longe da porta, enfim; ele fica na ala",
+        "intentions": [
+          "a porta do quarto trancada com ele dentro, agora que ele fica na ala"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_vivienne_redbat.json",
+      "path": "goals[id=G3].status",
+      "value": "dropped",
+      "reason": "o Don a dispensou do serviço da ala: o pai fica com a Redbat (T000258)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.pc_decides",
+      "value": [],
+      "reason": "o Don decidiu: livre, fora da casa dele (T000258)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_vivienne_redbat.json",
+      "path": "profile.fixed",
+      "value": [
+        "livre desde o dia 16 da primavera de K450: o Don a dispensou do serviço da Ala do Herdeiro, porque o pai dela, o Lorde Conrad, fica com a casa Redbat; não é da casa do Don (T000258)"
+      ],
+      "reason": "a posição muda no turno do fato"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_beatriz.json",
+      "path": "profile.voice",
+      "value": "Arrastada e divertida, de quem acha graça em tudo; chama os outros rapazes de 'meu caro', mas o Don, só ele, de 'meu príncipe', baixo e arrastado, como quem guarda a palavra para a cama",
+      "reason": "OOC do jogador (T000258): o tratamento da Beatriz com o Don fica mais íntimo"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_berta.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000258",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: só abriu a porta da ala da rainha; nada do Don mudou o que ela sente"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_erik_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000258",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: viu o primo matar limpo e decidir o Gustav sem guerra; já era devoção"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_gustav.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000258",
+        "change": 0,
+        "from": "hostile",
+        "attitude": "hostile",
+        "why": "fica: o irmão matou a mãe dele e lhe tirou o nome; a raiva contida segue no hostil"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ingrid.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000258",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: não esteve com ele desde a noite; nada novo"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000258",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: ele tirou a Redbat da casa e ficou na ala; já era devoção"
+      }
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "O Don mandou dizer, pela menina da rua dela, que ela pode vir à Ala do Herdeiro quando quiser",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      }
+    },
+    {
+      "holder": "npc_beatriz",
+      "item": {
+        "belief": "O Don mandou dizer, por um criado de libré da Ala do Herdeiro, que ela pode vir quando quiser; ele fica na ala por enquanto e não vai ao salão esta noite",
+        "about": [
+          "pc_don"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, o Don diz à Vivienne que ela é livre: não pode tê-la como criada nem ter a filha dos Redbat na casa dele, porque apoiou, de forma indireta, o pai dela para ficar com a casa; abraça-a, diz que espera que ela tenha gostado e que ninguém nunca mais vai mexer com ela, e que, se fosse ela, ajudaria o pai até ele se firmar. A Vivienne diz que sai amanhã com a guarda que leva a tia, beija-o na boca e diz que na casa dele não, mas que ele não disse nada da cama, e que uma Redbat livre vai aonde quiser",
+      "witnesses": [
+        "npc_mila",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 7,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Na Ala do Herdeiro, o Don manda a Mila dizer à Greta e à Beatriz que podem vir quando quiserem, e que ele fica na ala por enquanto; a Mila manda a menina da rua da Greta e um criado de libré à casa Whitestag",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0006",
+        "status": "resolved",
+        "note": "T000258: o Don libertou a Vivienne; ela não é da casa dele"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "situation": "Na Ala do Herdeiro, fim da manhã do dia 16: a Vivienne, livre, foi arrumar as coisas para sair amanhã com a guarda; os recados foram à Greta e à Beatriz (venham quando quiserem); a Mila fechou a porta da sala de estar, a gola aberta"
+  },
+  "menu": {
+    "options": [
+      "Chamar a Mila para dentro do quarto e trancar a porta, agora, sem esperar a noite.",
+      "Abrir na mesa as listas da Redbat e ler, casa por casa, quem seguia o Gustav no conselho de amanhã.",
+      "Descer ao pátio de treino com a espada de mana e ver até onde a tempestade do Veldora vai nela."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro · 🕰️ Dia 16 da primavera de K450, fim da manhã · 📅 o Gustav sai de Ars com o corpo da mãe (amanhã, amanhecer) · o conselho ouve a renúncia (amanhã, manhã) · o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nA lenha nova estala na lareira da sala de estar. Pela janela do corredor, lá embaixo na rua da Ala, a lousa da loja de panos ainda mostra o preço dobrado para mestiço de demônio, escrito em giz grosso, e a chuva não o apaga.\n\nA mão dele continua na garganta dela.\n\n— Vou te dar a maior notícia. No fim, você é livre.\n\nA Vivienne não se mexe. Só os olhos mudam, como quem ouve uma palavra numa língua que não fala desde criança.\n\n— Não posso te deixar como criada. Eu apoiei, de forma indireta, o seu pai para ficar com a casa. Então não posso ter a filha dos Redbat na minha casa.\n\nNa porta, a Mila não diz nada. Junta as mãos na frente do avental, e o rosto dela fica exatamente igual. Igual demais.\n\nEle puxa a Vivienne para um abraço. Ela vem inteira, a seda verde fria de chuva contra o peito dele e o corpo longo de dançarina se dobrando de uma vez, como se tivesse segurado aquilo a manhã toda.\n\n— Espero que tenha gostado. E ninguém nunca mais vai mexer com você.\n\nEla ri contra o ombro dele, a primeira vez hoje: um riso rouco e quebrado, que vira outra coisa no meio e volta a ser riso.\n\n— Se eu fosse você, ia ajudar o seu pai nesse tempo, até ele se estabilizar lá.\n\nA Vivienne se afasta só o bastante para olhar para ele. Os olhos estão molhados, e ela não liga.\n\n— Livre. — Diz a palavra como quem prova um vinho que nunca bebeu. — Então saio amanhã, com a guarda da Coroa que leva a minha tia. O meu pai nunca pôs os pés na corte. Vai precisar de alguém que saiba quem nela mente e quanto cobra.\n\nEla sobe na ponta das sapatilhas e o beija na boca, sem pedir, um beijo curto e firme, de quem decide. Depois ri de novo, já com a voz de sempre, provocadora.\n\n— Na sua casa, não, Alteza. Entendi. — Passa o polegar no lábio dele. — Mas o senhor não disse nada da sua cama. E uma Redbat livre vai aonde quiser.\n\nEla solta a mão dele e sai pelo corredor para arrumar as coisas, sem olhar para trás, os braceletes de ouro batendo uns nos outros a cada passo.\n\nA Mila espera que o som dos braceletes acabe. Só então entra na sala.\n\n— Mande dizer à Greta que ela pode vir quando quiser. E à Beatriz também: quando quiser. Eu fico na ala por enquanto.\n\n— Agora mesmo, Alteza. — Ela já está na porta, chamando uma das meninas da copa com dois dedos. — A Greta pela menina da rua dela. A senhora Beatriz por um criado nosso, de libré, para a casa Whitestag ver de onde vem.\n\nA menina sai correndo. A Mila fecha a porta da sala de estar, fica de costas para ela, e o botão da gola continua aberto.\n\n1. Chamar a Mila para dentro do quarto e trancar a porta, agora, sem esperar a noite.\n2. Abrir na mesa as listas da Redbat e ler, casa por casa, quem seguia o Gustav no conselho de amanhã.\n3. Descer ao pátio de treino com a espada de mana e ver até onde a tempestade do Veldora vai nela.\n4. Outra ação (descreva)",
+  "revision_after": 252,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 675,
+    "label": "K450 Primavera 16, 11:15"
+  },
+  "assigned": {
+    "events": [
+      "E000433",
+      "E000434"
+    ],
+    "knowledge": [
+      "K1708",
+      "K1709",
+      "K1710",
+      "K1711",
+      "K1712",
+      "K1713",
+      "K1714",
+      "K1715",
+      "K1716",
+      "K1717",
+      "K1718"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T19:50:42+00:00",
+  "seal": "e969d7e7c7970c22c5b00f53129e3c70026b9cf6d1fbbc11ed2c85299174c8fc"
+}

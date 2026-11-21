@@ -5,7 +5,7 @@
       "id": "G1",
       "text": "Que a Consorte saiba que ele continua dela, e que ninguém mais saiba",
       "priority": 5,
-      "status": "active"
+      "status": "dropped"
     },
     {
       "id": "G2",
@@ -18,15 +18,15 @@
   "intentions": [
     "a casa dele do lado que ganhar"
   ],
-  "mood": "o voto vendido está no livro; fica atrás de todos",
+  "mood": "levantou-se primeiro; quer que o herdeiro o veja do lado dele",
   "next_initiative": {
     "day": 162017
   },
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Ouve o herdeiro dizer a carta ao Templo e não respira; na galeria, fica atrás de todos, de capuz, e não olha o pátio",
+    "turn": "T000261",
+    "decision": "Levanta-se primeiro e diz que a casa dele vota no tempo da coroa, pelo herdeiro",
     "uses_knowledge": [
-      "K1387"
+      "K1658"
     ]
   },
   "reflections": [
@@ -40,17 +40,17 @@
     }
   ],
   "static_decisions": 0,
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000261",
   "wants_checked": 162015,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pode saber o que ele vendeu",
-    "turn": "T000225",
-    "day": 162013
+    "turn": "T000261",
+    "day": 162016
   },
   "review": {
-    "why": "fica: o voto vendido está no livro; quer a casa do lado que ganhar",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "muda: a Consorte morreu, o G1 cai; levantou-se primeiro pelo herdeiro no conselho, a casa dele do lado que ganhou",
+    "day": 162016,
+    "turn": "T000262"
   }
 }

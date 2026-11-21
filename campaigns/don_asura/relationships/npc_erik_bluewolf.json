@@ -72,6 +72,20 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "o primo a quem jurou a espada caçou quem mandou o dragão; nada que o Erik soubesse o fez mudar"
+        },
+        {
+          "turn": "T000258",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: viu o primo matar limpo e decidir o Gustav sem guerra; já era devoção"
+        },
+        {
+          "turn": "T000266",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: de pé atrás do primo no conselho, jurado"
         }
       ]
     },

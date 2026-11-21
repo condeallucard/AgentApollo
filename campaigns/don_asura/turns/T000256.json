@@ -1,0 +1,272 @@
+{
+  "turn": "T000256",
+  "session": "S0006",
+  "base_revision": 249,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 535
+  },
+  "player_input": "O Don pede ao rei: que o Gustav desfaça a conspiração, os votos votem pela sucessão natural da coroa e no tempo da coroa, sem conselho dividido; o pai da Vivienne (Lorde Conrad) é o candidato natural da sucessão; o Gustav fica bem longe da corte, como ele mesmo disse, e com isso pode ir em paz; já não serve à coroa, perdeu os direitos, é cidadão comum",
+  "intent": {
+    "type": "social.audiencia",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don pede ao rei que o Gustav desfaça a conspiração: os votos pela sucessão natural da coroa, no tempo da coroa; a Redbat com o Lorde Conrad, pai da Vivienne; o Gustav longe da corte, sem direitos, cidadão comum, em paz",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o Gustav aceita e o rei faz do pedido do herdeiro a palavra dele; a renúncia com o sinete hoje, o anúncio amanhã, a partida ao amanhecer",
+  "npc_decisions": [
+    {
+      "npc": "npc_gustav",
+      "decision": "Aceita: renuncia ao nome e à coroa e vai para longe da corte, como disse; olha uma vez para o irmão",
+      "uses_knowledge": [
+        "K1679",
+        "K1592"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "de luto; aceitou perder o nome e a coroa; raiva contida contra o irmão",
+        "intentions": [
+          "assinar a renúncia e sair de Ars ao amanhecer com o corpo da mãe",
+          "enterrar a mãe nas terras da Redbat e ficar lá"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa ao Don a emoção que muda: raiva contida no Gustav, dirigida ao herdeiro",
+      "uses_knowledge": [
+        "K1676"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Faz do pedido do herdeiro a palavra dele: a renúncia do Gustav hoje com o sinete, o anúncio às casas amanhã no conselho, os votos no tempo da coroa pelo herdeiro, a Redbat com o Conrad quando ele responder à carta, e o Gustav fora de Ars ao amanhecer com o corpo da mãe, sob a guarda da Coroa",
+      "uses_knowledge": [
+        "K1678",
+        "K1576"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "decidiu o Gustav sem guerra de casas e sem mártir; a palavra é dele",
+        "intentions": [
+          "ver o Gustav assinar a renúncia hoje",
+          "dizer às casas, no conselho de amanhã, a renúncia do Gustav e que os votos são da coroa"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Na porta, solta o ar que segurava",
+      "uses_knowledge": [
+        "K1675"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "aliviado: o primo saiu do gabinete com tudo e sem guerra de casas",
+        "intentions": [
+          "ficar com o primo até o fim do gabinete",
+          "escrever ao pai hoje: a Consorte morta e o Gustav sem nome"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gustav.json",
+      "path": "profile.name",
+      "value": "Gustav",
+      "reason": "renunciou ao nome de príncipe por decreto do rei (T000256)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_gustav.json",
+      "path": "profile.fixed",
+      "value": [
+        "filho do Rei Aldric e da Consorte Cassandra; por decreto do rei no dia 16 da primavera de K450, renunciou ao nome de príncipe e a todo direito à coroa: cidadão comum, longe da corte (T000256)"
+      ],
+      "reason": "a posição muda no turno do fato"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0049",
+        "day": 162016,
+        "description": "O Gustav sai de Ars com o corpo da Consorte Cassandra, sob a guarda da Coroa, até as terras da Redbat",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_gustav"
+          ],
+          "importance": 7
+        },
+        "at": "amanhecer",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0050",
+        "day": 162016,
+        "description": "No conselho, o rei diz às casas a renúncia do Gustav ao nome de príncipe e à coroa, e que os votos são da coroa, no tempo dela",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_rei_aldric"
+          ],
+          "importance": 8
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "A Consorte Cassandra está morta, executada pelo herdeiro no pátio no dia 16. No gabinete, a pedido do herdeiro, o rei decretou: o Gustav renuncia ao nome de príncipe e à coroa e sai de Ars ao amanhecer do dia 17 com o corpo da mãe para as terras da Redbat, como cidadão comum; as casas ouvem no conselho do dia 17; os votos são da coroa, pelo herdeiro; a Redbat fica com o Lorde Conrad quando ele responder à carta da rainha, que ainda não veio",
+      "reason": "o decreto do T000256"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Por decreto do rei Aldric, no dia 16 da primavera de K450, a pedido do herdeiro: o Gustav renuncia ao nome de príncipe e a todo direito à coroa e vive longe da corte, nas terras da Redbat, como cidadão comum; os votos da nobreza velha juntados em volta dele votam pela sucessão natural da coroa, no tempo da coroa, ou não votam; a casa Redbat fica com o Lorde Conrad, pai da Vivienne, quando ele responder à carta da rainha",
+      "about": [
+        "npc_gustav",
+        "fac_casa_redbat",
+        "npc_rei_aldric"
+      ],
+      "tags": [
+        "sucessao",
+        "decreto",
+        "redbat"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, o herdeiro pede que o Gustav desfaça a conspiração: os votos juntados em volta dele votam pela sucessão natural da coroa, no tempo da coroa, sem conselho dividido; na Redbat, o candidato natural é o Lorde Conrad, pai da Vivienne; o Gustav fica longe da corte, como disse, e vai em paz, sem direitos, cidadão comum. O Gustav aceita. O rei faz disso a palavra dele: a renúncia hoje com o sinete, o anúncio às casas amanhã no conselho, a Redbat com o Conrad quando ele responder à carta da rainha, e o Gustav fora de Ars ao amanhecer com o corpo da mãe, sob a guarda da Coroa, até as terras da Redbat",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 9,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "No gabinete do rei: o Gustav aceitou renunciar ao nome de príncipe e à coroa; o rei decretou a renúncia com o sinete hoje, o anúncio às casas amanhã no conselho e a partida do Gustav com o corpo da mãe ao amanhecer; o secretário vem com o tinteiro"
+  },
+  "menu": {
+    "options": [
+      "Ficar e ver o Gustav assinar a renúncia com o sinete, até a última letra.",
+      "Ir à ala da rainha contar à mãe e à Lena o que o rei decretou, antes que a corte o saiba pela copa.",
+      "— Gustav. Se um homem da Redbat se juntar em volta de você lá, eu vou saber. E vou buscá-lo.",
+      "Mandar o Erik com a guarda que leva o Gustav até as terras da Redbat, para ver quem o recebe lá."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 3
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 16 da primavera de K450, manhã · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nUma acha estala na lareira e afunda nas brasas. Do corredor vem o passo de um guarda trocando o peso de um pé para o outro, e mais nada.\n\n— Pai, que ele desfaça a conspiração. Os votos que juntaram em volta dele votam pela sucessão natural da coroa, e no tempo da coroa. Nada de conselho dividido sobre em quem votar.\n\nO Gustav não se mexe. Só o queixo endurece, e os olhos continuam no pai.\n\n— Na Redbat, o candidato natural é o pai da Vivienne. O Lorde Conrad fica com a casa.\n\nO rei inclina a cabeça um dedo, o bastante para dizer que ouviu o nome e sabe o que ele vale.\n\n— E o Gustav fica bem longe da corte, como ele mesmo disse. Com isso, pode ir em paz. Já não serve à coroa e perdeu os direitos dele. É um cidadão comum.\n\nPela primeira vez desde o pátio, o Gustav olha para o irmão. É um olhar curto. Depois volta para o rei.\n\n— Você ouviu — diz o rei.\n\n— Ouvi. — A voz sai clara, sem o riso de sempre por baixo. — Aceito. Eu disse que o senhor não me veria na corte. Vai ser verdade.\n\n🧠 Informe: raiva contida no Gustav, dirigida a você.\n\nO rei fica um tempo calado. Então se endireita atrás da mesa e fala no passo de quem dita, e é o que ele está fazendo.\n\n— Então é assim, e é a minha palavra. Hoje, diante do secretário e com o sinete, o Gustav renuncia ao nome de príncipe e a todo direito à coroa. Amanhã, no conselho, as casas ouvem isso da minha boca. Os votos que eram dele votam no tempo da coroa, pelo herdeiro, ou não votam. A Redbat fica com o Conrad, quando ele responder à carta da rainha.\n\nEle se vira para o segundo filho, e a voz não muda.\n\n— Ao amanhecer você sai de Ars com o corpo da sua mãe, com a guarda da Coroa até as terras da Redbat. Lá você enterra a sua mãe. Lá você é o Gustav. Só o Gustav.\n\nO Gustav baixa a cabeça uma vez, do jeito exato que se ensina a um príncipe, talvez pela última vez. O rei puxa a corda da sineta, e lá fora o secretário já vem pelo corredor com o tinteiro.\n\nNa porta, o Erik solta o ar que estava segurando.\n\n1. Ficar e ver o Gustav assinar a renúncia com o sinete, até a última letra.\n2. Ir à ala da rainha contar à mãe e à Lena o que o rei decretou, antes que a corte o saiba pela copa.\n3. — Gustav. Se um homem da Redbat se juntar em volta de você lá, eu vou saber. E vou buscá-lo.\n4. Mandar o Erik com a guarda que leva o Gustav até as terras da Redbat, para ver quem o recebe lá.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 25 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars o pai que bebe a paga da semana e a dívida de jogo que cai na casa? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 250,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 565,
+    "label": "K450 Primavera 16, 09:25"
+  },
+  "assigned": {
+    "events": [
+      "E000428"
+    ],
+    "knowledge": [
+      "K1681",
+      "K1682",
+      "K1683",
+      "K1684",
+      "K1685",
+      "K1686"
+    ],
+    "facts": [
+      "F0131"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T16:22:24+00:00",
+  "seal": "8ac1264ba57f28802b5f169c750cc2bcf2cb7810b03379ba8f6360b4cefffa5f"
+}

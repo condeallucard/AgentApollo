@@ -17,30 +17,37 @@
       "id": "G3",
       "text": "Ser criada da Ala do Herdeiro e leal ao Don",
       "priority": 4,
-      "status": "active"
+      "status": "dropped"
     }
   ],
   "plan": null,
   "intentions": [
-    "dançar para ele outra noite, quando ele mandar"
+    "ajudar o pai nas terras da Redbat até ele se firmar na casa",
+    "voltar à cama do Don quando quiser, como Redbat livre, fora da casa dele"
   ],
-  "mood": "a melhor noite, e disse qual parte; quer ele de volta cedo",
+  "mood": "livre da tia e da ala; vai ajudar o pai nas terras da Redbat; quer o Don, agora como Redbat livre",
   "trajectory": {
     "procura": "o Don de verdade: a cama dele, sincera, como criada da Ala do Herdeiro; a ousadia e a insistência continuam, a mentira não",
     "evita": "voltar a ser a isca da tia, e o que a tia faz com quem larga o anzol",
     "oferece": "o corpo, a ousadia e os segredos da corte, agora para ele"
   },
-  "wants_checked": 162013,
+  "wants_checked": 162016,
   "next_initiative": {
     "day": 162015
   },
   "last_decision": {
-    "turn": "T000220",
-    "decision": "Acorda com a pergunta e ri antes de responder, ainda nua no lençol; diz sem pudor que o melhor foi ele segurar os pulsos dela e mandar que olhasse e chegasse, e que o fim, de joelhos de frente para a Mila, ela vai rir dele o dia inteiro; pede que ele volte cedo do conselho",
+    "turn": "T000259",
+    "decision": "Sai de Ars ao amanhecer com a guarda que leva a tia e o Gustav, para ajudar o pai; no corredor da ala, deixa com a Mila um recado ao Don: até breve",
     "uses_knowledge": [
-      "K1310"
+      "K1712",
+      "K1706"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000220"
+  "last_appearance_turn": "T000258",
+  "review": {
+    "why": "fica: na estrada com o pai em mente; quer voltar à cama dele como Redbat livre",
+    "day": 162016,
+    "turn": "T000260"
+  }
 }

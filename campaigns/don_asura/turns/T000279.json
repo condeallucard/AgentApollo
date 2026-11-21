@@ -1,0 +1,68 @@
+{
+  "turn": "T000279",
+  "session": "S0006",
+  "base_revision": 272,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 5
+  },
+  "player_input": "OOC: Como é da Redbat se o pai da Vivienne ta em como o novo lider?",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Como é da Redbat se o pai da Vivienne ta em como o novo lider?"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Como é da Redbat se o pai da Vivienne ta em como o novo lider?",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "fica no 4/6: o Lorde Conrad, pai da Vivienne, ainda não respondeu às cartas da rainha e não mandou nada; quem contratou o Dirk foi o Ulf, criado da Consorte, por conta própria e com a prata do Palacete Redbat em Ars, na noite do dia 17, para vingar a senhora (T000278); o golpe era para a manhã do dia 19, na rua da filial",
+      "reason": "o contrato é do Ulf, sem ordem do Conrad (1d2 do T000278)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 273,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 5,
+    "label": "K450 Primavera 19, 00:05"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T00:26:42+00:00",
+  "seal": "89a2b859d34030f2efb5b01e303cfd023d39c498ba422cfb67683e8c1b9061f6"
+}

@@ -1,0 +1,69 @@
+{
+  "holder": "npc_dirk",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com a prata da casa Redbat para matar o herdeiro",
+      "about": [
+        "pc_don",
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "event": "E000455",
+      "confidence": "high",
+      "id": "K1810",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000278"
+      },
+      "retracted": {
+        "turn": "T000280",
+        "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+      }
+    },
+    {
+      "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+      "about": [
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1818",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000280"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro põe diante do rei o Dirk, espadachim santo sob a Magia Mental, e a bolsa de cem Ouros com o sinete pessoal da Consorte; o Dirk diz que o Ulf, criado da Consorte, o pagou com o ouro dela para matar o herdeiro; o rei manda a guarda prender só o Ulf, escreve ao Conrad que a casa não manchou a mão e entrega o Dirk ao herdeiro, dizendo que a lei pede forca",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "event": "E000456",
+      "confidence": "high",
+      "id": "K1823",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000282"
+      }
+    }
+  ]
+}

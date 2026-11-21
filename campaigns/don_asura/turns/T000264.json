@@ -1,0 +1,202 @@
+{
+  "turn": "T000264",
+  "session": "S0006",
+  "base_revision": 257,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 540
+  },
+  "player_input": "Sem o retcon. O Don vai pro quarto para deixar o tempo passar, até a guilda ou o mundo atualizar; vai que aparece alguma coisa. Não quer entrar no jogo cosmológico agora.",
+  "intent": {
+    "type": "time.skip",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don volta ao quarto da Ala do Herdeiro e deixa o tempo passar, esperando a guilda ou o mundo; o jogador recusou o retcon da alma da Consorte."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Pulo da manhã ao entardecer do dia 17, sem nada da guilda nem do mundo; para na Flora, que veio buscá-lo para os banhos (iniciativa vencida), e na Mila, que guarda a noite para ela.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Leva a refeição do meio-dia sem perguntar; no entardecer entra para anunciar a Flora, com a gola aberta dois botões, e diz baixinho ao ouvido dele que vá com ela e que, quando voltar, a porta do quarto é dela, trancada por dentro",
+      "uses_knowledge": [
+        "K1722"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "agent_state": {
+        "mood": "a ala em ordem; manda a Flora com ele e guarda a noite para ela",
+        "intentions": [
+          "trancar a porta do quarto com ele quando ele voltar dos banhos"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Passa a tarde vendo animes no Estômago e comentando; lembra o irmão que não espera para sempre",
+      "uses_knowledge": [
+        "K1742"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "agent_state": {
+        "mood": "distraído na tela, mas sem esquecer o selo",
+        "intentions": [
+          "ver os animes enquanto o irmão espera; voltar à Potência quando ele se mexer"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_flora",
+      "decision": "Vem ao quarto no entardecer dizer que a água dos banhos está quente e que não veio só pela água; olha sem desviar e espera",
+      "uses_knowledge": [
+        "K1153"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "veio buscá-lo; quer ser olhada de novo, e disse",
+        "intentions": [
+          "levar o Don aos banhos esta noite",
+          "nunca ser coisa de uma vez só"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "Movimento Espacial da filial ao quarto"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "rest",
+      "summary": "O Don volta pelo Movimento Espacial da filial ao quarto da Ala do Herdeiro e deixa a tarde passar; a Mila traz a refeição do meio-dia; nada chega da guilda",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 2
+    },
+    {
+      "type": "social",
+      "summary": "No entardecer, a Mila anuncia a Flora e diz ao ouvido do Don que vá com ela e que, quando voltar, a porta do quarto é dela; a Flora, no vão da porta, diz que a água dos banhos está quente e que não veio só pela água",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Don recusou o retcon da alma da Consorte e foi ao quarto deixar o tempo passar. A tarde passou sem nada da guilda. No entardecer a Mila anunciou a Flora e disse que, quando ele voltar, a porta do quarto é dela; a Flora disse que a água dos banhos está quente e que não veio só pela água.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 540
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila",
+      "npc_flora"
+    ],
+    "situation": "Entardecer do dia 17, no quarto de dossel azul: a tarde passou sem nada da guilda; a Mila anunciou a Flora e disse que, quando ele voltar, a porta do quarto é dela; a Flora veio dizer que a água dos banhos está quente e que não veio só pela água"
+  },
+  "menu": {
+    "options": [
+      "Ir aos banhos com a Flora, que veio buscá-lo.",
+      "— Hoje não, Flora. Deixa a água quente para amanhã.",
+      "Sair da ala e correr até uma filial do Reino do Rei Dragão para ler o quadro de lá, sem esperar a carta do Gerd.",
+      "Seguir no quarto e deixar passar a noite, até o próximo que vier procurar o Don."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, Ala do Herdeiro · 🕰️ Dia 17 da primavera de K450, anoitecer · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nO quarto de dossel azul está como a Mila o deixou: a cama feita com o lençol esticado até não sobrar dobra, a janela aberta para o ar lavado da chuva, a vela nova na mesa de cabeceira, ainda sem fogo. Lá embaixo, no pátio grande, as carruagens das casas saem uma atrás da outra depois do conselho, rodas de ferro na pedra molhada, cocheiros gritando os nomes das casas para o portão abrir.\n\nO sino do meio-dia bate na torre. A Mila entra sem bater, deixa na mesa uma bandeja de pão, queijo de cabra, carne fria e uma jarra de vinho aguado, ajeita a cortina meio palmo e sai sem perguntar nada. A porta fecha baixinho atrás dela.\n\nA tarde passa assim. A luz anda pelo chão de tábua, da janela até o pé da cama. Nenhum rapaz da guilda sobe a escada de serviço, e nenhum papel passa por baixo da porta. Do pátio só chega o barulho de sempre: os cavalos sendo levados ao bebedouro, uma criada rindo alto da janela da lavanderia, a troca da guarda do meio da tarde. No portão das cozinhas, lá embaixo, a fila de sempre espera o pão de ontem: mulheres de xale remendado, dois meninos descalços, um velho com uma tigela de madeira nas duas mãos.\n\nDentro do Estômago, o Veldora não para quieto. Passa a tarde inteira diante da tela, comendo episódio atrás de episódio, comentando tudo em voz alta.\n\n— Kuhahaha! Esse aí guardou o poder todo para o último episódio! Igualzinho a mim, irmão! Eu, o grande Veldora, também sei esperar a hora certa! — Uma pausa curta, e a voz trovejante desce um pouco. — …Mas não para sempre, hein.\n\nQuando a luz da janela fica cor de cobre e o sino da ceia ainda não bateu, alguém bate à porta. Duas batidas curtas. É a Mila que abre, e desta vez entra inteira, fechando a porta atrás de si sem barulho.\n\n— A Flora, Alteza. Está no corredor. Diz que a água dos banhos está quente.\n\nEla não se afasta logo. O botão de cima da gola continua aberto como ficou de manhã, e agora o de baixo também: a lã negra se abre em V sobre a pele branca, e ela vem até a cama sem pressa, perto o bastante para ele sentir o cheiro de sabão e de cera no uniforme. Inclina-se e fala na altura do ouvido dele, a voz meio tom abaixo, demorando nas palavras.\n\n— Vai com ela. — Os dedos dela acertam a gola da camisa dele, que não precisava de acerto. — E quando voltar, a porta do quarto é minha. Tranco por dentro.\n\nEndireita-se, a governanta inteira outra vez, e abre a porta para o corredor.\n\nA Flora fica no vão. Está com o vestido de lã cinza de viúva, a gola alta fechada até o queixo, o avental de linho branco por cima, e a lã não dá conta do que tem por baixo: o peito pesa para baixo e para os lados do tronco magro, solto e cheio debaixo da gola, e se mexe quando ela respira, um instante depois dela. O coque louro-escuro está mais baixo que de manhã, com fios prateados escapando na nuca. No polegar, o anel de ferro do marido morto. Traz no braço uma toalha grossa dobrada.\n\nA Mila passa por ela no corredor e some na direção da cozinha.\n\nA Flora olha para ele sem pressa, com os olhos cinza-azulados parados nele, e não desvia.\n\n— A água está quente. — A voz grave e baixa. Ela aperta a toalha contra a barriga, onde o linho já pegou o calor dela. — E eu não vim só pela água, Alteza.\n\n1. Ir aos banhos com a Flora, que veio buscá-lo.\n2. — Hoje não, Flora. Deixa a água quente para amanhã.\n3. Sair da ala e correr até uma filial do Reino do Rei Dragão para ler o quadro de lá, sem esperar a carta do Gerd.\n4. Seguir no quarto e deixar passar a noite, até o próximo que vier procurar o Don.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 15 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, o povo sem o pudor humano: a bestial adulta no cio, a raça que se banha no rio sem cerimônia): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 258,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1080,
+    "label": "K450 Primavera 17, 18:00"
+  },
+  "assigned": {
+    "events": [
+      "E000440",
+      "E000441"
+    ],
+    "knowledge": [
+      "K1745",
+      "K1746",
+      "K1747",
+      "K1748",
+      "K1749",
+      "K1750",
+      "K1751",
+      "K1752",
+      "K1753"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:08:43+00:00",
+  "seal": "851d25e785fcb402528f2acec3f630a92b270c08a55ae8ad528fe2c782bc1abf"
+}

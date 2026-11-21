@@ -1,0 +1,154 @@
+{
+  "turn": "T000269",
+  "session": "S0006",
+  "base_revision": 262,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1255
+  },
+  "player_input": "Dizer a ela a mesma ordem da Berta, ter muito prazer, orgasmos e se satisfazer, porque ela é importante para Don. E deixar ela ter iniciativa",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila"
+    ],
+    "summary": "O Don dá à Mila a mesma ordem que deu à Berta: ter muito prazer, quantas vezes quiser, até ficar satisfeita, porque ela é importante para ele; e a deixa conduzir."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a Mila ouve que é importante para ele, cheira a camisa dele, se despe na luz e conduz; chega ao prazer três vezes, diz que ninguém nunca a mandou ter nada para si e pede outra ordem.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Ouve a ordem e que é importante para ele; obedece do jeito dela: cheira a camisa dele, se despe inteira na luz para ele olhar, segura as mãos dele no linho, chega à primeira se esfregando nele, depois monta e chega a mais duas; diz que ninguém nunca a mandou ter nada para si e pede outra ordem",
+      "uses_knowledge": [
+        "K1716"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "três vezes pela ordem dele; ouviu que é importante para ele",
+        "intentions": [
+          "ser mandada de novo esta noite",
+          "dormir na cama dele com a camisa dele no travesseiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000269",
+        "line": "Descobriu que a ordem de ter prazer para si, dita porque ela é importante para ele, a desfaz mais que qualquer outra; ninguém nunca a mandou ter nada para si"
+      },
+      "reason": "cena íntima da Mila"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000269",
+        "change": 0,
+        "why": "fica no 4 (declarado): ouvir que é importante para ele confirma o que ela já quer, sem mudar de patamar"
+      },
+      "reason": "revisão da cena íntima"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto trancado da Ala do Herdeiro, o Don manda a Mila, adulta, ter prazer quantas vezes quiser porque ela é importante para ele, e a deixa conduzir; ela, consentindo, cheira a camisa dele, se despe, conduz e chega ao prazer três vezes, diz que ninguém nunca a mandou ter nada para si e pede outra ordem",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "No quarto, o Don deu à Mila a ordem que deu à Berta, porque ela é importante para ele; ela conduziu, teve prazer três vezes e pediu outra ordem.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Na cama de dossel azul, noite do dia 17: a Mila, por cima do Don, teve prazer três vezes pela ordem dele e pede que ele mande de novo"
+  },
+  "menu": {
+    "options": [
+      "— Mais uma vez, Mila. E agora sem segurar o grito.",
+      "Virá-la de costas no linho e assumir o ritmo dele.",
+      "Ficar quieto e deixar que ela siga conduzindo até cansar.",
+      "Adormecer junto dela até a manhã do dia 18; o prazo da rainha vence no dia 19."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 17 da primavera de K450, noite · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nUma das velas estala e a chama se deita para o lado, e as sombras do dossel balançam na parede. Lá fora, no pátio, a ronda troca de guarda: dois pares de botas na pedra, uma palavra curta, depois silêncio de novo.\n\n— A ordem é esta, Mila. — Ele não levanta a voz. — Tenha prazer. Muito. Quantas vezes o corpo quiser, até ficar satisfeita. Porque você é importante para mim.\n\nEla fica parada, com a corrente das chaves ainda balançando no cinto. Os olhos verde-escuros não piscam, mas alguma coisa passa por eles, rápida, e a boca se abre um pouco sem sair som.\n\n— Importante. — Repete baixo, como quem guarda uma ordem palavra por palavra para não perder nenhuma. — Para o senhor.\n\nEngole. E então sorri de um jeito que ele ainda não tinha visto nela, sem a ponta de sedução, quase de menina pega de surpresa, e que some no instante seguinte.\n\n— Sim, Alteza. Do meu jeito.\n\nO jeito dela começa por ele, e não por ela. Vem até ele e abre o gibão, botão de prata por botão de prata, os mesmos que a Flora fechou há pouco, e tira a camisa pela cabeça dele. Não a dobra. Leva o linho ao rosto com as duas mãos e respira dentro dele, de olhos fechados, a camisa colada à boca e ao nariz, e fica assim um tempo que uma governanta nunca ficaria. Quando abaixa o pano, o rosto está vermelho até a raiz do cabelo.\n\n— Fica comigo. — Diz, e joga a camisa na cama, em cima do travesseiro dela.\n\nDepois dá dois passos para trás, até a luz das velas, e termina o que tinha começado. Empurra o uniforme aberto pelos ombros, e a lã negra desce pelos braços, para nos quadris largos e cai até o tapete. As meias negras ela tira sentada na beira do baú, uma perna de cada vez, esticando-as no ar para ele ver, a canela comprida, a coxa clara. Fica de pé de novo, nua inteira, a cintura fina demais para o que está em cima e para o que está embaixo, os pelos negros aparados curtos no fim do ventre liso, o cabelo negro descendo até onde as costas viram quadril.\n\nNão se cobre. Vira de lado, de propósito, para ele ver o peito de perfil, o peso que pende para a frente e só sossega um pouco depois do corpo.\n\n— O senhor gosta de olhar. — Não é pergunta. — Então olha.\n\nVem até ele, empurra o peito dele com as duas mãos até ele sentar na cama, e se ajoelha no colchão por cima das coxas dele, o cabelo caindo como uma cortina dos dois lados dos rostos. Pega as mãos dele e não as põe nela: põe nos lençóis, uma de cada lado, abertas, e aperta os pulsos contra o linho.\n\n— Primeiro eu. O senhor mandou.\n\nE se esfrega nele assim, ajoelhada, só o quadril indo e vindo contra ele por cima da calça, os seios roçando o peito nu dele a cada vez que ela se inclina, os bicos grossos, de um marrom-escuro quase de café, que contrastam com a aréola marrom-claro rosada franzida em volta deles, arrastando duros na pele dele, e cada vez que arrastam ela fecha os olhos. A respiração dela muda rápido. Encosta a boca no pescoço dele, no mesmo lugar onde sentiu o sabão da Flora, e respira ali, e geme baixinho dentro da garganta.\n\nA primeira chega assim, antes de ele estar dentro dela, quase sem ela esperar. As coxas apertam os quadris dele, as unhas cravam nos pulsos que ela segura, e ela morde o ombro dele para não fazer barulho. Treme inteira, encostada nele, até passar.\n\n— Uma. — Ofegante, rindo baixo contra o pescoço dele. — O senhor disse muitas.\n\nSó então solta os pulsos dele. Abre os laços da calça com as duas mãos, sem pressa e sem tremer, e tira o resto da roupa dele como tira a roupa da cama para lavar, inteira, de uma vez. Empurra-o para deitar de costas. Sobe nele, se ajeita com a mão, e desce, devagar, até o fim, de olhos abertos e presos nos dele, a boca entreaberta.\n\nPara ali, sentada, as mãos espalmadas no peito dele.\n\n— Assim eu quis desde a primeira noite. — A voz desce mais meio tom e treme. — Desde antes do senhor voltar.\n\nComeça a se mexer. No começo, fundo e lento, o quadril rodando no fim de cada descida, os seios pesados balançando acima dele no compasso do corpo. Pega as mãos dele de novo e agora as põe neles, uma em cada um, e cobre os dedos dele com os dela, e aperta.\n\n— Isso. Segura. — Os olhos se fecham. — Não solta, Alteza… não solta…\n\nO ritmo acelera sem ela decidir. O som dos corpos, molhado, enche o quarto junto com o estalo da cama, e ela não tenta mais ser quieta. A segunda vem alta, a cabeça jogada para trás, o cabelo inteiro caindo pelas costas, a boca aberta num grito rouco que a porta trancada guarda e as paredes de pedra não. O corpo aperta em volta dele em ondas, e ela continua se mexendo no meio delas.\n\n— De novo. — Quase sem voz. — O senhor mandou… muitas.\n\nDesce o peito sobre o dele, o peso dos seios espalhado entre os dois, a boca no ouvido dele, e segue mais curta, mais funda, só o quadril trabalhando. Fala no ouvido dele aos pedaços, sem terminar as frases: o nome dele, Alteza, aí, mais, o seu cheiro, aí.\n\nA terceira demora e vem funda, por dentro, sem grito. Ela trava inteira em cima dele, o rosto escondido no pescoço dele, e treme assim um longo tempo, com um gemido baixo e contínuo que não acaba, até as pernas cederem e ela ficar só deitada, ainda com ele dentro dela, o coração batendo forte contra o peito dele.\n\nAs velas baixaram um dedo. A ronda passa de novo no pátio.\n\nEla ergue a cabeça. O cabelo grudou na testa, o rosto está vermelho e molhado, e de perto os olhos dela estão úmidos.\n\n— Três. — Diz, rouca. E depois, mais baixo, quase uma confissão: — Ninguém nunca me mandou ter nada para mim.\n\nFica olhando para ele sem piscar, ainda em cima dele, as mãos no peito dele, esperando.\n\n— Mande de novo, Alteza.\n\n1. — Mais uma vez, Mila. E agora sem segurar o grito.\n2. Virá-la de costas no linho e assumir o ritmo dele.\n3. Ficar quieto e deixar que ela siga conduzindo até cansar.\n4. Adormecer junto dela até a manhã do dia 18; o prazo da rainha vence no dia 19.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 40 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 263,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1285,
+    "label": "K450 Primavera 17, 21:25"
+  },
+  "assigned": {
+    "events": [
+      "E000447"
+    ],
+    "knowledge": [
+      "K1771",
+      "K1772",
+      "K1773",
+      "K1774"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:56:38+00:00",
+  "seal": "17f1d3dc89c27525a941d91b984d723f771582586afa0ee5245a44ea263df74d"
+}

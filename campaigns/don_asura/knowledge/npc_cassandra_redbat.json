@@ -481,6 +481,26 @@
         "day": 162015,
         "turn": "T000252"
       }
+    },
+    {
+      "belief": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "about": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K1664",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
     }
   ]
 }

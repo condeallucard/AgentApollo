@@ -36,6 +36,18 @@
           "turn": "T000195",
           "change": 0,
           "why": "fica: o vínculo de confiança já cobre o que a tina deu; ela quer ser desejada de novo, e isso ainda não veio"
+        },
+        {
+          "turn": "T000268",
+          "change": 0,
+          "why": "fica: a noite confirmou o que ela já sabia dele (vínculo 2); a frase que ela quer ouvir ele ainda não disse"
+        },
+        {
+          "turn": "T000273",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "ele a deixou conduzir e deu o que ela pediu, duas vezes; a frase que ela quer, que é linda, ele ainda não disse"
         }
       ],
       "intimate": [
@@ -50,6 +62,10 @@
         {
           "turn": "T000195",
           "line": "que pedir primeiro dá, e que ele cumpre o que diz na água"
+        },
+        {
+          "turn": "T000268",
+          "line": "Descobriu que pode pedir de novo e de novo, e que ele dá; e que mandá-lo à Mila depois não tira nada dela"
         }
       ]
     },

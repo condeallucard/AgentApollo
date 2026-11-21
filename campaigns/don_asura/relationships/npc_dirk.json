@@ -1,0 +1,17 @@
+{
+  "from": "npc_dirk",
+  "edges": [
+    {
+      "to": "npc_ulf",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "o resto do ouro"
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "cold",
+      "wants": "o alvo do contrato: um golpe só e o resto do ouro"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "turn": "T000273",
+  "session": "S0006",
+  "base_revision": 266,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 405
+  },
+  "player_input": "Opção 1: Ir à Guilda dos Aventureiros de Ars agora e ver o quadro de missões. — procurando que tenha missão nova na Guilda, deve ter alguma com chance de ladrão ou enfim. Ou coliseu para ir contra Aventureiros?",
+  "intent": {
+    "type": "explore.guild",
+    "actor": "pc_don",
+    "targets": [
+      "npc_gerd"
+    ],
+    "summary": "De manhã, o Don vai pelo Movimento Espacial à filial da guilda de Ars procurar missão nova: ladrão, ou luta no coliseu contra aventureiros."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d401+99",
+      "mode": "normal",
+      "dice": [
+        305
+      ],
+      "kept": 305,
+      "modifier": 99,
+      "total": 404,
+      "source": "engine",
+      "purpose": "recompensa do cartão C",
+      "why": "economy.json#quest_rewards.C: 100–500 cobres",
+      "log_id": "D000150",
+      "id": "r1"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Há nesta semana luta no coliseu de Ars aberta a aventureiros que se inscrevem?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o coliseu de Ars é cânone (loc_ars) e existe para luta de espetáculo; a capital de Asura tem gosto por ele, e aventureiro é quem mais se inscreve",
+      "roll": 76,
+      "answer": "NÃO",
+      "log_id": "D000148"
+    },
+    {
+      "question": "Há hoje, dia 18, no quadro da filial de Ars um cartão novo contra ladrões (roubo, receptação ou bando na cidade ou perto dela)?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "Ars é a maior cidade do mundo e tem ladrão sempre, mas no dia 17 o quadro não tinha cartão contra bandido (F0134) e passou um dia só",
+      "roll": 48,
+      "answer": "SIM, mas",
+      "log_id": "D000149"
+    }
+  ],
+  "resolution": "No quadro há um cartão C novo (oráculo SIM, mas): arrombadores do armazém de lã junto ao Portão Velho, os ladrões vivos à guarda do bairro, 404 cobres; o coliseu de Ars não tem luta aberta a aventureiros nesta semana (oráculo NÃO).",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerd",
+      "decision": "Diz o número primeiro: um cartão novo desde ontem, e pequeno para o Rank S; põe na mesa assim mesmo o dos arrombadores do armazém de lã, porque o que ele quer é que o Rank S pegue os pedidos pela filial dele, e diz que o coliseu não tem luta aberta a aventureiros nesta semana",
+      "uses_knowledge": [
+        "K1744"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o Rank S voltou à filial no dia seguinte, e ele só tinha um C para dar"
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_filial_guilda_ars",
+      "reason": "Movimento Espacial do quarto à filial da guilda"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "quests/quest_armazem_la.json",
+      "value": {
+        "id": "quest_armazem_la",
+        "title": "Os arrombadores do armazém de lã",
+        "type": "guild",
+        "rank": "C",
+        "giver": "npc_gerd",
+        "status": "open",
+        "accepted_by": null,
+        "party": [],
+        "objectives": [
+          {
+            "id": "o1",
+            "text": "Achar quem arrombou duas noites seguidas o armazém de lã do mercador, junto ao Portão Velho",
+            "done": false
+          },
+          {
+            "id": "o2",
+            "text": "Entregar os ladrões vivos à guarda do bairro e a lã que ainda houver de volta ao mercador",
+            "done": false
+          }
+        ],
+        "reward": {
+          "copper": 404,
+          "other": [],
+          "paid": false
+        },
+        "deadline_day": 162022,
+        "on_fail": "Sem os ladrões vivos não há pagamento; o mercador tira o cartão e paga a guarda do bairro, que não vem",
+        "on_ignore": "O armazém é arrombado de novo; o mercador deixa de mandar a carroça da lã ao sul",
+        "briefing": "Cartão C, novo desde ontem. O mesmo mercador de lã da escolta até a vila do sul (F0134): o armazém dele junto ao Portão Velho foi arrombado duas noites seguidas, pela porta dos fundos, e levaram fardos de lã penteada. Paga 404 cobres. Prova: os ladrões entregues vivos à guarda do bairro, que é quem o mercador quer na frente deles, e a lã que sobrar. Prazo: até o dia 23 da primavera, quando sai a próxima carroça."
+      },
+      "reason": "cartão C novo no quadro (oráculo SIM, mas; recompensa 1d401+99)"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_flora.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000273",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "ele a deixou conduzir e deu o que ela pediu, duas vezes; a frase que ela quer, que é linda, ele ainda não disse"
+      },
+      "reason": "revisão da atitude depois do contato"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000273",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "ele disse que ela é importante para ele e a deixou ter tudo para si; já está no topo"
+      },
+      "reason": "revisão da atitude depois do contato"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há nesta semana luta no coliseu de Ars aberta a aventureiros que se inscrevem? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Há hoje, dia 18, no quadro da filial de Ars um cartão novo contra ladrões (roubo, receptação ou bando na cidade ou perto dela)? → SIM, mas",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "No dia 18 da primavera, no quadro da filial de Ars, há um cartão C: arrombadores do armazém de lã junto ao Portão Velho, duas noites seguidas; o mercador da escolta paga 404 cobres pelos ladrões vivos entregues à guarda do bairro",
+      "about": [
+        "loc_filial_guilda_ars"
+      ],
+      "tags": [
+        "guilda",
+        "quest_armazem_la"
+      ],
+      "secret": false
+    },
+    {
+      "statement": "No coliseu de Ars não há, nesta semana do dia 18 da primavera, luta aberta a aventureiros que se inscrevem",
+      "about": [
+        "loc_ars"
+      ],
+      "tags": [
+        "coliseu"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [
+    {
+      "rumor": "R0021",
+      "fame_settled": "fofoca de salão sobre o herdeiro em Ars, onde o renome dele já está no topo pelo dragão e pelo Rank S; não muda o que a cidade pensa dele"
+    },
+    {
+      "rumor": "R0022",
+      "fame_settled": "o vale de Kikka já ouviu do King Dragon abatido pelo herdeiro (R0016–R0018); o rumor repete o mesmo feito"
+    },
+    {
+      "rumor": "R0023",
+      "fame_settled": "Ars já sabe que a Consorte morreu pela mão do herdeiro no pátio (T000254); o grito nas celas não soma ao que a cidade pensa dele"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Na filial da guilda de Ars, de manhã, o herdeiro aparece no gabinete do Gerd e pede missão nova, de ladrão ou de luta no coliseu contra aventureiros; o Gerd põe na mesa o único cartão novo, um C: os arrombadores do armazém de lã junto ao Portão Velho, os ladrões vivos à guarda do bairro, 404 cobres; e diz que o coliseu não tem luta aberta a aventureiros nesta semana",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "importance": 3
+    }
+  ],
+  "memory": {
+    "episodic": "Na filial, no dia 18, o Gerd deu ao Don o único cartão novo: um C, os arrombadores do armazém de lã junto ao Portão Velho (404 cobres, os ladrões vivos à guarda); no coliseu, nada aberto nesta semana.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_filial_guilda_ars",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_gerd"
+    ],
+    "situation": "Manhã do dia 18, no gabinete do Gerd na filial da guilda de Ars: o cartão C dos arrombadores do armazém de lã na mesa; o coliseu sem luta aberta nesta semana"
+  },
+  "menu": {
+    "options": [
+      "Pegar o cartão e ir agora ao armazém do Portão Velho ver a porta arrombada.",
+      "Esperar a noite dentro do armazém e pegar os ladrões na hora.",
+      "Perguntar ao Gerd quem compra lã roubada em Ars e ir direto ao receptador.",
+      "Ir ver o coliseu de Ars por si mesmo e quem manda nas lutas."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Filial da Guilda de Aventureiros de Ars, gabinete do mestre · 🕰️ Dia 18 da primavera de K450, manhã · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nLá embaixo, o salão da filial já está cheio a essa hora: botas no assoalho, a voz de uma atendente lendo um cartão em voz alta, alguém discutindo o preço de pele de lobo no balcão, cheiro de cerveja da véspera e de couro molhado. Aqui em cima, no gabinete, só o arranhar da pena.\n\nO Gerd está escrevendo quando o ar do outro lado da mesa se dobra e o herdeiro está ali, de pé, sem porta nenhuma ter aberto.\n\nA pena para. O velho não se assusta: é a terceira vez. Olha o príncipe de cima a baixo, sem pressa, com os olhos castanhos pesados de quem mede antes de cumprimentar, e só então encosta a pena no tinteiro.\n\n— Bom dia, Alteza.\n\n— Bom dia, Gerd. Tem missão nova? Coisa de ladrão, se tiver. Ou o coliseu. Quero saber se dá para ir contra aventureiros lá.\n\nO Gerd não responde logo. Puxa uma gaveta, tira um papel dobrado em quatro e o abre na mesa com a palma da mão, alisando o vinco.\n\n— Um. — Diz o número antes de qualquer coisa, como sempre. — Um cartão novo desde ontem. E é pequeno para o senhor.\n\n🔮 Há hoje, dia 18, no quadro da filial de Ars um cartão novo contra ladrões? (incerto, 50%) → d100 48 → SIM, mas\n\nEle vira o papel para o lado do príncipe.\n\n— Cartão C. O mesmo mercador de lã da escolta, aquele que paga três homens por medo da estrada. Agora o medo chegou em casa. — Bate com o dedo grosso no papel. — O armazém dele fica junto ao Portão Velho. Arrombaram duas noites seguidas, pela porta dos fundos, e levaram fardos de lã penteada.\n\n🎲 recompensa do cartão C: 1d401+99 = 404\n\n— Quatrocentos e quatro cobres. — O Gerd não esconde o que acha do valor. — E o homem quer os ladrões vivos, entregues à guarda do bairro, e a lã que sobrar de volta. Prazo até o dia 23, quando sai a próxima carroça dele. Não é trabalho de Rank S, Alteza. É trabalho de dois rapazes de rank C com uma lanterna.\n\nEncosta as costas na cadeira, que range.\n\n— Mas o senhor perguntou por ladrão, e é o que eu tenho.\n\n— E o coliseu?\n\n🔮 Há nesta semana luta no coliseu de Ars aberta a aventureiros que se inscrevem? (provável, 70%) → d100 76 → NÃO\n\nO velho balança a cabeça uma vez.\n\n— Nesta semana, nada aberto. Nenhuma luta de inscrição. — Pega a pena de novo, mas não escreve. — E, se tivesse, Alteza… — Olha o príncipe por cima da mesa, sem sorriso. — Aventureiro nenhum de Ars ia pôr o nome numa tábua sabendo que o outro nome é o seu.\n\nLá embaixo, a atendente termina de ler um cartão e alguém ri alto no salão. O papel do mercador de lã continua aberto na mesa, entre os dois, com o vinco ainda marcado.\n\n1. Pegar o cartão e ir agora ao armazém do Portão Velho ver a porta arrombada.\n2. Esperar a noite dentro do armazém e pegar os ladrões na hora.\n3. Perguntar ao Gerd quem compra lã roubada em Ars e ir direto ao receptador.\n4. Ir ver o coliseu de Ars por si mesmo e quem manda nas lutas.\n5. Outra ação (descreva)",
+  "revision_after": 267,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 445,
+    "label": "K450 Primavera 18, 07:25"
+  },
+  "assigned": {
+    "events": [
+      "E000451"
+    ],
+    "knowledge": [
+      "K1784",
+      "K1785",
+      "K1786",
+      "K1787"
+    ],
+    "facts": [
+      "F0135",
+      "F0136",
+      "F0137",
+      "F0138"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:19:54+00:00",
+  "seal": "658f0d0b070a6b00d55c480736dcf6caa82a197e477257d7873423b7c5a086ac"
+}

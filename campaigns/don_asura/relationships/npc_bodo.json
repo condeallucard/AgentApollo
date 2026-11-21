@@ -1,0 +1,20 @@
+{
+  "from": "npc_bodo",
+  "edges": [
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "nada: não sabe que o herdeiro esteve no armazém",
+      "history": [
+        {
+          "turn": "T000282",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "não sabe que o herdeiro esteve no armazém; nada mudou para ele"
+        }
+      ]
+    }
+  ]
+}

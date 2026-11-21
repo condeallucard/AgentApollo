@@ -21,6 +21,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: revisto no T000202; pagou o pedido e ofereceu o leilão, que o Don não quis"
+        },
+        {
+          "turn": "T000282",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "o herdeiro veio de novo à filial e não pegou o cartão pequeno; o Gerd entende e segue querendo os pedidos dele"
         }
       ]
     }

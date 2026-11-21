@@ -462,6 +462,87 @@
         "day": 162011,
         "turn": "T000191"
       }
+    },
+    {
+      "belief": "No entardecer, a Mila anuncia a Flora e diz ao ouvido do Don que vá com ela e que, quando voltar, a porta do quarto é dela; a Flora, no vão da porta, diz que a água dos banhos está quente e que não veio só pela água",
+      "about": [
+        "npc_mila",
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000441",
+      "confidence": "high",
+      "id": "K1752",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "Na sala de banho trancada da Ala do Herdeiro, a Flora tira a roupa do Don, entra na tina de cobre só com a camisa de linho molhada colada ao corpo e pede que ele a olhe do jeito da primeira vez",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000442",
+      "confidence": "high",
+      "id": "K1756",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, o Don olha a Flora com fome, como ela pediu, e os dois têm relação na tina, ela adulta, consentindo e tomando a iniciativa; depois ela o enxuga com a toalha aquecida no corpo dela e pede ouvir que foi bonita",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000443",
+      "confidence": "high",
+      "id": "K1760",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, o Don deixa a Flora tomar a iniciativa; ela, adulta e consentindo, põe as mãos dele onde quer e tem com ele mais duas vezes, do jeito dela; depois se veste, veste o Don e o manda à Mila",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000444",
+      "confidence": "high",
+      "id": "K1764",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000267"
+      }
     }
   ]
 }

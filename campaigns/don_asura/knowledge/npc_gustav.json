@@ -591,6 +591,130 @@
         "day": 162015,
         "turn": "T000252"
       }
+    },
+    {
+      "belief": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "about": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K1656",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "O rei diz que está feito, manda cobrir a Consorte e levá-la à capela, e chama o Gustav ao gabinete; o Gustav, que não desviou os olhos, sai calado entre os guardas; o Erik para ao lado do primo e diz que foi limpo",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000426",
+      "confidence": "high",
+      "id": "K1673",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, depois do pátio, com o herdeiro e o Erik presentes, o rei pergunta ao Gustav por que mentiu sobre a carroça do padre Otto; o Gustav admite que mandou a carroça e mentiu ao pai, diz que não discute o resto com o irmão hoje, e pede para levar a mãe às terras da Redbat, enterrá-la lá e ficar, longe da corte; o rei vira-se para o herdeiro e pergunta o que ele pede, porque a mão no pátio foi dele",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K1679",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000255"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, o herdeiro pede que o Gustav desfaça a conspiração: os votos juntados em volta dele votam pela sucessão natural da coroa, no tempo da coroa, sem conselho dividido; na Redbat, o candidato natural é o Lorde Conrad, pai da Vivienne; o Gustav fica longe da corte, como disse, e vai em paz, sem direitos, cidadão comum. O Gustav aceita. O rei faz disso a palavra dele: a renúncia hoje com o sinete, o anúncio às casas amanhã no conselho, a Redbat com o Conrad quando ele responder à carta da rainha, e o Gustav fora de Ars ao amanhecer com o corpo da mãe, sob a guarda da Coroa, até as terras da Redbat",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000428",
+      "confidence": "high",
+      "id": "K1686",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000256"
+      }
+    },
+    {
+      "belief": "No gabinete, o Gustav assina a renúncia ao nome de príncipe e à coroa com o nome inteiro e deixa em branco o espaço do título; o rei a sela com o sinete; o Gustav sai entre os guardas; o Erik pede licença ao primo para escrever ao pai",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000429",
+      "confidence": "high",
+      "id": "K1690",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Ao amanhecer do dia 17, o Gustav sai de Ars pelo portão das carroças com a guarda da Coroa e a carroça coberta do corpo da Consorte Cassandra, para as terras da Redbat; a Vivienne Redbat vai junto, a cavalo, com duas arcas, e pede à Mila que diga ao Don: até breve",
+      "about": [
+        "npc_gustav",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000436",
+      "confidence": "high",
+      "id": "K1724",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000259"
+      }
     }
   ]
 }

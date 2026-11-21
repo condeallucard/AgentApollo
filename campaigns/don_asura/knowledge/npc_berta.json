@@ -511,6 +511,27 @@
         "day": 162015,
         "turn": "T000250"
       }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o herdeiro conta à rainha e à Lena o decreto do rei: o Gustav assinou a renúncia, sai de Ars amanhã ao amanhecer com o corpo da mãe, os votos são da coroa e a Redbat fica com o Lorde Conrad quando ele responder à carta; a rainha diz que escreve outra vez ao Conrad hoje, com o decreto dentro; a Lena refaz a lista das casas para o conselho de amanhã",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000430",
+      "confidence": "high",
+      "id": "K1693",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
     }
   ]
 }

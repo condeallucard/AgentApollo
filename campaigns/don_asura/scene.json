@@ -1,38 +1,32 @@
 {
   "location": "loc_palacio_de_prata",
-  "time_label": "manhã do dia 16",
+  "time_label": "tarde da noite do dia 19",
   "present": [
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_rainha_isolde",
-    "npc_rei_aldric",
-    "npc_cassandra_redbat",
-    "npc_gustav",
-    "npc_lorde_bruno",
-    "npc_darius_purplebull",
-    "npc_lena_bluewolf",
-    "npc_erik_bluewolf"
+    "npc_dirk",
+    "npc_rei_aldric"
   ],
-  "situation": "Na sala do conselho do Palácio de Prata, manhã do dia 16: as provas do dragão na mesa, tiradas da gaveta do sinete; a Consorte entre dois guardas, condenada à morte por traição, hoje, no pátio das paradas; o Gustav confinado, sem a espada; o rei disse que a mão é do herdeiro e espera; as casas olhando",
+  "situation": "Madrugada do dia 19, no gabinete do rei: o Ulf já está nas celas da Coroa; o Dirk, sob a Magia Mental, de pé no meio da sala; o rei empurrou a bolsa de ouro para o herdeiro e disse que o Dirk é dele",
   "recent": [
-    "O Don manda o clone, pelo Grande Sábio, buscar o livro original de contas da Redbat antes que mexam nele; manda a Berta se deitar na cama dele e dá a ordem de que ela tome a iniciativa: que fique satisfeita, e várias vezes",
-    "O Don manda o clone vigiar sem ser visto a gaveta do sinete do rei até o conselho do dia 16; deixa a Berta seguir do jeito dela até cansar e só então termina, na boca dela, onde ela gosta; depois pergunta se foi bom e especial para ela, porque para ele foi",
-    "O Don deixa a Berta escolher onde dormir; o dia 15 passa em montagem até o conselho do dia 16, de manhã, onde o rei abre a gaveta diante das casas e diz a sentença da Consorte",
-    "Pente fino do mundo na virada para o dia 16: quem soube do conselho e da noite, e as intenções velhas da Clara e do Erik",
-    "O Don rebate a Consorte diante das casas, respeitando o rei: do dragão é verdade, mas ela usa isso para lavar o Gustav do resto; depois desce com ela ao pátio das paradas para ser a mão"
+    "Na filial, no dia 18, o Gerd deu ao Don o único cartão novo: um C, os arrombadores do armazém de lã junto ao Portão Velho (404 cobres, os ladrões vivos à guarda); no coliseu, nada aberto nesta semana.",
+    "O Don pegou o cartão do armazém de lã e, à noite, esperou escondido lá dentro; os três ladrões voltaram (Bodo, Lutz, Tobi). O Sábio: 111 almas juntos, longe das 10.000; um santo sozinho pesaria 10.000.",
+    "O Don não pegou o cartão; varreu Ars com a percepção: a Deusa-Água e oito santos, nenhum ligado a crime. Os ladrões levaram os fardos.",
+    "Na estalagem do portão sul, sob a Magia Mental, o Dirk (santo Deus-Norte) confessou: o Ulf o contratou no dia 17 com a prata da Redbat para matar o herdeiro; 200 Ouros, 100 adiantados; ia esperar na rua da filial. Sozinho pesa as 10.000 almas do Festival.",
+    "O Don levou o Dirk ao rei de madrugada; o rei prendeu só o Ulf, escreveu ao Conrad que a casa não manchou a mão e entregou o Dirk ao herdeiro: a lei pede forca."
   ],
-  "last_image": "Espera, no meio das lajes molhadas. Lá em cima, ninguém fala. Só se ouve a chuva nos ralos.",
+  "last_image": "🧠 Informe: o Dirk continua sob a Magia Mental; obedece à próxima ordem.",
   "pending_menu": {
     "options": [
-      "Uma estocada só com a espada longa, na garganta, como ela pediu.",
-      "Um golpe de mão nua do Deus-Norte no peito, que para o coração sem sangue e sem marca no rosto.",
-      "Queimá-la nas Chamas Negras diante das casas, até não sobrar nada para a Redbat enterrar.",
-      "Dizer a ela, antes do golpe, que o Gustav vive ou não pelo que o rei decidir, e não pelo que ela disse."
+      "Matar o Dirk aqui, diante do rei, como Mão Direita.",
+      "Levá-lo ao pátio das paradas ao amanhecer e executá-lo diante da guarda, como a Consorte.",
+      "Mandá-lo às celas da Coroa, ao lado do Ulf, para o conselho decidir.",
+      "Descer às celas e ver o Ulf agora, antes da alva."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000252"
+    "served_turn": "T000282"
   },
   "pending_question": null,
-  "updated_turn": "T000252"
+  "updated_turn": "T000282"
 }

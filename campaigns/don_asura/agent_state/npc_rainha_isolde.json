@@ -16,9 +16,10 @@
   ],
   "plan": null,
   "intentions": [
+    "escrever outra vez ao Lorde Conrad hoje, com o decreto do rei dentro",
     "a resposta do Lorde Conrad"
   ],
-  "mood": "os Bluewolf inteiros no pátio, vendo a Cassandra cair",
+  "mood": "o Gustav fora da coroa sem guerra; falta o Conrad",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
@@ -30,16 +31,16 @@
   "static_decisions": 0,
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Desce à galeria do pátio e põe a guarda Bluewolf inteira em fila debaixo da chuva, como disse que faria; fica de pé na frente deles, sem capa",
+    "turn": "T000257",
+    "decision": "Ouve o decreto, diz que agora o Conrad decide se a casa dele vive, e que escreve a ele outra vez hoje com o decreto dentro",
     "uses_knowledge": [
-      "K1595"
+      "K1575"
     ]
   },
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000261",
   "review": {
-    "why": "fica: a carta ao Conrad foi; espera a resposta e a execução",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: o filho sem rival ao trono; espera a lista da Lena e a resposta do Conrad",
+    "day": 162016,
+    "turn": "T000262"
   }
 }

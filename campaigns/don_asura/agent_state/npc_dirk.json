@@ -1,0 +1,48 @@
+{
+  "npc": "npc_dirk",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Matar o herdeiro pelo contrato do Ulf e receber o resto do ouro",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "de manhã cedo, esperar na rua da filial da guilda",
+        "status": "pending"
+      },
+      {
+        "text": "de aura contida, chegar a um passo do herdeiro no meio da gente e dar um golpe só",
+        "status": "pending"
+      },
+      {
+        "text": "cobrar do Ulf os outros cem Ouros",
+        "status": "pending"
+      }
+    ],
+    "current_step": 0
+  },
+  "intentions": [
+    "esperar o herdeiro na rua da filial"
+  ],
+  "mood": "sob a Magia Mental do herdeiro, de olhos vazios",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000282",
+    "decision": "Sob a Magia Mental, repete ao rei quem pagou, quando e para quê, sem mentir",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162018,
+  "static_decisions": 1,
+  "last_appearance_turn": "T000282",
+  "review": {
+    "why": "fica: sob a Magia Mental, não sabe o que disse; o plano dele segue o mesmo até alguém o soltar",
+    "day": 162018,
+    "turn": "T000281"
+  }
+}

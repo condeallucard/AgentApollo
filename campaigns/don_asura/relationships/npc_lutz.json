@@ -1,0 +1,17 @@
+{
+  "from": "npc_lutz",
+  "edges": [
+    {
+      "to": "npc_bodo",
+      "bond": 3,
+      "attitude": "friendly",
+      "wants": "a parte dele, por igual"
+    },
+    {
+      "to": "pc_don",
+      "bond": 0,
+      "attitude": "neutral",
+      "wants": "nada: não sabe que o herdeiro esteve no armazém"
+    }
+  ]
+}

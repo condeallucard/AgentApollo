@@ -1,0 +1,131 @@
+{
+  "turn": "T000267",
+  "session": "S0006",
+  "base_revision": 260,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1190
+  },
+  "player_input": "Deixar a Flora ter iniciativa, como ela está tendo, como o Don deixou a governanta Berta ter.",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_flora"
+    ],
+    "summary": "O Don não responde com palavras e deixa a Flora tomar a iniciativa, como deixou a Berta; corte para o depois."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O Don deixa a Flora conduzir; corte para o depois: ela pediu mais duas vezes, diz que não foi uma vez só, se veste e o manda à Mila.",
+  "npc_decisions": [
+    {
+      "npc": "npc_flora",
+      "decision": "Lê o silêncio dele como sim, põe as mãos dele onde quer, monta e pede mais, duas vezes; depois diz que não foi uma vez só, se veste, veste o Don e o manda à Mila, sem ciúme, prometendo a água quente amanhã",
+      "uses_knowledge": [
+        "K1756"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "stance": "admira",
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "duas vezes, do jeito dela; não foi coisa de uma vez só",
+        "intentions": [
+          "ter a água quente para ele amanhã",
+          "ouvir dele, um dia, que é linda"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "Nos banhos trancados da Ala do Herdeiro, o Don deixa a Flora tomar a iniciativa; ela, adulta e consentindo, põe as mãos dele onde quer e tem com ele mais duas vezes, do jeito dela; depois se veste, veste o Don e o manda à Mila",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "Nos banhos, o Don deixou a Flora conduzir, como deixou a Berta; ela pediu mais duas vezes, disse que não foi uma vez só, vestiu-o e o mandou à Mila, que espera com a luz acesa.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 60
+  },
+  "scene": {
+    "situation": "Na porta da sala de banho, noite do dia 17: a Flora teve a iniciativa e pediu mais duas vezes; vestiu o Don e o mandou à Mila, que espera com a luz acesa no quarto"
+  },
+  "menu": {
+    "options": [
+      "— Você é linda, Flora.",
+      "Ir ao quarto, onde a Mila espera para trancar a porta.",
+      "Deixar o tempo passar de novo, até o próximo que vier procurar o Don."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "sexual",
+    "nudez"
+  ],
+  "narrative": "📍 Ala do Herdeiro, sala de banho · 🕰️ Dia 17 da primavera de K450, noite · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nEle não responde com palavras. Fica onde está, sentado no degrau de madeira com as costas no cobre da tina, as mãos abertas sobre os joelhos, e deixa que ela venha.\n\nEla entende. Os olhos cinza-azulados descem do rosto dele para as mãos dele e voltam, e alguma coisa no rosto comprido e sério se solta, nos cantos da boca primeiro. A toalha escorrega dos dedos dela e cai no ladrilho molhado.\n\nVem em três passos e se ajoelha no degrau, uma perna de cada lado das dele. O anel de ferro bate na madeira. Pega as duas mãos dele pelos pulsos e as põe onde quer, sem perguntar: uma na cintura estreita, a outra mais acima, no peso que pende do tronco magro, e aperta os dedos dele com os dela até ficarem do jeito que ela quer.\n\n— Então diz assim. — A voz grave quase não sai. — Com as mãos.\n\nDesce sobre ele, e já não pede mais nada.\n\n---\n\nA última lamparina está no fim do azeite. A chama ficou pequena e azulada na base, e a sala de banho é quase toda sombra agora, com o cobre da tina brilhando fosco e o ladrilho frio debaixo da água derramada.\n\nA Flora está deitada de lado no banco de pedra, em cima das toalhas que ela mesma estendeu ali no meio da noite, com a cabeça no ombro dele. A pele clara guarda marcas vermelhas nos quadris, onde as mãos dele ficaram, e as sardas dos ombros somem e voltam conforme a chama treme. O ventre, frouxo um pouco abaixo do umbigo, está colado ao flanco dele, quente, e os pelos louro-escuros, com os fios prateados, roçam a coxa dele cada vez que ela respira fundo. As rugas leves do pescoço sumiram no vermelho que ainda não baixou.\n\nFoi ela que pediu mais, e pediu de novo, e ele deu.\n\nFica assim um bom tempo, olhando o teto escuro. Quando fala, é para o teto.\n\n— Duas vezes. — A voz falha, e ela não espera que volte. — Não foi uma vez só.\n\nDepois se levanta. Torce o cabelo com as duas mãos sobre o ralo, prende o coque de novo, mais frouxo que de manhã, e entra no vestido de lã cinza, colchete por colchete, até a gola fechar no queixo. Amarra o avental. Volta a ser a encarregada dos banhos reais, com o rosto ainda corado por cima da gola.\n\nVeste-o também, do jeito dela: a camisa, os cordões, os botões de prata do gibão de baixo para cima. No último, para e deixa a mão espalmada no peito dele.\n\n— A Mila está esperando o senhor com a luz acesa. — Diz sem nenhuma sombra na voz. — Vá. Amanhã a água fica quente de novo.\n\nTira a tranca de ferro da porta e a abre para o corredor de serviço, escuro e fresco depois do vapor. No fim dele, a porta do quarto de dossel azul ainda tem luz por baixo.\n\n1. — Você é linda, Flora.\n2. Ir ao quarto, onde a Mila espera para trancar a porta.\n3. Deixar o tempo passar de novo, até o próximo que vier procurar o Don.\n4. Outra ação (descreva)",
+  "skip_requested": "Só precisa narrar como você fez da outra vez que foi Nora com Flora. / Deixar Flora ter iniciativa, como ela está tendo. Como Don deixou a Governanta Berta ter",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "Mundo fora de cena: 8 turnos de cena sem evento longe do PC (limite 8) — Mira (npc_mira), o ausente que decidiu há mais tempo, age longe do PC com 'initiative' — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado; grave o evento sem o PC (turn add event … --offscreen, sem o PC em actors e witnesses) e o vetor que leva a notícia até ele depois: rumor, testemunha, objeto ou agendado (rules/social.json#npc_initiative)",
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 35 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 261,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1250,
+    "label": "K450 Primavera 17, 20:50"
+  },
+  "assigned": {
+    "events": [
+      "E000444"
+    ],
+    "knowledge": [
+      "K1762",
+      "K1763",
+      "K1764",
+      "K1765"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T23:38:19+00:00",
+  "seal": "a350006a892e7151cec6ebc567814af2eb3ec56ebcbf521aa429e675e0ff1cb9"
+}

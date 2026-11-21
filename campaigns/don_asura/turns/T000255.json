@@ -1,0 +1,197 @@
+{
+  "turn": "T000255",
+  "session": "S0006",
+  "base_revision": 248,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 510
+  },
+  "player_input": "Opção 1: Ir com o rei ao gabinete, agora, e estar na sala quando ele ouvir o Gustav.",
+  "intent": {
+    "type": "social.audiencia",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don vai com o rei ao gabinete e está na sala quando ele ouve o Gustav",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem dado: o Gustav pede o exílio nas terras da Redbat; o Sábio lê o luto verdadeiro e a intenção de sair de Ars; o rei pergunta ao herdeiro o que ele pede",
+  "npc_decisions": [
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Vai com o primo e fica do lado de dentro da porta do gabinete, como cavaleiro jurado",
+      "uses_knowledge": [
+        "K1674"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Faz ao Gustav uma pergunta só, por que mentiu sobre a carroça; ouve o pedido dele e, sem responder, pergunta ao herdeiro o que ele pede, porque a mão no pátio foi dele",
+      "uses_knowledge": [
+        "K1640",
+        "K1672"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "ouvir o que o herdeiro pede para o Gustav e então decidir o destino dele sem guerra de casas"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Admite a carroça do padre Otto e a mentira ao pai; não discute o resto com o irmão; pede para levar a mãe às terras da Redbat, enterrá-la lá e ficar, longe da corte",
+      "uses_knowledge": [
+        "K1642",
+        "K1592",
+        "K1673"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "de luto e calado; quer sair de Ars com o corpo da mãe",
+        "intentions": [
+          "levar a mãe às terras da Redbat e ficar lá, onde a casa ainda tem homens e ouro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Diz ao Don, sem pedido, que o luto do Gustav é verdadeiro, que a intenção imediata dele é sair de Ars, e deduz como provável que as terras da Redbat ainda têm homens e ouro",
+      "uses_knowledge": [
+        "K1661"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, depois do pátio, com o herdeiro e o Erik presentes, o rei pergunta ao Gustav por que mentiu sobre a carroça do padre Otto; o Gustav admite que mandou a carroça e mentiu ao pai, diz que não discute o resto com o irmão hoje, e pede para levar a mãe às terras da Redbat, enterrá-la lá e ficar, longe da corte; o rei vira-se para o herdeiro e pergunta o que ele pede, porque a mão no pátio foi dele",
+      "witnesses": [
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 25
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric",
+      "npc_gustav",
+      "npc_erik_bluewolf"
+    ],
+    "situation": "No gabinete do rei, depois do pátio: o Gustav admitiu a carroça e a mentira e pediu para levar a mãe às terras da Redbat e ficar lá; o rei perguntou ao herdeiro o que ele pede, e espera"
+  },
+  "menu": {
+    "options": [
+      "Pedir ao rei que o Gustav fique em Ars, na ala dele, sob a guarda da Coroa, e que a Consorte seja enterrada na capela do palácio, não nas terras da Redbat.",
+      "— Deixe-o ir, pai. Ele leva a mãe às terras da Redbat, e eu vou saber de cada homem que ele juntar lá.",
+      "Pedir ao rei que tire do Gustav o nome de príncipe e o mande para além da fronteira de Asura, sem a Redbat e sem a corte.",
+      "Pedir ao rei o mesmo pátio para o Gustav, pelas três ameaças e pela mentira."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 4
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, gabinete do rei · 🕰️ Dia 16 da primavera de K450, manhã · 📅 o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nNo gabinete, a lareira está acesa contra a umidade, e a chuva bate de leve no vidro grosso da janela alta. Cheira a cera e a papel velho. O secretário recolhe as penas da mesa sem fazer barulho e sai antes que alguém o mande sair. O Erik fica do lado de dentro da porta, de costas para a madeira, onde um cavaleiro jurado fica.\n\nO rei não se senta. Para atrás da mesa, as duas mãos apoiadas no tampo, e espera o Gustav entrar.\n\nO Gustav entra com o cabelo ainda molhado da galeria, a gola do gibão escura de chuva. Os dois guardas da Coroa ficam no corredor. Ele para no meio do tapete, a três passos do irmão, e não olha para ele. Hoje não ri de nada.\n\n— A carroça do padre Otto — diz o rei. — Uma pergunta só. Por que mentiu?\n\nO Gustav demora. Quando fala, a voz é a de sempre, clara e educada demais, só que mais baixa.\n\n— Mandei a carroça. Menti ao senhor sobre ela. — Engole. — Do resto, as casas ouviram o que meu irmão disse lá embaixo. Não vou discutir com ele hoje.\n\nO rei não responde. Espera.\n\n— Peço uma coisa, pai. Uma só. — O Gustav ergue os olhos, enfim, para o rei e só para o rei. — Deixe-me levar minha mãe às terras da Redbat e enterrá-la lá, entre a gente dela. E ficar lá. O senhor não me vê na corte de novo.\n\n🧠 Análise concluída: o luto é verdadeiro, e a intenção imediata é sair de Ars. Provável: as terras da Redbat ainda têm homens e ouro fora do sinete que selou o palacete.\n\nO rei olha para o segundo filho por um tempo longo. Depois vira a cabeça, devagar, para o herdeiro.\n\n— Ele ameaçou você três vezes, diante de outros. Você ouviu. — Uma pausa. — A mão no pátio foi sua. O que o herdeiro pede?\n\nE espera, em silêncio, as mãos no tampo da mesa.\n\n1. Pedir ao rei que o Gustav fique em Ars, na ala dele, sob a guarda da Coroa, e que a Consorte seja enterrada na capela do palácio, não nas terras da Redbat.\n2. — Deixe-o ir, pai. Ele leva a mãe às terras da Redbat, e eu vou saber de cada homem que ele juntar lá.\n3. Pedir ao rei que tire do Gustav o nome de príncipe e o mande para além da fronteira de Asura, sem a Redbat e sem a corte.\n4. Pedir ao rei o mesmo pátio para o Gustav, pelas três ameaças e pela mentira.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "mana",
+      "who": [
+        "npc_cassandra_redbat:T000254"
+      ]
+    },
+    {
+      "cue": "devoravel",
+      "who": [
+        "npc_cassandra_redbat"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 21 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 249,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 535,
+    "label": "K450 Primavera 16, 08:55"
+  },
+  "assigned": {
+    "events": [
+      "E000427"
+    ],
+    "knowledge": [
+      "K1675",
+      "K1676",
+      "K1677",
+      "K1678",
+      "K1679",
+      "K1680"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T15:57:20+00:00",
+  "seal": "40721a096eee4404866a8c10025c92af4ebde77f536cb0b8ba3da0a594824629"
+}

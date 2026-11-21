@@ -1,0 +1,343 @@
+{
+  "turn": "T000261",
+  "session": "S0006",
+  "base_revision": 254,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 390
+  },
+  "player_input": "Opções 1 e 2 do T000259: ir ao conselho e ficar ao lado do trono quando o rei disser às casas a renúncia do Gustav; depois ir à filial da guilda e perguntar ao Gerd por um pedido de rank santo ou acima (pela letra da guilda: A ou S)",
+  "intent": {
+    "type": "social.conselho",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don fica ao lado do trono no conselho quando o rei diz às casas a renúncia do Gustav; depois vai à filial da guilda e pergunta ao Gerd por um pedido de rank A ou S"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há hoje na filial da guilda de Ars um pedido de rank A ou S?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "a faixa de Asura é E–D (fauna.json#bands.loc_asura), então A e S não cabem no lugar; mas é a filial da capital, e o Gerd anda pedindo à rede cartões altos para o único Rank S (G1 dele, iniciativa vencida)",
+      "roll": 69,
+      "answer": "NÃO",
+      "log_id": "D000146"
+    }
+  ],
+  "resolution": "Conselho sem dado: a renúncia dita, as casas de pé pelo herdeiro. Guilda: o oráculo diz NÃO ao cartão A ou S hoje (D000146); o Gerd escreve à rede e marca a resposta",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Diz às casas, de pé, a renúncia do Gustav e que os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro, ou não votam",
+      "uses_knowledge": [
+        "K1685"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "mood": "disse às casas a renúncia; a sala se levantou pelo herdeiro",
+        "intentions": [
+          "a coroação do herdeiro no verão com as casas dobradas"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lorde_bruno",
+      "decision": "Levanta-se primeiro e diz que a casa dele vota no tempo da coroa, pelo herdeiro",
+      "uses_knowledge": [
+        "K1658"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "levantou-se primeiro; quer que o herdeiro o veja do lado dele"
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_darius_purplebull",
+      "decision": "Já estava de pé antes de todos e sorri para o herdeiro, somando",
+      "uses_knowledge": [
+        "K1659"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "segue querendo a filha com o herdeiro; nada mudou",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Marca na lista quem se levanta por último e diz baixo ao primo que leva à tia hoje e depois a ele",
+      "uses_knowledge": [
+        "K1667"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "levar à rainha hoje a lista das casas que se levantaram por último, e depois ao primo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Fica um passo atrás do primo, ao lado do trono",
+      "uses_knowledge": [
+        "K1674"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "keeps": "o lugar dele é atrás do primo; nada mudou",
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_gerd",
+      "decision": "Diz que hoje não há cartão A nem S em Ars; escreve hoje às filiais do norte e do Reino do Rei Dragão para que todo cartão A ou S venha primeiro a Ars com o nome do Don, e manda o primeiro à Ala do Herdeiro; diz que as cordilheiras do norte sempre têm um dragão vermelho que não espera cartão",
+      "uses_knowledge": [],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o Rank S veio à filial dele pedir trabalho",
+        "intentions": [
+          "escrever hoje às filiais do norte e do Reino do Rei Dragão pedindo os cartões A e S para Ars",
+          "mandar à Ala do Herdeiro o primeiro cartão A ou S que chegar"
+        ]
+      },
+      "perceived": [
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_filial_guilda_ars",
+      "reason": "do conselho à filial da guilda"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0051",
+        "day": 162026,
+        "description": "As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars: se houver cartão A ou S, o Gerd o manda à Ala do Herdeiro",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_filial_guilda_ars",
+          "actors": [
+            "npc_gerd"
+          ],
+          "importance": 6
+        },
+        "at": "manhã",
+        "agenda": true
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "A Consorte Cassandra está morta e o Gustav renunciou ao nome e à coroa; saiu de Ars no dia 17 com o corpo da mãe para as terras da Redbat. No conselho do dia 17 o rei disse a renúncia às casas, e elas se levantaram pelo herdeiro, o Bruno primeiro; a Lena tem a lista das que se levantaram por último. A Redbat fica com o Lorde Conrad quando ele responder às cartas da rainha",
+      "reason": "o conselho do T000261"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_lena_bluewolf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000261",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o primo pôs o decreto à frente e a lista dela tem uso; já era devoção"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rainha_isolde.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000261",
+        "change": 0,
+        "from": "devoted",
+        "attitude": "devoted",
+        "why": "fica: o filho tirou o Gustav da coroa sem guerra; já era devoção"
+      }
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000261",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho deixou a palavra ser do rei e as casas se levantaram; o temor de um filho mais forte que o trono segura a atitude onde está"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há hoje na filial da guilda de Ars um pedido de rank A ou S? → NÃO",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [
+    {
+      "rumor": "R0020",
+      "fame_settled": "o reino já tinha ouvido do King Dragon: Asura já o chama de Matador do Dragão; o sinete da Mão Direita não soma renome fora de Ars"
+    }
+  ],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No conselho do dia 17, diante das casas, o rei diz de pé que o Gustav renunciou ao nome de príncipe e a todo direito à coroa, assinou com o sinete e saiu de Ars ao amanhecer com o corpo da mãe, como homem comum, e que os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro, ou não votam; o Bruno se levanta primeiro e diz que a casa dele vota pelo herdeiro, e as outras casas se levantam atrás; o herdeiro está ao lado do trono",
+      "witnesses": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_darius_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_lorde_bruno",
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No conselho do dia 17, diante das casas, o rei diz de pé que o Gustav renunciou ao nome de príncipe e a todo direito à coroa, assinou com o sinete e saiu de Ars ao amanhecer com o corpo da mãe, como homem comum, e que os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro, ou não votam; o Bruno se levanta primeiro e diz que a casa dele vota pelo herdeiro, e as outras casas se levantam atrás; o herdeiro está ao lado do trono",
+      "fulfills": "SCH0050",
+      "importance": 8,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por um pedido de rank santo ou acima; o Gerd diz que hoje não há cartão A nem S em Ars, que escreve hoje às filiais do norte e do Reino do Rei Dragão para todo cartão A ou S vir primeiro a Ars com o nome do herdeiro, e que manda o primeiro à Ala do Herdeiro; diz que as cordilheiras do norte sempre têm um dragão vermelho que não espera cartão",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "location": "loc_filial_guilda_ars",
+      "importance": 6,
+      "feat": false
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 150
+  },
+  "scene": {
+    "location": "loc_filial_guilda_ars",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_gerd"
+    ],
+    "situation": "Na filial da guilda de Ars, manhã do dia 17: nenhum cartão A ou S; o Gerd escreve às filiais e manda o primeiro à ala; aponta as cordilheiras do norte"
+  },
+  "menu": {
+    "options": [
+      "Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo.",
+      "Ir às cordilheiras do norte, onde há Dragão Vermelho de rank S, e caçar sem cartão.",
+      "Voltar ao palácio e ler com a Lena as casas que se levantaram por último."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars, filial da Guilda de Aventureiros · 🕰️ Dia 17 da primavera de K450, manhã · 📅 o conselho ouve a renúncia do Gustav (hoje, manhã) · o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã) · as respostas das filiais à carta do Gerd (dia 27, manhã)\n\nA sala do conselho cheira a cera nova e a lã molhada das capas que as casas penduraram na entrada. O sol fraco depois da chuva entra pelas janelas altas e cai em listras sobre a mesa comprida, onde ontem estavam o livro da Redbat e as provas do dragão. Hoje a mesa está vazia. O herdeiro fica de pé ao lado do trono, e o Erik, um passo atrás dele.\n\nO rei não se senta. Fala de pé, baixo e lento, e a sala inteira se inclina para ouvir.\n\n— O Gustav renunciou ao nome de príncipe e a todo direito à coroa. Assinou ontem, diante do meu secretário, e o sinete está em cima. Saiu de Ars hoje ao amanhecer, com o corpo da mãe, como homem comum. — Uma pausa. — Os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro. Ou não votam.\n\nNinguém respira alto. Depois uma cadeira arrasta no fundo: o Bruno se levanta primeiro, a voz grossa e macia de salão.\n\n— A casa Bruno vota no tempo da coroa, Majestade. Pelo herdeiro.\n\nAs outras cadeiras vêm atrás, umas depressa, outras devagar. Na primeira fila, o Darius Purplebull já estava de pé antes de todo mundo e sorri para o herdeiro com os olhos meio fechados, como quem já está somando. Do lado da rainha, a Lena não levanta os olhos do papel: a pena anda sozinha, marcando quem se levantou por último.\n\nQuando as casas saem, ela passa pelo primo e fala baixo e rápido, sem parar de andar.\n\n— As que se levantaram por último estão aqui, primo. Levo à tia hoje e depois ao senhor.\n\nA filial da guilda fica a duas ruas da praça do mercado, e a esta hora o salão de baixo está cheio de botas sujas e de vozes. Elas param todas quando o herdeiro passa pela porta. O quadro de pedidos na parede de pedra tem papel até a borda: ratos nos armazéns do rio, escolta de carroça até a vila do sul, um javali grande demais nos pomares de fora dos muros. Tudo de letra baixa.\n\nO Gerd está atrás do balcão do fundo, os óculos na ponta do nariz, e não se levanta para ninguém. Para o herdeiro, levanta.\n\n🔮 Há hoje na filial da guilda de Ars um pedido de rank A ou S? · incerto (50%) · d100 69 · NÃO\n\n— Zero, Alteza. — Ele diz o número antes do resto, como sempre. — Nenhum cartão A, nenhum S. Asura não dá isso. O maior do quadro hoje é um D, e eu não ia ofender o senhor com ele.\n\nEle tira os óculos e os limpa na manga, como quem já pensou nisso antes do herdeiro entrar.\n\n— Mas o senhor é o único Rank S que existe, e quero os pedidos do senhor passando por esta filial, não pela de outro reino. Escrevo hoje às filiais do norte e às do Reino do Rei Dragão: todo cartão A ou S que aparecer vem primeiro para Ars, com o nome do senhor em cima. O primeiro que chegar, mando à Ala do Herdeiro pela mão de um rapaz meu.\n\nPõe os óculos de volta e olha para ele por cima deles.\n\n— As cordilheiras do norte sempre têm um. Um dragão vermelho de verdade não espera cartão.\n\n1. Procurar onde anda o Deus Norte, o sexto das Sete Potências, e ir desafiá-lo.\n2. Ir às cordilheiras do norte, onde há Dragão Vermelho de rank S, e caçar sem cartão.\n3. Voltar ao palácio e ler com a Lena as casas que se levantaram por último.\n4. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162016,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: crime ('present') não aparece há 21 cenas narradas — quem a carrega: fato F0079 «…No Palácio de Prata, há criado que rouba da copa ou da rouparia e vende fora do…»; fato F0100 «… enforcado de corda velha com uma tábua no peito: ladrão de estrada…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.crime \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 255,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 540,
+    "label": "K450 Primavera 17, 09:00"
+  },
+  "assigned": {
+    "events": [
+      "E000437",
+      "E000438"
+    ],
+    "knowledge": [
+      "K1728",
+      "K1729",
+      "K1730",
+      "K1731",
+      "K1732",
+      "K1733",
+      "K1734",
+      "K1735",
+      "K1736",
+      "K1737",
+      "K1738",
+      "K1739",
+      "K1740"
+    ],
+    "facts": [
+      "F0132"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T20:23:35+00:00",
+  "seal": "b223d2260081488fba9fda1dd095a6ddd4769736dd7e686f0c42ce02e7a47081"
+}

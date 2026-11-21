@@ -10,7 +10,7 @@
   ],
   "plan": null,
   "intentions": [
-    "mostrar ao primo quem na nobreza velha baixou os olhos"
+    "levar à rainha hoje a lista das casas que se levantaram por último, e depois ao primo"
   ],
   "mood": "o Bruno se escondeu atrás de todos; está no livro e na lista dela",
   "trajectory": {
@@ -22,18 +22,18 @@
     "day": 162018
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000261",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Na galeria, ao lado da tia, olha o Lorde Bruno atrás de todos e risca uma linha no rolo que leva sob a capa",
+    "turn": "T000261",
+    "decision": "Marca na lista quem se levanta por último e diz baixo ao primo que leva à tia hoje e depois a ele",
     "uses_knowledge": [
-      "K1596"
+      "K1667"
     ]
   },
   "review": {
-    "why": "fica: viu as somas lidas no conselho; a lista dela é do primo",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: tem a lista das casas que se levantaram por último; leva à tia hoje e depois ao primo",
+    "day": 162016,
+    "turn": "T000262"
   }
 }

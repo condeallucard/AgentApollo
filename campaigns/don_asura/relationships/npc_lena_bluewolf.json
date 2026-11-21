@@ -49,6 +49,20 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: ele leu a lista dela e mandou à rainha as palavras da margem"
+        },
+        {
+          "turn": "T000261",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: o primo pôs o decreto à frente e a lista dela tem uso; já era devoção"
+        },
+        {
+          "turn": "T000266",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: leva as listas ao primo, que as ouve"
         }
       ]
     },

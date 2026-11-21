@@ -240,6 +240,44 @@
         "day": 162011,
         "turn": "T000173"
       }
+    },
+    {
+      "belief": "Enquanto o Don estava no pátio, um criado da casa Whitestag deixa na Ala do Herdeiro um cartão da Beatriz: o salão dela aberto esta noite, e o Don pedido à parte depois; e uma menina da rua da Greta diz que a Greta volta à ala quando o Don quiser, pedido dela",
+      "about": [
+        "npc_beatriz",
+        "npc_greta"
+      ],
+      "source": "witnessed",
+      "event": "E000431",
+      "confidence": "high",
+      "id": "K1702",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "O Don mandou dizer, pela menina da rua dela, que ela pode vir à Ala do Herdeiro quando quiser",
+      "about": [
+        "pc_don"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "id": "K1717",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000258"
+      }
     }
   ]
 }

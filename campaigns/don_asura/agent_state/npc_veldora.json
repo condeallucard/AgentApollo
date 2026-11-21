@@ -16,27 +16,26 @@
   ],
   "plan": null,
   "intentions": [
-    "ver todos os animes da outra vida do Don, um atrás do outro",
-    "sair do selo e mostrar ao Don um dragão de verdade"
+    "ver os animes enquanto o irmão espera; voltar à Potência quando ele se mexer"
   ],
-  "mood": "a tela no Estômago, com som; o irmão cumpriu",
-  "wants_checked": 162012,
+  "mood": "distraído na tela, mas sem esquecer o selo",
+  "wants_checked": 162016,
   "last_decision": {
-    "turn": "T000220",
-    "decision": "Grita de alegria dentro da cabeça do Don quando a imagem se mexe e a música começa; jura que é o melhor presente que um Dragão Verdadeiro já ganhou, e pergunta qual vem depois daquele",
+    "turn": "T000264",
+    "decision": "Passa a tarde vendo animes no Estômago e comentando; lembra o irmão que não espera para sempre",
     "uses_knowledge": [
-      "K1307"
+      "K1742"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000282",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
     "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
   },
   "next_initiative": {
-    "day": 162016
+    "day": 162019
   },
   "reflections": [
     {
@@ -48,8 +47,8 @@
     }
   ],
   "review": {
-    "why": "fica: assiste do Estômago, quer sair do selo no Festival",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: selado e quieto dentro do Don, viu o que o Don viu",
+    "day": 162018,
+    "turn": "T000281"
   }
 }

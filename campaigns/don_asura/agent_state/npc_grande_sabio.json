@@ -26,16 +26,14 @@
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162015,
+  "wants_checked": 162018,
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Confirma ao Don, em pensamento, que a Consorte não mentiu no que disse do dragão, e que ela parou ali de propósito, sem falar do resto",
-    "uses_knowledge": [
-      "K1598"
-    ]
+    "turn": "T000278",
+    "decision": "Confirma que o Dirk não mente sob a Magia Mental, lê a bolsa de cem Ouros com o selo da casa Redbat no cordão e informa que ele, humano de nível santo, pesa sozinho as dez mil almas do Festival",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000282",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -82,11 +80,19 @@
     "hostil": [
       "npc_cassandra_redbat",
       "npc_gustav"
+    ],
+    "mana": [
+      "npc_cassandra_redbat:T000254",
+      "npc_bodo:T000275",
+      "npc_lutz:T000275"
+    ],
+    "devoravel": [
+      "npc_cassandra_redbat"
     ]
   },
   "review": {
-    "why": "fica: trabalha no que o Don pede; a vigia do clone acabou",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: o Sábio leu o Dirk e espera a próxima ordem do Don",
+    "day": 162018,
+    "turn": "T000281"
   }
 }

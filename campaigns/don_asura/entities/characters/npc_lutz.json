@@ -1,0 +1,107 @@
+{
+  "id": "npc_lutz",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Lutz",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 421,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [],
+    "appearance": "Vinte e nove anos, rosto chupado e pálido, cabelo louro sujo amarrado na nuca, olhos azuis que não param quietos",
+    "build": "1,70 m, magro e de braços compridos",
+    "marks": [
+      "falta o dente da frente de cima",
+      "assobia baixinho quando está com medo"
+    ],
+    "outfit": "capa de lã marrom remendada, calça de couro, porrete de nó na cinta",
+    "personality": "Ágil e nervoso; o que abre a porta e o que corre primeiro",
+    "voice": "Fina e rápida, engole as palavras",
+    "background": "Ladrão de feira desde menino no Portão Velho; anda com o Bodo há dois invernos",
+    "wants": "A parte dele e não voltar para as celas da guarda",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "a guarda do bairro e a forca",
+      "admira": "quem divide a parte por igual"
+    },
+    "unique": "",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 13,
+      "VIT": 11,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": "deus_norte",
+      "rank": "intermediario"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_porrete_lutz",
+        "name": "porrete",
+        "qty": 1,
+        "weight_kg": 0.8,
+        "value_copper": 5,
+        "weapon": "porrete"
+      },
+      {
+        "id": "item_gazua_de_ferro_lutz",
+        "name": "gazua de ferro",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 5
+      }
+    ],
+    "equipped": {
+      "main_hand": "item_porrete_lutz"
+    }
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

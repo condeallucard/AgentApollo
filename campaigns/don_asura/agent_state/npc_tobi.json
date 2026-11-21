@@ -1,0 +1,26 @@
+{
+  "npc": "npc_tobi",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "Pão em casa e a mãe sem dívida",
+      "priority": 5,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [
+    "vigiar a viela e carregar o fardo"
+  ],
+  "mood": "fome de dias e medo de ser visto",
+  "next_initiative": null,
+  "last_decision": {
+    "turn": "T000274",
+    "decision": "Vigia a viela da porta, como o Bodo manda, e diz que está vazia",
+    "uses_knowledge": []
+  },
+  "reflections": [],
+  "wants_checked": 162017,
+  "static_decisions": 0,
+  "last_appearance_turn": "T000274"
+}

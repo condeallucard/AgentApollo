@@ -1,0 +1,609 @@
+{
+  "turn": "T000278",
+  "session": "S0006",
+  "base_revision": 271,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 1425
+  },
+  "player_input": "Opção 1: Ir agora à estalagem do portão sul e acordar o espadachim santo. — Ir ver o espadachim furtivamente e usar magia mental para saber se ele vai fazer algo de ruim.",
+  "intent": {
+    "type": "explore.stealth",
+    "actor": "pc_don",
+    "targets": [
+      "npc_dirk"
+    ],
+    "summary": "O Don vai, furtivo, ao quarto do espadachim santo da estalagem do portão sul e usa a Magia Mental para saber se ele vai fazer algo de ruim."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d5",
+      "mode": "normal",
+      "dice": [
+        3
+      ],
+      "kept": 3,
+      "modifier": 0,
+      "total": 3,
+      "source": "engine",
+      "purpose": "qual casa contratou o espadachim (1 Coroa, 2 Companhias, 3 Redbat, 4 Purplebull, 5 Bluewolf)",
+      "why": "os cinco poderes de Asura no mapa político (world/political_map.json) que pagam espada santa; sem peso por drama",
+      "log_id": "D000162",
+      "id": "r1"
+    },
+    {
+      "formula": "1d2",
+      "mode": "normal",
+      "dice": [
+        1
+      ],
+      "kept": 1,
+      "modifier": 0,
+      "total": 1,
+      "source": "engine",
+      "purpose": "quem da casa Redbat fechou o contrato (1 o Ulf, em Ars, com a prata da casa; 2 o Lorde Conrad, das terras Redbat, por carta)",
+      "why": "os dois da casa Redbat vivos com meio de pagar espada santa; a Vivienne foi libertada e não é da casa (T000258), o Gustav renunciou ao nome",
+      "log_id": "D000164",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "O espadachim santo Deus-Norte da estalagem do portão sul está sob contrato para matar ou ferir alguém?",
+      "likelihood": "incerto",
+      "chance": 50,
+      "why": "é espadachim de aluguel e esconde a aura numa estalagem (F0145); mas o Sábio não leu intenção fora da lei e ele só quer dormir e partir cedo",
+      "roll": 20,
+      "answer": "SIM",
+      "log_id": "D000160"
+    },
+    {
+      "question": "Quem contratou o espadachim santo é uma casa da corte de Asura ou as Companhias de Comércio?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "espada santa de aluguel custa centenas de Ouros (Santo+ raro e caro); em Ars, só casa grande e as Companhias pagam isso",
+      "roll": 53,
+      "answer": "SIM",
+      "log_id": "D000161"
+    },
+    {
+      "question": "O alvo do contrato da casa Redbat com o espadachim santo é o herdeiro?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "o relógio da casa Redbat, Derrubar o herdeiro (4/6), é uma mão de fora paga pela casa para matar o herdeiro, e o herdeiro matou a Consorte no pátio (T000254)",
+      "roll": 20,
+      "answer": "SIM",
+      "log_id": "D000163"
+    }
+  ],
+  "resolution": "Sem dado: a furtividade e a Magia Mental do Don (herança de deus) estão três ranks acima do Dirk (santo Deus-Norte); sob a Magia Mental ele conta o contrato: matar o herdeiro, pago pelo Ulf, da casa Redbat, na noite do dia 17, duzentos Ouros (cem adiantados); de manhã ele espera na rua da filial da guilda, de aura contida, um golpe só.",
+  "npc_decisions": [
+    {
+      "npc": "npc_dirk",
+      "decision": "Acorda sentindo o quarto mudar e fecha a mão na faca; sob a Magia Mental, responde a tudo sem mentir: veio matar o herdeiro, pago pelo Ulf, criado da Consorte, com o ouro da própria Consorte, na noite do dia 17 neste quarto, duzentos Ouros, cem adiantados; de manhã ia esperar na rua da filial da guilda, de aura contida, para um golpe só",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Matar o herdeiro pelo contrato da casa Redbat e receber o resto do ouro",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "de manhã cedo, esperar na rua da filial da guilda",
+              "status": "pending"
+            },
+            {
+              "text": "de aura contida, chegar a um passo do herdeiro no meio da gente e dar um golpe só",
+              "status": "pending"
+            },
+            {
+              "text": "cobrar do Ulf os outros cem Ouros",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        },
+        "mood": "sob a Magia Mental do herdeiro, de olhos vazios",
+        "intentions": [
+          "esperar o herdeiro na rua da filial"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Confirma que o Dirk não mente sob a Magia Mental, lê a bolsa de cem Ouros com o sinete pessoal da Consorte no cordão e informa que ele, humano de nível santo, pesa sozinho as dez mil almas do Festival",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_dirk.json",
+      "value": {
+        "id": "npc_dirk",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Dirk",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 411,
+            "season": "outono",
+            "day": 3
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [
+            "o espadachim da estalagem do portão sul"
+          ],
+          "appearance": "Trinta e nove anos, rosto comprido e moreno de sol de estrada, barba preta aparada curta com fios grisalhos no queixo, olhos castanho-escuros parados, de quem mede a distância antes da pessoa",
+          "build": "1,80 m, enxuto e de ombros retos, antebraços cheios de veia, mãos secas e calejadas na palma e entre o polegar e o indicador",
+          "marks": [
+            "uma cicatriz branco-rosada de uns 60 mm do canto do olho esquerdo à orelha, fina, de lâmina",
+            "dorme de botas e de cinto afivelado, com a bainha da espada curta presa à coxa direita por uma correia de couro preto"
+          ],
+          "outfit": "gibão de couro escuro sem brasão, camisa de linho cinza, calça de lã grossa e botas de cano alto que ele não tira nem para dormir; capa marrom de viagem",
+          "personality": "Espadachim de aluguel da escola Deus-Norte; frio, paciente, profissional: vence como der, e o primeiro golpe é o único que importa",
+          "voice": "Seca e baixa, sem pressa; não faz pergunta que não precisa",
+          "background": "Espada santa de aluguel do norte; trabalha para quem paga em ouro e não pergunta o porquê. Chegou a Ars no dia 17 da primavera e alugou o quarto da estalagem do portão sul",
+          "wants": "O resto do ouro da casa Redbat e sair vivo de Ars",
+          "wound": "",
+          "topics": [
+            "o preço de cada trabalho, dito antes do resto",
+            "as estradas do norte e quem paga melhor nelas",
+            "a escola Deus-Norte: vence quem acerta primeiro"
+          ],
+          "stance": {
+            "teme": "o que não consegue medir",
+            "admira": "quem paga o que diz e não manda recado duas vezes"
+          },
+          "unique": "contém a aura até parecer homem comum, do jeito que a escola Deus-Norte ensina a chegar perto",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 16,
+            "AGI": 17,
+            "VIT": 15,
+            "INT": 12,
+            "CON": 12,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 160,
+            "max": 160
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 13,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "santo"
+          },
+          "touki": null,
+          "techniques": [
+            {
+              "name": "Roubo de Ritmo",
+              "rank": "avancado",
+              "effect": "finta composta; próximo ataque com vantagem dupla",
+              "mechanics": {
+                "advantage": {
+                  "when": "ataque logo depois de uma finta que o alvo comprou",
+                  "counter": "não reagir à finta: quem só defende ou lê a mana",
+                  "dice": 3
+                }
+              },
+              "source": "treino:espada"
+            }
+          ],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_espada_curta_dirk",
+              "name": "espada curta de aço do norte, sem marca",
+              "qty": 1,
+              "weight_kg": 1.0,
+              "value_copper": 1500,
+              "weapon": "espada"
+            },
+            {
+              "id": "item_facas_dirk",
+              "name": "duas facas de arremesso",
+              "qty": 2,
+              "weight_kg": 0.3,
+              "value_copper": 40,
+              "weapon": "faca"
+            },
+            {
+              "id": "item_bolsa_ouro_dirk",
+              "name": "bolsa com cem Ouros da casa Redbat, o adiantado",
+              "qty": 1,
+              "weight_kg": 1.0,
+              "value_copper": 200000
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_espada_curta_dirk"
+          }
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "o espadachim santo Deus-Norte da estalagem do portão sul (F0145), sob contrato da casa Redbat (oráculos e 1d5 do T000278)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_dirk.json",
+      "value": {
+        "from": "npc_dirk",
+        "edges": [
+          {
+            "to": "npc_ulf",
+            "bond": 0,
+            "attitude": "neutral",
+            "wants": "o resto do ouro"
+          }
+        ]
+      },
+      "reason": "o Ulf o contratou"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "do aqueduto à estalagem do portão sul, correndo"
+    },
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -40,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "goals",
+      "value": [
+        {
+          "id": "G1",
+          "text": "Servir a senhora, a Consorte, e esperar a ordem dela",
+          "priority": 5,
+          "status": "dropped"
+        },
+        {
+          "id": "G2",
+          "text": "Vingar a senhora: o herdeiro morto por mão de fora, paga com a prata da casa",
+          "priority": 5,
+          "status": "active"
+        }
+      ],
+      "reason": "a Consorte morreu pela mão do herdeiro no pátio (T000254); o Ulf, criado de confiança dela, contratou o Dirk na noite do dia 17 (T000278)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "intentions",
+      "value": [
+        "pagar ao Dirk os outros cem Ouros quando o herdeiro estiver morto",
+        "não ser visto com ele"
+      ],
+      "reason": "o contrato do dia 17"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "mood",
+      "value": "a senhora morta no pátio; contratou a mão de fora com a prata da casa",
+      "reason": "o contrato do dia 17"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "review.why",
+      "value": "muda: com a Consorte morta (T000254), o Ulf deixa de esperar ordem e paga um espadachim santo para matar o herdeiro (T000278)",
+      "reason": "pente fino do Ulf"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "fica no 4/6: a mão de fora agora tem quem mande; o Ulf contratou o Dirk, santo Deus-Norte, com a prata da casa, na noite do dia 17 (T000278); o golpe era para a manhã do dia 19, na rua da filial",
+      "reason": "revisão do relógio"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "O Dirk, espadachim santo Deus-Norte, foi contratado pelo Ulf, criado da Consorte, com a prata da casa Redbat, na noite do dia 17, para matar o herdeiro: duzentos Ouros, cem adiantados na bolsa debaixo do travesseiro, com o selo da casa no cordão; de manhã ia esperar na rua da filial da guilda, de aura contida, para um golpe só",
+        "about": [
+          "npc_dirk"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "O espadachim santo Deus-Norte da estalagem do portão sul está sob contrato para matar ou ferir alguém? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Quem contratou o espadachim santo é uma casa da corte de Asura ou as Companhias de Comércio? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "O alvo do contrato da casa Redbat com o espadachim santo é o herdeiro? → SIM",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Na noite do dia 17 da primavera, no quarto do fundo da estalagem do portão sul de Ars, o Ulf, criado de confiança da Consorte, contratou o Dirk, espadachim santo Deus-Norte, para matar o herdeiro: duzentos Ouros da casa Redbat, cem adiantados; o golpe seria na rua da filial da guilda, de aura contida",
+      "about": [
+        "npc_dirk",
+        "npc_ulf",
+        "pc_don"
+      ],
+      "tags": [
+        "contrato",
+        "fac_casa_redbat"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_dirk"
+      ],
+      "location": "loc_ars",
+      "importance": 7
+    }
+  ],
+  "memory": {
+    "episodic": "Na estalagem do portão sul, sob a Magia Mental, o Dirk (santo Deus-Norte) confessou: o Ulf o contratou no dia 17 com a prata da Redbat para matar o herdeiro; 200 Ouros, 100 adiantados; ia esperar na rua da filial. Sozinho pesa as 10.000 almas do Festival.",
+    "persistent": [
+      {
+        "text": "O Ulf, criado da Consorte, pagou o Dirk, santo Deus-Norte, com a prata da casa Redbat para matar o herdeiro (dia 17)",
+        "kind": "consequence",
+        "importance": 8
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 20
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_dirk"
+    ],
+    "situation": "Madrugada do dia 19, no quarto do fundo da estalagem do portão sul: o Dirk, santo Deus-Norte, deitado de olhos vazios sob a Magia Mental do Don, a mão na faca; confessou o contrato do Ulf para matar o herdeiro"
+  },
+  "menu": {
+    "options": [
+      "Matar o Dirk aqui mesmo, na cama, antes do galo cantar de novo.",
+      "Levar o Dirk vivo, ainda sob a Magia Mental, com a bolsa de Ouros, ao rei, como prova contra o Ulf e a casa Redbat.",
+      "Deixar o Dirk dormindo e ir agora ao Palacete Redbat atrás do Ulf.",
+      "Implantar no Dirk, pela Magia Mental, que ele vá cobrar o resto do Ouro do Ulf, e segui-lo sem ser visto."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 1
+  },
+  "mentions": [],
+  "content_flags": [
+    "crime",
+    "violencia"
+  ],
+  "narrative": "📍 Ars, estalagem junto ao portão sul · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nA estalagem é de pedra até o primeiro andar e de madeira daí para cima, encostada na muralha, com uma tabuleta de ferradura que range no vento. No pátio, os cavalos dos carreteiros do sul dormem de pé. Lá dentro, alguém ronca no corredor do segundo andar, e uma tábua estala sozinha com o frio.\n\nO quarto do fundo tem a janela de postigo aberta um dedo, para o ar. É o suficiente.\n\nO herdeiro passa pela fresta da janela sem tocar na madeira, de aura contida, e fica de pé no escuro, a dois passos da cama. Nem a chama da vela apagada no prato se mexe.\n\nO homem dorme de costas, vestido, de botas, o cinto afivelado e a bainha da espada curta presa à coxa direita por uma correia de couro preto. A mão direita está debaixo do travesseiro, onde ficam as duas facas. Trinta e muitos anos, quase quarenta, o rosto comprido e moreno de sol de estrada, a barba preta curta com fios grisalhos no queixo; uma cicatriz fina, branco-rosada, vai do canto do olho esquerdo até a orelha. Deitado, dá para ver que é alto, um metro e oitenta, enxuto, de ombros retos. A aura dele é a de um carreteiro cansado. Por baixo dela, onde o Sábio olha, é uma fogueira.\n\nAlguma coisa nele sente. Não o herdeiro: sente que o quarto mudou. Os olhos abrem de uma vez, sem a moleza do sono, e a mão debaixo do travesseiro fecha no cabo da faca.\n\nO herdeiro já está olhando para ele.\n\n— *Mind Magic.* — Quase sem voz.\n\n✨ Magia Mental (herança, deus na ficha) · canto do nome · tamanho: avançado\n💧 mana 6000 → 5960\n⚙️ Magia Mental contra um santo: herança de deus, três ranks acima; a distância decide, sem dado\n\nA mão para com a faca meio fora do pano. Os olhos castanho-escuros continuam abertos, mas não medem mais nada: ficam vazios, quietos, como poço de noite.\n\n— Seu nome.\n\n— Dirk. — A voz sai seca e baixa, sem pressa nenhuma, como deve sair dele acordado. Trinta e nove anos, no corpo que o Sábio lê; deitado ali, um palmo mais baixo que o herdeiro.\n\n— O que você veio fazer em Ars?\n\n🔮 Ele está sob contrato para matar ou ferir alguém? (incerto, 50%) → d100 20 → SIM\n\n— Matar o herdeiro. — Nenhuma pausa. — O príncipe Don.\n\nO vento bate a tabuleta lá fora. O ronco do corredor continua.\n\n— Quem pagou?\n\n🔮 Quem o contratou é uma casa da corte de Asura ou as Companhias? (provável, 70%) → d100 53 → SIM\n🎲 qual casa: 1d5 = 3 (Redbat: a gente da Consorte morta, não a casa do Lorde Conrad)\n🔮 O alvo do contrato é o herdeiro? (provável, 70%) → d100 20 → SIM\n🎲 quem da casa: 1d2 = 1 (o Ulf)\n\n— O criado da Consorte, Ulf. Com o ouro dela. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro. O resto quando o príncipe estiver morto.\n\n— Por quê?\n\n— Ele disse que o príncipe matou a senhora dele no pátio. — Os olhos não piscam. — Não perguntei mais. Não pergunto.\n\n— Como?\n\n— De manhã cedo, saio daqui e espero na rua da filial da guilda. O príncipe aparece lá, todo mundo diz. Sai a pé, às vezes. Aura contida até ficar a um passo dele, no meio da gente. Um golpe só, antes de ele sentir. — Uma pausa curta, a primeira. — Rank S ou não, quem não sente o golpe não para o golpe.\n\n🧠 Análise concluída: sem mentira, sob a Magia Mental; a bolsa debaixo do travesseiro tem cem Ouros, com o sinete pessoal da Consorte Cassandra no cordão, não o da casa.\n🧠 Informe: ele é humano de nível santo. Sozinho, pesa as dez mil almas que o Festival pede.\n\nO homem continua deitado, de olhos abertos e vazios, a mão parada no cabo da faca, esperando a próxima pergunta. Lá fora, o céu sobre a muralha ainda está preto, mas o galo de algum quintal já começou.\n\n1. Matar o Dirk aqui mesmo, na cama, antes do galo cantar de novo.\n2. Levar o Dirk vivo, ainda sob a Magia Mental, com a bolsa de Ouros, ao rei, como prova contra o Ulf e a casa Redbat.\n3. Deixar o Dirk dormindo e ir agora ao Palacete Redbat atrás do Ulf.\n4. Implantar no Dirk, pela Magia Mental, que ele vá cobrar o resto do Ouro do Ulf, e segui-lo sem ser visto.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "heranca",
+      "spell_rank": "avancado",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 40,
+      "mana_before": 6000,
+      "mana_after": 5960,
+      "effective_rank": "avancado",
+      "potency_multiplier": 1.1,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "o Don, de pé ao lado da cama, olha o espadachim que acorda e os olhos dele param; ele responde a tudo o que lhe perguntam e depois lembra só de ter dormido",
+      "velocidade": null,
+      "verso": null,
+      "heritage_power": "Magia Mental",
+      "nome": "Mind Magic",
+      "id": "c1"
+    }
+  ],
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162018,
+    "report": [
+      "🗣️ rumor R0011 chegou a loc_continente_central",
+      "🗣️ rumor R0012 chegou a loc_continente_central"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_dirk age em cena (está presente) — pelo que quer: de manhã cedo, esperar na rua da filial da guilda (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser a conselheira do primo (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 28",
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 45 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 272,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 5,
+    "label": "K450 Primavera 19, 00:05"
+  },
+  "assigned": {
+    "events": [
+      "E000455"
+    ],
+    "knowledge": [
+      "K1807",
+      "K1808",
+      "K1809",
+      "K1810",
+      "K1811",
+      "K1812",
+      "K1813"
+    ],
+    "facts": [
+      "F0146",
+      "F0147",
+      "F0148",
+      "F0149"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0023"
+    ]
+  },
+  "applied_at": "2026-11-21T00:26:09+00:00",
+  "seal": "aacc0782aa4e94a8b9734f13d933539ed866583ba606d86883139f6d8ef02d45",
+  "amended": [
+    {
+      "turn": "T000280",
+      "field": "narrative",
+      "old": "🎲 qual casa: 1d5 = 3 (Redbat)",
+      "new": "🎲 qual casa: 1d5 = 3 (Redbat: a gente da Consorte morta, não a casa do Lorde Conrad)",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "1ce961c7b9ee2eb886638a07fe16ab626bccf0b55f2f51bb9cca4553815687ff"
+    },
+    {
+      "turn": "T000280",
+      "field": "narrative",
+      "old": "🔮 O alvo do contrato da casa Redbat é o herdeiro?",
+      "new": "🔮 O alvo do contrato é o herdeiro?",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "0574e777f17433350e6d1989560b9f8a457ad9dc8fc4f778ad2ac5725c2b0d0e"
+    },
+    {
+      "turn": "T000280",
+      "field": "narrative",
+      "old": "— A casa Redbat. O criado da Consorte, Ulf. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro.",
+      "new": "— O criado da Consorte, Ulf. Com o ouro dela. — Diz o nome como diz o resto, sem peso. — Veio aqui, neste quarto, na noite do dia 17. Duzentos Ouros. Cem adiantados, debaixo do travesseiro.",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "74be655fb250a618754e40035375b53aa0ca0abf2a31c80fcfd880efefaed121"
+    },
+    {
+      "turn": "T000280",
+      "field": "narrative",
+      "old": "com o selo da casa Redbat no cordão.",
+      "new": "com o sinete pessoal da Consorte Cassandra no cordão, não o da casa.",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "5267949776537b682b8214b1e5347abb81b511fd85008a9dfed25d4c59f9fb93"
+    },
+    {
+      "turn": "T000280",
+      "field": "npc_decisions[0].decision",
+      "old": "pago pelo Ulf, criado da Consorte, da casa Redbat,",
+      "new": "pago pelo Ulf, criado da Consorte, com o ouro da própria Consorte,",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "40035a015687035bf0e007fc9f31805b72941e8458c33ae25baf501f7536c9d2"
+    },
+    {
+      "turn": "T000280",
+      "field": "npc_decisions[1].decision",
+      "old": "com o selo da casa Redbat no cordão",
+      "new": "com o sinete pessoal da Consorte no cordão",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "a873067a1153ea8bc4dcd2e9e3e83676d929b1857750fa1dfbb36f6337872371"
+    },
+    {
+      "turn": "T000280",
+      "field": "events[0].summary",
+      "old": "o contratou com a prata da casa Redbat para matar o herdeiro",
+      "new": "o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+      "reason": "retcon:o ouro é da própria Consorte, que o Ulf guardava; a casa Redbat é do Lorde Conrad, pai da Vivienne, que não mandou nada",
+      "seal_was": "8c134298b160c52e6092e3aea8f01f66f55bc163de2a14a5c6a202067dea7fb0"
+    }
+  ]
+}

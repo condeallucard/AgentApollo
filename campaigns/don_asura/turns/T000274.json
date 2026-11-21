@@ -1,0 +1,746 @@
+{
+  "turn": "T000274",
+  "session": "S0006",
+  "base_revision": 267,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162017,
+    "minute": 445
+  },
+  "player_input": "Opção 2: Esperar a noite dentro do armazém e pegar os ladrões na hora. — Esperar a noite para ver se algum desses ladrões tem nível suficiente para conseguir fazer o Festival. O Grande Sábio faz o calculo por mim. Permanecer furtivo.",
+  "intent": {
+    "type": "explore.stealth",
+    "actor": "pc_don",
+    "targets": [
+      "npc_bodo",
+      "npc_lutz",
+      "npc_tobi"
+    ],
+    "summary": "O Don pega o cartão, vê a porta do armazém de lã de dia e, à noite, espera lá dentro, furtivo, com a aura contida, para o Grande Sábio medir se algum dos ladrões tem o nível para o Festival."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [
+    {
+      "formula": "1d3+1",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 1,
+      "total": 3,
+      "source": "engine",
+      "purpose": "quantos arrombadores",
+      "why": "bando pequeno de cartão C, que leva fardos pela porta dos fundos (guild.json#quest_card)",
+      "log_id": "D000151",
+      "id": "r1"
+    },
+    {
+      "formula": "1d3",
+      "mode": "normal",
+      "dice": [
+        2
+      ],
+      "kept": 2,
+      "modifier": 0,
+      "total": 2,
+      "source": "engine",
+      "purpose": "rank do chefe do bando (1 iniciante, 2 intermediário, 3 avançado)",
+      "why": "cartão C = avançado no teto (ranks.json#scale_resolution.guild_rank_to_rank); o chefe vai de iniciante a avançado, os outros um rank abaixo dele ou iniciante",
+      "log_id": "D000153",
+      "id": "r2"
+    }
+  ],
+  "oracle": [
+    {
+      "question": "Os arrombadores voltam ao armazém de lã do Portão Velho esta noite, a do dia 18?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "arrombaram duas noites seguidas (F0137), ainda há lã penteada lá dentro e ninguém os pegou",
+      "roll": 52,
+      "answer": "SIM",
+      "log_id": "D000152"
+    }
+  ],
+  "resolution": "Sem dado: a furtividade do Don está 2+ ranks acima de quem procura (o bando é de cartão C); os três voltam perto da meia-noite (oráculo SIM); o Sábio os analisa: o Bodo intermediário, o Lutz iniciante, o Tobi sem arte e com fome; 111 almas juntos, longe das 10.000; um santo sozinho pesaria 10.000.",
+  "npc_decisions": [
+    {
+      "npc": "npc_gerd",
+      "decision": "Dobra o cartão e o guarda de novo na gaveta quando o herdeiro diz que vai ver primeiro, e lembra, sem levantar os olhos, que o mercador paga por vivos",
+      "uses_knowledge": [
+        "K1744"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "perceived": []
+    },
+    {
+      "npc": "npc_bodo",
+      "decision": "Volta pela terceira noite com o bando, abre a fechadura nova com a gazua do Lutz e manda pegar os quatro fardos do fundo; não acredita que a guarda venha",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Lã penteada que vira prata rápido, e a guarda longe",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "mood": "a terceira noite; o ferrolho novo não o preocupa",
+        "intentions": [
+          "quatro fardos do fundo até a viela"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_lutz",
+      "decision": "Abre a fechadura com a gazua e avisa o Bodo que o ferrolho novo quer dizer que o mercador chamou alguém; obedece mesmo com medo",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "A parte dele e não voltar para as celas da guarda",
+            "priority": 4,
+            "status": "active"
+          }
+        ],
+        "mood": "medo do ferrolho novo",
+        "intentions": [
+          "pegar o fardo e correr primeiro"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_tobi",
+      "decision": "Vigia a viela da porta, como o Bodo manda, e diz que está vazia",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "agent_state": {
+        "goals": [
+          {
+            "id": "G1",
+            "text": "Pão em casa e a mãe sem dívida",
+            "priority": 5,
+            "status": "active"
+          }
+        ],
+        "mood": "fome de dias e medo de ser visto",
+        "intentions": [
+          "vigiar a viela e carregar o fardo"
+        ]
+      },
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Analisa os três quando entram e faz a conta que o Don pediu: o Bodo avançado com a faca, o Lutz intermediário com o porrete, o Tobi sem arte e com fome; juntos 1.101 almas, longe das 10.000 do Festival; um humano de nível santo pesaria sozinho as 10.000",
+      "uses_knowledge": [],
+      "motive": [
+        "plano"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_bodo.json",
+      "value": {
+        "id": "npc_bodo",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Bodo",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 416,
+            "season": "verao",
+            "day": 10
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [],
+          "appearance": "Trinta e quatro anos, rosto quadrado de barba castanha por fazer, nariz quebrado duas vezes, olhos cinzentos pequenos que contam saídas antes de contar gente",
+          "build": "1,82 m, ombros largos de carregador, mãos grossas, barriga dura",
+          "marks": [
+            "uma cicatriz branco-rosada de uns 40 mm atravessando o dorso da mão esquerda, do nó do indicador ao pulso, de faca",
+            "anda com o peso nos calcanhares, pronto para recuar"
+          ],
+          "outfit": "gibão de couro gasto sem mangas, camisa de lã escura, botas de sola de feltro para não fazer barulho, faca longa no cinto",
+          "personality": "Chefe do bando pequeno do Portão Velho; frio, prático, divide a parte por igual e não deixa ninguém para trás se puder",
+          "voice": "Rouca e baixa, frases de três palavras",
+          "background": "Carregador do cais de lã até quebrar a mão numa briga; aprendeu a faca com um mercenário da escola Deus-Norte e a fechadura sozinho",
+          "wants": "Lã penteada que vira prata rápido, e a guarda longe",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "a guarda do bairro e a forca",
+            "admira": "quem divide a parte por igual"
+          },
+          "unique": "",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 14,
+            "AGI": 13,
+            "VIT": 13,
+            "INT": 11,
+            "CON": 11,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 12,
+            "max": 12
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "intermediario"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_faca_longa_bodo",
+              "name": "faca longa",
+              "qty": 1,
+              "weight_kg": 0.4,
+              "value_copper": 30,
+              "weapon": "faca"
+            },
+            {
+              "id": "item_pe_de_cabra_curto_bodo",
+              "name": "pé de cabra curto",
+              "qty": 1,
+              "weight_kg": 0.5,
+              "value_copper": 5
+            },
+            {
+              "id": "item_corda_bodo",
+              "name": "corda",
+              "qty": 1,
+              "weight_kg": 0.5,
+              "value_copper": 5
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_faca_longa_bodo"
+          }
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "chefe do bando que arromba o armazém de lã (oráculo SIM; 1d3+1 = 3; rank 1d3 = 2)"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_lutz.json",
+      "value": {
+        "id": "npc_lutz",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Lutz",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 421,
+            "season": "verao",
+            "day": 10
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [],
+          "appearance": "Vinte e nove anos, rosto chupado e pálido, cabelo louro sujo amarrado na nuca, olhos azuis que não param quietos",
+          "build": "1,70 m, magro e de braços compridos",
+          "marks": [
+            "falta o dente da frente de cima",
+            "assobia baixinho quando está com medo"
+          ],
+          "outfit": "capa de lã marrom remendada, calça de couro, porrete de nó na cinta",
+          "personality": "Ágil e nervoso; o que abre a porta e o que corre primeiro",
+          "voice": "Fina e rápida, engole as palavras",
+          "background": "Ladrão de feira desde menino no Portão Velho; anda com o Bodo há dois invernos",
+          "wants": "A parte dele e não voltar para as celas da guarda",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "a guarda do bairro e a forca",
+            "admira": "quem divide a parte por igual"
+          },
+          "unique": "",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 13,
+            "VIT": 11,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": "deus_norte",
+            "rank": "iniciante"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_porrete_lutz",
+              "name": "porrete",
+              "qty": 1,
+              "weight_kg": 0.8,
+              "value_copper": 5,
+              "weapon": "porrete"
+            },
+            {
+              "id": "item_gazua_de_ferro_lutz",
+              "name": "gazua de ferro",
+              "qty": 1,
+              "weight_kg": 0.5,
+              "value_copper": 5
+            }
+          ],
+          "equipped": {
+            "main_hand": "item_porrete_lutz"
+          }
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "do bando do armazém de lã"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "entities/characters/npc_tobi.json",
+      "value": {
+        "id": "npc_tobi",
+        "kind": "npc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Tobi",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": 431,
+            "season": "verao",
+            "day": 10
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "aliases": [],
+          "appearance": "Dezenove anos, rosto magro de maçãs saltadas, umas vinte sardas castanho-claras de 2 mm no dorso do nariz, cabelo castanho cortado a faca, olhos castanhos fundos de quem dorme pouco",
+          "build": "1,74 m, comprido e ossudo, a camisa sobrando no corpo",
+          "marks": [
+            "as costelas se veem por baixo da camisa quando ele se curva",
+            "as mãos rachadas de frio"
+          ],
+          "outfit": "camisa de linho cru grande demais, colete de lã furado, pés enrolados em pano dentro de tamancos",
+          "personality": "O mais novo; carrega o fardo e vigia a viela; obedece ao Bodo",
+          "voice": "Baixa e envergonhada, diz desculpa sem motivo",
+          "background": "Filho de uma fiandeira do Portão Velho que perdeu o serviço no inverno; entrou no bando no começo da primavera para pôr pão em casa",
+          "wants": "Pão em casa e a mãe sem dívida",
+          "wound": "",
+          "topics": [],
+          "stance": {
+            "teme": "a guarda do bairro e a forca",
+            "admira": "quem divide a parte por igual"
+          },
+          "unique": "",
+          "social_category": "comum",
+          "fixed": []
+        },
+        "stats": {
+          "attributes": {
+            "FOR": 11,
+            "AGI": 12,
+            "VIT": 10,
+            "INT": 10,
+            "CON": 10,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 10,
+            "max": 10
+          },
+          "mana": {
+            "current": 15,
+            "max": 15,
+            "category": "pequena"
+          },
+          "ac": 11,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {},
+          "silent_casting": [],
+          "sword": {
+            "school": null,
+            "rank": null
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_humana"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [
+            {
+              "id": "item_saco_de_juta_vazio_tobi",
+              "name": "saco de juta vazio",
+              "qty": 1,
+              "weight_kg": 0.5,
+              "value_copper": 5
+            }
+          ],
+          "equipped": {}
+        },
+        "location": "loc_ars",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": null,
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": []
+      },
+      "reason": "do bando do armazém de lã"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_armazem_la.json",
+      "path": "status",
+      "value": "accepted",
+      "reason": "o Don pega o cartão na filial"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "quests/quest_armazem_la.json",
+      "path": "accepted_by",
+      "value": "pc_don",
+      "reason": "o Don pega o cartão na filial"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_lutz.json",
+      "value": {
+        "from": "npc_lutz",
+        "edges": [
+          {
+            "to": "npc_bodo",
+            "bond": 3,
+            "attitude": "friendly",
+            "wants": "a parte dele, por igual"
+          }
+        ]
+      },
+      "reason": "do bando do Bodo há dois invernos"
+    },
+    {
+      "by": "gm",
+      "op": "create",
+      "file": "relationships/npc_tobi.json",
+      "value": {
+        "from": "npc_tobi",
+        "edges": [
+          {
+            "to": "npc_bodo",
+            "bond": 2,
+            "attitude": "friendly",
+            "wants": "que o Bodo o deixe no bando até a mãe pagar a dívida"
+          }
+        ]
+      },
+      "reason": "entrou no bando do Bodo no começo da primavera"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ars",
+      "reason": "da filial ao armazém de lã do Portão Velho, pelo Movimento Espacial"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Os três arrombadores do armazém de lã são o Bodo (intermediário com a faca, escola Deus-Norte), o Lutz (iniciante com o porrete) e o Tobi (sem arte, com fome de dias); juntos pesam 111 almas, e o Festival pede 10.000; um humano de nível santo pesaria sozinho as 10.000",
+        "about": [
+          "npc_bodo"
+        ],
+        "source": "magic",
+        "confidence": "high"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Os arrombadores voltam ao armazém de lã do Portão Velho esta noite, a do dia 18? → SIM",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No armazém de lã junto ao Portão Velho, perto da meia-noite, o Don espera escondido entre os fardos, de aura contida; os arrombadores voltam pela terceira noite: o Bodo, o Lutz e o Tobi abrem a fechadura nova e pegam os fardos sem ver ninguém",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_bodo",
+        "npc_lutz",
+        "npc_tobi"
+      ],
+      "location": "loc_ars",
+      "importance": 4
+    }
+  ],
+  "memory": {
+    "episodic": "O Don pegou o cartão do armazém de lã e, à noite, esperou escondido lá dentro; os três ladrões voltaram (Bodo, Lutz, Tobi). O Sábio: 111 almas juntos, longe das 10.000; um santo sozinho pesaria 10.000.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 920
+  },
+  "scene": {
+    "location": "loc_ars",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_bodo",
+      "npc_lutz",
+      "npc_tobi"
+    ],
+    "situation": "Perto da meia-noite do dia 18, dentro do armazém de lã do Portão Velho: o Don escondido entre os fardos, de aura contida; o Bodo e o Lutz pegam o primeiro fardo, o Tobi vigia a viela; ninguém o viu"
+  },
+  "menu": {
+    "options": [
+      "Sair de entre os fardos e prender os três ali mesmo, vivos, como o cartão pede.",
+      "Deixar que levem os fardos e segui-los, furtivo, até quem compra a lã roubada.",
+      "Matar os três antes que alcancem a porta.",
+      "Falar do escuro, sem aparecer: dizer ao Bodo que a guarda não vem, mas o herdeiro veio."
+    ],
+    "free": "5. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "crime"
+  ],
+  "narrative": "📍 Ars, armazém de lã junto ao Portão Velho · 🕰️ Dia 18 da primavera de K450, noite · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\n— Vou ver com os meus olhos primeiro. — O herdeiro não toca no papel.\n\nO Gerd não discute. Dobra o cartão em quatro de novo e o põe de volta na gaveta, sem nada escrito na margem.\n\n— Fica aqui, Alteza. — Diz, sem levantar os olhos. — E o homem paga por vivos.\n\n---\n\nDe dia, o armazém é só uma porta de tábua grossa numa viela atrás do Portão Velho, com o cheiro de lanolina e de ovelha molhada escapando pelas frestas. A porta dos fundos tem duas marcas frescas de pé de cabra na madeira, uma em cima da outra, e o ferrolho novo que o mercador mandou pôr de manhã ainda brilha. Ele olha uma vez. Uma vez basta para o Movimento Espacial.\n\nQuando a noite cai, ele já está do lado de dentro.\n\nO ar se dobra no escuro entre duas pilhas de fardos de lã penteada, mais altas que um homem, e ele está ali, sem porta nenhuma ter aberto. Contém a aura até ela virar a de um homem qualquer, e a pressão de mana some do armazém como some o calor de uma pedra no rio. Fica de pé no corredor estreito entre os fardos, no cheiro de gordura de lã, ouvindo. Um rato atravessa o chão de terra batida a dois passos dele e não o nota.\n\nLá fora, o Portão Velho dorme. Um cachorro late três ruas abaixo. O sino da capela dá a hora, e depois outra.\n\n*Grande Sábio. Quando eles vierem, quero saber se algum deles tem o nível para o Festival. Faz a conta por mim.*\n\n🧠 Entendido. Análise em espera.\n\n🔮 Os arrombadores voltam ao armazém esta noite? (provável, 70%) → d100 52 → SIM\n\nPerto da meia-noite, alguma coisa raspa na porta dos fundos.\n\nNão é pé de cabra dessa vez. É uma gazua de ferro, fina, que entra na fechadura nova e procura. Um assobio baixinho, entre os dentes, quase sem som. Um estalo. A porta abre um palmo, e o ar frio da viela entra junto com três sombras.\n\n🎲 quantos: 1d3+1 = 3\n\nA primeira é grande, um homem de uns trinta e cinco anos e mais de um metro e oitenta, de ombros largos de carregador, e anda com o peso nos calcanhares, pronto para recuar. Traz uma lanterna de lata com a portinhola quase fechada, que deixa sair só um fio de luz amarela no chão. A segunda, um sujeito magro de quase trinta, uma cabeça mais baixo que o herdeiro, de braços compridos, ainda tem a gazua na mão e um porrete de nó na cinta. A terceira fica na porta, de costas para dentro, olhando a viela: um rapaz de uns dezenove anos, um palmo mais baixo que o herdeiro, comprido e ossudo, a camisa sobrando no corpo, os pés enrolados em pano dentro dos tamancos para não bater na pedra.\n\n— Quatro fardos. — Diz o grande, rouco e baixo. — Os do fundo.\n\n— Bodo, o ferrolho é novo. — Sussurra o magro, rápido, engolindo metade das palavras. — Ele sabe. Ele chamou alguém.\n\n— Chamou a guarda. A guarda não vem. — O grande nem vira a cabeça. — Tobi. Viela.\n\n— Vazia. — A voz do rapaz sai envergonhada, como quem pede desculpa por existir. — Só o cachorro.\n\nO fio de luz da lanterna passa pelo chão, sobe por uma pilha de fardos, para a três passos do herdeiro e desce de novo. Ninguém vê nada.\n\n⚙️ nível do bando pelo cartão C: o chefe avançado (ranks.json#scale_resolution.guild_rank_to_rank; o 1d3 do chefe foi anulado no retcon)\n\n🧠 Análise concluída.\nRelatório:\n- O grande, Bodo: humano, nível avançado com a faca, pela escola Deus-Norte; batimento calmo; quer quatro fardos e a saída.\n- O magro, Lutz: humano, nível intermediário com o porrete; batimento alto, medo da guarda.\n- O rapaz, Tobi: humano, sem arte nenhuma; subnutrido, fome de dias; medo de ser visto.\nResposta: Os três juntos pesam mil cento e uma almas; o Festival pede dez mil. Um só humano no nível de santo pesaria, sozinho, as dez mil.\n\nO Bodo põe a lanterna no chão, cospe nas mãos e pega o primeiro fardo pelas cordas. O Lutz pega o outro lado. O Tobi continua na porta, olhando a viela vazia, as mãos rachadas de frio enfiadas debaixo dos braços.\n\nO cartão diz vivos. Os três estão a seis passos dele, de costas.\n\n1. Sair de entre os fardos e prender os três ali mesmo, vivos, como o cartão pede.\n2. Deixar que levem os fardos e segui-los, furtivo, até quem compra a lã roubada.\n3. Matar os três antes que alcancem a porta.\n4. Falar do escuro, sem aparecer: dizer ao Bodo que a guarda não vem, mas o herdeiro veio.\n5. Outra ação (descreva)",
+  "skip_requested": "Esperar a noite",
+  "world_tick": {
+    "from_day": 162017,
+    "to_day": 162017,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 40 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 268,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 1365,
+    "label": "K450 Primavera 18, 22:45"
+  },
+  "assigned": {
+    "events": [
+      "E000452"
+    ],
+    "knowledge": [
+      "K1788",
+      "K1789",
+      "K1790",
+      "K1791",
+      "K1792",
+      "K1793",
+      "K1794"
+    ],
+    "facts": [
+      "F0139"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:36:42+00:00",
+  "seal": "bac06fc802ea824d395e4b995921dfe6cf6eb36c05a52b3c7b6329a5ecd65a8a",
+  "amended": [
+    {
+      "turn": "T000275",
+      "field": "narrative",
+      "old": "— Fico com ele. — O herdeiro põe dois dedos no papel do mercador de lã.\n\nO Gerd não discute. Molha a pena e escreve na margem do cartão, numa letra grande e lenta: *aceito pelo herdeiro*. Depois sopra a tinta.\n\n— Vivos, Alteza. — Diz, sem levantar os olhos. — O homem paga por vivos.",
+      "new": "— Vou ver com os meus olhos primeiro. — O herdeiro não toca no papel.\n\nO Gerd não discute. Dobra o cartão em quatro de novo e o põe de volta na gaveta, sem nada escrito na margem.\n\n— Fica aqui, Alteza. — Diz, sem levantar os olhos. — E o homem paga por vivos.",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "e197f135afeeff5320d2d415d315ec26b76f9ade49b71a27235f996fa1268ca2"
+    },
+    {
+      "turn": "T000275",
+      "field": "narrative",
+      "old": "🎲 nível do chefe: 1d3 = 2 (intermediário)",
+      "new": "⚙️ nível do bando pelo cartão C: o chefe avançado (ranks.json#scale_resolution.guild_rank_to_rank; o 1d3 do chefe foi anulado no retcon)",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "4808128a862c17cf997c45faef14ced041d11e7d73f115169ddc3c522aae1a23"
+    },
+    {
+      "turn": "T000275",
+      "field": "narrative",
+      "old": "humano, nível intermediário com a faca",
+      "new": "humano, nível avançado com a faca",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "8488349320d13ae25e75d3f2ddc9137fbd65f24eb60a2e9dc2a4402b0c53d943"
+    },
+    {
+      "turn": "T000275",
+      "field": "narrative",
+      "old": "humano, nível iniciante com o porrete",
+      "new": "humano, nível intermediário com o porrete",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "57c8f2c569e4768c146b5a1d0b259e8aa8946a7ddeb47761b4d81c3635afefc9"
+    },
+    {
+      "turn": "T000275",
+      "field": "narrative",
+      "old": "pesam cento e onze almas",
+      "new": "pesam mil cento e uma almas",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "fe2a896930f09462fd03cc425f5c99e8d3ea95f572ef70ee418b3ac86e91e958"
+    },
+    {
+      "turn": "T000275",
+      "field": "npc_decisions[0].decision",
+      "old": "Escreve na margem do cartão que o herdeiro o aceitou e lembra, sem levantar os olhos, que o mercador paga por vivos",
+      "new": "Dobra o cartão e o guarda de novo na gaveta quando o herdeiro diz que vai ver primeiro, e lembra, sem levantar os olhos, que o mercador paga por vivos",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "fc346bf6aab5d7deab2ff0ae356a6dcb2ff1812cbc09a3568ccdd0e1418faac6"
+    },
+    {
+      "turn": "T000275",
+      "field": "npc_decisions[4].decision",
+      "old": "o Bodo intermediário com a faca, o Lutz iniciante com o porrete",
+      "new": "o Bodo avançado com a faca, o Lutz intermediário com o porrete",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "3dc868698ab7302ab9009b5cbfe26c7472b3e9d2e287bc878ed4345c02bde278"
+    },
+    {
+      "turn": "T000275",
+      "field": "npc_decisions[4].decision",
+      "old": "juntos 111 almas",
+      "new": "juntos 1.101 almas",
+      "reason": "retcon:cartão C é ameaça avançada (ranks.json#scale_resolution.guild_rank_to_rank) e o Don não aceitou o cartão",
+      "seal_was": "4325cc753e87d09e2d5e8d2e9f60f5f565eac7d5ae82f47895930318434b2132"
+    }
+  ]
+}

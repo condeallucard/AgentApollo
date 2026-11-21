@@ -1,0 +1,320 @@
+{
+  "turn": "T000254",
+  "session": "S0006",
+  "base_revision": 247,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162015,
+    "minute": 500
+  },
+  "player_input": "Opção 1 (estocada só, na garganta) com a espada de mana: o Don puxa uma espada de mana (referência aos Quincy, em tons de tempestade pelo Veldora), ergue-a como um herói e canta: Erguem-se! Emblemas de prata, pradarias de cinzas, caminho circular soterrado na luz. Olho de ágata, língua de ouro, taça de crânio, caixão de Cassandra. O objeto que erguemos é o vosso coração! — Asunder. E dá a estocada.",
+  "intent": {
+    "type": "combat.spell",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don conjura uma espada de mana em tons de tempestade, canta o verso dele, diz Asunder e executa a Consorte Cassandra com uma estocada só, na garganta, como ela pediu",
+    "thread": "thread_sucessao"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "Há na galeria do pátio, entre as casas, alguém que está ali por desejo com preço (amante paga ou cortesã levada por um lorde)?",
+      "likelihood": "provavel",
+      "chance": 70,
+      "why": "corte de Asura, nobreza velha decadente (obra: os nobres de Asura compram amantes e escravas); dia de execução pública, as casas inteiras na galeria",
+      "roll": 71,
+      "answer": "NÃO, mas",
+      "log_id": "D000145"
+    }
+  ],
+  "resolution": "Sem dado: a condenada não resiste. A espada de mana (vento, canto pleno, 5 de mana) e a estocada na garganta; a Consorte morre com o rosto inteiro. O rei chama o Gustav ao gabinete; o Erik fica com o primo",
+  "npc_decisions": [
+    {
+      "npc": "npc_cassandra_redbat",
+      "decision": "Ao ouvir o próprio nome no verso, levanta o queixo e oferece a garganta, os olhos no filho na galeria",
+      "uses_knowledge": [
+        "K1487",
+        "K1502"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "perceived": [
+        "@0"
+      ]
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Informa ao Don, sem pedido, que o batimento cessou e a Consorte está morta",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Ri dentro do Don, encantado, porque reconhece a própria tempestade na lâmina",
+      "uses_knowledge": [
+        "K1485"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_gustav",
+      "decision": "Não desvia os olhos da mãe; segura a balaustrada e cala; obedece ao pai e vai ao gabinete sem uma palavra",
+      "uses_knowledge": [
+        "K1227"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "stance": "teme",
+      "agent_state": {
+        "mood": "viu a mãe morrer pela mão do irmão, diante das casas; vai calado ao gabinete do pai"
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Diz que está feito, manda cobrir o corpo e levá-lo à capela, e chama o Gustav ao gabinete",
+      "uses_knowledge": [
+        "K1479"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "agent_state": {
+        "intentions": [
+          "ouvir o Gustav agora, no gabinete, e decidir o destino dele sem guerra de casas"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    },
+    {
+      "npc": "npc_erik_bluewolf",
+      "decision": "Para ao lado do primo e diz baixo que foi limpo, que ninguém na galeria vai dizer que não foi",
+      "uses_knowledge": [
+        "K1427"
+      ],
+      "motive": [
+        "i1"
+      ],
+      "stance": "admira",
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -5,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_cassandra_redbat.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "executada pelo herdeiro no pátio das paradas, pela sentença do rei (T000250)"
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads[id=thread_sucessao].hook",
+      "value": "A Consorte Cassandra está morta: o herdeiro a executou no pátio das paradas, no dia 16, com uma espada de mana, diante das casas. O rei chamou o Gustav ao gabinete para ouvi-lo agora. A carta da rainha ao Lorde Conrad Redbat foi para as terras da Redbat no dia 15",
+      "reason": "a execução no T000254"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "Há na galeria do pátio, entre as casas, alguém que está ali por desejo com preço (amante paga ou cortesã levada por um lorde)? → NÃO, mas",
+      "by": "oracle",
+      "about": []
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "combat",
+      "summary": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_rainha_isolde",
+        "npc_gustav",
+        "npc_lena_bluewolf",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull",
+        "npc_erik_bluewolf",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "fulfills": "SCH0046",
+      "importance": 9,
+      "feat": false
+    },
+    {
+      "type": "social",
+      "summary": "O rei diz que está feito, manda cobrir a Consorte e levá-la à capela, e chama o Gustav ao gabinete; o Gustav, que não desviou os olhos, sai calado entre os guardas; o Erik para ao lado do primo e diz que foi limpo",
+      "witnesses": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_lorde_bruno",
+        "npc_darius_purplebull",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_erik_bluewolf"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O rei diz que está feito, manda cobrir a Consorte e levá-la à capela, e chama o Gustav ao gabinete; o Gustav, que não desviou os olhos, sai calado entre os guardas; o Erik para ao lado do primo e diz que foi limpo",
+      "importance": 6
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [
+      {
+        "id": "M0022",
+        "status": "resolved",
+        "note": "T000254: a Consorte morreu no pátio pela mão do herdeiro"
+      }
+    ],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 10
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "Ir com o rei ao gabinete, agora, e estar na sala quando ele ouvir o Gustav.",
+      "Alcançar o Gustav no corredor, antes do gabinete, e falar com ele a sós, sem o pai.",
+      "Ler a galeria: quem da nobreza velha baixa os olhos para a mão dele, e quem não.",
+      "— Que a Redbat enterre a Consorte em silêncio. Se o Lorde Conrad quiser falar dela, vou ouvi-lo na casa dele."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 4
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata, pátio das paradas · 🕰️ Dia 16 da primavera de K450, manhã · 📅 a sentença da Consorte Cassandra (hoje, manhã) · o prazo que o herdeiro deu à rainha para voltar do sul (dia 19, manhã)\n\nA chuva cai fina e sem vento sobre as lajes, escorre pelos ralos de bronze e escurece o azul das capas da guarda Bluewolf, em fila do lado da rainha. Na galeria, as casas não se mexem. Alguém tosse e para no meio.\n\nA mão direita do Don se fecha no ar vazio, e o ar obedece. Primeiro é um fio de luz prateada; depois a luz se alonga, fina e reta, e vira uma espada longa sem metal, com o vento correndo pela lâmina como água num canal. Na aresta, fios de relâmpago negro acendem e apagam. A chuva que toca a lâmina chia e some em vapor. Nas primeiras filas da galeria, quem tem mana no corpo sente a pele arrepiar antes de entender por quê: a tempestade que mora nessa luz não é deste reino.\n\nEle ergue a espada acima da cabeça, a ponta para o céu cinzento, e a voz enche o pátio até a última pedra:\n\n— Erguem-se! Emblemas de prata, pradarias de cinzas, caminho circular soterrado na luz. Olho de ágata, língua de ouro, taça de crânio, caixão de Cassandra. O objeto que erguemos é o vosso coração!\n\n✨ espada longa de mana condensada: lâmina de luz prateada, o vento da tempestade correndo nela, relâmpago negro na aresta · vento, canto pleno\n💧 mana 6000 → 5995\n⚙️ vento=deus (ficha pc_don) · feitiço iniciante com canto pleno, potência ×2,5 · efeito: fere uma pessoa (rules/ranks.json#impact_scale) · sem dado: a condenada não resiste\n\nNo nome dela, a Consorte levanta o queixo. Não olha para a lâmina. Olha para cima, para a galeria, para o filho, e oferece a garganta como quem oferece a mão para um beijo.\n\n— Asunder.\n\nA estocada não se vê. Num instante o Don está com a espada no alto; no seguinte está meio passo à frente, o braço estendido, e a luz prateada atravessou a garganta dela e saiu pela nuca. Atrás da Consorte, a chuva se abre numa linha reta até o muro, uma fresta de ar seco onde nenhuma gota cai por um segundo inteiro. Depois a fresta se fecha. A espada se desfaz em vento na mão dele.\n\nA Consorte Cassandra cai de lado nas lajes molhadas, sem um som. O rosto está inteiro. A chuva lava o pouco de sangue para o ralo mais próximo.\n\n🧠 Informe: sem batimento. A Consorte Cassandra está morta.\n\nDentro dele, uma gargalhada trovejante sacode o Estômago.\n\n— Kuhahaha! Você viu isso, irmão? A tempestade naquela lâmina é minha! A MINHA! Eu, o grande Veldora, estava naquela estocada!\n\nNa galeria, o Gustav não desvia os olhos. Segura a balaustrada com as duas mãos até os nós dos dedos ficarem brancos, e não diz nada.\n\nO rei Aldric se levanta. A voz é baixa e lenta, e chega ao pátio inteiro mesmo assim:\n\n— Está feito. Cubram-na e levem-na à capela. — Uma pausa curta. Ele não se vira para o segundo filho. — Gustav. Ao gabinete.\n\nDois guardas da Coroa descem com um pano escuro. O Gustav solta a balaustrada, dá as costas à galeria e sai entre os guardas dele, ainda sem uma palavra.\n\nO Erik dá o passo que faltava e para ao lado do primo, a mão no punho da espada que não precisou sair da bainha. Fala baixo, para uma vez:\n\n— Limpo, primo. Ninguém nesta galeria vai dizer que não foi.\n\n🔮 Há na galeria alguém ali por desejo com preço, amante paga ou cortesã de um lorde? · provável (70%) · d100 71 · NÃO, mas\n\nLá em cima, as casas começam a respirar outra vez. Umas olham para a capa que cobre a Consorte. Outras olham para a mão vazia do herdeiro. Na primeira fila, o Darius Purplebull já não olha nem para uma nem para a outra: olha para o herdeiro como quem pesa, de cabeça, o tamanho do presente que vai mandar à ala dele esta noite.\n\n1. Ir com o rei ao gabinete, agora, e estar na sala quando ele ouvir o Gustav.\n2. Alcançar o Gustav no corredor, antes do gabinete, e falar com ele a sós, sem o pai.\n3. Ler a galeria: quem da nobreza velha baixa os olhos para a mão dele, e quem não.\n4. — Que a Redbat enterre a Consorte em silêncio. Se o Lorde Conrad quiser falar dela, vou ouvi-lo na casa dele.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "vento",
+      "spell_rank": "iniciante",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "pleno",
+      "silent": false,
+      "amplifies": true,
+      "cost": 5,
+      "mana_before": 6000,
+      "mana_after": 5995,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 2.5,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (pleno) — anuncia; interrompível: CON CD 10 + dano",
+      "forma": "espada longa de mana condensada, puxada do nada à mão direita: lâmina de luz prateada, fina e reta, com o vento da tempestade correndo nela e fios de relâmpago negro na aresta",
+      "velocidade": "a estocada, um só movimento",
+      "verso": "Erguem-se! Emblemas de prata, pradarias de cinzas, caminho circular soterrado na luz. Olho de ágata, língua de ouro, taça de crânio, caixão de Cassandra. O objeto que erguemos é o vosso coração!",
+      "nome": "Asunder",
+      "id": "c1"
+    }
+  ],
+  "theme_skip": {
+    "desire_price": "D000145: NÃO na galeria; execução diante das casas, e nenhuma das que carregam o tema está em cena"
+  },
+  "world_tick": {
+    "from_day": 162015,
+    "to_day": 162015,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 25 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 248,
+  "clock_after": {
+    "absolute_day": 162015,
+    "minute": 510,
+    "label": "K450 Primavera 16, 08:30"
+  },
+  "assigned": {
+    "events": [
+      "E000425",
+      "E000426"
+    ],
+    "knowledge": [
+      "K1654",
+      "K1655",
+      "K1656",
+      "K1657",
+      "K1658",
+      "K1659",
+      "K1660",
+      "K1661",
+      "K1662",
+      "K1663",
+      "K1664",
+      "K1665",
+      "K1666",
+      "K1667",
+      "K1668",
+      "K1669",
+      "K1670",
+      "K1671",
+      "K1672",
+      "K1673",
+      "K1674"
+    ],
+    "facts": [
+      "F0130"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-19T15:22:15+00:00",
+  "seal": "d211c581fbc568325df3facb46d71a9d15737d1703285b753d72a9e02e6a211c"
+}

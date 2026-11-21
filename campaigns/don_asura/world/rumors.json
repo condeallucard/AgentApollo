@@ -521,7 +521,8 @@
         "loc_regiao_do_rei",
         "loc_terras_bluewolf",
         "loc_roa",
-        "loc_asura"
+        "loc_asura",
+        "loc_continente_central"
       ],
       "weight": "notavel"
     },
@@ -564,7 +565,8 @@
         "loc_regiao_do_rei",
         "loc_terras_bluewolf",
         "loc_roa",
-        "loc_asura"
+        "loc_asura",
+        "loc_continente_central"
       ],
       "weight": "notavel"
     },
@@ -923,7 +925,8 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ]
     },
     {
@@ -970,12 +973,13 @@
         "loc_ars",
         "loc_terras_bluewolf",
         "loc_regiao_do_rei",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "fame_settled": {
-        "day": 162015,
-        "turn": "T000252",
-        "reason": "renome em Ars no teto (100); no reino, o King Dragon e a Mão Direita já estão no renome (75) desde o pagamento no pátio (R0018)"
+        "day": 162016,
+        "turn": "T000261",
+        "reason": "o reino já tinha ouvido do King Dragon: Asura já o chama de Matador do Dragão; o sinete da Mão Direita não soma renome fora de Ars"
       }
     },
     {
@@ -1027,12 +1031,13 @@
         "loc_ars",
         "loc_regiao_do_rei",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "fame_settled": {
-        "day": 162015,
-        "turn": "T000252",
-        "reason": "fofoca de salão sobre a sala da Solange: não muda renome nem reputação"
+        "day": 162017,
+        "turn": "T000273",
+        "reason": "fofoca de salão sobre o herdeiro em Ars, onde o renome dele já está no topo pelo dragão e pelo Rank S; não muda o que a cidade pensa dele"
       }
     },
     {
@@ -1090,13 +1095,14 @@
         "loc_asura",
         "loc_ala_herdeiro",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_vale_kikka"
       ],
       "weight": "notavel",
       "fame_settled": {
-        "day": 162015,
-        "turn": "T000252",
-        "reason": "renome em Ars no teto (100)"
+        "day": 162017,
+        "turn": "T000273",
+        "reason": "o vale de Kikka já ouviu do King Dragon abatido pelo herdeiro (R0016–R0018); o rumor repete o mesmo feito"
       }
     },
     {
@@ -1154,12 +1160,13 @@
         "loc_regiao_do_rei",
         "loc_ala_herdeiro",
         "loc_terras_bluewolf",
-        "loc_roa"
+        "loc_roa",
+        "loc_asura"
       ],
       "fame_settled": {
-        "day": 162015,
-        "turn": "T000252",
-        "reason": "boato da guarda das celas, sem testemunha do que houve: não muda renome nem reputação"
+        "day": 162017,
+        "turn": "T000273",
+        "reason": "Ars já sabe que a Consorte morreu pela mão do herdeiro no pátio (T000254); o grito nas celas não soma ao que a cidade pensa dele"
       }
     }
   ]

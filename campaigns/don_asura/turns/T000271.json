@@ -1,0 +1,185 @@
+{
+  "turn": "T000271",
+  "session": "S0006",
+  "base_revision": 264,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1285
+  },
+  "player_input": "Opção 3: Ficar quieto e deixar que ela siga conduzindo até cansar. — Ficar quieto e deixar ela conduzindo e terminar igual terminei com Berta que foi com ela bebendo. Depois o Mestre me acorda no outro dia, procurando que tenha missão nova na Guilda, deve ter alguma com chance de ladrão ou enfim. Ou coliseu para ir contra Aventureiros?",
+  "intent": {
+    "type": "social.intimidade",
+    "actor": "pc_don",
+    "targets": [
+      "npc_mila"
+    ],
+    "summary": "O Don fica quieto e deixa a Mila conduzir até o fim, que ela termina com a boca, como a Berta; dormem, e ela o acorda de manhã."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: a Mila conduz, chega à quarta, sai dele e termina com a boca, engolindo; dorme no peito dele com a camisa dele; de manhã, já de uniforme, o acorda com a água quente e a ala em ordem.",
+  "npc_decisions": [
+    {
+      "npc": "npc_mila",
+      "decision": "Lê o silêncio dele como licença e escolhe: conduz para ele ver, chega à quarta, sai dele quando sente que ele vai chegar e termina com a boca, até o fim, e engole; diz que está satisfeita como ele mandou, dorme no peito dele com a camisa dele debaixo do rosto e de manhã o acorda já de uniforme",
+      "uses_knowledge": [
+        "K1768"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "consent": true,
+      "checked": true,
+      "agent_state": {
+        "mood": "satisfeita como ele mandou; dormiu na cama dele",
+        "intentions": [
+          "a ala em ordem e o desjejum dele",
+          "ser mandada de novo outra noite"
+        ]
+      },
+      "perceived": [
+        "@0",
+        "@1"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].intimate",
+      "value": {
+        "turn": "T000271",
+        "line": "Escolheu o fim com a boca, o cheiro e o gosto dele; dormiu na cama dele com a camisa dele no rosto, e foi ela quem o acordou"
+      },
+      "reason": "a cena íntima da Mila fecha ao virar o dia"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_mila.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000271",
+        "change": 0,
+        "why": "fica no 4 (declarado): a noite inteira na cama dele confirma, sem mudar de patamar"
+      },
+      "reason": "revisão da cena íntima"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No quarto trancado da Ala do Herdeiro, a Mila, adulta e consentindo, conduz até o fim e o termina com a boca; dorme na cama dele e de manhã o acorda de uniforme",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 3
+    },
+    {
+      "type": "rest",
+      "summary": "O Don dorme a noite inteira na Ala do Herdeiro, com a Mila",
+      "witnesses": [],
+      "actors": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 1
+    }
+  ],
+  "memory": {
+    "episodic": "A Mila conduziu até o fim e terminou com a boca, como a Berta; dormiu com o Don e o acordou de manhã, dia 18, de uniforme.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 560,
+    "rest": "full_sleep"
+  },
+  "scene": {
+    "situation": "Manhã do dia 18, no quarto de dossel azul da Ala do Herdeiro: o Don acorda; a Mila, de uniforme, dobra a camisa dele e diz que a água está quente e o desjejum sobe quando ele mandar"
+  },
+  "menu": {
+    "options": [
+      "Ir à Guilda dos Aventureiros de Ars agora e ver o quadro de missões.",
+      "Comer o desjejum com a Mila antes de sair.",
+      "Ficar mais um pouco na cama e chamá-la de volta."
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [],
+  "content_flags": [
+    "intimidade",
+    "nudez",
+    "sexual"
+  ],
+  "narrative": "📍 Ala do Herdeiro, quarto de dossel azul · 🕰️ Dia 17 da primavera de K450, noite · 📅 as respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd (dia 27, manhã)\n\nUma gota de cera escorre pelo castiçal e endurece no meio do caminho. O quarto cheira a vela, a linho quente e aos dois.\n\nEle não manda nada. Fica onde está, as mãos abertas no peito dela, e espera.\n\nA Mila entende o silêncio como entende uma ordem. Os olhos verdes se estreitam um pouco, e o canto da boca sobe.\n\n— Então eu escolho. — Quase sem som. — O senhor deixou.\n\nRecomeça sem pressa, ainda com ele dentro, mas agora sentada reta, as costas arqueadas para trás e as mãos apoiadas nas coxas dele, para ele ver tudo: o ventre que se contrai a cada descida, o peito que sobe e desce pesado com o movimento, o cabelo que escorre pelas costas e roça as pernas dele. Ela se olha sendo olhada e gosta. Morde o lábio de baixo.\n\n— Olha. — Pede, rouca. — Não para de olhar.\n\nA quarta vem assim, por ela se ver nos olhos dele. Vem devagar, de longe, e quando chega as coxas tremem dos dois lados dele e ela solta um som comprido e quebrado, de cabeça para trás, as mãos fechadas na carne das coxas dele. Fica arqueada até a última onda passar.\n\nEntão sente o corpo dele mudar debaixo dela, o fôlego dele ficar curto, e abre os olhos na hora. Ergue o quadril e sai dele, inteira, sem aviso.\n\n— Não. Aqui não. — Desliza pela cama, a pele suada arrastando no peito e na barriga dele, até ficar de joelhos entre as pernas dele. Joga todo o cabelo negro para um lado só, por cima do ombro, para ele ver o rosto. — Eu quero o senhor inteiro. O cheiro, o gosto. Tudo.\n\nEncosta o rosto nele primeiro e respira, de olhos fechados, como respirou a camisa. Só depois abre a boca e o toma.\n\nEla não tem pressa nisso também. A boca cheia é macia e funda, uma mão firme na base, a outra espalmada na barriga dele, sentindo-a subir e descer. Os olhos verde-escuros sobem até os dele e não saem mais dali. Quando ele chega, ela fecha os olhos e não se afasta um dedo: fica até o fim, até ele parar de todo, e engole. Só então solta, com um suspiro curto pelo nariz.\n\nFica de joelhos, ofegante, o queixo brilhando na luz da vela. Passa a língua no lábio de baixo sem tirar os olhos dele.\n\n— Agora sim. — Diz. — Agora eu estou satisfeita, Alteza. Como o senhor mandou.\n\nSobe pela cama e se deita no peito dele, a cabeça no ombro, uma perna jogada por cima das dele, o peso quente dela espalhado no flanco dele. Puxa a camisa do travesseiro e a põe debaixo do rosto, entre a bochecha e o ombro dele. As velas ela não apaga. Fica olhando a chama baixar, até a respiração dela ficar longa e funda contra o pescoço dele.\n\n---\n\nQuem o acorda é a luz. Alguém abriu um palmo da cortina, e uma faixa de sol de manhã cedo atravessa o tapete e sobe pela cama até o rosto dele.\n\nA Mila já está de pé. De uniforme outra vez, a gola engomada aberta um botão a mais do que a casa manda, o avental branco recém-amarrado, o cabelo preso de novo na trança longa. As chaves já estão no cinto. Ela está dobrando a camisa dele de ontem, e antes de pôr na pilha leva ao rosto, como sempre faz, e não disfarça quando vê que ele abriu os olhos.\n\n— Bom dia, Alteza. — A voz baixa, clara, meio tom abaixo. — A água da bacia está quente e o desjejum sobe quando o senhor mandar. Lá embaixo, a ala está em ordem.\n\nPõe a camisa dobrada sobre o baú e alisa o avental com as duas mãos. Por um instante, ali de costas para a janela, ela sorri sozinha, para a camisa.\n\n1. Ir à Guilda dos Aventureiros de Ars agora e ver o quadro de missões.\n2. Comer o desjejum com a Mila antes de sair.\n3. Ficar mais um pouco na cama e chamá-la de volta.\n4. Outra ação (descreva)",
+  "skip_requested": "Depois o Mestre me acorda no outro dia",
+  "world_tick": {
+    "from_day": 162016,
+    "to_day": 162017,
+    "report": [
+      "📅 agendado: O cavaleiro Bluewolf chega ao castelo do lobo com a contagem das famílias da estrada do norte e conta ao Lorde Roland a ordem do herdeiro",
+      "🗣️ rumor R0021 chegou a loc_asura",
+      "🗣️ rumor R0022 chegou a loc_vale_kikka",
+      "🗣️ rumor R0023 chegou a loc_asura"
+    ],
+    "pending": [
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_roland_bluewolf age fora de cena — lance: descobre o que não viu: E000424 «No pátio das paradas, debaixo da chuva fina, com as casas na galeria e a guarda Bluewolf inteira em …» (motivo: E000424); grave como ele soube — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada, avanco, contato); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 21",
+      "🌑 Mundo limpo: doença e peste ('present') não aparece há 36 cenas narradas — quem a carrega: Dora (npc_dora) «… mão dela, e depois o resto · O padeiro morreu de febre no segundo ano de casamento; ela nunca …»; fato F0048 «…beira das hortas da estrada do norte, sem pano de febre na porta, uma hortelã tosse curvada sob…»; Lorde Roland Bluewolf (npc_roland_bluewolf) «…rve a uma Redbat · Perdeu a esposa num inverno de febre; criou os filhos sozinho · Conta os sol…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.sickness \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": [
+      "E000450"
+    ]
+  },
+  "revision_after": 265,
+  "clock_after": {
+    "absolute_day": 162017,
+    "minute": 405,
+    "label": "K450 Primavera 18, 06:45"
+  },
+  "assigned": {
+    "events": [
+      "E000448",
+      "E000449",
+      "E000450"
+    ],
+    "knowledge": [
+      "K1775",
+      "K1776",
+      "K1777",
+      "K1778",
+      "K1779",
+      "K1780",
+      "K1781",
+      "K1782",
+      "K1783"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:15:54+00:00",
+  "seal": "c2e032bc8309a58c5cc4e86c2402b244ff94703883cc96f149ddbabe0e4201a6"
+}

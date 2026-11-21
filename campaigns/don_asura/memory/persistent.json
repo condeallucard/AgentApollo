@@ -125,6 +125,10 @@
         {
           "turn": "T000113",
           "note": "T000111: o Don deu a escolha e a Vivienne escolheu ser criada da Ala do Herdeiro, sob a Mila, e jurou lealdade (o Sábio: sem mentira). Ela é da ala; o círculo interno espera a lealdade provada."
+        },
+        {
+          "turn": "T000258",
+          "note": "T000258: o Don libertou a Vivienne; ela não é da casa dele"
         }
       ]
     },
@@ -387,7 +391,33 @@
         "E000393"
       ],
       "created_turn": "T000236",
-      "resolved_turn": null
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000254",
+          "note": "T000254: a Consorte morreu no pátio pela mão do herdeiro"
+        }
+      ]
+    },
+    {
+      "id": "M0023",
+      "kind": "consequence",
+      "text": "O Ulf, criado da Consorte, pagou o Dirk, santo Deus-Norte, com a prata da casa Redbat para matar o herdeiro (dia 17)",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000455"
+      ],
+      "created_turn": "T000278",
+      "resolved_turn": null,
+      "notes": [
+        {
+          "turn": "T000280",
+          "note": "Retcon T000280: o ouro era da própria Consorte, que o Ulf guardava, não da casa Redbat; o Ulf agiu por conta própria, sem o Lorde Conrad"
+        }
+      ]
     }
   ]
 }

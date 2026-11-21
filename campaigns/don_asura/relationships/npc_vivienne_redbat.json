@@ -91,6 +91,13 @@
           "from": "devoted",
           "attitude": "devoted",
           "why": "fica: não esteve com ele desde a manhã; nada chegou a ela que mude o que sente"
+        },
+        {
+          "turn": "T000263",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: livre por ele, foi ajudar o pai e mandou dizer até breve"
         }
       ],
       "intimate": [

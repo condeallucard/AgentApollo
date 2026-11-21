@@ -1,0 +1,49 @@
+{
+  "holder": "npc_lutz",
+  "kind": "entity",
+  "items": [
+    {
+      "belief": "No armazém de lã junto ao Portão Velho, perto da meia-noite, o Don espera escondido entre os fardos, de aura contida; os arrombadores voltam pela terceira noite: o Bodo, o Lutz e o Tobi abrem a fechadura nova e pegam os fardos sem ver ninguém",
+      "about": [
+        "pc_don",
+        "npc_bodo",
+        "npc_lutz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000452",
+      "confidence": "high",
+      "id": "K1792",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000274"
+      }
+    },
+    {
+      "belief": "Os arrombadores levam quatro fardos de lã penteada do armazém do mercador junto ao Portão Velho, pela terceira noite",
+      "about": [
+        "npc_bodo",
+        "npc_lutz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000454",
+      "confidence": "high",
+      "id": "K1800",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000276"
+      }
+    }
+  ]
+}

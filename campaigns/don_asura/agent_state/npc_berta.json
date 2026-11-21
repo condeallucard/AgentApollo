@@ -29,18 +29,16 @@
     "day": 162014
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000250",
+  "last_appearance_turn": "T000257",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000250",
-    "decision": "Escolhe a cama dele: dorme no peito dele e acorda sozinha antes do amanhecer, antes das criadas; dobra a camisa dele que ficou no chão e a deixa em cima da cadeira, se veste, prende o coque sob a touca e volta à ala da rainha com a lamparina, sem acordá-lo",
-    "uses_knowledge": [
-      "K1566"
-    ]
+    "turn": "T000257",
+    "decision": "Abre a porta da ala da rainha antes que ele bata",
+    "uses_knowledge": []
   },
   "review": {
-    "why": "fica: dormiu na cama dele e voltou antes das criadas; o que ela quer não mudou",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: abriu a porta e soube do decreto; o que quer não mudou",
+    "day": 162016,
+    "turn": "T000260"
   }
 }

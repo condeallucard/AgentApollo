@@ -119,6 +119,66 @@
         "day": 162011,
         "turn": "T000183"
       }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por um pedido de rank santo ou acima; o Gerd diz que hoje não há cartão A nem S em Ars, que escreve hoje às filiais do norte e do Reino do Rei Dragão para todo cartão A ou S vir primeiro a Ars com o nome do herdeiro, e que manda o primeiro à Ala do Herdeiro; diz que as cordilheiras do norte sempre têm um dragão vermelho que não espera cartão",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000438",
+      "confidence": "high",
+      "id": "K1740",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000261"
+      }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por cartão de bando de estrada com gente de rank santo; o Gerd diz que não há bandido no quadro, só a escolta de carroça de um mercador de lã até a vila do sul, e que bando com santo seria cartão A, pedido na carta às filiais",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000439",
+      "confidence": "high",
+      "id": "K1744",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, de manhã, o herdeiro aparece no gabinete do Gerd e pede missão nova, de ladrão ou de luta no coliseu contra aventureiros; o Gerd põe na mesa o único cartão novo, um C: os arrombadores do armazém de lã junto ao Portão Velho, os ladrões vivos à guarda do bairro, 404 cobres; e diz que o coliseu não tem luta aberta a aventureiros nesta semana",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000451",
+      "confidence": "high",
+      "id": "K1787",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000273"
+      }
     }
   ]
 }

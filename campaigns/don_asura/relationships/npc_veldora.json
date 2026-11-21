@@ -52,6 +52,18 @@
           "turn": "T000252",
           "change": 0,
           "why": "fica: segue assistindo de dentro do selo, irmão de juramento, sem nada novo entre os dois"
+        },
+        {
+          "turn": "T000263",
+          "change": 0,
+          "from": "devoted",
+          "attitude": "devoted",
+          "why": "fica: o irmão segue atrás do despertar, e o despertar é a porta do selo"
+        },
+        {
+          "turn": "T000276",
+          "change": 0,
+          "why": "fica no 5: as cenas foram do Don com a casa e a cidade, com ele selado e quieto dentro; nada mudou entre os dois"
         }
       ]
     },

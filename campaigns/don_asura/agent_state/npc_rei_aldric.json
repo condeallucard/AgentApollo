@@ -29,30 +29,30 @@
       "id": "G5",
       "text": "Decidir o destino do Gustav sem guerra de casas: o mosteiro, a fronteira ou um casamento longe de Ars, antes ou logo depois da coroação",
       "priority": 4,
-      "status": "active"
+      "status": "done"
     }
   ],
   "plan": null,
   "intentions": [
-    "a execução no pátio pela mão do herdeiro",
-    "ouvir o Gustav hoje, depois do pátio, e decidir o destino dele sem guerra de casas"
+    "a carta ao Conrad com o sinete",
+    "a coroação do herdeiro no verão com as casas dobradas"
   ],
-  "mood": "o filho mais velho disse o resto às casas e deixou o Gustav para mim",
+  "mood": "o criado da Consorte pagou uma espada santa contra o herdeiro; a casa fica limpa nas mãos do Conrad",
   "trajectory": {
-    "procura": "a coroação do herdeiro no verão com as casas dobradas, e as casas vendo amanhã a espada do lobo jurada ao filho",
+    "procura": "a coroação do herdeiro no verão, agora sem rival, com as casas que se levantaram por ele; e a Redbat nas mãos do Conrad quando ele responder à rainha",
     "evita": "dar à Redbat um mártir ou uma guerra de casas dentro do palácio; e ser o rei de que o filho já não precisa",
     "oferece": "a lei dele, o conselho, a gaveta do sinete e, ao herdeiro, a palavra livre diante de quem ofende"
   },
-  "last_appearance_turn": "T000252",
-  "wants_checked": 162015,
+  "last_appearance_turn": "T000282",
+  "wants_checked": 162018,
   "next_initiative": {
     "day": 162019
   },
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Ouve o filho até o fim sem interromper; diz às casas que o Gustav responde a ele, hoje, depois do pátio, e manda descer; vai à galeria do pátio e fica de pé, sem capa, na chuva",
+    "turn": "T000282",
+    "decision": "Ouve o Dirk confessar, reconhece o sinete pessoal da Consorte, não o da casa; manda a guarda tirar só o Ulf do Palacete Redbat às celas antes da alva, sem tocar na casa nem dizer o nome da Redbat na rua; escreve ao Conrad que o criado da irmã pagou a morte do herdeiro com o ouro dela e que a casa não manchou a mão; diz que a lei pede forca para quem é pago para matar o sangue do rei e entrega o Dirk ao herdeiro",
     "uses_knowledge": [
-      "K1600"
+      "K1471"
     ]
   },
   "static_decisions": 0,
@@ -88,14 +88,14 @@
   "intent": "que nada dê ao filho o toque que ele pôs como condição: conter a Cassandra de fato, não só no papel",
   "reflection": "O primeiro selo do filho foi pão para a estrada do norte, e saiu do caixa da Coroa, não da bolsa dele. Sabe o que é o sinete.",
   "review": {
-    "why": "fica: disse a sentença e deu a mão ao filho; o Gustav é dele, depois",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "muda: o destino do Gustav está decidido (G5 feito); procura a coroação sem rival",
+    "day": 162016,
+    "turn": "T000262"
   },
   "stance_vs_pc": {
     "line": "nao_suporta",
     "text": "quem mata pela mão de outro: veneno, dragão",
-    "turn": "T000236",
-    "day": 162013
+    "turn": "T000282",
+    "day": 162018
   }
 }

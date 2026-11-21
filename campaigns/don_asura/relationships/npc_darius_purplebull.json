@@ -57,6 +57,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o herdeiro usou a chancelaria e deixou a casa fora da linha do cristal; é o que ele queria"
+        },
+        {
+          "turn": "T000266",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o herdeiro sem rival é o rei jovem que ele quer comprar"
         }
       ]
     },

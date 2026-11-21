@@ -60,3 +60,4 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
+- 2026-11-20 · don_asura/T000270 · O agendado SCH0030 ("Prazo que o herdeiro deu à rainha para voltar do sul", dia 19) ficou pending e no 📅 do cabeçalho por seis dias, depois que o Don voltou do sul pelo Movimento Espacial e esteve com a rainha em Ars; o jogador cobrou ("eu já voltei do Sul... e ela já sabe"), e o Mestre o cancelou por fix · esperado: agendado de prazo de volta ("voltar de X") com o PC entre os atores se fecha, ou o engine avisa, quando o PC chega ao lugar do agendado ou entra em cena com o outro ator antes do prazo **[DEV]**

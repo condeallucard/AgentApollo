@@ -1,0 +1,68 @@
+{
+  "turn": "T000270",
+  "session": "S0006",
+  "base_revision": 263,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162016,
+    "minute": 1285
+  },
+  "player_input": "OOC: Ao Mestre, tem algo errado porque eu já voltei do Sul... e ela já sabe.",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: Ao Mestre, tem algo errado porque eu já voltei do Sul... e ela já sabe."
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: Ao Mestre, tem algo errado porque eu já voltei do Sul... e ela já sabe.",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/world.json",
+      "path": "scheduled[id=SCH0030].status",
+      "value": "cancelled",
+      "reason": "o Don já voltou do sul (Movimento Espacial) e esteve com a rainha em Ars desde então; o prazo dela está cumprido"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 264,
+  "clock_after": {
+    "absolute_day": 162016,
+    "minute": 1285,
+    "label": "K450 Primavera 17, 21:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-20T23:14:27+00:00",
+  "seal": "d47ff035fbf383dca4079c3e24b16667db484221160cf45bfccc256420229e33"
+}

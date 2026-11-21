@@ -6417,6 +6417,580 @@
         "day": 162015,
         "turn": "T000252"
       }
+    },
+    {
+      "belief": "No pátio das paradas, debaixo da chuva, diante das casas na galeria, o herdeiro conjura do ar uma espada longa de mana, luz prateada com vento de tempestade e relâmpago negro na aresta, ergue-a, canta o verso dele (Erguem-se! Emblemas de prata… caixão de Cassandra… O objeto que erguemos é o vosso coração!), diz Asunder e dá uma estocada só na garganta da Consorte Cassandra; ela, de queixo erguido e olhos no filho, morre ali, com o rosto inteiro",
+      "about": [
+        "pc_don",
+        "npc_cassandra_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000425",
+      "confidence": "high",
+      "id": "K1661",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "O rei diz que está feito, manda cobrir a Consorte e levá-la à capela, e chama o Gustav ao gabinete; o Gustav, que não desviou os olhos, sai calado entre os guardas; o Erik para ao lado do primo e diz que foi limpo",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000426",
+      "confidence": "high",
+      "id": "K1670",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000254"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, depois do pátio, com o herdeiro e o Erik presentes, o rei pergunta ao Gustav por que mentiu sobre a carroça do padre Otto; o Gustav admite que mandou a carroça e mentiu ao pai, diz que não discute o resto com o irmão hoje, e pede para levar a mãe às terras da Redbat, enterrá-la lá e ficar, longe da corte; o rei vira-se para o herdeiro e pergunta o que ele pede, porque a mão no pátio foi dele",
+      "about": [
+        "npc_rei_aldric",
+        "npc_gustav",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000427",
+      "confidence": "high",
+      "id": "K1676",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000255"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, o herdeiro pede que o Gustav desfaça a conspiração: os votos juntados em volta dele votam pela sucessão natural da coroa, no tempo da coroa, sem conselho dividido; na Redbat, o candidato natural é o Lorde Conrad, pai da Vivienne; o Gustav fica longe da corte, como disse, e vai em paz, sem direitos, cidadão comum. O Gustav aceita. O rei faz disso a palavra dele: a renúncia hoje com o sinete, o anúncio às casas amanhã no conselho, a Redbat com o Conrad quando ele responder à carta da rainha, e o Gustav fora de Ars ao amanhecer com o corpo da mãe, sob a guarda da Coroa, até as terras da Redbat",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_gustav"
+      ],
+      "source": "witnessed",
+      "event": "E000428",
+      "confidence": "high",
+      "id": "K1682",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000256"
+      }
+    },
+    {
+      "belief": "No gabinete, o Gustav assina a renúncia ao nome de príncipe e à coroa com o nome inteiro e deixa em branco o espaço do título; o rei a sela com o sinete; o Gustav sai entre os guardas; o Erik pede licença ao primo para escrever ao pai",
+      "about": [
+        "npc_gustav",
+        "npc_rei_aldric",
+        "npc_erik_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000429",
+      "confidence": "high",
+      "id": "K1688",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Na sala azul da ala da rainha, o herdeiro conta à rainha e à Lena o decreto do rei: o Gustav assinou a renúncia, sai de Ars amanhã ao amanhecer com o corpo da mãe, os votos são da coroa e a Redbat fica com o Lorde Conrad quando ele responder à carta; a rainha diz que escreve outra vez ao Conrad hoje, com o decreto dentro; a Lena refaz a lista das casas para o conselho de amanhã",
+      "about": [
+        "pc_don",
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf"
+      ],
+      "source": "witnessed",
+      "event": "E000430",
+      "confidence": "high",
+      "id": "K1694",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, a Mila diz ao Don o cartão da Beatriz e o recado da Greta; a Mila diz baixo que a porta do quarto tranca por dentro esta noite; a Vivienne pega a mão dele e a leva à própria garganta, diz que a copa conta que foi ali e que o rosto da tia ficou inteiro, que a tia nunca mais a manda para a cama de ninguém, e pergunta o que acontece com o pai dela",
+      "about": [
+        "npc_mila",
+        "npc_vivienne_redbat",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000432",
+      "confidence": "high",
+      "id": "K1703",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000257"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don diz à Vivienne que ela é livre: não pode tê-la como criada nem ter a filha dos Redbat na casa dele, porque apoiou, de forma indireta, o pai dela para ficar com a casa; abraça-a, diz que espera que ela tenha gostado e que ninguém nunca mais vai mexer com ela, e que, se fosse ela, ajudaria o pai até ele se firmar. A Vivienne diz que sai amanhã com a guarda que leva a tia, beija-o na boca e diz que na casa dele não, mas que ele não disse nada da cama, e que uma Redbat livre vai aonde quiser",
+      "about": [
+        "pc_don",
+        "npc_vivienne_redbat"
+      ],
+      "source": "witnessed",
+      "event": "E000433",
+      "confidence": "high",
+      "id": "K1709",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000258"
+      }
+    },
+    {
+      "belief": "Na Ala do Herdeiro, o Don manda a Mila dizer à Greta e à Beatriz que podem vir quando quiserem, e que ele fica na ala por enquanto; a Mila manda a menina da rua da Greta e um criado de libré à casa Whitestag",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000434",
+      "confidence": "high",
+      "id": "K1713",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162015,
+        "turn": "T000258"
+      }
+    },
+    {
+      "belief": "À noite, na Ala do Herdeiro, o Don dorme com a Mila no quarto de dossel azul, de porta trancada por dentro",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000435",
+      "confidence": "high",
+      "id": "K1719",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000259"
+      }
+    },
+    {
+      "belief": "No conselho do dia 17, diante das casas, o rei diz de pé que o Gustav renunciou ao nome de príncipe e a todo direito à coroa, assinou com o sinete e saiu de Ars ao amanhecer com o corpo da mãe, como homem comum, e que os votos que se juntaram em volta dele votam no tempo da coroa, pelo herdeiro, ou não votam; o Bruno se levanta primeiro e diz que a casa dele vota pelo herdeiro, e as outras casas se levantam atrás; o herdeiro está ao lado do trono",
+      "about": [
+        "npc_rei_aldric",
+        "npc_lorde_bruno",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000437",
+      "confidence": "high",
+      "id": "K1732",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000261"
+      }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por um pedido de rank santo ou acima; o Gerd diz que hoje não há cartão A nem S em Ars, que escreve hoje às filiais do norte e do Reino do Rei Dragão para todo cartão A ou S vir primeiro a Ars com o nome do herdeiro, e que manda o primeiro à Ala do Herdeiro; diz que as cordilheiras do norte sempre têm um dragão vermelho que não espera cartão",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000438",
+      "confidence": "high",
+      "id": "K1737",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000261"
+      }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, o herdeiro pergunta ao Gerd por cartão de bando de estrada com gente de rank santo; o Gerd diz que não há bandido no quadro, só a escolta de carroça de um mercador de lã até a vila do sul, e que bando com santo seria cartão A, pedido na carta às filiais",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000439",
+      "confidence": "high",
+      "id": "K1741",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000263"
+      }
+    },
+    {
+      "belief": "O Don volta pelo Movimento Espacial da filial ao quarto da Ala do Herdeiro e deixa a tarde passar; a Mila traz a refeição do meio-dia; nada chega da guilda",
+      "about": [
+        "pc_don",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000440",
+      "confidence": "high",
+      "id": "K1745",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "No entardecer, a Mila anuncia a Flora e diz ao ouvido do Don que vá com ela e que, quando voltar, a porta do quarto é dela; a Flora, no vão da porta, diz que a água dos banhos está quente e que não veio só pela água",
+      "about": [
+        "npc_mila",
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000441",
+      "confidence": "high",
+      "id": "K1749",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000264"
+      }
+    },
+    {
+      "belief": "Na sala de banho trancada da Ala do Herdeiro, a Flora tira a roupa do Don, entra na tina de cobre só com a camisa de linho molhada colada ao corpo e pede que ele a olhe do jeito da primeira vez",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000442",
+      "confidence": "high",
+      "id": "K1754",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000265"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, o Don olha a Flora com fome, como ela pediu, e os dois têm relação na tina, ela adulta, consentindo e tomando a iniciativa; depois ela o enxuga com a toalha aquecida no corpo dela e pede ouvir que foi bonita",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000443",
+      "confidence": "high",
+      "id": "K1758",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000266"
+      }
+    },
+    {
+      "belief": "Nos banhos trancados da Ala do Herdeiro, o Don deixa a Flora tomar a iniciativa; ela, adulta e consentindo, põe as mãos dele onde quer e tem com ele mais duas vezes, do jeito dela; depois se veste, veste o Don e o manda à Mila",
+      "about": [
+        "npc_flora",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000444",
+      "confidence": "high",
+      "id": "K1762",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000267"
+      }
+    },
+    {
+      "belief": "No quarto de dossel azul da Ala do Herdeiro, a Mila, adulta, recebe o Don vindo dos banhos, sente nele o cheiro da Flora sem ciúme, tranca a porta com ele dentro, abre o uniforme na frente dele e pede, baixinho, que ele mande nela",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000445",
+      "confidence": "high",
+      "id": "K1766",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000268"
+      }
+    },
+    {
+      "belief": "No quarto trancado da Ala do Herdeiro, o Don manda a Mila, adulta, ter prazer quantas vezes quiser porque ela é importante para ele, e a deixa conduzir; ela, consentindo, cheira a camisa dele, se despe, conduz e chega ao prazer três vezes, diz que ninguém nunca a mandou ter nada para si e pede outra ordem",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000447",
+      "confidence": "high",
+      "id": "K1771",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162016,
+        "turn": "T000269"
+      }
+    },
+    {
+      "belief": "No quarto trancado da Ala do Herdeiro, a Mila, adulta e consentindo, conduz até o fim e o termina com a boca; dorme na cama dele e de manhã o acorda de uniforme",
+      "about": [
+        "npc_mila",
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000448",
+      "confidence": "high",
+      "id": "K1775",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000271"
+      }
+    },
+    {
+      "belief": "Na filial da guilda de Ars, de manhã, o herdeiro aparece no gabinete do Gerd e pede missão nova, de ladrão ou de luta no coliseu contra aventureiros; o Gerd põe na mesa o único cartão novo, um C: os arrombadores do armazém de lã junto ao Portão Velho, os ladrões vivos à guarda do bairro, 404 cobres; e diz que o coliseu não tem luta aberta a aventureiros nesta semana",
+      "about": [
+        "pc_don",
+        "npc_gerd"
+      ],
+      "source": "witnessed",
+      "event": "E000451",
+      "confidence": "high",
+      "id": "K1784",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000273"
+      }
+    },
+    {
+      "belief": "No armazém de lã junto ao Portão Velho, perto da meia-noite, o Don espera escondido entre os fardos, de aura contida; os arrombadores voltam pela terceira noite: o Bodo, o Lutz e o Tobi abrem a fechadura nova e pegam os fardos sem ver ninguém",
+      "about": [
+        "pc_don",
+        "npc_bodo",
+        "npc_lutz",
+        "npc_tobi"
+      ],
+      "source": "witnessed",
+      "event": "E000452",
+      "confidence": "high",
+      "id": "K1788",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000274"
+      }
+    },
+    {
+      "belief": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado; o Grande Sábio acha a Deusa-Água e mais oito de nível santo, nenhum ligado a crime",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000453",
+      "confidence": "high",
+      "id": "K1796",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000276"
+      },
+      "retracted": {
+        "turn": "T000277",
+        "reason": "retcon:leitura dos santos refeita no T000277"
+      }
+    },
+    {
+      "belief": "De madrugada, o Don sai do armazém de lã sem pegar o cartão e varre Ars inteira com a Percepção Mágica, de telhado em telhado, para o Grande Sábio ler quem tem nível de santo ou mais",
+      "about": [
+        "loc_ars"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1804",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162017,
+        "turn": "T000277"
+      }
+    },
+    {
+      "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com a prata da casa Redbat para matar o herdeiro",
+      "about": [
+        "pc_don",
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "event": "E000455",
+      "confidence": "high",
+      "id": "K1807",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000278"
+      },
+      "retracted": {
+        "turn": "T000280",
+        "reason": "retcon:o ouro é da própria Consorte; a casa Redbat é do Lorde Conrad, que não mandou nada"
+      }
+    },
+    {
+      "belief": "No quarto do fundo da estalagem do portão sul, de madrugada, o herdeiro entra sem ser visto e põe o Dirk, espadachim santo Deus-Norte, sob a Magia Mental; o Dirk confessa que o Ulf, criado da Consorte, o contratou com o ouro da própria Consorte, que ele guardava, para matar o herdeiro",
+      "about": [
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "confidence": "high",
+      "id": "K1815",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000280"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro põe diante do rei o Dirk, espadachim santo sob a Magia Mental, e a bolsa de cem Ouros com o sinete pessoal da Consorte; o Dirk diz que o Ulf, criado da Consorte, o pagou com o ouro dela para matar o herdeiro; o rei manda a guarda prender só o Ulf, escreve ao Conrad que a casa não manchou a mão e entrega o Dirk ao herdeiro, dizendo que a lei pede forca",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric",
+        "npc_dirk"
+      ],
+      "source": "witnessed",
+      "event": "E000456",
+      "confidence": "high",
+      "id": "K1819",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000282"
+      }
     }
   ]
 }

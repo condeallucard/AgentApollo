@@ -1,0 +1,97 @@
+{
+  "id": "npc_tobi",
+  "kind": "npc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Tobi",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": 431,
+      "season": "verao",
+      "day": 10
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "aliases": [],
+    "appearance": "Dezenove anos, rosto magro de maçãs saltadas, umas vinte sardas castanho-claras de 2 mm no dorso do nariz, cabelo castanho cortado a faca, olhos castanhos fundos de quem dorme pouco",
+    "build": "1,74 m, comprido e ossudo, a camisa sobrando no corpo",
+    "marks": [
+      "as costelas se veem por baixo da camisa quando ele se curva",
+      "as mãos rachadas de frio"
+    ],
+    "outfit": "camisa de linho cru grande demais, colete de lã furado, pés enrolados em pano dentro de tamancos",
+    "personality": "O mais novo; carrega o fardo e vigia a viela; obedece ao Bodo",
+    "voice": "Baixa e envergonhada, diz desculpa sem motivo",
+    "background": "Filho de uma fiandeira do Portão Velho que perdeu o serviço no inverno; entrou no bando no começo da primavera para pôr pão em casa",
+    "wants": "Pão em casa e a mãe sem dívida",
+    "wound": "",
+    "topics": [],
+    "stance": {
+      "teme": "a guarda do bairro e a forca",
+      "admira": "quem divide a parte por igual"
+    },
+    "unique": "",
+    "social_category": "comum",
+    "fixed": []
+  },
+  "stats": {
+    "attributes": {
+      "FOR": 11,
+      "AGI": 12,
+      "VIT": 10,
+      "INT": 10,
+      "CON": 10,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 10,
+      "max": 10
+    },
+    "mana": {
+      "current": 15,
+      "max": 15,
+      "category": "pequena"
+    },
+    "ac": 11,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {},
+    "silent_casting": [],
+    "sword": {
+      "school": null,
+      "rank": null
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_humana"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [
+      {
+        "id": "item_saco_de_juta_vazio_tobi",
+        "name": "saco de juta vazio",
+        "qty": 1,
+        "weight_kg": 0.5,
+        "value_copper": 5
+      }
+    ],
+    "equipped": {}
+  },
+  "location": "loc_ars",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": null,
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": []
+}

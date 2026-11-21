@@ -24,13 +24,13 @@
     "evita": "quem mexe no caixa da Coroa ou no conselho",
     "oferece": "presentes, votos do conselho e a filha"
   },
-  "last_appearance_turn": "T000252",
+  "last_appearance_turn": "T000261",
   "wants_checked": 162015,
   "last_decision": {
-    "turn": "T000252",
-    "decision": "Na galeria, fica na primeira fila, bem visível, ao lado da guarda Bluewolf, para as casas verem de que lado a Purplebull está",
+    "turn": "T000261",
+    "decision": "Já estava de pé antes de todos e sorri para o herdeiro, somando",
     "uses_knowledge": [
-      "K1380"
+      "K1659"
     ]
   },
   "static_decisions": 0,
@@ -54,8 +54,8 @@
     }
   ],
   "review": {
-    "why": "fica: disse que a casa não tem linha com a Redbat; segue querendo a filha com o herdeiro",
-    "day": 162015,
-    "turn": "T000251"
+    "why": "fica: levantou-se antes de todos; segue querendo a filha com o herdeiro",
+    "day": 162016,
+    "turn": "T000262"
   }
 }
