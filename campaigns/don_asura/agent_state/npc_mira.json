@@ -10,19 +10,19 @@
   ],
   "plan": null,
   "intentions": [],
-  "mood": "quatrocentos anos no pico, em silêncio; ouviu a Voz falar do ancião morto e não desceu; ainda não sentiu aura nenhuma",
+  "mood": "ouviu a Voz falar do herdeiro de Asura; ficou no pico",
   "trajectory": {
     "procura": "nada fora do pico; da Voz, guardou que um humano de Asura matou aos dezenove o ancião dos Dragões Vermelhos, os bichos que Laplace soltou",
     "evita": "a corte, os breves que bajulam e quem se curva rápido",
     "oferece": "a memória da Raça Dragão, de Laplace e do Mundo Dragão, a quem um dia subir até ela"
   },
-  "wants_checked": 162011,
+  "wants_checked": 162021,
   "next_initiative": {
     "day": 162014
   },
   "last_decision": {
-    "turn": "T000173",
-    "decision": "Ainda no pico, em silêncio; não sentiu a aura dele e não sabe que ele existe.",
+    "turn": "T000289",
+    "decision": "Ouve a Voz no pico e não desce: guarda a memória da Raça Dragão em silêncio",
     "uses_knowledge": []
   },
   "static_decisions": 0

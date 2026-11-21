@@ -500,6 +500,82 @@
         "day": 162016,
         "turn": "T000261"
       }
+    },
+    {
+      "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "via": "a Voz do Mundo",
+      "id": "K1881",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000287"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, nos três dias do sono: a Mila só abre a porta à rainha e ao rei; a rainha vem no primeiro dia com a Lena e fica uma hora na cabeceira, sem falar da Voz; a Lena deixa as listas das casas com a Mila; no segundo dia o cavaleiro do Lorde Roland deixa a carta curta ao sobrinho, e a Mila guarda as duas numa gaveta dela; o rei vem toda noite à porta, olha e vai embora",
+      "about": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_mila"
+      ],
+      "source": "witnessed",
+      "event": "E000475",
+      "confidence": "high",
+      "id": "K1920",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000289"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K1953",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "via": "a Voz do Mundo",
+      "id": "K1992",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
     }
   ]
 }

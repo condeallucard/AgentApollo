@@ -19,25 +19,23 @@
     "a ala em ordem e o desjejum dele",
     "ser mandada de novo outra noite"
   ],
-  "mood": "satisfeita como ele mandou; dormiu na cama dele",
+  "mood": "três dias de chaves no colo; a ala é dela até ele acordar",
   "trajectory": {
     "procura": "o Don acordado: os primos de manhã, e ela já no quarto",
     "evita": "que outro homem a veja como ela se mostra ao Don; que a mandem embora da ala",
     "oferece": "a ala do herdeiro inteira em ordem, e ela mesma"
   },
-  "wants_checked": 162017,
+  "wants_checked": 162021,
   "next_initiative": {
-    "day": 162018
+    "day": 162024
   },
   "last_decision": {
-    "turn": "T000271",
-    "decision": "Lê o silêncio dele como licença e escolhe: conduz para ele ver, chega à quarta, sai dele quando sente que ele vai chegar e termina com a boca, até o fim, e engole; diz que está satisfeita como ele mandou, dorme no peito dele com a camisa dele debaixo do rosto e de manhã o acorda já de uniforme",
-    "uses_knowledge": [
-      "K1768"
-    ]
+    "turn": "T000289",
+    "decision": "Só abre a porta à rainha e ao rei; divide os turnos e não larga as chaves da ala; guarda as listas e a carta do Roland numa gaveta dela",
+    "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000271",
+  "last_appearance_turn": "T000291",
   "reflections": [
     {
       "day": 162013,
@@ -48,8 +46,8 @@
     }
   ],
   "review": {
-    "day": 162016,
-    "turn": "T000260",
-    "why": "fica: a ala é dela; o que quer não mudou"
+    "day": 162021,
+    "turn": "T000290",
+    "why": "fica: guardou a porta e as chaves os três dias; conta tudo a ele quando acordar"
   }
 }

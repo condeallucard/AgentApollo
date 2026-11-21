@@ -12,9 +12,9 @@
       "clock": {
         "name": "A coroação de maioridade",
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 7,
-        "next_tick_day": 162021,
+        "next_tick_day": 162028,
         "on_complete": "se ninguém impedir: no verão, o rei apresenta o herdeiro maior de idade às casas e ao conselho, e quem não se dobrou até lá vira inimigo da coroa"
       }
     },
@@ -29,14 +29,14 @@
       "clock": {
         "name": "Santo ou herege",
         "segments": 6,
-        "filled": 3,
+        "filled": 5,
         "cadence_days": 7,
-        "next_tick_day": 162021,
+        "next_tick_day": 162028,
         "on_complete": "se ninguém impedir: o inquisidor da Ordem do Templo chega a Ars e abre o processo contra a Voz, com metade da Igreja de Ars contra a outra",
         "review": {
-          "why": "fica: o Templo ainda não respondeu à carta do bispo (o chamado foi comprado, a Voz fala do herdeiro); o inquisidor chamado com dinheiro da Redbat não foi desconvocado; o Otto preso e o pão do herdeiro na estrada dão argumento à Aceitação, mas não param o Templo",
-          "day": 162012,
-          "turn": "T000210"
+          "why": "fica o fim: a Voz disse Lorde Demônio e o segundo cavaleiro foi ao Templo; o inquisidor vem mais rápido",
+          "day": 162021,
+          "turn": "T000290"
         }
       }
     },
@@ -52,15 +52,16 @@
       "clock": {
         "name": "A passagem",
         "segments": 4,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 7,
-        "next_tick_day": 162021,
+        "next_tick_day": 162028,
         "on_complete": "se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas",
         "review": {
           "why": "o Konrad está nas celas da Coroa e a ordem selada do rei abre as casas das Companhias ao herdeiro; o pedágio com a nobreza velha fica, sem passo novo hoje",
           "day": 162013,
           "turn": "T000233"
-        }
+        },
+        "status": "complete"
       }
     },
     {
@@ -79,14 +80,14 @@
       "clock": {
         "name": "Derrubar o herdeiro",
         "segments": 6,
-        "filled": 4,
+        "filled": 5,
         "cadence_days": 5,
-        "next_tick_day": 162020,
-        "on_complete": "se ninguém impedir: o que sobrou da gente da Consorte morta, o Ulf e o ouro dela, paga uma mão de fora que tenta matar o herdeiro antes do verão; a casa, nas mãos do Lorde Conrad, não manda nada",
+        "next_tick_day": 162025,
+        "on_complete": "se ninguém impedir: sem o Dirk, que morreu, e com o Ulf nas celas, não sobra mão de fora nem ouro; a gente da Consorte se dispersa e a casa fica inteira com o Lorde Conrad",
         "review": {
-          "why": "muda o fim: sem a Consorte e sem o Gustav, a casa fica com o Conrad; a mão de fora que resta é a do Ulf, com o ouro da Consorte (o Dirk, T000278)",
-          "day": 162018,
-          "turn": "T000281"
+          "why": "fica o fim novo: sem mão de fora e sem ouro, a casa fica com o Conrad",
+          "day": 162021,
+          "turn": "T000290"
         }
       }
     },
@@ -106,9 +107,9 @@
       "clock": {
         "name": "O noivado",
         "segments": 4,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 7,
-        "next_tick_day": 162021,
+        "next_tick_day": 162028,
         "on_complete": "se ninguém impedir: Darius propõe ao rei, no conselho, o noivado de Cordelia com o herdeiro e cobra o voto das casas velhas"
       }
     },
@@ -128,9 +129,9 @@
       "clock": {
         "name": "Retomar a corte",
         "segments": 4,
-        "filled": 2,
+        "filled": 3,
         "cadence_days": 7,
-        "next_tick_day": 162021,
+        "next_tick_day": 162028,
         "on_complete": "se ninguém impedir: os Bluewolf recolhem os votos que a Redbat comprou, e a casa da rainha senta ao lado da cadeira à direita: o sinete do herdeiro e a palavra do lobo decidem juntos quem entra na corte",
         "review": {
           "why": "muda o fim: com o Édito da Mão Direita, a rainha já não decide sozinha quem entra na corte; o juramento do Erik amanhã é a espada do lobo ao lado do sinete",

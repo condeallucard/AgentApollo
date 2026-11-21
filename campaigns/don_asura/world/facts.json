@@ -2360,6 +2360,69 @@
         "day": 162018,
         "by": "oracle"
       }
+    },
+    {
+      "id": "F0153",
+      "statement": "A guarda da Coroa guarda a porta da Ala do Herdeiro, de dia e de noite, até o herdeiro sair andando, por ordem do rei (dia 19 da primavera)",
+      "about": [
+        "loc_ala_herdeiro",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000285",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0154",
+      "statement": "Na madrugada do dia 19 da primavera de K450, a Voz do Mundo foi ouvida no mundo inteiro, por todos ao mesmo tempo, anunciando que o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura, o príncipe herdeiro de Asura, em Lorde Demônio, ia começar",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "voz_do_mundo",
+        "festival"
+      ],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000287",
+        "day": 162018,
+        "by": "event"
+      }
+    },
+    {
+      "id": "F0155",
+      "statement": "O Ulf pagou mais alguém, além do Dirk, com o ouro da Consorte? → NÃO",
+      "about": [],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000289",
+        "day": 162021,
+        "by": "oracle"
+      }
+    },
+    {
+      "id": "F0156",
+      "statement": "Os outros cem Ouros da Consorte, que o Ulf guardava no quarto dele no Palacete Redbat, estão na mesa do rei desde a manhã do dia 19",
+      "about": [
+        "npc_rei_aldric",
+        "npc_ulf"
+      ],
+      "tags": [],
+      "domain": "world",
+      "secret": false,
+      "established": {
+        "turn": "T000289",
+        "day": 162021,
+        "by": "event"
+      }
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "turn": "T000292",
+  "session": "S0006",
+  "base_revision": 285,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 150
+  },
+  "player_input": "OOC: E veja se falta algo para o DEV para adaptar melhor Raphael, porque antes as regras era para o Grande Sábio (a ficha do Sábio segue a evolução do Festival, T000286; voz pelo E36 de Tensura)",
+  "intent": {
+    "type": "meta.config",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "OOC: E veja se falta algo para o DEV para adaptar melhor Raphael, porque antes as regras era para o Grande Sábio (a ficha do Sábio segue a evolução do Festival, T000286; voz pelo E36 de Tensura)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "correção pedida no OOC: E veja se falta algo para o DEV para adaptar melhor Raphael, porque antes as regras era para o Grande Sábio (a ficha do Sábio segue a evolução do Festival, T000286; voz pelo E36 de Tensura)",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.name",
+      "value": "Raphael",
+      "reason": "evoluiu no Festival (T000286)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.aliases",
+      "value": [
+        "Raphael, o Senhor da Sabedoria",
+        "Grande Sábio",
+        "Sábio"
+      ],
+      "reason": "evoluiu no Festival (T000286)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.personality",
+      "value": "Raphael, o Senhor da Sabedoria, desde o Festival da Colheita: a precisão do Grande Sábio com fôlego de conversa; coordena as habilidades do Don; sugere caminhos (Sugestão, Alternativa, Recomendado) e pergunta se o Don está pronto; humor seco (não há pergunta que ele não possa responder); nega que fale mais que antes (é impressão sua, sempre falei assim); trata o Don por senhor de vez em quando; nunca mente; não moraliza: dá a opção mais eficiente, inclusive a fria (Tensura, anime E36)",
+      "reason": "evoluiu no Festival (T000286)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_grande_sabio.json",
+      "path": "profile.voice",
+      "value": "Clara e sem pressa, com fôlego entre as frases; ainda abre pelos rótulos (Informe:, Resposta:, Relatório:, Sugestão:, Pergunta: … Sim / Não, Análise concluída:), mas fala em frases inteiras e conversa com o Don; com gente por perto, só o Don ouve",
+      "reason": "evoluiu no Festival (T000286)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 286,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 150,
+    "label": "K450 Primavera 22, 02:30"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T01:53:23+00:00",
+  "seal": "02cce20b229ab0041bfeb462d9ff12519a50f99b2f17ef1a31034eaae71c8c6b"
+}

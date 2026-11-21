@@ -24,23 +24,26 @@
   "intentions": [
     "o Don de novo, quando ela decidir"
   ],
-  "mood": "bateu ela mesma e ficou até o amanhecer",
+  "mood": "dorme encostada nele desde a segunda noite",
   "trajectory": {
     "procura": "o Don, a sós e logo: ela age primeiro e diz o que quer",
     "evita": "que a rainha a veja deixar o serviço",
     "oferece": "a experiência de mulher feita, sem pedir nada em troca"
   },
   "next_initiative": {
-    "day": 162016
+    "day": 162025
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000250",
-  "wants_checked": 162015,
+  "last_appearance_turn": "T000291",
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000250",
-    "decision": "Na noite do dia 15 bate à porta da Ala do Herdeiro por vontade dela, sem ser chamada, e fica com ele até o amanhecer; sai antes do sino, de xale na mão",
-    "uses_knowledge": [
-      "K1489"
-    ]
+    "turn": "T000289",
+    "decision": "Na segunda noite dorme por cima da coberta, encostada nele, a mão no peito dele",
+    "uses_knowledge": []
+  },
+  "review": {
+    "why": "fica: dormiu encostada nele; quer ser ela a decidir quando ele acordar",
+    "day": 162021,
+    "turn": "T000290"
   }
 }

@@ -8089,6 +8089,261 @@
         "day": 162018,
         "turn": "T000282"
       }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro aponta o indicador para o Dirk, de pé sob a Magia Mental, diz Water Cutter em voz baixa e um fio de água da grossura de um cabelo atravessa o pescoço dele de lado a lado; o Dirk cai morto sem reagir, a espada na bainha. O herdeiro manda tirar o corpo; o rei chama a guarda e manda levá-lo para fora dos muros, com os da forca, sem nome",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000458",
+      "confidence": "high",
+      "id": "K1828",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «Confirmado. Habilidade Única Impiedoso adquirida.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000459",
+      "confidence": "high",
+      "id": "K1829",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, com o Dirk morto no tapete, o Don ouve a Voz do Mundo, só ele: a Habilidade Única Impiedoso foi adquirida. O Grande Sábio informa que a alma do santo basta, que as condições do Festival da Colheita estão satisfeitas, que a Iniciação é um sono de três dias sem barreira, escamas nem resistências, e pergunta se o Don quer iniciá-la",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000459",
+      "confidence": "high",
+      "id": "K1832",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro diz que vai dormir por uns dias e pede a guarda da Coroa na ala dele até acordar, a Mila, a Ingrid, a Berta, a Clara e a Dora no quarto para cuidar dele, e o Ulf nas celas para saber quem mais ele pagou; o rei manda a guarda à porta da Ala do Herdeiro, chama as cinco e manda o capitão da guarda interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000460",
+      "confidence": "high",
+      "id": "K1835",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, na Ala do Herdeiro, com a guarda da Coroa na porta, o Don se deita vestido; chegam a Mila, que fecha a porta e diz que ninguém entra sem ela dizer, a Berta, que arruma a cabeceira, a Ingrid, que senta na cama e põe a mão no cabelo dele, a Clara, com uma vela, e a Dora, com uma tigela de caldo",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000461",
+      "confidence": "high",
+      "id": "K1839",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «O Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000462",
+      "confidence": "high",
+      "id": "K1845",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, o Don diz Sim ao Grande Sábio; o sono desce de uma vez e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000462",
+      "confidence": "high",
+      "id": "K1858",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «A reconstrução do corpo do indivíduo foi concluída. Anulação de fogo, de água, de terra e de vento adquirida. Anulação de veneno e de doença adquirida. Resistência a controle adquirida. Resistência a golpe divino adquirida.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000478",
+      "confidence": "high",
+      "id": "K1928",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "No despertar, por dentro do Don, a Voz anuncia só para ele que a reconstrução do corpo foi concluída e as anulações e resistências novas: fogo, água, terra, vento, veneno e doença anulados; resistência a controle e a golpe divino",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000478",
+      "confidence": "high",
+      "id": "K1930",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K1931",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 22 da primavera, a Voz do Mundo foi ouvida de novo no mundo inteiro: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K1975",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "No sono do Festival, a Habilidade Única Grande Sábio falhou milhares de vezes, sacrificou o Degenerado e evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria; a Gula evoluiu para Beelzebuth, o Senhor da Gula, com a Fome e o Impiedoso; o Raphael concluiu a análise da Prisão Infinita",
+      "about": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_grande_sabio",
+      "id": "K2008",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Nos três dias do sono só entraram no quarto a rainha e o rei; a rainha ficou uma hora calada na cabeceira; a Lena deixou as listas das casas; um cavaleiro do Lorde Roland trouxe uma carta; tudo está na gaveta da Mila; o rei veio toda noite à porta; o mundo inteiro ouviu a Voz duas vezes",
+      "about": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_roland_bluewolf",
+        "npc_rei_aldric"
+      ],
+      "source": "told",
+      "confidence": "high",
+      "via": "npc_mila",
+      "id": "K2009",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
     }
   ]
 }

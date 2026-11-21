@@ -19,26 +19,26 @@
     "voltar à ala dele quando ele mandar",
     "que as criadas não a vejam fraca"
   ],
-  "mood": "dormiu na cama dele; voltou antes das criadas, de coque preso, e a camisa dele dobrada",
+  "mood": "três dias na cabeceira, esperando a ordem dele",
   "trajectory": {
     "procura": "a ordem dele: fica perto, cuida das coisas dele, deixa a gola aberta quando ele está",
     "evita": "que as criadas a vejam fraca",
     "oferece": "a casa inteira em ordem e a obediência a ele"
   },
   "next_initiative": {
-    "day": 162014
+    "day": 162023
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000257",
-  "wants_checked": 162015,
+  "last_appearance_turn": "T000291",
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000257",
-    "decision": "Abre a porta da ala da rainha antes que ele bata",
+    "turn": "T000289",
+    "decision": "Lava o rosto dele duas vezes por dia e troca a camisa dele sozinha, sem deixar as outras ajudarem",
     "uses_knowledge": []
   },
   "review": {
-    "why": "fica: abriu a porta e soube do decreto; o que quer não mudou",
-    "day": 162016,
-    "turn": "T000260"
+    "why": "fica: três dias na cabeceira; quer ser mandada por ele quando acordar",
+    "day": 162021,
+    "turn": "T000290"
   }
 }

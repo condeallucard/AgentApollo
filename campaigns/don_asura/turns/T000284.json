@@ -1,0 +1,239 @@
+{
+  "turn": "T000284",
+  "session": "S0006",
+  "base_revision": 277,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 75
+  },
+  "player_input": "Opção 1: Matar o Dirk aqui, diante do rei, como Mão Direita. — Don mata o Dirk com um raio de mana fino saindo do dedo, limpo como o Water Cutter que separou a cabeça do dragão, e pede que retirem o corpo do local",
+  "intent": {
+    "type": "combat.execucao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "Don mata o Dirk, preso pela Magia Mental, com um Water Cutter na garganta, diante do rei, e pede que tirem o corpo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o Dirk está sob a Magia Mental e não reage; morte limpa, sem dado. A alma do santo leva o Don a 10.000 almas e nasce nele o Impiedoso; o Festival fica à mão, à espera da decisão dele",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Não se mexe; vê o filho matar pela própria mão o homem que a lei mandava à forca, chama a guarda e manda o corpo para fora dos muros, com os da forca, sem nome; diz ao herdeiro que o Ulf fica com a lei e que o Dirk era dele",
+      "uses_knowledge": [
+        "K1822"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "admira",
+      "agent_state": {
+        "mood": "viu o filho matar o santo pela própria mão, limpo; o Ulf fica com a lei"
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Diz sem pedido que as condições do Festival estão satisfeitas, o que a Iniciação custa e pergunta Sim / Não",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "plano"
+      ]
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": -5,
+      "reason": "cast:c1"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dirk.json",
+      "path": "status",
+      "value": "dead",
+      "reason": "morto pelo herdeiro no gabinete do rei (T000284)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_dirk.json",
+      "path": "stats.hp.current",
+      "value": 0,
+      "reason": "Water Cutter na garganta (T000284)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.souls",
+      "value": 10000,
+      "reason": "almas:E000458"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "impiedoso",
+        "kind": "supreme",
+        "name": "Impiedoso",
+        "aliases": [
+          "Merciless",
+          "Mujihisha"
+        ],
+        "effect": "a peça que nasceu no Don quando ele matou pela própria mão o Dirk, espada santa do Deus-Norte, no gabinete do rei (T000284): a frieza que não hesita. Colheita de Alma: a alma de quem perdeu a vontade de resistir diante dele (o coração quebrado), ele toma na hora. Vive ao lado da Fome, dentro da Gula, e é sacrificada no Festival, quando a Gula vira Beelzebuth, o Senhor da Gula",
+        "mechanics": {
+          "piece": "impiedade"
+        },
+        "canon": "Tensei Shitara Slime Datta Ken: Merciless (無慈悲), a habilidade única que o Rimuru ganha colhendo as almas do exército de Falmuth (LN vol. 5, anime ep. 35); Soul Seizure; entra no Beelzebuth com o Starved (gm/festival.json#pecas)"
+      },
+      "reason": "peça impiedade: as almas chegam a 10.000 com a morte do Dirk (E000458)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "death",
+      "summary": "No gabinete do rei, de madrugada, o herdeiro aponta o indicador para o Dirk, de pé sob a Magia Mental, diz Water Cutter em voz baixa e um fio de água da grossura de um cabelo atravessa o pescoço dele de lado a lado; o Dirk cai morto sem reagir, a espada na bainha. O herdeiro manda tirar o corpo; o rei chama a guarda e manda levá-lo para fora dos muros, com os da forca, sem nome",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8
+    },
+    {
+      "type": "discovery",
+      "summary": "No gabinete do rei, com o Dirk morto no tapete, o Don ouve a Voz do Mundo, só ele: a Habilidade Única Impiedoso foi adquirida. O Grande Sábio informa que a alma do santo basta, que as condições do Festival da Colheita estão satisfeitas, que a Iniciação é um sono de três dias sem barreira, escamas nem resistências, e pergunta se o Don quer iniciá-la",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "world_voice": {
+        "says": "Confirmado. Habilidade Única Impiedoso adquirida.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O Don matou o Dirk com um Water Cutter na garganta, diante do rei; a Voz anunciou o Impiedoso; o Sábio perguntou se inicia o Festival.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Don matou o Dirk, santo Deus-Norte, pela própria mão no gabinete do rei (dia 19): 10.000 almas, nasceu nele o Impiedoso, e o Festival da Colheita está à mão, à espera da decisão dele",
+        "importance": 8
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_rei_aldric"
+    ],
+    "situation": "Madrugada do dia 19, no gabinete do rei: o Dirk está morto, levado pela guarda para fora dos muros; a mancha no tapete; o Sábio perguntou se o Don inicia o Festival da Colheita (10.000 almas, três dias de sono); o rei espera em silêncio",
+    "last_image": "🧠 Pergunta: iniciar o Festival da Colheita? Sim / Não"
+  },
+  "menu": {
+    "options": [
+      "Dizer Sim ao Sábio e começar o Festival da Colheita aqui mesmo, no gabinete do pai.",
+      "— Pai, vou dormir três dias. Ponha a guarda da Coroa na minha ala até eu acordar.",
+      "Descer às celas agora e pôr o Ulf sob a Magia Mental, para saber se o ouro da Consorte pagou mais alguém.",
+      "Dizer Não ao Sábio por enquanto e guardar as almas para quando quiser."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 3
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars (dia 27 da primavera, manhã)\n\nA lamparina da mesa do rei está no fim do pavio e estala de vez em quando, jogando a sombra das estantes para cima e para baixo. Lá fora, no corredor, a troca da guarda passa de bota em bota e some. O cheiro é de cera fria, de tinta do sinete ainda mole na carta da Redbat, e do couro de estrada que o Dirk trouxe para dentro da sala.\n\nO Dirk continua de pé no meio do tapete, os braços caídos, a mão de espada aberta ao lado da bainha presa na coxa. Os olhos castanhos não medem mais distância nenhuma. A cicatriz fina do canto do olho até a orelha brilha um pouco com a luz.\n\nO Don ergue a mão direita, sem pressa, e aponta o indicador para a garganta dele.\n\n— Water Cutter.\n\nA voz sai baixa, quase conversa. Da ponta do dedo nasce um fio de mana tão fino que a lamparina mal o acha, e no meio do caminho ele já é água, apertada até o limite, com um assobio curto e agudo, o mesmo que separou a cabeça do King Dragon no pátio das paradas.\n\n⚙️ Water Cutter · água no rank deus · canto: só o nome\n💧 mana 5960 → 5955\n\nO fio entra de um lado do pescoço e sai do outro num plano liso, e some. Por meio segundo o Dirk continua exatamente igual. Depois os joelhos cedem juntos, sem ele reagir, e o corpo desce reto, de um jeito tão limpo que o sangue só começa a correr pelo tapete quando ele já está no chão. Não houve grito. Não houve passo para trás. A espada santa do Deus-Norte nem saiu da bainha.\n\nEntão vem a Voz. Não de dentro dele, como o Sábio: de toda parte e de lugar nenhum, impessoal, ouvida só pelo Don.\n\n**Confirmado. Habilidade Única Impiedoso adquirida.**\n\nAlguma coisa se assenta no fundo do peito do Don, fria e quieta, ao lado da fome que mora na Gula desde a passagem da Cordilheira. Não pesa. Só fica.\n\n🌾 Festival da Colheita: 10.000/10.000 almas (um santo)\n\n🧠 Informe: a alma do santo basta; as condições do Festival da Colheita estão satisfeitas.\n\n🧠 Informe: a Iniciação é um sono de três dias, sem barreira, sem escamas e sem resistências; com o Impiedoso, a Gula pode evoluir junto.\n\n🧠 Pergunta: iniciar o Festival da Colheita? Sim / Não\n\nO rei não se mexeu na cadeira. Olhou a coisa inteira com as mãos cruzadas sobre a carta, e só agora os olhos descem do Dirk para o dedo do filho, que já está abaixado.\n\n— Pela sua mão — diz ele, baixo e devagar. — Não pela de outro.\n\nEle não espera resposta. Vira a cabeça para a porta.\n\n— Guarda.\n\nA porta abre e entram dois homens da guarda da Coroa, de lança curta. Um deles vê o chão e para meio passo; o outro não para. Os dois olham para o herdeiro antes de olhar para o rei.\n\n— Tirem o corpo daqui — diz o Don.\n\nO rei completa com a ordem dele:\n\n— Levem. Fora dos muros, com os da forca. Sem nome.\n\nOs guardas pegam o Dirk pelos ombros e pelas botas que ele não tirava nem para dormir, e o levam pelo corredor. Fica no tapete a mancha escura e, perto dela, a correia de couro preto que se soltou da coxa. O rei olha a mancha um tempo, depois a carta com o sinete, e empurra a carta um dedo para o lado, como quem guarda o assunto numa gaveta.\n\n— O Ulf fica com a lei — diz. — Esse aí era seu.\n\nE fica em silêncio, esperando, do jeito dele.\n\n1. Dizer Sim ao Sábio e começar o Festival da Colheita aqui mesmo, no gabinete do pai.\n2. — Pai, vou dormir três dias. Ponha a guarda da Coroa na minha ala até eu acordar.\n3. Descer às celas agora e pôr o Ulf sob a Magia Mental, para saber se o ouro da Consorte pagou mais alguém.\n4. Dizer Não ao Sábio por enquanto e guardar as almas para quando quiser.\n5. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_don",
+      "discipline": "agua",
+      "spell_rank": "iniciante",
+      "caster_rank": "deus",
+      "overcharge": 1,
+      "chant": "nome",
+      "silent": false,
+      "amplifies": true,
+      "cost": 5,
+      "mana_before": 5960,
+      "mana_after": 5955,
+      "effective_rank": "iniciante",
+      "potency_multiplier": 1.1,
+      "damage": "1d8",
+      "narrative_event": false,
+      "mode": "canto de amplificação (nome)",
+      "forma": "um fio da grossura de um cabelo, sob pressão absurda, sai da ponta do indicador e atravessa a garganta do Dirk de lado a lado, num plano liso",
+      "velocidade": "instantâneo",
+      "verso": null,
+      "nome": "Water Cutter",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 278,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 75,
+    "label": "K450 Primavera 19, 01:15"
+  },
+  "assigned": {
+    "events": [
+      "E000458",
+      "E000459"
+    ],
+    "knowledge": [
+      "K1825",
+      "K1826",
+      "K1827",
+      "K1828",
+      "K1829",
+      "K1830",
+      "K1831",
+      "K1832"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0024"
+    ]
+  },
+  "applied_at": "2026-11-21T00:44:14+00:00",
+  "seal": "be727c5f73c9165d90e82206bf5bd674c08abd33d20ceebf758a433209c8b020"
+}

@@ -11,24 +11,22 @@
       "id": "G2",
       "text": "Vingar a senhora: o herdeiro morto por mão de fora, paga com o ouro dela que ele guardava",
       "priority": 5,
-      "status": "active"
+      "status": "failed"
     }
   ],
   "plan": null,
   "intentions": [
     "não dizer nada a ninguém"
   ],
-  "mood": "nas celas da Coroa, de madrugada; veio sem uma palavra",
+  "mood": "nas celas; o Dirk morto, o ouro na mesa do rei; espera a sentença",
   "next_initiative": null,
   "last_decision": {
-    "turn": "T000282",
-    "decision": "Acordado e vestido na copa do palacete, vai com a guarda às celas sem uma palavra e sem resistir",
-    "uses_knowledge": [
-      "K1457"
-    ]
+    "turn": "T000289",
+    "decision": "Responde ao capitão de cabeça baixa: pagou só o Dirk; entrega onde estão os outros cem Ouros da senhora",
+    "uses_knowledge": []
   },
   "reflections": [],
-  "wants_checked": 162018,
+  "wants_checked": 162021,
   "stance_vs_pc": {
     "line": "teme",
     "text": "quem pergunta pela lua nova do outono",

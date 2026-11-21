@@ -2791,6 +2791,107 @@
         "day": 162018,
         "turn": "T000282"
       }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro aponta o indicador para o Dirk, de pé sob a Magia Mental, diz Water Cutter em voz baixa e um fio de água da grossura de um cabelo atravessa o pescoço dele de lado a lado; o Dirk cai morto sem reagir, a espada na bainha. O herdeiro manda tirar o corpo; o rei chama a guarda e manda levá-lo para fora dos muros, com os da forca, sem nome",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000458",
+      "confidence": "high",
+      "id": "K1827",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, com o Dirk morto no tapete, o Don ouve a Voz do Mundo, só ele: a Habilidade Única Impiedoso foi adquirida. O Grande Sábio informa que a alma do santo basta, que as condições do Festival da Colheita estão satisfeitas, que a Iniciação é um sono de três dias sem barreira, escamas nem resistências, e pergunta se o Don quer iniciá-la",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000459",
+      "confidence": "high",
+      "id": "K1831",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro diz que vai dormir por uns dias e pede a guarda da Coroa na ala dele até acordar, a Mila, a Ingrid, a Berta, a Clara e a Dora no quarto para cuidar dele, e o Ulf nas celas para saber quem mais ele pagou; o rei manda a guarda à porta da Ala do Herdeiro, chama as cinco e manda o capitão da guarda interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000460",
+      "confidence": "high",
+      "id": "K1834",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, na Ala do Herdeiro, com a guarda da Coroa na porta, o Don se deita vestido; chegam a Mila, que fecha a porta e diz que ninguém entra sem ela dizer, a Berta, que arruma a cabeceira, a Ingrid, que senta na cama e põe a mão no cabelo dele, a Clara, com uma vela, e a Dora, com uma tigela de caldo",
+      "about": [
+        "pc_don",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "source": "witnessed",
+      "event": "E000461",
+      "confidence": "high",
+      "id": "K1838",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "No quarto do herdeiro, o Don diz Sim ao Grande Sábio; o sono desce de uma vez e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000462",
+      "confidence": "high",
+      "id": "K1857",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
     }
   ]
 }

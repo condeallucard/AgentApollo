@@ -1,32 +1,35 @@
 {
-  "location": "loc_palacio_de_prata",
-  "time_label": "tarde da noite do dia 19",
+  "location": "loc_ala_herdeiro",
+  "time_label": "madrugada do dia 22",
   "present": [
     "pc_don",
     "npc_grande_sabio",
     "npc_veldora",
-    "npc_dirk",
-    "npc_rei_aldric"
+    "npc_mila",
+    "npc_berta",
+    "npc_ingrid",
+    "npc_clara",
+    "npc_dora"
   ],
-  "situation": "Madrugada do dia 19, no gabinete do rei: o Ulf já está nas celas da Coroa; o Dirk, sob a Magia Mental, de pé no meio da sala; o rei empurrou a bolsa de ouro para o herdeiro e disse que o Dirk é dele",
+  "situation": "Madrugada do dia 22, no quarto do herdeiro: o Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou se liberta o Veldora num corpo duplo; a Mila contou os três dias; as cinco no quarto, a guarda da Coroa na porta; sinos de capela tocando fora de hora em Ars",
   "recent": [
-    "Na filial, no dia 18, o Gerd deu ao Don o único cartão novo: um C, os arrombadores do armazém de lã junto ao Portão Velho (404 cobres, os ladrões vivos à guarda); no coliseu, nada aberto nesta semana.",
-    "O Don pegou o cartão do armazém de lã e, à noite, esperou escondido lá dentro; os três ladrões voltaram (Bodo, Lutz, Tobi). O Sábio: 111 almas juntos, longe das 10.000; um santo sozinho pesaria 10.000.",
-    "O Don não pegou o cartão; varreu Ars com a percepção: a Deusa-Água e oito santos, nenhum ligado a crime. Os ladrões levaram os fardos.",
-    "Na estalagem do portão sul, sob a Magia Mental, o Dirk (santo Deus-Norte) confessou: o Ulf o contratou no dia 17 com a prata da Redbat para matar o herdeiro; 200 Ouros, 100 adiantados; ia esperar na rua da filial. Sozinho pesa as 10.000 almas do Festival.",
-    "O Don levou o Dirk ao rei de madrugada; o rei prendeu só o Ulf, escreveu ao Conrad que a casa não manchou a mão e entregou o Dirk ao herdeiro: a lei pede forca."
+    "O Don pediu ao rei a guarda, as cinco criadas e o Ulf interrogado; deitou, elas chegaram, ele disse Sim e a Voz anunciou o Festival.",
+    "No sono, o Sábio falhou e repetiu milhares de vezes, sacrificou o Degenerado e virou Raphael; a Gula virou Beelzebuth; o Raphael começou a análise do selo.",
+    "os três dias do sono do Festival da Colheita",
+    "Três dias de sono: o mundo ouviu a Voz; o Ulf só pagou o Dirk; o rei protegeu o sono; a Igreja mandou outro cavaleiro ao Templo; as cinco velaram; o Raphael acabou a análise do selo.",
+    "O Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou do Veldora; a Mila contou os três dias."
   ],
-  "last_image": "🧠 Informe: o Dirk continua sob a Magia Mental; obedece à próxima ordem.",
+  "last_image": "Um sino de capela toca fora de hora, e outro responde do outro lado de Ars.",
   "pending_menu": {
     "options": [
-      "Matar o Dirk aqui, diante do rei, como Mão Direita.",
-      "Levá-lo ao pátio das paradas ao amanhecer e executá-lo diante da guarda, como a Consorte.",
-      "Mandá-lo às celas da Coroa, ao lado do Ulf, para o conselho decidir.",
-      "Descer às celas e ver o Ulf agora, antes da alva."
+      "Dizer Sim ao Raphael e libertar o Veldora agora, num corpo duplo feito pela Réplica Reforçada.",
+      "Perguntar ao Veldora, pelo selo, que corpo ele quer antes de abrir.",
+      "Descer às celas, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
+      "Abrir a carta do tio Roland e as listas da Lena antes de sair do quarto."
     ],
     "free": "5. Outra ação (descreva)",
-    "served_turn": "T000282"
+    "served_turn": "T000291"
   },
   "pending_question": null,
-  "updated_turn": "T000282"
+  "updated_turn": "T000292"
 }

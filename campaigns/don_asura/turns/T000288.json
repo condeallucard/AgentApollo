@@ -1,0 +1,135 @@
+{
+  "turn": "T000288",
+  "session": "S0006",
+  "base_revision": 281,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 145
+  },
+  "player_input": "",
+  "intent": {
+    "type": "time.rest",
+    "actor": null,
+    "targets": [],
+    "summary": "os três dias do sono do Festival da Colheita"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "os três dias do sono do Festival da Colheita",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 4320
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162021,
+    "report": [
+      "⏰ Coroa de Asura: 'A coroação de maioridade' 4/6",
+      "⏰ Igreja de Milis em Ars: 'Santo ou herege' 4/6",
+      "⏰ Companhias de Comércio de Asura: 'A passagem' 4/4",
+      "⏰ Casa Redbat: 'Derrubar o herdeiro' 5/6",
+      "⏰ Casa Purplebull: 'O noivado' 3/4",
+      "⏰ Casa Bluewolf: 'Retomar a corte' 3/4",
+      "🧵 fio 'A sucessão' 5/6",
+      "🧵 fio 'A Voz do Mundo' 4/6",
+      "📅 agendado: A Lena Bluewolf vai à Ala do Herdeiro com as listas das casas, mandada pela rainha, para ser ouvida pelo primo",
+      "📅 agendado: O segundo cavaleiro do Lorde Roland chega à Ala do Herdeiro com a carta curta ao sobrinho: notícia da irmã e dos filhos, e as espadas esperando a palavra dele",
+      "📅 agendado: Nas celas da Coroa, antes da alva, o capitão da guarda interroga o Ulf, com tempo: a quem mais o ouro da Consorte pagou; a resposta é do herdeiro quando acordar",
+      "🗣️ rumor R0001 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0002 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0003 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0004 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0005 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0006 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0007 chegou a loc_regiao_do_rei",
+      "🗣️ rumor R0008 chegou a loc_roa",
+      "🗣️ rumor R0014 chegou a loc_vale_kikka",
+      "🗣️ rumor R0019 chegou a loc_vale_kikka",
+      "🗣️ rumor R0020 chegou a loc_vale_kikka",
+      "🗣️ rumor R0021 chegou a loc_vale_kikka",
+      "🗣️ rumor R0022 chegou a loc_continente_central",
+      "🗣️ rumor R0023 chegou a loc_vale_kikka"
+    ],
+    "pending": [
+      "Relógio cheio (fac_companhias_asura): o mundo muda sem o PC; decidir o que chega e por onde (papel World); fica no recap como CONSEQ_fac_companhias_asura_162021 até o evento ou a decisão que a concretiza levar --fulfills CONSEQ_fac_companhias_asura_162021 (sem efeito além do que já se vê: um evento world que diga por quê, com --fulfills)",
+      "FAME_DRAW loc_ars: 1 semana(s) com notícia nova (R0002, R0003, R0004, R0005, R0006, R0007, R0008, R0013, R0014, R0017, R0018, R0020, R0021, R0022, R0023). Por semana: oracle --fame loc_ars --question \"alguém em Ars procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 100 × 2 = 90%\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "FAME_DRAW loc_asura: 1 semana(s) com notícia nova (R0013, R0014, R0017, R0018, R0020, R0021, R0022, R0023). Por semana: oracle --fame loc_asura --question \"alguém em Reino de Asura procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 75 × 2 = 90%\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "FAME_DRAW loc_continente_central: 1 semana(s) com notícia nova (R0016, R0017, R0018, R0022). Por semana: oracle --fame loc_continente_central --question \"alguém em Continente Central procura Don Aurel Asura pelo que ouviu?\" --why \"fame.draw: renome 60 × 2 = 90%\"; com SIM, roll 1d6 em rules/social.json#fame.draw.who. A linha cabe num rumor citado, senão a próxima; a pessoa nasce com ficha mínima, cita o R… que ouviu e decide por si; o renome não sobe com a visita",
+      "Iniciativa vencida: npc_berta age em cena (está presente) — pelo que quer: Ser mandada pelo Don, só por ele (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_clara age em cena (está presente) — pelo que quer: Ser olhada pelo Don à luz da vela e ouvir dele o que ele quer dela, e de novo nas noites seguintes (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_dora age em cena (está presente) — pelo que quer: O Don na cozinha de madrugada, comendo da mão dela, e depois o resto (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ingrid age em cena (está presente) — pelo que quer: O Don de novo, na porta dela ou na dele, quando ela decidir, sem esperar ser chamada (motivo: G3); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mila age em cena (está presente) — pelo que quer: Ter as chaves da casa dele para sempre (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_ulf age fora de cena — lance: situação dramática com o PC (pc_don) por a stance (teme: quem pergunta pela lua nova do outono, T000231): confronto, súplica, rivalidade ou recusa aberta, pelo que ele quer (motivo: pc_don) — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora (depois: avanco); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_veldora age em cena (está presente) — pelo que quer: Ter alguém com quem falar que não fuja dele (motivo: G2); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 27",
+      "Recuperação em 3 dia(s): pc_don mana 5955/6000 — aplicar pelo repouso do período (rules/combat.json#hp_recovery, magic.json#recovery; ferimento grave só com cura)",
+      "Mundo vivo: 4 turnos de cena sem iniciativa de NPC (limite 3) — um NPC age por conta própria no próximo turno, na altitude da cena e pela trajectory dele: quem está presente conta (puxa o assunto, convida, pede, declara-se); quem está fora avança o próprio plano, longe do PC, e a notícia chega por um vetor (skill rpg-npc-act, 'initiative': true; policies/npc_conduct.md, 'NPC de vínculo'). Último NPC que decidiu sem a marca: npc_veldora (T000286): se ele puxou o assunto ou pediu algo, era iniciativa"
+    ],
+    "events": [
+      "E000467",
+      "E000468",
+      "E000469",
+      "E000470"
+    ]
+  },
+  "revision_after": 282,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 145,
+    "label": "K450 Primavera 22, 02:25"
+  },
+  "assigned": {
+    "events": [
+      "E000467",
+      "E000468",
+      "E000469",
+      "E000470"
+    ],
+    "knowledge": [
+      "K1897",
+      "K1898",
+      "K1899",
+      "K1900",
+      "K1901",
+      "K1902",
+      "K1903",
+      "K1904",
+      "K1905",
+      "K1906",
+      "K1907",
+      "K1908",
+      "K1909",
+      "K1910"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T01:45:33+00:00",
+  "seal": "10adf485cd7d90543463c7ed79a9caef42216f67bfabcfb72a0ea0205d6a2e44"
+}

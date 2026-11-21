@@ -12,7 +12,7 @@
   "intentions": [
     "levar à rainha hoje a lista das casas que se levantaram por último, e depois ao primo"
   ],
-  "mood": "o Bruno se escondeu atrás de todos; está no livro e na lista dela",
+  "mood": "as listas na gaveta da Mila; espera o primo acordar",
   "trajectory": {
     "procura": "o primo: que leia as listas e a ouça",
     "evita": "gente que decide sem os números",
@@ -22,14 +22,12 @@
     "day": 162018
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000261",
-  "wants_checked": 162015,
+  "last_appearance_turn": "T000289",
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000261",
-    "decision": "Marca na lista quem se levanta por último e diz baixo ao primo que leva à tia hoje e depois a ele",
-    "uses_knowledge": [
-      "K1667"
-    ]
+    "turn": "T000289",
+    "decision": "Deixa as listas das casas com a Mila e sai, sem ser ouvida pelo primo",
+    "uses_knowledge": []
   },
   "review": {
     "why": "fica: tem a lista das casas que se levantaram por último; leva à tia hoje e depois ao primo",

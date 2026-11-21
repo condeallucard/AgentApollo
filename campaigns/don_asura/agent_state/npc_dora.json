@@ -13,23 +13,26 @@
     "o Don na cozinha de madrugada",
     "o desjejum da mão dela"
   ],
-  "mood": "o fogo ficou aceso e ele dormiu; mandou o desjejum e o recado de que acende de novo",
+  "mood": "o caldo pronto para quando o menino bonito acordar com fome",
   "trajectory": {
     "procura": "o Don à mesa e, de madrugada, na cozinha: alimentá-lo da mão dela e dizer o que quer",
     "evita": "que ele recuse comida",
     "oferece": "comida, a melhor de Ars, e o calor da cozinha"
   },
-  "last_appearance_turn": "T000193",
-  "wants_checked": 162012,
+  "last_appearance_turn": "T000291",
+  "wants_checked": 162021,
   "next_initiative": {
-    "day": 162013
+    "day": 162025
   },
   "last_decision": {
-    "turn": "T000193",
-    "decision": "Deixa o fogo aceso de madrugada; ele não desce. Guarda o melhor pão para o desjejum dele, sem rancor, e de manhã cedo o manda pela Mila com o recado de que o fogo acende de novo esta noite, para o menino bonito dela comer da mão dela.",
-    "uses_knowledge": [
-      "K1155"
-    ]
+    "turn": "T000289",
+    "decision": "Sobe três vezes por dia com caldo fresco e toma ela mesma quando ele não acorda",
+    "uses_knowledge": []
   },
-  "static_decisions": 0
+  "static_decisions": 0,
+  "review": {
+    "why": "fica: o caldo pronto; quer dar de comer ao menino bonito quando ele acordar",
+    "day": 162021,
+    "turn": "T000290"
+  }
 }

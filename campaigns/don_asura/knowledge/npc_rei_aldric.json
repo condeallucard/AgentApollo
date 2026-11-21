@@ -2078,6 +2078,139 @@
         "day": 162018,
         "turn": "T000282"
       }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro aponta o indicador para o Dirk, de pé sob a Magia Mental, diz Water Cutter em voz baixa e um fio de água da grossura de um cabelo atravessa o pescoço dele de lado a lado; o Dirk cai morto sem reagir, a espada na bainha. O herdeiro manda tirar o corpo; o rei chama a guarda e manda levá-lo para fora dos muros, com os da forca, sem nome",
+      "about": [
+        "pc_don"
+      ],
+      "source": "witnessed",
+      "event": "E000458",
+      "confidence": "high",
+      "id": "K1825",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000284"
+      }
+    },
+    {
+      "belief": "No gabinete do rei, de madrugada, o herdeiro diz que vai dormir por uns dias e pede a guarda da Coroa na ala dele até acordar, a Mila, a Ingrid, a Berta, a Clara e a Dora no quarto para cuidar dele, e o Ulf nas celas para saber quem mais ele pagou; o rei manda a guarda à porta da Ala do Herdeiro, chama as cinco e manda o capitão da guarda interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar",
+      "about": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000460",
+      "confidence": "high",
+      "id": "K1836",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000285"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "via": "a Voz do Mundo",
+      "id": "K1890",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162018,
+        "turn": "T000287"
+      }
+    },
+    {
+      "belief": "Nas celas da Coroa, antes da alva do dia 19, o capitão da guarda interroga o Ulf com tempo: ele diz que pagou só o Dirk com o ouro da Consorte, e que os outros cem Ouros estavam num pano, debaixo da tábua solta do quarto dele no Palacete Redbat; de manhã o capitão põe o embrulho na mesa do rei, que manda o Ulf ficar nas celas até o herdeiro acordar e ouvir a sentença",
+      "about": [
+        "npc_ulf",
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000471",
+      "confidence": "high",
+      "id": "K1912",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000289"
+      }
+    },
+    {
+      "belief": "O rei disse no salão do trono que o herdeiro dorme por ordem dele, com a guarda da Coroa na porta, e que quem disser Lorde Demônio no palácio responde a ele",
+      "about": [
+        "npc_rei_aldric"
+      ],
+      "source": "witnessed",
+      "event": "E000472",
+      "confidence": "high",
+      "id": "K1913",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000289"
+      }
+    },
+    {
+      "belief": "A Voz do Mundo anunciou: «O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.»",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "event": "E000479",
+      "confidence": "high",
+      "id": "K1962",
+      "fact": null,
+      "accurate": true,
+      "via": null,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
+    },
+    {
+      "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+      "about": [
+        "pc_don"
+      ],
+      "source": "magic",
+      "confidence": "high",
+      "via": "a Voz do Mundo",
+      "id": "K2001",
+      "fact": null,
+      "accurate": true,
+      "secret": false,
+      "domain": "world",
+      "learned": {
+        "day": 162021,
+        "turn": "T000291"
+      }
     }
   ]
 }

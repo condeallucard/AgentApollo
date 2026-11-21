@@ -1326,6 +1326,585 @@
       "cause": null,
       "creature_rank": null,
       "domain": null
+    },
+    {
+      "type": "death",
+      "summary": "No gabinete do rei, de madrugada, o herdeiro aponta o indicador para o Dirk, de pé sob a Magia Mental, diz Water Cutter em voz baixa e um fio de água da grossura de um cabelo atravessa o pescoço dele de lado a lado; o Dirk cai morto sem reagir, a espada na bainha. O herdeiro manda tirar o corpo; o rei chama a guarda e manda levá-lo para fora dos muros, com os da forca, sem nome",
+      "witnesses": [
+        "npc_rei_aldric",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "id": "E000458",
+      "turn": "T000284",
+      "day": 162018,
+      "minute": 75,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No gabinete do rei, com o Dirk morto no tapete, o Don ouve a Voz do Mundo, só ele: a Habilidade Única Impiedoso foi adquirida. O Grande Sábio informa que a alma do santo basta, que as condições do Festival da Colheita estão satisfeitas, que a Iniciação é um sono de três dias sem barreira, escamas nem resistências, e pergunta se o Don quer iniciá-la",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 8,
+      "world_voice": {
+        "says": "Confirmado. Habilidade Única Impiedoso adquirida.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000459",
+      "turn": "T000284",
+      "day": 162018,
+      "minute": 75,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, de madrugada, o herdeiro diz que vai dormir por uns dias e pede a guarda da Coroa na ala dele até acordar, a Mila, a Ingrid, a Berta, a Clara e a Dora no quarto para cuidar dele, e o Ulf nas celas para saber quem mais ele pagou; o rei manda a guarda à porta da Ala do Herdeiro, chama as cinco e manda o capitão da guarda interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6,
+      "id": "E000460",
+      "turn": "T000285",
+      "day": 162018,
+      "minute": 115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, na Ala do Herdeiro, com a guarda da Coroa na porta, o Don se deita vestido; chegam a Mila, que fecha a porta e diz que ninguém entra sem ela dizer, a Berta, que arruma a cabeceira, a Ingrid, que senta na cama e põe a mão no cabelo dele, a Clara, com uma vela, e a Dora, com uma tigela de caldo",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000461",
+      "turn": "T000285",
+      "day": 162018,
+      "minute": 115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No quarto do herdeiro, o Don diz Sim ao Grande Sábio; o sono desce de uma vez e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+      "witnesses": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "O Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar.",
+        "heard_by": [
+          "pc_don",
+          "npc_mila",
+          "npc_berta",
+          "npc_ingrid",
+          "npc_clara",
+          "npc_dora"
+        ]
+      },
+      "id": "E000462",
+      "turn": "T000285",
+      "day": 162018,
+      "minute": 115,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, por dentro do Don, a Voz do Mundo anuncia que o Festival da Colheita começou e que a constituição física do indivíduo será reconstruída; o Grande Sábio pede à Voz a própria evolução",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "world_voice": {
+        "says": "O Festival da Colheita começou. A constituição física do indivíduo será reconstruída.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      },
+      "id": "E000463",
+      "turn": "T000286",
+      "day": 162018,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, o Grande Sábio tenta evoluir e falha milhares de vezes no Pensamento Acelerado; a Voz anuncia que ele sacrifica o Degenerado como presente do Festival, e então que a Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      },
+      "id": "E000464",
+      "turn": "T000286",
+      "day": 162018,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, o Raphael deseja a evolução da Gula e sacrifica a Fome e o Impiedoso; a Voz anuncia que a Habilidade Única Gula evoluiu para a Habilidade Suprema Beelzebuth, o Senhor da Gula; o Veldora ri dentro do selo; o Raphael começa a análise da Prisão Infinita",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Habilidade Única Gula evoluiu para a Habilidade Suprema Beelzebuth, o Senhor da Gula.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      },
+      "id": "E000465",
+      "turn": "T000286",
+      "day": 162018,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "retcon",
+      "summary": "Retcon (autor, T000287): o anúncio da Voz do Mundo no começo do Festival da Colheita (E000462, madrugada do dia 19) é marco supremo e foi ouvido no mundo inteiro, por todos, não só pelas cinco mulheres do quarto (TR0001)",
+      "witnesses": [],
+      "offscreen": true,
+      "importance": 9,
+      "actors": [],
+      "id": "E000466",
+      "turn": "T000287",
+      "day": 162018,
+      "minute": 145,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "location": null,
+      "domain": null
+    },
+    {
+      "type": "clock",
+      "summary": "Relógio cheio — Companhias de Comércio de Asura: A passagem. se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas",
+      "actors": [],
+      "witnesses": [],
+      "location": "loc_ars",
+      "importance": 6,
+      "offscreen": true,
+      "faction": "fac_companhias_asura",
+      "id": "E000467",
+      "turn": "T000288",
+      "day": 162021,
+      "minute": 145,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_ala_herdeiro",
+      "actors": [
+        "npc_lena_bluewolf"
+      ],
+      "importance": 3,
+      "summary": "A Lena Bluewolf vai à Ala do Herdeiro com as listas das casas, mandada pela rainha, para ser ouvida pelo primo",
+      "offscreen": true,
+      "day": 162018,
+      "id": "E000468",
+      "turn": "T000288",
+      "minute": 145,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "location": "loc_ala_herdeiro",
+      "importance": 3,
+      "summary": "O segundo cavaleiro do Lorde Roland chega à Ala do Herdeiro com a carta curta ao sobrinho: notícia da irmã e dos filhos, e as espadas esperando a palavra dele",
+      "offscreen": true,
+      "day": 162018,
+      "id": "E000469",
+      "turn": "T000288",
+      "minute": 145,
+      "actors": [],
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "location": "loc_palacio_de_prata",
+      "actors": [
+        "npc_ulf"
+      ],
+      "importance": 6,
+      "summary": "Nas celas da Coroa, antes da alva, o capitão da guarda interroga o Ulf, com tempo: a quem mais o ouro da Consorte pagou; a resposta é do herdeiro quando acordar",
+      "offscreen": true,
+      "day": 162019,
+      "id": "E000470",
+      "turn": "T000288",
+      "minute": 145,
+      "witnesses": [],
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, antes da alva do dia 19, o capitão da guarda interroga o Ulf com tempo: ele diz que pagou só o Dirk com o ouro da Consorte, e que os outros cem Ouros estavam num pano, debaixo da tábua solta do quarto dele no Palacete Redbat; de manhã o capitão põe o embrulho na mesa do rei, que manda o Ulf ficar nas celas até o herdeiro acordar e ouvir a sentença",
+      "witnesses": [],
+      "actors": [
+        "npc_ulf",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000471",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No salão do trono, de manhã do dia 19, o rei diz de pé que o herdeiro dorme por ordem dele, na ala dele, com a guarda da Coroa na porta, e que quem disser Lorde Demônio dentro do palácio responde ao rei; toda noite o rei vai à porta do quarto do filho, olha e vai embora",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O rei disse no salão do trono que o herdeiro dorme por ordem dele, com a guarda da Coroa na porta, e que quem disser Lorde Demônio no palácio responde a ele",
+      "offscreen": true,
+      "importance": 6,
+      "id": "E000472",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No bispado de Ars, o bispo Anselm reúne o clero depois da Voz; a metade que chamou o inquisidor manda um segundo cavaleiro ao Templo com as palavras da Voz escritas, Lorde Demônio; o Anselm proíbe sermão sobre o herdeiro até ouvi-lo acordado, da boca dele",
+      "witnesses": [],
+      "actors": [
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 7,
+      "id": "E000473",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "world",
+      "summary": "Na chancelaria Purplebull, as Companhias de Comércio de Asura pedem para arrendar o pedágio da passagem da Cordilheira, que é da Coroa desde o conselho; o pedido fica na mesa, esperando o rei",
+      "witnesses": [],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "CONSEQ_fac_companhias_asura_162021",
+      "importance": 4,
+      "actors": [],
+      "id": "E000474",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, nos três dias do sono: a Mila só abre a porta à rainha e ao rei; a rainha vem no primeiro dia com a Lena e fica uma hora na cabeceira, sem falar da Voz; a Lena deixa as listas das casas com a Mila; no segundo dia o cavaleiro do Lorde Roland deixa a carta curta ao sobrinho, e a Mila guarda as duas numa gaveta dela; o rei vem toda noite à porta, olha e vai embora",
+      "witnesses": [
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000475",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, nos três dias do sono, as cinco não saem: a Mila divide os turnos e não larga as chaves; a Berta lava o rosto dele duas vezes por dia e troca a camisa dele sozinha; a Dora sobe três vezes por dia com caldo fresco; a Clara acende uma vela nova toda noite do lado do rosto dele; na segunda noite a Ingrid dorme por cima da coberta, encostada nele, a mão no peito dele",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5,
+      "id": "E000476",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, por dentro do Don, o Raphael analisa a Prisão Infinita; o Veldora diz que ele fala mais agora e o Raphael nega; sem ameaça à porta, o Raphael não assume o corpo; na madrugada do dia 21 a análise da Prisão Infinita fica concluída",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "id": "E000477",
+      "turn": "T000289",
+      "day": 162021,
+      "minute": 145,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "No despertar, por dentro do Don, a Voz anuncia só para ele que a reconstrução do corpo foi concluída e as anulações e resistências novas: fogo, água, terra, vento, veneno e doença anulados; resistência a controle e a golpe divino",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "world_voice": {
+        "says": "A reconstrução do corpo do indivíduo foi concluída. Anulação de fogo, de água, de terra e de vento adquirida. Anulação de veneno e de doença adquirida. Resistência a controle adquirida. Resistência a golpe divino adquirida.",
+        "heard_by": [
+          "pc_don"
+        ]
+      },
+      "id": "E000478",
+      "turn": "T000291",
+      "day": 162021,
+      "minute": 150,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    },
+    {
+      "type": "discovery",
+      "summary": "Na madrugada do dia 22, no quarto da Ala do Herdeiro, o Don desperta do Festival da Colheita como Lorde Demônio Verdadeiro; a Voz do Mundo anuncia ao mundo inteiro que o Festival do indivíduo Don Aurel Asura está concluído e que ele evoluiu em Lorde Demônio Verdadeiro; a mana dele vaza e deita a chama da vela; a Ingrid, a Berta, a Dora, a Clara e a Mila veem ele acordar; a Mila conta os três dias",
+      "witnesses": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Na madrugada do dia 22 da primavera, a Voz do Mundo foi ouvida de novo no mundo inteiro: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+      "importance": 10,
+      "world_voice": {
+        "says": "O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.",
+        "heard_by": [
+          "pc_don",
+          "npc_mila",
+          "npc_berta",
+          "npc_ingrid",
+          "npc_clara",
+          "npc_dora",
+          "npc_anna",
+          "npc_beatriz",
+          "npc_bispo_anselm",
+          "npc_bodo",
+          "npc_cordelia_purplebull",
+          "npc_darius_purplebull",
+          "npc_edda",
+          "npc_erik_bluewolf",
+          "npc_flora",
+          "npc_gerd",
+          "npc_greta",
+          "npc_gustav",
+          "npc_hans",
+          "npc_hilda",
+          "npc_konrad",
+          "npc_kurt",
+          "npc_lena_bluewolf",
+          "npc_lorde_bruno",
+          "npc_lutz",
+          "npc_marta",
+          "npc_mira",
+          "npc_nessa",
+          "npc_nora",
+          "npc_padre_otto",
+          "npc_rainha_isolde",
+          "npc_rei_aldric",
+          "npc_roland_bluewolf",
+          "npc_solange",
+          "npc_tobi",
+          "npc_ulf",
+          "npc_valeria",
+          "npc_vivienne_redbat"
+        ]
+      },
+      "feat": true,
+      "feat_rank": "S",
+      "reward_of": "E000479",
+      "reward": {
+        "category": "corpo",
+        "rank": "S",
+        "item": "lorde_demonio_verdadeiro",
+        "uso_hoje": "acorda com a mana decuplicada e a Réplica Reforçada à mão, para o vaso do Veldora"
+      },
+      "id": "E000479",
+      "turn": "T000291",
+      "day": 162021,
+      "minute": 150,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
     }
   ]
 }

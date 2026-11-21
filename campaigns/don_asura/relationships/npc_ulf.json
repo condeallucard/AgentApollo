@@ -40,6 +40,13 @@
           "from": "neutral",
           "attitude": "neutral",
           "why": "não lembra de nada além da prata contada"
+        },
+        {
+          "turn": "T000286",
+          "change": 0,
+          "from": "neutral",
+          "attitude": "neutral",
+          "why": "fica: nas celas, não viu o herdeiro depois da prisão; espera o capitão"
         }
       ]
     }

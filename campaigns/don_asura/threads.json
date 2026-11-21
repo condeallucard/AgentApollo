@@ -8,9 +8,9 @@
       "hook": "A Consorte Cassandra está morta e o Gustav renunciou ao nome e à coroa; saiu de Ars no dia 17 com o corpo da mãe para as terras da Redbat. No conselho do dia 17 o rei disse a renúncia às casas, e elas se levantaram pelo herdeiro, o Bruno primeiro; a Lena tem a lista das que se levantaram por último. A Redbat fica com o Lorde Conrad quando ele responder às cartas da rainha",
       "clock": {
         "segments": 6,
-        "filled": 4,
+        "filled": 5,
         "cadence_days": 7,
-        "next_tick_day": 162021
+        "next_tick_day": 162028
       },
       "on_complete": "Gustav é apresentado às casas como herdeiro no lugar do irmão",
       "related": [
@@ -117,9 +117,9 @@
       "hook": "Metade da Igreja de Milis em Ars queria santificar o Príncipe Anunciado e a outra chamou um inquisidor da Ordem do Templo, com dinheiro da Redbat; o bispo Anselm respondeu ao Templo que a Voz fala do herdeiro, não pelo herdeiro, e que o chamado foi comprado. Falta saber o que o Templo faz com a carta",
       "clock": {
         "segments": 6,
-        "filled": 3,
+        "filled": 4,
         "cadence_days": 7,
-        "next_tick_day": 162021
+        "next_tick_day": 162028
       },
       "on_complete": "O inquisidor chega a Ars e abre o processo contra a Voz",
       "related": [

@@ -1,0 +1,478 @@
+{
+  "turn": "T000289",
+  "session": "S0006",
+  "base_revision": 282,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 145
+  },
+  "player_input": "os três dias do sono do Festival: o mundo age",
+  "intent": {
+    "type": "world.tick",
+    "actor": "",
+    "targets": [],
+    "summary": "Os três dias do sono do Festival: o mundo ouviu a Voz; o Ulf confessa que só pagou o Dirk; o rei protege o sono; a Igreja se divide mais; a rainha e o rei visitam; as cinco velam; o Raphael termina a análise da Prisão Infinita sem tomar o corpo"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [
+    {
+      "question": "O Ulf pagou mais alguém, além do Dirk, com o ouro da Consorte?",
+      "likelihood": "improvavel",
+      "chance": 30,
+      "why": "o Ulf é criado e agiu sozinho (retcon T000280); um santo Deus-Norte já bastava para um golpe só, e ele guardou o resto do ouro para pagar o Dirk depois (cem Ouros adiantados de duzentos)",
+      "roll": 74,
+      "answer": "NÃO",
+      "log_id": "D000166"
+    }
+  ],
+  "resolution": "Oráculo: o Ulf não pagou mais ninguém. Sem ameaça à porta, o Raphael não assume o corpo; a análise do selo acaba na madrugada do dia 21",
+  "npc_decisions": [
+    {
+      "npc": "npc_ulf",
+      "decision": "Responde ao capitão de cabeça baixa: pagou só o Dirk; entrega onde estão os outros cem Ouros da senhora",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "nas celas; o Dirk morto, o ouro na mesa do rei; espera a sentença"
+      }
+    },
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Protege o sono do filho: diz no salão que o herdeiro dorme por ordem dele e que quem disser Lorde Demônio no palácio responde ao rei; guarda o Ulf para a sentença quando o herdeiro acordar; vai toda noite à porta do quarto",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o mundo ouviu Lorde Demônio; o filho dorme e o trono guarda a porta dele"
+      }
+    },
+    {
+      "npc": "npc_bispo_anselm",
+      "decision": "Reúne o clero e proíbe sermão sobre o herdeiro até ouvi-lo acordado, da boca dele, para que a resposta saia de Ars e dele",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a Voz disse Lorde Demônio ao mundo; a metade do inquisidor mandou outro cavaleiro ao Templo; ele espera o herdeiro acordar"
+      }
+    },
+    {
+      "npc": "npc_rainha_isolde",
+      "decision": "Vem ao quarto no primeiro dia e fica uma hora na cabeceira do filho, calada sobre a Voz",
+      "uses_knowledge": [],
+      "perceived": [
+        "@4"
+      ],
+      "initiative": true,
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "viu o filho dormir o Festival; cala o que ouviu"
+      }
+    },
+    {
+      "npc": "npc_lena_bluewolf",
+      "decision": "Deixa as listas das casas com a Mila e sai, sem ser ouvida pelo primo",
+      "uses_knowledge": [],
+      "perceived": [
+        "@4"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "as listas na gaveta da Mila; espera o primo acordar"
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Só abre a porta à rainha e ao rei; divide os turnos e não larga as chaves da ala; guarda as listas e a carta do Roland numa gaveta dela",
+      "uses_knowledge": [],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "três dias de chaves no colo; a ala é dela até ele acordar"
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Lava o rosto dele duas vezes por dia e troca a camisa dele sozinha, sem deixar as outras ajudarem",
+      "uses_knowledge": [],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "três dias na cabeceira, esperando a ordem dele"
+      }
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Sobe três vezes por dia com caldo fresco e toma ela mesma quando ele não acorda",
+      "uses_knowledge": [],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o caldo pronto para quando o menino bonito acordar com fome"
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Acende toda noite uma vela nova do lado do rosto dele",
+      "uses_knowledge": [],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a terceira vela acesa do lado do rosto dele"
+      }
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Na segunda noite dorme por cima da coberta, encostada nele, a mão no peito dele",
+      "uses_knowledge": [],
+      "perceived": [
+        "@5"
+      ],
+      "initiative": true,
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "dorme encostada nele desde a segunda noite"
+      }
+    },
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Trabalha no sono: analisa a Prisão Infinita até concluir na madrugada do dia 21; sem ameaça à porta, não assume o corpo do Don; nega ao Veldora que fale mais agora",
+      "uses_knowledge": [],
+      "perceived": [
+        "@6"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "o objetivo dado pelo Don segue: o Festival; ninguém ameaçou o corpo, então o corpo dorme",
+      "checked": true,
+      "agent_state": {
+        "mood": "Prisão Infinita analisada; espera o Don acordar para o Relatório",
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "terminar a análise da Prisão Infinita até o Don acordar",
+              "status": "done"
+            },
+            {
+              "text": "dar ao Don, no despertar, o Relatório inteiro do Festival",
+              "status": "pending"
+            }
+          ],
+          "current_step": 1
+        }
+      }
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Puxa conversa com o Raphael dentro do selo e ri quando ele nega",
+      "uses_knowledge": [
+        "K1789"
+      ],
+      "initiative": true,
+      "motive": [
+        "G2"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o selo lido inteiro; quer sair e falar com o irmão"
+      },
+      "perceived": []
+    },
+    {
+      "npc": "npc_mira",
+      "decision": "Ouve a Voz no pico e não desce: guarda a memória da Raça Dragão em silêncio",
+      "uses_knowledge": [],
+      "motive": [
+        "G1"
+      ],
+      "keeps": "não desce por homem nenhum",
+      "checked": true,
+      "agent_state": {
+        "mood": "ouviu a Voz falar do herdeiro de Asura; ficou no pico"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_igreja_milis_ars].clock.filled",
+      "value": 1,
+      "reason": "a Voz disse Lorde Demônio ao mundo; a metade do inquisidor manda o segundo cavaleiro ao Templo (T000289)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.on_complete",
+      "value": "se ninguém impedir: sem o Dirk, que morreu, e com o Ulf nas celas, não sobra mão de fora nem ouro; a gente da Consorte se dispersa e a casa fica inteira com o Lorde Conrad",
+      "reason": "o Ulf pagou só o Dirk (oráculo T000289)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "muda o fim: o Dirk morreu, o Ulf está nas celas e não pagou mais ninguém (T000289)",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 6000,
+      "reason": "repouso: três dias de sono (T000289)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ulf.json",
+      "path": "goals[id=G2].status",
+      "value": "failed",
+      "reason": "o Dirk morreu e o Ulf, nas celas, não pagou mais ninguém (T000289)"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "O Ulf pagou mais alguém, além do Dirk, com o ouro da Consorte? → NÃO",
+      "by": "oracle",
+      "about": []
+    },
+    {
+      "statement": "Os outros cem Ouros da Consorte, que o Ulf guardava no quarto dele no Palacete Redbat, estão na mesa do rei desde a manhã do dia 19",
+      "about": [
+        "npc_rei_aldric",
+        "npc_ulf"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "crime",
+      "summary": "Nas celas da Coroa, antes da alva do dia 19, o capitão da guarda interroga o Ulf com tempo: ele diz que pagou só o Dirk com o ouro da Consorte, e que os outros cem Ouros estavam num pano, debaixo da tábua solta do quarto dele no Palacete Redbat; de manhã o capitão põe o embrulho na mesa do rei, que manda o Ulf ficar nas celas até o herdeiro acordar e ouvir a sentença",
+      "witnesses": [],
+      "actors": [
+        "npc_ulf",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No salão do trono, de manhã do dia 19, o rei diz de pé que o herdeiro dorme por ordem dele, na ala dele, com a guarda da Coroa na porta, e que quem disser Lorde Demônio dentro do palácio responde ao rei; toda noite o rei vai à porta do quarto do filho, olha e vai embora",
+      "witnesses": [],
+      "actors": [
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "public_summary": "O rei disse no salão do trono que o herdeiro dorme por ordem dele, com a guarda da Coroa na porta, e que quem disser Lorde Demônio no palácio responde a ele",
+      "offscreen": true,
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No bispado de Ars, o bispo Anselm reúne o clero depois da Voz; a metade que chamou o inquisidor manda um segundo cavaleiro ao Templo com as palavras da Voz escritas, Lorde Demônio; o Anselm proíbe sermão sobre o herdeiro até ouvi-lo acordado, da boca dele",
+      "witnesses": [],
+      "actors": [
+        "npc_bispo_anselm"
+      ],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "importance": 7
+    },
+    {
+      "type": "world",
+      "summary": "Na chancelaria Purplebull, as Companhias de Comércio de Asura pedem para arrendar o pedágio da passagem da Cordilheira, que é da Coroa desde o conselho; o pedido fica na mesa, esperando o rei",
+      "witnesses": [],
+      "location": "loc_palacio_de_prata",
+      "offscreen": true,
+      "fulfills": "CONSEQ_fac_companhias_asura_162021",
+      "importance": 4,
+      "actors": []
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, nos três dias do sono: a Mila só abre a porta à rainha e ao rei; a rainha vem no primeiro dia com a Lena e fica uma hora na cabeceira, sem falar da Voz; a Lena deixa as listas das casas com a Mila; no segundo dia o cavaleiro do Lorde Roland deixa a carta curta ao sobrinho, e a Mila guarda as duas numa gaveta dela; o rei vem toda noite à porta, olha e vai embora",
+      "witnesses": [
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "actors": [
+        "npc_rainha_isolde",
+        "npc_lena_bluewolf",
+        "npc_mila"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, nos três dias do sono, as cinco não saem: a Mila divide os turnos e não larga as chaves; a Berta lava o rosto dele duas vezes por dia e troca a camisa dele sozinha; a Dora sobe três vezes por dia com caldo fresco; a Clara acende uma vela nova toda noite do lado do rosto dele; na segunda noite a Ingrid dorme por cima da coberta, encostada nele, a mão no peito dele",
+      "witnesses": [],
+      "actors": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, por dentro do Don, o Raphael analisa a Prisão Infinita; o Veldora diz que ele fala mais agora e o Raphael nega; sem ameaça à porta, o Raphael não assume o corpo; na madrugada do dia 21 a análise da Prisão Infinita fica concluída",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8
+    }
+  ],
+  "memory": {
+    "episodic": "Três dias de sono: o mundo ouviu a Voz; o Ulf só pagou o Dirk; o rei protegeu o sono; a Igreja mandou outro cavaleiro ao Templo; as cinco velaram; o Raphael acabou a análise do selo.",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "time_label": "madrugada do dia 22",
+    "situation": "Madrugada do dia 22, no quarto do herdeiro: fim do terceiro dia do sono do Festival; as cinco velando, a guarda da Coroa na porta; as listas da Lena e a carta do Roland na gaveta da Mila; o Raphael terminou a análise da Prisão Infinita",
+    "last_image": "E o corpo do Don continua a se refazer, até o fim do terceiro dia."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ars e o mundo · 🕰️ Dias 19 a 22 da primavera de K450 · 📅 As respostas das filiais à carta do Gerd chegam a Ars (dia 27, manhã)\n\nNa madrugada do dia 19, a Voz não ficou no quarto.\n\nEm Ars, na mesma batida do coração, um milhão de pessoas acorda com a mesma frase dentro da cabeça. Na copa do palácio, uma criada deixa cair a bandeja. No bairro dos artesãos, um ferreiro sai de camisa para a rua e encontra os vizinhos já lá fora, olhando para o céu como se a frase tivesse vindo de cima. Nas celas da Coroa, o Ulf, sentado na palha, levanta a cabeça devagar. Na capela do Portão Velho, o padre Otto se ajoelha sem saber para quem.\n\nLonge, no pico da Cordilheira, a Mira abre os olhos no escuro e fica ouvindo o eco da frase. Não desce. Fica.\n\nNo norte, nas terras Bluewolf, os cães do castelo do Lorde Roland começam a latir todos juntos.\n\n**O Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar.**\n\nNinguém sabe de onde a voz veio. Todos sabem de quem ela falou.\n\n🔮 O Ulf pagou mais alguém, além do Dirk, com o ouro da Consorte? (improvável, 30%) → d100 = 74 → NÃO\n\nAntes da alva, o capitão da guarda desce às celas com uma lamparina e um banquinho e pergunta com tempo, como o rei mandou. O Ulf responde a tudo de cabeça baixa: só o Dirk. Um santo Deus-Norte bastava para um golpe só. Os outros cem Ouros da senhora estavam embrulhados num pano, debaixo da tábua solta do quarto dele no Palacete Redbat. De manhã o capitão põe o embrulho na mesa do rei. O rei olha o pano, não abre, e manda o Ulf ficar onde está até o herdeiro acordar e ouvir a sentença.\n\nNo salão do trono, ainda de manhã, o rei fala de pé para quem está ali: o herdeiro dorme por ordem dele, na ala dele, com a guarda da Coroa na porta. E quem disser Lorde Demônio dentro do palácio responde ao rei.\n\nNo bispado, o bispo Anselm fecha as portas e reúne o clero de Ars. A metade que um dia chamou o inquisidor agora tem a palavra que faltava, dita pela própria Voz, e manda um segundo cavaleiro ao Templo com ela escrita. O Anselm proíbe o sermão sobre o herdeiro até ouvir o herdeiro da boca dele, acordado.\n\nNa chancelaria Purplebull, as Companhias de Comércio levam o pedido de arrendar o pedágio da passagem da Cordilheira, que é da Coroa desde o conselho. O pedido fica na mesa, esperando o rei.\n\nNa Ala do Herdeiro, a Mila não abre a porta para ninguém além de duas pessoas.\n\nA rainha vem no primeiro dia, de manhã, com a Lena atrás. Senta na cadeira da Berta, ao lado da cabeceira, e fica uma hora olhando o filho dormir, sem dizer uma palavra sobre a Voz. A Lena deixa as listas das casas com a Mila e sai sem ser ouvida, que era o que ela tinha vindo pedir. No segundo dia chega o cavaleiro do Lorde Roland com a carta curta ao sobrinho, e a Mila a guarda junto com as listas, numa gaveta que só ela abre.\n\nO rei vem toda noite. Fica na porta, não entra. Olha, e vai embora.\n\nAs cinco não saem do quarto.\n\nA Mila divide os turnos e guarda as chaves no colo, e no fim do primeiro dia já não as solta nem para comer. A Berta lava o rosto do Don com um pano morno duas vezes por dia, troca a camisa dele sozinha, sem deixar as outras ajudarem, e dobra a velha como se fosse mandar engomar. A Dora sobe três vezes por dia com caldo fresco, põe na mesinha e, quando ele não acorda para tomar, toma ela mesma, resmungando que o menino bonito vai acordar com fome. A Clara acende uma vela nova toda noite e a põe no mesmo lugar, do lado do rosto dele. Na segunda noite a Ingrid deita na beira da cama, por cima da coberta, encostada nele, a mão no peito dele, e dorme assim. Ninguém diz nada a ela.\n\nPor dentro, o escuro largo trabalha.\n\n🧠 Raphael: Análise da Prisão Infinita em andamento. Estrutura do selo: decifrada a sessenta por cento.\n\n— Kuhahaha! Você fala mais agora, hein? Antes era só Informe, Informe!\n\n🧠 Raphael: É impressão sua. Sempre falei assim.\n\n— Fala, sim! Fala mais! Eu, o grande Veldora, tenho ouvido para isso!\n\nO Raphael não responde, e o Veldora ri sozinho mesmo assim.\n\nNenhuma ameaça chega à porta. A guarda da Coroa não sai do lugar, e o Raphael não tem motivo para assumir o corpo do dono: deixa o corpo dormir, como o Festival manda, e trabalha.\n\nNa madrugada do dia 21, as últimas linhas do selo se deixam ler.\n\n🧠 Raphael: Análise da Prisão Infinita concluída.\n\nE o corpo do Don, na cama, continua a se refazer, fio por fio, até o fim do terceiro dia.",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 25",
+      "🌑 Mundo limpo: escravidão ('present') não aparece há 50 cenas narradas — quem a carrega: fato F0023 «…de giz traz o nome de uma serviçal da cozinha e a dívida impagável que o palácio não fecha.…»; fato F0042 «… sala do conselho é serviçal preso ao palácio por dívida impagável e leva no pescoço a plaqueta de cobre d…»; fato F0045 «…ala do conselho, um serviçal preso ao palácio por dívida impagável? → SIM…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.slavery \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 283,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 145,
+    "label": "K450 Primavera 22, 02:25"
+  },
+  "assigned": {
+    "events": [
+      "E000471",
+      "E000472",
+      "E000473",
+      "E000474",
+      "E000475",
+      "E000476",
+      "E000477"
+    ],
+    "knowledge": [
+      "K1911",
+      "K1912",
+      "K1913",
+      "K1914",
+      "K1915",
+      "K1916",
+      "K1917",
+      "K1918",
+      "K1919",
+      "K1920",
+      "K1921",
+      "K1922",
+      "K1923",
+      "K1924",
+      "K1925",
+      "K1926",
+      "K1927"
+    ],
+    "facts": [
+      "F0155",
+      "F0156"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T01:48:46+00:00",
+  "seal": "0c43689c979b68913c2fe7d760d977bdc2a98199305fdc83aa331e4c3dede2fb"
+}

@@ -1,0 +1,502 @@
+{
+  "turn": "T000287",
+  "session": "S0006",
+  "base_revision": 280,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 145
+  },
+  "player_input": "/retcon (o autor): o anúncio da Voz do Mundo no começo do Festival (E000462) é marco supremo e foi ouvido no mundo inteiro, não só no quarto (TR0001)",
+  "intent": {
+    "type": "meta.retcon",
+    "actor": "",
+    "targets": [],
+    "summary": "Retcon aprovado pelo autor: o anúncio do começo do Festival da Colheita (E000462) foi ouvido no mundo inteiro, pelo tamanho do marco (TR0001: supremo, o mundo inteiro)"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "O alcance do anúncio passa do quarto ao mundo: todo vivo com ficha sabe na hora; o fato fica no mundo",
+  "npc_decisions": [],
+  "state_changes": [],
+  "knowledge_changes": [
+    {
+      "holder": "npc_anna",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_beatriz",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_bodo",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_cordelia_purplebull",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_darius_purplebull",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_edda",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_flora",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_gerd",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_gustav",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_kurt",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lena_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lorde_bruno",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lutz",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_mira",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_nessa",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_nora",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_padre_otto",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_roland_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_solange",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_tobi",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_ulf",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_valeria",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "Na madrugada do dia 19 da primavera, uma voz impessoal, de lugar nenhum, foi ouvida por todos ao mesmo tempo: o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "statement": "Na madrugada do dia 19 da primavera de K450, a Voz do Mundo foi ouvida no mundo inteiro, por todos ao mesmo tempo, anunciando que o Festival da Colheita, para a evolução do indivíduo Don Aurel Asura, o príncipe herdeiro de Asura, em Lorde Demônio, ia começar",
+      "about": [
+        "pc_don"
+      ],
+      "tags": [
+        "voz_do_mundo",
+        "festival"
+      ],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "retcon",
+      "summary": "Retcon (autor, T000287): o anúncio da Voz do Mundo no começo do Festival da Colheita (E000462, madrugada do dia 19) é marco supremo e foi ouvido no mundo inteiro, por todos, não só pelas cinco mulheres do quarto (TR0001)",
+      "witnesses": [],
+      "offscreen": true,
+      "importance": 9,
+      "actors": []
+    }
+  ],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "revision_after": 281,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 145,
+    "label": "K450 Primavera 19, 02:25"
+  },
+  "assigned": {
+    "events": [
+      "E000466"
+    ],
+    "knowledge": [
+      "K1865",
+      "K1866",
+      "K1867",
+      "K1868",
+      "K1869",
+      "K1870",
+      "K1871",
+      "K1872",
+      "K1873",
+      "K1874",
+      "K1875",
+      "K1876",
+      "K1877",
+      "K1878",
+      "K1879",
+      "K1880",
+      "K1881",
+      "K1882",
+      "K1883",
+      "K1884",
+      "K1885",
+      "K1886",
+      "K1887",
+      "K1888",
+      "K1889",
+      "K1890",
+      "K1891",
+      "K1892",
+      "K1893",
+      "K1894",
+      "K1895",
+      "K1896"
+    ],
+    "facts": [
+      "F0154"
+    ],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T01:45:23+00:00",
+  "seal": "b91d7d0b5e045bbc93192f819e8d7b5a51c24816f7c86c5eb5657cafb0c6dd43"
+}

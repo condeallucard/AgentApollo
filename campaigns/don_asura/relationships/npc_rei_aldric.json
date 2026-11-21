@@ -148,6 +148,13 @@
           "from": "friendly",
           "attitude": "friendly",
           "why": "fica: o filho ao lado do trono, a casa em paz sem guerra de casas"
+        },
+        {
+          "turn": "T000286",
+          "change": 0,
+          "from": "friendly",
+          "attitude": "friendly",
+          "why": "fica: o filho matou o santo pela própria mão, como ele admira, e foi dormir sem dizer por quê; ele guarda a porta e espera"
         }
       ]
     },

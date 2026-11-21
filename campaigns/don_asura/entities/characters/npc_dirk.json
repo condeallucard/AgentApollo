@@ -2,7 +2,7 @@
   "id": "npc_dirk",
   "kind": "npc",
   "canon_ref": null,
-  "status": "alive",
+  "status": "dead",
   "profile": {
     "name": "Dirk",
     "race": "race_humano",
@@ -52,7 +52,7 @@
       "CAR": 10
     },
     "hp": {
-      "current": 160,
+      "current": 0,
       "max": 160
     },
     "mana": {

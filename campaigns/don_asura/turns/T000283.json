@@ -1,0 +1,114 @@
+{
+  "turn": "T000283",
+  "session": "S0006",
+  "base_revision": 276,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 75
+  },
+  "player_input": "pente fino da retomada (dia 19, madrugada)",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dirk.json",
+      "path": "review.why",
+      "value": "fica: sob a Magia Mental, de pé no gabinete; o contrato segue o mesmo na cabeça dele até alguém o soltar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "fica: segura a Magia Mental no Dirk e espera a ordem do Don",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "fica: selado e quieto dentro do Don, viu o interrogatório pelos olhos dele",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "fica: ouviu o Dirk confessar; a lei dele pede forca e deu o Dirk ao herdeiro; procura a coroação sem rival",
+      "reason": "pente fino"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "sage_cues": [
+    {
+      "cue": "objeto",
+      "who": [
+        "item_bolsa_ouro_consorte"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_dirk age em cena (está presente) — pelo que quer: de manhã cedo, esperar na rua da filial da guilda (motivo: G1); se a cena não comporta o objetivo, ele reage e o avanço roda fora de cena quando a cena acabar (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_lena_bluewolf age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: Ser a conselheira do primo (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_mira age fora de cena — lance: avança o próprio plano: Guardar no pico a memória da Raça Dragão, em silêncio, sem descer por homem nenhum (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: procura o PC pelo que quer dele (motivo: pc_don) (depois: nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 28"
+    ],
+    "events": []
+  },
+  "revision_after": 277,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 75,
+    "label": "K450 Primavera 19, 01:15"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T00:40:10+00:00",
+  "seal": "9f93d9488cec5e8d28dc7f815aed1cea3b50937df33b6c72f89b1ba8ed4db142"
+}

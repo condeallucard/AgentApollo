@@ -1,0 +1,347 @@
+{
+  "turn": "T000285",
+  "session": "S0006",
+  "base_revision": 278,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 75
+  },
+  "player_input": "Opção 2: — Pai, vou dormir três dias. Ponha a guarda da Coroa na minha ala até eu acordar. — Pai, vou dormir por uns dias. Ponha a guarda da Coroa na minha ala até eu acordar. Coloque as criadas que eu vou te dizer no meu quarto para cuidar de mim (as mais obcecadas e carinhosas: Mila, Ingrid, Berta e outras). Coloque também o Ulf nas celas para saber quem mais ele pagou. O herdeiro se deita esperando elas chegarem e aceita o Festival.",
+  "intent": {
+    "type": "social.pedido",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don pede ao rei a guarda da Coroa na ala, cinco criadas no quarto e o Ulf interrogado; deita, espera elas e aceita o Festival da Colheita"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Sem resistência: o rei atende tudo; as cinco chegam ao quarto; o Don diz Sim ao Sábio e a Iniciação começa: 10.000 almas consumidas, o sono de três dias",
+  "npc_decisions": [
+    {
+      "npc": "npc_rei_aldric",
+      "decision": "Ouve o filho dizer que vai dormir uns dias, não pergunta o porquê; manda a guarda da Coroa à porta da ala, chama as cinco pelo nome e manda o capitão interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar, e que durma",
+      "uses_knowledge": [
+        "K1825"
+      ],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "stance": "teme",
+      "checked": true,
+      "agent_state": {
+        "mood": "o filho vai dormir uns dias e não disse por quê; a porta da ala com a guarda da Coroa"
+      }
+    },
+    {
+      "npc": "npc_mila",
+      "decision": "Chega primeiro com as chaves, fecha a porta e diz ao corredor que ninguém entra sem ela dizer; divide o quarto entre as cinco",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vela o príncipe adormecido pela Voz; ninguém entra sem ela"
+      }
+    },
+    {
+      "npc": "npc_berta",
+      "decision": "Arruma a cabeceira e fica nela; quando a Voz fala, segura o quarto: ninguém sai nem fala do que ouviu",
+      "uses_knowledge": [],
+      "perceived": [
+        "@2"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "vela o Don na cabeceira; manda as outras calarem o que ouviram"
+      }
+    },
+    {
+      "npc": "npc_ingrid",
+      "decision": "Senta na cama sem pedir e põe a mão no cabelo dele; não a tira quando a Voz fala",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "ao lado dele na cama, a mão no cabelo dele"
+      }
+    },
+    {
+      "npc": "npc_clara",
+      "decision": "Põe a vela do lado em que o rosto dele está virado, para a luz cair nela também",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "a vela acesa ao lado do príncipe que dorme"
+      }
+    },
+    {
+      "npc": "npc_dora",
+      "decision": "Traz uma tigela de caldo para o menino bonito não dormir de barriga vazia; pousa a tigela quando a Voz fala",
+      "uses_knowledge": [],
+      "perceived": [
+        "@1"
+      ],
+      "motive": [
+        "desejo"
+      ],
+      "checked": true,
+      "agent_state": {
+        "mood": "o caldo esfriando na mesinha; não sai do quarto"
+      }
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "do gabinete do rei ao quarto, a pé (T000285)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/npc_veldora.json",
+      "path": "location",
+      "value": "loc_ala_herdeiro",
+      "reason": "selado no Don (T000285)"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.souls",
+      "value": -10000,
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "conditions",
+      "value": {
+        "id": "dormindo",
+        "source": "festival:E000462"
+      },
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "world",
+      "op": "append",
+      "file": "agent_state/world.json",
+      "path": "scheduled",
+      "value": {
+        "id": "SCH0052",
+        "day": 162019,
+        "description": "Nas celas da Coroa, antes da alva, o capitão da guarda interroga o Ulf, com tempo: a quem mais o ouro da Consorte pagou; a resposta é do herdeiro quando acordar",
+        "status": "pending",
+        "event": {
+          "type": "world",
+          "location": "loc_palacio_de_prata",
+          "actors": [
+            "npc_ulf"
+          ],
+          "importance": 6
+        },
+        "at": "madrugada"
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [
+    {
+      "statement": "A guarda da Coroa guarda a porta da Ala do Herdeiro, de dia e de noite, até o herdeiro sair andando, por ordem do rei (dia 19 da primavera)",
+      "about": [
+        "loc_ala_herdeiro",
+        "npc_rei_aldric"
+      ],
+      "tags": [],
+      "secret": false
+    }
+  ],
+  "rumors": [],
+  "events": [
+    {
+      "type": "social",
+      "summary": "No gabinete do rei, de madrugada, o herdeiro diz que vai dormir por uns dias e pede a guarda da Coroa na ala dele até acordar, a Mila, a Ingrid, a Berta, a Clara e a Dora no quarto para cuidar dele, e o Ulf nas celas para saber quem mais ele pagou; o rei manda a guarda à porta da Ala do Herdeiro, chama as cinco e manda o capitão da guarda interrogar o Ulf antes da alva; diz ao filho que a resposta é dele quando acordar",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_rei_aldric"
+      ],
+      "location": "loc_palacio_de_prata",
+      "importance": 6
+    },
+    {
+      "type": "social",
+      "summary": "No quarto do herdeiro, na Ala do Herdeiro, com a guarda da Coroa na porta, o Don se deita vestido; chegam a Mila, que fecha a porta e diz que ninguém entra sem ela dizer, a Berta, que arruma a cabeceira, a Ingrid, que senta na cama e põe a mão no cabelo dele, a Clara, com uma vela, e a Dora, com uma tigela de caldo",
+      "witnesses": [
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don",
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 5
+    },
+    {
+      "type": "discovery",
+      "summary": "No quarto do herdeiro, o Don diz Sim ao Grande Sábio; o sono desce de uma vez e a Voz do Mundo anuncia, ouvida pelo Don e pelas cinco mulheres do quarto, que o Festival da Colheita para a evolução do indivíduo Don Aurel Asura em Lorde Demônio vai começar; a Berta manda que ninguém saia nem fale do que ouviu; o Don fecha os olhos",
+      "witnesses": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora",
+        "npc_grande_sabio",
+        "npc_veldora"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "O Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar.",
+        "heard_by": [
+          "pc_don",
+          "npc_mila",
+          "npc_berta",
+          "npc_ingrid",
+          "npc_clara",
+          "npc_dora"
+        ]
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O Don pediu ao rei a guarda, as cinco criadas e o Ulf interrogado; deitou, elas chegaram, ele disse Sim e a Voz anunciou o Festival.",
+    "persistent": [
+      {
+        "kind": "decision",
+        "text": "Don iniciou o Festival da Colheita no dia 19 da primavera, no quarto dele, com a Mila, a Berta, a Ingrid, a Clara e a Dora cuidando dele e a guarda da Coroa na porta; três dias de sono; o capitão da guarda interroga o Ulf e a resposta é dele quando acordar",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 40
+  },
+  "scene": {
+    "location": "loc_ala_herdeiro",
+    "time_label": "madrugada do dia 19",
+    "present": [
+      "pc_don",
+      "npc_grande_sabio",
+      "npc_veldora",
+      "npc_mila",
+      "npc_berta",
+      "npc_ingrid",
+      "npc_clara",
+      "npc_dora"
+    ],
+    "situation": "Madrugada do dia 19, no quarto do herdeiro: o Don dorme o sono do Festival da Colheita, com a Mila, a Berta, a Ingrid, a Clara e a Dora no quarto e a guarda da Coroa na porta; a Voz anunciou o começo",
+    "last_image": "O Don fecha os olhos sob a vela da Clara."
+  },
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Palácio de Prata · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 As primeiras respostas das filiais do norte e do Reino do Rei Dragão à carta do Gerd chegam a Ars (dia 27 da primavera, manhã)\n\nO pavio da lamparina chegou ao fim e a chama ficou baixa, azulada na base. A mancha no tapete já escureceu nas bordas. Pelo corredor ainda se ouve, longe, o passo dos dois guardas que levaram o Dirk, descendo a escada de serviço.\n\n— Pai, vou dormir por uns dias. Ponha a guarda da Coroa na minha ala até eu acordar.\n\nO rei não responde logo. Olha o filho como olhou o fio de água: inteiro, medindo o que não foi dito.\n\n— Uns dias — repete ele, baixo.\n\nNão pergunta mais nada.\n\n— Coloque no meu quarto as criadas que eu vou dizer, para cuidar de mim: a Mila, a Ingrid, a Berta, a Clara e a Dora.\n\nO rei inclina a cabeça um dedo, o bastante para dizer que ouviu os cinco nomes e que vai lembrar de todos.\n\n— Coloque também o Ulf nas celas, para saber quem mais ele pagou.\n\n— Já está lá — diz o rei. — Vai falar.\n\nEle estende a mão para a sineta da mesa e toca uma vez só. O criado da noite aparece na porta, de olhos baixos para não ver o tapete.\n\n— A guarda da Coroa na porta da Ala do Herdeiro — diz o rei. — De dia e de noite, até ele sair por ela andando.\n\nO criado faz que sim, sem levantar os olhos.\n\n— A Mila, a Ingrid, a Berta, a Clara e a Dora no quarto dele. Agora. — Uma pausa curta. — E o capitão nas celas antes da alva. Que pergunte ao Ulf, com tempo, a quem mais o ouro da Consorte pagou.\n\nO criado sai quase correndo.\n\n— A resposta é sua quando você acordar — diz o rei ao filho, quando o criado sai. — Durma.\n\nO corredor da Ala do Herdeiro está frio e cheira a cera nova. Os dois guardas da Coroa chegam junto com o Don e tomam lugar dos dois lados da porta, de lança em pé, sem olhar para dentro. O quarto está do jeito que a Mila deixa: o fogo coberto de cinza, a cama aberta, a água na jarra. O Don tira as botas e se deita de costas, ainda vestido, e espera.\n\nA Mila chega primeiro. Não bate. Entra com o molho de chaves na mão e a trança desfeita pela metade, de quem levantou da cama sem acabar de se arrumar, e o vestido de lã fechado às pressas deixa dois botões errados na casa, que o peito alto repuxa a cada passo. Ela olha o príncipe deitado, os guardas na porta, e entende de uma vez o que dá para entender.\n\n— Ninguém entra sem eu dizer — fala para o corredor, e fecha a porta.\n\nPassa a tranca. Depois vem até a cama, se inclina sobre ele e ela mesma solta os dois botões errados, devagar, com os olhos verde-escuros parados no rosto dele, até o vestido abrir sobre o peito alto e cheio.\n\n— Tranquei — diz, baixinho, meio tom abaixo do que usa com o resto da casa. — Eu fico.\n\nA Berta vem logo atrás, de coque já preso, como se dormisse com ele. Não pergunta nada: tira a manta de cima da arca, dobra na beira da cama e puxa a cadeira para perto da cabeceira, onde ela vai ficar. O corpo forte do norte enche o uniforme até não sobrar folga. Senta, e a primeira coisa que faz é abrir o botão de cima da gola alta, de olhos baixos.\n\n— Mande, Alteza — diz, baixa e mais lenta do que fala com as criadas. E fica esperando a ordem.\n\nA Ingrid entra por último das três, ainda no vestido cinza-pomba de seda fina, o xale pendurado na mão e não nos ombros, o decote redondo cheio e pesado sob a luz baixa, e o cabelo castanho-avermelhado solto nas costas. Senta na beira da cama, do lado dele, sem pedir licença, e põe a mão no cabelo do Don, os dedos abertos, como quem está em casa. Depois se inclina até a boca chegar no ouvido dele.\n\n— Dormir uns dias — diz, com o riso baixo no fim. — Pois quando acordar, quem decide sou eu.\n\nA Clara aparece na porta com uma vela num pires e não diz nada. Atravessa o quarto em passos curtos, de camisola de linho fino com um xale por cima que escorrega do ombro, e põe a vela na mesinha, do lado em que o rosto dele está virado, de modo que a luz caia nela também. Fica ali de pé, dentro da luz, e deixa o xale descer mais um dedo, para ele ver.\n\nA Dora chega por último, bufando da escada, com um lenço vermelho no cabelo e uma tigela de caldo nas duas mãos, o avental ainda sujo de farinha sobre o peito pesado.\n\n— Meu menino bonito não vai dormir de barriga vazia — diz ela, e já está sentando do outro lado, com a colher soprada a caminho da boca dele e a outra mão ajeitando a gola da camisa dele.\n\nSão cinco no quarto, e nenhuma olha a outra torto. A Mila divide o quarto com os olhos: a Berta na cabeceira, a Dora com a tigela, a Ingrid onde já está, a Clara junto da vela.\n\n*Sim.*\n\n🧠 Entendido. Informe: depois de começar, o Festival da Colheita não pode ser interrompido.\n\nO sono vem de uma vez. Não é cansaço: é um peso que desce de dentro, como água enchendo um vaso, e as pálpebras do Don ficam pesadas no meio da frase da Dora.\n\nEntão a Voz fala, impessoal, de toda parte e de lugar nenhum. Desta vez não é só o Don quem ouve. A Dora para com a colher no ar.\n\n**O Festival da Colheita, para a evolução do indivíduo Don Aurel Asura em Lorde Demônio, vai começar.**\n\n🌾 Festival da Colheita: 10.000 almas consumidas → 0/10.000\n\nA Clara cobre a boca com a mão. A mão da Ingrid para no cabelo dele, e ela não a tira. A Mila fica de pé, branca, com as chaves apertadas no punho.\n\n— Alteza?\n\nÉ a Berta quem segura a sala. Levanta da cadeira, seca e firme, e fala baixo, para as quatro:\n\n— Ninguém sai deste quarto. E ninguém fala do que ouviu, nem na copa, nem para a guarda.\n\nO Don ainda vê a vela da Clara tremer, a tigela da Dora pousando na mesinha, o rosto da Mila virado para ele. Depois os olhos fecham.",
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: preconceito de raça ('present') não aparece há 45 cenas narradas — quem a carrega: fato F0022 «…a rua embaixo da Ala do Herdeiro, a loja de panos não vende a mestiço de demônio: o preço na lousa está dob…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.prejudice \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 279,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 115,
+    "label": "K450 Primavera 19, 01:55"
+  },
+  "assigned": {
+    "events": [
+      "E000460",
+      "E000461",
+      "E000462"
+    ],
+    "knowledge": [
+      "K1833",
+      "K1834",
+      "K1835",
+      "K1836",
+      "K1837",
+      "K1838",
+      "K1839",
+      "K1840",
+      "K1841",
+      "K1842",
+      "K1843",
+      "K1844",
+      "K1845",
+      "K1846",
+      "K1847",
+      "K1848",
+      "K1849",
+      "K1850",
+      "K1851",
+      "K1852",
+      "K1853",
+      "K1854",
+      "K1855",
+      "K1856",
+      "K1857",
+      "K1858"
+    ],
+    "facts": [
+      "F0153"
+    ],
+    "rumors": [],
+    "memory": [
+      "M0025"
+    ]
+  },
+  "applied_at": "2026-11-21T00:55:09+00:00",
+  "seal": "d75ac49f83bbeb51db3493850770c41e9f964f4f052514678576dd312b1f53b9"
+}

@@ -20,16 +20,14 @@
     "ser ele, e não o Templo nem uma casa, quem diz um dia se o herdeiro é santo",
     "a carta ao Templo diz que o chamado de Ars foi comprado, sem nome; o nome fica com ele até o rei dizer"
   ],
-  "mood": "ouviu da boca do herdeiro que a luz foi magia dele; respeita a resposta e guarda a palavra da Igreja de Ars para ele",
+  "mood": "a Voz disse Lorde Demônio ao mundo; a metade do inquisidor mandou outro cavaleiro ao Templo; ele espera o herdeiro acordar",
   "next_initiative": {
-    "day": 162012
+    "day": 162024
   },
   "last_decision": {
-    "turn": "T000226",
-    "decision": "Ouve que foi magia do herdeiro, barreira e vento, sem o céu; diz que nunca ouviu um homem negar o céu com a luz ainda nos vidros, que vai escrever isso ao Templo da boca do herdeiro; e lembra que santo não é quem se diz santo: é o que a Igreja vê no que o homem faz, e quando a Igreja de Ars tiver de dizer o que o herdeiro é, quem diz é ele. Deixa o herdeiro ir",
-    "uses_knowledge": [
-      "K0736"
-    ]
+    "turn": "T000289",
+    "decision": "Reúne o clero e proíbe sermão sobre o herdeiro até ouvi-lo acordado, da boca dele, para que a resposta saia de Ars e dele",
+    "uses_knowledge": []
   },
   "reflections": [
     {
@@ -54,9 +52,10 @@
   },
   "static_decisions": 0,
   "last_appearance_turn": "T000226",
-  "wants_checked": 162013,
+  "wants_checked": 162021,
   "review": {
-    "day": 162013,
-    "turn": "T000233"
+    "day": 162021,
+    "turn": "T000290",
+    "why": "muda: a Voz disse Lorde Demônio ao mundo; ele proibiu o sermão até ouvir o herdeiro acordado"
   }
 }

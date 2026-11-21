@@ -418,6 +418,68 @@
           "note": "Retcon T000280: o ouro era da própria Consorte, que o Ulf guardava, não da casa Redbat; o Ulf agiu por conta própria, sem o Lorde Conrad"
         }
       ]
+    },
+    {
+      "id": "M0024",
+      "kind": "decision",
+      "text": "Don matou o Dirk, santo Deus-Norte, pela própria mão no gabinete do rei (dia 19): 10.000 almas, nasceu nele o Impiedoso, e o Festival da Colheita está à mão, à espera da decisão dele",
+      "importance": 8,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000458",
+        "E000459"
+      ],
+      "created_turn": "T000284",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0025",
+      "kind": "decision",
+      "text": "Don iniciou o Festival da Colheita no dia 19 da primavera, no quarto dele, com a Mila, a Berta, a Ingrid, a Clara e a Dora cuidando dele e a guarda da Coroa na porta; três dias de sono; o capitão da guarda interroga o Ulf e a resposta é dele quando acordar",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000460",
+        "E000461",
+        "E000462"
+      ],
+      "created_turn": "T000285",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0026",
+      "kind": "consequence",
+      "text": "No sono do Festival (dia 19), o Grande Sábio falhou milhares de vezes, sacrificou o Degenerado e virou Raphael, o Senhor da Sabedoria; a Gula virou Beelzebuth, o Senhor da Gula, com a Fome e o Impiedoso; o Raphael analisa a Prisão Infinita do Veldora até o despertar",
+      "importance": 9,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000463",
+        "E000464",
+        "E000465"
+      ],
+      "created_turn": "T000286",
+      "resolved_turn": null
+    },
+    {
+      "id": "M0027",
+      "kind": "consequence",
+      "text": "Don despertou Lorde Demônio Verdadeiro no dia 22 da primavera de K450; a Voz anunciou ao mundo inteiro o começo (dia 19) e o fim (dia 22) do Festival; mana 60.000; Raphael e Beelzebuth; a libertação do Veldora espera o Sim e o vaso do Don",
+      "importance": 10,
+      "status": "open",
+      "related": [],
+      "tags": [],
+      "events": [
+        "E000478",
+        "E000479"
+      ],
+      "created_turn": "T000291",
+      "resolved_turn": null
     }
   ]
 }

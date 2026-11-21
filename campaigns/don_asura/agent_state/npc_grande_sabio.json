@@ -14,26 +14,39 @@
       "status": "active"
     }
   ],
-  "plan": null,
+  "plan": {
+    "goal": "G1",
+    "steps": [
+      {
+        "text": "terminar a análise da Prisão Infinita até o Don acordar",
+        "status": "done"
+      },
+      {
+        "text": "dar ao Don, no despertar, o Relatório inteiro do Festival",
+        "status": "pending"
+      }
+    ],
+    "current_step": 1
+  },
   "intentions": [
     "dizer sem pedido o que importa agora",
     "trabalhar no que o Don pediu até terminar e devolver o controle",
     "não decidir o que ele faz"
   ],
-  "mood": "a aura medida, o primo lido",
+  "mood": "Prisão Infinita analisada; espera o Don acordar para o Relatório",
   "trajectory": {
     "procura": "a pergunta do Don e o que ele vai precisar a seguir",
     "evita": "decidir pelo mestre fora do Modo Automático",
     "oferece": "análise, cálculo, a Voz do Mundo e o Modo Automático"
   },
-  "wants_checked": 162018,
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000278",
-    "decision": "Confirma que o Dirk não mente sob a Magia Mental, lê a bolsa de cem Ouros com o selo da casa Redbat no cordão e informa que ele, humano de nível santo, pesa sozinho as dez mil almas do Festival",
+    "turn": "T000289",
+    "decision": "Trabalha no sono: analisa a Prisão Infinita até concluir na madrugada do dia 21; sem ameaça à porta, não assume o corpo do Don; nega ao Veldora que fale mais agora",
     "uses_knowledge": []
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000282",
+  "last_appearance_turn": "T000291",
   "last_blessing_turn": "T000097",
   "next_initiative": {
     "day": 162009
@@ -75,7 +88,8 @@
       "npc_rei_aldric:nao_suporta",
       "npc_cassandra_redbat:nao_suporta",
       "npc_gustav:teme",
-      "npc_lorde_bruno:teme"
+      "npc_lorde_bruno:teme",
+      "npc_clara:teme"
     ],
     "hostil": [
       "npc_cassandra_redbat",
@@ -91,8 +105,8 @@
     ]
   },
   "review": {
-    "why": "fica: o Sábio leu o Dirk e espera a próxima ordem do Don",
-    "day": 162018,
-    "turn": "T000281"
+    "why": "muda: agora é Raphael; a análise da Prisão Infinita acabou; o Relatório espera o Don acordar",
+    "day": 162021,
+    "turn": "T000290"
   }
 }

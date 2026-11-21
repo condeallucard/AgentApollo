@@ -1,7 +1,7 @@
 {
   "last_tick": {
-    "day": 162018,
-    "minute": 5
+    "day": 162021,
+    "minute": 145
   },
   "turns_since_npc_initiative": 1,
   "scheduled": [
@@ -524,7 +524,7 @@
       "id": "SCH0031",
       "day": 162018,
       "description": "A Lena Bluewolf vai à Ala do Herdeiro com as listas das casas, mandada pela rainha, para ser ouvida pelo primo",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "world",
         "location": "loc_ala_herdeiro",
@@ -660,7 +660,7 @@
       "id": "SCH0040",
       "day": 162018,
       "description": "O segundo cavaleiro do Lorde Roland chega à Ala do Herdeiro com a carta curta ao sobrinho: notícia da irmã e dos filhos, e as espadas esperando a palavra dele",
-      "status": "pending",
+      "status": "done",
       "event": {
         "type": "social",
         "location": "loc_ala_herdeiro",
@@ -857,19 +857,43 @@
       },
       "at": "manhã",
       "agenda": true
+    },
+    {
+      "id": "SCH0052",
+      "day": 162019,
+      "description": "Nas celas da Coroa, antes da alva, o capitão da guarda interroga o Ulf, com tempo: a quem mais o ouro da Consorte pagou; a resposta é do herdeiro quando acordar",
+      "status": "done",
+      "event": {
+        "type": "world",
+        "location": "loc_palacio_de_prata",
+        "actors": [
+          "npc_ulf"
+        ],
+        "importance": 6
+      },
+      "at": "madrugada"
+    },
+    {
+      "id": "CONSEQ_fac_companhias_asura_162021",
+      "day": 162021,
+      "status": "done",
+      "reminder": true,
+      "consequence_of": "fac_companhias_asura",
+      "description": "Consequência devida — Companhias de Comércio de Asura: se ninguém impedir: as Companhias fecham com a nobreza velha o pedágio da passagem, e toda ideia nova do herdeiro passa pelo preço delas",
+      "fulfilled_by": "E000474"
     }
   ],
-  "turns_since_offstage_event": 0,
+  "turns_since_offstage_event": 2,
   "turns_since_theme": {
-    "slavery": 46,
-    "violence": 0,
-    "tragedy": 11,
-    "desire_price": 21,
-    "poverty": 33,
-    "crime": 3,
-    "prejudice": 43,
-    "sickness": 2,
-    "ecchi": 5
+    "slavery": 51,
+    "violence": 4,
+    "tragedy": 16,
+    "desire_price": 26,
+    "poverty": 38,
+    "crime": 8,
+    "prejudice": 48,
+    "sickness": 0,
+    "ecchi": 10
   },
   "theme_skips": {
     "violence": 0,
@@ -885,14 +909,14 @@
   "theme_clear": {},
   "theme_due": [],
   "theme_face": {
-    "ecchi": 7,
+    "ecchi": 1,
     "crime": 3,
     "prejudice": 3,
-    "poverty": 3
+    "poverty": 4
   },
   "fame_draw_last": {
-    "loc_ars": 162014,
-    "loc_asura": 162014,
-    "loc_continente_central": 162014
+    "loc_ars": 162021,
+    "loc_asura": 162021,
+    "loc_continente_central": 162021
   }
 }

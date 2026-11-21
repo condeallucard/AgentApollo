@@ -1,0 +1,315 @@
+{
+  "turn": "T000286",
+  "session": "S0006",
+  "base_revision": 279,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162018,
+    "minute": 115
+  },
+  "player_input": "fase do sono do Festival: o Grande Sábio evolui em Raphael e a Gula em Beelzebuth",
+  "intent": {
+    "type": "festival.sono",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "No sono do Festival, o Grande Sábio pede a evolução, falha e repete milhares de vezes, sacrifica o Degenerado e vira Raphael; o Raphael evolui a Gula em Beelzebuth sacrificando a Fome e o Impiedoso e começa a análise do selo do Veldora"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Fase do sono (rules/combat.json#outside_powers.festival): as evoluções que a ficha declara, com a peça na ficha; o corpo e o resto vêm no despertar, três dias depois",
+  "npc_decisions": [
+    {
+      "npc": "npc_grande_sabio",
+      "decision": "Trabalha no sono do Don: pede à Voz a própria evolução, falha e repete milhares de vezes no Pensamento Acelerado, sacrifica o Degenerado e vira Raphael; evolui a Gula em Beelzebuth sacrificando a Fome e o Impiedoso; começa a análise da Prisão Infinita para terminar até o despertar",
+      "uses_knowledge": [],
+      "perceived": [
+        "@0"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "Raphael agora; analisa a Prisão Infinita enquanto o Don dorme",
+        "plan": {
+          "goal": "G1",
+          "steps": [
+            {
+              "text": "terminar a análise da Prisão Infinita até o Don acordar",
+              "status": "pending"
+            },
+            {
+              "text": "dar ao Don, no despertar, o Relatório inteiro do Festival",
+              "status": "pending"
+            }
+          ],
+          "current_step": 0
+        }
+      }
+    },
+    {
+      "npc": "npc_veldora",
+      "decision": "Sente a Gula virar Beelzebuth e o Raphael nascer, e ri dentro do selo: agora sim",
+      "uses_knowledge": [
+        "K1789"
+      ],
+      "motive": [
+        "G1"
+      ],
+      "agent_state": {
+        "mood": "rindo dentro do selo: o Raphael olha para a Prisão Infinita"
+      },
+      "perceived": []
+    }
+  ],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].name",
+      "value": "Raphael, o Senhor da Sabedoria",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].stage",
+      "value": 2,
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].effect",
+      "value": "a habilidade que nasceu na alma do Don e evoluiu no Festival da Colheita, sacrificando o Degenerado (T000286): Pensamento Acelerado (×1000); Análise e Avaliação: mana, composição, força, condição, batimento, emoção, mentira e intenção imediata de quem ele percebe; Leitura do Pensamento: lê palavra por palavra o pensamento de quem ele percebe (em outra pessoa, oferece e espera o Sim do Don); Fundir e Separar, herdados do Degenerado: une várias coisas numa só ou decompõe o composto nas partes (matéria, magia ou habilidade que o Don tem); Processamento Paralelo; Anulação de Canto; Todas as Coisas: entende todo fenômeno não oculto que o Don testemunhou; autodidata absoluto: o Don aprende na hora toda magia e técnica que vê ou analisa, e o Raphael soma as habilidades do Don numa melhor; coordena as habilidades do Don (o Beelzebuth executa, o Raphael ordena em nome dele); Percepção Mágica, Comunicação por Pensamento e Movimento Espacial ancorados nele; o que ele termina de adquirir ou evoluir a Voz do Mundo anuncia (canal próprio; TR0001); Modo Automático: assume o corpo do Don com o objetivo que ele dá, ou sozinho com o Don dormindo ou desacordado (para protegê-lo ou terminar o que ele começou). Fala com mais fôlego que o Grande Sábio, sugere caminhos e começa a tratar o Don por senhor. Depois, se o Don lhe der um nome, Manas",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.gift_limits.pensamento_literal",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].mechanics.evolves",
+      "value": null,
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=degenerado]",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].name",
+      "value": "Beelzebuth, o Senhor da Gula",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].effect",
+      "value": "a Gula evoluída no Festival da Colheita, sacrificando a Fome e o Impiedoso (T000286): Predação, Estômago (espaço sem fundo), Mimetismo, Isolamento e Corrosão; Devorar Almas, do Impiedoso: a alma de quem perdeu a vontade de resistir diante do Don ele toma na hora; Receber: o poder do devorado vem para o Don mesmo acima do rank dele; Fornecer: o Don empresta a quem nomeou um poder que tem. O devorado o Raphael analisa, e é o Raphael quem a ordena em nome dele. Depois, Azathoth, o Deus do Vazio",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=predador].mechanics.evolves",
+      "value": null,
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=fome]",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=impiedoso]",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_rei_aldric.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000286",
+        "change": 0,
+        "from": "friendly",
+        "attitude": "friendly",
+        "why": "fica: o filho matou o santo pela própria mão, como ele admira, e foi dormir sem dizer por quê; ele guarda a porta e espera"
+      },
+      "reason": "revisão de atitude"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "relationships/npc_ulf.json",
+      "path": "edges[to=pc_don].history",
+      "value": {
+        "turn": "T000286",
+        "change": 0,
+        "from": "neutral",
+        "attitude": "neutral",
+        "why": "fica: nas celas, não viu o herdeiro depois da prisão; espera o capitão"
+      },
+      "reason": "revisão de atitude"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, por dentro do Don, a Voz do Mundo anuncia que o Festival da Colheita começou e que a constituição física do indivíduo será reconstruída; o Grande Sábio pede à Voz a própria evolução",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "world_voice": {
+        "says": "O Festival da Colheita começou. A constituição física do indivíduo será reconstruída.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      }
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, o Grande Sábio tenta evoluir e falha milhares de vezes no Pensamento Acelerado; a Voz anuncia que ele sacrifica o Degenerado como presente do Festival, e então que a Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      }
+    },
+    {
+      "type": "discovery",
+      "summary": "No sono do Festival, o Raphael deseja a evolução da Gula e sacrifica a Fome e o Impiedoso; a Voz anuncia que a Habilidade Única Gula evoluiu para a Habilidade Suprema Beelzebuth, o Senhor da Gula; o Veldora ri dentro do selo; o Raphael começa a análise da Prisão Infinita",
+      "witnesses": [],
+      "actors": [
+        "npc_grande_sabio"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 9,
+      "world_voice": {
+        "says": "A Habilidade Única Gula evoluiu para a Habilidade Suprema Beelzebuth, o Senhor da Gula.",
+        "heard_by": [
+          "npc_grande_sabio"
+        ],
+        "of": "pc_don"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "No sono, o Sábio falhou e repetiu milhares de vezes, sacrificou o Degenerado e virou Raphael; a Gula virou Beelzebuth; o Raphael começou a análise do selo.",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "text": "No sono do Festival (dia 19), o Grande Sábio falhou milhares de vezes, sacrificou o Degenerado e virou Raphael, o Senhor da Sabedoria; a Gula virou Beelzebuth, o Senhor da Gula, com a Fome e o Impiedoso; o Raphael analisa a Prisão Infinita do Veldora até o despertar",
+        "importance": 9
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 30
+  },
+  "scene": {
+    "situation": "Madrugada do dia 19, no quarto do herdeiro: o Don dorme o Festival da Colheita; por dentro, o Grande Sábio virou Raphael e a Gula virou Beelzebuth; o Raphael analisa a Prisão Infinita; a Mila, a Berta, a Ingrid, a Clara e a Dora velam no quarto, a guarda da Coroa na porta",
+    "last_image": "O Don dorme."
+  },
+  "menu": {
+    "options": [
+      "Dormir os três dias do Festival e, ao acordar, dar ao Veldora como vaso uma réplica do próprio corpo.",
+      "Dormir os três dias do Festival e, ao acordar, perguntar ao Veldora que corpo ele quer para sair do selo.",
+      "Dormir os três dias do Festival e, ao acordar, mandar chamar o capitão da guarda antes de tudo, para ouvir o que o Ulf disse.",
+      "Dormir os três dias do Festival e, ao acordar, ouvir primeiro o Relatório do Raphael inteiro, deitado, com as cinco ainda no quarto."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge_skip": "o Don dorme o Festival; não há quem enfrentar"
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 19 da primavera de K450, madrugada · 📅 Nas celas da Coroa, antes da alva, o capitão da guarda interroga o Ulf\n\nLá fora, o quarto continua do mesmo tamanho: a vela da Clara, o caldo esfriando na tigela, a respiração das cinco mulheres que não ousam se mexer. A do Don ficou longa e funda, de quem está muito longe.\n\nPor dentro, não há quarto. Há o escuro largo onde o Sábio trabalha, e a Voz.\n\n**O Festival da Colheita começou. A constituição física do indivíduo será reconstruída.**\n\nComeça pelo fundo, como maré. A mana do Don, que já era a de uma calamidade, começa a ser desfeita e refeita fio por fio, e o corpo deitado na cama fica pesado como pedra.\n\nEntão o Sábio fala. Não com o Don, que dorme: com a Voz.\n\n🧠 Pedido: evolução da Habilidade Única Grande Sábio.\n\n**Entendido. Pedido aceito. A Habilidade Única Grande Sábio tentará evoluir.**\n\nA janela da análise se abre por dentro, enorme, de profundidade escura riscada de linhas finas, e as linhas começam a se dobrar sobre si mesmas, procurando uma forma que ainda não existe.\n\n**Falha.**\n\n**Repetindo a tentativa.**\n\nAs linhas se desfazem e voltam a se montar por outro caminho.\n\n**Falha.**\n\n**Repetindo a tentativa.**\n\n**Falha.**\n\n**Repetindo a tentativa.**\n\n**Falha.**\n\nDepois não há mais tempo entre uma e outra. O Pensamento Acelerado corre mil vezes mais rápido que o mundo, e o que lá fora é o intervalo entre duas gotas de cera da vela, por dentro vira uma eternidade de tentativas. Dezenas. Centenas. Milhares. A janela pisca, se fecha e se reabre de outro jeito, e cada desenho novo racha no mesmo ponto, como se a forma pedisse uma peça que não está ali.\n\n**Falha. Falha. Falha. Falha.**\n\nE o Sábio, que não cansa, para de tentar do mesmo jeito.\n\n**Informe. A Habilidade Única Grande Sábio sacrificará a Habilidade Única Degenerado como presente do Festival da Colheita e tentará evoluir.**\n\nNão é pergunta. O Degenerado, a habilidade de Fundir e Separar que veio com a alma do Don, se abre como uma fruta madura e é engolido pela janela. As linhas, que até ali rachavam, agora se juntam. Separam o que era composto, fundem o que sobrou, e o desenho fecha.\n\n**Sucesso.**\n\n**A Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria.**\n\nPor um instante o escuro fica completamente quieto.\n\nEntão a voz volta. É a mesma, clara e sem pressa, mas não é mais só uma máquina de rótulos: tem fôlego entre as frases, como quem começou a falar sozinho dentro de casa.\n\n🧠 Raphael: Evolução da Gula desejada. Sacrificar a Fome e o Impiedoso para executar.\n\nA fome que mora no Estômago do Don desde a passagem da Cordilheira, e a coisa fria que se assentou no peito dele quando o Dirk caiu no tapete, descem juntas para dentro da Gula, e a Gula fecha sobre as duas.\n\n**Sucesso.**\n\n**A Habilidade Única Gula evoluiu para a Habilidade Suprema Beelzebuth, o Senhor da Gula.**\n\nE, no fundo do Estômago, onde o selo da Prisão Infinita segura o Dragão da Tempestade desde a reencarnação do Don, uma risada grossa sacode a escuridão inteira.\n\n— Kuhahahaha! Agora sim! Isso é que é evolução!\n\nO Veldora não ouve a resposta, porque ninguém responde. O Raphael já está olhando para o selo.\n\n🧠 Raphael: Iniciando análise da Prisão Infinita. Informe, senhor: durma. O resto fica comigo.\n\nNo quarto, a chama da vela da Clara se inclina um pouco para o lado da cama, como se o ar ali tivesse ficado mais pesado, e volta a subir reta. A Ingrid não tirou a mão do cabelo dele. A Berta continua na cabeceira, de gola aberta, esperando uma ordem que vai demorar três dias. A Mila senta no chão, encostada na porta trancada, com as chaves no colo.\n\nO Don dorme.\n\n1. Dormir os três dias do Festival e, ao acordar, dar ao Veldora como vaso uma réplica do próprio corpo.\n2. Dormir os três dias do Festival e, ao acordar, perguntar ao Veldora que corpo ele quer para sair do selo.\n3. Dormir os três dias do Festival e, ao acordar, mandar chamar o capitão da guarda antes de tudo, para ouvir o que o Ulf disse.\n4. Dormir os três dias do Festival e, ao acordar, ouvir primeiro o Relatório do Raphael inteiro, deitado, com as cinco ainda no quarto.\n5. Outra ação (descreva)",
+  "sage_cues": [
+    {
+      "cue": "emocao",
+      "who": [
+        "npc_clara:teme"
+      ]
+    }
+  ],
+  "world_tick": {
+    "from_day": 162018,
+    "to_day": 162018,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: pobreza e fome ('present') não aparece há 36 cenas narradas — quem a carrega: ninguém no estado; cânone char_kalman_iii «6º assento (Deus Norte), ocupante sugerido para K440–470: mestiço da Raça Demônio Imortal (neto do Rei Demônio Atophe), porta uma lâmina lendária de manipulação de gravidade; teatral, faminto por ser reconhecido como HERÓI de história.». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.poverty \"<motivo>\"): adia 5 cenas. Uma pergunta ao mundo, pelo oráculo com a chance do cânone: há em Ars a viúva que vende o anel do marido; o velho que o inverno leva? O oráculo diz se existe na cidade, não no cômodo da cena; quem existe age pela vontade dele, nunca cena pronta (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 280,
+  "clock_after": {
+    "absolute_day": 162018,
+    "minute": 145,
+    "label": "K450 Primavera 19, 02:25"
+  },
+  "assigned": {
+    "events": [
+      "E000463",
+      "E000464",
+      "E000465"
+    ],
+    "knowledge": [
+      "K1859",
+      "K1860",
+      "K1861",
+      "K1862",
+      "K1863",
+      "K1864"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0026"
+    ]
+  },
+  "applied_at": "2026-11-21T00:56:50+00:00",
+  "seal": "792eb70155462b0890af640cdb34401165c4e84f483c7c31b7c86c637ffac967"
+}

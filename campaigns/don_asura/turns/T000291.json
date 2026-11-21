@@ -1,0 +1,871 @@
+{
+  "turn": "T000291",
+  "session": "S0006",
+  "base_revision": 284,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 145
+  },
+  "player_input": "dormir os três dias do Festival e ver o que acontece: o despertar",
+  "intent": {
+    "type": "festival.despertar",
+    "actor": "pc_don",
+    "targets": [],
+    "summary": "O Don desperta do Festival da Colheita, Lorde Demônio Verdadeiro; a Voz anuncia ao mundo; o Raphael dá o Relatório e pergunta se liberta o Veldora; a Mila conta os três dias"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Despertar do Festival (rules/combat.json#outside_powers.festival): o corpo refeito, a regeneração, a mana x10, as resistências da obra (E35: anulação dos elementos e das anomalias, resistência espiritual e santa), a espada sobe um grau; a libertação do Veldora espera o Sim e o vaso do Don, como no E36",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "remove",
+      "file": "entities/characters/pc_don.json",
+      "path": "conditions[id=dormindo]",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "append",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits",
+      "value": {
+        "id": "lorde_demonio_verdadeiro",
+        "kind": "supreme",
+        "name": "Lorde Demônio Verdadeiro",
+        "source": "festival:E000462",
+        "effect": "o Don despertou no Festival da Colheita, no dia 22 da primavera de K450: o corpo se refez em três dias de sono e virou forma de vida espiritual. Regeneração Infinita: enquanto a alma está inteira, o golpe que o levaria a zero o refaz inteiro (não traz morto de volta). Réplica Reforçada: faz um corpo duplo dele, que outra alma pode habitar (o vaso que o Rimuru deu ao Veldora). A mana dele decuplicou",
+        "mechanics": {
+          "revives_at_zero": true,
+          "mana_factor": 10
+        },
+        "canon": "Tensei Shitara Slime Datta Ken: o despertar do Rimuru como Lorde Demônio Verdadeiro no Festival da Colheita (anime E35, 11:07–12:13: Regeneração Infinita, Réplica Reforçada; E36, 17:17: dez vezes a energia de antes; 20:29–20:45: o corpo duplo do Veldora); gm/festival_lorde.json, decisão do autor 13/11"
+      },
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "inc",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.max",
+      "value": 54000,
+      "reason": "trait:lorde_demonio_verdadeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "stats.mana.current",
+      "value": 60000,
+      "reason": "trait:lorde_demonio_verdadeiro"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "abilities.traits[id=grande_sabio].resisted",
+      "value": [
+        {
+          "type": "fogo",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "agua",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "terra",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "vento",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "veneno",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "doenca",
+          "stage": "anulacao",
+          "turn": "T000291"
+        },
+        {
+          "type": "controle",
+          "stage": "resistencia",
+          "turn": "T000291"
+        },
+        {
+          "type": "golpe_divino",
+          "stage": "resistencia",
+          "turn": "T000291"
+        }
+      ],
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_espada_longa_don].name",
+      "value": "Espada longa de aço de Ars, refeita no Festival",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "entities/characters/pc_don.json",
+      "path": "inventory.carried[id=item_espada_longa_don].effect",
+      "value": "subiu um grau no Festival da Colheita (dia 22): o aço escureceu de leve, o fio não cega e a lâmina segura a mana do Don sem rachar",
+      "reason": "festival:E000462"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_ars.renome",
+      "value": 100,
+      "reason": "a Voz do Mundo ao mundo inteiro: Lorde Demônio Verdadeiro (T000291)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_asura.renome",
+      "value": 100,
+      "reason": "a Voz do Mundo ao mundo inteiro: Lorde Demônio Verdadeiro (T000291)"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/fame.json",
+      "path": "regions.loc_continente_central.renome",
+      "value": 100,
+      "reason": "a Voz do Mundo ao mundo inteiro: Lorde Demônio Verdadeiro (T000291)"
+    }
+  ],
+  "knowledge_changes": [
+    {
+      "holder": "npc_anna",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_beatriz",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_bispo_anselm",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_bodo",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_cordelia_purplebull",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_darius_purplebull",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_edda",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_erik_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_flora",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_gerd",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_greta",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_gustav",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_hans",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_hilda",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_konrad",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_kurt",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lena_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lorde_bruno",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_lutz",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_marta",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_mira",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_nessa",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_nora",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_padre_otto",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_rainha_isolde",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_rei_aldric",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_roland_bluewolf",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_solange",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_tobi",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_ulf",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_valeria",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "npc_vivienne_redbat",
+      "item": {
+        "belief": "Na madrugada do dia 22 da primavera, a voz impessoal foi ouvida de novo por todos ao mesmo tempo: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+        "about": [
+          "pc_don"
+        ],
+        "source": "magic",
+        "confidence": "high",
+        "via": "a Voz do Mundo"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "No sono do Festival, a Habilidade Única Grande Sábio falhou milhares de vezes, sacrificou o Degenerado e evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria; a Gula evoluiu para Beelzebuth, o Senhor da Gula, com a Fome e o Impiedoso; o Raphael concluiu a análise da Prisão Infinita",
+        "about": [
+          "npc_grande_sabio",
+          "npc_veldora"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_grande_sabio"
+      }
+    },
+    {
+      "holder": "pc_don",
+      "item": {
+        "belief": "Nos três dias do sono só entraram no quarto a rainha e o rei; a rainha ficou uma hora calada na cabeceira; a Lena deixou as listas das casas; um cavaleiro do Lorde Roland trouxe uma carta; tudo está na gaveta da Mila; o rei veio toda noite à porta; o mundo inteiro ouviu a Voz duas vezes",
+        "about": [
+          "npc_rainha_isolde",
+          "npc_lena_bluewolf",
+          "npc_roland_bluewolf",
+          "npc_rei_aldric"
+        ],
+        "source": "told",
+        "confidence": "high",
+        "via": "npc_mila"
+      }
+    }
+  ],
+  "facts": [],
+  "rumors": [
+    {
+      "statement": "Na madrugada do dia 22, a Voz foi ouvida no mundo inteiro de novo: o herdeiro de Asura acordou Lorde Demônio Verdadeiro, e as criadas da ala dele dizem que a vela do quarto deitou quando ele abriu os olhos",
+      "origin": "loc_ars",
+      "about": [
+        "pc_don"
+      ],
+      "accurate": true,
+      "about_event": "@1",
+      "weight": "extraordinario"
+    },
+    {
+      "rumor": "R0002",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0003",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0004",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0005",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0006",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0007",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0008",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0014",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0020",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0021",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0022",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    },
+    {
+      "rumor": "R0023",
+      "fame_settled": "a Voz do Mundo levou o nome do herdeiro ao mundo inteiro duas vezes (E000466, T000291): o público já tinha ouvido mais que o rumor"
+    }
+  ],
+  "events": [
+    {
+      "type": "discovery",
+      "summary": "No despertar, por dentro do Don, a Voz anuncia só para ele que a reconstrução do corpo foi concluída e as anulações e resistências novas: fogo, água, terra, vento, veneno e doença anulados; resistência a controle e a golpe divino",
+      "witnesses": [
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "importance": 8,
+      "world_voice": {
+        "says": "A reconstrução do corpo do indivíduo foi concluída. Anulação de fogo, de água, de terra e de vento adquirida. Anulação de veneno e de doença adquirida. Resistência a controle adquirida. Resistência a golpe divino adquirida.",
+        "heard_by": [
+          "pc_don"
+        ]
+      }
+    },
+    {
+      "type": "discovery",
+      "summary": "Na madrugada do dia 22, no quarto da Ala do Herdeiro, o Don desperta do Festival da Colheita como Lorde Demônio Verdadeiro; a Voz do Mundo anuncia ao mundo inteiro que o Festival do indivíduo Don Aurel Asura está concluído e que ele evoluiu em Lorde Demônio Verdadeiro; a mana dele vaza e deita a chama da vela; a Ingrid, a Berta, a Dora, a Clara e a Mila veem ele acordar; a Mila conta os três dias",
+      "witnesses": [
+        "npc_mila",
+        "npc_berta",
+        "npc_ingrid",
+        "npc_clara",
+        "npc_dora",
+        "npc_grande_sabio"
+      ],
+      "actors": [
+        "pc_don"
+      ],
+      "location": "loc_ala_herdeiro",
+      "public_summary": "Na madrugada do dia 22 da primavera, a Voz do Mundo foi ouvida de novo no mundo inteiro: o Festival da Colheita do indivíduo Don Aurel Asura está concluído, e ele evoluiu em Lorde Demônio Verdadeiro",
+      "importance": 10,
+      "world_voice": {
+        "says": "O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.",
+        "heard_by": [
+          "pc_don",
+          "npc_mila",
+          "npc_berta",
+          "npc_ingrid",
+          "npc_clara",
+          "npc_dora",
+          "npc_anna",
+          "npc_beatriz",
+          "npc_bispo_anselm",
+          "npc_bodo",
+          "npc_cordelia_purplebull",
+          "npc_darius_purplebull",
+          "npc_edda",
+          "npc_erik_bluewolf",
+          "npc_flora",
+          "npc_gerd",
+          "npc_greta",
+          "npc_gustav",
+          "npc_hans",
+          "npc_hilda",
+          "npc_konrad",
+          "npc_kurt",
+          "npc_lena_bluewolf",
+          "npc_lorde_bruno",
+          "npc_lutz",
+          "npc_marta",
+          "npc_mira",
+          "npc_nessa",
+          "npc_nora",
+          "npc_padre_otto",
+          "npc_rainha_isolde",
+          "npc_rei_aldric",
+          "npc_roland_bluewolf",
+          "npc_solange",
+          "npc_tobi",
+          "npc_ulf",
+          "npc_valeria",
+          "npc_vivienne_redbat"
+        ]
+      },
+      "feat": true,
+      "feat_rank": "S",
+      "reward_of": "@1",
+      "reward": {
+        "category": "corpo",
+        "rank": "S",
+        "item": "lorde_demonio_verdadeiro",
+        "uso_hoje": "acorda com a mana decuplicada e a Réplica Reforçada à mão, para o vaso do Veldora"
+      }
+    }
+  ],
+  "memory": {
+    "episodic": "O Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou do Veldora; a Mila contou os três dias.",
+    "persistent": [
+      {
+        "kind": "consequence",
+        "text": "Don despertou Lorde Demônio Verdadeiro no dia 22 da primavera de K450; a Voz anunciou ao mundo inteiro o começo (dia 19) e o fim (dia 22) do Festival; mana 60.000; Raphael e Beelzebuth; a libertação do Veldora espera o Sim e o vaso do Don",
+        "importance": 10
+      }
+    ],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 5
+  },
+  "scene": {
+    "time_label": "madrugada do dia 22",
+    "situation": "Madrugada do dia 22, no quarto do herdeiro: o Don acordou Lorde Demônio Verdadeiro; a Voz anunciou ao mundo; o Raphael deu o Relatório e perguntou se liberta o Veldora num corpo duplo; a Mila contou os três dias; as cinco no quarto, a guarda da Coroa na porta; sinos de capela tocando fora de hora em Ars",
+    "last_image": "Um sino de capela toca fora de hora, e outro responde do outro lado de Ars."
+  },
+  "menu": {
+    "options": [
+      "Dizer Sim ao Raphael e libertar o Veldora agora, num corpo duplo feito pela Réplica Reforçada.",
+      "Perguntar ao Veldora, pelo selo, que corpo ele quer antes de abrir.",
+      "Descer às celas, ouvir o Ulf da boca dele e dar a sentença com a própria mão.",
+      "Abrir a carta do tio Roland e as listas da Lena antes de sair do quarto."
+    ],
+    "free": "5. Outra ação (descreva)",
+    "edge": 3
+  },
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "📍 Ala do Herdeiro · 🕰️ Dia 22 da primavera de K450, madrugada · 📅 As respostas das filiais à carta do Gerd chegam a Ars (dia 27, manhã)\n\nA terceira vela da Clara está no fim. A cera escorreu pelo pires e endureceu na mesinha, ao lado da tigela de caldo que a Dora trocou pela nona vez. A janela ainda está escura. No corredor, a guarda da Coroa troca de turno com dois toques de lança no chão.\n\nPor dentro, antes de os olhos abrirem, a Voz fala uma última vez só para o Don.\n\n**A reconstrução do corpo do indivíduo foi concluída. Anulação de fogo, de água, de terra e de vento adquirida. Anulação de veneno e de doença adquirida. Resistência a controle adquirida. Resistência a golpe divino adquirida.**\n\nE logo depois, de novo, de toda parte e de lugar nenhum. Desta vez para o mundo inteiro, ao mesmo tempo, como três dias antes.\n\n**O Festival da Colheita do indivíduo Don Aurel Asura está concluído. O indivíduo Don Aurel Asura evoluiu em Lorde Demônio Verdadeiro.**\n\nO Don abre os olhos.\n\nO corpo não pesa. É a primeira coisa: não pesa nada, como se a carne tivesse virado outra coisa e só lembrasse o formato de antes. A segunda é a mana. Não cabe mais no corpo do jeito que cabia: está por toda parte dentro dele, funda e calma, e a pressão vaza sozinha antes de ele pensar em conter. A chama da vela deita para o lado. A água da jarra treme em círculos. Os vidros da janela zunem baixinho.\n\n💧 mana máxima 6.000 → 60.000\n\n🧠 Raphael: Informe: o Festival da Colheita foi concluído com sucesso.\n\nA voz é a mesma de sempre, clara e sem pressa. Mas sai inteira, com fôlego, como quem estava esperando o dono acordar para conversar.\n\n🧠 Raphael: Relatório, senhor.\nPrimeiro: a Habilidade Única Grande Sábio evoluiu para a Habilidade Suprema Raphael, o Senhor da Sabedoria. O Degenerado foi o preço; Fundir e Separar ficaram comigo.\nSegundo: a Gula evoluiu para Beelzebuth, o Senhor da Gula, com a Fome e o Impiedoso dentro.\nTerceiro: o corpo é agora forma de vida espiritual. Regeneração Infinita e Réplica Reforçada adquiridas.\nQuarto: a mana decuplicou.\nQuinto: a análise da Prisão Infinita está concluída.\n\nO Raphael faz uma pausa curta, que o Grande Sábio nunca fazia.\n\n🧠 Raphael: Pergunta: libertar o indivíduo Veldora? Sim / Não. Sugestão: a Réplica Reforçada pode fazer um corpo duplo do senhor para ele habitar.\n\nNo fundo do Estômago, uma risada grossa sacode o escuro.\n\n— Kuhahahaha! Acordou! Finalmente! O selo está lido! Lido inteiro! Eu, o grande Veldora, estou pronto!\n\nNo quarto, a Ingrid é a primeira a sentir. Está deitada por cima da coberta, encostada nele, com a mão no peito dele desde a segunda noite, e sente o peito subir de outro jeito. Levanta o rosto de uma vez, o cabelo castanho-avermelhado todo desfeito, e os olhos castanho-mel ficam nele, pesados de sono e de outra coisa.\n\n— Acordou — diz ela, baixinho, e o riso no fim da frase sai quebrado.\n\nA Berta já está de pé na cabeceira. Não diz Alteza. Não diz nada. A mão dela vai sozinha ao botão da gola, que ficou aberto os três dias, e fica ali.\n\nA Dora agarra a tigela da mesinha com as duas mãos.\n\n— Ele acordou! Meu menino bonito acordou! Esse caldo está frio, eu esquento, eu esquento agora!\n\nA Clara não se mexe. Fica dentro da luz da vela que acabou de deitar, com o xale caído no cotovelo, e os olhos enormes dela não piscam.\n\nA Mila levanta do chão encostado na porta trancada, com o molho de chaves na mão e três dias de olheira no rosto, e vem até a cama. Fala baixo e claro, como fala com ele, e conta tudo de uma vez, porque é o serviço dela:\n\n— Três dias, Alteza. Ninguém entrou além da rainha e do rei. A rainha veio no primeiro dia e ficou uma hora aqui, sem falar. A Lady Lena deixou as listas das casas. No segundo dia chegou um cavaleiro do Lorde Roland com uma carta para o senhor. Está tudo na minha gaveta. O rei veio toda noite até a porta e foi embora. — Ela para, e a voz desce meio tom. — E o mundo inteiro ouviu a Voz. Duas vezes, agora.\n\nLá fora, longe, um sino de capela começa a tocar fora de hora, puxado por alguém que também ouviu, e outro responde do outro lado de Ars.\n\n1. Dizer Sim ao Raphael e libertar o Veldora agora, num corpo duplo feito pela Réplica Reforçada.\n2. Perguntar ao Veldora, pelo selo, que corpo ele quer antes de abrir.\n3. Descer às celas, ouvir o Ulf da boca dele e dar a sentença com a própria mão.\n4. Abrir a carta do tio Roland e as listas da Lena antes de sair do quarto.\n5. Outra ação (descreva)",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "🌑 Mundo limpo: desejo com preço ('present') não aparece há 26 cenas narradas — quem a carrega: Dora (npc_dora) «…al e direta; alimenta o Don como quem alimenta um amante; o quer na cozinha depois que todos vão…»; Solange (npc_solange) «… sotaque do sul; ri com a garganta · Começou como cortesã aos dezessete e aos vinte e oito compro…»; fato F0016 «…Algum amante já levou Beatriz Whitestag ao orgasmo.…». O tema entra como quadro de fundo (uma frase do que se vê, sem gancho) ou pela vontade de quem o carrega; nunca por cena solta, nem o que tratado ou decisão aplicada já resolveu; se não cabe aqui, diga por quê (set theme_skip.desire_price \"<motivo>\"): adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)",
+      "🌶️ ecchi de situação: 10 cenas narradas sem exposicao nem nudez nas content_flags. Sai do que a cena já tem (por exemplo, a água: a jarra, o balde, a chuva ou o rio que deixa a blusa de linho transparente (o modelo: a Frida no banho do Dante)): acontece com os NPCs adultos, e o PC reage do jeito dele; com a flag, que roda a trava de idade de quem se expõe. Rubor, decote e retrato não contam; nunca cena solta, NPC posta ali para se expor nem opção no menu; se não cabe, set theme_skip.ecchi \"<motivo>\" adia 5 cenas (policies/content.md §2; rules/narration.json#clean_world)"
+    ],
+    "events": []
+  },
+  "revision_after": 285,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 150,
+    "label": "K450 Primavera 22, 02:30"
+  },
+  "assigned": {
+    "events": [
+      "E000478",
+      "E000479"
+    ],
+    "knowledge": [
+      "K1928",
+      "K1929",
+      "K1930",
+      "K1931",
+      "K1932",
+      "K1933",
+      "K1934",
+      "K1935",
+      "K1936",
+      "K1937",
+      "K1938",
+      "K1939",
+      "K1940",
+      "K1941",
+      "K1942",
+      "K1943",
+      "K1944",
+      "K1945",
+      "K1946",
+      "K1947",
+      "K1948",
+      "K1949",
+      "K1950",
+      "K1951",
+      "K1952",
+      "K1953",
+      "K1954",
+      "K1955",
+      "K1956",
+      "K1957",
+      "K1958",
+      "K1959",
+      "K1960",
+      "K1961",
+      "K1962",
+      "K1963",
+      "K1964",
+      "K1965",
+      "K1966",
+      "K1967",
+      "K1968",
+      "K1969",
+      "K1970",
+      "K1971",
+      "K1972",
+      "K1973",
+      "K1974",
+      "K1975",
+      "K1976",
+      "K1977",
+      "K1978",
+      "K1979",
+      "K1980",
+      "K1981",
+      "K1982",
+      "K1983",
+      "K1984",
+      "K1985",
+      "K1986",
+      "K1987",
+      "K1988",
+      "K1989",
+      "K1990",
+      "K1991",
+      "K1992",
+      "K1993",
+      "K1994",
+      "K1995",
+      "K1996",
+      "K1997",
+      "K1998",
+      "K1999",
+      "K2000",
+      "K2001",
+      "K2002",
+      "K2003",
+      "K2004",
+      "K2005",
+      "K2006",
+      "K2007",
+      "K2008",
+      "K2009"
+    ],
+    "facts": [],
+    "rumors": [
+      "R0024"
+    ],
+    "memory": [
+      "M0027"
+    ]
+  },
+  "applied_at": "2026-11-21T01:52:39+00:00",
+  "seal": "a55abbd90aadfed91691e081a8203ee127a5d57e3195468d44fe5549fab38979"
+}

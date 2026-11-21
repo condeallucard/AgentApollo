@@ -19,25 +19,23 @@
     "escrever outra vez ao Lorde Conrad hoje, com o decreto do rei dentro",
     "a resposta do Lorde Conrad"
   ],
-  "mood": "o Gustav fora da coroa sem guerra; falta o Conrad",
+  "mood": "viu o filho dormir o Festival; cala o que ouviu",
   "trajectory": {
     "procura": "o filho: a conversa a sós na ala da rainha, a lista dos votos e o plano para a coroação",
     "evita": "brigar com a Cassandra em público",
     "oferece": "os votos das casas vassalas, as espadas do Roland, Erik e Lena ao lado dele"
   },
   "next_initiative": {
-    "day": 162017
+    "day": 162023
   },
   "static_decisions": 0,
-  "wants_checked": 162015,
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000257",
-    "decision": "Ouve o decreto, diz que agora o Conrad decide se a casa dele vive, e que escreve a ele outra vez hoje com o decreto dentro",
-    "uses_knowledge": [
-      "K1575"
-    ]
+    "turn": "T000289",
+    "decision": "Vem ao quarto no primeiro dia e fica uma hora na cabeceira do filho, calada sobre a Voz",
+    "uses_knowledge": []
   },
-  "last_appearance_turn": "T000261",
+  "last_appearance_turn": "T000289",
   "review": {
     "why": "fica: o filho sem rival ao trono; espera a lista da Lena e a resposta do Conrad",
     "day": 162016,

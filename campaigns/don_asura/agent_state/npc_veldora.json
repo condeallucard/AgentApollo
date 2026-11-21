@@ -18,24 +18,24 @@
   "intentions": [
     "ver os animes enquanto o irmão espera; voltar à Potência quando ele se mexer"
   ],
-  "mood": "distraído na tela, mas sem esquecer o selo",
-  "wants_checked": 162016,
+  "mood": "o selo lido inteiro; quer sair e falar com o irmão",
+  "wants_checked": 162021,
   "last_decision": {
-    "turn": "T000264",
-    "decision": "Passa a tarde vendo animes no Estômago e comentando; lembra o irmão que não espera para sempre",
+    "turn": "T000289",
+    "decision": "Puxa conversa com o Raphael dentro do selo e ri quando ele nega",
     "uses_knowledge": [
-      "K1742"
+      "K1789"
     ]
   },
   "static_decisions": 0,
-  "last_appearance_turn": "T000282",
+  "last_appearance_turn": "T000289",
   "trajectory": {
     "procura": "o Don: conversa, as histórias dele e um nome dividido com ele, como irmão de juramento",
     "evita": "ser temido ou deixado falando sozinho de novo",
     "oferece": "a amizade inteira de um Dragão Verdadeiro, a análise do selo por dentro e, liberto, a força da tempestade"
   },
   "next_initiative": {
-    "day": 162019
+    "day": 162025
   },
   "reflections": [
     {
@@ -47,8 +47,8 @@
     }
   ],
   "review": {
-    "why": "fica: selado e quieto dentro do Don, viu o que o Don viu",
-    "day": 162018,
-    "turn": "T000281"
+    "why": "muda: o selo foi lido inteiro; quer sair assim que o Don disser sim",
+    "day": 162021,
+    "turn": "T000290"
   }
 }

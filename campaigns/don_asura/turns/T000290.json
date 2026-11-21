@@ -1,0 +1,160 @@
+{
+  "turn": "T000290",
+  "session": "S0006",
+  "base_revision": 283,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162021,
+    "minute": 145
+  },
+  "player_input": "pente fino da virada do dia 22",
+  "intent": {
+    "type": "world.revisao",
+    "actor": "",
+    "targets": [],
+    "summary": ""
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_berta.json",
+      "path": "review.why",
+      "value": "fica: três dias na cabeceira; quer ser mandada por ele quando acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_clara.json",
+      "path": "review.why",
+      "value": "fica: a vela do lado do rosto dele; quer o olhar dele quando acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_dora.json",
+      "path": "review.why",
+      "value": "fica: o caldo pronto; quer dar de comer ao menino bonito quando ele acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_ingrid.json",
+      "path": "review.why",
+      "value": "fica: dormiu encostada nele; quer ser ela a decidir quando ele acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_mila.json",
+      "path": "review.why",
+      "value": "fica: guardou a porta e as chaves os três dias; conta tudo a ele quando acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_grande_sabio.json",
+      "path": "review.why",
+      "value": "muda: agora é Raphael; a análise da Prisão Infinita acabou; o Relatório espera o Don acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_veldora.json",
+      "path": "review.why",
+      "value": "muda: o selo foi lido inteiro; quer sair assim que o Don disser sim",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_rei_aldric.json",
+      "path": "review.why",
+      "value": "fica: protegeu o sono do filho; guarda o Ulf e o ouro para a sentença quando o herdeiro acordar",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "agent_state/npc_bispo_anselm.json",
+      "path": "review.why",
+      "value": "muda: a Voz disse Lorde Demônio ao mundo; ele proibiu o sermão até ouvir o herdeiro acordado",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_igreja_milis_ars].clock.review.why",
+      "value": "fica o fim: a Voz disse Lorde Demônio e o segundo cavaleiro foi ao Templo; o inquisidor vem mais rápido",
+      "reason": "pente fino"
+    },
+    {
+      "by": "gm",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers[id=fac_casa_redbat].clock.review.why",
+      "value": "fica o fim novo: sem mão de fora e sem ouro, a casa fica com o Conrad",
+      "reason": "pente fino"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": null,
+  "mentions": [],
+  "content_flags": [],
+  "narrative": "",
+  "world_tick": {
+    "from_day": 162021,
+    "to_day": 162021,
+    "report": [],
+    "pending": [
+      "Iniciativa vencida: npc_gerd age fora de cena — lance: avança o próprio plano: Que o único Rank S pegue os pedidos pela filial de Ars, e que a filial não tenha de escolher entre o Don e a neutralidade (motivo: G1); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: nada visível: o plano anda sem rastro que chegue ao PC agora; cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_nora age fora de cena — lance: nada visível: o plano anda sem rastro que chegue ao PC agora — se contraria o que ele quer, o próximo: avança o próprio plano: O Don no banho com ela de novo, e desta vez quem chama é ela (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado (depois: contato, descoberta, procura_pc); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativa vencida: npc_padre_otto age fora de cena — lance: avança o próprio plano: Não perder o altar do Portão Velho (motivo: G2); só o incerto no mundo (estrada, gente de fora, prazo) é check com a ficha dele, e a falha é revés; o que ele decide e o que sabe de si (a própria gente, a bolsa) é do papel NPC, sem dado — se contraria o que ele quer, o próximo: mexe com Gustav (npc_gustav), ligado por relação: aliança, pedido, atrito ou recrutamento, pelo que ele quer (motivo: npc_gustav) (depois: descoberta, dramatica, nada); cite o motivo (--motive ou --uses) e deixe o vetor que leva a notícia ao PC (skill rpg-npc-act)",
+      "Iniciativas fora de cena que esperam o próximo tick (seguem vencidas, sem gravar nada): 25"
+    ],
+    "events": []
+  },
+  "revision_after": 284,
+  "clock_after": {
+    "absolute_day": 162021,
+    "minute": 145,
+    "label": "K450 Primavera 22, 02:25"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-21T01:51:49+00:00",
+  "seal": "d52feb447f07d815153fec945d087edc6f201423fe4b2fadb3735a81900fd320"
+}
