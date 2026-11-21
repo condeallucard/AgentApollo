@@ -93,6 +93,29 @@ class TickTest(SandboxCase):
         self.assertNotIn(f"({sid}) — o evento", memory.recap_text(recap))
         self.assertFalse(validate_campaign(self.reopen()).errors)
 
+    def test_quest_deadline_follows_the_choice_after_resume(self):
+        """SM §38: aceitar a quest (status ou accepted_by) muda o que o prazo cobra, no tick e na retomada."""
+        from engine import memory
+
+        def resumed():
+            return memory.recap_text(memory.recap(self.reopen()))
+
+        Q = "quests/quest_ratos.json"
+        ignored, failed = "outro aventureiro aceita", "o celeiro perde a safra"
+        self.assertNotIn(ignored, resumed())
+        self.assertIn(ignored, " ".join(self.advance(6)["world_tick"]["pending"]))
+        self.assertIn(ignored, resumed())
+        self.play(state_changes=[op("rules", "set", Q, "accepted_by", PC)])  # o Mestre grava quem aceitou e deixa "open"
+        for prompt in (" ".join(self.advance(1)["world_tick"]["pending"]), resumed()):
+            self.assertIn(failed, prompt)
+            self.assertNotIn(ignored, prompt)
+        self.play(state_changes=[op("rules", "set", Q, "accepted_by", None), op("rules", "set", Q, "status", "accepted"),
+                                 op("rules", "set", Q, "on_fail", "")])
+        self.assertIn("prazo vencido", resumed())
+        self.assertNotIn(ignored, resumed())
+        self.play(state_changes=[op("rules", "set", Q, "status", "failed")])
+        self.assertNotIn("prazo vencido", resumed())
+
     def test_faction_clock_completion_leaves_due_consequence(self):
         """AM-20261111-02: relógio de facção cheio também cria consequência persistente, com ref composta."""
         self.advance(20)

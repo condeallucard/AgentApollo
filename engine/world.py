@@ -1155,6 +1155,15 @@ def _advance(clk: dict, end_abs: int) -> list[int]:
     return steps
 
 
+def quest_deadline(quest: dict, day: int) -> str | None:
+    """Prazo vencido de quest aberta: aceita (status ou accepted_by, que o Mestre grava deixando "open") cobra on_fail."""
+    deadline = quest.get("deadline_day")
+    if deadline is None or int(deadline) > day or quest.get("status") not in ("open", "accepted"):
+        return None
+    accepted = quest.get("status") == "accepted" or bool(quest.get("accepted_by"))
+    return quest.get("on_fail" if accepted else "on_ignore") or "decidir a consequência pelo estado da quest"
+
+
 def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> dict:
     """Prepara (stage) as mudanças do tick e devolve eventos, conhecimento e relatório."""
     events: list[dict] = []
@@ -1277,8 +1286,8 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
     pending += monopoly_reaction_due(c)
     pending += attraction_reaction_due(c)
     for qid, q in c.quests().items():
-        if q.get("deadline_day") is not None and int(q["deadline_day"]) <= end_abs and q.get("status") in ("open", "accepted"):
-            pending.append(f"Prazo vencido: quest {qid} ({q.get('on_ignore') or q.get('on_fail')})")
+        if consequence := quest_deadline(q, end_abs):
+            pending.append(f"Prazo vencido: quest {qid} ({consequence})")
     for cond in c.load("world/state.json", {"conditions": []}).get("conditions", []):
         if cond.get("until_day") is not None and int(cond["until_day"]) <= end_abs and not cond.get("expired"):
             pending.append(f"Condição terminou: {cond.get('id')} — marcar expired (papel World)")

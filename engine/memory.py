@@ -18,7 +18,7 @@ from .festival import door_line
 from .genealogy import tree_line
 from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
 from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
-                    theme_holders, wants_review)
+                    quest_deadline, theme_holders, wants_review)
 from .errors import EngineError
 from .jsonio import write_atomic
 from .paths import campaigns_dir, repo_root, resolve_campaign
@@ -530,6 +530,7 @@ def recap(c: Campaign) -> dict:
         "open_memory": [dict(m, superseded=superseded(items, m)) for m in persistent[:6]],
         "threads": threads,
         "quests": quests,
+        "quest_deadlines": {q.get("id"): why for q in quests if (why := quest_deadline(q, c.today()))},
         "npc_initiative_due": due,
         "npc_initiative_in_scene": [npc for npc, in_scene in due_pairs if in_scene],
         "npc_initiative_waiting": waiting,
@@ -629,7 +630,10 @@ def recap_text(data: dict) -> str:
         else:
             lines.append(f"📅 Vencido, à espera da cena: {s.get('description')} ({s.get('id')}) — quem a joga leva --fulfills {s.get('id')}")
     if data["quests"]:
-        lines.append("📋 Quests: " + "; ".join(f"{q['title']} ({q['status']})" for q in data["quests"]))
+        late = data.get("quest_deadlines", {})
+        lines.append("📋 Quests: " + "; ".join(
+            f"{q['title']} ({q['status']})" + (f" — prazo vencido: {late[q.get('id')]}" if q.get("id") in late else "")
+            for q in data["quests"]))
     if data["npc_initiative_due"]:
         lines.append("🎬 Iniciativa vencida: " + ", ".join(
             n + (" (em cena)" if n in data["npc_initiative_in_scene"] else "") for n in data["npc_initiative_due"]))
