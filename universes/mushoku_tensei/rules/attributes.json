@@ -5,7 +5,7 @@
     "AGI": {"name": "Agilidade", "governs": "velocidade, esquiva, iniciativa"},
     "VIT": {"name": "Vitalidade", "governs": "PV, resistência, recuperação, testes de morte"},
     "INT": {"name": "Inteligência", "governs": "teoria, aprendizado, análise, dano mágico (rules/ranks.json#spell_damage.plus)"},
-    "CON": {"name": "Controle", "governs": "manipulação fina de mana (acerto e concentração do feitiço), precisão corporal refinada, percepção, vontade (o papel da Sabedoria do D&D; a vontade saiu do CAR por decisão do autor de 2026-11-22)"},
+    "CON": {"name": "Controle", "label": "CON (Controle)", "label_note": "rpg_adaptation, decisão do autor de 2026-11-22: a sigla bate com a Constituição do D&D; a linha 🎲 diz o nome por extenso, e CTL é atalho de entrada (checks.json#check.attribute_aliases)", "governs": "manipulação fina de mana (acerto e concentração do feitiço), precisão corporal refinada, percepção, vontade (o papel da Sabedoria do D&D; a vontade saiu do CAR por decisão do autor de 2026-11-22)"},
     "CAR": {"name": "Carisma", "governs": "presença e aparência (a beleza se compra aqui, SM §5-A d), negociação, liderança"}
   },
   "modifier": {"base": 10, "divisor": 2, "rounding": "floor", "formula": "floor((valor - 10) / 2)"},

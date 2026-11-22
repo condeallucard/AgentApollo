@@ -205,6 +205,14 @@ class CheckProvenanceTest(SandboxCase):
         self.assertEqual(checks.run_check(self.c, PC, "VONT", "12", rng=scripted(10))["roll"]["attribute"], "CON")
         self.assertEqual(self.c.universe.rules("checks")["skills"]["persuasao"]["attribute"], "CAR")
 
+    def test_control_reads_in_full_on_the_dice_line(self):
+        """Decisão do autor de 2026-11-22: a sigla CON bate com a Constituição do D&D; a linha 🎲 diz «CON (Controle)»
+        (rules/attributes.json#attributes.CON.label) e CTL é atalho de entrada. As outras siglas seguem curtas."""
+        res = checks.run_check(self.c, PC, "CTL", "12", rng=scripted(10))
+        self.assertEqual(res["roll"]["attribute"], "CON")
+        self.assertTrue(res["line"].startswith("🎲 CON (Controle) 1d20"), res["line"])
+        self.assertTrue(checks.run_check(self.c, PC, "INT", "12", rng=scripted(10))["line"].startswith("🎲 INT 1d20"))
+
     def test_scale_gives_advantage_against_lower_rank(self):
         # Ana: agua intermediário; Bruno: maior rank = fogo iniciante → diferença 1 → vantagem
         res = checks.run_check(self.c, PC, "INT", "passive:npc_bruno:INT", rank_of="agua", vs="npc_bruno", rng=scripted(4, 15))

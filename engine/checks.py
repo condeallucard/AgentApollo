@@ -432,11 +432,12 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         record["vs"] = vs
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
+    label = (u.rules("attributes")["attributes"].get(attr) or {}).get("label", attr)  # CON (Controle): a sigla não é a Constituição
     if scale == "auto_success":
         mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"]})
-        line = f"🎲 {attr}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {mband['name']} ({gap} {why})"
+        line = f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {mband['name']} ({gap} {why})"
     else:
         if scale == "advantage":
             mode = _with_adv(mode)
@@ -457,7 +458,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                        "total": res["total"], "margin": margin, "degree": degree, "source": source})
         dice_txt = f"[{', '.join(map(str, res['dice']))}]" + (f"→{res['kept']}" if mode != "normal" else "")
         adv = MODE_PT.get(mode, "")
-        line = f"🎲 {attr} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
+        line = f"🎲 {label} {expr}{adv} = {dice_txt}{total_mod:+d} = {res['total']} vs CD {dc} → {DEGREE_PT[degree]} (margem {margin:+d})"
         mband = R.margin_band(u, margin) if margin >= 0 else None
         if mband:
             record["band"] = mband["name"]
