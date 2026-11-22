@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Levas 197 (30e97692: DEV-20261122-01/02/03 portados da pasta DEV) e 198 (aac5f2ce + c1fe3d80: sai o consentimento como regra, CONSENT_REQUIRED/IMPOSSIBLE, MARRIAGE_CONSENT, aceite do nome e o 'não é não'; ROMANCE_UNBACKED para romance na cena íntima sem aresta romance) no main, com push; a mesma 198 aplicada sem commit no MUSHOKU TENSEI - DEV. Em aberto com o autor: §1.5 (violência sexual fora de cena) fica ou sai; o 'se entrega' do Predador ficou de propósito. Apagar à mão .claude/worktrees/leva197 e leva198 (OneDrive travou). Ler dev/achados_feitos.md (topo).
-- **Escrito em:** 2026-11-22 06:49 UTC
+- **Próximo passo:** Leva 199 (c6d76463) no main, com push: GIFT_VOICE_LEAK, a voz que só o dono ouve (profile.visible_to) não vira saber de quem estava perto; o selado dentro de quem ouve ouve junto (cânone de Tensura, decisão do autor 22/11). Portada sem commit no MUSHOKU TENSEI - DEV (Etapa 2A suspende commit e push lá). OOC da mesa don_asura em dev/ooc-pendente.md (retirar a fala do Raphael do saber do Erik, Konrad, Berta, as cinco do T000285; conferir rei, Vivienne, Kurt). Em aberto com o autor: §1.5 (violência sexual fora de cena). Apagar à mão .claude/worktrees/leva197 e leva198.
+- **Escrito em:** 2026-11-22 07:25 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

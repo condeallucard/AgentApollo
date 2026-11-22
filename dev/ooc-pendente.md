@@ -1,0 +1,5 @@
+OOC: leva 199 do Dev (a voz do Raphael e o Veldora). Recusa nova: um evento cujo summary cite o Raphael (ou Grande Sábio, Sábio) com testemunha que não é o Don recusa no apply (GIFT_VOICE_LEAK). Grave o "--public" só com o que os outros viram e ouviram. Regra em rules/origins.json#patron.gift.voice.heard. O autor decidiu pelo cânone de Tensura:
+- No Estômago, o Veldora conversava com o Raphael. O T000289 vale como está.
+- Liberto, o Veldora fala com o Raphael só pelo laço da alma com o Don, gravado num know. Ele não ouve a voz por estar perto.
+- A mudança que o Raphael nega por piada ("é impressão sua") é dele com o Don. O Manas só existe quando o Don der o nome, e aí o Veldora fica sabendo.
+O que fazer na mesa: um turno meta sem narrativa e com menu null que retire do saber as crenças que trazem a fala do Raphael: do Erik (T000197), do Konrad (T000229), da Berta (T000245) e da Mila, Berta, Ingrid, Clara e Dora (T000285). Confira também o rei, a Vivienne e o Kurt: o saber deles cita o Sábio. Troque cada uma pelo que a pessoa viu, ou só retire. As crenças do Veldora do tempo do selo ficam. Depois sirva o menu em aberto do T000296 igual.
