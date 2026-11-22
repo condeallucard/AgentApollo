@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 204 (bf320f9a; DEV 3a0130f), com push. 203: sucesso sem dado por faixas é escala, não margem (a 🎲 diz a faixa de quem age, turn add feito r<n> obrigatório e literal na narração, CASUAL_FEAT_MISSING/UNNARRATED; stats.casual_feats_band e aviso CASUAL_FEATS_STALE: 8 na don, 13 na dante, o Mestre reescreve as imagens). 204: achado DEV-20261122-06 («está a mulher» no LANGUAGE). Aberto no DEV: DEV-20261122-07 (PC_SPEECH_INDIRECT com --option e parêntese, giraud T000027), ainda sem fix. OOC da don_asura segue em dev/ooc-pendente.md. Em aberto com o autor: §1.5 (violência sexual fora de cena).
-- **Escrito em:** 2026-11-22 22:41 UTC
+- **Próximo passo:** Leva 205 (4c10ed73; DEV 9a6ddca), com push: achado DEV-20261122-07 (o nome do próprio PC não é vocativo no PC_SPEECH_INDIRECT). Levas 201–205 de 22/11: mod(INT) no dano do feitiço; Vontade no CON; «CON (Controle)» na 🎲 e atalho CTL; escala por faixas não é margem (turn add feito r<n> obrigatório, CASUAL_FEAT_MISSING/UNNARRATED; stats.casual_feats_band e aviso CASUAL_FEATS_STALE: 8 na don, 13 na dante, o Mestre reescreve as imagens); «está a mulher» no LANGUAGE (DEV-06). Sem achado aberto do DEV. OOC da don_asura segue em dev/ooc-pendente.md. Em aberto com o autor: §1.5 (violência sexual fora de cena).
+- **Escrito em:** 2026-11-22 23:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
