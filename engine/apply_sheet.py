@@ -57,6 +57,8 @@ def _check_asleep(c: Campaign, turn: dict, rep: Report, originals: dict) -> None
     def asleep(doc):
         return next((x for x in (doc or {}).get("conditions") or [] if isinstance(x, dict) and x.get("id") == "dormindo"), None)
 
+    if (turn.get("intent") or {}).get("type", "").startswith("meta.retcon"):  # o retcon corrige o passado, não age agora
+        return  # (don_asura T000287: ampliar o alcance da Voz do Festival pedia set intent.actor "" com o Don dormindo)
     acting = [d.get("npc") for d in turn.get("npc_decisions") or []]
     acting += [w for e in turn.get("events") or [] for w in (e.get("actors") or []) + (e.get("witnesses") or [])]
     seeing = {w for e in turn.get("events") or [] for w in e.get("witnesses") or [] if w not in (e.get("actors") or [])}
@@ -199,9 +201,20 @@ def _check_blessing_stage(c: Campaign, turn: dict, rep: Report, originals: dict)
                 continue
             rise = t["stage"] - int(old[t["id"]] or 1)
             fest = int(woke and int(old[t["id"]] or 1) <= int(snap["stages"].get(t["id"]) or 1))
+            if _named_into(c, turn, rel, before, t):  # a evolução at: nome declara o estágio dela (festival._on_name)
+                continue
             if rise > grants.count(t["id"]) + fest:
                 rep.error("BLESSING_STAGE", f"{rel}: {t['id']} sobe {rise} estágio(s) com {grants.count(t['id'])} recompensa(s) "
                                             f"'bencao_melhoria' com item '{t['id']}' (rules/rewards.json#categories.bencao_melhoria)")
+
+
+def _named_into(c: Campaign, turn: dict, rel: str, before: dict, t: dict) -> bool:
+    """O traço chegou ao estágio que a evolução at: nome declara, no turno em que o dono lhe deu o nome."""
+    was = next((x for x in (before.get("abilities") or {}).get("traits") or [] if isinstance(x, dict) and x.get("id") == t.get("id")), {})
+    ev = R.trait_mechanics(c.universe, was).get("evolves")
+    return isinstance(ev, dict) and ev.get("at") == "nome" and ev.get("stage") == t.get("stage") and any(
+        o.get("file") == rel and str(o.get("path")) == f"abilities.traits[id={t.get('id')}].name" and str(o.get("reason") or "").startswith("nome:")
+        for o in turn.get("state_changes") or [])
 
 
 def _check_world_voice(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:

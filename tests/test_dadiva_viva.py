@@ -55,6 +55,11 @@ class GiftTest(GiftBase):
     def test_factual_no_passes(self):
         self.play(**self.said([{"basis": "resposta", "what": "ela não está na sala"}]))
 
+    def test_joke_no_passes(self):
+        """E36 03:54, 04:22, 18:46: o Raphael nega três vezes que fala mais fluente («é impressão sua»): a negativa é piada
+        dele, não recusa da dádiva (rules/origins.json#patron.gift.refused, basis brincadeira; achado don_asura T000292)."""
+        self.play(**self.said([{"basis": "brincadeira", "what": "nega que fala mais que antes"}]))
+
     def test_it_knows_what_the_pc_knows(self):
         self.play(intent={"type": "social.talk"}, knowledge_changes=[{"holder": PC, "item": {"belief": "Bruno é o irmão", "about": [PC], "source": "deduced"}}])
         c = self.reopen()
@@ -291,6 +296,37 @@ class SageStageTest(GiftBase):
             self.assertNotIn("SAGE_ADDRESS", self.warns(other), other)
         self.stage(name="Grande Sábio", mechanics={"evolves": {"into": "Raphael", "at": "festival", "near": True}})
         self.assertNotIn("SAGE_ADDRESS", self.warns(sir))  # perto da evolução, o tratamento entra aos poucos
+
+    def test_the_evolution_carries_the_name(self):
+        """Achado don_asura T000286–T000292: o Grande Sábio virou Raphael no traço, e a ficha dele, o config.patron e o recap
+        ficaram com o Grande Sábio. O config segue o traço sozinho; a ficha com o nome de outro estágio recusa
+        (PATRON_NAME_STALE), e o nome próprio da mesa, sem estágio, passa."""
+        npc = "entities/characters/npc_patrono.json"
+        self.play(intent={"type": "meta.config"}, config={"patron": {"name": "Grande Sábio"}},
+                  state_changes=[op("rules", "set", npc, "profile.name", "Grande Sábio")])
+        rename = op("rules", "set", PCF, "abilities.traits[id=dom].name", "Raphael, o Senhor da Sabedoria", reason="festival:E")
+        self.assert_refused("PATRON_NAME_STALE", intent={"type": "meta.config"}, state_changes=[rename])
+        self.play(intent={"type": "meta.config"}, state_changes=[rename, op("rules", "set", npc, "profile.name", "Raphael")])
+        self.assertEqual(self.reopen().meta["config"]["patron"]["name"], "Raphael")
+
+    def test_manas_comes_when_the_owner_names_it(self):
+        """LN 15, cap. 2: o Rimuru nomeia o Raphael e nasce o Manas Ciel. O Festival da don_asura deixou evolves null e o Manas
+        sumiu do cartão (autor, 21/11). at: nome: o cartão mostra a espera, e a evolução vem só no turno do nome (EVOLVE_ON_NAME)."""
+        self.stage(name="Raphael, o Senhor da Sabedoria", mechanics={"gift_limits": {"criar": "criar do nada: no Manas"},
+                                                                     "evolves": {"into": "Manas", "at": "nome", "stage": 3, "drops_limits": ["criar"]}})
+        c = self.reopen()
+        self.assertIn("evolui em Manas (quando o dono lhe der um nome)", R.gift_ruler(c.universe, c.meta["config"]["patron"], c.character(PC)))
+        t = "abilities.traits[id=dom]"
+        name = op("rules", "set", PCF, f"{t}.name", "Ciel", reason=f"nome:{PC}")
+        rest = [op("rules", "set", PCF, f"{t}.aliases", ["Manas", "Raphael"], reason="evolucao:nome"),
+                op("rules", "set", PCF, f"{t}.stage", 3, reason="evolucao:nome"),
+                op("rules", "set", PCF, f"{t}.mechanics", {}, reason="evolucao:nome")]
+        self.assert_refused("EVOLVE_ON_NAME", intent={"type": "meta.config"}, state_changes=[name])
+        self.assert_refused("EVOLVE_ON_NAME", intent={"type": "meta.config"},
+                            state_changes=[op("rules", "set", PCF, f"{t}.name", "Ciel")] + rest)
+        self.play(intent={"type": "meta.config"}, state_changes=[name] + rest)
+        dom = next(x for x in self.reopen().character(PC)["abilities"]["traits"] if x["id"] == "dom")
+        self.assertEqual((dom["name"], dom["stage"]), ("Ciel", 3))
 
     def test_the_pc_is_not_surprised_at_his_door(self):
         who = self.reopen().character(PC)["profile"]["name"].split(" ")[0]

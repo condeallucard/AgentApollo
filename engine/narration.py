@@ -312,13 +312,19 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     com maiúscula nos arquivos do universo (ranks, títulos, termos de regra) e pronome de tratamento. Minúscula: toda
     palavra que aparece minúscula no universo ou nas narrações — nome próprio de verdade nunca aparece assim."""
     known: set[str] = set()
-    for ch in c.characters().values():
+    from .jsonio import load_json
+
+    sheets = list(c.characters().values())  # a ficha de antes do lote também: o traço que o turno remove (don_asura T000286)
+    sheets += [load_json(c.root / rel) for rel in c.listdir("entities/characters") if rel in c._staged and (c.root / rel).exists()]
+    for ch in sheets:
         p = ch.get("profile") or {}
         known |= _words(p.get("name")) | _words(" ".join(p.get("aliases") or [])) | _words((ch.get("guild") or {}).get("alias"))
         known |= _words(" ".join(str(t) for t in ch.get("titles") or []))
         ab = ch.get("abilities") or {}  # técnica, herança e traço da ficha (com apelidos, ex. nome de estágio): vocabulário de quem os tem
         known |= _words(" ".join(" ".join([str(x.get("name"))] + [str(a) for a in x.get("aliases") or []]) if isinstance(x, dict) else str(x)
                                  for k in ("heritage", "techniques", "traits") for x in ab.get(k) or []))
+        # nome com maiúscula no effect do traço: a habilidade que ele traz (Réplica Reforçada, don_asura T000291)
+        known |= {w.lower() for x in ab.get("traits") or [] if isinstance(x, dict) for w in NAME.findall(str(x.get("effect") or ""))}
     for rec in list(c.factions().values()) + [c.load(rel) for rel in c.listdir("world/locations")]:  # apelido de corte, nome popular
         known |= _words(" ".join(_record_names(rec)))  # e o nome de um projeto dela (achado dante_silbern T000146: o império a construir)
     for rec in c.universe.canon().values():

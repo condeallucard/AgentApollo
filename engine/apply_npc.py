@@ -50,15 +50,15 @@ def _check_gift_refusals(c: Campaign, turn: dict, rep: Report, event_ids: list[s
     refused = [r for d in turn.get("npc_decisions") or [] if d.get("npc") == patron["id"] for r in d.get("refused") or []]
     for r in refused:
         kind, _, ref = str(r.get("basis") or "").partition(":")
-        if not r.get("what") or not (kind == "resposta" or kind == "limite" and ref in limits
+        if not r.get("what") or not (kind in ("resposta", "brincadeira") or kind == "limite" and ref in limits
                                      or kind == "barreira" and _resolve_event(turn, ref, event_ids, c) is not None):
-            rep.error("PATRON_GIFT_REFUSAL", f"refused {r!r}: {{basis: limite:<id de gift_limits>|barreira:<E…|@n>|resposta, what: <o que negou>}} "
+            rep.error("PATRON_GIFT_REFUSAL", f"refused {r!r}: {{basis: limite:<id de gift_limits>|barreira:<E…|@n>|resposta|brincadeira, what: <o que negou>}} "
                                              f"(rules/origins.json#patron.gift.refused)")
     said = sum(len(re.findall(rf"(?<!\w){re.escape(w)}(?!\w)", turn.get("narrative") or "")) for w in patron.get("refusal_words") or [])
     if said > len(refused):
         rep.error("PATRON_GIFT_REFUSAL", f"{patron.get('name')} nega {said} vez(es) na prosa e {len(refused)} negativa(s) têm base: o que a ficha "
                                          f"dá sai sem dado e sem marco; a que for de verdade vai em npc --refused "
-                                         f"'<limite:id|barreira:E…|resposta>|<o que negou>' (rules/origins.json#patron.gift.refused)")
+                                         f"'<limite:id|barreira:E…|resposta|brincadeira>|<o que negou>' (rules/origins.json#patron.gift.refused)")
 
 
 def desire_silence(c: Campaign, npc: str, upto: int) -> int:
@@ -438,6 +438,28 @@ def _check_schedule_reach(c: Campaign, turn: dict, rep: Report) -> None:
                           f"{loc}, e {a} está em {where}, a {min(legs):g} dia(s) de estrada: se já vem a caminho, a ficha vai "
                           f"para onde está agora (op set {c.character_path(a)} location <local no caminho ou o do evento>); "
                           f"se ainda não saiu, o agendado vai para o dia em que a rota o traz (dia {today + math.ceil(min(legs))})")
+
+
+def _check_agenda_met(c: Campaign, turn: dict, rep: Report) -> None:
+    """O agendado da 📅 com o PC e outro ator, antes do prazo, e o turno põe o PC em cena com todos eles: avisa uma vez
+    (carimba met) que ele pode já ter se cumprido (achado don_asura T000270: o prazo para voltar do sul ficou seis dias no
+    cabeçalho depois que o Don voltou e esteve com a rainha). Fechar ou não é do GM: --fulfills, cancelar ou deixar."""
+    pc = c.meta.get("player_character")
+    seen = [set(e.get("actors") or []) | set(e.get("witnesses") or []) for e in turn.get("events") or []
+            if isinstance(e, dict) and not e.get("offscreen")]
+    ws = c.load_copy("agent_state/world.json", {})
+    hit = False
+    for s in ws.get("scheduled") or []:
+        who = set((s.get("event") or {}).get("actors") or [])
+        if s.get("status") != "pending" or not s.get("agenda") or s.get("met") or pc not in who or len(who) < 2                 or not any(who <= w for w in seen):
+            continue
+        s["met"], hit = turn["turn"], True
+        rep.warn("AGENDA_MET", f"{s.get('id')} ({(s.get('description') or '')[:80]}): o PC está em cena com "
+                               f"{', '.join(sorted(who - {pc}))} antes do prazo. Se o encontro já o cumpre, o evento leva "
+                               f"--fulfills {s.get('id')}; se perdeu o sentido, cancele (op set agent_state/world.json "
+                               f"scheduled[id={s.get('id')}].status cancelled); se ainda vale, deixe")
+    if hit:
+        c.stage("agent_state/world.json", ws)
 
 
 def _offstage_line(c: Campaign, n: int, limit: int) -> str:

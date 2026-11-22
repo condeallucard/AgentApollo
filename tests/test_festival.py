@@ -207,6 +207,23 @@ class FestivalPhasesTest(FestivalBase):
         full = says + " Anulação de Fogo adquirida."
         self.play(**later, events=heard(full), narrative=f"— {full}", state_changes=self.awaken())
 
+    def test_the_voice_reaches_what_the_table_declares(self):
+        """Achado don_asura T000285/T000287: o anúncio do começo do Festival saiu só no quarto e o engine aceitou; a TR0001
+        manda o mundo inteiro, e o retcon precisou de 32 linhas know à mão. Com config.world_voice.reach, o Festival pede o
+        alcance da mesa (WORLD_VOICE_REACH), e heard_by "mundo" dá o saber a todo vivo com ficha
+        (rules/combat.json#outside_powers.world_voice.reach)."""
+        voz = {"id": "voz", "kind": "dom", "name": "Ouvido", "effect": "ouve a Voz", "mechanics": {"world_voice": True}}
+        self.play(intent={"type": "meta.retcon"}, state_changes=[op("rules", "append", F(PC), "abilities.traits", voz, reason="retcon:teste")])
+        says = "Confirmado. O Festival da Colheita começou."
+        ev = lambda heard: [{"type": "world", "summary": "A Voz anuncia o Festival", "actors": [PC], "location": "loc_vila",  # noqa: E731
+                             "witnesses": [], "importance": 8, "world_voice": {"says": says, "heard_by": heard}}]
+        enter = [op("rules", "append", F(PC), "conditions", dict(SLEEP), reason=MARCO)]
+        self.play(intent={"type": "meta.config"}, config={"world_voice": {"reach": {"rotina": "portador", "festival": "mundo"}}})
+        self.assert_refused("WORLD_VOICE_REACH", events=ev([PC]), narrative=f"— {says}", state_changes=enter)
+        self.assert_refused("WORLD_VOICE_REACH", events=ev([PC, "local:loc_vila"]), narrative=f"— {says}", state_changes=enter)
+        self.play(events=ev(["mundo"]), narrative=f"— {says}", state_changes=enter)
+        self.assertIn(says, json.dumps(self.load("knowledge/npc_bruno.json"), ensure_ascii=False))
+
     def test_revive_only_the_kept_soul_and_paid(self):
         from engine import festival
         self.play(intent={"type": "creation.npc"}, state_changes=[create("world", F(RUI), character(RUI, name="Rui", sword_rank="santo"))])

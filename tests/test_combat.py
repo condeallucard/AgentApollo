@@ -296,6 +296,18 @@ class AsleepTest(CombatCase):
                   state_changes=[op("rules", "remove", f, "conditions", match={"id": "dormindo"})])
         self.assertEqual(self.char("npc_bruno").get("conditions"), [])
 
+    def test_retcon_of_the_past_does_not_wake_the_sleeper(self):
+        """Achado don_asura T000287: o retcon que amplia quem ouviu um anúncio já aplicado recusava com ASLEEP_ACTS, porque o
+        PC dormia agora; foi preciso set intent.actor "". O turno meta.retcon corrige o passado e não põe ninguém em ação."""
+        f = "entities/characters/npc_bruno.json"
+        ev = lambda s: [{"type": "world", "summary": s, "actors": ["npc_bruno"], "location": "loc_vila",  # noqa: E731
+                         "witnesses": [], "importance": 2}]
+        self.play(events=ev("Bruno deita no catre"), state_changes=[op("rules", "append", f, "conditions",
+                                                                       {"id": "dormindo", "source": "pouso"})])
+        self.assert_refused("ASLEEP_ACTS", events=ev("Bruno sai para a ronda"))
+        res = self.play(intent={"type": "meta.retcon", "summary": "a ronda de ontem foi do Bruno"}, events=ev("Bruno fez a ronda de ontem"))
+        self.assertNotIn("ASLEEP_ACTS", {e["code"] for e in res.get("errors") or []})
+
 
 class DeathRiskTest(CombatCase):
     """☠️ quem avisa que há chance de morte é o Mestre, no combate (recado nº 3 do Designer, decisão do

@@ -811,6 +811,23 @@ class NarrationAuditTest(SandboxCase):
         text = "Ela solta, sem esforço, o Jutsushiki Hanten, depois o Murasaki e os olhos de Rikugan; atrás, o Zorvath."
         self.assertEqual(narration.unregistered_names(text, narration.name_vocab(self.reopen())), ["Zorvath"])
 
+    def test_removed_trait_and_effect_names_are_registered(self):
+        """Achados don_asura T000286 e T000291: 'Degenerado' (traço que o próprio lote remove, sacrificado no Festival) e
+        'Reforçada' (de 'Réplica Reforçada', habilidade escrita no effect de um traço novo) caíam no NAME_UNREGISTERED. A
+        ficha de antes do lote e o nome com maiúscula no effect do traço são vocabulário de quem os tem."""
+        self.play(intent={"type": "meta.config"}, state_changes=[
+            op("rules", "append", f"entities/characters/{PC}.json", "abilities.traits",
+               {"id": "degenerado", "name": "Degenerado", "narrative_only": True})])
+        c = self.reopen()
+        rel = f"entities/characters/{PC}.json"
+        sheet = c.load_copy(rel)
+        sheet["abilities"]["traits"] = [t for t in sheet["abilities"]["traits"] if t.get("id") != "degenerado"]
+        sheet["abilities"]["traits"].append({"id": "lorde", "name": "Lorde Desperto", "narrative_only": True,
+                                             "effect": "o corpo se refez. Réplica Reforçada: faz um corpo duplo"})
+        c.stage(rel, sheet)
+        text = "Ela sacrifica o Degenerado; a Réplica Reforçada ergue o corpo, e o Zorvath olha."
+        self.assertEqual(narration.unregistered_names(text, narration.name_vocab(c)), ["Zorvath"])
+
     def test_titles_and_stage_names_are_registered(self):
         """'Viscondessa' (título de nobreza) e 'Vislumbre' (nome de
         estágio de um traço) caíam no NAME_UNREGISTERED. Título de nobreza é termo de tratamento

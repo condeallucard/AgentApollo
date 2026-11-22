@@ -101,9 +101,9 @@ def cmd_turn_new(args) -> int:
     if args.option is not None:
         args.input = turns.option_input(c, args.option, args.input or "")
     nxt = f"turns/{turns.next_turn_id(c)}.json"
-    if not (args.type or "").startswith(("meta.", "creation.", "world.")) and not c.exists(nxt):  # o proposto de antes passa
-        if gate := memory.world_review_gate(c):
-            raise EngineError("WORLD_REVIEW_DUE", gate)
+    review = None  # o pente fino avisa e não trava (autor 21/11: a revisão obrigatória gastava muito uso); o proposto de antes passa
+    if not (args.type or "").startswith(("meta.", "creation.", "world.")) and not c.exists(nxt):
+        review = memory.world_review_gate(c)
     tid, existed = turns.new_turn(c, args.input or "", args.type or "")
     path = c.path(f"turns/{tid}.json")
     if existed:
@@ -116,6 +116,8 @@ def cmd_turn_new(args) -> int:
     ruler = R.scale_ruler(c.universe, pc) if pc.get("stats") and not offstage else []
     header = turns.header_line(c, c.load(f"turns/{tid}.json"))
     text = f"📝 {tid} criado: {path}\n🧭 Cabeçalho (abre a narração; o turn add o refaz com o tempo do turno): {header}"
+    if review:
+        text += f"\n🔎 {review}"
     if (args.type or "").startswith("creation.npc"):  # o 1º lote do elenco caía inteiro nisto (piloto cego 2, PC2-20261112-03)
         text += ("\n👥 NPC adulto nasce com profile.marks (2+, de famílias diferentes), profile.outfit, altura e o corpo "
                  "(rules/narration.json#portrait); money só em quem divide a bolsa do PC (rules/economy.json#npc_money)")

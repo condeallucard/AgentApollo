@@ -53,10 +53,50 @@ def _world_voice(c: Campaign, turn: dict, rep: Report, i: int, ev: dict) -> list
         if vo["says"].strip() in line and (head.startswith("🧠") or any(re.match(rf"{re.escape(n)}\s*[:—–]", head) for n in names)):
             rep.error("WORLD_VOICE_AS_GIFT", f"evento {i}: «{line.strip()[:90]}»: a Voz do Mundo é outro canal, impessoal; o "
                                              f"anúncio vai numa linha só dele, sem o 🧠 nem o nome do assistente ({rule})")
-    if bad := [h for h in heard if c.character(h) is None]:
-        rep.error("REF", f"evento {i}: world_voice.heard_by sem ficha: {', '.join(bad)}")
+    scopes = [h for h in heard if isinstance(h, str) and (h == "mundo" or h.startswith("local:"))]
+    if bad := [h[6:] for h in scopes if h.startswith("local:") and c.location(h[6:]) is None]:
+        rep.error("REF", f"evento {i}: world_voice.heard_by com local sem registro: {', '.join(bad)}")
         return []
-    return heard
+    if bad := [h for h in heard if h not in scopes and c.character(h) is None]:
+        rep.error("REF", f"evento {i}: world_voice.heard_by sem ficha: {', '.join(map(str, bad))} (ids, \"mundo\" ou "
+                         f"\"local:<loc>\"; {rule})")
+        return []
+    _voice_reach(c, turn, rep, i, scopes, rule)
+    return list(dict.fromkeys([h for h in heard if h not in scopes] + _voice_scope(c, scopes)))
+
+
+def _voice_scope(c: Campaign, scopes: list[str]) -> list[str]:
+    """Quem ouve no escopo: todo vivo com ficha ("mundo"), ou com o local na cadeia do lugar dele ("local:<loc>")."""
+    if not scopes:
+        return []
+    locs = {h[6:] for h in scopes if h.startswith("local:")}
+    return [cid for cid, ch in c.characters().items() if ch.get("status") != "dead"
+            and ("mundo" in scopes or locs & set(c.location_chain(ch.get("location"))))]
+
+
+def _voice_reach(c: Campaign, turn: dict, rep: Report, i: int, scopes: list[str], rule: str) -> None:
+    """O alcance mínimo pelo tamanho do marco ou pelo Festival do turno, quando a mesa o declara em config.world_voice.reach
+    (achado don_asura T000285: o anúncio do Festival saiu só no quarto; a TR0001 manda o mundo inteiro)."""
+    want = (((c.meta.get("config") or {}).get("world_voice") or {}).get("reach") or {})
+    spec = c.universe.rules("combat")["outside_powers"]["world_voice"].get("reach") or {}
+    levels = spec.get("levels") or []
+    if not want or not levels:
+        return
+    texts = [str(o.get("reason") or "") for o in turn.get("state_changes") or []]
+    texts += [str((o.get("value") or {}).get("source") or "") for o in turn.get("state_changes") or [] if isinstance(o.get("value"), dict)]
+    sizes = {"festival"} if any(t.startswith("festival:") for t in texts) else set()
+    sizes |= {t.split(":")[1] for t in texts if t.startswith("marco:")}
+    need = max((want[s] for s in sizes if want.get(s) in levels), key=levels.index, default=None)
+    if need is None:
+        return
+    kinds = spec.get("kinds") or {}
+    got = [("mundo" if h == "mundo" else kinds.get(str((c.location(h[6:]) or {}).get("kind")), "local")) for h in scopes]
+    best = max(got, key=lambda g: levels.index(g) if g in levels else 0, default=levels[0])
+    if levels.index(need) > (levels.index(best) if best in levels else 0):
+        put = '"mundo"' if need == "mundo" else f'"local:<o {need}>"'
+        rep.error("WORLD_VOICE_REACH", f"evento {i}: o {' e o '.join(sorted(sizes))} do turno pede a Voz em alcance {need} "
+                                       f"(config.world_voice.reach) e o heard_by chega a {best}: ponha {put} no heard_by, "
+                                       f"que dá o saber a todo vivo com ficha no alcance ({rule}.reach)")
 
 
 def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:

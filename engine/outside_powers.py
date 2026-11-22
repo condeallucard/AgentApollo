@@ -376,8 +376,8 @@ def trait_issues(u, trait: dict) -> tuple[list[str], list[str]]:
     mech = R.trait_mechanics(u, trait)
     bad = sorted(k for k in (trait.get("mechanics") or {}) if k not in known)
     ev = (trait.get("mechanics") or {}).get("evolves")
-    if ev is not None and not (isinstance(ev, dict) and isinstance(ev.get("into"), str) and ev.get("at") in ("festival", "peca")):
-        bad.append("evolves (= {into, at: festival|peca, needs?, mechanics?, stage?, drops_limits?, consumes?})")
+    if ev is not None and not (isinstance(ev, dict) and isinstance(ev.get("into"), str) and ev.get("at") in ("festival", "peca", "nome")):
+        bad.append("evolves (= {into, at: festival|peca|nome, needs?, mechanics?, stage?, drops_limits?, consumes?})")
     missing = [] if mech or trait.get("narrative_only") is True else ["sem mechanics do vocabulário nem narrative_only: true"]
     return bad, missing
 

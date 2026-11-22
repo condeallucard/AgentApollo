@@ -451,27 +451,27 @@ class SessionTest(SandboxCase):
                                     "a estrada segue o calendário")])
         self.assertEqual(self._due("fac_guarda"), [])
 
-    def test_turn_new_refuses_game_until_the_world_review(self):
-        """Decisão do autor (17/11): na retomada e na virada de dia, com o pente fino pendente, o turno de jogo novo recusa
-        (WORLD_REVIEW_DUE); meta, world e o turno já proposto passam, e o combate ativo não trava."""
+    def test_turn_new_warns_of_the_world_review_without_refusing(self):
+        """Decisão do autor (17/11), revista em 21/11: na retomada e na virada de dia, com o pente fino pendente, o turn new
+        de jogo mostra a linha 🔎 e não recusa mais (a revisão obrigatória gastava muito uso); meta e world não a mostram,
+        e o combate ativo cala a linha."""
         import contextlib
         import io
 
         from engine import cli
 
-        def turn_new(kind: str) -> tuple[int, dict]:
+        def turn_new(kind: str) -> tuple[int, str]:
             out = io.StringIO()
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-                code = cli.main(["turn", "new", CID, "--input", "ação", "--type", kind, "--json"])
-            return code, json.loads(out.getvalue() or "{}")
+                code = cli.main(["turn", "new", CID, "--input", "ação", "--type", kind])
+            return code, out.getvalue()
 
         self._world_npc()
-        code, env = turn_new("social.conversa")
-        self.assertNotEqual(code, 0, env)
-        self.assertEqual(env["errors"][0]["code"], "WORLD_REVIEW_DUE")
-        self.assertIn("npc_carla", env["errors"][0]["message"])
-        self.assertEqual(turn_new("meta.ledger")[0], 0)  # o proposto de antes passa: o mesmo turno, retomado
-        self.assertEqual(turn_new("social.conversa")[0], 0)
+        code, text = turn_new("social.conversa")
+        self.assertEqual(code, 0, text)
+        self.assertIn("🔎 Pente fino do mundo", text)
+        self.assertIn("aviso, não trava", text)
+        self.assertIn("npc_carla", text)
         self.reopen().write_now("world/encounter.json", {"active": True})
         self.assertIsNone(memory.world_review_gate(self.reopen()))
 

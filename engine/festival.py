@@ -107,6 +107,7 @@ def check(c, turn: dict, rep, originals: dict) -> None:
         after = c.load(rel, {}) or {}
         was, now = sleep_of(before), sleep_of(after)
         _on_piece(c.universe, rep, rel, before, after)
+        _on_name(c.universe, turn, rep, rel, before, after)
         _souls_piece(c.universe, turn, rep, rel, before, after)
         if now and not was:
             _initiation(c, turn, rep, rel, before, after, now, clock)
@@ -210,6 +211,26 @@ def _on_piece(u, rep, rel: str, before: dict, after: dict) -> None:
                 rep.error("EVOLVE_ON_PIECE", f"{rel}: a peça {ev.get('needs')} chegou: {t.get('name')} evolui em {ev.get('into')} neste "
                                              f"turno (set name {ev.get('into')}{'; mechanics ' + need if need else ''}; a próxima "
                                              f"evolução, se houver, em mechanics.evolves) ({RULE})")
+
+
+def _on_name(u, turn: dict, rep, rel: str, before: dict, after: dict) -> None:
+    """A evolução at: nome vem no turno em que o dono dá um nome ao traço (op set …traits[id=<t>].name <nome> --reason
+    nome:<o dono>), e só nele: o Raphael vira Manas quando o Rimuru o nomeia Ciel (LN 15, cap. 2; achado don_asura T000291,
+    autor 21/11). O nome dado é o name; o into fica nos aliases, para o cartão do estágio achar."""
+    for t, ev in evolutions(u, before, "nome"):
+        now = next((x for x in (after.get("abilities") or {}).get("traits") or [] if isinstance(x, dict) and x.get("id") == t.get("id")), None)
+        named = any(o.get("file") == rel and str(o.get("path")) == f"abilities.traits[id={t.get('id')}].name"
+                    and str(o.get("reason") or "").startswith("nome:") for o in turn.get("state_changes") or [])
+        done = now is not None and ev.get("into") in (now.get("aliases") or []) and evolved(u, now, dict(ev, into=now.get("name")), after)
+        if named and not done:
+            rep.error("EVOLVE_ON_NAME", f"{rel}: o dono deu nome a {t.get('name')}: ele evolui em {ev.get('into')} neste turno "
+                                        f"(o nome dado é o name; {ev.get('into')} em aliases"
+                                        f"{'; stage ' + str(ev['stage']) if ev.get('stage') is not None else ''}"
+                                        f"{'; sai de gift_limits: ' + ', '.join(ev['drops_limits']) if ev.get('drops_limits') else ''}; "
+                                        f"set mechanics.evolves null ou a próxima) ({RULE})")
+        elif done and not named:
+            rep.error("EVOLVE_ON_NAME", f"{rel}: {t.get('name')} vira {ev.get('into')} só quando o dono lhe dá um nome: op set "
+                                        f"abilities.traits[id={t.get('id')}].name \"<o nome>\" --reason nome:{after.get('id')} ({RULE})")
 
 
 def _souls_piece(u, turn: dict, rep, rel: str, before: dict, after: dict) -> None:

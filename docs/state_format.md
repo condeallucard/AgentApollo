@@ -478,7 +478,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `source analise:<item|ficha>` (do que o portador carrega ou viu, com `copies_on_sight`: `FACTOR_UNSEEN`), `awakens` (o
   Festival: a condição `{id: dormindo, source: festival:<E…>}` com `since_day` e o retrato `before` do engine, por `marco:<maior|supremo>:` ou
   `stats.souls` consumidas; as fases em turnos do sono, e o despertar confere contra o retrato; `mana_factor` no traço do
-  despertar; a evolução que o traço declara, `evolves: {into, at: festival|peca, needs?, mechanics?}`, com a peça
+  despertar; a evolução que o traço declara, `evolves: {into, at: festival|peca|nome, needs?, mechanics?}` (`nome`: no turno
+  em que o dono dá nome ao traço, `reason nome:<dono>`, com o `into` em `aliases`: `EVOLVE_ON_NAME`), com a peça
   (`piece` de outro traço) e o aviso ao jogador do que espera (`waits` na condição: `FESTIVAL_PIECE_MISSING`;
   `EVOLVE_ON_PIECE`); `FESTIVAL_DOOR`, `FESTIVAL_EARLY`, `FESTIVAL_INCOMPLETE`,
   `FESTIVAL_GIFT_MISSING`; a ressurreição opcional do morto com `soul_kept_by: <portador>`, reason
@@ -506,7 +507,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - **Dádiva viva** (`rules/origins.json#patron.gift`): `config.patron.gift` = id de um
   traço do PC em `config.supreme_gifts` (`PATRON_GIFT`); `config.patron.refusal_words`;
   no traço, `mechanics.gift_limits` = `{id: texto}`; `npc_decisions[].refused` =
-  `[{basis, what}]` (`PATRON_GIFT_REFUSAL`). Ela é poder do PC: sem dial de presença, sem
+  `[{basis, what}]` (`basis`: `limite:<id>`, `barreira:<E…>`, `resposta` ou `brincadeira`; `PATRON_GIFT_REFUSAL`). O
+  `config.patron.name` segue o nome do traço quando ele evolui (o apply o troca); a ficha da dádiva com o nome de outro
+  estágio recusa (`PATRON_NAME_STALE`). Ela é poder do PC: sem dial de presença, sem
   bênção (`GIFT_BLESSING`) e sem iniciativa no tick.
 - **Monstro** (SM §35, §45): bloco `monster` no lugar de `profile.race`
   (que pode ser `null`):
@@ -653,7 +656,8 @@ com `rules/social.json#npc_in_scene.review_days` dias, a decisão do NPC recusa 
 `day` e `turn` em todo `agent_state/npc_*` que ele toca, e em `world/political_map.json powers[id=…].clock.review` do
 relógio tocado. O `why` é do GM: o porquê do que fica (`op set … review.why "…"`). `memory.world_due` conta desde o
 carimbo, e sem ele desde o último `world.revisao` que tocou o NPC ou desde o início da sessão. Com pendência, na retomada
-e na virada de dia, o `turn new` de jogo recusa (`WORLD_REVIEW_DUE`), salvo em combate ativo ou com cena íntima aberta.
+e na virada de dia, o `turn new` de jogo mostra a linha 🔎 (aviso, não trava; autor 21/11), salvo em combate ativo ou com
+cena íntima aberta.
 O lance `avanco` da iniciativa cita o objetivo ativo parado há mais tempo (o último turno em que uma decisão do NPC o
 citou em `motive`; desempate: `priority`). Em cena, a linha da iniciativa traz o mesmo avanço. Objetivo de procurar leva
 `"seeks": {"what": "…", "where": "<local>"}` (a linha lembra o oráculo e o check da busca; `rules/social.json#npc_initiative.seeks`). Ordem do PC que o NPC aceita é objetivo,
@@ -675,7 +679,8 @@ A iniciativa marcada para uma hora leva `"next_initiative": {"day": …, "at": "
 no próprio dia ela só vence no começo do período, e o turno que anda horas a lista quando o relógio chega lá.
 Agendado com `consequence_of` é criado pelo tick para o relógio cheio, não expira e fecha com `fulfills`.
 Agendado que o PC conhece leva `"agenda": true` e entra no 📅 do cabeçalho do turno (`turn new`/`turn add`);
-sem a marca, é do mundo e só o GM vê. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
+sem a marca, é do mundo e só o GM vê. O turno que põe o PC em cena com todos os atores dele antes do prazo avisa uma vez
+(`AGENDA_MET`; o engine carimba `met`): `--fulfills`, cancelar ou deixar é do GM. Agendado com hora leva `at`, um período de `rules/calendar.json#day_periods`: vence quando o relógio
 chega ao começo dele (sem `at`, na virada do dia; o texto que cita um período sem `at` dá
 `SCHEDULED_NO_TIME`). Vencido **hoje** onde o PC está (ficha, ou cena com ele presente, ou um local que os contém abaixo
 da povoação: a ala dentro do palácio, nunca a cidade inteira) é cena: o
@@ -796,7 +801,10 @@ portador dito em `"of"` quando ele não age, como no sono do Festival; senão
 `WORLD_VOICE_NONE`; `rules/combat.json#outside_powers.world_voice`):
 `"world_voice": {"says": "Confirmado. … adquirido.", "heard_by": [ids], "of"?: id}`; o
 `says` vai na prosa como está (`WORLD_VOICE_UNSAID`) e cada `heard_by` aprende
-o anúncio (`magic`, com o evento). Traço ou heritage novo do portador sem esse
+o anúncio (`magic`, com o evento). O `heard_by` aceita também `"mundo"` (todo vivo com ficha) e `"local:<loc>"`
+(todo vivo com ficha nesse lugar ou dentro dele). `config.world_voice.reach` = `{rotina|medio|maior|supremo|festival:
+portador|local|reino|mundo}` dá o alcance mínimo pelo marco (`reason marco:<tamanho>:…`) ou pelo Festival do turno
+(`WORLD_VOICE_REACH`). Traço ou heritage novo do portador sem esse
 anúncio no turno: `WORLD_VOICE_MISSING`.
 Feito público do PC: `"feat": true` (com testemunhas e importância ≥ 6). Evento
 com `public_summary` do PC, importância ≥ 7 e `feat` em branco dá `FEAT_UNMARKED`

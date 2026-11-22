@@ -112,6 +112,12 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                                        or R.patron_gift(c.character(c.meta.get("player_character") or ""), patron) is None):
                 rep.error("PATRON_GIFT", f"patron.gift {patron['gift']!r}: id de um traço do PC listado em config.supreme_gifts "
                                          f"(rules/origins.json#patron.gift)", where)
+            elif patron.get("gift") and (names := R.gift_names(gift := R.patron_gift(c.character(c.meta.get("player_character") or ""), patron)))                     and R.gift_name_stale(u, ((c.character(patron["id"]) or {}).get("profile") or {}).get("name"), gift):
+                rep.error("PATRON_NAME_STALE", f"{patron['id']}: a ficha da dádiva chama "
+                                               f"«{((c.character(patron['id']) or {}).get('profile') or {}).get('name')}» e o traço dela é "
+                                               f"«{names[1] if len(names) > 1 else names[0]}»: a evolução leva o nome junto "
+                                               f"(op set {patron['id']} profile.name \"{names[0]}\" no mesmo lote, com a voz e a "
+                                               f"personalidade do estágio novo; rules/origins.json#patron.gift.acting)", c.character_path(patron["id"]))
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
     if cfg.get("heritage") == "on":

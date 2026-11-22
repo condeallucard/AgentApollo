@@ -323,9 +323,9 @@ def turns_after_cursor(c: Campaign) -> list[tuple[str, dict]]:
 
 
 def world_review_gate(c: Campaign) -> str | None:
-    """A trava do pente fino (decisões do autor, 17/11): na retomada (nenhum turno de jogo depois do cursor) e na virada de
-    dia (hoje passou do último world.revisao), com algo em world_due, o turno de jogo novo recusa. Nunca no combate ativo
-    nem com a cena íntima aberta: a revisão espera a cena fechar. Devolve a mensagem da recusa, ou None."""
+    """O aviso do pente fino (autor, 17/11; aviso e não trava desde 21/11, pelo uso que a revisão obrigatória gastava): na
+    retomada (nenhum turno de jogo depois do cursor) e na virada de dia (hoje passou do último world.revisao), com algo em
+    world_due, o turn new de jogo mostra a linha 🔎. Nunca no combate ativo nem com a cena íntima aberta. Devolve a linha, ou None."""
     from .world import intimate_due
 
     if (c.load("world/encounter.json", {}) or {}).get("active") or intimate_due(c, now=("?", None)):
@@ -341,8 +341,8 @@ def world_review_gate(c: Campaign) -> str | None:
         return None
     why = "retomada" if not played else "virada de dia"
     lines = "; ".join(f"{d['who']}: {', '.join(d['why'])}" for d in due[:12]) + (f"; +{len(due) - 12}" if len(due) > 12 else "")
-    return (f"pente fino do mundo pendente ({why}, {len(due)}): revise antes do turno de jogo, {REVIEW_HOW}. A lista inteira: "
-            f"python3 -m engine session review <c>. {lines}")
+    return (f"Pente fino do mundo ({why}, {len(due)} pendente(s); aviso, não trava): revise quando o mundo pesar na cena, "
+            f"{REVIEW_HOW}. A lista inteira: python3 -m engine session review <c>. {lines}")
 
 
 def checkpoint_line(c: Campaign) -> str | None:
@@ -647,8 +647,8 @@ def recap_text(data: dict) -> str:
     if data.get("session_long"):
         lines.append(data["session_long"])
     if data.get("world_due"):  # na retomada, com tempo; o /sair não espera a revisão (DA-20261117-04)
-        lines.append(f"🔎 Pente fino: {data['world_due']} pendente(s) no mundo; python3 -m engine session review <c> lista. Na "
-                     f"retomada e na virada de dia, o turno de jogo recusa até um turno world.revisao (WORLD_REVIEW_DUE)")
+        lines.append(f"🔎 Pente fino: {data['world_due']} pendente(s) no mundo; python3 -m engine session review <c> lista. Aviso, "
+                     f"não trava: o world.revisao vem quando o mundo pesar na cena")
     for line in data.get("anomaly_reaction") or []:
         lines.append(f"⛪ {line}")
     for d in data.get("echoes_due") or []:

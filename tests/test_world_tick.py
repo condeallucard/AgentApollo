@@ -1084,6 +1084,22 @@ class ScheduledHourTest(SandboxCase):
             self.schedule(day=self.reopen().today(), event=envoy)
         self.assertEqual(self.sched()["status"], "pending")
 
+    def test_agenda_met_before_the_deadline_warns_once(self):
+        """Achado don_asura T000270: o SCH0030 («prazo para voltar do sul», com o Don e a rainha) ficou seis dias no 📅
+        depois que o Don voltou e esteve com ela. O turno que põe o PC em cena com todos os atores do agendado da agenda,
+        antes do prazo, avisa uma vez (AGENDA_MET); quem fecha é o GM. Fulfills no mesmo turno não avisa."""
+        oath = {"type": "social", "summary": "Bruno cobra a volta de Ana", "location": "loc_asura", "importance": 4,
+                "actors": [PC, "npc_bruno"]}
+        self.schedule(day=self.reopen().today() + 5, agenda=True, event=oath)
+        meet = [{"type": "social", "summary": "Ana encontra Bruno", "location": "loc_asura", "importance": 3,
+                 "actors": [PC], "witnesses": ["npc_bruno"]}]
+        alone = [dict(meet[0], summary="Ana anda sozinha", witnesses=[])]
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        self.assertNotIn("AGENDA_MET", warns(self.play(events=alone)))
+        self.assertIn("AGENDA_MET", warns(self.play(events=meet)))
+        self.assertEqual(self.sched()["status"], "pending")
+        self.assertNotIn("AGENDA_MET", warns(self.play(events=meet)))  # uma vez só
+
     def test_period_in_text_without_at_warns_and_bad_at_is_refused(self):
         self.assert_refused("SCHEMA", state_changes=[op("world", "append", "agent_state/world.json", "scheduled",
                                                         {"id": "SCH0009", "day": START_DAY + 1, "status": "pending",

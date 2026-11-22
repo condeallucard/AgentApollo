@@ -318,6 +318,21 @@ def patron_gift(ch: dict | None, patron: dict | None) -> dict | None:
     return next((t for t in traits if isinstance(t, dict) and t.get("id") == gid), None) if gid else None
 
 
+def gift_names(gift: dict | None) -> list[str]:
+    """Os nomes da dádiva: o name do traço, a cabeça dele antes da vírgula («Raphael, o Senhor…» → Raphael) e os aliases."""
+    name = str((gift or {}).get("name") or "")
+    return [n for n in dict.fromkeys([name.split(",")[0].strip(), name, *((gift or {}).get("aliases") or [])]) if n]
+
+
+def gift_name_stale(u: Universe, name: str | None, gift: dict | None, before: dict | None = None) -> bool:
+    """O nome (do config.patron ou da ficha da dádiva) ficou para trás da evolução: é de outro estágio de atuação, ou era um
+    nome do traço antes do turno e não é mais. Nome próprio da mesa, sem estágio, passa."""
+    if not name or not gift or name in gift_names(gift):
+        return False
+    st, old = gift_stage(u, gift), gift_stage(u, {"name": name})
+    return bool(st and old and st[0] != old[0]) or name in gift_names(before)
+
+
 def gift_stage(u: Universe, gift: dict | None) -> tuple[str, dict] | None:
     """O estágio de atuação da dádiva: o name do traço ou um alias, a chave do stage ou um dos names dele
     (rules/origins.json#patron.gift.acting)."""
@@ -340,6 +355,9 @@ def gift_address(u: Universe, ch: dict | None, gift: dict | None) -> str | None:
     return st[1]["tratamento_perto"] if near and st[1].get("tratamento_perto") else st[1]["tratamento"]
 
 
+EVOLVES_WHEN = {"festival": "no Festival", "peca": "quando a peça chegar", "nome": "quando o dono lhe der um nome"}
+
+
 def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
     """O que a dádiva viva faz, a cada turno: sem isto o Mestre só recebia a voz dela (don_asura T000014–T000016). A fala do
     estágio vai junto: o 🎭 inteiro só saía com gatilho, 1 turno em 20 (don_asura T000106–T000129, leva 170)."""
@@ -354,6 +372,7 @@ def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
     return (f"{t.get('name')} (o patrono é este poder do PC): {t.get('effect')}"
             + (f" · ancorados: {', '.join(anchored)}" if anchored else "")
             + (" · ainda não faz: " + "; ".join(f"{k}: {v}" for k, v in limits.items()) if limits else "")
+            + (f" · evolui em {ev['into']} ({EVOLVES_WHEN.get(ev.get('at'), ev.get('at'))})" if isinstance(ev := trait_mechanics(u, t).get("evolves"), dict) and ev.get("into") else "")
             + f" — {gift['card']}"
             + (f" · Voz: {voice['form']}. Rótulos: {' '.join(voice.get('labels') or [])}. {voice.get('how', '')} {voice.get('thought', '')}" if voice else "")
             + (f" · Fala ({st[0]}): {st[1]['resumo']}" if st and st[1].get("resumo") else "")
