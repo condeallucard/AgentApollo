@@ -597,9 +597,9 @@ class ContentPolicyTest(SandboxCase):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", f"entities/characters/{cid}.json", character(cid, **kw))])
 
     def test_npc_in_a_scene_of_desire_says_what_she_wants(self):
-        """Decisão do autor (2026-10-22), achado do T000065–T000067: Nayra e Bettina tinham decisão e consentimento, mas só
+        """Decisão do autor (2026-10-22), achado do T000065–T000067: Nayra e Bettina tinham decisão, mas só
         'escolhiam'; o que queriam do PC nunca foi gravado, e o desejo delas ficou sem voz. Na cena com desejo, quem participa
-        grava a intenção (DESIRE_SILENT, aviso); o consentimento segue obrigatório (Monsterhearts, BG3: o desejo é do NPC)."""
+        grava a intenção (DESIRE_SILENT, aviso; Monsterhearts, BG3: o desejo é do NPC)."""
         self.add("npc_adulta", birth=(425, "verao", 3))
         scene = dict(intent={"type": "social.flirt", "targets": ["npc_adulta"]}, content_flags=["romance"])
         warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
@@ -622,12 +622,13 @@ class ContentPolicyTest(SandboxCase):
     def yes(npc):
         return {"npc": npc, "decision": "quer, e diz que quer", "consent": True, "uses_knowledge": [], "perceived": []}
 
-    def test_npc_no_means_no(self):
-        """policies/content.md §1.3: interesse conquistado, nunca automático — o NPC decide no próprio turno."""
+    def test_the_engine_asks_no_acceptance_for_the_scene(self):
+        """Decisão do autor (2026-11-22): o CONSENT_REQUIRED e o «não é não» viraram trava que o Mestre usava para outras
+        coisas e travava até os NPCs. A cena íntima de adultos não pede consent: true; o NPC segue com vontade própria."""
         self.add("npc_adulta", birth=(425, "verao", 3))
-        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"])
-        self.assert_refused("CONSENT_REQUIRED", intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"],
-                            npc_decisions=[dict(self.yes("npc_adulta"), consent=False, decision="recusa")])
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["intimidade"], exposed=[])
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_adulta"]}, content_flags=["sexual"], exposed=[],
+                  npc_decisions=[dict(self.yes("npc_adulta"), consent=False, decision="hesita e cede")])
 
     def test_intimate_scene_runs_in_beats(self):
         """Achado klein_caelwyn T000067: a cena íntima inteira coube num turno ('a noite inteira era deles', +470 min) e o
@@ -708,14 +709,14 @@ class ContentPolicyTest(SandboxCase):
     def test_partial_exposure_runs_the_age_lock_and_needs_the_body(self):
         """Recado nº 36 do Designer (dante T000218: a blusa molhada da Frida com content_flags [], e a trava de idade não
         rodou): 'exposicao' (o corpo à mostra em parte) entra na trava de idade e corpo adultos e no BODY_UNDESCRIBED de quem
-        fica exposto (exposed, ou todos sem a lista), sem consentimento nem vínculo: a chuva não é cena de desejo."""
+        fica exposto (exposed, ou todos sem a lista), sem vínculo: a chuva não é cena de desejo."""
         self.add("npc_adulta", birth=(425, "verao", 3))
         scene = dict(intent={"type": "social.talk", "targets": ["npc_adulta"]}, content_flags=["exposicao"])
         self.assert_refused("BODY_UNDESCRIBED", **scene)
         self.play(exposed=[], **scene)  # ninguém exposto neste beat
         body = "seios pequenos e altos de aréolas claras e mamilos curtos, ventre liso, cicatriz branca de 5 cm no flanco"
         res = self.play(state_changes=[op("rules", "set", "entities/characters/npc_adulta.json", "profile.body", body)], **scene)
-        self.assertFalse({"CONSENT_REQUIRED", "DESIRE_SILENT", "BOND_UNRECORDED"} & {w["code"] for w in res["warnings"]})
+        self.assertFalse({"DESIRE_SILENT", "BOND_UNRECORDED"} & {w["code"] for w in res["warnings"]})
         self.add("npc_jovem", birth=(434, "primavera", 1))  # 16 anos
         self.assert_refused("CONTENT_POLICY", intent={"type": "social.talk", "targets": ["npc_jovem"]}, content_flags=["exposicao"])
         # a trava pega quem se expõe sem ser alvo, e a flag sem ninguém não passa (o T000218 tinha targets [] e mentions [])
@@ -723,17 +724,14 @@ class ContentPolicyTest(SandboxCase):
                             exposed=["npc_jovem"])
         self.assert_refused("EXPOSURE_UNFLAGGED", intent={"type": "social.talk", "targets": []}, content_flags=["exposicao"])
 
-    def test_no_consent_under_seal_or_captivity(self):
-        """SM §31 (selo de obediência) + policies/content.md §1.3: escravizado ou cativo não consente — nem romance."""
+    def test_seal_or_captivity_no_longer_blocks_the_scene(self):
+        """Decisão do autor (2026-11-22): sai o CONSENT_IMPOSSIBLE; a NPC adulta sob selo ou cativa entra em cena como as outras
+        (a trava de idade e corpo segue)."""
         self.add("npc_escrava", birth=(420, "verao", 3))
         self.play(state_changes=[op("rules", "append", "entities/characters/npc_escrava.json", "conditions",
                                     {"id": "selo_obediencia", "owner": "pc_ana", "since_turn": "T000003"})])
-        for flags in (["romance"], ["intimidade"], ["sexual"]):
-            self.assert_refused("CONSENT_IMPOSSIBLE", intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=flags,
-                                npc_decisions=[self.yes("npc_escrava")])
-        self.play(state_changes=[op("rules", "remove", "entities/characters/npc_escrava.json", "conditions", match={"id": "selo_obediencia"})])
-        self.play(intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=["intimidade"],
-                  npc_decisions=[self.yes("npc_escrava")])  # libertada, decide por si
+        self.play(intent={"type": "social.intimacy", "targets": ["npc_escrava"]}, content_flags=["intimidade"], exposed=[],
+                  npc_decisions=[self.yes("npc_escrava")])
 
     def test_sexual_violence_is_offscreen_fact_never_scene(self):
         """policies/content.md §1.5: o crime existe no mundo e tem consequência; nunca vira cena; menores, nunca."""

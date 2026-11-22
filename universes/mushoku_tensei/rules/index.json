@@ -50,7 +50,7 @@
     {"when": "aprovação, sentimento popular, decisão pública, quanto o povo gosta", "see": ["rules/domain.json#popular_sentiment"]},
     {"when": "fonte da renda, pedágio, imposto de uma fonte, soldo de guarda, cavaleiro ou leva", "see": ["rules/domain.json#sources", "rules/economy.json#soldo"]},
     {"when": "domínio, casa, estação, governo, ministro, PIB, feudo", "see": [".agents/skills/rpg-domain/SKILL.md", "rules/domain.json#season_cycle", "gm/domain.md \"A ficha de domínio\"", "rules/domain.json#ministers"]},
-    {"when": "cena íntima, adultos, desejo, consentimento, limite de conteúdo", "see": ["policies/content.md §1", "rules/social.json#consent"]},
+    {"when": "cena íntima, adultos, desejo, limite de conteúdo", "see": ["policies/content.md §1", "rules/social.json#romance"]},
     {"when": "lei, crime, punição, escravidão, posse, transferência, regra ou lei própria da mesa, lei do domínio do PC", "see": ["rules/laws.json#transfer", "rules/laws.json#enforcement", "rules/laws.json#campaign_override"]},
     {"when": "atributo, modificador, PV máximo, valores derivados, crescimento, que atributo importa ao mago ou ao espadachim, caminho do personagem, atributo muito alto narrado", "see": ["rules/attributes.json#derived", "rules/attributes.json#modifier", "rules/attributes.json#growth", "rules/attributes.json#paths", "rules/attributes.json#scale_rules"]},
     {"when": "raça, idade adulta, idade aparente, altura da ficha, aparência, povo, preconceito ou discriminação contra uma raça, variação de corpo entre indivíduos, raça jogável", "see": ["rules/races.json#races", "rules/races.json#stature", "rules/races.json#content_rule", "rules/races.json#discrimination", "rules/races.json#individual_variation", "rules/races.json#playability"]},

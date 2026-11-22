@@ -54,9 +54,6 @@ def check(c, turn: dict, rep, originals: dict) -> None:
     for nid, n in named.items():
         if nid in old_named:
             continue
-        if not (decided.get(nid) or {}).get("consent"):
-            rep.error("NAME_UNWANTED", f"{GEN}: {nid} entra na árvore sem o aceite dele: npc_decisions[] de {nid} com consent: true, "
-                                       f"pelo que ele sabe e quer (quem já tem nome precisa querer o novo; {RULE})")
         by = n.get("by")
         if not _namer(c, rep, by, n.get("bond"), nid):
             continue
@@ -80,8 +77,8 @@ def check(c, turn: dict, rep, originals: dict) -> None:
             rep.error("GENEALOGY_UNSEEN", f"{GEN}: grupo {gid} cresce sem evento: gente que se junta a {leader} num evento deste turno "
                                           f"(actors com {leader} ou {head}), com o número em count; em massa, engine crowd ({RULE})")
         if old is None and leader != head and leader not in decided:
-            rep.error("NAME_UNWANTED", f"{GEN}: grupo {gid} entra pelo líder {leader} sem a decisão dele (npc_decisions[] de {leader} com "
-                                       f"consent: true; {RULE})")
+            rep.error("NAME_UNWANTED", f"{GEN}: grupo {gid} entra pelo líder {leader} sem a decisão dele (npc_decisions[] de {leader}; "
+                                       f"{RULE})")
         if old is None and leader == head:
             _namer(c, rep, head, g.get("bond"), gid)
     members_now = set(named)

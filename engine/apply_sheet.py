@@ -385,7 +385,7 @@ def _check_attitude_review(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 INTIMATE_HOW = ("uma linha concreta do que ela descobriu, passou a pedir ou deixou de gostar com o PC, pelo que a cena mostrou "
-                "e ela sabe; nada mudou é {\"turn\", \"fica\": true}; gosto não é consentimento (rules/social.json#intimate_review)")
+                "e ela sabe; nada mudou é {\"turn\", \"fica\": true}; gosto não é vínculo (rules/social.json#intimate_review)")
 
 
 def intimate_hint(c: Campaign, npc: str, due: dict, tid: str) -> str:
@@ -522,9 +522,7 @@ def _mark_traits(c: Campaign, turn: dict) -> list[str]:
 
 
 def _check_marriages(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
-    """Casamento novo (SM §32): o NPC decide com consentimento, há cerimônia, e quem já está na casa reage."""
-    consent_rules = c.universe.rules("social").get("consent", {})
-    blocking = set(consent_rules.get("blocking_conditions", []))
+    """Casamento novo (SM §32): há cerimônia, e quem já está na casa reage."""
     decisions = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
     events = turn.get("events", []) or []
     seen = set()
@@ -546,17 +544,6 @@ def _check_marriages(c: Campaign, turn: dict, rep: Report, originals: dict) -> N
             if e.get("conjuge") is None or tgt in old or frozenset((src, tgt)) in seen:
                 continue
             seen.add(frozenset((src, tgt)))
-            for who in (src, tgt):
-                ch = c.character(who) or {}
-                if ch.get("kind") != "npc":
-                    continue
-                conds = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)}
-                if conds & blocking or ch.get("status") == "captive":
-                    rep.error("CONSENT_IMPOSSIBLE", f"casamento com {who}, sob {', '.join(sorted(conds & blocking)) or 'cativeiro'}: "
-                                                    f"não há consentimento possível (policies/content.md §1.3)")
-                elif not (decisions.get(who) or {}).get("consent"):
-                    rep.error("MARRIAGE_CONSENT", f"casamento com {who} sem npc_decisions dele/dela com consent: true — o NPC decide no "
-                                                  f"próprio turno, mesmo em casamento arranjado (SM §32; policies/content.md §1.3)")
             if not any({src, tgt} <= set(ev.get("actors") or []) for ev in events):
                 rep.error("MARRIAGE_UNRECORDED", f"casamento {src}–{tgt} sem evento com os dois entre os actors (a cerimônia, o contrato, o rito) (SM §32)")
             for person, newcomer in ((src, tgt), (tgt, src)):

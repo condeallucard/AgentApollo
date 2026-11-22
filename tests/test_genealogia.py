@@ -1,6 +1,6 @@
 """Nomear e a Genealogia da Alma (plano Tensura §2; decisão do autor 2026-11-11; rules/combat.json#outside_powers.names):
 
-- o aceite do nomeado (NAME_UNWANTED), o custo de mana pelo rank (NAME_COST), o traço do nome nos dois lados (GENEALOGY_MISMATCH);
+- o custo de mana pelo rank (NAME_COST), o traço do nome nos dois lados (GENEALOGY_MISMATCH);
 - o grupo que entra pelo líder: líder na árvore (GENEALOGY_ORPHAN) e crescer só por evento (GENEALOGY_UNSEEN);
 - o laço é a lealdade (GENEALOGY_BETRAYAL); o 🌳 do turn new mostra quem da árvore está em cena.
 """
@@ -45,12 +45,11 @@ class NameTest(SandboxCase):
         return [create("world", GEN, tree([BRUNO])), op("rules", "append", F("npc_bruno"), "abilities.traits", name_trait()),
                 *([op("rules", "inc", F(PC), "stats.mana.current", paid, reason="nome:npc_bruno")] if paid else [])]
 
-    def test_name_needs_consent_cost_and_the_trait(self):
-        self.assert_refused("NAME_UNWANTED", state_changes=self.name_bruno())
+    def test_name_needs_cost_and_the_trait(self):
         self.assert_refused("NAME_COST", state_changes=self.name_bruno(paid=0), npc_decisions=[yes("npc_bruno")])
         self.assert_refused("GENEALOGY_MISMATCH", state_changes=[self.name_bruno()[0], self.name_bruno()[2]],
                             npc_decisions=[yes("npc_bruno")])
-        self.play(state_changes=self.name_bruno(), npc_decisions=[yes("npc_bruno")])  # fogo iniciante: 5 × 5
+        self.play(state_changes=self.name_bruno())  # fogo iniciante: 5 × 5; sem aceite cobrado (autor, 2026-11-22)
         self.assertEqual(self.char()["stats"]["mana"]["current"], 75)
         self.assertIn("Rigur (npc_bruno, pleno)", tree_line(self.reopen(), [PC, "npc_bruno"]))
         self.assertIsNone(tree_line(self.reopen(), [PC]))

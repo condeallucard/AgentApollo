@@ -345,7 +345,8 @@ class NarrationAuditTest(SandboxCase):
         """Achado giraud_ashton T000010: a Serafina era esboço, o turno completou a ficha com op set por campo e stub false, e o
         turn add não rolou 💗, 💞 nem 🌹; gravar o desire_match depois era recusado. O esboço que sai no turno rola como a ficha
         nova, o 💗 sai no turn add, e o apply aceita só o valor do dado."""
-        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+        alone = {"location": "loc_vila", "time_label": "manhã", "present": [PC], "situation": "praça vazia", "last_image": "o poço"}
+        self.play(intent={"type": "meta.config"}, resolution="mesa", scene=alone, state_changes=[  # Bruno e Carla rolariam 💞 com dado real
             op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
         stub = {"id": "npc_sera", "kind": "npc", "stub": True, "status": "alive", "profile": {"name": "Sera"}, "location": "loc_vila"}
         self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[

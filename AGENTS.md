@@ -211,7 +211,7 @@ descrito. Cena
 sem o jogador pedir; romance,
 sensualidade e sexo **só entre adultos**, **nunca** com menor, corpo
 infantil, raça de aparência infantil ou reencarnado em corpo de criança,
-sob enquadramento nenhum (inviolável); o "não" de NPC é "não".
+sob enquadramento nenhum (inviolável).
 
 **Agentes nunca:**
 1. alteram o estado pela narrativa, nem narram mudança não aplicada;

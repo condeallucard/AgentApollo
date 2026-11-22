@@ -23,7 +23,7 @@ e — sobretudo — **só o conhecimento** dele.
 - Fora de cena (iniciativa vencida): escolhe o próximo passo do plano; o
   GM resolve (oráculo/regras) e registra eventos com testemunhas reais.
 - Romance com vontade própria: interesse conquistado, nunca automático;
-  "não" é "não"; só entre adultos (`policies/content.md`).
+  só entre adultos (`policies/content.md`).
 
 ## Produz
 `npc_decisions[]`:

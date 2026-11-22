@@ -194,7 +194,7 @@ diretriz narrativa · **AUS** = ausente.
 | Reação à anomalia por organização | L-ORG §6, L-NPC | IMPL (tabela) | Política padrão do NPC/Faction agent |
 | Vozes de NPC | SM §42-A | PARCIAL | Campo `voice` no perfil |
 | Mapa do segredo (quem sabe o quê sobre o PC) | SM §42-A | IMPL | **É exatamente o KNOWLEDGE STATE** |
-| Romance com vontade própria; consentimento | SM §32, §33 | NARR + invariante | NPC agent decide; o engine aplica as regras fixas de conteúdo |
+| Romance com vontade própria | SM §32, §33 | NARR + invariante | NPC agent decide; o engine aplica as regras fixas de conteúdo |
 
 ### 2.10 Mundo, facções, tempo e viagem
 
@@ -363,7 +363,7 @@ política **não configurável** do Narrador e dos agentes:
    menores de idade, ou com corpo infantil (inclusive um Reencarnado com
    mente adulta em corpo de criança), **nunca** participam de conteúdo
    romântico ou sexualizado, sob nenhum enquadramento.
-3. Consentimento na ficção: o "não" de NPC é "não".
+3. NPC com vontade própria; o engine não cobra aceite para a cena (autor, 2026-11-22).
 4. Temas pesados (escravidão, guerra, perda) aparecem com peso e sem
    gratuidade.
 

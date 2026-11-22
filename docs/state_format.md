@@ -580,7 +580,7 @@ PC; o turno que fecha a cena íntima com ele pede a entrada e a linha do víncul
 conteúdo). `romance` é interesse romântico dito ou mostrado em cena; desejo
 ou uma noite sem promessa não é romance (`rules/social.json#romance`). Casamento: `"conjuge": {"costume": "<rules/social.json#marriage_and_family.customs>",
 "desde_turn": "T…"}` nos DOIS lados (`MARRIAGE_MUTUAL`, `MARRIAGE_CUSTOM`),
-com `npc_decisions` do NPC com `consent: true` (`MARRIAGE_CONSENT`), evento
+com evento
 com os dois (`MARRIAGE_UNRECORDED`), reação de cada cônjuge NPC que já está
 na casa (`HOUSE_REACTION`), relação registrada entre cada par de cônjuges
 (`SPOUSE_PAIR`) e mais de um cônjuge só por costume polígamo
@@ -911,7 +911,8 @@ exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicaçã
 dos dois ou o poder, `CAST_NO_NAME`), e o nome vai à boca (`POWER_NAME_UNSAID`, `magic.json#speaking.name_said`), `velocidade` é só registro, e a mista guarda `mixed_check`, o
 grau do teste de CON que o apply lê da rolagem `(cast:<id>)` do turno,
 `CAST_MIXED_CHECK`), `content_flags`
-(`romance` · `intimidade` · `sexual` · `nudez` · `exposicao`, em parte; as duas
+(`romance` · `intimidade` · `sexual` · `nudez` · `exposicao`, em parte; `romance` com
+`intimidade`/`sexual` só com a aresta `romance: true` entre os participantes, `ROMANCE_UNBACKED`; as duas
 exigem `profile.body` de quem se expõe — `exposed`, ou todos sem a
 lista —, `BODY_UNDESCRIBED`) e `content_participants` (todos os
 envolvidos, além de actor/targets — o engine confere idade e corpo adultos).

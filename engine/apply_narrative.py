@@ -1,4 +1,4 @@
-"""Narração, menu e conteúdo do turno: violência fora de cena, consentimento, beat, skip, etiquetas do menu, menções (policies/narration.md)."""
+"""Narração, menu e conteúdo do turno: violência fora de cena, beat, skip, etiquetas do menu, menções (policies/narration.md)."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def _check_offscreen_violence(c: Campaign, turn: dict, rep: Report, flags: set) 
     """policies/content.md §1.5: violência sexual existe no mundo como FATO fora de cena, com consequência; nunca como cena.
     Só entre adultos (a proibição de menores vale aqui também, sem exceção)."""
     if flags & {"romance", "intimidade", "sexual"}:
-        rep.error("CONTENT_ELIDED", "ato sem consentimento não vira cena íntima: registre o fato (evento) e narre o antes e o depois, "
+        rep.error("CONTENT_ELIDED", "violência sexual não vira cena íntima: registre o fato (evento) e narre o antes e o depois, "
                                     "nunca o ato (policies/content.md §1.5)")
     intent = turn.get("intent") or {}
     people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
@@ -256,22 +256,19 @@ def check_temperament_lines(c: Campaign, turn: dict, rep: Report, originals: dic
                                           f"neste turno; costuma ser o traço único dela (rules/social.json#npc_temperament)", rel)
 
 
-def _check_consent(c: Campaign, turn: dict, rep: Report, people: list[str]) -> None:
-    """policies/content.md §1.3: o "não" de NPC é "não"; sob selo, cativeiro ou domínio não há consentimento possível."""
-    consent = c.universe.rules("social").get("consent", {})
-    blocking = set(consent.get("blocking_conditions", []))
-    flags = set(turn.get("content_flags") or [])
-    decided = {d.get("npc"): d for d in turn.get("npc_decisions", []) or []}
-    for who in people:
-        ch = c.character(who) or {}
-        held = {x.get("id") for x in ch.get("conditions", []) or [] if isinstance(x, dict)} & blocking
-        if ch.get("status") == "captive" or held:
-            rep.error("CONSENT_IMPOSSIBLE", f"{who} está {'cativo' if ch.get('status') == 'captive' else ', '.join(sorted(held))}: "
-                                            f"sem consentimento possível, não há cena romântica, íntima ou sexual (policies/content.md §1.3); "
-                                            f"o crime, se o PC o cometer, é fato fora de cena: content_flags violencia_sexual + evento crime (§1.5)")
-        elif ch.get("kind") == "npc" and flags & {"intimidade", "sexual"} and not (decided.get(who) or {}).get("consent"):
-            rep.error("CONSENT_REQUIRED", f"{who} precisa decidir no próprio turno (npc_decisions[].consent: true, com o conhecimento dele): "
-                                          f"interesse conquistado, nunca automático (policies/content.md §1.3)")
+def _check_romance_flag(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
+    """Na cena íntima, a flag romance é o interesse romântico que a aresta guarda (romance: true), não o clima da cena (autor,
+    2026-11-22; dante_silbern T000280–T000281: a Magda e o Dante sem romance na aresta, com romance no turno)."""
+    if "romance" not in flags or not flags & {"intimidade", "sexual"}:
+        return
+    intent = turn.get("intent") or {}
+    people = set(filter(None, [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])))
+    if any(e.get("romance") and e.get("to") in people for who in people
+           for e in (c.load(f"relationships/{who}.json", {}) or {}).get("edges", []) or []):
+        return
+    rep.error("ROMANCE_UNBACKED", "content_flags romance numa cena íntima sem aresta romance: true entre os participantes: desejo, beijo "
+                                  "ou sexo sem promessa é intimidade ou sexual, sem romance; romance é paixão, namoro ou promessa dita "
+                                  "ou mostrada, gravada na aresta no mesmo turno (rules/social.json#romance)")
 
 
 def _check_beat(c: Campaign, turn: dict, rep: Report) -> None:
@@ -879,13 +876,13 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)
     _check_exposure_flagged(c, turn, rep, flags)
+    _check_romance_flag(c, turn, rep, flags)
     check_nipple_prose(c, turn, rep, flags)  # mamilo é mamilo, com cor, nunca só «ponta» (don_asura T000009)
     desire = flags & {"romance", "intimidade", "sexual", "nudez"}
     if desire or "exposicao" in flags:  # o corpo à mostra em parte também passa pela trava de idade e corpo (recado nº 36)
         intent = turn.get("intent") or {}
         people = [intent.get("actor")] + list(intent.get("targets") or []) + list(turn.get("content_participants") or [])
         exposed = set(people if turn.get("exposed") is None else turn["exposed"])  # quem se despe neste beat; sem a lista, todos
-        party = list(dict.fromkeys(filter(None, people)))  # quem consente: os de antes da lista exposed
         people += sorted(exposed - set(people))  # quem se expõe passa pela trava de idade, alvo ou não (recado nº 36)
         for who in dict.fromkeys(filter(None, people)):
             ch = c.character(who)
@@ -903,7 +900,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
             prof = ch.get("profile") or {}
             if ch.get("kind") != "npc":
                 continue
-            if not desire:  # a blusa molhada na chuva: idade e corpo, sem consentimento nem vínculo (não é cena de desejo)
+            if not desire:  # a blusa molhada na chuva: idade e corpo, sem vínculo (não é cena de desejo)
                 if who in exposed and not prof.get("body"):
                     rep.error("BODY_UNDESCRIBED", f"{who} fica exposto(a) em cena sem profile.body: grave o corpo sob a roupa "
                                                   f"no mesmo turno e narre a parte que aparece a partir dele (policies/content.md §2)")
@@ -927,8 +924,6 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                 rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
                                           f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
                                           f"narre a partir disso (policies/content.md §1.1)")
-        if desire:
-            _check_consent(c, turn, rep, party)
 
 
 def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) -> None:

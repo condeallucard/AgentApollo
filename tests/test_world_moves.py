@@ -70,7 +70,7 @@ class WorldMovesTest(SandboxCase):
         line = next(p for p in pending if p.startswith("Iniciativa vencida: npc_bruno age em cena"))
         self.assertIn("pelo que quer: proteger a vila (motivo: G1)", line)
         self.assertIn("procura um ferreiro adulto que queira aprender em Vila de Teste: o oráculo diz se existe", line)
-        self.assertIn("o consentimento é dela, em cena", line)
+        self.assertNotIn("consentimento", line)
         recap = memory.recap_text(memory.recap(self.reopen()))
         self.assertIn("npc_bruno — lance: em cena — pelo que quer: proteger a vila", recap)
 

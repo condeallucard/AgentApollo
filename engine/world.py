@@ -774,7 +774,7 @@ def advance_text(c: Campaign, npc: str, st: dict | None = None) -> str | None:
     return (f"{want} (motivo: {ref})" + (
         f"; procura {seeks.get('what') or 'o que o objetivo diz'} em {place}: o oráculo diz se existe (faixa pelo tamanho do "
         f"lugar, rules/domain.json#population_floor, e pelo que se procura), o check de quem procura diz se acha; o achado vem "
-        f"com nome, ofício, rank observado e o que a pessoa quer, e o consentimento é dela, em cena" if seeks else ""))
+        f"com nome, ofício, rank observado e o que a pessoa quer" if seeks else ""))
 
 
 def initiative_moves(c: Campaign, npc: str, away: bool = False) -> list[tuple[str, str]]:

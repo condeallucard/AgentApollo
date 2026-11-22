@@ -92,8 +92,17 @@ class FamilyTest(SandboxCase):
         self.play(intent={"type": "meta.retcon"}, relevant=False, state_changes=bond(1))
         self.assertEqual(next(e for e in self.load(rel)["edges"] if e["to"] == PC)["bond"], 1)
 
-    def test_marriage_is_mutual_consented_and_celebrated(self):
-        self.assert_refused("MARRIAGE_CONSENT", events=[wedding(PC, "npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))
+    def test_romance_flag_in_the_intimate_scene_needs_the_romance_edge(self):
+        """Autor (2026-11-22; dante_silbern T000280–T000281): a flag romance entrava na cena íntima da Magda sem romance nenhum
+        na aresta. Com intimidade ou sexual, romance só com a aresta romance: true (ROMANCE_UNBACKED); sozinha, segue o flerte."""
+        scene = dict(intent={"type": "social.intimacy", "targets": ["npc_mirabel"]}, exposed=[])
+        self.assert_refused("ROMANCE_UNBACKED", content_flags=["romance", "intimidade"], **scene)
+        self.play(content_flags=["intimidade"], **scene)
+        self.play(intent={"type": "social.flirt", "targets": ["npc_mirabel"]}, content_flags=["romance"])
+        self.play(content_flags=["romance", "intimidade"], state_changes=[
+            op("npc:npc_mirabel", "set", "relationships/npc_mirabel.json", f"edges[to={PC}].romance", True)], **scene)
+
+    def test_marriage_is_mutual_and_celebrated(self):
         self.assert_refused("MARRIAGE_UNRECORDED", npc_decisions=[yes("npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))
         self.assert_refused("MARRIAGE_MUTUAL", events=[wedding(PC, "npc_mirabel")], npc_decisions=[yes("npc_mirabel")],
                             state_changes=marry(PC, "npc_mirabel")[:1])
@@ -101,7 +110,7 @@ class FamilyTest(SandboxCase):
                             state_changes=marry(PC, "npc_mirabel", costume="terra"))
         self.assert_refused("CONTENT_POLICY", events=[wedding(PC, "npc_menina")], npc_decisions=[yes("npc_menina")],
                             state_changes=marry(PC, "npc_menina"))  # 14 anos: nunca, nem como casamento arranjado
-        self.play(events=[wedding(PC, "npc_mirabel")], npc_decisions=[yes("npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))
+        self.play(events=[wedding(PC, "npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))  # sem aceite cobrado (autor, 22/11)
 
     def test_the_house_reacts_and_each_pair_has_its_own_bond(self):
         self.play(events=[wedding(PC, "npc_mirabel")], npc_decisions=[yes("npc_mirabel")], state_changes=marry(PC, "npc_mirabel"))

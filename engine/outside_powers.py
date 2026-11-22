@@ -575,7 +575,7 @@ def check_steal(c, turn: dict, rep, originals: dict) -> None:
 
 
 def _check_predation(c, turn: dict, rep, power: dict, holder: str, target: str, t_before: dict | None) -> None:
-    """Sem teto de rank, o vivo inteiro resiste: só morto, vencido (PV 0 ou uma condição de subdued) ou consentindo
+    """Sem teto de rank, o vivo inteiro resiste: só morto, vencido (PV 0 ou uma condição de subdued) ou se entregando
     (rules/combat.json#outside_powers.steals_power.steals_above; plano Tensura §4)."""
     rule = rules(c.universe).get("steals_power") or {}
     t = t_before or {}
@@ -585,5 +585,5 @@ def _check_predation(c, turn: dict, rep, power: dict, holder: str, target: str, 
     agreed = any(d.get("npc") == target and d.get("consent") for d in turn.get("npc_decisions") or [])
     if not down and not agreed:
         rep.error("PREDATION_RESISTED", f"{power.get('name')}: {target} está de pé e resiste — {holder} devora o que já morreu, quem "
-                                        f"caiu (PV 0; {', '.join(rule.get('subdued') or [])}) ou quem consente (npc_decisions[] de "
+                                        f"caiu (PV 0; {', '.join(rule.get('subdued') or [])}) ou quem se entrega (npc_decisions[] de "
                                         f"{target} com consent: true) (rules/combat.json#outside_powers.steals_power.steals_above)")
