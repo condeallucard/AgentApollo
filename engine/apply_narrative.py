@@ -1155,12 +1155,15 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
     if not _play_turn(turn) or not said_text.strip():
         return
     pid = _patron_id(c) if ((c.meta.get("config") or {}).get("patron") or {}).get("gift") else None
-    names = {w for cid, ch in c.characters().items() if cid != pid  # falar com a dádiva viva é pensamento, não fala (SAGE_ALOUD)
-             for w in re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))}
+    words = {cid: set(re.findall(r"[^\W\d_]{3,}", str((ch.get("profile") or {}).get("name") or ""))) for cid, ch in c.characters().items()}
+    pc = c.meta.get("player_character")
+    # o nome do próprio PC é a 3ª pessoa do jogador («No meio do caminho, Giraud compra»), nunca vocativo (DEV-20261122-07)
+    # e falar com a dádiva viva é pensamento, não fala (SAGE_ALOUD)
+    names = set().union(*[w for cid, w in words.items() if cid not in (pid, pc)])
     vocative = any(_vocative(said_text, n) for n in names)
     if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
         return
-    said = {w.lower() for w in SPEECH_WORD.findall(said_text)} - {n.lower() for n in names}
+    said = {w.lower() for w in SPEECH_WORD.findall(said_text)} - {n.lower() for n in names | words.get(pc, set())}
     blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or ""))]
     spoken = {w.lower() for b in blocks if b.startswith("—") for w in SPEECH_WORD.findall(b)}
     if len(said) >= 2 and len(said & spoken) < 2:

@@ -783,6 +783,9 @@ class NarrationAuditTest(SandboxCase):
         self.play(player_input="sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
         for act in ("Instalo a cópia no baú de Bruno, alinhando o eixo com cuidado", "Avanço até Bruno, seguro-o com um braço"):
             self.play(player_input=act, menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)  # leva E LE-01: complemento
+        # DEV-20261122-07 (giraud T000027, «No meio do caminho, Giraud compra»): o nome do PC é 3ª pessoa, não vocativo
+        self.play(player_input="No meio do caminho, Ana compra pão e queijo para levar à vila", menu=MENU,
+                  mentions=[PC, "npc_bruno"], narrative=GOOD)
         self.assert_refused("PC_SPEECH_INDIRECT", player_input="Calma, Bruno, segura a corda comigo", menu=MENU,
                             mentions=[PC, "npc_bruno"], narrative=GOOD)
 
