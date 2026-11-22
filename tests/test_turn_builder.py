@@ -996,6 +996,9 @@ class RollLineAndOffscreenTrainingTest(SandboxCase):
             return next((ch for ch in audit_turn(self.reopen(), {"narrative": text})["checks"] if ch["code"] == "LANGUAGE"), None)
         self.assertFalse(lang("Ele estava a olhar o rio húmido; vós sabeis.")["ok"])
         self.assertTrue(lang("Ele estava olhando o rio úmido. — Vossa Senhoria manda, pois não?")["ok"])
+        # achado DEV-20261122-06 (giraud T000026): artigo + substantivo em -er/-ar não é «estar a + infinitivo»
+        self.assertTrue(lang("Na beira do catre está a mulher que chamam de Fogueira; ele estava a par de tudo.")["ok"])
+        self.assertFalse(lang("A mulher estava a esperar no catre.")["ok"])
 
     def test_table_rule_with_only_text_shows_the_text(self):
         """Recado nº 15 do Designer: a regra no formato do state_format.md (só "text") saía no 📜 só com o id, 7 de 7 no j3."""

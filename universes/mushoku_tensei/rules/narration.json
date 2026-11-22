@@ -82,8 +82,8 @@
   "language_register": {
     "source": "rpg_adaptation (medido: dante 7 turnos, todos de T000169 a T000179; klein 0 em 179). Por língua da campanha (config.language): note sai no turn new; drift é aviso da auditoria (LANGUAGE)",
     "pt-BR": {
-      "note": "pt-BR: você/o senhor, gerúndio (está olhando, ficou ouvindo), úmido; sem vós nem 'estar a + infinitivo': solene não é lusitano",
-      "drift": ["\\bv[óo]s\\b", "\\bvoss[oa]s?\\b(?!\\s+(senhoria|majestade|alteza|excel[êe]ncia|gra[çc]a|merc[êe]|emin[êe]ncia|santidade))", "\\b(est[aáo]\\w*|estiv\\w*|fica\\w*|ficou|anda\\w*) a [a-zçã]+[aei]r\\b", "\\b(h[úu]mid\\w*|facto|raparig\\w*|equipa|casa de banho|comboio|ecr[ãa])\\b"],
+      "note": "pt-BR: você/o senhor, gerúndio (está olhando, ficou ouvindo), úmido; sem vós nem 'estar a + infinitivo': solene não é lusitano; «está a mulher», «a colher» e «estar a par» são pt-BR (o substantivo depois do artigo; achado DEV-20261122-06, giraud T000026, o único disparo nas cinco mesas)",
+      "drift": ["\\bv[óo]s\\b", "\\bvoss[oa]s?\\b(?!\\s+(senhoria|majestade|alteza|excel[êe]ncia|gra[çc]a|merc[êe]|emin[êe]ncia|santidade))", "\\b(est[aáo]\\w*|estiv\\w*|fica\\w*|ficou|anda\\w*) a (?!(mulher|colher|par)\\b)[a-zçã]+[aei]r\\b", "\\b(h[úu]mid\\w*|facto|raparig\\w*|equipa|casa de banho|comboio|ecr[ãa])\\b"],
       "arrival": "\\b(chega|chegam|chegará|chegarão|vem|vêm|virá|virão)\\b.{0,50}\\b(amanhã|em (poucos |alguns |\\d+ )?dias|depois de amanhã)|\\b(depois de amanhã|em (poucos |alguns )?dias)\\b|\\b(amanhã|em (poucos |alguns )?dias)\\b.{0,50}\\b(chega|chegam|chegará|vem|virá)\\b",
       "arrival_note": "rpg_adaptation: K do turno com chegada ou compromisso no futuro e nenhum agendado no lote nem pendente que divida 2+ palavras com ele (minúsculas de 5+ letras, fora as da chegada) = aviso ARRIVAL_UNSCHEDULED. Medido em 2026-10-26: este padrão dá klein 2 e dante 5 em ~400 turnos, 5 certos; o largo (chega, vem, amanhã, em dias) dava 21 e 39, um terço certos"
     }
