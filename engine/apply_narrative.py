@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import PurePosixPath
 
@@ -872,6 +873,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
         rep.warn("NAME_UNREGISTERED", f"a narrativa cita {', '.join(names)} sem ficha, local, facção nem cânone: registre "
                                       f"(ou ponha o alias na ficha) antes de narrar de novo")
     _check_name_clash(c, turn, rep, acted)
+    _check_copy_threat(c, turn, rep)
     flags = set(turn.get("content_flags") or [])
     if "violencia_sexual" in flags:
         _check_offscreen_violence(c, turn, rep, flags)
@@ -919,11 +921,31 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
                                                f"muda o comportamento dela em cena e evolui com a história (policies/npc_conduct.md, 'NPC de vínculo')")
             # quem está na cena com desejo (os participantes; sem a lista, os alvos) grava o que quer, não só que escolheu
             # (decisão do autor, 2026-10-22: no T000065–T000067, Nayra e Bettina só escolhiam; Monsterhearts e BG3: o desejo é do NPC)
+            # a op no agent_state vale como o --agent-state da decisão (giraud_ashton T000014: o aviso seguia com as intenções gravadas)
             if who in (turn.get("content_participants") or intent.get("targets") or []) and "intentions" not in (
-                    next((d for d in turn.get("npc_decisions") or [] if d.get("npc") == who), {}).get("agent_state") or {}):
+                    next((d for d in turn.get("npc_decisions") or [] if d.get("npc") == who), {}).get("agent_state") or {}) \
+                    and not any(o.get("file") == f"agent_state/{who}.json" and str(o.get("path") or "").startswith("intentions")
+                                for o in turn.get("state_changes") or []):
                 rep.warn("DESIRE_SILENT", f"{who} está na cena com desejo sem dizer o que quer: grave na decisão dele(a) "
-                                          f"--agent-state '{{\"intentions\": [\"…\"]}}' (provocar, pedir, recuar, o que quer do PC) e "
-                                          f"narre a partir disso (policies/content.md §1.1)")
+                                          f"--agent-state '{{\"intentions\": [\"…\"]}}' ou op set agent_state/{who} intentions "
+                                          f"(provocar, pedir, recuar, o que quer do PC) e narre a partir disso (policies/content.md §1.1)")
+
+
+def _check_copy_threat(c: Campaign, turn: dict, rep: Report) -> None:
+    """Achado giraud_ashton T000003/T000018: a sessão zero pôs «cópias piratas» do livro do PC num fio e o menu ofereceu caçar
+    o pirata. Com PC reencarnado, cópia que divide a procura em fio, rumor, evento ou menu é aviso (COPY_THREAT): a obra dele
+    ninguém replica; imitação pior é fato e não entra na lista (rules/domain.json#investment.inovacao.copy_words)."""
+    words = (((c.universe.rules("domain").get("investment") or {}).get("inovacao") or {}).get("copy_words")) or []
+    pc = c.character(c.meta.get("player_character")) or {}
+    if not words or (pc.get("profile") or {}).get("origin") != "reincarnated":
+        return
+    values = [o.get("value") for o in turn.get("state_changes") or []]  # o valor gravado; o reason pode citar a regra («sem cópia pirata»)
+    text = R.fold(json.dumps([turn.get("menu"), turn.get("rumors"), turn.get("events"), values], ensure_ascii=False))
+    hit = re.search(rf"\b(?:{'|'.join(re.escape(R.fold(w)) for w in words)})", text)
+    if hit:
+        rep.warn("COPY_THREAT", f"«{hit.group()}…» no fio, rumor, evento ou menu: o que o reencarnado trouxe ou escreveu (livro, arte, "
+                                f"produto, método) ninguém replica nem vende em concorrência; o nativo faz no máximo imitação pior, "
+                                f"que não divide a procura (rules/domain.json#investment.inovacao.copy)")
 
 
 def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
@@ -948,10 +970,11 @@ def _check_exposure_flagged(c: Campaign, turn: dict, rep: Report, flags: set) ->
 
 def check_nipple_prose(c: Campaign, turn: dict, rep: Report, flags: set) -> None:
     """O autor (don_asura T000009: «pontas grossas» não é descrição de mamilo; saiu duas vezes): no corpo à mostra, a «ponta»
-    junto do seio ou da aréola sem nomear mamilo nem bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo nomeado leva a cor
-    perto, ao menos uma vez (NIPPLE_UNDESCRIBED). O resto (tamanho, tipo, sensibilidade) vem da ficha, pela regra
-    (rules/narration.json#scene_altitude.nipple). shortcut: a cor por radical no começo de palavra, na janela; troque por par mamilo–cor se
-    a cor de outra parte do corpo passar por ela."""
+    junto do seio ou da aréola sem nomear mamilo nem bico recusa (NIPPLE_AS_TIP); no corpo nu, o mamilo e a aréola nomeados
+    levam cada um a sua cor, ao menos uma vez (NIPPLE_UNDESCRIBED; giraud_ashton T000014: a cor da aréola passava pelo mamilo).
+    A cor é da parte nomeada antes dela na janela, e também da seguinte quando a liga «da», «das», «como as» («rosado das
+    aréolas»). O resto (tamanho, tipo, sensibilidade) vem da ficha (rules/narration.json#scene_altitude.nipple).
+    shortcut: dono da cor por proximidade, não por sintaxe; troque por análise de frase se o falso positivo aparecer."""
     cfg = (c.universe.rules("narration").get("scene_altitude") or {}).get("nipple") or {}
     text = str(turn.get("narrative") or "")
     if not cfg or not text or not flags & {"nudez", "exposicao", "sexual", "intimidade"}:
@@ -963,11 +986,24 @@ def check_nipple_prose(c: Campaign, turn: dict, rep: Report, flags: set) -> None
     if not named and any(any(w in low[max(0, i - win):i + win] for w in near) for i in tips):
         rep.error("NIPPLE_AS_TIP", "a prosa chama o mamilo de «ponta»: nomeie mamilo ou bico, com a cor, o tamanho, o tipo, o "
                                    "que faz ao endurecer e a sensibilidade da ficha (rules/narration.json#scene_altitude.nipple)")
-    color = re.compile(rf"\b(?:{'|'.join(re.escape(R.fold(w)) for w in cfg.get('color_stems') or [])})")  # início de palavra: «grossos» não é «ros»
-    if named and flags & {"nudez", "sexual", "intimidade"} and \
-            not any(color.search(low[max(0, i - win):i + win]) for i in named):
-        rep.error("NIPPLE_UNDESCRIBED", "o corpo nu mostra o mamilo sem a cor: ao menos uma vez, a cor com referência, e da "
-                                        "ficha o tamanho, o tipo e o que faz ao endurecer (rules/narration.json#scene_altitude.nipple)")
+    if not flags & {"nudez", "sexual", "intimidade"}:
+        return
+    color = re.compile(rf"\b(?:{'|'.join(re.escape(R.fold(w)) for w in cfg.get('color_stems') or [])})[\w-]*")  # início de palavra: «grossos» não é «ros»
+    parts = [(m.start(), "aréola" if m.group().startswith("a") else "mamilo")
+             for m in re.finditer(r"\bmamil|\bbicos?\b|\bau?reol", low)]
+    colored = set()
+    for m in color.finditer(low):
+        before = [p for p in parts if m.start() - win <= p[0] < m.start()]
+        after = next((p for p in parts if p[0] >= m.end()), None)
+        if before:
+            colored.add(before[-1][1])
+        if after and re.fullmatch(r"\s+(?:d[aoe]s?|como(?: [ao]s?)?)\s+(?:\w+\s+)?", low[m.end():after[0]]):
+            colored.add(after[1])
+    missing = sorted({k for _, k in parts} - colored)
+    if missing:
+        rep.error("NIPPLE_UNDESCRIBED", f"o corpo nu mostra {' e '.join(missing)} sem a cor: cada um com a sua, da ficha, ao menos "
+                                        f"uma vez, e da ficha o tamanho, o tipo e o que faz ao endurecer "
+                                        f"(rules/narration.json#scene_altitude.nipple)")
 
 
 def _has_line(text: str, mark: str, *words: str) -> bool:

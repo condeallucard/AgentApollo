@@ -503,6 +503,12 @@ class NarrationAuditTest(SandboxCase):
                                              "endurecendo no frio. A trilha some")
         self.assert_refused("NIPPLE_UNDESCRIBED", narrative=bare, **nude)
         self.play(narrative=bare.replace("os mamilos grossos", "os mamilos grossos, rosados como as aréolas largas,"), **nude)
+        # cada um com a sua (giraud_ashton T000014): a cor da aréola não passa pelo mamilo que vem depois dela
+        areola = bare.replace("os mamilos grossos", "as aréolas largas, rosadas e lisas, e os mamilos grossos")
+        self.assert_refused("NIPPLE_UNDESCRIBED", narrative=areola, **nude)
+        self.play(narrative=areola.replace("e os mamilos grossos", "e os mamilos grossos, castanhos,"), **nude)
+        self.play(narrative=GOOD.replace("A trilha some", "Elsa se vira para a janela, e os mamilos grossos, do mesmo rosado "
+                                                          "das aréolas, se arrepiam. A trilha some"), **nude)
 
     def test_partial_exposure_shows_the_part_from_the_sheet_without_the_catalog(self):
         """Recado nº 36: 'exposicao' cobra o piso de 3 palavras do profile.body de quem fica exposto, não os 50% da 'nudez'

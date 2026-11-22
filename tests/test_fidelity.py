@@ -606,6 +606,9 @@ class ContentPolicyTest(SandboxCase):
         self.assertIn("DESIRE_SILENT", warns(self.play(npc_decisions=[self.yes("npc_adulta")], **scene)))
         wants = dict(self.yes("npc_adulta"), agent_state={"intentions": ["fazer o PC pedir duas vezes antes de ceder"]})
         self.assertNotIn("DESIRE_SILENT", warns(self.play(npc_decisions=[wants], **scene)))
+        # a op no agent_state vale como o --agent-state da decisão (giraud_ashton T000014)
+        by_op = op("gm", "set", "agent_state/npc_adulta.json", "intentions", ["que o PC termine o desenho"])
+        self.assertNotIn("DESIRE_SILENT", warns(self.play(npc_decisions=[self.yes("npc_adulta")], state_changes=[by_op], **scene)))
 
     def test_intimate_scene_only_between_adults(self):
         self.add("npc_adulta", birth=(425, "verao", 3))

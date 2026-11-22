@@ -249,6 +249,18 @@ class InvestmentTest(GovernanceCase):
                             state_changes=[op("rules", "set", DOM, "investimentos[id=inv_banco].concorrentes", 1,
                                               reason="o cozinheiro do PC abriu a dele")])
 
+    def test_copy_of_the_reincarnated_work_warns_in_thread_and_menu(self):
+        """Achado giraud_ashton T000003/T000018: a sessão zero pôs «cópias piratas» do livro do PC num fio e o menu ofereceu
+        caçar o pirata. Com PC reencarnado, a cópia que vende em fio, rumor, evento ou menu avisa (COPY_THREAT); o reason
+        que cita a regra não conta."""
+        warns = lambda res: [w["code"] for w in res["warnings"]]  # noqa: E731
+        menu = {"options": ["Farejar quem vende as cópias piratas do livro", "Voltar", "Dormir"], "free": "4. Outra ação (descreva)"}
+        self.assertIn("COPY_THREAT", warns(self.play(menu=menu)))
+        fixed = op("rules", "set", DOM, "tesouro_copper", 10**7, reason="sem cópia pirata")
+        self.assertNotIn("COPY_THREAT", warns(self.play(intent={"type": "world.domain"}, state_changes=[fixed])))
+        self.origin("native")
+        self.assertNotIn("COPY_THREAT", warns(self.play(menu=menu)))  # nativo: a cópia é do mundo
+
     def test_innovation_is_the_reincarnated_and_sells_where_it_reaches(self):
         self.origin("native")
         self.assert_refused("INNOVATION_NATIVE", intent={"type": "world.domain"}, state_changes=self.invest(dict(INV_BANK)))
