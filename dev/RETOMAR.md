@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 194 no main: DON-20261119-01 (o world.revisao guarda o menu, a imagem e a lembrança), DON-20261119-02 (alvo sem rank é o piso na escala; morta sem TEMPERAMENT_OFF_RULE), BEAT_SKIP_STALE (T000267), BODY_SHOWN com o que falta (T000268) e a linha 🌾 da porta do Festival (T000263). Próximo: medir na mesa se a 🌾 tira o dragão do menu e se o BEAT_SKIP_STALE dá falso positivo; o MEMORY_SUPERSEDED na M0013 e M0016; o Sábio no exame e o SAGE_NO_LIE (levas 189–190); AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 189–194).
-- **Escrito em:** 2026-11-20 21:49 UTC
+- **Próximo passo:** Leva 196 no main: os seis achados da don_asura de 20/11 (Voz do Mundo com heard_by mundo/local e config.world_voice.reach; Raphael que brinca, pelas legendas E35-E37, refused basis brincadeira, config.patron.name segue o traço, PATRON_NAME_STALE; Manas por evolves at nome; automático no sono só na fase que pede o corpo; AGENDA_MET; NAME_UNREGISTERED) e o pente fino como aviso. A parte da campanha don (config.world_voice.reach, o evolves do Manas, o 'nunca mente' do Raphael) foi por OOC ao Mestre: conferir se aplicou. Próximo: medir na mesa o Raphael que brinca e o AGENDA_MET; o MEMORY_SUPERSEDED na M0013 e M0016; AM-07. Ler: dev/achados.md, dev/achados_feitos.md (levas 194-196).
+- **Escrito em:** 2026-11-22 00:04 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
