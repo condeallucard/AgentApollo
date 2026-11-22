@@ -160,6 +160,13 @@ def new_turn(c: Campaign, player_input: str = "", intent_type: str = "") -> tupl
 FOLDERS = (("pc_", "entities/characters"), ("npc_", "entities/characters"), ("fac_", "entities/factions"),
            ("quest_", "quests"), ("loc_", "world/locations"))
 LIST_FIELDS = {"mentions", "consulted", "content_flags", "content_participants", "intent.targets", "scene.present", "scene.recent"}
+# o topo do turno que o Mestre escreve (docs/state_format.md; medido nas mesas): o resto ia solto ao registro e o drop não o
+# tirava (achado giraud_ashton T000010: 'set profile.desire_match' criou 'profile' no turno). Os do blank_turn ficam no drop.
+TURN_SKELETON = {"player_input", "intent", "relevant", "consulted", "resolution", "npc_decisions", "state_changes",
+                 "knowledge_changes", "facts", "rumors", "events", "memory", "time", "scene", "menu", "mentions",
+                 "content_flags", "narrative"}
+TURN_OPTIONAL = {"theme_skip", "exposed", "content_participants", "skip_requested", "event_amend", "config", "round",
+                 "blessing_deferred", "reward_deferred", "sage_quiet", "adopt", "register", "domain_reports", "domain_seasons"}
 WHERE = re.compile(r"\b(state_changes|npc_decisions|knowledge_changes|facts|rumors)\[(\d+)\]|\bevento (\d+)\b")
 
 
@@ -230,6 +237,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
   drop <campo>[n].<chave>          tira uma chave do pedaço (events[0].public); chave fora do formato recusa (SCHEMA)
+  drop <campo>                     tira um campo opcional do topo do turno (skip_requested, theme_skip…)
   why r<n> "<fonte>"               a fonte de uma rolagem do turno feita sem --why (o dado fica; marca why_late)
   clone <portador> <parte>         a parte cortada vira cópia que dura a luta (clones_on_cut; ficha, encontro e cena)
 o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
@@ -482,6 +490,46 @@ def _temperament_new(c: Campaign, rel: str, sheet) -> None:
                 sheet["profile"]["fetish_kind"] = kind["fetish_kind"]
 
 
+def stub_completed(c: Campaign, turn: dict) -> dict:
+    """{npc: a ficha como fica} do esboço que o turno completa (op set stub false): é a criação da ficha para os dados do
+    gosto, do interesse e do temperamento (achado giraud_ashton T000010: a Serafina saiu do esboço sem 💗, 💞 nem 🌹)."""
+    out = {}
+    for o in turn.get("state_changes") or []:
+        rel = str(o.get("file") or "")
+        npc = rel.rsplit("/", 1)[-1].removesuffix(".json")
+        ch = c.character(npc) if rel.startswith("entities/characters/") else None
+        if ch and ch.get("stub") and o.get("op") == "set" and o.get("path") == "stub" and not o.get("value"):
+            after = ch
+            for p in turn["state_changes"]:
+                if p.get("file") == rel and p.get("op") != "create" and p.get("path"):
+                    with contextlib.suppress(EngineError):
+                        after = apply_op(after, p)[0]
+            out[npc] = after
+    return out
+
+
+def stub_roll_ops(c: Campaign, turn: dict) -> None:
+    """O esboço completado no turno rola como a ficha nova (o create do _op), antes da prosa; o dado vira op, e refazer o
+    lote devolve o mesmo dado do log."""
+    from .oracle import desire_roll, fetish_roll, interest_roll, temperament_roll
+
+    ops = turn.setdefault("state_changes", [])
+    for npc, after in stub_completed(c, turn).items():
+        rel, got = f"entities/characters/{npc}.json", {}
+        if roll := desire_roll(c, npc, after):
+            got["desire_match"] = roll["answer"]
+        if roll := interest_roll(c, npc, after, new=True):
+            got["pc_interest"] = roll["reading"]
+        if roll := temperament_roll(c, npc, after, new=True):
+            got.update(temperament=roll["temperament"], guard=roll["guard"])
+            if roll["temperament"] == "fetiche" and (kind := fetish_roll(c, npc)):
+                got["fetish_kind"] = kind["fetish_kind"]
+        for key, value in got.items():
+            if not any(o.get("file") == rel and o.get("path") == f"profile.{key}" for o in ops):
+                ops.append({"by": "rules", "op": "set", "file": rel, "path": f"profile.{key}", "value": value,
+                            "reason": "dado da ficha que sai do esboço (rules/social.json#pc_desire, #npc_interest, #npc_temperament)"})
+
+
 def temperament_ops(c: Campaign, turn: dict) -> None:
     """A ficha antiga em cena com o PC rola uma vez (rules/social.json#npc_temperament), como o interest_ops: o dado vira as
     ops que gravam profile.temperament e profile.guard; refazer o lote devolve o mesmo dado."""
@@ -614,7 +662,8 @@ def desire_lines(c: Campaign, turn: dict) -> list[str]:
     out = []
     for o in turn.get("state_changes") or []:
         npc = str(o.get("file") or "").rsplit("/", 1)[-1].removesuffix(".json")
-        r = log.get(npc) if o.get("op") == "create" and str(o.get("file")).startswith("entities/characters/") else None
+        r = log.get(npc) if (o.get("op") == "create" or o.get("path") == "profile.desire_match") \
+                and str(o.get("file")).startswith("entities/characters/") else None
         if r:
             out.append(f"💗 {npc}: o corpo do gosto do PC, d100 {r['total']} contra {r['chance']}% ({r['likelihood']}) → {r['answer']}: "
                        f"{rules['bands'].get(r['answer'], '')}" + (f". {rules['line']}{never_words(pc_desire(c) or {})}"
@@ -950,6 +999,10 @@ def _set(c: Campaign, turn: dict, a) -> tuple:
     if head in ENGINE_FIELDS:
         raise EngineError("BAD_PIECE", f"'{head}' é do engine: rolagem vem de check/roll/attack --turn, feitiço de cast --turn, "
                                        f"oráculo de oracle --turn; o resto o apply preenche")
+    if head not in TURN_SKELETON | TURN_OPTIONAL:
+        near = next(iter(difflib.get_close_matches(head, sorted(TURN_SKELETON | TURN_OPTIONAL), n=1, cutoff=0.6)), None)
+        raise EngineError("BAD_PIECE", f"'{head}' não é campo do turno" + (f" (é '{near}'?)" if near else "")
+                                       + "; a ficha muda por op set <id> <caminho> <valor>")
     if (a.value is None) == (a.src is None):
         raise EngineError("BAD_PIECE", "set <campo> <valor> (ou --from arquivo)")
     key = re.fullmatch(r"(\w+)\[\d+\]\.(item\.)?(\w+)", a.field)  # achado dante_silbern T000215: 'public' gravado solto no evento
@@ -977,6 +1030,9 @@ REF_PREFIX = {"events": "", "facts": "f", "knowledge_changes": "k"}  # @n, @f<n>
 def _drop(c: Campaign, turn: dict, a) -> tuple:
     """Tira o pedaço n de uma lista do turno; o montador só acrescentava e o GM corrigia o JSON à mão.
     Quem cita o pedaço tirado recusa; quem cita um seguinte é renumerado."""
+    if a.item in turn and a.item not in ENGINE_FIELDS | TURN_SKELETON:  # o campo opcional, ou o que o set antigo criou
+        turn.pop(a.item)
+        return "drop", None, None
     m = re.fullmatch(r"(\w+)\[(\d+)\]((?:\.\w+)*)", a.item)
     field, i = (m.group(1), int(m.group(2))) if m else (None, 0)
     items = turn.get(field) if field and field not in ENGINE_FIELDS else None
@@ -1239,6 +1295,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     if not origin:
         raise EngineError("BAD_PIECE", "nenhum pedaço (turn add --help)")
     _entering_unread(c, before, turn, origin)
+    stub_roll_ops(c, turn)  # o esboço que o lote completa rola como ficha nova, antes do interest_ops da ficha antiga
     interest_ops(c, turn)  # quem o lote põe na cena com o PC rola antes da prosa (rules/social.json#npc_interest)
     temperament_ops(c, turn)  # e o temperamento e a guarda (rules/social.json#npc_temperament)
     _dissolve_clones(c, turn)

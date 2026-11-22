@@ -215,6 +215,30 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(len(self.c.load(rel)["events"]), 2)  # tirado no mesmo lote em que entrou
         apply_turn(self.reopen(), tid)
 
+    def test_set_refuses_a_field_outside_the_turn_and_drop_takes_an_optional_one_out(self):
+        """Achado giraud_ashton T000010: `set profile.desire_match NÃO` criou `profile` no topo do turno e o `drop profile`
+        recusava; a saída foi o `turn reset`. O set recusa o campo fora do turno (dizendo o parecido) e o drop tira o campo
+        opcional do topo, ou o que um set antigo deixou; o do esqueleto do turno fica."""
+        tid, rel = self.new()
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, ["set profile.desire_match NÃO"])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn("op set", ctx.exception.message)
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, ["set narative 'x'"])
+        self.assertIn("é 'narrative'", ctx.exception.message)
+        self.assertNotIn("profile", self.c.load(rel))
+        turns.add_pieces(self.c, ["set skip_requested 'pula para a manhã'", "drop skip_requested"])
+        self.assertNotIn("skip_requested", self.c.load(rel))
+        turn = self.c.load(rel)  # o turno que já tinha o campo solto (o T000010) se conserta pelo montador
+        turn["profile"] = {"desire_match": "NÃO"}
+        self.c.write_now(rel, turn)
+        turns.add_pieces(self.c, ["drop profile"])
+        self.assertNotIn("profile", self.c.load(rel))
+        with self.assertRaises(EngineError):
+            turns.add_pieces(self.c, ["drop narrative"])
+        turns.discard_turn(self.c, tid)
+
     def test_unknown_piece_key_refuses_and_drop_takes_a_key_out(self):
         """Achado dante_silbern T000215: `set events[0].public "<texto>"` gravou a chave solta `public` no evento (a do
         formato é `public_summary`), o apply passou calado e o `drop` não a tirava. A chave fora do formato recusa na linha

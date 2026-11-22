@@ -333,6 +333,14 @@ def name_vocab(c: Campaign) -> tuple[set[str], set[str]]:
     soul = ((c.meta.get("config") or {}).get("background") or {}).get("soul")
     if isinstance(soul, dict):  # alma declarada do PC (origins.json#existing_character_paths.soul_echo)
         known |= _words(soul.get("name"))
+    # o título de obra ou objeto nomeado que o estado já fixou (achado giraud_ashton T000006: «Jardim», o livro do PC): o
+    # 📌 Fixo do PC, os fatos e os rumores; não tem ficha onde morar como alias
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    fixed = (pc.get("profile") or {}).get("fixed")
+    said = [fixed] if isinstance(fixed, str) else list(fixed or [])
+    said += [r.get("statement") for f, k in (("world/facts.json", "facts"), ("world/rumors.json", "rumors"))
+             for r in (c.load(f, {}) or {}).get(k) or [] if isinstance(r, dict) and not r.get("retract")]
+    known |= {w.lower() for t in said for w in NAME.findall(str(t or ""))}
     u_known, u_lower = _universe_words(c.universe)
     known |= u_known
     lower = set(u_lower)

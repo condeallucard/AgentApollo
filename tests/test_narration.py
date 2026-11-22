@@ -341,6 +341,39 @@ class NarrationAuditTest(SandboxCase):
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in validate_campaign(self.reopen()).warnings])
         self.assertNotIn("OUTFIT_MISSING", [w["code"] for w in fixed["warnings"]])
 
+    def test_stub_completed_in_the_turn_rolls_like_a_new_sheet(self):
+        """Achado giraud_ashton T000010: a Serafina era esboço, o turno completou a ficha com op set por campo e stub false, e o
+        turn add não rolou 💗, 💞 nem 🌹; gravar o desire_match depois era recusado. O esboço que sai no turno rola como a ficha
+        nova, o 💗 sai no turn add, e o apply aceita só o valor do dado."""
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire", {"attracted_to": ["f"], "taste": "ruivas"})])
+        stub = {"id": "npc_sera", "kind": "npc", "stub": True, "status": "alive", "profile": {"name": "Sera"}, "location": "loc_vila"}
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            {"by": "gm", "op": "create", "file": "entities/characters/npc_sera.json", "value": stub}])
+        full = character("npc_sera", name="Sera", body="pele clara, ventre macio, pelos ruivos")
+        full["profile"].update(sex="f", build="1,70 m, forte de trabalho, ombros largos, cintura marcada")
+        rel = "entities/characters/npc_sera.json"
+        old = oracle.dice_mod.default_rng
+        oracle.dice_mod.default_rng = lambda sides: sides
+        try:
+            tid, _ = turns.new_turn(self.reopen(), "", "creation.npc")
+            pieces = [["op", "set", "npc_sera", k, json.dumps(v)] for k, v in full.items() if k not in ("id", "kind", "stub", "status")]
+            report = turns.add_pieces(self.reopen(), pieces + [["op", "set", "npc_sera", "stub", "false"]])
+            turns.add_pieces(self.reopen(), [["set", "resolution", "Sera aparece."]])  # refazer o lote não rola de novo
+        finally:
+            oracle.dice_mod.default_rng = old
+        rolled = {o["path"]: o["value"] for o in self.c.load(f"turns/{tid}.json")["state_changes"]
+                  if o["file"] == rel and o.get("by") == "rules"}
+        self.assertEqual(set(rolled) & {"profile.desire_match", "profile.pc_interest", "profile.temperament", "profile.guard"},
+                         {"profile.desire_match", "profile.pc_interest", "profile.temperament", "profile.guard"})
+        self.assertEqual(len([o for o in self.c.load(f"turns/{tid}.json")["state_changes"] if o.get("path") == "profile.desire_match"]), 1)
+        self.assertTrue(any(line.startswith("💗 npc_sera") for line in turns.desire_lines(self.reopen(), self.c.load(f"turns/{tid}.json"))))
+        apply_turn(self.reopen(), tid)
+        prof = self.reopen().character("npc_sera")["profile"]
+        self.assertEqual(prof["desire_match"], rolled["profile.desire_match"])
+        self.assertEqual(prof["temperament"], rolled["profile.temperament"])
+        self.assertIsNotNone(report)
+
     def test_npc_of_the_pc_desire_is_born_with_the_body_under_the_clothes(self):
         """Recado nº 36 do Designer (dante T000218: as aréolas da Frida gravadas no build, o corpo vestido; 18 de 19 adultas da
         dante sem profile.body, e os 4 body das duas mesas sem aréola ou sem mamilo): a NPC adulta de um sexo do
@@ -655,6 +688,17 @@ class NarrationAuditTest(SandboxCase):
         clean = ("Ninguém responde. A Excelência da vila manda chamar Bruno, e Lady Carla espera na porta.\n\n"
                  "Bruno dá de ombros. — Amanhã, então.\n\nA chuva engrossa.\n\n" + MENU_TXT)
         res = self.play(menu=MENU, narrative=clean, player_input="espero")
+        self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
+
+    def test_work_title_fixed_in_the_state_is_not_an_unregistered_name(self):
+        """Achado giraud_ashton T000006: «Jardim» (O Jardim dos Doces Pecados, o livro do PC) avisava NAME_UNREGISTERED, e
+        título de obra não tem ficha onde morar como alias. O que o 📌 Fixo do PC, um fato ou um rumor já nomeia é conhecido."""
+        prose = ("Bruno ergue o livro contra a luz.\n\nNa praça, Bruno lê o Jardim em voz alta, e o padre fecha a janela.\n\n"
+                 + MENU_TXT)
+        res = self.play(menu=MENU, narrative=prose, player_input="escuto")
+        self.assertIn("Jardim", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NAME_UNREGISTERED"))
+        res = self.play(menu=MENU, narrative=prose, player_input="escuto de novo",
+                        facts=[{"statement": "O Jardim dos Doces Pecados corre de mão em mão na vila", "about": ["loc_vila"]}])
         self.assertNotIn("NAME_UNREGISTERED", {w["code"] for w in res["warnings"]})
 
     def test_portrait_family_refuses_and_chest_office_warns(self):

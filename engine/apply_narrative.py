@@ -90,6 +90,9 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("DESIRE_ORIENTATION", f"cena romântica, íntima ou sexual do PC com {', '.join(off)}, fora do profile.desire.attracted_to "
                                             f"({', '.join(desire.get('attracted_to') or [])}): o NPC pode desejar quem quiser, mas a cena "
                                             f"não vira romance com o PC (rules/social.json#pc_desire)")
+    from .turns import stub_completed
+
+    completed = stub_completed(c, turn)
     for o in turn.get("state_changes") or []:
         rel = str(o.get("file") or "")
         if not rel.startswith("entities/characters/"):
@@ -107,6 +110,11 @@ def check_desire(c: Campaign, turn: dict, rep: Report) -> None:
                                                   f"{(roll or {}).get('answer')!r}: só o engine grava o campo (rules/social.json#pc_desire)")
         elif author_override(c, turn, o, rep, ("profile.desire_match",)):
             continue
+        elif o.get("path") == "profile.desire_match" and npc in completed:  # o esboço que sai no turno (achado giraud T000010)
+            roll = desire_roll(c, npc, completed[npc], draw=False)
+            if (roll or {}).get("answer") != value:
+                rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match {value!r}, e o dado do engine deu "
+                                                  f"{(roll or {}).get('answer')!r}: o turn add rola o esboço que sai (op set stub false)")
         elif "desire_match" in str(o.get("path") or "") or (isinstance(value, dict) and "desire_match" in value):
             rep.error("DESIRE_ROLL_OVERRIDE", f"{npc}: profile.desire_match é do dado do engine na criação da ficha; o Mestre não o "
                                               f"troca nem o grava depois (rules/social.json#pc_desire)")
@@ -168,6 +176,9 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
         return
     log = {r.get("npc"): r for r in read_log(c.root).values() if r.get("kind") == "temperament"}
     how = "pelo turn new ou turn add, que rolam e gravam os dois antes da prosa (rules/social.json#npc_temperament)"
+    from .turns import stub_completed
+
+    completed = stub_completed(c, turn)
     for o in turn.get("state_changes") or []:
         rel = str(o.get("file") or "")
         if not rel.startswith("entities/characters/"):
@@ -197,7 +208,7 @@ def check_temperament(c: Campaign, turn: dict, rep: Report) -> None:
                                                   f"profile.fetish (rules/social.json#npc_temperament.fetishes)")
         elif o.get("path") in TEMPER_PATHS or str(o.get("path") or "").startswith(("profile.temperament.", "profile.guard.")) or (
                 o.get("path") in ("profile", None, "") and isinstance(value, dict) and ({"temperament", "guard"} & set(value))):
-            if not temperament_applies(c, c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
+            if not temperament_applies(c, completed.get(npc) or c.character(npc) or {}):  # achado dante_silbern T000241 (decisão do autor, 2026-11-09)
                 if not (o.get("op") == "remove" and o.get("path") in TEMPER_PATHS):  # o que rolou fora da regra só sai
                     rep.error("TEMPERAMENT_ROLL_OVERRIDE", f"{npc}: fora do 🌹 (só a NPC adulta de um sexo do "
                                                            f"profile.desire.attracted_to do PC tem temperamento e guarda); o que "
