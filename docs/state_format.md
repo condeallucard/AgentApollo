@@ -796,6 +796,9 @@ só parte deles uma dedução (`deduced`) ou um segredo que o summary cita
 testemunhas aprendem), ou `"auto_knowledge": false`. No evento `retcon` o
 `summary` é da mesa: só o `public_summary` vira saber, e só de quem o lote não
 regrava com `know`; sem ele, ninguém aprende (`RETCON_KNOWLEDGE`).
+Quem só alguns ouvem (`profile.visible_to`, a dádiva na cabeça do PC): o
+summary que o cita, com testemunha fora da lista e fora do selado dentro de
+quem ouve, o `apply` recusa sem `public_summary` (`GIFT_VOICE_LEAK`).
 Voz do Mundo (só com traço `mechanics.world_voice` em `actors`, ou no
 portador dito em `"of"` quando ele não age, como no sono do Festival; senão
 `WORLD_VOICE_NONE`; `rules/combat.json#outside_powers.world_voice`):

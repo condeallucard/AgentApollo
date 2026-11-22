@@ -99,6 +99,26 @@ def _voice_reach(c: Campaign, turn: dict, rep: Report, i: int, scopes: list[str]
                                        f"que dá o saber a todo vivo com ficha no alcance ({rule}.reach)")
 
 
+def _visible_to(c: Campaign, cid: str) -> list[str]:
+    return list(((c.character(cid) or {}).get("profile") or {}).get("visible_to") or [])
+
+
+def _voice_overheard(c: Campaign, summary: str, present: list[str]) -> list[tuple[str, list[str]]]:
+    """Quem aprenderia pelo summary a fala de quem só alguns ouvem (profile.visible_to: a dádiva na cabeça do PC). O selado
+    dentro de quem ouve ouve junto (o Veldora e o Raphael no Estômago, Tensura; don_asura, decisão do autor 22/11)."""
+    hits = []
+    for vid, ch in c.characters().items():
+        p = ch.get("profile") or {}
+        ok = set(p.get("visible_to") or [])
+        if not ok or not any(n and re.search(rf"\b{re.escape(n)}\b", summary) for n in [p.get("name"), *(p.get("aliases") or [])]):
+            continue
+        inside = {w: {x.get("inside") for x in (c.character(w) or {}).get("conditions") or [] if isinstance(x, dict)
+                      and x.get("id") == "selado"} for w in present}
+        if out := [w for w in present if w != vid and w not in ok and not inside[w] & ok]:
+            hits.append((vid, out))
+    return hits
+
+
 def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end_abs: int, clock: dict) -> list[str]:
     ids = []
     rel = f"events/{turn['session']}.json"
@@ -175,6 +195,11 @@ def _append_events(c: Campaign, turn: dict, rep: Report, events: list[dict], end
                                              + (f" ('{thought.group(0)}')" if thought else "") + f", e vira conhecimento de "
                                              f"{sorted(set(present) - split)}; grave 'public_summary' só com o que se viu e "
                                              f"ouviu (no montador: event … --public \"o que se viu e ouviu\")")
+            for vid, out in [] if ev.get("public_summary") else _voice_overheard(c, ev["summary"], present):
+                rep.error("GIFT_VOICE_LEAK", f"evento {i}: o summary cita {vid}, que só {', '.join(_visible_to(c, vid))} "
+                                             f"ouve, e vira saber de {', '.join(out)}: grave 'public_summary' só com o que se "
+                                             f"viu e ouviu (no montador: event … --public \"…\"); quem soube por outro caminho "
+                                             f"vai num know (rules/origins.json#patron.gift.voice.heard)")
             for who in present:
                 turn.setdefault("_auto_knowledge", []).append({
                     "holder": who,

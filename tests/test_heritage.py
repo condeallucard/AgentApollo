@@ -731,3 +731,25 @@ class SealedBeingTest(SandboxCase):
         self.assertTrue(self.reopen().load(rel)["conditions"][0]["shares_senses_with"] == PC)
         self.assert_refused("SEALED_ACTS", events=self.event())
         self.assert_refused("SEALED_ACTS", events=[{**seen[0], "actors": ["npc_outro"]}])
+
+    def test_voice_only_the_host_hears_does_not_ride_the_summary(self):
+        """Achado don_asura T000197–T000296 (decisão do autor 22/11, pelo cânone de Tensura): o Raphael (profile.visible_to:
+        só o Don) falava no summary e o Erik, o Konrad, a Berta e as cinco do quarto aprendiam a fala como 'witnessed'. Quem
+        não ouve a voz aprende só o public_summary; o selado dentro de quem ouve ouve junto (o Veldora no Estômago)."""
+        voz = character("npc_voz", name="Sábio")
+        voz["location"] = None
+        voz["profile"]["visible_to"] = [PC]
+        self.play(intent={"type": "creation.npc"}, state_changes=[create("gm", "entities/characters/npc_voz.json", voz)])
+        rel = f"entities/characters/{self.DRAGON}.json"
+        self.play(state_changes=[op("gm", "set", rel, "conditions[id=selado].shares_senses_with", PC, reason="ordem do portador")])
+        ev = {"type": "social", "summary": "o Sábio avisa Ana de que Bruno mente", "actors": [PC, "npc_voz"],
+              "witnesses": ["npc_bruno", self.DRAGON], "location": "loc_vila", "importance": 3}
+        codes = self.assert_refused("GIFT_VOICE_LEAK", events=[ev])
+        self.assertEqual(codes.count("GIFT_VOICE_LEAK"), 1)
+        self.play(events=[dict(ev, witnesses=[self.DRAGON])])  # o selado dentro de Ana ouve a voz dela
+        seen = "Ana olha Bruno em silêncio"
+        res = self.play(events=[dict(ev, public_summary=seen)])
+        from engine.knowledge import knowledge_of
+
+        mine = [i["belief"] for i in knowledge_of(self.reopen(), "npc_bruno") if i.get("event") == res["assigned"]["events"][0]]
+        self.assertEqual(mine, [seen])
