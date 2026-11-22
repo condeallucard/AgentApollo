@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 201 (c52b3fe9; DEV 6a2573e), com push: o attack --cast soma o mod(INT) do conjurador uma vez por feitiço (rules/ranks.json#spell_damage.plus) e a Vontade e o alias VONT foram do CAR para o CON (decisões do autor no pop-up). Proposta em aberto com o autor: mostrar «CON (Controle)» por extenso nas linhas 🎲 e na ficha (a sigla bate com a Constituição do D&D). OOC da don_asura segue em dev/ooc-pendente.md. Em aberto com o autor: §1.5 (violência sexual fora de cena).
-- **Escrito em:** 2026-11-22 22:09 UTC
+- **Próximo passo:** Leva 202 (b633179b; DEV com push): a linha 🎲 diz «CON (Controle)» e CTL é atalho; a leva 201 pôs o mod(INT) no dano do feitiço e a Vontade no CON. Em análise com o autor: o sucesso automático por escala narrado como vitória por margem (o Mestre ajusta o feito à história). OOC da don_asura segue em dev/ooc-pendente.md. Em aberto com o autor: §1.5 (violência sexual fora de cena).
+- **Escrito em:** 2026-11-22 22:17 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
