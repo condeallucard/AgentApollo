@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 199 (c6d76463) no main, com push: GIFT_VOICE_LEAK, a voz que só o dono ouve (profile.visible_to) não vira saber de quem estava perto; o selado dentro de quem ouve ouve junto (cânone de Tensura, decisão do autor 22/11). Portada sem commit no MUSHOKU TENSEI - DEV (Etapa 2A suspende commit e push lá). OOC da mesa don_asura em dev/ooc-pendente.md (retirar a fala do Raphael do saber do Erik, Konrad, Berta, as cinco do T000285; conferir rei, Vivienne, Kurt). Em aberto com o autor: §1.5 (violência sexual fora de cena). Apagar à mão .claude/worktrees/leva197 e leva198.
-- **Escrito em:** 2026-11-22 07:25 UTC
+- **Próximo passo:** Leva 200 (45a4edf8) no main, com push: achados da giraud_ashton resolvidos no MUSHOKU TENSEI - DEV (423c86d, com push) e portados: DESIRE_SILENT aceita op set agent_state intentions; NIPPLE_UNDESCRIBED cobra mamilo e aréola, cada um com a sua cor; COPY_THREAT (aviso) para cópia pirata da obra do reencarnado em fio, rumor, evento e menu. OOC da don_asura segue em dev/ooc-pendente.md (leva 199). Em aberto com o autor: §1.5 (violência sexual fora de cena). Apagar à mão .claude/worktrees/leva197 e leva198.
+- **Escrito em:** 2026-11-22 18:41 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
