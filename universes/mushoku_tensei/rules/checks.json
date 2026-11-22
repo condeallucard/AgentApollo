@@ -2,7 +2,7 @@
   "source": "SM §34, §35",
   "check": {
     "formula": "d20 + mod(atributo) + bônus de rank (se uma disciplina/arte se aplica) + outros",
-    "attribute_aliases": {"PER": "CON", "VONT": "CAR"},
+    "attribute_aliases": {"PER": "CON", "VONT": "CON"},
     "advantage": "rolar 2d20 e usar o maior; desvantagem usa o menor; não acumulam",
     "advantage_sources": [
       "domínio do antecedente do Reencarnado (origins.json)",
@@ -26,7 +26,7 @@
     "persuasao": {"name": "Persuasão", "attribute": "CAR", "verbs": "convencer, negociar, pedir, explicar para ganhar", "arts": [], "against": "pessoa", "social": true, "resists_with": "CAR"},
     "intimidacao": {"name": "Intimidação", "attribute": "CAR", "verbs": "assustar, ameaçar, impor presença", "arts": [], "against": "pessoa", "social": true, "resists_with": "CAR"},
     "enganacao": {"name": "Enganação", "attribute": "CAR", "verbs": "mentir, blefar, disfarçar a intenção", "arts": [], "against": "pessoa", "social": true, "resists_with": "intuicao"},
-    "vontade": {"name": "Vontade", "attribute": "CAR", "verbs": "resistir a medo, pressão de mana, tentação, dor da alma (teste de quem age; a resistência social de NPC é o CAR, forms.social_vs_sheet)", "arts": []}
+    "vontade": {"name": "Vontade", "attribute": "CON", "verbs": "resistir a medo, pressão de mana, tentação, dor da alma (teste de quem age; a resistência social de NPC é o CAR, forms.social_vs_sheet)", "arts": []}
   },
   "shared_reading": {"source": "rpg_adaptation (o jogador pediu para rolar também)", "skills": ["percepcao", "intuicao"], "rule": "NPC em cena rola leitura de quem está ali: o PC presente pode ler o mesmo; o check lembra, o jogador decide (pergunta ou opção do menu) e ninguém rola por ele"},
   "degrees": {

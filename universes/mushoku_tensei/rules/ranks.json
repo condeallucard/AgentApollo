@@ -18,7 +18,8 @@
   "spell_damage": {
     "source": "SM §34 (rank do feitiço conjurado)",
     "iniciante": "1d8", "intermediario": "2d8", "avancado": "4d8", "santo": "8d8", "rei": "12d8",
-    "imperial": "narrative", "deus": "narrative"
+    "imperial": "narrative", "deus": "narrative",
+    "plus": "mod(INT) do conjurador, uma vez por feitiço (como o mod(FOR) da arma: o crítico dobra os dados, não o mod). rpg_adaptation, decisão do autor de 2026-11-22: o INT é o dano mágico, o CON é o acerto e a concentração"
   },
   "mana_cost": {
     "source": "SM §18",

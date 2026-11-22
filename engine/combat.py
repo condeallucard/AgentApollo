@@ -777,12 +777,16 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     if _barriers_hold(c, turn, target, tgt, _barrier_of(u, target, tgt, []), dome, rank, lines):
         out.update(degree="blocked", blocked=True, line="\n".join(lines))
         return out
-    parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(rec["damage"], f"dano de {cast} ({name})")])
+    # o INT entra aqui, não no cast: o validate recalcula o cast antigo e compara o dano gravado (rules/ranks.json#spell_damage.plus)
+    imod = R.modifier(u, R.effective_attribute(u, att, "INT")[0])
+    expr = f"{rec['damage']}{imod:+d}" if imod else rec["damage"]
+    parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(expr, f"dano de {cast} ({name})")])
     records, damage = [], 0
     for expr, purpose in parts:
         r = _engine_roll(c, expr, purpose, turn, attacker, rng)
         r.pop("_natural")
-        r["why"] = (f"{cast}: {disc} {rec.get('spell_rank')} → rank efetivo {rank}, {rec['damage']} (rules/ranks.json#spell_damage); "
+        r["why"] = (f"{cast}: {disc} {rec.get('spell_rank')} → rank efetivo {rank}, {rec['damage']}"
+                    + (f" + mod INT {imod:+d}" if imod else "") + " (rules/ranks.json#spell_damage); "
                     f"folga do acerto {hit.get('band') or degree} (rules/combat.json#critical)")
         records.append(r)
         damage += max(0, r["total"])

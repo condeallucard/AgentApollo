@@ -187,6 +187,19 @@ class OutsidePowersTest(SandboxCase):
         op_ = [o for o in self.reopen().load(f"turns/{tid}.json")["state_changes"] if o.get("file") == F(GOLEM)]
         self.assertTrue(op_[0]["reason"].startswith("roll:") and op_[0]["reason"].endswith("*7/4"))
 
+    def test_spell_damage_adds_the_caster_int_once(self):
+        """Decisão do autor de 2026-11-22: o INT é o dano mágico, uma vez por feitiço, como o mod(FOR) da arma
+        (rules/ranks.json#spell_damage.plus). INT 18 → +4 na fórmula e na fonte; o cast gravado segue só no dado."""
+        c = self.reopen()
+        ch = c.load_copy(F(PER))
+        ch["stats"]["attributes"]["INT"] = 18
+        c.write_now(F(PER), ch)
+        res, tid = self.spell(15)
+        dmg = res["rolls"][1]
+        self.assertTrue(dmg["formula"].endswith("+4"), dmg["formula"])
+        self.assertIn("mod INT +4", dmg["why"])
+        self.assertNotIn("+", self.reopen().load(f"turns/{tid}.json")["casts"][0]["damage"])
+
     def test_spell_attack_one_target_once_and_the_same_cast_for_another(self):
         res, tid = self.spell(15)
         with self.assertRaises(Exception) as err:

@@ -198,6 +198,13 @@ class CheckProvenanceTest(SandboxCase):
         self.assertIn("veneno da aranha A", res["roll"]["dc_basis"])
         self.assertEqual(checks.run_check(self.c, PC, None, "mundo:B", skill="percepcao", rng=scripted(10))["roll"]["dc"], 18)
 
+    def test_will_is_control(self):
+        """Decisão do autor de 2026-11-22: a Vontade (medo, pressão de mana) é do CON, o papel da Sabedoria do D&D
+        (rules/checks.json#skills.vontade, check.attribute_aliases.VONT); a resistência social segue no CAR."""
+        self.assertEqual(checks.run_check(self.c, PC, None, "mundo:C", skill="vontade", rng=scripted(10))["roll"]["attribute"], "CON")
+        self.assertEqual(checks.run_check(self.c, PC, "VONT", "12", rng=scripted(10))["roll"]["attribute"], "CON")
+        self.assertEqual(self.c.universe.rules("checks")["skills"]["persuasao"]["attribute"], "CAR")
+
     def test_scale_gives_advantage_against_lower_rank(self):
         # Ana: agua intermediário; Bruno: maior rank = fogo iniciante → diferença 1 → vantagem
         res = checks.run_check(self.c, PC, "INT", "passive:npc_bruno:INT", rank_of="agua", vs="npc_bruno", rng=scripted(4, 15))
