@@ -358,6 +358,14 @@ class DerivedSheetTest(SandboxCase):
         self.play(state_changes=[op("rules", "append", PCF, "stats.casual_feats.CAR", "o guarda abre o portão sem perguntar")])
         self.assertEqual(missing(), 0)
 
+        def stale():  # decisão do autor de 2026-11-22: a imagem grava a faixa em que foi escrita (casual_feats.band_rule)
+            return [w["code"] for w in validate_campaign(self.reopen()).warnings].count("CASUAL_FEATS_STALE")
+        self.assertEqual(stale(), 1)  # sem faixa gravada
+        self.play(state_changes=[op("rules", "set", PCF, "stats.casual_feats_band", {"CAR": "sobre-humano (herói de era)"})])
+        self.assertEqual(stale(), 0)
+        self.play(state_changes=[op("rules", "set", PCF, "stats.attributes.CAR", 27)])
+        self.assertEqual(stale(), 1)  # subiu a 'monstro vivo': as imagens de herói ficam abaixo
+
     def test_mana_category_matches_the_pool(self):
         res = self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "calamidade")])
         self.assertIn("MANA_CATEGORY", [w["code"] for w in res["warnings"]])

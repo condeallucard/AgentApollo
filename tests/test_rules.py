@@ -364,7 +364,12 @@ class CheckProvenanceTest(SandboxCase):
         self.play(intent={"type": "creation.npc"}, state_changes=[create("rules", "entities/characters/npc_lenda.json", lenda)])
         c = self.reopen()
         res = checks.run_check(c, "npc_lenda", "CAR", "social:comum")
-        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"], res["roll"]["band"]), ("auto_success", [], "escala"))
+        self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
+        # escala não é margem (decisão do autor de 2026-11-22): o tamanho é a faixa de quem age, sem degrau da folga
+        self.assertNotIn("band", res["roll"])
+        self.assertEqual(res["roll"]["casual"], {"gap": 3, "actor_band": "sobre-humano (herói de era)", "task_band": "gente comum"})
+        self.assertNotIn("com sobra", res["line"])
+        self.assertIn("📐 escala, não margem: sobre-humano (herói de era)", res["band"])
         self.assertIn("feito casual", res["provenance"])
         self.assertIn("vendedor baixa o preço", res["casual"])
         res = checks.run_check(c, "npc_lenda", "CAR", "social:elite_mortal", rng=scripted(10))
@@ -629,11 +634,47 @@ class WhoResistsTest(SandboxCase):
         free = self.propose(self.reopen(), **ask)
         res = checks.run_check(self.c, PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10))
         self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
-        self.assertIn("📐 escala", res["band"])
+        self.assertIn("📐 escala, não margem", res["band"])
         # T000205/T000208: sem dizer por onde, a escala do CAR foi para o chão e o vento; ela sai em gente
         self.assertIn("por onde: a folga sai pelo que se testou: perícia social e presença mexem em gente", res["band"])
         self.assertIn("✨ feito casual da ficha: fala e a sala inteira escuta", res["casual"])
         self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")  # 1 faixa: rolaria
+
+    def test_casual_feat_is_the_actor_size_and_goes_to_the_narration(self):
+        """Decisão do autor de 2026-11-22 (don_asura T000231: AGI 34 contra a Percepção 10 do Ulf narrada como ladrão bem
+        feito, «a casa inteira sem ver»): o sucesso por faixas não sela sem o feito gravado (turn add feito r<n>) e literal
+        na narração (rules/attributes.json#task_bands.narrate)."""
+        from engine.apply import ValidationFailed, apply_turn
+
+        def refused(tid):
+            with self.assertRaises(ValidationFailed) as ctx:
+                apply_turn(self.reopen(), tid)
+            return [e["code"] for e in ctx.exception.report.errors]
+
+        self.superhuman("AGI")
+        tid = self.propose(self.reopen(), player_input="Passo pelo guarda sem ser visto")
+        res = checks.run_check(self.reopen(), PC, None, "vs:comum", skill="furtividade", turn=tid, rng=scripted(10))
+        self.assertIn("turn add feito r1", res["band"])
+        feat = "passa entre uma batida de coração e outra, e o guarda só sente o vento na nuca"
+        def narrate(text):  # a linha 🎲 tem aspas simples: direto no registro
+            c = self.reopen()
+            turn = c.load_copy(f"turns/{tid}.json")
+            turn["narrative"] = f"{res['line']}\n{text}"
+            c.write_now(f"turns/{tid}.json", turn)
+
+        narrate("O guarda pisca.")
+        self.assertIn("CASUAL_FEAT_MISSING", refused(tid))
+        with self.assertRaises(EngineError):
+            turns_mod.add_pieces(self.reopen(), ["feito r9 'nada'"])  # só o sucesso por faixas do turno
+        with self.assertRaises(Exception) as ctx:  # o montador audita o lote: o feito fora da narração não entra
+            turns_mod.add_pieces(self.reopen(), [f"feito r1 '{feat}'"])
+        self.assertIn("CASUAL_FEAT_UNNARRATED", str(ctx.exception))
+        narrate(f"Ele {feat}.")
+        turns_mod.add_pieces(self.reopen(), [f"feito r1 '{feat}'"])
+        narrate("O guarda pisca.")  # a narração reescrita sem o feito
+        self.assertIn("CASUAL_FEAT_UNNARRATED", refused(tid))
+        narrate(f"Ele {feat}.")
+        apply_turn(self.reopen(), tid)
 
     def test_hand_dc_hides_the_casual_feat(self):
         """CON 24 com --dc 12 rolou (26, com sobra), e o feito casual nem foi medido;

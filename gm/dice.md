@@ -90,11 +90,13 @@ faixa, nem mais nem menos; a folga entrega mais do que a ficha já faz, nunca
 efeito novo. Vale no `check` e no `attack` (no golpe, também no dano:
 `combat.json#critical.by_band`).
 
-**Sem dado, a distância escolhe o tamanho:** 2 ranks ou 2 faixas acima =
+**Sem dado por rank, a distância escolhe o tamanho:** 2 ranks acima =
 **com sobra**, 3+ = **escala**, nunca limpo ou raspando. Atributo 2+ faixas
-acima da tarefa (`attributes.json#task_bands`) é **feito casual**: o ✨ traz
-as imagens de `stats.casual_feats`, e a prosa sai delas no tamanho do 📐 (SM
-§6), também no social sem pedido. CD à mão com atributo 18+:
+acima da tarefa (`attributes.json#task_bands`) é **feito casual**, e não é
+folga: o feito tem o tamanho de quem age, pelas imagens ✨ de
+`stats.casual_feats` (acima delas se são de faixa menor), também no social
+sem pedido. Grave-o com `turn add feito r<n> "<o ato>"` e ponha a frase na
+narração (`CASUAL_FEAT_MISSING`, `CASUAL_FEAT_UNNARRATED`; SM §6). CD à mão com atributo 18+:
 `DC_HAND_CASUAL`.
 
 ## Quando NÃO rolar

@@ -10,6 +10,7 @@ from .outside_powers import parse_roll_reason, roll_expected
 from .campaign import Campaign
 from .errors import EngineError, Report
 from .apply_base import _staged_value
+from .magic import VERSE_EDGE, _flat
 
 
 # ---------------------------------------------------------------- rolagens
@@ -21,6 +22,15 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
         where = f"rolls[{i}]"
         src = str(roll.get("source", ""))
         if roll.get("degree") == "auto_success":
+            if roll.get("casual") and turn.get("narrative"):  # a escala no tamanho de quem age (attributes.json#task_bands.narrate)
+                feat, band = str(roll.get("feat") or "").strip(VERSE_EDGE), roll["casual"].get("actor_band")
+                if not feat:
+                    rep.error("CASUAL_FEAT_MISSING", f"{where}: sucesso sem dado por faixas ({band}) sem o feito: turn add feito "
+                                                     f"{roll.get('id', 'r<n>')} \"<o ato no tamanho de '{band}'>\" e a frase na narração "
+                                                     f"(rules/attributes.json#task_bands.narrate)")
+                elif _flat(feat) not in _flat(turn["narrative"]):
+                    rep.error("CASUAL_FEAT_UNNARRATED", f"{where}: o feito não está na narração: \"{roll['feat']}\" (a escala é o "
+                                                        f"ato de quem age, '{band}', nunca a folga da tarefa)")
             continue
         dice = roll.get("dice") or []
         if not dice:

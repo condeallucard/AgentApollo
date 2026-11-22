@@ -777,7 +777,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
     if _barriers_hold(c, turn, target, tgt, _barrier_of(u, target, tgt, []), dome, rank, lines):
         out.update(degree="blocked", blocked=True, line="\n".join(lines))
         return out
-    # o INT entra aqui, não no cast: o validate recalcula o cast antigo e compara o dano gravado (rules/ranks.json#spell_damage.plus)
+    # o INT entra no ataque: o cast guarda só o dado da tabela, que o check_casts do apply compara (rules/ranks.json#spell_damage.plus)
     imod = R.modifier(u, R.effective_attribute(u, att, "INT")[0])
     expr = f"{rec['damage']}{imod:+d}" if imod else rec["damage"]
     parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(expr, f"dano de {cast} ({name})")])

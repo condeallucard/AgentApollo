@@ -433,7 +433,14 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     label = (u.rules("attributes")["attributes"].get(attr) or {}).get("label", attr)  # CON (Controle): a sigla não é a Constituição
-    if scale == "auto_success":
+    if scale == "auto_success" and why == "faixas acima":  # o tamanho é de quem age, não folga da tarefa (task_bands.narrate)
+        mband = None
+        record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
+                       "degree": "auto_success", "source": "scale",
+                       "casual": {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}})
+        line = (f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {value} é '{names[R.band_index(u, value)]}' "
+                f"contra tarefa de '{names[tb]}' ({gap} {why})")
+    elif scale == "auto_success":
         mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
                        "degree": "auto_success", "source": "scale", "band": mband["name"]})
@@ -491,9 +498,22 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             out["band"] += f" · por onde: {medium['rule']}"
         if scale == "auto_success" and rank and why == "ranks acima":
             out["band"] += f" · a sério: {(u.rules('ranks').get('impact_scale') or {}).get(rank, '')}"
-    casual = ((ch.get("stats") or {}).get("casual_feats") or {}).get(attr) if why == "faixas acima" else None
-    if casual:
-        out["casual"] = "✨ feito casual da ficha: " + " · ".join(casual)
+    if record.get("casual"):
+        tbr = u.rules("attributes")["task_bands"]
+        from .apply import turn_rel
+        rid = f"r{len((c.load(turn_rel(c, turn)).get('rolls') or [])) + 1}" if turn else "r<n>"  # o id que o attach_roll dá
+        out["band"] = (f"📐 escala, não margem: {record['casual']['actor_band']} — {tbr['narrate']} · "
+                       f"{tbr['feat_piece'].replace('r<n>', rid)}")
+        medium = u.rules("checks")["margin_bands"].get("medium") or {}
+        if medium.get("rule"):  # por onde sai o ato: a pessoa, o corpo ou o poder (achado T000205)
+            out["band"] += f" · por onde: {medium['rule']}"
+        stats = ch.get("stats") or {}
+        casual = (stats.get("casual_feats") or {}).get(attr)
+        if casual:
+            written = (stats.get("casual_feats_band") or {}).get(attr)
+            out["casual"] = "✨ feito casual da ficha" + (f" (escrito para '{written}')" if written else "") + ": " + " · ".join(casual)
+            if written != record["casual"]["actor_band"]:
+                out["casual"] += f" · hoje é '{record['casual']['actor_band']}': o ato sobe à faixa de hoje"
     if is_pc and record["degree"] in ("failure", "critical_failure"):  # falha é menos efeito, não o oposto (degrees.failure_meaning)
         out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
     if defense:

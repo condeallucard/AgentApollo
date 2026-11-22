@@ -496,6 +496,14 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
             if R.band_index(u, value) >= int(cf["from_band"]) and not lo <= len(images) <= hi:
                 rep.warn("CASUAL_FEATS_MISSING", f"{attr} {value} efetivo é '{R.attribute_band(u, value)[0]}': grave {lo}–{hi} imagens de "
                                                  f"feito casual em stats.casual_feats.{attr} (tem {len(images)}; rules/attributes.json#casual_feats)", where)
+            elif images and R.band_index(u, value) >= int(cf["from_band"]):
+                names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
+                written = (stats.get("casual_feats_band") or {}).get(attr)
+                if written not in names or names.index(written) < R.band_index(u, value):
+                    now = names[R.band_index(u, value)]
+                    rep.warn("CASUAL_FEATS_STALE", f"{attr} {value} efetivo é '{now}', e as imagens de stats.casual_feats.{attr} são de "
+                                                   f"{repr(written) if written else 'faixa não gravada'}: reescreva-as no piso de '{now}' e grave "
+                                                   f"stats.casual_feats_band.{attr} = '{now}' (rules/attributes.json#casual_feats.band_rule)", where)
     cats = u.rules("magic")["mana_categories"]
     mana = stats.get("mana") or {}
     if isinstance(mana.get("max"), (int, float)) and mana.get("category"):

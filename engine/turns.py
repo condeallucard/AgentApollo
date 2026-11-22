@@ -239,6 +239,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   drop <campo>[n].<chave>          tira uma chave do pedaço (events[0].public); chave fora do formato recusa (SCHEMA)
   drop <campo>                     tira um campo opcional do topo do turno (skip_requested, theme_skip…)
   why r<n> "<fonte>"               a fonte de uma rolagem do turno feita sem --why (o dado fica; marca why_late)
+  feito r<n> "<o ato>"             o feito casual (sucesso sem dado por faixas), no tamanho de quem age; vai literal à narração
   clone <portador> <parte>         a parte cortada vira cópia que dura a luta (clones_on_cut; ficha, encontro e cena)
 o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
 o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
@@ -338,6 +339,9 @@ def piece_parser() -> argparse.ArgumentParser:
     cl = sub.add_parser("clone", add_help=False)
     cl.add_argument("bearer", help="quem tem clones_on_cut")
     cl.add_argument("part", help="a parte cortada (dedo, mão…): o GM atesta o golpe")
+    ft = sub.add_parser("feito", add_help=False)
+    ft.add_argument("roll", help="r<n>: o sucesso automático por faixas deste turno")
+    ft.add_argument("text", help="o ato, no tamanho da faixa de quem age (rules/attributes.json#task_bands.narrate)")
     w = sub.add_parser("why", add_help=False)
     w.add_argument("roll", help="r<n>: rolagem deste turno sem fonte")
     w.add_argument("source", help="de onde sai a fórmula (cast c1 + tabela, ficha, regra)")
@@ -1089,6 +1093,19 @@ def _why(c: Campaign, turn: dict, a) -> tuple:
     return "rolls", None, None
 
 
+def _feat(c: Campaign, turn: dict, a) -> tuple:
+    """O feito casual de quem age 2+ faixas acima da tarefa: o ato no tamanho da faixa dele, que a narração traz literal
+    (decisão do autor de 2026-11-22: a escala saía como folga da tarefa, rules/attributes.json#task_bands.narrate)."""
+    roll = next((r for r in turn.get("rolls") or [] if r.get("id") == a.roll), None)
+    if roll is None or not roll.get("casual"):
+        raise EngineError("BAD_PIECE", f"feito {a.roll}: não é sucesso automático por faixas deste turno (ids: "
+                                       f"{', '.join(r.get('id') for r in turn.get('rolls') or [] if r.get('casual')) or 'nenhum'})")
+    if not a.text.strip():
+        raise EngineError("BAD_PIECE", f"feito {a.roll}: o ato é texto, no tamanho de '{roll['casual']['actor_band']}'")
+    roll["feat"] = a.text.strip()
+    return "rolls", None, None
+
+
 def _clone(c: Campaign, turn: dict, a) -> tuple:
     """A parte cortada vira cópia que dura a luta (rules/combat.json#outside_powers.clones_on_cut): a ficha do portador com
     clone_of, PV cheio e a marca, no encontro do lado dele e na cena."""
@@ -1150,7 +1167,7 @@ def _dissolve_clones(c: Campaign, turn: dict) -> None:
 
 
 PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
-          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "clone": _clone}
+          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "feito": _feat, "clone": _clone}
 
 
 def header_line(c: Campaign, turn: dict) -> str:

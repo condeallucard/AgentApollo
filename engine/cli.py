@@ -433,7 +433,7 @@ def cmd_check(args) -> int:
         if share else None
     from .grimoire import analysis_note  # o exame do dono sai pela dádiva viva (SAGE_ANALYSIS; leva 189)
     res["sage"] = analysis_note(c, args.actor, args.skill, args.attr)
-    return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("band"), res.get("casual"),
+    return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("casual"), res.get("band"),
                                                        res["scale"], res.get("failure"), res["shared"], res["sage"]) if x), warnings=_loose(c, args))
 
 

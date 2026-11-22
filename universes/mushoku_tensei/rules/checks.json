@@ -57,7 +57,7 @@
       "rule": "a folga sai pelo que se testou: perícia social e presença mexem em gente, no cálculo e no ato de quem reage, dentro do que já fazia (entrega o que não foi pedido, abre a porta, diz o nome); o corpo mexe no mundo físico; vento, chão e luz só mudam por poder (magia, herança, técnica)"
     },
     "by_gap": {"2": "com sobra", "3": "escala"},
-    "by_gap_note": "sem rolagem por escala (2+ ranks, SM §34; 2+ faixas de atributo, SM §6) a distância escolhe o tamanho: rolar contra o que não ameaça é o erro 29, e o bench mostrou 10–30% de 'raspando' se rolasse"
+    "by_gap_note": "só para 2+ ranks (SM §34); 2+ faixas de atributo não é folga, é o tamanho de quem age (attributes.json#task_bands.narrate). Sem rolagem por escala de rank, a distância escolhe o tamanho: rolar contra o que não ameaça é o erro 29, e o bench mostrou 10–30% de 'raspando' se rolasse"
   },
   "threat_dc": {
     "source": "SM §35 — CD fixa pelo rank de guilda da ameaça",
