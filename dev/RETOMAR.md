@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 200 (45a4edf8) no main, com push: achados da giraud_ashton resolvidos no MUSHOKU TENSEI - DEV (423c86d, com push) e portados: DESIRE_SILENT aceita op set agent_state intentions; NIPPLE_UNDESCRIBED cobra mamilo e aréola, cada um com a sua cor; COPY_THREAT (aviso) para cópia pirata da obra do reencarnado em fio, rumor, evento e menu. OOC da don_asura segue em dev/ooc-pendente.md (leva 199). Em aberto com o autor: §1.5 (violência sexual fora de cena). Apagar à mão .claude/worktrees/leva197 e leva198.
-- **Escrito em:** 2026-11-22 18:41 UTC
+- **Próximo passo:** Leva 201 (c52b3fe9; DEV 6a2573e), com push: o attack --cast soma o mod(INT) do conjurador uma vez por feitiço (rules/ranks.json#spell_damage.plus) e a Vontade e o alias VONT foram do CAR para o CON (decisões do autor no pop-up). Proposta em aberto com o autor: mostrar «CON (Controle)» por extenso nas linhas 🎲 e na ficha (a sigla bate com a Constituição do D&D). OOC da don_asura segue em dev/ooc-pendente.md. Em aberto com o autor: §1.5 (violência sexual fora de cena).
+- **Escrito em:** 2026-11-22 22:09 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
