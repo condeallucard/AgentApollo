@@ -9,7 +9,18 @@
       "note": "Norte do Central: legal e banal, selo de obediência, escravidão por dívida. Milis: ilegal na doutrina (o mercado escondido de Millishion é crime). Asura: serviçal com dívida impagável. Continente Demônio: prisioneiro de guerra vira mercadoria (L-CULT)."
     }
   },
-  "campaign_override": "world/table_rules.json: {\"id\", \"text\", \"scope\": \"dominio:<id>|reino:<local>\", \"lei\": {\"tema\": \"escravidao\", \"status\": \"crime|legal\"}} — o escopo mais específico vence; empate, vence a campanha",
+  "jurisdiction": {
+    "note": "Onde a facção soberana tem lei (DEV-20261123-01). Fora dali ela não proíbe, não fecha, não prende nem confisca: isso é da lei do lugar. A ficha da facção vence ('jurisdiction': {\"lei_em\", \"meios_fora\"}); canon_ref de local é a lei nele; canon_ref de organização usa o padrão abaixo. O turn new mostra a linha 🏛️ de quem está na cena fora da lei da facção dele.",
+    "meios_fora": "influência: dinheiro, aliados, pressão, nunca lei",
+    "canon": {
+      "org_igreja_milis": {
+        "lei_em": ["loc_reino_sagrado_milis"],
+        "meios_fora": "a fé: pregar e proibir do púlpito só aos fiéis, negar sacramento, denunciar aos fiéis; nunca pedir à coroa (decisão do autor, 2026-11-23)",
+        "source": "L-CULT §1 (cult_fe_milis: fora de Milis a fé é frouxa); L-GEO §1.2 (loc_ars: templos de Milis)"
+      }
+    }
+  },
+  "campaign_override":"world/table_rules.json: {\"id\", \"text\", \"scope\": \"dominio:<id>|reino:<local>\", \"lei\": {\"tema\": \"escravidao\", \"status\": \"crime|legal\"}} — o escopo mais específico vence; empate, vence a campanha",
   "transfer": "o selo de obediência obedece a quem o detém (condição com owner = personagem ou facção existente). Venda de pessoa: preço praticado com subject (a pessoa) e buyer; no mesmo turno o owner passa ao comprador (SEAL_OWNER). Dono trocado sem venda exige evento com o novo dono entre os actors (presente, herança, confisco)",
   "enforcement": "escravizar alguém (condição do tema) ou registrar preço praticado com a etiqueta do tema onde é crime exige evento type crime no mesmo turno (CRIME_UNRECORDED): testemunhas, rumor e lei passam a existir"
 }

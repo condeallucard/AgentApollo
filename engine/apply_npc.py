@@ -311,8 +311,9 @@ def _check_offstage_initiative(c: Campaign, turn: dict, rep: Report, where: str,
                                    f"(rules/social.json#npc_initiative)")
     if move == "nada":
         return
-    seen = any((set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {npc, pc} or e.get("public_summary")
-               for e in turn.get("events") or [] if npc in (e.get("actors") or []))
+    # o PC que testemunha o evento em cena é o caminho (DEV-20261123-02); no offscreen ele não pode estar lá
+    seen = any((set(e.get("witnesses") or []) | set(e.get("actors") or [])) - {npc} - ({pc} if e.get("offscreen") else set())
+               or e.get("public_summary") for e in turn.get("events") or [] if npc in (e.get("actors") or []))
     told = any(k.get("holder") not in (npc, pc) or k.get("holder") == pc and (k.get("item") or {}).get("via") == npc
                for k in turn.get("knowledge_changes") or [])
     scheduled = any(o.get("file") == "agent_state/world.json" and str(o.get("path") or "").startswith("scheduled")
@@ -337,7 +338,9 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     Medido: um evento só, klein 5 e dante 3, quase todos reais; sem filtro nenhum, 63 e 31, quase todos montagem ou recado de
     longe; com o lugar da cena depois do turno nos turnos de vários eventos (a viagem não descarta: o evento da estrada fica
     fora pelo lugar), dante 9 de 144 turnos de cena (a Frida e o Konrad do T000176–T000180 e o Albrecht na guilda, todos em
-    corpo; o Elo do T000181 fica fora) e klein 24 de 161 (arquivo/playtest:dev/playtest/leva102/transcript.md)."""
+    corpo; o Elo do T000181 fica fora) e klein 24 de 161 (arquivo/playtest:dev/playtest/leva102/transcript.md).
+    Quem entra por iniciativa e percebe o evento, ou tem a saída gravada, fica fora (DEV-20261123-02): dante 15→12, don 22→20,
+    giraud 3→1; os que saíram são entradas de passagem (a Flora que vem e volta), e a Frida e o Konrad do T000176 seguem."""
     events, pc = turn.get("events") or [], c.meta.get("player_character")
     if not events or (len(events) == 1 and any(o.get("file") == c.character_path(pc) and o.get("path") == "location"
                                                for o in turn.get("state_changes") or [])):
@@ -345,16 +348,25 @@ def _check_event_scene(c: Campaign, turn: dict, rep: Report) -> None:
     old, new = c.load("scene.json", {}), turn.get("scene") or {}
     places = (old.get("location"), new.get("location")) if len(events) == 1 else (new.get("location") or old.get("location"),)
     here = set(old.get("present") or []) | set(new.get("present") or [])
+    # quem entra e sai no meio do turno não é vazamento (DEV-20261123-02): a iniciativa que percebe o evento, ou a saída gravada
+    moved = {str(o.get("file"))[len("entities/characters/"):-5] for o in turn.get("state_changes") or []
+             if o.get("path") == "location" and str(o.get("file") or "").startswith("entities/characters/")}
+    decisions = turn.get("npc_decisions") or []
     for i, e in enumerate(events):
         who = (e.get("actors") or []) + (e.get("witnesses") or [])
         if e.get("offscreen") or pc not in who or not e.get("location") or e["location"] not in places:
             continue
+        came = {d.get("npc") for d in decisions if d.get("initiative")
+                and ({f"@{i}", e.get("id")} & set(d.get("perceived") or []))}
         out = sorted({w for w in who if w not in here and w not in (pc, _patron_id(c)) and not str(w).startswith("_")
+                      and w not in came and w not in moved
                       and _senses_host(c, w) not in who})  # o selado vê pelo portador que está no evento (DEV-20261114-04)
         if out:
             rep.warn("EVENT_OUTSIDE_SCENE", f"evento @{i}: {', '.join(out)} não estava na cena antes nem depois do turno e sabe o "
-                                            f"evento inteiro: se estava lá, ponha em scene.present; se não, tire do evento (quem "
-                                            f"soube de longe vai num know com o que soube)")
+                                            f"evento inteiro: se estava lá e ficou, ponha em scene.present; se entrou e saiu, grave "
+                                            f"a saída (op set entities/characters/<id> location <para onde foi>) ou a iniciativa "
+                                            f"dele com --perceived @{i}; se não estava, tire do evento (quem soube de longe vai num "
+                                            f"know com o que soube)")
 
 
 def _check_private_scene(c: Campaign, turn: dict, rep: Report) -> None:

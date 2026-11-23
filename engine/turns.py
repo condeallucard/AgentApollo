@@ -372,6 +372,10 @@ def _value(raw: str | None, src: str | None):
     try:
         return json.loads(raw)
     except (TypeError, ValueError):
+        # '[fac_x]' sem aspas virava o texto "[fac_x]" e o NPC saía da facção (giraud_ashton T000021–T000028; 4 de 4 no histórico)
+        if isinstance(raw, str) and raw.strip()[:1] in "[{" and raw.strip():
+            raise EngineError("BAD_PIECE", f"valor {raw.strip()[:40]} parece JSON e não é: lista e objeto vão em JSON, com "
+                                           f"aspas (ex.: '[\"fac_x\"]'); texto que começa com colchete vai com --from") from None
         return raw
 
 
@@ -1398,6 +1402,10 @@ def entering_lines(c: Campaign, turn: dict) -> list[str]:
     moved = bool(tscene.get("location")) and tscene["location"] != here.get("location")
     stay = [p for p in (present or here.get("present") or []) if npc(p) and p not in new] if moved else []
     brief = [f"   {npc_head(c, p)}" + (f"\n{dress_line(c, p)}" if dress_line(c, p) else "") for p in stay]
+    from .sm_rules import jurisdiction_lines
+
+    # a facção de quem entra, ou de todos no lugar novo (DEV-20261123-01)
+    brief += jurisdiction_lines(c, new + stay, tscene.get("location") or here.get("location"))
     if not new:
         return brief
     names = [((c.character(p) or {}).get("profile") or {}).get("name") or p for p in new]

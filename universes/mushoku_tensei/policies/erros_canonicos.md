@@ -1,4 +1,4 @@
-# Erros canônicos a evitar — SM §39 (1–43) e XI-7 (M1–M18)
+# Erros canônicos a evitar — SM §39 (1–43), XI-7 (M1–M18) e do projeto (P)
 
 > Checklist de auditoria do GM. Coluna "Garantia": **engine** = o
 > `apply`/`validate` recusa ou avisa (código entre parênteses); **protocolo** =
@@ -67,3 +67,5 @@
 | M16 | Bênção de papel | uso obrigatório | engine (`UNUSED_TRAIT`) |
 | M17 | Retaliação de fora do mapa | disciplina de consequência política | engine (`POLITICAL_DISCIPLINE`) |
 | M18 | Slot de bênção como teto | sem limite de slots | `rules/origins.json#traits.origin_blessings` |
+| P1 | Instituição com lei fora do território (a Igreja fecha casa em Ars) | fora dali, só os meios dela | engine (🏛️ do `turn new`; `FACTION_NO_JURISDICTION`); `rules/laws.json#jurisdiction` |
+| P2 | Libré ou armadura de ordem do cânone inventada | `canon get` da ordem antes de descrever | `canon` (`org_ordem_templo`: azul) |

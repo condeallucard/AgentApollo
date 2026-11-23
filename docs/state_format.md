@@ -556,6 +556,12 @@ mundo em camadas (`WORLD_LAYERS`): rosto, ferida e relógio dela são do jogador
 `sovereignty.kind` (SM §29, conferido): `vassala` (+ `of`), `mercante_sem_titulo`,
 `soberana` (+ `justification`) ou `subordinada` (+ `of`: dentro de que poder opera).
 
+`jurisdiction` (opcional, da soberana): `{"lei_em": ["<local>"], "meios_fora": "…"}`,
+onde ela tem lei e o que pode fora dali. Sem ele vale o `canon_ref` que é local
+(a coroa) ou o padrão do cânone (`rules/laws.json#jurisdiction.canon`; a Igreja de
+Milis só tem lei em Milis); soberana sem nenhum dos três: `FACTION_NO_JURISDICTION`.
+Membro (`faction_ids`) na cena fora da lei dela: linha 🏛️ no `turn new`.
+
 ## `relationships/<id>.json`
 
 ```json

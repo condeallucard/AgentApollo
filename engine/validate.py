@@ -327,6 +327,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             rep.error("BAD_RANK", f"rank de guilda inválido: {guild['rank']}", where)
         if ch.get("location") and c.location(ch["location"]) is None:
             rep.error("REF", f"local inexistente: {ch['location']}", where)
+        if "faction_ids" in ch and not isinstance(ch["faction_ids"], list):  # aviso: a mesa segue (giraud_ashton, DEV-20261123-01)
+            rep.warn("SCHEMA", f"faction_ids é {ch['faction_ids']!r}, não lista: o engine não o vê na facção; op set "
+                               f"{where[:-5]} faction_ids '[\"fac_…\"]'", where)
         # contêiner dimensional = traço do dono com mechanics.dimensional_storage (origins.json#traits); dentro dele não pesa
         pockets = {t.get("id") for t in ab.get("traits", []) or [] if isinstance(t, dict) and R.trait_mechanics(u, t).get("dimensional_storage")}
         carried = ch.get("inventory", {}).get("carried", [])

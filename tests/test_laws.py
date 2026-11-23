@@ -91,6 +91,38 @@ class LawsTest(SandboxCase):
         vila = self.person("npc_brann", "loc_vila")
         self.assert_refused("CRIME_UNRECORDED", state_changes=[op("rules", "append", vila, "conditions", SEAL)])
 
+    def test_sovereign_faction_has_law_only_where_it_rules(self):
+        """DEV-20261123-01 (giraud_ashton T000036): a Igreja de Milis narrada com lei em Ars. A jurisdição sai da ficha da
+        facção, do canon_ref que é local (a coroa) ou do padrão do cânone (rules/laws.json#jurisdiction.canon); fora dela a
+        linha 🏛️ diz os meios de fora. Soberana sem jurisdição nenhuma: aviso no validate."""
+        from engine.sm_rules import jurisdiction_lines
+        from engine.validate import validate_campaign
+
+        base = {"agenda": "a fé", "clocks": [], "members": [],
+                "sovereignty": {"kind": "soberana", "justification": "responde ao Papa"}}
+        facs = {"fac_igreja": dict(base, id="fac_igreja", name="Igreja de Milis em Ars", canon_ref="org_igreja_milis"),
+                "fac_coroa": dict(base, id="fac_coroa", name="Coroa de Asura", canon_ref="loc_asura"),
+                "fac_seita": dict(base, id="fac_seita", name="Seita Nova", canon_ref=None)}
+        self.play(state_changes=[create("world", f"entities/factions/{f}.json", d) for f, d in facs.items()])
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_ingrid.json",
+                   character("npc_ingrid", name="Ingrid", location="loc_ars", faction_ids=["fac_igreja"])),
+            create("rules", "entities/characters/npc_otto.json",
+                   character("npc_otto", name="Otto", location="loc_ars", faction_ids=["fac_coroa"]))])
+        c = Campaign.open("teste")
+        lines = jurisdiction_lines(c, ["npc_ingrid", "npc_otto"], "loc_ars")
+        self.assertEqual(len(lines), 1, lines)  # a coroa tem lei em Ars
+        self.assertIn("npc_ingrid", lines[0])
+        self.assertIn("negar sacramento", lines[0])
+        self.assertEqual(jurisdiction_lines(c, ["npc_ingrid"], "loc_millishion"), [])  # em Milis a lei é dela
+        warned = lambda: [w.get("where") for w in validate_campaign(Campaign.open("teste")).warnings  # noqa: E731
+                          if w.get("code") == "FACTION_NO_JURISDICTION"]
+        self.assertEqual(warned(), ["entities/factions/fac_seita.json"])
+        self.play(state_changes=[op("world", "set", "entities/factions/fac_seita.json", "jurisdiction",
+                                    {"lei_em": ["loc_vila"], "meios_fora": "pregação"})])
+        self.assertEqual(warned(), [])
+        self.assertEqual(len(jurisdiction_lines(Campaign.open("teste"), ["npc_ingrid"], "loc_vila")), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

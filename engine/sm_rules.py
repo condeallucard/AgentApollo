@@ -625,6 +625,50 @@ def law_status(c: Campaign, theme: str, location: str | None) -> tuple[str | Non
     return (best[2], best[3]) if best else (None, "")
 
 
+# ---------------------------------------------------------------- jurisdição da facção soberana (DEV-20261123-01)
+def jurisdiction(c: Campaign, fid: str | None) -> tuple[list[str], str, str] | None:
+    """(lei_em, meios_fora, fonte) da facção soberana: o 'jurisdiction' da ficha, o canon_ref que é local (a coroa) ou o
+    padrão do cânone (rules/laws.json#jurisdiction.canon). None: não é soberana ou ninguém disse onde ela tem lei."""
+    fac = c.load(f"entities/factions/{fid}.json", None) if fid and c.exists(f"entities/factions/{fid}.json") else None
+    if not fac or (fac.get("sovereignty") or {}).get("kind") != "soberana":
+        return None
+    rule = (c.universe.rules("laws") if (c.universe.root / "rules" / "laws.json").exists() else {}).get("jurisdiction") or {}
+    own, ref = fac.get("jurisdiction") or {}, fac.get("canon_ref")
+    canon = (rule.get("canon") or {}).get(ref) or {}
+    if own.get("lei_em"):
+        lei, src = own["lei_em"], f"entities/factions/{fid}.json#jurisdiction"
+    elif ref and c.location(ref):
+        lei, src = [ref], f"entities/factions/{fid}.json#canon_ref"
+    elif canon.get("lei_em"):
+        lei, src = canon["lei_em"], f"rules/laws.json#jurisdiction.canon.{ref}"
+    else:
+        return None
+    return list(lei), own.get("meios_fora") or canon.get("meios_fora") or rule.get("meios_fora", ""), src
+
+
+def jurisdiction_lines(c: Campaign, npcs: list[str], location: str | None) -> list[str]:
+    """🏛️ A facção soberana de quem está na cena, onde ela não tem lei: proibir, fechar, prender ou confiscar ali é da lei do
+    lugar; os meios dela são os de fora (a Igreja em Ars do giraud_ashton T000036, DEV-20261123-01)."""
+    by_fac: dict[str, list[str]] = {}
+    for n in npcs:
+        ids = (c.character(n) or {}).get("faction_ids")
+        for fid in ids if isinstance(ids, list) else []:
+            by_fac.setdefault(fid, []).append(n)
+    chain = c.location_chain(location) if by_fac else []  # o cânone só se lê quando há facção (turn add sem NPC não o toca)
+    if not chain:
+        return []
+    out = []
+    for fid, who in by_fac.items():
+        j = jurisdiction(c, fid)
+        if not j or set(j[0]) & set(chain):
+            continue
+        name = lambda lid: (c.location(lid) or {}).get("name") or lid  # noqa: E731
+        fname = (c.load(f"entities/factions/{fid}.json", {}) or {}).get("name") or fid
+        out.append(f"🏛️ {fname} ({', '.join(who)}) em {name(chain[0])}: sem lei aqui (lei em {', '.join(map(name, j[0]))}). "
+                   f"Proibir, fechar, prender ou confiscar aqui é da lei do lugar; fora da lei dela, os meios são: {j[1]} ({j[2]})")
+    return out
+
+
 # ---------------------------------------------------------------- soberania de casa/facção nova (SM §29)
 def _sovereignty(c: Campaign, rep: Report) -> None:
     for fid, fac in c.factions().items():
@@ -638,6 +682,10 @@ def _sovereignty(c: Campaign, rep: Report) -> None:
             rep.error("FACTION_SOVEREIGNTY", f"'{s['kind']}' exige 'of' com o reino/território/organização acima (SM §29)", where)
         if s["kind"] == "soberana" and not s.get("justification"):
             rep.error("FACTION_SOVEREIGNTY", "soberana exige 'justification': por que nenhum vizinho a anexou (SM §29)", where)
+        if s["kind"] == "soberana" and jurisdiction(c, fid) is None:  # a Igreja com lei em Ars (DEV-20261123-01)
+            rep.warn("FACTION_NO_JURISDICTION", "soberana sem dizer onde tem lei: 'jurisdiction': {\"lei_em\": [<local>], "
+                                                "\"meios_fora\": \"o que ela pode fora dali\"}, ou canon_ref de local ou de "
+                                                "organização com padrão em rules/laws.json#jurisdiction.canon", where)
         if "banco" in fac:
             rep.error("MONOPOLY_REPLICATED", "facção nativa com banco central/papel-moeda: o mundo vê o resultado, nunca replica o princípio "
                                              "(SM §5-A, §30-A-2 — roubar o segredo é gancho, copiar é impossível)", where)

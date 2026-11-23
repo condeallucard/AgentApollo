@@ -119,6 +119,18 @@ class TurnBuilderTest(SandboxCase):
         turns.discard_turn(self.c, tid)
         self.assert_refused("SCHEMA", memory={"episodic": "jura", "persistent": item, "resolve_persistent": [], "chronicle": None})
 
+    def test_bare_list_value_refuses(self):
+        """giraud_ashton T000021–T000028: 'set … faction_ids [fac_x]' sem aspas virou o texto "[fac_x]", e a Ingrid saiu da
+        Igreja sem ninguém ver (4 de 4 valores assim no histórico, todos errados). A recusa diz o JSON certo."""
+        tid, rel = self.new()
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, [["op", "set", "entities/characters/npc_bruno", "faction_ids", "[fac_x]"]])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn('[\\"fac_x\\"]', json.dumps(ctx.exception.message))
+        turns.add_pieces(self.c, [["op", "set", "entities/characters/npc_bruno", "faction_ids", '["fac_x"]']])
+        self.assertEqual(self.c.load(rel)["state_changes"][0]["value"], ["fac_x"])
+        turns.discard_turn(self.c, tid)
+
     def test_piece_refusal_says_where_to_go(self):
         """Leva 109, medido nas recusas BAD_PIECE das mesas: `event … --public` sem texto (11 vezes), o caminho /c/… do
         Git Bash no --from e a flag que o pedaço não tem (`know --type`, `npc --offscreen`), repetidos lote após lote. O
@@ -1116,6 +1128,22 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
         self.assertEqual(len(both), 1)
         self.assertTrue(both[0].startswith("evento @0: npc_davi"), both)
         self.assertEqual(self.warns(self.play(events=[ev, far]), "EVENT_OUTSIDE_SCENE"), [])  # a estrada fica fora
+
+    def test_who_enters_and_leaves_mid_turn_is_not_outside_the_scene(self):
+        """DEV-20261123-02 (giraud_ashton T000038): a Frida segura o PC na escada por iniciativa e sobe; o Otto sai com o lote.
+        Quem entra por iniciativa e percebe o evento, ou tem a saída gravada, não é vazamento; o resto segue avisando."""
+        from support import op
+
+        ev = {"type": "social", "summary": "Davi segura Ana na escada e sobe", "actors": [PC, "npc_davi"], "location": "loc_vila",
+              "witnesses": [PC, "npc_davi"], "importance": 3}
+        came = {"npc": "npc_davi", "decision": "segura Ana na escada e sobe", "uses_knowledge": [], "perceived": ["@0"],
+                "initiative": True, "motive": ["@0"]}
+        self.assertEqual(len(self.warns(self.play(events=[ev]), "EVENT_OUTSIDE_SCENE")), 1)
+        self.assertEqual(self.warns(self.play(events=[ev], npc_decisions=[came]), "EVENT_OUTSIDE_SCENE"), [])
+        self.assertEqual(len(self.warns(self.play(events=[ev], npc_decisions=[dict(came, initiative=False)]),
+                                        "EVENT_OUTSIDE_SCENE")), 1)  # decisão sem iniciativa: presença esquecida (o Konrad da dante)
+        left = op("world", "set", "entities/characters/npc_davi.json", "location", "loc_mata")
+        self.assertEqual(self.warns(self.play(events=[ev], state_changes=[left]), "EVENT_OUTSIDE_SCENE"), [])
 
     def test_arrival_only_in_knowledge_warns(self):
         """T000181: o criado de Ansgar 'chega em dias' ficou 12 turnos só no saber, sem schedule, e o mundo nunca o trouxe."""

@@ -171,6 +171,11 @@ def cmd_turn_new(args) -> int:
 
     if tree := tree_line(c, c.load("scene.json", {}).get("present") or []):  # o papel NPC decide com o laço (plano Tensura §2)
         text += "\n" + tree
+    from .sm_rules import jurisdiction_lines
+
+    scn = c.load("scene.json", {})
+    for line in jurisdiction_lines(c, scn.get("present") or [], scn.get("location")):  # a Igreja em Ars (DEV-20261123-01)
+        text += "\n" + line
     from .apply_sheet import ATTITUDE_HOW, attitude_hint
     from .world import attitude_due, domain_first_scene
 
