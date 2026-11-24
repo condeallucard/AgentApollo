@@ -506,8 +506,10 @@ def recap(c: Campaign) -> dict:
     from .paths import agents_dir
 
     prof_path = agents_dir() / "author_profile.json"  # o jeito do autor em toda mesa (leva 137)
-    profile = json.loads(prof_path.read_text(encoding="utf-8")).get("directives") or [] if prof_path.exists() else []
+    prof = json.loads(prof_path.read_text(encoding="utf-8")) if prof_path.exists() else {}
+    profile = prof.get("directives") or []
     return {
+        "author_about": prof.get("about") or [],  # o "sobre mim" do autor, como ele escreveu (2026-11-23)
         "author_profile": [f"{d['do']}" + (f" (de: {d['from']})" if d.get("from") else "") for d in profile],
         "campaign": {"id": meta["id"], "title": meta.get("title"), "universe": meta["universe"], "preset": meta.get("preset"),
                      "revision": meta["revision"], "session": session, "last_turn": (meta.get("current") or {}).get("turn")},
@@ -674,10 +676,11 @@ def recap_text(data: dict) -> str:
                                                                                 + ")" for a in data["absent_bond_npcs"]))
     if data.get("author_profile"):  # vale em toda mesa, sem o jogador ensinar de novo (decisão do autor, leva 137)
         lines.append("🎯 Como o autor joga, em toda mesa (agents/author_profile.json; faça sem ele pedir):")
+        lines += [f"   {x}" for x in data.get("author_about") or []]
         lines += [f"   - {d}" for d in data["author_profile"]]
     if data.get("narration_dna"):  # o estilo da mesa volta com a retomada, não só quando alguém lembra de abrir o arquivo
         # (decisão do autor, 2026-10-26)
-        lines.append("🎬 DNA da narração (memory/narration_dna.md; estilo e correções desta mesa, leia antes de narrar):")
+        lines.append("🎬 DNA da narração (memory/narration_dna.md; o que é só desta mesa, leia antes de narrar; o 🎯 vence):")
         lines.append(data["narration_dna"])
     if not data.get("narration_dna_filled"):
         lines.append("🎬 memory/narration_dna.md ainda sem trechos-exemplo: preencha ao fim da sessão (SM §42-A)")

@@ -1013,7 +1013,8 @@ recap a mostra com a nova embaixo (⚠️), e o turno que resolve a nova avisa (
   `from_turn` e o que cada um mudou, mais o `STATE_EDITED_OUTSIDE`, para o Mestre da mesa revisar e corrigir.
 - `sessions/S<n>.md`: seções **Aconteceu**, **Mudou no mundo**, **Fios
   abertos**, **Onde parou**, **Próximos ganchos**.
-- `narration_dna.md`: o estilo e as correções da mesa, em prosa (o recap o mostra inteiro;
+- `narration_dna.md`: o que é só da mesa (vozes, patrono, trilha, muletas, fatos, trechos), em prosa; o estilo de
+  toda mesa é `agents/author_profile.json`, que vence a DNA (o recap mostra os dois inteiros;
   `gm/save_and_resume.md`). Os ponteiros dele para regra (arquivo e seção, arquivo e chave) são conferidos pelo
   `validate` (`POINTER_BROKEN`), como os de `campaigns/<c>/gm/*.md`.
 

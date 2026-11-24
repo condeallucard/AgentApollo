@@ -44,6 +44,11 @@ um só, siga-o; com vários ou nenhum, **pergunte**.
 - **Jogo:** este arquivo → cursor da mesa → skill `rpg-resume` (ou
   `rpg-start-campaign` para campanha nova) → skill `rpg-turn`. Regras,
   cânone e fichas, **sob demanda**.
+
+  > **O perfil do autor vence a DNA da mesa.** `agents/author_profile.json`
+  > vale em toda mesa: o recap o mostra inteiro e o `turn new` o lembra a
+  > cada turno (🎯). A DNA (`memory/narration_dna.md`, 🎬) guarda só o que é
+  > daquela mesa: vozes, patrono, trilha, fatos e trechos.
 - **Desenvolvimento:** este arquivo → `docs/architecture.md` →
   `docs/state_format.md` → `engine/README.md`.
 

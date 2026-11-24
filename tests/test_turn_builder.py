@@ -1085,6 +1085,9 @@ class NpcDriveAndDiceStreakTest(SandboxCase):
             cli.main(["turn", "new", str(self.c.root), "--input", "convenço o Bruno", "--type", "social.persuade"])
         self.assertIn("🎲 6 turnos de jogo seguidos sem dado", out.getvalue())
         self.assertIn("🎬 Estilo e correções desta mesa", out.getvalue())
+        # o perfil a cada turno, com o id antigo cortado antes da fonte (2026-11-23)
+        self.assertIn("pulo_para_em_quem_procura · decisao_do_pc_em_aberto", out.getvalue())
+        self.assertNotIn("pulo_para_em_quem_procura; leva", out.getvalue())
 
     def test_recap_brings_the_narration_dna(self):
         """T000174: depois do resumo da conversa o tom e as correções do jogador se perderam; o DNA dizia que o recap o mostrava

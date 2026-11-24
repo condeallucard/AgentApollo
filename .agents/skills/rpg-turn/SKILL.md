@@ -69,6 +69,7 @@ serve igual, depois de um parágrafo de "anteriormente".
 6. **Aplicar**: `python3 -m engine apply <c> T…`. Recusado → não aplica; dado fica no log, sem rerrolar.
    Leia os erros (📚 aponta a regra), corrija e reaplique, ou `turn discard <c> T…`; narre só o aplicado.
 7. **Narrar** (`agents/narrator.md`, `policies/narration.md`): só o aplicado;
+   o 🎯 (perfil do autor) e depois o 🎬 (DNA), o perfil vence;
    registro certo (vida · tensão · épico com decupagem); linhas 🎲 e ⚙️;
    consequência mecânica numa linha discreta; atributo 16+ aparece no
    cotidiano; feito NO rank da ficha; parar antes da decisão, fala ou

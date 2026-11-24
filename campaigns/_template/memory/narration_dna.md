@@ -1,24 +1,25 @@
 # DNA da narração (SM §42-A)
 
-> Cápsula de ESTILO desta campanha: o que garante que outro agente, numa
-> conversa nova, narre do mesmo jeito. Preencher na primeira sessão e
-> atualizar quando o estilo se firmar. O recap mostra este arquivo.
-> Correção do jogador sobre estilo ou condução desta mesa entra aqui, com o
-> turno (o resumo da conversa a perde; este arquivo volta a cada retomada).
-
-## Decupagem típica
-(como as cenas abrem, como cortam, extensão por tipo de cena)
-
-## Maneirismos de formatação
-(como falas aparecem, como updates mecânicos são exibidos, como o menu é construído)
-- Padrão de toda mesa (policies/narration.md §1): o PC conversa. A fala que o jogador dá vai em travessão,
-  na boca do PC, um parágrafo por fala, com o NPC respondendo; nunca «ele dita», «ele faz a piada».
+> O que é só DESTA mesa, para outro agente, numa conversa nova, narrar do
+> mesmo jeito. O estilo de toda mesa é o perfil do autor
+> (agents/author_profile.json), que vence este arquivo; o recap mostra os dois.
+> Correção do jogador que é só desta mesa entra aqui, com o turno; a que vale
+> para toda mesa vai ao autor, que decide se sobe ao perfil.
 
 ## Vozes
-(ver profile.voice de cada NPC; aqui, o padrão do narrador)
+(o narrador desta mesa; a voz de cada NPC fica no profile.voice da ficha)
 
 ## Patrono em cena
-(como o Deus Exterior entra, se houver)
+(como o patrono entra, se houver)
+
+## Trilha
+(a obra e o momento, se houver: rules/narration.json#soundtrack)
+
+## Muletas
+(frases desta mesa que a prosa repete demais, uma por linha: - frase)
+
+## Da mesa
+(fatos, decisões e correções que só valem aqui, com o turno)
 
 ## Trechos-exemplo reais
 (2–3 trechos curtos de cenas já narradas)

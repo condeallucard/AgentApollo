@@ -144,6 +144,13 @@ def cmd_turn_new(args) -> int:
         text += f"\n🎭 {soul}"
     if not offstage and c.load_text("memory/narration_dna.md", "").strip():  # o resumo da conversa perde o estilo
         text += "\n🎬 Estilo e correções desta mesa: memory/narration_dna.md (o recap o mostra inteiro; releia se a conversa foi resumida)"
+    if not offstage:  # o perfil só saía no recap e se perdia na sessão longa (medido em 2026-11-23: itálico 19%, cheiro 44% na don)
+        from .paths import agents_dir
+
+        prof = agents_dir() / "author_profile.json"
+        dirs = json.loads(prof.read_text(encoding="utf-8")).get("directives") or [] if prof.exists() else []
+        if ids := [str(d.get("id") or "").split(";")[0].strip() for d in dirs if d.get("id")]:  # o id antigo leva a fonte depois do ';'
+            text += f"\n🎯 Como o autor joga (agents/author_profile.json; o recap o mostra inteiro; vence a DNA): {' · '.join(ids)}"
     from . import grimoire
 
     prev_id = f"T{int(tid[1:]) - 1:06d}"

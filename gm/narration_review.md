@@ -73,4 +73,5 @@ Cada dimensão vale 0 (falhou), 1 (parcial) ou 2 (pleno); total sobre 18.
 No `/salvar` (skill `rpg-end-session`): rode a auditoria da sessão, leia 2–3
 turnos pela rubrica e registre no resumo da sessão uma linha
 `📏 narração: auditoria N % · rubrica N/18 · corrigir: …`. O que se repetir
-vira regra em `memory/narration_dna.md` da campanha.
+e for só desta mesa vira regra em `memory/narration_dna.md`; o que vale para
+toda mesa vai ao autor, que decide se sobe a `agents/author_profile.json`.
