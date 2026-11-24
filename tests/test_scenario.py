@@ -136,7 +136,7 @@ class BuilderAllChecksTest(AllChecksOn, SandboxCase):
         c.write_now(PCF, pc)  # o PC que deseja: a NPC nova rola o temperamento
         # consulta: o dado sem a linha 🎲 e a decisão sem conferir o que o NPC quer são recusados no lote
         with mock.patch("engine.dice.default_rng", lambda sides: sides):  # o interesse do Bruno no dado máximo: nem nota (era 1 em 4)
-            tid, _ = turns.new_turn(self.reopen(), "pergunto ao Bruno do lobo", "social.talk")
+            tid, _ = turns.new_turn(self.reopen(), "procuro com o Bruno o rastro do lobo", "social.talk")
         roll = checks.run_roll(self.reopen(), "1d20", turn=tid, rng=scripted(12), purpose="Bruno lembra?")
         c, t = self.reopen(), self.reopen().load(f"turns/{tid}.json")  # o 💞/🌹 que o turn new rolou: o turn add os imprime
         said = "Bruno coça a barba.\n" + "\n".join([roll["line"]] + turns.interest_lines(c, t) + turns.temperament_lines(c, t))

@@ -26,7 +26,7 @@ from engine.validate import validate_campaign
 
 
 class TurnBuilderTest(SandboxCase):
-    def new(self, text: str = "pergunto ao Bruno pelos lobos") -> tuple[str, str]:
+    def new(self, text: str = "procuro com o Bruno o rastro dos lobos") -> tuple[str, str]:
         tid, _ = turns.new_turn(self.c, text, "social.talk")
         return tid, f"turns/{tid}.json"
 
@@ -896,7 +896,7 @@ class SealedErrataTest(SandboxCase):
 
     def test_reset_redoes_the_batch_and_keeps_the_dice(self):
         """T000159: o primeiro lote só deu aviso e foi gravado; o reenvio corrigido somou em vez de trocar."""
-        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno", "social.talk")
+        tid, _ = turns.new_turn(self.c, "procuro o Bruno", "social.talk")
         with contextlib.redirect_stdout(io.StringIO()):
             cli.main(["roll", "1d20", "--campaign", str(self.c.root), "--turn", tid])
         first = turns.add_pieces(self.reopen(), ['event social "Bruno responde" --actors pc_ana,npc_bruno --location loc_vila --importance 3'])
@@ -906,7 +906,7 @@ class SealedErrataTest(SandboxCase):
         self.assertEqual(len(rolls), 1)
         self.assertEqual(turns.reset_turn(self.c, tid), tid)
         turn = self.c.load(f"turns/{tid}.json")
-        self.assertEqual((turn["events"], turn["rolls"], turn["player_input"], turn["intent"]["type"]), ([], rolls, "pergunto ao Bruno", "social.talk"))
+        self.assertEqual((turn["events"], turn["rolls"], turn["player_input"], turn["intent"]["type"]), ([], rolls, "procuro o Bruno", "social.talk"))
         turns.add_pieces(self.c, ['event social "Bruno responde, seco" --actors pc_ana,npc_bruno --location loc_vila --importance 3', "set narrative 'Bruno dá de ombros.'"])
         apply_turn(self.reopen(), tid)
         with self.assertRaises(EngineError):
@@ -922,7 +922,7 @@ class RollLineAndOffscreenTrainingTest(SandboxCase):
 
     def test_roll_without_its_line_does_not_seal(self):
         """T000177: o apply selou 3 oráculos sem a linha 🔮 (medido: klein 11 de 179 turnos, dante 5 de 88)."""
-        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno", "social.talk")
+        tid, _ = turns.new_turn(self.c, "procuro o Bruno", "social.talk")
         with contextlib.redirect_stdout(io.StringIO()):
             cli.main(["roll", "1d20", "--campaign", str(self.c.root), "--turn", tid])
         total = self.reopen().load(f"turns/{tid}.json")["rolls"][0]["total"]

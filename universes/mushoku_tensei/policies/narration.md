@@ -13,16 +13,15 @@
 - **Fala declarada = discurso direto.** Opção de fala traz a fala e
   vai ao pé da letra. Com só a intenção, o PC a diz
   com travessão, na voz dele, numa frase mínima, sem compromisso, fato ou
-  emoção que o jogador não declarou; nunca em resumo ou discurso indireto
-  ("você agradece e propõe…"). Fala longa vai em batidas: nas partes e
+  emoção que o jogador não declarou; nunca em resumo. Fala longa vai em batidas: nas partes e
   palavras do jogador, com a reação de quem ouve entre elas e nenhuma fala
   nova do PC; a parte que volta depois da reação leva quem fala (nome ou
   gesto do PC). NPCs também conversam entre si.
-  É conversa de livro e de light novel: o leitor vê o PC falar, em
-  terceira pessoa, e não lê «ele dita», «ele faz a piada», «ele elogia»
-  (o autor, don_asura T000008). Entrada com fala (aspas, travessão,
-  vocativo) sem travessão do PC na prosa: o apply recusa
-  (`PC_SPEECH_INDIRECT`).
+  É conversa de livro: o leitor vê o PC falar, em terceira pessoa, e
+  não lê «ele dita», «ele faz a piada» (o autor, don_asura T000008). Entrada com fala (aspas, travessão,
+  vocativo, verbo de fala) sem travessão do PC ou contada em prosa:
+  recusa (`PC_SPEECH_INDIRECT`); NPC que fala com o PC calado pede no
+  menu a fala dele (`PC_SILENT_MENU`).
 - **Corpo e roupa do PC são ação do jogador** (NARUTO RPG 53-5): item que
   o PC usa por escolha (faixa, óculos, capa, arma à vista) só sai, abre ou
   muda pela ação declarada dele. Um NPC pode tirar por iniciativa própria,

@@ -125,6 +125,11 @@ def cmd_turn_new(args) -> int:
     if n > 1:
         text += (f"\n✂️ {n} ações na fala do jogador: a rolagem fica presa ao turno, então dividir (um turno por decisão) é "
                  f"agora, antes de rolar; junto, é um turno composto enxuto")
+    from .apply_narrative import speech_intent
+
+    if not offstage and (said := speech_intent(args.input or "")):  # a intenção de fala saía em resumo (DEV-20261123-03)
+        text += (f"\n🗣️ Fala do PC na entrada («{said.group(0).strip()[:60]}»): ele a diz em travessão, na voz dele, numa frase "
+                 f"mínima; o recado contado na prosa recusa (PC_SPEECH_INDIRECT)")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
     patron = None if offstage else R.patron_ruler(c.universe, cfg.get("patron"))

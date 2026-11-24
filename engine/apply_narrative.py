@@ -863,6 +863,7 @@ def _check_mentions_and_content(c: Campaign, turn: dict, rep: Report) -> None:
     check_roll_lines(c, turn, rep, looks)  # 💗 💞 🌹 chegam ao jogador (achado dante T000252; recado nº 39 I)
     check_first_look(c, turn, rep, looks)  # idade, altura e o peito na primeira aparição (recado nº 39 A)
     check_pc_speech(c, turn, rep)  # a fala que o jogador deu vai em travessão (don_asura T000008)
+    check_pc_silent_menu(c, turn, rep)
     check_angle_quotes(c, turn, rep)
     if _play_turn(turn):
         check_copy(c, turn, rep)  # o corpo reescrito a cada cena, sem a ficha nem a última cena (recado nº 40 B)
@@ -1162,6 +1163,7 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
     names = set().union(*[w for cid, w in words.items() if cid not in (pid, pc)])
     vocative = any(_vocative(said_text, n) for n in names)
     if not (vocative or re.search(r"[«»\"“”]|^\s*—", said_text, re.M)):
+        check_said_by_verb(c, turn, rep, names | words.get(pc, set()) | (words.get(pid, set()) if pid else set()))
         return
     said = {w.lower() for w in SPEECH_WORD.findall(said_text)} - {n.lower() for n in names | words.get(pc, set())}
     blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or ""))]
@@ -1170,6 +1172,73 @@ def check_pc_speech(c: Campaign, turn: dict, rep: Report) -> None:
         rep.error("PC_SPEECH_INDIRECT", "o jogador deu fala ao PC e a prosa não a traz em travessão: o PC diz, em parágrafo próprio "
                                         "(— …), as palavras do jogador, nunca em resumo («ele agradece», «ele faz a piada») "
                                         "(policies/narration.md §1)")
+
+
+# a intenção de fala sem a fala (DEV-20261123-03, giraud T000039: «avisar o Lukas que o volume 5 saiu»); medido em 2026-11-23:
+# 138 entradas com verbo de fala nas mesas, 2 recusas (as duas eram resumo), Elo e bilhete passam
+SPEECH_VERB = re.compile(r"(?<!sem )(?<!antes de )\b(?:avis(?:ar|o)|agradec(?:er|o)|agradeço|pergunt(?:ar|o)|dizer|digo|"
+                         r"fal(?:ar|o) (?:com|para|pra|a|ao|à)|respond(?:er|o)|explic(?:ar|o)|elogi(?:ar|o)|cumpriment(?:ar|o)|"
+                         r"promet(?:er|o)|propor|proponho|convid(?:ar|o)|mand(?:ar|o) (?:dizer|avisar|falar))\b(?P<msg>[^.;!?\n]*)",
+                         re.I)
+OOC_PART = re.compile(r"\[[^\]]*OOC[^\]]*\]|\([^)]*OOC[^)]*\)|OOC:?.*", re.I | re.S)
+MSG_SKIP = {"para", "pela", "pelo", "onde", "como", "dela", "dele", "quem", "quando"}
+
+
+def speech_intent(player_input: str) -> re.Match | None:
+    """O verbo de fala na entrada do jogador, sem aspas nem travessão (o OOC não conta)."""
+    text = OOC_PART.sub("", str(player_input or ""))
+    return None if re.search(r"[«»\"“”]|—", text) else SPEECH_VERB.search(text)
+
+
+def check_said_by_verb(c: Campaign, turn: dict, rep: Report, names: set[str]) -> None:
+    """Só a intenção de fala («agradecer a Mara», «avisar o Lukas que…») também é fala: o PC a diz em travessão, numa
+    frase mínima (policies/narration.md §1). Recusa quando não há fala nenhuma na prosa (travessão, bilhete, pensamento
+    pelo Elo com o nome do PC) ou quando o recado do jogador sai contado num parágrafo de prosa («O recado sai curto: …»).
+    shortcut: o recado se mede por palavras de 4+ letras; fala parafraseada que repete o recado na prosa escapa."""
+    m = speech_intent(turn.get("player_input") or "")
+    if not m:
+        return
+    if pid := _patron_id(c):  # pedir à dádiva viva é pensamento (SAGE_ALOUD), não travessão
+        if any(re.search(rf"\b{re.escape(w)}\b", m.group(0)) for w in _sheet_words(c, pid)):
+            return
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or "")) if b.strip()]
+    pc_words = _sheet_words(c, c.meta.get("player_character") or "")
+    spoken = any(b.startswith(("—", ">")) or (re.search(r"\*[^*\n]{3,}\*", b) and any(w in b for w in pc_words)) for b in blocks)
+    words = lambda s: {w.lower() for w in re.findall(r"[^\W_]{4,}", s)}  # noqa: E731
+    msg = words(m.group("msg")) - MSG_SKIP - {n.lower() for n in names}
+    prose = [re.sub(r"\*[^*]+\*", "", b) for b in blocks if not b.startswith(("—", ">")) and not PROCEDURE.match(b)]
+    told = len(msg) >= 3 and any(len(msg & words(b)) >= 0.6 * len(msg) for b in prose)
+    if not spoken or told:
+        rep.error("PC_SPEECH_INDIRECT", f"a entrada tem fala do PC («{m.group(0).strip()[:60]}») e a prosa "
+                                        + ("a conta em resumo" if told else "não a traz")
+                                        + ": o PC a diz em travessão, na voz dele, numa frase mínima, sem fato que o jogador "
+                                          "não declarou (policies/narration.md §1)")
+
+
+def _sheet_words(c: Campaign, cid: str) -> set[str]:
+    p = ((c.characters().get(cid) or {}).get("profile") or {}) if cid else {}
+    return {w for n in [p.get("name") or "", *(p.get("aliases") or [])] for w in re.findall(r"[^\W\d_]{3,}", str(n))}
+
+
+SPEAKS_LAST = 3  # um NPC fala nos 3 últimos parágrafos de cena: a vez é do PC
+
+
+def check_pc_silent_menu(c: Campaign, turn: dict, rep: Report) -> None:
+    """Falar com um mudo (o autor, giraud T000040; DEV-20261123-03): o NPC fala com o PC no fim do turno, o jogador não deu
+    fala e o menu não traz nenhuma com a fala escrita. A prosa não inventa a fala (§1); o menu a oferece. Aviso: medido em
+    2026-11-23, 62 de 431 turnos de jogo (14%)."""
+    t = str((turn.get("intent") or {}).get("type") or "")
+    options = [str(o) for o in ((turn.get("menu") or {}).get("options") or [])]
+    if not _play_turn(turn) or t.startswith(("combat.", "creation.", "world.")) or not options:
+        return
+    said = str(turn.get("player_input") or "")
+    if re.search(r"[«»\"“”]|—", said) or speech_intent(said):
+        return
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", str(turn.get("narrative") or "")) if b.strip()]
+    scene = [b for b in blocks if not b.startswith("*") and not PROCEDURE.match(b)]
+    if any(b.startswith("—") for b in scene[-SPEAKS_LAST:]) and not any(re.search(r"—|[«“\"]", o) for o in options):
+        rep.warn("PC_SILENT_MENU", "um NPC fala com o PC no fim do turno e o menu não traz fala dele: uma opção com a fala "
+                                   "escrita, na voz dele (policies/narration.md §1), para o jogador escolher ou trocar")
 
 
 ANGLE = re.compile(r"[«»]")

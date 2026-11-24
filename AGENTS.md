@@ -52,7 +52,8 @@ um só, siga-o; com vários ou nenhum, **pergunte**.
 - **Desenvolvimento:** este arquivo → `docs/architecture.md` →
   `docs/state_format.md` → `engine/README.md`.
 
-Lembre pelos arquivos: se não está neles, não aconteceu. Achado de
+Lembre pelos arquivos, nunca pela memória própria do agente: se não está
+neles, não aconteceu. Achado de
 engenharia feito durante o jogo vai para `dev/achados.md` **na mesma
 resposta** (anotar não é editar regra).
 

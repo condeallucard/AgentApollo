@@ -689,7 +689,7 @@ class NarrationAuditTest(SandboxCase):
         tobi = ("O vento traz cheiro de chuva e de fumaça de lenha.\n\n"
                 "Bruno aponta o estábulo. — Quem viu foi o Tobi, da estrebaria. Pergunte a Carla também.\n\n"
                 "A trilha some na lama perto da cerca velha.\n\n" + MENU_TXT)
-        res = self.play(menu=MENU, narrative=tobi, player_input="pergunto quem viu")
+        res = self.play(menu=MENU, narrative=tobi, player_input="procuro quem viu")
         warned = [w["message"] for w in res["warnings"] if w["code"] == "NAME_UNREGISTERED"]
         self.assertTrue(warned and "Tobi" in warned[0] and "Carla" not in warned[0], warned)
         clean = ("Ninguém responde. A Excelência da vila manda chamar Bruno, e Lady Carla espera na porta.\n\n"
@@ -789,6 +789,26 @@ class NarrationAuditTest(SandboxCase):
         self.assert_refused("PC_SPEECH_INDIRECT", player_input="Calma, Bruno, segura a corda comigo", menu=MENU,
                             mentions=[PC, "npc_bruno"], narrative=GOOD)
 
+    def test_speech_verb_is_declared_speech_and_silent_pc_gets_a_line(self):
+        """DEV-20261123-03 (o autor, giraud T000039 e T000040: «falar com um mudo é de fuder»): o verbo de fala sem aspas
+        («avisar o Bruno que…») pede o PC em travessão, e o recado contado na prosa recusa; NPC que fala com o PC calado no
+        fim do turno pede no menu uma opção com a fala dele (PC_SILENT_MENU, aviso)."""
+        said = "Avisar o Bruno que o rastro segue até o vau velho da cerca"
+        kw = dict(player_input=said, menu=MENU, mentions=[PC, "npc_bruno"])
+        told = "Ana chama Bruno com dois dedos. O recado sai curto: o rastro segue até o vau velho da cerca.\n\n"
+        self.assert_refused("PC_SPEECH_INDIRECT", narrative=told + "— Já vou — diz Bruno.\n\n" + MENU_TXT, **kw)
+        self.assert_refused("PC_SPEECH_INDIRECT", narrative="Bruno aponta a cerca.\n\n" + MENU_TXT, **kw)
+        self.play(narrative="— Bruno. O rastro segue até o vau velho, depois da cerca.\n\nBruno assente.\n\n" + MENU_TXT, **kw)
+        self.play(player_input="Sigo o rastro sem dizer nada a Bruno", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
+        self.play(player_input="Agradecer (OOC: e avisar o autor do placar)", menu=MENU, mentions=[PC, "npc_bruno"],
+                  narrative="— Obrigada, Bruno.\n\nBruno ri.\n\n" + MENU_TXT)
+        quiet = "Bruno para na cerca.\n\n— Vai querer seguir ou voltar? A chuva vem.\n\n" + MENU_TXT
+        res = self.play(player_input="Sigo o rastro até a cerca", menu=MENU, mentions=[PC, "npc_bruno"], narrative=quiet)
+        self.assertIn("PC_SILENT_MENU", [w["code"] for w in res["warnings"]])
+        menu = {**MENU, "options": MENU["options"][:4] + ["— Segue. Chuva não apaga rastro."]}
+        res = self.play(player_input="Sigo o rastro até a cerca", menu=menu, mentions=[PC, "npc_bruno"], narrative=quiet)
+        self.assertNotIn("PC_SILENT_MENU", [w["code"] for w in res["warnings"]])
+
     def test_height_on_the_sheet_and_age_and_height_on_the_first_look(self):
         """Recado nº 39 A (o autor: falta muitas vezes a altura e, principalmente, a idade; na dante, a idade saía em 9 de 30
         primeiras aparições e a altura em 8; 16 de 43 fichas adultas sem altura): o build abre com a altura em metro
@@ -842,9 +862,9 @@ class NarrationAuditTest(SandboxCase):
         calava porque o nome existe. NAME_CLASH: apresentado pelo ofício, fora de mentions e sem ficha nova no turno."""
         clash = lambda res: [w["message"] for w in res["warnings"] if w["code"] == "NAME_CLASH"]  # noqa: E731
         text = "Junto ao rio há um curtidor, Davi, que raspa carapaça de monstro.\n\nA chuva engrossa.\n\n" + MENU_TXT
-        warned = clash(self.play(menu=MENU, narrative=text, player_input="pergunto do couro"))
+        warned = clash(self.play(menu=MENU, narrative=text, player_input="examino o couro"))
         self.assertTrue(warned and "npc_davi" in warned[0], warned)
-        self.assertEqual(clash(self.play(menu=MENU, narrative=text, player_input="pergunto do couro", mentions=[PC, "npc_davi"])), [])
+        self.assertEqual(clash(self.play(menu=MENU, narrative=text, player_input="examino o couro", mentions=[PC, "npc_davi"])), [])
         twin = character("npc_davi_rio", name="Davi", location="loc_vila")
         res = self.play(intent={"type": "creation.npc"}, menu=MENU, mentions=[PC, "npc_davi_rio"],
                         narrative=text.replace("Davi,", "Davi, uns 40 anos e 1,75 m,"),

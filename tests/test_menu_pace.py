@@ -25,7 +25,7 @@ THREE = 'menu "Ir ao vau" "Falar com Carla" "Esperar a noite"'
 class MenuSizeTest(SandboxCase):
     def test_three_options_put_the_free_one_in_slot_four(self):
         """Menu de 3: a livre é a 4, sem MENU na auditoria e sem MENU_SHAPE no validate."""
-        tid, _ = turns.new_turn(self.c, "pergunto ao Bruno pelos lobos", "social.talk")
+        tid, _ = turns.new_turn(self.c, "procuro com o Bruno o rastro dos lobos", "social.talk")
         text = "Bruno coça a barba.\n\n1. Ir ao vau\n2. Falar com Carla\n3. Esperar a noite\n4. Outra ação (descreva)"
         res = turns.add_pieces(self.c, [THREE, f"set narrative '{text}'"])
         self.assertNotIn("MENU", " ".join(w["message"] for w in res["warnings"] if w["code"] == "NARRATION"))
@@ -39,7 +39,7 @@ class MenuSizeTest(SandboxCase):
 
     def test_menu_outside_the_range_is_refused(self):
         """2 e 6 opções: o turn add recusa com MENU_SIZE e aponta a regra."""
-        turns.new_turn(self.c, "pergunto ao Bruno pelos lobos", "social.talk")
+        turns.new_turn(self.c, "procuro com o Bruno o rastro dos lobos", "social.talk")
         for line in ('menu "a" "b"', 'menu "a" "b" "c" "d" "e" "f"'):
             with self.subTest(line=line):
                 with self.assertRaises(EngineError) as ctx:
