@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Leva 206 (8bc33d6d e 4d7d55bb; DEV 1e81318), com push: DEV-20261123-01 (a Igreja sem lei em Ars: jurisdição da facção soberana, linha 🏛️ no turn new e turn add, FACTION_NO_JURISDICTION, recusa do valor que parece JSON e não é, P1 e P2 em erros_canonicos) e DEV-20261123-02 (NPC_NO_VECTOR conta o PC testemunha; EVENT_OUTSIDE_SCENE dispensa quem entra por iniciativa ou tem a saída gravada). Sem achado aberto do DEV. Na giraud_ashton, quatro faction_ids gravados como texto (Ingrid, Berta, Isolde, Mila): OOC da leva 206 com o conserto. A dante tem o aviso FACTION_NO_JURISDICTION (Casa Silbern). Em aberto com o autor: discutir a mudança que ele fez no DEV e como levá-la ao RPG; §1.5 (violência sexual fora de cena).
-- **Escrito em:** 2026-11-23 23:43 UTC
+- **Próximo passo:** Leva 207 (RPG b68d074b; DEV 2eafea0 e 24c5bd4), com push: o perfil do autor no Modo Mestre. AGENTS.md §3 cita que agents/author_profile.json vence a DNA; rpg-turn narra pelo 🎯 e depois pelo 🎬; linha 🎯 no turn new; DNA do _template só com o que é da mesa. Só no DEV: o bloco do autor e 8 diretivas das DNAs no perfil, as DNAs da giraud, dante e don limpas, o narration.md sem o teto de um parágrafo para capanga. O autor testa no DEV e mede (dev/playtest/medir_perfil.py); se piorar, git revert. Em aberto com o autor: (1) a regra do teto mortal (NPC comum, sem arte, bênção nem poder, não passa de 20 sem um porquê forte), mecanismo a decidir; (2) a dante T000046 («concluir transações autorizadas em turno composto») ficou fora do perfil e da DNA, porque cita turno composto como a don T000140; (3) §1.5.
+- **Escrito em:** 2026-11-24 00:47 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
