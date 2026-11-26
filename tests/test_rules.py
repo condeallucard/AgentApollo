@@ -593,6 +593,27 @@ class OracleTest(SandboxCase):
                "source": "pool#0001", "why": WHY}
         self.assert_refused("ORACLE_IS_PRICE", oracle=[rec])
 
+    def test_pc_taste_is_the_sheet_roll_not_an_oracle(self):
+        """Achado DEV-20261124-02 (giraud_ashton T000049): o oráculo deu SIM ao gosto do PC numa figurante, a ficha rolou o 💗
+        de novo (NÃO) e desmentiu o evento. Nos 128 oráculos das três mesas, 3 disparos (giraud T010, T039, T049), os 3 certos."""
+        self.play(intent={"type": "meta.config"}, resolution="mesa", state_changes=[
+            op("gm", "set", f"entities/characters/{PC}.json", "profile.desire",
+               {"attracted_to": ["f"], "taste": "mulher de peito farto, grande e pesado", "taste_words": ["fartos", "grandes"]})])
+        name = R.fold(self.c.character(PC)["profile"]["name"]).split()[0]
+        before = len(dice_mod.read_log(self.c.root))
+        for q in (f"O corpo da Madame Serafina tem o peito farto, grande e pesado do gosto do {name}?",
+                  "Há, entre os que compram o volume 5 hoje, uma mulher adulta de peito farto, grande e pesado?",
+                  "A mulher que olha para ele no cais tem o gosto dele?"):
+            with self.assertRaises(EngineError) as ctx:
+                oracle.run_oracle(self.reopen(), "incerto", q, why=WHY)
+            self.assertEqual(ctx.exception.code, "ORACLE_IS_DESIRE", q)
+        self.assertEqual(len(dice_mod.read_log(self.c.root)), before, "consulta recusada não pode gastar dado")
+        for q in ("Há uma mulher na porta da casa de jogo?", "A casa grande do moleiro tem forno?", "O vinho tem gosto de mel?"):
+            self.assertIsNone(R.oracle_misuse(self.c.universe, q, WHY, taste=oracle.taste_cues(self.reopen())), q)
+        rec = {"question": "A porteira tem o gosto dele?", "likelihood": "incerto", "chance": 50, "roll": 40, "answer": "SIM",
+               "source": "pool#0001", "why": WHY}
+        self.assert_refused("ORACLE_IS_DESIRE", oracle=[rec])
+
     def test_oracle_on_applied_turn_rolls_nothing(self):
         tid = self.play()["turn"]
         before = len(dice_mod.read_log(self.c.root))

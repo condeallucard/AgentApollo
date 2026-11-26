@@ -110,6 +110,8 @@ class TemperamentTest(SandboxCase):
         res = self.born("npc_gerda", character("npc_gerda", name="Gerda"), seq(4, 70))
         self.assertIn("🌹 npc_gerda: temperamento 1d7 → 4: exibicionista", "\n".join(res["temperament"]))
         self.assertIn("1d88 → 70: tímida", "\n".join(res["temperament"]))  # exibicionista: sem o pouco interesse, 1d88
+        # achado DEV-20261124-03 e adendo (giraud T000050–T000053): na ficha nova, o 🌹 pede o desejo da vida dela, não da tabela
+        self.assertIn("saem da vida dela (ferida, ofício, história)", "\n".join(res["temperament"]))
         self.apply_pending()
         prof = self.reopen().character("npc_gerda")["profile"]
         self.assertEqual((prof["temperament"], prof["guard"]), ("exibicionista", "timida"))

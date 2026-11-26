@@ -136,8 +136,8 @@ porquê gravado (`--why`); a resposta vira fato. O oráculo responde **fato do
 mundo**. Se alguém **consegue** algo é `check` com a ficha de quem age (com
 a regra de escala); o que um NPC quer ou aceita é do papel NPC.
 Investigação: o oráculo diz se a pista **existe**, o teste diz se alguém a
-**acha**; o dado falho muda o caminho ou o custo da pista de que o fio
-precisa, sem apagá-la. Mistério nasce com a verdade e o quadro, antes das
+**acha**; o teste falho muda o caminho ou o custo da pista de que o fio
+precisa, sem apagá-la; o NÃO do oráculo, só o caminho. Mistério nasce com a verdade e o quadro, antes das
 pistas (§3-A do protocolo). Entre inventar e pular tempo, pule; entre
 inventar e perguntar, pergunte. Protocolo: `gm/dice.md` e `gm/oracle.md`.
 
@@ -252,5 +252,4 @@ Condução do Mestre (do Sistema Mestre, transposta): `policies/gm_conduct.md`,
 
 ## 16. Desenvolvimento
 
-Regras do Dev (estrutura, regras e cânone, testes, commits, arquivos do
-autor): `docs/architecture.md` §0.
+Dev: `docs/architecture.md` §0 (estrutura, cânone, testes, commits).

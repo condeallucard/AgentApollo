@@ -599,7 +599,7 @@ def temperament_lines(c: Campaign, turn: dict) -> list[str]:
                    f"guarda {r['guard_expr']} → {r['guard_total']}: {temperament_form(c, prof, r['guard'])}"
                    + (f"; grave {' e '.join(need)} neste turno" if need else "")
                    + ("; na ficha antiga, é o que já era e não se mostrou: revela-se daqui em diante, sem retcon"
-                      if o.get("op") != "create" else ""))
+                      if o.get("op") != "create" else f"; {rule['own_line']}" if rule.get("own_line") else ""))
     return out
 
 

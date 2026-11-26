@@ -64,6 +64,12 @@ def pc_desire(c: Campaign) -> dict | None:
     return d if isinstance(d, dict) else None
 
 
+def taste_cues(c: Campaign) -> tuple:
+    """(profile.desire.taste_words, palavras do nome do PC) para o ORACLE_IS_DESIRE (R.asks_pc_taste)."""
+    pc = c.character(c.meta.get("player_character") or "") or {}
+    return ((pc_desire(c) or {}).get("taste_words") or [], set(R.fold((pc.get("profile") or {}).get("name") or "").split()))
+
+
 def desire_roll(c: Campaign, npc: str, ch: dict, rng: Callable[[int], int] | None = None, draw: bool = True) -> dict | None:
     """O corpo do gosto do PC numa NPC nova (rules/social.json#pc_desire; recado nº 18 do Designer): o dado é do engine e
     fica no dice/log; a segunda chamada devolve o mesmo registro, então refazer o lote não rola de novo. None: não rola;
@@ -309,7 +315,7 @@ def run_oracle(c: Campaign, likelihood: str, question: str, *, why: str | None =
         likelihood, chance = "fama", fame_draw_lookup(c, fame)[1]
     else:
         chance = R.oracle_chance(u, likelihood or "")
-    misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()))
+    misuse = R.oracle_misuse(u, question, why, R.oracle_names(u, c.characters()), taste_cues(c))
     if misuse:
         raise EngineError(*misuse)
     mysteries = mystery_threads(c)

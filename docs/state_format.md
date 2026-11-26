@@ -297,7 +297,8 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   gosto, interesse nem temperamento, e desejo com o PC recusa `CONTENT_KIN`; `prima_segunda`, `parente_afim` rolam;
   `profile.kin_romance: true` é a liberação do autor, por meta.retcon),
   `profile.desire_line` (toda NPC com temperamento: como ele aparece nela, concreto, pelo
-  `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`; `TEMPERAMENT_LINE`),
+  `rules/social.json#npc_temperament.shows`, sem contradizer a `personality`, e da vida dela, não da tabela:
+  `#npc_temperament.own_line`; `TEMPERAMENT_LINE`),
   `profile.fetish_kind` (o tipo do fetiche, só do dado do engine: `npc_temperament.fetishes`, `FETISH_ROLL_OVERRIDE`;
   o detalhe dela vai em `profile.fetish`),
   `profile.flaw` (opcional), `profile.intimate` (como é no íntimo; aviso

@@ -68,8 +68,12 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
             rep.error("ROLL_SCHEMA", f"{where}: fonte desconhecida '{src}'")
     # nenhuma rolagem feita para este turno some do registro: rolar de novo até gostar é escolher o dado (AGENTS §8)
     names = R.oracle_names(c.universe, c.characters()) if turn.get("oracle") else set()
+    if turn.get("oracle"):
+        from .oracle import taste_cues
+
+        cues = taste_cues(c)
     for i, o in enumerate(turn.get("oracle", []) or []):  # também o oráculo à mão (pool, sem Python): fato do mundo, com o porquê
-        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names)
+        misuse = R.oracle_misuse(c.universe, o.get("question", ""), o.get("why"), names, cues)
         if misuse:
             rep.error(misuse[0], f"oracle[{i}]: {misuse[1]}")
         try:  # o oráculo à mão (pool) também não rola o quase garantido; o da fama, com a chance da fama de agora

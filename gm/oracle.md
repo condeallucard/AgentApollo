@@ -28,7 +28,8 @@ escala contra o PC (Justiça Absoluta).
   existem; o oráculo diz só qual ou como (`ORACLE_CERTAIN`). O específico
   ou o que dá vantagem ao PC vai como `provavel`.
 - O engine recusa sem gastar dado a escolha de personagem registrado
-  (`ORACLE_IS_CHOICE`) e a tentativa ou decisão (`ORACLE_IS_CHECK`); as
+  (`ORACLE_IS_CHOICE`), a tentativa ou decisão (`ORACLE_IS_CHECK`) e o gosto
+  do PC ou o desejo por ele, que são o 💗 e o 💞 da ficha (`ORACLE_IS_DESIRE`); as
   listas de `rules/checks.json#oracle` são rede: vale a tabela.
 
 ## 2. Investigação em duas partes
@@ -49,9 +50,10 @@ em papel, `:AGI` em objeto; pista sem autor (rastro, ruína, resíduo),
 ## 3. Pista central não morre num dado
 
 A pista de que o **fio ativo** precisa para andar (`threads.json`) nunca
-fica perdida por um NÃO ou por uma falha. Falhar custa **tempo, risco ou
-avanço do relógio do fio**, ou a pista chega por **outro caminho** (outra
-testemunha, outro lugar, um NPC que age). O NÃO vale no **escopo da
+fica perdida por um NÃO ou por uma falha. O NÃO do oráculo só diz onde ela
+não está: chega por **outro caminho** (outra testemunha, outro lugar, um NPC
+que age), sem custo de castigo. O teste falho de quem age custa **tempo,
+risco ou avanço do relógio do fio**. O NÃO vale no **escopo da
 pergunta**: "alguém no cais sabe?" → NÃO fecha o cais, não o mistério.
 Formule a pergunta com lugar e momento.
 
@@ -98,7 +100,8 @@ Regra: `rules/checks.json#mystery` (plano no git: `git show 88334ff:dev/plano_fi
    `improvavel` 30 (contraria o padrão, o tempo passado ou quem já procurou)
    · `quase_impossivel` 10 (exigiria exceção).
 2. `python3 -m engine oracle <c> --likelihood improvavel --question "…" --why "…" --turn T…`
-   O `--why` (obrigatório): o que no estado, no cânone ou na cena puxa a faixa. Pergunta que toca fato gravado é recusada
+   O `--why` (obrigatório): o que no estado, no cânone ou na cena puxa a faixa,
+   citando o fato gravado que já arma a cena (o que alguém em cena sabe, `knows`). Pergunta que toca fato gravado é recusada
    mostrando o fato e a saída (`ORACLE_HAS_FACTS`).
 3. Resposta (d100 ≤ chance = SIM):
 

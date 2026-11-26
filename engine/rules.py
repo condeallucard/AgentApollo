@@ -670,12 +670,33 @@ def oracle_names(u: Universe, characters: dict) -> set[str]:
             if len(w) > 2 and w not in skip}
 
 
-def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] = frozenset()) -> tuple[str, str] | None:
+def asks_pc_taste(question: str, taste_words: list[str], pc_words: set[str]) -> str | None:
+    """O trecho da pergunta que pede ao oráculo o corpo do gosto do PC (achado giraud_ashton T000049): 'gosto dele' ou 'gosto
+    do <nome do PC>', ou as palavras do profile.desire.taste_words (todas, até duas; singular ou plural)."""
+    toks = [fold(t) for t in re.findall(r"[a-zà-ÿ]+", (question or "").lower())]
+    for i, t in enumerate(toks[:-1]):
+        n = 2 if toks[i + 1] in ("do", "de") and i + 2 < len(toks) else 1
+        if t == "gosto" and (toks[i + n] == "dele" or toks[i + n] in pc_words):
+            return " ".join(toks[i:i + n + 1])
+    stems = {w.removesuffix("s") for w in toks}
+    hit = [w for w in taste_words if all(fold(p).removesuffix("s") in stems for p in str(w).split())]
+    return ", ".join(hit) if hit and len(hit) >= min(2, len(taste_words)) else None
+
+
+def oracle_misuse(u: Universe, question: str, why: str | None, names: set[str] = frozenset(),
+                  taste: tuple = ((), frozenset())) -> tuple[str, str] | None:
     """O oráculo responde fato do mundo, com o porquê da faixa gravado; capacidade de quem age é teste (checks.json#oracle).
+    ``taste``: (profile.desire.taste_words, palavras do nome do PC), para o ORACLE_IS_DESIRE.
     ponytail: lista de palavras de tentativa; o que fica fora dela passa (checks.json#oracle.known_gaps)."""
     rules = oracle_rules(u)
     if len((why or "").strip()) < int(rules.get("why_min_chars", 12)):
         return "ORACLE_WHY", f"oráculo sem o porquê da faixa (--why): {rules.get('why_rule', '')}"
+    if hit := asks_pc_taste(question, *taste):
+        return "ORACLE_IS_DESIRE", (f"'{hit}': o corpo do gosto do PC e o desejo de alguém por ele não são fato do oráculo. São o 💗 "
+                                    f"e o 💞 da ficha, que o engine rola sozinho no turn add create da pessoa (ou do esboço "
+                                    f"que sai do stub); rolar aqui e de novo na ficha desmente o evento (rules/social.json"
+                                    f"#pc_desire). Ao oráculo vai só quem está ali ('há mulher na porta da casa de jogo?'); "
+                                    f"quem vem à cena ganha ficha e o dado diz o resto")
     words, if_verb = set(rules.get("ability_words", [])), set(rules.get("ability_words_if_verb", []))
     articles = set(rules.get("articles", []))
     refl = rules.get("reflexive_not_ability") or {}
