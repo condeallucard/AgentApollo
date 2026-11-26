@@ -85,6 +85,20 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual([e.get("location") for e in turn["events"]], ["loc_mata", "loc_vila"])
         self.assertEqual(turn["npc_decisions"][0]["perceived"], ["@0"])
 
+    def test_repeated_flag_sums_list_and_refuses_single(self):
+        """DEV-20261125-02 (giraud T000061): `--motive desejo --motive G2` gravava só G2, calado, e o apply avisava
+        DESIRE_UNSHOWN. A flag de lista repetida soma (como o --refused); a de valor único repetida recusa."""
+        tid, rel = self.new()
+        turns.add_pieces(self.c, ['event social "Ana acena" --witnesses npc_bruno --importance 3',
+                                  'event social "Ana sorri" --witnesses npc_bruno --importance 3',
+                                  'npc npc_bruno "segue Ana" --motive desejo --motive plano --perceived @0 --perceived=@1'])
+        d = self.c.load(rel)["npc_decisions"][0]
+        self.assertEqual((d["motive"], d["perceived"]), (["desejo", "plano"], ["@0", "@1"]))
+        with self.assertRaises(EngineError) as ctx:
+            turns.add_pieces(self.c, ['npc npc_bruno "olha" --keeps "um" --keeps "dois"'])
+        self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        self.assertIn("--keeps repetido", ctx.exception.message)
+
     def test_set_of_nested_id_list_takes_ids(self):
         """Achado dante_silbern T000043: 'set events[3].witnesses npc_marta' gravou texto onde o evento tem lista e o lote
         caiu com TypeError (can only concatenate str to list). Campo que já é lista recebe ids separados por vírgula; o

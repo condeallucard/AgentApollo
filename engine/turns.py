@@ -197,6 +197,39 @@ def _flag_hint(parser: argparse.ArgumentParser, argv: list, message: str) -> str
     return f" ({argv[0]} aceita {' '.join(flags)}{'; ' + tips if tips else ''})"
 
 
+# as flags de lista (lidas por _ids): repetir soma, como o --refused (DEV-20261125-02, giraud T000061: o 2º --motive apagava o desejo)
+LIST_FLAGS = {"--uses", "--perceived", "--motive", "--witnesses", "--actors", "--about", "--tags", "--party", "--related"}
+
+
+def _merge_repeats(parser: argparse.ArgumentParser, argv: list) -> list:
+    """A flag repetida no pedaço: a de lista junta os valores por vírgula; a de valor único recusa (o argparse guardava só o
+    último, calado)."""
+    sub = next((a.choices.get(argv[0]) for a in parser._actions if isinstance(a, argparse._SubParsersAction)), None) if argv else None
+    if sub is None:
+        return argv
+    out, seen, i = [], {}, 0
+    while i < len(argv):
+        tok, val = argv[i], None
+        flag = tok.split("=", 1)[0] if tok.startswith("--") else None
+        act = sub._option_string_actions.get(flag) if flag else None
+        if act is None or act.nargs is not None or not isinstance(act, argparse._StoreAction):
+            out.append(tok)
+            i += 1
+            continue
+        val, i = (tok.split("=", 1)[1], i + 1) if "=" in tok else (argv[i + 1] if i + 1 < len(argv) else None, i + 2)
+        if val is None:
+            out.append(tok)  # o argparse recusa a flag sem valor
+            continue
+        if flag in seen:
+            if flag not in LIST_FLAGS:
+                raise EngineError("BAD_PIECE", f"{flag} repetido em {argv[0]}: vale um só (o segundo apagava o primeiro)")
+            out[seen[flag]] += "," + val
+            continue
+        out += [flag, val]
+        seen[flag] = len(out) - 1
+    return out
+
+
 def piece_usage(piece: str) -> str:
     """As linhas do PIECE_HELP do pedaço (a dele e as de continuação), para a recusa de sintaxe."""
     lines = PIECE_HELP.splitlines()
@@ -207,7 +240,8 @@ def piece_usage(piece: str) -> str:
     return "\n   gramática:\n" + "\n".join(out)
 
 
-PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto):
+PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando é JSON, senão texto; lista por vírgula ou flag repetida,
+  que soma: --motive desejo --motive G2; flag de valor único repetida recusa):
   op <set|inc|append|merge|remove|create> <alvo> [caminho] [valor]   --reason --by --match JSON --from arq
       alvo: pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, relationships/npc_x, threads.json)
   event <tipo> <resumo> --importance 1–10   --actors --witnesses --location --public ["<o que os de fora viram>"; sozinho = o resumo] --offscreen --extra JSON --fulfills SCH…
@@ -1300,7 +1334,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         text = shlex.join(argv)
         text = text if len(text) <= 80 else text[:77] + "…"
         try:
-            a = parser.parse_args(argv)
+            a = parser.parse_args(_merge_repeats(parser, argv))
         except EngineError as exc:  # a gramática do pedaço vem junto: o Mestre ia ler o turns.py atrás dela (leva 133)
             raise EngineError(exc.code, f"linha {n} ({text}): {exc.message}{_flag_hint(parser, argv, exc.message)}; nada gravado"
                                         f"{piece_usage(argv[0])}") from None
