@@ -799,6 +799,9 @@ class NarrationAuditTest(SandboxCase):
         self.assert_refused("PC_SPEECH_INDIRECT", narrative=told + "— Já vou — diz Bruno.\n\n" + MENU_TXT, **kw)
         self.assert_refused("PC_SPEECH_INDIRECT", narrative="Bruno aponta a cerca.\n\n" + MENU_TXT, **kw)
         self.play(narrative="— Bruno. O rastro segue até o vau velho, depois da cerca.\n\nBruno assente.\n\n" + MENU_TXT, **kw)
+        # DEV-20261125-01 (giraud T000057): o cabeçalho 📍/🕰️/📅 com as palavras do recado não é o recado contado
+        head = "📍 Vila · 🕰️ Dia 1, tarde · 📅 Bruno leva o rastro que segue até o vau velho da cerca (hoje)\n\n"
+        self.play(narrative=head + "— Bruno. O rastro segue até o vau velho, depois da cerca.\n\nBruno assente.\n\n" + MENU_TXT, **kw)
         self.play(player_input="Sigo o rastro sem dizer nada a Bruno", menu=MENU, mentions=[PC, "npc_bruno"], narrative=GOOD)
         self.play(player_input="Agradecer (OOC: e avisar o autor do placar)", menu=MENU, mentions=[PC, "npc_bruno"],
                   narrative="— Obrigada, Bruno.\n\nBruno ri.\n\n" + MENU_TXT)

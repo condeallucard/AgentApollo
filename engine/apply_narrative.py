@@ -1207,10 +1207,11 @@ def check_said_by_verb(c: Campaign, turn: dict, rep: Report, names: set[str]) ->
     words = lambda s: {w.lower() for w in re.findall(r"[^\W_]{4,}", s)}  # noqa: E731
     msg = words(m.group("msg")) - MSG_SKIP - {n.lower() for n in names}
     prose = [re.sub(r"\*[^*]+\*", "", b) for b in blocks if not b.startswith(("—", ">")) and not PROCEDURE.match(b)]
-    told = len(msg) >= 3 and any(len(msg & words(b)) >= 0.6 * len(msg) for b in prose)
+    told = next((b for b in prose if len(msg) >= 3 and len(msg & words(b)) >= 0.6 * len(msg)), None)
     if not spoken or told:
-        rep.error("PC_SPEECH_INDIRECT", f"a entrada tem fala do PC («{m.group(0).strip()[:60]}») e a prosa "
-                                        + ("a conta em resumo" if told else "não a traz")
+        rep.error("PC_SPEECH_INDIRECT", f"a entrada tem fala do PC («{m.group(0).strip()}») e a prosa "
+                                        + (f"a conta em resumo no parágrafo «{told[:80]}…» ({', '.join(sorted(msg & words(told)))})"
+                                           if told else "não a traz (nenhum parágrafo em — …)")
                                         + ": o PC a diz em travessão, na voz dele, numa frase mínima, sem fato que o jogador "
                                           "não declarou (policies/narration.md §1)")
 
@@ -1242,7 +1243,8 @@ def check_pc_silent_menu(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 ANGLE = re.compile(r"[«»]")
-PROCEDURE = re.compile(r"^\s*`?(💧|🎲|🔮|⚙️|⚖️|✨|🎨|💥|📐|🔁|📎|🕰️|🗡️|🌋|⚔️|💗|\d+\.\s)")
+# o cabeçalho 📍/🕰️/📅 é procedimento, nunca o recado contado (DEV-20261125-01)
+PROCEDURE = re.compile(r"^\s*`?(📍|📅|💧|🎲|🔮|⚙️|⚖️|✨|🎨|💥|📐|🔁|📎|🕰️|🗡️|🌋|⚔️|💗|\d+\.\s)")
 
 
 def check_angle_quotes(c: Campaign, turn: dict, rep: Report) -> None:
