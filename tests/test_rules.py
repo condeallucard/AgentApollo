@@ -732,22 +732,84 @@ class WhoResistsTest(SandboxCase):
 
     def test_social_against_a_sheet_is_his_attribute_plus_the_trade(self):
         """rules/checks.json#forms.social_vs_sheet (decisão do autor, 2026-10-18):
-        o CAR dele contra o do PC, + o treino do ofício (social_category); o rank da arte não blinda a mente."""
+        a Vontade dele (CON) contra o CAR do PC desde o T-022 (2026-11-26), + o treino do ofício (social_category); o rank da
+        arte não blinda a mente."""
         res = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno", rng=scripted(10))
-        self.assertEqual(res["roll"]["dc"], 10)  # sem categoria = comum: CAR 10 → 10 + 0 + 0
-        self.assertIn("npc_bruno Carisma 10 (CAR 10)", res["provenance"])
+        self.assertEqual(res["roll"]["dc"], 10)  # sem categoria = comum: CON 10 → 10 + 0 + 0
+        self.assertIn("npc_bruno Vontade 10 (CON 10)", res["provenance"])
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", "profile.social_category", "elite_mortal")])
         res = checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="intimidacao", rng=scripted(10))
         self.assertEqual(res["roll"]["dc"], 14)  # o conselheiro veterano resiste pelo ofício: 10 + 0 + 4
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "abilities.sword.rank", "santo",
                                     reason="marco:teste")])
-        res = checks.run_check(self.reopen(), PC, None, "vs:npc_carla", skill="enganacao", vs="npc_carla", rng=scripted(10))
+        res = checks.run_check(self.reopen(), PC, None, "vs:npc_carla", skill="enganacao", vs="npc_carla", rng=scripted(10),
+                               listener="neutro")
         self.assertEqual(res["roll"]["dc"], 10)  # Santo de espada: a Intuição dela (CON 10), o rank não conta (antes, 17)
         from engine.validate import validate_campaign
         self.assertNotIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})
         self.play(state_changes=[op("rules", "set", "entities/characters/npc_carla.json", "profile.social_category", "comerciante")])
         self.assertEqual(self.code(PC, None, "vs:npc_carla", skill="persuasao", vs="npc_carla"), "SOCIAL_CATEGORY")
         self.assertIn("SOCIAL_CATEGORY", {w["code"] for w in validate_campaign(self.reopen()).warnings})  # klein_caelwyn: npc_matthias
+
+    def test_will_resists_persuasion_and_intimidation(self):
+        """Demiurgus T-022 (decisão do autor, 2026-11-26): Persuasão e Intimidação resistidas pela Vontade (CON), não
+        pelo CAR de quem ouve (rules/checks.json#skills.*.resists_with; PF2e: Will DC)."""
+        from support import character, create
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_bardo.json", character("npc_bardo", attrs={"CAR": 18, "CON": 8}))])
+        for skill in ("persuasao", "intimidacao"):
+            res = checks.run_check(self.reopen(), PC, None, "vs:npc_bardo", skill=skill, vs="npc_bardo", rng=scripted(10))
+            self.assertEqual(res["roll"]["dc"], 9)  # 10 + mod CON 8 (−1); pelo CAR 18 seria 14
+            self.assertIn("Vontade 9 (CON 8)", res["provenance"])
+
+    def test_lie_declares_the_listener(self):
+        """Demiurgus T-022 (decisão do autor, 2026-11-26): toda mentira a quem tem ficha declara o ouvinte; confia =
+        vantagem, contradiz = desvantagem, sabe a verdade = cai sem dado (rules/checks.json#skills.enganacao.listener).
+        Vale igual para PC e NPC, e contra o PC o dado fica visível e só informa."""
+        self.assertEqual(self.code("npc_bruno", None, f"vs:{PC}", skill="enganacao"), "LIE_CONTEXT")
+        self.assertEqual(self.code("npc_bruno", None, f"vs:{PC}", skill="enganacao", listener="sabe"), "LIE_KNOWN")
+        trust = checks.run_check(self.c, "npc_bruno", None, f"vs:{PC}", skill="enganacao", listener="confia", rng=scripted(4, 15))
+        self.assertEqual((trust["roll"]["mode"], trust["roll"]["kept"]), ("adv", 15))
+        self.assertIn("ouvinte: confia → vantagem", trust["provenance"])
+        self.assertIn("contra o PC", trust["informs"])  # o dado informa, o jogador decide (AGENTS §13.6)
+        doubt = checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="enganacao", vs="npc_bruno", listener="contradiz",
+                                 rng=scripted(4, 15))
+        self.assertEqual((doubt["roll"]["mode"], doubt["roll"]["kept"]), ("dis", 4))
+        self.assertNotIn("informs", doubt)
+        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="persuasao", vs="npc_bruno", listener="confia"), "BAD_ARGS")
+
+    def test_pc_insight_is_declared(self):
+        """Demiurgus T-022, caso dante T000142: o PC rolou Intuição contra a Talia sem o jogador desconfiar. A Intuição
+        ativa do PC pede a etiqueta ou o trecho da fala (rules/checks.json#skills.intuicao.pc_declares)."""
+        tid = self.propose(player_input="Pergunto o nome dele e convido para a garrafa; será que está mentindo?")
+        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="intuicao", vs="npc_bruno", turn=tid), "INSIGHT_UNDECLARED")
+        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="intuicao", vs="npc_bruno", turn=tid,
+                                   declared="vejo se ela mente"), "INSIGHT_UNDECLARED")  # o trecho não está na fala
+        checks.run_check(self.reopen(), PC, None, "vs:npc_bruno", skill="intuicao", vs="npc_bruno", turn=tid,
+                         declared="será que está mentindo", rng=scripted(10))
+        checks.run_check(self.reopen(), "npc_bruno", None, f"vs:{PC}", skill="intuicao", rng=scripted(10))  # NPC não declara
+
+    def test_living_gift_is_not_a_social_target(self):
+        """Demiurgus T-022 (autor, 2026-11-26: «não deveria nem ser possível intimidar o Raphael; ele é uma Skill»): a dádiva
+        viva (config.patron.gift) não resiste a perícia social, recusa sem dado; o mesmo NPC como patrono comum resiste."""
+        self.c.meta.setdefault("config", {})["patron"] = {"id": "npc_bruno", "name": "Bruno", "gift": "t_sabio"}
+        self.assertEqual(self.code(PC, None, "vs:npc_bruno", skill="intimidacao", vs="npc_bruno"), "GIFT_NOT_PERSON")
+        self.c.meta["config"]["patron"] = {"id": "npc_bruno", "name": "Bruno"}
+        checks.run_check(self.c, PC, None, "vs:npc_bruno", skill="intimidacao", vs="npc_bruno", rng=scripted(10))
+
+    def test_athletics_target_picks_the_better(self):
+        """Demiurgus T-022 (autor, 2026-11-27): contra Atletismo (agarrar, empurrar) o alvo resiste por Atletismo ou Acrobacia,
+        a maior, ou a que declara com --resiste, como no 5e (rules/checks.json#skills.atletismo.resists_choice)."""
+        from support import character, create
+
+        self.play(intent={"type": "creation.npc"}, state_changes=[
+            create("rules", "entities/characters/npc_gata.json", character("npc_gata", attrs={"FOR": 8, "AGI": 16}))])
+        res = checks.run_check(self.reopen(), "npc_bruno", None, "vs:npc_gata", skill="atletismo", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 13)  # Acrobacia AGI 16 (+3); Atletismo FOR 8 daria 9
+        res = checks.run_check(self.reopen(), "npc_bruno", None, "vs:npc_gata", skill="atletismo", resist="atletismo", rng=scripted(10))
+        self.assertEqual(res["roll"]["dc"], 9)
+        self.assertEqual(self.code("npc_bruno", None, "vs:npc_gata", skill="atletismo", resist="furtividade"), "BAD_ARGS")
 
     def test_sheet_and_category_give_the_same_band(self):
         """A mesma CD social, e a faixa da tarefa saía do CAR cru da
@@ -808,6 +870,20 @@ class WhoResistsTest(SandboxCase):
         self.assertTrue(res["ok"], res["errors"])
         self.assertEqual((res["data"]["roll"]["dc"], res["data"]["roll"]["form"]), (10, "pessoa"))  # = --dc vs:npc_bruno
         self.assertEqual(out("--skill", "persuasao")["errors"][0]["code"], "BAD_ARGS")  # sem ninguém, segue perguntando
+
+    def test_one_roll_per_action(self):
+        """Demiurgus T-022: uma rolagem por ação. A mesma perícia de quem age contra quem resiste, de novo no turno, avisa
+        CHECK_REPEAT (aviso até medir; rules/checks.json#forms.social_vs_sheet)."""
+        tid = self.propose(player_input="[Persuasão · CAR] peço ao Bruno")
+
+        def warn(*extra: str) -> set:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli.main(["check", str(self.c.root), "--actor", PC, "--json", "--turn", tid, *extra])
+            return {w["code"] for w in json.loads(buf.getvalue())["warnings"]}
+
+        self.assertNotIn("CHECK_REPEAT", warn("--skill", "persuasao", "--vs", "npc_bruno"))
+        self.assertIn("CHECK_REPEAT", warn("--skill", "persuasao", "--vs", "npc_bruno"))
 
     def test_group_without_sheet_resists_by_category(self):
         """Persuasão contra o conselho de três anciãos sem ficha. `--dc

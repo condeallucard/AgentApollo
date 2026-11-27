@@ -135,6 +135,68 @@ class WorldMovesTest(SandboxCase):
                                  op("rules", "set", "entities/characters/npc_bruno.json", "location", "loc_vila")])
         self.assertEqual(memory.recap(self.reopen())["absent_bond_npcs"], [])
 
+    # ------------------------------------------------------------ C2) quem o PC não puxa sai do elenco (Demiurgus T-023)
+    def write(self, rel: str, data: dict) -> None:
+        path = self.reopen().root / rel
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    def edit(self, rel: str, fn) -> None:
+        data = json.loads((self.reopen().root / rel).read_text(encoding="utf-8")) if (self.reopen().root / rel).exists() else {}
+        fn(data)
+        self.write(rel, data)
+
+    def test_npc_the_pc_ignores_leaves_the_active_cast(self):
+        """Demiurgus T-023 (decisão do autor, 2026-11-26: 7 dias; rules/social.json#cast_rotation.drop_after_days): o NPC
+        que o PC não puxa (nome na fala, alvo do intent, pergunta do oráculo) sai do elenco ativo e não vence iniciativa fora
+        de cena; quem só aparece na prosa não conta como puxado. Antes, todo NPC com motivo reagia para sempre (don e dante
+        lotavam: 40 de 42 e 45 de 54 citados nos últimos 20 turnos)."""
+        from engine import world
+
+        self.play(player_input="Visito o Bruno na oficina", mentions=["npc_bruno", "npc_carla"], scene={"present": [PC]})
+        self.assertEqual(world.out_of_cast(self.reopen()), {})  # o Davi nunca apareceu, mas a ficha nasceu hoje: no elenco
+        self.advance(6)
+        self.assertNotIn("npc_bruno", world.out_of_cast(self.reopen()))  # 6 dias: segue
+        self.advance(2)
+        self.assertEqual(world.out_of_cast(self.reopen()).get("npc_bruno"), 8)
+        self.assertEqual(world.out_of_cast(self.reopen()).get("npc_carla"), 8)  # aparecer na prosa não é ser puxado
+        self.assertEqual(world.out_of_cast(self.reopen()).get("npc_davi"), 8)  # o relógio de quem não aparece corre da ficha
+        self.edit("agent_state/npc_carla.json", lambda d: d.update({"npc": "npc_carla", "intentions": ["vigiar o portão"]}))
+        due = dict(world.initiative_due(self.reopen(), self.reopen().today(), 0))
+        self.assertNotIn("npc_carla", due)  # tem motivo, mas saiu do elenco: sem iniciativa fora de cena
+        self.play(player_input="Procuro a Carla no portão", scene={"present": [PC]})
+        self.assertNotIn("npc_carla", world.out_of_cast(self.reopen()))  # volta pelo PC no mesmo turno
+
+    def test_active_cast_exceptions_hold_the_npc(self):
+        """Demiurgus T-023: não saem o vínculo 2+ (o 1 sai), a cena íntima com o PC, o plano vivo, a agenda que o tem como
+        ator, o fio against_pc e quem está na cena (rules/social.json#cast_rotation.drop_note)."""
+        from engine import world
+
+        self.play(player_input="Visito o Bruno, a Carla e o Davi", mentions=["npc_bruno", "npc_carla", "npc_davi"],
+                  scene={"present": [PC]})
+        self.advance(8)
+        gone = lambda: set(world.out_of_cast(self.reopen()))  # noqa: E731
+        self.assertTrue({"npc_bruno", "npc_carla", "npc_davi"} <= gone())
+        edge = lambda bond, **kw: {"from": "npc_bruno", "edges": [{"to": PC, "bond": bond, **kw}]}  # noqa: E731
+        self.write("relationships/npc_bruno.json", edge(1))
+        self.assertIn("npc_bruno", gone())
+        self.write("relationships/npc_bruno.json", edge(2))
+        self.assertNotIn("npc_bruno", gone())
+        self.write("relationships/npc_bruno.json", edge(0, intimate=[{"turn": "T000002", "line": "a primeira noite"}]))
+        self.assertNotIn("npc_bruno", gone())
+        self.edit("agent_state/npc_carla.json", lambda d: d.update({"npc": "npc_carla", "goals": [{"id": "G1", "text": "subir na guarda", "status": "active"}],
+                                                                  "plan": {"goal": "G1", "steps": [{"text": "pedir ao capitão", "status": "active"}]}}))
+        self.assertNotIn("npc_carla", gone())
+        self.edit("agent_state/world.json", lambda d: d.setdefault("scheduled", []).append(
+            {"id": "SCH9", "day": self.reopen().today() + 2, "status": "pending", "event": {"actors": ["npc_davi"], "summary": "visita"}}))
+        self.assertNotIn("npc_davi", gone())
+        self.edit("agent_state/world.json", lambda d: d.update({"scheduled": []}))
+        self.edit("threads.json", lambda d: d.setdefault("threads", []).append({"id": "thread_x", "status": "active", "against_pc": ["npc_davi"]}))
+        self.assertNotIn("npc_davi", gone())
+        self.edit("threads.json", lambda d: d.update({"threads": [t for t in d["threads"] if t["id"] != "thread_x"]}))
+        self.assertIn("npc_davi", gone())
+        self.edit("scene.json", lambda d: d.update({"present": [PC, "npc_davi"]}))
+        self.assertNotIn("npc_davi", gone())
+
     # ------------------------------------------------------------ D) a fama atrai gente
     def fame(self, renome=21, rumor=True):
         changes = [op("world", "set", "world/fame.json", "regions", {"loc_vila": {"renome": renome, "reputacao": 60, "epithets": []}})]

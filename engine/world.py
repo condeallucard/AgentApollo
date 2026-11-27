@@ -479,10 +479,11 @@ def review_line(review: dict, today: int) -> str:
 def forgotten_offstage(c: Campaign) -> str | None:
     """Quem dá o passo fora de cena quando o mundo parou (rules/social.json#npc_initiative.offstage_after_turns): o NPC
     ausente da cena, com motivo próprio, que decidiu há mais tempo (decisão do autor, 2026-10-21: o esquecido, o que pega
-    também o vilão que sumiu da tela). Patrono e morto não; sem ninguém, None."""
+    também o vilão que sumiu da tela). Patrono, morto e quem saiu do elenco ativo (out_of_cast) não; sem ninguém, None."""
     present = set(c.load("scene.json", {}).get("present", []))
     patron = (c.meta.get("config") or {}).get("patron")
     patron = patron.get("id") if isinstance(patron, dict) else None
+    gone = out_of_cast(c)
     best = None
     for rel in c.listdir("agent_state"):
         if rel.endswith("/world.json"):
@@ -491,7 +492,7 @@ def forgotten_offstage(c: Campaign) -> str | None:
         npc = st.get("npc")
         ch = c.character(npc) if npc else None
         if ch and ch.get("kind") == "npc" and ch.get("status") != "dead" and npc not in present and npc != patron \
-                and has_own_reason(st):
+                and npc not in gone and has_own_reason(st):
             key = ((st.get("last_decision") or {}).get("turn") or "", npc)
             best = min(best, key) if best else key
     return best[1] if best else None
@@ -509,6 +510,75 @@ def linked_npcs(c: Campaign, npc: str) -> dict[str, str | None]:
     return {n: why for n, why in out.items() if n not in (npc, pc) and c.character(n) and c.character(n).get("status") != "dead"}
 
 
+def name_owners(c: Campaign) -> dict[str, set[str]]:
+    """Como o texto cita cada personagem: o primeiro nome sem título e o apelido inteiro sem o artigo → quem o tem."""
+    hon = {w.lower() for w in c.universe.rules("narration").get("honorifics", {}).get("terms", [])}
+    owners: dict[str, set[str]] = {}
+    for cid, ch in c.characters().items():
+        p = ch.get("profile") or {}
+        given = [w for w in (p.get("name") or "").split() if w.lower() not in hon][:1]
+        for k in set(given) | {re.sub(r"^(?:o|a|os|as)\s+", "", str(a).strip()) for a in p.get("aliases") or []}:
+            if len(k) >= 3 and any(w[:1].isupper() and w.lower() not in hon for w in k.split()):
+                owners.setdefault(k, set()).add(cid)
+    return owners
+
+
+def cited_in(owners: dict[str, set[str]], text: str, ids) -> set[str]:
+    """Quem o texto cita pelo nome que só ele tem (name_owners) ou pelo id (``ids``)."""
+    hit = {cid for w, who in owners.items() if len(who) == 1 and re.search(rf"\b{re.escape(w)}\b", text) for cid in who}
+    return hit | {cid for cid in ids if cid in text}
+
+
+def out_of_cast(c: Campaign) -> dict[str, int | None]:
+    """Quem saiu do elenco ativo (rules/social.json#cast_rotation.drop_after_days; Demiurgus T-023, decisão do autor de
+    2026-11-26): NPC vivo que o PC não puxa há N dias de jogo → os dias (None: nunca apareceu). Puxar = o nome na fala do
+    jogador ou o id em intent.targets de turno de jogo, ou o nome na pergunta de um oráculo; o relógio começa na primeira
+    aparição. Não saem: patrono, companheiro (em metade ou mais dos turnos de jogo da janela), vínculo com o PC em
+    bond_at_least, quem teve cena íntima com ele, plano vivo, agenda que o tem como ator, fio against_pc e quem está na cena."""
+    window = (c.universe.rules("social").get("cast_rotation") or {}).get("drop_after_days")
+    if not window:
+        return {}
+    window, today, pc = int(window), c.today(), c.meta.get("player_character")
+    npcs = {cid for cid, ch in c.characters().items() if ch.get("kind") == "npc" and ch.get("status") != "dead"}
+    owners = name_owners(c)
+    last: dict[str, int] = {}
+    seen_in: dict[str, int] = {}
+    play = 0
+    for t in (c.load(rel) for rel in c.listdir("turns")):
+        day = (t.get("clock_after") or {}).get("absolute_day")
+        if t.get("status") != "applied" or day is None:
+            continue
+        day = int(day)
+        appeared = set(t.get("mentions") or []) | set((t.get("scene") or {}).get("present") or []) \
+            | {d.get("npc") for d in t.get("npc_decisions") or []} \
+            | {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in t.get("state_changes") or []
+               if o.get("op") == "create" and str(o.get("file") or "").startswith("entities/characters/")}  # nasce no elenco
+        pulled = cited_in(owners, " ".join(str(o.get("question") or "") for o in t.get("oracle") or []), npcs)
+        if not ((t.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.")):
+            pulled |= cited_in(owners, t.get("player_input") or "", npcs) | set((t.get("intent") or {}).get("targets") or [])
+            if today - day < window:
+                play += 1
+                for n in appeared & npcs:
+                    seen_in[n] = seen_in.get(n, 0) + 1
+        for n in (appeared | pulled) & npcs:
+            last.setdefault(n, day)  # a primeira aparição dá a partida
+        for n in pulled & npcs:
+            last[n] = max(last[n], day)
+    patron = (c.meta.get("config") or {}).get("patron")
+    keep = {patron.get("id")} if isinstance(patron, dict) else set()
+    keep |= {n for n, k in seen_in.items() if 2 * k >= play}
+    keep |= bond_npcs(c) | set(c.load("scene.json", {}).get("present") or [])
+    keep |= {n for n in npcs if any(e.get("to") == pc and e.get("intimate")
+                                    for e in (c.load(f"relationships/{n}.json", {}) or {}).get("edges") or [])}
+    keep |= {n for n in npcs if live_plan(c.load(f"agent_state/{n}.json", {}))}
+    keep |= {a for s in c.load("agent_state/world.json", {}).get("scheduled", []) or [] if s.get("status") in ("pending", "due")
+             for a in (s.get("event") or {}).get("actors") or []}
+    keep |= {a for t in c.load("threads.json", {}).get("threads", []) or [] if t.get("status", "active") == "active"
+             and isinstance(t.get("against_pc"), list) for a in t["against_pc"]}
+    gaps = {n: (today - last[n] if n in last else None) for n in sorted(npcs - keep)}
+    return {n: g for n, g in gaps.items() if g is None or g >= window}
+
+
 def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
     """NPCs vivos que a ficha dele (fora o nome) ou o que ele quer (objetivos, plano, intenções) cita pelo id, pelo primeiro
     nome sem título ou por apelido inteiro que só um personagem tem, sem relação gravada dele com eles (decisão do autor,
@@ -517,23 +587,14 @@ def unrecorded_ties(c: Campaign, npc: str) -> list[str]:
     todo «Ars» citar o bispo, 13 avisos falsos na don_asura T000151; «o criado do Gustav» tirava o Gustav de quem o cita).
     ponytail: casa por palavra; nome que é palavra comum ("Homem da lama") pode casar no começo de frase."""
     pc = c.meta.get("player_character")
-    hon = {w.lower() for w in c.universe.rules("narration").get("honorifics", {}).get("terms", [])}
     chars = c.characters()
-    owners: dict[str, set[str]] = {}
-    for cid, ch in chars.items():
-        p = ch.get("profile") or {}
-        given = [w for w in (p.get("name") or "").split() if w.lower() not in hon][:1]
-        for k in set(given) | {re.sub(r"^(?:o|a|os|as)\s+", "", str(a).strip()) for a in p.get("aliases") or []}:
-            if len(k) >= 3 and any(w[:1].isupper() and w.lower() not in hon for w in k.split()):
-                owners.setdefault(k, set()).add(cid)
     st = c.load(f"agent_state/{npc}.json", {})
     # a voz descreve, não cita laço: «Clara e cortante» não é a NPC Clara (don_asura T000014)
     text = json.dumps([{k: v for k, v in ((chars.get(npc) or {}).get("profile") or {}).items()
                         if k not in ("name", "aliases", "voice")},
                        st.get("goals"), st.get("plan"), st.get("intentions")], ensure_ascii=False)
-    cited = {cid for w, who in owners.items() if len(who) == 1 and re.search(rf"\b{re.escape(w)}\b", text) for cid in who}
-    cited |= {cid for cid in chars if cid in text}
-    edges = {e.get("to") for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or []}
+    cited = cited_in(name_owners(c), text, chars)
+    edges ={e.get("to") for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges", []) or []}
     return sorted(b for b in cited - edges - {npc, pc}
                   if chars[b].get("kind") == "npc" and chars[b].get("status") != "dead")
 
@@ -849,6 +910,7 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     bonds = bond_npcs(c) | {cid for cid, ch in c.characters().items()  # a que quer o PC anda como a de vínculo (npc_interest)
                             if ch.get("kind") == "npc" and (ch.get("profile") or {}).get("pc_interest") == "quer"}
     due, seen = [], set()
+    gone = out_of_cast(c)  # fora do elenco ativo: sem iniciativa fora de cena (rules/social.json#cast_rotation.drop_after_days)
     for rel in c.listdir("agent_state"):
         if rel.endswith("/world.json"):
             continue
@@ -864,7 +926,8 @@ def initiative_due(c: Campaign, day: int, minute: int) -> list[tuple[str, bool]]
     due += sorted(bonds - seen)
     patron = (c.meta.get("config") or {}).get("patron")
     gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None  # a dádiva viva é poder do PC, não age por conta (origins.json#patron.gift.card)
-    return [(n, n in present) for n in due if n != gift and c.character(n) and c.character(n).get("status") != "dead"]
+    return [(n, n in present) for n in due if n != gift and c.character(n) and c.character(n).get("status") != "dead"
+            and (n in present or n not in gone)]
 
 
 def initiative_pick(c: Campaign, pairs: list[tuple[str, bool]], since: int | None = None) -> tuple[list[tuple[str, bool]], int]:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import unittest
 
 from support import BODY, PC, SandboxCase, character, create, op
+from engine import turns as turns_mod
 
 BRUNO_REL = "relationships/npc_bruno.json"
 
@@ -196,6 +197,10 @@ class IntimateReviewTest(SandboxCase):
     def bond():
         return op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history", {"turn": "T", "change": 0, "why": "fica: já confiava"})
 
+    @staticmethod
+    def sheet(text="gosta de ser olhado no rosto"):  # o mesmo fato na ficha (social.json#intimate_review.sheet_fields; T-024)
+        return op("rules", "set", "entities/characters/npc_bruno.json", "profile.intimate", text)
+
     LEAVE = dict(scene={"location": "loc_mata", "present": [PC]})
 
     def test_closed_intimate_scene_refuses_until_reviewed(self):
@@ -210,7 +215,10 @@ class IntimateReviewTest(SandboxCase):
         self.assert_refused("INTIMATE_LINE", state_changes=[self.entry(), self.bond()], **self.LEAVE)  # sem linha nem fica
         self.assert_refused("INTIMATE_STALE", state_changes=[self.entry(line="pede de novo")], **self.LEAVE)  # sem o vínculo
         self.assert_refused("INTIMATE_STALE", state_changes=[self.bond()], **self.LEAVE)  # sem a linha
-        self.play(state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo"), self.bond()], **self.LEAVE)
+        self.assert_refused("INTIMATE_NOT_ON_SHEET", state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo"),
+                                                                  self.bond()], **self.LEAVE)  # só na aresta: Demiurgus T-024
+        self.play(state_changes=[self.entry(line="gostou de ser olhado no rosto o tempo todo, e pede de novo"), self.bond(), self.sheet()],
+                  **self.LEAVE)
         self.play()
         self.assertEqual(bond_of(self)["intimate"][-1]["line"], "gostou de ser olhado no rosto o tempo todo, e pede de novo")
 
@@ -242,12 +250,13 @@ class IntimateReviewTest(SandboxCase):
         from engine.world import intimate_due
 
         self.play(**self.INTIMATE)
-        self.play(state_changes=[self.entry(line="pede a boca dele"), self.bond()])
+        self.play(state_changes=[self.entry(line="pede a boca dele"), self.bond(), self.sheet("pede a boca")])
         self.play(**self.INTIMATE)  # mais um beat depois da revisão
         due = intimate_due(self.reopen(), now=("?", None))["npc_bruno"]  # a cena aberta, se fechasse agora
         self.assertEqual(due, {"turns": [due["turns"][-1]], "intimate": True, "bond": True})  # só o beat novo
         self.assert_refused("INTIMATE_REWRITE", state_changes=[self.entry(line="outra coisa"), self.bond()], **self.LEAVE)  # set por cima
-        self.play(state_changes=[self.entry("append", line="quer de novo, mais devagar"), self.bond()], **self.LEAVE)
+        self.play(state_changes=[self.entry("append", line="quer de novo, mais devagar"), self.bond(), self.sheet("pede a boca, devagar")],
+                  narrative="Ação de teste.\n\n🌱 Bruno · no íntimo: agora pede devagar", **self.LEAVE)
         self.assertEqual([e["line"] for e in bond_of(self)["intimate"]], ["pede a boca dele", "quer de novo, mais devagar"])
         self.play(intent={"type": "meta.config"}, player_input="",  # a correção do autor pelo fix passa
                   state_changes=[self.entry(line="pede a boca dele, devagar")])
@@ -260,9 +269,34 @@ class IntimateReviewTest(SandboxCase):
         self.assertIsNone(intimate_bit(self.reopen(), "npc_bruno", prof))  # sem cena íntima com o PC, nada
         self.play(**self.INTIMATE)
         self.assertEqual(intimate_bit(self.reopen(), "npc_bruno", prof), "ri quando fica sem jeito")
-        self.play(state_changes=[self.entry(line="pede a boca dele"), self.entry("append", fica=True)])
+        self.play(state_changes=[self.entry(line="pede a boca dele"), self.entry("append", fica=True), self.sheet("pede a boca")])
         self.assertIn("com o PC (T", intimate_bit(self.reopen(), "npc_bruno", prof))
         self.assertNotIn("True", intimate_bit(self.reopen(), "npc_bruno", prof))  # o fica não aparece
+
+
+class SheetGrowsTest(SandboxCase):
+    """Demiurgus T-024 (decisões do autor, 2026-11-27): a NPC muda na ficha e o jogador acompanha. O campo que já tinha
+    valor e muda pede a linha 🌱 na prosa (rules/social.json#sheet_change_line); o campo vazio que se preenche é retrato,
+    sem linha; no skip, quem tem vínculo 2+ ou cena íntima com o PC é lembrado no SKIP_FLOWS."""
+
+    def change(self, field, text, narrative="Ação de teste."):
+        return dict(state_changes=[op("rules", "set", "entities/characters/npc_bruno.json", f"profile.{field}", text)],
+                    narrative=narrative)
+
+    def test_a_changed_field_shows_in_the_narration(self):
+        self.play(**self.change("wants", "um lugar na guarda"))  # vazio → escrito: retrato
+        self.assert_refused("CONSEQUENCE_LINE", **self.change("wants", "ficar perto da Ana"))
+        self.play(**self.change("wants", "ficar perto da Ana", "Ação de teste.\n\n🌱 Bruno · o que quer: ficar perto da Ana"))
+
+    def test_skip_reminds_the_sheet_of_who_is_close(self):
+        bond = op("npc:npc_bruno", "set", BRUNO_REL, f"edges[to={PC}].bond", 2)
+        tid = turns_mod.next_turn_id(self.reopen())
+        self.play(state_changes=[bond, op("npc:npc_bruno", "append", BRUNO_REL, f"edges[to={PC}].history",
+                                          {"turn": tid, "change": 1, "why": "ela o ajudou"})],
+                  narrative="Ação de teste.\n\n🤝 Bruno: afinidade → confiança")
+        res = turns_mod.advance_time(self.reopen(), 2 * 1440, kind="world.tick", note="dois dias passam")
+        flows = [w["message"] for w in res.get("warnings") or [] if w["code"] == "SKIP_FLOWS"]
+        self.assertTrue(flows and "ficha de npc_bruno" in flows[0], flows)
 
 
 class RomancePolicyTest(SandboxCase):

@@ -274,9 +274,10 @@
       "contra": "checks.json#forms.social_vs_sheet diz o par (Enganação contra Intuição/CON; Persuasão e Intimidação contra CAR), mas não diz quando se rola nem quem rola",
       "condicao": "uma rolagem por ação; quem age rola contra a passiva de quem resiste, PC e NPC igual; Intuição ativa só quando quem age declara que lê a pessoa (é outra ação); contra o PC o dado dá informação e pressão, nunca decide o que ele sente ou faz; checks.json#skills.persuasao/intimidacao.resists_with = vontade e o texto de skills.vontade e forms.social_vs_sheet acompanham; Atletismo: o alvo escolhe Atletismo ou Acrobacia (detalhe, se o autor quiser); alvo que é dádiva viva (o traço do PC apontado por config.patron.gift, engine/rules.py#patron_gift: o Raphael) não é pessoa: Persuasão, Intimidação e Enganação contra ele são recusadas no ponto de uso, sem dado; o que ele faz segue a regra dele (origins.json#patron.gift, as negativas por limite, barreira, resposta ou brincadeira) (autor, 26/11: não deveria nem ser possível intimidar o Raphael; ele é uma Skill, nem patrono de verdade)",
       "medicao": "replay 26/11 das rolagens com atributo: don 15 em 297 turnos (6 sucesso automático pela escala), dante 72 em 272 (49 de atributo puro contra pessoa, quase tudo ataque mágico contra CA). Perícias sociais: don 7, dante 9. Achados: (1) dante T000142, o PC rolou Intuição contra a Enganação passiva da Talia sem o jogador declarar desconfiança (ele só disse o nome e convidou para a garrafa); o certo seria a Talia rolar contra a Intuição passiva dele, ou ninguém; (2) mentira de NPC: 2 na don, as 2 caíram (Vivienne contra a Intuição da Mila; Cassandra contra CD 13), amostra pequena demais para dizer desequilíbrio; (3) a regra resiste Persuasão e Intimidação com o CARISMA de quem resiste (checks.json#forms.social_vs_sheet); o PF2e resiste as duas pela Vontade e o 5e pela Intuição ou CD do Mestre: a revisar perícia por perícia; (4) perícia é rara nas duas mesas e quase sempre passa pela escala, então o erro não é rolar demais: é rolar a perícia errada ou do lado errado · efeito da troca CAR → CON nas fichas (mod CON − mod CAR): don, 41 fichas, 34 de 40 NPCs entre −2 e +1; Raphael +10 (sai da conta: é dádiva, não resiste porque não é alvo), Veldora +3; PC Don −1. Dante, 55 fichas: 46 de 54 NPCs entre −2 e +2; Pernida +8, monstros +3 a +5; PC Dante 0. O equilíbrio quase não mexe; sobe quem tem mente forte e pouca presença",
-      "estado": "pronto_para_leva",
-      "decisao": "2026-11-26, autor (pop-up): (1) toda mentira a quem tem ficha rola Enganação contra a Intuição passiva; plausível e o ouvinte confia = vantagem; contradiz o que o ouvinte sabe = desvantagem; o ouvinte sabe a verdade (knowledge) = a mentira cai sem dado; (2) Persuasão e Intimidação resistidas pela Vontade (CON), não pelo CAR; dado visível",
-      "principio": "simetria: PC e NPC pela mesma regra; mentira dita na cara que precisa convencer rola (autor, 26/11); o dado contra o PC dá informação e pressão, nunca decide o que ele sente ou faz"
+      "estado": "feito",
+      "decisao": "2026-11-26, autor (pop-up): (1) toda mentira a quem tem ficha rola Enganação contra a Intuição passiva; plausível e o ouvinte confia = vantagem; contradiz o que o ouvinte sabe = desvantagem; o ouvinte sabe a verdade (knowledge) = a mentira cai sem dado; (2) Persuasão e Intimidação resistidas pela Vontade (CON), não pelo CAR; dado visível; 2026-11-27, autor (pop-up): a mentira de NPC contra o PC fica com o dado visível; Atletismo entra (o alvo resiste pela maior entre Atletismo e Acrobacia)",
+      "principio": "simetria: PC e NPC pela mesma regra; mentira dita na cara que precisa convencer rola (autor, 26/11); o dado contra o PC dá informação e pressão, nunca decide o que ele sente ou faz",
+      "feito": "leva 212 (2026-11-27)"
     },
     {
       "id": "T-023",
@@ -288,8 +289,9 @@
       "contra": "o NPC que quer ainda vai até o PC; a mudança é ele parar depois de ignorado",
       "condicao": "N = 7 dias de jogo sem o PC puxar (nome na fala ou alvo do intent); exceções medidas: o patrono; o companheiro (presente em metade ou mais dos turnos de jogo dos últimos 7 dias); vínculo com o PC 2 ou mais; quem já teve cena íntima com o PC; plano ativo no agent_state; compromisso agendado que o cita; fio against_pc. Quem sai: sem iniciativa fora de cena, sem cast_rotation, sem lembrete; volta pelo PC, pelo oráculo ou pela agenda",
       "medicao": "don_asura: 42 NPCs, 40 citados nos últimos 20 turnos; dante_silbern: 54, 45 nos últimos 20. O que puxa: social.json#cast_rotation ('NPC de vínculo nunca some sem razão narrada', o recap lista quem falta há 3 dias), #npc_initiative (até 3 iniciativas fora de cena por tick) · replay 26/11 (puxado = o jogador citou o nome na fala ou no intent): don, N=3/7/14 dias → fora do elenco hoje 32/21/7 de 42, decisões de NPC que cairiam 61/40/24; dante → 22/22/16 de 54, decisões que cairiam 161/117/101; nunca puxados pelo nome: 4 na don, 16 na dante. Limite: companheiro de grupo e patrono contam como puxados mesmo sem nome; a medida por nome subestima o engajamento · replay com N = 7 e exceções (26/11): don sairiam 21 de 42; o vínculo 2+ segura 6 (Anselm, Clara, Cordelia, Dora, Erik, Nora); saem 15 (Anna, Bruno, Darius, Edda, Hans, Hilda, Konrad, Kurt, Marta, Mira, Nessa, Otto, Princesa, Rolf, Solange); dante sairiam 20 de 54, a agenda segura 1, saem 19, todos com vínculo 0–1 (gente da guilda, das casas, da rua); companheiros pela presença: don Raphael e Veldora, dante Aden, Frida, Gerard, Pernida, Rolf; no histórico cairiam 35 decisões de NPC na don (15 iniciativas) e 76 na dante (34 iniciativas). Vínculo 3+ como corte deixaria sair a Clara, a Dora e a Nora (vínculo 2, com cena e desejo pelo PC): por isso 2",
-      "estado": "pronto_para_leva",
-      "decisao": "2026-11-26, autor: 7 dias"
+      "estado": "feito",
+      "decisao": "2026-11-26, autor: 7 dias",
+      "feito": "leva 212 (2026-11-27)"
     },
     {
       "id": "T-024",
@@ -301,8 +303,9 @@
       "contra": "o MT já revisa a cena íntima (social.json#intimate_review, leva 150) e a atitude; o que falta é o resto da ficha",
       "condicao": "duas velocidades: fato do corpo descoberto na cena (ela descobre que chega várias vezes com ele) grava na ficha no mesmo turno; traço de caráter (vergonha, postura, vício, querer) anda por bloco, período e skip, pela trajetória, nunca em minutos; nada vira cobrança",
       "medicao": "don_asura: edições de perfil por turno: personality 17 (14 em turno OOC do jogador), wants 18 (16 OOC), desire_line 20 (14 OOC), fetish 12 (9 OOC), intimate 17 (1 OOC); dante_silbern: desire_line 6 (6 OOC), temperament 10 (4 OOC), intimate 6 (1 OOC). O íntimo já anda pelo Mestre; caráter, querer e desejo andam quase só quando o jogador pede",
-      "estado": "proposta",
-      "decisao": null
+      "estado": "feito",
+      "decisao": "2026-11-27, autor (pop-up): a linha íntima nova vai à ficha no mesmo turno, com recusa no apply; o caráter anda no skip com aviso (SKIP_FLOWS); a mudança aparece na narração (🌱) para o jogador acompanhar",
+      "feito": "leva 212 (2026-11-27)"
     }
   ],
   "fila_de_triagem": [

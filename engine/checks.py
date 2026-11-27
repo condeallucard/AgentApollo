@@ -60,7 +60,8 @@ def floor_rank(c: Campaign, target: dict | None, trank: str | None) -> str | Non
     return c.universe.ranks[0]
 
 
-def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None, rolls: bool) -> None:
+def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: str, vs: str | None, rolls: bool,
+                        declares: bool = False, declared: str | None = None) -> None:
     """Teste social do PC (CD social): quem pede o dado é o jogador, pela etiqueta que escolheu no menu, ou alguém que
     resiste (--vs). Sem um nem outro não há teste: a régua decide (gm/dice.md, "Quando NÃO rolar"). Com
     etiqueta escolhida, a perícia é a da etiqueta (achado klein_caelwyn T000093: Intimidação contra um pedido respeitoso).
@@ -75,6 +76,14 @@ def _guard_social_check(c: Campaign, turn: str | None, skill: str | None, attr: 
     if chosen and skill not in chosen:
         raise EngineError("SKILL_NOT_CHOSEN", f"o jogador escolheu {', '.join(table[s]['name'] for s in chosen)}: role essa perícia "
                                               f"(--skill {chosen[0]}), não outra; a perícia segue a intenção de quem age")
+    if declares and skill not in chosen:  # dante T000142: Intuição do PC sem o jogador desconfiar (Demiurgus T-022)
+        quote = R.fold(declared or "").strip()
+        if len(quote) < 8 or (turn and quote not in said):
+            raise EngineError("INSIGHT_UNDECLARED", f"{table[skill]['name']} do PC é outra ação, que o jogador declara: a etiqueta "
+                                                    f"escolhida ou --declarou \"<trecho da fala em que ele lê a pessoa>\"" +
+                                                    (" (o trecho não está na fala do turno)" if declared else "") +
+                                                    ". Se alguém mente para ele, quem mente rola: --actor <quem mente> --skill "
+                                                    "enganacao --dc vs:<pc> (rules/checks.json#forms.social_vs_sheet)")
     if rolls and not chosen and not vs and not any(f"· {R.fold(attr)}" in t for t in tags):
         raise EngineError("CHECK_UNASKED", "teste social do PC que o jogador não escolheu e que ninguém resiste: sem oposição não há "
                                            "teste, a régua decide o impacto (narre a faixa dele, nunca abaixo). Se alguém resiste, declare --vs <quem>; "
@@ -216,26 +225,38 @@ def resolve_dc(c: Campaign, spec: str, turn: str | None = None) -> tuple[int, st
                                 f"ac:<id> · passive:<id>:ATR[:arte] · death · rule:<arquivo>#<caminho> · 15)")
 
 
-def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tuple[int, str, int | None]:
+def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None, resist: str | None = None) -> tuple[int, str, int | None]:
     """Forma pessoa (rules/checks.json#forms): a passiva de quem resiste. Categoria = linha de social_dc no meio da faixa (a
     tabela de mortais do SM §35); ficha = 10 + mod do atributo da perícia de resistência + rank da arte que ela admite (no
-    social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Devolve (cd, procedência, faixa da
-    tarefa) — achado klein_caelwyn T000146."""
+    social, o treino do ofício no lugar do rank: forms.social_vs_sheet); grupo = a maior. Com resists_choice, cada um resiste
+    pela maior das perícias, ou pela de ``resist`` (o alvo escolhe, 5e). Devolve (cd, procedência, faixa da tarefa) —
+    achado klein_caelwyn T000146."""
     u = c.universe
     if not entry or not entry.get("resists_with"):
         raise EngineError("BAD_DC", "vs:<quem> pede --skill com 'resists_with' (rules/checks.json#skills); atributo cru: passive:<id>:<ATR>")
-    res = entry["resists_with"]
+    choices = [entry["resists_with"], *(entry.get("resists_choice") or [])]
+    if resist:
+        if resist not in choices:
+            raise EngineError("BAD_ARGS", f"--resiste {resist}: {entry['name']} se resiste por {', '.join(choices)} "
+                                          f"(rules/checks.json#skills.*.resists_choice)")
+        choices = [resist]
     attrs = u.rules("attributes")["attributes"]
-    rentry = {"name": attrs[res]["name"], "attribute": res, "arts": []} if res in attrs else R.skill(u, res)[1]
+    rentries = [{"name": attrs[r]["name"], "attribute": r, "arts": []} if r in attrs else R.skill(u, r)[1] for r in choices]
     table = u.rules("checks")["social_dc"]
     cats = {k for k in table if k != "source"}
     bands = u.rules("attributes").get("task_bands", {}).get("social", {})
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None
     found = []
     for who in [w.strip() for w in spec.split(":", 1)[1].split(",") if w.strip()]:
         if who in cats:
             v = R.social_dc(u, who)
             found.append((v, f"{who} {v}", bands.get(who)))
             continue
+        if entry.get("social") and who == gift:  # o Raphael é uma Skill, nem patrono de verdade (autor, 2026-11-26)
+            raise EngineError("GIFT_NOT_PERSON", f"{patron.get('name') or who} é dádiva viva, não pessoa: {entry['name']} contra ele "
+                                                 f"não existe, sem dado; o que ele faz segue rules/origins.json#patron.gift "
+                                                 f"(rules/checks.json#forms.social_vs_sheet)")
         ch = _who(c, who, turn)
         if ch is None:
             raise EngineError("REF", f"quem resiste não tem ficha nem é categoria: {who} (categorias: {', '.join(sorted(cats))})" +
@@ -245,23 +266,28 @@ def _vs_dc(c: Campaign, spec: str, entry: dict | None, turn: str | None) -> tupl
         arts = dict(ab.get("disciplines") or {})
         if (ab.get("sword") or {}).get("rank"):
             arts["espada"] = ab["sword"]["rank"]
-        val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
-        if entry.get("social"):  # o atributo dele + o treino do ofício; o rank da arte não conta (rules/checks.json#forms.social_vs_sheet)
-            cat = (ch.get("profile") or {}).get("social_category") or "comum"
-            if cat not in cats:
-                raise EngineError("SOCIAL_CATEGORY", f"{who}: profile.social_category '{cat}' não é categoria ({', '.join(sorted(cats))})")
-            rk, rb, kind = cat, int(table[cat].get("training", 0)), "treino"
-            floor = bands.get(cat)  # o ofício também sobe a faixa: ficha e categoria, mesma margem
-        else:
-            floor = None
-            ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
-            rk = max(ranks, key=u.rank_index) if ranks else None
-            rb = R.attack_bonus(u, rk) if rk else 0
-            rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
-        v = 10 + R.modifier(u, val) + rb
-        band = R.band_index(u, val)
-        found.append((v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d})" if rb else ")"),
-                      max(band, floor) if band is not None and floor is not None else band))
+        best = None
+        for rentry in rentries:
+            val, _ = R.effective_attribute(u, ch, u.attribute(rentry["attribute"]))
+            if entry.get("social"):  # o atributo dele + o treino do ofício; o rank da arte não conta (rules/checks.json#forms.social_vs_sheet)
+                cat = (ch.get("profile") or {}).get("social_category") or "comum"
+                if cat not in cats:
+                    raise EngineError("SOCIAL_CATEGORY", f"{who}: profile.social_category '{cat}' não é categoria ({', '.join(sorted(cats))})")
+                rk, rb, kind = cat, int(table[cat].get("training", 0)), "treino"
+                floor = bands.get(cat)  # o ofício também sobe a faixa: ficha e categoria, mesma margem
+            else:
+                floor = None
+                ranks = [r for a, r in arts.items() if R.skill_admits_art(rentry, a)]
+                rk = max(ranks, key=u.rank_index) if ranks else None
+                rb = R.attack_bonus(u, rk) if rk else 0
+                rb, kind = (0 if rb == "narrative" else int(rb)), "rank"
+            v = 10 + R.modifier(u, val) + rb
+            band = R.band_index(u, val)
+            pick = (" (a maior; o alvo escolhe: --resiste)" if len(rentries) > 1 else "")
+            cand = (v, f"{who} {rentry['name']} {v} ({rentry['attribute']} {val}" + (f", {kind} {rk} {rb:+d})" if rb else ")") + pick,
+                    max(band, floor) if band is not None and floor is not None else band)
+            best = cand if best is None or cand[0] > best[0] else best
+        found.append(best)
     if not found:
         raise EngineError("BAD_DC", "vs: sem ninguém: vs:<id> ou vs:<categoria>, grupo separado por vírgula")
     dc = max(f[0] for f in found)
@@ -278,10 +304,13 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               vs: str | None = None, vs_rank: str | None = None, bonus: int = 0, purpose: str = "",
               turn: str | None = None, rng: Callable[[int], int] | None = None, use_pool: bool = False,
               skill: str | None = None, domain: str | None = None, tecnica: str | None = None, apara: bool = False,
-              tecnica_alvo: str | None = None, why: str | None = None) -> dict:
+              tecnica_alvo: str | None = None, why: str | None = None, listener: str | None = None,
+              declared: str | None = None, resist: str | None = None) -> dict:
     """``skill``: perícia de rules/checks.json#skills (dá o atributo e diz que arte soma rank). ``domain``: domínio do
     antecedente do PC que cobre a perícia (config.background.domain_skills) → vantagem (SM 5-A item 7). ``apara``: o alvo de
-    --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells)."""
+    --dc ac:<id> apara o feitiço com Quebra de Feitiço (rules/combat.json#defense.spells). ``listener``: o contexto de quem ouve a
+    mentira (skills.*.listener); ``declared``: o trecho da fala em que o jogador lê a pessoa (skills.*.pc_declares);
+    ``resist``: a perícia que o alvo escolhe (skills.*.resists_choice) — rules/checks.json#forms.social_vs_sheet."""
     from .combat import _defend  # local: o combate importa checks no topo
 
     u = c.universe
@@ -350,9 +379,26 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         raise EngineError("DC_HAND_CASUAL", f"{attr} {value} pode fazer isto sem esforço (feito casual, SM §6), e a CD à mão não diz "
                                             f"a faixa da tarefa: --dc mundo:<rank> (ninguém resiste), social:<categoria>, vs:<quem> "
                                             f"ou passive:<quem>:<ATR> (rules/attributes.json#task_bands)")
+    listen_note = None
+    if (listener or resist) and spec[0] != "vs":
+        raise EngineError("BAD_ARGS", "--ouvinte e --resiste são de quem resiste com ficha ou categoria: --dc vs:<quem>")
+    table_l = (entry or {}).get("listener") or {}
+    if listener and not table_l:
+        raise EngineError("BAD_ARGS", f"--ouvinte é da mentira (perícia com 'listener' em rules/checks.json#skills), não de {skill or attr}")
+    if table_l and spec[0] == "vs":
+        opts = " · ".join(f"{k} ({MODE_RULE.get(v, v)})" for k, v in table_l.items())
+        if listener not in table_l:
+            raise EngineError("LIE_CONTEXT", f"toda mentira declara o ouvinte: --ouvinte {opts}; quem sabe a verdade confere com "
+                                             f"`knows <ouvinte>` (rules/checks.json#forms.social_vs_sheet)")
+        effect = table_l[listener]
+        if effect == "falls":
+            raise EngineError("LIE_KNOWN", f"o ouvinte sabe a verdade: a mentira cai sem dado; narre-o percebendo pelo que ele sabe "
+                                           f"(rules/checks.json#skills.{skill}.listener)")
+        mode = _with_adv(mode) if effect == "advantage" else _with_dis(mode) if effect == "disadvantage" else mode
+        listen_note = f"ouvinte: {listener} → {MODE_RULE.get(effect, effect)} (rules/checks.json#skills.{skill}.listener)"
     task_band = None
     if spec[0] == "vs":
-        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn), False
+        (dc, dc_note, task_band), manual_dc = _vs_dc(c, str(dc_spec), entry, turn, resist), False
     else:
         dc, dc_note, manual_dc = resolve_dc(c, dc_spec, turn)
     if spec[0] in ("threat", "mundo"):
@@ -375,6 +421,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         prov.append(domain_note)
     if style_note:
         prov.append(style_note)
+    if listen_note:
+        prov.append(listen_note)
     if rank_of == "monstro":
         prov.append(f"monstro {monster['guild_rank']}: bônus {mod + int(rank_bonus):+d} no lugar de atributo e rank "
                     f"(rules/combat.json#monster_by_rank)")
@@ -420,7 +468,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
 
     if is_pc and (spec[0] == "social" or (spec[0] == "vs" and entry.get("social"))):
         ids = [w for w in spec[-1].split(",") if spec[0] == "vs" and c.character(w.strip())]  # quem tem ficha resiste de fato
-        _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None), rolls=scale != "auto_success")
+        _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None), rolls=scale != "auto_success",
+                            declares=bool(entry and entry.get("pc_declares")), declared=declared)
 
     total_mod = mod + int(rank_bonus) + trade_bonus + int(bonus)
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus),
@@ -428,6 +477,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
               "form": FORMS.get(spec[0], "mao"), "derived": not manual_dc and not (spec[0] == "social" and len(spec) > 2)}
     if skill:
         record["skill"] = skill
+    if spec[0] == "vs":
+        record["resisted_by"] = spec[1]  # uma rolagem por ação: o check confere o par no turno (CHECK_REPEAT)
     if vs:
         record["vs"] = vs
     if str(dc_spec).split(":")[0] == "death":
@@ -514,6 +565,10 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             out["casual"] = "✨ feito casual da ficha" + (f" (escrito para '{written}')" if written else "") + ": " + " · ".join(casual)
             if written != record["casual"]["actor_band"]:
                 out["casual"] += f" · hoje é '{record['casual']['actor_band']}': o ato sobe à faixa de hoje"
+    pc = c.meta.get("player_character")
+    if entry and entry.get("social") and spec[0] == "vs" and pc in spec[1].split(","):
+        out["informs"] = ("🫵 contra o PC: o resultado diz o que ele percebe ou a pressão que sente, nunca o que acredita, sente "
+                          "ou faz; quem decide é o jogador (AGENTS §13.6; rules/checks.json#forms.social_vs_sheet)")
     if is_pc and record["degree"] in ("failure", "critical_failure"):  # falha é menos efeito, não o oposto (degrees.failure_meaning)
         out["failure"] = "↪️ " + u.rules("checks")["degrees"]["failure_meaning"]
     if defense:
@@ -627,6 +682,7 @@ def run_contest(c: Campaign, actor: str, case: str, vs: str, *, attr: str | None
 
 
 MODE_PT = {"adv": " (vantagem)", "adv3": " (vantagem dupla)", "dis": " (desvantagem)"}
+MODE_RULE = {"advantage": "vantagem", "disadvantage": "desvantagem", "normal": "normal", "falls": "cai sem dado"}
 
 
 def _with_adv(mode: str, mech: dict | None = None) -> str:

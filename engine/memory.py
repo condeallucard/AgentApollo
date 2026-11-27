@@ -17,7 +17,7 @@ from .campaign import Campaign
 from .festival import door_line
 from .genealogy import tree_line
 from .sm_rules import echoes_due, fame_due, fame_due_label, reward_due_label, rewards_due
-from .world import (anomaly_reaction_due, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
+from .world import (anomaly_reaction_due, out_of_cast, scene_advance, initiative_due, initiative_move, initiative_pick, npc_wants, review_line, scene_city,
                     quest_deadline, theme_holders, wants_review)
 from .errors import EngineError
 from .jsonio import write_atomic
@@ -543,6 +543,8 @@ def recap(c: Campaign) -> dict:
         "pending_turns": pending_turns,
         "last_session_summary": last_summary,
         "absent_bond_npcs": absent,
+        "out_of_cast": out_of_cast(c),
+        "cast_drop_days": rot.get("drop_after_days"),  # rules/social.json#cast_rotation.drop_after_days (Demiurgus T-023)
         "patron": patron,
         "config": cfg,
         "pace_rule": isinstance((u.rules("narration").get("pace") or {}).get(str(cfg.get("pace") or "")), dict),
@@ -674,6 +676,10 @@ def recap_text(data: dict) -> str:
     if data.get("absent_bond_npcs"):
         lines.append("🔁 Rotação de elenco (vínculo ≥2 sem aparecer): " + ", ".join(f"{a['npc']} (" + (f"{a['days']} dias" if a["days"] is not None else "nunca apareceu")
                                                                                 + ")" for a in data["absent_bond_npcs"]))
+    if data.get("out_of_cast"):  # o Mestre acha quem existe e sabe por que não vence iniciativa (Demiurgus T-023)
+        lines.append(f"🗂️ Fora do elenco ativo (sem o PC puxar há {data['cast_drop_days']}+ dias; sem iniciativa fora de cena; voltam "
+                     f"pelo PC, pelo oráculo ou pela agenda): " + ", ".join(f"{n} ({d} dias)" if d is not None else f"{n} (nunca apareceu)"
+                                                                           for n, d in data["out_of_cast"].items()))
     if data.get("author_profile"):  # vale em toda mesa, sem o jogador ensinar de novo (decisão do autor, leva 137)
         lines.append("🎯 Como o autor joga, em toda mesa (agents/author_profile.json; faça sem ele pedir):")
         lines += [f"   {x}" for x in data.get("author_about") or []]

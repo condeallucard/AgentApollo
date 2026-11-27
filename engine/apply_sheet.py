@@ -385,7 +385,9 @@ def _check_attitude_review(c: Campaign, turn: dict, rep: Report) -> None:
 
 
 INTIMATE_HOW = ("uma linha concreta do que ela descobriu, passou a pedir ou deixou de gostar com o PC, pelo que a cena mostrou "
-                "e ela sabe; nada mudou é {\"turn\", \"fica\": true}; gosto não é vínculo (rules/social.json#intimate_review)")
+                "e ela sabe, e o mesmo fato na ficha dela no mesmo turno (profile.intimate, ou body, chest, fetish, desire_line; "
+                "intimate_review.sheet_fields); nada mudou é {\"turn\", \"fica\": true}; gosto não é vínculo "
+                "(rules/social.json#intimate_review)")
 
 
 def intimate_hint(c: Campaign, npc: str, due: dict, tid: str) -> str:
@@ -397,12 +399,34 @@ def intimate_hint(c: Campaign, npc: str, due: dict, tid: str) -> str:
     edge = next((e for e in (c.load(f"relationships/{npc}.json", {}) or {}).get("edges") or [] if e.get("to") == pc), {})
     entry = f'{{"turn": "{tid}", "line": "<o que ela descobriu com o PC>"}}'
     how = "append" if isinstance(edge.get("intimate"), list) else "set"
-    ops = [f"op {how} relationships/{npc} 'edges[to={pc}].intimate' '{entry if how == 'append' else '[' + entry + ']'}'"] \
+    ops = [f"op {how} relationships/{npc} 'edges[to={pc}].intimate' '{entry if how == 'append' else '[' + entry + ']'}'",
+           f"op set entities/characters/{npc} profile.intimate '<como ela é no íntimo agora, com o fato novo>'"] \
         if due.get("intimate") else []
     if due.get("bond"):
         ops.append(f"op append relationships/{npc} 'edges[to={pc}].history' '{{\"turn\": \"{tid}\", \"change\": 0, "
                    f"\"why\": \"<fica, ou +1 com o inc no bond: o porquê>\"}}' (vínculo {bond_label(c, edge.get('bond'))})")
     return f"{npc} (cena íntima em {', '.join(due['turns'])}): " + "; ".join(ops)
+
+
+def _check_intimate_on_sheet(c: Campaign, turn: dict, rep: Report, op: dict, entries: list) -> None:
+    """A linha nova da aresta (deste turno, com line) leva o mesmo fato à ficha dela no mesmo turno, num campo de
+    rules/social.json#intimate_review.sheet_fields (Demiurgus T-024; don_asura: 0 de 19 linhas chegavam à ficha)."""
+    fields = (c.universe.rules("social").get("intimate_review") or {}).get("sheet_fields") or []
+    if str((turn.get("intent") or {}).get("type") or "").startswith("meta."):
+        return  # a correção do autor (fix, retcon) reescreve, não descobre
+    npc = str(op.get("file")).split("/", 1)[1].removesuffix(".json")
+    sheet = f"entities/characters/{npc}.json"
+    rel = str(op.get("file"))
+    pc = c.meta.get("player_character")
+    saved = json.loads(c.path(rel).read_text(encoding="utf-8")) if op.get("op") != "append" and c.path(rel).exists() else {}
+    old = next((e.get("intimate") for e in saved.get("edges") or [] if e.get("to") == pc), None) or []
+    new = [v for v in entries if isinstance(v, dict) and str(v.get("line") or "").strip() and v not in old]
+    paths = [str(o.get("path") or "") for o in turn.get("state_changes") or [] if o.get("file") == sheet]
+    if new and fields and not any(p == "profile" or any(p.startswith(f"profile.{f}") for f in fields) for p in paths):
+        rep.error("INTIMATE_NOT_ON_SHEET", f"{op.get('file')}: o que ela descobriu com o PC ficou só na aresta; o mesmo fato vai à "
+                                           f"ficha dela neste turno: op set entities/characters/{npc} profile.intimate '<como ela é "
+                                           f"no íntimo agora>' (ou profile.{', profile.'.join(fields[1:])} quando o fato é de lá; "
+                                           f"rules/social.json#intimate_review.sheet_fields)", sheet)
 
 
 def _check_intimate_review(c: Campaign, turn: dict, rep: Report) -> None:
@@ -414,9 +438,11 @@ def _check_intimate_review(c: Campaign, turn: dict, rep: Report) -> None:
     for s in turn.get("state_changes") or []:  # a entrada sem linha nem fica não revê nada
         if str(s.get("file") or "").startswith("relationships/") and str(s.get("path") or "").endswith(".intimate"):
             value = s.get("value")
-            if not all(intimate_entry(v) for v in (value if isinstance(value, list) else [value])):
+            entries = value if isinstance(value, list) else [value]
+            if not all(intimate_entry(v) for v in entries):
                 rep.error("INTIMATE_LINE", f"{s.get('file')}: entrada de {s.get('path')} sem line nem fica: true ({INTIMATE_HOW})",
                           s.get("file"))
+            _check_intimate_on_sheet(c, turn, rep, s, entries)
     kind = (turn.get("intent") or {}).get("type") or ""
     if not turn.get("relevant", True) or kind.startswith(("meta.", "creation.", "world.", "time.")):
         return

@@ -361,6 +361,17 @@ def _check_skip_flows(c: Campaign, turn: dict, rep: Report) -> None:
     still = [n for n in sorted(bond_npcs(c)) if (c.load(f"agent_state/{n}.json", {}) or {}).get("trajectory")
              and not any(f == f"agent_state/{n}.json" and p.startswith("trajectory") for f, p in touched)]
     missing = [f"trajetória de {', '.join(still)}"] if still else []
+    review = (c.universe.rules("social").get("sheet_change_line") or {}).get("skip_review") or []
+    pc = c.meta.get("player_character")
+    patron = (c.meta.get("config") or {}).get("patron")
+    gift = patron.get("id") if isinstance(patron, dict) and patron.get("gift") else None  # a dádiva é poder, não pessoa
+    close = bond_npcs(c) | {n for n, ch in c.characters().items() if ch.get("kind") == "npc" and any(
+        e.get("to") == pc and e.get("intimate") for e in (c.load(f"relationships/{n}.json", {}) or {}).get("edges") or [])}
+    unseen = [n for n in sorted(close - {gift}) if (c.character(n) or {}).get("status") != "dead" and not any(
+        f == f"entities/characters/{n}.json" and (p == "profile" or any(p.startswith(f"profile.{k}") for k in review))
+        for f, p in touched)]
+    if review and unseen:  # Demiurgus T-024: o caráter anda pela trajetória em período e skip (rules/social.json#sheet_change_line)
+        missing.append(f"ficha de {', '.join(unseen)} ({', '.join(review)}: o que o tempo com o PC mudou nela, com a linha 🌱)")
     if (f"entities/characters/{c.meta.get('player_character')}.json", "money.copper") not in touched:
         missing.append("finanças do PC (renda − custo de vida, money.copper)")
     if not turn.get("rumors") and not any(f == "world/fame.json" for f, _ in touched):
@@ -1030,6 +1041,30 @@ def bond_changes(c: Campaign, originals: dict) -> list[tuple[tuple[str, str, str
     return out
 
 
+def _rewritten(old, new) -> bool:
+    """O valor que já existia mudou; o vazio que se preenche (o retrato que se completa antes de narrar) não conta."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        return any(_rewritten(v, new.get(k)) for k, v in old.items())
+    return bool(old) and old != new
+
+
+def sheet_changes(c: Campaign, originals: dict) -> list[tuple[str, str]]:
+    """Os campos da ficha de NPC que mudaram no lote (rules/social.json#sheet_change_line.fields): (primeiro nome, a linha 🌱
+    pronta). Ficha nova não é mudança (Demiurgus T-024: o jogador acompanha a NPC que muda, autor 2026-11-27)."""
+    rule = c.universe.rules("social").get("sheet_change_line") or {}
+    fields, mark = rule.get("fields") or {}, rule.get("mark") or "🌱"
+    out = []
+    for rel, before in sorted(originals.items()):
+        if not rel.startswith("entities/characters/") or not isinstance(before, dict) or before.get("kind") != "npc":
+            continue
+        old, new = before.get("profile") or {}, ((c.load(rel, {}) or {}).get("profile") or {})
+        moved = [label for f, label in fields.items() if _rewritten(old.get(f), new.get(f))]
+        if moved:
+            first = str(new.get("name") or rel.rsplit("/", 1)[-1].removesuffix(".json")).split()[0]
+            out.append((first, f"{mark} {first} · {', '.join(moved)}: <o que mudou nela, numa frase>"))
+    return out
+
+
 def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """A consequência mecânica numa linha no ponto da prosa (policies/narration.md §6.3), conferida para o vínculo que muda e o
     feitiço do PC com custo (recado nº 37 A, decisão do autor de 2026-11-08). Medido: klein 6 subidas de vínculo em turno de
@@ -1040,11 +1075,17 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
     if itype.startswith("creation."):
         return
     bonds = bond_changes(c, originals)
+    sheets = sheet_changes(c, originals)
     if itype.startswith("meta."):
-        for _, line in bonds:
+        for _, line in bonds + sheets:
             rep.warn("BOND_CHANGED", f"{line}: o jogador não viu; mostre-a no fechamento (rpg-end-session, passo 6)")
         return
     text = turn.get("narrative") or ""
+    mark = (c.universe.rules("social").get("sheet_change_line") or {}).get("mark") or "🌱"
+    for first, line in sheets if text else []:  # skip e tick também: o tempo é quando o caráter anda
+        if not _has_line(text, mark, first):
+            rep.error("CONSEQUENCE_LINE", f"a ficha da NPC mudou e a narração não mostra: ponha «{line}» no ponto da prosa em que "
+                                          f"ela muda, para o jogador acompanhar (rules/social.json#sheet_change_line)")
     from .domain import treasury_line  # a 🏛️ do domínio que nasce ou fecha a estação (recado nº 39 F)
 
     doms = {str(o.get("file")).rsplit("/", 1)[-1].removesuffix(".json") for o in turn.get("state_changes") or []

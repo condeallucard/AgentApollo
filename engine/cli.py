@@ -439,10 +439,11 @@ def cmd_check(args) -> int:
                                  vs_rank_of=args.vs_rank_of, mode=mode, purpose=args.purpose or "", turn=args.turn)
         return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("tie"), res.get("effect")) if x),
                     warnings=_loose(c, args))
+    repeat = _repeat(c, args)
     res = checks.run_check(c, args.actor, args.attr, args.dc, rank_of=args.rank_of, mode=mode, vs=args.vs, vs_rank=args.vs_rank,
                            bonus=args.bonus, purpose=args.purpose or "", turn=args.turn, use_pool=args.pool,
                            skill=args.skill, domain=args.domain, tecnica=args.tecnica, apara=args.apara, tecnica_alvo=args.tecnica_alvo,
-                           why=args.why)
+                           why=args.why, listener=args.ouvinte, declared=args.declarou, resist=args.resiste)
     pc, present = c.meta.get("player_character"), set(c.load("scene.json", {}).get("present") or [])
     share = (args.skill in (c.universe.rules("checks").get("shared_reading") or {}).get("skills", []) and args.actor != pc
              and {args.actor, pc} <= present)
@@ -451,7 +452,22 @@ def cmd_check(args) -> int:
     from .grimoire import analysis_note  # o exame do dono sai pela dádiva viva (SAGE_ANALYSIS; leva 189)
     res["sage"] = analysis_note(c, args.actor, args.skill, args.attr)
     return _out(args, True, res, "\n".join(x for x in (res["line"], res["provenance"], res.get("defense"), res.get("casual"), res.get("band"),
-                                                       res["scale"], res.get("failure"), res["shared"], res["sage"]) if x), warnings=_loose(c, args))
+                                                       res["scale"], res.get("informs"), res.get("failure"), res["shared"], res["sage"]) if x),
+                warnings=_loose(c, args) + repeat)
+
+
+def _repeat(c: Campaign, args) -> list[dict]:
+    """Uma rolagem por ação (rules/checks.json#forms.social_vs_sheet): a mesma perícia de quem age contra quem resiste já
+    rolada no turno. Aviso, não recusa: duas ações iguais no mesmo turno podem existir (o Demiurgus mede antes)."""
+    spec = str(args.dc or "").split(":", 1)
+    if not (args.turn and args.skill and spec[0] == "vs" and len(spec) > 1):
+        return []
+    from .apply import turn_rel
+    rolls = (c.load(turn_rel(c, args.turn), {}) or {}).get("rolls") or []
+    same = [r.get("id") for r in rolls if r.get("actor") == args.actor and r.get("skill") == args.skill
+            and r.get("resisted_by") == spec[1]]
+    return [{"code": "CHECK_REPEAT", "message": f"{args.actor} já rolou {args.skill} contra {spec[1]} neste turno ({', '.join(map(str, same))}): "
+                                                f"uma rolagem por ação; a de antes vale como saiu, e esta só se é outra ação"}] if same else []
 
 
 def cmd_cast(args) -> int:
@@ -850,6 +866,12 @@ def build_parser() -> argparse.ArgumentParser:
                                       "(rules/swordsmanship.json#technique_mechanics)")
     sp.add_argument("--apara", action="store_true", help="feitiço contra a CA (--dc ac:<alvo>): o alvo apara com Quebra de Feitiço")
     sp.add_argument("--tecnica-alvo", help="Estilo de quem apara o feitiço → vantagem no aparar")
+    sp.add_argument("--ouvinte", choices=["confia", "neutro", "contradiz", "sabe"],
+                    help="mentira (Enganação): plausível e confia = vantagem · contradiz o que ele sabe = desvantagem · sabe a "
+                         "verdade = cai sem dado (rules/checks.json#skills.enganacao.listener)")
+    sp.add_argument("--declarou", help="Intuição do PC sem etiqueta: o trecho da fala em que o jogador lê a pessoa")
+    sp.add_argument("--resiste", help="a perícia que o alvo escolhe para resistir (Atletismo: atletismo ou acrobacia; "
+                                      "sem ela, a maior)")
     sp.add_argument("--dc", help="quem resiste? ninguém: mundo:C[:boss] · alguém: vs:<id|categoria>[,…] (a maior passiva) · "
                                  "social:<categoria>[:N] · ac:<id> · passive:<id>:ATR[:arte] · rule:<arq>#<caminho> · 15 (à mão)")
     sp.add_argument("--why", help="mundo:<rank> acima do teto mortal (CD 21+): o que faz este obstáculo ser daquele rank "
