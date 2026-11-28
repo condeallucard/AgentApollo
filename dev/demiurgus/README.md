@@ -39,6 +39,16 @@ cânone, nunca o arquivo inteiro.
 O **risco** e o **contra-argumento** vêm antes da recomendação. Nada sai de
 `proposta` sem a decisão do autor (`decisao`, com a data).
 
+## Curadoria antes de implementar (autor, 28/11)
+
+O Demiurgus **planeja**: triar a fila inteira (`triagem.json#fila_de_triagem`), medir e levar
+cada peça à decisão do autor, e montar o plano do que vem. Peça decidida espera; nada vira leva
+sem o autor pedir a implementação com todas as letras (a leva 212 adiantou T-022, T-023 e T-024).
+
+Quando o autor pedir, a leva se implementa **nos dois repositórios**: aqui (AgentApollo) e em
+`MUSHOKU TENSEI - DEV` (AgentApollo-Dev, ao lado desta pasta em Documentos; a mesa de teste
+`giraud_ashton`), cada um em worktree, com a suíte e o `validate` da mesa de lá.
+
 ## Nunca
 
 - Copiar save do outro projeto (decisão do autor, 26/11: só o mundo).

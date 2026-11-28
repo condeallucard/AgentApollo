@@ -335,7 +335,21 @@
     "world/PERSONAGENS-DATABOOK.md",
     "world/JUTSU-DATABOOK.md",
     "world/dados/*.json",
-    "engine/*.py (só o que for mecânica sem par aqui)"
+    "engine/*.py (só o que for mecânica sem par aqui)",
+    "SISTEMA.md",
+    "INDICE.md",
+    "REFERENCIAS.md",
+    "HANDOFF.md",
+    "dev/LICOES.md",
+    "dev/DERIVACOES.md",
+    "dev/PROCEDIMENTOS.md",
+    "dev/TESTE-DE-MESA.md",
+    "dev/ARQUITETURA.md",
+    "dev/TODO.md",
+    "rules/REFERENCIA-RAPIDA.md",
+    "state/SAVE-SCHEMA.md (só o formato; save não vem)",
+    ".agents/skills/fila e medir",
+    ".claude/agents/cto e revisor"
   ],
   "triados": [
     "world/governanca.md",
