@@ -39,6 +39,16 @@ cânone, nunca o arquivo inteiro.
 O **risco** e o **contra-argumento** vêm antes da recomendação. Nada sai de
 `proposta` sem a decisão do autor (`decisao`, com a data).
 
+- **Um T por mecânica** (autor, 28/11): seção inteira num T só ("física do
+  Naruto") é peça sem triar. Cada T escreve os quatro testes (`testes`).
+- **Regra só para erro que acontece** (autor, 28/11): peça de `engine` ou
+  `base` cita o que o MT já tem e a evidência do erro aqui (achado ou contagem
+  nas mesas). Sem erro visto, vai ao universo de origem ou `fica_la`, nunca
+  "só texto": regra para erro inexistente ensina o Mestre a errar ali. Vale
+  mesmo depois do sim do autor (`revisao`).
+- **Inerte no MT**: mecanismo que só outro universo liga não escreve linha nas
+  regras do MT nem aviso nas mesas dele (`inerte_no_mt`).
+
 ## Curadoria antes de implementar (autor, 28/11)
 
 O Demiurgus **planeja**: triar a fila inteira (`triagem.json#fila_de_triagem`), medir e levar

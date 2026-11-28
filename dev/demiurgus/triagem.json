@@ -5,19 +5,20 @@
     {
       "id": "T-001",
       "peca": "Linha canônica como relógio: eventos datados do cânone chegam como notícia, com ou sem o PC",
-      "de": "world/governanca.md XIII-1 (regime 1) · campaigns/gojo/save/estado/mundo.json (relógio LINHA CANÔNICA)",
-      "destino": "engine",
+      "de": "world/governanca.md XIII-1 (regime 1) · campaigns/gojo/save/estado/mundo.json (relógio LINHA CANÔNICA) · core/INVARIANTES.md 53-4 · dm/CHECKLIST.md V-09",
+      "destino": "engine+universo:naruto",
       "porque": "é o que tirava a sensação de side quest lá: o mundo tem história própria e o jogador escolhe se entra",
       "risco": "evento de fila virar convocação do PC; Mestre usar a fila como gancho",
       "contra": "o MT da era K440–470 não tem fila datada; no MT a peça não faz nada",
-      "condicao": "só liga quando o universo traz a fila; evento chega como notícia, nunca como chamado",
+      "condicao": "só liga quando o universo traz a fila; evento chega como notícia, nunca como chamado; e o eixo canônico não vira eixo pessoal (lá: core/INVARIANTES.md 53-4): figura da fila ocupa o lugar canônico dela; o Mestre não a faz antagonista, aliada ou obsessão do PC por conta própria, nem põe o próximo evento da fila no menu; se o jogador puxar, está lá; a iniciativa dela contra o PC segue o T-020 (meio e motivo no estado)",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-002",
       "peca": "Divergência: regimes sincronizado/divergente/aberto, nunca reverter, consequências de 2ª ordem",
-      "de": "world/governanca.md XIII-1 · dm/CHECKLIST.md V-19/V-20",
+      "de": "world/governanca.md XIII-1 · dm/CHECKLIST.md V-19/V-20 · dm/CRIACAO.md 42 (metaconhecimento real e decadente do reencarnado) · dm/CHECKLIST.md V-06",
       "destino": "opcao_de_mesa",
       "porque": "não é para todo jogador (autor, 26/11)",
       "risco": "lá o Mestre pegou pesado e acalmar deu muito trabalho; engine exigindo cascata = cota de drama; reescrever eventos órfãos = Mestre inventando",
@@ -53,15 +54,17 @@
     },
     {
       "id": "T-005",
-      "peca": "Física e instituições do Naruto: chakra, naturezas, postos, portões, clã é sangue, CAN-NN, databooks",
-      "de": "rules/*.md · world/CANONE.md · world/*-DATABOOK.md · world/lore-*.md",
+      "peca": "Física do Naruto: chakra (reserva × controle, custo, estoque, transferência, fonte), selos e nome gritado, cinco naturezas (o chakra cria o elemento), ninjutsu/taijutsu/genjutsu, portões, fūinjutsu, iryō, senjutsu, kuchiyose, kinjutsu, jinchūriki, dōjutsu, clã e hiden, ranks E–SS, posto ≠ nível, treino e marcos, ferimento e mutilação permanentes",
+      "de": "rules/CHAKRA.md 5–8 · NINJUTSU.md 12–16 · TAIJUTSU.md 17–19 · GENJUTSU.md 20–22 · DISCIPLINAS.md 23–28 · LINHAGEM.md 29–31 · TESTES.md 9, 32, 33 · PROGRESSAO.md 10, 34, 35 · PATRONO.md 43 opção B (camada Ōtsutsuki) · REFERENCIA-RAPIDA.md · engine/bench_chakra.py (o método)",
       "destino": "universo:naruto",
-      "porque": "é o mundo; CAN-NN ⬛/⬜ mapeia para invariants.json com confiança",
-      "risco": "transpor resumindo e perder regra",
-      "contra": null,
-      "condicao": "triagem peça a peça (fila abaixo); source/ guarda o corpus intocado",
-      "estado": "a_triar",
-      "decisao": null
+      "porque": "é o mundo; sem a física o Naruto não roda aqui",
+      "risco": "copiar a mecânica de lá onde o engine daqui já tem a genérica (dois jeitos de rolar, duas réguas de rank); física de lá que contradiz o engine (5 atributos, domínio por disciplina, recuperação de chakra em duas operações) entrar como exceção",
+      "contra": "o engine é do MT (T-034): sem generalizar recurso, ranks, atributos e instituição de trabalho, a física vira arquivo morto",
+      "condicao": "cada seção vira a chave equivalente em universes/naruto/rules/*.json, no formato do MT; o que pede mecânica que o engine não tem vai pela genérica: genjutsu como disputa (checks.json#contests), portões e Byakugō pelo T-014, kuchiyose pela categoria contrato (rewards.json) com o clã como entidade, estoque e transferência de chakra como operação de recurso, jutsu livre (16) pelo grimoire, sensoriamento × percepção (9-4) como perícia e derivada, mutilação que a medicina não cura como tabela de cura do universo (par: magic.json#healing_table do MT); a tabela de reserva e custo se prova contra o cânone pelo método do bench_chakra (7 critérios ancorados, média > 7,5) antes de entrar; patrono opção B (camada Ōtsutsuki) só se config.patron aceitar entidade do cânone (medir)",
+      "estado": "desmembrado",
+      "decisao": null,
+      "medicao": "replay: um combate e um treino da gojo (lá) refeitos no engine daqui com a física transposta dão o mesmo resultado de mesa; o bench_chakra passa",
+      "em": "T-041 a T-099 (física, peça a peça)"
     },
     {
       "id": "T-006",
@@ -79,43 +82,76 @@
       "id": "T-007",
       "peca": "Fio cortado pelo jogador fecha na hora e sem eco: não amadurece, não volta disfarçado, não vira consequência depois",
       "de": "dm/MUNDO-VIVO.md 45 (ignorado ≠ corrigido) · SISTEMA.md §2",
-      "destino": "engine",
+      "destino": "fica_la",
       "porque": "ataca direto a side quest empurrada; vale em qualquer mundo",
       "risco": "o Mestre ler 'não gostei da cena' como corte e matar fio que o jogador só ignorou",
       "contra": "hoje threads.json só tem active/dormant/resolved; corte vira resolved e nada impede a volta",
       "condicao": "status novo 'cut' gravado só por fala do jogador (OOC ou recusa explícita citada no turno); fio cut não entra em menu, oráculo, tick nem rumor; o validate recusa turno que o traz de volta",
-      "estado": "em_espera",
-      "decisao": null,
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
       "medicao": "medição 26/11 (don_asura 297 turnos, dante_silbern 272, gojo 108 fios): don e dante têm 4 fios cada, todos ativos, 3 criados pelo Mestre na sessão zero (T000006, T000003) e 1 depois; 289 de 297 e 272 de 272 turnos sem intent.thread; a gojo tem 108 fios, 39 do PC (o jogador declarou), 48 encerrados; fio cortado pelo jogador: 0 casos nas três mesas (gojo: 0 com marca de corte; don/dante: nenhuma recusa de fio nas falas)",
-      "recomendacao": "segurar: sem caso medido; reabrir quando houver um corte real"
+      "recomendacao": "segurar: sem caso medido; reabrir quando houver um corte real",
+      "testes": {
+        "dois_mundos": "sim: fio é do engine",
+        "pc_parado": "sim: só fecha o que o jogador cortou",
+        "medida": "medir: fios resolvidos que voltaram por rumor ou oráculo",
+        "gosto": "não mexe"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum fio resolvido voltou a ativo; nenhum achado de fio cortado que voltou",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
     },
     {
       "id": "T-008",
       "peca": "Fio com dono (NPC ou o jogador): o Mestre não conduz, não marca data, não põe em menu; volta quando o dono voltar",
       "de": "dm/MUNDO-VIVO.md 45-C-1",
-      "destino": "engine",
+      "destino": "fica_la",
       "porque": "o fio do PC é dele; o Mestre não puxa",
       "risco": "virar mundo parado: lá a 1ª versão deixou 41 de 45 NPCs proibidos de procurar o PC, e precisou abrir a porta do oráculo",
       "contra": "aqui o NPC que quer vai até o PC (memória npc-que-quer-vai-ate-o-pc); dono não pode travar isso",
       "condicao": "campo owner no fio; owner = pc sai do menu e do tick até o jogador puxar; owner = npc só volta pela agenda dele ou pelo oráculo; nunca impede NPC de vínculo de agir pela própria vontade",
-      "estado": "proposta",
-      "decisao": null,
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
       "medicao": "medição 26/11 (don_asura 297 turnos, dante_silbern 272, gojo 108 fios): don e dante têm 4 fios cada, todos ativos, 3 criados pelo Mestre na sessão zero (T000006, T000003) e 1 depois; 289 de 297 e 272 de 272 turnos sem intent.thread; a gojo tem 108 fios, 39 do PC (o jogador declarou), 48 encerrados; no MT o plano do PC não tem casa como fio (o palácio, a lavoura, a carta ao Barão vivem em agenda e fatos)",
-      "recomendacao": "reformular como 'fio do PC': o plano que o jogador declara vira fio com owner = pc, que o Mestre não conduz e o mundo pode responder; é o que dá à gojo 39 fios nascidos do jogador"
+      "recomendacao": "reformular como 'fio do PC': o plano que o jogador declara vira fio com owner = pc, que o Mestre não conduz e o mundo pode responder; é o que dá à gojo 39 fios nascidos do jogador",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: tira fio do menu, não põe",
+        "medida": "medir: fios com dono pc que voltaram ao menu sem o jogador puxar",
+        "gosto": "não mexe"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de fio do PC puxado pelo Mestre; o THREAD_STALE e o FEW_THREADS já cuidam do fio",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
     },
     {
       "id": "T-009",
       "peca": "Teste do tamanho: iniciativa de NPC que não some se o PC ignorar é arco, e arco é do jogador (o Mestre oferece e para); afeto é a exceção",
       "de": "dm/MUNDO-VIVO.md 45-C-2 e 45-C-3",
-      "destino": "engine",
+      "destino": "fica_la",
       "porque": "é a trava contra a tempestade em copo d'água",
       "risco": "difícil de mecanizar; regra só de prosa o Mestre esquece",
       "contra": "o MT já conta iniciativa (social.json#initiative_ceiling), mas conta quantidade, não tamanho",
       "condicao": "na decisão de NPC com initiative: true, campo 'ignoravel'; false recusa abrir fio novo na mesma decisão e só deixa oferecer no menu; afeto (vínculo) fica fora da recusa",
-      "estado": "em_espera",
-      "decisao": null,
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
       "medicao": "iniciativas de NPC: 113 na don, 139 na dante; quase todas do tamanho da cena (desejo, rotina, recado); só 4 e 2 turnos com iniciativa mexem em fio, e nenhum abre fio novo fora da sessão zero",
-      "recomendacao": "segurar: nada a pegar nas mesas; e é parente do 'zero side quest', que o autor não decidiu (recado nº 30, 06/11; design/MEMORIA.md) e do risco de mundo parado (leva 91: 'ninguém vai atrás')"
+      "recomendacao": "segurar: nada a pegar nas mesas; e é parente do 'zero side quest', que o autor não decidiu (recado nº 30, 06/11; design/MEMORIA.md) e do risco de mundo parado (leva 91: 'ninguém vai atrás')",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: é a definição do teste",
+        "medida": "medir: decisões initiative que abriram fio novo",
+        "gosto": "não mexe; afeto fora"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; de 60 turnos com iniciativa de NPC na don, 2 abriram fio novo; na dante 0 de 59; aqui já há initiative_ceiling e NPC_NO_MOTIVE",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
     },
     {
       "id": "T-010",
@@ -139,7 +175,8 @@
       "contra": null,
       "condicao": "mecânica genérica no engine, dados no universo: soberano com suserano que paga e aprova (Daimyo → Kage), conselhos que freiam, pastas, eventos de domínio, sentimento em dois eixos, presença pública; medir antes o que o domain.py já faz (ministers, popular_sentiment, vassal_obligations, institutions) e construir só a diferença",
       "estado": "proposta",
-      "decisao": "2026-11-26, autor: precisa de engine para funcionar"
+      "decisao": "2026-11-26, autor: precisa de engine para funcionar",
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-012",
@@ -151,7 +188,8 @@
       "contra": "a ideia 'encargo é pasta, nunca anzol no PC' é boa e geral",
       "condicao": "camadas de posse (jurisdição, propriedade, concessão com encargo que aponta um cargo) como mecânica do domínio; o encargo é resolvido pelo titular, nunca puxa o PC",
       "estado": "proposta",
-      "decisao": "2026-11-26, autor: precisa de engine"
+      "decisao": "2026-11-26, autor: precisa de engine",
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-013",
@@ -163,7 +201,8 @@
       "contra": null,
       "condicao": "regime da linha (sincronizado, aberto) e geradores como relógios de facção do universo; nunca menu nem chamado; sem geradores no universo, o engine não gera nada",
       "estado": "proposta",
-      "decisao": "2026-11-26, autor: precisa de engine"
+      "decisao": "2026-11-26, autor: precisa de engine",
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-014",
@@ -175,7 +214,8 @@
       "contra": null,
       "condicao": "curva de idade e aceleradores de declínio lidos da ficha e das raças do universo, cobrados pelo engine no tempo longo",
       "estado": "proposta",
-      "decisao": "2026-11-26, autor: precisa de engine"
+      "decisao": "2026-11-26, autor: precisa de engine",
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-015",
@@ -187,7 +227,8 @@
       "contra": null,
       "condicao": "missão designada por rank, régua do rank aberto com fonte, registro de ameaça com recompensa por cabeça (Livro Bingo); o engine lê a tabela e os nomes do universo; o ensino segue a regra daqui (horas de prática), o engine vence; no MT o registro de ameaça fica desligado até o cânone do MT ter uma instituição que o use (pesquisada, nunca inventada); nome, recompensa e quem lê vêm do universo",
       "estado": "proposta",
-      "decisao": "2026-11-26, autor: precisa de engine"
+      "decisao": "2026-11-26, autor: precisa de engine",
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
     },
     {
       "id": "T-016",
@@ -229,14 +270,25 @@
       "id": "T-019",
       "peca": "O desvio do Mestre não acontece: complicação sem fonte no meio de missão ou de plano do PC é recusada no ponto de uso",
       "de": "dm/RECOMPENSA.md 55-10 (missão-embrulho: as duas contas somadas, nunca fundidas, e algo a mais) · dm/CHECKLIST.md V-30",
-      "destino": "engine",
+      "destino": "fica_la",
       "porque": "queixa do autor, 26/11: o Mestre põe coisa no meio da missão que não ajuda em nada e bifurca sem recompensa; no Naruto o PC é pago pelo erro do Mestre",
       "risco": "o Mestre passar a desviar de propósito para pagar; virar fábrica de recompensa",
       "contra": "o MT já tem os dois testes e o USO HOJE (rewards.json), mas não tem a conta do desvio",
       "condicao": "prevenir, não pagar: o turno que põe obstáculo, bifurcação ou tarefa nova no meio de quest ou fio do PC cita a fonte (dado, oráculo, relógio, agenda, decisão de NPC com motivo e meio de T-020); sem fonte, recusa. A conta da missão-embrulho do Naruto não vem: lá era o jeito sem engine; aqui daria caminho ao Mestre",
       "medicao": "não medido: precisa do caso real (turno) para replay",
-      "estado": "proposta",
-      "decisao": "2026-11-26, autor: prevenir; pagar pelo erro daria caminho para o Mestre fazer"
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: recusa o obstáculo sem fonte",
+        "medida": "medir: complicações no meio de quest sem fonte citada",
+        "gosto": "não mexe"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de complicação sem fonte; o erro parecido (busca no meio de cena virar side quest, 14/11) já foi resolvido pelo caminho do NÃO do oráculo",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
     },
     {
       "id": "T-020",
@@ -306,9 +358,2074 @@
       "estado": "feito",
       "decisao": "2026-11-27, autor (pop-up): a linha íntima nova vai à ficha no mesmo turno, com recusa no apply; o caráter anda no skip com aviso (SKIP_FLOWS); a mudança aparece na narração (🌱) para o jogador acompanhar",
       "feito": "leva 212 (2026-11-27)"
+    },
+    {
+      "id": "T-025",
+      "peca": "Fato consolidado do PC: traço público que o mundo já sabe (arranjo afetivo, hábito, alcunha, riqueza, ofício) não vira revelação, teste moral, obstáculo, drama nem reação pendurada para depois",
+      "de": "core/INVARIANTES.md 53-1 · dm/CHECKLIST.md V-11",
+      "destino": "fica_la",
+      "porque": "o NPC adulto que já sabe já processou; a próxima cena dele é sobre a vida dele",
+      "risco": "virar escudo contra consequência real: a lei do lugar e a fé (Milis, Lichtreich) continuam valendo; o Mestre marcar como consolidado o que o mundo não viu",
+      "contra": "aqui já valem 'decisão aplicada vale já' e 'desejo sem consequência' (regra de mesa da don e da dante); o ganho é para o que não é desejo",
+      "condicao": "campaign.json#consolidated (lista, uma linha cada), gravada só por fala do jogador ou por fato público aplicado; o turn new a mostra; decisão de NPC que já sabe e trata o traço como novidade recebe aviso no apply; não anula lei do lugar",
+      "medicao": "nas decisões de NPC da don e da dante, quantas reagem como novidade a um traço que o NPC já sabia (knows)",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim: traço público existe em qualquer mundo",
+        "pc_parado": "sim: tira drama",
+        "medida": "medir (no campo medicao)",
+        "gosto": "não; a lei do lugar segue"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de traço sabido tratado como revelação; aqui valem 'decisão aplicada vale já' e 'desejo sem consequência'",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-026",
+      "peca": "Elemento inerte: o que o jogador declara como cor (um bem, um hábito, um costume, um item de mesa) existe e caracteriza, e nunca vira enredo",
+      "de": "core/INVARIANTES.md 53-2",
+      "destino": "fica_la",
+      "porque": "o jogador põe textura sem pagar com trama: falta de suprimento, roubo de fórmula, chantagem, inveja",
+      "risco": "mundo morto se tudo virar inerte; CONTRADIZ o T-010 se cobrir negócio (o autor decidiu: aqui não tem comércio só com vetor positivo)",
+      "contra": "o T-010 já recusou a versão de negócio; 'reencarnado incopiável' já cobre a cópia",
+      "condicao": "só o jogador marca, por OOC, item a item (tag inert no fato, item ou lugar); negócio que dá renda e domínio nunca é inerte (T-010); fio, oráculo, rumor e decisão de NPC que citam um inerte como causa são recusados no apply",
+      "medicao": "quantos fios e decisões das mesas nasceram de algo que o jogador declarou como cor (threads.json e agent_state)",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: tira trama",
+        "medida": "medir",
+        "gosto": "é por item e só o jogador liga: funciona como opção"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de cor do jogador virando trama; o T-010 já recusou a versão de negócio",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-027",
+      "peca": "O irreversível se avisa antes: morte do PC, parte do corpo perdida para sempre e segredo do PC mudando de mão só acontecem com aviso prévio ou escolha declarada do jogador; na dúvida, pergunta",
+      "de": "core/INVARIANTES.md 2 · rules/PROGRESSAO.md 35 ('mutilação nunca por surpresa de dado') · dm/SEGREDO.md 45-B regras 3 e 6",
+      "destino": "fica_la",
+      "porque": "são os três recursos sem volta; registrar depois não protege nada (45-B regra 6)",
+      "risco": "virar trava que impede consequência (o lado pior é Mundo Pleno); menu virar campo minado de ⚠️ (V-04 de lá)",
+      "contra": "aqui o combate já roda em beats e a morte tem teste; o who-knows já mostra o mapa do segredo",
+      "condicao": "três casos fechados: PC a 0 com morte, perda de parte do corpo que o universo declara sem cura (rules/magic.json#healing_table de cada universo), item de conhecimento secret sobre o PC entregue a quem não sabia; o apply recusa sem um dos dois: opção do menu anterior com ⚠️ que nomeia o risco, ou player_input que declara a ação; o mapa do segredo muda uma entrada por turno (quem, o quê, a evidência); ação ambígua → o Mestre pergunta (OOC) e não grava",
+      "medicao": "who-knows da don e da dante: quantas entradas secret sobre o PC entraram e quantas tinham aviso ou declaração no turno",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "o AVISO é do engine; O QUE É IRREVERSÍVEL é do universo: no Naruto membro e olho não voltam (2, 24); no MT a cura de Rei devolve membro e o Divino ressuscita o recém-morto (magic.json#healing_table), então lá só morte e segredo",
+        "pc_parado": "sim: só protege",
+        "medida": "medir",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há DEATH_PERMANENT, MIRACLE_REGROWS e testes de morte; nenhum achado de segredo do PC vazado sem aviso",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-028",
+      "peca": "O menu oferece o que a ficha tem: traço vivo que serve à cena entra como opção, com o nome do traço entre parênteses",
+      "de": "core/INVARIANTES.md 53-6 · dm/TURNO.md 44-2 · dm/CHECKLIST.md V-32",
+      "destino": "fica_la",
+      "porque": "menu que não oferece a capacidade funciona como se ela não existisse; é nerf sem rastro",
+      "risco": "menu de vitrine (toda opção com parêntese); patrono no menu (lá, N13 proíbe a manifestação do patrono como opção); etiqueta que revela o segredo",
+      "contra": "o UNUSED_TRAIT já pega o traço parado; o Mestre já lê a ficha",
+      "condicao": "o turn new lista os traços do PC que servem à cena (lugar, alvo e tags do traço); a opção que usa um traço o cita pelo nome curto; no máximo um traço por opção; patrono e Dádiva nunca como opção de manifestação; a etiqueta nomeia o poder, nunca a plateia",
+      "medicao": "FEITA (28/11): das 903 opções da don, 7 citam traço pelo nome (10 dos 14 traços nunca apareceram); na dante, 16 de 882 (só 3 dos 16 traços)",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim: ficha e menu são do engine",
+        "pc_parado": "sim: só oferece",
+        "medida": "FEITA: < 2% das opções citam traço",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "CONTRADIZ o desenho daqui: o menu etiqueta só o ponto disputado e tem teto (MENU_TAGS_MAX, narration.md §6.5); o traço parado já tem UNUSED_TRAIT; < 2 % das opções citam traço, e nenhum achado do autor pediu",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui",
+        "nota": "se o autor quiser o traço no menu mesmo assim, é ajuste do §6.5 com o Designer, não peça do Naruto"
+      }
+    },
+    {
+      "id": "T-029",
+      "peca": "Colheita do skip com os fluxos que faltam: o que o fio ignorado virou e a recompensa devida",
+      "de": "dm/TEMPO.md 49-10 (os oito fluxos) e 49-13 (o bloco longo também colhe)",
+      "destino": "fica_la",
+      "porque": "aqui o skip tem sete fluxos (progression.json#time_skip.flows); faltam 🧵 fios e 🎁 recompensa devida no intervalo",
+      "risco": "fio ignorado voltar como cobrança (o cortado não volta: T-007)",
+      "contra": "o SKIP_FLOWS já cobra os fluxos; a dívida de recompensa já tem rewards.json#overdue",
+      "condicao": "time_skip.flows ganha fios (só o ignorado, nunca o cortado nem o com dono) e recompensa devida (rewards.json#overdue no intervalo); a taxa de colheita de lá (49-9: 1 mês = 2 menores + 1 médio…) NÃO vem: o relógio de treino daqui vence",
+      "medicao": "nos skips aplicados da don e da dante: quantos tinham fio ignorado ou recompensa vencida no intervalo e não disseram",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim: o skip é do engine; os fluxos são base",
+        "pc_parado": "sim",
+        "medida": "medir",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "o SKIP_FLOWS já cobra os fluxos; nenhum achado de skip que esqueceu fio ou recompensa",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-030",
+      "peca": "Já veio do mesmo Sistema Mestre (não reabrir): recompensa §55; a troca §57; a escada de oponente §56 (checks.json#threat_dc); o mundo reage ao que viu (45-B regras 1–5, gm/knowledge.md); cena íntima em turnos (3-2, BEAT_SKIPPED); Justiça Absoluta e feito demonstrado como piso (33, ranks.json); diais e postura (40); criação que erra para cima, com menu visível (41, M5/M8); um reencarnado (42, M3); patrono com uso obrigatório (43, UNUSED_TRAIT, PATRON_SILENT); cabeçalho, sem painel, fala do PC e NPCs que conversam (44, 44-C, 44-D); altitude BEAT e pedido de skip (49); as três saídas do buraco do save (50-2, AGENTS §8); oráculo e encontro (50-3, 50-4: iniciativa e fame.draw); corpo do PC é ação (53-5); erros N1–N20 (46) ≈ erros_canonicos M1–M18",
+      "de": "core/INVARIANTES.md · dm/TURNO.md · dm/TEMPO.md · dm/RECOMPENSA.md · dm/SEGREDO.md · dm/CRIACAO.md · dm/CHECKLIST.md · rules/TESTES.md 56–57 · rules/PATRONO.md",
+      "destino": "base",
+      "porque": "o MT e o Naruto RPG descendem do mesmo Sistema Mestre; essas regras já moram em universes/mushoku_tensei e sobem com o T-017",
+      "risco": "nenhum, se não reabrir",
+      "contra": "—",
+      "condicao": "sobem para _base com o T-017; o universo Naruto só troca números e nomes",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-031",
+      "peca": "Orçamento de tempo por sessão: a altitude sobe por padrão e a sessão anda ao menos uma semana de jogo, salvo arco de dias contados",
+      "de": "dm/TEMPO.md 49-2, 49-3, 49-5 · dm/CHECKLIST.md V-15, V-16",
+      "destino": "fica_la",
+      "porque": "lá era o teto acidental de 2–4 dias por chat",
+      "risco": "comprimir a cena que o jogador escolheu (lá, lição L-14); cortar a intimidade e a conversa que a mesa quer",
+      "contra": "aqui o ritmo é dial de mesa (config.pace, long_stay, skip_request), já medido e escolhido pelo autor; uma semana por sessão seria regra contra o gosto da mesa",
+      "condicao": "fica lá; se o autor quiser, vira só aviso no 🚪 por dial, nunca corte",
+      "medicao": "FEITA (28/11): don S0001–S0006 andaram 7, 2, 3, 1, 0 e 8 dias (25 a 84 turnos); dante S0001–S0007: 10, 1, 5, 6, 0, 1 e 0. Só 2 de 13 sessões passaram de uma semana",
+      "estado": "decidido",
+      "decisao": "2026-11-28, autor (pop-up): confirmado, fica lá"
+    },
+    {
+      "id": "T-032",
+      "peca": "Quadro sempre com três ofertas: uma de rank baixo que paga acima, uma que toca fio aberto, uma que exige viagem",
+      "de": "dm/TURNO.md 50 (o que o DM sempre pode)",
+      "destino": "fica_la",
+      "porque": "lá mantinha o mundo com o que fazer sem inventar trama",
+      "risco": "a oferta que toca fio aberto é gancho (V-35 de lá) e side quest não pedida",
+      "contra": "aqui o pedido nasce inteiro pelo oráculo 'há pedido deste rank hoje?' (guild.json#quest_card) e o autor quer o Mestre resolvendo, não oferecendo",
+      "condicao": "fica lá",
+      "medicao": "—",
+      "estado": "decidido",
+      "decisao": "2026-11-28, autor (pop-up): confirmado, fica lá"
+    },
+    {
+      "id": "T-033",
+      "peca": "Organização medida pelas cinco qualidades (REIGN), saindo dos insumos: membros por posto, patrimônio, canais de voz, por que as pessoas ficam",
+      "de": "engine/organizacao.py · world/dados/regua-organizacao.json · world/dados/organizacoes-referencia.json",
+      "destino": "engine+universo:naruto",
+      "porque": "clã, time e casa comercial ganham número que muda quando o insumo muda, com dia e causa",
+      "risco": "segunda fonte da verdade ao lado do domain.py; número que ninguém lê",
+      "contra": "o domain.py já mede casa e reino (PIB, tropas, sentimento, ministros); a facção daqui tem soberania e mapa político",
+      "condicao": "medir antes o que domain.py e entities/factions já dão; construir só a diferença (provável: clã sem território, time); inerte sem dados no universo",
+      "medicao": "campo a campo: as cinco qualidades contra a ficha de domínio da don e da dante",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-034",
+      "peca": "Engine para dois mundos: recurso de energia, ranks, atributos, perícias e instituição de trabalho declarados pelo universo, não presos ao MT",
+      "de": "achado da triagem (28/11): o engine cita 'mana' em 20 arquivos (169 linhas), 'guild' em 15 (87), 'touki' em 5, o patrono em 18 (257); o --universe padrão é mushoku_tensei",
+      "destino": "engine",
+      "porque": "sem isso a física do Naruto (T-005) não tem onde rodar: chakra com reserva e controle, ranks E–SS, cinco atributos, missão designada no lugar da guilda",
+      "risco": "refatoração grande com duas mesas ao vivo (don e dante) e a giraud no repo DEV; regressão calada no MT",
+      "contra": "o Naruto poderia ser um fork; mas o autor decidiu que o engine daqui vence e absorve",
+      "condicao": "universe.json declara o recurso (nome, eixos, custo por rank, esgotamento), a ordem de ranks, os atributos, as perícias e a instituição de trabalho (guilda | missão designada); o engine lê dali; regressão: a suíte inteira e o validate das três mesas saem idênticos sem tocar o MT; depende do T-017",
+      "medicao": "o grep acima vira teste: nenhuma palavra de mundo no engine fora de uma lista de compatibilidade",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-035",
+      "peca": "Cânone do Naruto: invariantes CAN-NN, cronologia (a fila do T-001), geografia, cultura, organizações (o mapa político do T-011), NPCs com número, databooks de personagens e jutsu",
+      "de": "world/CANONE.md · lore-cronologia.md · lore-geografia.md · lore-cultura.md · lore-organizacoes.md · lore-npcs.md · PERSONAGENS-DATABOOK.md · JUTSU-DATABOOK.md",
+      "destino": "universo:naruto",
+      "porque": "o Mestre lê o mundo pelo canon search|get; sem registro ele inventa",
+      "risco": "carga inteira no turno; copiar fato que lá já morreu (lição L-12); confundir decisão de campanha com lei do mundo (L-02: em Naruto clã é sangue)",
+      "contra": "—",
+      "condicao": "CAN-NN vira NT-CAN-NN (invariante, camada project); lore e databooks viram registros de canon/ com source e camada (o projeto do autor = project, a obra = obra); NPC com número segue o T-14 de lá (numerar com o autor, item a item); a estrutura do check_canone entra no validate; source/ guarda o corpus intocado; tudo sob demanda",
+      "medicao": "canon search de 20 perguntas de mesa (quem é, onde fica, que rank) acha o registro",
+      "estado": "desmembrado",
+      "decisao": null,
+      "em": "T-108 a T-119 (cânone, peça a peça)"
+    },
+    {
+      "id": "T-036",
+      "peca": "Dados do mundo: distâncias, régua da fama, régua da missão S",
+      "de": "world/dados/distancias.json · regua-fama.json · regua-missao-s.json",
+      "destino": "universo:naruto",
+      "porque": "são números do mundo",
+      "risco": "a régua da fama de lá competir com o motor de fama daqui",
+      "contra": "—",
+      "condicao": "distancias → travel.json#routes; regua-fama → social.json#fame do universo (o motor daqui vence, T-016); regua-missao-s → T-015",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-037",
+      "peca": "NPC novo com sobrenome de peso do cânone (lá Uchiha, Hyūga; aqui Greyrat, Boreas, Notos) só nasce com registro no cânone ou na genealogia",
+      "de": "dm/CHECKLIST.md V-33",
+      "destino": "fica_la",
+      "porque": "fio original se resolve com gente original; sobrenome de peso inventado é cânone falso",
+      "risco": "barrar bastardo ou ramo legítimo que o jogador quer",
+      "contra": "volume baixo esperado; a memória 'nomes simples estilo MT' já afasta sobrenome difícil",
+      "condicao": "o universo lista as casas de peso; personagem novo com o sobrenome e sem canon ou genealogy recebe aviso no apply; o jogador pode criar (vira fato criado)",
+      "medicao": "contar NPCs da don e da dante com sobrenome de casa do cânone sem registro",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "o aviso é do engine; a lista de casas de peso é de cada universo (Uchiha, Hyūga; Greyrat, Boreas)",
+        "pc_parado": "sim",
+        "medida": "medir",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de sobrenome de peso inventado; aqui há NAME_CLASH e a genealogia",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-038",
+      "peca": "Dor que não está no estado não existe: trauma, sequela e medo antigo de NPC ou do PC só entram por ação do jogador ou por consequência rolada",
+      "de": "dm/CHECKLIST.md V-34 (e V-11 para o traço consolidado)",
+      "destino": "fica_la",
+      "porque": "sofrimento inventado para a cena ter peso é drama sem causa",
+      "risco": "NPC sem passado; o Mestre sem poder dar história a NPC original novo",
+      "contra": "a memória 'causa antes de drama' já vale como conduta",
+      "condicao": "memória do tipo wound e traço de trauma em ficha existente citam evento ou rolagem; NPC original na criação fica livre (o passado dele nasce com ele)",
+      "medicao": "memórias wound da don e da dante sem evento de origem",
+      "estado": "revisto",
+      "decisao": "2026-11-28, autor (pop-up): aprovado; pediu revisar o destino pelos quatro testes (feito no lote 3: ver 'testes')",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: tira drama",
+        "medida": "medir",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido 28/11 nas mesas daqui: don (297 turnos) e dante (272); achados_feitos.md (418 KB) sem caso; nenhum achado de dor inventada; a conduta 'causa antes de drama' já vale",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-039",
+      "peca": "Ferramentas de lá que já têm par aqui: roll, ficha, mesa, mundo, fama, check_save, check_response, check_all, check_refs, check_4b, check_canone, check_change, test_regras, fila, peso, split_save; skills fila e medir; agentes cto e revisor",
+      "de": "engine/*.py · .agents/skills/fila e medir · .claude/agents/cto e revisor",
+      "destino": "fica_la",
+      "porque": "aqui: check e roll pela ficha, validate, suíte, avisos de narração, HOT_PATH ≤ 39 KB, recap; agente preso a um host (.claude/agents) fere o AGENTS.md agnóstico",
+      "risco": "nenhum",
+      "contra": "o bench_chakra (régua contra o cânone) e o check_canone (estrutura do CAN-NN) servem à transposição",
+      "condicao": "o método do bench_chakra entra no T-005; a estrutura do check_canone entra no validate do cânone no T-035",
+      "medicao": "—",
+      "estado": "decidido",
+      "decisao": "2026-11-28, autor (pop-up): confirmado, fica lá"
+    },
+    {
+      "id": "T-040",
+      "peca": "Documentos de lá: SISTEMA, INDICE, HANDOFF, ARQUITETURA, PROCEDIMENTOS, TESTE-DE-MESA, TODO, SAVE-SCHEMA, DERIVACOES, LICOES, REFERENCIAS",
+      "de": "raiz e dev/ · state/SAVE-SCHEMA.md",
+      "destino": "fica_la",
+      "porque": "são o andaime de lá; aqui AGENTS.md, docs/architecture.md, docs/state_format.md e rules/index.json fazem o papel",
+      "risco": "perder o porquê de uma regra absorvida",
+      "contra": "DERIVACOES guarda o porquê de cada regra; REFERENCIAS é a pesquisa de RPGs (REIGN, ACKS, Blades, RePoG)",
+      "condicao": "DERIVACOES se consulta quando a regra dela é absorvida; REFERENCIAS é fonte do Dev ao propor (memória 'importação só testada'); LICOES L-01 (ler o destino antes), L-02 (generalidade ≠ cânone), L-06 (medir, não estimar) e L-12 (recorte que copia fato morto) entram no procedimento da transposição (README do Demiurgus); o save não vem (T-006)",
+      "medicao": "—",
+      "estado": "decidido",
+      "decisao": "2026-11-28, autor (pop-up): confirmado, fica lá"
+    },
+    {
+      "id": "T-041",
+      "peca": "Recurso de dois eixos: reserva (o tanque) × controle (multiplicador de custo: ruim ×3 … perfeito ×0,75)",
+      "de": "rules/CHAKRA.md 6",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o mecanismo (multiplicador de eficiência declarado pelo universo) vale e fica inerte no MT, que tem mana de um eixo só",
+        "pc_parado": "sim",
+        "medida": "o bench_chakra (lá) já prova a tabela",
+        "gosto": "não"
+      },
+      "porque": "é a mecânica mais importante do Naruto; Naruto genin × Sakura genin",
+      "risco": "dois números de energia na ficha do MT",
+      "contra": "a mana do MT não tem eixo de controle",
+      "condicao": "parte do T-034: universe.json declara o eixo de eficiência; no MT o multiplicador é 1",
+      "medicao": "o bench_chakra passa no engine daqui",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-042",
+      "peca": "A tabela de energia escolhida por benchmark contra o cânone (lá: 7 critérios ancorados, média > 7,5, varredura de 42.000 tabelas)",
+      "de": "rules/CHAKRA.md 6 · engine/bench_chakra.py",
+      "destino": "pesquisa_dev",
+      "testes": {
+        "dois_mundos": "sim: é método de medição, vale em qualquer mundo",
+        "pc_parado": "sim",
+        "medida": "é a própria medida",
+        "gosto": "não"
+      },
+      "porque": "ACHADO: a tabela de mana do MT (pequena 30 · média 80 · grande 200 · enorme 500 · descomunal 1500 · calamidade 4000; custo 5/15/40/100/250/600/1500) é a mesma v2.6 que o Naruto RPG reprovou (5,66 de 7,5): lá um Orochimaru caía a 6% depois de UM jutsu S",
+      "risco": "trocar a mana do MT por gosto; mexer em mesa ao vivo",
+      "contra": "o MT pode ter outro cânone de volume (Rudeus, Roxy, Orsted) que a tabela já serve",
+      "condicao": "ferramenta de bench no engine (critérios e âncoras lidos do universo); roda primeiro no MT com âncoras do cânone do MT; trocar número só com a medida e o OK do autor",
+      "medicao": "rodar o bench com âncoras do MT (quantos feitiços de cada rank um Rei, um Santo e um Imperial lançam antes do desmaio, contra o cânone)",
+      "estado": "depois",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medir não é regra para o Mestre; trocar a mana do MT sem erro visto pode quebrar o jogo: só mede, e só com o OK do autor muda número"
+      }
+    },
+    {
+      "id": "T-043",
+      "peca": "A tabela vale para todos: o NPC paga o mesmo custo, tem o mesmo teto e descansa pelas mesmas operações; NPC que luta sem acabar está fora da regra",
+      "de": "rules/CHAKRA.md 6-2",
+      "destino": "engine",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "medir: casts de NPC em combate na don e na dante sem débito de mana",
+        "gosto": "não"
+      },
+      "porque": "é a Justiça Absoluta vista do lado do antagonista",
+      "risco": "contabilidade pesada de figurante",
+      "contra": "figurante sem ficha não tem mana",
+      "condicao": "NPC com ficha que conjura debita como o PC (engine cast e attack); figurante sem ficha fica de fora",
+      "medicao": "contar",
+      "estado": "ja_aqui",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui todo cast debita mana, PC ou NPC (CAST_MANA_NOT_SPENT)"
+      }
+    },
+    {
+      "id": "T-044",
+      "peca": "Esgotamento em faixas (50/25/10/0 %) com penalidade e o corpo narrado; abaixo de zero é morte",
+      "de": "rules/CHAKRA.md 8",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o mecanismo (faixas declaradas pelo universo) é genérico; os números e a morte abaixo de zero são do Naruto; no MT, mana 0 = desmaio (magic.json#depletion), sem faixas",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o medidor real nunca aparece como barra",
+      "risco": "penalidade nova no MT",
+      "contra": "o MT não tem faixa no cânone",
+      "condicao": "faixas lidas do universo; no MT a lista é vazia",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-045",
+      "peca": "Recuperação por operações declaradas: nenhum descanso curto vale mais que um longo; teto dos multiplicadores (×1,75)",
+      "de": "rules/CHAKRA.md 8-2 · 8-2-B",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: as duas operações já existem aqui (magic.json#recovery: sono 100 %, leve 25 % em 60 min); a trava e o teto são genéricos; os números (15/90 %) são do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "fecha a pilha de bênçãos que transforma o curto no longo",
+      "risco": "—",
+      "contra": "aqui não há pilha de multiplicadores ainda",
+      "condicao": "a trava e o teto sobem para _base; o Naruto troca os números",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "a trava do descanso só faz sentido com a pilha de multiplicadores do Naruto; aqui não há pilha nem erro"
+      }
+    },
+    {
+      "id": "T-046",
+      "peca": "Fonte: refil por troca em combate (0/2/5/10/15 %), com teto na reserva; nenhum ponto nasce acima do máximo",
+      "de": "rules/CHAKRA.md 8-5",
+      "destino": "engine+universo:<cada>",
+      "testes": {
+        "dois_mundos": "sim: o Don já absorve mana do ambiente (traço absorcao_mana_ambiente; origins.json#origins.heritage.absorption)",
+        "pc_parado": "sim",
+        "medida": "medir: como o engine aplica hoje a absorção do Don por rodada",
+        "gosto": "não"
+      },
+      "porque": "Madara e Naruto não acabam por torneira, não por tanque",
+      "risco": "PC sem restrição de energia (lá dito em voz alta)",
+      "contra": "pode já estar coberto pela absorção da herança",
+      "condicao": "campo de refil por rodada na ficha, teto = máximo, dado pelo universo e pelo traço",
+      "medicao": "medir",
+      "estado": "ja_aqui",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "o mecanismo já existe: absorção por traço com teto (ABSORB_CAP, origins.json#origins.heritage.absorption); o Naruto só traz os números"
+      }
+    },
+    {
+      "id": "T-047",
+      "peca": "Estoque fora da reserva: selo ou item que guarda energia; enche devagar (5 %/dia, no dia sem recuperar), saca instantâneo, é visível e quebrável",
+      "de": "rules/CHAKRA.md 8-3",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: no MT o item carregado e a pedra de mana guardam mana (magic.json#circles.charged_item)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "é poupança, não atalho",
+      "risco": "virar bateria infinita",
+      "contra": "o item carregado do MT guarda um feitiço, não mana solta",
+      "condicao": "reservatório com teto, taxa de enchimento e saque declarados; o universo dá os números",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-048",
+      "peca": "Transferência entre pessoas: doar até 25 % por cena, encaixe 100 % ou 50 % (o excesso fere); absorver do inimigo só com via declarada na ficha",
+      "de": "rules/CHAKRA.md 8-4",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o mecanismo é genérico; no MT a transferência não tem cânone (inerte até ter)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "a trava fecha 'lutar para nunca acabar'",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "operação de recurso entre fichas; via de absorção só por traço",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-049",
+      "peca": "Sobrecarga ×2/×3/×5/×10 e o preço no corpo acima de ×3 (tenketsu queimados)",
+      "de": "rules/CHAKRA.md 8",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "a sobrecarga já está aqui igual (magic.json#overcharge); o preço no corpo é física do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "só o preço vai ao universo; a escada já é do engine",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-050",
+      "peca": "Selos de mão e a escada de velocidade (completa, reduzida, uma mão, sem selo), cada degrau destravado por marco; selo é cena",
+      "de": "rules/CHAKRA.md 7",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: o MT tem canto e silencioso (magic.json#incantation, #silent_casting), que é o par dele",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo; o interromper do conjurador já é do engine (combat.json#interrupt_caster)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-051",
+      "peca": "Dizer o nome dá +10 % e anuncia a técnica; sob furtividade declarada o anúncio é dispensado e a dispensa aparece no menu",
+      "de": "rules/CHAKRA.md 7, 7-4",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: contradiz a regra do autor para o MT (o PC diz o nome da magia mesmo em voz baixa, CAST_NO_NAME); o +10 % já está aqui",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "sim"
+      },
+      "porque": "—",
+      "risco": "a dispensa vazar para o MT",
+      "contra": "—",
+      "condicao": "só no Naruto",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-052",
+      "peca": "O nome gritado em romaji, nunca kanji; o grito é proporcional ao esforço e raro",
+      "de": "rules/CHAKRA.md 7-4-B",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o romaji é do Naruto; 'grito proporcional ao esforço' é ofício de narração (vai ao T-021, o Designer decide)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "sim"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "registro do universo; o ofício genérico pelo T-021",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-053",
+      "peca": "Selo inverso ou falso: começar sequência conhecida e trocar no fim (INT contra Percepção)",
+      "de": "rules/CHAKRA.md 7",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-054",
+      "peca": "Roda das naturezas: a vantajosa anula a fraca de rank igual ou menor; rank maior atravessa a desvantagem",
+      "de": "rules/NINJUTSU.md 12",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "a tabela de vantagem elemental com 'atravessa por rank' é genérica e fica vazia no MT (não há roda no cânone do MT)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "troca resistência elemental por disputa de rank",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "tabela de vantagem lida do universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-055",
+      "peca": "Choque de mesma natureza: decide a energia posta (igual anula; quem pôs mais atravessa e o outro leva dobrado)",
+      "de": "rules/NINJUTSU.md 12 (DB3)",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não sem medir: o MT só tem contrafeitiço a partir de Santo (combat.json#counterspell); dois feitiços iguais se encontrando não têm regra lá",
+        "pc_parado": "sim",
+        "medida": "medir: choques de feitiço na don e na dante",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo; se o MT precisar, vira proposta nova com o caso",
+      "medicao": "contar",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-056",
+      "peca": "Afinidade: uma natureza de nascença (o papel revela); custo −25 % dentro, +25 % fora; teto prático fora dela",
+      "de": "rules/NINJUTSU.md 12",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: no MT não há afinidade inata (o Rudeus faz os quatro)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-057",
+      "peca": "O elemento nasce da energia; o ambiente nunca habilita: amplifica (custo −25 %, um degrau acima) ou atrapalha (+25 %), interage com o cenário, e o terreno fica mudado",
+      "de": "rules/NINJUTSU.md 12-3",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: no MT a magia também cria a água e o fogo; a regra é anti-nerf ('faltou fonte' é freio só contra o PC)",
+        "pc_parado": "sim",
+        "medida": "medir: turnos da don e da dante em que magia foi negada ou encolhida por falta de fonte",
+        "gosto": "não"
+      },
+      "porque": "a Justiça Absoluta pela porta do ambiente",
+      "risco": "o ambiente virar bônus fixo de toda cena",
+      "contra": "o rastro e o efeito físico já são fato do mundo aqui (magic.json#trace)",
+      "condicao": "_base: elemento sem fonte; amplificação e hostilidade com números do universo; interação narrada",
+      "medicao": "FEITA (28/11): 0 turnos com magia freada por falta de fonte nas duas mesas (regex na prosa): não há defeito aqui; sobe só o texto na base, sem trava",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "0 casos de freio por falta de fonte nas duas mesas: texto na base daria caminho; fica na física do Naruto (12-3)"
+      }
+    },
+    {
+      "id": "T-058",
+      "peca": "Mudar a forma de uma técnica conhecida sem aprender outra (CD pela ousadia)",
+      "de": "rules/NINJUTSU.md 13",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim: aqui a forma é obrigatória e criativa (magic.json#casting.creative_forms, #speaking.forma)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui na forma; falta só a CD pela ousadia, se o autor quiser",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-059",
+      "peca": "Técnica colaborativa: dois usuários combinam elementos no mesmo alvo; sucesso = um rank acima do maior",
+      "de": "rules/NINJUTSU.md 13",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "provável: o MT não proíbe, e a magia mista de um só (magic.json#mixed_magic) é o par",
+        "pc_parado": "sim",
+        "medida": "sem dado: nenhuma mesa daqui tentou",
+        "gosto": "não"
+      },
+      "porque": "canônico e subusado",
+      "risco": "virar atalho de rank",
+      "contra": "o MT não mostra dupla de magos combinando",
+      "condicao": "teste dos dois; rank acima com teto do effect_ceiling",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "nenhuma mesa daqui tentou; +1 rank por dupla pode furar o effect_ceiling do MT"
+      }
+    },
+    {
+      "id": "T-060",
+      "peca": "Kekkei genkai, tōta e Yin-Yang: técnica de linhagem sem rank D–S; CD pelo eixo de quem usa e custo pela escala do uso",
+      "de": "rules/NINJUTSU.md 14",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o princípio 'técnica de sangue não tem rank: a força é de quem usa' poderia servir aos olhos demoníacos do MT, sem caso aqui",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-061",
+      "peca": "Técnica criada na mesa: rank pela escala de impacto; tempo de desenvolvimento pelo rank (C dias, B semanas, A meses, S anos); a falha produz uma versão instável utilizável com risco; o nome é do jogador",
+      "de": "rules/NINJUTSU.md 16",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: o Rudeus inventa feitiço; aqui já há 'feitiço novo = elemento + rank + três decisões' (magic.json#speaking)",
+        "pc_parado": "sim",
+        "medida": "medir: feitiços criados na don e na dante e quanto tempo levaram",
+        "gosto": "não"
+      },
+      "porque": "a falha produtiva não existe aqui",
+      "risco": "—",
+      "contra": "o relógio de treino daqui pode já cobrir o tempo",
+      "condicao": "o tempo pelo relógio daqui; a versão instável sobe para _base",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui o feitiço novo já tem regra (speaking); a versão instável é do Naruto (o Rasenshuriken)"
+      }
+    },
+    {
+      "id": "T-062",
+      "peca": "Escala de impacto por rank (uma ordem de grandeza por degrau; narrar no rank da ficha)",
+      "de": "rules/NINJUTSU.md 15",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui: ranks.json#impact_scale",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-063",
+      "peca": "Bancos de técnicas canônicas: ninjutsu (15), taijutsu (19), genjutsu (22) e o JUTSU-DATABOOK (rank, classe, usuário por databook)",
+      "de": "rules/NINJUTSU.md 15 · TAIJUTSU.md 19 · GENJUTSU.md 22 · world/JUTSU-DATABOOK.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "é dado do mundo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o Mestre lê o rank do cânone, não da cabeça",
+      "risco": "carga inteira",
+      "contra": "—",
+      "condicao": "registros jutsu_* em canon/ com source DB1–DB4; lidos pela busca",
+      "medicao": "canon get de 20 técnicas",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-064",
+      "peca": "A arte do corpo não gasta energia, funciona sob supressão; rank alto pede atributo físico, não domínio de energia",
+      "de": "rules/TAIJUTSU.md 17",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: no MT a espada usa Touki (swordsmanship.json#touki)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-065",
+      "peca": "Estilos: Punho Forte, Punho Gentil (sela o sistema do alvo), nintaijutsu, interceptação, bujutsu de clã",
+      "de": "rules/TAIJUTSU.md 17",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-066",
+      "peca": "Poder pago com o corpo: o domínio desconta o preço (piso: o preço do primeiro degrau; o último nunca desconta) — os Oito Portões",
+      "de": "rules/TAIJUTSU.md 18 (TM-01)",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o mecanismo (preço por uso, desconto pelo domínio, piso) é genérico e fica inerte no MT; os oito portões são do Naruto (com o T-014)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "dá peso à opção",
+      "risco": "o preço perdoado no fim da cena (N3 de lá)",
+      "contra": "—",
+      "condicao": "o engine cobra o preço declarado no traço ou técnica; o universo dá a tabela",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-067",
+      "peca": "A invocação dita do portão (fórmula canônica em romaji) e 'do sexto em diante se fala menos, nunca se cala o golpe'",
+      "de": "rules/TAIJUTSU.md 18, 18-5",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "sim"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo (registro)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-068",
+      "peca": "Ilusão como disputa (aplicar × resistir), profundidade pela margem (raso, firme, total), camadas (+3), o corpo acredita na dor",
+      "de": "rules/GENJUTSU.md 20",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o MT não tem ilusão no cânone; as margens já são do engine (checks.json#margin_bands)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo, sobre checks.json#contests",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-069",
+      "peca": "O que toma o controle do personagem sempre tem saída visível: as rotas de quebra estão no menu (genjutsu sem saída é sequestro)",
+      "de": "rules/GENJUTSU.md 21",
+      "destino": "engine",
+      "testes": {
+        "dois_mundos": "sim: no MT há olho demoníaco e controle de mente; a agência do jogador é do engine",
+        "pc_parado": "sim: só protege",
+        "medida": "medir: turnos com o PC sob controle e se o menu trazia saída",
+        "gosto": "não"
+      },
+      "porque": "é a agência do jogador quando a ficção a tira",
+      "risco": "a saída virar fuga garantida",
+      "contra": "o menu já nasce do estado",
+      "condicao": "condição de controle (charmed, controlled, illusion) no PC obriga o menu a ter ao menos uma rota de quebra do universo; recusa sem",
+      "medicao": "FEITA (28/11): turnos que gravam controle, ilusão ou transe: don 1, dante 7 (na leva, conferir se o menu trazia saída)",
+      "estado": "ja_aqui",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há CONTROL_NO_SAVE: o controlado testa para sair no fim da vez e a cada dano (combat.json#conditions.controlado)"
+      }
+    },
+    {
+      "id": "T-070",
+      "peca": "Vetores de entrada (visual, sonoro, tátil, ambiental) e contramedidas",
+      "de": "rules/GENJUTSU.md 20",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-071",
+      "peca": "Resistência passiva sai de régua de atributo (16–20 +2, 21–25 +3, 26+ +4), nunca de cabeça",
+      "de": "rules/GENJUTSU.md 21 (TM-19)",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o princípio 'número de régua' já é do engine; a régua é do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-072",
+      "peca": "A palavra tem data: o NPC só fala o conceito que o mundo já nomeou na data da campanha (Yin só a partir do cap. 503)",
+      "de": "rules/GENJUTSU.md 20 (TM-10)",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: o MT tem eras; é o mesmo trilho do EARTH_KNOWLEDGE, com data",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "NPC não fala com vocabulário do futuro",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "registro de cânone com 'nomeado_em' (data); a fala de NPC que usa o termo antes recebe aviso",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-073",
+      "peca": "Fūinjutsu: armazenar, conter, barreira, suprimir, explodir, amaldiçoar; INT e preparo; improvisado CD 18, preparado com horas automático; rank do selo = rank do conteúdo",
+      "de": "rules/DISCIPLINAS.md 23",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o preparado × improvisado já existe aqui (magic.json#circles.charged_item); o resto é do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-074",
+      "peca": "Conhecimento selado: quem tem o selo não consegue contar o assunto (a língua selada da Raiz)",
+      "de": "rules/DISCIPLINAS.md 23",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o mecanismo (item de conhecimento que o portador não pode passar) é genérico; no MT não há caso no cânone",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "trava de conhecimento no knowledge do portador; o universo dá a fonte",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-075",
+      "peca": "Medicina: a escada do que alcança e onde para (não devolve membro nem olho, não ressuscita); as Três Proibições",
+      "de": "rules/DISCIPLINAS.md 24",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: o MT tem outra tabela de cura (magic.json#healing_table)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo: healing_table do Naruto (alimenta o T-027)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-076",
+      "peca": "Senjutsu: imobilidade, petrificação, três escolas fechadas, teste de absorção, clone que absorve, aprender pede fonte",
+      "de": "rules/DISCIPLINAS.md 25",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-077",
+      "peca": "A invocação é NPC pleno: território jogável, chefe que negocia e recusa, elenco mínimo com funções, dom do clã, política; contrato por quatro portas com entrevista; ferida volta machucada e lembra; morte real; reverso",
+      "de": "rules/DISCIPLINAS.md 26-1 a 26-8",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: o MT tem invocação (magic.json#disciplines.outras) e espíritos que atendem",
+        "pc_parado": "sim",
+        "medida": "medir: invocações nas mesas daqui e se o invocado teve ficha e voz",
+        "gosto": "não"
+      },
+      "porque": "invocação sem elenco é ferramenta",
+      "risco": "elenco grande para cada contrato",
+      "contra": "aqui a invocação ainda é só disciplina",
+      "condicao": "o invocado tem ficha de vínculo na primeira aparição; o chefe pode recusar pelo vínculo; morte real; os clãs e dons vêm do universo",
+      "medicao": "contar",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-078",
+      "peca": "Escada de custo da invocação (C correio … S chefe) e os clãs vistos no cânone",
+      "de": "rules/DISCIPLINAS.md 26-5, 26-9",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado do mundo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-079",
+      "peca": "Kenjutsu com energia na lâmina, ferramentas, marionete, as Sete Espadas, a ferramenta científica só pós-guerra",
+      "de": "rules/DISCIPLINAS.md 27",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "NÃO: o MT tem as escolas dele (swordsmanship.json)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-080",
+      "peca": "Ato proibido só tem consequência com testemunha E decisão de facção com motivo e custo; a régua é a mesma do cânone (o que a figura canônica fez sem processo, o PC faz sem processo); o Mestre não criminaliza o que entregou como recompensa",
+      "de": "rules/DISCIPLINAS.md 28 · dm/CHECKLIST.md N18",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim: no MT a Igreja de Milis, os demônios e a magia proibida; casa com o T-020 e o POLITICAL_DISCIPLINE",
+        "pc_parado": "sim: sem testemunha nada acontece",
+        "medida": "medir: o relógio da Igreja contra o Don (5/6): cada passo teve testemunha e decisão?",
+        "gosto": "não"
+      },
+      "porque": "a régua dupla só contra o PC é nerf",
+      "risco": "facção sem poder de punir",
+      "contra": "o FACTION_NO_JURISDICTION já cobre a lei fora do território",
+      "condicao": "o evento que pune o PC por ato X cita a testemunha e a decisão da facção; aviso se o cânone mostra figura fazendo X sem processo",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há CRIME_UNRECORDED (crime pela lei do lugar, com testemunhas), FACTION_NO_JURISDICTION, POLITICAL_DISCIPLINE e NPC_NO_MOTIVE; a régua dupla é do kinjutsu do Naruto e vai com ele (T-081)",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-081",
+      "peca": "Os kinjutsu canônicos e o preço de cada um",
+      "de": "rules/DISCIPLINAS.md 28",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado do mundo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-082",
+      "peca": "Implante e transplante funcionam com atrito (rejeição, custo dobrado, vontade do doador)",
+      "de": "rules/DISCIPLINAS.md 28 · LINHAGEM.md 30",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "a categoria 'corpo' da recompensa já é daqui; o atrito é do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-083",
+      "peca": "Entidade ligada ao PC (besta selada, chefe de invocação, Dádiva viva) é NPC pleno com voz e agenda; muda por arcos é violação, como o patrono mudo",
+      "de": "rules/LINHAGEM.md 29",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim: o Veldora selado no Don; a Kurama no Naruto",
+        "pc_parado": "não empurra trama: é voz e opinião",
+        "medida": "medir: falas do Veldora nos turnos da don desde o selo",
+        "gosto": "não"
+      },
+      "porque": "hoje só o patrono tem PATRON_SILENT",
+      "risco": "a entidade virar narradora",
+      "contra": "o Raphael é Dádiva e tem a regra dele",
+      "condicao": "o PATRON_SILENT generaliza para toda entidade com bound_to: pc",
+      "medicao": "FEITA (28/11): o Veldora aparece desde o T000139; em 159 turnos, 21 decisões dele e ~20 falas na prosa. Não está mudo: a peça é trava para o futuro (Kurama, chefe de invocação), não conserto",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há SEALED_ACTS (o selado pensa e decide por dentro) e PATRON_SILENT; medido: o Veldora tem 21 decisões e ~20 falas em 159 turnos",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-084",
+      "peca": "Escada emocional de acesso ao poder selado (vazamento, manto, trégua por cena, parceria, fusão)",
+      "de": "rules/LINHAGEM.md 29",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-085",
+      "peca": "Antiguidade não é onisciência: entidade e arquivo antigos do mundo não reconhecem o que vem de fora",
+      "de": "rules/LINHAGEM.md 29",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim: no MT, quem é velho no Mundo de Seis Faces não reconhece o patrono de fora (memória 'poder de obra sem nerf')",
+        "pc_parado": "sim",
+        "medida": "medir: há trava no ponto de uso, ou só a regra?",
+        "gosto": "não"
+      },
+      "porque": "segredo do PC não vaza por sábio antigo",
+      "risco": "—",
+      "contra": "o EARTH_KNOWLEDGE e o outside_powers já cobrem parte",
+      "condicao": "conhecimento de NPC sobre outside_powers só por canal (testemunho, conversa); recusa no apply",
+      "medicao": "conferir o outside_powers.py",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há EARTH_KNOWLEDGE e outside_powers; nenhum achado de entidade antiga reconhecendo o poder de fora",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-086",
+      "peca": "As nove Bestas, a extração que mata o jinchūriki e o motor de ameaça global",
+      "de": "rules/LINHAGEM.md 29",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado do mundo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-087",
+      "peca": "Dōjutsu: Sharingan por estágios e trauma, Mangekyō com cegueira, Eterno, Byakugan, Rinnegan",
+      "de": "rules/LINHAGEM.md 30",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "não: mudaria a física do MT",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo; o custo no tempo longo pelo T-014",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-088",
+      "peca": "Clã é sangue; a técnica de família (hiden) é saber: ensina, rouba, perde; a linhagem não",
+      "de": "rules/LINHAGEM.md 31, 31-2",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: no MT a escola de espada se ensina e a raça não; separa saber de corpo em qualquer mundo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "o hiden roubável virar gancho de trama (lá dizem 'é gancho de graça')",
+      "contra": "'reencarnado incopiável' já trava a cópia do PC",
+      "condicao": "_base: técnica de família é conhecimento (knowledge); linhagem é traço de corpo; o roubo de hiden do PC segue o T-020",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "sem erro aqui; é a física de clã do Naruto (31-2)"
+      }
+    },
+    {
+      "id": "T-089",
+      "peca": "Ranks E–SS e a escada de domínio por disciplina (Aprendiz … Transcendente, +0 … +10) com teto de execução",
+      "de": "rules/TESTES.md 9",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "a estrutura (rank por disciplina) já é daqui; nomes e bônus são do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo, pelo T-034",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-090",
+      "peca": "Tentar técnica um rank acima: CD pelo rank alvo; a falha aborta e custa o dobro; dois acima é perigo dito antes",
+      "de": "rules/TESTES.md 9, 9-3",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: no MT conjurar acima do rank também cabe; hoje não há regra",
+        "pc_parado": "sim",
+        "medida": "medir: tentativas acima do rank na don e na dante",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "virar atalho",
+      "contra": "o PROMOTION_FEAT já trava a subida",
+      "condicao": "CD da tabela pelo rank alvo; custo dobrado; o dois acima usa o aviso do T-027",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "o autor: 'a regra de um rank acima serve mais para Naruto exclusivamente'"
+      }
+    },
+    {
+      "id": "T-091",
+      "peca": "Seis atributos de lá (CHAKRA, INT, FOR, VEL, VONTADE, CARISMA) em escala 1–20 com faixas; databook ×4 é piso de canônico",
+      "de": "rules/TESTES.md 32",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "os atributos são do universo (T-034); o feito casual acima do teto já é daqui (attributes.json#casual_feats)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-092",
+      "peca": "Ferimento em estados sem PV (intacto, machucado, ferido, grave, morto)",
+      "de": "rules/TESTES.md 32, 32-4",
+      "destino": "descarta",
+      "testes": {
+        "dois_mundos": "NÃO: o engine daqui usa PV e vence",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "o grave que morre sem atendimento já está nos testes de morte daqui",
+      "condicao": "o Naruto roda com PV",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-093",
+      "peca": "Teto de dano pelo gap entre eixos: o muito mais fraco não fere, custa posição, tempo ou recurso",
+      "de": "rules/TESTES.md 32-4",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "provável: aqui já há resolução por escala (ranks.json#scale_resolution) e ameaça legítima ao PC do topo",
+        "pc_parado": "sim",
+        "medida": "medir: golpes de muito abaixo que tiraram PV do PC do topo",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "pode já estar coberto",
+      "condicao": "só a diferença do que a escala daqui não faz",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui a resolução por escala e a ameaça legítima ao PC do topo já cobrem; o gap de eixos é da ficha do Naruto"
+      }
+    },
+    {
+      "id": "T-094",
+      "peca": "O crítico não burla regra dura: não devolve o que não tem cura, não ressuscita, não expõe segredo do PC",
+      "de": "rules/TESTES.md 32",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "_base, junto do T-027",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "nenhum achado de crítico que burlou regra dura; os graus já são do engine",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-095",
+      "peca": "No combate, uma opção do menu é sempre a leitura (o que o inimigo é, quer e o terreno)",
+      "de": "rules/TESTES.md 32",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "medir: menus de combate da don e da dante com leitura",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "menu de combate inchado",
+      "contra": "—",
+      "condicao": "_base",
+      "medicao": "FEITA (28/11): turnos de combate com leitura no menu: don 2 de 7, dante 1 de 16",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "no MT a leitura vem do Sábio e dos Seis Olhos (leitura completa); 2 de 7 e 1 de 16 combates com a opção, sem achado do autor",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-096",
+      "peca": "Esconder a energia × sentir é disputa; percepção é derivada (INT + sensoriamento); sensoriamento é disciplina sem teto de rank",
+      "de": "rules/PROGRESSAO.md 9-4 · TESTES.md 32",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o MT tem leitura de mana e pressão de aura (combat.json#mana_pressure) do jeito dele",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-097",
+      "peca": "Posto ≠ nível; o Mestre nunca sugere promoção; assento é peça diplomática",
+      "de": "rules/PROGRESSAO.md 10",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim: aqui o rank de guilda mede histórico (erro 2)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui; falta só 'o Mestre nunca sugere promoção', se o autor quiser",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-098",
+      "peca": "Treino sem XP; tempo por degrau; acima de Especialista o salto pede fonte (tutor, lugar…)",
+      "de": "rules/PROGRESSAO.md 34",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "a estrutura já é daqui (training_clock, PROMOTION_FEAT, tutor); os tempos são do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-099",
+      "peca": "Havendo professor em cena, o exercício é dele (34-2)",
+      "de": "rules/PROGRESSAO.md 34-2",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o tutor desenha o treino, não o Mestre genérico",
+      "risco": "—",
+      "contra": "progression.json#tutor já existe",
+      "condicao": "_base, se não estiver",
+      "medicao": "conferir progression.json#tutor",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "progression.json#tutor já existe; nenhum achado",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-100",
+      "peca": "Bênçãos pedidas: pequena concedida; grande concedida, negociada ou 'ainda não' com razão verdadeira e prazo; 'não' arbitrário é violação",
+      "de": "rules/PATRONO.md 43",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui (gm/patron.md, PATRON_STINGY)",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-101",
+      "peca": "Patrono nativo do cânone (Besta, ancestral, eco de Indra/Ashura) com o mesmo teto do externo",
+      "de": "rules/PATRONO.md 43 opção B",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "o engine precisa aceitar entidade do cânone como patrono; no MT não há caso",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "sim: escolha de sessão zero"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "config.patron aceita id de canon; o universo diz quais entidades podem",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-102",
+      "peca": "O piso do pacote do patrono fica acima do maior pacote nativo do universo, conferido item a item na criação",
+      "de": "rules/PATRONO.md 43-2",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: o universo declara o maior pacote nativo (no Naruto o jinchūriki; no MT um Deus da Espada ou um Lorde Demônio)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "aqui a criação já erra para cima (M5)",
+      "condicao": "o universo dá a régua; a criação a cita",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-103",
+      "peca": "A bênção evolui por uso em risco e por marco; idêntica da criação ao fim é design morto",
+      "de": "rules/PATRONO.md 43-2",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui (rewards.json bencao_melhoria e estágios)",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-104",
+      "peca": "Criação Express ou passo a passo, escolhida na primeira mensagem; a escada inteira de cada item é mostrada",
+      "de": "dm/CRIACAO.md 41",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui (M8; skill rpg-start-campaign)",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-105",
+      "peca": "Reabrir a criação sem custo nas três primeiras sessões",
+      "de": "dm/CRIACAO.md 41",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "sim: mexe com gosto"
+      },
+      "porque": "—",
+      "risco": "retcon em massa de evento aplicado",
+      "contra": "o /retcon aprovado já cobre",
+      "condicao": "dial de sessão zero, desligado",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica",
+        "evidencia": "nenhum achado de criação que o jogador quis refazer e não pôde; o /retcon aprovado já cobre"
+      }
+    },
+    {
+      "id": "T-106",
+      "peca": "O antecedente da vida anterior é lente permanente da narração",
+      "de": "dm/CRIACAO.md 42",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "medir: turnos da don e da dante em que o antecedente aparece",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "a herança e o earth_teaching já usam",
+      "condicao": "conferir se está no recap",
+      "medicao": "contar",
+      "estado": "ja_aqui",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há config.background, ANTECEDENT_DOMAIN e a etiqueta de antecedente no menu (MENU_TAG_ANTECEDENT)"
+      }
+    },
+    {
+      "id": "T-107",
+      "peca": "Personagem adaptado em três caminhos (herança de alma lacrada com liberação, recriação nativa, híbrido); o nome canônico é do PC; intransferível",
+      "de": "dm/CRIACAO.md 42",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui (origins.json#origins.heritage, existing_character_paths)",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-108",
+      "peca": "Reação a poder inexplicável em escada (rumor, dossiê, teste, contato, ação): no máximo um degrau por evento público, nunca dois",
+      "de": "world/lore-organizacoes.md (protocolo de reação à anomalia) · dm/SEGREDO.md 45-B regra 4",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim: o Reencarnado e o patrono existem nos dois",
+        "pc_parado": "sim: sem evento público não anda",
+        "medida": "medir: a Igreja de Milis contra o Don (Voz do Mundo, relógio 5/6): quantos degraus por evento",
+        "gosto": "não"
+      },
+      "porque": "é teto, não cota: a instituição não pula degrau",
+      "risco": "virar cota de reação",
+      "contra": "o relógio de facção já anda por evento",
+      "condicao": "facção com 'anomaly_step' por PC; o apply recusa subir mais de um degrau por evento público",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "nenhum achado de instituição pulando degrau; a escada é do lore do Naruto e vai com ele (T-115)",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-109",
+      "peca": "O personagem canônico muda com a história: uma ficha por era, e o cânone devolve a da data da campanha",
+      "de": "world/PERSONAGENS-DATABOOK.md (DB1–DB4)",
+      "destino": "engine+universo:naruto",
+      "testes": {
+        "dois_mundos": "sim: no MT o Rudeus de 7 e o de 20, a Eris antes e depois do Deus da Espada",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o Neji de cada era",
+      "risco": "registro duplicado",
+      "contra": "hoje o canon tem um registro por pessoa",
+      "condicao": "registro de canon com 'eras' (de, até); canon get usa a data da campanha",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null,
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+    },
+    {
+      "id": "T-110",
+      "peca": "Relógios que correm sozinhos (Akatsuki, Orochimaru, Raiz, tensão Uchiha, Suna, Kiri, Kumo, mercado negro)",
+      "de": "world/lore-cronologia.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o motor de relógio já é daqui; os relógios são dados",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "world/clocks do universo; com o T-001",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-111",
+      "peca": "Pontos de entrada da campanha por era (o que cada uma abre e fecha)",
+      "de": "world/lore-cronologia.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado; o MT tem suggested_campaign_start",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo (sessão zero)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-112",
+      "peca": "Postos com ocupante em aberto: o Mestre propõe, o jogador confirma, fica registrado; o ocupante novo entra em cena",
+      "de": "world/lore-npcs.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "o princípio (sessão zero pergunta) já é daqui; a lista é do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-113",
+      "peca": "Geografia: países, vilas, o mundo em número, rotas, fronteiras e perigo",
+      "de": "world/lore-geografia.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "world/places + travel.json do universo",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-114",
+      "peca": "Cultura: doutrina, Vontade do Fogo, estrutura social, clã e casamento, religião, tabus e crimes, infância shinobi, cotidiano e dinheiro, luto, como cada vila soa",
+      "de": "world/lore-cultura.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "canon + laws.json (tabus e crimes) + narration.json (como cada vila soa) do universo; a política de conteúdo vale inteira",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-115",
+      "peca": "Organizações: Akatsuki, Raiz, ANBU, Sannin, Oto, Aliança, Sete Espadachins, instituições civis e do mercado",
+      "de": "world/lore-organizacoes.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "entities/factions do universo, com soberania (erro 19)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-116",
+      "peca": "NPCs canônicos com patamar (comando, jonin e clãs, Sannin, Akatsuki, Kage, a geração nova)",
+      "de": "world/lore-npcs.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o número sai de arquivo",
+      "risco": "numerar sozinho (o T-14 de lá: com o autor, item a item)",
+      "contra": "—",
+      "condicao": "canon com ficha; numerar com o autor",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-117",
+      "peca": "Míticos fora de escala: aparição de campanha, nunca de arco",
+      "de": "world/lore-npcs.md · rules/TESTES.md 56",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim: o Deus Dragão raríssimo do MT (erro 13)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-118",
+      "peca": "Databook de personagens por era: os oito números ×4 como piso do canônico",
+      "de": "world/PERSONAGENS-DATABOOK.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "dado",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "canon com eras (T-109)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-119",
+      "peca": "Os 55 invariantes CAN-NN com duas marcas (⬛ sai do corpus, ⬜ inferência)",
+      "de": "world/CANONE.md",
+      "destino": "universo:naruto",
+      "testes": {
+        "dois_mundos": "as camadas já são daqui: ⬛ = project ou obra, ⬜ = rpg_interpretation",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "o Mestre cita o invariante",
+      "risco": "copiar fato morto (L-12)",
+      "contra": "—",
+      "condicao": "NT-CAN-NN em canon/ com a camada; a estrutura do check_canone no validate",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-120",
+      "peca": "Missão abaixo do patamar em um bloco: partida, problema, uma rolagem decisiva, pagamento, uma imagem; sem menu no meio",
+      "de": "dm/TEMPO.md 49-4",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim: aqui já há resolução por escala e montagem (gm_conduct §7)",
+        "pc_parado": "sim",
+        "medida": "medir: quests abaixo do PC na don e na dante e quantos turnos levaram",
+        "gosto": "sim: quem quer detalhe pede"
+      },
+      "porque": "—",
+      "risco": "comprimir a missão que o jogador escolheu jogar (L-14)",
+      "contra": "—",
+      "condicao": "_base; o jogador que pede detalhe tem detalhe",
+      "medicao": "FEITA (28/11): na dante as quests C–F abaixo do PC saíram em 1–2 turnos: já acontece; sobe só o texto na base, sem trava",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido: na dante as quests abaixo do PC já saem em 1–2 turnos",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-121",
+      "peca": "As paradas do skip e o retorno em cena que mostra o tempo",
+      "de": "dm/TEMPO.md 49-11, 49-12",
+      "destino": "base",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "já aqui (progression.json#time_skip.interruptions e steps)",
+      "medicao": "—",
+      "estado": "ja_aqui",
+      "decisao": null
+    },
+    {
+      "id": "T-122",
+      "peca": "A taxa de colheita do skip (1 mês = 2 menores + 1 médio …)",
+      "de": "dm/TEMPO.md 49-9",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "NÃO: o relógio de treino daqui vence",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "fica lá (dito no T-029)",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-123",
+      "peca": "Auditoria da recompensa por categoria: a categoria que nunca foi paga é a próxima",
+      "de": "dm/RECOMPENSA.md 55-11",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "medir: rewards.json#record e as categorias pagas na don e na dante",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "virar cota",
+      "contra": "a recompensa daqui nasce por feito",
+      "condicao": "só aviso, nunca cota",
+      "medicao": "contar",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "aqui já há REWARD_DUE e REWARD_OVERDUE por feito; auditoria por categoria viraria cota",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-124",
+      "peca": "Opção recusada não volta na mesma sessão e nunca vira cobrança de NPC",
+      "de": "dm/TURNO.md 50 (regras da oferta)",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: tira repetição",
+        "medida": "medir: opções repetidas na mesma sessão na don e na dante",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "o turn new avisa a opção que repete uma recusada na sessão",
+      "medicao": "FEITA (28/11): 107 de 903 opções da don (12 %) e 78 de 882 da dante (9 %) repetem o mesmo texto na mesma sessão",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "medido: as opções 'repetidas' (12 % e 9 %) são escolhas que seguem válidas na cena, não oferta recusada que voltou; MENU_EDGE_REPEAT já cuida do pulo repetido",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-125",
+      "peca": "Confiança é seletiva: o que a NPC contou ao PC em confiança não vira traço público dela",
+      "de": "dm/CHECKLIST.md V-14",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "o knowledge já tem secret",
+      "condicao": "item de conhecimento 'em confiança' não entra em rumor nem em fala a terceiros sem decisão dela",
+      "medicao": "—",
+      "estado": "revisto",
+      "decisao": null,
+      "revisao": {
+        "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
+        "evidencia": "nenhum achado de confidência virando rumor; o knowledge já tem secret",
+        "reabre": "só com achado do autor ou erro medido nas mesas daqui"
+      }
+    },
+    {
+      "id": "T-126",
+      "peca": "Dial de custo do turno (rápido, normal, pleno)",
+      "de": "dm/TURNO.md 44-B",
+      "destino": "fica_la",
+      "testes": {
+        "dois_mundos": "o par daqui é o HOT_PATH ≤ 39 KB e o ritmo (config.pace)",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "—"
+      },
+      "porque": "—",
+      "risco": "—",
+      "contra": "—",
+      "condicao": "fica lá",
+      "medicao": "—",
+      "estado": "proposta",
+      "decisao": null
+    },
+    {
+      "id": "T-127",
+      "peca": "Pesquisa profunda de storytelling: as duas narrações lado a lado (dm/NARRACAO.md de lá, com RePoG, Swain, Parker/Stone, Maass, Rowling; policies/narration.md daqui), com referências e leitura crítica",
+      "de": "pedido do autor, 28/11 ('procure melhorias de storytelling ou coloque como depois para o Dev fazer uma pesquisa profunda'); dm/NARRACAO.md · REFERENCIAS.md",
+      "destino": "pesquisa_dev",
+      "testes": {
+        "dois_mundos": "a narração é do engine e da base; o registro é do universo",
+        "pc_parado": "a conferir por proposta",
+        "medida": "cada proposta traz o erro visto nas mesas (turno, achado) e a fonte",
+        "gosto": "registro e ritmo mexem com gosto: o Designer e o autor decidem"
+      },
+      "porque": "melhoria de storytelling só vale se for real, fundamentada e sem brecha",
+      "risco": "trazer ofício que daqui já tem (o MT e o Naruto vêm do mesmo Sistema Mestre); regra de narração para erro que não acontece",
+      "contra": "policies/narration.md daqui já é extensa e cobrada pelo engine (avisos de narração)",
+      "condicao": "o Dev lê as fontes de verdade (não de memória), compara linha a linha, mede nas mesas e entrega uma lista curta com fonte, erro visto e brecha possível de cada item; nada entra sem o autor; absorve o T-021",
+      "medicao": "a lista é a medição",
+      "estado": "depois",
+      "decisao": null
     }
   ],
-  "fila_de_triagem": [
+  "fila_de_triagem": [],
+  "triados": [
+    "world/governanca.md",
+    "rules/ECONOMIA-E-MAPA.md",
+    "world/ORDEM.md",
+    "dm/MUNDO-VIVO.md",
     "dm/TEMPO.md",
     "dm/RECOMPENSA.md",
     "rules/TESTES.md",
@@ -351,11 +2468,94 @@
     ".agents/skills/fila e medir",
     ".claude/agents/cto e revisor"
   ],
-  "triados": [
-    "world/governanca.md",
-    "rules/ECONOMIA-E-MAPA.md",
-    "world/ORDEM.md",
-    "dm/MUNDO-VIVO.md"
-  ],
-  "principio": "o engine é o AgentApollo e vence: o mundo absorvido respeita as regras daqui; onde a peça de lá contradiz o engine, ela sai (autor, 26/11). Tudo sob demanda: o Mestre lê pelo índice de regras e pela busca no cânone, nunca o arquivo inteiro; mecanismo genérico é INERTE: o engine nunca cria instituição; ele só roda quando os dados do universo declaram a instituição que o usa (sem isso, nada aparece no mundo: no MT não nasce Livro Bingo; autor, 26/11)"
+  "principio": "o engine é o AgentApollo e vence: o mundo absorvido respeita as regras daqui; onde a peça de lá contradiz o engine, ela sai (autor, 26/11). Tudo sob demanda: o Mestre lê pelo índice de regras e pela busca no cânone, nunca o arquivo inteiro; mecanismo genérico é INERTE: o engine nunca cria instituição; ele só roda quando os dados do universo declaram a instituição que o usa (sem isso, nada aparece no mundo: no MT não nasce Livro Bingo; autor, 26/11)",
+  "plano": {
+    "regra": "plano inteiro decidido antes; implementação em massa só quando o autor pedir, leva por leva, nos DOIS repositórios (este e MUSHOKU TENSEI - DEV, a giraud_ashton), cada um em worktree; regra só para erro que acontece (o que o MT não tem e não erra não entra no engine geral); peça inerte no MT não escreve linha nas regras do MT nem aviso nas mesas dele; teste que reprova e passa, suíte -j 4, validate das mesas, commit e push no fim de cada leva",
+    "levas": [
+      {
+        "leva": "A",
+        "nome": "Camada base: universes/_base com fusão por chave; as regras do MT saem idênticas",
+        "pecas": [
+          "T-017",
+          "T-016",
+          "T-030"
+        ],
+        "prova": "as regras fundidas do MT byte a byte iguais às de hoje; suíte e validate das três mesas verdes"
+      },
+      {
+        "leva": "B",
+        "nome": "Engine para dois mundos e os mecanismos que só o Naruto liga",
+        "pecas": [
+          "T-034",
+          "T-041",
+          "T-044",
+          "T-047",
+          "T-048",
+          "T-054",
+          "T-066",
+          "T-072",
+          "T-074",
+          "T-077",
+          "T-101",
+          "T-102",
+          "T-109"
+        ],
+        "depende": [
+          "A"
+        ],
+        "prova": "o grep de palavra de mundo no engine vira teste; o MT sai idêntico"
+      },
+      {
+        "leva": "C",
+        "nome": "Universo Naruto: física, cânone, dados, registro, e a consulta entre mundos",
+        "pecas": "toda peça de destino universo:naruto e o T-004",
+        "depende": [
+          "B"
+        ],
+        "prova": "o bench_chakra passa; canon search de 20 perguntas de mesa acha o registro"
+      },
+      {
+        "leva": "D",
+        "nome": "Mecânicas de mundo do Naruto",
+        "pecas": [
+          "T-001",
+          "T-002",
+          "T-011",
+          "T-012",
+          "T-013",
+          "T-014",
+          "T-015",
+          "T-033"
+        ],
+        "depende": [
+          "C"
+        ]
+      },
+      {
+        "leva": "E",
+        "nome": "Medir antes de decidir",
+        "pecas": [
+          "T-003",
+          "T-042"
+        ],
+        "nota": "T-003 mede o domínio na don e na dante; T-042 só mede a mana do MT; nenhum número muda sem o OK do autor"
+      },
+      {
+        "leva": "pesquisa",
+        "nome": "Storytelling com referências (Dev)",
+        "pecas": [
+          "T-127",
+          "T-021"
+        ]
+      },
+      {
+        "leva": "depois",
+        "nome": "Tensura como universo próprio",
+        "pecas": [
+          "T-018"
+        ]
+      }
+    ],
+    "fica_la_reabre": "as peças de conduta revistas (T-007, T-008, T-009, T-019, T-025 a T-029, T-037, T-038, T-080, T-083, T-085, T-094, T-095, T-099, T-108, T-120, T-123 a T-125) voltam só com achado do autor ou erro medido aqui"
+  }
 }
