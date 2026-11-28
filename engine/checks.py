@@ -367,6 +367,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             raise EngineError("SOCIAL_CATEGORY", f"{actor}: profile.social_category '{trade}' não é categoria "
                                                  f"({', '.join(sorted(k for k in table if k != 'source'))})")
         trade_bonus = int(table[trade].get("training", 0))
+    drain = R.depletion_band(u, ch) if rank_of in R.energy_disciplines(u) else None  # T-044: só o universo com faixas
+    drain_bonus = int((drain or {}).get("penalty", 0))
     spec = str(dc_spec).split(":")
     if entry and entry.get("against") == "pessoa" and (spec[0] in ("threat", "mundo", "fixed") or spec[0].isdigit()):
         cats = ", ".join(k for k in u.rules("checks")["social_dc"] if k != "source")
@@ -432,6 +434,8 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         prov.append(f"ofício {trade} {trade_bonus:+d} (ficha {actor}; rules/checks.json#forms.social_vs_sheet)")
     if bonus:
         prov.append(f"bônus {bonus:+d} ⚠️ À MÃO")
+    if drain_bonus:
+        prov.append(f"esgotamento {drain['name']} {drain_bonus:+d} ({u.resource['label']}; magic.json → depletion_bands)")
     prov.append(dc_note)
 
     scale = "normal"
@@ -471,7 +475,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         _guard_social_check(c, turn, skill, attr, vs or (ids[0] if ids else None), rolls=scale != "auto_success",
                             declares=bool(entry and entry.get("pc_declares")), declared=declared)
 
-    total_mod = mod + int(rank_bonus) + trade_bonus + int(bonus)
+    total_mod = mod + int(rank_bonus) + trade_bonus + int(bonus) + drain_bonus
     record = {"actor": actor, "purpose": purpose, "attribute": attr, "dc": dc, "dc_basis": dc_note, "manual": manual_dc or bool(bonus),
               # derivada = saiu de ficha ou tabela sem escolha; :N na faixa social é escolha (métrica do piloto, plano_cd §3)
               "form": FORMS.get(spec[0], "mao"), "derived": not manual_dc and not (spec[0] == "social" and len(spec) > 2)}
@@ -539,7 +543,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
             record["defended"] = defense["defended"]
     band, impact = R.attribute_band(u, value)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar a faixa, nunca abaixo)"
-    if attr == "AGI" and R.speed(u, ch):
+    if attr == u.role("AGI") and R.speed(u, ch):
         scale_line += f" · {R.speed(u, ch)}"
     out = {"line": line, "provenance": "⚙️ " + record["provenance"], "roll": record, "scale": scale_line}
     if mband:  # a folga mede a escala: o narrador entrega a faixa, nem mais nem menos (rules/checks.json#margin_bands)

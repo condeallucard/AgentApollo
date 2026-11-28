@@ -164,7 +164,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
               chant: str | None = None, silent: bool = False, release: str | None = None, metodo: str | None = None,
               power: str | None = None, forma: str | None = None, velocidade: str | None = None, mixed_degree: str | None = None,
               afford: bool = True, verso: str | None = None, power_required: bool = True, nome: str | None = None,
-              sem_nome: str | None = None, spent: int = 0) -> dict:
+              sem_nome: str | None = None, spent: int = 0, invocado: str | None = None) -> dict:
     """``mixed_degree``: grau do teste de CON da magia mista (None = ainda não rolado). ``afford=False`` só calcula,
     sem recusar por mana (sondagem do ``route_cast``). ``spent``: a mana dos feitiços já anexados ao mesmo turno por quem
     lança (cast_on_turn), para o antes e o depois de cada um saírem em cadeia (DON-20261118-03)."""
@@ -233,6 +233,14 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
 
     base = int(u.rules("ranks")["mana_cost"][spell_rank])
     cost = raw_cost = base * int(overcharge) * int(stage.get("cost_multiplier", 1))
+    label = u.resource["label"]
+    control, level = mr.get("control"), ((ch.get("stats") or {}).get("mana") or {}).get("control")
+    if control:  # T-041: o eixo de controle do universo multiplica o custo (o MT não tem a chave: ×1)
+        mult = control["multipliers"].get(level)
+        if mult is None:
+            raise EngineError("CONTROL_MISSING", f"{caster}: stats.mana.control {level!r} não é nível de controle "
+                                                 f"({', '.join(control['multipliers'])}; magic.json → control)")
+        cost = raw_cost = max(1, math.ceil(cost * float(mult)))
     reducer, reducer_src = heritage_cost_multiplier(c, ch) if heritage_power(ch, discipline) else (1.0, None)
     if reducer_src:
         cost = max(1, math.ceil(cost * reducer))
@@ -272,7 +280,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     mana = (ch.get("stats") or {}).get("mana") or {}
     current = int(mana.get("current", 0)) - int(spent)
     if afford and cost > current:
-        raise EngineError("MANA_INSUFFICIENT", f"custo {cost} > mana atual {current} (SM §18)")
+        raise EngineError("MANA_INSUFFICIENT", f"custo {cost} > {label} atual {current} (SM §18)")
     after = current - cost
     mode = "silenciosa" if silent else (f"canto de amplificação ({chant})" if amplifies
                                          else "encantamento (anuncia; interrompível: CON CD 10 + dano)")
@@ -282,7 +290,12 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if capped:
         warnings.append(f"efeito {order[-1]} só de conjurador {order[-1]} na disciplina (SM §17: escala continental é de "
                         f"conjurador Deus): a amplificação parou em {effective_rank} (rules/magic.json#effect_ceiling)")
-    if after == 0:
+    if mr.get("depletion_bands"):  # T-044: as faixas do universo no lugar do desmaio e do EXAUSTO do MT
+        band = R.depletion_band(u, ch, after)
+        if band:
+            warnings.append(f"{label} em {band['name']}: {band['body']}" + (f" ({band['penalty']:+d} nos testes de conjuração)"
+                            if band.get("penalty") else "") + " (magic.json → depletion_bands)")
+    elif after == 0:
         warnings.append("mana a 0 = desmaio imediato, horas inconsciente (SM §18)")
     elif after < 0.25 * int(mana.get("max", current) or 1):
         warnings.append("mana abaixo de 25%: condição EXAUSTO (desvantagem em tudo, SM §34)")
@@ -292,6 +305,11 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     if amplifies and chant != default_chant:
         warnings.append(f"canto {chant} escolhido: o tipo é pedido do jogador (sem pedido, vale o {default_chant}); o texto "
                         f"do canto é fala do PC, só o que ele escreveu (policies/narration.md §1)")
+    summon = mr.get("summon_contract")
+    if summon and discipline in summon.get("disciplines", []) and (not invocado or c.character(invocado) is None):
+        # T-077: o invocado é NPC pleno (ficha, vínculo, recusa, morte real); só o universo com a chave
+        warnings.append(f"invocação sem a ficha do invocado ({invocado or '--invocado <id>'}): {summon['rule']} "
+                        f"(magic.json → summon_contract)")
     if stage.get("exhaustion_condition"):
         warnings.append(f"liberação total: grave a condição '{stage['exhaustion_condition']}' no caster neste turno "
                         f"(horas de vulnerabilidade real, SM XI-5)")
@@ -309,6 +327,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
            "verso": (str(verso).strip() or None) if verso else None}
     if mixed is not None:
         rec["mixed_check"] = mixed_degree
+    if invocado:
+        rec["invocado"] = invocado
     if used is not None:
         rec["heritage_power"] = used.get("name")
     if release is not None:
@@ -321,7 +341,8 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
     prov = [f"{discipline}={disc_rank} (ficha {caster})" if mixed is None else
             f"mista {parts[0]}={ranks[0]} + {parts[1]}={ranks[1]} → feitiço até {disc_rank}; {mixed['check']['attribute']} CD "
             f"{mixed['check']['dc']}: {mixed_degree or 'rola ao anexar ao turno'} (rules/magic.json#mixed_magic; SM §14)",
-            f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}",
+            f"custo {base} (rules/ranks.json#mana_cost[{spell_rank}]) × sobrecarga {overcharge} = {base * int(overcharge)}" +
+            (f" × controle {level} {control['multipliers'][level]:g} → {raw_cost} (magic.json → control)" if control else ""),
             f"efeito: sobrecarga efetiva ×{effective_oc} → rank efetivo {effective_rank}, potência ×{round(potency, 2)} (rules/magic.json)" +
             (f"; escala pelo rank da ficha ({disc_rank}), o efetivo só no choque de potência pura: scale --potencia {effective_rank} "
              "(rules/ranks.json#scale_resolution.potency)" if effective_rank and effective_rank != disc_rank else "")]
@@ -349,7 +370,7 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
             (f" ×{overcharge}" if overcharge > 1 else "") +
             (f" · liberação {release} de {rec['heritage_power']}" if release else "") + (f" · {mode}") +
             (" · FALHOU: não sai" if failed else "") +
-            f" → custo {cost} mana ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
+            f" → custo {cost} {label} ({current}→{after}) · rank efetivo {effective_rank or '—'}" +
             (f" · dano {damage}" if damage and damage != "narrative" else " · EVENTO NARRATIVO" if narrative else "") +
             (f" · cura: {cure}" if cure else ""))
     return {"line": line, "provenance": "⚙️ " + " · ".join(prov), "cast": rec, "warnings": warnings}

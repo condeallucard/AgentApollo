@@ -101,11 +101,11 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
     if scale != "normal":
         prov.append(f"escala: {drank} vs {att_rank} → {scale} (rules/ranks.json#scale_resolution)")
     if how == "apara":
-        attr = max(("FOR", "AGI"), key=lambda a: R.effective_attribute(u, de, a)[0])
+        attr = max((u.attribute("FOR"), u.attribute("AGI")), key=lambda a: R.effective_attribute(u, de, a)[0])
         rb = R.attack_bonus(u, drank)
         rb = 0 if rb == "narrative" else int(rb)
     else:
-        attr, rb = "AGI", 0
+        attr, rb = u.attribute("AGI"), 0
     value = R.effective_attribute(u, de, attr)[0]
     dmod = R.modifier(u, value) + rb
     prov.insert(0, f"{attr} {value} → {R.modifier(u, value):+d}" + (f" · espada {drank} → {rb:+d}" if rb else "") + f" (ficha {defender})")
@@ -129,6 +129,7 @@ def _defend(c: Campaign, turn: str | None, rng, *, how: str, attacker: str, att:
 
 def _effective_attr(u, ch: dict, attr: str) -> tuple[int, int]:
     """(valor da ficha, bônus efetivo) — Touki em FOR/AGI/VIT e traços com mecânica (rules.effective_attribute)."""
+    attr = u.attribute(attr)
     base = int(ch["stats"]["attributes"][attr])
     value, _ = R.effective_attribute(u, ch, attr)
     return base, value - base
@@ -147,7 +148,7 @@ def run_initiative(c: Campaign, actors: list[str], *, turn: str | None = None, r
         mod = R.modifier(u, base + touki)
         school, mech = _school(u, ch)
         sbonus = int(mech.get("initiative", 0))
-        prov = [f"AGI {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
+        prov = [f"{u.attribute('AGI')} {base}{f' {touki:+d} efetivo' if touki else ''} → mod {mod:+d} (ficha {actor})"]
         if sbonus:
             prov.append(f"escola {school} {sbonus:+d} (rules/swordsmanship.json#schools)")
         for t in (ch.get("abilities") or {}).get("techniques", []) or []:

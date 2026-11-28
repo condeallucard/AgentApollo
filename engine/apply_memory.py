@@ -311,6 +311,14 @@ def _apply_knowledge(c: Campaign, changes: list[dict], rep: Report, turn: dict, 
         via = str(item.get("via") or "")
         if item["source"] == "told" and not (c.entity_exists(via) or (via.startswith("fora:") and via[5:].strip())):
             rep.error("REF", f"{where}: 'told' exige 'via' com quem contou (id com ficha, ou 'fora:<quem>' para quem não tem ficha)")
+        if item["source"] == "told" and c.entity_exists(via):  # T-074: quem tem o selo não consegue contar o assunto
+            from .knowledge import own_items
+            shut = [k.get("id") for k in own_items(c, via) if k.get("sealed") and (
+                (item.get("fact") and k.get("fact") == item.get("fact")) or set(k.get("about") or []) & set(item.get("about") or []))]
+            if shut:
+                rep.error("SEALED_KNOWLEDGE", f"{where}: {via} tem o assunto selado ({', '.join(shut)}): a língua não conta "
+                                              f"(knowledge sealed); o selo se quebra por ação, nunca pela conversa")
+                continue
         if item.get("domain") == "earth":
             ch = c.character(holder)
             if ch is None or ch.get("profile", {}).get("origin") != "reincarnated":

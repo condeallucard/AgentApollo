@@ -41,6 +41,31 @@ def search(u: Universe, term: str, limit: int = 20) -> list[dict]:
     return [h for _rank, _cid, h in sorted(hits, key=lambda x: (x[0], x[1]))][:limit]
 
 
+def era_of(rec: dict, year: int | None) -> dict:
+    """O registro na era da data (Demiurgus T-109): ``eras`` = [{from_year, to_year, <campos da era>}], a era vigente
+    sobrescreve os campos; sem ``eras`` ou sem data, o registro de sempre. O personagem canônico muda com a história."""
+    eras = rec.get("eras") or []
+    if year is None or not eras:
+        return rec
+    hit = [e for e in eras if int(e.get("from_year", -10**9)) <= year <= int(e.get("to_year", 10**9))]
+    if not hit:
+        return {**rec, "era": None}
+    era = hit[-1]
+    return {**rec, **{k: v for k, v in era.items() if k not in ("from_year", "to_year")},
+            "era": {"from_year": era.get("from_year"), "to_year": era.get("to_year")}}
+
+
+def named_terms(u: Universe) -> list[tuple[str, int]]:
+    """(termo, ano) dos registros com ``named_from`` (Demiurgus T-072): o conceito que o mundo só nomeia a partir de um
+    ano; antes dele, NPC não diz a palavra. Sem registro com a chave (o MT), lista vazia."""
+    out = []
+    for rec in u.canon().values():
+        nf = rec.get("named_from")
+        if isinstance(nf, dict) and nf.get("year") is not None:
+            out += [(t, int(nf["year"])) for t in nf.get("terms") or [rec.get("name")] if t]
+    return out
+
+
 def _sources(value) -> list[str]:
     if value is None:
         return []

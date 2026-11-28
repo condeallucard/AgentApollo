@@ -101,6 +101,18 @@ class Universe:
     def attributes(self) -> list[str]:
         return list(self.manifest["attributes"])
 
+    def role(self, name: str) -> str | None:
+        """O atributo do universo que cumpre o papel do engine (FOR, AGI, VIT, INT, CON, CAR), ou None se ele não tem
+        esse papel (Demiurgus T-034: o manifesto mapeia o papel em ``attribute_aliases``)."""
+        name = self.manifest.get("attribute_aliases", {}).get(name.upper(), name.upper())
+        return name if name in self.attributes else None
+
+    @property
+    def resource(self) -> dict:
+        """O recurso de energia (Demiurgus T-034): ``universe.json`` → ``resource``; o campo de estado é ``stats.mana`` em todo
+        universo (compatível com o save); o que muda é o nome que o Mestre lê."""
+        return {"label": "mana", **(self.manifest.get("resource") or {})}
+
     def attribute(self, name: str) -> str:
         aliases = self.manifest.get("attribute_aliases", {})
         name = aliases.get(name.upper(), name.upper())

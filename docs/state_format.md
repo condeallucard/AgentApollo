@@ -355,7 +355,11 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso; na
   ficha criada no turno, recusa `AC_DERIVED`);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`
-  que cabe no máximo (`MANA_CATEGORY`, aviso). **Atributo efetivo** = ficha
+  que cabe no máximo (`MANA_CATEGORY`, aviso). `stats.mana` é o campo do recurso
+  em todo universo; o nome que o Mestre lê vem de `universe.json` → `resource.label`.
+  Só no universo que declara a chave (Demiurgus leva B): `stats.mana.control`
+  (nível de `magic.json` → `control`, multiplica o custo) e `stats.mana.stock`
+  (`{current, max, day, deposited}`, escrito pelo `engine resource estoque`). **Atributo efetivo** = ficha
   + Touki (FOR/AGI/VIT) + `mechanics` do traço (do catálogo
   `origins.json#traits`, sobrescrito pela ficha) + delta de atributo das
   técnicas — o mesmo valor que `check`/`attack` usam. Atributo efetivo na
@@ -611,6 +615,9 @@ adultos no nascimento (`CHILD_PARENTS`).
   ]
 }
 ```
+
+`sealed: true` no item (Demiurgus T-074): o portador não conta o assunto; `told` com `via` dele e o mesmo `fact` ou
+`about` é recusado (`SEALED_KNOWLEDGE`).
 
 `holder` = id de entidade, `_region_<loc>`, `_faction_<fac>` ou `_group_<nome>` (extras sem ficha que viram ou
 ouviram: o primeiro saber leva `"group": {"who", "size", "where"?}`, gravado no arquivo; `know … --group --size
@@ -915,7 +922,9 @@ evento `E…`, facção dele, NPC ligado; com `uses_knowledge` vazio e sem ele, 
 `npc_decisions[].keeps` (por que o NPC não muda depois do `NPC_STATIC`; zera `static_decisions`, senão
 `NPC_STATIC_UNEXPLAINED`),
 `npc_decisions[].initiative` (zera o contador do mundo vivo) e
-`npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `casts`
+`npc_decisions[].agent_state` (mescla no agent state do NPC; `reflections` se acrescenta), `resources` (registros do
+`engine resource`: estoque, transferência e preço no corpo, com as ops `reason: resource:<id>`; só no universo com a
+regra), `casts`
 (registros do `engine cast`: o apply recomputa custo, rank efetivo e dano e
 exige o `inc stats.mana.current` com `reason: cast:<id>`; cura e desintoxicação
 (`magic.json#healing_table.applies_to`) não têm dano, e o registro leva `healing`, a escala de cura; `forma` é obrigatória

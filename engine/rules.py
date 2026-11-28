@@ -221,8 +221,30 @@ def trait_mechanics(u: Universe, trait: dict) -> dict:
     return {**base, **(trait.get("mechanics") or {})}
 
 
+def depletion_band(u: Universe, ch: dict, current: int | None = None) -> dict | None:
+    """A faixa de esgotamento do recurso (Demiurgus T-044; magic.json → depletion_bands do universo: lista com
+    ``below`` decrescente e ``zero``). Sem a chave no universo, None: o MT não tem faixa."""
+    rule = u.rules("magic").get("depletion_bands")
+    mana = (ch.get("stats") or {}).get("mana") or {}
+    if not rule or not mana.get("max"):
+        return None
+    cur = int(mana.get("current", 0)) if current is None else int(current)
+    if cur <= 0:
+        return {"name": "zero", **rule["zero"]}
+    frac = cur / int(mana["max"])
+    hit = [b for b in rule["bands"] if frac < float(b["below"])]
+    return hit[-1] if hit else None
+
+
+def energy_disciplines(u: Universe) -> set[str]:
+    """As disciplinas do recurso (rules/magic.json#disciplines): o teste de uma delas é teste de conjuração."""
+    return {d for v in (u.rules("magic").get("disciplines") or {}).values() if isinstance(v, list) for d in v}
+
+
 def effective_attribute(u: Universe, ch: dict, attr: str) -> tuple[int, list[str]]:
-    """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência."""
+    """Valor efetivo = ficha + Touki (FOR/AGI/VIT) + traços com bônus de atributo; devolve também a procedência.
+    ``attr`` é o atributo ou o papel do engine (Universe.attribute resolve o papel no universo, T-034)."""
+    attr = u.attribute(attr)
     value = int(ch["stats"]["attributes"][attr])
     notes = []
     touki = (ch.get("abilities") or {}).get("touki")
@@ -473,7 +495,7 @@ def speed_mult(u: Universe, ch: dict) -> tuple:
     """(multiplicador, AGI, faixas a mais, por quem) do deslocamento (rules/attributes.json#speed_by_band); multiplicador
     None = além da escala, 1 para quem corre como gente comum ou não tem AGI."""
     sb = u.rules("attributes").get("speed_by_band")
-    if not sb or "AGI" not in ((ch.get("stats") or {}).get("attributes") or {}):
+    if not sb or u.role("AGI") not in ((ch.get("stats") or {}).get("attributes") or {}):
         return 1, None, 0, None
     agi = effective_attribute(u, ch, "AGI")[0]
     ab = ch.get("abilities") or {}

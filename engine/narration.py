@@ -13,6 +13,7 @@ import math
 import re
 import unicodedata
 
+from . import canon as canon_mod
 from .campaign import Campaign
 
 IDS = re.compile(r"\b(?:pc|npc|loc|fac|quest|item|creature|char|dom|cult|org|th|prj|div)_[a-z0-9_]+\b|\b[TEKRF]\d{4,6}\b|\.json\b|python3|\bengine\b")
@@ -182,6 +183,13 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     earth += [m.group(0) for p in et.get("patterns", []) for m in re.finditer(p, dialogue)]
     if dialogue:
         add("NO_EARTH", not earth, f"conceito da Terra em fala: {', '.join(earth)}" if earth else "")
+    named = canon_mod.named_terms(c.universe)  # T-072: só o universo com named_from no cânone
+    if named and dialogue:
+        from .calendar import from_absolute
+        year = from_absolute(c.universe.calendar(), c.today())[0]
+        early = [f"{t} (nomeado em {y})" for t, y in named if year < y and re.search(rf"\b{re.escape(t)}\b", dialogue, re.I)]
+        add("TERM_NOT_YET_NAMED", not early, f"a fala usa o que o mundo ainda não nomeou no ano {year}: {', '.join(early)} "
+            f"(canon named_from)" if early else "")
     pc_file = f"entities/characters/{c.meta.get('player_character')}.json"
     touched = {o.get("path") for o in turn.get("state_changes", []) or [] if o.get("file") == pc_file}
     if touched & {"stats.hp.current", "stats.mana.current", "money.copper"}:

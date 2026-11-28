@@ -483,7 +483,8 @@ def cmd_cast(args) -> int:
         rank, oc = args.rank, args.overcharge or 1
     else:
         raise EngineError("BAD_ARGS", "diga o efeito pedido (--escala) ou o rank do feitiço (--rank)")
-    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade, verso=args.verso, nome=args.nome, sem_nome=args.sem_nome)
+    kw.update(overcharge=oc, forma=args.forma, velocidade=args.velocidade, verso=args.verso, nome=args.nome, sem_nome=args.sem_nome,
+              invocado=args.invocado)
     if args.turn:
         res = magic.cast_on_turn(c, args.turn, args.caster, args.discipline, rank, **kw)
     else:
@@ -505,6 +506,27 @@ def cmd_cast(args) -> int:
     lines += [res["signature"]] if res["signature"] else []
     warns = [{"code": "MANA", "message": w} for w in res["warnings"]]
     return _out(args, True, res, "\n".join(lines), warnings=warns)
+
+
+def cmd_resource(args) -> int:
+    """Operações do recurso que só um universo liga (engine/resource.py; Demiurgus T-047, T-048, T-066)."""
+    from . import resource
+
+    c = Campaign.open(args.campaign)
+    if args.op == "estoque":
+        res = resource.stock(c, args.who, args.action or "", int(args.amount or 0), turn=args.turn)
+    elif args.op == "transferir":
+        res = resource.transfer(c, args.who, args.to, int(args.amount or 0), fit=args.encaixe, absorb=args.absorver, turn=args.turn)
+    else:
+        res = resource.body_price(c, args.who, args.power, int(args.stage or 0), turn=args.turn)
+    return _out(args, True, res, res["line"], warnings=[{"code": "RESOURCE", "message": w} for w in res.get("warnings", [])])
+
+
+def cmd_clash(args) -> int:
+    from . import resource
+
+    res = resource.clash(Campaign.open(args.campaign), args.a, args.b, energy_a=args.energia_a, energy_b=args.energia_b)
+    return _out(args, True, res, res["line"])
 
 
 def cmd_initiative(args) -> int:
@@ -690,7 +712,9 @@ def cmd_canon(args) -> int:
         rec = u.canon_get(args.id)
         if rec is None:
             raise EngineError("CANON_NOT_FOUND", f"id não está no cânone: {args.id}")
-        clean = {k: v for k, v in rec.items() if not k.startswith("_")}
+        rec = canon_mod.era_of(rec, args.year)  # T-109: o canônico muda com a história; sem eras, o de sempre
+        drop = {"eras"} if args.year is not None else set()  # com o ano, só a era vigente
+        clean = {k: v for k, v in rec.items() if not k.startswith("_") and k not in drop}
         clean["file"] = rec["_file"]
         clean.setdefault("confidence", rec["_defaults"].get("confidence"))
         notes = u.obra_notes()
@@ -894,6 +918,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("campaign")
     sp.add_argument("--caster", required=True)
     sp.add_argument("--discipline", required=True, help="agua, fogo, terra, vento, cura…; mista: agua+vento (Avançado nos dois + CON CD 15)")
+    sp.add_argument("--invocado", help="a ficha de quem atende à invocação (magic.json → summon_contract, onde o universo a tem)")
     sp.add_argument("--forma", required=True, help="a imagem do efeito (SM §14): vai ao registro")
     sp.add_argument("--escala", help="o efeito pedido, como rank (ranks.json#impact_scale, #work_scale; magic.json#healing_table): "
                                      "o engine escolhe o feitiço e a sobrecarga")
@@ -922,6 +947,25 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--depth", action="store_true", help="profundidade dos NPCs e do mundo (citação de K, mudança do que "
                                                           "querem, oráculo, eventos sem o PC, sequência parada)")
 
+    sp = add("resource", cmd_resource, "recurso do universo: estoque (depositar|sacar), transferir, corpo (preço do poder); "
+                                         "só onde o universo tem a regra (magic.json → stock|transfer, combat.json → body_price)")
+    sp.add_argument("campaign")
+    sp.add_argument("op", choices=["estoque", "transferir", "corpo"])
+    sp.add_argument("who")
+    sp.add_argument("action", nargs="?", help="estoque: depositar | sacar")
+    sp.add_argument("--amount", type=int)
+    sp.add_argument("--to", help="transferir: quem recebe")
+    sp.add_argument("--encaixe", default="casa", help="transferir: o encaixe das energias (magic.json → transfer.fit)")
+    sp.add_argument("--absorver", action="store_true", help="transferir: tomar de quem não doa (pede a via na ficha)")
+    sp.add_argument("--power", help="corpo: o poder (combat.json → body_price.powers)")
+    sp.add_argument("--stage", type=int, help="corpo: o degrau")
+    sp.add_argument("--turn")
+    sp = add("clash", cmd_clash, "choque de naturezas sem dado: natureza:rank × natureza:rank (magic.json → nature_wheel)")
+    sp.add_argument("campaign")
+    sp.add_argument("--a", required=True)
+    sp.add_argument("--b", required=True)
+    sp.add_argument("--energia-a", type=int, dest="energia_a")
+    sp.add_argument("--energia-b", type=int, dest="energia_b")
     sp = add("initiative", cmd_initiative, "iniciativa: d20 + mod AGI (com Touki) + bônus de escola, ordem decrescente")
     sp.add_argument("campaign")
     sp.add_argument("--actors", required=True, help="ids separados por vírgula")
@@ -1047,6 +1091,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("action", choices=["get", "search", "index", "lint"])
     sp.add_argument("id", nargs="?")
     sp.add_argument("--universe", default="mushoku_tensei")
+    sp.add_argument("--year", type=int, help="get: a era do personagem nesse ano (canon eras; Demiurgus T-109)")
 
     sp = add("dicepool", cmd_dicepool, "regenerar o pool de dados")
     sp.add_argument("campaign")

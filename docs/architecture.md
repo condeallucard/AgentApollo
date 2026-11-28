@@ -445,7 +445,16 @@ nenhum, pergunta-se.
   não mudam. A regra do engine sem mundo mora em `universes/_base/rules/`
   (Demiurgus T-017): todo universo a herda e o `rules/` dele só traz física,
   números e nomes (fusão por chave; a expansão declara `extends` e herda o pai).
-  Cada chave de topo vive numa camada só. Chaves de regra que o engine lê estão listadas em
+  Cada chave de topo vive numa camada só.
+- **O que só um universo liga** (Demiurgus leva B): o engine lê e, sem a chave,
+  não faz nada. `universe.json#resource.label` (o nome do recurso; o campo é
+  `stats.mana`) e `#attribute_aliases` (o papel do engine FOR/AGI/VIT/INT/CON/CAR
+  → o atributo do universo); `rules/magic.json#control`, `#depletion_bands`,
+  `#stock`, `#transfer`, `#nature_wheel`, `#summon_contract`;
+  `rules/combat.json#body_price`; `rules/origins.json#patron.native_allowed` e
+  `#native_ceiling`; no cânone, `eras` (`canon get --year`) e `named_from`
+  (`TERM_NOT_YET_NAMED`). O grep de palavra de mundo no engine é teste
+  (`tests/test_project.py#EngineWorldWordsTest`): o nome vem do universo. Chaves de regra que o engine lê estão listadas em
   `engine/README.md`.
 - **Novo papel:** `agents/_template.md` + `agents/permissions.json` + ponto
   no protocolo + teste de limite.

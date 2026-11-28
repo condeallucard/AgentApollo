@@ -51,6 +51,29 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
                                       f"{'; '.join(due)} (rules/progression.json#training_clock)")
 
 
+def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> None:
+    """Demiurgus T-101 e T-102: o patrono pode ser entidade do cânone (``config.patron.canon``) só se o universo a lista em
+    origins.json → patron.native_allowed; e o pacote do patrono fica acima do maior pacote nativo do universo, item a
+    item (#patron.native_ceiling). Sem as chaves (o MT), nada: só o patrono externo, como sempre."""
+    if not isinstance(patron, dict):
+        return
+    rule = c.universe.rules("origins").get("patron", {})
+    native = rule.get("native_allowed") or []
+    if patron.get("canon") and patron["canon"] not in native:
+        rep.error("PATRON_NATIVE", f"patron.canon {patron['canon']!r}: este universo aceita como patrono do cânone só "
+                                   f"{', '.join(native) or 'nenhum'} (origins.json → patron.native_allowed)", where)
+    low = []
+    for item in (rule.get("native_ceiling") or {}).get("items") or []:
+        node = pc
+        for seg in item["path"].split("."):
+            node = node.get(seg) if isinstance(node, dict) else None
+        if not isinstance(node, (int, float)) or node < item["min"]:
+            low.append(f"{item['item']} {node if node is not None else '—'} < {item['min']} ({item['why']})")
+    if low:
+        rep.warn("PATRON_BELOW_NATIVE", f"o pacote do patrono fica abaixo do maior pacote nativo: {'; '.join(low)} "
+                                        f"(origins.json → patron.native_ceiling: patrono é acima do nativo)", where)
+
+
 # ---------------------------------------------------------------- criação (SM §5-A, §8, XI-1..XI-5)
 def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> None:
     u = c.universe
@@ -120,6 +143,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
                                                f"personalidade do estágio novo; rules/origins.json#patron.gift.acting)", c.character_path(patron["id"]))
     elif patron:
         rep.warn("PATRON_WITHOUT_ORIGIN", "há patrono, mas a origem não é 'reincarnated_with_patron' (SM XI-1)", where)
+    _native_patron(c, rep, patron, pc, where)
     if cfg.get("heritage") == "on":
         powers = (pc.get("abilities") or {}).get("heritage") or []
         if not powers:
@@ -189,7 +213,8 @@ def _power_floor(c: Campaign, rep: Report, cfg: dict, pc: dict) -> None:
     low = [] if arts and max(map(u.rank_index, arts.values())) >= u.rank_index(floor["top_rank"]) else [f"maior rank < {floor['top_rank']}"]
     low += [f"{k}={r} < {floor['every_rank']}" for k, r in arts.items() if u.rank_index(r) < u.rank_index(floor["every_rank"])]
     attrs = (pc.get("stats") or {}).get("attributes") or {}
-    low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in ("INT", "CON", "CAR") if int(attrs.get(a) or 0) < floor["mental_base"]]
+    mental = [a for a in (u.role("INT"), u.role("CON"), u.role("CAR")) if a]
+    low += [f"{a} {attrs.get(a)} < {floor['mental_base']}" for a in mental if int(attrs.get(a) or 0) < floor["mental_base"]]
     if low:
         rep.warn("POWER_BELOW_DIAL", f"{pc['id']} abaixo do piso do dial '{cfg.get('starting_power')}': {'; '.join(low)} — a proposta "
                                      f"erra para cima (rules/origins.json#mundo_pleno_dials.starting_power_floor; SM XI-2)",

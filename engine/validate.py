@@ -337,9 +337,9 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             if i.get("container") and i["container"] not in pockets:
                 rep.error("CONTAINER_UNKNOWN", f"{i.get('id')} está em '{i['container']}', que não é traço de armazenamento "
                                                f"dimensional do dono (mechanics.dimensional_storage)", where)
-        if attrs.get("FOR") is not None:
+        if attrs.get(u.role("FOR")) is not None:
             weight = sum(float(i.get("weight_kg", 0)) * int(i.get("qty", 1)) for i in carried if not i.get("container"))
-            cap = R.carry_capacity_kg(u, attrs["FOR"])
+            cap = R.carry_capacity_kg(u, attrs[u.role("FOR")])
             if weight > cap:
                 rep.warn("OVERLOADED", f"carga {weight:.1f} kg > capacidade {cap:.1f} kg (rules/attributes.json)", where)
         for tech in ab.get("techniques", []) or []:
@@ -379,7 +379,7 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
             passive = trait.get("passive") or (R.trait_catalog(u).get(trait["id"]) or {}).get("passive")  # origins.json#mandatory_use
             if trait.get("last_relevant_turn") is None and ch.get("kind") == "pc" and not passive and not lock:
                 rep.warn("UNUSED_TRAIT", f"bênção/traço '{trait.get('id')}' nunca importou em cena (SM XI-4)", where)
-        if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(a), int) for a in ("VIT", "AGI")):
+        if not ch.get("monster") and isinstance(stats.get("hp"), dict) and all(isinstance(attrs.get(u.role(a)), int) for a in ("VIT", "AGI")):
             _validate_derived(c, ch, rep, where)
     limit = int(u.manifest.get("max_reincarnated_per_campaign", 1))
     if len(reincarnated) > limit:

@@ -428,7 +428,7 @@ def _file_of(target: str) -> str:
 def _derive_hp(c: Campaign, sheet) -> None:
     """Ficha nova sem PV ganha o da regra (SM §6): fórmula pela VIT ou o piso do rank (decisão do autor, 2026-10-18)."""
     stats = sheet.get("stats") if isinstance(sheet, dict) and not sheet.get("stub") and not sheet.get("monster") else None
-    if not isinstance(stats, dict) or not isinstance((stats.get("attributes") or {}).get("VIT"), int):
+    if not isinstance(stats, dict) or not isinstance((stats.get("attributes") or {}).get(c.universe.role("VIT")), int):
         return
     hp = stats["hp"] = stats.get("hp") or {}
     if isinstance(hp, dict) and hp.get("max") is None:

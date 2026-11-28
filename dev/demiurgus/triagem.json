@@ -441,7 +441,7 @@
         "teste": "o de T-017",
         "inerte": "idem T-017; o bloco que cita nome ou instituição do MT fica no MT e o Naruto escreve o seu"
       },
-      "feito": "leva A (2026-11-28): sobem à base os blocos sem nome nem instituição do MT (escolta, teto de iniciativa, rumor, cena, recompensa, domínio, menu, ritmo...: 87 chaves de topo); ficam no MT, porque citam nome ou instituição dele, social.json#fame (Asura), travel.json#pc_speed (Asura), domain.json#investment, checks.json#threat_dc (rank de guilda) e narration.json#portrait: o Naruto escreve os seus números e nomes (leva C), como a condição já dizia; commits os de T-017"
+      "feito": "leva A (2026-11-28): sobem à base os blocos sem nome nem instituição do MT (escolta, teto de iniciativa, rumor, cena, recompensa, domínio, menu, ritmo...: 87 chaves de topo); ficam no MT, porque citam nome ou instituição dele, social.json#fame (Asura), travel.json#pc_speed (Asura), domain.json#investment, checks.json#threat_dc (rank de guilda) e narration.json#portrait: o Naruto escreve os seus números e nomes (leva C), como a condição já dizia; AgentApollo 30bb25d8; AgentApollo-Dev d103305"
     },
     {
       "id": "T-017",
@@ -474,7 +474,7 @@
         "teste": "tests/test_project.py#BaseLayerTest: o MT lê o bloco da base; a chave vive numa camada só; o universo vence por chave e o extends fica no meio; o 📇 soma; o ponteiro acha a base (reprova no universe.py antigo)",
         "inerte": "as regras do MT fundidas saem iguais chave a chave à linha de base; o validate das mesas igual no engine antigo e no novo"
       },
-      "feito": "leva A (2026-11-28): universes/_base/rules + fusão por chave em Universe.rules (base → extends → universo; o universo vence), o 📇 soma as situações, o lookup acha a base; prova: regras do MT iguais chave a chave à linha de base (a ordem de topo mudou em 13 arquivos; o engine não itera o topo de um arquivo de regra, conferido por grep) e validate igual nas mesas (antigo × novo, mesma cópia); AgentApollo: este commit; AgentApollo-Dev d103305"
+      "feito": "leva A (2026-11-28): universes/_base/rules + fusão por chave em Universe.rules (base → extends → universo; o universo vence), o 📇 soma as situações, o lookup acha a base; prova: regras do MT iguais chave a chave à linha de base (a ordem de topo mudou em 13 arquivos; o engine não itera o topo de um arquivo de regra, conferido por grep) e validate igual nas mesas (antigo × novo, mesma cópia); AgentApollo 30bb25d8; AgentApollo-Dev d103305"
     },
     {
       "id": "T-018",
@@ -758,7 +758,7 @@
         "teste": "o de T-017",
         "inerte": "idem T-017"
       },
-      "feito": "leva A (2026-11-28): o que já veio do Sistema Mestre sem nome do MT subiu à base (rewards.json quase inteiro, checks.json#invariants/mystery/degrees, combat.json#scale_resolution/composite_turn, narration.json#registers/menu_size/pace); o que cita o MT (checks.json#contests e #threat_dc, narration.json#scene_altitude e #skip_request, origins.json#patron e #mundo_pleno_dials) fica no MT e o Naruto escreve o dele; commits os de T-017"
+      "feito": "leva A (2026-11-28): o que já veio do Sistema Mestre sem nome do MT subiu à base (rewards.json quase inteiro, checks.json#invariants/mystery/degrees, combat.json#scale_resolution/composite_turn, narration.json#registers/menu_size/pace); o que cita o MT (checks.json#contests e #threat_dc, narration.json#scene_altitude e #skip_request, origins.json#patron e #mundo_pleno_dials) fica no MT e o Naruto escreve o dele; AgentApollo 30bb25d8; AgentApollo-Dev d103305"
     },
     {
       "id": "T-031",
@@ -819,7 +819,7 @@
       "contra": "o Naruto poderia ser um fork; mas o autor decidiu que o engine daqui vence e absorve",
       "condicao": "universe.json declara o recurso (nome, eixos, custo por rank, esgotamento), a ordem de ranks, os atributos, as perícias e a instituição de trabalho (guilda | missão designada); o engine lê dali; regressão: a suíte inteira e o validate das três mesas saem idênticos sem tocar o MT; depende do T-017",
       "medicao": "o grep acima vira teste: nenhuma palavra de mundo no engine fora de uma lista de compatibilidade",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "B",
@@ -832,7 +832,8 @@
         ],
         "teste": "o grep reprova uma palavra de mundo nova fora da lista; um universo com atributos próprios roda check, attack e cast (reprova hoje: KeyError no atributo)",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B (2026-11-28): Universe.role e attribute_aliases (o papel FOR/AGI/VIT/INT/CON/CAR → o atributo do universo; os literais do engine passam por ele), universe.json#resource.label (o campo segue stats.mana), tests/test_project.py#EngineWorldWordsTest (palavra de mundo no engine com lista de compatibilidade, só desce); a instituição de trabalho fica no guild.json de cada universo (o Naruto declara a missão na leva D); AgentApollo: este commit; AgentApollo-Dev 84d68cf"
     },
     {
       "id": "T-035",
@@ -969,7 +970,7 @@
       "contra": "a mana do MT não tem eixo de controle",
       "condicao": "parte do T-034: universe.json declara o eixo de eficiência; no MT o multiplicador é 1",
       "medicao": "o bench_chakra passa no engine daqui",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -980,7 +981,8 @@
         ],
         "teste": "cast com controle perfeito custa ×0,75 e ruim ×3; sem a chave, ×1",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: rules/magic.json#control multiplica o custo no plan_cast (stats.mana.control; CONTROL_MISSING sem o nível); commits os de T-034"
     },
     {
       "id": "T-042",
@@ -1044,7 +1046,7 @@
       "contra": "o MT não tem faixa no cânone",
       "condicao": "faixas lidas do universo; no MT a lista é vazia",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1056,7 +1058,8 @@
         ],
         "teste": "cast que cruza 50/25/10 % avisa a faixa e o check do conjurador leva a penalidade; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: rules/magic.json#depletion_bands no aviso do cast e na penalidade do teste de conjuração (rank_of de disciplina do recurso); commits os de T-034"
     },
     {
       "id": "T-045",
@@ -1128,7 +1131,7 @@
       "contra": "o item carregado do MT guarda um feitiço, não mana solta",
       "condicao": "reservatório com teto, taxa de enchimento e saque declarados; o universo dá os números",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1140,7 +1143,8 @@
         ],
         "teste": "depósito acima da taxa do dia ou do teto é recusado; saque devolve à reserva sem passar do máximo; sem a chave, o comando recusa",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: engine resource estoque depositar|sacar (taxa do dia, teto pelo rank do selo, saque para no máximo); commits os de T-034"
     },
     {
       "id": "T-048",
@@ -1158,7 +1162,7 @@
       "contra": "—",
       "condicao": "operação de recurso entre fichas; via de absorção só por traço",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1169,7 +1173,8 @@
         ],
         "teste": "doar acima da fração da cena é recusado; encaixe 50 % entrega a metade; absorver sem via na ficha é recusado",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: engine resource transferir (fração por cena, encaixe, absorver só com mechanics.absorb_energy); commits os de T-034"
     },
     {
       "id": "T-049",
@@ -1323,7 +1328,7 @@
       "contra": "—",
       "condicao": "tabela de vantagem lida do universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1335,7 +1340,8 @@
         ],
         "teste": "a vantajosa anula a fraca de rank igual ou menor; rank maior atravessa; sem roda no universo, o comando recusa",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: engine clash (roda das naturezas, rank maior atravessa, mesma natureza pela energia: o T-055 vem junto como dado); commits os de T-034"
     },
     {
       "id": "T-055",
@@ -1646,7 +1652,7 @@
       "contra": "—",
       "condicao": "o engine cobra o preço declarado no traço ou técnica; o universo dá a tabela",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1658,7 +1664,8 @@
         ],
         "teste": "o domínio desconta até o piso do primeiro degrau; o último nunca desconta; o preço vira op de PV no turno",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: engine resource corpo (o degrau paga o preço de um degrau mais baixo pelo domínio, piso no primeiro, o último nunca desconta; PV se o universo der o número); commits os de T-034"
     },
     {
       "id": "T-067",
@@ -1807,7 +1814,7 @@
       "contra": "—",
       "condicao": "registro de cânone com 'nomeado_em' (data); a fala de NPC que usa o termo antes recebe aviso",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1818,7 +1825,8 @@
         ],
         "teste": "fala com o termo antes da data avisa TERM_NOT_YET_NAMED; depois, não",
         "inerte": "nenhum registro do MT tem named_from: o aviso não dispara nas mesas do MT"
-      }
+      },
+      "feito": "leva B: canon named_from + aviso TERM_NOT_YET_NAMED na fala (narration audit); commits os de T-034"
     },
     {
       "id": "T-073",
@@ -1863,7 +1871,7 @@
       "contra": "—",
       "condicao": "trava de conhecimento no knowledge do portador; o universo dá a fonte",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1873,7 +1881,8 @@
         ],
         "teste": "knowledge_change que dá a outro um item sealed que só o portador tem é recusado (SEALED_KNOWLEDGE)",
         "inerte": "nenhum item sealed nas mesas do MT: a recusa não dispara"
-      }
+      },
+      "feito": "leva B: item de conhecimento sealed; told com via do portador recusado (SEALED_KNOWLEDGE); commits os de T-034"
     },
     {
       "id": "T-075",
@@ -1945,7 +1954,7 @@
       "contra": "aqui a invocação ainda é só disciplina",
       "condicao": "o invocado tem ficha de vínculo na primeira aparição; o chefe pode recusar pelo vínculo; morte real; os clãs e dons vêm do universo",
       "medicao": "contar",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -1956,7 +1965,8 @@
         ],
         "teste": "cast de invocação sem a ficha do invocado avisa SUMMON_NO_SHEET; sem a chave no universo, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: cast de invocação no universo com summon_contract avisa sem --invocado com ficha; commits os de T-034"
     },
     {
       "id": "T-078",
@@ -2567,7 +2577,7 @@
       "contra": "—",
       "condicao": "config.patron aceita id de canon; o universo diz quais entidades podem",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -2578,7 +2588,8 @@
         ],
         "teste": "patrono com id de cânone fora da lista é recusado; dentro, aceito; sem a lista (MT), só o patrono externo",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: config.patron.canon só se listado em rules/origins.json#patron.native_allowed (PATRON_NATIVE); commits os de T-034"
     },
     {
       "id": "T-102",
@@ -2596,7 +2607,7 @@
       "contra": "aqui a criação já erra para cima (M5)",
       "condicao": "o universo dá a régua; a criação a cita",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -2607,7 +2618,8 @@
         ],
         "teste": "ficha com patrono abaixo da régua item a item avisa PATRON_BELOW_NATIVE; sem régua, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: rules/origins.json#patron.native_ceiling item a item na criação (PATRON_BELOW_NATIVE); commits os de T-034"
     },
     {
       "id": "T-103",
@@ -2752,7 +2764,7 @@
       "contra": "hoje o canon tem um registro por pessoa",
       "condicao": "registro de canon com 'eras' (de, até); canon get usa a data da campanha",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -2763,7 +2775,8 @@
         ],
         "teste": "canon get com a data devolve a ficha da era; sem eras, o registro de sempre",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva B: canon eras + canon get --year (a era vigente sobrescreve os campos); commits os de T-034"
     },
     {
       "id": "T-110",
