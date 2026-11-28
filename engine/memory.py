@@ -878,11 +878,22 @@ CURSOR = "RETOMAR.md"
 _CURSOR_FIELD = re.compile(r"- \*\*(Modo|Campanha|Próximo passo|Escrito em):\*\* (.*)")
 
 
-def cursor_path(mode: str, campaign: str | None = None) -> Path:
+def cursor_path(mode: str, campaign: str | None = None, persona: str | None = None) -> Path:
     """Um cursor por mesa: a campanha guarda o dela, o Dev e o Designer os deles,
-    para o /fechar de uma mesa nunca sobrescrever o de outra."""
+    para o /fechar de uma mesa nunca sobrescrever o de outra. Uma persona do Dev ou do Designer (pasta própria, como
+    dev/demiurgus/ ou dev/demiurgus/naruto/) guarda o seu na pasta dela: o Dev e o Demiurgus escreviam no mesmo
+    dev/RETOMAR.md, e quem fechava por último apagava o outro."""
+    if persona and mode not in ("dev", "design"):
+        raise EngineError("BAD_ARGS", "--persona é do Dev ou do Designer: passe --mode dev ou design")
     if mode in ("dev", "design"):
-        return repo_root() / mode / CURSOR
+        if not persona:
+            return repo_root() / mode / CURSOR
+        base = (repo_root() / mode).resolve()
+        folder = (base / persona).resolve()
+        if folder == base or base not in folder.parents or not folder.is_dir():
+            raise EngineError("BAD_ARGS", f"persona sem pasta: {mode}/{persona}/ não existe (crie a pasta com o contrato "
+                                          f"dela antes do primeiro cursor)")
+        return folder / CURSOR
     if mode != "jogo":
         raise EngineError("BAD_ARGS", "modo deve ser 'jogo', 'dev' ou 'design'")
     if not campaign:
@@ -893,7 +904,10 @@ def cursor_path(mode: str, campaign: str | None = None) -> Path:
 def _read_cursor(path: Path, legacy: bool = False) -> dict:
     fields = dict(m.groups() for m in map(_CURSOR_FIELD.match, path.read_text(encoding="utf-8").splitlines()) if m)
     campaign = fields.get("Campanha", "—").strip()
-    x = {"file": path.relative_to(repo_root()).as_posix(), "mode": fields.get("Modo", "?").strip(),
+    rel = path.relative_to(repo_root()).as_posix()
+    parts = rel.split("/")
+    persona = "/".join(parts[1:-1]) if parts[0] in ("dev", "design") and len(parts) > 2 else None
+    x = {"file": rel, "persona": persona, "mode": fields.get("Modo", "?").strip(),
          "campaign": None if campaign == "—" else campaign, "next": fields.get("Próximo passo", "").strip(),
          "written": fields.get("Escrito em", "").strip(), "legacy": legacy}
     x["stale_after"] = _applied_after(x)
@@ -915,22 +929,40 @@ def _applied_after(x: dict) -> str | None:
         return None
 
 
-def list_cursors() -> list[dict]:
-    """Todos os cursores, o mais recente primeiro. O da raiz é o formato antigo (um só para todas as mesas)."""
-    paths = [repo_root() / "dev" / CURSOR, repo_root() / "design" / CURSOR, *sorted(campaigns_dir().glob(f"*/{CURSOR}"))]
+def list_cursors(persona: str | None = None) -> list[dict]:
+    """Todos os cursores, o mais recente primeiro. O da raiz é o formato antigo (um só para todas as mesas).
+    Com ``persona`` (o nome da pasta: demiurgus), só os dela e das subpastas dela, para ela escolher o trabalho."""
+    root = repo_root()
+    paths = [*(p for m in ("dev", "design") for p in sorted((root / m).glob(f"**/{CURSOR}"))),
+             *sorted(campaigns_dir().glob(f"*/{CURSOR}"))]
     out = [_read_cursor(p) for p in paths if p.exists()]
-    if (repo_root() / CURSOR).exists():
-        out.append(_read_cursor(repo_root() / CURSOR, legacy=True))
+    if persona:
+        name = persona.strip("/")
+        # a persona (demiurgus) e as subpastas dela; a subpasta também pelo nome (solo_leveling → demiurgus/solo_leveling)
+        out = [x for x in out if x["persona"] and (x["persona"] == name or x["persona"].startswith(name + "/")
+                                                   or x["persona"].endswith("/" + name))]
+        if not out:
+            raise EngineError("BAD_ARGS", f"nenhum cursor da persona {name} (dev/{name}/ ou design/{name}/): "
+                                          f"grave o primeiro com retomar --mode dev --persona {name} --next ...")
+    elif (root / CURSOR).exists():
+        out.append(_read_cursor(root / CURSOR, legacy=True))
     return sorted(out, key=lambda x: x["written"], reverse=True)
 
 
-def cursors_text(cursors: list[dict]) -> str:
+def cursors_text(cursors: list[dict], persona: str | None = None) -> str:
     if not cursors:
         return "nenhum cursor de retomada: pergunte o modo (AGENTS §2)"
     lines = ["cursores de retomada (o mais recente primeiro):"]
+    if persona:  # o que o /retomar <persona> faz sai daqui, não da skill
+        home = "/".join(cursors[0]["file"].split("/")[:2])
+        lines = [f"persona {persona}: leia {home}/README.md (o contrato dela vence o modo). Um cursor por trabalho: escolha pelo "
+                 f"pedido do autor; sem pedido, mostre cada um com o próximo passo e a sua recomendação. Ao fechar: retomar "
+                 f"--mode {cursors[0]['file'].split('/')[0]} --persona <persona>/<trabalho> --next ... (nunca o cursor do Dev).",
+                 *lines]
     for x in cursors:
         old = " · antigo, da raiz (sai quando essa mesa fechar de novo)" if x["legacy"] else ""
-        lines.append(f"- {x['mode']} · {x['campaign'] or ('design' if x['mode'] == 'DESIGN' else 'dev')} · {x['written'] or 'sem data'} · {x['file']}{old}")
+        who = x["campaign"] or x.get("persona") or ("design" if x["mode"] == "DESIGN" else "dev")
+        lines.append(f"- {x['mode']} · {who} · {x['written'] or 'sem data'} · {x['file']}{old}")
         lines.append(f"  próximo passo: {x['next'] or '—'}")
         if x.get("stale_after"):
             lines.append(f"  ⚠️ o {x['stale_after']} foi aplicado depois deste cursor: a cena e o menu vêm do recap, não do "
@@ -938,11 +970,13 @@ def cursors_text(cursors: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -> str:
-    path = cursor_path(mode, campaign)
+def write_retomar(mode: str, campaign: str | None = None, next_step: str = "", persona: str | None = None) -> str:
+    path = cursor_path(mode, campaign, persona)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     label, table = {"jogo": ("JOGO", f"da campanha `{campaign}`"), "dev": ("DESENVOLVIMENTO", "do desenvolvimento"),
                     "design": ("DESIGN", "do Designer")}[mode]
+    if persona:
+        table = f"da persona `{persona.strip('/')}` ({mode}/{persona.strip('/')}/, contrato no README.md da pasta)"
     body = [
         "# RETOMAR — cursor de retomada",
         "",
@@ -962,7 +996,7 @@ def write_retomar(mode: str, campaign: str | None = None, next_step: str = "") -
     text = "\n".join(body)
     write_atomic(path, text)
     legacy = repo_root() / CURSOR
-    if legacy.exists():  # migração: o cursor único da raiz sai quando a mesa dele grava o próprio
+    if legacy.exists() and not persona:  # migração: o cursor único da raiz sai quando a mesa dele grava o próprio
         old = _read_cursor(legacy, legacy=True)
         if (mode == "dev" and old["mode"] == "DESENVOLVIMENTO") or (mode == "jogo" and old["campaign"] == campaign):
             legacy.unlink()

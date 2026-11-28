@@ -556,6 +556,31 @@ class SessionTest(SandboxCase):
             memory.write_retomar("jogo", next_step="sem campanha")
         self.assertEqual(ctx.exception.code, "BAD_ARGS")
 
+    def test_persona_keeps_its_own_cursor(self):
+        """O Dev e o Demiurgus escreviam no mesmo dev/RETOMAR.md, e quem fechava por último apagava o outro (autor, 28/11).
+        A persona grava na pasta dela, com subpasta por trabalho, e o retomar --persona lista só os dela."""
+        for d in ("dev/demiurgus/naruto", "dev/demiurgus/solo_leveling"):
+            (self.root / d).mkdir(parents=True, exist_ok=True)
+        memory.write_retomar("dev", next_step="leva do Dev")
+        memory.write_retomar("dev", persona="demiurgus/naruto", next_step="leva C do Naruto")
+        memory.write_retomar("dev", persona="demiurgus/solo_leveling", next_step="pesquisa do Solo Leveling")
+        self.assertIn("leva do Dev", (self.root / "dev" / "RETOMAR.md").read_text(encoding="utf-8"))  # o do Dev fica
+        self.assertIn("leva C do Naruto", (self.root / "dev/demiurgus/naruto/RETOMAR.md").read_text(encoding="utf-8"))
+        mine = memory.list_cursors(persona="demiurgus")
+        self.assertEqual({x["persona"] for x in mine}, {"demiurgus/naruto", "demiurgus/solo_leveling"})
+        self.assertEqual([x["persona"] for x in memory.list_cursors(persona="solo_leveling")], ["demiurgus/solo_leveling"])
+        self.assertIn("demiurgus/naruto", {x["persona"] for x in memory.list_cursors()})  # a lista geral também mostra
+        self.assertIn("· demiurgus/solo_leveling ·", memory.cursors_text(mine))
+        self.assertIn("leia dev/demiurgus/README.md", memory.cursors_text(mine, persona="demiurgus"))  # o como sai do engine
+        for bad in ("fantasma", "../campaigns", ""):  # pasta que não existe, fuga de dev/ e a raiz de dev/ não são persona
+            with self.assertRaises(EngineError) as ctx:
+                memory.write_retomar("dev", persona=bad or ".", next_step="x")
+            self.assertEqual(ctx.exception.code, "BAD_ARGS")
+        with self.assertRaises(EngineError):
+            memory.write_retomar("jogo", campaign=CID, persona="demiurgus", next_step="x")
+        with self.assertRaises(EngineError):
+            memory.list_cursors(persona="ninguem")
+
     def test_cursor_older_than_the_last_turn_warns(self):
         """O /salvar não regravava o cursor, e a klein ficou com 'abrir a S0009' e quatro
         turnos jogados depois (T000223–T000226). O retomar diz que o recap vence."""

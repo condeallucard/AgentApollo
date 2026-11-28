@@ -98,6 +98,7 @@ AGENTS.md                      contrato (porta de entrada, magro)
 CLAUDE.md                      @AGENTS.md (adaptador fino)
 README.md                      visão humana + como jogar com qualquer agente
 dev/RETOMAR.md                 cursor do Dev (cada campanha tem o seu: campaigns/<c>/RETOMAR.md)
+dev/<persona>/                 persona do Dev (README.md = contrato; RETOMAR.md por subpasta de trabalho: retomar --persona)
 design/                        mesa do Designer (condução do Mestre): só ele escreve; o jogo não lê; cursor design/RETOMAR.md
 .agents/skills/<skill>/SKILL.md procedimentos (padrão aberto Agent Skills) — fonte única
 .claude/skills → ../.agents/skills   link simbólico (descoberta no Claude Code)
@@ -434,7 +435,8 @@ nenhum, pergunta-se.
   (`status: discarded`); nunca o deixa pela metade.
 - `validate` vermelho bloqueia a narração até ser corrigido.
 - `/sair`: `session close` exige o resumo da sessão e grava o cursor da
-  campanha (`campaigns/<c>/RETOMAR.md`); o Dev grava o seu em `dev/RETOMAR.md`.
+  campanha (`campaigns/<c>/RETOMAR.md`); o Dev grava o seu em `dev/RETOMAR.md`;
+  a persona, na pasta dela (`retomar --mode dev --persona demiurgus/naruto`).
 
 ---
 

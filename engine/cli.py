@@ -692,9 +692,9 @@ def cmd_retomar(args) -> int:
     if not args.mode:
         if args.next or args.campaign:
             raise EngineError("BAD_ARGS", "para escrever o cursor, passe --mode jogo|dev|design")
-        cursors = memory.list_cursors()
-        return _out(args, True, {"cursors": cursors}, memory.cursors_text(cursors))
-    text = memory.write_retomar(args.mode, campaign=args.campaign, next_step=args.next or "")
+        cursors = memory.list_cursors(persona=args.persona)
+        return _out(args, True, {"cursors": cursors}, memory.cursors_text(cursors, persona=args.persona))
+    text = memory.write_retomar(args.mode, campaign=args.campaign, next_step=args.next or "", persona=args.persona)
     data: dict = {"text": text}
     if args.mode == "jogo" and args.campaign:
         # a revisão de vínculo, fama e ganchos também no /salvar (recado nº 22: a S0003 da dante ficou 45 turnos sem nenhuma,
@@ -1082,10 +1082,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--with", dest="with_", help="external: quem está na cena (npc_a,npc_b)")
     sp.add_argument("--next", help="próximo passo (vai para campaigns/<c>/RETOMAR.md)")
 
-    sp = add("retomar", cmd_retomar, "cursor da mesa: sem --mode lista todos; com --mode escreve (jogo: da campanha; dev: dev/RETOMAR.md; design: design/RETOMAR.md)")
+    sp = add("retomar", cmd_retomar, "cursor da mesa: sem --mode lista todos; com --mode escreve (jogo: da campanha; dev: dev/RETOMAR.md; design: design/RETOMAR.md; --persona: a pasta dela)")
     sp.add_argument("--mode", choices=["jogo", "dev", "design"])
     sp.add_argument("--campaign")
     sp.add_argument("--next")
+    sp.add_argument("--persona", help="persona do Dev ou do Designer, a pasta dela (demiurgus, demiurgus/naruto): com --mode "
+                                      "grava <modo>/<persona>/RETOMAR.md; sem --mode lista só os dela e das subpastas")
 
     sp = add("canon", cmd_canon, "cânone: get | search | index | lint")
     sp.add_argument("action", choices=["get", "search", "index", "lint"])

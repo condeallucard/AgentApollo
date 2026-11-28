@@ -7,7 +7,8 @@ description: Retoma o trabalho a partir do cursor da mesa, no modo que ele indic
 
 1. `python3 -m engine retomar` lista os cursores, um por mesa.
    `/retomar <id|dev|design>` ou um cursor só → ele; vários → pergunte
-   qual; nenhum → pergunte o modo (AGENTS.md §2).
+   qual; nenhum → pergunte o modo (AGENTS.md §2). Persona
+   (`/retomar demiurgus`) → `retomar --persona <nome>`.
 2. **Modo JOGO** → skill `rpg-resume` (`python3 -m engine recap <c>`):
    sirva o menu em aberto igual, depois de um parágrafo de "anteriormente".
 3. **Modo DESENVOLVIMENTO** → leia `docs/architecture.md`,

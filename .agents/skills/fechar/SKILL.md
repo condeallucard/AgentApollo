@@ -19,6 +19,7 @@ A próxima conversa, de qualquer agente, retoma só pelos arquivos
      ```bash
      python3 -m engine retomar --mode dev --next "<feito; próximo passo; arquivos a ler>"
      ```
+     (persona: `--persona <persona>/<trabalho>`, nunca o do Dev).
 4. **Modo DESIGN** → atualize o `design/MEMORIA.md`;
    `python3 -m engine retomar --mode design --next "<próximo passo>"`;
    commit só de `design/` e push, sem testes.
