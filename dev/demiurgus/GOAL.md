@@ -1,16 +1,44 @@
-# Goal do Demiurgus: implementar a absorção do Naruto RPG (levas A, B, C, C2, D)
+# Goal do Demiurgus: planejar, pesquisar e implementar a absorção do Naruto RPG
 
 Decidido pelo autor em 2026-11-28 (pop-up). Este arquivo sai da árvore quando o goal fechar (fica no git).
 
 ## O pedido
 
-Implementar, sem o autor na conversa, as levas **A → B → C → C2 → D** de `dev/demiurgus/triagem.json#plano`,
-nesta ordem, nos **dois repositórios**: este (`MUSHOKU TENSEI RPG`) e `MUSHOKU TENSEI - DEV` (ao lado, em
-Documentos; mesa de teste `giraud_ashton`). Tudo vai nos dois, inclusive o universo Naruto.
+O goal é inteiro: **planejar, pesquisar e implementar**, sem o autor na conversa, nos **dois repositórios**:
+este (`MUSHOKU TENSEI RPG`) e `MUSHOKU TENSEI - DEV` (ao lado, em Documentos; mesa de teste `giraud_ashton`).
+Tudo vai nos dois, inclusive o universo Naruto.
 
 Ler antes de começar: `AGENTS.md`, `dev/RETOMAR.md`, `dev/demiurgus/README.md` (as regras de curadoria),
 `dev/demiurgus/triagem.json` (o plano e cada peça, com `condicao`, `testes`, `revisao`, `inerte_no_mt`),
 `dev/fluxo-da-leva.md` (o fluxo de toda leva) e `docs/architecture.md`.
+
+### Fase 1, planejar (fecha a curadoria antes de qualquer código)
+
+- Rever o lote 1 (T-001 a T-024) com a regra do erro visto, como o lote 3 foi revisto: cada peça de
+  `engine` ou `base` cita o que o MT já tem e a evidência do erro aqui (achado em `dev/achados_feitos.md`
+  ou contagem nas mesas); sem erro, vai ao universo Naruto ou `fica_la`, com `revisao`.
+- Conferir cada peça das levas A–D contra o engine atual (grep dos códigos de aviso e das chaves das regras)
+  e escrever, na peça, o plano de implementação: arquivos, teste que reprova, prova do inerte.
+- Gravar a linha de base do inerte (trava 2) antes de qualquer edição.
+
+### Fase 2, pesquisar
+
+- **Cânone do Naruto:** o que a transposição precisar e o corpus de lá não disser se pesquisa de verdade
+  (web, databooks, wiki com fonte), nunca de memória; o registro leva `source`. Só o que o cânone não
+  responde vira `pendente_autor`.
+- **Storytelling (T-127, absorve o T-021):** as duas narrações lado a lado (`NARUTO RPG/dm/NARRACAO.md`
+  com as fontes dele, RePoG, Swain, Parker/Stone, Maass, Rowling, e `REFERENCIAS.md`; aqui
+  `universes/mushoku_tensei/policies/narration.md` e os avisos de narração do engine), lendo as fontes de
+  verdade. Entrega: lista curta, cada item com a fonte, o erro visto nas mesas (turno ou achado), a brecha
+  possível e a recomendação. O que mexe na narração do MT fica `pendente_autor` (o Designer e o autor
+  decidem); o que é registro do Naruto entra na leva C.
+- **Leva E, medir:** T-003 (domínio em ciclo curto, medido na don e na dante) e T-042 (o método do
+  bench_chakra com âncoras do cânone do MT). Só medem: a medida vai à peça, e trocar número ou regra do MT
+  fica `pendente_autor` com a recomendação.
+
+### Fase 3, implementar
+
+As levas **A → B → C → C2 → D** de `triagem.json#plano`, nesta ordem (detalhe abaixo).
 
 ## As travas (não se negociam no meio do goal)
 
@@ -64,6 +92,7 @@ Ler antes de começar: `AGENTS.md`, `dev/RETOMAR.md`, `dev/demiurgus/README.md` 
 - toda peça dessas levas em `feito` ou `pendente_autor` em `triagem.json`;
 - suíte verde nos dois; regras do MT e validate das mesas iguais aos de antes da leva A;
 - sandbox Naruto validada e arquivada na tag;
-- cursor do Dev dos dois repos dizendo o que sobra (leva E, a pesquisa T-127/T-021, as pendências do autor);
+- lote 1 revisto; a lista de storytelling e as medidas da leva E gravadas nas peças;
+- cursor do Dev dos dois repos dizendo o que sobra (as pendências do autor, com a recomendação);
 - a última mensagem ao autor: o que foi feito por leva, os commits, as pendências com a recomendação,
   e o que não foi conferido.

@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Demiurgus: GOAL decidido (28/11) em dev/demiurgus/GOAL.md: implementar as levas A, B, C, C2 e D de dev/demiurgus/triagem.json#plano nos DOIS repositórios (este e MUSHOKU TENSEI - DEV), com o MT provado idêntico em toda leva, peça que pede o autor vira pendente_autor, sandbox Naruto no fim arquivada em tag. Comece lendo o GOAL.md.
-- **Escrito em:** 2026-11-28 18:39 UTC
+- **Próximo passo:** Demiurgus: GOAL inteiro decidido (28/11) em dev/demiurgus/GOAL.md: planejar (rever o lote 1, plano por peça, linha de base do inerte), pesquisar (cânone do Naruto com fonte, storytelling T-127, medições da leva E) e implementar as levas A, B, C, C2 e D nos DOIS repositórios, com o MT provado idêntico; o que pede o autor vira pendente_autor. Comece lendo o GOAL.md.
+- **Escrito em:** 2026-11-28 18:40 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
