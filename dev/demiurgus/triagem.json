@@ -50,7 +50,8 @@
       "contra": "nenhum forte; depende de o outro universo existir em JSON",
       "condicao": "só leitura (canon search|get com --universe), nunca carga inteira; vale quando o PC é reencarnado, pessoa da obra ou fragmento de alma de outro mundo (autor, 26/11) e na adaptação pedida; resultado marcado como de outro mundo; nunca vira lei do mundo anfitrião (MT não entende o que vem de fora)",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "nota_plano": "leva C2, depois do universo Naruto existir; vale para todos os universos, não é do Naruto"
     },
     {
       "id": "T-005",
@@ -2507,12 +2508,24 @@
       },
       {
         "leva": "C",
-        "nome": "Universo Naruto: física, cânone, dados, registro, e a consulta entre mundos",
-        "pecas": "toda peça de destino universo:naruto e o T-004",
+        "nome": "Universo Naruto: física, cânone, dados, registro",
+        "pecas": "toda peça de destino universo:naruto",
         "depende": [
           "B"
         ],
         "prova": "o bench_chakra passa; canon search de 20 perguntas de mesa acha o registro"
+      },
+      {
+        "leva": "C2",
+        "nome": "Consulta entre mundos (engine, vale em TODO universo: o Mestre de um lê o cânone do outro, só leitura, marcado como de outro mundo, nunca vira lei do anfitrião)",
+        "pecas": [
+          "T-004"
+        ],
+        "depende": [
+          "C"
+        ],
+        "evidencia": "a dante refez à mão a pesquisa de Bleach (campaigns/dante_silbern/gm/conferencia_bleach.md)",
+        "prova": "canon search --universe naruto de dentro de uma mesa do MT acha o registro; o resultado sai marcado; nenhuma regra do Naruto vale no MT"
       },
       {
         "leva": "D",

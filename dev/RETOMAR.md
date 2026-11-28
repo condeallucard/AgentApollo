@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Demiurgus, CURADORIA FECHADA (28/11), esperando o autor. dev/demiurgus/triagem.json: 127 peças, fila vazia, um T por mecânica com os quatro testes; revisão crítica pela regra 'só para erro que acontece' (README): 29 peças de conduta foram a fica_la (reabrem só com achado), 15 já estão aqui, 48 são do universo Naruto, 19 são mecanismos engine+universo:naruto inertes no MT. Plano em triagem.json#plano: A camada base (T-017, T-016, T-030) → B engine para dois mundos + mecanismos (T-034, T-041…T-109) → C universo Naruto (física, cânone, dados, T-004) → D mecânicas de mundo (T-001, T-002, T-011…T-015, T-033) → E medir antes (T-003 domínio, T-042 mana do MT, só mede) → pesquisa de storytelling com referências (T-127 + T-021, Dev). Próximo: o autor confirma a revisão e o plano; implementar SÓ quando ele pedir, leva por leva, nos DOIS repositórios (este e MUSHOKU TENSEI - DEV, giraud_ashton), cada um em worktree.
-- **Escrito em:** 2026-11-28 18:24 UTC
+- **Próximo passo:** Demiurgus: GOAL decidido (28/11) em dev/demiurgus/GOAL.md: implementar as levas A, B, C, C2 e D de dev/demiurgus/triagem.json#plano nos DOIS repositórios (este e MUSHOKU TENSEI - DEV), com o MT provado idêntico em toda leva, peça que pede o autor vira pendente_autor, sandbox Naruto no fim arquivada em tag. Comece lendo o GOAL.md.
+- **Escrito em:** 2026-11-28 18:39 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
