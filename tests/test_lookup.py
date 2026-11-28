@@ -92,8 +92,10 @@ class PointerTest(unittest.TestCase):
         """Leva 111 (recado do DEV DO MESTRE): 98 de 260 chaves de topo não tinham situação no índice nem leitura do engine;
         `engine rules` com "voar em combate", "batalha de exércitos", "contrafeitiço" e "ameaça legítima ao PC do topo"
         não as achava (arquivo/playtest:dev/playtest/leva111/replay.py: 21 de 50 antes, 50 depois; o controle B, 8 → 17 de 20)."""
-        rd = REPO / "universes/mushoku_tensei/rules"
-        rules = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in rd.glob("*.json") if f.name != "index.json"}
+        from engine.universe import Universe  # as regras fundidas (base → MT): o que o Mestre aplica (Demiurgus T-017)
+        u = Universe("mushoku_tensei", REPO / "universes")
+        names = {f.stem for d in u.rule_dirs() for f in d.glob("*.json") if f.name != "index.json"}
+        rules = {n: u.rules(n) for n in sorted(names)}
         src = "\n".join(p.read_text(encoding="utf-8") for p in (REPO / "engine").glob("*.py"))
         known = {f: f"{self.ENGINE.get(f, '')} {self.DATA.get(f, '')}" for f in rules}
         self.assertEqual(self.undiscovered(rules, lookup.index_entries("mushoku_tensei"), src, known), [])

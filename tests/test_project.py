@@ -347,5 +347,59 @@ class OtherUniverseTest(SandboxCase):
         self.assertTrue(rep.ok, rep.errors)
 
 
+class BaseLayerTest(SandboxCase):
+    """Demiurgus T-017: universes/_base/rules é a regra do engine sem mundo; todo universo herda e só troca números e
+    nomes (fusão por chave em Universe.rules, o universo vence; o pai do ``extends`` entre os dois)."""
+
+    with_campaign = False
+
+    def _universe(self, uid: str, rules: dict, **manifest) -> None:
+        d = self.root / "universes" / uid
+        (d / "rules").mkdir(parents=True)
+        (d / "canon").mkdir()
+        for name, body in rules.items():
+            (d / "rules" / f"{name}.json").write_text(json.dumps(body), encoding="utf-8")
+        (d / "universe.json").write_text(json.dumps({"id": uid, "name": uid, "attributes": ["FOR"], **manifest}), encoding="utf-8")
+
+    def test_mt_reads_the_base_block(self):
+        from engine.universe import Universe
+        u = Universe("mushoku_tensei", self.root / "universes")
+        self.assertIn("escort", u.rules("economy"))  # subiu para _base/rules/economy.json; o MT lê fundido
+        self.assertIn("coins", u.rules("economy"))  # o que é do MT continua no MT
+
+    def test_each_block_lives_in_one_layer(self):
+        """Cada regra vive num arquivo só: a mesma chave de topo na base e no MT seria cópia que diverge."""
+        base = REPO / "universes" / "_base" / "rules"
+        for p in base.glob("*.json"):
+            mt = REPO / "universes" / "mushoku_tensei" / "rules" / p.name
+            both = (set(json.loads(p.read_text(encoding="utf-8"))) & set(json.loads(mt.read_text(encoding="utf-8")))) - {"source"}
+            self.assertEqual(both, set(), p.name)
+
+    def test_universe_wins_by_key_and_extends_sits_between(self):
+        from engine.universe import Universe
+        base = self.root / "universes" / "_base" / "rules" / "economy.json"
+        data = json.loads(base.read_text(encoding="utf-8"))
+        data["escort"] = {"a": 1, "b": {"c": 2, "d": 3}}
+        base.write_text(json.dumps(data), encoding="utf-8")
+        self._universe("pai", {"economy": {"escort": {"b": {"c": 20}}, "so_pai": 1}})
+        self._universe("filho", {"economy": {"escort": {"b": {"d": 30}}}}, extends="pai")
+        got = Universe("filho", self.root / "universes").rules("economy")
+        self.assertEqual(got["escort"], {"a": 1, "b": {"c": 20, "d": 30}})
+        self.assertEqual(got["so_pai"], 1)
+        self.assertIn("npc_money", got)  # a base inteira chega ao neto
+
+    def test_index_situations_add_up(self):
+        from engine.universe import Universe
+        (self.root / "universes" / "_base" / "rules" / "index.json").write_text(json.dumps(
+            {"situations": [{"when": "base só", "see": []}, {"when": "os dois", "see": ["base"]}]}), encoding="utf-8")
+        self._universe("um", {"index": {"situations": [{"when": "os dois", "see": ["um"]}, {"when": "um só", "see": []}]}})
+        whens = [s["when"] for s in Universe("um", self.root / "universes").rules("index")["situations"]]
+        self.assertEqual(whens, ["os dois", "um só", "base só"])
+
+    def test_rules_pointer_finds_the_base_block(self):
+        out = cli("rules", "economy.json#escort", "--json", root=self.root)
+        self.assertTrue(json.loads(out.stdout)["data"]["pointer"].startswith("universes/_base/rules/economy.json"))
+
+
 if __name__ == "__main__":
     unittest.main()

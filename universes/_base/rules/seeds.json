@@ -1,0 +1,4 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "rule": "Sementes opcionais, nunca evento a inserir: o turn new mostra uma (🌱) quando a fala do jogador já está no assunto (2+ frases do when), e só se o PC tem os meios (needs_mechanic, quando há). Nome, lugar, moeda, preço, rank e prazo vêm do mundo da mesa; a verdade do mistério vem antes das pistas; o jogador pode ignorar o gancho; o assistente é uma via, não a única. A facilidade que a ficha garante fica (sem dado ornamental nem defeito para equilibrar). Análise: objeto → evidência → método → conclusão → aplicação; incerteza só quando existe. O resultado é estado (item, conhecimento, acordo, aprendiz, relação) e reaparece numa cena depois"
+}

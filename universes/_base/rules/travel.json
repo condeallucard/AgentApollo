@@ -1,0 +1,11 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "pc_travel_dial": {
+    "source": "SM §37, XI-1 (multiplicadores = rpg_adaptation)",
+    "canonico": 1.0,
+    "reduzido": 0.25,
+    "drasticamente_reduzido": 0.05,
+    "rule": "Só o PC viaja mais rápido; cartas, exércitos, notícias e mercadores seguem no ritmo canônico"
+  },
+  "conduct": "Viagem longa = montagem com 2–4 eventos que MUDAM algo + resumo; nem tédio, nem teletransporte disfarçado"
+}

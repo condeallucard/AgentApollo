@@ -61,8 +61,13 @@ def rule_docs(uid: str | None = None) -> list[Path]:
     return [p for p in docs if p.exists()]
 
 
+def _base_rules() -> Path:
+    """A camada base (Demiurgus T-017): regra do engine que todo universo herda; não é universo."""
+    return repo_root() / "universes" / "_base" / "rules"
+
+
 def rule_jsons(uid: str | None = None) -> list[Path]:
-    return [p for u in _universes(uid) for p in sorted(_rules_dir(u).glob("*.json"))]
+    return [p for u in _universes(uid) for p in sorted(_rules_dir(u).glob("*.json"))] + sorted(_base_rules().glob("*.json"))
 
 
 def rel(p: Path) -> str:
@@ -86,6 +91,7 @@ def candidates(ref: str, base: Path | None = None) -> list[Path]:
     dirs = [project_root(), repo_root(), base.parent if base else None, _campaign_of(base)]
     for u in _universes(None):
         dirs += [u, _rules_dir(u)]
+    dirs += [_base_rules().parent, _base_rules()]
     hits = [Path(os.path.normpath(d / ref)) for d in dirs if d and (d / ref).is_file()]
     if not hits and "/" not in ref:  # `narration.md §6`: o nome basta quando é único entre os docs e regras (ou na mesa)
         hits = [p for p in [*rule_docs(), *rule_jsons()] if p.name == ref] or             list(_campaign_of(base).rglob(ref) if _campaign_of(base) else [])
@@ -354,10 +360,10 @@ def _units(uid: str | None) -> list[tuple[str, list, list, str]]:
 def index_entries(uid: str | None = None) -> list[dict]:
     """O índice de situações do universo (`rules/index.json#situations`): palavras do GM → ponteiros."""
     out = []
-    for u in _universes(uid):
-        p = _rules_dir(u) / "index.json"
+    for p in [*(_rules_dir(u) / "index.json" for u in _universes(uid)), _base_rules() / "index.json"]:
         if p.exists():
-            out += json.loads(p.read_text(encoding="utf-8")).get("situations", [])
+            seen = {e.get("when") for e in out}
+            out += [e for e in json.loads(p.read_text(encoding="utf-8")).get("situations", []) if e.get("when") not in seen]
     return out
 
 

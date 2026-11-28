@@ -20,7 +20,7 @@ Requisitos: Python 3.10+. Nenhuma dependência externa.
 | `cli.py` | comandos e envelope JSON |
 | `paths.py` | raiz do workspace, lida **na chamada** (`RPG_ROOT` isola testes) |
 | `jsonio.py` | leitura e escrita atômica (tmp + rename) |
-| `universe.py` | manifesto, regras (`rules/*.json`) e cânone do universo |
+| `universe.py` | manifesto, regras (`rules/*.json` sobre `_base`) e cânone do universo |
 | `campaign.py` | campanha com camada de staging (tudo ou nada; `campaign.json` por último) |
 | `ops.py` | operações `set`, `inc`, `merge`, `append`, `remove`, `create` com caminhos `a.b[id=x].c` |
 | `permissions.py` | permissão por papel (`agents/permissions.json`) |

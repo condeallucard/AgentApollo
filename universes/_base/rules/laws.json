@@ -1,0 +1,6 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "campaign_override":"world/table_rules.json: {\"id\", \"text\", \"scope\": \"dominio:<id>|reino:<local>\", \"lei\": {\"tema\": \"escravidao\", \"status\": \"crime|legal\"}} — o escopo mais específico vence; empate, vence a campanha",
+  "transfer": "o selo de obediência obedece a quem o detém (condição com owner = personagem ou facção existente). Venda de pessoa: preço praticado com subject (a pessoa) e buyer; no mesmo turno o owner passa ao comprador (SEAL_OWNER). Dono trocado sem venda exige evento com o novo dono entre os actors (presente, herança, confisco)",
+  "enforcement": "escravizar alguém (condição do tema) ou registrar preço praticado com a etiqueta do tema onde é crime exige evento type crime no mesmo turno (CRIME_UNRECORDED): testemunhas, rumor e lei passam a existir"
+}

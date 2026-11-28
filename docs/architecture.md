@@ -442,7 +442,10 @@ nenhum, pergunta-se.
 
 - **Outro universo:** `universes/<novo>/` com `universe.json`, `rules/`,
   `policies/`, `canon/`, `adaptation/`. `engine/`, `gm/`, `agents/` e skills
-  não mudam. Chaves de regra que o engine lê estão listadas em
+  não mudam. A regra do engine sem mundo mora em `universes/_base/rules/`
+  (Demiurgus T-017): todo universo a herda e o `rules/` dele só traz física,
+  números e nomes (fusão por chave; a expansão declara `extends` e herda o pai).
+  Cada chave de topo vive numa camada só. Chaves de regra que o engine lê estão listadas em
   `engine/README.md`.
 - **Novo papel:** `agents/_template.md` + `agents/permissions.json` + ponto
   no protocolo + teste de limite.

@@ -1,0 +1,46 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "menu_tags": {
+    "source": "policies/narration.md §6.5 (etiquetas estilo BG3: exceção, não enfeite) + rpg_adaptation (achado klein_caelwyn T000081: 26 etiquetas [Antecedente] genéricas em 68 menus)",
+    "max_tagged": 2,
+    "antecedent_label": "Antecedente",
+    "rule": "o apply confere: etiqueta [Perícia · ATR] com perícia de rules/checks.json#skills leva o atributo dela; [Antecedente: <domínio>] só com domínio de config.background.domains, ou [Antecedente: <nome>] com a alma de outra obra declarada em config.background.soul (rules/origins.json#existing_character_paths.soul_echo); no máximo max_tagged opções etiquetadas por menu (criação fica fora do teto)"
+  },
+  "registers": {
+    "source": "SM §38 (registros de narração)",
+    "vida": {"paragraphs": [2, 4]},
+    "tensao": {"paragraphs": [3, 5]},
+    "epico": {"paragraphs": [5, 8], "epic_if_importance_at_least": 7}
+  },
+  "menu_size": {"source": "recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000169–T000170: o 5 fixo enchia a vaga com pedaço de informação e rotina; 30 opções de perguntar a quem está em cena em 128 menus)",
+    "min": 3, "max": 5, "free": "Outra ação (descreva)",
+    "rule": "a livre leva o número seguinte ao da última opção; fora da faixa, o turn add recusa (MENU_SIZE) e o validate avisa (MENU_SHAPE)"},
+  "pace": {"source": "SM §42, dial RITMO ('skips do jogador + zero side quest'); recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000170: 'está passando devagar os dias')",
+    "acelerado_total": {"same_day_turns": 8, "every": 8,
+      "routine": "volta, refeição, espera, viagem sem perigo e cura de aliado fora de luta vão em montagem até a próxima decisão real; o dia vira sem pedir"},
+    "rule": "o turn new lê config.pace: com entrada aqui, o 🚪 do dia longo usa same_day_turns e every do ritmo no lugar de long_stay.same_day; ritmo sem entrada (acelerado) fica no long_stay.same_day",
+    "note": "replay da leva 95 (turnos de jogo seguidos no mesmo dia, sem meta, criação nem mundo, até o T000170 da dante): 8 e a cada 8 dispara 12 vezes na dante (15 e a cada 10: 5) e 0 na campanha de exemplo; a klein (acelerado) segue com 1"},
+  "agency_patterns": {
+    "source": "SM §38-A, policies/narration.md §1 — sentir, pensar ou decidir pelo PC",
+    "patterns": ["\\bvocê (sente|pensa|decide|resolve|acha|teme|odeia|ama|deseja|lembra-se|se arrepende|se apaixona)\\b", "\\b(seu|teu) coração (dispara|aperta|acelera)\\b", "\\bvocê não consegue evitar\\b", "\\bvocê sabe que\\b"]
+  },
+  "summary_mind_verbs": {
+    "source": "rpg_adaptation: o summary do evento vira conhecimento de todos os presentes e vaza a dedução de alguém quando narra o pensamento dele, não quando repete o que se viu ou se disse em voz alta; SUMMARY_MAY_LEAK só com um destes verbos no summary. Medido em 2026-10-19 na klein_caelwyn e na dante_silverhawk: 13 avisos viram 6, e os 5 vazamentos reais ficam",
+    "verbs": ["deduz", "deduzem", "deduziu", "conclui", "concluem", "concluiu", "entende", "entendem", "entendeu", "percebe", "percebem", "percebeu", "suspeita", "suspeitam", "desconfia", "desconfiam", "adivinha", "adivinham", "liga", "ligam", "reconhece", "reconhecem", "finge", "fingem", "sabia", "sabiam", "faz contas", "fazem contas", "calcula", "calculam"]
+  },
+  "language_register": {
+    "source": "rpg_adaptation (medido: dante 7 turnos, todos de T000169 a T000179; klein 0 em 179). Por língua da campanha (config.language): note sai no turn new; drift é aviso da auditoria (LANGUAGE)",
+    "pt-BR": {
+      "note": "pt-BR: você/o senhor, gerúndio (está olhando, ficou ouvindo), úmido; sem vós nem 'estar a + infinitivo': solene não é lusitano; «está a mulher», «a colher» e «estar a par» são pt-BR (o substantivo depois do artigo; achado DEV-20261122-06, giraud T000026, o único disparo nas cinco mesas)",
+      "drift": ["\\bv[óo]s\\b", "\\bvoss[oa]s?\\b(?!\\s+(senhoria|majestade|alteza|excel[êe]ncia|gra[çc]a|merc[êe]|emin[êe]ncia|santidade))", "\\b(est[aáo]\\w*|estiv\\w*|fica\\w*|ficou|anda\\w*) a (?!(mulher|colher|par)\\b)[a-zçã]+[aei]r\\b", "\\b(h[úu]mid\\w*|facto|raparig\\w*|equipa|casa de banho|comboio|ecr[ãa])\\b"],
+      "arrival": "\\b(chega|chegam|chegará|chegarão|vem|vêm|virá|virão)\\b.{0,50}\\b(amanhã|em (poucos |alguns |\\d+ )?dias|depois de amanhã)|\\b(depois de amanhã|em (poucos |alguns )?dias)\\b|\\b(amanhã|em (poucos |alguns )?dias)\\b.{0,50}\\b(chega|chegam|chegará|vem|virá)\\b",
+      "arrival_note": "rpg_adaptation: K do turno com chegada ou compromisso no futuro e nenhum agendado no lote nem pendente que divida 2+ palavras com ele (minúsculas de 5+ letras, fora as da chegada) = aviso ARRIVAL_UNSCHEDULED. Medido em 2026-10-26: este padrão dá klein 2 e dante 5 em ~400 turnos, 5 certos; o largo (chega, vem, amanhã, em dias) dava 21 e 39, um terço certos"
+    }
+  },
+  "place_names": {
+    "source": "rpg_adaptation (achado dante_silbern T000139, 2026-11-06)",
+    "rule": "local que é um de muitos na cidade (casa de prazer, taverna, ferraria, templo) nasce com nome próprio (Lanterna Vermelha, Taverna do Candeeiro); só tipo + cidade soa como o único da cidade. Aviso LOC_GENERIC_NAME na criação ou troca do nome",
+    "common_venues": ["casa de prazer", "casa de banhos", "bordel", "prostibulo", "taverna", "estalagem", "hospedaria", "pousada", "ferraria", "oficina", "loja", "templo", "capela", "padaria", "cervejaria", "confeitaria", "botica", "armazem", "banhos"],
+    "filler": ["a", "o", "as", "os", "da", "do", "das", "dos", "de", "em", "no", "na", "nos", "nas", "salao", "sala", "casa", "cidade", "vila"]
+  }
+}

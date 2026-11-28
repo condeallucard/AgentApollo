@@ -286,42 +286,6 @@
       "note": "Vestido de gala ou de casamento da alta nobreza, encomendado (5–30 Ouros). No fim do século XIV um vestido da moda custava £10–£50, anos de salário de artesão. Mesma decisão do autor que roupa_simples"
     }
   },
-  "price_rules": {
-    "inputs": [
-      "item",
-      "região",
-      "condições globais/regionais (world/state.json)",
-      "raridade real"
-    ],
-    "never_inputs": [
-      "riqueza do PC",
-      "poder do PC",
-      "importância da cena"
-    ],
-    "anti_inflation": "Preços seguem o mercado da região — nunca a riqueza do PC. O GM registra preços praticados (world/prices.json) e os mantém",
-    "anti_misery": "Receita do PC se calcula com matemática real (praça × penetração × tíquete); suprimir retorno legítimo é a mesma violação ao contrário",
-    "penetration_references": {
-      "banco_em_capital": [
-        0.05,
-        0.15
-      ],
-      "servico_essencial_sem_concorrente": [
-        0.2,
-        0.4
-      ],
-      "produto_inedito_desejavel": "cresce por boca a boca até o limite de produção"
-    },
-    "variation_kinds": {
-      "source": "SM §24: variação legítima por REGIÃO, por EVENTO e por RARIDADE real; 'negociacao' é rpg_adaptation (teste social rolado no turno)",
-      "kinds": [
-        "regiao",
-        "evento",
-        "raridade",
-        "negociacao"
-      ],
-      "rule": "Preço praticado fora da faixa da tabela, ou diferente do último praticado para o mesmo item e região, exige 'variation': {kind, note} em world/prices.json — senão o engine recusa (PRICE_RANGE, PRICE_DRIFT)"
-    }
-  },
   "regional_modifiers": {
     "source": "rpg_adaptation (SM §24: variação legítima por região, evento e raridade)",
     "porto": {
@@ -377,19 +341,6 @@
       600000
     ],
     "plus": "venda de materiais frequentemente vale mais que a recompensa"
-  },
-  "escort": {
-    "source": "rpg_adaptation",
-    "note": "O SM §22 só diz 'escolta curta' (D/C) e 'escolta longa' (B) e §36 que a faixa de fauna define o preço da escolta. A diária sai da faixa da quest dividida pelos dias típicos (rules/travel.json#scale_days: curta ≈ 5 dias de cidade vizinha, longa ≈ 25 dias de região)",
-    "daily": {
-      "D": [2, 10],
-      "C": [20, 100],
-      "B": [40, 200],
-      "A": [400, 2400],
-      "S": [4000, 24000]
-    },
-    "rule": "Quest de escolta grava 'escort_days'; a recompensa pode ir até daily[rank] × dias (a faixa de quest_rewards continua valendo para a curta). Comida, pousada e lugar na carroça ou montaria são do contratante, à parte da recompensa, e não mexem no dinheiro do PC",
-    "travel": "Os dias na estrada rodam como montagem (rules/travel.json#conduct): time advance pelos dias, 2–4 eventos que mudam algo e resumo"
   },
   "hired_by_name": {
     "source": "rpg_adaptation; decisão do autor (2026-11-05, pop-up), com o Designer. SM §24 (faixas), §27 (serviço nobre: salário alto), §28 (fama local). Comparação: Cyberpunk RED (Haggle do Fixer, +20%) e Shadowrun (Street Cred no teste social): a fama pesa na negociação e no acesso; aqui ganha número para o Mestre não inventar o prêmio",
@@ -500,16 +451,6 @@
     "copper_per_month": {"leva": 300, "guarda": 600, "cavaleiro": 2400},
     "rule": "soldo de quem serve ao domínio, a pagar pela despesa da estação (× 3 meses): leva só enquanto convocada; guarda e cavaleiro permanentes. Cavaleiro de casa alta e mago de corte negociam acima (servico_nobre)",
     "note": "o SM não dá soldo. Âncora do SM §24: 10 cobres = diária simples. Proporção dos soldos da Inglaterra do séc. XIV (arqueiro a pé 2–3 d/dia, como o artesão de 3–5 d; homem de armas 12 d; cavaleiro 24 d; medievalsoldier.org, The National Archives): leva = 1 diária simples, guarda = 2, cavaleiro = 8. No j3, a guarda a 600/mês é o número do GM (a Caixa: 64.800 = 1/50 de 1.800 guardas por estação), e 1.800 guardas + 120 cavaleiros custam ~4,1 milhões por estação, dentro da verba de 6 milhões do marechal"
-  },
-  "npc_money": {
-    "source": "decisão do autor (dante_silbern, 2026-11-06; recado nº 24 do Designer). Medido: na dante, 26 créditos em saldo de NPC e 0 gastos; na klein, 44 saldos e 2 gastos",
-    "purse": "saldo (money) só no PC e em quem divide a bolsa com ele: quem reparte recompensa e despesa com o PC. Entra na bolsa com set money {copper: N} e reason 'bolsa: <por quê>' no turno em que passa a dividir; sai com remove money e a mesma reason",
-    "outside": "NPC fora da bolsa não tem o campo. Quando o PC paga a ele, só o lado do PC é gravado, com reason que diz a quem foi; crédito em NPC sem money é recusado (NPC_NO_PURSE)",
-    "weighs_copper": 300,
-    "weighs_note": "um mês de vida simples (#soldo.copper_per_month.leva)",
-    "gift": "presente ou paga fora do preço de weighs_copper ou mais vira decisão do NPC: o que ele faz com o dinheiro vai ao agent_state (objetivo ou intenção) e aparece no mundo como consequência (a espada nova, a dívida paga, o telhado consertado). Comércio pelo preço da tabela é só receita da casa, sem decisão",
-    "can_pay": "se um NPC sem saldo consegue pagar algo, a resposta vem da ficha (ofício, casa, fortuna) contra esta tabela; quem chefia uma casa paga do tesouro do domínio (domain.json#money_trail). Se ainda houver dúvida, oráculo com a probabilidade fixada pela ficha",
-    "household": "mesada da casa (domain.json#household) a quem está fora da bolsa sai do tesouro como despesa e não credita saldo; de weighs_copper ou mais, o que ele faz com ela é decisão dele (gift)"
   },
   "income_sources": {
     "source": "SM §27, §26",

@@ -1,8 +1,5 @@
 {
   "source": "SM §34",
-  "initiative": "d20 + mod(AGI) + bônus de escola",
-  "actions": ["principal", "movimento", "bonus", "reacao"],
-  "physical_attack": "d20 + mod(FOR ou AGI) + bônus de rank da escola/arte vs CA",
   "spell_attack": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
   "critical": {
     "source": "rpg_adaptation",
@@ -10,12 +7,6 @@
     "rule": "ataque com grau critical_success (checks.json#degrees: só o 20 natural): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base",
     "by_band": {"com sobra": 0.5, "escala": 1},
     "by_band_note": "rpg_adaptation, decisão do autor 2026-10-10: a faixa da folga do golpe (checks.json#margin_bands, ou a distância de rank sem dado) soma essa fração dos dados de dano — 'com sobra' +½ (arredondado para cima, somando os grupos, no tipo do maior grupo), 'escala' e o 20 natural dobram; não somam entre si. Margem 10+ como crítico fazia o Santo critar 35–58% (CA não cresce com o rank); com +½, Santo com Estilo tira 50 em média e nunca cai em ≤ 2 golpes (arquivo/playtest:dev/playtest/margem_bench.py; replay: dano médio 48, duelo de 3–5 golpes)"
-  },
-  "nonlethal": {
-    "source": "rpg_adaptation",
-    "note": "Golpe para derrubar sem matar (decisão do autor 2026-10-04)",
-    "rule": "engine attack --nonlethal: o dano conta normal; no PV 0 o alvo fica 'estabilizado' (inconsciente; acorda com 1 PV em 1d4 horas, #hp_recovery.stabilized), não 'morrendo'",
-    "blade_penalty": "arma de lâmina ou ponta (tudo fora de desarmado e cajado) ataca de chapa: desvantagem"
   },
   "weapon_carried": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "rule": "engine attack --weapon <arma>: a arma está no inventário (item com \"weapon\": \"<arma>\") ou é conjurada por um traço (mechanics.conjured_weapon = \"<arma>\" ou lista); senão WEAPON_NOT_CARRIED. Desarmado e improvisada sempre valem", "conjured": "a arma conjurada não é desarmada (é o poder do portador) e some quando a mana dele acaba; é lâmina para o não letal se a arma do traço é lâmina"},
   "weapon_damage": {
@@ -50,7 +41,6 @@
     "A": {"attack": 13, "damage": "5d10+5", "ac": 19},
     "S": {"attack": 17, "damage": "8d10+8", "ac": 22}
   },
-  "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
   "interrupt_caster": {"attribute": "CON", "dc": "10 + dano", "on_fail": "perde o feitiço e metade da mana"},
   "parry": "reação, teste oposto; Deus-Água com vantagem",
   "defense": {
@@ -139,18 +129,6 @@
     "cost": "assinatura: sensores de mana num raio de quilômetros sabem onde você está",
     "reading": "sentir pressão = CON (PER); medir rank exato de quem suprime exige rank igual ou superior"
   },
-  "elite_duel": {
-    "source": "SM §34",
-    "phases": ["leitura (CON/INT oposto)", "abertura", "escalada", "decisão (clash final)"],
-    "clash_margin_through": 5,
-    "clash_below_margin": "anulação mútua e onda de choque (a área paga)",
-    "decision_is_final": true
-  },
-  "mass_battle": {
-    "source": "SM §34",
-    "layers": ["estratégica (INT dos comandantes)", "tática (1–2 momentos em cena)", "consequência (mortos com nome, mapa, tratados)"],
-    "morale": {"roll": "2d6 + liderança", "vs": "pressão/baixas", "broken": "debandada"}
-  },
   "barrier": {
     "source": "SM §34",
     "scale": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "hp_rule": "PV da barreira = 2 × a média de ranks.json#spell_damage do rank de quem a ergue (Avançado 36, Santo 72, Rei 108): segura dois golpes do mesmo rank em todo rank. O SM §34 dava 10 × rank, que cresce devagar demais perto do dano", "harmful_area": "barreira que fere quem atravessa (ex.: Sankt Zwinger) = barreira + dano do rank (spell_damage) a quem cruza a borda; paga os dois feitiços do rank, e o dano sai por cast/roll no turno"},
@@ -161,12 +139,6 @@
   "counterspell": {"min_rank": "santo", "check": "CON oposto (perceber antes, CON)", "success": "o feitiço morre no ar", "tie": "detonação prematura entre os dois"},
   "range_by_rank": {"iniciante": "dezenas de metros", "avancado": "centenas de metros", "santo": "quilômetros (com CON para mirar)"},
   "flight": "Avançado sustentado curto; Santo+ contínuo; quem voa dita o alcance; voo é feitiço — interrompeu, caiu",
-  "composite_turn": {
-    "source": "SM §34 — turno composto",
-    "asked_by": "o jogador: manda 3–5 ações ou escolhe a opção de menu que as junta (o GM pode oferecê-la); o GM nunca compõe por conta própria (decisão do autor, 2026-10-28)",
-    "allowed_when": "todas as sub-ações são de baixo risco relativo ao PC e nenhuma contém decisão em aberto",
-    "stops_when": ["uma sub-ação revela informação que muda as outras", "surge decisão moral/estratégica real ou cena de vínculo", "a CD se aproxima do patamar real do PC"]
-  },
   "legitimate_threats_to_top_pc": [
     "As Sete Potências e entidades do patamar delas",
     "Armas/artefatos divinos",

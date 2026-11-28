@@ -1,0 +1,73 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "xp": false,
+  "arc_milestone": {
+    "source": "projeto (decisão do autor, 2026-11-07; recado nº 31 do Designer): dante T000178, o tratado que cede o Vale do Freixo à casa Silbern; 'marco de arco' estava em origins.json#patron.asked_blessings.large_paths e gm/patron.md sem definição",
+    "kinds": {
+      "fundacao": "casa, reino ou território soberano do PC ou da casa dele passa a existir",
+      "coroacao": "o PC ou a casa dele assume trono ou título soberano",
+      "tratado": "acordo selado entre poderes do mapa político que muda fronteira, soberania ou aliança",
+      "queda": "um poder do mapa político cai, é absorvido ou some pela ação do PC ou da casa dele",
+      "fio": "um fio central (threads.json) se fecha pela ação do PC ou da casa dele"
+    },
+    "min_importance": 8,
+    "rule": "evento com arc_milestone: <kind>, feat: true e importância ≥ min_importance, com o PC ou a casa dele em actors (como o feito da casa, social.json#victory_echo.feat); um evento, um kind (o que mais pesa)",
+    "effects": "1) a linha da crônica sai marcada '🏛️ Marco de arco (<kind>)'; 2) o eco e a recompensa devida correm pelo feat, como todo feito; 3) com patrono de graça livre, a oferta de poder do patrono (origins.json#patron.asked_blessings.large_paths) é a via da recompensa devida desse feito, e o recap o diz na linha 🎁",
+    "not_power_tier": "não é degrau de poder: não vale em reason 'marco:<tier>:<feito>', não libera estágio da Herança nem trava de traço (decisão do autor, 2026-11-07)",
+    "validation": "'matei 50 lobos' não é marco de arco; 'o Vale cedido em soberania por tratado selado com o rei' é"
+  },
+  "multipliers": {
+    "clock_rule": "no relógio de treino (#training_clock), a folga POSITIVA da semana é multiplicada pelo produto dos clock_factor que valem para a ficha naquela semana (origin = profile.origin; phase = idade em #life_phases na data da semana, uma fase ou a lista delas; trait = id em abilities.traits; tutor = semana com tutor ou ficha autodidata); a falha desconta sem fator. Reencarnado criança com Crescimento Acelerado: ×4 (decisão do autor, 2026-10-12). 'Rende em dobro' = o mesmo marco em metade do tempo; como o limiar cresce, os marcos de uma janela fixa não dobram",
+    "reencarnado_infancia": {
+      "factor": 2,
+      "note": "todo treino da infância rende em dobro (SM §5-A)",
+      "clock_factor": 2,
+      "origin": "reincarnated",
+      "phase": "infancia"
+    },
+    "crescimento_acelerado": {
+      "factor": 0.5,
+      "applies_to": "training_days",
+      "note": "bênção maior: tempos de rank pela metade (SM XI-4); no relógio, a folga em dobro",
+      "clock_factor": 2,
+      "trait": "crescimento_acelerado"
+    },
+    "reencarnado_alma": {
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31): a alma já sabe aprender, e o reencarnado segue mais rápido que o nativo depois da infância (que rende ×2, #reencarnado_infancia)",
+      "clock_factor": 1.5,
+      "origin": "reincarnated",
+      "phase": ["adolescencia", "adulta"]
+    },
+    "tutor": {
+      "note": "rpg_adaptation (decisão do autor, 2026-10-31): treinar com tutor de rank maior na arte rende o dobro (no GURPS, estudar sozinho rende metade do estudo com professor). engine train --tutor <id>; o autodidata (traço com mechanics.self_taught, #tutor.self_taught) rende assim sem tutor, e os dois não somam",
+      "clock_factor": 2,
+      "tutor": true
+    }
+  },
+  "time_skip": {
+    "source": "SM §13",
+    "steps": [
+      "declarar período e foco",
+      "processar todos os fluxos",
+      "parar em eventos de interrupção",
+      "retornar com cena que mostre o tempo"
+    ],
+    "flows": [
+      "rank/técnicas",
+      "atributos por treino físico",
+      "finanças (renda − custo de vida)",
+      "vínculos (evoluem, mas o nível não sobe em skip)",
+      "família",
+      "mundo (política, guerras, preços, mortes)",
+      "fama"
+    ],
+    "interruptions": [
+      "carta que muda tudo",
+      "morte próxima",
+      "catástrofe regional",
+      "oportunidade única",
+      "decisão que é do jogador"
+    ],
+    "rule": "o skip acelera o relógio, nunca decide pelo jogador nem pula recompensas"
+  }
+}

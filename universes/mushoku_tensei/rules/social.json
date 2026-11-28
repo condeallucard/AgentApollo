@@ -1,35 +1,11 @@
 {
   "source": "SM §28, §29, §32",
-  "bond_levels": {
-    "source": "SM §32 (ficha de vínculo; auditoria D2 unificou as duas escalas)",
-    "0": "conhecido",
-    "1": "afinidade",
-    "2": "confiança",
-    "3": "íntimo",
-    "4": "declarado",
-    "5": "casa/família",
-    "none": "estranho = sem relação registrada"
-  },
-  "bond_rules": [
-    "Sobe por CENA (tempo real junto, promessa cumprida, vulnerabilidade, estar lá no pior dia) — nunca por presentes acumulados",
-    "Serviço pago (cortesã, mercenário, informante) não sobe vínculo: a aresta registra o nível honesto, 0 (conhecido) se só houve o serviço (rpg_adaptation, achado klein_caelwyn T000075)",
-    "Time skip mantém, não constrói: o nível NÃO sobe em skip",
-    "Regressão é possível e narrada com aviso (negligência, ferida tocada, promessa quebrada)",
-    "Nível 3+ = a intimidade existe nas cenas"
-  ],
   "bond_review": {
     "source": "SM §32 (sobe por cena; ficha com a última cena) e §41 (pós-aventura: vínculos que se moveram?); rpg_adaptation",
     "scenes": 4,
     "rule": "Cena = (dia, lugar) de um turno de jogo em que o NPC está na cena com o PC ou decide nela. O 🫂 do turn new mostra, na linha 'com o PC', o vínculo com o nome do nível, o turno da última revisão e as cenas desde ela. Com 'scenes' cenas ou mais sem revisão, o turno de jogo em que ele está na cena recusa (BOND_STALE) até o GM revisar a aresta dele para o PC no mesmo turno: linha em history (turn, change, why) com change 0 (fica, com o porquê) ou ±1 junto do inc no bond. A revisão do /salvar (session review) continua. A dádiva viva (config.patron.gift) é habilidade, não companheiro: fica fora desta revisão e dos avisos NPC_STATIC e NPC_MEMORY_IGNORED; o vínculo dela muda quando a cena o move e no /salvar (autor 14/11, leva E LE-04).",
     "note": "Achado dante_silbern T000225 (2026-11-08): na S0004, 52 turnos sem /salvar, nenhum vínculo mudou (Frida em 1 depois do juramento e do banho); o único gatilho era o session review. Medido nas duas mesas, cenas sem revisão por NPC: dante até 11 (Aden), Gerard e Pernida 9, Rolf 7, Frida e Hilda 6; klein até 10 (Apeiron). Recusas que o limiar daria no histórico: 3 cenas = dante 40 e klein 25; 4 = 25 e 10; 5 = 15 e 6 (em ~228 turnos cada). 4 fica no meio: companheiro de todo dia revisa a cada 2 a 3 dias de jogo. Outros jogos revisam por cena e mostram a mudança na hora (Persona: o rank do social link a cada encontro; Monsterhearts e Masks: strings e influência movidas dentro da cena); a revisão periódica do Pendragon (fase de inverno) é o modelo do session review, que falha em sessão longa."
   },
-  "attitudes": [
-    "hostile",
-    "cold",
-    "neutral",
-    "friendly",
-    "devoted"
-  ],
   "intimate_review": {
     "sheet_fields": ["intimate", "body", "chest", "fetish", "desire_line"],
     "sheet_note": "Demiurgus T-024 (decisão do autor, 2026-11-27, pop-up; de NARUTO RPG dm/MUNDO-VIVO.md 45-C-4: o íntimo descoberto entra como verdade e faz o relacionamento valer): a linha nova da aresta (não o fica) leva o mesmo fato à ficha dela no mesmo turno, num destes campos do profile, ou o apply recusa (INTIMATE_NOT_ON_SHEET). Medido: na don_asura, 0 de 19 linhas íntimas chegaram à ficha; o profile só mudava quando o jogador pedia (OOC)",
@@ -49,7 +25,6 @@
     "check_moves_note": "Persuasão cobre o flerte e a sedução (checks.json). Intimidação vencida move um degrau para onde a ficha dela disser (ceder com raiva esfria, ceder com admiração aquece), nunca 0. Enganação e intuição não movem: a mentira acreditada não é opinião sobre ele, e ler a pessoa não a muda",
     "measured": "leva 149, nas duas mesas cumprindo a regra: dante 80 revisões em 166 turnos de jogo (mediana 2 por cena fechada, máx. 11); don_asura 28 em 40 (cenas de um dia inteiro, mediana 5). Contar toda decisão na cena dava 207 na dante, 16 numa assembleia"
   },
-  "romance": "NPCs se apaixonam, recusam, tomam iniciativa e seguem em frente; interesse é conquistado, nunca automático (SM §32, §33). Na criação, o vínculo que o jogador declarou e viu na proposta (consorte, pretendente) entra com o nível declarado, até 4 (declarado), e o NPC continua pessoa: o passado não obriga o presente (rpg_adaptation, decisão do autor 2026-10-17). A aresta 'romance: true' é interesse romântico dito ou mostrado em cena (paixão, namoro, promessa, pretendente); desejo, beijo ou uma noite sem promessa não é romance: o que o NPC quer vai em 'wants'; na cena íntima, a content_flag romance só com essa aresta (ROMANCE_UNBACKED; decisão do autor, 2026-11-22) (correção do jogador, dante_silbern T000203)",
   "pc_desire": {
     "source": "projeto (decisão do autor, 2026-11-02; recado nº 18 do Designer, v4)",
     "rule": "profile.desire {attracted_to: [sexos do profile.sex], taste: as palavras do jogador} na ficha do PC; mulher trans se grava com o sex dela. Romance, intimidade ou sexo do PC com NPC fora do attracted_to é recusado (DESIRE_ORIENTATION); o NPC deseja quem quiser. Cada NPC nova, romance_eligible e de um sexo do attracted_to, ganha do dado do engine, no turn add que a cria e sem o Mestre chamar, profile.desire_match: a resposta do oráculo na chance da raça, gravada também no dice/log; valor do Mestre diferente do dado é recusado (DESIRE_ROLL_OVERRIDE). Quem já tem ficha não rola. O apply confere a faixa no build e no chest (DESIRE_BODY_MISMATCH): palavra do gosto em todo SIM, nenhuma no NÃO",
@@ -61,12 +36,6 @@
     "line": "o build tem o gosto (profile.desire.taste) no grau da faixa, com forma e um traço só dela (portrait.trait_families); gente da cidade, nunca prêmio nem preço. O dado decide o corpo; o que sente e quer é dela (rpg-npc-act)",
     "author_override": "a troca do autor contra o dado (achado dante T000255): turno meta.retcon com op set no caminho exato (profile.desire_match, profile.pc_interest, profile.temperament, profile.guard), valor da tabela da regra e reason retcon:autor:<motivo>; o dado fica no dice/log e a troca no ledger. Fora disso, DESIRE_, INTEREST_ e TEMPERAMENT_ROLL_OVERRIDE recusam",
     "taste_words": "profile.desire.taste_words: as palavras do gosto (dante: [\"extremamente grande\"]); na ficha de outro, só ao lado da forma (TASTE_WORD_BARE); na prosa, uma vez por pessoa em 3 aparições (TASTE_WORD_REPEAT); o validate as pede quando há taste (TASTE_WORDS_MISSING)."
-  },
-  "taste_repeat": {
-    "source": "recado nº 38 A do Designer (2026-11-08); medido na dante: 13 rótulos em 11 turnos, atribuídos pela ficha (as palavras do parágrafo contra o build, body, outfit e marks de cada uma); a janela de 3 aparições deixa o T000140 e o T000217 e pega o T000141, T000143, T000144, T000218 e T000219 (e o T000176, 3 aparições depois do T000171)",
-    "appearances": 3,
-    "scan_turns": 80,
-    "rule": "o rótulo do gosto sai no máximo uma vez por pessoa no trecho: o mesmo turno ou as últimas 'appearances' aparições dela (mentions, scene.present, atores e testemunhas, content_participants); a segunda é recusada (TASTE_WORD_REPEAT). A pessoa é a do sexo do attracted_to do PC cuja ficha mais casa com o parágrafo do rótulo (o nome no parágrafo vale 5 palavras); sem ninguém, conta como uma pessoa só"
   },
   "kinship": {
     "source": "decisão do autor, 2026-11-12 (pop-up da leva 147, a Rainha Isolde da don_asura: «com Don, nada, ela é só mãe»; a sessão zero só mandava perguntar)",
@@ -169,10 +138,6 @@
     "desire_unshown_by_guard_note": "decisão do autor, 2026-11-11 (pop-up, leva 136): pela guarda; a sem guarda avisa já na 1ª decisão em cena com o PC sem o desejo (na don_asura, a Mila: 10 de 11 decisões eram reação, «recebe», «obedece», «mostra a casa»); as outras guardas seguem no desire_unshown_after",
     "desire_note": "decisão do autor, 2026-11-11 (pop-up, leva 133: 'o desejo realmente não aparece, está muito comportado'). Medido na dante, T000113 em diante: das 46 decisões das NPCs com temperamento desde 2026-11-08, 5 traziam o desejo (fetiche 0 de 12, exibicionista 0 de 3). Aviso, não recusa: a NPC que quer o PC (quer, segura) e decide em cena com ele desire_unshown_after vezes seguidas sem --motive desejo"
   },
-  "npc_stance": {
-    "source": "projeto (decisão do autor, 2026-11-08; recado nº 35 do Designer)",
-    "rule": "profile.stance: até 3 linhas, uma por chave (admira, nao_suporta, teme), cada uma uma coisa que alguém faz ou é, não um traço dela. A NPC nova com ficha nasce com ao menos uma (STANCE_MISSING recusa); a antiga recebe aviso em cena com o PC. O 🫂 mostra a stance de quem está com o PC. A decisão movida por uma linha cita a chave (npc --stance <chave>; sem a linha na ficha, STANCE_UNKNOWN); nao_suporta ou teme contra o PC grava o humor novo na decisão (STANCE_NO_REACTION) e agent_state.stance_vs_pc, e com isso o lance dramatica com o PC fica elegível na iniciativa, até npc_initiative.discovery_days sem reação nova pela mesma linha; cai antes se a linha sai da profile.stance ou se ela decide depois por admira com o PC. O check social vencido dá o sim, e a stance fica como estava: ela diz sim e continua com medo"
-  },
   "fame": {
     "source": "SM §28",
     "no_mass_media": true,
@@ -238,21 +203,6 @@
     },
     "money": "dinheiro dado como eco fica na faixa de economy.json#quest_rewards do rank da escala (anti-inflação, SM §24)",
     "record": "o eco é um evento com 'echo_of': <id do feito> (ou lista) e 'echo_kind'; aviso ECHO_MISSING no apply, validate e recap quando o feito passa 'days' dias sem eco"
-  },
-  "rumor_propagation": {
-    "source": "SM §28, §24-A (palavras); dias = rpg_adaptation, decisão do autor (2026-11-09, pop-up, achado dante T000259: 'não deveria esperar 90 dias no Reino todo'); régua: o mensageiro real inglês fazia 50–55 km/dia no circuito comum e ~120 no urgente (a morte de Eduardo I, 1307, chegou a Londres a ~75 milhas/dia), o correio da Ordem Teutônica 70–80 km/dia, o de Ragusa a Constantinopla ~40 km/dia (1.200 km em até 30 dias); o boato anda no passo do mercador e da carroça",
-    "same_settlement_days": 1,
-    "neighbor_settlement_days": 2,
-    "small_territory_days": 2,
-    "small_territory_km2": 2000,
-    "small_territory_note": "feudo, e território com cadastro.area_km2 até small_territory_km2: o domínio pequeno ouve em dias, e os povoados dele (os irmãos da origem) entram no alcance com neighbor_settlement_days",
-    "same_region_days": 20,
-    "other_region_days": 45,
-    "other_continent_days": 180,
-    "routes": "o povoado ligado à origem por rota gravada (routes de qualquer das duas pontas, rules/travel.json#routes) entra com os dias da rota",
-    "weight": {"comum": 1, "notavel": 2, "extraordinario": 4},
-    "weight_note": "o prazo de cada nível ÷ o peso, mínimo 1 dia: comum é o boato de feira e de estrada; notável, o feito que a cidade inteira viu; extraordinário, o que corre por correio, pregoeiro e mercador ao mesmo tempo (palácio que sobe, império proclamado, morte de rei). turn add rumor --peso <peso>; mudar o peso de um rumor ativo: set rumors '{\"rumor\": \"R…\", \"reach\": \"refazer\", \"weight\": \"<peso>\"}' --append num meta.retcon",
-    "distortion": "sempre distorcido ('ouvi que você matou VINTE' — foram três)"
   },
   "nobility": {
     "source": "SM §29 (padrão Asura)",
@@ -339,33 +289,9 @@
     "rule": "NPC que age com 'initiative': true sem gravar 'next_initiative' tem a próxima iniciativa empurrada, se a atual já venceu ou não existe, para o dia do ciclo dele: fase = md5(id) mod intervalo, dentro da janela [dia do turno + P - P//2, dia do turno + P + P//2] (P = default_interval_days). Quem age no seu dia volta em P exatos; o elenco se divide em P turmas em vez de vencer todo no mesmo dia. A data gravada pelo GM sempre vence",
     "spread_note": "Escolhido por simulação (arquivo/playtest:dev/playtest/iniciativa_fase_sim.py; P 2/3/5/7, elenco 5–150, ticks diários e saltos de 2–10 dias): desvio fixo 0..2 ou 0..4 somado ao intervalo espaça menos e corta o ritmo do mundo vivo (NPCs agem 33–66% menos com P=3); desvio aleatório centrado mantém o ritmo mas deixa aglomerados (10 de 13 no mesmo dia); a fase mantém o ritmo (período médio = P), é justa entre NPCs e fica perto do mínimo possível, teto(N/P). Salto de P dias ou mais vence todos de uma vez (inevitável: todos tiveram tempo de agir); no ciclo seguinte já se reespalham. Elenco grande pesa N/P por dia em qualquer esquema"
   },
-  "initiative_ceiling": {
-    "source": "rpg_adaptation, decisão do autor (2026-10-27, pop-up; 'reagir não é escolher'). O piso é o do SM §38 (config.npc_initiative_every_turns); Gnome Stew, 'Active vs Reactive' (a mesa só reativa é um contrato desencontrado)",
-    "window": 10,
-    "factor": 2,
-    "rule": "🏠 no turn new: nos últimos 'window' turnos de jogo (fora de meta, criação e mundo), os turnos com decisão de NPC 'initiative': true chegaram a 'factor' vezes o piso (teto(window ÷ config.npc_initiative_every_turns)). A casa empurra mais que o mundo: iniciativa nova em cena só de quem tem prazo que vence agora; o resto espera ou vira montagem, e o menu traz uma saída. Aparece ao cruzar o teto e de novo a cada 'window' turnos enquanto dura. Não é recusa",
-    "note": "Medido em 2026-10-27 com cadência 3 (piso 4, teto 8 de 10), replay do turn new no histórico: dante 6 vezes (T000116, T000157, T000162, T000163, T000175, T000192; 24 janelas no teto entre T000116 e T000205); klein 0. Contando os turnos de mundo, a klein teria 2 janelas (T000145–T000146), logo depois de o jogador reclamar 'a novidade foi o DM que colocou' (T000143)"
-  },
-  "npc_in_scene": {
-    "source": "rpg_adaptation",
-    "note": "Pedido do autor (2026-10-21), a profundidade das mesas: com as mesmas regras, nos últimos 40 turnos a dante citava K em 100% das decisões de NPC e mudava humor ou intenção em 98 de 98; a klein, 8% e 0 de 120. Régua: Apocalypse World, 'disclaim decision-making' (a decisão vai para o que o NPC quer), e Dungeon World, 'give every monster life' e 'think offscreen'",
-    "memories_shown": 2,
-    "static_after": 3,
-    "review_days": 3,
-    "review_note": "Decisão do autor (2026-10-28, pop-up: 'garantir que o GM confere a história antes de usar'). O que o NPC quer (objetivos ativos e intenções) leva wants_checked, o dia da última conferência com a história; sem ela ou com review_days dias ou mais, a decisão dele (em cena ou iniciativa) é recusada (NPC_WANTS_UNCHECKED) até o GM fechar no mesmo turno o que a história cumpriu ou tornou impossível (goals[id=G…].status done; intenção nova em agent_state) e marcar --checked, que grava o dia. O 🫂 marca quem precisa (🔎) com cada objetivo e há quantos dias ele moveu uma decisão por último (o motive), e a idade das intenções: a ordem velha aparece velha (a simulação jogada mostrou que listar os eventos mais importantes desde a última conferência trazia coisa antiga e pesava o bloco). A data vence, não a última decisão: a intenção só troca quando ele decide, e o objetivo nunca troca sozinho. Medido no histórico (2026-10-28): com 3 dias, klein 108 conferências em 226 turnos (11 nas últimas 60 decisões), dante 94 em 235 (14); com 7, 65 e 58, mas a intenção 'levar o pedido ao conselho do dia 9' (klein, Thomas e Aurel, vencida no dia 18) só cai com 3. Na dante, 6 de 14 NPCs tinham intenção de 17 a 19 dias atrás.",
-    "rule": "O turn new mostra cada NPC da cena (o patrono também) com humor, o que quer (intenções; sem elas, o objetivo ativo), o passo ativo do plano, a voz da ficha (profile.voice: a fala sai nela, não na do narrador; leva 45, 2026-10-27); quem entra na cena com plano gravado não decide no lote que o põe nela (NPC_ENTERING_UNREAD: o turn add recusa e mostra o 🫂 dele) e memories_shown lembranças dele, de antes de hoje, sobre quem está ali, com o K para citar (o de hoje o GM já tem na cena): uma pela importância do evento de origem (sem evento, o maior do turno em que nasceu; desempate: mais presentes no about, a mais nova) e o resto pela recência (decisão do autor, 2026-10-21; Park 2023: importância e recência); o mesmo evento lembrado por 2+ NPCs da cena sai numa linha 'lembram juntos' com o K de cada um (dante: 4 testemunhas repetiam o mesmo fato). NPC que decide static_after vezes seguidas sem mudar humor, intenção, plano, objetivo ou trajetória (pela decisão ou por op no agent_state) ganha aviso NPC_STATIC; cada decisão parada seguinte ganha aviso NPC_STATIC_UNEXPLAINED salvo 'keeps' com o motivo de ele não mudar, que zera o contador (decisão do autor, 2026-10-22: o firme continua firme sem troca cosmética; histórico: klein 75 de 79 decisões paradas depois de 3, dante 0; era recusa até 2026-10-23, quando o autor a voltou a aviso: ficar parado é decisão do NPC, e a recusa convidava a inventar movimento). NPC em cena que decide sem uses_knowledge quando o bloco mostrou lembrança dele sobre quem está ali: aviso NPC_MEMORY_IGNORED com os K (klein 60 de 67 nos últimos 40 turnos, dante 0 de 76). O bloco marca '⏳ sem prazo' no NPC que quer algo sem agendado pendente com ele (só no bloco: a dante também não agenda, 8 de 9). Relação gravada entre dois NPCs da cena sai numa linha 'entre eles' (atitude, vínculo, o que um quer do outro): eles se cobram e conversam, não só com o PC. NPC que decide no turno ou nasce nele citando outro NPC vivo na ficha ou no que quer (id, primeiro nome sem título ou apelido) sem relação gravada dele com esse outro: aviso NPC_TIE_UNRECORDED (decisão do autor, 2026-10-22: klein 18 laços citados e 0 gravados, dante 7 e 1; o laço só no texto não chega ao contato nem à situação dramática da iniciativa)"
-  },
   "npc_contest": {
     "source": "rpg_adaptation, decisões do autor (2026-10-22, pop-up)",
     "rule": "Quando dois NPCs querem a mesma coisa (posto, herança, mão, favor do senhor), o GM marca a disputa com prazo: um agendado com o que está em jogo, o caso da lista fechada de rules/checks.json#contests (debate cobre a corte e o posto) e os dois lados (turn add schedule <prazo> \"<o que está em jogo>\" --contest <caso> --actors a,b). O engine nunca inventa a disputa nem o prêmio; o lance 'situação dramática' da iniciativa a sugere. Com o PC no lugar no dia, é cena e ele pode intervir. Sem ele, o tick rola com a ficha dos dois (semente fixa pelo id: refazer o apply não rerrola), grava o vencedor e o 🎲 no evento, e a pendência pede ao GM o que muda (posto, plano, humor, relação), o que cada lado sabe e o vetor da notícia até o PC: consequência natural, nunca punição. Disputa que toca a palavra empenhada do PC (promessa) ou o que ele tem em jogo não se rola sem ele: --stake \"<o que ele tem em jogo>\" (também por op depois, se a promessa vier depois do agendado); no prazo o tick não rola, e ela fica vencida até a cena com ele (--fulfills). O apply aponta a promessa aberta do PC com um dos lados ao agendar sem --stake (CONTEST_PC_WORD) e o GM julga se toca (decisão do autor, 2026-10-23; base: promessa é fato do PC)"
-  },
-  "sheet_change_line": {
-    "source": "Demiurgus T-024 (decisões do autor, 2026-11-27: o íntimo descoberto vai à ficha; o caráter anda pela trajetória em período e skip; «isso deve mostrar na narração quando mudar para o player poder ir acompanhando»); de NARUTO RPG dm/MUNDO-VIVO.md 45-C-4 ①-B; régua: Monsterhearts (toda cena de sexo mexe na ficha)",
-    "mark": "🌱",
-    "fields": {"personality": "jeito", "wants": "o que quer", "desire_line": "o desejo", "fetish": "o fetiche", "intimate": "no íntimo"},
-    "rule": "Campo da ficha de NPC em fields que muda num turno de jogo, de mundo ou de skip pede na prosa a linha «🌱 <nome> · <o que mudou>: <numa frase>» no ponto em que muda (CONSEQUENCE_LINE), como o 🤝 do vínculo; no turno meta, aviso para o fechamento mostrar. Corpo e peito ficam fora: a edição deles é o retrato ficando preciso (BODY_MISSING), não a pessoa mudando; campo vazio que se preenche também é retrato",
-    "skip_review": ["personality", "wants", "desire_line"],
-    "skip_note": "O turno que anda 1 dia ou mais (período, skip) lembra, no SKIP_FLOWS, a ficha de quem tem vínculo em cast_rotation.bond_at_least ou cena íntima com o PC: o que o tempo com ele mudou nela (a tímida que deixou a vergonha, o vício que mingua, o gosto que nasce), pela trajetória, ou o que fica, dito na prosa. Nunca em minutos de cena; nada vira cobrança ao PC. Aviso, não recusa (decisão do autor, 2026-11-27)"
   },
   "cast_rotation": {
     "source": "SM §38 (rotação de elenco)",
@@ -375,12 +301,6 @@
     "drop_note": "Demiurgus T-023 (decisão do autor, 2026-11-26; de NARUTO RPG dm/MUNDO-VIVO.md 45-C-3): o NPC que o PC não puxa (nome na fala, alvo do intent ou pergunta do oráculo) há drop_after_days dias de jogo sai do elenco ativo: sem iniciativa fora de cena e sem ser o esquecido do offstage_after_turns; volta pelo PC, pelo oráculo ou pela agenda (engine/world.py#out_of_cast). Não saem: patrono, companheiro (em metade ou mais dos turnos de jogo da janela), vínculo com o PC em bond_at_least, cena íntima com o PC, plano vivo, agenda que o tem como ator, fio against_pc e quem está na cena. Replay de 26/11 com 7: saem 15 de 42 na don_asura e 19 de 54 na dante_silbern; vínculo 3 deixaria sair quem tem cena e desejo pelo PC, por isso bond_at_least",
     "rule": "NPC de vínculo nunca some sem razão narrada: o recap lista quem não aparece há mais de 'absent_days' dias de jogo, salvo quem tem local na ficha e intenção no agent_state (a razão da ausência já está no estado)",
     "days_note": "rpg_adaptation, recado nº 26 do Designer (2026-11-06): antes contava turnos (10); no ritmo das mesas (8 a 17 turnos por dia), o companheiro que ia dormir em casa já disparava o aviso e o aviso o puxava de volta à sala (o Dante sozinho em 12% das cenas, a klein em 3,5%). 3 = npc_initiative.default_interval_days"
-  },
-  "scene_cast": {
-    "source": "rpg_adaptation, recado nº 26 do Designer (2026-11-06, decisão do autor: privacidade do PC e escala, 'imagine quando eu tiver 2000 Quincys'); a câmara privada dos Tudor (Privy Chamber, 1494; Borman, Private Lives of the Tudors): o acesso ao rei em anéis, com guarda em cada porta",
-    "rings": {"em_cena": "scene.present: quem age ou fala, sempre nomeado", "em_volta": "uma linha de gente no texto, sem ficha ('trinta Quincys treinam no pátio'); ganha ficha quando o PC fala com ele ou quando age por motivo próprio", "longe": "a população e o sentimento do domínio, em números (rpg-domain)"},
-    "companion": "estar com o PC não é estar na sala: o NPC de vínculo tem lugar e ritmo próprios (casa, ofício, treino); quando a cena acaba ele vai para onde a intenção dele manda, e a iniciativa seguinte dele roda fora de cena",
-    "private": "local com 'private_to' (lista de ids; vazia = só o PC) é privado: o PC está sozinho por padrão, e quem está na lista entra como em casa (o cônjuge no quarto do casal). Os outros precisam de motivo gravado (chamado, agenda ou decisão com --motive ou --uses) e batem na porta; quem abre é o jogador. NPC fora da lista no scene.present do lugar privado sem decisão com motivo no turno: aviso SCENE_PRIVATE no apply"
   },
   "marriage_and_family": {
     "source": "SM §32, L-CULT §3",

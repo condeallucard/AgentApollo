@@ -22,6 +22,20 @@ from .paths import universes_dir
 #   rpg_created        — criação nova do sistema: NÃO pertence ao cânone
 CONFIDENCE_LEVELS = ("project", "obra", "rpg_interpretation", "rpg_created")
 
+# Camada base (Demiurgus T-017): regra do engine sem mundo, que todo universo herda. Não é universo (sem
+# universe.json): universes/_base/rules/<nome>.json. Ordem da fusão: base → pai (manifesto ``extends``) → universo.
+BASE_ID = "_base"
+
+
+def merge_rules(low: Any, high: Any) -> Any:
+    """Fusão por chave: dicionário funde fundo; qualquer outro valor de ``high`` substitui o de ``low``."""
+    if not (isinstance(low, dict) and isinstance(high, dict)):
+        return high
+    out = dict(low)
+    for k, v in high.items():
+        out[k] = merge_rules(low[k], v) if k in low else v
+    return out
+
 
 class Universe:
     def __init__(self, uid: str, root: Path | None = None):
@@ -35,10 +49,35 @@ class Universe:
         self._canon: dict[str, dict] | None = None
 
     # ---------------------------------------------------------------- rules
+    def rule_dirs(self) -> list[Path]:
+        """As pastas de regra na ordem da fusão (a última vence): a base, os pais do ``extends`` e o próprio universo."""
+        chain, seen, u = [], {self.id}, self
+        while u.manifest.get("extends"):
+            parent = u.manifest["extends"]
+            if parent in seen:
+                raise EngineError("UNIVERSE_CYCLE", f"extends em ciclo: {' → '.join([*seen, parent])}")
+            seen.add(parent)
+            u = Universe(parent, self.root.parent)
+            chain.append(u)
+        dirs = [self.root.parent / BASE_ID / "rules"]
+        dirs += [p.root / p.manifest.get("rules_dir", "rules") for p in reversed(chain)]
+        return dirs + [self.root / self.manifest.get("rules_dir", "rules")]
+
     def rules(self, name: str) -> dict:
         if name not in self._rules:
-            path = self.root / self.manifest.get("rules_dir", "rules") / f"{name}.json"
-            self._rules[name] = load_json(path)
+            paths = [d / f"{name}.json" for d in self.rule_dirs() if (d / f"{name}.json").exists()]
+            if not paths:  # a mensagem de sempre, com o caminho do próprio universo
+                load_json(self.root / self.manifest.get("rules_dir", "rules") / f"{name}.json")
+            data = load_json(paths[0])
+            for p in paths[1:]:
+                nxt = load_json(p)
+                if name == "index":  # 📇: as situações somam (o universo primeiro), as outras chaves fundem
+                    sit = [*nxt.get("situations", []), *(s for s in data.get("situations", [])
+                                                         if s.get("when") not in {x.get("when") for x in nxt.get("situations", [])})]
+                    data = {**merge_rules(data, nxt), "situations": sit}
+                else:
+                    data = merge_rules(data, nxt)
+            self._rules[name] = data
         return self._rules[name]
 
     @property

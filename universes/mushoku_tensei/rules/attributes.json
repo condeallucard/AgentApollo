@@ -8,23 +8,10 @@
     "CON": {"name": "Controle", "label": "CON (Controle)", "label_note": "rpg_adaptation, decisão do autor de 2026-11-22: a sigla bate com a Constituição do D&D; a linha 🎲 diz o nome por extenso, e CTL é atalho de entrada (checks.json#check.attribute_aliases)", "governs": "manipulação fina de mana (acerto e concentração do feitiço), precisão corporal refinada, percepção, vontade (o papel da Sabedoria do D&D; a vontade saiu do CAR por decisão do autor de 2026-11-22)"},
     "CAR": {"name": "Carisma", "governs": "presença e aparência (a beleza se compra aqui, SM §5-A d), negociação, liderança"}
   },
-  "modifier": {"base": 10, "divisor": 2, "rounding": "floor", "formula": "floor((valor - 10) / 2)"},
   "paths": {
     "mago": "Capacidade de Mana (tanque) + rank de magia + CON (execução); INT acelera o aprendizado",
     "espadachim": "FOR/AGI + rank de espada + Touki + VIT; CON para precisão e leitura do oponente",
     "hibrido": "os dois motores, mais rasos (exceto Reencarnado — origins.json)"
-  },
-  "generation": {
-    "point_buy": {
-      "points": 27,
-      "min": 8,
-      "max": 15,
-      "costs": {"8": 0, "9": 1, "10": 2, "11": 3, "12": 4, "13": 5, "14": 7, "15": 9},
-      "costs_source": "rpg_adaptation",
-      "costs_note": "O SM fixa 27 pontos (8–15) mas não a tabela de custo; usa-se a convenção d20 usual"
-    },
-    "standard_array": [15, 14, 13, 12, 10, 8],
-    "then": "somar o bônus racial (races.json)"
   },
   "derived": {
     "hp_max": {"formula": "10 + 2*mod(VIT efetiva) + 2*marcos_fisicos (o Touki entra pela VIT efetiva: rules/swordsmanship.json#touki)", "source": "SM §6",
@@ -40,7 +27,6 @@
       "note": "SM §6 cita 'capacidade de carga' sem fórmula. Acima da capacidade: desvantagem em AGI e metade do deslocamento; acima do dobro, imóvel"
     }
   },
-  "growth": {"rule": "+1 por marco de treino físico focado, sem teto artificial", "source": "SM §6, §36"},
   "scale_bands": [
     {"min": 8, "max": 13, "category": "gente comum"},
     {"min": 14, "max": 17, "category": "profissional treinado"},
@@ -49,39 +35,5 @@
     {"min": 26, "max": 30, "category": "monstro vivo (nível das Sete Potências)"},
     {"min": 31, "max": 40, "category": "divindade encarnada"},
     {"min": 41, "max": null, "category": "além — narrar como fenômeno"}
-  ],
-  "task_bands": {
-    "source": "rpg_interpretation — a CD da tarefa lida como faixa da escala (índice em scale_bands: 0 = gente comum … 6 = além); a mesma ordem da social_dc (SM §35)",
-    "casual_if_gap_at_least": 2,
-    "narrate": "o feito casual tem o tamanho de quem age, nunca o da tarefa: não é folga (raspando, limpo, com sobra e escala são do dado rolado, checks.json#margin_bands). Narre pela faixa de quem age e pelas imagens ✨ da ficha, acima delas se são de faixa menor: um ato só, sem esforço visível (SM §6: atributo 25+ narrado com feitos de faixa 18–20 é nerf; decisão do autor de 2026-11-22)",
-    "feat_piece": "turn add feito r<n> \"<o ato, no tamanho da faixa de quem age>\"; a frase vai literal à narração (CASUAL_FEAT_MISSING, CASUAL_FEAT_UNNARRATED)",
-    "rule": "ator 2+ faixas acima da tarefa = feito casual, sem dado (SM §6: 'teste contra tarefa de faixa inferior = narrativo'); medido em arquivo/playtest:dev/playtest/bench_escala.py P3",
-    "social": {"comum": 0, "profissional": 1, "elite_mortal": 2, "santo_mente_treinada": 3, "rei_entidade_menor": 4, "divino": 5},
-    "threat": {"F": 0, "E": 0, "D": 1, "C": 2, "B": 2, "A": 3, "S": 4}
-  },
-  "casual_feats": {
-    "source": "SM §6 — 'atributo 25+ narrado com feitos de faixa 18–20 é nerf'; rpg_adaptation: as imagens ficam na ficha e o check as mostra no feito casual (arquivo/playtest:dev/playtest/bench_escala.py P3)",
-    "from_band": 3,
-    "images": [2, 3],
-    "band_field": "stats.casual_feats_band",
-    "band_rule": "cada atributo com imagens grava em stats.casual_feats_band.<ATR> a faixa (category de scale_bands) em que elas foram escritas; atributo efetivo acima dela pede imagens novas e a faixa nova (CASUAL_FEATS_STALE, aviso; decisão do autor de 2026-11-22)",
-    "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa"
-  },
-  "speed_by_band": {
-    "source": "SM §6 — AGI 21–25 corre mais que cavalo; 26–30 o olho comum não acompanha; 31–40 deixa o som para trás. rpg_interpretation: pessoa comum correndo ≈ 7 m/s. Medido em arquivo/playtest:dev/playtest/bench_escala.py P5 (30× reprovou: não deixa o som para trás; 50× passa)",
-    "base_run_m_s": 7,
-    "multipliers": [1, 1.25, 1.5, 3, 10, 50, null],
-    "beyond": "além da escala: narrar como fenômeno",
-    "raised_by": "traço, técnica ou poder herdado com mechanics.speed_band n sobe n faixas; vale o maior, não somam"
-  },
-  "scale_rules": [
-    "Teste contra tarefa de faixa inferior = narrativo, sem rolagem (SM §6)",
-    "Atributo 25+ narrado com feitos de faixa 18–20 é nerf: refazer (SM §6, §35)"
-  ],
-  "everyday_impact": {
-    "source": "SM §6 — Regra do Impacto Cotidiano (política do narrador)",
-    "16-17": "elite visível — quem observa nota",
-    "18-20": "assombro — a sala reage e comenta",
-    "21+": "a escala de feitos assume; lenda ambulante"
-  }
+  ]
 }

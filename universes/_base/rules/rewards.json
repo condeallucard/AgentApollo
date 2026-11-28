@@ -1,0 +1,35 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "echo_is_not_reward": "O eco (rules/social.json#victory_echo) é motor de história: o mundo reage, oferece, abre portas. Ele continua valendo e não quita recompensa; a recompensa não quita o eco.",
+  "tests": {
+    "teste_1": "Teria acontecido com o PC dormindo? Se não, é consequência do que ele construiu jogando: é dele e não quita nada.",
+    "teste_2": "A ficha muda? Ele pode fazer hoje algo que não podia ontem? Se não, é acompanhamento ou eco, não recompensa. O apply confere: o turno em que a recompensa é entregue a põe na ficha do PC (REWARD_SHEET_UNCHANGED)."
+  },
+  "not_reward": {
+    "dinheiro": "é o piso da economia (economy.json#quest_rewards): a quest já paga; nunca é o prêmio do feito",
+    "fama": "alcunha, rumor e renome são consequência (fame.json)",
+    "adversario": "inimigo à altura é conteúdo, não prêmio",
+    "titulo_sem_poder": "posto ou honraria que não mexe no tabuleiro do PC"
+  },
+  "attribute": {
+    "rule": "recompensa pode dar ponto de atributo, mas raro e coerente: só do que mexe no corpo ou na bênção (um tratamento, uma linhagem desperta, o patrono), com o porquê em reward.attribute, no tamanho do rank e espaçado; o comum é a recompensa ampliar o que o PC pode fazer, não inflar número (pedido do jogador: equilíbrio, sem virar apelão nem mecânico). O apply confere (REWARD_ATTRIBUTE)",
+    "categories": ["corpo", "bencao_melhoria", "bencao_nova"],
+    "max_points": {"default": 1, "S": 2},
+    "min_rewards_between": 3
+  },
+  "accompaniment": "aliado com nome, proteção, segredo, convite, hospitalidade, desconto, presente sentimental ou de história (chave, lanterna, caderno sem técnica): bons de cena, nunca quitam recompensa. Se o segredo é o conteúdo de uma técnica, ele já era 'tecnica'.",
+  "feat_rank": "rank do feito (F..S): o da ameaça ou da quest que ele resolveu; feito sem ameaça (social, político, obra) pela escala de quem ele afeta: local D, cidade C, região B, reino A, mundo S (rules/social.json#victory_echo.by_scale). Feito novo declara 'feat_rank' (FEAT_RANK).",
+  "rank_by_importance": {"6": "D", "7": "C", "8": "B", "9": "A", "10": "S", "note": "só para feitos antigos, gravados antes do feat_rank"},
+  "days": 7,
+  "turns": 10,
+  "defer_max_days": 30,
+  "defer": "o feito não precisa ser pago no turno dele: a entrega pode ser marcada numa data (agent_state/world.json#scheduled com 'reward_of': <feito>), até 30 dias depois do feito, e o alarme espera; chegando a data sem a recompensa, REWARD_DUE volta",
+  "days_source": "rpg_adaptation: vence o que chegar primeiro, 7 dias corridos (o prazo do eco) ou 10 turnos de cena; só em dias, os 93 turnos de klein_caelwyn couberam em 6 dias e nenhuma dívida venceria (o NARUTO RPG paga o feito desproporcional em até duas cenas)",
+  "delivery": "Entrega garantida vale mais que entrega elegante: cerimônia, pacote no portão, alguém que já deu a ordem, porta que abre. Proibido: presente com pedido, dívida ou gancho anexo, e NPC explicando que aquilo é recompensa.",
+  "locks": "custo zero; não é gancho; não escala o mundo; não desfaz consequência; recusável sem penalidade",
+  "overdue": {"source": "rpg_adaptation: Blades in the Dark (o payoff é a primeira fase depois do golpe, sem escolha do GM) e o PATRON_STINGY deste projeto; medido em 2026-11-07: das 11 recompensas das mesas, 8 saíram depois do prazo de 10 turnos (mediana ~33), e as duas deviam uma havia 22–23 turnos só com o aviso; escolha do autor (pop-up): recusa em 2× o prazo",
+    "turns": 20, "days": 14, "defer_turns": 10, "exempt": ["combat."],
+    "how": "entregue agora (evento reward_of com a recompensa na ficha: entrega garantida vale mais que elegante), marque a data (agent_state/world.json#scheduled com reward_of, até defer_max_days do feito) ou adie UMA vez com motivo (set reward_deferred \"<motivo>\": dá defer_turns turnos de cena, sem segunda válvula)",
+    "rule": "a dívida que passa de 'turns' turnos de cena ou 'days' dias do feito recusa o turno de cena (REWARD_OVERDUE); o turno de combate não trava"},
+  "record": "evento com 'reward_of' (id do feito ou lista) e 'reward': {category, rank, item, uso_hoje}; uso_hoje = o que o PC faz com ela na próxima cena. No turno da entrega (não no do feito), state_changes põem a recompensa na ficha do PC (ou, no poder político, o domínio ou a facção). Dívida vencida: REWARD_DUE no validate, no recap e no turn new; no prazo duro, REWARD_OVERDUE (overdue)."
+}

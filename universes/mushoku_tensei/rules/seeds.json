@@ -1,6 +1,5 @@
 {
   "source": "dev/pesquisa/2026-11-13-assistentes-conteudo.md §5–§6 (pesquisa do Codex de 13/11, achado SIM-20261113-01; leva E, Dev 2026-11-14): doze situações de atividade que não é combate, com resultado que volta a servir",
-  "rule": "Sementes opcionais, nunca evento a inserir: o turn new mostra uma (🌱) quando a fala do jogador já está no assunto (2+ frases do when), e só se o PC tem os meios (needs_mechanic, quando há). Nome, lugar, moeda, preço, rank e prazo vêm do mundo da mesa; a verdade do mistério vem antes das pistas; o jogador pode ignorar o gancho; o assistente é uma via, não a única. A facilidade que a ficha garante fica (sem dado ornamental nem defeito para equilibrar). Análise: objeto → evidência → método → conclusão → aplicação; incerteza só quando existe. O resultado é estado (item, conhecimento, acordo, aprendiz, relação) e reaparece numa cena depois",
   "seeds": [
     {"id": "C01", "title": "O lote com duas procedências",
      "when": "lote, material, analisar o material, procedência, composição, separar os lotes, a entrega, fornecedor",

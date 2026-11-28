@@ -1,17 +1,5 @@
 {
   "source": "policies/narration.md (SM §6, §38, §38-A, §5-A) — critérios verificáveis da auditoria de narração; o resto é a rubrica de gm/narration_review.md",
-  "menu_tags": {
-    "source": "policies/narration.md §6.5 (etiquetas estilo BG3: exceção, não enfeite) + rpg_adaptation (achado klein_caelwyn T000081: 26 etiquetas [Antecedente] genéricas em 68 menus)",
-    "max_tagged": 2,
-    "antecedent_label": "Antecedente",
-    "rule": "o apply confere: etiqueta [Perícia · ATR] com perícia de rules/checks.json#skills leva o atributo dela; [Antecedente: <domínio>] só com domínio de config.background.domains, ou [Antecedente: <nome>] com a alma de outra obra declarada em config.background.soul (rules/origins.json#existing_character_paths.soul_echo); no máximo max_tagged opções etiquetadas por menu (criação fica fora do teto)"
-  },
-  "registers": {
-    "source": "SM §38 (registros de narração)",
-    "vida": {"paragraphs": [2, 4]},
-    "tensao": {"paragraphs": [3, 5]},
-    "epico": {"paragraphs": [5, 8], "epic_if_importance_at_least": 7}
-  },
   "honorifics": {
     "source": "rpg_adaptation — pronomes de tratamento e títulos de nobreza com maiúscula que não são nome de ninguém (checagem NAMES / NAME_UNREGISTERED)",
     "terms": ["Lady", "Lorde", "Sir", "Dom", "Dona", "Mestre", "Mestra", "Vossa", "Excelência", "Senhoria", "Alteza", "Majestade", "Santidade", "Eminência",
@@ -59,35 +47,10 @@
     "rule": "🚪 no turn new, fora de combate: com 'turns' turnos de jogo seguidos no mesmo lugar, ou 'same_day.turns' no mesmo dia de jogo (e de novo a cada 'every'), o menu traz uma saída que caiba no lugar (outro lugar, dormir, a semana de treino, pular até o próximo compromisso, um fio parado; na masmorra, voltar à superfície) e diz o próximo relógio do mundo que vence. Não é recusa nem empurrão: ficar é escolha do jogador quando havia saída.",
     "note": "Medido em 2026-10-27, replay do turn new no histórico (lugar da cena ou do evento de cada turno de jogo): dante 6 vezes em 2 corridas no solar (T000038, T000054, T000067, T000068; T000185, T000199); klein 1 (T000136, 20 turnos no solar, a leitura dos livros de K439)"
   },
-  "menu_size": {"source": "recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000169–T000170: o 5 fixo enchia a vaga com pedaço de informação e rotina; 30 opções de perguntar a quem está em cena em 128 menus)",
-    "min": 3, "max": 5, "free": "Outra ação (descreva)",
-    "rule": "a livre leva o número seguinte ao da última opção; fora da faixa, o turn add recusa (MENU_SIZE) e o validate avisa (MENU_SHAPE)"},
   "menu_edge": {"source": "achado DON-20261118-05, decisão do autor 2026-11-18 (don_asura T000235: diante da prova de que a Consorte mandou o dragão matar o herdeiro, o rei diz 'viva' e o menu só traz exílio e esperar na cela; 'Mestre bonzinho', como no T000098 e no Gustav do T000197)",
     "skip_types": ["meta.", "creation.", "world.", "combat."], "skip_in_row": 2,
     "skip_note": "leva 193 (autor, 18/11, como o theme_skip): o 2º --edge-skip seguido avisa (MENU_EDGE_REPEAT) e o 3º é recusado (MENU_EDGE_LOOP); um --edge no meio zera a conta. Fio com against_pc true cuja revelação é achada no turno avisa AGAINST_PC_WHO (grave quem atentou), e o recap mostra ⚔️ com quem ou 'ainda sem quem'",
     "rule": "fio ativo com against_pc (alguém tentou matar, ferir ou derrubar o PC; true, ou a lista de quem): turno de jogo que toca o fio (intent.thread, op no fio, ou quem da lista em cena, decide, age ou é alvo; as âncoras do fio não contam: o pai do PC estaria em toda cena, replay don_asura 61 de 159 menus contra 5) e tem menu declara a opção mais dura que o PC justifica (menu --edge <n>: castigar, ferir, matar, passar por cima de quem manda, com a consequência no mundo, não na opção) ou diz por que nenhuma cabe agora (--edge-skip \"<porquê>\"); sem isso, MENU_EDGE. A palavra de NPC (o rei que quer viva) é vontade dele, não trava do PC: o PC pode contrariá-la e o mundo pesa. Limite que um NPC pôs com um porquê ('vivo, porque morto não diz quem pagou') caduca quando o porquê se cumpre: se ele o mantém, é por motivo de agora, dito como dele (policies/gm_conduct.md §3)"},
-  "pace": {"source": "SM §42, dial RITMO ('skips do jogador + zero side quest'); recado nº 30 do Designer, decisão do autor 2026-11-06 (dante T000170: 'está passando devagar os dias')",
-    "acelerado_total": {"same_day_turns": 8, "every": 8,
-      "routine": "volta, refeição, espera, viagem sem perigo e cura de aliado fora de luta vão em montagem até a próxima decisão real; o dia vira sem pedir"},
-    "rule": "o turn new lê config.pace: com entrada aqui, o 🚪 do dia longo usa same_day_turns e every do ritmo no lugar de long_stay.same_day; ritmo sem entrada (acelerado) fica no long_stay.same_day",
-    "note": "replay da leva 95 (turnos de jogo seguidos no mesmo dia, sem meta, criação nem mundo, até o T000170 da dante): 8 e a cada 8 dispara 12 vezes na dante (15 e a cada 10: 5) e 0 na campanha de exemplo; a klein (acelerado) segue com 1"},
-  "agency_patterns": {
-    "source": "SM §38-A, policies/narration.md §1 — sentir, pensar ou decidir pelo PC",
-    "patterns": ["\\bvocê (sente|pensa|decide|resolve|acha|teme|odeia|ama|deseja|lembra-se|se arrepende|se apaixona)\\b", "\\b(seu|teu) coração (dispara|aperta|acelera)\\b", "\\bvocê não consegue evitar\\b", "\\bvocê sabe que\\b"]
-  },
-  "summary_mind_verbs": {
-    "source": "rpg_adaptation: o summary do evento vira conhecimento de todos os presentes e vaza a dedução de alguém quando narra o pensamento dele, não quando repete o que se viu ou se disse em voz alta; SUMMARY_MAY_LEAK só com um destes verbos no summary. Medido em 2026-10-19 na klein_caelwyn e na dante_silverhawk: 13 avisos viram 6, e os 5 vazamentos reais ficam",
-    "verbs": ["deduz", "deduzem", "deduziu", "conclui", "concluem", "concluiu", "entende", "entendem", "entendeu", "percebe", "percebem", "percebeu", "suspeita", "suspeitam", "desconfia", "desconfiam", "adivinha", "adivinham", "liga", "ligam", "reconhece", "reconhecem", "finge", "fingem", "sabia", "sabiam", "faz contas", "fazem contas", "calcula", "calculam"]
-  },
-  "language_register": {
-    "source": "rpg_adaptation (medido: dante 7 turnos, todos de T000169 a T000179; klein 0 em 179). Por língua da campanha (config.language): note sai no turn new; drift é aviso da auditoria (LANGUAGE)",
-    "pt-BR": {
-      "note": "pt-BR: você/o senhor, gerúndio (está olhando, ficou ouvindo), úmido; sem vós nem 'estar a + infinitivo': solene não é lusitano; «está a mulher», «a colher» e «estar a par» são pt-BR (o substantivo depois do artigo; achado DEV-20261122-06, giraud T000026, o único disparo nas cinco mesas)",
-      "drift": ["\\bv[óo]s\\b", "\\bvoss[oa]s?\\b(?!\\s+(senhoria|majestade|alteza|excel[êe]ncia|gra[çc]a|merc[êe]|emin[êe]ncia|santidade))", "\\b(est[aáo]\\w*|estiv\\w*|fica\\w*|ficou|anda\\w*) a (?!(mulher|colher|par)\\b)[a-zçã]+[aei]r\\b", "\\b(h[úu]mid\\w*|facto|raparig\\w*|equipa|casa de banho|comboio|ecr[ãa])\\b"],
-      "arrival": "\\b(chega|chegam|chegará|chegarão|vem|vêm|virá|virão)\\b.{0,50}\\b(amanhã|em (poucos |alguns |\\d+ )?dias|depois de amanhã)|\\b(depois de amanhã|em (poucos |alguns )?dias)\\b|\\b(amanhã|em (poucos |alguns )?dias)\\b.{0,50}\\b(chega|chegam|chegará|vem|virá)\\b",
-      "arrival_note": "rpg_adaptation: K do turno com chegada ou compromisso no futuro e nenhum agendado no lote nem pendente que divida 2+ palavras com ele (minúsculas de 5+ letras, fora as da chegada) = aviso ARRIVAL_UNSCHEDULED. Medido em 2026-10-26: este padrão dá klein 2 e dante 5 em ~400 turnos, 5 certos; o largo (chega, vem, amanhã, em dias) dava 21 e 39, um terço certos"
-    }
-  },
   "clean_world": {
     "source": "rpg_adaptation, decisão do autor (2026-10-22, pop-up; policies/content.md §2: sanitizar é violação M13)",
     "after_scenes": 20,
@@ -153,12 +116,6 @@
   "soundtrack": {
     "source": "rpg_adaptation (autor, recado nº 28, 2026-11-06); recado nº 34 (dante T000189: o coro do Sankt Bogen ficou só para o Dante; o autor: 'Poder grande: todos ouvem')",
     "rule": "Sem linha de trilha. Na cena comum, narre o som da ação. No momento sagrado e grande, prenda coro e badaladas ao que acontece na prosa. No poder herdado cuja assinatura traz sino, coro ou badalada, eles são som do efeito e a área ouve (origins.json#origins.heritage.sound); na magia comum, só o Reencarnado ouve a trilha. O `## Trilha` do DNA guarda a fonte para esse momento."
-  },
-  "place_names": {
-    "source": "rpg_adaptation (achado dante_silbern T000139, 2026-11-06)",
-    "rule": "local que é um de muitos na cidade (casa de prazer, taverna, ferraria, templo) nasce com nome próprio (Lanterna Vermelha, Taverna do Candeeiro); só tipo + cidade soa como o único da cidade. Aviso LOC_GENERIC_NAME na criação ou troca do nome",
-    "common_venues": ["casa de prazer", "casa de banhos", "bordel", "prostibulo", "taverna", "estalagem", "hospedaria", "pousada", "ferraria", "oficina", "loja", "templo", "capela", "padaria", "cervejaria", "confeitaria", "botica", "armazem", "banhos"],
-    "filler": ["a", "o", "as", "os", "da", "do", "das", "dos", "de", "em", "no", "na", "nos", "nas", "salao", "sala", "casa", "cidade", "vila"]
   },
   "portrait": {
     "source": "recados nº 31 e 33 do Designer (2026-11-07: a palavra do gosto copiada da ficha; o teste da IA de imagem, que errou idade, silhueta e roupa; legível para humano no turno); nº 36 (2026-11-08: o corpo sob a roupa sem aréolas nem mamilos em 18 de 19 adultas da dante)",

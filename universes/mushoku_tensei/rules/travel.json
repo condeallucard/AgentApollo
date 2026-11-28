@@ -8,13 +8,6 @@
     "entre_continentes": [300, 400]
   },
   "teleport": "círculos antigos existem: raros, tabu, imprevisíveis — evento de história, nunca transporte (SM §37). A Herança pode deslocar com contorno: rules/origins.json#origins.heritage.teleport",
-  "pc_travel_dial": {
-    "source": "SM §37, XI-1 (multiplicadores = rpg_adaptation)",
-    "canonico": 1.0,
-    "reduzido": 0.25,
-    "drasticamente_reduzido": 0.05,
-    "rule": "Só o PC viaja mais rápido; cartas, exércitos, notícias e mercadores seguem no ritmo canônico"
-  },
   "pc_speed": {
     "source": "SM §6 (AGI 21–25 corre mais que cavalo: a faixa 3× de attributes.json#speed_by_band); km por dia = rpg_interpretation, o passo do mercador e da carroça (social.json, a régua dos correios); decisão do autor 2026-11-15 (DEV-20261115-04, don_asura T000176: o dial dava 4,5 dias onde a ficha dava 2 horas)",
     "from_multiplier": 3,
@@ -22,7 +15,6 @@
     "moving_hours_per_day": 10,
     "rule": "Do multiplicador from_multiplier em diante, o relógio do PC no travel é o menor entre o dial e a ficha: a rota em dias do mundo vira km (km_per_world_day) e o grupo corre no deslocamento do mais lento (base_run_m_s × o multiplicador), até moving_hours_per_day horas por dia; além da escala conta o maior multiplicador. A rota segue gravada em dias do mundo"
   },
-  "conduct": "Viagem longa = montagem com 2–4 eventos que MUDAM algo + resumo; nem tédio, nem teletransporte disfarçado",
   "routes": {
     "source": "L-GEO onde houver distância citada; demais = rpg_interpretation",
     "list": [

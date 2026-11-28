@@ -13,7 +13,26 @@
       "condicao": "só liga quando o universo traz a fila; evento chega como notícia, nunca como chamado; e o eixo canônico não vira eixo pessoal (lá: core/INVARIANTES.md 53-4): figura da fila ocupa o lugar canônico dela; o Mestre não a faz antagonista, aliada ou obsessão do PC por conta própria, nem põe o próximo evento da fila no menu; se o jogador puxar, está lá; a iniciativa dela contra o PC segue o T-020 (meio e motivo no estado)",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "o mecanismo (fila datada do cânone que chega como notícia pela agenda) é genérico; no MT a era K440–470 não tem fila: lista vazia, nada roda",
+        "pc_parado": "sim: a fila anda sem o PC e chega como notícia, nunca como chamado",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "o MT já tem a agenda (world/scheduled.json, SCH) e os relógios de facção; falta só semear a fila do cânone na criação. Sem erro no MT: a peça é do Naruto, inerte no MT: o mecanismo só roda quando os dados do universo declaram a instituição; sem eles o engine não faz nada"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine/newcamp.py (semeia a fila datada do universo na agenda como notícia)",
+          "universes/naruto/canon/timeline/fila.json"
+        ],
+        "teste": "campanha nova no Naruto agenda os eventos da fila depois da data de início; no MT, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-002",
@@ -25,7 +44,25 @@
       "contra": "no MT matar uma figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
       "condicao": "só no universo Naruto; desligada de padrão na sessão zero; vem com as travas V-19/V-20 (só de ação declarada do PC, sem encadear, custo zero de padrão); o engine NÃO exige cascata; evento que não pode mais acontecer sai da fila sem substituto",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "testes": {
+        "dois_mundos": "NÃO como regra: no MT matar figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
+        "pc_parado": "sim (desligada de padrão)",
+        "medida": "—",
+        "gosto": "sim: escolha de sessão zero"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro visto aqui; fica opção de mesa só do universo Naruto, desligada de padrão; o engine não exige cascata"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "universes/naruto/rules/origins.json#divergence (opção de sessão zero, desligada)"
+        ],
+        "teste": "a opção existe só no Naruto e nasce desligada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-003",
@@ -38,7 +75,17 @@
       "condicao": "medir na don e na dante; o orçamento de governo segue por estação; a régua anti-inflação daqui vale; três partes: (a) rendimento em ciclo curto; (b) a fama abre o mercado: relógio por praça, comprador vem como agenda e a negociação é cena; (c) pasta delegada com escopo e quando sobe ao PC, resolvida pelo titular fora de cena",
       "estado": "proposta",
       "decisao": null,
-      "medicao": "queixa do autor, 26/11: na dante, ir a Ars rodando oráculo para saber se havia fumo ou café, e muita coisa delegada; no Naruto, dizer e resolver em 2–3 turnos. Existência de um bem é pergunta de cânone (pesquisa), não oráculo por praça"
+      "medicao": "queixa do autor, 26/11: na dante, ir a Ars rodando oráculo para saber se havia fumo ou café, e muita coisa delegada; no Naruto, dizer e resolver em 2–3 turnos. Existência de um bem é pergunta de cânone (pesquisa), não oráculo por praça",
+      "testes": {
+        "dois_mundos": "sim: domínio por estação existe nos dois",
+        "pc_parado": "sim",
+        "medida": "medir na leva E (don e dante)",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "erro visto: queixa do autor de 26/11 (dante, Ars rodando oráculo para fumo e café); sem medição ainda: fica para a leva E, fora do goal"
+      }
     },
     {
       "id": "T-004",
@@ -51,7 +98,25 @@
       "condicao": "só leitura (canon search|get com --universe), nunca carga inteira; vale quando o PC é reencarnado, pessoa da obra ou fragmento de alma de outro mundo (autor, 26/11) e na adaptação pedida; resultado marcado como de outro mundo; nunca vira lei do mundo anfitrião (MT não entende o que vem de fora)",
       "estado": "proposta",
       "decisao": null,
-      "nota_plano": "leva C2, depois do universo Naruto existir; vale para todos os universos, não é do Naruto"
+      "nota_plano": "leva C2, depois do universo Naruto existir; vale para todos os universos, não é do Naruto",
+      "testes": {
+        "dois_mundos": "sim: vale para todo par de universos",
+        "pc_parado": "sim: só leitura, nunca puxa história",
+        "medida": "a dante refez a pesquisa de Bleach à mão (campaigns/dante_silbern/gm/conferencia_bleach.md); a don guarda pesquisa do Tensura em campaigns/don_asura/gm/",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "erro visto: pesquisa de outro mundo refeita por mesa (dante: conferencia_bleach.md, quincy_assinaturas.json; don: fator_dragao.json, raca_dragao.json); fica engine (leva C2)"
+      },
+      "plano": {
+        "leva": "C2",
+        "arquivos": [
+          "engine/cli.py#canon (--universe de outro mundo a partir de uma mesa: resultado marcado)"
+        ],
+        "teste": "canon search --universe naruto --campaign <mesa do MT> acha e marca 🌐 outro mundo; nenhuma regra do Naruto entra no MT",
+        "inerte": "só leitura; o MT não ganha chave; a marca diz que não é lei do anfitrião"
+      }
     },
     {
       "id": "T-005",
@@ -65,7 +130,19 @@
       "estado": "desmembrado",
       "decisao": null,
       "medicao": "replay: um combate e um treino da gojo (lá) refeitos no engine daqui com a física transposta dão o mesmo resultado de mesa; o bench_chakra passa",
-      "em": "T-041 a T-099 (física, peça a peça)"
+      "em": "T-041 a T-099 (física, peça a peça)",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "desmembrada em T-041 a T-099; cada peça tem os quatro testes"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "desmembrada: T-041 a T-099"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-006",
@@ -77,7 +154,11 @@
       "contra": null,
       "condicao": null,
       "estado": "decidido",
-      "decisao": "2026-11-26, autor"
+      "decisao": "2026-11-26, autor",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "decidida pelo autor (26/11): o save não vem; nada a rever"
+      }
     },
     {
       "id": "T-007",
@@ -164,7 +245,11 @@
       "contra": "o MT já protege a inovação do reencarnado; o resto do comércio lá tem concorrência de propósito",
       "condicao": null,
       "estado": "decidido",
-      "decisao": "2026-11-26, autor: aqui não tem comércio só com vetor positivo; o engine vence"
+      "decisao": "2026-11-26, autor: aqui não tem comércio só com vetor positivo; o engine vence",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "decidida pelo autor (26/11): descarta; nada a rever"
+      }
     },
     {
       "id": "T-011",
@@ -177,7 +262,26 @@
       "condicao": "mecânica genérica no engine, dados no universo: soberano com suserano que paga e aprova (Daimyo → Kage), conselhos que freiam, pastas, eventos de domínio, sentimento em dois eixos, presença pública; medir antes o que o domain.py já faz (ministers, popular_sentiment, vassal_obligations, institutions) e construir só a diferença",
       "estado": "proposta",
       "decisao": "2026-11-26, autor: precisa de engine para funcionar",
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "o domain.py já tem ministros, sentimento, vassalagem e instituições; a diferença (suserano que paga e aprova, conselho que freia) só liga com os dados do universo",
+        "pc_parado": "sim",
+        "medida": "medir antes o que o domain.py já faz e construir só a diferença",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro no MT (o MT governa casa e reino pelo domain.py sem queixa medida); é instituição do mundo shinobi: a diferença entra no engine só lida dos dados do Naruto; inerte no MT: o mecanismo só roda quando os dados do universo declaram a instituição; sem eles o engine não faz nada"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine/domain.py (suserano que paga e aprova: a verba do Daimyo)",
+          "universes/naruto/rules/domain.json#suzerain"
+        ],
+        "teste": "domínio com suserano declarado: a verba aprovada entra e a pasta que pede aprovação espera; sem a chave, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-012",
@@ -190,7 +294,26 @@
       "condicao": "camadas de posse (jurisdição, propriedade, concessão com encargo que aponta um cargo) como mecânica do domínio; o encargo é resolvido pelo titular, nunca puxa o PC",
       "estado": "proposta",
       "decisao": "2026-11-26, autor: precisa de engine",
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "a vassalagem do MT (domain.json#vassal_obligations) cobre o feudo; as três camadas só ligam com dados do universo",
+        "pc_parado": "sim: o encargo é do titular, nunca puxa o PC",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro no MT; terra de clã em vila oculta é do Naruto; inerte no MT: o mecanismo só roda quando os dados do universo declaram a instituição; sem eles o engine não faz nada"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine/domain.py (posse em três camadas; o encargo aponta um cargo)",
+          "universes/naruto/rules/domain.json#tenure"
+        ],
+        "teste": "concessão sem cargo no encargo é recusada; sem a chave, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-013",
@@ -203,7 +326,26 @@
       "condicao": "regime da linha (sincronizado, aberto) e geradores como relógios de facção do universo; nunca menu nem chamado; sem geradores no universo, o engine não gera nada",
       "estado": "proposta",
       "decisao": "2026-11-26, autor: precisa de engine",
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "o motor de relógio de facção é daqui; os geradores são dados",
+        "pc_parado": "sim: correm como relógio, nunca menu",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro no MT; os geradores pós-cânone são do Naruto e entram como relógios do universo; inerte no MT: o mecanismo só roda quando os dados do universo declaram a instituição; sem eles o engine não faz nada"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine/newcamp.py (geradores do universo viram relógios de facção)",
+          "universes/naruto/rules/domain.json#generators"
+        ],
+        "teste": "campanha nova no Naruto com regime aberto nasce com os relógios dos geradores; no MT, nenhum",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-014",
@@ -216,7 +358,26 @@
       "condicao": "curva de idade e aceleradores de declínio lidos da ficha e das raças do universo, cobrados pelo engine no tempo longo",
       "estado": "proposta",
       "decisao": "2026-11-26, autor: precisa de engine",
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "o MT tem life_phases (progression.json) e a idade; a curva shinobi e os aceleradores são física do Naruto",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro no MT; a curva e os aceleradores (portões, Byakugō, Mangekyō) só ligam com os dados do Naruto; os números pedem o autor (GOAL trava 4)"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine (curva de vida e aceleradores lidos do universo; aviso no tempo longo)",
+          "universes/naruto/rules/progression.json#life_curve"
+        ],
+        "teste": "skip que passa do pico avisa o declínio; acelerador usado soma; os números pedem o autor",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-015",
@@ -229,7 +390,27 @@
       "condicao": "missão designada por rank, régua do rank aberto com fonte, registro de ameaça com recompensa por cabeça (Livro Bingo); o engine lê a tabela e os nomes do universo; o ensino segue a regra daqui (horas de prática), o engine vence; no MT o registro de ameaça fica desligado até o cânone do MT ter uma instituição que o use (pesquisada, nunca inventada); nome, recompensa e quem lê vêm do universo",
       "estado": "proposta",
       "decisao": "2026-11-26, autor: precisa de engine",
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "testes": {
+        "dois_mundos": "a guilda do MT (guild.json) é a instituição de trabalho dele; missão designada e registro de ameaça só ligam com dados do universo",
+        "pc_parado": "sim",
+        "medida": "—",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro no MT; o ensino pago contradiz o MT (horas de prática): o engine vence; no MT o registro de ameaça fica desligado; inerte no MT: o mecanismo só roda quando os dados do universo declaram a instituição; sem eles o engine não faz nada"
+      },
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine (missão designada por rank e registro de ameaça com recompensa)",
+          "universes/naruto/rules/guild.json (missões D–S em ryō)",
+          "universes/naruto/rules/social.json#threat_registry"
+        ],
+        "teste": "pedido de missão lê a tabela do universo; o registro de ameaça só liga com a chave",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-016",
@@ -240,8 +421,27 @@
       "risco": null,
       "contra": null,
       "condicao": "essas regras moram hoje em universes/mushoku_tensei/rules mas são do engine; sobem para a camada base (T-017) e o universo só troca os números e os nomes",
-      "estado": "proposta",
-      "decisao": "2026-11-26, autor: trazer para ser lido aqui (no mundo Naruto)"
+      "estado": "feito",
+      "decisao": "2026-11-26, autor: trazer para ser lido aqui (no mundo Naruto)",
+      "testes": {
+        "dois_mundos": "sim: já valem no MT; sobem para a base sem mudar valor",
+        "pc_parado": "sim",
+        "medida": "o MT fundido sai idêntico",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "não é regra nova: já veio para o MT entre 19/10 e 15/11 e só muda de camada (o MT não muda); o erro que corrige é estrutural: sem a base, o Naruto copiaria as regras e as cópias divergiriam"
+      },
+      "plano": {
+        "leva": "A",
+        "arquivos": [
+          "universes/_base/rules/*.json (o que não cita mundo)"
+        ],
+        "teste": "o de T-017",
+        "inerte": "idem T-017; o bloco que cita nome ou instituição do MT fica no MT e o Naruto escreve o seu"
+      },
+      "feito": "leva A (2026-11-28): sobem à base os blocos sem nome nem instituição do MT (escolta, teto de iniciativa, rumor, cena, recompensa, domínio, menu, ritmo...: 87 chaves de topo); ficam no MT, porque citam nome ou instituição dele, social.json#fame (Asura), travel.json#pc_speed (Asura), domain.json#investment, checks.json#threat_dc (rank de guilda) e narration.json#portrait: o Naruto escreve os seus números e nomes (leva C), como a condição já dizia; commits os de T-017"
     },
     {
       "id": "T-017",
@@ -252,8 +452,29 @@
       "risco": "a mesa ao vivo (don) quebrar se a fusão mudar algum valor; separar o que é genérico do que é MT exige ler chave por chave",
       "contra": "dá para começar só com o Naruto lendo o MT como base (extends), mas aí o Naruto herdaria física do MT",
       "condicao": "universes/_base/rules/<nome>.json + fusão por chave em Universe.rules (o universo vence); teste: as regras fundidas do MT saem idênticas às de hoje; o índice de regras (📇) também funde, e o Mestre continua lendo sob demanda; camadas: engine (código, sem mundo) → _base (regras genéricas com número padrão) → universo (física, cânone, números); a expansão herda o pai (tensura extends mushoku_tensei); MT e Naruto nunca leem um ao outro, só pela consulta de T-004",
-      "estado": "proposta",
-      "decisao": null
+      "estado": "feito",
+      "decisao": null,
+      "testes": {
+        "dois_mundos": "sim: é a camada que os dois herdam",
+        "pc_parado": "sim",
+        "medida": "as regras fundidas do MT saem iguais às de hoje",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "erro visto no código: engine/universe.py#Universe.rules lê um arquivo por universo, sem herança; o segundo universo teria de copiar 20 arquivos. Fica engine (leva A)"
+      },
+      "plano": {
+        "leva": "A",
+        "arquivos": [
+          "engine/universe.py#Universe.rules (fusão base → extends → universo)",
+          "engine/lookup.py (ponteiro, busca e 📇 enxergam a base)",
+          "universes/_base/rules/*.json"
+        ],
+        "teste": "tests/test_project.py#BaseLayerTest: o MT lê o bloco da base; a chave vive numa camada só; o universo vence por chave e o extends fica no meio; o 📇 soma; o ponteiro acha a base (reprova no universe.py antigo)",
+        "inerte": "as regras do MT fundidas saem iguais chave a chave à linha de base; o validate das mesas igual no engine antigo e no novo"
+      },
+      "feito": "leva A (2026-11-28): universes/_base/rules + fusão por chave em Universe.rules (base → extends → universo; o universo vence), o 📇 soma as situações, o lookup acha a base; prova: regras do MT iguais chave a chave à linha de base (a ordem de topo mudou em 13 arquivos; o engine não itera o topo de um arquivo de regra, conferido por grep) e validate igual nas mesas (antigo × novo, mesma cópia); AgentApollo: este commit; AgentApollo-Dev d103305"
     },
     {
       "id": "T-018",
@@ -265,7 +486,11 @@
       "contra": null,
       "condicao": "depois do Naruto; tensura extends mushoku_tensei",
       "estado": "depois",
-      "decisao": "2026-11-26, autor: fica para depois"
+      "decisao": "2026-11-26, autor: fica para depois",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "fica para depois (autor, 26/11); fora do goal"
+      }
     },
     {
       "id": "T-019",
@@ -302,7 +527,17 @@
       "condicao": "fato que dá o MEIO de um plano contra o PC cita registro do cânone, item ou ficha do estado; objeto ou técnica que não existe no cânone nasce marcado como criado (rpg_created) e com o rank do efeito; atrair uma criatura de rank X pede quem tem rank X ou quem vendeu, com o preço da economy.json",
       "medicao": "don_asura: thread_dragao.mystery.truth = F0001 ('um mago a serviço da casa Redbat o atraiu com um cristal-isca de dragão, comprado por uma caravana'); 'cristal-isca' não existe em universes/mushoku_tensei/canon; o oráculo depois o fez mercadoria (facts.json, SIM excepcional)",
       "estado": "decidido",
-      "decisao": "2026-11-26, autor: concordo"
+      "decisao": "2026-11-26, autor: concordo",
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: só pede fonte ao plano que já existe contra o PC",
+        "medida": "don_asura: thread_dragao.mystery.truth = F0001 (cristal-isca sem registro no cânone)",
+        "gosto": "não"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "erro visto e decidido (autor, 26/11); fica engine; não está nas levas A–D do goal: espera a leva própria"
+      }
     },
     {
       "id": "T-021",
@@ -315,7 +550,17 @@
       "condicao": "comparar linha a linha as duas narrações; o ofício genérico sobe à base, o registro fica no universo; o Designer decide",
       "medicao": "não medido",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "testes": {
+        "dois_mundos": "o ofício genérico talvez; o registro (Naruto brilhante, o grito) é do universo",
+        "pc_parado": "sim",
+        "medida": "não medido",
+        "gosto": "sim: é estilo"
+      },
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "sem erro medido: nada sobe à base; o grito proporcional ao esforço vai ao universo Naruto (T-052); o resto espera a pesquisa de storytelling (T-127), fora do goal"
+      }
     },
     {
       "id": "T-022",
@@ -330,7 +575,11 @@
       "estado": "feito",
       "decisao": "2026-11-26, autor (pop-up): (1) toda mentira a quem tem ficha rola Enganação contra a Intuição passiva; plausível e o ouvinte confia = vantagem; contradiz o que o ouvinte sabe = desvantagem; o ouvinte sabe a verdade (knowledge) = a mentira cai sem dado; (2) Persuasão e Intimidação resistidas pela Vontade (CON), não pelo CAR; dado visível; 2026-11-27, autor (pop-up): a mentira de NPC contra o PC fica com o dado visível; Atletismo entra (o alvo resiste pela maior entre Atletismo e Acrobacia)",
       "principio": "simetria: PC e NPC pela mesma regra; mentira dita na cara que precisa convencer rola (autor, 26/11); o dado contra o PC dá informação e pressão, nunca decide o que ele sente ou faz",
-      "feito": "leva 212 (2026-11-27)"
+      "feito": "leva 212 (2026-11-27)",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "feita na leva 212 com medição (replay de 26/11: perícia errada ou do lado errado, dante T000142)"
+      }
     },
     {
       "id": "T-023",
@@ -344,7 +593,11 @@
       "medicao": "don_asura: 42 NPCs, 40 citados nos últimos 20 turnos; dante_silbern: 54, 45 nos últimos 20. O que puxa: social.json#cast_rotation ('NPC de vínculo nunca some sem razão narrada', o recap lista quem falta há 3 dias), #npc_initiative (até 3 iniciativas fora de cena por tick) · replay 26/11 (puxado = o jogador citou o nome na fala ou no intent): don, N=3/7/14 dias → fora do elenco hoje 32/21/7 de 42, decisões de NPC que cairiam 61/40/24; dante → 22/22/16 de 54, decisões que cairiam 161/117/101; nunca puxados pelo nome: 4 na don, 16 na dante. Limite: companheiro de grupo e patrono contam como puxados mesmo sem nome; a medida por nome subestima o engajamento · replay com N = 7 e exceções (26/11): don sairiam 21 de 42; o vínculo 2+ segura 6 (Anselm, Clara, Cordelia, Dora, Erik, Nora); saem 15 (Anna, Bruno, Darius, Edda, Hans, Hilda, Konrad, Kurt, Marta, Mira, Nessa, Otto, Princesa, Rolf, Solange); dante sairiam 20 de 54, a agenda segura 1, saem 19, todos com vínculo 0–1 (gente da guilda, das casas, da rua); companheiros pela presença: don Raphael e Veldora, dante Aden, Frida, Gerard, Pernida, Rolf; no histórico cairiam 35 decisões de NPC na don (15 iniciativas) e 76 na dante (34 iniciativas). Vínculo 3+ como corte deixaria sair a Clara, a Dora e a Nora (vínculo 2, com cena e desejo pelo PC): por isso 2",
       "estado": "feito",
       "decisao": "2026-11-26, autor: 7 dias",
-      "feito": "leva 212 (2026-11-27)"
+      "feito": "leva 212 (2026-11-27)",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "feita na leva 212 com medição (replay de 26/11: don 40 de 42 NPCs citados, dante 45 de 54)"
+      }
     },
     {
       "id": "T-024",
@@ -358,7 +611,11 @@
       "medicao": "don_asura: edições de perfil por turno: personality 17 (14 em turno OOC do jogador), wants 18 (16 OOC), desire_line 20 (14 OOC), fetish 12 (9 OOC), intimate 17 (1 OOC); dante_silbern: desire_line 6 (6 OOC), temperament 10 (4 OOC), intimate 6 (1 OOC). O íntimo já anda pelo Mestre; caráter, querer e desejo andam quase só quando o jogador pede",
       "estado": "feito",
       "decisao": "2026-11-27, autor (pop-up): a linha íntima nova vai à ficha no mesmo turno, com recusa no apply; o caráter anda no skip com aviso (SKIP_FLOWS); a mudança aparece na narração (🌱) para o jogador acompanhar",
-      "feito": "leva 212 (2026-11-27)"
+      "feito": "leva 212 (2026-11-27)",
+      "revisao": {
+        "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
+        "evidencia": "feita na leva 212 com medição (edições de perfil por turno na don e na dante)"
+      }
     },
     {
       "id": "T-025",
@@ -491,8 +748,17 @@
       "contra": "—",
       "condicao": "sobem para _base com o T-017; o universo Naruto só troca números e nomes",
       "medicao": "—",
-      "estado": "ja_aqui",
-      "decisao": null
+      "estado": "feito",
+      "decisao": null,
+      "plano": {
+        "leva": "A",
+        "arquivos": [
+          "universes/_base/rules/*.json"
+        ],
+        "teste": "o de T-017",
+        "inerte": "idem T-017"
+      },
+      "feito": "leva A (2026-11-28): o que já veio do Sistema Mestre sem nome do MT subiu à base (rewards.json quase inteiro, checks.json#invariants/mystery/degrees, combat.json#scale_resolution/composite_turn, narration.json#registers/menu_size/pace); o que cita o MT (checks.json#contests e #threat_dc, narration.json#scene_altitude e #skip_request, origins.json#patron e #mundo_pleno_dials) fica no MT e o Naruto escreve o dele; commits os de T-017"
     },
     {
       "id": "T-031",
@@ -532,7 +798,16 @@
       "medicao": "campo a campo: as cinco qualidades contra a ficha de domínio da don e da dante",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "D",
+        "arquivos": [
+          "engine/domain.py (as cinco qualidades da organização a partir dos insumos)",
+          "universes/naruto/rules/domain.json#organization_qualities"
+        ],
+        "teste": "organização com insumos sai com as cinco notas; sem a chave, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-034",
@@ -545,7 +820,19 @@
       "condicao": "universe.json declara o recurso (nome, eixos, custo por rank, esgotamento), a ordem de ranks, os atributos, as perícias e a instituição de trabalho (guilda | missão designada); o engine lê dali; regressão: a suíte inteira e o validate das três mesas saem idênticos sem tocar o MT; depende do T-017",
       "medicao": "o grep acima vira teste: nenhuma palavra de mundo no engine fora de uma lista de compatibilidade",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "universes/<u>/universe.json#resource (nome do recurso; o campo de estado continua stats.mana)",
+          "#attribute_aliases (papéis do engine → atributos do universo)",
+          "#work_institution",
+          "engine: os literais de atributo passam por Universe.attribute()",
+          "tests/test_project.py: o grep de palavra de mundo no engine com lista de compatibilidade"
+        ],
+        "teste": "o grep reprova uma palavra de mundo nova fora da lista; um universo com atributos próprios roda check, attack e cast (reprova hoje: KeyError no atributo)",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-035",
@@ -559,7 +846,15 @@
       "medicao": "canon search de 20 perguntas de mesa (quem é, onde fica, que rank) acha o registro",
       "estado": "desmembrado",
       "decisao": null,
-      "em": "T-108 a T-119 (cânone, peça a peça)"
+      "em": "T-108 a T-119 (cânone, peça a peça)",
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "desmembrada: T-108 a T-119"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-036",
@@ -572,7 +867,17 @@
       "condicao": "distancias → travel.json#routes; regua-fama → social.json#fame do universo (o motor daqui vence, T-016); regua-missao-s → T-015",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/travel.json#routes",
+          "universes/naruto/rules/social.json#fame",
+          "universes/naruto/rules/guild.json#rank_s"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-037",
@@ -666,7 +971,16 @@
       "medicao": "o bench_chakra passa no engine daqui",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/magic.py#plan_cast (custo × multiplicador de controle)",
+          "universes/naruto/rules/magic.json#control"
+        ],
+        "teste": "cast com controle perfeito custa ×0,75 e ruim ×3; sem a chave, ×1",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-042",
@@ -732,7 +1046,17 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/magic.py (faixa de esgotamento no aviso do cast)",
+          "engine/checks.py (penalidade da faixa no teste de quem conjura)",
+          "universes/naruto/rules/magic.json#depletion_bands"
+        ],
+        "teste": "cast que cruza 50/25/10 % avisa a faixa e o check do conjurador leva a penalidade; sem a chave, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-045",
@@ -755,6 +1079,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "a trava do descanso só faz sentido com a pilha de multiplicadores do Naruto; aqui não há pilha nem erro"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#recovery"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -798,7 +1130,17 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/resource.py (estoque: depositar e sacar)",
+          "engine/cli.py#resource",
+          "universes/naruto/rules/magic.json#stock"
+        ],
+        "teste": "depósito acima da taxa do dia ou do teto é recusado; saque devolve à reserva sem passar do máximo; sem a chave, o comando recusa",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-048",
@@ -818,7 +1160,16 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/resource.py (transferência)",
+          "universes/naruto/rules/magic.json#transfer"
+        ],
+        "teste": "doar acima da fração da cena é recusado; encaixe 50 % entrega a metade; absorver sem via na ficha é recusado",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-049",
@@ -837,7 +1188,15 @@
       "condicao": "só o preço vai ao universo; a escada já é do engine",
       "medicao": "—",
       "estado": "ja_aqui",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#overcharge_price"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-050",
@@ -856,7 +1215,15 @@
       "condicao": "universo; o interromper do conjurador já é do engine (combat.json#interrupt_caster)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#seals"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-051",
@@ -875,7 +1242,15 @@
       "condicao": "só no Naruto",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#speaking"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-052",
@@ -894,7 +1269,16 @@
       "condicao": "registro do universo; o ofício genérico pelo T-021",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/narration.json#shout",
+          "universes/naruto/policies/narration.md"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-053",
@@ -913,7 +1297,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#false_seal"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-054",
@@ -933,7 +1325,17 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/resource.py#clash (roda das naturezas)",
+          "engine/cli.py#clash",
+          "universes/naruto/rules/magic.json#nature_wheel"
+        ],
+        "teste": "a vantajosa anula a fraca de rank igual ou menor; rank maior atravessa; sem roda no universo, o comando recusa",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-055",
@@ -952,7 +1354,15 @@
       "condicao": "universo; se o MT precisar, vira proposta nova com o caso",
       "medicao": "contar",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#nature_wheel.same_nature"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-056",
@@ -971,7 +1381,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#affinity"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-057",
@@ -994,6 +1412,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "0 casos de freio por falta de fonte nas duas mesas: texto na base daria caminho; fica na física do Naruto (12-3)"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#environment"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1036,6 +1462,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "nenhuma mesa daqui tentou; +1 rank por dupla pode furar o effect_ceiling do MT"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#collaborative"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1055,7 +1489,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#bloodline"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-061",
@@ -1078,6 +1520,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "aqui o feitiço novo já tem regra (speaking); a versão instável é do Naruto (o Rasenshuriken)"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/progression.json#technique_creation"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1116,7 +1566,15 @@
       "condicao": "registros jutsu_* em canon/ com source DB1–DB4; lidos pela busca",
       "medicao": "canon get de 20 técnicas",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/techniques/jutsu.json"
+        ],
+        "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-064",
@@ -1135,7 +1593,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/swordsmanship.json (taijutsu)"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-065",
@@ -1154,7 +1620,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/swordsmanship.json#schools"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-066",
@@ -1174,7 +1648,17 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/resource.py#body_price",
+          "engine/cli.py#resource body",
+          "universes/naruto/rules/combat.json#body_price"
+        ],
+        "teste": "o domínio desconta até o piso do primeiro degrau; o último nunca desconta; o preço vira op de PV no turno",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-067",
@@ -1193,7 +1677,15 @@
       "condicao": "universo (registro)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/combat.json#body_price.chant"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-068",
@@ -1212,7 +1704,15 @@
       "condicao": "universo, sobre checks.json#contests",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/checks.json#contests.genjutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-069",
@@ -1254,7 +1754,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/checks.json#contests.genjutsu.vectors"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-071",
@@ -1273,7 +1781,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/checks.json#passive_resistance"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-072",
@@ -1293,7 +1809,16 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/narration.py (termo de cânone com named_from antes da data da campanha, na fala)",
+          "universes/naruto/canon/*.json (named_from)"
+        ],
+        "teste": "fala com o termo antes da data avisa TERM_NOT_YET_NAMED; depois, não",
+        "inerte": "nenhum registro do MT tem named_from: o aviso não dispara nas mesas do MT"
+      }
     },
     {
       "id": "T-073",
@@ -1312,7 +1837,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#fuinjutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-074",
@@ -1332,7 +1865,15 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/knowledge.py (item sealed: o portador não passa adiante)"
+        ],
+        "teste": "knowledge_change que dá a outro um item sealed que só o portador tem é recusado (SEALED_KNOWLEDGE)",
+        "inerte": "nenhum item sealed nas mesas do MT: a recusa não dispara"
+      }
     },
     {
       "id": "T-075",
@@ -1351,7 +1892,15 @@
       "condicao": "universo: healing_table do Naruto (alimenta o T-027)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#healing_table"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-076",
@@ -1370,7 +1919,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#senjutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-077",
@@ -1390,7 +1947,16 @@
       "medicao": "contar",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/magic.py (invocação de universo com summon_contract pede o invocado com ficha)",
+          "universes/naruto/rules/magic.json#summon_contract"
+        ],
+        "teste": "cast de invocação sem a ficha do invocado avisa SUMMON_NO_SHEET; sem a chave no universo, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-078",
@@ -1409,7 +1975,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#summon_contract.cost"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-079",
@@ -1428,7 +2002,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/swordsmanship.json#kenjutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-080",
@@ -1471,7 +2053,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#kinjutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-082",
@@ -1490,7 +2080,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#transplant"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-083",
@@ -1533,7 +2131,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/origins.json#sealed_power"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-085",
@@ -1576,7 +2182,16 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/creatures/bijuu.json",
+          "universes/naruto/rules/origins.json#jinchuriki"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-087",
@@ -1595,7 +2210,15 @@
       "condicao": "universo; o custo no tempo longo pelo T-014",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/origins.json#dojutsu"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-088",
@@ -1618,6 +2241,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "sem erro aqui; é a física de clã do Naruto (31-2)"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/origins.json#clan"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1637,7 +2268,15 @@
       "condicao": "universo, pelo T-034",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/ranks.json"
+        ],
+        "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-090",
@@ -1660,6 +2299,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "o autor: 'a regra de um rank acima serve mais para Naruto exclusivamente'"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/magic.json#above_rank"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1679,7 +2326,16 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/universe.json#attributes",
+          "universes/naruto/rules/attributes.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-092",
@@ -1721,6 +2377,14 @@
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "aqui a resolução por escala e a ameaça legítima ao PC do topo já cobrem; o gap de eixos é da ficha do Naruto"
+      },
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/combat.json#gap_ceiling"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       }
     },
     {
@@ -1788,7 +2452,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/checks.json#contests.sensing"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-097",
@@ -1826,7 +2498,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/rules/progression.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-099",
@@ -1889,7 +2569,16 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine (config.patron aceita id de cânone listado em origins.json#patron.native_allowed)",
+          "universes/naruto/rules/origins.json#patron"
+        ],
+        "teste": "patrono com id de cânone fora da lista é recusado; dentro, aceito; sem a lista (MT), só o patrono externo",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-102",
@@ -1909,7 +2598,16 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine (a criação cita a régua origins.json#patron.native_ceiling e avisa item abaixo)",
+          "universes/naruto/rules/origins.json#patron.native_ceiling"
+        ],
+        "teste": "ficha com patrono abaixo da régua item a item avisa PATRON_BELOW_NATIVE; sem régua, nada",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-103",
@@ -2056,7 +2754,16 @@
       "medicao": "—",
       "estado": "proposta",
       "decisao": null,
-      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)"
+      "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
+      "plano": {
+        "leva": "B",
+        "arquivos": [
+          "engine/canon.py + cli canon get --day|--campaign (a era vigente)",
+          "universes/naruto/canon/characters/*.json (eras)"
+        ],
+        "teste": "canon get com a data devolve a ficha da era; sem eras, o registro de sempre",
+        "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
+      }
     },
     {
       "id": "T-110",
@@ -2075,7 +2782,15 @@
       "condicao": "world/clocks do universo; com o T-001",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/organizations/clocks.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-111",
@@ -2094,7 +2809,15 @@
       "condicao": "universo (sessão zero)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/history/entry_points.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-112",
@@ -2113,7 +2836,15 @@
       "condicao": "universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/organizations/posts.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-113",
@@ -2132,7 +2863,16 @@
       "condicao": "world/places + travel.json do universo",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/world/geography.json",
+          "universes/naruto/rules/travel.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-114",
@@ -2151,7 +2891,16 @@
       "condicao": "canon + laws.json (tabus e crimes) + narration.json (como cada vila soa) do universo; a política de conteúdo vale inteira",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/culture/culture.json",
+          "universes/naruto/rules/laws.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-115",
@@ -2170,7 +2919,15 @@
       "condicao": "entities/factions do universo, com soberania (erro 19)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/organizations/organizations.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-116",
@@ -2189,7 +2946,15 @@
       "condicao": "canon com ficha; numerar com o autor",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/characters/*.json"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-117",
@@ -2227,7 +2992,15 @@
       "condicao": "canon com eras (T-109)",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/characters/*.json (eras, T-109)"
+        ],
+        "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-119",
@@ -2246,7 +3019,15 @@
       "condicao": "NT-CAN-NN em canon/ com a camada; a estrutura do check_canone no validate",
       "medicao": "—",
       "estado": "proposta",
-      "decisao": null
+      "decisao": null,
+      "plano": {
+        "leva": "C",
+        "arquivos": [
+          "universes/naruto/canon/invariants.json (NT-CAN-NN)"
+        ],
+        "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
+        "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
+      }
     },
     {
       "id": "T-120",

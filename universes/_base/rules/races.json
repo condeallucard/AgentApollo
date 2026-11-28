@@ -1,0 +1,9 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "content_adult_age": 18,
+  "content_rule": "Romance e sensualidade exigem idade >= content_adult_age E corpo fisicamente adulto. Raças com aparência infantil/adolescente na vida adulta (childlike_appearance) ficam fora de qualquer conteúdo romântico/sensual (policies/content.md)",
+  "bonus_note": "Bônus raciais são regra do RPG (SM), não afirmação canônica",
+  "individual_variation": "Altura, compleição, proporções e beleza variam por indivíduo; a raça dá fisiologia e cultura, não molde de corpo (SM §43). Nem molde de pessoa: o traço da raça (faro, toque como afeto) aparece como capacidade e cultura de um adulto daquele povo, nunca como o assunto ou o tique do NPC (rpg_adaptation, achado klein_caelwyn T000181–T000198; policies/npc_conduct.md, 'Marca, não bordão')",
+  "cast_rule": "A rua mostra a demografia real do lugar; raças expandidas (XI-6) são adições minoritárias, nunca substituem os povos canônicos (SM §43)",
+  "playability": "Toda raça do mundo vale para PC e para NPC. 'pc_availability' só indica raridade para o PC: 'comum' ou 'raro — acordo com o GM' (SM §3, §43, XI-6)"
+}

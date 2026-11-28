@@ -1,0 +1,31 @@
+{
+  "source": "rpg_adaptation, Demiurgus T-017 (2026-11-28): regra do engine sem mundo, subida das regras do MT; todo universo herda e o universo só troca números e nomes",
+  "initiative": "d20 + mod(AGI) + bônus de escola",
+  "actions": ["principal", "movimento", "bonus", "reacao"],
+  "physical_attack": "d20 + mod(FOR ou AGI) + bônus de rank da escola/arte vs CA",
+  "nonlethal": {
+    "source": "rpg_adaptation",
+    "note": "Golpe para derrubar sem matar (decisão do autor 2026-10-04)",
+    "rule": "engine attack --nonlethal: o dano conta normal; no PV 0 o alvo fica 'estabilizado' (inconsciente; acorda com 1 PV em 1d4 horas, #hp_recovery.stabilized), não 'morrendo'",
+    "blade_penalty": "arma de lâmina ou ponta (tudo fora de desarmado e cajado) ataca de chapa: desvantagem"
+  },
+  "scale_resolution": "ranks.json#scale_resolution — 2+ ranks acima = narrativo, sem dados",
+  "elite_duel": {
+    "source": "SM §34",
+    "phases": ["leitura (CON/INT oposto)", "abertura", "escalada", "decisão (clash final)"],
+    "clash_margin_through": 5,
+    "clash_below_margin": "anulação mútua e onda de choque (a área paga)",
+    "decision_is_final": true
+  },
+  "mass_battle": {
+    "source": "SM §34",
+    "layers": ["estratégica (INT dos comandantes)", "tática (1–2 momentos em cena)", "consequência (mortos com nome, mapa, tratados)"],
+    "morale": {"roll": "2d6 + liderança", "vs": "pressão/baixas", "broken": "debandada"}
+  },
+  "composite_turn": {
+    "source": "SM §34 — turno composto",
+    "asked_by": "o jogador: manda 3–5 ações ou escolhe a opção de menu que as junta (o GM pode oferecê-la); o GM nunca compõe por conta própria (decisão do autor, 2026-10-28)",
+    "allowed_when": "todas as sub-ações são de baixo risco relativo ao PC e nenhuma contém decisão em aberto",
+    "stops_when": ["uma sub-ação revela informação que muda as outras", "surge decisão moral/estratégica real ou cena de vínculo", "a CD se aproxima do patamar real do PC"]
+  }
+}

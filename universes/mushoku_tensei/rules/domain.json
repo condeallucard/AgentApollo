@@ -14,16 +14,9 @@
     "grande_reino": [2000000, 8000000],
     "asura": [10000000, null]
   },
-  "crowd_rule": "Evento público extraordinário em cidade grande atrai centenas a milhares; fama dentro da mesma cidade espalha em horas",
-  "domain_sheet_fields": ["nome", "escala", "populacao", "capital", "tesouro_copper", "renda_estacao", "despesa_estacao", "fontes", "militar", "conselho", "faccoes_internas", "vizinhos", "problemas_abertos", "mesadas"],
   "household": {
     "source": "rpg_adaptation (decisão do autor, 2026-10-27). Molde: o padrão de vida do Pendragon e do D&D 5e (a casa sustenta quem é dela) e o Resources do Burning Wheel (o que passa disso se pede); na klein, a mesada do Klein foi decisão do Gerhardt",
     "rule": "quem é da casa vive à custa dela: comida, cama, roupa, cavalo e criado do padrão da casa não saem da bolsa. Dinheiro na mão é mesada que o chefe da casa decide (decisão de NPC com motivo; o PC chefe decide a dos seus), dentro do que o domínio rende; gasto grande se pede ao chefe em cena. A mesada fica na ficha do domínio, mesadas: [{para, copper, decidido}], e o fechamento da estação (domain --season) a paga e a conta como despesa. Casa com terra e sem ficha de domínio: crie a ficha (rpg-domain, renda pelo #gdp) antes de fixar valor; o GM nunca inventa mesada"
-  },
-  "season_cycle": {
-    "source": "SM §30",
-    "steps": ["renda − despesa = saldo", "≥ 1 evento de domínio por estação", "projetos avançam", "o conselho age com personalidade"],
-    "approved_budget_executes": "pasta com verba aprovada executa sozinha entre sessões (SM §30)"
   },
   "gdp": {
     "source": "SM §30-B",
@@ -40,56 +33,6 @@
     "reserve_rule": "emitir notas ou captar depósitos exige reservas ≥ reserva_minima × (emitido + depósitos) no fim do turno (BANK_RESERVE); reserva abaixo disso é má gestão — causa legítima de corrida (aviso BANK_UNDER_RESERVED)",
     "run_rule": "confiança só cai com reason 'causa:<…>' e causa real no turno (evento) ou reserva já abaixo do mínimo — corrida bancária nunca é punição por prosperar (BANK_RUN_UNCAUSED)",
     "neighbors_react": "domínio com banco: os vizinhos do mapa político notam (inveja, aliança, espionagem — roubar o segredo, sequestrar o ministro); o tick lembra até existir fio ativo ligando o domínio a um vizinho"
-  },
-  "popular_sentiment": {"source": "SM §30-C", "metrics": {"aprovacao": [0, 100], "devocao": [0, 100]}, "scope": "por região do domínio",
-    "approval": {"rule": "aprovação muda por decisão pública com reason alcance:<local|regiao|reino> no op, até o passo do alcance por turno (APPROVAL_STEP); a instituição madura que produziu dá o passo de regiao em cada uma de suas regioes, e a que falhou o tira (#institutions)",
-      "steps": {"local": 2, "regiao": 5, "reino": 10}, "step_source": "rpg_adaptation", "note": "SM §30-C pede o sentimento por região sem número; decisão do autor de 2026-11-02 (plano do motor de instituição): local é uma vila, regiao uma região do domínio, reino o domínio inteiro, e o teto do reino é o mesmo da devoção (10). No j3, o +2/+2 do T10 saiu de cabeça"},
-    "devotion": {"rule": "devoção é amor ao governante como pessoa/símbolo: sobe por feito testemunhado, presença, beleza, lenda — mais lenta que a aprovação e mais difícil de derrubar; mudar exige cena pública na região (evento com testemunhas), lenda que chegou (rumor entregue ou nascido ali) ou o evento da estação do domínio (DEVOTION_UNSOURCED)",
-      "max_step_per_turn": 10, "step_source": "rpg_adaptation", "note": "SM §30-C diz 'mais lento pra subir'; o passo de 10 por turno (DEVOTION_JUMP) é a régua de mesa"}},
-  "ministers": {"source": "SM §30-A", "rule": "toda pasta é um NPC de confiança apresentado em cena antes de assumir; não trai por capricho narrativo"},
-  "political_discipline": {"source": "SM §30", "rule": "nenhuma retaliação de reino/facção que não conste no mapa político com relação e agenda",
-    "scales": ["feudo", "cidade", "regiao", "reino", "mundo"], "layers_required": ["reino", "mundo"], "layers_source": "rpg_adaptation",
-    "layers_note": "decisão do autor (2026-11-01): o mundo existe em camadas desde a criação, não só quando a campanha vira política; os poderes de reino e de mundo saem do cânone, nunca inventados"},
-  "treaty_obligations": {"source": "rpg_adaptation: achado dante_silbern T000231–T000234 (o tratado com a Coroa prometeu a ponte e 40 guardas, e só o arauto e a saída dos guardas foram agendados); escolha do autor, 2026-11-08 (pop-up)",
-    "sheet": "tratados[].obrigacoes: [{quem, o_que, schedule: <SCH… de agent_state/world.json#scheduled> | sem_prazo: <porquê>}]; lista vazia = tratado sem obrigação",
-    "rule": "o tratado novo diz as obrigações dos dois lados; a que tem prazo vira agendamento no mesmo turno, e o mundo cumpre ou falha nela (TREATY_OBLIGATIONS no apply; o tratado antigo sem a lista só avisa no validate)"},
-  "throne_axes": ["economia", "militar", "legitimidade", "sentimento popular"],
-  "population_attraction": {"source": "SM §30 (campanha de atração populacional)", "timeline": "rumor em dias-semanas, primeiros migrantes em semanas, onda em meses", "capacity": "moradia, comida e trabalho escalam junto ou vira crise",
-    "sheet": "campanhas_atracao: {<id>: {alvo (poder do mapa político ou 'sem_reino'), mensagem, inicio_day}}",
-    "first_migrants_days": 14, "wave_days": 60, "wave_share": 0.1, "organic_share_per_turn": 0.02, "days_source": "rpg_adaptation",
-    "days_note": "SM: primeiros migrantes em SEMANAS (≥ 14 dias), onda real em MESES (≥ 60 dias); acima de 10% num turno é onda; crescimento sem causa acima de 2% num turno é decreto",
-    "enforcement": "população sobe com reason 'migracao:<campanha>' respeitando os prazos (ATTRACTION_TOO_FAST) ou outra causa (conquista:, crescimento:, retcon:); acima de 2% sem reason é POPULATION_JUMP. Campanha mirando poder com tratado no domínio exige romper o tratado no mesmo turno (ATTRACTION_ALLY — recrutar de aliado destrói o tratado). O tick lembra a reação garantida do alvo até existir fio com ele e o domínio",
-    "reaction": "reino que perde gente: 'traição', fechamento de fronteira, criminalização da saída; o receptor responde com asilo; vizinho neutro observa"},
-  "war": {"source": "SM §30 (guerra de domínio), §34 (batalha em massa)",
-    "sheet": "guerras: {<id>: {contra (poder do mapa político), casus_belli, fase: estrategica|tatica|consequencia|encerrada, estrategica: {comandante, roll, condicoes}, batalhas: [{id, local, pc_presente, moral_roll, resultado}], consequencia: {mortos_com_nome, mapa|tratado}}}",
-    "phases": ["estrategica", "tatica", "consequencia", "encerrada"],
-    "layers": "estratégica: teste de INT do comandante (roll = log_id do dado, actor = comandante) antes da tática; tática: 1–2 batalhas em cena com moral rolada (2d6 + liderança) antes da consequência; consequência: mortos com nome (personagens com status dead), mapa ou tratado — guerra deixa fatura narrativa SEMPRE (WAR_LAYERS, WAR_ROLL, WAR_CONSEQUENCE)",
-    "morale_expr_prefix": "2d6"},
-  "delegation": {
-    "source": "SM §30 (execução autônoma de verba aprovada; delegação em circuito fechado)",
-    "modes": {
-      "verba": "padrão: pasta com verba aprovada executa sozinha entre sessões; o fechamento da estação mostra o que foi feito",
-      "circuito_fechado": "opcional de campanha: pares de pastas operam com gatilhos objetivos; o governante só intervém em mudança estrutural"
-    },
-    "structural_changes": ["tratado", "cidade_nova", "guerra", "mudanca_de_escala"],
-    "report": "2–3 frases por pasta com verba, a cada estação — o ministério continua presente em cena"
-  },
-  "debt": {
-    "source": "SM §30-A-2 (dívida pública) + §30-A-2 (tesouro negativo exige dívida registrada)",
-    "rule": "tesouro abaixo de zero só com dívida registrada que o cubra; juros por estação entram na despesa do fechamento"
-  },
-  "vassal_obligations": {
-    "source": "SM §29 (impostos à coroa, leva militar)",
-    "tribute_share": [0.05, 0.2],
-    "tribute_share_source": "rpg_adaptation",
-    "tribute_share_note": "O SM cita o imposto à coroa sem número; faixa de referência, fração da renda da estação"
-  },
-  "military_proportionality": {
-    "source": "SM §30-B (proporcionalidade de casa/domínio: militar proporcional ao porte)",
-    "standing_max_share": 0.02,
-    "levy_max_share": 0.1,
-    "shares_source": "rpg_adaptation",
-    "shares_note": "O SM exige proporcionalidade sem número; tetos de referência de sociedades pré-industriais (tropa permanente ≤ 2% da população, leva ≤ 10%)"
   },
   "legitimacy": {
     "source": "SM §30 (régua entre tronos: há quanto tempo governa, sangue ou direito reconhecido, apoio da religião de Milis, tratados)",
@@ -125,19 +68,5 @@
         "luxo_servico": {"share": 0.05, "turns": 4, "example": "imprensa, correio, seguro, vidro"}
       }
     }
-  },
-  "institutions": {
-    "source": "rpg_adaptation",
-    "note": "SM §30 pede projetos com custo e estações e o conselho com personalidade, sem motor para o que o governante funda. Desenho do Designer (laudo do j3) e decisão do autor de 2026-11-02 (5ed7e34e:dev/plano_motor_instituicao.md, opção A): maturação fixa por tipo, régua de mesa; o dado fica para quando há risco",
-    "rule": "Lei, procedimento, ofício, arquivo, escola, banco ou ordem que o governante funda mora em instituicoes[] da ficha do domínio, com a regra de mesa (TR) que a descreve. Na fundação o Mestre escreve uma vez: id, nome, tipo, dono (NPC com ficha e agent_state que opera e responde), custo_estacao_copper (0 se não custa), ganha e perde (ids de NPC ou de poder do mapa; quem perde tem rosto, senão ninguém cobra), eixos (do trono que ela toca) e regra (o TR). Fundo opcional: fundo {saldo_copper, entrada_estacao_copper (de fora do tesouro ou já na despesa), saidas [{para, copper_estacao}], garantidor: tesouro}. O engine escreve maturacao e estado: o domain --season debita o custo, move o fundo (o rombo sai do garantidor e entra na despesa), amadurece (nova → funcionando) e recusa o fechamento sem domain_reports {domain, instituicao, dono, resultado, relatorio} de cada uma; com risco, o resultado sai do check do dono. falhou a põe em falhando; produziu, madura, a devolve a funcionando",
-    "maturation_seasons": {"lei": 1, "procedimento": 1, "oficio": 2, "arquivo": 2, "escola": 4, "banco": 4, "ordem": 4},
-    "results": ["produziu", "falhou", "nada"],
-    "states": ["nova", "funcionando", "falhando"],
-    "effects": "madura, produziu: o passo de regiao em cada uma de suas regioes (#popular_sentiment.approval) e a fonte que ela toca (#sources); falhou: o contrário; nada: nada"
-  },
-  "season_close": {
-    "source": "SM §30, §30-C",
-    "requires": ["≥ 1 evento de domínio (evento com 'domain')", "relatório de cada pasta com verba (domain_reports)", "relatório de cada instituição com resultado (#institutions)", "uma vez por estação"],
-    "reminders": ["1 audiência memorável por estação (SM §30-C)", "atualizar sentimento popular por região", "o conselho age com personalidade"]
   }
 }
