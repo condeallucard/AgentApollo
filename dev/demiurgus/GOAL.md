@@ -1,10 +1,16 @@
-# Goal do Demiurgus: planejar, pesquisar e implementar a absorção do Naruto RPG
+# Goal do Demiurgus: planejar e implementar a absorção do Naruto RPG
 
 Decidido pelo autor em 2026-11-28 (pop-up). Este arquivo sai da árvore quando o goal fechar (fica no git).
 
+## O modo
+
+**MODO DESENVOLVIMENTO, no papel de Demiurgus** (AGENTS.md §2; contrato em `dev/demiurgus/README.md`).
+Nada de MODO JOGO nem DESIGN, mesmo que um cursor de mesa pareça pedir: o goal vence os outros cursores.
+O Demiurgus é crítico: regra só para erro que acontece, peça a peça, o engine daqui vence.
+
 ## O pedido
 
-O goal é inteiro: **planejar, pesquisar e implementar**, sem o autor na conversa, nos **dois repositórios**:
+O goal é **planejar e implementar**, sem o autor na conversa, nos **dois repositórios**:
 este (`MUSHOKU TENSEI RPG`) e `MUSHOKU TENSEI - DEV` (ao lado, em Documentos; mesa de teste `giraud_ashton`).
 Tudo vai nos dois, inclusive o universo Naruto.
 
@@ -21,20 +27,11 @@ Ler antes de começar: `AGENTS.md`, `dev/RETOMAR.md`, `dev/demiurgus/README.md` 
   e escrever, na peça, o plano de implementação: arquivos, teste que reprova, prova do inerte.
 - Gravar a linha de base do inerte (trava 2) antes de qualquer edição.
 
-### Fase 2, pesquisar
+### Fase 2, pesquisar o cânone que a implementação pede
 
 - **Cânone do Naruto:** o que a transposição precisar e o corpus de lá não disser se pesquisa de verdade
   (web, databooks, wiki com fonte), nunca de memória; o registro leva `source`. Só o que o cânone não
   responde vira `pendente_autor`.
-- **Storytelling (T-127, absorve o T-021):** as duas narrações lado a lado (`NARUTO RPG/dm/NARRACAO.md`
-  com as fontes dele, RePoG, Swain, Parker/Stone, Maass, Rowling, e `REFERENCIAS.md`; aqui
-  `universes/mushoku_tensei/policies/narration.md` e os avisos de narração do engine), lendo as fontes de
-  verdade. Entrega: lista curta, cada item com a fonte, o erro visto nas mesas (turno ou achado), a brecha
-  possível e a recomendação. O que mexe na narração do MT fica `pendente_autor` (o Designer e o autor
-  decidem); o que é registro do Naruto entra na leva C.
-- **Leva E, medir:** T-003 (domínio em ciclo curto, medido na don e na dante) e T-042 (o método do
-  bench_chakra com âncoras do cânone do MT). Só medem: a medida vai à peça, e trocar número ou regra do MT
-  fica `pendente_autor` com a recomendação.
 
 ### Fase 3, implementar
 
@@ -92,7 +89,19 @@ As levas **A → B → C → C2 → D** de `triagem.json#plano`, nesta ordem (de
 - toda peça dessas levas em `feito` ou `pendente_autor` em `triagem.json`;
 - suíte verde nos dois; regras do MT e validate das mesas iguais aos de antes da leva A;
 - sandbox Naruto validada e arquivada na tag;
-- lote 1 revisto; a lista de storytelling e as medidas da leva E gravadas nas peças;
+- lote 1 revisto;
 - cursor do Dev dos dois repos dizendo o que sobra (as pendências do autor, com a recomendação);
 - a última mensagem ao autor: o que foi feito por leva, os commits, as pendências com a recomendação,
   e o que não foi conferido.
+
+## Fora do goal (depois dele, com o autor)
+
+1. O autor lê o relatório e decide as peças `pendente_autor`.
+2. **Leva E, medir:** T-003 (domínio em ciclo curto, na don e na dante) e T-042 (o método do bench_chakra
+   com âncoras do cânone do MT). Só medem; trocar número ou regra do MT é decisão do autor.
+3. **Pesquisa de storytelling (T-127, absorve o T-021):** as duas narrações lado a lado, lendo as fontes de
+   verdade (`NARUTO RPG/dm/NARRACAO.md`, RePoG, Swain, Parker/Stone, Maass, Rowling, `REFERENCIAS.md`;
+   aqui `policies/narration.md` e os avisos do engine). Entrega: lista curta com fonte, erro visto nas mesas,
+   brecha e recomendação; o Designer e o autor decidem.
+
+O goal não toca nesses três: o cursor final os lista como o próximo passo.

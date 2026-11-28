@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Demiurgus: GOAL inteiro decidido (28/11) em dev/demiurgus/GOAL.md: planejar (rever o lote 1, plano por peça, linha de base do inerte), pesquisar (cânone do Naruto com fonte, storytelling T-127, medições da leva E) e implementar as levas A, B, C, C2 e D nos DOIS repositórios, com o MT provado idêntico; o que pede o autor vira pendente_autor. Comece lendo o GOAL.md.
-- **Escrito em:** 2026-11-28 18:40 UTC
+- **Próximo passo:** MODO DESENVOLVIMENTO, papel Demiurgus. GOAL (28/11) em dev/demiurgus/GOAL.md: planejar (rever o lote 1, plano por peça, linha de base do inerte), pesquisar o cânone que a implementação pede e implementar as levas A, B, C, C2 e D nos DOIS repositórios, com o MT provado idêntico; o que pede o autor vira pendente_autor. Depois do goal, com o autor: decidir as pendências, a leva E (medir) e a pesquisa de storytelling (T-127). Comece lendo o GOAL.md.
+- **Escrito em:** 2026-11-28 18:45 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.

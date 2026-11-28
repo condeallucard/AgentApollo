@@ -2551,7 +2551,8 @@
           "T-003",
           "T-042"
         ],
-        "nota": "T-003 mede o domínio na don e na dante; T-042 só mede a mana do MT; nenhum número muda sem o OK do autor"
+        "nota": "T-003 mede o domínio na don e na dante; T-042 só mede a mana do MT; nenhum número muda sem o OK do autor",
+        "quando": "depois do goal, com o autor (depois de ele decidir as pendências)"
       },
       {
         "leva": "pesquisa",
@@ -2559,7 +2560,8 @@
         "pecas": [
           "T-127",
           "T-021"
-        ]
+        ],
+        "quando": "depois do goal, com o autor (depois de ele decidir as pendências)"
       },
       {
         "leva": "depois",
