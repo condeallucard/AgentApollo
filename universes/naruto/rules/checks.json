@@ -135,7 +135,7 @@
     }
   },
   "threat_dc": {
-    "source": "NSM §33-C e 56 (source/rules/TESTES.md): CD = 10 + o eixo do oponente, o eixo na faixa do rank da missão (padrão = o piso da faixa, chefe = o teto); o PV é provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
+    "source": "NSM §33-C e 56 (source/rules/TESTES.md): CD = 10 + o eixo do oponente, o eixo na faixa do rank da missão (padrão = o piso da faixa, chefe = o teto); o PV pela faixa: a ameaça padrão no piso dela (~6 golpes limpos do mesmo rank), o chefe do meio para cima (rpg_adaptation — calibrado no bench da escala (Demiurgus, 2026-11-29: 27 âncoras do databook ×4, 7 critérios, a régua do autor P-03 ~6 golpes limpos no mesmo rank, defesa 10 + eixo NSM §57-3, teto por distância §32-4); decisão do autor de 2026-11-29 (dev/demiurgus/naruto/triagem.json#pendencias_do_goal P-01, P-03))",
     "D": {
       "standard": 13,
       "boss": 16,
@@ -175,8 +175,7 @@
         300,
         600
       ]
-    },
-    "provisional_hp": true
+    }
   },
   "difficulty": {
     "source": "NSM §33 (source/rules/TESTES.md)",

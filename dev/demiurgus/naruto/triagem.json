@@ -3444,7 +3444,13 @@
       "porque": "decisão de física do mundo: o engine vence (PV), mas qual atributo o sustenta é do autor",
       "decisao": "2026-11-29, autor: (d) PV = FOR + bônus pela categoria da reserva de chakra (com teto para a Bijū), sem atributo novo; o anime vence; criar atributo novo espalha ponto demais (já aconteceu no Naruto RPG)",
       "medida": "databook: sta de 52 pessoas; FOR sozinha erra 1+ ponto (×4) em 20/52, os monstros de chakra (Naruto 14→20, Gaara 10→20, Sasori, Kimimaro, Kisame); cânone: chakra = energia física (stamina) + espiritual; Lee tem rede de chakra (os Portões ficam nela); CHAKRA aqui é potência, não reserva (attributes.json)",
-      "estado": "decidida"
+      "estado": "feita",
+      "calibracao": {
+        "quando": "2026-11-29, autor aprovou no pop-up (opção recomendada)",
+        "formula": "dano pela escada do rank da técnica/arte, sem atributo cru (E 1d4 · D 1d6 · C 2d6 · B 4d6 · A 6d8 · S 11d8 · SS narrativo); PV do PC = máx(FOR + bônus da reserva: civil 0 · baixa 45 · média 100 · alta 195 · vasta 380 · descomunal 570 · Bijū 580, piso do rank D 25 · C 60 · B 120 · A 215 · S 400); CA = 10 + VEL + domínio em taijutsu (+ traço com ac); ameaça simétrica: ataque = eixo piso (+3/+7/+13/+19/+25), CA = 10 + eixo, dano = a escada, PV padrão no piso da faixa, chefe do meio para cima; teto por distância segue texto",
+        "medida": "bench da escala (scratchpad, 29/11; 27 âncoras do databook ×4, 7 critérios): provisórios 2/7 (genin cai em 2 golpes; o +INT cru soma até +20); a fórmula 7/7: ~6 golpes limpos derrubam a ameaça do rank (D 5,7 · C 6,4 · B 6,4 · A 5,9 · S 6,1), 9–11 rodadas a 55%, o PC canônico vence a ameaça padrão (pior 78%, média 95%; Chōji e Gaara defendem por técnica = traço com ac), o chefe 44%, PV × stamina do databook ρ 0,58 → 0,81, ninguém passa de 600; ×1,15 deixava o S de defesa baixa em 64%, ×1,5 o PC aguentava 10 golpes; 4 ameaças 1 rank abaixo derrubam o Kakashi 7% sem o teto, 0% com (o teto fica texto)",
+        "feito": "leva 215 (AgentApollo e AgentApollo-Dev)"
+      }
     },
     {
       "id": "P-03",
@@ -3458,7 +3464,13 @@
       "porque": "número sem fonte no cânone (GOAL trava 4); as CDs do Naruto vieram dele, o dano e o PV não existiam lá",
       "medida": "bench (scratchpad, 29/11; método do bench_escala do MT): com os provisórios, o PC canônico perde da ameaça padrão do rank dele no B (Kakashi vence em 7,1 rodadas, cai em 5,4) e no S (19,3 × 8,5); PC acerta 85–95% e é acertado 40% (D–B); o MT mede 60–80% de acerto e 8–11 rodadas no mesmo rank; causa: PV e dano do PC na escala do modificador contra PV de ameaça 90–600 e CA sem domínio",
       "decisao": "2026-11-29, autor: a régua é ~6 golpes limpos no mesmo rank (≈ 9–10 rodadas a 55%; o Naruto RPG, com 4 degraus, acabava rápido demais); para toda a calibração: defesa simétrica d20 + eixo × 10 + eixo (NSM §57-3), o PC canônico vence a ameaça padrão do rank dele, teto por distância (NSM §32-4); o Demiurgus calibra PV (P-01), dano e defesa e só traz a fórmula quando passar no bench",
-      "estado": "decidida_regua"
+      "estado": "feita",
+      "calibracao": {
+        "quando": "2026-11-29, autor aprovou no pop-up (opção recomendada)",
+        "formula": "dano pela escada do rank da técnica/arte, sem atributo cru (E 1d4 · D 1d6 · C 2d6 · B 4d6 · A 6d8 · S 11d8 · SS narrativo); PV do PC = máx(FOR + bônus da reserva: civil 0 · baixa 45 · média 100 · alta 195 · vasta 380 · descomunal 570 · Bijū 580, piso do rank D 25 · C 60 · B 120 · A 215 · S 400); CA = 10 + VEL + domínio em taijutsu (+ traço com ac); ameaça simétrica: ataque = eixo piso (+3/+7/+13/+19/+25), CA = 10 + eixo, dano = a escada, PV padrão no piso da faixa, chefe do meio para cima; teto por distância segue texto",
+        "medida": "bench da escala (scratchpad, 29/11; 27 âncoras do databook ×4, 7 critérios): provisórios 2/7 (genin cai em 2 golpes; o +INT cru soma até +20); a fórmula 7/7: ~6 golpes limpos derrubam a ameaça do rank (D 5,7 · C 6,4 · B 6,4 · A 5,9 · S 6,1), 9–11 rodadas a 55%, o PC canônico vence a ameaça padrão (pior 78%, média 95%; Chōji e Gaara defendem por técnica = traço com ac), o chefe 44%, PV × stamina do databook ρ 0,58 → 0,81, ninguém passa de 600; ×1,15 deixava o S de defesa baixa em 64%, ×1,5 o PC aguentava 10 golpes; 4 ameaças 1 rank abaixo derrubam o Kakashi 7% sem o teto, 0% com (o teto fica texto)",
+        "feito": "leva 215 (AgentApollo e AgentApollo-Dev)"
+      }
     },
     {
       "id": "P-05",

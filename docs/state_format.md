@@ -355,9 +355,11 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
 - Números de `stats` são do sistema do RPG, nunca afirmação canônica.
 - **Derivados** (SM §6, `rules/attributes.json#derived`), conferidos pelo
   engine: `stats.hp.max` = 10 + 2×mod(VIT efetiva) + 2×`physical_milestones`
-  (`HP_DERIVED`), ou o piso do maior rank da ficha
+  (`HP_DERIVED`; o universo pode trocar a conta em `derived.hp_max.calc`: no
+  Naruto, FOR + o bônus da categoria da reserva), ou o piso do maior rank da ficha
   (`derived.hp_max.rank_floor`: Santo 160, Rei 300; abaixo dele, aviso
-  `PV_BELOW_RANK_FLOOR`); `stats.ac` ≤ 10 + mod(AGI efetiva) + escola + `ac_bonus`
+  `PV_BELOW_RANK_FLOOR`); `stats.ac` ≤ 10 + mod(AGI efetiva) + o bônus do
+  domínio de `derived.ac.rank_bonus_of`, se o universo o der (Naruto: o taijutsu) + escola + `ac_bonus`
   dos itens equipados + bônus de CA dos traços (`AC_UNSOURCED`, aviso; na
   ficha criada no turno, recusa `AC_DERIVED`);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`

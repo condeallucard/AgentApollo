@@ -40,7 +40,7 @@ sempre em profundidade total. Só o **personagem** tem diais.
    - atributos (point buy 27 ou array 15/14/13/12/10/8 + bônus racial) —
      ou o patamar que o dial de poder pede (até "já overpower"; piso em
      `origins.json#mundo_pleno_dials.starting_power_floor`); PV e CA
-     **saem** deles (PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; CA =
+     **saem** deles (no MT, PV = 10 + 2×mod(VIT efetiva) + 2×marcos físicos; outro universo diz a sua em `rules/attributes.json#derived`; CA =
      10 + mod(AGI efetiva) + escola + armadura) — overpower se escreve com
      atributos, marcos, Touki e bênçãos com `mechanics`, nunca com número
      solto (o engine confere);

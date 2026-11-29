@@ -102,8 +102,8 @@ class CanonTest(unittest.TestCase):
         self.assertEqual(len(ages), 2, ages)
 
 
-class NarutoTableTest(SandboxCase):
-    """Uma mesa do Naruto: atributo cru + domínio, cast com controle, validate sem erro."""
+class NarutoSheetCase(SandboxCase):
+    """A mesa 'sonda' do Naruto com o Shin (CHAKRA 14, FOR 11, VEL 13; katon C, goken D; reserva média)."""
 
     with_campaign = False
 
@@ -116,7 +116,7 @@ class NarutoTableTest(SandboxCase):
                              "physically_adult": True, "origin": "native", "appearance": "x", "personality": "", "voice": "",
                              "background": ""},
                  "stats": {"attributes": {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 12, "CAR": 10},
-                           "hp": {"current": 32, "max": 32}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
+                           "hp": {"current": 111, "max": 111}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
                            "ac": 10, "physical_milestones": 0},
                  "abilities": {"disciplines": {"katon": "C"}, "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
                                "touki": None, "techniques": [], "traits": [], "languages": ["lingua_comum"]},
@@ -125,6 +125,10 @@ class NarutoTableTest(SandboxCase):
         (c.root / "entities" / "characters").mkdir(parents=True, exist_ok=True)
         (c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
         self.c = Campaign.open("sonda")
+
+
+class NarutoTableTest(NarutoSheetCase):
+    """Uma mesa do Naruto: atributo cru + domínio, cast com controle, validate sem erro."""
 
     def test_check_cast_validate(self):
         res = checks.run_check(self.c, "pc_shin", "CHAKRA", "mundo:B", rank_of="katon", purpose="teste")
@@ -154,6 +158,66 @@ class NarutoTableTest(SandboxCase):
         self.c.write_now(f"turns/{tid}.json", turn)
         apply_turn(Campaign.open("sonda"), tid)
         self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["mana"]["current"], 102)
+
+
+class NarutoScaleTest(NarutoSheetCase):
+    """A escala calibrada no bench (P-03 + P-01, decisão do autor de 2026-11-29): ~6 golpes limpos no mesmo rank, PV = FOR +
+    bônus da reserva com piso do rank, dano pela escada do rank sem o atributo cru, CA = 10 + VEL + domínio, ameaça simétrica."""
+
+    def foe(self, rank="C"):
+        u = self.c.universe
+        sheet = {"id": "npc_bandido", "kind": "npc", "status": "alive",
+                 "profile": {"name": "Bandido", "species": "humano", "sex": "m", "appearance": "x"},
+                 "monster": {"species": "humano", "guild_rank": rank},
+                 "stats": {"hp": {"current": u.rules("checks")["threat_dc"][rank]["hp"][0],
+                                  "max": u.rules("checks")["threat_dc"][rank]["hp"][0]},
+                           "ac": u.rules("combat")["monster_by_rank"][rank]["ac"]},
+                 "location": None, "conditions": [], "injuries": []}
+        (self.c.root / "entities" / "characters" / "npc_bandido.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_hp_is_for_plus_reserve_with_the_rank_floor(self):
+        from engine.validate import hp_max
+        sheet = self.c.character("pc_shin")
+        self.assertEqual(max(*hp_max(self.c, sheet)[:2]), 11 + 100)  # FOR 11 + média 100 (attributes.json#derived.hp_max.calc)
+        sheet["stats"]["mana"]["category"], sheet["stats"]["attributes"]["FOR"] = "biju", 20
+        self.assertEqual(hp_max(self.c, sheet)[0], 600)  # o teto: Bijū 580 + FOR 20
+        sheet["stats"]["mana"]["category"], sheet["abilities"]["disciplines"] = "civil", {"katon": "A"}
+        self.assertEqual(hp_max(self.c, sheet)[1], 215)  # Gai, Lee: a reserva modesta não derruba o piso do rank A
+
+    def test_ac_counts_the_taijutsu_domain(self):
+        from engine import rules as R
+        sheet = self.c.character("pc_shin")
+        _, smech = R.school_mechanics(self.c.universe, sheet)
+        sheet["stats"]["ac"] = 10 + 13 + 1 + int(smech.get("ac", 0) or 0)  # VEL 13 + Competente (D) +1 + escola
+        (self.c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        codes = [w["code"] for w in validate_campaign(Campaign.open("sonda")).warnings]
+        self.assertNotIn("AC_UNSOURCED", codes)
+
+    def test_the_threat_is_symmetric(self):
+        u = self.c.universe
+        for rank, row in u.rules("combat")["monster_by_rank"].items():
+            if rank in ("source", "note"):
+                continue
+            dc = u.rules("checks")["threat_dc"][rank]["standard"]
+            self.assertEqual((row["attack"], row["ac"]), (dc - 10, dc), rank)  # d20 + eixo × 10 + eixo (NSM §57-3)
+            self.assertEqual(row["damage"], u.rules("ranks")["spell_damage"][rank], rank)
+
+    def test_jutsu_damage_is_the_rank_dice_without_the_raw_attribute(self):
+        from engine.combat import run_spell_attack
+        self.foe("C")
+        tid = self.propose(self.c, player_input="Shin solta o Gōkakyū no bandido",
+                           scene={"location": None, "time_label": "manhã", "present": ["pc_shin", "npc_bandido"], "situation": "campo"},
+                           mentions=["pc_shin"], menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})
+        rec = magic.cast_on_turn(self.c, tid, "pc_shin", "katon", "C", forma="Gōkakyū no Jutsu", nome="Katon: Gōkakyū no Jutsu!")
+        out = run_spell_attack(Campaign.open("sonda"), "pc_shin", "npc_bandido", rec["cast"]["id"], turn=tid, rng=lambda s: s // 2)
+        self.assertEqual(out["damage"], 6)  # C 2d6 (3 + 3), sem o INT 12 cru: era 4d8 + 12 = 28
+
+    def test_taijutsu_strikes_with_the_rank_ladder(self):
+        from engine.combat import run_attack
+        self.foe("C")
+        out = run_attack(Campaign.open("sonda"), "pc_shin", "npc_bandido", weapon="desarmado", rng=lambda s: s // 2)
+        self.assertEqual(out["damage"], 4)  # goken D: 1d6 (3) + escola +1, sem a FOR 11 crua (o Naruto não tinha weapon_damage: quebrava)
 
 
 class WorldsDoNotCrossTest(unittest.TestCase):

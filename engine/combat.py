@@ -251,9 +251,10 @@ def _weapon_damage(u, combat: dict, weapon: str, mod: int, sdmg: int, rank: str 
     prov: list[str] = []
     fixed, narrative = 0, False
     die = combat["weapon_damage"][weapon]
+    mod = mod if combat.get("attribute_in_damage", True) else 0  # o Naruto não soma o atributo cru (a escada do rank é o dano)
     flat = mod + sdmg
     # escola corpo a corpo (Deus-Norte: qualquer arma) trata o corpo como arma: o desarmado ganha o extra do rank
-    body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline))
+    body = "d" not in die and (bool(mech.get("unarmed_as_weapon")) or bool(discipline) or bool(combat.get("body_as_weapon")))
     extra = combat["sword_rank_extra_damage"].get(rank) if rank and ("d" in die or body) and not improvised else None
     if "d" in die:
         dmg_parts = [(f"{die}{flat:+d}" if flat else die, f"dano {weapon}")]
@@ -779,7 +780,7 @@ def run_spell_attack(c: Campaign, attacker: str, target: str, cast: str, *, turn
         out.update(degree="blocked", blocked=True, line="\n".join(lines))
         return out
     # o INT entra no ataque: o cast guarda só o dado da tabela, que o check_casts do apply compara (rules/ranks.json#spell_damage.plus)
-    imod = R.modifier(u, R.effective_attribute(u, att, "INT")[0])
+    imod = R.modifier(u, R.effective_attribute(u, att, "INT")[0]) if u.rules("combat").get("attribute_in_damage", True) else 0
     expr = f"{rec['damage']}{imod:+d}" if imod else rec["damage"]
     parts, _, _ = _band_dice(u.rules("combat"), degree, hit.get("band"), [(expr, f"dano de {cast} ({name})")])
     records, damage = [], 0

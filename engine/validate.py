@@ -449,7 +449,10 @@ def hp_max(c: Campaign, ch: dict) -> tuple[int, int, int, int]:
     u = c.universe
     stats, ab = ch["stats"], ch.get("abilities") or {}
     vit, _ = R.effective_attribute(u, ch, "VIT")
-    expected = 10 + 2 * R.modifier(u, vit) + 2 * int(stats.get("physical_milestones", 0) or 0)
+    calc = u.rules("attributes")["derived"]["hp_max"].get("calc") or {}  # sem calc: a do SM (10 + 2×mod + 2×marcos)
+    reserve = (calc.get("reserve_bonus") or {}).get((stats.get("mana") or {}).get("category"), 0)
+    expected = (int(calc.get("base", 10)) + int(calc.get("per_vit_mod", 2)) * R.modifier(u, vit)
+                + int(calc.get("per_milestone", 2)) * int(stats.get("physical_milestones", 0) or 0) + int(reserve))
     sword = (ab.get("sword") or {}).get("rank")
     top = max((u.rank_index(r) for r in list((ab.get("disciplines") or {}).values()) + [sword] if r and _rank_ok(c, r)), default=0)
     floors = u.rules("attributes")["derived"]["hp_max"].get("rank_floor") or {}
@@ -476,8 +479,12 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         rep.error("TOUKI_RANK", "Touki desperta com espada Avançado+ e combate real (SM §20); traço de Touki nato declara mechanics.touki_nato", where)
     expected, floor, vit, top = hp_max(c, ch)
     if stats["hp"].get("max") not in (expected, max(expected, floor)):
-        rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = 10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos "
-                                f"({stats.get('physical_milestones', 0)})" + (f", nem o piso do rank {floor}" if floor > expected else "")
+        hp_rule = u.rules("attributes")["derived"]["hp_max"]
+        reserve = (stats.get("mana") or {}).get("category")
+        how = (f"{hp_rule['formula']} (VIT efetiva {vit}, reserva {reserve})" if hp_rule.get("calc")
+               else f"10 + 2×mod(VIT efetiva {vit}) + 2×marcos físicos ({stats.get('physical_milestones', 0)})")
+        rep.error("HP_DERIVED", f"PV máximo {stats['hp'].get('max')} ≠ {expected} = {how}"
+                                + (f", nem o piso do rank {floor}" if floor > expected else "")
                                 + " (SM §6; rules/attributes.json#derived.hp_max)", where)
     elif stats["hp"]["max"] < floor:
         rep.warn("PV_BELOW_RANK_FLOOR", f"PV máximo {stats['hp']['max']} < piso {floor} do rank {u.ranks[top - 1]}: Santo+ não cai com poucos golpes "
@@ -492,9 +499,15 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
     mechs = [R.trait_mechanics(u, t) for t in ab.get("traits", []) or [] if isinstance(t, dict)]
     # ac soma; ac_max (ver o golpe vindo) não soma entre traços: vale o maior (rules/attributes.json#derived.ac.traits)
     traits_ac = sum(int(m.get("ac", 0) or 0) for m in mechs) + max((int(m.get("ac_max", 0) or 0) for m in mechs if "ac" not in m), default=0)
-    ceiling = 10 + R.modifier(u, agi) + school_ac + armor + traits_ac
+    art = u.rules("attributes")["derived"]["ac"].get("rank_bonus_of")  # o domínio que defende (Naruto: o taijutsu, NSM §57-3)
+    if art:
+        from .checks import actor_rank  # local: checks importa o validate
+    rank_ac = R.attack_bonus(u, actor_rank(ch, art, u)) if art else 0
+    rank_ac = 0 if rank_ac == "narrative" else int(rank_ac)
+    ceiling = 10 + R.modifier(u, agi) + rank_ac + school_ac + armor + traits_ac
     if isinstance(stats.get("ac"), int) and stats["ac"] > ceiling:
-        rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi}) + escola {school_ac:+d} + armadura equipada "
+        rep.warn("AC_UNSOURCED", f"CA {stats['ac']} > {ceiling} = 10 + mod(AGI efetiva {agi})"
+                                 + (f" + domínio {art} {rank_ac:+d}" if art else "") + f" + escola {school_ac:+d} + armadura equipada "
                                  f"(ac_bonus) {armor:+d} + traços {traits_ac:+d} (SM §6; rules/attributes.json#derived.ac)", where)
     cf = u.rules("attributes").get("casual_feats")
     if cf:  # sobre-humano narrado no piso da faixa: a ficha guarda as imagens que o check mostra (SM §6)

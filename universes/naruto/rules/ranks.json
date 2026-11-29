@@ -39,16 +39,15 @@
     "SS": 10
   },
   "spell_damage": {
-    "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir; a escada de dano do engine pelo índice do rank",
-    "provisional": true,
-    "E": "1d8",
-    "D": "2d8",
-    "C": "4d8",
-    "B": "8d8",
-    "A": "12d8",
-    "S": "narrative",
+    "source": "rpg_adaptation — calibrado no bench da escala (Demiurgus, 2026-11-29: 27 âncoras do databook ×4, 7 critérios, a régua do autor P-03 ~6 golpes limpos no mesmo rank, defesa 10 + eixo NSM §57-3, teto por distância §32-4); decisão do autor de 2026-11-29 (dev/demiurgus/naruto/triagem.json#pendencias_do_goal P-01, P-03); o dano é a escada do rank da técnica, sem o atributo cru (combat.json#attribute_in_damage)",
+    "E": "1d4",
+    "D": "1d6",
+    "C": "2d6",
+    "B": "4d6",
+    "A": "6d8",
+    "S": "11d8",
     "SS": "narrative",
-    "plus": "mod(INT) do conjurador, uma vez por técnica (o engine; o Naruto pode querer o CHAKRA, a potência)"
+    "plus": "nenhum: o atributo entra no acerto (d20 + atributo + domínio), não no dano"
   },
   "mana_cost": {
     "source": "NSM §6 (source/rules/CHAKRA.md) — tabela v2.7 (T-9), escolhida por benchmark (média 9,71 de 7,5)",

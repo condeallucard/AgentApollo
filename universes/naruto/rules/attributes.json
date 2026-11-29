@@ -73,18 +73,35 @@
   "databook_scale": "os números 1–5 do databook ×4 são o piso do canônico (world/PERSONAGENS-DATABOOK.md)",
   "derived": {
     "hp_max": {
-      "formula": "10 + 2*mod(VIT do engine) + 2*marcos_fisicos",
-      "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
-      "provisional": true,
+      "formula": "máx(FOR + bônus da reserva de chakra, piso do maior rank da ficha)",
+      "calc": {
+        "base": 0,
+        "per_vit_mod": 1,
+        "per_milestone": 0,
+        "reserve_bonus": {
+          "civil": 0,
+          "baixa": 45,
+          "media": 100,
+          "alta": 195,
+          "vasta": 380,
+          "descomunal": 570,
+          "biju": 580
+        }
+      },
+      "source": "rpg_adaptation — calibrado no bench da escala (Demiurgus, 2026-11-29: 27 âncoras do databook ×4, 7 critérios, a régua do autor P-03 ~6 golpes limpos no mesmo rank, defesa 10 + eixo NSM §57-3, teto por distância §32-4); decisão do autor de 2026-11-29 (dev/demiurgus/naruto/triagem.json#pendencias_do_goal P-01, P-03); o chakra é energia física + espiritual (cânone), por isso a reserva entra no PV e a FOR sozinha não basta (ρ com a stamina do databook 0,58 → 0,81); a Bijū é o teto (FOR 20 + 580 = 600, o PV do chefe S)",
       "rank_floor": {
-        "A": 160,
-        "S": 300
-      }
+        "D": 25,
+        "C": 60,
+        "B": 120,
+        "A": 215,
+        "S": 400
+      },
+      "rank_floor_note": "o PV do protagonista: ~8 golpes do mesmo rank (a ameaça cai com ~6); sem o piso, Gai e Lee (reserva média) caíam como chūnin, e com o piso igual ao da ameaça o S de defesa baixa (Tsunade, Orochimaru) empatava a 52%"
     },
     "ac": {
-      "formula": "10 + VEL + bônus de estilo",
-      "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
-      "provisional": true
+      "formula": "10 + VEL + bônus do domínio em taijutsu (abilities.sword) + escola + traço com ac",
+      "rank_bonus_of": "espada",
+      "source": "rpg_adaptation — calibrado no bench da escala (Demiurgus, 2026-11-29: 27 âncoras do databook ×4, 7 critérios, a régua do autor P-03 ~6 golpes limpos no mesmo rank, defesa 10 + eixo NSM §57-3, teto por distância §32-4); decisão do autor de 2026-11-29 (dev/demiurgus/naruto/triagem.json#pendencias_do_goal P-01, P-03); a defesa é VEL + taijutsu (NSM §57-2, a ação golpe); a defesa de assinatura (Escudo de Areia, Baika) é traço com ac na ficha, nunca número solto"
     },
     "initiative": {
       "formula": "VEL + bônus de estilo",
