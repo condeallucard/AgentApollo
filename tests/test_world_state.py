@@ -58,6 +58,16 @@ class ManaMaturationTest(SandboxCase):
         self.assertEqual(self.char()["stats"]["mana"]["max"], 150)
         self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "inc", PCF, "stats.mana.max", 50, reason="trait:trait_falso")])
 
+    def test_sheet_follows_a_revised_category_table(self):
+        """T-042 (2026-11-29): a Grande foi de 200 a 300; a ficha adulta acompanha a tabela no valor exato, sem trocar a categoria."""
+        cats = self.u.rules("magic")["mana_categories"]
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "grande")])
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "set", PCF, "stats.mana.max", cats["grande"] + 1)])
+        self.assert_refused("MANA_LOCKED", state_changes=[op("rules", "set", PCF, "stats.mana.category", "enorme"),
+                                                           op("rules", "set", PCF, "stats.mana.max", cats["enorme"])])
+        self.play(state_changes=[op("rules", "set", PCF, "stats.mana.max", cats["grande"])])
+        self.assertEqual(self.char()["stats"]["mana"]["max"], cats["grande"])
+
     def test_child_mana_still_grows(self):
         self.play(intent={"type": "creation.npc"}, state_changes=[
             create("rules", "entities/characters/npc_crianca.json", character("npc_crianca", birth=(442, "verao", 1)))])

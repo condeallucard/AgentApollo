@@ -631,8 +631,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 age = c.age_of(after)
                 traits = {t.get("id") for t in (after.get("abilities") or {}).get("traits", []) if isinstance(t, dict)}
                 by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
-                if u.maturation_age() is not None and (age is None or age >= u.maturation_age()) and not by_trait:
-                    rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18)")
+                # a tabela da categoria mudou (decisão do autor, 2026-11-29, T-042): a ficha só a acompanha, mesma categoria
+                cat = ((after.get("stats") or {}).get("mana") or {}).get("category")
+                by_table = cat == ((b.get("stats") or {}).get("mana") or {}).get("category")                     and amax == (u.rules("magic").get("mana_categories") or {}).get(cat)
+                if u.maturation_age() is not None and (age is None or age >= u.maturation_age()) and not by_trait and not by_table:
+                    rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18); a tabela revista se acompanha no valor exato da categoria da ficha")
             # Santo+ sobe por feito de demonstração; tutor é bônus (SM §36, rules/progression.json#tutor);
             # rank inválido fica para o validador (BAD_RANK)
             santo = u.rank_index(u.rules("progression")["tutor"]["from_rank"])  # o rank do feito de demonstração do universo
