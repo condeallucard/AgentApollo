@@ -105,9 +105,11 @@ Quando o autor pedir, a leva se implementa **nos dois repositórios**: aqui (Age
 
 - **Peça revista não volta.** O que a revisão tirou da base fica só no universo de
   origem, como dado dele; não se reescreve na base, no MT nem em doc.
-- **A base recebe bloco inteiro do engine**, com o MT provado igual; nunca texto
-  novo. Exemplo do MT na prosa é proveniência; o que é dado do MT o outro
-  universo troca por chave (a fusão funde fundo).
+- **A base recebe a subchave limpa inteira**, com o MT provado igual; nunca texto novo. O bloco pode morar
+  nas duas camadas por subchave, sem folha repetida (a cópia que diverge; `test_project`, P-05/P-06 de 29/11):
+  a base fica com as limpas, o MT com as dele. Exemplo do MT na prosa é proveniência; o que é dado do MT o outro
+  universo troca por chave (a fusão funde fundo). Subir uma chave da máquina que o engine liga pela presença
+  (a herança, `rules.heritage_rules`) liga a máquina no outro universo: essa fica até ele ter a dele.
 - **Número que a fonte não tem** entra marcado `provisional` no dado e vira
   pendência do autor na triagem; o universo do jogo não aponta para `dev/`.
 - **Leve para o Mestre:** regra do mundo em JSON lido por ponteiro e pelo 📇;

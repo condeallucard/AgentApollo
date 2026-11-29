@@ -3485,7 +3485,9 @@
       "porque": "não muda regra nem número: é dívida de estrutura; fica para quando o autor pedir a leva",
       "medida": "29/11: fama 49/56 chaves idênticas (7 diferem, 3 citam o MT: global_exception, anomaly_reaction.source/reactors); patrono 12/14 subchaves limpas (gift com 22 das 24 menções ao MT, knows); herança (origins.origins.heritage, 15 KB) 12/22 limpas, 10 citam mana/feitiço/Touki/Dragão",
       "decisao": "2026-11-29, autor: plano aprovado para uma leva estrutural, implementada quando o autor pedir: sobem à base só as chaves limpas (fama 49, patrono 12, herança 12), nada reescrito; o MT fica com as dele, o Naruto com as próprias e liga o patrono (Opção A, Deus Exterior; Opção B, camada Ōtsutsuki); prova da leva A (MT fundido igual chave a chave, validate da don e da dante igual), worktree, dois repositórios",
-      "estado": "plano_aprovado"
+      "estado": "feita",
+      "decisao_final": "2026-11-29, autor (pop-ups, depois de ler chave a chave): a contagem de 29/11 tinha falha. Sobem à base a fama (11 chaves de topo + anomaly_reaction.renome_threshold) e 8 de 14 chaves do patrono (design, dials, asked_blessings, unasked_offer, living_world, no_patron, silence_warning_turns, closing); state (loc_mundo_seis_faces), knows_dragon_god, knows (mana) e gift (a Dádiva) ficam no MT; a herança fica no MT (subir qualquer chave liga a máquina no Naruto, rules.heritage_rules, com mana, feitiço e 'mago comum'); a trava de camada (test_project) passa a olhar a folha",
+      "feito": "leva 221 (MT fundido igual chave a chave em social e origins; Naruto social igual e o patrono com as 8 genéricas; validate da don e da dante idêntico)"
     },
     {
       "id": "P-06",
@@ -3499,7 +3501,9 @@
       "porque": "subir os blocos como estão vazaria a física do MT (mana, feitiço) para o Naruto",
       "medida": "29/11: fama 49/56 chaves idênticas (7 diferem, 3 citam o MT: global_exception, anomaly_reaction.source/reactors); patrono 12/14 subchaves limpas (gift com 22 das 24 menções ao MT, knows); herança (origins.origins.heritage, 15 KB) 12/22 limpas, 10 citam mana/feitiço/Touki/Dragão",
       "decisao": "2026-11-29, autor: plano aprovado para uma leva estrutural, implementada quando o autor pedir: sobem à base só as chaves limpas (fama 49, patrono 12, herança 12), nada reescrito; o MT fica com as dele, o Naruto com as próprias e liga o patrono (Opção A, Deus Exterior; Opção B, camada Ōtsutsuki); prova da leva A (MT fundido igual chave a chave, validate da don e da dante igual), worktree, dois repositórios",
-      "estado": "plano_aprovado"
+      "estado": "feita",
+      "decisao_final": "2026-11-29, autor (pop-ups, depois de ler chave a chave): a contagem de 29/11 tinha falha. Sobem à base a fama (11 chaves de topo + anomaly_reaction.renome_threshold) e 8 de 14 chaves do patrono (design, dials, asked_blessings, unasked_offer, living_world, no_patron, silence_warning_turns, closing); state (loc_mundo_seis_faces), knows_dragon_god, knows (mana) e gift (a Dádiva) ficam no MT; a herança fica no MT (subir qualquer chave liga a máquina no Naruto, rules.heritage_rules, com mana, feitiço e 'mago comum'); a trava de camada (test_project) passa a olhar a folha",
+      "feito": "leva 221 (MT fundido igual chave a chave em social e origins; Naruto social igual e o patrono com as 8 genéricas; validate da don e da dante idêntico)"
     },
     {
       "id": "P-07",

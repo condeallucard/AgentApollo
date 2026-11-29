@@ -396,12 +396,30 @@ class BaseLayerTest(SandboxCase):
         self.assertIn("coins", u.rules("economy"))  # o que é do MT continua no MT
 
     def test_each_block_lives_in_one_layer(self):
-        """Cada regra vive num arquivo só: a mesma chave de topo na base e no MT seria cópia que diverge."""
+        """Cada regra vive num arquivo só: a mesma folha na base e no MT seria cópia que diverge. O bloco pode morar nas
+        duas camadas por subchave (decisão do autor de 2026-11-29, P-05/P-06: a base tem as limpas, o MT as dele)."""
+        def overlap(a: dict, b: dict, at: str = "") -> set:
+            return {x for k in set(a) & set(b) for x in (overlap(a[k], b[k], f"{at}{k}.")
+                    if isinstance(a[k], dict) and isinstance(b[k], dict) else {at + k})}
+
         base = REPO / "universes" / "_base" / "rules"
         for p in base.glob("*.json"):
             mt = REPO / "universes" / "mushoku_tensei" / "rules" / p.name
-            both = (set(json.loads(p.read_text(encoding="utf-8"))) & set(json.loads(mt.read_text(encoding="utf-8")))) - {"source"}
+            both = overlap(json.loads(p.read_text(encoding="utf-8")), json.loads(mt.read_text(encoding="utf-8"))) - {"source"}
             self.assertEqual(both, set(), p.name)
+
+    def test_clean_fame_and_patron_keys_live_in_the_base(self):
+        """P-05/P-06 (2026-11-29): a fama e as 8 chaves limpas do patrono sobem à base; o Naruto as lê e não lê o que é do MT
+        (a Dádiva, o saber pela mana, o Deus Dragão, o lugar do patrono)."""
+        from engine.universe import Universe
+        base = json.loads((REPO / "universes" / "_base" / "rules" / "origins.json").read_text(encoding="utf-8"))
+        self.assertIn("closing", base["patron"])
+        naruto, mt = (Universe(u).rules("origins")["patron"] for u in ("naruto", "mushoku_tensei"))
+        self.assertTrue({"design", "dials", "asked_blessings", "closing"} <= set(naruto))
+        self.assertFalse({"gift", "knows", "knows_dragon_god", "state"} & set(naruto))
+        self.assertTrue({"gift", "knows", "closing"} <= set(mt))
+        self.assertIn("metrics", json.loads((REPO / "universes" / "_base" / "rules" / "social.json").read_text(encoding="utf-8"))["fame"])
+        self.assertEqual(Universe("naruto").rules("social")["fame"]["anomaly_reaction"]["renome_threshold"], 60)
 
     def test_universe_wins_by_key_and_extends_sits_between(self):
         from engine.universe import Universe

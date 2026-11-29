@@ -467,62 +467,6 @@
   "patron": {
     "source": "SM XI-3, XI-1, §4-B item 4",
     "what": "O Deus Exterior: entidade de fora do cosmos que reencarna o PC e concede as bênçãos iniciais, se o jogador escolher ter patrono (dial de origem). O PC é o único portal dele para dentro do mundo.",
-    "design": {
-      "when": "na criação, JUNTO com a alma e o poder do personagem, no mesmo passo — nunca depois, nunca como módulo separado",
-      "who": "o JOGADOR propõe (descrição solta, inspiração em obra/mitologia, conceito abstrato); o GM incorpora ajustando só a consistência de mundo",
-      "fields": [
-        "name",
-        "domain",
-        "personality",
-        "why_this_soul",
-        "presence",
-        "counterpart",
-        "intervention"
-      ],
-      "personality_governs_dials": true,
-      "inspired_by_existing_figure": "o GM pesquisa a figura-fonte e respeita o cânone da inspiração (mesma disciplina da Herança, XI-5)"
-    },
-    "dials": {
-      "presence": {
-        "distante": "só em marcos e quase-morte; o resto é fé",
-        "ativo": "sonhos e voz em momentos relevantes; comentário ocasional não solicitado",
-        "presente": "conversável quando invocado, dentro da paciência e personalidade dele; opina, provoca, aconselha",
-        "binding": true
-      },
-      "visibility": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "rule": "o patrono só o PC vê e ouve, em qualquer presença: evento em que ele age (actors) com outra testemunha é PATRON_HIDDEN. Mostrá-lo a alguém é marco e parte do segredo do Reencarnado, só a pedido do jogador: config.patron.revealed_to = [{id, marco: \"<medio|maior|supremo>:<o que aconteceu>\"}] (PATRON_REVEAL)"},
-      "presence_form": {
-        "source": "rpg_adaptation: o SM XI-3 dá o quanto o patrono aparece (dial 1) e permite aparição material (dial 3), mas não a forma de cada nível; régua de mesa pedida pelo jogador (achado klein_caelwyn T000081/T000089: o patrono 'presente' virou voz dentro da cabeça, que é a forma do 'ativo')",
-        "distante": "fora de cena: só marco e quase-morte o trazem; no resto, sinal mudo (um reflexo, um cheiro, uma moeda que cai do lado certo)",
-        "ativo": "voz e sonho, sem corpo em cena: fala de dentro, comenta sem ser chamado nos momentos relevantes",
-        "presente": "com corpo e lugar na cena (sentado, encostado, de pé num canto), visível só ao PC (patron.visibility), quase sempre fazendo uma coisa pequena e muda, do jeito dele; fala por gatilho, não por turno: o momento toca o domínio, a agenda ou a personalidade dele, o PC fala com ele (também em pensamento; responde de onde está) ou há algo sério em jogo (perigo, decisão grande, marco, bênção pedida ou grande). Fora disso fica calado, e calado ainda é presente. Nunca fecha a cena com tirada: o fecho é do mundo ou da decisão do PC (patron.closing). O sinal de intervenção (um som que some) acompanha a aparição, não a substitui; nunca só voz dentro da cabeça, que é o 'ativo'"
-      },
-      "counterpart": {
-        "graca_livre": "dá porque quer (pai, torcedor, devedor); sem fatura — escolha legítima",
-        "investidor": "bênçãos grandes vêm com a agenda dele, negociada EM CENA na hora do pedido, nunca retroativa",
-        "lock": "contrapartida NUNCA vira side quest obrigatória nem prende o ritmo: direção, informação, pedido que cabe no caminho já escolhido, ou custo pago pelo próprio patrono"
-      },
-      "intervention": {
-        "rule": "intervenção direta de poder é difícil e raríssima para um deus de fora; aparição material em cenas que encaixem é permitida e calibrada por personalidade × força × conexão",
-        "examples": {
-          "pai_forte_proximo": "aparece no casamento, segura o ombro no luto — presença SEM resolver os problemas",
-          "distante_fraco": "um reflexo, um cheiro, uma moeda que cai do lado certo"
-        },
-        "great_miracle": "raríssimo: a morte verdadeira do PC ou o clímax da campanha; o investidor paga (silêncio de meses, enfraquecimento, atenção indesejada), o de graça livre não"
-      }
-    },
-    "asked_blessings": {
-      "small": "informação, empurrão de sorte, objeto menor, apresentação — concedidas com naturalidade, na personalidade dele",
-      "large": "poder novo, artefato, salvamento, segredo do cosmos — conceder, negociar ou 'ainda não' com razão verdadeira (nunca 'não' arbitrário), conforme contrapartida e intervenção",
-      "artifacts": "podem carregar fragmento/espírito do patrono (voz, vontade, opinião), a critério do perfil",
-      "every_request_is_a_bond_scene": true,
-      "large_paths": "além do pedido em cena: no marco de arco e em sonho, ele oferece melhora de poder (técnica, atributo coerente, artefato) no rank do que o PC fez (rules/rewards.json); 'ainda não' só com razão verdadeira dita a ele"
-    },
-    "unasked_offer": {
-      "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129–T000130): o SM XI-3 diz o que o patrono pode dar, não com que frequência oferece sem ser pedido; o patrono de graça jogado no mínimo virou só comentário. Livre com mínimo e uma válvula (decisão do autor de 2026-10-19; sem teto, porque a passageira não vira estoque); 'how' e o nome na prosa: leva 45 (2026-10-27; a bênção listada como gatilho de fala fazia do mínimo uma fala a cada 9 turnos)",
-      "counterparts": ["graca_livre"],
-      "rule": "ele oferece sem pedido quando quiser, na personalidade dele, uma bênção pequena passageira: do tipo de asked_blessings.small, dura no máximo a cena ou o dia, não vira item, carga nem bônus guardado e não acumula. Grave como evento com 'blessing': {'size': 'pequena'|'grande', 'what': …} e o patrono em 'actors'. Mínimo: passados silence_warning_turns[presence] turnos sem bênção (PATRON_STINGY no validate), a próxima cena em que ele aparece, agindo ou só presente, traz uma, ou o apply recusa; se nenhuma cabe sem forçar, adia-se UMA vez com motivo (turno: blessing_deferred), sem zerar a contagem, e na aparição seguinte a recusa não tem válvula; aparecer é estar na prosa: mentions, evento, decisão em cena ou o nome dele no texto",
-      "how": "a pequena sem pedido não é gatilho de fala: entra pelo ato, na hora em que serve e no meio da cena (sorte e percepção vêm mudas, e o PC percebe; informação, numa fala curta, só o que ela é), nunca no fecho (patron.closing)"
-    },
     "knows": {
       "source": "rpg_adaptation, decisão do autor (achado klein_caelwyn T000129): régua do que um deus de fora sabe",
       "sees": "tudo o que tem mana dentro da atenção dele (onde o PC está e o que ele olhou), na hora, como os Seis Olhos: nada aparece depois",
@@ -653,23 +597,8 @@
         }
       }
     },
-    "living_world": "O patrono é NPC do mundo vivo: tem opinião, orgulho e medo; presença conta na rotação de elenco; patrono ativo/presente mudo por arcos é violação (SM §38, M4)",
     "knows_dragon_god": false,
-    "no_patron": "Sem patrono, o poder vem só da origem e do treino — sem NPC guiando de fora",
-    "state": "campaign.json#config.patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention}; entidade em entities/characters/<id>.json (kind npc, sem location física: 'loc_mundo_seis_faces'); vínculo em relationships/; aparições contam em agent_state/<id>.json#last_appearance_turn",
-    "silence_warning_turns": {
-      "ativo": 15,
-      "presente": 8,
-      "source": "rpg_interpretation: o SM proíbe patrono ativo/presente mudo 'por arcos' (XI-3, M4); o engine avisa depois de N turnos de cena sem aparição"
-    },
-    "closing": {
-      "source": "rpg_adaptation, decisão do autor (2026-10-27, leva 45): 'ou o patrono fica longe demais, ou perto demais'. O dial juntava estar em cena e falar em cena; medido nos últimos 40 turnos, o patrono nos 2–3 últimos parágrafos em 25 de 28 turnos de jogo da klein (e o NPC que mais decide, 25 de 78) e 7 de 29 da dante. Régua: os companheiros de Baldur's Gate 3, sempre junto e comentando só o que toca os valores ou o assunto deles",
-      "presences": ["ativo", "presente"],
-      "window": 5,
-      "limit": 3,
-      "paragraphs": 2,
-      "rule": "PATRON_CLOSING (auditoria da narração, no turn add e no engine narration): o nome do patrono no fecho em 'limit' dos 'window' turnos de jogo até este. O fecho é o último parágrafo de prosa; o anterior entra (até 'paragraphs') só quando o último é fala sem sujeito, a dele. Calado antes da linha do mundo não fecha (achado dante T000138–T000139). Aviso, não recusa"
-    }
+    "state": "campaign.json#config.patron = {id, name, domain, personality, why_this_soul, presence, counterpart, intervention}; entidade em entities/characters/<id>.json (kind npc, sem location física: 'loc_mundo_seis_faces'); vínculo em relationships/; aparições contam em agent_state/<id>.json#last_appearance_turn"
   },
   "existing_character_paths": {
     "source": "SM XI-5-A",
