@@ -136,6 +136,26 @@ class NarutoTableTest(SandboxCase):
         self.assertEqual(validate_campaign(self.c).errors, [])
 
 
+    def test_a_cast_turn_applies(self):
+        """A sandbox achou quatro acessos do engine a máquinas que só o MT tem (herança, dádiva do patrono, poderes de fora) e a
+        mensagem da linha 💧 dizendo mana: o turno de jutsu numa mesa do Naruto aplica, e a linha é do chakra."""
+        from engine.apply import ValidationFailed, apply_turn
+        tid = self.propose(self.c, player_input="Shin solta o Gōkakyū no tronco",
+                           scene={"location": None, "time_label": "manhã", "present": ["pc_shin"], "situation": "campo"},
+                           mentions=["pc_shin"], menu={"options": ["a", "b", "c"], "free": "4. Outra ação (descreva)"})
+        rec = magic.cast_on_turn(self.c, tid, "pc_shin", "katon", "C", forma="Gōkakyū no Jutsu", nome="Katon: Gōkakyū no Jutsu!")
+        turn = self.c.load_copy(f"turns/{tid}.json")
+        turn["narrative"] = f"Tigre, Serpente, Carneiro.\n\n{rec['line']}\n\n— Katon: Gōkakyū no Jutsu! — e o fogo engole o tronco."
+        self.c.write_now(f"turns/{tid}.json", turn)
+        with self.assertRaises(ValidationFailed) as ctx:
+            apply_turn(Campaign.open("sonda"), tid)
+        self.assertIn("💧 chakra 120 → 102", " ".join(e["message"] for e in ctx.exception.report.errors))
+        turn["narrative"] += "\n\n💧 chakra 120 → 102"
+        self.c.write_now(f"turns/{tid}.json", turn)
+        apply_turn(Campaign.open("sonda"), tid)
+        self.assertEqual(Campaign.open("sonda").character("pc_shin")["stats"]["mana"]["current"], 102)
+
+
 class WorldsDoNotCrossTest(unittest.TestCase):
     def test_mt_pointer_resolves_in_the_mt(self):
         """O ponteiro de uma recusa do MT (rules/checks.json#forms) achava o bloco parcial do Naruto: o mundo lia o outro."""

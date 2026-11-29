@@ -91,7 +91,9 @@ def signature_line(c: Campaign, p: dict) -> str | None:
     sig = p.get("assinatura")
     if not isinstance(sig, dict):
         return None
-    spec = c.universe.rules("origins")["origins"]["heritage"]["signature"]
+    spec = R.heritage_rules(c.universe).get("signature")
+    if not spec:
+        return None
     keys = spec["fields"] + [k for k in spec.get("optional_fields") or [] if sig.get(k)]  # o gesto e as batidas, quando a mesa os gravou
     label = spec.get("labels") or {}
     return f"🎨 {p.get('name')}: " + " · ".join((f"{label[k]}: " if k in label else "") + str(sig.get(k)) for k in keys)
@@ -218,7 +220,9 @@ def plan_cast(c: Campaign, caster: str, discipline: str, spell_rank: str, *, ove
                                            f"(rules/combat.json#conditions; SM XI-5)")
     stage = {}
     if release is not None:
-        her = u.rules("origins")["origins"]["heritage"]
+        her = R.heritage_rules(u)
+        if not her:
+            raise EngineError("HERITAGE_ABSENT", "este universo não tem a herança de outra obra (rules/origins.json#origins.heritage)")
         if release not in RELEASES:
             raise EngineError("BAD_RELEASE", f"estágio de liberação válido: {', '.join(RELEASES)} (SM XI-5)")
         chosen = _release_power(ch, caster, discipline, power)

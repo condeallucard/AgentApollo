@@ -78,7 +78,7 @@ def _voice_reach(c: Campaign, turn: dict, rep: Report, i: int, scopes: list[str]
     """O alcance mínimo pelo tamanho do marco ou pelo Festival do turno, quando a mesa o declara em config.world_voice.reach
     (achado don_asura T000285: o anúncio do Festival saiu só no quarto; a TR0001 manda o mundo inteiro)."""
     want = (((c.meta.get("config") or {}).get("world_voice") or {}).get("reach") or {})
-    spec = c.universe.rules("combat")["outside_powers"]["world_voice"].get("reach") or {}
+    spec = ((c.universe.rules("combat").get("outside_powers") or {}).get("world_voice") or {}).get("reach") or {}
     levels = spec.get("levels") or []
     if not want or not levels:
         return

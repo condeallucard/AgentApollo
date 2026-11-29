@@ -581,7 +581,7 @@ def _sage_voice(c: Campaign, turn: dict, rep: Report) -> None:
     if not cues or not pid or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) \
             or {"nudez", "sexual"} & set(turn.get("content_flags") or []):
         return
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    voice = (c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}
     prose = "\n".join(s for s in (turn.get("narrative") or "").splitlines() if not re.match(r"\s*\d\.\s", s))
     st = R.gift_stage(c.universe, R.patron_gift(c.character(c.meta.get("player_character") or ""), (c.meta.get("config") or {}).get("patron")))
     by_name = not (st and st[1].get("rotulo"))  # «O Grande Sábio permanece calado» contava como fala (Codex, leva 170)
@@ -616,7 +616,7 @@ def _sage_analysis(c: Campaign, turn: dict, rep: Report) -> None:
             or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.", "world.", "time.")) \
             or {"nudez", "sexual"} & set(turn.get("content_flags") or []):
         return
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    voice = (c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}
     prose = "\n".join(s for s in (turn.get("narrative") or "").splitlines() if not re.match(r"\s*\d\.\s", s))
     lines = [s.strip() for s in prose.splitlines() if s.strip().startswith("🧠") or any(s.strip().startswith(lb) for lb in voice.get("labels") or [])]
     if (why := analysis_due(c, turn)) and not lines and not str(turn.get("sage_quiet") or "").strip():
@@ -632,7 +632,7 @@ def _sage_words(c: Campaign, turn: dict, rep: Report) -> None:
     """A dádiva viva fala do mundo, nunca da mesa (SAGE_META), e o menu não pede a ela o que ela já faz sozinha (SAGE_MENU)
     (origins.json#patron.gift.voice; decisão do autor 2026-11-11, don_asura T000011–T000017)."""
     pid = _patron_id(c)
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    voice = (c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}
     if not pid or not ((c.meta.get("config") or {}).get("patron") or {}).get("gift") or not voice.get("never_words") \
             or ((turn.get("intent") or {}).get("type") or "").startswith(("meta.", "creation.")):  # a mesa fala de ficha
         return
@@ -1105,7 +1105,8 @@ def check_consequence_lines(c: Campaign, turn: dict, rep: Report, originals: dic
     pc = c.meta.get("player_character")
     casts = [x for x in turn.get("casts") or [] if x.get("caster") == pc and (x.get("cost") or 0) > 0]
     if casts and not _has_line(text, "💧"):
-        rep.error("CONSEQUENCE_LINE", f"feitiço com custo e a narração sem a linha da mana: ponha «💧 mana {casts[0].get('mana_before')} → "
+        res = c.universe.resource["label"]
+        rep.error("CONSEQUENCE_LINE", f"feitiço com custo e a narração sem a linha da {res}: ponha «💧 {res} {casts[0].get('mana_before')} → "
                                       f"{int(casts[0].get('mana_before') or 0) - sum(int(x.get('cost') or 0) for x in casts)}» no ponto da prosa em que ele sai (policies/narration.md §6.3)")
 
 

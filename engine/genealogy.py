@@ -22,7 +22,7 @@ def _by_id(doc, key: str) -> dict[str, dict]:
 def cost(u, ch: dict | None) -> int:
     """Mana que o nome gasta: cost_factor × o custo do feitiço do maior rank do nomeado (ranks.json#mana_cost)."""
     table = u.rules("ranks")["mana_cost"]
-    factor = int((u.rules("combat")["outside_powers"].get("names") or {}).get("cost_factor", 5))
+    factor = int(((u.rules("combat").get("outside_powers") or {}).get("names") or {}).get("cost_factor", 5))
     return factor * int(table.get(top_rank(u, ch) or u.ranks[0]) or 0)
 
 

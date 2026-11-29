@@ -221,6 +221,12 @@ def trait_mechanics(u: Universe, trait: dict) -> dict:
     return {**base, **(trait.get("mechanics") or {})}
 
 
+def heritage_rules(u: Universe) -> dict:
+    """A herança de outra obra (SM XI-5; rules/origins.json#origins.heritage), ou {} no universo que não a declara: o
+    engine roda dois mundos e a máquina só existe onde o universo a tem (Demiurgus T-034)."""
+    return (u.rules("origins").get("origins") or {}).get("heritage") or {}
+
+
 def depletion_band(u: Universe, ch: dict, current: int | None = None) -> dict | None:
     """A faixa de esgotamento do recurso (Demiurgus T-044; rules/magic.json#depletion_bands do universo: lista com
     ``below`` decrescente e ``zero``). Sem a chave no universo, None: o MT não tem faixa."""
@@ -358,7 +364,7 @@ def gift_name_stale(u: Universe, name: str | None, gift: dict | None, before: di
 def gift_stage(u: Universe, gift: dict | None) -> tuple[str, dict] | None:
     """O estágio de atuação da dádiva: o name do traço ou um alias, a chave do stage ou um dos names dele
     (rules/origins.json#patron.gift.acting)."""
-    stages = (u.rules("origins")["patron"]["gift"].get("acting") or {}).get("stages") or {}
+    stages = ((u.rules("origins").get("patron") or {}).get("gift", {}).get("acting") or {}).get("stages") or {}
     mine = {(gift or {}).get("name"), *((gift or {}).get("aliases") or [])}
     name = next((k for k, s in stages.items() if mine & {k, *(s.get("names") or [])}), None)
     return (name, stages[name]) if name else None
@@ -388,7 +394,7 @@ def gift_ruler(u: Universe, patron: dict | None, ch: dict | None) -> str | None:
         return None
     anchored = [p.get("name") for p in (ch.get("abilities") or {}).get("heritage") or [] if p.get("anchor") == t["id"]]
     limits = trait_mechanics(u, t).get("gift_limits") or {}
-    gift = u.rules("origins")["patron"]["gift"]
+    gift = (u.rules("origins").get("patron") or {}).get("gift", {})
     voice = gift.get("voice") or {}
     st, address = gift_stage(u, t), gift_address(u, ch, t)
     return (f"{t.get('name')} (o patrono é este poder do PC): {t.get('effect')}"

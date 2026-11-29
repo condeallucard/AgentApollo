@@ -141,7 +141,9 @@ def _check_training(c: Campaign, rep: Report, rel: str, turn: dict, before: dict
 def _check_release_unlock(c: Campaign, rep: Report, rel: str, before: dict, after: dict, reasons: list[str]) -> None:
     from .magic import RELEASES
 
-    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    stages = R.heritage_rules(c.universe).get("release_stages")
+    if not stages:
+        return
     old = {p.get("name"): p.get("stage") for p in (before.get("abilities") or {}).get("heritage", []) or [] if isinstance(p, dict)}
     tiers = {r.split(":")[1] for r in reasons if r.startswith("marco:") and r.count(":") >= 2 and r.split(":", 2)[2]}
     gift = (R.patron_gift(after, (c.meta.get("config") or {}).get("patron")) or {}).get("id")
@@ -279,7 +281,9 @@ def _check_absorption(c: Campaign, turn: dict, rep: Report) -> None:
 
 def _check_heritage_release(c: Campaign, turn: dict, rep: Report, originals: dict) -> None:
     """Liberação total cobra o esgotamento no mesmo turno; liberação vista vira fama de anomalia (SM XI-5)."""
-    stages = c.universe.rules("origins")["origins"]["heritage"]["release_stages"]
+    stages = R.heritage_rules(c.universe).get("release_stages")
+    if not stages:
+        return
     witnessed = any(set(e.get("witnesses") or []) - set(e.get("actors") or []) for e in turn.get("events", []) or [])
     for i, rec in enumerate(turn.get("casts", []) or []):
         stage = stages.get(rec.get("release") or "", {})

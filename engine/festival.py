@@ -23,7 +23,7 @@ RULE = "rules/combat.json#outside_powers.festival"
 
 
 def rule(u) -> dict:
-    return u.rules("combat")["outside_powers"].get("festival") or {}
+    return (u.rules("combat").get("outside_powers") or {}).get("festival") or {}
 
 
 def sleep_of(ch: dict | None) -> dict | None:
@@ -34,7 +34,9 @@ def sleep_of(ch: dict | None) -> dict | None:
 
 def soul_weight(u, ch: dict | None) -> int:
     """Pessoa comum 1, cada rank acima ×per_rank (o maior rank da ficha; rules/combat.json#outside_powers.souls)."""
-    w =u.rules("combat")["outside_powers"]["souls"]["weight"]
+    w = ((u.rules("combat").get("outside_powers") or {}).get("souls") or {}).get("weight") or {}
+    if not w:  # o universo sem o Festival (Demiurgus T-034): ninguém pesa
+        return 0
     top = top_rank(u, ch)
     return int(w["base"]) * int(w["per_rank"]) ** (u.rank_index(top) if top else 0)
 
@@ -46,7 +48,7 @@ def door_line(u, ch: dict | None) -> str | None:
         return None
     if not any(not evolved(u, t, ev, ch) for t, ev in evolutions(u, ch, "festival")):
         return None
-    w = u.rules("combat")["outside_powers"]["souls"]["weight"]
+    w = ((u.rules("combat").get("outside_powers") or {}).get("souls") or {}).get("weight") or {}
     return (f"🌾 Festival de {(ch.get('profile') or {}).get('name') or ch.get('id')}: {int((ch.get('stats') or {}).get('souls') or 0)}/"
             f"{int(rule(u).get('souls', 10000))} almas (só gente: pessoa comum {w['base']}, cada rank ×{w['per_rank']}; monstro e "
             f"fauna 0) ou um marco {' ou '.join(rule(u).get('milestones') or [])} no turno. Caça de monstro não abre a porta: "

@@ -148,7 +148,7 @@ def _config_and_origin(c: Campaign, rep: Report, chars: dict, revision: int) -> 
         powers = (pc.get("abilities") or {}).get("heritage") or []
         if not powers:
             rep.error("HERITAGE_SCHEMA", "Herança ativa exige abilities.heritage com os poderes mapeados (SM XI-5)", c.character_path(pc["id"]))
-        sig = u.rules("origins")["origins"]["heritage"]["signature"]
+        sig = R.heritage_rules(u).get("signature") or {}
         for p in powers:
             opt = sig.get("optional_fields") or []  # o gesto (recado nº 34): a ficha sem ele não reprova
             if "assinatura" in p and not (isinstance(p["assinatura"], dict) and set(sig["fields"]) <= set(p["assinatura"]) <= set(sig["fields"] + opt)

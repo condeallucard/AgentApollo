@@ -18,8 +18,28 @@
   },
   "demography": {
     "source": "rpg_adaptation",
-    "rule": "o mundo shinobi é humano: NPC novo nasce humano",
-    "weights": {}
+    "rule": "o mundo shinobi é humano: NPC novo nasce humano, e a prosa não precisa dizer",
+    "filters": [],
+    "weights": {
+      "loc_continente_shinobi": {
+        "race_humano": 100
+      },
+      "loc_pais_do_fogo": {
+        "race_humano": 100
+      },
+      "loc_pais_do_vento": {
+        "race_humano": 100
+      },
+      "loc_pais_da_agua": {
+        "race_humano": 100
+      },
+      "loc_pais_do_raio": {
+        "race_humano": 100
+      },
+      "loc_pais_da_terra": {
+        "race_humano": 100
+      }
+    }
   },
   "stature": {
     "source": "rpg_adaptation (a régua do engine)",

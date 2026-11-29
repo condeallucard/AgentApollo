@@ -167,7 +167,7 @@ def sage_cues(c, prev: dict | None) -> list[dict]:
         return []
     pid = patron.get("id")
     told = (c.load(f"agent_state/{pid}.json", {}) or {}).get("sage_told") or {}
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    voice = (c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}
     # conhecido = o que ela sabia antes do turno em que a pessoa entrou: o apply desse turno já a grava como testemunha, e o
     # gancho nunca saía (don_asura: 27 NPCs em cena, 0 ganchos; leva 189)
     since = str((prev or {}).get("turn") or "~")
@@ -250,7 +250,7 @@ def analysis_due(c, turn: dict) -> list[str]:
     pc = c.meta.get("player_character") or ""
     if not isinstance(patron, dict) or R.patron_gift(c.character(pc), patron) is None:
         return []
-    an = (c.universe.rules("origins")["patron"]["gift"].get("voice") or {}).get("analysis") or {}
+    an = ((c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}).get("analysis") or {}
     out = [f"teste de {r.get('skill') or r.get('attribute')} do dono ({r.get('id')})" for r in turn.get("rolls") or []
            if isinstance(r, dict) and r.get("actor") == pc
            and (r.get("skill") in (an.get("skills") or []) or (not r.get("skill") and r.get("attribute") in (an.get("attributes") or [])))]
@@ -261,7 +261,7 @@ def analysis_note(c, actor: str | None = None, skill: str | None = None, attr: s
     """A linha 🧠 do check e do oracle quando o exame é do dono com a dádiva viva (origins.json#patron.gift.voice.analysis)."""
     patron = (c.meta.get("config") or {}).get("patron")
     pc = c.meta.get("player_character") or ""
-    an = (c.universe.rules("origins")["patron"]["gift"].get("voice") or {}).get("analysis") or {}
+    an = ((c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}).get("analysis") or {}
     if not isinstance(patron, dict) or not an.get("line") or R.patron_gift(c.character(pc), patron) is None:
         return None
     if thread or (actor == pc and (skill in (an.get("skills") or []) or (not skill and attr in (an.get("attributes") or [])))):
@@ -272,7 +272,7 @@ def analysis_note(c, actor: str | None = None, skill: str | None = None, attr: s
 def sage_line(c, cues: list[dict]) -> str:
     """A linha 🧠 do turn new a partir dos cues gravados no turno."""
     patron = (c.meta.get("config") or {}).get("patron") or {}
-    voice = c.universe.rules("origins")["patron"]["gift"].get("voice") or {}
+    voice = (c.universe.rules("origins").get("patron") or {}).get("gift", {}).get("voice") or {}
     agenda = {s.get("id"): s.get("description") for s in (c.load("agent_state/world.json", {}) or {}).get("scheduled") or []}
     said = " · ".join(f"{voice['cues'][q['cue']]}" + (f" ({', '.join(str(agenda.get(w) or w) if q['cue'] == 'agenda' else w for w in q['who'])})"
                                                      if q.get("who") and q["cue"] != "luta" else "")

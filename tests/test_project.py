@@ -356,7 +356,7 @@ class EngineWorldWordsTest(unittest.TestCase):
              r"laplace|hitogami|greyrat|raphael|veldora|tensura|bleach|quincy|migurd|superd|deus exterior")
     VOCAB = (r"stats\.mana|\.get\(\"mana\"\)|\[\"mana\"\]|\"mana\":|mana_cost|mana_categories|MANA_|mana_pressure|"
              r"\bmana\.(current|max|control|stock|category)")
-    COMPAT = {"apply.py": 9, "apply_domain.py": 10, "apply_memory.py": 10, "apply_narrative.py": 5, "apply_npc.py": 1,
+    COMPAT = {"apply.py": 9, "apply_domain.py": 10, "apply_memory.py": 10, "apply_narrative.py": 3, "apply_npc.py": 1,
               "apply_sheet.py": 19, "checks.py": 20, "cli.py": 18, "combat.py": 32, "domain.py": 8, "festival.py": 4,
               "genealogy.py": 9, "grimoire.py": 7, "magic.py": 24, "memory.py": 3, "narration.py": 4, "newcamp.py": 1,
               "outside_powers.py": 2, "rules.py": 37, "sm_rules.py": 21, "universe.py": 4, "validate.py": 47, "world.py": 6}
