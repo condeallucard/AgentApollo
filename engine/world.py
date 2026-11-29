@@ -1389,7 +1389,8 @@ def canon_queue_due(c: Campaign, day: int) -> list[str]:
     if regime == "sincronizado" and nxt:
         r = nxt[0]
         out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda com dia e "
-                   f"porquê (scheduled canon_queue: {r['id']}); chega como notícia, nunca como menu ou chamado")
+                   f"porquê (scheduled canon_queue: {r['id']}); chega como notícia, nunca como menu ou chamado; se o estado o tornou "
+                   f"impossível, o agendado vai sem dia, com status cancelled e o porquê na description, e a fila anda")
     if regime == "aberto":
         clocks = {k.get("generator") for f in c.factions().values() for k in f.get("clocks", []) or []}
         miss = [g["name"] for g in gens if g["id"] not in clocks]

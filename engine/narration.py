@@ -177,9 +177,9 @@ def audit_turn(c: Campaign, turn: dict) -> dict:
     dialogue = " ".join(s for s in (ln.strip() for ln in text.splitlines())
                         if s and unicodedata.category(s[0]) != "So" and not re.match(r"\d\.\s", s)
                         and ("—" in s or "\"" in s or "“" in s))
-    et = rules["earth_terms"]
+    et = rules.get("earth_terms") or {}  # só o universo que tem a Terra como origem (o MT) declara
     # termo com maiúscula é nome próprio (Japão), sensível à caixa; contexto fino vai em patterns (regex do universo)
-    earth = [t for t in et["terms"] if re.search(rf"\b{re.escape(t)}\b", dialogue, 0 if t[:1].isupper() else re.I)]
+    earth = [t for t in et.get("terms", []) if re.search(rf"\b{re.escape(t)}\b", dialogue, 0 if t[:1].isupper() else re.I)]
     earth += [m.group(0) for p in et.get("patterns", []) for m in re.finditer(p, dialogue)]
     if dialogue:
         add("NO_EARTH", not earth, f"conceito da Terra em fala: {', '.join(earth)}" if earth else "")

@@ -312,6 +312,35 @@ class WorldInstitutionsTest(UniverseMechanicsCase):
         ws.write_text(json.dumps(data), encoding="utf-8")
         self.assertIn("fila_b", canon_queue_due(self.reopen(), day + 360 * 50)[0])
 
+    def test_impossible_queue_event_has_a_named_exit(self):
+        """Simulação do Demiurgus (29/11, T-002): o tick só lembra o 1º evento fora da agenda, então o evento que o PC
+        tornou impossível travava a fila inteira e a saída não tinha nome; o turn add do agendado sem dia quebrava
+        (KeyError 'day') depois de gravar."""
+        from engine import turns
+        from engine.world import canon_queue_due
+        self.assertIn("cancelled", canon_queue_due(self.c, self.c.today() + 360 * 50)[0])
+        turns.new_turn(self.c, "o PC matou quem fazia o primeiro evento", "world.tick")
+        row = json.dumps({"id": "SCH9", "canon_queue": "fila_a", "status": "cancelled", "description": "x morreu"})
+        res = turns.add_pieces(self.reopen(), [f"op append agent_state/world scheduled '{row}' --by world --reason x"])
+        self.assertNotIn("BAD_INPUT", [e["code"] for e in res["pending"]])
+        ws = self.root / "campaigns" / "teste" / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data.setdefault("scheduled", []).append(json.loads(row))
+        ws.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("fila_b", canon_queue_due(self.reopen(), self.c.today() + 360 * 50)[0])
+
+    def test_universe_without_earth_terms_narrates(self):
+        """Simulação do Demiurgus (29/11): earth_terms é do MT; sem a chave, todo turno com narração quebrava."""
+        from engine import turns
+        path = self.root / "universes" / "mundo_b" / "rules" / "narration.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.pop("earth_terms")
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        clear_cache()
+        turns.new_turn(self.reopen(), "olho a rua", "social.talk")
+        res = turns.add_pieces(self.reopen(), ["set narrative '— Vamos, disse Bruno.'"])
+        self.assertNotIn("BAD_INPUT", [e["code"] for e in res["pending"]])
+
     def test_generators_only_in_the_open_regime(self):
         from engine.world import canon_queue_due
         meta = self.root / "campaigns" / "teste" / "campaign.json"

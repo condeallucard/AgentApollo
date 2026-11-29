@@ -1394,7 +1394,8 @@ def add_pieces(c: Campaign, lines: list) -> dict:
     refs += [f"@k{i}{' @' + k['label'] if k.get('label') else ''} {k.get('holder')} «{words((k.get('item') or {}).get('belief')) or 'retira ' + str(k.get('retract'))}»"
              for i, k in enumerate(turn.get("knowledge_changes") or [])]
     refs += [f"@f{i} «{words(f.get('statement'))}»" for i, f in enumerate(turn.get("facts") or [])]
-    refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value'])} «{words(s['value'].get('description'))}»"
+    refs += [f"{s['value']['id']} → {_when(c.universe.calendar(), c.today(), s['value']) if s['value'].get('day') is not None else s['value'].get('status')} "
+             f"«{words(s['value'].get('description'))}»"
              for s in turn.get("state_changes") or [] if s.get("path") == "scheduled" and isinstance(s.get("value"), dict)]
     return {"turn": tid, "file": str(c.path(rel)), "added": len(origin), "summed": summed, "events": events, "refs": refs, "pending": errors, "warnings": warnings,
             "header": head, "npcs_entering": entering_lines(c, turn), "signatures": signatures,

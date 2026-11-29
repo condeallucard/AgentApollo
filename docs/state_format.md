@@ -203,7 +203,8 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
 // estação, rules/domain.json#suzerain) e "territorio": [{"id", "camada": "jurisdicao|propriedade|concessao", "encargo":
 // {"cargo": "<id>"}}] (concessão sem cargo: TENURE_NO_OFFICE, #tenure). Na facção, "insumos" dá as cinco qualidades
 // (engine org; #organization_qualities); na ficha, "bingo": {rank, recompensa_copper, fonte} (rules/social.json#threat_registry);
-// na agenda, "canon_queue": <id da fila do cânone> e, no relógio de facção, "generator": <id> (config.canon_regime)
+// na agenda, "canon_queue": <id da fila do cânone> (o evento que o estado tornou impossível vai sem dia, "status": "cancelled",
+// o porquê na description, e a fila anda) e, no relógio de facção, "generator": <id> (config.canon_regime)
 
 // world/genealogy.json — a Genealogia da Alma: quem o head nomeou (rules/combat.json#outside_powers.names)
 {"head": "pc_…", "named": [{"id": "npc_…", "name": "<o nome dado>", "by": "pc_…", "event": "E…", "bond": "pleno|ar"}],
