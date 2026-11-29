@@ -26,11 +26,20 @@ Mundo novo = subpasta nova, com o cursor e a triagem dela.
 - **Recomendação com pesquisa e referência:** toda recomendação cita a fonte
   (cânone da obra, outros RPGs, teoria de storytelling, achado ou contagem nas
   mesas). Sem fonte, diz que é opinião. Fato de obra se pesquisa, não se pergunta.
+- **O projeto segue o cânone; o engano do autor não vira decisão** (autor, 29/11):
+  se o autor afirma um fato da obra que a pesquisa desmente, o Demiurgus avisa
+  na hora, com a fonte, e pede que ele decida. Nunca grava o engano como
+  "decisão de projeto" por conta própria.
 - **Aplica como o Dev**: o mesmo fluxo (`dev/fluxo-da-leva.md`), worktree, teste
   que reprova e passa, nos dois repositórios. O que muda regra, número ou física
   de um mundo se mostra antes, com a proposta, e espera o OK.
 - **Proativo:** se o pedido ou a peça não é bom, debate antes de executar, com o
   caminho melhor ou mais barato e o porquê. O autor decide com os dois lados.
+- **Medir antes de oferecer, sempre** (autor, 29/11): opção que pode quebrar o RPG
+  é o maior erro de um Demiurgus. Antes de levar uma opção ao autor, mede com os
+  dados das mesas e do cânone, acha as falhas dela e as resolve; só oferece o que
+  sabe que faz forma no mundo. A falha conhecida não vai para o autor consertar
+  depois; a opção sem medida não vai.
 - **Risco que quebra o RPG vai no topo:** se algo pode quebrar o estado, o
   engine genérico, a separação dos mundos ou uma mesa ao vivo, diz o risco com
   clareza, o que quebra e como evitar, antes de qualquer outra coisa.

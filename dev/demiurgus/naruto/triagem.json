@@ -44,8 +44,8 @@
       "risco": "lá o Mestre pegou pesado e acalmar deu muito trabalho; engine exigindo cascata = cota de drama; reescrever eventos órfãos = Mestre inventando",
       "contra": "no MT matar uma figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
       "condicao": "só no universo Naruto; desligada de padrão na sessão zero; vem com as travas V-19/V-20 (só de ação declarada do PC, sem encadear, custo zero de padrão); o engine NÃO exige cascata; evento que não pode mais acontecer sai da fila sem substituto",
-      "estado": "pendente_autor",
-      "decisao": null,
+      "estado": "decidida",
+      "decisao": "2026-11-29, autor: não construir o regime divergente; simular a fila e, se o buraco acontecer, fechá-lo. Simulado (worktree descartável, sandbox_naruto): (1) o tick só lembra o 1º evento fora da agenda (nxt[0]): evento impossível na frente trava a fila inteira; (2) a saída existe sem nome (scheduled com canon_queue e status 'caiu', sem dia, destrava: a fila andou ao fila_03), mas o lembrete não a diz e o validate aceita qualquer status; (3) o turn add responde ❌ KeyError 'day' e grava mesmo assim; (4) fora da fila: narration.py lê rules['earth_terms'] (só o MT tem): todo turno com narração no Naruto quebra. Fechar os quatro numa leva pequena",
       "testes": {
         "dois_mundos": "NÃO como regra: no MT matar figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
         "pc_parado": "sim (desligada de padrão)",
@@ -363,8 +363,8 @@
       "risco": null,
       "contra": null,
       "condicao": "curva de idade e aceleradores de declínio lidos da ficha e das raças do universo, cobrados pelo engine no tempo longo",
-      "estado": "pendente_autor",
-      "decisao": "2026-11-26, autor: precisa de engine",
+      "estado": "adiada_com_medida",
+      "decisao": "2026-11-26, autor: precisa de engine · 2026-11-29, autor: NÃO construir a curva agora (medido: as campanhas cobrem 21–23 dias de mundo, a curva por década nunca dispararia); os preços por uso seguem (combat.json#body_price.powers.hachimon, magic.json Byakugō/Sōzō Saisei, origins.json#dojutsu); 'encurta a vida' se grava como fato na ficha; a meta do autor é campanha de anos (já teve de 1 ano): volta à mesa quando o tempo andar (P-09)",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
         "dois_mundos": "o MT tem life_phases (progression.json) e a idade; a curva shinobi e os aceleradores são física do Naruto",
@@ -3012,8 +3012,8 @@
       "contra": "—",
       "condicao": "canon com ficha; numerar com o autor",
       "medicao": "—",
-      "estado": "pendente_autor",
-      "decisao": null,
+      "estado": "decidida",
+      "decisao": "2026-11-29, autor: sob demanda: depois da P-03 calibrada, numerar quem entra em cena quando a 1ª mesa Naruto abrir, com o piso do databook (canon get <id> --year), e com o autor nos de topo (Kage, Akatsuki, Sannin)",
       "plano": {
         "leva": "C",
         "arquivos": [
@@ -3022,7 +3022,9 @@
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
       },
-      "recomendacao": "o elenco já está no cânone por grupo (canon/characters/groups.json) e por pessoa e era (databook.json); falta o patamar numérico de cada NPC (o T-14 de lá manda numerar com o autor, item a item). Recomendo numerar só quando uma mesa do Naruto abrir, pelos que entram em cena (o databook ×4 já dá o piso de INT, FOR e VEL), em vez de numerar 150 de uma vez"
+      "recomendacao": "o elenco já está no cânone por grupo (canon/characters/groups.json) e por pessoa e era (databook.json); falta o patamar numérico de cada NPC (o T-14 de lá manda numerar com o autor, item a item). Recomendo numerar só quando uma mesa do Naruto abrir, pelos que entram em cena (o databook ×4 já dá o piso de INT, FOR e VEL), em vez de numerar 150 de uma vez",
+      "medida": "don 42 NPCs com ficha em 297 turnos, dante 54 em 272; databook 152 pessoas, 52 com números ×4",
+      "nota": "correção de 29/11: o engine NÃO cobra o piso do databook (nenhum código lê piso_atributos; o pop-up ao autor disse que sim). Candidata, se o erro aparecer na 1ª mesa: DATABOOK_FLOOR na criação/entrada do NPC canônico"
     },
     {
       "id": "T-117",
@@ -3439,7 +3441,10 @@
         "(c) CHAKRA (energia física + espiritual)"
       ],
       "recomendacao": "(a): o Naruto RPG cortou a resistência porque não tinha PV; com o PV do engine (T-092), o golpe que aguenta e o golpe que bate viram coisas diferentes de novo, e o databook já dá o número (sta) de 150 pessoas",
-      "porque": "decisão de física do mundo: o engine vence (PV), mas qual atributo o sustenta é do autor"
+      "porque": "decisão de física do mundo: o engine vence (PV), mas qual atributo o sustenta é do autor",
+      "decisao": "2026-11-29, autor: (d) PV = FOR + bônus pela categoria da reserva de chakra (com teto para a Bijū), sem atributo novo; o anime vence; criar atributo novo espalha ponto demais (já aconteceu no Naruto RPG)",
+      "medida": "databook: sta de 52 pessoas; FOR sozinha erra 1+ ponto (×4) em 20/52, os monstros de chakra (Naruto 14→20, Gaara 10→20, Sasori, Kimimaro, Kisame); cânone: chakra = energia física (stamina) + espiritual; Lee tem rede de chakra (os Portões ficam nela); CHAKRA aqui é potência, não reserva (attributes.json)",
+      "estado": "decidida"
     },
     {
       "id": "P-03",
@@ -3450,7 +3455,10 @@
       ],
       "hoje": "provisional: ranks.json#spell_damage, attributes.json#derived (PV e CA), checks.json#threat_dc.hp, combat.json#monster_by_rank, progression.json#training_clock.dc 20",
       "recomendacao": "medir antes de fixar (memória medir-antes-e-decidir-sempre): o método do bench_escala do MT numa mesa Naruto curta (o genin, o jōnin, o Kage contra a escada de oponente da 56), e o autor escolhe; até lá, os provisórios marcados não travam a mesa",
-      "porque": "número sem fonte no cânone (GOAL trava 4); as CDs do Naruto vieram dele, o dano e o PV não existiam lá"
+      "porque": "número sem fonte no cânone (GOAL trava 4); as CDs do Naruto vieram dele, o dano e o PV não existiam lá",
+      "medida": "bench (scratchpad, 29/11; método do bench_escala do MT): com os provisórios, o PC canônico perde da ameaça padrão do rank dele no B (Kakashi vence em 7,1 rodadas, cai em 5,4) e no S (19,3 × 8,5); PC acerta 85–95% e é acertado 40% (D–B); o MT mede 60–80% de acerto e 8–11 rodadas no mesmo rank; causa: PV e dano do PC na escala do modificador contra PV de ameaça 90–600 e CA sem domínio",
+      "decisao": "2026-11-29, autor: a régua é ~6 golpes limpos no mesmo rank (≈ 9–10 rodadas a 55%; o Naruto RPG, com 4 degraus, acabava rápido demais); para toda a calibração: defesa simétrica d20 + eixo × 10 + eixo (NSM §57-3), o PC canônico vence a ameaça padrão do rank dele, teto por distância (NSM §32-4); o Demiurgus calibra PV (P-01), dano e defesa e só traz a fórmula quando passar no bench",
+      "estado": "decidida_regua"
     },
     {
       "id": "P-05",
@@ -3461,7 +3469,10 @@
       ],
       "hoje": "rules/social.json#fame do Naruto copiada do bloco do MT; as duas podem divergir",
       "recomendacao": "leva própria do Demiurgus: subir à base a parte genérica de social.json#fame (métricas, ganho, prazo, procura) e deixar no MT só o que é dele (Sete Potências, a reação de Milis), com a prova do inerte; a fusão por chave já permite",
-      "porque": "não muda regra nem número: é dívida de estrutura; fica para quando o autor pedir a leva"
+      "porque": "não muda regra nem número: é dívida de estrutura; fica para quando o autor pedir a leva",
+      "medida": "29/11: fama 49/56 chaves idênticas (7 diferem, 3 citam o MT: global_exception, anomaly_reaction.source/reactors); patrono 12/14 subchaves limpas (gift com 22 das 24 menções ao MT, knows); herança (origins.origins.heritage, 15 KB) 12/22 limpas, 10 citam mana/feitiço/Touki/Dragão",
+      "decisao": "2026-11-29, autor: plano aprovado para uma leva estrutural, implementada quando o autor pedir: sobem à base só as chaves limpas (fama 49, patrono 12, herança 12), nada reescrito; o MT fica com as dele, o Naruto com as próprias e liga o patrono (Opção A, Deus Exterior; Opção B, camada Ōtsutsuki); prova da leva A (MT fundido igual chave a chave, validate da don e da dante igual), worktree, dois repositórios",
+      "estado": "plano_aprovado"
     },
     {
       "id": "P-06",
@@ -3472,7 +3483,10 @@
       ],
       "hoje": "o engine não exige mais origins.patron.gift nem origins.heritage (a sandbox achou); o Naruto tem native_allowed e native_ceiling, mas sem os diais e a dádiva o patrono não roda; a herança (Dial 5 de lá) não existe no Naruto",
       "recomendacao": "a mesma leva da P-05: separar nesses dois blocos o genérico do Sistema Mestre (diais, contrapartida, estágios de liberação, assinatura) do dado do MT (mana, a dádiva viva da don, o Deus Dragão), subir o genérico à base com a prova, e então o Naruto liga a Opção A (Deus Exterior) e a B (camada Ōtsutsuki)",
-      "porque": "subir os blocos como estão vazaria a física do MT (mana, feitiço) para o Naruto"
+      "porque": "subir os blocos como estão vazaria a física do MT (mana, feitiço) para o Naruto",
+      "medida": "29/11: fama 49/56 chaves idênticas (7 diferem, 3 citam o MT: global_exception, anomaly_reaction.source/reactors); patrono 12/14 subchaves limpas (gift com 22 das 24 menções ao MT, knows); herança (origins.origins.heritage, 15 KB) 12/22 limpas, 10 citam mana/feitiço/Touki/Dragão",
+      "decisao": "2026-11-29, autor: plano aprovado para uma leva estrutural, implementada quando o autor pedir: sobem à base só as chaves limpas (fama 49, patrono 12, herança 12), nada reescrito; o MT fica com as dele, o Naruto com as próprias e liga o patrono (Opção A, Deus Exterior; Opção B, camada Ōtsutsuki); prova da leva A (MT fundido igual chave a chave, validate da don e da dante igual), worktree, dois repositórios",
+      "estado": "plano_aprovado"
     },
     {
       "id": "P-07",
@@ -3483,7 +3497,35 @@
         "T-116"
       ],
       "recomendacao": "a recomendação de cada uma está na peça (triagem.json#pecas)",
-      "porque": "GOAL trava 4"
+      "porque": "GOAL trava 4",
+      "decisao": "2026-11-29, autor: T-002 simulado e o buraco da fila confirmado: fechar (fila 'caiu' + as duas quebras achadas na simulação); T-014 não construir a curva (volta quando o tempo andar); T-116 sob demanda depois da P-03",
+      "estado": "decidida"
+    },
+    {
+      "id": "P-08",
+      "tema": "atributo que cresce: recompensa e marco de treino",
+      "pecas": [
+        "T-091",
+        "rewards.json#attribute (base)",
+        "progression.json#milestones"
+      ],
+      "hoje": "0 mudanças em stats.attributes em 569 turnos (don 297, dante 272); 11 recompensas entregues, nenhuma de atributo; rewards.json#attribute trava 'raro e coerente, só corpo/bênção, +1 (S +2), 3 recompensas entre pontos'; train só sobe o rank da arte",
+      "medida": "databook: genin ganha 2–7 pontos físicos por ano na escala 1–20 (Sakura DB1→DB3 +7.3/ano, Lee +4), adulto 0 (Kakashi, Gai, Tsunade); as mesas andam ~13 turnos por dia de mundo (don 21 dias, dante 23)",
+      "decisao": "2026-11-29, autor: (1) a recompensa dá atributo como categoria comum, pelo rank do feito, na BASE (MT e Naruto), tabela por universo; sai a trava 'raro'; (2) o marco de treino dá atributo SÓ no Naruto por agora (engine do universo, se preciso), rápido: nada de relógio de semanas; (3) ver também como o domínio evolui e buscar alternativas melhores no Naruto RPG",
+      "estado": "decidida",
+      "revisao_pendente": "números por rank e ritmo do treino: provisórios até o bench; inverte o pedido antigo de jogador 'equilíbrio, sem virar apelão' (rewards.json#attribute)",
+      "decisao_treino": "2026-11-29, autor: SÓ Naruto (engine do universo): cada dia de treino focado rola o check da arte pela ficha; sucesso = 1 menor (+1 no atributo treinado ou jutsu de rank baixo); sucesso por 10+ ou 20 natural = 1 médio na hora; 3 sucessos somados = 1 médio (domínio sobe um degrau até Proficiente); falha = dia sem ganho; teto pelas faixas do Naruto (attributes.json#scale_bands): treino comum até 15, 16–20 só por médio com fonte (tutor, lugar, gatilho, preço; NSM §34), acima de 20 só marco maior; Kage Bunshin multiplica técnica, não corpo; a CD do teste segue provisória (P-03). Substitui o training_clock de d20 copiado do MT",
+      "medida_treino": "mesas: 21–23 dias por campanha (2 semanas = 1 médio daria 1 por campanha); sem teto, FOR 8 → 18 em 10 dias de treino; com teto, 8 → 15 em ~7 dias e 20 numa campanha de 3 semanas com tutor"
+    },
+    {
+      "id": "P-09",
+      "tema": "o tempo do mundo anda devagar demais",
+      "hoje": "~13 turnos por dia de mundo (don 297 turnos/21 dias; dante 272/23); 3 dias de mundo é turno demais (autor, 29/11)",
+      "estado": "decidida",
+      "recomendacao": "ver decisao",
+      "porque": "o autor quer consertar; medir onde os turnos de um dia vão (cena social, viagem, descanso) antes de propor",
+      "decisao": "2026-11-29, autor: acelerador só pelo JOGADOR, na base (MT e Naruto): (1) toda cena resolvida tem no menu uma opção limpa que move o calendário ≥ 1 dia (NSM 49-5), o engine avisa quando falta; (2) trava TIME_SWALLOWED: turno que anda mais que a duração própria da ação sem as palavras do jogador pedindo o pulo (como o BEAT_SKIPPED) é recusado; (3) fica de fora o que acelera pelo Mestre (NSM 49-2, 49-3 'subir sem anunciar'): é a falha que o autor viu (responder alguém e passar 2h)",
+      "medida": "menus com opção ≥ 1 dia: don 116/225 (52%), dante 60/187 (32%); turnos 'time' (pulos do jogador): don 10,2 de 21 dias, dante 13 de 23; social com 2h+: 28, 25 pedidos pelo jogador, 3 sem palavra de pulo (dante T000218 é a falha real; T000259 e T000266 são turnos compostos); efeito na velocidade só se mede nas próximas sessões"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
