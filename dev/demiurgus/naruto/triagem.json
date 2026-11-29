@@ -3636,7 +3636,11 @@
       "decisao_treino": "2026-11-29, autor: SÓ Naruto (engine do universo): cada dia de treino focado rola o check da arte pela ficha; sucesso = 1 menor (+1 no atributo treinado ou jutsu de rank baixo); sucesso por 10+ ou 20 natural = 1 médio na hora; 3 sucessos somados = 1 médio (domínio sobe um degrau até Proficiente); falha = dia sem ganho; teto pelas faixas do Naruto (attributes.json#scale_bands): treino comum até 15, 16–20 só por médio com fonte (tutor, lugar, gatilho, preço; NSM §34), acima de 20 só marco maior; Kage Bunshin multiplica técnica, não corpo; a CD do teste segue provisória (P-03). Substitui o training_clock de d20 copiado do MT",
       "medida_treino": "mesas: 21–23 dias por campanha (2 semanas = 1 médio daria 1 por campanha); sem teto, FOR 8 → 18 em 10 dias de treino; com teto, 8 → 15 em ~7 dias e 20 numa campanha de 3 semanas com tutor",
       "decisao_numeros": "2026-11-29, autor (pop-up, depois da medida): recompensa +1, +2 no S (a max_points que já existia), na base; saem a trava só corpo/bênção (vira a categoria 'atributo', comum) e o espaçamento de 3; treino do Naruto como decidido, o médio na hora também conta para os 3. Medido: 11 recompensas em 569 turnos, quase todas A e S (todas atributo: dante +9 em 24 dias, don +8; com +1/+2/+3 a dante passaria de 40); treino: genin 8/D 50% de sucesso e 0,2 médio por dia, jōnin 15/B 100% e 0,67",
-      "feito": "leva 220 (rewards.json#attribute e #attribute.category na base, somada ao catálogo pelo engine; progression.json#training_clock.daily e unit_days no Naruto; engine: training_unit, o modo por dia do training_advance, o médio e os tetos no apply, TRAINING_CEILING, train --days)"
+      "feito": "leva 220 (rewards.json#attribute e #attribute.category na base, somada ao catálogo pelo engine; progression.json#training_clock.daily e unit_days no Naruto; engine: training_unit, o modo por dia do training_advance, o médio e os tetos no apply, TRAINING_CEILING, train --days)",
+      "revisao": {
+        "quando": "2026-11-29, revisão do Demiurgus pedida pelo autor",
+        "evidencia": "o treino por dia do Naruto é regra sem erro visto: não há mesa do Naruto, e o '0 atributo em 569 turnos' é das mesas do MT; o Demiurgus devia ter dito isso no pop-up. Fica (decisão do autor, duas vezes em 29/11), engine só ligado pelo dado do Naruto (training_clock.daily), inerte no MT; a CD 20, as 6 h por dia, o médio por margem e os tetos são provisórios até a primeira mesa do Naruto medir"
+      }
     },
     {
       "id": "P-09",
@@ -3650,7 +3654,17 @@
       "medida_antes_de_implementar": "29/11 (leva E): (1) menus com opção de virar o dia: don 57/212 (27%), dante 40/176 (23%), giraud 20/44 (45%): o aviso em todo menu sem ela dispararia em 55–77%; (2) dos 31 turnos sociais de 2h+ nas 3 mesas, 1 é a falha (dante T000218: o recado da Frida 'vá logo e volte' seguido até o fim, 240 min); a skip_request.pattern recusaria 25 legítimos e um léxico largo de duração deixa passar o T000218; turnos por dia: don mediana 13 (máx. 32), dante 5 (34), giraud 9,5 (18)",
       "decisao_revista": "2026-11-29, autor (pop-up, depois da medida): (1) lembrete, não aviso: a partir do 10º turno de jogo no mesmo dia, se o menu anterior não tinha opção de virar o dia, o turn new mostra uma linha 🕰️ pedindo uma (NSM 49-5), na base; medido: 67 turnos na don, 54 na dante, 4 na giraud; (2) a trava TIME_SWALLOWED sai: o recado de NPC vai ao [Design] (dev/achados.md, dante T000218)",
       "decisao_final": "2026-11-29, autor (pop-up, depois de medir de novo): a garantia no ponto de uso, não lembrete. Medido: o engine já tinha o lembrete (o 🚪 do dia longo, long_stay.same_day; pace acelerado_total 8 e a cada 8) e ele saiu 19 vezes na don e 16 na dante com a saída no menu só 2 e 2 (fora de luta e cena íntima, 2/10 e 2/11); o 🕰️ decidido seria a mesma linha outra vez, 51 das 132 vezes em luta ou cena íntima. Feito: no 10º turno de jogo no mesmo dia, fora de luta e cena íntima, o menu leva --day <n> ou --day-skip (MENU_DAY, recusa no apply, pendente no turn add), a linha 🕰️ no turn new, na base (_base/rules/narration.json#menu_day); o 🚪 fica",
-      "feito": "leva 219"
+      "feito": "leva 219; leva 222 (opção de mesa pelo ritmo)",
+      "revisao": {
+        "quando": "2026-11-29, revisão do Demiurgus pedida pelo autor ('muita coisa no engine geral'), consertada com o OK dele",
+        "evidencia": "o erro existe (🚪 2/19 e 2/16), mas ritmo mexe com gosto (teste 4): a leva 219 pôs a recusa em todo universo; a leva 222 a liga só pelo config.pace da sessão zero (menu_day.paces = acelerado_total: a don e a dante, onde o erro foi medido)"
+      },
+      "testes": {
+        "dois_mundos": "sim",
+        "pc_parado": "sim: a opção só existe, ficar é do jogador",
+        "medida": "sim: 🚪 2/19 e 2/16; dispara em ~25% dos menus de dia longo",
+        "gosto": "sim: opção de mesa pelo ritmo (leva 222)"
+      }
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

@@ -470,6 +470,8 @@ def long_day_turn(c: Campaign) -> int:
     from .turns import day_streak
 
     rule = c.universe.rules("narration").get("menu_day") or {}
+    if str((c.meta.get("config") or {}).get("pace") or "") not in (rule.get("paces") or []):
+        return 0  # opção de mesa: liga pelo ritmo da sessão zero (teste 4 do Demiurgus; autor, 2026-11-29)
     n = day_streak(c) + 1 if rule.get("from_turn") else 0
     return n if n >= int(rule.get("from_turn") or 0) > 0 and not (c.load("world/encounter.json", {}) or {}).get("active") else 0
 

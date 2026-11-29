@@ -102,6 +102,7 @@ class MenuDayTest(PaceTest):
     MENU = {"options": ["Ir ao vau", "Falar com Carla", "Dormir até a manhã seguinte"], "free": "4. Outra ação (descreva)"}
 
     def test_long_day_menu_marks_the_day_option(self):
+        self.set_pace("acelerado_total")
         self.day(8)
         self.assertNotIn("🕰️ Dia longo", self.turn_new())
         turns.discard_turn(self.reopen(), "T" + str(len(self.reopen().listdir("turns"))).zfill(6))
@@ -114,7 +115,16 @@ class MenuDayTest(PaceTest):
         self.play(menu=dict(self.MENU, day_skip="a Carla acabou de chegar com a notícia"))
 
     def test_fight_intimacy_and_the_turn_that_ends_the_day_do_not_ask(self):
+        self.set_pace("acelerado_total")
         self.day(9)
         self.play(menu=dict(self.MENU), content_flags=["intimidade"])
         self.play(menu=dict(self.MENU), intent={"type": "combat.round"})
         self.play(menu=dict(self.MENU), time={"advance_minutes": 24 * 60})
+
+    def test_it_is_a_table_option_by_pace(self):
+        """Ritmo mexe com gosto (teste 4 do Demiurgus; autor, 2026-11-29): a mesa fora de menu_day.paces não leva a recusa."""
+        self.set_pace("acelerado")
+        self.day(12)
+        self.assertNotIn("🕰️ Dia longo", self.turn_new())
+        turns.discard_turn(self.reopen(), "T" + str(len(self.reopen().listdir("turns"))).zfill(6))
+        self.play(menu=dict(self.MENU))
