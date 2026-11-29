@@ -17,8 +17,8 @@
   "task_bands": {
     "source": "rpg_interpretation — a CD da tarefa lida como faixa da escala (índice em scale_bands: 0 = gente comum … 6 = além); a mesma ordem da social_dc (SM §35)",
     "casual_if_gap_at_least": 2,
-    "narrate": "o feito casual tem o tamanho de quem age, nunca o da tarefa: não é folga (raspando, limpo, com sobra e escala são do dado rolado, checks.json#margin_bands). Narre pela faixa de quem age e pelas imagens ✨ da ficha, acima delas se são de faixa menor: um ato só, sem esforço visível (SM §6: atributo 25+ narrado com feitos de faixa 18–20 é nerf; decisão do autor de 2026-11-22)",
-    "feat_piece": "turn add feito r<n> \"<o ato, no tamanho da faixa de quem age>\"; a frase vai literal à narração (CASUAL_FEAT_MISSING, CASUAL_FEAT_UNNARRATED)",
+    "narrate": "o feito casual tem o tamanho de quem age e entrega a faixa da distância, a mesma do dado rolado (checks.json#margin_bands.by_gap: 2 faixas acima = com sobra, 3 ou mais = escala). Narre pela faixa de quem age e pelas imagens ✨ da ficha, acima delas se são de faixa menor: um ato só, sem esforço visível, e a sobra dele (SM §6: atributo 25+ narrado com feitos de faixa 18–20 é nerf; decisão do autor de 2026-11-29, que revê a de 2026-11-22: o casual entregava menos que um 19 no dado)",
+    "feat_piece": "turn add feito r<n> \"<o ato no tamanho de quem age, com a sobra da faixa>\"; a frase vai literal à narração (CASUAL_FEAT_MISSING, CASUAL_FEAT_UNNARRATED)",
     "rule": "ator 2+ faixas acima da tarefa = feito casual, sem dado (SM §6: 'teste contra tarefa de faixa inferior = narrativo'); medido em arquivo/playtest:dev/playtest/bench_escala.py P3",
     "social": {"comum": 0, "profissional": 1, "elite_mortal": 2, "santo_mente_treinada": 3, "rei_entidade_menor": 4, "divino": 5},
     "threat": {"F": 0, "E": 0, "D": 1, "C": 2, "B": 2, "A": 3, "S": 4}
@@ -29,7 +29,9 @@
     "images": [2, 3],
     "band_field": "stats.casual_feats_band",
     "band_rule": "cada atributo com imagens grava em stats.casual_feats_band.<ATR> a faixa (category de scale_bands) em que elas foram escritas; atributo efetivo acima dela pede imagens novas e a faixa nova (CASUAL_FEATS_STALE, aviso; decisão do autor de 2026-11-22)",
-    "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa"
+    "rule": "atributo efetivo na faixa from_band de scale_bands ou acima pede 2–3 imagens em stats.casual_feats[ATR]: o que ele faz sem esforço, no piso da faixa",
+    "by_skill": {"CAR": ["persuasao", "intimidacao", "enganacao", "presenca"]},
+    "by_skill_rule": "atributo em by_skill guarda as imagens por perícia: stats.casual_feats.CAR = {\"persuasao\": [2–3], \"intimidacao\": [...], \"enganacao\": [...], \"presenca\": [...]} (presenca = o check sem perícia); a faixa continua uma só em casual_feats_band.<ATR>. O check mostra só as da perícia testada; a lista antiga ainda vale, com aviso (CASUAL_FEATS_BY_SKILL; decisão do autor de 2026-11-29: a mentira saía com a imagem de presença)"
   },
   "speed_by_band": {
     "source": "SM §6 — AGI 21–25 corre mais que cavalo; 26–30 o olho comum não acompanha; 31–40 deixa o som para trás. rpg_interpretation: pessoa comum correndo ≈ 7 m/s. Medido em arquivo/playtest:dev/playtest/bench_escala.py P5 (30× reprovou: não deixa o som para trás; 50× passa)",
@@ -46,6 +48,15 @@
     "source": "SM §6 — Regra do Impacto Cotidiano (política do narrador)",
     "16-17": "elite visível — quem observa nota",
     "18-20": "assombro — a sala reage e comenta",
-    "21+": "a escala de feitos assume; lenda ambulante"
+    "21+": "a escala de feitos assume; lenda ambulante",
+    "CAR": {
+      "source": "decisão do autor de 2026-11-29 (leva do Carisma): o CAR saía com o texto físico; frases sociais por faixa, o que a sala, a rua e a multidão fazem; outro universo troca a chave",
+      "16-17": "presença notada: quem fala com ele baixa a voz para ouvir, e a conversa volta a ele",
+      "18-20": "a sala reage: cabeças se viram quando ele entra, comentam baixo quando passa, quem está sentado se ajeita",
+      "21-25": "a rua reage: gente para no meio do passo, mulheres cochicham e riem, quem atende larga o outro freguês",
+      "26-30": "a praça gira: a multidão abre caminho e fecha atrás dele, a conversa da feira vira ele, quem ele olha perde o fio",
+      "31-40": "a multidão se orienta por ele como girassol: o mercado silencia e recomeça no ritmo dele, e o assunto de quem estava ali é ele",
+      "41+": "fenômeno: a presença muda o humor do lugar inteiro; narrar como milagre social"
+    }
   }
 }

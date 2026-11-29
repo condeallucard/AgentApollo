@@ -92,9 +92,9 @@ efeito novo. Vale no `check` e no `attack` (no golpe, também no dano:
 
 **Sem dado por rank, a distância escolhe o tamanho:** 2 ranks acima =
 **com sobra**, 3+ = **escala**, nunca limpo ou raspando. Atributo 2+ faixas
-acima da tarefa (`attributes.json#task_bands`) é **feito casual**, e não é
-folga: o feito tem o tamanho de quem age, pelas imagens ✨ de
-`stats.casual_feats` (acima delas se são de faixa menor), também no social
+acima da tarefa (`attributes.json#task_bands`) é **feito casual**, na
+mesma régua: 2 faixas = com sobra, 3+ = escala, no tamanho de quem age, pelas
+imagens ✨ de `stats.casual_feats` (da perícia testada), também no social
 sem pedido. Grave-o com `turn add feito r<n> "<o ato>"` e ponha a frase na
 narração (`CASUAL_FEAT_MISSING`, `CASUAL_FEAT_UNNARRATED`; SM §6). CD à mão com atributo 18+:
 `DC_HAND_CASUAL`.

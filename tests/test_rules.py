@@ -365,13 +365,17 @@ class CheckProvenanceTest(SandboxCase):
         c = self.reopen()
         res = checks.run_check(c, "npc_lenda", "CAR", "social:comum")
         self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
-        # escala não é margem (decisão do autor de 2026-11-22): o tamanho é a faixa de quem age, sem degrau da folga
-        self.assertNotIn("band", res["roll"])
+        # o casual vale a faixa da distância (decisão do autor de 2026-11-29, que revê a de 22/11): 3+ faixas = escala
+        self.assertEqual(res["roll"]["band"], "escala")
         self.assertEqual(res["roll"]["casual"], {"gap": 3, "actor_band": "sobre-humano (herói de era)", "task_band": "gente comum"})
-        self.assertNotIn("com sobra", res["line"])
-        self.assertIn("📐 escala, não margem: sobre-humano (herói de era)", res["band"])
+        self.assertIn("· escala", res["line"])
+        self.assertIn("📐 escala (feito casual, 3 faixas acima): muda a CATEGORIA", res["band"])
+        self.assertIn("sobre-humano (herói de era)", res["band"])
         self.assertIn("feito casual", res["provenance"])
         self.assertIn("vendedor baixa o preço", res["casual"])
+        res = checks.run_check(c, "npc_lenda", "CAR", "social:profissional")
+        self.assertEqual(res["roll"]["band"], "com sobra")  # 2 faixas: UMA coisa a mais
+        self.assertIn("📐 com sobra (feito casual, 2 faixas acima): UMA coisa a mais", res["band"])
         res = checks.run_check(c, "npc_lenda", "CAR", "social:elite_mortal", rng=scripted(10))
         self.assertEqual(res["roll"]["kept"], 10)  # 1 faixa acima: o dado decide
 
@@ -655,11 +659,30 @@ class WhoResistsTest(SandboxCase):
         free = self.propose(self.reopen(), **ask)
         res = checks.run_check(self.c, PC, None, "vs:comum", skill="persuasao", turn=free, rng=scripted(10))
         self.assertEqual((res["roll"]["degree"], res["roll"]["dice"]), ("auto_success", []))
-        self.assertIn("📐 escala, não margem", res["band"])
+        self.assertIn("📐 escala (feito casual, 3 faixas acima)", res["band"])
         # T000205/T000208: sem dizer por onde, a escala do CAR foi para o chão e o vento; ela sai em gente
         self.assertIn("por onde: a folga sai pelo que se testou: perícia social e presença mexem em gente", res["band"])
         self.assertIn("✨ feito casual da ficha: fala e a sala inteira escuta", res["casual"])
         self.assertEqual(self.code(PC, None, "vs:elite_mortal", skill="persuasao", turn=free, rng=scripted(10)), "CHECK_UNASKED")  # 1 faixa: rolaria
+
+    def test_casual_feat_images_follow_the_skill(self):
+        """Leva do Carisma (autor, 29/11): a mentira saía com a imagem de presença. Com stats.casual_feats.CAR por perícia
+        (casual_feats.by_skill), o check mostra só as da perícia testada; sem elas, as de presença com o pedido; a lista
+        antiga ainda vale, com o aviso de separar."""
+        self.superhuman("CAR")
+        res = checks.run_check(self.reopen(), PC, None, "social:comum", skill="enganacao")
+        self.assertIn("separe por perícia em stats.casual_feats.CAR", res["casual"])  # a ficha antiga funciona
+        self.assertIn("fala e a sala inteira escuta", res["casual"])
+        by_skill = {"enganacao": ["mente olhando nos olhos e quem ouve já repete a mentira", "o mercador corrige a conta a favor dele"],
+                    "presenca": ["a feira baixa a voz quando ele passa", "quem o olha esquece o que dizia"]}
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.casual_feats.CAR", by_skill)])
+        res = checks.run_check(self.reopen(), PC, None, "social:comum", skill="enganacao")
+        self.assertIn("já repete a mentira", res["casual"])
+        self.assertNotIn("a feira baixa a voz", res["casual"])
+        self.assertNotIn("separe", res["casual"])
+        res = checks.run_check(self.reopen(), PC, None, "social:comum", skill="intimidacao")
+        self.assertIn("a feira baixa a voz", res["casual"])  # sem imagem da perícia: as de presença
+        self.assertIn("sem imagem de intimidacao: grave stats.casual_feats.CAR.intimidacao", res["casual"])
 
     def test_casual_feat_is_the_actor_size_and_goes_to_the_narration(self):
         """Decisão do autor de 2026-11-22 (don_asura T000231: AGI 34 contra a Percepção 10 do Ulf narrada como ladrão bem
@@ -1031,6 +1054,45 @@ class SkillCheckTest(SandboxCase):
         data = memory.recap(self.reopen())
         self.assertEqual(data["pc_ruler"], ruler)
         self.assertIn("📏 Régua do PC", memory.recap_text(data))
+
+    def test_charisma_has_its_own_social_ruler(self):
+        """Leva do Carisma (autor, 29/11): o CAR 34 saía na régua com o texto físico (lenda ambulante), igual à FOR.
+        O CAR lê everyday_impact.CAR (o que a sala, a rua e a multidão fazem); os outros atributos seguem iguais."""
+        from support import character
+
+        ch = character("npc_x", attrs={"CAR": 34, "FOR": 34})
+        ruler = R.scale_ruler(self.u, ch)
+        car = next(line for line in ruler if line.startswith("CAR 34"))
+        self.assertIn("girassol", car)
+        self.assertNotIn("lenda ambulante", car)
+        self.assertIn("lenda ambulante", next(line for line in ruler if line.startswith("FOR 34")))
+        self.assertIn("a sala reage", R.attribute_band(self.u, 19, "CAR")[1])
+        self.assertEqual(R.attribute_band(self.u, 19)[1], "assombro — a sala reage e comenta")  # sem atributo: a régua geral
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.attributes.CAR", 34)])
+        self.assertIn("girassol", checks.run_check(self.reopen(), PC, "CAR", "social:comum")["scale"])
+
+    def test_crowd_reacts_to_high_charisma_in_public(self):
+        """Leva do Carisma (autor, 29/11): CAR efetivo 18+ em lugar público pede, no turn new, a reação da gente em volta,
+        sem ficha (social.json#scene_cast.crowd, anel em_volta); fora de lugar privado (private_to, quarto, aposento)."""
+        from support import character
+
+        hi, lo = character("npc_x", attrs={"CAR": 34}), character("npc_x", attrs={"CAR": 17})
+        self.assertIn("👀 Em volta (CAR 34, lugar público)", R.crowd_line(self.u, hi, {"kind": "mercado"}))
+        self.assertIn("sem NPC novo", R.crowd_line(self.u, hi, None))  # lugar sem ficha: a rua
+        self.assertIsNone(R.crowd_line(self.u, lo, {"kind": "mercado"}))
+        self.assertIsNone(R.crowd_line(self.u, hi, {"kind": "mercado", "private_to": []}))
+        self.assertIsNone(R.crowd_line(self.u, hi, {"kind": "quarto"}))
+
+        def turn_new():
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                cli.main(["turn", "new", str(self.c.root), "--input", "atravesso a feira"])
+            turns_mod.discard_turn(self.reopen(), buf.getvalue().split()[1])  # «📝 T000xxx criado»: o turno em branco sai
+            return buf.getvalue()
+
+        self.assertNotIn("👀 Em volta", turn_new())
+        self.play(state_changes=[op("rules", "set", f"entities/characters/{PC}.json", "stats.attributes.CAR", 34)])
+        self.assertIn("👀 Em volta (CAR 34, lugar público)", turn_new())
 
     def test_ruler_carries_the_players_combat_style(self):
         """Achado klein_caelwyn T000190–T000192: o menu pôs a espada do inimigo na mão do PC que luta de mãos nuas.

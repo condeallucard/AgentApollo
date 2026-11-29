@@ -276,7 +276,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   drop <campo>[n].<chave>          tira uma chave do pedaço (events[0].public); chave fora do formato recusa (SCHEMA)
   drop <campo>                     tira um campo opcional do topo do turno (skip_requested, theme_skip…)
   why r<n> "<fonte>"               a fonte de uma rolagem do turno feita sem --why (o dado fica; marca why_late)
-  feito r<n> "<o ato>"             o feito casual (sucesso sem dado por faixas), no tamanho de quem age; vai literal à narração
+  feito r<n> "<o ato>"             o feito casual (sucesso sem dado por faixas), no tamanho de quem age, com a sobra do 📐; vai literal à narração
   clone <portador> <parte>         a parte cortada vira cópia que dura a luta (clones_on_cut; ficha, encontro e cena)
 o lote soma ao turno, nunca troca: para refazer tudo, turn reset <c> <T> (as rolagens ficam)
 o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Montador de turno)"""
@@ -385,7 +385,7 @@ def piece_parser() -> argparse.ArgumentParser:
     cl.add_argument("part", help="a parte cortada (dedo, mão…): o GM atesta o golpe")
     ft = sub.add_parser("feito", add_help=False)
     ft.add_argument("roll", help="r<n>: o sucesso automático por faixas deste turno")
-    ft.add_argument("text", help="o ato, no tamanho da faixa de quem age (rules/attributes.json#task_bands.narrate)")
+    ft.add_argument("text", help="o ato no tamanho de quem age, com a sobra da faixa do 📐 (rules/attributes.json#task_bands.narrate)")
     w = sub.add_parser("why", add_help=False)
     w.add_argument("roll", help="r<n>: rolagem deste turno sem fonte")
     w.add_argument("source", help="de onde sai a fórmula (cast c1 + tabela, ficha, regra)")
@@ -1213,7 +1213,7 @@ def _why(c: Campaign, turn: dict, a) -> tuple:
 
 def _feat(c: Campaign, turn: dict, a) -> tuple:
     """O feito casual de quem age 2+ faixas acima da tarefa: o ato no tamanho da faixa dele, que a narração traz literal
-    (decisão do autor de 2026-11-22: a escala saía como folga da tarefa, rules/attributes.json#task_bands.narrate)."""
+    e com a faixa da distância, a do 📐 (decisão do autor de 2026-11-29; rules/attributes.json#task_bands.narrate)."""
     roll = next((r for r in turn.get("rolls") or [] if r.get("id") == a.roll), None)
     if roll is None or not roll.get("casual"):
         raise EngineError("BAD_PIECE", f"feito {a.roll}: não é sucesso automático por faixas deste turno (ids: "

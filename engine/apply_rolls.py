@@ -29,8 +29,8 @@ def _check_rolls(c: Campaign, turn: dict, rep: Report) -> None:
                                                      f"{roll.get('id', 'r<n>')} \"<o ato no tamanho de '{band}'>\" e a frase na narração "
                                                      f"(rules/attributes.json#task_bands.narrate)")
                 elif _flat(feat) not in _flat(turn["narrative"]):
-                    rep.error("CASUAL_FEAT_UNNARRATED", f"{where}: o feito não está na narração: \"{roll['feat']}\" (a escala é o "
-                                                        f"ato de quem age, '{band}', nunca a folga da tarefa)")
+                    rep.error("CASUAL_FEAT_UNNARRATED", f"{where}: o feito não está na narração: \"{roll['feat']}\" (o ato de quem "
+                                                        f"age, '{band}', com a sobra de '{roll.get('band') or band}')")
             continue
         dice = roll.get("dice") or []
         if not dice:

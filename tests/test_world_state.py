@@ -366,6 +366,16 @@ class DerivedSheetTest(SandboxCase):
         self.play(state_changes=[op("rules", "set", PCF, "stats.attributes.CAR", 27)])
         self.assertEqual(stale(), 1)  # subiu a 'monstro vivo': as imagens de herói ficam abaixo
 
+        def codes():
+            return [w["code"] for w in validate_campaign(self.reopen()).warnings]
+        self.assertIn("CASUAL_FEATS_BY_SKILL", codes())  # a lista antiga do CAR: separar por perícia (leva do Carisma, 29/11)
+        two = ["a", "b"]
+        self.play(state_changes=[op("rules", "set", PCF, "stats.casual_feats.CAR", {"persuasao": two, "enganacao": two})])
+        self.assertEqual(missing(), 1)  # por perícia, falta intimidacao e presenca
+        self.assertNotIn("CASUAL_FEATS_BY_SKILL", codes())
+        self.play(state_changes=[op("rules", "merge", PCF, "stats.casual_feats.CAR", {"intimidacao": two, "presenca": two})])
+        self.assertEqual((missing(), stale()), (0, 1))  # a faixa gravada é de herói e o CAR é 27: a velha avisa igual
+
     def test_mana_category_matches_the_pool(self):
         res = self.play(state_changes=[op("rules", "set", PCF, "stats.mana.category", "calamidade")])
         self.assertIn("MANA_CATEGORY", [w["code"] for w in res["warnings"]])

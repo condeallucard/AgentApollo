@@ -514,11 +514,22 @@ def _validate_derived(c: Campaign, ch: dict, rep: Report, where: str) -> None:
         lo, hi = cf["images"]
         for attr in stats.get("attributes") or {}:
             value = R.effective_attribute(u, ch, attr)[0]
-            images = (stats.get("casual_feats") or {}).get(attr) or []
-            if R.band_index(u, value) >= int(cf["from_band"]) and not lo <= len(images) <= hi:
+            raw = (stats.get("casual_feats") or {}).get(attr) or []
+            keys = (cf.get("by_skill") or {}).get(attr)
+            high = R.band_index(u, value) >= int(cf["from_band"])
+            by_skill = isinstance(raw, dict)  # por perícia (casual_feats.by_skill): cada uma com as suas
+            images = [i for v in raw.values() for i in v or []] if by_skill else raw
+            short = ([f"{k} {len(raw.get(k) or [])}" for k in keys or raw if not lo <= len(raw.get(k) or []) <= hi] if by_skill
+                     else [] if lo <= len(raw) <= hi else [str(len(raw))])
+            if high and short:
                 rep.warn("CASUAL_FEATS_MISSING", f"{attr} {value} efetivo é '{R.attribute_band(u, value)[0]}': grave {lo}–{hi} imagens de "
-                                                 f"feito casual em stats.casual_feats.{attr} (tem {len(images)}; rules/attributes.json#casual_feats)", where)
-            elif images and R.band_index(u, value) >= int(cf["from_band"]):
+                                                 f"feito casual{' por perícia' if by_skill else ''} em stats.casual_feats.{attr} (tem "
+                                                 f"{', '.join(short)}; rules/attributes.json#casual_feats)", where)
+            elif high and keys and not by_skill:
+                rep.warn("CASUAL_FEATS_BY_SKILL", f"stats.casual_feats.{attr} é uma lista para toda perícia: separe as imagens por perícia "
+                                                  f"({', '.join(keys)}), {lo}–{hi} em cada, para a mentira não sair com a imagem de presença "
+                                                  f"(rules/attributes.json#casual_feats.by_skill_rule)", where)
+            if high and images and not short:
                 names = [b["category"] for b in u.rules("attributes")["scale_bands"]]
                 written = (stats.get("casual_feats_band") or {}).get(attr)
                 if written not in names or names.index(written) < R.band_index(u, value):

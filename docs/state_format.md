@@ -372,11 +372,13 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   `origins.json#traits`, sobrescrito pela ficha) + delta de atributo das
   técnicas — o mesmo valor que `check`/`attack` usam. Atributo efetivo na
   faixa sobre-humana (21+, `attributes.json#casual_feats`) pede 2–3 imagens
-  em `stats.casual_feats` (`{"CAR": ["a sala se cala quando ele entra", …]}`),
-  que o `check` mostra no feito casual (aviso `CASUAL_FEATS_MISSING`), e
+  em `stats.casual_feats` (`{"FOR": ["dobra o ferro com a mão", …]}`); o atributo
+  de `casual_feats.by_skill` as guarda por perícia (`{"CAR": {"persuasao": […],
+  "intimidacao": […], "enganacao": […], "presenca": […]}}`; a lista antiga dá
+  `CASUAL_FEATS_BY_SKILL`). O `check` as mostra no feito casual (aviso `CASUAL_FEATS_MISSING`), e
   `stats.casual_feats_band` (`{"CAR": "sobre-humano (herói de era)"}`), a faixa
   em que foram escritas (aviso `CASUAL_FEATS_STALE` quando o atributo passa dela).
-  A rolagem do feito casual grava `casual` (`gap`, `actor_band`, `task_band`) e,
+  A rolagem do feito casual grava `casual` (`gap`, `actor_band`, `task_band`), `band` (a faixa da distância) e,
   pelo `turn add feito`, `feat`: o ato que a narração traz literal. Disciplinas (inclusive as da Herança) existem em
   `magic.json#disciplines` (`BAD_DISCIPLINE`); Touki ∈ níveis de
   `swordsmanship.json#touki` e exige espada Avançado+ ou traço

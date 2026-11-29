@@ -488,13 +488,13 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if str(dc_spec).split(":")[0] == "death":
         record["death_save"] = True
     label = (u.rules("attributes")["attributes"].get(attr) or {}).get("label", attr)  # CON (Controle): a sigla não é a Constituição
-    if scale == "auto_success" and why == "faixas acima":  # o tamanho é de quem age, não folga da tarefa (task_bands.narrate)
-        mband = None
+    if scale == "auto_success" and why == "faixas acima":  # o tamanho de quem age, e a faixa da distância (task_bands.narrate)
+        mband = R.gap_band(u, gap)  # 2 faixas = com sobra, 3+ = escala, como o dado (decisão do autor de 2026-11-29)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
-                       "degree": "auto_success", "source": "scale",
+                       "degree": "auto_success", "source": "scale", "band": mband["name"],
                        "casual": {"gap": gap, "actor_band": names[R.band_index(u, value)], "task_band": names[tb]}})
         line = (f"🎲 {label}: sem rolagem — {DEGREE_PT['auto_success']} vs CD {dc} · {value} é '{names[R.band_index(u, value)]}' "
-                f"contra tarefa de '{names[tb]}' ({gap} {why})")
+                f"contra tarefa de '{names[tb]}' ({gap} {why}) · {mband['name']}")
     elif scale == "auto_success":
         mband = R.gap_band(u, gap)
         record.update({"formula": None, "dice": [], "kept": None, "modifier": total_mod, "total": None, "margin": None,
@@ -541,7 +541,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
                               de=_who(c, spec[1], turn), target=spec[1], hit_total=record["total"], natural=record["kept"],
                               tecnica_alvo=tecnica_alvo, spell_rank=rank)
             record["defended"] = defense["defended"]
-    band, impact = R.attribute_band(u, value)
+    band, impact = R.attribute_band(u, value, attr)
     scale_line = f"📏 {attr} {value}: {band}" + (f" — {impact}" if impact else "") + " (rules/attributes.json: narrar a faixa, nunca abaixo)"
     if attr == u.role("AGI") and R.speed(u, ch):
         scale_line += f" · {R.speed(u, ch)}"
@@ -557,18 +557,27 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
         tbr = u.rules("attributes")["task_bands"]
         from .apply import turn_rel
         rid = f"r{len((c.load(turn_rel(c, turn)).get('rolls') or [])) + 1}" if turn else "r<n>"  # o id que o attach_roll dá
-        out["band"] = (f"📐 escala, não margem: {record['casual']['actor_band']} — {tbr['narrate']} · "
-                       f"{tbr['feat_piece'].replace('r<n>', rid)}")
+        out["band"] = (f"📐 {mband['name']} (feito casual, {gap} faixas acima): {mband['means']} · {record['casual']['actor_band']} — "
+                       f"{tbr['narrate']} · {tbr['feat_piece'].replace('r<n>', rid)}")
         medium = u.rules("checks")["margin_bands"].get("medium") or {}
         if medium.get("rule"):  # por onde sai o ato: a pessoa, o corpo ou o poder (achado T000205)
             out["band"] += f" · por onde: {medium['rule']}"
         stats = ch.get("stats") or {}
-        casual = (stats.get("casual_feats") or {}).get(attr)
+        casual, note = (stats.get("casual_feats") or {}).get(attr), ""
+        keys = ((u.rules("attributes").get("casual_feats") or {}).get("by_skill") or {}).get(attr)
+        if isinstance(casual, dict):  # imagens por perícia (casual_feats.by_skill); sem as da testada, as de presença
+            own = casual.get(skill or "presenca")
+            note = "" if own else f" · sem imagem de {skill}: grave stats.casual_feats.{attr}.{skill}"
+            casual = own or casual.get("presenca")
+        elif casual and keys:  # ficha antiga: uma lista para toda perícia
+            note = (f" · imagens juntas para toda perícia: separe por perícia em stats.casual_feats.{attr} "
+                    f"({', '.join(keys)}; CASUAL_FEATS_BY_SKILL)")
         if casual:
             written = (stats.get("casual_feats_band") or {}).get(attr)
             out["casual"] = "✨ feito casual da ficha" + (f" (escrito para '{written}')" if written else "") + ": " + " · ".join(casual)
             if written != record["casual"]["actor_band"]:
                 out["casual"] += f" · hoje é '{record['casual']['actor_band']}': o ato sobe à faixa de hoje"
+            out["casual"] += note
     pc = c.meta.get("player_character")
     if entry and entry.get("social") and spec[0] == "vs" and pc in spec[1].split(","):
         out["informs"] = ("🫵 contra o PC: o resultado diz o que ele percebe ou a pressão que sente, nunca o que acredita, sente "

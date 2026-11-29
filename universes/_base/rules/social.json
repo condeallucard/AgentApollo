@@ -78,7 +78,14 @@
     "source": "rpg_adaptation, recado nº 26 do Designer (2026-11-06, decisão do autor: privacidade do PC e escala, 'imagine quando eu tiver 2000 Quincys'); a câmara privada dos Tudor (Privy Chamber, 1494; Borman, Private Lives of the Tudors): o acesso ao rei em anéis, com guarda em cada porta",
     "rings": {"em_cena": "scene.present: quem age ou fala, sempre nomeado", "em_volta": "uma linha de gente no texto, sem ficha ('trinta Quincys treinam no pátio'); ganha ficha quando o PC fala com ele ou quando age por motivo próprio", "longe": "a população e o sentimento do domínio, em números (rpg-domain)"},
     "companion": "estar com o PC não é estar na sala: o NPC de vínculo tem lugar e ritmo próprios (casa, ofício, treino); quando a cena acaba ele vai para onde a intenção dele manda, e a iniciativa seguinte dele roda fora de cena",
-    "private": "local com 'private_to' (lista de ids; vazia = só o PC) é privado: o PC está sozinho por padrão, e quem está na lista entra como em casa (o cônjuge no quarto do casal). Os outros precisam de motivo gravado (chamado, agenda ou decisão com --motive ou --uses) e batem na porta; quem abre é o jogador. NPC fora da lista no scene.present do lugar privado sem decisão com motivo no turno: aviso SCENE_PRIVATE no apply"
+    "private": "local com 'private_to' (lista de ids; vazia = só o PC) é privado: o PC está sozinho por padrão, e quem está na lista entra como em casa (o cônjuge no quarto do casal). Os outros precisam de motivo gravado (chamado, agenda ou decisão com --motive ou --uses) e batem na porta; quem abre é o jogador. NPC fora da lista no scene.present do lugar privado sem decisão com motivo no turno: aviso SCENE_PRIVATE no apply",
+    "crowd": {
+      "source": "decisão do autor de 2026-11-29 (leva do Carisma): reação de admiração em ~15% dos turnos narrados do Don e ~7% do Dante; o autor recusou tirar NPC da multidão (ruído, fichas demais)",
+      "attr": "CAR",
+      "from_value": 18,
+      "private_kinds": ["quarto", "aposento"],
+      "line": "a gente em volta reage ao PC em uma ou duas linhas da narração, na medida da régua do CAR: comenta, cochicha, olha de novo, ri baixo (ex.: duas mulheres na barraca, olha que homem bonito). É o anel em_volta: texto de multidão, sem ficha, sem NPC novo e sem ninguém vir até o PC"
+    }
   },
   "bond_review": {
     "source": "SM §32 (sobe por cena; ficha com a última cena) e §41 (pós-aventura: vínculos que se moveram?); rpg_adaptation",

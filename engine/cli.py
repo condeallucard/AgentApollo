@@ -132,6 +132,9 @@ def cmd_turn_new(args) -> int:
                  f"mínima; o recado contado na prosa recusa (PC_SPEECH_INDIRECT)")
     if ruler:  # a régua chega ao narrador a cada turno, não só no recap (impacto cotidiano, SM §6; narrar no rank, SM §35)
         text += "\n📏 Régua do PC (piso da prosa; narrar no piso, nunca abaixo):\n" + "\n".join(f"   {r}" for r in ruler)
+        where = c.load("scene.json", {}).get("location")
+        if crowd := R.crowd_line(c.universe, pc, c.location(where) if where else None):
+            text += "\n" + crowd
     patron = None if offstage else R.patron_ruler(c.universe, cfg.get("patron"))
     if patron:  # a forma do patrono também a cada turno: o DNA só é lido no início da sessão (achado klein_caelwyn T000089)
         text += f"\n🌌 Régua do {patron}"

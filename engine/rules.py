@@ -310,17 +310,32 @@ def skill_admits_art(entry: dict, art: str) -> bool:
     return art in arts or (art not in ("espada", "sword") and "disciplina" in arts)
 
 
-def attribute_band(u: Universe, value: int) -> tuple[str | None, str | None]:
-    """(faixa da escala, impacto cotidiano) do valor efetivo (rules/attributes.json#scale_bands, #everyday_impact)."""
+def attribute_band(u: Universe, value: int, attr: str | None = None) -> tuple[str | None, str | None]:
+    """(faixa da escala, impacto cotidiano) do valor efetivo (rules/attributes.json#scale_bands, #everyday_impact);
+    o atributo com régua própria (everyday_impact.<ATR>, o CAR social) lê a dele."""
     a = u.rules("attributes")
     band = next((b["category"] for b in a.get("scale_bands", []) if value >= b["min"] and (b.get("max") is None or value <= b["max"])), None)
     impact = None
-    for key, text in (a.get("everyday_impact") or {}).items():
+    table = a.get("everyday_impact") or {}
+    for key, text in (table.get(attr) if isinstance(table.get(attr), dict) else table).items():
         lo, _, hi = key.rstrip("+").partition("-")
         if lo.isdigit() and value >= int(lo) and (key.endswith("+") or (hi.isdigit() and value <= int(hi))):
             impact = text
     return band, impact
 
+
+
+def crowd_line(u: Universe, ch: dict, loc: dict | None) -> str | None:
+    """A gente em volta reage ao PC de CAR alto em lugar público, sem ficha (rules/social.json#scene_cast.crowd);
+    None em lugar privado (private_to ou kind em private_kinds), abaixo do limiar ou no universo sem o papel."""
+    cr = (u.rules("social").get("scene_cast") or {}).get("crowd") or {}
+    attr = u.role(cr.get("attr") or "") if cr else None
+    if not attr or attr not in ((ch.get("stats") or {}).get("attributes") or {}):
+        return None
+    if loc is not None and ("private_to" in loc or loc.get("kind") in (cr.get("private_kinds") or [])):
+        return None
+    value = effective_attribute(u, ch, attr)[0]
+    return f"👀 Em volta ({attr} {value}, lugar público): {cr['line']} (rules/social.json#scene_cast.crowd)"         if value >= int(cr.get("from_value", 18)) else None
 
 def world_pace(u: Universe, cfg: dict | None) -> dict:
     """O ritmo do mundo da mesa (config.world_pace; rules/calendar.json#world_pace): divide, close_days, close_name."""
@@ -537,7 +552,7 @@ def scale_ruler(u: Universe, ch: dict) -> list[str]:
         if attr not in (ch.get("stats") or {}).get("attributes", {}):
             continue
         value, notes = effective_attribute(u, ch, attr)
-        band, impact = attribute_band(u, value)
+        band, impact = attribute_band(u, value, attr)
         if impact:
             by_impact.setdefault((band, impact, value), []).append(f"{attr} {value}{' (' + ', '.join(notes) + ')' if notes else ''}")
     lines = [f"{' · '.join(names)} → {band}: {impact}" for (band, impact, _), names in sorted(by_impact.items(), key=lambda kv: -kv[0][2])]
