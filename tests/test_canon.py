@@ -114,5 +114,23 @@ class CampaignVsCanonTest(SandboxCase):
         self.assertFalse(c.exists("world/locations/loc_roa.json"))
 
 
+
+class OtherWorldReadTest(SandboxCase):
+    """Demiurgus T-004: da mesa de um universo, o cânone de outro se lê (get, search), marcado como outro mundo, e
+    nunca se escreve nem vira lei do anfitrião (a dante refez a pesquisa de Bleach à mão: gm/conferencia_bleach.md)."""
+
+    def test_other_world_is_marked_and_read_only(self):
+        from test_project import cli
+        out = json.loads(cli("canon", "search", "Kakashi", "--universe", "naruto", "--campaign", "teste", "--json", root=self.root).stdout)
+        self.assertTrue(out["data"]["hits"])
+        self.assertEqual(out["data"]["other_world"]["host"], "mushoku_tensei")
+        out = json.loads(cli("canon", "get", "char_hatake_kakashi", "--universe", "naruto", "--campaign", "teste", "--json",
+                             root=self.root).stdout)
+        self.assertEqual(out["data"]["other_world"]["universe"], "naruto")
+        out = json.loads(cli("canon", "index", "--universe", "naruto", "--campaign", "teste", "--json", root=self.root).stdout)
+        self.assertIn("CANON_OTHER_WORLD_READ_ONLY", [e["code"] for e in out["errors"]])
+        out = json.loads(cli("canon", "get", "char_perugius", "--campaign", "teste", "--json", root=self.root).stdout)
+        self.assertNotIn("other_world", out["data"])  # o próprio mundo, sem marca
+
 if __name__ == "__main__":
     unittest.main()

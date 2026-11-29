@@ -456,7 +456,10 @@ nenhum, pergunta-se.
   `rules/combat.json#body_price`; `rules/origins.json#patron.native_allowed` e
   `#native_ceiling`; no cânone, `eras` (`canon get --year`) e `named_from`
   (`TERM_NOT_YET_NAMED`). O grep de palavra de mundo no engine é teste
-  (`tests/test_project.py#EngineWorldWordsTest`): o nome vem do universo. Chaves de regra que o engine lê estão listadas em
+  (`tests/test_project.py#EngineWorldWordsTest`): o nome vem do universo.
+- **Consulta entre mundos** (Demiurgus T-004): `canon get|search --universe <outro>
+  --campaign <mesa>` lê o cânone de outro universo, marcado 🌐 e só leitura; o
+  ponteiro de regra resolve no universo da mesa, nunca no outro. Chaves de regra que o engine lê estão listadas em
   `engine/README.md`.
 - **Novo papel:** `agents/_template.md` + `agents/permissions.json` + ponto
   no protocolo + teste de limite.

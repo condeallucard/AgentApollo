@@ -707,7 +707,13 @@ def cmd_retomar(args) -> int:
 
 
 def cmd_canon(args) -> int:
-    u = get_universe(args.universe)
+    host = Campaign.open(args.campaign).universe.id if args.campaign else None
+    u = get_universe(args.universe or host or "mushoku_tensei")
+    # T-004, consulta entre mundos: da mesa de um universo, o cânone de outro é só leitura e nunca lei do anfitrião
+    other = {"universe": u.id, "host": host, "rule": f"cânone de outro mundo ({u.id}), lido da mesa de {host}: só leitura; "
+             f"nada daqui é lei, rank, física ou número de {host} (o mundo de {host} não entende o que vem de fora)"} \
+        if host and u.id != host else None
+    mark = f"🌐 OUTRO MUNDO ({u.id}) — só leitura, nunca lei de {host}\n" if other else ""
     if args.action == "get":
         rec = u.canon_get(args.id)
         if rec is None:
@@ -719,14 +725,18 @@ def cmd_canon(args) -> int:
         clean.setdefault("confidence", rec["_defaults"].get("confidence"))
         notes = u.obra_notes()
         clean["obra_original"] = [notes[d] for d in rec.get("obra_notes", []) if d in notes]
-        return _out(args, True, clean, json.dumps(clean, ensure_ascii=False, indent=2))
+        if other:
+            clean["other_world"] = other
+        return _out(args, True, clean, mark + json.dumps(clean, ensure_ascii=False, indent=2))
     if args.action == "search":
         if not args.id:
             raise EngineError("BAD_ARGS", "canon search <palavra>")
         hits = canon_mod.search(u, args.id)
         text = "\n".join([f"🔎 {len(hits)} registro(s) com '{args.id}' (depois: canon get <id>):"]
                          + [f"- {h['id']} · {h['type']} · {h['name']}" for h in hits])
-        return _out(args, True, {"hits": hits}, text)
+        return _out(args, True, {"hits": hits, **({"other_world": other} if other else {})}, mark + text)
+    if other:
+        raise EngineError("CANON_OTHER_WORLD_READ_ONLY", f"da mesa de {host}, o cânone de {u.id} só se lê (get, search)")
     if args.action == "index":
         data = canon_mod.build_index(u)
         return _out(args, True, {"count": data["count"]}, f"📚 índice com {data['count']} registros")
@@ -1092,7 +1102,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp = add("canon", cmd_canon, "cânone: get | search | index | lint")
     sp.add_argument("action", choices=["get", "search", "index", "lint"])
     sp.add_argument("id", nargs="?")
-    sp.add_argument("--universe", default="mushoku_tensei")
+    sp.add_argument("--universe", help="o universo (padrão: o da --campaign, senão o MT)")
+    sp.add_argument("--campaign", help="a mesa que consulta: outro universo sai marcado como outro mundo (Demiurgus T-004)")
     sp.add_argument("--year", type=int, help="get: a era do personagem nesse ano (canon eras; Demiurgus T-109)")
 
     sp = add("dicepool", cmd_dicepool, "regenerar o pool de dados")

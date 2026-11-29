@@ -1,0 +1,3 @@
+{
+  "T-004": "leva C2 (2026-11-28): canon get|search --universe <outro> --campaign <mesa> lê o cânone de outro mundo, marcado 🌐 (data.other_world) e só leitura (index e lint recusam: CANON_OTHER_WORLD_READ_ONLY); o ponteiro de regra resolve só no universo da mesa (leva C); vale em todo universo; tests/test_canon.py#OtherWorldReadTest; commits no AgentApollo e no AgentApollo-Dev da leva C2"
+}
