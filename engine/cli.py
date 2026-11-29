@@ -240,6 +240,10 @@ def cmd_turn_new(args) -> int:
                  f"pular até o próximo compromisso, um fio parado; na masmorra, voltar à superfície), dizendo o que espera o PC e "
                  f"o que anda sem ele" + (f"; o que vence enquanto isso: {nxt}" if nxt else "")
                  + "; ficar é escolha do jogador quando havia saída (rules/narration.json#long_stay)")
+    from .apply_narrative import long_day_turn
+    if long := long_day_turn(c):  # o apply cobra no menu (MENU_DAY); o 🚪 sozinho dava 2 saídas em 19 (P-09)
+        text += (f"\n🕰️ Dia longo: {long}º turno de jogo neste dia. O menu traz uma opção que vira o dia e a marca com "
+                 f"menu --day <n>, ou --day-skip \"<porquê>\" quando a cena pede ficar; luta e cena íntima não pedem (MENU_DAY)")
     from .domain import faceless_opposition
     faceless = faceless_opposition(c) if int(tid[1:]) % 10 == 0 else []
     if faceless:

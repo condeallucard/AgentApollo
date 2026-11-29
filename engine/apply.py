@@ -35,7 +35,7 @@ from .apply_domain import (_check_fame_and_devotion, _check_fame_due, _check_fea
 from .apply_memory import (_amend_events, _append_events, _apply_events, _apply_facts, _apply_knowledge, _apply_memory, _apply_rumors,
                            _fulfill_scheduled, _resolve_truth_refs)
 from .portrait import check_portrait_touched
-from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
+from .apply_narrative import (_check_combat_round, _check_mentions_and_content, _check_menu_day, _check_menu_edge, _check_menu_tags, _patron_id, check_consequence_lines,
                                check_desire, check_desire_body, check_interest, check_prose_tics, check_taste_word, check_temperament, check_temperament_lines)
 from .apply_npc import (_appeared_before, _check_agenda_met, _check_arrivals, _check_schedule_reach, _check_event_scene, _check_npc_decisions, _check_private_scene, _check_ties,
                         _last_unmarked_npc, check_npc_shape,
@@ -326,6 +326,7 @@ def _apply_turn(c: Campaign, ref: str, dry_run: bool = False) -> ApplyResult:
     _check_mentions_and_content(c, turn, rep)
     _check_menu_tags(c, turn, rep)
     _check_menu_edge(c, turn, rep)
+    _check_menu_day(c, turn, rep)
     _check_combat_round(c, turn, rep)
     _check_turn_size(c, turn, rep)
 
@@ -633,7 +634,8 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
                 # a tabela da categoria mudou (decisão do autor, 2026-11-29, T-042): a ficha só a acompanha, mesma categoria
                 cat = ((after.get("stats") or {}).get("mana") or {}).get("category")
-                by_table = cat == ((b.get("stats") or {}).get("mana") or {}).get("category")                     and amax == (u.rules("magic").get("mana_categories") or {}).get(cat)
+                by_table = cat == ((b.get("stats") or {}).get("mana") or {}).get("category") \
+                    and amax == (u.rules("magic").get("mana_categories") or {}).get(cat)
                 if u.maturation_age() is not None and (age is None or age >= u.maturation_age()) and not by_trait and not by_table:
                     rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18); a tabela revista se acompanha no valor exato da categoria da ficha")
             # Santo+ sobe por feito de demonstração; tutor é bônus (SM §36, rules/progression.json#tutor);

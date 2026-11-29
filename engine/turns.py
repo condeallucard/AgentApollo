@@ -270,6 +270,7 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
                                    com ele também conta; fio velho: op set no against_pc, true ou a lista)
   menu <1> <2> <3> [<4> <5>]       --free ["<texto>"] (de 3 a 5 opções; a livre leva o número seguinte; sem texto, "Outra ação (descreva)")
                                    --edge <n> | --edge-skip "<porquê>" (cena de fio against_pc: a opção mais dura; MENU_EDGE; o 3º pulo seguido recusa)
+                                   --day <n> | --day-skip "<porquê>" (dia longo, o 🕰️ do turn new: a opção que vira o dia; MENU_DAY)
   set <campo> <valor>              --from arq --append  (intent.summary, resolution, scene.location, time.advance_minutes,
                                    memory.episodic, memory.persistent, memory.amend, narrative…; rumors[0].about_event @3)
   drop <campo>[n]                  tira um pedaço do turno (events[2], rumors[0]); o @n dos seguintes é renumerado
@@ -374,6 +375,8 @@ def piece_parser() -> argparse.ArgumentParser:
     m.add_argument("--free", nargs="?")  # --free sozinho = a livre de sempre (achado dante_silbern T000200)
     m.add_argument("--edge", type=int)  # a opção mais dura, no fio against_pc (rules/narration.json#menu_edge)
     m.add_argument("--edge-skip")
+    m.add_argument("--day", type=int)  # a opção que vira o dia, no dia longo (rules/narration.json#menu_day)
+    m.add_argument("--day-skip")
     s = sub.add_parser("set", add_help=False)
     s.add_argument("field")
     s.add_argument("value", nargs="?")
@@ -1099,6 +1102,10 @@ def _menu(c: Campaign, turn: dict, a) -> tuple:
         turn["menu"]["edge"] = a.edge
     if a.edge_skip:
         turn["menu"]["edge_skip"] = a.edge_skip
+    if a.day is not None:
+        turn["menu"]["day"] = a.day
+    if a.day_skip:
+        turn["menu"]["day_skip"] = a.day_skip
     return "menu", None, None
 
 
@@ -1442,7 +1449,7 @@ def add_pieces(c: Campaign, lines: list) -> dict:
         old = {_key(e) for e in _dry_run(c, rel, before)[0]}
         # o menu que a narração já traz pode vir no lote seguinte: fica pendente, e o apply final o cobra (MENU_UNRECORDED)
         # e a trajetória da que o dado do lote acabou de dizer que quer ou segura (rules/social.json#npc_interest)
-        new = [e for e in errors if _key(e) not in old and e["code"] not in ("MENU_UNRECORDED", "INTEREST_NO_TRAJECTORY", "TEMPERAMENT_LINE")]
+        new = [e for e in errors if _key(e) not in old and e["code"] not in ("MENU_UNRECORDED", "MENU_DAY", "INTEREST_NO_TRAJECTORY", "TEMPERAMENT_LINE")]
         later = _portrait_after_dice(c, turn, new)
         if later and all(e in later or e["code"] == "POST_STATE_INVALID" for e in new):
             new = []  # só falta o retrato da ficha que o dado acabou de rolar: fica pendente, e o apply final ainda o cobra

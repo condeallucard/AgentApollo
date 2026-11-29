@@ -3534,13 +3534,15 @@
       "id": "P-09",
       "tema": "o tempo do mundo anda devagar demais",
       "hoje": "~13 turnos por dia de mundo (don 297 turnos/21 dias; dante 272/23); 3 dias de mundo é turno demais (autor, 29/11)",
-      "estado": "decidida",
+      "estado": "feita",
       "recomendacao": "ver decisao",
       "porque": "o autor quer consertar; medir onde os turnos de um dia vão (cena social, viagem, descanso) antes de propor",
       "decisao": "2026-11-29, autor: acelerador só pelo JOGADOR, na base (MT e Naruto): (1) toda cena resolvida tem no menu uma opção limpa que move o calendário ≥ 1 dia (NSM 49-5), o engine avisa quando falta; (2) trava TIME_SWALLOWED: turno que anda mais que a duração própria da ação sem as palavras do jogador pedindo o pulo (como o BEAT_SKIPPED) é recusado; (3) fica de fora o que acelera pelo Mestre (NSM 49-2, 49-3 'subir sem anunciar'): é a falha que o autor viu (responder alguém e passar 2h)",
       "medida": "menus com opção ≥ 1 dia: don 116/225 (52%), dante 60/187 (32%); turnos 'time' (pulos do jogador): don 10,2 de 21 dias, dante 13 de 23; social com 2h+: 28, 25 pedidos pelo jogador, 3 sem palavra de pulo (dante T000218 é a falha real; T000259 e T000266 são turnos compostos); efeito na velocidade só se mede nas próximas sessões",
       "medida_antes_de_implementar": "29/11 (leva E): (1) menus com opção de virar o dia: don 57/212 (27%), dante 40/176 (23%), giraud 20/44 (45%): o aviso em todo menu sem ela dispararia em 55–77%; (2) dos 31 turnos sociais de 2h+ nas 3 mesas, 1 é a falha (dante T000218: o recado da Frida 'vá logo e volte' seguido até o fim, 240 min); a skip_request.pattern recusaria 25 legítimos e um léxico largo de duração deixa passar o T000218; turnos por dia: don mediana 13 (máx. 32), dante 5 (34), giraud 9,5 (18)",
-      "decisao_revista": "2026-11-29, autor (pop-up, depois da medida): (1) lembrete, não aviso: a partir do 10º turno de jogo no mesmo dia, se o menu anterior não tinha opção de virar o dia, o turn new mostra uma linha 🕰️ pedindo uma (NSM 49-5), na base; medido: 67 turnos na don, 54 na dante, 4 na giraud; (2) a trava TIME_SWALLOWED sai: o recado de NPC vai ao [Design] (dev/achados.md, dante T000218)"
+      "decisao_revista": "2026-11-29, autor (pop-up, depois da medida): (1) lembrete, não aviso: a partir do 10º turno de jogo no mesmo dia, se o menu anterior não tinha opção de virar o dia, o turn new mostra uma linha 🕰️ pedindo uma (NSM 49-5), na base; medido: 67 turnos na don, 54 na dante, 4 na giraud; (2) a trava TIME_SWALLOWED sai: o recado de NPC vai ao [Design] (dev/achados.md, dante T000218)",
+      "decisao_final": "2026-11-29, autor (pop-up, depois de medir de novo): a garantia no ponto de uso, não lembrete. Medido: o engine já tinha o lembrete (o 🚪 do dia longo, long_stay.same_day; pace acelerado_total 8 e a cada 8) e ele saiu 19 vezes na don e 16 na dante com a saída no menu só 2 e 2 (fora de luta e cena íntima, 2/10 e 2/11); o 🕰️ decidido seria a mesma linha outra vez, 51 das 132 vezes em luta ou cena íntima. Feito: no 10º turno de jogo no mesmo dia, fora de luta e cena íntima, o menu leva --day <n> ou --day-skip (MENU_DAY, recusa no apply, pendente no turn add), a linha 🕰️ no turn new, na base (_base/rules/narration.json#menu_day); o 🚪 fica",
+      "feito": "leva 219"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

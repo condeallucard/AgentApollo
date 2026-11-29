@@ -464,6 +464,40 @@ def _check_menu_tags(c: Campaign, turn: dict, rep: Report) -> None:
                                    f"marca o ponto disputado (narration.md §6.5)")
 
 
+def long_day_turn(c: Campaign) -> int:
+    """O número, no dia de hoje, do turno de jogo que se abre agora quando o dia já é longo (rules/narration.json#menu_day),
+    ou 0: fora de luta e com from_turn turnos de jogo ou mais no dia."""
+    from .turns import day_streak
+
+    rule = c.universe.rules("narration").get("menu_day") or {}
+    n = day_streak(c) + 1 if rule.get("from_turn") else 0
+    return n if n >= int(rule.get("from_turn") or 0) > 0 and not (c.load("world/encounter.json", {}) or {}).get("active") else 0
+
+
+def _check_menu_day(c: Campaign, turn: dict, rep: Report) -> None:
+    """No dia longo, o menu marca a opção que vira o dia ou diz por que a cena fica (P-09, decisão do autor de 2026-11-29: o 🚪
+    do turn new saiu 19 vezes na don e 16 na dante, e o menu trouxe a saída só 2 e 2; a garantia fica no ponto de uso)."""
+    rule = c.universe.rules("narration").get("menu_day") or {}
+    menu = turn.get("menu") or {}
+    options = menu.get("options") or []
+    itype = (turn.get("intent") or {}).get("type") or ""
+    if not rule or not options or itype.startswith(tuple(rule.get("skip_types") or ())) \
+            or set(turn.get("content_flags") or []) & set(rule.get("skip_flags") or []):
+        return
+    day = menu.get("day")
+    if day is not None:
+        if not (isinstance(day, int) and 1 <= day <= len(options)):
+            rep.error("MENU_DAY", f"menu --day {day}: não é opção do menu (1 a {len(options)})")
+        return
+    start = int((turn.get("clock_before") or c.clock).get("minute", 0) or 0)
+    ends_today = start + int((turn.get("time") or {}).get("advance_minutes", 0) or 0) < int(c.universe.calendar()["minutes_per_day"])
+    n = long_day_turn(c)
+    if n and ends_today and not str(menu.get("day_skip") or "").strip():
+        rep.error("MENU_DAY", f"{n}º turno de jogo no mesmo dia: o menu traz uma opção que vira o dia (dormir, viajar, a semana de "
+                              f"treino, pular até o próximo compromisso) e a marca com menu --day <n>, ou diz por que a cena "
+                              f"fica com --day-skip \"<porquê>\"; luta e cena íntima não pedem (rules/narration.json#menu_day)")
+
+
 def _check_menu_edge(c: Campaign, turn: dict, rep: Report) -> None:
     """Cena de fio against_pc declara a opção mais dura ou por que nenhuma cabe (rules/narration.json#menu_edge;
     achado DON-20261118-05: o menu diante de quem mandou o dragão só trazia exílio e esperar na cela)."""

@@ -93,3 +93,28 @@ class PaceTest(SandboxCase):
         recap = memory.recap_text(memory.recap(self.reopen()))
         self.assertIn("pace=acelerado", recap)
         self.assertNotIn("rules/narration.json#pace", recap)
+
+
+class MenuDayTest(PaceTest):
+    """P-09 (decisão do autor de 2026-11-29): no dia longo o menu marca a opção que vira o dia (--day) ou diz por que a cena
+    fica (--day-skip); o 🚪 sozinho trouxe a saída em 2 de 19 menus na don e 2 de 16 na dante."""
+
+    MENU = {"options": ["Ir ao vau", "Falar com Carla", "Dormir até a manhã seguinte"], "free": "4. Outra ação (descreva)"}
+
+    def test_long_day_menu_marks_the_day_option(self):
+        self.day(8)
+        self.assertNotIn("🕰️ Dia longo", self.turn_new())
+        turns.discard_turn(self.reopen(), "T" + str(len(self.reopen().listdir("turns"))).zfill(6))
+        self.play(menu=dict(self.MENU))  # o 9º passa
+        self.assertIn("🕰️ Dia longo: 10º turno", self.turn_new())
+        turns.discard_turn(self.reopen(), "T" + str(len(self.reopen().listdir("turns"))).zfill(6))
+        self.assert_refused("MENU_DAY", menu=dict(self.MENU))
+        self.assert_refused("MENU_DAY", menu=dict(self.MENU, day=7))
+        self.play(menu=dict(self.MENU, day=3))
+        self.play(menu=dict(self.MENU, day_skip="a Carla acabou de chegar com a notícia"))
+
+    def test_fight_intimacy_and_the_turn_that_ends_the_day_do_not_ask(self):
+        self.day(9)
+        self.play(menu=dict(self.MENU), content_flags=["intimidade"])
+        self.play(menu=dict(self.MENU), intent={"type": "combat.round"})
+        self.play(menu=dict(self.MENU), time={"advance_minutes": 24 * 60})
