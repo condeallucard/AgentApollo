@@ -568,7 +568,8 @@
       },
       "revisao": {
         "quando": "2026-11-28, revisão do lote 1 pelo goal (regra do erro visto, como o lote 3)",
-        "evidencia": "sem erro medido: nada sobe à base; o grito proporcional ao esforço vai ao universo Naruto (T-052); o resto espera a pesquisa de storytelling (T-127), fora do goal"
+        "evidencia": "sem erro medido: nada sobe à base; o grito proporcional ao esforço vai ao universo Naruto (T-052); o resto espera a pesquisa de storytelling (T-127), fora do goal",
+        "absorvido": "2026-11-29: absorvido pela T-127 (item 'o estilo do jogador se amplifica', ao Designer com a queixa de 26/11); o grito proporcional segue no universo Naruto (T-052)"
       }
     },
     {
@@ -3270,9 +3271,110 @@
       "risco": "trazer ofício que daqui já tem (o MT e o Naruto vêm do mesmo Sistema Mestre); regra de narração para erro que não acontece",
       "contra": "policies/narration.md daqui já é extensa e cobrada pelo engine (avisos de narração)",
       "condicao": "o Dev lê as fontes de verdade (não de memória), compara linha a linha, mede nas mesas e entrega uma lista curta com fonte, erro visto e brecha possível de cada item; nada entra sem o autor; absorve o T-021",
-      "medicao": "a lista é a medição",
-      "estado": "depois",
-      "decisao": null
+      "medicao": "2026-11-29: lidos dm/NARRACAO.md e REFERENCIAS.md do NARUTO RPG (as fontes de lá são as obras citadas; os livros não foram lidos inteiros, a atribuição vem da própria fonte do autor) e policies/narration.md daqui; medido nos turnos de jogo da don (201), da dante (184) e da giraud (44). Resultado: 6 de 11 itens já cobertos, 4 sem erro visto (fica_la), 1 com erro visto (o estilo do jogador amplificado, ligado à queixa épica de 26/11, T-021) que vai ao Designer; nada sobe à base sem erro (regra do erro visto)",
+      "estado": "medida",
+      "decisao": null,
+      "lista": [
+        {
+          "item": "Âncora: o 1º parágrafo nasce da última imagem do turno anterior",
+          "fonte": "NARUTO RPG dm/NARRACAO.md, A PÁGINA SEGUINTE 1 (mangá, virar a página)",
+          "aqui": "parcial: scene.json#last_image é gravado e o recap mostra 🎞️; o turn new não; policies/narration.md §2 manda abrir pelo mundo",
+          "medida": "1º parágrafo com 2+ palavras do último parágrafo anterior: don 20%, dante 34%, giraud 16% (proxy cru; o PC age no meio)",
+          "erro_visto": "nenhum achado nem queixa de continuidade",
+          "brecha": "âncora obrigatória prende a cena na imagem velha quando o PC muda de lugar",
+          "recomendacao": "fica_la"
+        },
+        {
+          "item": "Portanto / Mas, nunca 'e então' (cada batida causa ou contraria a seguinte)",
+          "fonte": "Trey Parker e Matt Stone, aula na NYU (2011; o 'therefore/but'); NARUTO RPG NARRACAO, PÁGINA 2",
+          "aqui": "não existe",
+          "medida": "'e então/e depois' contra mas/portanto/então na prosa: don 60 × 237, dante 63 × 265, giraud 12 × 84",
+          "erro_visto": "nenhum: a cadeia aditiva é ~20% dos conectores e não há queixa",
+          "brecha": "regra de conector vira contagem de palavra e ensina prosa mecânica",
+          "recomendacao": "fica_la"
+        },
+        {
+          "item": "Cena e sequela: alguém quer, encontra atrito, algo vira; a sequela da NPC se narra, a do PC fica no menu",
+          "fonte": "Dwight V. Swain, Techniques of the Selling Writer (1965); NARUTO RPG NARRACAO, PÁGINA 3",
+          "aqui": "já tem: policies/narration.md §5 'Reação com estímulo (Swain)' e §1 (agência)",
+          "medida": "—",
+          "erro_visto": "—",
+          "brecha": "—",
+          "recomendacao": "já coberto"
+        },
+        {
+          "item": "Microtensão: toda conversa tem fricção; três falas de acordo é ata",
+          "fonte": "Donald Maass, The Fire in Fiction (2009), microtensão; NARUTO RPG NARRACAO, PÁGINA 4",
+          "aqui": "parcial: o NPC pode mentir, recusar e tem temperamento (npc_conduct.md, rules/social.json#npc_temperament); não há a régua das três falas",
+          "medida": "não medido: concordância de fala não se conta por palavra",
+          "erro_visto": "nenhum achado; as queixas de NPC foram o contrário (NPC que não vai até o PC, insulto que pula a vez)",
+          "brecha": "forçar atrito em toda fala cria o drama por cota que a memória 'causa-antes-de-drama' proíbe",
+          "recomendacao": "fica_la; se o Designer vir 'ata' numa mesa, volta com o turno"
+        },
+        {
+          "item": "Callback e semente: cada cena paga uma coisa dita e planta uma",
+          "fonte": "NARUTO RPG NARRACAO, PÁGINA 5 (atribuída a Rowling, plantar e pagar)",
+          "aqui": "já tem: memory.persistent (gm/memory.md, callbacks), fios e seeds (_base/rules/seeds.json)",
+          "medida": "—",
+          "erro_visto": "—",
+          "brecha": "semente obrigatória por cena vira cota",
+          "recomendacao": "já coberto"
+        },
+        {
+          "item": "Painel de reação e hiki: o close antes do menu e o fecho que vira a página",
+          "fonte": "NARUTO RPG NARRACAO, PÁGINA 6 (mangá)",
+          "aqui": "já tem: policies/narration.md §5 (painel de reação que vira a página)",
+          "medida": "—",
+          "erro_visto": "—",
+          "brecha": "—",
+          "recomendacao": "já coberto"
+        },
+        {
+          "item": "O estilo do jogador se amplifica: ação com floreio (heroico, frio, cômico) volta com o floreio, não em batida neutra",
+          "fonte": "tabletop-dm dm-style.md e CCGM gm-craft (via NARUTO RPG REFERENCIAS.md ③); NARUTO RPG NARRACAO, O OFÍCIO",
+          "aqui": "não existe como regra; o registro épico (§3) e a decupagem de anime cobrem o marco, não o floreio do jogador",
+          "medida": "não medido por palavra",
+          "erro_visto": "a queixa do autor de 26/11 (T-021): 'falta o sentido épico e nostálgico'",
+          "brecha": "amplificar sempre infla toda ação em épico; vale para o floreio que o jogador escreveu, não para a rotina",
+          "recomendacao": "[Design]: o único item com erro visto; ao Designer com a queixa de 26/11, para medir em turnos da don e da dante antes de virar texto (absorve o T-021)"
+        },
+        {
+          "item": "Falhar para a frente: a falha cria situação nova, nunca beco",
+          "fonte": "tabletop-dm, CCGM (REFERENCIAS ③); NARUTO RPG NARRACAO, O OFÍCIO",
+          "aqui": "parcial: AGENTS §8 (o teste falho muda o caminho ou o custo da pista, sem apagá-la)",
+          "medida": "—",
+          "erro_visto": "nenhum",
+          "brecha": "—",
+          "recomendacao": "já coberto onde há erro (investigação)"
+        },
+        {
+          "item": "'Sim, e' antes de 'não'; o mundo não espera; nome de técnica se grita",
+          "fonte": "NARUTO RPG NARRACAO, O OFÍCIO; CHAKRA.md 7-4",
+          "aqui": "já tem: checks.json/social.json ('sim, e'), AGENTS §11 (mundo vivo), memória 'PC diz o nome da magia' e o grito no universo Naruto (T-052)",
+          "medida": "—",
+          "erro_visto": "—",
+          "brecha": "—",
+          "recomendacao": "já coberto"
+        },
+        {
+          "item": "Ninguém no mundo sabe que existe dado (d20, CD, natural fora da prosa)",
+          "fonte": "NARUTO RPG NARRACAO, O OFÍCIO [R-16]",
+          "aqui": "não escrito; as linhas 🎲 ⚙️ já separam a procedência",
+          "medida": "dado na prosa: 1 turno em 429 (dante T000147)",
+          "erro_visto": "1 caso, sem queixa",
+          "brecha": "—",
+          "recomendacao": "fica_la"
+        },
+        {
+          "item": "Preferência é dado (play_profile: câmera, interioridade, menu, humor) e o detalhe em camadas (cognitive rendering)",
+          "fonte": "RePoG play_profile.yaml; CCGM cognitive-rendering.md (REFERENCIAS ②④)",
+          "aqui": "já tem: agents/author_profile.json e memory/narration_dna.md; 'rumor antes de rosto' (§5)",
+          "medida": "—",
+          "erro_visto": "—",
+          "brecha": "—",
+          "recomendacao": "já coberto"
+        }
+      ]
     }
   ],
   "fila_de_triagem": [],

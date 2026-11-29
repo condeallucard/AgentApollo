@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** 29/11: FEITO leva 215 (escala do Naruto, os dois repos) e leva 217 (Grande da mana do MT 200→300; T-003 pro rata cancelado, o fechamento semanal já existe; P-09 revista: lembrete 🕰️ a partir do 10º turno no mesmo dia, sem TIME_SWALLOWED; DEM-20261129-01 [Design] em dev/achados.md). PENDENTE: (a) as 3 fichas com Grande (dante npc_elin e npc_rolf, giraud npc_ingrid) a 300/300: o fix recusou com MANA_LOCKED (a mana não cresce depois da maturação sem traço); achar o caminho certo para mudança de regra, não de ficha (talvez o MANA_LOCKED aceitar a categoria nova), e nada foi gravado; (b) a leva 217 no repo DEV (magic.json + teste) ainda não foi; (c) as levas na ordem que o autor escolheu: P-09 (o lembrete medido), depois P-08, depois P-05/P-06; (d) a pesquisa de storytelling (T-127). Outra sessão usou a leva 216 (Carisma): a próxima é a 218.
-- **Escrito em:** 2026-11-29 09:01 UTC
+- **Próximo passo:** 29/11: FEITO a ordem toda do autor: levas 218 (MANA_LOCKED acompanha a tabela; dante elin/rolf e giraud ingrid a 300/300), 217 no DEV, 219 (P-09: MENU_DAY, --day/--day-skip no dia longo), 220 (P-08: atributo comum na base; o dia de treino do Naruto, TRAINING_CEILING), 221 (P-05/P-06: fama e 8 chaves do patrono na base; a herança fica no MT; trava de camada pela folha), todas nos dois repos; T-127 medida (triagem.json T-127.lista: 6 de 11 já cobertos, 4 fica_la, 1 ao Designer: DEM-20261129-03). ABERTOS: DEM-20261129-02 [DEV] o Naruto sem catálogo de recompensa; números provisórios do Naruto (CD 20 do treino, 6 h por dia); medir a P-09 depois de uma semana de jogo; T-003 (b, c) e a pasta delegada. A próxima leva é a 222.
+- **Escrito em:** 2026-11-29 19:05 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
