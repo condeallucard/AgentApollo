@@ -3488,5 +3488,5 @@
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
   "sandbox": "a mesa-sandbox do Naruto (criação, check, jutsu, canon get da era, C2; validate sem erro) na tag arquivo/sandbox-naruto (55ca8f6a)",
-  "construtores": "os construtores do universo (naruto_build.py, naruto_canon.py, naruto_rules*.py, split_base2.py, marcar.py) saíram da árvore no fim do goal: git show 973d16f6:dev/demiurgus/naruto/construtores/<arquivo>"
+  "construtores": "os construtores do universo (naruto_build.py, naruto_canon.py, naruto_rules*.py, split_base2.py, marcar.py) saíram da árvore no fim do goal: git show 422351ce:dev/demiurgus/naruto/construtores/<arquivo>"
 }
