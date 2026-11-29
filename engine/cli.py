@@ -529,6 +529,23 @@ def cmd_clash(args) -> int:
     return _out(args, True, res, res["line"])
 
 
+def cmd_org(args) -> int:
+    """As cinco qualidades de uma organização a partir dos insumos (Demiurgus T-033; rules/domain.json#organization_qualities)."""
+    from .domain import org_qualities
+
+    c = Campaign.open(args.campaign)
+    rule = c.universe.rules("domain").get("organization_qualities")
+    if not rule:
+        raise EngineError("RESOURCE_RULE_ABSENT", "este universo não tem rules/domain.json#organization_qualities")
+    fac = c.factions().get(args.faction)
+    if fac is None:
+        raise EngineError("REF", f"facção inexistente: {args.faction}")
+    res = org_qualities(rule, fac.get("insumos") or {})
+    notes = " · ".join(f"{q} {v['note']}" for q, v in res.items())
+    line = f"🏯 {fac.get('name', args.faction)}: {notes} (a nota sai dos insumos: rules/domain.json#organization_qualities)"
+    return _out(args, True, res, line)
+
+
 def cmd_initiative(args) -> int:
     c = Campaign.open(args.campaign)
     res = combat.run_initiative(c, [a.strip() for a in args.actors.split(",") if a.strip()], turn=args.turn)
@@ -970,6 +987,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--power", help="corpo: o poder (rules/combat.json#body_price.powers)")
     sp.add_argument("--stage", type=int, help="corpo: o degrau")
     sp.add_argument("--turn")
+    sp = add("org", cmd_org, "as cinco qualidades de uma organização pelos insumos (rules/domain.json#organization_qualities)")
+    sp.add_argument("campaign")
+    sp.add_argument("faction")
     sp = add("clash", cmd_clash, "choque de naturezas sem dado: natureza:rank × natureza:rank (rules/magic.json#nature_wheel)")
     sp.add_argument("campaign")
     sp.add_argument("--a", required=True)

@@ -52,5 +52,171 @@
   "legitimacy": {
     "source": "CAN-27, CAN-29",
     "rule": "o Kage é escolhido pelo conselho e aprovado pelo Daimyō; o posto é título"
+  },
+  "suzerain": {
+    "source": "world/governanca.md XIII-2 (T-011); CAN-27",
+    "rule": "o Daimyō assina a verba e pode demitir o Kage; a verba entra na estação (domain --season: suserano.verba_estacao_copper); o conselho freia; overpower militar não é overpower político"
+  },
+  "tenure": {
+    "source": "world/governanca.md XIII-2-F (T-012)",
+    "rule": "três camadas sobre o mesmo chão: jurisdição (sempre da vila), propriedade (escritura), concessão com encargo que aponta um cargo; o titular resolve o encargo fora de cena, nunca anzol no PC"
+  },
+  "organization_qualities": {
+    "source": "world/dados/regua-organizacao.json (REIGN, ACKS; regra de mesa de 28/09/2026) (T-033); a nota sai dos insumos",
+    "forca": {
+      "weights": {
+        "civil": 0,
+        "academia": 0,
+        "genin": 1,
+        "chunin": 2,
+        "jonin": 4,
+        "elite": 8,
+        "lenda": 16,
+        "kage": 16
+      },
+      "thresholds": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          50,
+          4
+        ],
+        [
+          120,
+          5
+        ],
+        [
+          300,
+          6
+        ]
+      ]
+    },
+    "tesouro": {
+      "thresholds": [
+        [
+          100000,
+          1
+        ],
+        [
+          1000000,
+          2
+        ],
+        [
+          10000000,
+          3
+        ],
+        [
+          100000000,
+          4
+        ],
+        [
+          1000000000,
+          5
+        ],
+        [
+          10000000000,
+          6
+        ]
+      ]
+    },
+    "influencia": {
+      "weights": {
+        "assento_conselho": 3,
+        "cargo_institucional": 3,
+        "rede_informacao": 2,
+        "vinculo_com_cargo": 2,
+        "presenca_comercial": 1,
+        "alianca": 1
+      },
+      "thresholds": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          21,
+          6
+        ]
+      ]
+    },
+    "patrimonio": {
+      "weights": {
+        "casa": 1,
+        "comercio": 1,
+        "sede": 4,
+        "distrito": 10,
+        "terreno_ha": 0.5
+      },
+      "holding_multiplier": {
+        "propria": 1,
+        "arrendada": 0.5,
+        "alugada": 0.25,
+        "concedida": 0.8
+      },
+      "thresholds": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          16,
+          4
+        ],
+        [
+          32,
+          5
+        ],
+        [
+          64,
+          6
+        ]
+      ]
+    },
+    "lealdade": {
+      "base": {
+        "voluntaria": 4,
+        "nascimento": 3,
+        "coercao": 2
+      },
+      "queue_bonus": 1,
+      "limits": [
+        0,
+        6
+      ]
+    }
   }
 }

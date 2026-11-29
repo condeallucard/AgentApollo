@@ -104,5 +104,10 @@
       "note": "Simulação de um ano (arquivo/playtest:dev/playtest/leva91_fama_sim.py): com o PC na região, dante (renome 21) ~22 visitas/ano e klein (60) ~47; com metade do ano longe, ~12 e ~27. 1 em 6 é voluntário: o recrutamento em volume vem da busca dos companheiros (goals[].seeks) e do chamado (recruitment_call)"
     },
     "registry": "Livro Bingo (CAN-32): mantido pelas vilas, com recompensa por cabeça (T-015, leva D)"
+  },
+  "threat_registry": {
+    "source": "CAN-32; world/ORDEM.md §11 (T-015)",
+    "name": "Livro Bingo",
+    "rule": "mantido pelas vilas: quem entra tem rank e recompensa por cabeça (ficha bingo {rank, recompensa_copper, fonte}); entra o que foi testemunhado (sobrecarga ×10 vira entrada); quem lê é shinobi de vila e caçador"
   }
 }

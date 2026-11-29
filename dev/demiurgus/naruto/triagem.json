@@ -11,7 +11,7 @@
       "risco": "evento de fila virar convocação do PC; Mestre usar a fila como gancho",
       "contra": "o MT da era K440–470 não tem fila datada; no MT a peça não faz nada",
       "condicao": "só liga quando o universo traz a fila; evento chega como notícia, nunca como chamado; e o eixo canônico não vira eixo pessoal (lá: core/INVARIANTES.md 53-4): figura da fila ocupa o lugar canônico dela; o Mestre não a faz antagonista, aliada ou obsessão do PC por conta própria, nem põe o próximo evento da fila no menu; se o jogador puxar, está lá; a iniciativa dela contra o PC segue o T-020 (meio e motivo no estado)",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -32,18 +32,19 @@
         ],
         "teste": "campanha nova no Naruto agenda os eventos da fila depois da data de início; no MT, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D (2026-11-28): canon/history/fila.json (16 eventos com ano e ordem: a cronologia não dá o dia, só a guerra tem data, DB4) e engine/world.py#canon_queue_due: no regime sincronizado o tick lembra o World do próximo evento do ano que ainda não está na agenda (scheduled.canon_queue); quem agenda dá o dia e o porquê; chega como notícia, nunca como menu ou chamado; o resto (acontecer sem o PC) é a agenda de sempre; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-002",
       "peca": "Divergência: regimes sincronizado/divergente/aberto, nunca reverter, consequências de 2ª ordem",
       "de": "world/governanca.md XIII-1 · dm/CHECKLIST.md V-19/V-20 · dm/CRIACAO.md 42 (metaconhecimento real e decadente do reencarnado) · dm/CHECKLIST.md V-06",
       "destino": "opcao_de_mesa",
-      "porque": "não é para todo jogador (autor, 26/11)",
+      "porque": "GOAL trava 4: como a divergência liga na sessão zero pede o autor",
       "risco": "lá o Mestre pegou pesado e acalmar deu muito trabalho; engine exigindo cascata = cota de drama; reescrever eventos órfãos = Mestre inventando",
       "contra": "no MT matar uma figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
       "condicao": "só no universo Naruto; desligada de padrão na sessão zero; vem com as travas V-19/V-20 (só de ação declarada do PC, sem encadear, custo zero de padrão); o engine NÃO exige cascata; evento que não pode mais acontecer sai da fila sem substituto",
-      "estado": "proposta",
+      "estado": "pendente_autor",
       "decisao": null,
       "testes": {
         "dois_mundos": "NÃO como regra: no MT matar figura canônica já se resolve por conhecimento, rumor, relógio e NPC",
@@ -62,7 +63,8 @@
         ],
         "teste": "a opção existe só no Naruto e nasce desligada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "recomendacao": "deixar a divergência desligada de padrão e ligar só com config.canon_regime (sincronizado → aberto já existe pela T-013); o regime divergente pede três decisões do autor: (1) quem decide que um evento não pode mais acontecer (o Mestre com fonte no estado, nunca por gosto); (2) se o evento que caiu sai da fila sem substituto (recomendo sim, a condição já diz); (3) a trava V-19/V-20 de lá (só ação declarada do PC, sem cascata, custo zero de padrão). Sem isso, construir o mecanismo seria regra para erro que não aconteceu"
     },
     {
       "id": "T-003",
@@ -262,7 +264,7 @@
       "risco": "criar engine novo para o que o domínio já faz",
       "contra": null,
       "condicao": "mecânica genérica no engine, dados no universo: soberano com suserano que paga e aprova (Daimyo → Kage), conselhos que freiam, pastas, eventos de domínio, sentimento em dois eixos, presença pública; medir antes o que o domain.py já faz (ministers, popular_sentiment, vassal_obligations, institutions) e construir só a diferença",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": "2026-11-26, autor: precisa de engine para funcionar",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -283,7 +285,8 @@
         ],
         "teste": "domínio com suserano declarado: a verba aprovada entra e a pasta que pede aprovação espera; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D: rules/domain.json#suzerain no Naruto e a verba do suserano (domínio suserano.verba_estacao_copper) somada à renda no domain --season (engine/domain.py#season_plan); o resto do governo da vila (pastas, conselho, sentimento, instituições) já era do domain.py e não se duplicou; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-012",
@@ -294,7 +297,7 @@
       "risco": "duplicar a vassalagem do MT (domain.json#vassal_obligations)",
       "contra": "a ideia 'encargo é pasta, nunca anzol no PC' é boa e geral",
       "condicao": "camadas de posse (jurisdição, propriedade, concessão com encargo que aponta um cargo) como mecânica do domínio; o encargo é resolvido pelo titular, nunca puxa o PC",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": "2026-11-26, autor: precisa de engine",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -315,7 +318,8 @@
         ],
         "teste": "concessão sem cargo no encargo é recusada; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D: rules/domain.json#tenure no Naruto; a ficha de domínio com territorio em três camadas e a concessão recusada sem encargo.cargo (TENURE_NO_OFFICE); o encargo é pasta, nunca anzol no PC; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-013",
@@ -326,7 +330,7 @@
       "risco": "virar lista de ganchos que o Mestre empurra",
       "contra": null,
       "condicao": "regime da linha (sincronizado, aberto) e geradores como relógios de facção do universo; nunca menu nem chamado; sem geradores no universo, o engine não gera nada",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": "2026-11-26, autor: precisa de engine",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -347,18 +351,19 @@
         ],
         "teste": "campanha nova no Naruto com regime aberto nasce com os relógios dos geradores; no MT, nenhum",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D: canon/history/generators.json (os oito geradores de XIII-4) e, com config.canon_regime aberto, o tick lembra o World dos geradores sem relógio de facção (clocks.generator); nunca menu; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-014",
       "peca": "Curva de vida shinobi e aceleradores de declínio (portões, Byakugō, Mangekyō)",
       "de": "world/governanca.md XIII-5",
       "destino": "engine+universo:naruto",
-      "porque": "física do mundo",
+      "porque": "GOAL trava 4: os números da curva de vida pedem o autor; mecanismo sem número é regra para erro que não existe",
       "risco": null,
       "contra": null,
       "condicao": "curva de idade e aceleradores de declínio lidos da ficha e das raças do universo, cobrados pelo engine no tempo longo",
-      "estado": "proposta",
+      "estado": "pendente_autor",
       "decisao": "2026-11-26, autor: precisa de engine",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -379,7 +384,8 @@
         ],
         "teste": "skip que passa do pico avisa o declínio; acelerador usado soma; os números pedem o autor",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "recomendacao": "construir o mecanismo junto com os números, não antes: a curva shinobi (pico e declínio por idade) e o custo de cada acelerador (portões, Byakugō, Mangekyō) não têm número no cânone nem no corpus de lá; recomendo o autor fixar três: a idade em que o declínio começa, o desconto por década e o que cada acelerador tira (em anos ou em atributo), e o engine avisar no skip que cruza a idade (como o SKIP_FLOWS); o custo de Mangekyō já está em texto em rules/origins.json#dojutsu"
     },
     {
       "id": "T-015",
@@ -390,7 +396,7 @@
       "risco": "o ensino pago contradiz o MT, onde quem ensina ganha horas de prática (progression.json#teaching_hours)",
       "contra": null,
       "condicao": "missão designada por rank, régua do rank aberto com fonte, registro de ameaça com recompensa por cabeça (Livro Bingo); o engine lê a tabela e os nomes do universo; o ensino segue a regra daqui (horas de prática), o engine vence; no MT o registro de ameaça fica desligado até o cânone do MT ter uma instituição que o use (pesquisada, nunca inventada); nome, recompensa e quem lê vêm do universo",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": "2026-11-26, autor: precisa de engine",
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "testes": {
@@ -412,7 +418,8 @@
         ],
         "teste": "pedido de missão lê a tabela do universo; o registro de ameaça só liga com a chave",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D: as missões D–S em ryō já vieram na leva C (rules/guild.json, rules/economy.json#quest_rewards, FB1); o registro de ameaça (Livro Bingo) em rules/social.json#threat_registry e a ficha bingo {rank, recompensa_copper, fonte} validada (THREAT_REGISTRY); o ensino segue a regra daqui (horas de prática); no MT, desligado; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-016",
@@ -798,7 +805,7 @@
       "contra": "o domain.py já mede casa e reino (PIB, tropas, sentimento, ministros); a facção daqui tem soberania e mapa político",
       "condicao": "medir antes o que domain.py e entities/factions já dão; construir só a diferença (provável: clã sem território, time); inerte sem dados no universo",
       "medicao": "campo a campo: as cinco qualidades contra a ficha de domínio da don e da dante",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "inerte_no_mt": "nenhuma linha nas regras do MT e nenhum aviso nas mesas do MT; só liga com os dados do universo Naruto (o MT não tem o erro nem a peça)",
       "plano": {
@@ -809,7 +816,8 @@
         ],
         "teste": "organização com insumos sai com as cinco notas; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
-      }
+      },
+      "feito": "leva D: engine org <c> <facção> e engine/domain.py#org_qualities: as cinco qualidades saem dos insumos da facção pela régua do universo (rules/domain.json#organization_qualities, transposta de world/dados/regua-organizacao.json); as âncoras de lá conferem (tests/test_naruto.py); no MT, sem a régua, o comando recusa; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-034",

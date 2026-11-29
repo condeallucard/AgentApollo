@@ -257,5 +257,88 @@ class NativePatronTest(UniverseMechanicsCase):
         self.assertEqual((rep.codes(), rep.warnings), ([], []))
 
 
+class WorldInstitutionsTest(UniverseMechanicsCase):
+    """Leva D: T-011 a verba do suserano, T-012 a concessão com cargo, T-015 o registro de ameaça, T-001 e T-013 a fila e os
+    geradores como lembrete ao World, T-033 as qualidades pelos insumos; no MT nada disso existe."""
+
+    def setUp(self):
+        super().setUp()
+        rules = self.root / "universes" / "mundo_b" / "rules"
+        self._merge(rules / "domain.json", {"suzerain": {"rule": "x"}, "tenure": {"rule": "x"}})
+        self._merge(rules / "social.json", {"threat_registry": {"rule": "x"}})
+        (self.root / "universes" / "mundo_b" / "canon" / "fila.json").write_text(json.dumps({
+            "category": "history", "defaults": {"confidence": "project"}, "entries": [
+                {"id": "fila_a", "type": "queue_event", "name": "Primeiro", "summary": "x", "year": 400, "order": 1, "source": ["SM §1"]},
+                {"id": "fila_b", "type": "queue_event", "name": "Segundo", "summary": "x", "year": 400, "order": 2, "source": ["SM §1"]},
+                {"id": "gen_a", "type": "generator", "name": "A paz desemprega", "summary": "x", "source": ["SM §1"]}]}), encoding="utf-8")
+        clear_cache()
+        self.c = Campaign.open("teste")
+
+    def _domain(self, **over):
+        from test_governance import sheet
+        d = sheet(**over)
+        (self.root / "campaigns" / "teste" / "world" / "domains").mkdir(parents=True, exist_ok=True)
+        (self.root / "campaigns" / "teste" / "world" / "domains" / "dom_vale.json").write_text(json.dumps(d), encoding="utf-8")
+        self.c = self.reopen()
+
+    def test_suzerain_pays_the_season(self):
+        from engine import domain as dom
+        self._domain(suserano={"id": "npc_davi", "verba_estacao_copper": 90000})
+        plan = dom.season_plan(self.c, "dom_vale")
+        self.assertEqual(plan["record"]["verba_suserano"], 90000)
+
+    def test_grant_points_to_an_office(self):
+        from engine.validate import validate_campaign
+        self._domain(territorio=[{"id": "t1", "camada": "concessao", "encargo": {}}])
+        self.assertIn("TENURE_NO_OFFICE", validate_campaign(self.c).codes())
+        self._domain(territorio=[{"id": "t1", "camada": "concessao", "encargo": {"cargo": "npc_bruno"}}])
+        self.assertNotIn("TENURE_NO_OFFICE", validate_campaign(self.c).codes())
+
+    def test_threat_registry_entry(self):
+        from engine.validate import validate_campaign
+        self.edit("npc_carla", lambda ch: ch.update(bingo={"rank": "B", "recompensa_copper": 500}))
+        self.assertIn("THREAT_REGISTRY", validate_campaign(self.c).codes())
+        self.edit("npc_carla", lambda ch: ch.update(bingo={"rank": "B", "recompensa_copper": 500, "fonte": "E0001"}))
+        self.assertNotIn("THREAT_REGISTRY", validate_campaign(self.c).codes())
+
+    def test_queue_reminds_the_world_in_order(self):
+        from engine.world import canon_queue_due
+        day = self.c.today()
+        due = canon_queue_due(self.c, day + 360 * 50)
+        self.assertTrue(due and "fila_a" in due[0] and "nunca como menu" in due[0])
+        ws = self.root / "campaigns" / "teste" / "agent_state" / "world.json"
+        data = json.loads(ws.read_text(encoding="utf-8"))
+        data.setdefault("scheduled", []).append({"id": "SCH9", "day": day, "canon_queue": "fila_a", "status": "pending"})
+        ws.write_text(json.dumps(data), encoding="utf-8")
+        self.assertIn("fila_b", canon_queue_due(self.reopen(), day + 360 * 50)[0])
+
+    def test_generators_only_in_the_open_regime(self):
+        from engine.world import canon_queue_due
+        meta = self.root / "campaigns" / "teste" / "campaign.json"
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        data.setdefault("config", {})["canon_regime"] = "aberto"
+        meta.write_text(json.dumps(data), encoding="utf-8")
+        due = canon_queue_due(self.reopen(), self.c.today())
+        self.assertTrue(any("A paz desemprega" in x for x in due))
+        self.assertFalse(any("fila do cânone" in x for x in due))
+
+    def test_org_qualities_come_from_inputs(self):
+        from engine.domain import org_qualities
+        rule = {"forca": {"weights": {"genin": 1, "jonin": 4}, "thresholds": [[1, 1], [8, 2]]},
+                "patrimonio": {"weights": {"sede": 4}, "holding_multiplier": {"concedida": 0.5}, "thresholds": [[1, 1], [3, 2]]},
+                "lealdade": {"base": {"voluntaria": 4}, "queue_bonus": 1, "limits": [0, 6]}}
+        q = org_qualities(rule, {"forca": {"genin": 4, "jonin": 1}, "patrimonio": [{"tipo": "sede", "posse": "concedida"}],
+                                 "lealdade": {"adesao": "voluntaria", "fila": True, "fissuras": [{"peso": 2}]}})
+        self.assertEqual({k: v["note"] for k, v in q.items()}, {"forca": 2, "patrimonio": 1, "lealdade": 3})
+
+
+class WorldInstitutionsInertInMtTest(SandboxCase):
+    def test_mt_has_none(self):
+        from engine.world import canon_queue_due
+        from engine.validate import validate_campaign
+        self.assertEqual(canon_queue_due(self.c, self.c.today() + 10 ** 6), [])
+        self.assertNotIn("THREAT_REGISTRY", validate_campaign(self.c).codes())
+
+
 if __name__ == "__main__":
     unittest.main()

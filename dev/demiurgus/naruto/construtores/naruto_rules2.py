@@ -305,6 +305,27 @@ rules["domain"] = {
     "legitimacy": {"source": "CAN-27, CAN-29", "rule": "o Kage é escolhido pelo conselho e aprovado pelo Daimyō; o posto é título"},
 }
 
+# leva D: as instituições do mundo shinobi (a mecânica genérica é do engine; aqui os dados)
+ORG = json.loads((ROOT / "source/world/dados/regua-organizacao.json").read_text(encoding="utf-8"))
+rules["domain"].update({
+    "suzerain": {"source": "world/governanca.md XIII-2 (T-011); CAN-27", "rule": "o Daimyō assina a verba e pode demitir o Kage; a verba "
+                 "entra na estação (domain --season: suserano.verba_estacao_copper); o conselho freia; overpower militar não é overpower político"},
+    "tenure": {"source": "world/governanca.md XIII-2-F (T-012)", "rule": "três camadas sobre o mesmo chão: jurisdição (sempre da vila), "
+               "propriedade (escritura), concessão com encargo que aponta um cargo; o titular resolve o encargo fora de cena, nunca anzol no PC"},
+    "organization_qualities": {
+        "source": "world/dados/regua-organizacao.json (REIGN, ACKS; regra de mesa de 28/09/2026) (T-033); a nota sai dos insumos",
+        "forca": {"weights": ORG["forca"]["pesos_por_posto"], "thresholds": ORG["forca"]["limiares"]},
+        "tesouro": {"thresholds": ORG["tesouro"]["limiares"]},
+        "influencia": {"weights": ORG["influencia"]["pesos_por_canal"], "thresholds": ORG["influencia"]["limiares"]},
+        "patrimonio": {"weights": ORG["patrimonio"]["pesos_por_tipo"], "holding_multiplier": ORG["patrimonio"]["multiplicador_por_posse"],
+                       "thresholds": ORG["patrimonio"]["limiares"]},
+        "lealdade": {"base": ORG["lealdade"]["base_por_adesao"], "queue_bonus": 1, "limits": ORG["lealdade"]["limites"]}},
+})
+rules["social"]["threat_registry"] = {
+    "source": "CAN-32; world/ORDEM.md §11 (T-015)", "name": "Livro Bingo",
+    "rule": "mantido pelas vilas: quem entra tem rank e recompensa por cabeça (ficha bingo {rank, recompensa_copper, fonte}); entra o que "
+            "foi testemunhado (sobrecarga ×10 vira entrada); quem lê é shinobi de vila e caçador"}
+
 # a faixa da tarefa pela CD de ameaça (base: attributes.json#task_bands): a ameaça D..S do Naruto no índice das scale_bands
 # dele, pelo ATR do meio da faixa da escada de oponente (NSM §56: D 3–6, C 7–10, B 11–14, A 15–18, S 19–22)
 rules["attributes"]["task_bands"] = {"source": nsm("56", "rules/TESTES.md") + ": o ATR do meio da faixa de cada rank de missão "

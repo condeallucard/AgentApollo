@@ -477,6 +477,14 @@ def _domains(c: Campaign, rep: Report, chars: dict) -> None:
             if key not in d:
                 rep.error("SCHEMA", f"ficha de domínio sem '{key}' (SM §30)", rel)
         _domain_governance(c, d, rep, rel, chars)
+        if c.universe.rules("domain").get("tenure"):  # T-012: posse em três camadas (só o universo com a regra)
+            for t in d.get("territorio") or []:
+                if t.get("camada") not in ("jurisdicao", "propriedade", "concessao"):
+                    rep.error("SCHEMA", f"territorio: camada {t.get('camada')!r} (jurisdicao | propriedade | concessao; "
+                                        f"rules/domain.json#tenure)", rel)
+                elif t["camada"] == "concessao" and not ((t.get("encargo") or {}).get("cargo")):
+                    rep.error("TENURE_NO_OFFICE", f"concessão {t.get('id') or t.get('nome')}: o encargo aponta um cargo (encargo.cargo: "
+                                                  f"o titular resolve fora de cena, nunca anzol no PC; rules/domain.json#tenure)", rel)
         for region, s in (d.get("sentimento") or {}).items():
             for metric in ("aprovacao", "devocao"):
                 v = s.get(metric)

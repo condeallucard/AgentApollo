@@ -186,4 +186,39 @@ counts["concepts"] = write("magic/concepts.json", "concepts",
                                         "personagem só a partir dos caps. 503–548 ou de quem sabe a era mítica",
                              "named_from": {"year": 4, "terms": ["Yin", "Inton", "Onmyōton"]},
                              "source": ["NSM §20", "N-CAN CAN-49"]}])
+# ---------------------------------------------------------------- a fila datada (T-001) e os geradores (T-013)
+# a cronologia dá o ANO e a ORDEM, não o dia; o World agenda com o dia e o porquê (engine/world.py#canon_queue_due)
+FILA = [(0, "Formação dos times de genin", "Time 7 (Kakashi), Time 8 (Kurenai), Time 10 (Asuma); Time Guy um ano à frente"),
+        (0, "País das Ondas", "Zabuza Momochi e Haku; Gatō; a ponte"),
+        (0, "Exame Chūnin em Konoha", "Orochimaru se infiltra e marca Sasuke; Gaara revelado jinchūriki; Neji × Hinata"),
+        (0, "Invasão de Konoha", "Suna e Oto atacam durante o exame; Hiruzen morre selando os braços de Orochimaru; Konoha sai "
+                                 "com menos da metade da força (DB2)"),
+        (0, "Tsunade, a Quinta Hokage", "Jiraiya a recruta"),
+        (0, "Sasuke deserta", "o resgate falha; Naruto sai da vila com Jiraiya para treinar"),
+        (3, "Naruto volta; a Akatsuki começa a coleta", "Naruto com 15/16 anos"),
+        (3, "Gaara capturado", "o Shukaku é extraído e ele morre; Chiyo o revive com a própria vida; Sasori morre"),
+        (3, "Ponte Tenchi", "Yamato e Sai no Time Kakashi; Kabuto, Orochimaru, as quatro caudas"),
+        (3, "Kakuzu e Hidan; Asuma morre", "Shikamaru cobra"),
+        (3, "Sasuke mata Orochimaru", "forma o Time Hebi/Taka; Deidara morre na própria explosão"),
+        (3, "Jiraiya morre em Amegakure", "o código na coluna do sapo"),
+        (3, "Itachi × Sasuke", "Itachi morre; Obito conta a verdade a Sasuke"),
+        (3, "Assalto de Pain", "Konoha apagada por Shinra Tensei; Nagato usa Rinne Tensei e morre"),
+        (3, "Danzō, Sexto Hokage interino; a Cúpula dos Cinco Kage", "Danzō exposto, morre pelas mãos de Sasuke"),
+        (4, "A Quarta Guerra Mundial Shinobi", "a Aliança Shinobi; Edo Tensei em massa; Juubi, Madara, Kaguya; DB4: 8 a 10 de outubro")]
+counts["queue"] = write("history/fila.json", "history",
+                        "A linha canônica como relógio (T-001): os eventos datados por ano e ordem, que chegam como notícia, com ou sem o "
+                        "PC, no regime sincronizado (world/governanca.md XIII-1); a figura da fila ocupa o lugar canônico dela e nunca vira "
+                        "antagonista, aliada ou obsessão do PC por conta do Mestre",
+                        [{"id": f"fila_{i:02d}_{slug(n)[:40]}", "type": "queue_event", "name": n, "summary": f"ano {y}: {s}",
+                          "year": y, "order": i, "source": ["N-CRON §PARTE I — ANO 0" if y == 0 else "N-CRON §SHIPPUDEN — ANOS +3 a +4"]}
+                         for i, (y, n, s) in enumerate(FILA, 1)])
+gov = (SRC / "world/governanca.md").read_text(encoding="utf-8")
+gens = []
+for m in re.finditer(r"⚙️ GERADOR (\d) — (.+?)\n(.*?)(?=⚙️ GERADOR|\n```|\Z)", gov, re.S):
+    n, name, body = m.groups()
+    gens.append({"id": f"gen_{n}_{slug(name)[:40]}", "type": "generator", "name": flat(name), "summary": flat(body)[:600],
+                 "source": [f"N-GOV XIII-4 gerador {n}"]})
+counts["generators"] = write("history/generators.json", "history",
+                             "Os geradores de conflito do regime aberto, pós-cânone (world/governanca.md XIII-4, T-013): entram como relógio de "
+                             "facção quando a mesa muda de regime (config.canon_regime aberto); nunca menu nem chamado", gens)
 print(json.dumps(counts, ensure_ascii=False))

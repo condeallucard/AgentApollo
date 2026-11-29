@@ -1,0 +1,185 @@
+{
+  "category": "history",
+  "description": "A linha canônica como relógio (T-001): os eventos datados por ano e ordem, que chegam como notícia, com ou sem o PC, no regime sincronizado (world/governanca.md XIII-1); a figura da fila ocupa o lugar canônico dela e nunca vira antagonista, aliada ou obsessão do PC por conta do Mestre",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "fila_01_formacao_dos_times_de_genin",
+      "type": "queue_event",
+      "name": "Formação dos times de genin",
+      "summary": "ano 0: Time 7 (Kakashi), Time 8 (Kurenai), Time 10 (Asuma); Time Guy um ano à frente",
+      "year": 0,
+      "order": 1,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_02_pais_das_ondas",
+      "type": "queue_event",
+      "name": "País das Ondas",
+      "summary": "ano 0: Zabuza Momochi e Haku; Gatō; a ponte",
+      "year": 0,
+      "order": 2,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_03_exame_chunin_em_konoha",
+      "type": "queue_event",
+      "name": "Exame Chūnin em Konoha",
+      "summary": "ano 0: Orochimaru se infiltra e marca Sasuke; Gaara revelado jinchūriki; Neji × Hinata",
+      "year": 0,
+      "order": 3,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_04_invasao_de_konoha",
+      "type": "queue_event",
+      "name": "Invasão de Konoha",
+      "summary": "ano 0: Suna e Oto atacam durante o exame; Hiruzen morre selando os braços de Orochimaru; Konoha sai com menos da metade da força (DB2)",
+      "year": 0,
+      "order": 4,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_05_tsunade_a_quinta_hokage",
+      "type": "queue_event",
+      "name": "Tsunade, a Quinta Hokage",
+      "summary": "ano 0: Jiraiya a recruta",
+      "year": 0,
+      "order": 5,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_06_sasuke_deserta",
+      "type": "queue_event",
+      "name": "Sasuke deserta",
+      "summary": "ano 0: o resgate falha; Naruto sai da vila com Jiraiya para treinar",
+      "year": 0,
+      "order": 6,
+      "source": [
+        "N-CRON §PARTE I — ANO 0"
+      ]
+    },
+    {
+      "id": "fila_07_naruto_volta_a_akatsuki_comeca_a_coleta",
+      "type": "queue_event",
+      "name": "Naruto volta; a Akatsuki começa a coleta",
+      "summary": "ano 3: Naruto com 15/16 anos",
+      "year": 3,
+      "order": 7,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_08_gaara_capturado",
+      "type": "queue_event",
+      "name": "Gaara capturado",
+      "summary": "ano 3: o Shukaku é extraído e ele morre; Chiyo o revive com a própria vida; Sasori morre",
+      "year": 3,
+      "order": 8,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_09_ponte_tenchi",
+      "type": "queue_event",
+      "name": "Ponte Tenchi",
+      "summary": "ano 3: Yamato e Sai no Time Kakashi; Kabuto, Orochimaru, as quatro caudas",
+      "year": 3,
+      "order": 9,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_10_kakuzu_e_hidan_asuma_morre",
+      "type": "queue_event",
+      "name": "Kakuzu e Hidan; Asuma morre",
+      "summary": "ano 3: Shikamaru cobra",
+      "year": 3,
+      "order": 10,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_11_sasuke_mata_orochimaru",
+      "type": "queue_event",
+      "name": "Sasuke mata Orochimaru",
+      "summary": "ano 3: forma o Time Hebi/Taka; Deidara morre na própria explosão",
+      "year": 3,
+      "order": 11,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_12_jiraiya_morre_em_amegakure",
+      "type": "queue_event",
+      "name": "Jiraiya morre em Amegakure",
+      "summary": "ano 3: o código na coluna do sapo",
+      "year": 3,
+      "order": 12,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_13_itachi_sasuke",
+      "type": "queue_event",
+      "name": "Itachi × Sasuke",
+      "summary": "ano 3: Itachi morre; Obito conta a verdade a Sasuke",
+      "year": 3,
+      "order": 13,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_14_assalto_de_pain",
+      "type": "queue_event",
+      "name": "Assalto de Pain",
+      "summary": "ano 3: Konoha apagada por Shinra Tensei; Nagato usa Rinne Tensei e morre",
+      "year": 3,
+      "order": 14,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_15_danzo_sexto_hokage_interino_a_cupula_dos",
+      "type": "queue_event",
+      "name": "Danzō, Sexto Hokage interino; a Cúpula dos Cinco Kage",
+      "summary": "ano 3: Danzō exposto, morre pelas mãos de Sasuke",
+      "year": 3,
+      "order": 15,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    },
+    {
+      "id": "fila_16_a_quarta_guerra_mundial_shinobi",
+      "type": "queue_event",
+      "name": "A Quarta Guerra Mundial Shinobi",
+      "summary": "ano 4: a Aliança Shinobi; Edo Tensei em massa; Juubi, Madara, Kaguya; DB4: 8 a 10 de outubro",
+      "year": 4,
+      "order": 16,
+      "source": [
+        "N-CRON §SHIPPUDEN — ANOS +3 a +4"
+      ]
+    }
+  ]
+}

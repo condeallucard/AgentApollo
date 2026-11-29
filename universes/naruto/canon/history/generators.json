@@ -1,0 +1,81 @@
+{
+  "category": "history",
+  "description": "Os geradores de conflito do regime aberto, pós-cânone (world/governanca.md XIII-4, T-013): entram como relógio de facção quando a mesa muda de regime (config.canon_regime aberto); nunca menu nem chamado",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "gen_1_a_paz_desemprega",
+      "type": "generator",
+      "name": "A PAZ DESEMPREGA",
+      "summary": "Sem guerra, uma vila com milhares de armas humanas treinadas descobre que não tem o que fazer com elas. Corte de efetivo, veteranos sem função, jonin virando mercenário, orçamento reduzido porque o Daimyo \"não vê ameaça\". A paz é a maior crise orçamentária possível.",
+      "source": [
+        "N-GOV XIII-4 gerador 1"
+      ]
+    },
+    {
+      "id": "gen_2_a_geracao_sem_cicatriz",
+      "type": "generator",
+      "name": "A GERAÇÃO SEM CICATRIZ",
+      "summary": "Filhos de veteranos crescem sem entender por que os pais são assim. Não respeitam o preço porque nunca o pagaram. E alguns concluem que a geração anterior era fraca por ter parado de lutar.",
+      "source": [
+        "N-GOV XIII-4 gerador 2"
+      ]
+    },
+    {
+      "id": "gen_3_tecnologia_democratiza_o_chakra",
+      "type": "generator",
+      "name": "TECNOLOGIA DEMOCRATIZA O CHAKRA",
+      "summary": "Ferramentas que armazenam jutsu, próteses que amplificam, métodos que dispensam décadas de treino. Um civil com uma ferramenta consegue o que um jonin levou 20 anos para aprender. Isso destrói a base inteira do poder shinobi — e quem detém a fábrica passa a valer mais que quem detém a vila.",
+      "source": [
+        "N-GOV XIII-4 gerador 3"
+      ]
+    },
+    {
+      "id": "gen_4_o_vacuo_das_bestas",
+      "type": "generator",
+      "name": "O VÁCUO DAS BESTAS",
+      "summary": "Se as Bestas com Cauda foram libertadas, extintas ou reseladas, o equilíbrio de poder que Hashirama montou não existe mais. Quem tem a arma de dissuasão agora? A corrida para substituí-la é a corrida armamentista deste mundo.",
+      "source": [
+        "N-GOV XIII-4 gerador 4"
+      ]
+    },
+    {
+      "id": "gen_5_clas_em_declinio_e_clas_em_ascensao",
+      "type": "generator",
+      "name": "CLÃS EM DECLÍNIO E CLÃS EM ASCENSÃO",
+      "summary": "Linhagens se diluem por casamento fora do clã. Um clã que perde o kekkei genkai perde o assento no conselho, e vai lutar contra isso. Simultaneamente, famílias sem nome enriquecem e querem o assento vago.",
+      "source": [
+        "N-GOV XIII-4 gerador 5"
+      ]
+    },
+    {
+      "id": "gen_6_as_vilas_menores_se_armam",
+      "type": "generator",
+      "name": "AS VILAS MENORES SE ARMAM",
+      "summary": "Ame, Taki, Kusa e os países-tampão passaram três guerras sendo campo de batalha alheio. Uma aliança de vilas menores contra as Cinco Grandes é a revolta política mais óbvia do mundo e nunca aconteceu — ainda.",
+      "source": [
+        "N-GOV XIII-4 gerador 6"
+      ]
+    },
+    {
+      "id": "gen_7_o_que_sobrou_dos_otsutsuki",
+      "type": "generator",
+      "name": "O QUE SOBROU DOS ŌTSUTSUKI",
+      "summary": "A linhagem de Hamura na lua. Fragmentos de chakra. Tábuas de pedra com instruções. Escala MÍTICA — usar com a parcimônia da seção 45: aparição de campanha, nunca de arco.",
+      "source": [
+        "N-GOV XIII-4 gerador 7"
+      ]
+    },
+    {
+      "id": "gen_8_a_conta_da_verdade",
+      "type": "generator",
+      "name": "A CONTA DA VERDADE",
+      "summary": "Todo segredo enterrado tem prazo. O massacre Uchiha, a Raiz, o que o Terceiro escondeu, o que o PC escondeu. Documento achado, testemunha viva, agente que quebrou o selo da língua. A revelação de um segredo velho é o motor político mais barato e mais eficiente que existe. COMO USAR: o DM mantém 3-5 geradores ativos como fios paralelos (Sistema, seção 45), de naturezas diferentes. Fio ignorado amadurece sozinho. Nada converge à força.",
+      "source": [
+        "N-GOV XIII-4 gerador 8"
+      ]
+    }
+  ]
+}

@@ -61,6 +61,26 @@ class PhysicsTest(unittest.TestCase):
                 self.assertEqual([w for w in words if re.search(rf"\b{w}\b", text)], [], f)
 
 
+class InstitutionsTest(unittest.TestCase):
+    def test_org_anchors_of_the_naruto_ruler(self):
+        """T-033: as âncoras da régua de lá saem da conta (world/dados/regua-organizacao.json): um time genin com o sensei
+        quase chega a 2 de força; o distrito concedido dos Uchiha fica acima do complexo próprio dos Hyūga."""
+        from engine.domain import org_qualities
+        rule = Universe("naruto", REPO / "universes").rules("domain")["organization_qualities"]
+        team = org_qualities(rule, {"forca": {"genin": 3, "jonin": 1}})["forca"]
+        self.assertEqual((team["score"], team["note"]), (7, 1))
+        uchiha = org_qualities(rule, {"patrimonio": [{"tipo": "distrito", "posse": "concedida"}]})["patrimonio"]["note"]
+        hyuga = org_qualities(rule, {"patrimonio": [{"tipo": "sede", "posse": "propria"}]})["patrimonio"]["note"]
+        self.assertGreater(uchiha, hyuga)
+
+    def test_queue_is_ordered_and_dated_by_year_only(self):
+        """T-001: a fila tem ano e ordem; o dia não está no cânone, e o World o dá ao agendar."""
+        recs = sorted((r for r in Universe("naruto", REPO / "universes").canon().values() if r.get("type") == "queue_event"),
+                      key=lambda r: r["order"])
+        self.assertEqual([r["year"] for r in recs], sorted(r["year"] for r in recs))
+        self.assertFalse(any("day" in r for r in recs))
+
+
 class CanonTest(unittest.TestCase):
     def setUp(self):
         self.u = Universe("naruto", REPO / "universes")

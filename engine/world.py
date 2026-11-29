@@ -1366,5 +1366,34 @@ def compute_tick(c: Campaign, start_abs: int, end_abs: int, end_clock: dict) -> 
             dom = c.load(rel)
             pending.append(f"Período novo em {dom.get('id')} ({pace['close_name']}): fechar o que terminou "
                            f"(`domain <c> {dom.get('id')} --season --turn T…` + evento de domínio + relatórios das pastas)")
-
+    pending += canon_queue_due(c, end_abs)
     return {"events": events, "knowledge": knowledge, "report": report, "pending": pending}
+
+
+def canon_queue_due(c: Campaign, day: int) -> list[str]:
+    """Demiurgus T-001 e T-013: a fila datada do cânone (registros ``queue_event``) e os geradores do regime aberto
+    (``generator``) do universo. O cânone dá o ano e a ordem, nunca o dia: o tick só lembra o World do que o ano já traz e
+    ainda não está na agenda (``scheduled[].canon_queue``) nem no relógio (``clocks[].generator``); quem agenda dá a data e o
+    porquê, e chega como notícia, nunca como menu nem chamado. Sem os registros no universo (o MT), nada."""
+    canon = c.universe.canon()
+    queue = sorted((r for r in canon.values() if r.get("type") == "queue_event"), key=lambda r: (r.get("year", 0), r.get("order", 0)))
+    gens = [r for r in canon.values() if r.get("type") == "generator"]
+    if not queue and not gens:
+        return []
+    year = cal_mod.from_absolute(c.universe.calendar(), day)[0]
+    ws = c.load("agent_state/world.json", {})
+    have = {s.get("canon_queue") for s in ws.get("scheduled", []) or []}
+    out = []
+    regime = (c.meta.get("config") or {}).get("canon_regime", "sincronizado")
+    nxt = [r for r in queue if r["id"] not in have and r.get("year", 0) <= year]
+    if regime == "sincronizado" and nxt:
+        r = nxt[0]
+        out.append(f"📜 fila do cânone, ano {r.get('year')}: {r['name']} ({r['id']}) ainda não está na agenda: o World a agenda com dia e "
+                   f"porquê (scheduled canon_queue: {r['id']}); chega como notícia, nunca como menu ou chamado")
+    if regime == "aberto":
+        clocks = {k.get("generator") for f in c.factions().values() for k in f.get("clocks", []) or []}
+        miss = [g["name"] for g in gens if g["id"] not in clocks]
+        if miss:
+            out.append(f"⚙️ regime aberto: geradores sem relógio ({', '.join(miss[:4])}): o World os põe como relógio de facção "
+                       f"(clocks[].generator); nunca menu")
+    return out

@@ -325,6 +325,12 @@ def _validate_characters(c: Campaign, rep: Report) -> dict[str, dict]:
         guild = ch.get("guild") or {}
         if guild.get("rank") is not None and guild["rank"] not in u.guild_ranks:
             rep.error("BAD_RANK", f"rank de guilda inválido: {guild['rank']}", where)
+        reg = u.rules("social").get("threat_registry")  # T-015: o registro de ameaça (Livro Bingo); só o universo com a regra
+        if reg and ch.get("bingo") is not None:
+            b = ch["bingo"] if isinstance(ch["bingo"], dict) else {}
+            if b.get("rank") not in u.work_ranks or not isinstance(b.get("recompensa_copper"), int) or not b.get("fonte"):
+                rep.error("THREAT_REGISTRY", f"bingo = {{rank: {'|'.join(u.work_ranks)}, recompensa_copper: <int>, fonte: <o feito "
+                                             f"testemunhado>}}, não {ch['bingo']!r} (rules/social.json#threat_registry)", where)
         if ch.get("location") and c.location(ch["location"]) is None:
             rep.error("REF", f"local inexistente: {ch['location']}", where)
         if "faction_ids" in ch and not isinstance(ch["faction_ids"], list):  # aviso: a mesa segue (giraud_ashton, DEV-20261123-01)

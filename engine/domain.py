@@ -341,6 +341,11 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
     despesa = declared + juros + tributo + custo_proj + sum(v for _, v in mesadas) + charges["instituicoes"] + charges["garantia"]
     invest = investment_income(c, d, per["days"])
     renda += sum(x["copper"] for x in invest)
+    # T-011: o suserano paga a verba (o Daimyō à vila); só o universo com rules/domain.json#suzerain
+    verba = 0
+    if c.universe.rules("domain").get("suzerain"):
+        verba = round(int((d.get("suserano") or {}).get("verba_estacao_copper", 0) or 0) * frac)
+    renda += verba
     saldo = renda - despesa
     tesouro = int(d.get("tesouro_copper", 0))
     delegados = [{"pasta": m.get("pasta"), "ministro": m.get("npc"), "verba_copper": int(m.get("verba_estacao_copper", 0)),
@@ -355,6 +360,8 @@ def season_plan(c: Campaign, domain_id: str) -> dict:
               "instituicoes": [{"id": i.get("id"), "dono": i.get("dono")} for i in instituicoes]}
     if invest:
         record["investimentos"] = invest
+    if verba:
+        record["verba_suserano"] = verba
     reason = f"domain_season:{domain_id}"
     ops = [{"by": "rules", "op": "set", "file": rel, "path": "tesouro_copper", "value": tesouro + saldo, "reason": reason},
            {"by": "rules", "op": "set", "file": rel, "path": "estacao_processada", "value": idx, "reason": reason},
@@ -508,3 +515,32 @@ def _institution_effects(c: Campaign, dom: str, turn: dict, after: dict, said: d
         ops += [{"by": "rules", "op": "set", "file": rel, "path": "fontes", "value": fontes, "reason": f"domain_report:{dom}"},
                 {"by": "rules", "op": "set", "file": rel, "path": "renda_estacao", "value": renda, "reason": f"domain_report:{dom}"}]
     turn.setdefault("state_changes", []).extend(op for op in ops if op not in turn["state_changes"])
+
+
+def org_qualities(rule: dict, ins: dict) -> dict:
+    """Demiurgus T-033: as cinco qualidades de uma organização (REIGN) saem dos insumos pela régua do universo
+    (rules/domain.json#organization_qualities): a nota não se escreve, muda quem muda o insumo."""
+    def note(score: float, thresholds: list) -> int:
+        return max([n for lim, n in thresholds if score >= lim] or [0])
+
+    out = {}
+    for q, r in rule.items():
+        if not isinstance(r, dict) or q == "source":
+            continue
+        got = ins.get(q)
+        if "base" in r:  # lealdade: quem fica porque quer, contra quem fica preso
+            got = got or {}
+            score = r["base"].get(got.get("adesao"), 0) + (r.get("queue_bonus", 0) if got.get("fila") else 0) \
+                - sum(int(f.get("peso", 1)) for f in got.get("fissuras") or [])
+            lo, hi = r.get("limits", [0, 6])
+            out[q] = {"note": max(lo, min(hi, score)), "score": score}
+            continue
+        if "holding_multiplier" in r:  # patrimônio: o que se possui, pela posse (obra só conta pronta)
+            score = sum(r["weights"].get(h.get("tipo"), 0) * float(h.get("qtd", 1)) * r["holding_multiplier"].get(h.get("posse"), 1)
+                        for h in got or [] if h.get("estado", "pronta") == "pronta")
+        elif "weights" in r:
+            score = sum(r["weights"].get(k, 0) * float(v) for k, v in (got or {}).items())
+        else:
+            score = float(got or 0)
+        out[q] = {"note": note(score, r["thresholds"]), "score": score}
+    return out

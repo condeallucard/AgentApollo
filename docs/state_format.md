@@ -199,6 +199,11 @@ e o `last_image`; o meta que traz `menu` o serve de novo.
  "trono": {"desde_ano": 449, "direito": "conquista|aclamacao|eleicao|sangue", "milis": "hostil|neutra|uncao", "dinastia": false},
  "fontes": [{"nome": "pedágio", "renda_estacao_copper": 0, "regiao": "loc_…"}],
  "instituicoes": [{"id": "inst_…", "nome": "…", "tipo": "arquivo", "dono": "npc_…", "custo_estacao_copper": 0, "ganha": [], "perde": ["npc_…"], "eixos": ["legitimidade"], "regra": "TR…", "maturacao": 2, "estado": "nova", "regioes": ["loc_…"], "fonte": "<nome da fonte>", "fundo": {"saldo_copper": 0, "entrada_estacao_copper": 0, "saidas": [], "garantidor": "tesouro"}}]}
+// só no universo que declara a regra (Demiurgus leva D): "suserano": {"id", "verba_estacao_copper"} (a verba entra na
+// estação, rules/domain.json#suzerain) e "territorio": [{"id", "camada": "jurisdicao|propriedade|concessao", "encargo":
+// {"cargo": "<id>"}}] (concessão sem cargo: TENURE_NO_OFFICE, #tenure). Na facção, "insumos" dá as cinco qualidades
+// (engine org; #organization_qualities); na ficha, "bingo": {rank, recompensa_copper, fonte} (rules/social.json#threat_registry);
+// na agenda, "canon_queue": <id da fila do cânone> e, no relógio de facção, "generator": <id> (config.canon_regime)
 
 // world/genealogy.json — a Genealogia da Alma: quem o head nomeou (rules/combat.json#outside_powers.names)
 {"head": "pc_…", "named": [{"id": "npc_…", "name": "<o nome dado>", "by": "pc_…", "event": "E…", "bond": "pleno|ar"}],

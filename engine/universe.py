@@ -98,6 +98,11 @@ class Universe:
         return list(self.rules("guild")["ranks"])
 
     @property
+    def work_ranks(self) -> list[str]:
+        """Os ranks da instituição de trabalho do universo (Demiurgus T-034): o nome neutro para o código novo."""
+        return self.guild_ranks
+
+    @property
     def attributes(self) -> list[str]:
         return list(self.manifest["attributes"])
 
