@@ -58,5 +58,21 @@
     "gift": "presente ou paga fora do preço de weighs_copper ou mais vira decisão do NPC: o que ele faz com o dinheiro vai ao agent_state (objetivo ou intenção) e aparece no mundo como consequência (a espada nova, a dívida paga, o telhado consertado). Comércio pelo preço da tabela é só receita da casa, sem decisão",
     "can_pay": "se um NPC sem saldo consegue pagar algo, a resposta vem da ficha (ofício, casa, fortuna) contra esta tabela; quem chefia uma casa paga do tesouro do domínio (domain.json#money_trail). Se ainda houver dúvida, oráculo com a probabilidade fixada pela ficha",
     "household": "mesada da casa (domain.json#household) a quem está fora da bolsa sai do tesouro como despesa e não credita saldo; de weighs_copper ou mais, o que ele faz com ela é decisão dele (gift)"
+  },
+  "orders": {
+    "source": "rpg_adaptation, Demiurgus (autor, 29/11: ordem delegada no engine geral, entrega no fluxo sem skip, urgência paga): o prazo pela faixa de custo vem da tabela de entrega do Shadowrun 5e (6 h, 1 dia, 2 dias, 1 semana, 1 mês), encurtada pelo teto de 10 dias do autor; medido nas mesas (29/11): don_asura 19 turnos por dia na mediana, dante_silbern 7 de 29 débitos com agendado à mão",
+    "provisional": true,
+    "rule": "turn add ordem <item> \"<o que chega>\": o preço sai do praticado no lugar (world/prices.json) ou da tabela com o mercado (nunca do PC, AGENTS §13.5), × qty × price_factor da pressa; no mesmo turno debita quem paga, agenda a entrega (📦 no 📅) e grava o contrato como fato. O prazo é o da primeira faixa de lead_by_price que cabe no custo sem a pressa, ÷ lead_divisor; a entrega chega sozinha no turno em que o relógio passa da data, jogando o que for, e o item entra no inventário de quem recebe (sem cena, sem skip). Quem vai buscar com o próprio grupo é travel ou schedule, não ordem",
+    "lead_by_price": [
+      {"max_copper": 100, "hours": 4},
+      {"max_copper": 2000, "days": 1},
+      {"max_copper": 20000, "days": 3},
+      {"max_copper": 200000, "days": 7},
+      {"days": 10}
+    ],
+    "haste": {
+      "normal": {"lead_divisor": 1, "price_factor": 1},
+      "urgente": {"lead_divisor": 2, "price_factor": 1.5}
+    }
   }
 }

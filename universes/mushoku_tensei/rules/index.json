@@ -15,6 +15,7 @@
     {"when": "o que o NPC quer está velho, objetivo ou intenção que a história já cumpriu, ordem vencida, conferir antes de decidir, NPC_WANTS_UNCHECKED, --checked, 🔎 no 🫂", "see": ["rules/social.json#npc_in_scene.review_note", "agents/npc.md"]},
     {"when": "mesada, renda ou dinheiro do herdeiro e da família nobre, a casa paga a vida", "see": ["rules/domain.json#household"]},
     {"when": "renda, ofício, trabalho pago, fonte de dinheiro, sustento", "see": ["rules/economy.json#income_sources", "rules/economy.json#quest_rewards"]},
+    {"when": "encomenda, ordem delegada, mandar comprar, comprar sem ir buscar, entrega com prazo, quando chega, pressa paga, urgência", "see": ["rules/economy.json#orders"]},
     {"when": "contratar pelo nome, contrato privado, quanto vale a fama, nobre que contrata o PC", "see": ["rules/economy.json#hired_by_name"]},
     {"when": "preço, comprar, vender, quanto custa, moeda, câmbio, moeda de outro continente ou região, poder de compra, quanto vale o ouro na vida comum", "see": ["rules/economy.json#price_rules", "rules/economy.json#items", "rules/economy.json#coins", "rules/economy.json#regional_currencies", "rules/economy.json#exchange_between_continents", "rules/economy.json#purchasing_power_anchor"]},
     {"when": "rotina de treino diária, treina todo dia ou toda manhã no pátio, treino que a cena mostra, horas de treino na ficha", "see": ["rules/progression.json#training_clock.routine"]},

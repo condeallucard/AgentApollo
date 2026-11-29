@@ -21,6 +21,7 @@ from .campaign import Campaign
 from .domain import fame_records
 from .errors import EngineError
 from .knowledge import own_items
+from .ops import apply_op
 from .sm_rules import _ids, rewards_paid
 
 SETTLEMENT_KINDS = {"edificio", "distrito", "cidade", "vila", "porto", "fortaleza", "masmorra", "estrada", "passo"}
@@ -1106,6 +1107,13 @@ def _fire_scheduled(c: Campaign, ws: dict, end_abs: int, minute: int, events: li
         if s.get("consequence_of"):
             continue
         day = int(s.get("day", 10**9))
+        if s.get("order"):  # a ordem delegada chega no fluxo, sem cena nem espera pelo PC (economy.json#orders)
+            if s.get("status") == "pending" and (day < end_abs or day == end_abs and not (
+                    s.get("at") in periods and minute < periods[s["at"]][0] * 60)):
+                s["status"], fired = "done", True
+                report.append(_deliver(c, s))
+                _offscreen(s, day, events)
+            continue
         if s.get("status") == "due" and s.get("contest") and s.get("stake"):
             continue  # espera o PC até a cena que a joga (--fulfills)
         if s.get("status") in ("due", "pending") and day < end_abs and with_pc(s):  # o dia virou sem a cena com o PC
@@ -1181,6 +1189,27 @@ def _inside(c: Campaign, lid: str) -> list[str]:
             break
         out.append(x)
     return out
+
+
+def order_item_op(c: Campaign, order: dict) -> dict:
+    """O item da ordem no inventário de quem recebe: soma à pilha do mesmo id, senão entra novo."""
+    rel = c.character_path(order["to"])
+    carried = ((c.load(rel, {}) or {}).get("inventory") or {}).get("carried") or []
+    held = next((i for i in carried if isinstance(i, dict) and i.get("id") == order["item"]), None)
+    why = f"ordem entregue: {order['qty']}× {order['name']}"
+    if held:
+        return {"by": "world", "op": "inc", "file": rel, "path": f"inventory.carried[id={order['item']}].qty", "value": order["qty"], "reason": why}
+    return {"by": "world", "op": "append", "file": rel, "path": "inventory.carried", "reason": why,
+            "value": {"id": order["item"], "name": order["name"], "qty": order["qty"], "value_copper": order["unit_copper"]}}
+
+
+def _deliver(c: Campaign, s: dict) -> str:
+    order = s["order"]
+    if c.character(order.get("to")) is None:
+        return f"📦 não entregue: {order.get('name')} ({s.get('id')}): {order.get('to')} sem ficha"
+    op = order_item_op(c, order)
+    c.stage(op["file"], apply_op(c.load_copy(op["file"]), op)[0])
+    return f"📦 entregue: {order['qty']}× {order['name']} a {order['to']} ({s.get('id')}; o item já está no inventário)"
 
 
 def _offscreen(s: dict, day: int, events: list) -> None:

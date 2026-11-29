@@ -663,6 +663,10 @@ que ficou sem fato (`ORACLE_FACT_MISSING`) se grava com `facts: [{"oracle_of": "
  "scheduled": [{"id": "SCH0001", "day": 162030, "at": "manhã", "description": "Caravana de Ars chega a Roa de manhã", "status": "pending", "event": {"type": "world", "summary": "…", "location": "loc_roa", "importance": 3}}]}
 ```
 
+O agendado da `ordem` (turn add) leva `order`: `{item, name, qty, to, unit_copper, paid_copper, pressa}`
+(`rules/economy.json#orders`). No dia e período ele fecha `done` sozinho, sem cena, e põe o item no `inventory.carried`
+de `to` (soma à pilha do mesmo id).
+
 Patrono que é dádiva viva: `sage_told` = `{novo|objeto|pista|hostil|luta|agenda|mana|emocao: [ids]}` (`pista`: `<fio>:R<n>`; `agenda`: o `SCH…` grande de hoje com o PC; `mana`: `<npc>:<turno>`; `emocao`: `<npc>:<linha do stance_vs_pc>`) é do engine, o que ela já disse; o `turn new`
 grava no turno `sage_cues` (o 🧠 do que ela diz agora) e o apply recusa a prosa sem a fala dela (`SAGE_SILENT`; turno
 `sage_quiet: "<porquê>"` cala; `rules/origins.json#patron.gift.voice`); ela não tem lugar na cena (`SAGE_BODY`) e não

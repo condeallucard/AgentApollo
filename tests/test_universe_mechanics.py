@@ -361,6 +361,29 @@ class WorldInstitutionsTest(UniverseMechanicsCase):
         self.assertEqual({k: v["note"] for k, v in q.items()}, {"forca": 2, "patrimonio": 1, "lealdade": 3})
 
 
+class InstantOrderTest(UniverseMechanicsCase):
+    """O nível instantâneo da ordem delegada só existe no universo que o liga (o Solo Leveling, autor 29/11): a fusão por
+    chave soma o nível à tabela do _base, e a entrega cai no próprio turno, sem agendado. No MT ele recusa (test_turn_builder)."""
+
+    def test_instant_arrives_in_the_same_turn_at_the_universe_factor(self):
+        from engine import turns
+        from engine.apply import apply_turn
+        self._merge(self.root / "universes" / "mundo_b" / "rules" / "economy.json",
+                    {"orders": {"haste": {"instantaneo": {"instant": True, "price_factor": 3}}}})
+        clear_cache()
+        self.edit(PC, lambda ch: ch["money"].update(copper=5000))
+        self.assertEqual(set(self.c.universe.rules("economy")["orders"]["haste"]), {"normal", "urgente", "instantaneo"})
+        unit = self.c.universe.rules("economy")["items"]["espada_boa"]["base"]
+        sched = len(self.load("agent_state/world.json")["scheduled"])
+        tid, _ = turns.new_turn(self.c, "compro a espada na loja do Sistema", "social.talk")
+        turns.add_pieces(self.c, ['ordem espada_boa "Espada boa" --pressa instantaneo', "set narrative 'A espada aparece.'"])
+        apply_turn(self.reopen(), tid)
+        self.c = self.reopen()
+        self.assertEqual(self.char()["money"]["copper"], 5000 - unit * 3)
+        self.assertEqual([i["qty"] for i in self.char()["inventory"]["carried"] if i["id"] == "espada_boa"], [1])
+        self.assertEqual(len(self.load("agent_state/world.json")["scheduled"]), sched)
+
+
 class WorldInstitutionsInertInMtTest(SandboxCase):
     def test_mt_has_none(self):
         from engine.world import canon_queue_due

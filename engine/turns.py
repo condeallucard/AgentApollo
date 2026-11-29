@@ -257,6 +257,9 @@ PIECE_HELP = """pedaços (um por linha; aspas como no shell; valor JSON quando �
   schedule <dia|+N|"+2 estações"> <descrição>   --at <período> --agenda (o PC sabe: vai ao 📅) --type --location --actors --importance
                                    --contest <caso> (disputa entre os 2 de --actors: o engine rola no prazo; rules/checks.json#contests)
                                    --stake "<o que o PC tem em jogo>" (palavra ou interesse dele: a disputa espera o PC)
+  ordem <item> "<o que chega>"    --qty N --pressa <nível> (rules/economy.json#orders.haste) --to <quem recebe> --payer <quem paga> --location <onde chega>
+                                   (encomenda a terceiro: debita pela tabela, agenda a entrega no prazo da faixa de custo, 📦 no 📅,
+                                   e grava o contrato; a entrega chega sozinha no turno em que o relógio passa, item no inventário)
   travel <loc destino> --party a,b --days N (distância no ritmo do mundo; sem ela, a rota gravada) --hours H --mode --world-pace
                                    (move o PC e o grupo, avança o relógio no ritmo do PC (o dial, ou a corrida da ficha de 3× em
                                    diante: rules/travel.json#pc_speed), ou no da coluna com --world-pace,
@@ -281,7 +284,7 @@ o prazo de um plano de NPC é um schedule; ajuda completa: engine/README.md (Mon
 
 def piece_parser() -> argparse.ArgumentParser:
     p = _PieceParser(prog="turn add <c>", add_help=False)
-    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|travel|thread|menu|set|drop|why|clone")
+    sub = p.add_subparsers(dest="piece", required=True, metavar="op|event|npc|know|fact|rumor|schedule|ordem|travel|thread|menu|set|drop|why|clone")
     o = sub.add_parser("op", add_help=False)
     o.add_argument("kind", choices=OPS)
     o.add_argument("target", help="pc_/npc_/fac_/quest_/loc_<id> ou caminho (agent_state/npc_x, threads.json)")
@@ -340,6 +343,13 @@ def piece_parser() -> argparse.ArgumentParser:
         sc.add_argument(flag)
     sc.add_argument("--importance", type=int)
     sc.add_argument("--agenda", action="store_true")
+    od = sub.add_parser("ordem", add_help=False)
+    od.add_argument("item", help="chave de rules/economy.json ou de world/prices.json")
+    od.add_argument("description")
+    od.add_argument("--qty", type=int, default=1)
+    od.add_argument("--pressa", default="normal")
+    for flag in ("--to", "--payer", "--location"):
+        od.add_argument(flag)
     tv = sub.add_parser("travel", add_help=False)
     tv.add_argument("to")
     tv.add_argument("--party")
@@ -882,15 +892,13 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
     periods = c.universe.calendar().get("day_periods", {})
     if a.at and a.at not in periods:
         raise EngineError("BAD_PIECE", f"schedule --at: um período de rules/calendar.json#day_periods ({', '.join(periods)})")
-    taken = re.findall(r"SCH(\d+)", json.dumps(c.load("agent_state/world.json", {}).get("scheduled", [])) + json.dumps(turn.get("state_changes", [])))
     ev = {"type": a.type or "world"}
     ev.update({k: v for k, v in (("location", a.location), ("actors", _ids(a.actors)), ("importance", a.importance)) if v})
     day = c.today() + span[1] if span else _plain_day(c, a.day)
     if day < c.today():  # no passado o agendado vencia no mesmo apply
         raise EngineError("BAD_PIECE", f"schedule {a.day}: {_when(c.universe.calendar(), c.today(), {'day': day})} já passou; "
                                        f"hoje é o dia {c.clock['day']} (+N = N dias adiante, '+1 estação')")
-    s = {"id": f"SCH{max(map(int, taken), default=0) + 1:04d}", "day": day,
-         "description": a.description, "status": "pending", "event": ev}
+    s = {"id": _next_sch(c, turn), "day": day, "description": a.description, "status": "pending", "event": ev}
     if a.at:
         s["at"] = a.at
     if a.agenda:  # o PC sabe: entra no 📅 do cabeçalho (o agendado do mundo fica com o GM)
@@ -905,6 +913,78 @@ def _schedule(c: Campaign, turn: dict, a) -> tuple:
             raise EngineError("BAD_PIECE", "schedule --stake: só com --contest (a disputa que espera o PC)")
         s["stake"] = a.stake
     return _world_op(turn, "agent_state/world.json", "scheduled", s)
+
+
+def _next_sch(c: Campaign, turn: dict) -> str:
+    taken = re.findall(r"SCH(\d+)", json.dumps(c.load("agent_state/world.json", {}).get("scheduled", [])) + json.dumps(turn.get("state_changes", [])))
+    return f"SCH{max(map(int, taken), default=0) + 1:04d}"
+
+
+def _order_due(c: Campaign, minutes: int) -> tuple[int, str | None]:
+    """O dia e o período em que a entrega vence: o primeiro período que começa na hora da entrega ou depois; sem
+    nenhum no dia, a virada do dia seguinte (o agendado sem at vence na virada)."""
+    cal = c.universe.calendar()
+    per_day = int(cal["minutes_per_day"])
+    day, minute = divmod(c.today() * per_day + int(c.clock.get("minute", 0)) + minutes, per_day)
+    if not minute:
+        return day, None
+    starts = sorted((int(v[0]) * 60, k) for k, v in cal.get("day_periods", {}).items() if int(v[0]) * 60 >= minute)
+    return (day, starts[0][1]) if starts else (day + 1, None)
+
+
+def _order(c: Campaign, turn: dict, a) -> tuple:
+    """Ordem delegada (autor, 29/11): no mesmo pedaço debita pela tabela, agenda a entrega no prazo da faixa de custo e
+    grava o contrato como fato (rules/economy.json#orders); a entrega chega no fluxo (world._fire_scheduled), sem cena."""
+    from . import rules as R, sm_rules
+    from .world import order_item_op
+
+    orders = c.universe.rules("economy").get("orders") or {}
+    haste = (orders.get("haste") or {}).get(a.pressa)
+    if haste is None:
+        raise EngineError("BAD_PIECE", f"ordem --pressa {a.pressa}: fora da tabela do universo "
+                                       f"(rules/economy.json#orders.haste: {', '.join(orders.get('haste') or {}) or 'nenhuma'})")
+    if a.qty < 1:
+        raise EngineError("BAD_PIECE", "ordem --qty: 1 ou mais")
+    pc = c.meta.get("player_character")
+    payer, to = a.payer or pc, a.to or a.payer or pc
+    for who in (payer, to):
+        if c.character(who) is None:
+            raise EngineError("BAD_PIECE", f"ordem: {who} sem ficha")
+    place = a.location or c.load("scene.json", {}).get("location") or (c.character(to) or {}).get("location")
+    chain = c.location_chain(place) if place else []
+    practiced = next((p for lid in chain for p in reversed(sm_rules.practiced_prices(c, a.item, lid))), None)
+    if practiced:
+        unit, basis = int(practiced["price_copper"]), f"praticado em {practiced['region']}"
+    else:
+        try:
+            kinds, conds = sm_rules.market(c, place) if place else ([], [])
+            unit, basis = R.price(c.universe, a.item, kinds, conds), "rules/economy.json"
+        except EngineError as exc:
+            if exc.code != "UNKNOWN_ITEM":
+                raise
+            raise EngineError("BAD_PIECE", f"ordem {a.item}: sem preço de tabela nem praticado em {place}; ancore pelo "
+                                           f"`engine price` e registre em world/prices.json antes (SM §24)") from None
+    total = round(unit * a.qty * float(haste.get("price_factor", 1)))
+    order = {"item": a.item, "name": a.description, "qty": a.qty, "to": to, "unit_copper": unit, "paid_copper": total, "pressa": a.pressa}
+    turn.setdefault("state_changes", []).append(
+        {"by": "gm", "op": "inc", "file": c.character_path(payer), "path": "money.copper", "value": -total,
+         "reason": f"ordem: {a.qty}× {a.description} ({a.item}, {unit} cobres, {basis}; pressa {a.pressa})"})
+    if haste.get("instant"):  # só o universo que liga o nível (inerte no MT): chega no próprio turno
+        turn["state_changes"].append(order_item_op(c, order))
+        when = "no ato"
+    else:
+        lead = next((t for t in orders.get("lead_by_price") or [] if t.get("max_copper") is None or unit * a.qty <= t["max_copper"]), {})
+        minutes = (int(lead.get("days", 0)) * int(c.universe.calendar()["minutes_per_day"]) + int(lead.get("hours", 0)) * 60)
+        day, at = _order_due(c, minutes // int(haste.get("lead_divisor", 1)))
+        s = {"id": _next_sch(c, turn), "day": day, "description": a.description, "status": "pending", "agenda": True,
+             "order": order, "event": {"type": "world", **({"location": place} if place else {}), "importance": 3}}
+        if at:
+            s["at"] = at
+        _world_op(turn, "agent_state/world.json", "scheduled", s)
+        when = f"{_when(c.universe.calendar(), c.today(), s)} ({s['id']})"
+    turn.setdefault("facts", []).append({"statement": f"Ordem: {a.qty}× {a.description} para {to}, {total} cobres pagos por {payer}; "
+                                                      f"entrega {when}", "about": sorted({payer, to}), "tags": ["ordem"], "secret": False})
+    return "facts", len(turn["facts"]) - 1, None
 
 
 def _route(c: Campaign, a: str, b: str) -> dict | None:
@@ -1205,7 +1285,7 @@ def _dissolve_clones(c: Campaign, turn: dict) -> None:
 
 
 PIECES = {"op": _op, "event": _event, "npc": _npc, "know": _know, "fact": _fact, "rumor": _rumor, "schedule": _schedule,
-          "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "feito": _feat, "clone": _clone}
+          "ordem": _order, "travel": _travel, "thread": _thread, "menu": _menu, "set": _set, "drop": _drop, "why": _why, "feito": _feat, "clone": _clone}
 
 
 def header_line(c: Campaign, turn: dict) -> str:
@@ -1230,7 +1310,7 @@ def header_line(c: Campaign, turn: dict) -> str:
     agenda = sorted((s for s in world.get("scheduled", []) or []
                      if s.get("agenda") and s.get("status") in ("pending", "due") and int(s.get("day", -1)) >= today), key=lambda s: int(s["day"]))[:4]
     line = f"📍 {place} · 🕰️ Dia {clock['day']} da {season} de K{clock['year']}, {period}"
-    return line + (" · 📅 " + " · ".join(f"{s.get('description')} ({_when(cal, today, s)})" for s in agenda) if agenda else "")
+    return line + (" · 📅 " + " · ".join(f"{'📦 ' if s.get('order') else ''}{s.get('description')} ({_when(cal, today, s)})" for s in agenda) if agenda else "")
 
 
 def agenda_drift(narrative: str, head: str) -> str | None:

@@ -583,6 +583,61 @@ class TurnBuilderTest(SandboxCase):
         self.assertEqual(self.reopen().load(f"turns/{turns.next_turn_id(self.c)}.json")["npc_decisions"][-1]["decision"], "sorri")
 
 
+class OrderTest(SandboxCase):
+    """Ordem delegada (autor, 29/11; dev/demiurgus/solo_leveling/rascunho.md, princípio de ritmo): o dia dura 19 turnos na
+    mediana do don_asura, e o dante gravava débito, agendado e contrato à mão (7 de 29 débitos). Um pedaço faz os três; a
+    entrega chega no fluxo, sem cena nem skip, com o item no inventário."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        p = self.root / "campaigns" / "teste" / "entities" / "characters" / f"{PC}.json"
+        ch = json.loads(p.read_text(encoding="utf-8"))
+        ch["money"]["copper"] = 5000
+        p.write_text(json.dumps(ch, ensure_ascii=False), encoding="utf-8")
+        self.c = self.reopen()
+
+    def order(self, *lines: str) -> dict:
+        tid, _ = turns.new_turn(self.c, "encomendo uma espada ao ferreiro", "social.talk")
+        res = turns.add_pieces(self.c, [*lines, "set narrative 'O ferreiro anota o pedido.'"])
+        apply_turn(self.reopen(), tid)
+        self.c = self.reopen()
+        return res
+
+    def test_order_debits_schedules_and_arrives_in_the_flow(self):
+        unit = self.c.universe.rules("economy")["items"]["espada_boa"]["base"]
+        res = self.order('ordem espada_boa "Espada boa do ferreiro"')
+        self.assertIn("📦 Espada boa do ferreiro", res["header"])  # o turn new e o 🧭 mostram a entrega como o 📅
+        self.assertEqual(self.char()["money"]["copper"], 5000 - unit)
+        sch = self.load("agent_state/world.json")["scheduled"][-1]
+        self.assertEqual((sch["order"]["paid_copper"], sch["agenda"], sch["status"]), (unit, True, "pending"))
+        self.assertEqual(sch["day"] - self.c.today(), 1)  # até 1 ouro: 1 dia (economy.json#orders.lead_by_price)
+        self.assertIn("Ordem: 1× Espada boa do ferreiro", self.load("world/facts.json")["facts"][-1]["statement"])
+        tid, _ = turns.new_turn(self.c, "treino no pátio", "social.talk")  # um turno qualquer: nada de skip nem cena da entrega
+        turns.add_pieces(self.c, ["set time.advance_minutes 1800", "set narrative 'O dia passa no pátio.'"])
+        res = apply_turn(self.reopen(), tid)
+        c = self.reopen()
+        self.assertEqual(c.load("agent_state/world.json")["scheduled"][-1]["status"], "done")
+        self.assertEqual([i["qty"] for i in self.char()["inventory"]["carried"] if i["id"] == "espada_boa"], [1])
+        self.assertTrue(any(r.startswith("📦 entregue") for r in c.load(f"turns/{tid}.json")["world_tick"]["report"]))
+
+    def test_haste_cuts_lead_raises_price_and_instant_is_inert_in_mt(self):
+        unit = self.c.universe.rules("economy")["items"]["espada_boa"]["base"]
+        self.order('ordem espada_boa "Espada boa" --pressa urgente')
+        sch = self.load("agent_state/world.json")["scheduled"][-1]
+        self.assertEqual(self.char()["money"]["copper"], 5000 - round(unit * 1.5))
+        self.assertLessEqual(sch["day"] - self.c.today(), 1)  # 12 h: hoje ou amanhã, pelo período
+        self.assertEqual(set(self.c.universe.rules("economy")["orders"]["haste"]), {"normal", "urgente"})
+        for line in ('ordem espada_boa "x" --pressa instantaneo', 'ordem pano_magico "x"', 'ordem espada_boa "x" --qty 0'):
+            turns.new_turn(self.c, "x", "social.talk")
+            with self.assertRaises(EngineError) as ctx:
+                turns.add_pieces(self.c, [line])
+            self.assertEqual(ctx.exception.code, "BAD_PIECE")
+        with self.assertRaises(ValidationFailed):  # sem saldo: o dry run recusa o débito
+            turns.add_pieces(self.c, ['ordem espada_boa "x" --qty 9'])
+        mt = json.loads((self.root / "universes" / "mushoku_tensei" / "rules" / "economy.json").read_text(encoding="utf-8"))
+        self.assertNotIn("orders", mt)  # inerte_no_mt: o MT herda do _base, sem linha própria
+
+
 class BatchGapsTest(SandboxCase):
     """Turno aplicado sem nenhum pedaço (o lote
     recusado e o `| grep` engolindo o código de saída), `set config` que trocava o objeto inteiro, `--uses` sem jeito de
