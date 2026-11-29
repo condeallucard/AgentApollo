@@ -631,11 +631,11 @@ def _check_file_invariants(c: Campaign, turn: dict, rep: Report, originals: dict
                 age = c.age_of(after)
                 traits = {t.get("id") for t in (after.get("abilities") or {}).get("traits", []) if isinstance(t, dict)}
                 by_trait = any(r.startswith("trait:") and r.split(":", 1)[1] in traits for r in reasons)
-                if (age is None or age >= u.maturation_age()) and not by_trait:
+                if u.maturation_age() is not None and (age is None or age >= u.maturation_age()) and not by_trait:
                     rep.error("MANA_LOCKED", f"{rel}: mana máxima não cresce após a maturação ({u.maturation_age()} anos) sem traço registrado (SM §18)")
             # Santo+ sobe por feito de demonstração; tutor é bônus (SM §36, rules/progression.json#tutor);
             # rank inválido fica para o validador (BAD_RANK)
-            santo = u.rank_index("santo")
+            santo = u.rank_index(u.rules("progression")["tutor"]["from_rank"])  # o rank do feito de demonstração do universo
             ab_new, ab_old = after.get("abilities") or {}, b.get("abilities") or {}
             promotions = [(d, r, (ab_old.get("disciplines") or {}).get(d)) for d, r in (ab_new.get("disciplines") or {}).items()]
             promotions.append(("espada", (ab_new.get("sword") or {}).get("rank"), (ab_old.get("sword") or {}).get("rank")))

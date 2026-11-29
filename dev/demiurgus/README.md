@@ -14,7 +14,7 @@ Ao fechar: `retomar --mode dev --persona demiurgus/<mundo> --next "..."`. O
 
 | subpasta | mundo | origem |
 |---|---|---|
-| `naruto/` | Naruto | projeto do autor `C:\Users\Daniel\OneDrive\Documentos\NARUTO RPG`; o plano e as peças ainda em `GOAL.md` e `triagem.json` desta pasta (vão para `naruto/` quando o goal fechar) |
+| `naruto/` | Naruto | projeto do autor `C:\Users\Daniel\OneDrive\Documentos\NARUTO RPG`; o plano e as peças em `naruto/GOAL.md` e `naruto/triagem.json`; os construtores do universo em `naruto/construtores/` |
 | `solo_leveling/` | Solo Leveling | sem projeto de origem: o rascunho do autor é a camada 1 (`source/`), a obra fica abaixo dele (AGENTS §10) |
 
 Mundo novo = subpasta nova, com o cursor e a triagem dela.
@@ -91,6 +91,21 @@ sem o autor pedir a implementação com todas as letras (a leva 212 adiantou T-0
 Quando o autor pedir, a leva se implementa **nos dois repositórios**: aqui (AgentApollo) e em
 `MUSHOKU TENSEI - DEV` (AgentApollo-Dev, ao lado desta pasta em Documentos; a mesa de teste
 `giraud_ashton`), cada um em worktree, com a suíte e o `validate` da mesa de lá.
+
+## O que a absorção do Naruto ensinou (28/11)
+
+- **Peça revista não volta.** O que a revisão tirou da base fica só no universo de
+  origem, como dado dele; não se reescreve na base, no MT nem em doc.
+- **A base recebe bloco inteiro do engine**, com o MT provado igual; nunca texto
+  novo. Exemplo do MT na prosa é proveniência; o que é dado do MT o outro
+  universo troca por chave (a fusão funde fundo).
+- **Número que a fonte não tem** entra marcado `provisional` no dado e vira
+  pendência do autor na triagem; o universo do jogo não aponta para `dev/`.
+- **Leve para o Mestre:** regra do mundo em JSON lido por ponteiro e pelo 📇;
+  `policies/*.md` só quando o JSON não alcança (o orçamento sobe com o autor).
+- **Os mundos não se leem:** o ponteiro de regra resolve nas regras fundidas do
+  universo da mesa; teste que prova isso acompanha todo universo novo.
+- **Medição fora da árvore** (scratchpad); a árvore guarda o resultado.
 
 ## Nunca
 

@@ -1,0 +1,110 @@
+{
+  "source": "NSM §32 (v3.0) e 32-2 (source/rules/TESTES.md) (T-091)",
+  "attributes": {
+    "CHAKRA": {
+      "name": "Chakra",
+      "governs": "a POTÊNCIA que sai (não é reserva nem controle): jutsu que alcança, que prende, esconder"
+    },
+    "INT": {
+      "name": "Inteligência",
+      "governs": "saber, tática, leitura de terreno, fūinjutsu, anatomia, marionete, Kagemane; percepção (+ sensoriamento)"
+    },
+    "FOR": {
+      "name": "Força",
+      "governs": "golpe, carga, taijutsu de rank alto"
+    },
+    "VEL": {
+      "name": "Velocidade",
+      "governs": "deslocamento, esquiva, iniciativa, taijutsu"
+    },
+    "VONT": {
+      "name": "Vontade",
+      "governs": "resistir a genjutsu e Killing Intent, conjurar sob exaustão, tortura; nunca governa o que o PC quer"
+    },
+    "CAR": {
+      "name": "Carisma",
+      "governs": "persuadir e intimidar (CARISMA × CARISMA de elite mortal para cima)"
+    }
+  },
+  "modifier": {
+    "source": "NSM §32 (source/rules/TESTES.md): d20 + o atributo + o domínio (sem conversão)",
+    "base": 0,
+    "divisor": 1,
+    "rounding": "floor",
+    "formula": "valor (o atributo cru, escala 1–20)"
+  },
+  "scale_bands": [
+    {
+      "min": 1,
+      "max": 5,
+      "category": "civil, estudante de academia"
+    },
+    {
+      "min": 6,
+      "max": 10,
+      "category": "treinado de campo (genin e chūnin comuns)"
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "category": "veterano de elite (jōnin comum; 15 é o topo do treino comum)"
+    },
+    {
+      "min": 16,
+      "max": 20,
+      "category": "elite absoluta; 20 é o teto humano"
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "category": "sobre-humano (Hashirama, Madara, Gai no 8º Portão)"
+    },
+    {
+      "min": 26,
+      "max": 30,
+      "category": "monstro vivo (Ōtsutsuki, Bijū)"
+    },
+    {
+      "min": 31,
+      "max": null,
+      "category": "divindade encarnada"
+    }
+  ],
+  "databook_scale": "os números 1–5 do databook ×4 são o piso do canônico (world/PERSONAGENS-DATABOOK.md)",
+  "derived": {
+    "hp_max": {
+      "formula": "10 + 2*mod(VIT do engine) + 2*marcos_fisicos",
+      "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
+      "provisional": true,
+      "rank_floor": {
+        "A": 160,
+        "S": 300
+      }
+    },
+    "ac": {
+      "formula": "10 + VEL + bônus de estilo",
+      "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
+      "provisional": true
+    },
+    "initiative": {
+      "formula": "VEL + bônus de estilo",
+      "source": "NSM §32 (source/rules/TESTES.md)"
+    },
+    "mana": "a RESERVA (magic.json#mana_categories) e o CONTROLE (stats.mana.control)",
+    "carry_capacity_kg": {
+      "per_point_of": "FOR",
+      "kg_per_point": 7,
+      "source": "rpg_adaptation (a do engine)"
+    }
+  },
+  "task_bands": {
+    "source": "NSM §56 (source/rules/TESTES.md): o ATR do meio da faixa de cada rank de missão no índice das scale_bands do Naruto",
+    "threat": {
+      "D": 0,
+      "C": 1,
+      "B": 2,
+      "A": 3,
+      "S": 4
+    }
+  }
+}

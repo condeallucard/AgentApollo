@@ -1,0 +1,128 @@
+{
+  "source": "NSM §17, 19, 27 (source/rules/TAIJUTSU.md, DISCIPLINAS.md): a arte do corpo é o taijutsu (e a lâmina, o kenjutsu); a ficha usa abilities.sword com a escola do estilo",
+  "own_school": {
+    "source": "NSM §17 (source/rules/TAIJUTSU.md)",
+    "field": "abilities.sword.school",
+    "rule": "estilo próprio é escola da mesa, com o nome do jogador",
+    "damage": 0
+  },
+  "schools": {
+    "goken": {
+      "name": "Punho Forte (Gōken)",
+      "source": "NSM §17 (source/rules/TAIJUTSU.md) (T-065)",
+      "note": "Gai e Lee: dano ao corpo, força bruta, velocidade; ignora o eixo de chakra",
+      "mechanics": {
+        "damage": 1
+      }
+    },
+    "juken": {
+      "name": "Punho Gentil (Jūken)",
+      "source": "NSM §17 (source/rules/TAIJUTSU.md) (T-065)",
+      "note": "Hyūga, exige Byakugan: injeta chakra nos 361 tenketsu e SELA o sistema do alvo (sem jutsu)",
+      "mechanics": {}
+    },
+    "nintaijutsu": {
+      "name": "Nintaijutsu",
+      "source": "NSM §17 (source/rules/TAIJUTSU.md)",
+      "note": "taijutsu potencializado por chakra ou modo (Modo Kurama, Shikotsumyaku)",
+      "mechanics": {}
+    },
+    "interceptacao": {
+      "name": "Interceptação",
+      "source": "NSM §17 (source/rules/TAIJUTSU.md)",
+      "note": "o Sharingan lendo o movimento antes de acontecer",
+      "mechanics": {}
+    },
+    "kenjutsu": {
+      "name": "Kenjutsu",
+      "source": "NSM §27 (source/rules/DISCIPLINAS.md) (T-079)",
+      "note": "espada + chakra (Chakra Nagashi: a natureza no corte); Sete Espadachins da Névoa, Kumo, Iaidō, os samurai do País do Ferro (chakra sem ninjutsu)",
+      "mechanics": {}
+    }
+  },
+  "ranks": "o rank da arte é o domínio (E..SS, rules/ranks.json)",
+  "touki": {
+    "source": "o Touki é do MT; o Naruto não tem",
+    "levels": {}
+  },
+  "techniques": {
+    "source": "NSM §19 (source/rules/TAIJUTSU.md); rank do databook (canon/techniques/jutsu.json)",
+    "goken": [
+      {
+        "name": "Konoha Senpū",
+        "rank": "D",
+        "mechanics": {}
+      },
+      {
+        "name": "Kage Buyō",
+        "rank": "C",
+        "mechanics": {}
+      },
+      {
+        "name": "Omote Renge",
+        "rank": "B",
+        "mechanics": {},
+        "note": "exige o 1º portão"
+      },
+      {
+        "name": "Ura Renge",
+        "rank": "A",
+        "mechanics": {},
+        "note": "exige o 3º portão; kinjutsu de fato"
+      },
+      {
+        "name": "Asa Kujaku",
+        "rank": "A",
+        "mechanics": {},
+        "note": "6º portão"
+      },
+      {
+        "name": "Hirudora",
+        "rank": "A",
+        "mechanics": {},
+        "note": "7º portão"
+      },
+      {
+        "name": "Sekizō",
+        "rank": "A",
+        "mechanics": {},
+        "note": "7º portão"
+      },
+      {
+        "name": "Yagai",
+        "rank": "S",
+        "mechanics": {},
+        "note": "8º portão"
+      }
+    ]
+  },
+  "technique_mechanics": {
+    "source": "rpg_adaptation (o vocabulário do engine)",
+    "vocabulary": {},
+    "origins": {}
+  },
+  "kenjutsu": {
+    "source": "NSM §27 (source/rules/DISCIPLINAS.md) (T-079)",
+    "tools": [
+      "kunai",
+      "shuriken",
+      "senbon",
+      "makibishi",
+      "fumaça",
+      "papel-bomba",
+      "fio de aço",
+      "pergaminho de armazenamento"
+    ],
+    "seven_swords": [
+      "Kubikiribōchō",
+      "Samehada",
+      "Nuibari",
+      "Kabutowari",
+      "Shibuki",
+      "Kiba",
+      "Hiramekarei"
+    ],
+    "puppetry": "marionete (Kugutsu), hiden de Suna: fios de chakra, um dedo por boneco; Controle e INT altos",
+    "science_tool": "a ferramenta científica ninja só existe na linha pós-guerra"
+  }
+}

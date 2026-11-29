@@ -1,0 +1,92 @@
+{
+  "source": "NSM §9 (source/rules/TESTES.md)",
+  "order": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "SS"
+  ],
+  "labels": {
+    "E": "E — Academia (Aprendiz)",
+    "D": "D — Genin (Competente)",
+    "C": "C — Chūnin (Proficiente)",
+    "B": "B — Jōnin (Especialista)",
+    "A": "A — Elite/ANBU (Mestre)",
+    "S": "S — Kage (Lendário)",
+    "SS": "SS — mitológico (Transcendente)"
+  },
+  "scope": "Por disciplina, nunca global: o domínio de cada arte (ninjutsu, cada natureza, genjutsu, fūinjutsu, iryō, senjutsu, sensoriamento...) é a escada Aprendiz → Transcendente e o teto do que se executa com segurança (Aprendiz=E … Transcendente=SS). O posto ao lado do rank é o repertório que a vila espera do título, nunca o teto de quem o tem (CAN-29); SS é regra de mesa, escala mitológica (NSM §9)",
+  "domain_names": {
+    "E": "Aprendiz",
+    "D": "Competente",
+    "C": "Proficiente",
+    "B": "Especialista",
+    "A": "Mestre",
+    "S": "Lendário",
+    "SS": "Transcendente"
+  },
+  "attack_bonus": {
+    "source": "NSM §9 (source/rules/TESTES.md): o bônus do domínio na disciplina",
+    "E": 0,
+    "D": 1,
+    "C": 2,
+    "B": 4,
+    "A": 6,
+    "S": 8,
+    "SS": 10
+  },
+  "spell_damage": {
+    "source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir; a escada de dano do engine pelo índice do rank",
+    "provisional": true,
+    "E": "1d8",
+    "D": "2d8",
+    "C": "4d8",
+    "B": "8d8",
+    "A": "12d8",
+    "S": "narrative",
+    "SS": "narrative",
+    "plus": "mod(INT) do conjurador, uma vez por técnica (o engine; o Naruto pode querer o CHAKRA, a potência)"
+  },
+  "mana_cost": {
+    "source": "NSM §6 (source/rules/CHAKRA.md) — tabela v2.7 (T-9), escolhida por benchmark (média 9,71 de 7,5)",
+    "E": 2,
+    "D": 5,
+    "C": 12,
+    "B": 30,
+    "A": 75,
+    "S": 190,
+    "SS": 600
+  },
+  "scale_resolution": {
+    "source": "NSM §33 e 56 (source/rules/TESTES.md, core/INVARIANTES.md): a Justiça Absoluta e a escada de oponente",
+    "narrative_if_rank_diff_at_least": 2,
+    "advantage_if_rank_diff": 1,
+    "narrative_miss_if_rank_below_at_least": 3,
+    "same_rank": "combate pleno",
+    "below": "desvantagem; vencer exige plano, terreno, sacrifício ou milagre",
+    "rule": "A escala decide antes do dado; o rank é o da ficha (domínio na disciplina), nunca o posto (CAN-29). O muito mais fraco não fere: custa posição, tempo ou recurso (T-093, NSM §32-6)",
+    "guild_rank_to_rank": {
+      "D": "D",
+      "C": "C",
+      "B": "B",
+      "A": "A",
+      "S": "S"
+    },
+    "guild_rank_to_rank_source": "a missão D–S e o rank de técnica usam as mesmas letras (NSM §36, §56)"
+  },
+  "impact_scale": {
+    "source": "NSM §9 (source/rules/TESTES.md) (o que cada rank faz) e §15 (narrar no rank)",
+    "E": "utilidade de Academia: clone ilusório, transformação, substituição",
+    "D": "utilidade e armadilha; elemental básico; fere uma pessoa",
+    "C": "elemental de combate real; derruba um grupo; casa em chamas",
+    "B": "técnica de assinatura; dano de esquadrão; muralha de terra ou d'água",
+    "A": "decide uma batalha (Chidori, Rasengan, Kage Bunshin em massa)",
+    "S": "redesenha o campo (Susanoo, Mokuton de escala, Bijūdama, Edo Tensei)",
+    "SS": "escala mitológica: Ōtsutsuki, Juubi, Tsukuyomi Infinito, Rinne Tensei",
+    "rule": "Narrar no rank da ficha, nunca abaixo; todo jutsu tem cara, som, cheiro e temperatura (NSM §15)"
+  },
+  "elite_from": "A"
+}

@@ -1,0 +1,287 @@
+{
+  "source": "NSM §32, 33, 57 (source/rules/TESTES.md)",
+  "check": {
+    "formula": "d20 + o atributo (cru, 1–20) + o bônus do domínio na disciplina + outros (NSM §32)",
+    "attribute_aliases": {
+      "PER": "INT",
+      "VONTADE": "VONT",
+      "CARISMA": "CAR",
+      "FORCA": "FOR",
+      "VELOCIDADE": "VEL",
+      "INTELIGENCIA": "INT"
+    },
+    "advantage": "rolar 2d20 e usar o maior; desvantagem usa o menor; não acumulam (NSM §32-5)",
+    "critical": "20 natural é sucesso com algo a mais; 1 natural é falha que custa (posição, tempo, chakra, exposição), nunca mutilação por surpresa; o crítico não burla regra dura (NSM §32)"
+  },
+  "skills": {
+    "source": "rpg_adaptation: a grade de perícias do engine com os atributos do Naruto; percepção = INT + sensoriamento (NSM §9-4); persuadir e intimidar = CARISMA (NSM §32-2, §57-2)",
+    "atletismo": {
+      "name": "Atletismo",
+      "attribute": "FOR",
+      "verbs": "escalar, nadar, saltar, carregar",
+      "arts": [],
+      "resists_with": "atletismo"
+    },
+    "acrobacia": {
+      "name": "Acrobacia",
+      "attribute": "VEL",
+      "verbs": "equilíbrio, queda, esquiva no terreno",
+      "arts": [],
+      "resists_with": "acrobacia"
+    },
+    "furtividade": {
+      "name": "Furtividade",
+      "attribute": "VEL",
+      "verbs": "esconder-se, andar sem ruído, seguir sem ser visto",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "percepcao"
+    },
+    "suprimir_chakra": {
+      "name": "Suprimir o chakra",
+      "attribute": "CHAKRA",
+      "verbs": "esconder a própria presença de chakra",
+      "arts": [
+        "ninjutsu"
+      ],
+      "against": "pessoa",
+      "resists_with": "percepcao"
+    },
+    "maos_leves": {
+      "name": "Mãos leves",
+      "attribute": "VEL",
+      "verbs": "furtar, plantar, trocar o selo na mão",
+      "arts": [],
+      "resists_with": "percepcao"
+    },
+    "resistencia": {
+      "name": "Resistência",
+      "attribute": "VONT",
+      "verbs": "aguentar dor, veneno, fome, tortura",
+      "arts": []
+    },
+    "investigacao": {
+      "name": "Investigação",
+      "attribute": "INT",
+      "verbs": "examinar, deduzir, achar pista",
+      "arts": []
+    },
+    "conhecimento": {
+      "name": "Conhecimento",
+      "attribute": "INT",
+      "verbs": "história, clãs, técnicas, política",
+      "arts": []
+    },
+    "medicina": {
+      "name": "Medicina",
+      "attribute": "INT",
+      "verbs": "diagnóstico, anatomia, veneno",
+      "arts": [
+        "iryo"
+      ]
+    },
+    "percepcao": {
+      "name": "Percepção",
+      "attribute": "INT",
+      "verbs": "notar, ouvir, ver o escondido",
+      "arts": [
+        "sensoriamento"
+      ],
+      "resists_with": "furtividade"
+    },
+    "intuicao": {
+      "name": "Intuição",
+      "attribute": "INT",
+      "verbs": "ler a pessoa, achar a mentira",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "enganacao"
+    },
+    "persuasao": {
+      "name": "Persuasão",
+      "attribute": "CAR",
+      "verbs": "convencer, negociar",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "vontade",
+      "social": true
+    },
+    "intimidacao": {
+      "name": "Intimidação",
+      "attribute": "CAR",
+      "verbs": "ameaçar, Killing Intent",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "vontade",
+      "social": true
+    },
+    "enganacao": {
+      "name": "Enganação",
+      "attribute": "CAR",
+      "verbs": "mentir, disfarçar a intenção",
+      "arts": [],
+      "against": "pessoa",
+      "resists_with": "intuicao",
+      "social": true,
+      "listener": true
+    },
+    "vontade": {
+      "name": "Vontade",
+      "attribute": "VONT",
+      "verbs": "resistir a genjutsu, a Killing Intent, à ordem",
+      "arts": [
+        "genjutsu"
+      ]
+    }
+  },
+  "threat_dc": {
+    "source": "NSM §33-C e 56 (source/rules/TESTES.md): CD = 10 + o eixo do oponente, o eixo na faixa do rank da missão (padrão = o piso da faixa, chefe = o teto); o PV é provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir",
+    "D": {
+      "standard": 13,
+      "boss": 16,
+      "hp": [
+        20,
+        45
+      ]
+    },
+    "C": {
+      "standard": 17,
+      "boss": 22,
+      "hp": [
+        45,
+        90
+      ]
+    },
+    "B": {
+      "standard": 23,
+      "boss": 28,
+      "hp": [
+        90,
+        160
+      ]
+    },
+    "A": {
+      "standard": 29,
+      "boss": 34,
+      "hp": [
+        160,
+        300
+      ]
+    },
+    "S": {
+      "standard": 35,
+      "boss": 40,
+      "hp": [
+        300,
+        600
+      ]
+    },
+    "provisional_hp": true
+  },
+  "difficulty": {
+    "source": "NSM §33 (source/rules/TESTES.md)",
+    "trivial": 5,
+    "facil": 10,
+    "moderado": 13,
+    "dificil": 16,
+    "muito_dificil": 20,
+    "heroico": 25,
+    "lendario": 30,
+    "sobre_humano": 35,
+    "monstruoso": 40,
+    "divino": 45,
+    "rule": "CD = 10 + o eixo do que se opõe, nunca de quem rola; obstáculo de gente comum não sobe porque o PC é forte"
+  },
+  "social_dc": {
+    "source": "NSM §33 (source/rules/TESTES.md): pela natureza do NPC, tabela fixa; acima de elite mortal é disputa CARISMA × CARISMA (empate favorece o NPC)",
+    "comum": {
+      "range": [
+        8,
+        10
+      ],
+      "training": 0,
+      "example": "civil comum"
+    },
+    "profissional": {
+      "range": [
+        12,
+        14
+      ],
+      "training": 2,
+      "example": "mercador, burocrata"
+    },
+    "elite_mortal": {
+      "range": [
+        14,
+        16
+      ],
+      "training": 4,
+      "example": "conselheiro, chefe de clã, jōnin veterano (TETO)"
+    },
+    "rule": "a rolagem social ganha a SALA, nunca o TABULEIRO: sucessão, voto de conselho e verba do Daimyō correm pela governança (NSM XIII), não por um d20"
+  },
+  "contests": {
+    "source": "NSM §20, 21, 9-4 (source/rules/GENJUTSU.md, PROGRESSAO.md)",
+    "genjutsu": {
+      "apply": "d20 + CHAKRA + domínio em genjutsu",
+      "resist": "d20 + VONT + domínio em genjutsu",
+      "depth": {
+        "raso": [
+          1,
+          4
+        ],
+        "firme": [
+          5,
+          9
+        ],
+        "total": [
+          10,
+          null
+        ]
+      },
+      "layers_dc": 3,
+      "body": "não fere de verdade, mas o corpo acredita: choque, desmaio, trauma",
+      "vectors": {
+        "visual": "contato ocular; anulado por névoa, escuridão, olhos fechados, olhar os pés",
+        "sonoro": "som, sino, flauta, voz; ignora os olhos; Fūton dispersa",
+        "tatil": "contato físico",
+        "ambiental": "selo, armadilha, área preparada"
+      },
+      "breaks": [
+        "Genjutsu Kai (perceber + Controle bom)",
+        "chakra de terceiro",
+        "dor real",
+        "obstruir o vetor",
+        "dōjutsu ou mente treinada"
+      ],
+      "rule": "a quebra fica visível no menu (genjutsu sem saída é sequestro); a palavra Yin tem data (TM-10)"
+    },
+    "sensing": {
+      "hide": "d20 + CHAKRA + domínio em ninjutsu",
+      "find": "d20 + INT + domínio em sensoriamento",
+      "rule": "esconder o chakra × sentir é disputa; sensoriamento é órgão, quase ninguém tem"
+    }
+  },
+  "passive_resistance": {
+    "source": "NSM §21 (source/rules/GENJUTSU.md) (TM-19, T-071)",
+    "by_will": {
+      "16-20": 2,
+      "21-25": 3,
+      "26+": 4
+    },
+    "declared": "Uzumaki, Aburame e jinchūriki declaram na ficha (valor 2–4, fonte); com as duas, vale a maior",
+    "rule": "o número sai da régua, nunca de cabeça"
+  },
+  "forms": {
+    "mundo_why_from_band": 6,
+    "mundo_why_from_band_source": "NSM §33-C (source/rules/TESTES.md): a CD do Naruto é 10 + o eixo; acima do teto humano (eixo 21+) a CD passa de 31, a faixa 6 da escala dele"
+  },
+  "oracle": {
+    "price_words": [
+      "ryo",
+      "ryō",
+      "ryos",
+      "ryōs"
+    ]
+  }
+}

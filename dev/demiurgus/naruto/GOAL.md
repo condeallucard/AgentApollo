@@ -15,7 +15,7 @@ este (`MUSHOKU TENSEI RPG`) e `MUSHOKU TENSEI - DEV` (ao lado, em Documentos; me
 Tudo vai nos dois, inclusive o universo Naruto.
 
 Ler antes de começar: `AGENTS.md`, `dev/RETOMAR.md`, `dev/demiurgus/README.md` (as regras de curadoria),
-`dev/demiurgus/triagem.json` (o plano e cada peça, com `condicao`, `testes`, `revisao`, `inerte_no_mt`),
+`dev/demiurgus/naruto/triagem.json` (o plano e cada peça, com `condicao`, `testes`, `revisao`, `inerte_no_mt`),
 `dev/fluxo-da-leva.md` (o fluxo de toda leva) e `docs/architecture.md`.
 
 ### Fase 1, planejar (fecha a curadoria antes de qualquer código)

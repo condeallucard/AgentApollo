@@ -109,7 +109,7 @@ class Universe:
 
     @property
     def resource(self) -> dict:
-        """O recurso de energia (Demiurgus T-034): ``universe.json`` → ``resource``; o campo de estado é ``stats.mana`` em todo
+        """O recurso de energia (Demiurgus T-034): ``universe.json#resource``; o campo de estado é ``stats.mana`` em todo
         universo (compatível com o save); o que muda é o nome que o Mestre lê."""
         return {"label": "mana", **(self.manifest.get("resource") or {})}
 
@@ -123,8 +123,10 @@ class Universe:
     def calendar(self) -> dict:
         return self.rules("calendar")
 
-    def maturation_age(self) -> int:
-        return int(self.rules("magic")["maturation_age"])
+    def maturation_age(self) -> int | None:
+        """A idade em que o tanque trava (MT-CAN-02); None no universo em que a reserva cresce a vida toda (o Naruto)."""
+        age = self.rules("magic").get("maturation_age")
+        return None if age is None else int(age)
 
     def content_adult_age(self) -> int:
         return int(self.rules("races")["content_adult_age"])

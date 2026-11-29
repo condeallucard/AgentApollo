@@ -166,8 +166,35 @@ def md_at(text: str, sec: str) -> dict | None:
             "start": m.start(), "end": end, "body": text[text.rfind("\n", 0, m.start()) + 1:end if end > 0 else None].strip()}
 
 
-def resolve(ref: str, key: str | None = None, sec: str | None = None, base: Path | None = None) -> tuple[Path, object] | str:
+def _rule_block(name: str, key: str, uid: str | None) -> tuple[Path, object] | None:
+    """`rules/<nome>.json#chave` nas regras FUNDIDAS de um universo por vez (base → extends → universo; Demiurgus T-017):
+    o da mesa quando se sabe, senão um por um na ordem do nome (o MT primeiro). O arquivo citado é a camada onde a chave
+    de topo mora; um mundo nunca resolve o ponteiro no bloco parcial do outro."""
+    from .errors import EngineError
+    from .universe import get_universe
+
+    for up in _universes(uid):
+        u = get_universe(up.name)
+        try:
+            found = json_at(u.rules(name), key)
+        except EngineError:
+            continue
+        if found is None:
+            continue
+        top = found[0].split(".")[0]
+        for d in reversed(u.rule_dirs()):
+            f = d / f"{name}.json"
+            if f.exists() and top in json.loads(f.read_text(encoding="utf-8")):
+                return f, found
+    return None
+
+
+def resolve(ref: str, key: str | None = None, sec: str | None = None, base: Path | None = None,
+            uid: str | None = None) -> tuple[Path, object] | str:
     """Ponteiro → (arquivo, bloco ou seção) ou o motivo de não resolver."""
+    rule = re.fullmatch(r"rules/([\w-]+)\.json", ref)
+    if rule and key and (got := _rule_block(rule.group(1), key, uid)):
+        return got
     files = candidates(ref, base)
     if not files:
         return "arquivo não existe"
@@ -567,7 +594,7 @@ def show(target: str, uid: str | None = None, limit: int = 4000) -> tuple[dict, 
         ref = name + (ext or (".json" if key else ".md"))
         if not candidates(ref) and not ext and key:
             ref = f"rules/{name}.json"
-        got = resolve(ref, key, sec or title)
+        got = resolve(ref, key, sec or title, uid=uid)
         if isinstance(got, str):
             from .errors import EngineError
             raise EngineError("RULE_NOT_FOUND", f"{target}: {got} (assunto em palavras: engine rules <palavras>)")

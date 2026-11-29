@@ -127,7 +127,7 @@
       "risco": "copiar a mecânica de lá onde o engine daqui já tem a genérica (dois jeitos de rolar, duas réguas de rank); física de lá que contradiz o engine (5 atributos, domínio por disciplina, recuperação de chakra em duas operações) entrar como exceção",
       "contra": "o engine é do MT (T-034): sem generalizar recurso, ranks, atributos e instituição de trabalho, a física vira arquivo morto",
       "condicao": "cada seção vira a chave equivalente em universes/naruto/rules/*.json, no formato do MT; o que pede mecânica que o engine não tem vai pela genérica: genjutsu como disputa (checks.json#contests), portões e Byakugō pelo T-014, kuchiyose pela categoria contrato (rewards.json) com o clã como entidade, estoque e transferência de chakra como operação de recurso, jutsu livre (16) pelo grimoire, sensoriamento × percepção (9-4) como perícia e derivada, mutilação que a medicina não cura como tabela de cura do universo (par: magic.json#healing_table do MT); a tabela de reserva e custo se prova contra o cânone pelo método do bench_chakra (7 critérios ancorados, média > 7,5) antes de entrar; patrono opção B (camada Ōtsutsuki) só se config.patron aceitar entidade do cânone (medir)",
-      "estado": "desmembrado",
+      "estado": "feito",
       "decisao": null,
       "medicao": "replay: um combate e um treino da gojo (lá) refeitos no engine daqui com a física transposta dão o mesmo resultado de mesa; o bench_chakra passa",
       "em": "T-041 a T-099 (física, peça a peça)",
@@ -142,7 +142,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C (2026-11-28): desmembrada; a física do Naruto em universes/naruto/rules/*.json, peça a peça (T-041 a T-099); fonte intocada em universes/naruto/source/; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-006",
@@ -845,7 +846,7 @@
       "contra": "—",
       "condicao": "CAN-NN vira NT-CAN-NN (invariante, camada project); lore e databooks viram registros de canon/ com source e camada (o projeto do autor = project, a obra = obra); NPC com número segue o T-14 de lá (numerar com o autor, item a item); a estrutura do check_canone entra no validate; source/ guarda o corpus intocado; tudo sob demanda",
       "medicao": "canon search de 20 perguntas de mesa (quem é, onde fica, que rank) acha o registro",
-      "estado": "desmembrado",
+      "estado": "feito",
       "decisao": null,
       "em": "T-108 a T-119 (cânone, peça a peça)",
       "plano": {
@@ -855,7 +856,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: desmembrada; o cânone em universes/naruto/canon/ (55 invariantes NT-CAN, 439 técnicas, 152 pessoas por era, lore por seção), lint verde; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-036",
@@ -867,7 +869,7 @@
       "contra": "—",
       "condicao": "distancias → travel.json#routes; regua-fama → social.json#fame do universo (o motor daqui vence, T-016); regua-missao-s → T-015",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -878,7 +880,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: distâncias → rules/travel.json#routes; régua da missão S → rules/guild.json#rank_s; a régua da fama de lá NÃO vem (descrevia o motor de fama do Naruto RPG, e o motor daqui vence, T-016): fica a fama do engine com os nomes do Naruto (rules/social.json#fame); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-037",
@@ -1077,7 +1080,7 @@
       "contra": "aqui não há pilha de multiplicadores ainda",
       "condicao": "a trava e o teto sobem para _base; o Naruto troca os números",
       "medicao": "—",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -1090,7 +1093,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#recovery (curto 15 %, longo 90 %, teto ×1,75, nenhum curto vale mais que um longo): dado do universo; a revisão a tirou da base; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-046",
@@ -1192,7 +1196,7 @@
       "contra": "—",
       "condicao": "só o preço vai ao universo; a escada já é do engine",
       "medicao": "—",
-      "estado": "ja_aqui",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1201,7 +1205,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#overcharge_price (acima de ×3 queima tenketsu); a escada já era do engine; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-050",
@@ -1219,7 +1224,7 @@
       "contra": "—",
       "condicao": "universo; o interromper do conjurador já é do engine (combat.json#interrupt_caster)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1228,7 +1233,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#seals (os doze selos e a escada de velocidade por marco); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-051",
@@ -1246,7 +1252,7 @@
       "contra": "—",
       "condicao": "só no Naruto",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1255,7 +1261,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#speaking (+10 %, anuncia; furtividade declarada dispensa, e a dispensa aparece no menu); só no Naruto, o CAST_NO_NAME do MT não muda; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-052",
@@ -1273,7 +1280,7 @@
       "contra": "—",
       "condicao": "registro do universo; o ofício genérico pelo T-021",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1283,7 +1290,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/narration.json#shout (romaji, nunca kanji; o grito proporcional ao esforço e raro); sem policies/*.md: lido sob demanda pelo 📇; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-053",
@@ -1301,7 +1309,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1310,7 +1318,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#false_seal; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-054",
@@ -1359,7 +1368,7 @@
       "contra": "—",
       "condicao": "universo; se o MT precisar, vira proposta nova com o caso",
       "medicao": "contar",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1368,7 +1377,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#nature_wheel.same_nature (DB3; a energia posta decide); o engine clash (T-054) já a aplica; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-056",
@@ -1386,7 +1396,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1395,7 +1405,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#affinity (o papel de chakra; −25 % dentro, +25 % fora, teto prático Especialista); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-057",
@@ -1413,7 +1424,7 @@
       "contra": "o rastro e o efeito físico já são fato do mundo aqui (magic.json#trace)",
       "condicao": "_base: elemento sem fonte; amplificação e hostilidade com números do universo; interação narrada",
       "medicao": "FEITA (28/11): 0 turnos com magia freada por falta de fonte nas duas mesas (regex na prosa): não há defeito aqui; sobe só o texto na base, sem trava",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -1426,7 +1437,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#environment (o chakra cria o elemento; o ambiente amplifica ou atrapalha, nunca habilita): dado do universo; a revisão a tirou da base; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-058",
@@ -1463,7 +1475,7 @@
       "contra": "o MT não mostra dupla de magos combinando",
       "condicao": "teste dos dois; rank acima com teto do effect_ceiling",
       "medicao": "—",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -1476,7 +1488,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#collaborative (um rank acima do maior dos dois): dado do universo; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-060",
@@ -1494,7 +1507,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1503,7 +1516,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#bloodline (kekkei genkai, tōta, Yin-Yang; sem rank D–S: a força é de quem usa); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-061",
@@ -1521,7 +1535,7 @@
       "contra": "o relógio de treino daqui pode já cobrir o tempo",
       "condicao": "o tempo pelo relógio daqui; a versão instável sobe para _base",
       "medicao": "contar",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -1534,7 +1548,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/progression.json#technique_creation (rank pela escala, tempo pelo rank, versão instável): dado do universo; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-062",
@@ -1571,7 +1586,7 @@
       "contra": "—",
       "condicao": "registros jutsu_* em canon/ com source DB1–DB4; lidos pela busca",
       "medicao": "canon get de 20 técnicas",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1580,7 +1595,8 @@
         ],
         "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/techniques/jutsu.json, 439 técnicas do JUTSU-DATABOOK com fonte DB1–DB4 e o apelido em mácron (o databook escreve Goukakyuu; a mesa, Gōkakyū); a nota de mesa nas regras; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-064",
@@ -1598,7 +1614,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1607,7 +1623,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/combat.json#taijutsu_without_chakra; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-065",
@@ -1625,7 +1642,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1634,7 +1651,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/swordsmanship.json#schools (Gōken, Jūken, nintaijutsu, interceptação, kenjutsu): o taijutsu ocupa o lugar da escola de espada do engine; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-066",
@@ -1683,7 +1701,7 @@
       "contra": "—",
       "condicao": "universo (registro)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1692,7 +1710,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/combat.json#body_price.powers.hachimon (a invocação de cada portão e a fala do sexto em diante); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-068",
@@ -1710,7 +1729,7 @@
       "contra": "—",
       "condicao": "universo, sobre checks.json#contests",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1719,7 +1738,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/checks.json#contests.genjutsu (aplicar × resistir, profundidade pela margem, camadas +3, as cinco rotas de quebra); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-069",
@@ -1760,7 +1780,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1769,7 +1789,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/checks.json#contests.genjutsu.vectors; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-071",
@@ -1787,7 +1808,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1796,7 +1817,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/checks.json#passive_resistance (VONT 16–20 +2, 21–25 +3, 26+ +4); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-072",
@@ -1844,7 +1866,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1853,7 +1875,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#fuinjutsu; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-074",
@@ -1900,7 +1923,7 @@
       "contra": "—",
       "condicao": "universo: healing_table do Naruto (alimenta o T-027)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1909,7 +1932,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#healing_table (a escada até onde para; nunca membro, olho, ressurreição); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-076",
@@ -1927,7 +1951,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1936,7 +1960,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#senjutsu (imobilidade, três escolas fechadas, teste de absorção pela CD da 9-3, petrificação, clone); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-077",
@@ -1984,7 +2009,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -1993,7 +2018,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#summon_contract.cost e .clans_seen; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-079",
@@ -2011,7 +2037,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2020,7 +2046,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/swordsmanship.json#kenjutsu; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-080",
@@ -2062,7 +2089,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2071,7 +2098,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#kinjutsu (o preço de cada um; consequência só com testemunha e decisão de facção); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-082",
@@ -2089,7 +2117,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2098,7 +2126,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#transplant; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-083",
@@ -2140,7 +2169,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2149,7 +2178,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/origins.json#sealed_power; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-085",
@@ -2191,7 +2221,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2201,7 +2231,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/creatures/bijuu.json (as nove) e rules/origins.json#jinchuriki; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-087",
@@ -2219,7 +2250,7 @@
       "contra": "—",
       "condicao": "universo; o custo no tempo longo pelo T-014",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2228,7 +2259,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/origins.json#dojutsu; o custo no tempo longo espera o T-014 (pendente_autor); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-088",
@@ -2246,7 +2278,7 @@
       "contra": "'reencarnado incopiável' já trava a cópia do PC",
       "condicao": "_base: técnica de família é conhecimento (knowledge); linhagem é traço de corpo; o roubo de hiden do PC segue o T-020",
       "medicao": "—",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -2259,7 +2291,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/origins.json#clan (clã é sangue; hiden é saber): dado do universo; a revisão a tirou da base; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-089",
@@ -2277,7 +2310,7 @@
       "contra": "—",
       "condicao": "universo, pelo T-034",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2286,7 +2319,8 @@
         ],
         "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/ranks.json (E–SS, o nome do domínio de cada degrau, o bônus +0…+10); o dano por rank é provisório (P-03); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-090",
@@ -2304,7 +2338,7 @@
       "contra": "o PROMOTION_FEAT já trava a subida",
       "condicao": "CD da tabela pelo rank alvo; custo dobrado; o dois acima usa o aviso do T-027",
       "medicao": "contar",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -2317,7 +2351,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/magic.json#above_rank (CD da 9-3; dois acima avisa antes): dado do universo; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-091",
@@ -2335,7 +2370,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2345,7 +2380,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: universe.json#attributes = os seis de lá (CHAKRA, INT, FOR, VEL, VONT, CAR), escala 1–20 (rules/attributes.json#scale_bands) e a fórmula crua d20 + atributo + domínio (attributes.json#modifier); o papel VIT do engine (o PV) é provisório em FOR (P-01); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-092",
@@ -2382,7 +2418,7 @@
       "contra": "pode já estar coberto",
       "condicao": "só a diferença do que a escala daqui não faz",
       "medicao": "contar",
-      "estado": "revisto",
+      "estado": "feito",
       "decisao": null,
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
@@ -2395,7 +2431,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/combat.json#gap_ceiling: dado do universo; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-094",
@@ -2461,7 +2498,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2470,7 +2507,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/checks.json#contests.sensing e rules/magic.json#sensing; percepção = INT + sensoriamento; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-097",
@@ -2507,7 +2545,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2516,7 +2554,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: rules/progression.json (sem XP; tutor.from_rank B: acima de Especialista o salto pede fonte; training_days); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-099",
@@ -2794,7 +2833,7 @@
       "contra": "—",
       "condicao": "world/clocks do universo; com o T-001",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2803,7 +2842,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/organizations/clocks.json (a seção de lá); o motor de relógio é o do engine; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-111",
@@ -2821,7 +2861,7 @@
       "contra": "—",
       "condicao": "universo (sessão zero)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2830,7 +2870,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/history/entry_points.json; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-112",
@@ -2848,7 +2889,7 @@
       "contra": "—",
       "condicao": "universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2857,7 +2898,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/organizations/posts.json; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-113",
@@ -2875,7 +2917,7 @@
       "contra": "—",
       "condicao": "world/places + travel.json do universo",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2885,7 +2927,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/world/geography.json e rules/travel.json#routes; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-114",
@@ -2903,7 +2946,7 @@
       "contra": "—",
       "condicao": "canon + laws.json (tabus e crimes) + narration.json (como cada vila soa) do universo; a política de conteúdo vale inteira",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2913,7 +2956,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/culture/culture.json e rules/laws.json (deserção, kinjutsu); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-115",
@@ -2931,7 +2975,7 @@
       "contra": "—",
       "condicao": "entities/factions do universo, com soberania (erro 19)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2940,7 +2984,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/organizations/organizations.json; a soberania de cada uma no mapa político da mesa (erro 19) entra na sessão zero; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-116",
@@ -2953,12 +2998,12 @@
         "medida": "—",
         "gosto": "não"
       },
-      "porque": "o número sai de arquivo",
+      "porque": "GOAL trava 4: numerar os NPCs canônicos pede o autor",
       "risco": "numerar sozinho (o T-14 de lá: com o autor, item a item)",
       "contra": "—",
       "condicao": "canon com ficha; numerar com o autor",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "pendente_autor",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -2967,7 +3012,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "recomendacao": "o elenco já está no cânone por grupo (canon/characters/groups.json) e por pessoa e era (databook.json); falta o patamar numérico de cada NPC (o T-14 de lá manda numerar com o autor, item a item). Recomendo numerar só quando uma mesa do Naruto abrir, pelos que entram em cena (o databook ×4 já dá o piso de INT, FOR e VEL), em vez de numerar 150 de uma vez"
     },
     {
       "id": "T-117",
@@ -3004,7 +3050,7 @@
       "contra": "—",
       "condicao": "canon com eras (T-109)",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -3013,7 +3059,8 @@
         ],
         "teste": "tests/test_naruto.py: o bloco existe no universo Naruto com source e o engine o lê",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/characters/databook.json (152 pessoas; uma era por databook; o piso ×4 em INT, FOR e VEL); AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-119",
@@ -3031,7 +3078,7 @@
       "contra": "—",
       "condicao": "NT-CAN-NN em canon/ com a camada; a estrutura do check_canone no validate",
       "medicao": "—",
-      "estado": "proposta",
+      "estado": "feito",
       "decisao": null,
       "plano": {
         "leva": "C",
@@ -3040,7 +3087,8 @@
         ],
         "teste": "o método do bench_chakra na tabela transposta e canon search de 20 perguntas de mesa (tests/test_naruto.py)",
         "inerte": "dado só em universes/naruto/: nenhuma linha em universes/mushoku_tensei/ nem na base"
-      }
+      },
+      "feito": "leva C: canon/invariants.json, NT-CAN-01 a 55 (⬛ project, ⬜ rpg_interpretation; a marca e a fonte DB/FB guardadas); o lint do engine é a estrutura do check_canone; AgentApollo: o commit da leva C; AgentApollo-Dev e1f8ae8"
     },
     {
       "id": "T-120",

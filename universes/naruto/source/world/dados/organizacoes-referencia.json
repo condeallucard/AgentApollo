@@ -1,0 +1,195 @@
+{
+  "o_que_e": "Organizações de REFERÊNCIA para validar a régua (engine/organizacao.py --referencia). O FATO de cada uma tem fonte; a CONTAGEM de gente não é publicada pela obra e é ⬜ INFERIDA — por isso o teste confere a ORDEM entre elas, nunca o número exato.",
+  "organizacoes": {
+    "uchiha-antes-do-massacre": {
+      "fonte": "CAN-43 (fundaram a polícia) · world/lore-npcs.md (o golpe) · o distrito Uchiha (Narutopedia) · a fissura INTERNA é a de Itachi e Shisui; o golpe é contra a VILA, não contra o clã · o distrito foi CONCESSÃO: depois da Kyūbi o Conselho os realocou na periferia (Narutopedia, Uchiha Clan)",
+      "membros": [
+        {
+          "posto": "elite",
+          "quantidade": 3
+        },
+        {
+          "posto": "jonin",
+          "quantidade": 20
+        },
+        {
+          "posto": "chunin",
+          "quantidade": 40
+        },
+        {
+          "posto": "genin",
+          "quantidade": 30
+        },
+        {
+          "posto": "civil",
+          "quantidade": 60
+        }
+      ],
+      "patrimonio": [
+        {
+          "o_que": "o distrito",
+          "tipo": "distrito",
+          "posse": "concedida",
+          "encargo": "a polícia militar"
+        }
+      ],
+      "canais": [
+        {
+          "o_que": "a polícia militar",
+          "tipo": "cargo_institucional"
+        },
+        {
+          "o_que": "o chefe no Conselho",
+          "tipo": "assento_conselho"
+        }
+      ],
+      "coesao": {
+        "adesao": "nascimento",
+        "fila": 0,
+        "fissuras": [
+          {
+            "o_que": "Itachi e Shisui contra o golpe (a casa partida por dentro)",
+            "peso": 1
+          }
+        ]
+      },
+      "tesouro": null
+    },
+    "hyuga": {
+      "fonte": "o Pássaro Engaiolado e as duas casas (Databook 1 · Narutopedia) · o complexo Hyūga",
+      "membros": [
+        {
+          "posto": "elite",
+          "quantidade": 2
+        },
+        {
+          "posto": "jonin",
+          "quantidade": 10
+        },
+        {
+          "posto": "chunin",
+          "quantidade": 20
+        },
+        {
+          "posto": "genin",
+          "quantidade": 15
+        },
+        {
+          "posto": "civil",
+          "quantidade": 40
+        }
+      ],
+      "patrimonio": [
+        {
+          "o_que": "o complexo",
+          "tipo": "sede",
+          "posse": "propria"
+        }
+      ],
+      "canais": [
+        {
+          "o_que": "o chefe no Conselho",
+          "tipo": "assento_conselho"
+        }
+      ],
+      "coesao": {
+        "adesao": "nascimento",
+        "fila": 0,
+        "fissuras": [
+          {
+            "o_que": "o selo do ramo secundário (coerção)",
+            "peso": 1
+          }
+        ]
+      },
+      "tesouro": null
+    },
+    "nara": {
+      "fonte": "a floresta do clã, com os cervos, de acesso só do clã (Narutopedia) · Shikaku no estado-maior (world/lore-organizacoes.md)",
+      "membros": [
+        {
+          "posto": "elite",
+          "quantidade": 1
+        },
+        {
+          "posto": "jonin",
+          "quantidade": 3
+        },
+        {
+          "posto": "chunin",
+          "quantidade": 5
+        },
+        {
+          "posto": "genin",
+          "quantidade": 3
+        },
+        {
+          "posto": "civil",
+          "quantidade": 15
+        }
+      ],
+      "patrimonio": [
+        {
+          "o_que": "a casa do clã",
+          "tipo": "sede",
+          "posse": "propria"
+        },
+        {
+          "o_que": "a floresta",
+          "tipo": "terreno_ha",
+          "quantidade": 20,
+          "posse": "propria"
+        }
+      ],
+      "canais": [
+        {
+          "o_que": "o comandante jōnin",
+          "tipo": "cargo_institucional"
+        },
+        {
+          "o_que": "o chefe no Conselho",
+          "tipo": "assento_conselho"
+        }
+      ],
+      "coesao": {
+        "adesao": "nascimento",
+        "fila": 0,
+        "fissuras": []
+      },
+      "tesouro": null
+    },
+    "time-genin": {
+      "fonte": "um time de Konoha (três genin e o sensei)",
+      "membros": [
+        {
+          "posto": "genin",
+          "quantidade": 3
+        },
+        {
+          "posto": "jonin",
+          "quantidade": 1
+        }
+      ],
+      "patrimonio": [],
+      "canais": [],
+      "coesao": {
+        "adesao": "voluntaria",
+        "fila": 0,
+        "fissuras": []
+      },
+      "tesouro": null
+    },
+    "vazia": {
+      "fonte": "uma organização que ainda não existe — o PC sem clã",
+      "membros": [],
+      "patrimonio": [],
+      "canais": [],
+      "coesao": {
+        "adesao": "voluntaria",
+        "fila": 0,
+        "fissuras": []
+      },
+      "tesouro": null
+    }
+  }
+}

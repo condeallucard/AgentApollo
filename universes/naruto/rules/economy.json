@@ -1,0 +1,35 @@
+{
+  "source": "NSM §36 (source/rules/ECONOMIA-E-MAPA.md)",
+  "unit": "ryo",
+  "unit_note": "o dinheiro do estado é inteiro em ryō (o campo de estado é money.copper em todo universo)",
+  "coins": {
+    "ryo": {
+      "copper": 1,
+      "feel": "a moeda do mundo shinobi"
+    }
+  },
+  "quest_rewards": {
+    "D": [
+      5000,
+      50000
+    ],
+    "C": [
+      30000,
+      100000
+    ],
+    "B": [
+      80000,
+      200000
+    ],
+    "A": [
+      150000,
+      1000000
+    ],
+    "S": [
+      1000000,
+      null
+    ],
+    "source": "FB1 (NSM §36, TM-28)"
+  },
+  "teaching": "o ensino segue a regra do engine (horas de prática para quem ensina); o ensino pago de lá não vem (T-015, o engine vence)"
+}

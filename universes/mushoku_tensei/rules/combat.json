@@ -1,13 +1,6 @@
 {
   "source": "SM §34",
   "spell_attack": "d20 + mod(CON) + bônus de rank vs CA (ou CD de resistência em área)",
-  "critical": {
-    "source": "rpg_adaptation",
-    "note": "O SM não define crítico de arma; padrão d20 (decisão do autor 2026-10-04). Ferimento grave por crítico brutal segue em #death.grave_wounds",
-    "rule": "ataque com grau critical_success (checks.json#degrees: só o 20 natural): dados de dano em dobro, modificador não; dano fixo (desarmado sem escola) dobra a base",
-    "by_band": {"com sobra": 0.5, "escala": 1},
-    "by_band_note": "rpg_adaptation, decisão do autor 2026-10-10: a faixa da folga do golpe (checks.json#margin_bands, ou a distância de rank sem dado) soma essa fração dos dados de dano — 'com sobra' +½ (arredondado para cima, somando os grupos, no tipo do maior grupo), 'escala' e o 20 natural dobram; não somam entre si. Margem 10+ como crítico fazia o Santo critar 35–58% (CA não cresce com o rank); com +½, Santo com Estilo tira 50 em média e nunca cai em ≤ 2 golpes (arquivo/playtest:dev/playtest/margem_bench.py; replay: dano médio 48, duelo de 3–5 golpes)"
-  },
   "weapon_carried": {"source": "rpg_adaptation, decisão do autor 2026-10-17", "rule": "engine attack --weapon <arma>: a arma está no inventário (item com \"weapon\": \"<arma>\") ou é conjurada por um traço (mechanics.conjured_weapon = \"<arma>\" ou lista); senão WEAPON_NOT_CARRIED. Desarmado e improvisada sempre valem", "conjured": "a arma conjurada não é desarmada (é o poder do portador) e some quando a mana dele acaba; é lâmina para o não letal se a arma do traço é lâmina"},
   "weapon_damage": {
     "source": "rpg_adaptation",
@@ -43,49 +36,6 @@
   },
   "interrupt_caster": {"attribute": "CON", "dc": "10 + dano", "on_fail": "perde o feitiço e metade da mana"},
   "parry": "reação, teste oposto; Deus-Água com vantagem",
-  "defense": {
-    "parry_with": "traço com mechanics.parry_with = \"<disciplina>\": apara usando o rank dessa disciplina no lugar do rank de espada, pela mesma regra (dado, Estilo, feitiço só com técnica que apare feitiço); opt-in da ficha, como a barreira sempre ligada (rpg_adaptation, decisão do autor 2026-10-17)",
-    "source": "SM §34 (Reação: aparar, contra de escola; APARAR/CONTRA: reação, teste oposto; Deus-Água com vantagem), §19, §20; números e esquiva = rpg_adaptation medida em arquivo/playtest:dev/playtest/estilo_bench.py (referências: GURPS defesa ativa, Mythras, PF2 Riposte, 5e Dodge/Protection; decisões do autor 2026-10-12, 88334ff:dev/plano_defesa_e_estilo.md)",
-    "aparar": "engine attack --apara: depois do acerto, quem tem rank de espada rola d20 + mod(FOR/AGI) + bônus do rank; total ≥ o do golpe = aparado, sem dano. Vantagem: escola com parry_advantage (menos contra escola com denies_parry_advantage), Estilo de quem defende (--tecnica-alvo) ou defesa total; escala entre o rank de espada de quem apara e o do golpe (1 acima: vantagem; 1 abaixo: desvantagem; 2+ acima: apara sem dado)",
-    "esquiva": "engine attack --esquiva: reação de quem não apara, só contra golpe físico (nunca feitiço): d20 + mod(AGI), sem rank; mesmas vantagens, escala pelo rank do alvo",
-    "no_defense": "20 natural não se apara nem se esquiva (GURPS: crítico tira a defesa ativa); golpe 2+ ranks acima é narrativo; finta vencida neste turno pelo atacante contra o alvo tira a defesa do próximo golpe; Golpe da Luz (ignores_parry_below) contra rank de espada inferior",
-    "reaction": "uma reação por rodada (aparar, esquivar, proteger ou ataque de oportunidade); o GM controla. Defesa total ou Espelho d'Água (all_reactions): todas as defesas da rodada",
-    "counter": "escola com counter_on_parry: aparada com folga ≥ margin abre o contra-ataque fora do turno (engine attack de quem aparou em quem atacou)",
-    "protector": "--protetor <id> com --apara: um aliado no mesmo local apara pelo alvo (gasta a reação dele; a escola e o Estilo são do protetor). Tomar o golpe no lugar do aliado é mudar o alvo: --target <protetor>",
-    "total_defense": "--defesa-total: o defensor gastou a ação principal em se defender (não ataca na rodada): vantagem no aparar ou na esquiva, contra todos os golpes da rodada",
-    "spells": "feitiço contra a CA (check --dc ac:) só se apara com técnica parries_spells (Quebra de Feitiço) e rank do feitiço ≤ o da espada; ninguém esquiva feitiço por esta regra (o autor: quebrar feitiço é raro no mundo)"
-  },
-  "engagement": {
-    "source": "rpg_adaptation — zonas relativas do 13th Age (engajado / perto / longe) e Disengage do 5e; SM §20: 'o espadachim atravessa a magia e chega no mago'",
-    "state": "world/encounter.json: participants[].engaged = ids em corpo a corpo com ele (simétrico); participants[].far = ids longe dele (simétrico); o resto está perto",
-    "melee": "golpe corpo a corpo (arma que não é arco) num encontro ativo exige o alvo em engaged (NOT_ENGAGED); ataque de oportunidade é a exceção",
-    "move": "um movimento anda uma zona (longe → perto → engajado); AGI efetiva na faixa de 3× ou mais (attributes.json#speed_by_band) anda duas; 10× ou mais, qualquer distância",
-    "opportunity": "sair do corpo a corpo andando dá a cada inimigo engajado com ele um ataque de oportunidade (engine attack --oportunidade, gasta a reação)",
-    "withdraw": "recuar: ação principal; sai do corpo a corpo sem ataque de oportunidade"
-  },
-  "conditions": {
-    "queimando": {"per_turn": "1d6", "end": "ação para apagar; fogo Rei+ não apaga por meios comuns", "per_turn_source": "rpg_adaptation"},
-    "congelando": {"per_turn": "-1 AGI", "end": "AGI 0 = imobilizado"},
-    "sangrando": {"per_turn": "1d4", "end": "cura ou torniquete; VIT testa", "per_turn_source": "rpg_adaptation"},
-    "atordoado": {"effect": "perde a próxima ação"},
-    "exausto": {"effect": "desvantagem em tudo", "trigger": "mana < 25% ou Touki esgotado"},
-    "medo": {"effect": "não avança; foge se piorar"},
-    "dormindo": {"effect": "não percebe nem reage; acordar gasta a ação; traço com mechanics.barrier_off_when ['dormindo'] desliga a barreira", "end": "barulho, dor, ser sacudido ou o sono que acaba; quem age, vê ou decide acorda no mesmo turno (ASLEEP_ACTS)", "source": "rpg_adaptation"},
-    "esgotamento_severo": {"effect": "desvantagem em tudo, sem liberação nem sobrecarga; horas de vulnerabilidade real", "trigger": "fim da liberação total da Herança", "blocks": ["release", "overcharge"], "source": "SM XI-5"},
-    "forma": {"source": "decisão do autor 2026-11-11 (plano Tensura §5)", "effect": "o portador na forma do traço (source forma:<traço>): vale o mechanics.form dele (outside_powers.form)", "end": "quando ele quer, por op remove"},
-    "automatico": {"source": "Tensei Shitara Slime: o Rimuru passa o corpo ao Grande Sábio contra o Geld (E14, 12:07–14:19) e o Raphael toma o corpo com ele dormindo no Festival (E35, 19:19–22:01); decisão do autor 2026-11-14 (TNS-20261113-08/09)", "effect": "o corpo do portador age pelo assistente (source automatico:<traço>, goal: o objetivo): o portador entra em actors com a ficha dele, mesmo dormindo (sem ASLEEP_ACTS), e quem decide é o assistente, só para o goal", "end": "goal cumprido ou o portador retoma (op remove)", "rule": "#outside_powers.auto_mode"},
-    "selado": {"source": "Tensei Shitara Slime: o Veldora preso 300 anos pela Prisão Infinita de um Herói e, dentro do Estômago do Rimuru, analisando o selo por dentro enquanto o Grande Sábio o analisa por fora; libertado depois da evolução, num corpo-réplica (perfil oficial ten-sura.com/character/veldora); Dev, leva 171, decisão do autor 14/11 (o True Dragon dentro do Don); leva 174, os sentidos do portador (DEV-20261114-03)", "effect": "o ser preso por um selo, dentro de alguém (inside: <id do portador>), de um objeto ou de um lugar: pensa e decide por dentro (npc_decisions, o saber dele), mas não age, não vê nem ouve fora do selo (SEALED_ACTS em actors ou witnesses); com shares_senses_with: <portador> na condição (o portador abriu os sentidos para ele, como o Veldora que assiste pelo Rimuru) entra em witnesses dos eventos em que o portador está, e só ali, sem agir; a ficha fica com location null enquanto está dentro de alguém", "enter": "op append conditions {id: selado, source: selo:<o que selou>, inside?: <portador>}; abrir os sentidos: op set conditions[id=selado].shares_senses_with <portador> (fechar: op remove do campo), por ordem do portador", "end": "op remove com reason libertacao:<o que abriu o selo>, no mesmo turno o corpo dele (location e a forma: o próprio ou o vaso, a réplica que o portador dá)"},
-    "contido": {"source": "decisão do autor 2026-11-06 (recado nº 27; achado dante T000161)", "effect": "um poder de outra obra parado pelo próprio limite (congelado inteiro, preso, a lâmina parada sem ser ferida, os nervos cortados em camadas): o portador não age pela via contida até sair", "enter": "só pelo limite declarado no traço (mechanics.limits[].condition) e mirado por quem SABE aquele limite: op append conditions {id: contido, limit: <traço>:<limite>} com reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON, LIMIT_UNKNOWN; #outside_powers.limits)", "never_by_damage": "dano nunca contém: o Milagre devolve o PV, e o dano não é limite"},
-    "controlado": {
-      "source": "rpg_adaptation (D&D 5e/BG3: Hold Person testa no fim do turno, Dominate a cada dano; decisão do autor 2026-11-02, recado nº 10, achado dante_silbern T000040–T000042; números em arquivo/playtest:dev/playtest/controle_bench.py)",
-      "enter": "quem controla não rola contra a CA: o alvo resiste, check --actor <alvo> --attr VIT|CON --dc passive:<quem controla>:<ATR do poder>:<arte> --vs <quem controla> (CD = 10 + mod + bônus do rank da arte; poder de traço usa a arte da ficha que o move). Quem resiste soma o bônus de ataque: pessoa, mod + rank (--rank-of); monstro, o da tabela do rank no lugar dos dois (--rank-of monstro, monster_by_rank.attack). A escala dá a vantagem. Atributo do alvo: mente (dominar, encantar, ordenar) CON, a Sabedoria do D&D (a Intuição já resiste com ela, checks.json#forms.social_vs_sheet); corpo (prender, paralisar, mover à força) VIT, a Constituição do D&D. Nunca CAR (correção do autor, 2026-11-02). Na ficha: conditions[id=controlado…, source]",
-      "effect": "faz só o que o controlador permite; não reage",
-      "retry": "novo teste no fim de cada turno dele e a cada vez que toma dano; passou, sai (sem teste no turno: CONTROL_NO_SAVE)",
-      "turn": "a vez dele existe e é narrada: tenta sair, ou usa a saída que o cânone do poder mostra (Nervos: arrancar a parte tomada, pagando o dano dela)",
-      "end": "teste passado, saída do cânone, ou o controlador solta, cai ou perde a concentração",
-      "measured": "aranha A (+13) contra Pernida (CD 28, Rei, desvantagem): 9% por teste, 43% em 6 testes (3 rodadas); só o atributo (+5) nunca sai, atributo + tabela (+18) sai em 88%"
-    }
-  },
   "outside_powers": {
     "source": "recado nº 27 do Designer e decisões do autor de 2026-11-06 (achado dante T000161: o Milagre só na prosa, o golpe seguinte igual). Opt-in da ficha, como a barreira sempre ligada: o traço declara a chave em mechanics. Números medidos em arquivo/playtest:dev/playtest/leva92_sim.py",
     "grows_when_hurt": {"step_hp_fraction": 0.25, "dice_fraction_per_step": 0.25, "attack_per_step": 1, "rule": "o dano levado NESTE encontro (world/encounter.json ativo; o dano inteiro de cada golpe, não só o PV que havia) vira degraus: 1 a cada step_hp_fraction do PV máximo; cada degrau soma dice_fraction_per_step dos dados do golpe e +attack_per_step no acerto, sem teto. O encontro fechado zera (volta à forma da ficha). O rank da escala não muda (ranks.json#potency)", "canon": "Bleach caps. 655, 667–668 (Gerard: o ferido vira tamanho e força)"},
@@ -106,16 +56,6 @@
     "clones_on_cut": {"source": "Bleach (Pernida: o dedo cortado vira cópia com todos os poderes, uma pupila só e sem a runa Hagal); recado nº 32 do Designer, decisão do autor 2026-11-07 ('dura a luta')", "rule": "o golpe que corta uma parte do portador (o GM atesta) cria uma cópia pelo turn add clone <portador> <parte>: ficha <portador>_copia<n> com clone_of, a mesma ficha de poder (atributos, ranks, traços, técnicas, herança), PV cheio e a marca da cópia no appearance, no encontro (o lado do portador) e na cena na hora, com reason corte:<parte>. A parte volta no portador (revives_at_zero: a ficha não ganha injuries). A cópia tem os mesmos traços, inclusive este. Sem o traço: CLONE_NO_TRAIT; ficha que não é a do portador: CLONE_SHEET; fora de encontro ativo: CLONE_OUTSIDE (a parte só volta). Quando o encontro fecha, toda cópia viva se desfaz no mesmo turno (status dissolved, fora da cena e do encontro; o turn add põe as ops, o apply recusa sem elas: CLONE_DISSOLVED)", "mark": "uma pupila só e sem a runa Hagal", "canon": "Bleach (Pernida contra Mayuri)"},
     "steals_power": {"source": "Bleach cap. 608, ep. 392 (Sankt Altar: o Ichibei perde o Preto e o cabelo fica branco); recado nº 32 do Designer, decisão do autor 2026-11-07", "rule": "no mesmo turno: o poder sai da ficha do alvo (traço, item de herança, técnica ou o rank de uma disciplina) com reason sankt_altar:<portador> e entra na do portador com source (ou reason, no rank) 'sankt_altar:<alvo>' e o event; o rank do poder tomado é igual ou menor que o do portador na disciplina do dom que rouba (acima: STEAL_ABOVE); tirar de um sem pôr no outro, ou o contrário, recusa (STEAL_HALF); sem o dom: STEAL_NO_TRAIT. O alvo perde até alguém devolver; o que é do portador pode repassar pelo dom que já tem (a Distribuição da Alma do Dante). A marca da perda vai para o appearance do alvo quando a cena a mostra", "steals_above": "mechanics.steals_above (a Gula, do Festival; Tensei Shitara Slime, wiki Beelzebuth: isola energia muito maior que a do usuário): sem teto de rank (sem STEAL_ABOVE), mas o vivo resiste: só o morto, quem caiu a 0 PV ou está numa condição de subdued, ou quem se entrega (npc_decisions[] dele com consent: true; o Veldora se entregou); sem isso, PREDATION_RESISTED. Até o Festival, o Predador toma até o rank dele", "subdued": ["morrendo", "dormindo", "contido", "controlado", "atordoado"], "lends_power": "mechanics.lends_power (Receber e Fornecer da Gula, pelo Corredor da Alma): o portador dá a um nomeado da árvore dele (world/genealogy.json#named) um traço, técnica ou herança que ele tem, com source fornece:<portador>, e retoma por op remove quando quer. Fora da árvore ou sem o traço: LEND_OUTSIDE; poder que ele não tem: LEND_UNKNOWN", "rank_of_power": "técnica e item de herança: o rank dele (o da disciplina dele no alvo, se não tem); disciplina: o rank que o alvo tinha; traço sem rank: o maior rank do alvo (o poder dele inteiro)", "canon": "Bleach cap. 608 (Ichibei)"},
     "limits": {"rule": "lista {id, means, condition|kills|touch[, only]} do limite que a ficha aprovada tem; o mundo não ganha limite novo por prudência. condition: a condição que o limite põe no portador; kills: a única morte (only = quem pode); touch: para a lâmina sem acionar o traço", "basis": "sem regra nova: é o SM XI-5 que já vale para poder de outra obra (NOMES CANÔNICOS SÃO DO PC; INTRANSFERÍVEL: 'NPCs veem, temem, apelidam; jamais replicam'), em origins.json#origins.heritage.names_are_pc_vocabulary e #intransferable. O autor, 2026-11-06: 'o que vem de fora não pode ser entendido aqui. É uma vantagem'; aqui só a garantia no ponto de uso", "learn": "o fato de UM limite é knowledge item com limit: \"<portador>:<traço>:<limite>\", e só se adquire vendo AQUELE limite funcionar na frente (witnessed, com event) ou ouvindo de quem já o sabe (told, via quem tem o mesmo fato); o portador e o PC o têm de origem (canon). Deduzir, rumor, documento ou magia não dão o fato (LIMIT_FACT_SOURCE); testemunhar a luta não basta", "apply": "o limite só vale mirado de propósito por quem sabe, com o meio no rank (o GM atesta): reason limite:<quem age>:<traço>:<limite> (LIMIT_REASON) e o fato no knowledge de quem age (LIMIT_UNKNOWN); por acaso não conta"}
-  },
-  "round_narration": {
-    "source": "rpg_adaptation (barra de iniciativa do BG3; decisão do autor 2026-11-02, recado nº 10: rodada pulada para resumo é falta grave)",
-    "rule": "uma rodada por turno (combat.round), narrada e com menu; nunca resumo de várias (ROUND_WITHOUT_MENU). Abre com `⚔️ Rodada N · A → B → C` (a ordem do encounter.json) e cada um na ordem tem sua batida, o inimigo também: o que tenta, a reação de quem recebe (apara, esquiva, contra, proteger) e, se está controlado, o teste para sair. O turno grava round: {n, turns: [{actor, did, rolls?, condition?}]}, um por vivo da ordem (TURN_SKIPPED); did pode ser sem dado ('o Infinito barra'; 'preso: tenta arrancar a perna, falha, r4'). O PC fora da luta não entra na ordem; o menu da rodada lhe oferece entrar, ordenar ou seguir olhando",
-    "sound": "Da abertura à decisão, narre o som do golpe ou da magia na própria ação (narration.json#soundtrack)."
-  },
-  "death": {
-    "rule": "PV 0 = caído, morrendo; 3 falhas de VIT = morte (checks.json#death_saves)",
-    "grave_wounds": "crítico brutal pode custar cicatriz, dedo, olho, mão — cura comum fecha, não restaura (magic.json#healing_table)",
-    "permanence": "morte é permanente; só Cura rank Deus em morte recente a reverte"
   },
   "mana_pressure": {
     "source": "SM §34",
@@ -146,14 +86,5 @@
     "Veneno ou armadilha conceitual em labirinto profundo",
     "Números com qualidade (5 Santos coordenados contra 1 Rei)",
     "O que poder nenhum resolve: refém, escolha entre dois salvamentos, política, tempo"
-  ],
-  "hp_recovery": {
-    "source": "rpg_adaptation",
-    "note": "O SM dá recuperação de mana (magic.json#recovery) e cura mágica (magic.json#healing_table), mas não recuperação natural de PV; números de outros sistemas, na escala do PV do SM §6",
-    "full_sleep": "1 + mod(VIT) PV (mínimo 1) por noite de sono pleno",
-    "full_day_rest": "o dobro do sono pleno por dia inteiro de repouso acamado",
-    "first_aid": {"attribute": "INT", "dc": 10, "effect": "estabiliza quem está 'morrendo' (vira 'estabilizado'); não devolve PV", "check": "--dc rule:combat#hp_recovery.first_aid.dc"},
-    "stabilized": "'estabilizado' (3 sucessos no teste de morte ou primeiros socorros): inconsciente a 0 PV; acorda com 1 PV após 1d4 horas",
-    "grave_wounds": "ferimento grave (injuries) não fecha com repouso: exige cura do rank da tabela (magic.json#healing_table)"
-  }
+  ]
 }

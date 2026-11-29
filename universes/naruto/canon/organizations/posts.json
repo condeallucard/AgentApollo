@@ -1,0 +1,26 @@
+{
+  "category": "posts",
+  "description": "Postos com ocupante em aberto: o Mestre propõe, o jogador confirma, fica registrado (T-112)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "post_postos_com_ocupante_em_aberto",
+      "type": "post",
+      "name": "POSTOS COM OCUPANTE EM ABERTO",
+      "summary": "Alguns assentos dependem da era e das divergências da campanha. São ESCOLHA DE MESA — o DM propõe, o jogador confirma, e o resultado é REGISTRADO NO SAVE como canônico daquela campanha.",
+      "facts": [
+        {
+          "claim": "☐ Hokage em exercício (varia por entrada e por divergência) ☐ Capitão da ANBU de Konoha ☐ Chefe de cada clã, nas eras em que o cânone não especifica ☐ Portadores atuais das Sete Espadas da Névoa ☐ Jinchūriki das Bestas 3, 5 e 6 em eras anteriores ☐ Jonin-sensei do time do PC ☐ Membro da Akatsuki que ocupa a vaga de Orochimaru ☐ Chefe da rede de espionagem que o PC eventualmente monte"
+        },
+        {
+          "claim": "REGRA: nenhum desses aparece do nada. Ao criar um ocupante novo, o DM o apresenta como CENA, com nome, corpo e um traço próprio — nunca como anúncio (\"Fulano, seu novo capitão\")."
+        }
+      ],
+      "source": [
+        "N-NPC §POSTOS COM OCUPANTE EM ABERTO"
+      ]
+    }
+  ]
+}

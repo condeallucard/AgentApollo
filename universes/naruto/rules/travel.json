@@ -1,0 +1,63 @@
+{
+  "source": "world/lore-geografia.md, world/dados/distancias.json (T-036, T-113)",
+  "scale_days": {
+    "source": "rpg_interpretation",
+    "pais_vizinho": [
+      2,
+      6
+    ],
+    "atravessar_o_continente": [
+      14,
+      30
+    ]
+  },
+  "pc_speed": {
+    "source": "NSM §32 (source/rules/TESTES.md): a VEL na escala (feito casual acima de 20)",
+    "rule": "shinobi viaja pelas árvores; a distância encolhe com a VEL e o Shunshin"
+  },
+  "routes": [
+    {
+      "from": "loc_konoha",
+      "to": "fronteira do Fogo",
+      "km": 100,
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    },
+    {
+      "from": "loc_konoha",
+      "to": "País das Ondas",
+      "km": 100,
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    },
+    {
+      "from": "loc_konoha",
+      "to": "Suna",
+      "km": 600,
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    },
+    {
+      "from": "loc_konoha",
+      "to": "Kiri",
+      "km": 700,
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    },
+    {
+      "from": "loc_konoha",
+      "to": "Kumo",
+      "km": [
+        800,
+        1000
+      ],
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    },
+    {
+      "from": "loc_konoha",
+      "to": "Iwa",
+      "km": [
+        800,
+        1000
+      ],
+      "source": "world/dados/distancias.json (lore-geografia l.40-45)"
+    }
+  ],
+  "teleport": "Hiraishin, Kamui e invocação reversa existem e são técnica, nunca transporte de graça"
+}

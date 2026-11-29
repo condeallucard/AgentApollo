@@ -535,7 +535,7 @@ def run_attack(c: Campaign, attacker: str, target: str, *, weapon: str | None = 
                 attach_roll(c, turn, rec)
         return {"line": "\n".join(lines), "degree": "blocked", "damage": 0, "blocked": True, "rolls": records}
     damage = n_dmg = 0  # n_dmg: os últimos registros são os dados de dano, os únicos que o reason do PV cita
-    santo = u.rank_index("santo")
+    santo = u.rank_index(u.rules("ranks").get("elite_from") or u.ranks[3])  # duelo de elite: o MT a partir de Santo
     elite = rank and trank and scale != "auto_success" and u.rank_index(rank) >= santo and u.rank_index(trank) >= santo
     if elite:
         lines.append("⚔️ Santo+ contra Santo+: duelo de elite — fases leitura → abertura → escalada → decisão (rules/combat.json#elite_duel)")

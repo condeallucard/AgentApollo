@@ -1,0 +1,191 @@
+{
+  "source": "rpg_adaptation (Demiurgus leva C): o índice de situações do Naruto; soma com o da base (o universo primeiro)",
+  "note": "as palavras do Mestre numa cena → onde está a regra; só ponteiro",
+  "situations": [
+    {
+      "when": "custo de jutsu, chakra, reserva, controle, quanto gasta",
+      "see": [
+        "rules/ranks.json#mana_cost",
+        "rules/magic.json#control",
+        "rules/magic.json#mana_categories"
+      ]
+    },
+    {
+      "when": "exaustão de chakra, cansado, de joelhos, chakra acabando",
+      "see": [
+        "rules/magic.json#depletion_bands"
+      ]
+    },
+    {
+      "when": "descanso, recuperar chakra, dormir, pílula de soldado",
+      "see": [
+        "rules/magic.json#recovery"
+      ]
+    },
+    {
+      "when": "estoque de chakra, selo de acúmulo, Byakugō",
+      "see": [
+        "rules/magic.json#stock"
+      ]
+    },
+    {
+      "when": "transferir chakra, doar chakra, absorver chakra",
+      "see": [
+        "rules/magic.json#transfer"
+      ]
+    },
+    {
+      "when": "selos de mão, velocidade de conjuração, sem selo, uma mão",
+      "see": [
+        "rules/magic.json#seals"
+      ]
+    },
+    {
+      "when": "nome do jutsu, gritar o nome, furtividade, anunciar a técnica",
+      "see": [
+        "rules/magic.json#speaking",
+        "rules/narration.json#shout"
+      ]
+    },
+    {
+      "when": "natureza, katon, suiton, raiton, doton, futon, vantagem elemental, choque de jutsu",
+      "see": [
+        "rules/magic.json#nature_wheel",
+        "rules/magic.json#affinity"
+      ]
+    },
+    {
+      "when": "elemento sem fonte, ambiente, terreno, água por perto",
+      "see": [
+        "rules/magic.json#environment"
+      ]
+    },
+    {
+      "when": "kekkei genkai, mokuton, linhagem, técnica de sangue",
+      "see": [
+        "rules/magic.json#bloodline"
+      ]
+    },
+    {
+      "when": "um rank acima, técnica acima do domínio",
+      "see": [
+        "rules/magic.json#above_rank"
+      ]
+    },
+    {
+      "when": "genjutsu, ilusão, quebrar genjutsu, kai",
+      "see": [
+        "rules/checks.json#contests.genjutsu",
+        "rules/checks.json#passive_resistance"
+      ]
+    },
+    {
+      "when": "oito portões, hachimon, abrir portão",
+      "see": [
+        "rules/combat.json#body_price.powers.hachimon"
+      ]
+    },
+    {
+      "when": "taijutsu, punho gentil, punho forte, estilo",
+      "see": [
+        "rules/swordsmanship.json#schools",
+        "rules/combat.json#taijutsu_without_chakra"
+      ]
+    },
+    {
+      "when": "fūinjutsu, selo, barreira, selamento",
+      "see": [
+        "rules/magic.json#fuinjutsu"
+      ]
+    },
+    {
+      "when": "ninjutsu médico, cura, iryō, membro perdido, ressuscitar",
+      "see": [
+        "rules/magic.json#healing_table"
+      ]
+    },
+    {
+      "when": "senjutsu, modo sábio, energia natural, petrificar",
+      "see": [
+        "rules/magic.json#senjutsu"
+      ]
+    },
+    {
+      "when": "invocação, kuchiyose, contrato, sapo, chefe da invocação",
+      "see": [
+        "rules/magic.json#summon_contract"
+      ]
+    },
+    {
+      "when": "kinjutsu, técnica proibida, Edo Tensei",
+      "see": [
+        "rules/magic.json#kinjutsu"
+      ]
+    },
+    {
+      "when": "transplante, implante, olho transplantado",
+      "see": [
+        "rules/magic.json#transplant"
+      ]
+    },
+    {
+      "when": "sentir chakra, sensor, esconder chakra, percepção",
+      "see": [
+        "rules/checks.json#contests.sensing",
+        "rules/magic.json#sensing"
+      ]
+    },
+    {
+      "when": "jinchūriki, besta com cauda, bijū, manto",
+      "see": [
+        "rules/origins.json#jinchuriki",
+        "rules/origins.json#sealed_power"
+      ]
+    },
+    {
+      "when": "sharingan, mangekyō, byakugan, rinnegan, dōjutsu",
+      "see": [
+        "rules/origins.json#dojutsu"
+      ]
+    },
+    {
+      "when": "clã, hiden, técnica de família",
+      "see": [
+        "rules/origins.json#clan"
+      ]
+    },
+    {
+      "when": "missão, rank de missão, pagamento, ryō, designação",
+      "see": [
+        "rules/guild.json#meaning",
+        "rules/economy.json#quest_rewards"
+      ]
+    },
+    {
+      "when": "CD, dificuldade, oponente, escada de oponente",
+      "see": [
+        "rules/checks.json#difficulty",
+        "rules/checks.json#threat_dc"
+      ]
+    },
+    {
+      "when": "treino, marco, subir domínio, tutor, criar jutsu",
+      "see": [
+        "rules/progression.json#tutor",
+        "rules/progression.json#technique_creation"
+      ]
+    },
+    {
+      "when": "fama, alcunha, Livro Bingo",
+      "see": [
+        "rules/social.json#fame"
+      ]
+    },
+    {
+      "when": "idade, menor, romance, geração jovem",
+      "see": [
+        "rules/races.json#content_minors"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "source": "NSM §10, 34, 35 (source/rules/PROGRESSAO.md)",
+  "rule": "sem XP: treino narrado + marcos (NSM §34); posto ≠ nível (CAN-29)",
+  "milestones": {
+    "menor": [
+      "jutsu novo de rank baixo",
+      "+1 atributo por treino focado"
+    ],
+    "medio": [
+      "domínio sobe um degrau até Proficiente",
+      "selo reduzido",
+      "portões 1–3"
+    ],
+    "maior": [
+      "Especialista em diante",
+      "uma mão só",
+      "portões 4–7",
+      "Modo Sábio"
+    ],
+    "supremo": [
+      "Lendário+",
+      "o 8º portão",
+      "peça do jogo cósmico"
+    ],
+    "validation": "o marco é o que a cena demonstrou, nunca a contagem"
+  },
+  "tutor": {
+    "source": "NSM §34 (source/rules/PROGRESSAO.md) (T-098)",
+    "from_rank": "B",
+    "feat_required": "acima de Especialista o salto pede fonte (tutor, lugar, escola): reason 'marco:<feito>' (PROMOTION_FEAT)",
+    "without_tutor_days_factor": 1.5,
+    "tutor_bonus": "vantagem no teste do feito"
+  },
+  "training_days": {
+    "source": "NSM §34 (source/rules/PROGRESSAO.md) (talento médio; gênio corta ~40 %; Kage Bunshin muito mais)",
+    "D": {
+      "label": "meses"
+    },
+    "C": {
+      "label": "1–2 anos"
+    },
+    "B": {
+      "label": "anos"
+    },
+    "A": {
+      "label": "anos e um marco"
+    },
+    "S": {
+      "label": "uma vida ou um marco de campanha"
+    },
+    "SS": {
+      "label": "campanha inteira"
+    }
+  },
+  "life_phases": {
+    "infancia": {
+      "ages": [
+        0,
+        6
+      ],
+      "note": "antes da Academia"
+    },
+    "academia": {
+      "ages": [
+        6,
+        12
+      ],
+      "note": "a Academia (o genin se forma por volta dos 12)"
+    },
+    "shinobi": {
+      "ages": [
+        12,
+        null
+      ],
+      "note": "a carreira; a curva de declínio é do T-014 (pendência do autor)"
+    }
+  },
+  "technique_creation": {
+    "source": "NSM §16 (source/rules/NINJUTSU.md) (T-061, revista: só neste universo)",
+    "time": {
+      "C": "dias",
+      "B": "semanas",
+      "A": "meses (uma semana com Kage Bunshin em massa)",
+      "S": "anos ou um marco"
+    },
+    "rule": "declarar efeito, naturezas e o eixo (forma ou natureza); o rank pela escala de impacto, honesto; a falha produtiva dá a versão instável; o nome é do jogador, a alcunha é do mundo"
+  },
+  "training_clock": {
+    "dc": 20,
+    "dc_source": "rpg_adaptation — provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir; o relógio do engine com CD 10 foi medido na escala do modificador; na escala crua do Naruto (d20 + atributo 1–20 + domínio) a mesma folga pede 10 a mais",
+    "provisional": true,
+    "attributes": {
+      "espada": [
+        "FOR",
+        "VEL"
+      ],
+      "default": [
+        "INT"
+      ]
+    }
+  }
+}

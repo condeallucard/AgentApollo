@@ -1,0 +1,23 @@
+{
+  "category": "clocks",
+  "description": "Relógios que correm sozinhos (Akatsuki, Orochimaru, Raiz, tensão Uchiha, Suna, Kiri, Kumo, mercado negro): o motor de relógio de facção é do engine (T-110)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "clock_relogios_que_correm_sozinhos",
+      "type": "clock",
+      "name": "RELÓGIOS QUE CORREM SOZINHOS",
+      "summary": "Independentemente do que o PC faça, estes processos avançam a cada 2-3 turnos (Sistema, seção 45). São os fios de fundo que tornam o mundo vivo em qualquer ponto de entrada.",
+      "facts": [
+        {
+          "claim": "⏰ AKATSUKI — coleta de Bestas com Cauda, na ordem da mais fraca para a mais forte. Cada captura leva dias de selagem. ⏰ OROCHIMARU — busca de corpos, experimentos, Otogakure. Ele sempre quer o Sharingan e sempre quer todos os jutsu. ⏰ RAIZ / DANZŌ — acumulação silenciosa de poder dentro de Konoha, dossiês, agentes com a língua selada. ⏰ TENSÃO UCHIHA (entradas ≤ −5) — a contagem regressiva para o golpe. Cada semana aumenta a pressão dos dois lados. ⏰ SUNA — asfixia orçamentária pelo próprio Daim"
+        }
+      ],
+      "source": [
+        "N-CRON §RELÓGIOS QUE CORREM SOZINHOS"
+      ]
+    }
+  ]
+}

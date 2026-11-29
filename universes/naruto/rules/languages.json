@@ -1,0 +1,11 @@
+{
+  "source": "obra",
+  "common": {
+    "id": "lingua_comum",
+    "name": "Língua comum",
+    "rule": "o continente fala uma língua só; o sotaque é da vila"
+  },
+  "racial": {},
+  "racial_rule": "não há língua de raça",
+  "literacy": "shinobi sabe ler (Academia); o civil, varia"
+}

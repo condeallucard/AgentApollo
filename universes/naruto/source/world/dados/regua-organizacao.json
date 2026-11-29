@@ -1,0 +1,188 @@
+{
+  "o_que_e": "A RÉGUA das cinco qualidades de uma organização (clã, time, casa comercial, grupo). [REGRA DE MESA — 28/09/2026, jogador]. Mecanismo: as 5 Qualities da 'Company' do REIGN (Greg Stolze, REFERENCIAS §4-C) e a unidade FAMÍLIA do ACKS; a ESCALA de cada uma é desta mesa, ancorada no cânone e no corpus. Nada aqui é lei do mundo: clã é SANGUE (CAN-08).",
+  "como_se_le": "A nota (0–6) NÃO se escreve: ela SAI dos insumos pela conta abaixo (engine/organizacao.py). Muda a nota quem muda o insumo, com DIA e causa.",
+  "forca": {
+    "o_que_mede": "gente de combate da organização (quem luta por ela)",
+    "pesos_por_posto": {
+      "civil": 0,
+      "academia": 0,
+      "genin": 1,
+      "chunin": 2,
+      "jonin": 4,
+      "elite": 8,
+      "lenda": 16,
+      "kage": 16
+    },
+    "limiares": [
+      [
+        1,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        20,
+        3
+      ],
+      [
+        50,
+        4
+      ],
+      [
+        120,
+        5
+      ],
+      [
+        300,
+        6
+      ]
+    ],
+    "ancoras": [
+      "1 = um shinobi · 2 = um time genin com o sensei (3×1 + 4 = 7 → quase 2) · 3 = um clã pequeno de Konoha · 5 = um clã grande antigo (a polícia Uchiha, CAN-43) · 6 = uma vila"
+    ]
+  },
+  "tesouro": {
+    "o_que_mede": "valor em um ano: reserva + 52 × renda semanal líquida (ryō)",
+    "limiares": [
+      [
+        100000,
+        1
+      ],
+      [
+        1000000,
+        2
+      ],
+      [
+        10000000,
+        3
+      ],
+      [
+        100000000,
+        4
+      ],
+      [
+        1000000000,
+        5
+      ],
+      [
+        10000000000,
+        6
+      ]
+    ],
+    "ancoras": [
+      "2 = o que uma missão rank S paga (36: S ≥ 1.000.000) · 3 = dez delas por ano · 5 = 'mais rico que muito Daimyō' (Gatō, 36-4) · 6 = o orçamento de um país"
+    ]
+  },
+  "influencia": {
+    "o_que_mede": "canais de voz e de informação",
+    "pesos_por_canal": {
+      "assento_conselho": 3,
+      "cargo_institucional": 3,
+      "rede_informacao": 2,
+      "vinculo_com_cargo": 2,
+      "presenca_comercial": 1,
+      "alianca": 1
+    },
+    "limiares": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        21,
+        6
+      ]
+    ],
+    "ancoras": [
+      "cargo_institucional = o clã TEM um órgão da vila (a polícia Uchiha, CAN-43) · vinculo_com_cargo = alguém da casa ocupa cargo que é da VILA (a cadeira é dela, não do clã) · presenca_comercial = uma por cidade"
+    ]
+  },
+  "patrimonio": {
+    "o_que_mede": "o que a organização POSSUI dentro da vila — NÃO soberania sobre terra, que é da vila e do Daimyō (CAN-37 · CAN-43)",
+    "pesos_por_tipo": {
+      "casa": 1,
+      "comercio": 1,
+      "sede": 4,
+      "distrito": 10,
+      "terreno_ha": 0.5
+    },
+    "multiplicador_por_posse": {
+      "propria": 1,
+      "arrendada": 0.5,
+      "alugada": 0.25,
+      "concedida": 0.8
+    },
+    "limiares": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        32,
+        5
+      ],
+      [
+        64,
+        6
+      ]
+    ],
+    "ancoras": [
+      "1 = uma casa · 3 = um complexo de clã (a sede Hyūga) · 4+ = um distrito (os Uchiha) ou um território grande (a floresta Nara) · 6 = uma cidade",
+      "[30/09] concedida 0.8 = o MENOR valor em que o distrito CONCEDIDO dos Uchiha (a vila os pôs lá) ainda fica acima do complexo PRÓPRIO dos Hyūga — a ordem do cânone; e abaixo de 1, porque concessão se revoga. Medido pelo `organizacao.py --test`, não escolhido.",
+      "estado 'obra' = registrado mas não conta: entra na nota quando a obra fica pronta (`--pronta`)"
+    ]
+  },
+  "lealdade": {
+    "o_que_mede": "coesão: quem fica porque quer, contra quem fica preso",
+    "base_por_adesao": {
+      "voluntaria": 4,
+      "nascimento": 3,
+      "coercao": 2
+    },
+    "bonus_fila": "+1 se a fila de quem QUER entrar ≥ metade dos membros",
+    "fissura": "−peso de cada fissura INTERNA aberta: gente de DENTRO contra a casa (o selo do ramo secundário Hyūga; Itachi e Shisui contra o golpe). Pressão de FORA (a vila vigiando) não é fissura.",
+    "limites": [
+      0,
+      6
+    ],
+    "ancoras": [
+      "2 = casa que segura parte da gente pela força (o Pássaro Engaiolado) · 4 = gente que escolheu estar · 6 = devoção"
+    ]
+  },
+  "fontes": [
+    "REIGN — gregstolze.com/REIGNwiki.html (as cinco Qualities)",
+    "ACKS cap. 10 (a família como unidade do domínio)",
+    "CAN-08 · CAN-37 · CAN-43 (world/CANONE.md)",
+    "36 e 36-4 (rules/ECONOMIA-E-MAPA.md)"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "source": "NSM §36 (source/rules/ECONOMIA-E-MAPA.md): a missão substitui a guilda (o PC recebe designação; toda recusa é registrada)",
+  "institution": "missão designada pela vila",
+  "ranks": [
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+  ],
+  "meaning": {
+    "D": "serviço civil (genin): 5k–50k ryō",
+    "C": "escolta, entrega, bandido comum: 30k–100k",
+    "B": "inimigo shinobi provável, espionagem (chūnin+): 80k–200k",
+    "A": "shinobi de elite, guerra (jōnin): 150k–1M",
+    "S": "risco de morte estrutural, segredo de estado (o Kage designa): 1M+"
+  },
+  "pay_source": "FB1 (os cinco valores), a coluna é o que o PC recebe (TM-28); CAN-33: o pagamento passa pela vila",
+  "accept_above": 1,
+  "accept_rule": "a vila designa; o PC pode pedir missão um rank acima do posto; recusar é registrado",
+  "promotion": {
+    "source": "NSM §10 (source/rules/PROGRESSAO.md); CAN-41",
+    "D": {
+      "to": "C",
+      "rule": "Exame Chūnin (liderança e julgamento, não força) ou nomeação"
+    },
+    "C": {
+      "to": "B",
+      "rule": "nomeação a jōnin"
+    },
+    "B": {
+      "to": "A",
+      "rule": "nomeação"
+    },
+    "A": {
+      "to": "S",
+      "rule": "o Kage designa"
+    },
+    "how": "posto é título, nunca nível; o DM nunca sugere promoção"
+  },
+  "rank_s": {
+    "source": "world/dados/regua-missao-s.json (TM-21, TM-38)",
+    "o_que_e": "A RÉGUA DO VALOR DO RANK S (36 · TM-38). [REGRA DO SISTEMA — não canônica]: vale para toda campanha, e os multiplicadores são INVENÇÃO desta mesa ancorada no cânone — a obra nunca deu fórmula de pagamento de S (AGENTS §3-9). Aprovada pelo jogador em 01/10/2026.",
+    "como_se_le": "valor = piso × ALVO × VIVO × CARGA, e nunca menos que a recompensa do Bingo do alvo × fração. Cada fator só entra com FONTE declarada (a trava da 36 e da 33-C: número alto pode, número sem origem não).",
+    "piso": 1000000,
+    "piso_fonte": "36: o S nunca paga menos que o melhor A — 1.000.000 é o teto da faixa A e o chão do S (jogador, 01/10: 'o DM tem de se esforçar por números realistas, que saiam do alvo, e não ficar no piso por preguiça')."
+  }
+}

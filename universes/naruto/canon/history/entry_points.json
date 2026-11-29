@@ -1,0 +1,29 @@
+{
+  "category": "history",
+  "description": "Pontos de entrada da campanha por era: o que cada uma abre e fecha (T-111; sessão zero)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "entry_pontos_de_entrada_da_campanha",
+      "type": "entry_point",
+      "name": "PONTOS DE ENTRADA DA CAMPANHA",
+      "summary": "A ERA é fixa (linha canônica). O PONTO DE ENTRADA é escolhido na criação, junto com o dial de Poder Inicial (Sistema, seção 40). Cada entrada muda quem está vivo, quem manda e o que ainda não aconteceu.",
+      "facts": [
+        {
+          "claim": "ENTRADA │ ANO │ O MUNDO NESTE MOMENTO ═════════╪══════╪══════════════════════════════════════════════ ALVORADA │ ~−25 │ TERCEIRA GUERRA. Konoha joga crianças na │ a −15│ fronteira. Minato ainda não é Hokage. │ │ Kakashi tem 12 e é jonin. Sannin no auge. │ │ Ideal para: PC adulto veterano, PC criança- │ │ soldado, tom mais brutal do cânone. VÉSPERA │ −12 │ Paz recente e podre. Minato é Quarto Hokage. │ │ Kushina grávida. Obito vivo e escondido. │ │ A Kyuubi ataca em 10 de outubro deste ano. │ │ I"
+        },
+        {
+          "claim": "REGRA DE DIVERGÊNCIA: a partir do ponto de entrada, a linha canônica é PRESSÃO, não roteiro. Os eventos abaixo QUEREM acontecer nas datas indicadas — e acontecem se ninguém interferir. Ação do PC desvia a linha permanentemente, e o desvio é registrado no save como [DIVERGÊNCIA]. O DM nunca força um evento de volta ao trilho."
+        },
+        {
+          "claim": "---"
+        }
+      ],
+      "source": [
+        "N-CRON §PONTOS DE ENTRADA DA CAMPANHA"
+      ]
+    }
+  ]
+}

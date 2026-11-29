@@ -1,0 +1,158 @@
+{
+  "category": "characters",
+  "description": "O elenco de reação por grupo (world/lore-npcs.md): comando de Konoha, jōnin e clãs, Sannin, Akatsuki, os outros Kage, a geração nova, as Bestas, as figuras míticas (T-116: numerar com o autor)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "npcs_patamares",
+      "type": "character_group",
+      "name": "PATAMARES",
+      "summary": "COMUM │ treinado comum, civil relevante, oficial ELITE │ veterano de elite, ANBU, chefe de clã LENDA │ Kage, Sannin, Akatsuki, espadachim MÍTICO │ Bijū, Madara, Ōtsutsuki — fora de escala, │ aparição de campanha, nunca de arco ⚠️ [23/09 · CAN-29] PATAMAR É PESO NA CENA E CAPACIDADE, NÃO POSTO. O chūnin e o jōnin comuns costumam estar em COMUM e ELITE, mas o título não põe ninguém aqui. Kage e Sannin estão em LENDA pelo peso político e pelo que já FIZERAM — não pelo nome do cargo.",
+      "facts": [
+        {
+          "claim": "---"
+        }
+      ],
+      "source": [
+        "N-NPC §PATAMARES"
+      ]
+    },
+    {
+      "id": "npcs_konoha_o_comando",
+      "type": "character_group",
+      "name": "KONOHA — O COMANDO",
+      "summary": "HIRUZEN SARUTOBI — \"O Professor\" │ LENDA Terceiro Hokage. Velho, de cachimbo, gentil de um jeito que não é fraqueza. Domina as cinco naturezas e mais jutsu que qualquer pessoa viva — daí a alcunha. Invoca Enma, o Rei Macaco, que vira um bastão indestrutível. QUER: proteger a vila sem se tornar Danzō. Falha nisso com frequência, e sabe. REAGE AO PC: com CURIOSIDADE PATERNAL genuína e vigilância real ao mesmo tempo. Vai conversar, oferecer chá, e mandar alguém observar. Um PC anômalo que ele julga bem- intencionado ganha proteção institucional silenciosa — a coisa mais valiosa que a campanha pode oferecer cedo. FRAQUEZA DE DESIGN: adia decisões duras. É por isso que Orochimaru escapou e que os",
+      "facts": [
+        {
+          "claim": "TSUNADE SENJU │ LENDA Quinta Hokage. Loira, aparência de trinta anos por jutsu de aparência, força que estilhaça o chão, e uma resistência patológica a ver sangue. Bebe, aposta e perde. QUER: não perder mais ninguém. É a motivação inteira dela. REAGE AO PC: direta, ríspida, e protetora de um jeito que ela disfarça mal. Confia em quem prova, não em quem promete. Aprova coisas absurdas se o PC assumir o risco na frente dela — e cobra se der errado."
+        },
+        {
+          "claim": "DANZŌ SHIMURA │ LENDA Bandagem no olho direito e no braço direito, bengala, voz baixa. Sob a bandagem: dez Sharingans implantados e uma célula de Hashirama. Ver ORGANIZAÇÕES (Raiz). QUER: ser Hokage e sanear Konoha por dentro, custe quem custar. REAGE AO PC: avalia friamente se é ATIVO ou AMEAÇA e age conforme — recrutamento se for isolado, isolamento se for querido. Nunca de frente. Nunca deixa prova."
+        },
+        {
+          "claim": "O CONSELHO — HOMURA MITOKADO e KOHARU UTATANE │ ELITE Ex-companheiros de time de Hiruzen. Velhos, cautelosos, conservadores, e frequentemente aliados de Danzō por medo, não por convicção. QUER: estabilidade acima de justiça. REAGE AO PC: com desconfiança institucional. São o obstáculo burocrático que nenhum jutsu resolve — e por isso são úteis."
+        }
+      ],
+      "source": [
+        "N-NPC §KONOHA — O COMANDO"
+      ]
+    },
+    {
+      "id": "npcs_konoha_jonin_e_clas",
+      "type": "character_group",
+      "name": "KONOHA — JONIN E CLÃS",
+      "summary": "KAKASHI HATAKE — \"Ninja Copiador\" │ ELITE (LENDA em reputação) Cabelo branco espetado, máscara, um Sharingan sob a bandana torta, sempre atrasado, sempre lendo Icha Icha. Mais de mil jutsu copiados. Chega atrasado porque passa a manhã na Pedra Memorial e não conta a ninguém. QUER: não perder mais um companheiro. Nunca. REAGE AO PC: observa MUITO antes de agir. Testa. É o melhor mentor possível e o mais difícil de impressionar — mas uma vez que ele te dá as costas em combate, é vínculo definitivo.",
+      "facts": [
+        {
+          "claim": "MIGHT GUY — \"A Fera Verde de Konoha\" │ ELITE Macacão verde, corte de tigela, sobrancelhas, intensidade constante. Domina os Oito Portões — literalmente o único vivo que abre todos. Rival autodeclarado de Kakashi. QUER: provar que trabalho duro vence talento. Acredita nisso com uma sinceridade que desarma. REAGE AO PC: com entusiasmo TOTAL e zero ciúme. Treina qualquer um que peça. É a rota de acesso aos Portões, e o único que avisa honestamente do preço antes."
+        },
+        {
+          "claim": "ASUMA SARUTOBI │ ELITE — cigarro, soqueiras de chakra de vento, filho do Terceiro e ex-Guardião do Daimyo. Prático, adulto, cansado. Voz de mentor que fala de vida, não de missão. KURENAI YŪHI │ ELITE — olhos vermelhos, mestra de genjutsu de Konoha. Firme, discreta, protetora dos alunos. SHIKAKU NARA │ ELITE — chefe do clã Nara e comissário de estratégia. O melhor cérebro tático do mundo. Preguiçoso e letal. Se o PC precisa de UM aliado que resolva o impossível com informação, é ele. INOICHI YAM"
+        }
+      ],
+      "source": [
+        "N-NPC §KONOHA — JONIN E CLÃS"
+      ]
+    },
+    {
+      "id": "npcs_os_sannin",
+      "type": "character_group",
+      "name": "OS SANNIN",
+      "summary": "JIRAIYA — \"O Sábio dos Sapos\" │ LENDA Grande, cabelo branco espetado, marcas vermelhas nos olhos, sandálias de madeira. Escreve pornografia, espia banhos femininos, e mantém a maior rede de espionagem individual do mundo. As duas coisas são verdade ao mesmo tempo e ele não vê contradição. QUER: encontrar a \"Criança da Profecia\" que quebra o ciclo de ódio. Já apostou nessa carta três vezes e errou duas. REAGE AO PC: se o PC for anômalo, Jiraiya PRESTA ATENÇÃO imediatamente — e disfarça com palhaçada. É o melhor mentor de campanha disponível: ensina, some por meses, volta com informação que ninguém tinha. Morre em Ame se ninguém intervier (Cronologia, +3).",
+      "facts": [
+        {
+          "claim": "OROCHIMARU │ LENDA — pele pálida, olhos de serpente, língua longa, voz que arrasta. Ver ORGANIZAÇÕES. REAGE AO PC: ver \"Protocolo de Reação à Anomalia\". Ele é o mais rápido de todos, e a oferta dele é sempre SINCERA."
+        },
+        {
+          "claim": "TSUNADE — ver Comando de Konoha."
+        }
+      ],
+      "source": [
+        "N-NPC §OS SANNIN"
+      ]
+    },
+    {
+      "id": "npcs_akatsuki",
+      "type": "character_group",
+      "name": "AKATSUKI",
+      "summary": "ITACHI UCHIHA │ LENDA Cabelo preto amarrado, linhas de cansaço sob os olhos, voz baixíssima. Mangekyō: Tsukuyomi, Amaterasu, Susanoo — e um corpo doente que ele mantém em pé com medicação. QUER: proteger Konoha e Sasuke, nessa ordem, sem que nenhum dos dois jamais saiba. REAGE AO PC: avalia se o PC é ameaça a Sasuke ou a Konoha. Se não for, pode ser o aliado mais improvável da campanha — ele passa informação por omissão, por olhar, por poupar. Nunca admite nada.",
+      "facts": [
+        {
+          "claim": "PAIN / NAGATO │ LENDA — seis corpos com Rinnegan e piercings, operados à distância por um homem esquelético ligado a uma máquina. Fala como divindade porque acredita que é uma. QUER: paz por dor compartilhada. Uma arma que faça o mundo ter medo demais para guerrear. REAGE AO PC: com CONVERSA antes de violência. Nagato quer ser entendido. É o único vilão do cânone convertido por argumento. KONAN │ LENDA — papel, calma absoluta, luto permanente. KISAME HOSHIGAKI │ LENDA — pele azulada, dentes de t"
+        }
+      ],
+      "source": [
+        "N-NPC §AKATSUKI"
+      ]
+    },
+    {
+      "id": "npcs_os_outros_kage",
+      "type": "character_group",
+      "name": "OS OUTROS KAGE",
+      "summary": "GAARA — Quinto Kazekage │ LENDA — ruivo, olheiras, cabaça de areia, kanji \"amor\" na testa. De arma odiada a Kage amado. REAGE AO PC: com uma solidariedade silenciosa a qualquer um que carregue peso parecido. Aliado leal se conquistado. A — Quarto Raikage │ LENDA — enorme, armadura de raio, direto, explosivo, absolutamente leal aos seus. Decide rápido demais. MEI TERUMĪ — Quinta Mizukage │ LENDA — dois kekkei genkai (Futton e Yōton), diplomática, e queixosa sobre não ter se casado, o que ela diz em reuniões oficiais. ŌNOKI — Terceiro Tsuchikage │ LENDA — velhinho baixo, flutua, dor nas costas, e o Jinton desintegra matéria. Mais perigoso do que aparenta em todas as escalas. KILLER B │ LENDA —",
+      "facts": [],
+      "source": [
+        "N-NPC §OS OUTROS KAGE"
+      ]
+    },
+    {
+      "id": "npcs_o_time_7_e_a_geracao_nova_entrada_canone_retorno",
+      "type": "character_group",
+      "name": "O TIME 7 E A GERAÇÃO NOVA (entrada CÂNONE / RETORNO)",
+      "summary": "🎖️ POSTO DA GERAÇÃO NO INÍCIO DE SHIPPUDEN — EM ARQUIVO, NUNCA INFERIDO `[14/09/2026 — T-14, primeira metade]`",
+      "facts": [
+        {
+          "claim": "· HYŪGA NEJI .............................. JŌNIN · KIBA · SHINO · HINATA · SHIKAMARU ....... CHŪNIN · INO · CHŌJI · SAKURA · LEE · TENTEN ..... CHŪNIN · UZUMAKI NARUTO .......................... GENIN └ é a EXCEÇÃO canônica e é de propósito: ele perdeu o exame e nunca foi promovido. · UCHIHA SASUKE ........................... missing-nin"
+        },
+        {
+          "claim": "⚠️ POR QUE ISTO ESTÁ ESCRITO, e é uma lição cara: em 14/09/2026, JOGANDO, o DM chamou o Time 8 de \"time de genin\". São CHŪNIN, e o jogador pegou na hora. A causa NÃO foi descuido — foi que NENHUM ARQUIVO DO CORPUS registrava o posto da geração depois do time skip. Buraco de save preenchido com fato plausível é a violação que a 50-2 chama de \"não existe ④\", e ela avisa que fato inventado que ninguém contesta vira estado por inércia. ⚠️ POSTO ≠ NÍVEL (10) VALE AQUI INTEIRO: chūnin não diz o que el"
+        },
+        {
+          "claim": "Presentes conforme o ponto de entrada. Não são protagonistas desta mesa — são o mundo em volta do PC, com agência própria."
+        },
+        {
+          "claim": "NARUTO UZUMAKI — jinchūriki de Kurama, órfão, alto-falante ambulante, teimosia como arma. Reage a qualquer pessoa solitária com uma intuição desconcertante. SASUKE UCHIHA — sobrevivente, gênio, e uma linha reta em direção à vingança. Reage a força com competição. SAKURA HARUNO — controle de chakra perfeito, futura médica de nível Tsunade. Inteligência subestimada por todos, inclusive por ela. SHIKAMARU │ INO │ CHŌJI │ KIBA │ HINATA │ SHINO │ NEJI │ LEE │ TENTEN — a geração inteira. Cada um com c"
+        }
+      ],
+      "source": [
+        "N-NPC §O TIME 7 E A GERAÇÃO NOVA (entrada CÂNONE / RETORNO)"
+      ]
+    },
+    {
+      "id": "npcs_as_bestas_com_cauda",
+      "type": "character_group",
+      "name": "AS BESTAS COM CAUDA",
+      "summary": "Todas são NPC PLENO — voz própria, rancor acumulado por séculos, opinião sobre cada decisão do jinchūriki. Besta muda por arcos é violação de mesa (Sistema, seção 29).",
+      "facts": [
+        {
+          "claim": "KURAMA (9) — o mais forte. Ódio destilado por gerações de uso como arma. Sarcástico, orgulhoso, e a relação com ele é o arco emocional mais longo do cânone. GYŪKI (8) — cooperativo, estratégico, parceiro de Killer B. CHŌMEI (7) │ SAIKEN (6) │ KOKUŌ (5) │ SON GOKŪ (4) — personalidades distintas, todos ressentidos com selagem. ISOBU (3) │ MATATABI (2) │ SHUKAKU (1) — Shukaku é o mais instável: insônia induzida, voz que sussurra matar."
+        },
+        {
+          "claim": "REGRA DE VOZ: a Besta NEGOCIA. Ela não é barra de energia nem botão de poder. Cada empréstimo de chakra tem preço, humor e memória — e ela cobra o que foi combinado."
+        }
+      ],
+      "source": [
+        "N-NPC §AS BESTAS COM CAUDA"
+      ]
+    },
+    {
+      "id": "npcs_figuras_miticas",
+      "type": "character_group",
+      "name": "FIGURAS MÍTICAS",
+      "summary": "Aparição de CAMPANHA, nunca de arco. O DM não as usa como escalada de dificuldade — elas mudam o gênero da história.",
+      "facts": [
+        {
+          "claim": "MADARA UCHIHA — Rinnegan, Susanoo Perfeito, Mokuton roubado de Hashirama. Vaidoso, teatral, e genuinamente convicto de que o mundo real não merece existir. HASHIRAMA SENJU — Mokuton, vitalidade absurda, e um temperamento tão simplório que contrasta de propósito com o poder. Só via Edo Tensei nas eras jogáveis. KAGUYA ŌTSUTSUKI — a origem. Escala SS. HAGOROMO — o Sábio dos Seis Caminhos. Aparece a quem precisa, não a quem procura. SHINIGAMI — invocável, e o preço é a alma do conjurador."
+        },
+        {
+          "claim": "---"
+        }
+      ],
+      "source": [
+        "N-NPC §FIGURAS MÍTICAS"
+      ]
+    }
+  ]
+}

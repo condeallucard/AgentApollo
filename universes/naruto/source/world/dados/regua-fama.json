@@ -1,0 +1,84 @@
+{
+  "o_que_e": "A RÉGUA DA FAMA (11-C). [REGRA DE MESA — 01/10/2026, jogador]. O registro é o que foi TESTEMUNHADO (CAN-32): cada feito guarda a frase que o mundo diz; o número só SAI dela, nunca se escreve. Mecanismo: o tamanho do feito do PENDRAGON (glória 10/100/1000 por ato), os patamares do PATHFINDER 2E (Reputation: Ignored → Revered), o alcance do BURNING WHEEL e do ARS MAGICA (vale cheio onde nasceu, menos longe) e a rolagem OBRIGATÓRIA depois de cada ciclo do BLADES IN THE DARK (entanglements), só no vetor positivo (36-4 ⑦). Ver REFERENCIAS §1.7.",
+  "como_se_le": "pontos(sujeito, escopo) = Σ tamanho dos feitos que CHEGARAM àquele escopo (metade por degrau de distância) + as semanas de venda do produto ali. O patamar é o maior limiar alcançado. Quem muda a nota é quem registra o feito (engine/fama.py --add), com DIA e frase.",
+  "tamanhos": {
+    "rotina": 1,
+    "notavel": 3,
+    "grande": 10,
+    "extraordinario": 30
+  },
+  "guia_de_tamanho": [
+    "rotina — visto por poucos, conversa de um dia: um prato bom, uma ajuda na rua",
+    "notavel — vira assunto de bairro: missão A vista, casa aberta, prato diferente provado, aluno que melhora",
+    "grande — a vila inteira comenta: missão S cumprida e vista, fundar clã, assento no Conselho, produto 'o melhor que já provaram' provado por gente de nome",
+    "extraordinario — muda como a vila fala da pessoa: o que a vila inteira viu e não esquece (o APEX do DIA 141), feito visto por outra vila"
+  ],
+  "ancoras_de_tamanho": "DB3 (world/PERSONAGENS-DATABOOK.md): missão S é RARA na geração do Exame (Shikamaru S0, Naruto S0, Temari S1) e comum entre jōnin de elite (Kurenai S14, Asuma S20, Kakashi S42, Jiraiya S138). Por isso missão S vale GRANDE para quem é visto cumprindo-a, e a fama do Kakashi não vem da contagem: vem da alcunha que a outra vila viu ('Kakashi do Sharingan', Zabuza o reconhece no País das Ondas).",
+  "patamares": [
+    [0, "desconhecido"],
+    [3, "rumor"],
+    [10, "conhecido"],
+    [30, "renome"],
+    [90, "lenda"]
+  ],
+  "ancoras_de_patamar": [
+    "rumor (3) = um feito notável: 'alguém fez tal coisa' — a camada 1 da 11",
+    "conhecido (10) = um grande feito, ou uma casa com prato bom aberta há meses: a vila sabe o NOME (o Ichiraku em Konoha)",
+    "renome (30) = três grandes feitos: quem é de fora já ouviu (Kurenai, Asuma na vila)",
+    "lenda (90) = um extraordinário e seis grandes, ou mais: criança brinca de ser ele (Kakashi em Konoha; o Hakujitsu no DIA 141)"
+  ],
+  "escopos": ["vila", "pais", "continente"],
+  "viagem_semanas_por_degrau": {
+    "rotina": null,
+    "notavel": 4,
+    "grande": 2,
+    "extraordinario": 1
+  },
+  "viagem_fonte": "11: o RUMOR 'chega em semanas'. Rotina não sai do lugar; quanto maior o feito, mais rápido viaja.",
+  "fator_por_degrau": 0.5,
+  "venda": {
+    "pontos_por_semana": 0.5,
+    "teto_sem_qualidade": "conhecido",
+    "teto_com_qualidade": "renome",
+    "fonte": "36-4 ④: quem provou é testemunha. Vender toda semana numa praça é testemunho que se acumula; produto comum para no 'conhecido', produto com piso de qualidade (TM-31) chega ao 'renome'. Lenda só por feito."
+  },
+  "procura": {
+    "rola_no": "dom",
+    "chance_d6_por_patamar": {
+      "rumor": 1,
+      "conhecido": 2,
+      "renome": 3,
+      "lenda": 4
+    },
+    "fonte": "o d6 do encontro (50-4: rumor 1 · alcunha 2 · nome 3), estendido à lenda. Rola UMA vez por semana por sujeito, no patamar mais alto dele. Obrigatória: o motor rola, não o DM (Blades, entanglements)."
+  },
+  "tabelas": {
+    "pessoa": [
+      [25, "admirador", "alguém manda presente, carta ou recado: agradece, pede a mão, conta a história errada"],
+      [40, "interesse", "um adulto se aproxima por interesse (11-B ⑥); a recusa também é conteúdo"],
+      [55, "aluno", "alguém pede para aprender com ele (11-B ②)"],
+      [70, "familia", "uma família pede para entrar no clã por causa dele (11-B ③)"],
+      [90, "pelo_nome", "alguém pede por ele pelo nome (11-B ①): missão vai à TORRE como missão nominal (CAN-33); favor pessoal fora de missão é com ele"],
+      [100, "vitrine", "a vila, ou alguém de posto, pede a presença dele (11-B ⑤)"]
+    ],
+    "cla": [
+      [45, "familia", "uma família pede para entrar no livro do clã"],
+      [60, "alianca", "outro clã sonda aliança ou casamento"],
+      [80, "pelo_nome", "um cliente pede o clã pelo nome NA TORRE: missão nominal (guarda, escolta, trabalho shinobi) — a vila contrata, dá o rank e paga pela 36 (CAN-33)"],
+      [100, "visita", "alguém de posto visita o distrito ou pede a presença do clã"]
+    ],
+    "casa": [
+      [50, "prova", "forasteiro vem experimentar — comer, beber, ver o trabalho, usar o serviço — e volta contando; a praça mais adiantada anda +1", true],
+      [80, "encomenda", "encomenda grande: festa, lote, peça sob medida, contrato"],
+      [100, "notavel", "alguém de nome aparece na casa e quer conhecer o dono"]
+    ],
+    "produto": [
+      [50, "pede", "comprador pede pelo nome numa praça que ainda não compra — a mais adiantada anda +1", true],
+      [80, "encomenda", "encomenda grande ou sob medida, ou presente de alguém de posto"],
+      [100, "quem_faz", "a corte ou alguém de nome quer conhecer quem faz"]
+    ]
+  },
+  "tipos_como_se_le": "AGNÓSTICO: os quatro tipos cobrem qualquer ofício. CASA é o lugar aberto ao público (bar, forja, clínica, escola, loja); PRODUTO é o que sai dela e viaja (saquê, kunai, remédio, rolo). Ofício que nenhum dos quatro descreve traz a PRÓPRIA tabela em estado/fama.json 'tabelas' (mesmo formato), e o sujeito usa esse tipo.",
+  "tabelas_como_se_le": "[até d100, chave, o que acontece, anda o MERCADO?]. A chave liga ao cargo que atende em estado/fama.json 'atende' ('<tipo>.<chave>' → id de cargo do cla.json). Sem cargo, é do PC: vira 🎬 e o skip PARA (49-11). Com cargo, o titular resolve fora de cena e o resultado entra na colheita (XIII-2-D).",
+  "chegada": {"teto_semana": 1, "zera_apos_ignorar": 2, "piso_missao": {"rumor": "D ou C", "conhecido": "C ou B", "renome": "B ou A", "lenda": "A ou S"}, "quem_pede": {"rumor": "gente do bairro, comerciante, família da rua", "conhecido": "chūnin e jōnin da vila, comerciante de nome, clã pequeno", "renome": "jōnin de elite, os clãs da vila, casas de fora, enviado de vila aliada", "lenda": "a corte e o daimyō, um kage ou outra vila, os grandes clãs e as grandes casas"}, "como_se_le": "A FAMA SOBE A ESTATURA DE QUEM VEM, NÃO A FREQUÊNCIA: no máximo teto_semana chegada de fama por semana chega ao PC (procura, encontro e oráculo somados); o resto vai à PASTA e é uma linha na colheita. Missão pedida pelo nome entra pela Torre no rank do piso do patamar; abaixo do piso a Torre passa adiante e o PC nem sai da vila. O tipo de chegada que o jogador IGNOROU zera_apos_ignorar vezes seguidas sai do sorteio até ele engajar com um de novo. Quem vem se prende a uma RAIZ do mundo, cânone primeiro (a LINHA CANÔNICA, depois os relógios das facções).", "fonte": "jogador 03/10/2026 (TM-57/TM-52: (a) piso (b) teto 1 (c) duas ignoradas zeram (d) motor sempre); CAN-33 (a vila dá o rank); storyteller do RimWorld (o evento escala com o tamanho da colônia, não a frequência); PaSSAGE, Thue et al. AIIDE 2007 (o evento escolhido pelo modelo do que o jogador faz); Mythic GME (listas de personagens e fios com peso; quem entra na lista volta)"}
+}

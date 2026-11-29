@@ -1,0 +1,27 @@
+{
+  "category": "concepts",
+  "description": "Conceitos do mundo cujo NOME tem data (T-072): a física vale em qualquer era; a palavra, só a partir do ano",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "con_yin_yang",
+      "type": "concept",
+      "name": "Yin e Yang (Inton, Yōton)",
+      "summary": "Yin dá forma, Yang dá vida (CAN-49); genjutsu é Inton. Até a Quarta Guerra, professor e livro explicam genjutsu como o chakra tomando os nervos cranianos (cap. 259); 'Yin' em boca de personagem só a partir dos caps. 503–548 ou de quem sabe a era mítica",
+      "named_from": {
+        "year": 4,
+        "terms": [
+          "Yin",
+          "Inton",
+          "Onmyōton"
+        ]
+      },
+      "source": [
+        "NSM §20",
+        "N-CAN CAN-49"
+      ]
+    }
+  ]
+}

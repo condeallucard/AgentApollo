@@ -1,0 +1,107 @@
+{
+  "source": "dm/CRIACAO.md (41, 42), rules/PATRONO.md (43), rules/LINHAGEM.md (29–31)",
+  "origins": {
+    "native": {
+      "name": "Nativo (de clã ou sem clã)"
+    },
+    "reincarnated": {
+      "name": "Reencarnado"
+    },
+    "adapted": {
+      "name": "Personagem adaptado (herança de alma, recriação nativa ou híbrido)"
+    }
+  },
+  "patron": {
+    "source": "NSM §43 (source/rules/PATRONO.md) (T-101, T-102)",
+    "what": "Opção A: Deus Exterior (de fora do cosmos de chakra); Opção B: camada Ōtsutsuki, entidade do cânone",
+    "native_allowed": [
+      "char_otsutsuki_hagoromo",
+      "char_otsutsuki_hamura",
+      "char_indra",
+      "char_ashura",
+      "char_kurama"
+    ],
+    "native_allowed_note": "patrono nativo do cânone (Besta, ancestral, eco de Indra/Ashura) com o mesmo teto do externo",
+    "native_ceiling": {
+      "source": "NSM §43-2, 29 (source/rules/PATRONO.md, LINHAGEM.md): o maior pacote nativo é o jinchūriki",
+      "items": [
+        {
+          "item": "reserva",
+          "path": "stats.mana.max",
+          "min": 2500,
+          "why": "jinchūriki: Descomunal (NSM §6, §29)"
+        }
+      ]
+    },
+    "dials": {}
+  },
+  "clan": {
+    "source": "NSM §31, 31-2 (source/rules/LINHAGEM.md) (T-088, revista: só neste universo); CAN-08, CAN-11",
+    "rule": "clã é sangue; o hiden é saber: ensina, rouba, perde; a linhagem não se ensina",
+    "clans": {
+      "nara": "Kagemane",
+      "yamanaka": "Shintenshin",
+      "akimichi": "Baika (pílulas: a verde mata)",
+      "inuzuka": "ninken, olfato, Gatsūga",
+      "aburame": "kikaichū (o corpo é ninho)",
+      "uchiha": "Sharingan + Katon",
+      "hyuga": "Byakugan + Jūken",
+      "senju": "vitalidade; Mokuton em Hashirama",
+      "uzumaki": "reserva vasta, longevidade, fūinjutsu, Corrente Adamantina",
+      "kaguya": "Shikotsumyaku",
+      "sarutobi": "Enma, todas as naturezas",
+      "hozuki": "o corpo vira água",
+      "kurama": "genjutsu que se torna real"
+    }
+  },
+  "dojutsu": {
+    "source": "NSM §30 (source/rules/LINHAGEM.md) (T-087); CAN-12, CAN-13, CAN-44",
+    "sharingan": {
+      "awakens": "trauma emocional intenso",
+      "stages": {
+        "1": "chakra visível, leitura básica",
+        "2": "leitura preditiva; começo de cópia",
+        "3": "cópia completa do que o corpo executa (não kekkei genkai nem hiden de corpo)"
+      },
+      "cost": "chakra contínuo; não-Uchiha não desliga"
+    },
+    "mangekyo": {
+      "awakens": "a morte de quem é mais próximo",
+      "techniques": [
+        "Amaterasu",
+        "Tsukuyomi",
+        "Susanoo",
+        "Kamui",
+        "Kotoamatsukami",
+        "Izanagi",
+        "Izanami"
+      ],
+      "cost": "cada uso corrói a visão; uso continuado = cegueira permanente (T-014 no tempo longo)",
+      "eternal": "os olhos de um irmão de sangue: tira a cegueira, mantém o poder"
+    },
+    "byakugan": "quase 360° (ponto cego na base do pescoço), quilômetros, através da matéria, os 361 tenketsu",
+    "rinnegan": "os Seis Caminhos (Deva, Asura, Humano, Animal, Preta, Naraka); Rinne Tensei custa a vida; rank S/SS"
+  },
+  "jinchuriki": {
+    "source": "NSM §29 (source/rules/LINHAGEM.md) (T-086); CAN-15, CAN-16",
+    "gains": "reserva Descomunal, regeneração, sensor de emoção negativa, o chakra da Besta",
+    "pays": "o ódio da vila, a solidão, a Besta querendo sair",
+    "extraction": "a extração mata o jinchūriki (Uzumaki aguenta um pouco)"
+  },
+  "sealed_power": {
+    "source": "NSM §29 (source/rules/LINHAGEM.md) (T-084)",
+    "ladder": [
+      "vazamento (manto de 1–3 caudas, o corpo queima)",
+      "manto completo (4–8, perda de controle: tragédia, nunca vantagem)",
+      "trégua (cena de confronto interno real)",
+      "parceria (nome dito, ódio resolvido: +6 físicos, voo, Bijūdama)",
+      "Modo Kurama / fusão (S sustentado)"
+    ],
+    "rule": "a escada é emocional, não de treino; a Besta é NPC pleno com voz e agenda; não conhece o que vem de fora do cosmos"
+  },
+  "divergence": {
+    "source": "world/governanca.md XIII-1 (T-002)",
+    "default": "off",
+    "rule": "opção de sessão zero, desligada de padrão; como liga, o autor decide (T-002)"
+  }
+}

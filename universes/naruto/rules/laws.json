@@ -1,0 +1,13 @@
+{
+  "source": "CAN-31, CAN-35, world/lore-cultura.md §6 (T-114)",
+  "themes": {
+    "desercao": {
+      "name": "deserção",
+      "rule": "crime capital: a vila manda caçadores (CAN-31)"
+    },
+    "kinjutsu": {
+      "name": "técnica proibida",
+      "rule": "proibida por custo; consequência só com testemunha e decisão de facção"
+    }
+  }
+}

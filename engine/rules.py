@@ -222,7 +222,7 @@ def trait_mechanics(u: Universe, trait: dict) -> dict:
 
 
 def depletion_band(u: Universe, ch: dict, current: int | None = None) -> dict | None:
-    """A faixa de esgotamento do recurso (Demiurgus T-044; magic.json → depletion_bands do universo: lista com
+    """A faixa de esgotamento do recurso (Demiurgus T-044; rules/magic.json#depletion_bands do universo: lista com
     ``below`` decrescente e ``zero``). Sem a chave no universo, None: o MT não tem faixa."""
     rule = u.rules("magic").get("depletion_bands")
     mana = (ch.get("stats") or {}).get("mana") or {}

@@ -435,7 +435,7 @@ def run_check(c: Campaign, actor: str, attr: str | None, dc_spec: str, *, rank_o
     if bonus:
         prov.append(f"bônus {bonus:+d} ⚠️ À MÃO")
     if drain_bonus:
-        prov.append(f"esgotamento {drain['name']} {drain_bonus:+d} ({u.resource['label']}; magic.json → depletion_bands)")
+        prov.append(f"esgotamento {drain['name']} {drain_bonus:+d} ({u.resource['label']}; rules/magic.json#depletion_bands)")
     prov.append(dc_note)
 
     scale = "normal"

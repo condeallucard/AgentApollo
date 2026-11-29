@@ -1,0 +1,131 @@
+"""O universo Naruto roda no engine daqui (Demiurgus, leva C): a física transposta, o cânone com fonte e a separação
+dos mundos.
+
+Provas do plano (dev/demiurgus/naruto/triagem.json#plano, leva C): o método do bench_chakra de lá passa na tabela
+transposta (média > 7,5); o canon search de 20 perguntas de mesa acha o registro; a ficha da era (T-109); check, cast e
+validate numa mesa do Naruto; e o ponteiro de regra de uma mesa do MT nunca resolve no bloco do Naruto.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import re
+import unittest
+
+from support import REPO, SandboxCase
+
+from engine import canon as canon_mod
+from engine import checks, lookup, magic
+from engine.campaign import Campaign
+from engine.newcamp import new_campaign
+from engine.universe import Universe
+from engine.validate import validate_campaign
+
+NARUTO = REPO / "universes" / "naruto"
+
+
+def bench():
+    spec = importlib.util.spec_from_file_location("bench_chakra", NARUTO / "source" / "engine" / "bench_chakra.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class PhysicsTest(unittest.TestCase):
+    def setUp(self):
+        self.u = Universe("naruto", REPO / "universes")
+
+    def test_bench_chakra_passes_on_the_transposed_table(self):
+        """NSM §6: a tabela foi escolhida por benchmark (7 critérios ancorados no cânone, meta 7,5); a transposta é ela."""
+        b = bench()
+        cats, cost = self.u.rules("magic")["mana_categories"], self.u.rules("ranks")["mana_cost"]
+        keys = ["civil", "baixa", "media", "alta", "vasta", "descomunal", "biju"]
+        t = b.Tabela("transposta", dict(zip(b.NIVEIS, [cats[k] for k in keys])), {r: cost[r] for r in b.RANKS})
+        media, _ = b.avaliar(t)
+        self.assertGreater(media, b.META)
+        ctl = self.u.rules("magic")["control"]["multipliers"]
+        self.assertEqual(sorted(ctl.values()), sorted(b.CTRL.values()))
+
+    def test_every_block_cites_its_source(self):
+        for f in (NARUTO / "rules").glob("*.json"):
+            data = json.loads(f.read_text(encoding="utf-8"))
+            self.assertTrue(data.get("source"), f.name)
+
+    def test_naruto_writes_no_line_in_the_mt(self):
+        """Trava 1 do goal: a física do Naruto nunca entra no MT nem na base."""
+        words = ("chakra", "jutsu", "shinobi", "hokage", "tenketsu")
+        for d in (REPO / "universes" / "mushoku_tensei" / "rules", REPO / "universes" / "_base" / "rules"):
+            for f in d.glob("*.json"):
+                text = f.read_text(encoding="utf-8").lower()
+                self.assertEqual([w for w in words if re.search(rf"\b{w}\b", text)], [], f)
+
+
+class CanonTest(unittest.TestCase):
+    def setUp(self):
+        self.u = Universe("naruto", REPO / "universes")
+
+    def test_lint(self):
+        rep = canon_mod.lint(self.u)
+        self.assertTrue(rep.ok, rep.errors[:3])
+
+    def test_twenty_table_questions_find_the_record(self):
+        for q in ("Kakashi", "Rasengan", "Konoha", "Akatsuki", "Chidori", "Kurama", "Suna", "Exame Chūnin", "Livro Bingo",
+                  "Raiz", "Sannin", "Itachi", "Gōkakyū", "Kirigakure", "Byakugan", "Uzumaki", "Jiraiya", "Kage Bunshin",
+                  "Oito Portões", "Daimyō"):
+            self.assertTrue(canon_mod.search(self.u, q), q)
+
+    def test_the_character_changes_with_the_era(self):
+        """T-109 e T-118: uma ficha por databook; a era da data da campanha."""
+        rec = self.u.canon_get("char_hyuuga_neji")
+        ages = {canon_mod.era_of(rec, y).get("idade") for y in (0, 3)}
+        self.assertEqual(len(ages), 2, ages)
+
+
+class NarutoTableTest(SandboxCase):
+    """Uma mesa do Naruto: atributo cru + domínio, cast com controle, validate sem erro."""
+
+    with_campaign = False
+
+    def setUp(self):
+        super().setUp()
+        new_campaign("sonda", universe="naruto", preset=None, pc="pc_shin")
+        c = Campaign.open("sonda")
+        sheet = {"id": "pc_shin", "kind": "pc", "status": "alive",
+                 "profile": {"name": "Shin", "race": "race_humano", "sex": "m", "birth": {"year": -18, "season": "primavera", "day": 1},
+                             "physically_adult": True, "origin": "native", "appearance": "x", "personality": "", "voice": "",
+                             "background": ""},
+                 "stats": {"attributes": {"CHAKRA": 14, "INT": 12, "FOR": 11, "VEL": 13, "VONT": 12, "CAR": 10},
+                           "hp": {"current": 32, "max": 32}, "mana": {"current": 120, "max": 120, "category": "media", "control": "bom"},
+                           "ac": 10, "physical_milestones": 0},
+                 "abilities": {"disciplines": {"katon": "C"}, "silent_casting": [], "sword": {"school": "goken", "rank": "D"},
+                               "touki": None, "techniques": [], "traits": [], "languages": ["lingua_comum"]},
+                 "training": {}, "inventory": {"carried": [], "equipped": {}}, "money": {"copper": 50000}, "location": None,
+                 "conditions": [], "injuries": [], "titles": [], "guild": {"rank": "C", "completed": {}, "consecutive": 0}, "faction_ids": []}
+        (c.root / "entities" / "characters").mkdir(parents=True, exist_ok=True)
+        (c.root / "entities" / "characters" / "pc_shin.json").write_text(json.dumps(sheet, ensure_ascii=False), encoding="utf-8")
+        self.c = Campaign.open("sonda")
+
+    def test_check_cast_validate(self):
+        res = checks.run_check(self.c, "pc_shin", "CHAKRA", "mundo:B", rank_of="katon", purpose="teste")
+        self.assertIn("CHAKRA 1d20+16", res["line"])  # 14 cru + 2 do Proficiente (C)
+        cast = magic.plan_cast(self.c, "pc_shin", "katon", "C")
+        self.assertEqual(cast["cast"]["cost"], 18)  # C 12 × controle bom 1,5
+        self.assertIn("chakra", cast["line"])
+        self.assertIn("selos", cast["line"])
+        self.assertEqual(validate_campaign(self.c).errors, [])
+
+
+class WorldsDoNotCrossTest(unittest.TestCase):
+    def test_mt_pointer_resolves_in_the_mt(self):
+        """O ponteiro de uma recusa do MT (rules/checks.json#forms) achava o bloco parcial do Naruto: o mundo lia o outro."""
+        f, (path, node) = lookup.resolve("rules/checks.json", "forms")
+        self.assertIn("rule", node)
+        self.assertEqual(f.parent.parent.name, "_base")
+        f, (path, node) = lookup.resolve("rules/checks.json", "forms", uid="naruto")
+        self.assertEqual(node["mundo_why_from_band"], 6)  # o do Naruto, sobre a base
+        self.assertIn("rule", node)
+
+
+if __name__ == "__main__":
+    unittest.main()

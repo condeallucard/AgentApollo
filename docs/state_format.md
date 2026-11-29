@@ -356,9 +356,9 @@ malformada, `FAUNA_BAND_FORMAT`; nulo herda do pai
   ficha criada no turno, recusa `AC_DERIVED`);
   `stats.mana.category` = maior categoria de `magic.json#mana_categories`
   que cabe no máximo (`MANA_CATEGORY`, aviso). `stats.mana` é o campo do recurso
-  em todo universo; o nome que o Mestre lê vem de `universe.json` → `resource.label`.
+  em todo universo; o nome que o Mestre lê vem de `universe.json#resource.label`.
   Só no universo que declara a chave (Demiurgus leva B): `stats.mana.control`
-  (nível de `magic.json` → `control`, multiplica o custo) e `stats.mana.stock`
+  (nível de `rules/magic.json#control`, multiplica o custo) e `stats.mana.stock`
   (`{current, max, day, deposited}`, escrito pelo `engine resource estoque`). **Atributo efetivo** = ficha
   + Touki (FOR/AGI/VIT) + `mechanics` do traço (do catálogo
   `origins.json#traits`, sobrescrito pela ficha) + delta de atributo das

@@ -1,0 +1,56 @@
+{
+  "source": "world/governanca.md XIII-2 (a ficha da vila; a mecânica do suserano e do território é da leva D)",
+  "population_floor": {
+    "source": "world/lore-geografia.md (o mundo em número)",
+    "aldeia": [
+      50,
+      500
+    ],
+    "vila_grande": [
+      500,
+      3000
+    ],
+    "cidade_pequena": [
+      5000,
+      20000
+    ],
+    "vila_oculta": [
+      10000,
+      100000
+    ],
+    "capital_do_daimyo": [
+      100000,
+      null
+    ]
+  },
+  "gdp": {
+    "source": "rpg_adaptation (provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir)",
+    "provisional": true,
+    "per_capita_gold_per_year": {
+      "pobre": [
+        0.3,
+        0.8
+      ],
+      "mediano": [
+        0.8,
+        2
+      ],
+      "prospero": [
+        2,
+        5
+      ],
+      "potencia": [
+        5,
+        15
+      ]
+    },
+    "tax_share": [
+      0.1,
+      0.25
+    ]
+  },
+  "legitimacy": {
+    "source": "CAN-27, CAN-29",
+    "rule": "o Kage é escolhido pelo conselho e aprovado pelo Daimyō; o posto é título"
+  }
+}

@@ -53,7 +53,7 @@ def validate_sm(c: Campaign, rep: Report, chars: dict) -> None:
 
 def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> None:
     """Demiurgus T-101 e T-102: o patrono pode ser entidade do cânone (``config.patron.canon``) só se o universo a lista em
-    origins.json → patron.native_allowed; e o pacote do patrono fica acima do maior pacote nativo do universo, item a
+    rules/origins.json#patron.native_allowed; e o pacote do patrono fica acima do maior pacote nativo do universo, item a
     item (#patron.native_ceiling). Sem as chaves (o MT), nada: só o patrono externo, como sempre."""
     if not isinstance(patron, dict):
         return
@@ -61,7 +61,7 @@ def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> No
     native = rule.get("native_allowed") or []
     if patron.get("canon") and patron["canon"] not in native:
         rep.error("PATRON_NATIVE", f"patron.canon {patron['canon']!r}: este universo aceita como patrono do cânone só "
-                                   f"{', '.join(native) or 'nenhum'} (origins.json → patron.native_allowed)", where)
+                                   f"{', '.join(native) or 'nenhum'} (rules/origins.json#patron.native_allowed)", where)
     low = []
     for item in (rule.get("native_ceiling") or {}).get("items") or []:
         node = pc
@@ -71,7 +71,7 @@ def _native_patron(c: Campaign, rep: Report, patron, pc: dict, where: str) -> No
             low.append(f"{item['item']} {node if node is not None else '—'} < {item['min']} ({item['why']})")
     if low:
         rep.warn("PATRON_BELOW_NATIVE", f"o pacote do patrono fica abaixo do maior pacote nativo: {'; '.join(low)} "
-                                        f"(origins.json → patron.native_ceiling: patrono é acima do nativo)", where)
+                                        f"(rules/origins.json#patron.native_ceiling: patrono é acima do nativo)", where)
 
 
 # ---------------------------------------------------------------- criação (SM §5-A, §8, XI-1..XI-5)

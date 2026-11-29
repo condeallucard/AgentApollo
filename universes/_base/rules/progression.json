@@ -69,5 +69,28 @@
       "decisão que é do jogador"
     ],
     "rule": "o skip acelera o relógio, nunca decide pelo jogador nem pula recompensas"
+  },
+  "training_clock": {
+    "source": "rpg_adaptation — relógio que enche com a folga do teste (Naruto RPG do autor, PROGRESSAO §34), medido em arquivo/playtest:dev/playtest/bench_escala.py P4: a CD subindo por marco cria teto artificial (SM §6 'sem teto artificial'); CD fixa com limiar crescente passa nos 4 critérios (1º marco em ≤ 1 estação; skip de 1 mês dá no máximo 1; nativo de 14 a 21 em ~18 anos; ainda sobe depois de 40)",
+    "rule": "1 teste por semana (engine train): d20 + mod do atributo da arte + bônus do rank nela (ranks.json#attack_bonus) contra CD fixa; a folga soma no progresso (falha desconta, piso 0); ao chegar ao limiar o marco fecha, o progresso zera e o marco fica pendente; sem teto de calendário",
+    "dc": 10,
+    "threshold_base": 50,
+    "threshold_power": 2,
+    "threshold_note": "o n-ésimo marco (contando do 0) fecha em threshold_base·(n+1)^threshold_power: 50, 200, 450, 800…",
+    "attributes": {"espada": ["FOR", "AGI"], "default": ["INT"]},
+    "attributes_note": "espada usa o maior de FOR/AGI efetivos; disciplina de magia usa INT",
+    "spend": "o marco pendente vira um marco menor (#milestones.menor): +1 atributo (inc com reason 'treino:<arte>') ou técnica nova com source 'treino:<arte>'; no mesmo turno, inc training.<arte>.clock.pendentes −1 (engine TRAINING_SPEND/TRAINING_CLOCK)",
+    "hours_note": "training.<arte>.hours continua contando para a promoção de rank (#training_days)",
+    "hours_per_week": 20,
+    "hours_rule": "rpg_adaptation (decisão do autor, 2026-10-12; achado do Dev: treino em cena nunca chegava ao relógio): 20 h de prática focada em cena = 1 semana do relógio (quem ensina: #tutor.teaching_hours). O clock guarda hours_at (as horas já viradas semana); quando hours − hours_at ≥ 20, o validate avisa TRAINING_WEEK_DUE e o GM roda engine train --weeks <devidas>. O engine train consome 20 h por semana rolada, até as horas que existem (semana de skip sem horas de cena não deixa crédito)",
+    "scene_unrecorded": {
+      "source": "rpg_adaptation (Dev, leva 171; don_asura T000111: «treina o Erik por uma hora», e o Mestre leu o relógio como de semanas e não gravou as horas; medido nas mesas: 3 de 3 resumos com treino e duração eram treino de verdade)",
+      "rule": "o resumo do turno (intent.summary) com treino e duração, sem op em training.<arte>.hours: o apply avisa TRAINING_SCENE_UNRECORDED; as horas de cena contam (hours_rule) e quem ensina ganha as dele (#tutor.teaching_hours)",
+      "verb": "\\btrein(a|ar|o|am|ou|ando|aram)\\b",
+      "span": "\\b(\\d+|uma?|duas|tr[eê]s|meia|cinco|quatro|seis|sete)\\s+(hora|horas|dia|dias|semana|semanas|tarde|tardes|manh[ãa]s?)\\b|\\b(à|a|de|uma|toda a|pela) (tarde|manhã)\\b"
+    },
+    "offscreen_hours_per_day": 3,
+    "offscreen_source": "rpg_adaptation (decisão do autor, 2026-10-25): travel e time advance com --training 'quem:arte' somam até 3 h por dia inteiro que passa em training.<arte>.hours. 3 h ≈ 20 h/semana ÷ 7 dias, o mesmo ritmo do skip com foco (1 semana do relógio por semana do calendário); a prática deliberada rende pouco além de 2–4 h/dia (Ericsson, Krampe e Tesch-Römer 1993). Quem ensina praticando junto entra na lista; só corrigindo, metade à mão (#tutor.teaching_hours)",
+    "routine": "rpg_adaptation (decisão do autor, 2026-10-27; o detector por palavra da narração errava ~4 em 5): a rotina que o jogador declara para o PC (ou o plano de um NPC) fica na ficha, training.<arte>.routine = h/dia, de 0 a offscreen_hours_per_day. Cada dia que fecha num turno (cena, time advance, travel) soma as horas sozinho (aviso TRAINING_ROUTINE), salvo o dia que já teve treino gravado daquela arte (cena ou --training; training.<arte>.routine_day guarda o último). Esquecer pesa a favor do PC, não contra. Preso, ferido ou sem tempo: op set training.<arte>.routine 0 no turno em que para (no mesmo turno, o dia não soma); volta com o valor de novo, sem somar o intervalo"
   }
 }

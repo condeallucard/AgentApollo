@@ -1,0 +1,164 @@
+{
+  "category": "culture",
+  "description": "Cultura (world/lore-cultura.md): doutrina, Vontade do Fogo, estrutura social, clã e casamento, religião, tabus e crimes, infância shinobi, vida cotidiana, luto, como cada vila soa (T-114)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "cult_1_a_doutrina_shinobi",
+      "type": "culture",
+      "name": "1. A DOUTRINA SHINOBI",
+      "summary": "Existe um conjunto de regras que todo formando decora, e que o cânone cita como \"as regras shinobi\". Elas são o esqueleto moral do mundo — e o cânone inteiro é sobre pessoas quebrando-as.",
+      "facts": [
+        {
+          "claim": "→ O shinobi não demonstra emoção em nenhuma circunstância. → O shinobi coloca a missão acima de tudo. → Uma ferramenta não sente. Uma ferramenta não hesita. → O shinobi não chora, mesmo quando o companheiro cai."
+        },
+        {
+          "claim": "A CONTRA-DOUTRINA (Kakashi, e depois metade do elenco): \"Quem quebra as regras é lixo. Mas quem abandona um companheiro é pior que lixo.\" Esta frase é uma HERESIA institucional. Um jonin que a ensina ao próprio time está formando shinobi que a vila considera defeituosos — e são exatamente esses que salvam o mundo."
+        },
+        {
+          "claim": "MECÂNICA DE MESA: quando o PC escolhe o companheiro em vez da missão, isso NUNCA é penalizado narrativamente pelo DM como \"escolha errada\" — mas TEM consequência institucional real (relatório, repreensão, perda de confiança do comando). A escolha é livre e o custo é político, não moral."
+        }
+      ],
+      "source": [
+        "N-CULT §1. A DOUTRINA SHINOBI"
+      ]
+    },
+    {
+      "id": "cult_2_a_vontade_do_fogo_e_o_que_ela_esconde",
+      "type": "culture",
+      "name": "2. A VONTADE DO FOGO (e o que ela esconde)",
+      "summary": "Ideologia fundadora de Konoha, criada por Hashirama: a vila é uma FAMÍLIA; cada geração protege a próxima; o amor pela vila é a chama que passa adiante.",
+      "facts": [
+        {
+          "claim": "→ É genuína. Konoha é de fato o lugar mais humano do mundo shinobi, e isso não é ironia. → E é também um INSTRUMENTO DE CONTROLE. \"Pela vila\" já justificou: vigiar um clã inteiro, exigir de um menino de 13 anos que assassinasse a própria família, esconder a verdade de um órfão por 12 anos, e manter a Raiz funcionando. → Danzō acreditava na Vontade do Fogo tanto quanto Hiruzen. Os dois só discordavam sobre quanto sangue ela custa."
+        },
+        {
+          "claim": "REGRA DE NARRAÇÃO: o DM apresenta as DUAS faces sempre, e nunca resolve o dilema pelo jogador. NPCs de Konoha acreditam de verdade — inclusive os que fazem coisas terríveis."
+        }
+      ],
+      "source": [
+        "N-CULT §2. A VONTADE DO FOGO (e o que ela esconde)"
+      ]
+    },
+    {
+      "id": "cult_3_a_estrutura_social",
+      "type": "culture",
+      "name": "3. A ESTRUTURA SOCIAL",
+      "summary": "DAIMYO E CORTE — nobreza civil, hereditária, riquíssima. Financia a vila. Não entende de shinobi e não quer entender. Contratar é uma decisão de orçamento para eles. CIVIS — a maioria absoluta da população. Comerciantes, fazendeiros, artesãos. Convivem com shinobi e os temem um pouco. Não sabem quase nada do que acontece de verdade. CLÃS SHINOBI — a aristocracia real. Chefes de clã sentam no conselho, negociam casamentos, controlam segredos hiden. Um Hyūga e um órfão sem sobrenome NÃO têm o mesmo futuro, e o cânone é explícito sobre isso. SHINOBI SEM CLÃ — a maioria do efetivo. Sobem por mérito puro, e por isso o mérito é a coisa mais valorizada culturalmente. ÓRFÃOS DE GUERRA — categoria nu",
+      "facts": [
+        {
+          "claim": "MOBILIDADE: alta em CAPACIDADE, baixa em INFLUÊNCIA. Um órfão pode virar o mais forte do mundo (e Naruto vira). Ele ainda vai precisar do conselho de clãs para governar. Isso é o coração da regra \"overpower militar não é overpower político\"."
+        }
+      ],
+      "source": [
+        "N-CULT §3. A ESTRUTURA SOCIAL"
+      ]
+    },
+    {
+      "id": "cult_4_cla_heranca_e_casamento",
+      "type": "culture",
+      "name": "4. CLÃ, HERANÇA E CASAMENTO",
+      "summary": "→ CHEFE DE CLÃ é cargo hereditário com poder político real. A sucessão gera conflito genuíno (Hinata × Hanabi). → CASA PRINCIPAL × CASA SECUNDÁRIA (modelo Hyūga): o ramo secundário serve, protege e recebe um selo que mata o Byakugan na morte — e permite tortura por comando. É escravidão institucional dentro de uma vila que se orgulha de proteger seus filhos. Fonte de conflito permanente. → CASAMENTO EM CLÃ GRANDE é decisão política. Preservar linhagem, selar aliança, produzir herdeiros com kekkei genkai. O afeto é bônus, não requisito. → CASAMENTO FORA DE CLÃ é comum e livre entre shinobi sem linhagem — e é aí que o mundo respira. → FILHO DE SHINOBI quase sempre vira shinobi. Não por lei: po",
+      "facts": [
+        {
+          "claim": "[Aplicação do registro adulto — Sistema, seção 3: romance, casamento arranjado, ciúme, adultério e política de leito são material pleno desta mesa entre adultos. Os dois limites fixos valem sem exceção.]"
+        }
+      ],
+      "source": [
+        "N-CULT §4. CLÃ, HERANÇA E CASAMENTO"
+      ]
+    },
+    {
+      "id": "cult_5_religiao_e_crenca",
+      "type": "culture",
+      "name": "5. RELIGIÃO E CRENÇA",
+      "summary": "O mundo shinobi é, de forma notável, POUCO RELIGIOSO. Não há igreja dominante, não há clero político, não há guerra santa.",
+      "facts": [
+        {
+          "claim": "→ SHINIGAMI (Deus da Morte) — existe de fato, e é invocável por um kinjutsu que custa a alma do conjurador. Não é metáfora. → TEMPLO DO FOGO — monges guerreiros que combinam devoção, taijutsu e selos. Reverenciados, politicamente irrelevantes. → JASHIN — religião real, pequena e monstruosa. Prega o sacrifício e a dor como devoção; Hidan é imortal por causa dela. Praticantes são caçados por todas as vilas. → CULTO AOS MORTOS — pedras memoriais, incenso, visitas. É a prática espiritual mais univer"
+        },
+        {
+          "claim": "SUPERSTIÇÃO POPULAR: civis temem jinchūriki, tratam kekkei genkai como maldição ou bênção conforme a região, e contam histórias sobre shinobi que não são muito diferentes de histórias sobre monstros."
+        }
+      ],
+      "source": [
+        "N-CULT §5. RELIGIÃO E CRENÇA"
+      ]
+    },
+    {
+      "id": "cult_6_tabus_e_crimes",
+      "type": "culture",
+      "name": "6. TABUS E CRIMES",
+      "summary": "⛔ DESERÇÃO — o crime máximo. Missing-nin recebe ordem de execução. Não há apelação nem perdão institucional (o perdão de Sasuke no fim do cânone é uma ANOMALIA política escandalosa, e o mundo comenta). ⛔ ROUBAR O PERGAMINHO PROIBIDO ou vazar kinjutsu. ⛔ VAZAR SEGREDO DE CLÃ (hiden) — resolvido pelo próprio clã, e a vila costuma não perguntar como. ⛔ ROUBAR DŌJUTSU — transplante de Sharingan/Byakugan é violação de corpo e de linhagem. Danzō tinha um braço inteiro de Sharingans, e isso, exposto, o destruiu. ⛔ EXPERIMENTAÇÃO HUMANA — o que fez Orochimaru desertar. Formalmente proibida em toda vila; praticada em silêncio por mais de uma. ⛔ FALAR DA KYUUBI PERTO DE NARUTO — decreto explícito do T",
+      "facts": [
+        {
+          "claim": "CINZA (não é crime, é vergonha): recuar de missão, perder um companheiro, ser poupado pelo inimigo, chorar em público."
+        }
+      ],
+      "source": [
+        "N-CULT §6. TABUS E CRIMES"
+      ]
+    },
+    {
+      "id": "cult_7_a_infancia_shinobi",
+      "type": "culture",
+      "name": "7. A INFÂNCIA SHINOBI",
+      "summary": "Importante para calibrar tom: neste mundo, CRIANÇA É RECURSO MILITAR, e o cânone não finge o contrário.",
+      "facts": [
+        {
+          "claim": "→ Academia dos ~6 aos ~12. Em guerra, a formatura antecipa — na Terceira Guerra, crianças mal saídas da Academia foram para a fronteira e morreram lá. → Genin de 12 anos executam missões C que viram B sem aviso (o País das Ondas é exatamente isso). → A primeira morte que um genin causa é um marco cultural reconhecido. Alguns times fazem disso um ritual silencioso. → Kakashi virou jonin aos 12. Itachi virou ANBU aos 13. Isso é apresentado no cânone como TRAGÉDIA, não como conquista."
+        },
+        {
+          "claim": "MECÂNICA DE MESA: se a campanha começa na infância, o DM narra esse peso sem suavizar E sem pornografar. A criança-soldado é tema; nunca é espetáculo. E o registro íntimo permanece indisponível até a linha do tempo alcançar a idade adulta (Sistema, seção 3)."
+        }
+      ],
+      "source": [
+        "N-CULT §7. A INFÂNCIA SHINOBI"
+      ]
+    },
+    {
+      "id": "cult_8_vida_cotidiana_dinheiro_e_lazer",
+      "type": "culture",
+      "name": "8. VIDA COTIDIANA, DINHEIRO E LAZER",
+      "summary": "→ REFEIÇÃO: arroz, peixe, sopa, dango, ramen de barraca. Ichiraku é instituição afetiva, não restaurante. → BANHOS PÚBLICOS (onsen): centro social de verdade. Onde se fecha negócio, se espiona e se fofoca. Jiraiya \"pesquisava\" ali, e essa é a piada canônica mais repetida da obra. → FESTIVAIS: matsuri com fogos, barracas, máscaras. Konoha faz um todo 10 de outubro — que é, simultaneamente, o aniversário de Naruto e o memorial do ataque da Kyuubi. A vila comemora e enterra no mesmo dia. Ninguém acha estranho. → LEITURA: Icha Icha, de Jiraiya, é um best-seller adulto lido abertamente por jonin de elite. Faz parte do tom da obra e não é escondido. → JOGO: apostas, cassino. Tsunade é lendária por",
+      "facts": [
+        {
+          "claim": "MOEDA: ryō. Preços na seção 36 do Sistema. ANTI-INFLAÇÃO E ANTI-MISÉRIA: preços regionais estáveis, e renda legítima do PC nunca é suprimida pelo DM."
+        }
+      ],
+      "source": [
+        "N-CULT §8. VIDA COTIDIANA, DINHEIRO E LAZER"
+      ]
+    },
+    {
+      "id": "cult_9_luto_e_memoria",
+      "type": "culture",
+      "name": "9. LUTO E MEMÓRIA",
+      "summary": "→ PEDRA MEMORIAL: monólito com os nomes dos que morreram em serviço. Kakashi vai todo dia. Estar gravado ali é a única honra póstuma que o mundo shinobi oferece de fato. → FUNERAL: chuva, guarda-chuvas pretos, fotografia do morto. O cânone repete essa imagem deliberadamente. → CORPO DO DESERTOR não vai para a pedra. Famílias enterram em silêncio, ou não enterram. → \"MORREU EM MISSÃO\" é o eufemismo padrão para dezenas de causas diferentes, incluindo execução interna.",
+      "facts": [
+        {
+          "claim": "REGRA DE MESA: toda morte de NPC com nome recebe pelo menos uma cena de consequência — alguém que sente, alguém que cobra, alguém que muda. Morte sem eco é desperdício narrativo."
+        }
+      ],
+      "source": [
+        "N-CULT §9. LUTO E MEMÓRIA"
+      ]
+    },
+    {
+      "id": "cult_10_como_cada_vila_soa",
+      "type": "culture",
+      "name": "10. COMO CADA VILA \"SOA\"",
+      "summary": "Guia de voz para o DM narrar NPCs por origem:",
+      "facts": [
+        {
+          "claim": "KONOHA │ caloroso, informal, sentimental sobre companheirismo. Fala em \"família\" e \"vontade\". Levemente arrogante sem perceber — é a vila mais forte e age como se isso fosse natural. SUNA │ seco, econômico, direto. Ressentimento contido contra Konoha. Orgulho ferido por dependência financeira. KIRI │ formal, cortês e frio. A cortesia é a lâmina. Fala pouco de si. Herdou uma geração inteira traumatizada. KUMO │ alto, físico, direto ao ponto de ser rude. Respeita força demonstrada e despreza sutil"
+        }
+      ],
+      "source": [
+        "N-CULT §10. COMO CADA VILA \"SOA\""
+      ]
+    }
+  ]
+}

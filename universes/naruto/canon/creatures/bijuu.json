@@ -1,0 +1,144 @@
+{
+  "category": "creatures",
+  "description": "As nove Bestas com Cauda (NSM §29, CAN-15): chakra consciente, NPC pleno com voz e agenda; a extração mata o jinchūriki (CAN-16)",
+  "defaults": {
+    "confidence": "project"
+  },
+  "entries": [
+    {
+      "id": "biju_shukaku",
+      "type": "creature",
+      "name": "Shukaku",
+      "summary": "Shukaku, a besta de 1 caudas: guaxinim, areia",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_matatabi",
+      "type": "creature",
+      "name": "Matatabi",
+      "summary": "Matatabi, a besta de 2 caudas: gato, chama azul",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_isobu",
+      "type": "creature",
+      "name": "Isobu",
+      "summary": "Isobu, a besta de 3 caudas: tartaruga",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_son_goku",
+      "type": "creature",
+      "name": "Son Gokū",
+      "summary": "Son Gokū, a besta de 4 caudas: macaco, lava",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_kokuo",
+      "type": "creature",
+      "name": "Kokuō",
+      "summary": "Kokuō, a besta de 5 caudas: cavalo-golfinho, vapor",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_saiken",
+      "type": "creature",
+      "name": "Saiken",
+      "summary": "Saiken, a besta de 6 caudas: lesma, ácido",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_chomei",
+      "type": "creature",
+      "name": "Chōmei",
+      "summary": "Chōmei, a besta de 7 caudas: besouro",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_gyuki",
+      "type": "creature",
+      "name": "Gyūki",
+      "summary": "Gyūki, a besta de 8 caudas: boi-polvo, tinta",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    },
+    {
+      "id": "biju_kurama",
+      "type": "creature",
+      "name": "Kurama",
+      "summary": "Kurama, a besta de 9 caudas: raposa, a mais forte",
+      "facts": [
+        {
+          "claim": "não reconhece o que vem de fora do cosmos de chakra (NSM §29, limite de conhecimento)"
+        }
+      ],
+      "source": [
+        "NSM §29",
+        "N-CAN CAN-15"
+      ]
+    }
+  ]
+}

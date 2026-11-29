@@ -1,0 +1,122 @@
+{
+  "source": "NSM §17, 18, 32 (source/rules/TAIJUTSU.md, TESTES.md)",
+  "monster_by_rank": {
+    "source": "rpg_adaptation — o ataque do engine = CD padrão − 8 (provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir)",
+    "provisional": true,
+    "D": {
+      "attack": 5,
+      "damage": "1d8+2",
+      "ac": 13
+    },
+    "C": {
+      "attack": 9,
+      "damage": "2d6+3",
+      "ac": 15
+    },
+    "B": {
+      "attack": 15,
+      "damage": "3d8+4",
+      "ac": 18
+    },
+    "A": {
+      "attack": 21,
+      "damage": "4d10+5",
+      "ac": 21
+    },
+    "S": {
+      "attack": 27,
+      "damage": "6d10+6",
+      "ac": 25
+    }
+  },
+  "body_price": {
+    "source": "NSM §18 (source/rules/TAIJUTSU.md) (T-066, T-067); CAN-07",
+    "powers": {
+      "hachimon": {
+        "discipline": "taijutsu",
+        "discount_by_rank": {
+          "A": 2,
+          "S": 4,
+          "SS": 6
+        },
+        "discount_note": "desconto = bônus de taijutsu − 4 (Mestre +6 → 2 portões, Lendário +8 → 4, Transcendente +10 → 6)",
+        "stages": [
+          {
+            "name": "Kaimon",
+            "price": "exaustão pesada, dores por dias",
+            "bonus": 2,
+            "chant": "Hachimon Tonkō: Dai-Ichi: Kaimon, Kai!"
+          },
+          {
+            "name": "Kyūmon",
+            "price": "exaustão pesada, dores por dias",
+            "bonus": 3,
+            "chant": "Hachimon Tonkō: Dai-Ni: Kyūmon, Kai!"
+          },
+          {
+            "name": "Seimon",
+            "price": "rasgos musculares: semanas de recuperação",
+            "bonus": 5,
+            "chant": "Hachimon Tonkō: Dai-San: Seimon, Kai!"
+          },
+          {
+            "name": "Shōmon",
+            "price": "rasgos musculares; −1 permanente em Força se repetido sem descanso",
+            "bonus": 7,
+            "chant": "Hachimon Tonkō: Dai-Yon: Shōmon, KAAAI!"
+          },
+          {
+            "name": "Tomon",
+            "price": "meses de reabilitação; a carreira encurta",
+            "bonus": 9,
+            "chant": "Hachimon Tonkō: Dai-Go: Tomon, KAAAI!"
+          },
+          {
+            "name": "Keimon",
+            "price": "dano estrutural; sequela permanente definida em cena",
+            "bonus": 12,
+            "chant": "Hachimon Tonkō: Dai-Roku: Keimon, KAAAI!"
+          },
+          {
+            "name": "Kyōmon",
+            "price": "dano estrutural; o corpo nunca volta ao que era",
+            "bonus": 16,
+            "chant": "Hachimon Tonkō: Dai-Nana: Kyōmon, KAAAI!"
+          },
+          {
+            "name": "Shimon",
+            "price": "MORTE",
+            "bonus": "fora de escala",
+            "chant": "Hachimon Tonkō: Dai-Hachi: Shimon, KAAAI!",
+            "warning": "o oitavo portão mata: o DM avisa em texto claro antes (CAN-07); só uma intervenção de nível SS salvou alguém, e aleijado"
+          }
+        ],
+        "rule": "o DM nunca sugere abrir portão; o preço é declarado antes; destrave por treino + tutor + marco (1–3 médio, 4–5 maior, 6–7 maior + anos, 8º supremo); empilha com Modo Sábio e sobrecarga; o KAI se ouve, mais longo quanto mais o corpo paga",
+        "speech": {
+          "source": "NSM §18-5 (source/rules/TAIJUTSU.md)",
+          "always": "a invocação do portão seguinte, o nome da técnica e o grito passam sempre",
+          "conversation_by_rank": {
+            "C": "uma palavra ou um nome",
+            "B": "frase curta com desvantagem na ação seguinte",
+            "A": "frase curta sem custo",
+            "S": "fala",
+            "SS": "fala"
+          }
+        },
+        "hp_note": "provisório: o Naruto RPG não tinha o número (não tinha PV, T-092); vale o do engine até o autor decidir (o preço é texto; o PV por degrau espera o autor)"
+      }
+    }
+  },
+  "gap_ceiling": {
+    "source": "NSM §32-6 (source/rules/TESTES.md) (T-093, revista: só neste universo)",
+    "rule": "o muito mais fraco não fere quem está muito acima: custa posição, tempo ou recurso; a folga mede a escala"
+  },
+  "taijutsu_without_chakra": {
+    "source": "NSM §17 (source/rules/TAIJUTSU.md) (T-064)",
+    "rule": "taijutsu não gasta chakra e funciona sob supressão; o rank alto pede atributo físico (FOR, VEL), não domínio de chakra"
+  },
+  "death": {
+    "permanence": "a morte é real e não se desfaz de graça (CAN-24); o corpo reanimado não é o morto de volta (CAN-26); o que devolve vida custa outra (Kishō Tensei, Rinne Tensei: kinjutsu)",
+    "grave_wounds": "crítico brutal pode custar cicatriz, dedo, olho, mão; a medicina não devolve membro nem olho (rules/magic.json#healing_table)"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "source": "NSM §7-4, 7-4-B, 15 (source/rules/CHAKRA.md, NINJUTSU.md)",
+  "shout": {
+    "source": "NSM §7-4-B (source/rules/CHAKRA.md) (T-052)",
+    "rule": "o nome se grita como se fala, em romaji, nunca kanji (\"Katon: Gōkakyū no Jutsu!\"); a tradução serve ao leitor entre travessões; o grito é proporcional ao esforço (Kai! · KAAAI!) e raro: esforço que não custa não ganha grito; sob furtividade declarada, nada se grita"
+  },
+  "honorifics": {
+    "source": "obra",
+    "terms": [
+      "sensei",
+      "sama",
+      "senpai",
+      "dono",
+      "kun",
+      "chan",
+      "san",
+      "Hokage",
+      "Kazekage",
+      "Mizukage",
+      "Raikage",
+      "Tsuchikage",
+      "Daimyō"
+    ]
+  },
+  "jutsu_sense": "todo jutsu tem cara, som, cheiro e temperatura; nunca 'ele usa Katon' (NSM §15)"
+}

@@ -1,13 +1,13 @@
 """Operações do recurso de energia que só um universo liga (Demiurgus T-047, T-048, T-054, T-066).
 
 Cada uma lê a regra do universo e recusa quando ele não a tem: o MT não tem nenhuma delas (inerte).
-- estoque (magic.json → stock): energia guardada fora da reserva; encher é lento (fração da reserva por dia, e o
+- estoque (rules/magic.json#stock): energia guardada fora da reserva; encher é lento (fração da reserva por dia, e o
   depósito sai da reserva), sacar é instantâneo, o teto sai do rank da disciplina do selo; nenhum ponto nasce;
-- transferência (magic.json → transfer): doar até a fração da reserva por cena; o encaixe diz quanto chega; absorver
+- transferência (rules/magic.json#transfer): doar até a fração da reserva por cena; o encaixe diz quanto chega; absorver
   de um inimigo só com a via declarada na ficha (traço com mechanics.absorb_energy);
-- roda das naturezas (magic.json → nature_wheel): a vantajosa anula a fraca de rank igual ou menor; rank maior
+- roda das naturezas (rules/magic.json#nature_wheel): a vantajosa anula a fraca de rank igual ou menor; rank maior
   atravessa a desvantagem; mesma natureza, decide a energia posta;
-- preço no corpo (combat.json → body_price): cada degrau do poder tem o seu preço (texto e, se o universo der, PV);
+- preço no corpo (rules/combat.json#body_price): cada degrau do poder tem o seu preço (texto e, se o universo der, PV);
   o rank da disciplina faz pagar o preço de um degrau mais baixo (``discount_by_rank`` em degraus), com piso no
   primeiro; o último degrau nunca desconta.
 Com ``turn``, a operação vai ao turno proposto (``resources`` e ``state_changes``, by rules), como o cast.
@@ -75,7 +75,7 @@ def stock(c: Campaign, who: str, action: str, amount: int, *, turn: str | None =
     factor = rule["cap_by_rank"].get(rank) if rank else None
     if factor is None:
         raise EngineError("STOCK_NO_SEAL", f"{who} não tem {rule['discipline']} no rank que guarda {label} "
-                                           f"({', '.join(rule['cap_by_rank'])}; magic.json → stock.cap_by_rank)")
+                                           f"({', '.join(rule['cap_by_rank'])}; rules/magic.json#stock.cap_by_rank)")
     cap = math.floor(int(pool["max"]) * float(factor))
     have, path = int(st.get("current", 0)), c.character_path(who)
     today = c.today()
@@ -84,7 +84,7 @@ def stock(c: Campaign, who: str, action: str, amount: int, *, turn: str | None =
         done = int(st.get("deposited", 0)) if st.get("day") == today else 0
         if done + amount > daily:
             raise EngineError("STOCK_DAILY", f"{who} depositou {done} hoje; o dia aceita {daily} ({rule['daily_fraction']:g} da "
-                                             f"reserva; magic.json → stock.daily_fraction): encher é lento e é cena")
+                                             f"reserva; rules/magic.json#stock.daily_fraction): encher é lento e é cena")
         if have + amount > cap:
             raise EngineError("STOCK_CAP", f"o estoque de {who} cabe {cap} ({label} máx {pool['max']} × {factor:g} pelo rank "
                                            f"{rank} em {rule['discipline']}) e tem {have}")
@@ -94,7 +94,7 @@ def stock(c: Campaign, who: str, action: str, amount: int, *, turn: str | None =
                {"op": "set", "file": path, "path": "stats.mana.stock", "value": {**st, "current": have + amount, "max": cap,
                                                                                  "day": today, "deposited": done + amount}}]
         line = (f"🫙 {who} deposita {amount} {label} no estoque ({have}→{have + amount} de {cap}); hoje não recupera pelo "
-                f"descanso (magic.json → stock)")
+                f"descanso (rules/magic.json#stock)")
     elif action == "sacar":
         room = int(pool["max"]) - int(pool.get("current", 0))
         if amount > have:
@@ -118,19 +118,19 @@ def transfer(c: Campaign, giver: str, receiver: str, amount: int, *, fit: str, a
     gch, gpool = _sheet(c, giver)
     rch, rpool = _sheet(c, receiver)
     if fit not in rule["fit"]:
-        raise EngineError("BAD_ARGS", f"encaixe: {', '.join(rule['fit'])} (magic.json → transfer.fit)")
+        raise EngineError("BAD_ARGS", f"encaixe: {', '.join(rule['fit'])} (rules/magic.json#transfer.fit)")
     if absorb:  # quem toma do outro precisa da via na ficha (traço com mechanics.absorb_energy)
         from . import rules as R
         if not any(R.trait_mechanics(u, t).get("absorb_energy") for t in (rch.get("abilities") or {}).get("traits") or []
                    if isinstance(t, dict)):
             raise EngineError("ABSORB_NO_PATH", f"{receiver} não tem via de absorção na ficha (traço com mechanics.absorb_energy; "
-                                                f"magic.json → transfer.absorb): absorver não é regra geral")
+                                                f"rules/magic.json#transfer.absorb): absorver não é regra geral")
     else:
         cap = math.floor(int(gpool["max"]) * float(rule["max_fraction_per_scene"]))
         done = sum(int(r["amount"]) for r in _turn_records(c, turn, "transfer", giver))
         if done + amount > cap:
             raise EngineError("TRANSFER_CAP", f"{giver} doa até {cap} por cena ({rule['max_fraction_per_scene']:g} da reserva; já "
-                                              f"doou {done}; magic.json → transfer)")
+                                              f"doou {done}; rules/magic.json#transfer)")
     if amount > int(gpool.get("current", 0)):
         raise EngineError("MANA_INSUFFICIENT", f"{amount} > {label} atual de {giver} ({gpool.get('current', 0)})")
     arrives = math.floor(amount * float(rule["fit"][fit]))
@@ -153,7 +153,7 @@ def clash(c: Campaign, a: str, b: str, *, energy_a: int | None = None, energy_b:
     (na, ra), (nb, rb) = [tuple(x.split(":", 1)) if ":" in x else (x, "") for x in (a, b)]
     for n in (na, nb):
         if n not in rule["beats"]:
-            raise EngineError("BAD_ARGS", f"natureza: {', '.join(rule['beats'])} (magic.json → nature_wheel)")
+            raise EngineError("BAD_ARGS", f"natureza: {', '.join(rule['beats'])} (rules/magic.json#nature_wheel)")
     ia, ib = u.rank_index(ra or None), u.rank_index(rb or None)
     if na == nb:
         same = rule["same_nature"]
@@ -170,7 +170,7 @@ def clash(c: Campaign, a: str, b: str, *, energy_a: int | None = None, energy_b:
         verdict = f"{b}: {rule['advantage']}" if ib >= ia else f"{a}: {rule['higher_rank']}"
     else:
         verdict = rule["neutral"]
-    return {"line": f"☯️ {a} × {b} → {verdict} (magic.json → nature_wheel)", "verdict": verdict}
+    return {"line": f"☯️ {a} × {b} → {verdict} (rules/magic.json#nature_wheel)", "verdict": verdict}
 
 
 # ---------------------------------------------------------------- preço no corpo (T-066)
@@ -178,7 +178,7 @@ def body_price(c: Campaign, who: str, power: str, stage: int, *, turn: str | Non
     rule = _rule(c, "combat", "body_price")
     spec = (rule.get("powers") or {}).get(power)
     if not spec:
-        raise EngineError("BAD_ARGS", f"poder pago com o corpo: {', '.join(rule.get('powers') or {})} (combat.json → body_price)")
+        raise EngineError("BAD_ARGS", f"poder pago com o corpo: {', '.join(rule.get('powers') or {})} (rules/combat.json#body_price)")
     ch = c.character(who)
     if ch is None:
         raise EngineError("REF", f"personagem inexistente: {who}")
@@ -194,7 +194,7 @@ def body_price(c: Campaign, who: str, power: str, stage: int, *, turn: str | Non
     line = (f"🩸 {who}: {power} degrau {stage} ({st.get('name', stage)}) paga o preço do degrau {paid_at}: "
             f"{price.get('price') or str(price.get('hp')) + ' PV'}" +
             (f" (domínio {rank}: −{discount} degrau(s), piso o primeiro)" if paid_at < stage else
-             " (o último degrau nunca desconta)" if last else "") + " (combat.json → body_price)")
+             " (o último degrau nunca desconta)" if last else "") + " (rules/combat.json#body_price)")
     warns = [st["warning"]] if st.get("warning") else []
     rec = _attach(c, turn, {"kind": "body_price", "who": who, "power": power, "stage": stage, "paid_at": paid_at}, ops)
     return {"line": line, "record": rec, "ops": ops, "warnings": warns}

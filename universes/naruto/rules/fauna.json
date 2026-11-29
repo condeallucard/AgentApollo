@@ -1,0 +1,12 @@
+{
+  "source": "rpg_adaptation: no mundo shinobi a ameaça é gente; animal comum é rank D (NSM §56)",
+  "rank_order": [
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+  ],
+  "bands": {},
+  "rules": "invocação e bijū têm ficha (rules/magic.json#summon_contract; canon/creatures)"
+}

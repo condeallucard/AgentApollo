@@ -1,0 +1,119 @@
+{
+  "id": "naruto",
+  "name": "Naruto — o mundo shinobi",
+  "module_version": 1,
+  "system": "Naruto Sistema Mestre do autor (v2.4–v3.2), transposto pelo Demiurgus (source/)",
+  "language": "pt-BR",
+  "attributes": [
+    "CHAKRA",
+    "INT",
+    "FOR",
+    "VEL",
+    "VONT",
+    "CAR"
+  ],
+  "attribute_aliases": {
+    "AGI": "VEL",
+    "VIT": "FOR",
+    "CON": "CHAKRA",
+    "PER": "INT",
+    "VONTADE": "VONT",
+    "CARISMA": "CAR",
+    "FORCA": "FOR",
+    "VELOCIDADE": "VEL",
+    "INTELIGENCIA": "INT"
+  },
+  "attribute_aliases_note": "o papel do engine → o atributo do Naruto (Demiurgus T-034); VIT → FOR é provisório: o Naruto RPG cortou a resistência e não tinha PV (o autor decide)",
+  "resource": {
+    "label": "chakra",
+    "axes": [
+      "reserva",
+      "controle"
+    ]
+  },
+  "ranks": [
+    "E",
+    "D",
+    "C",
+    "B",
+    "A",
+    "S",
+    "SS"
+  ],
+  "guild_ranks": [
+    "D",
+    "C",
+    "B",
+    "A",
+    "S"
+  ],
+  "max_reincarnated_per_campaign": 1,
+  "turn_size_cap": {
+    "default": 16000,
+    "creation": 32000,
+    "source": "rpg_adaptation (o teto do engine)"
+  },
+  "rules_dir": "rules",
+  "policies": {},
+  "policies_note": "sem policies/*.md: o que é do Naruto (grito, conteúdo, conduta da física) mora nos JSON, lido sob demanda pelo 📇; a conduta e o conteúdo de toda mesa são o AGENTS.md §13",
+  "canon_dir": "canon",
+  "adaptation_dir": "adaptation",
+  "templates_dir": "templates",
+  "presets": {},
+  "authority": "Hierarquia de fontes: 1) project = os arquivos do autor em source/ (o Naruto RPG; vencem sempre); 2) obra = a obra original e os databooks (DB1–DB4, FB1), que só somam onde o projeto não fala; 3) rpg_interpretation = lacuna preenchida, adaptada à física do mundo. O engine daqui vence: o que de lá contradiz o engine saiu (triagem.json).",
+  "source_siglas": {
+    "project": [
+      "NSM",
+      "N-CAN",
+      "N-CRON",
+      "N-GEO",
+      "N-CULT",
+      "N-ORG",
+      "N-NPC",
+      "N-GOV",
+      "N-ORDEM",
+      "N-MV",
+      "DB1",
+      "DB2",
+      "DB3",
+      "DB4",
+      "FB1",
+      "FB2"
+    ],
+    "obra": [
+      "DB1",
+      "DB2",
+      "DB3",
+      "DB4",
+      "FB1",
+      "OBRA"
+    ],
+    "rpg_interpretation": [
+      "NSM",
+      "N-CAN",
+      "N-CRON",
+      "N-GEO",
+      "N-CULT",
+      "N-ORG",
+      "N-NPC",
+      "N-GOV",
+      "DB1",
+      "DB2",
+      "DB3",
+      "DB4",
+      "FB1",
+      "OBRA",
+      "RPG",
+      "REIGN",
+      "PF2e",
+      "D&D"
+    ]
+  },
+  "source_documents": [
+    "source/SISTEMA.md",
+    "source/core/INVARIANTES.md",
+    "source/rules/",
+    "source/dm/",
+    "source/world/"
+  ]
+}

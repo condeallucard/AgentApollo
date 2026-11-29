@@ -46,5 +46,100 @@
     "successes_to_stabilize": 3,
     "natural_20": "recupera 1 PV",
     "damage_while_dying": "conta 1 falha"
+  },
+  "margin_bands": {
+    "source": "rpg_adaptation — 'a folga mede a escala' (Naruto RPG do autor, TESTES 32-6); o crítico é só o 20 natural (degrees). Medido em arquivo/playtest:dev/playtest/bench_escala.py P1 e P2. Raspando só em 0–1 (decisão do autor, 2026-10-24; no d20, 5e e PF2e, bater a CD é sucesso pleno)",
+    "bands": [
+      {"min": 0, "name": "raspando", "means": "o mínimo, e aparece: custou fôlego, posição ou tempo"},
+      {"min": 2, "name": "limpo", "means": "o que foi pedido, inteiro, sem sobra"},
+      {"min": 10, "name": "com sobra", "means": "UMA coisa a mais, e a ficção escolhe: mais rápido · mais alvos · mais barato · sem ser visto · mais fundo"},
+      {"min": 20, "name": "escala", "means": "muda a CATEGORIA: o que era um vira vários, o golpe vira o fim da troca, a noite de treino vira a semana"}
+    ],
+    "never_new_power": "a folga entrega mais do que a ficha já faz, nunca efeito novo",
+    "medium": {
+      "source": "rpg_adaptation: sem dizer por onde, o GM pôs a folga do CAR no chão e no vento; policies/narration.md §5 (reação com estímulo)",
+      "bands": ["com sobra", "escala"],
+      "rule": "a folga sai pelo que se testou: perícia social e presença mexem em gente, no cálculo e no ato de quem reage, dentro do que já fazia (entrega o que não foi pedido, abre a porta, diz o nome); o corpo mexe no mundo físico; vento, chão e luz só mudam por poder (magia, herança, técnica)"
+    },
+    "by_gap": {"2": "com sobra", "3": "escala"},
+    "by_gap_note": "só para 2+ ranks (SM §34); 2+ faixas de atributo não é folga, é o tamanho de quem age (attributes.json#task_bands.narrate). Sem rolagem por escala de rank, a distância escolhe o tamanho: rolar contra o que não ameaça é o erro 29, e o bench mostrou 10–30% de 'raspando' se rolasse"
+  },
+  "forms": {
+    "source": "SM §35 (a ameaça mede monstro; PESSOAS pelo rank da arte; tabela fixa de mortais pela natureza) + rpg_adaptation do NARUTO RPG do autor (rules/TESTES.md §57: 'a forma não é escolha, ela se deriva'); decisões do autor em 88334ff:dev/plano_cd_quem_resiste.md §6",
+    "rule": "antes do dado, quem resiste? Ninguém: mundo (--dc mundo:<rank>, a tabela de ameaça pelo rank do obstáculo). Alguém: pessoa (--dc vs:<id|categoria>[,…], a passiva de quem resiste; categoria = linha de social_dc no meio da faixa; grupo = a maior passiva). Os dois fazendo a mesma coisa: disputa (--disputa <caso> --vs <id>, só a lista fechada de 'contests')",
+    "mundo_why_from_band": 3,
+    "mundo_why_note": "mundo:<rank> cuja CD cai nesta faixa de attributes.json#scale_bands ou acima (21+: A, S e chefe B, além do teto mortal) pede --why com o que faz ESTE obstáculo ser daquele rank; sem ele, DC_WORLD_ABOVE_MORTAL. O rank da quest ou da criatura não qualifica toda tarefa no lugar (recado nº 9, dante_silbern T000037: CD 21 para achar uma bolsa nas teias; 1 de 18 checks mundo: das duas mesas)",
+    "vs_categories": "as categorias de social_dc (comum, profissional, elite_mortal, santo_mente_treinada, rei_entidade_menor, divino): a tabela de 'CD social e de mortais comuns' do SM §35",
+    "social_vs_sheet": "perícia social (skills.*.social) contra quem tem ficha: o atributo dele contra o do PC (Persuasão e Intimidação contra a Vontade, CON; Enganação contra a Intuição, CON), 10 + mod + o treino do ofício (social_dc.<profile.social_category>.training; sem categoria, comum). O rank da arte não conta: ser Santo de Água não blinda contra intimidação (decisão do autor, 2026-10-18; substitui a natureza fixa de 2026-10-12). Treino no molde da proficiência do D&D 5e/PF2e: o inquisidor, o espião e o cortesão resistem pelo ofício. Dos dois lados: quem age numa perícia social (PC ou NPC) soma o próprio ofício à rolagem, como a proficiência de quem age no 5e/PF2e e como no debate; elite contra elite volta a ser atributo contra atributo, e a vantagem do antecedente soma junto (decisão do autor, 2026-10-19). A faixa do feito casual segue o atributo cru dos dois. Quando rolar (decisão do autor, 2026-11-26; dev/demiurgus T-022): uma rolagem por ação, de quem age contra a passiva de quem resiste, PC e NPC pela mesma regra; toda mentira dita a quem tem ficha rola Enganação contra a Intuição passiva com o contexto do ouvinte (skills.enganacao.listener, --ouvinte: confia = vantagem, contradiz o que ele sabe = desvantagem, sabe a verdade = cai sem dado); a Intuição ativa do PC (pc_declares) é outra ação, que o jogador declara (etiqueta ou --declarou com o trecho da fala); contra o PC o dado fica visível e diz o que ele percebe, nunca o que acredita, sente ou faz; a dádiva viva (config.patron.gift) não é pessoa e não é alvo social. resists_choice: o alvo resiste pela maior das perícias listadas, ou pela que declara (--resiste), como no 5e"
+  },
+  "oracle": {
+    "source": "rpg_adaptation (protocolo gm/oracle.md; faixas no molde de Mythic GME e Ironsworn); revisão de 2026-10-05 depois do achado klein_caelwyn T000031/T000044",
+    "likelihoods": {"provavel": 70, "incerto": 50, "improvavel": 30, "quase_impossivel": 10},
+    "no_dice": {"certo": "o estado quase garante: é fato, e o GM o põe em cena sem dado. O genérico que o PC procura, e que o estado ou a demografia do lugar sustentam (a taverna no cais, o ferreiro na vila, a casa de prazer na rua delas), existe; o oráculo decide no máximo qual ou como, nunca se existe. Não troque por provavel para rolar. O específico ou o que dá vantagem ao PC (o ferreiro rúnico, o receptador que não pergunta) não é certo: vai ao oráculo como provavel (decisão do autor, 2026-10-23; gm/oracle.md)"},
+    "no_dice_note": "decisão do autor (2026-10-22, pop-up), achado klein_caelwyn T000223: a 90%, um 96 apagou a taverna quase bordel que o jogador pediu na rua das casas de prazer, e o GM alargou o NÃO para a cidade inteira; na campanha, certo foi ao dado 2 vezes em 95 consultas, na dante nenhuma em 7",
+    "anchors": {
+      "provavel": "coerente com o que já se sabe, e nada aponta contra",
+      "incerto": "último recurso: há indício para os dois lados (diga quais no --why)",
+      "improvavel": "contraria o padrão do mundo, o tempo passado ou o que alguém já procurou ali",
+      "quase_impossivel": "exigiria uma exceção que o mundo não sugere"
+    },
+    "why_min_chars": 12,
+    "why_rule": "toda consulta grava o porquê da faixa escolhida (--why): o que no estado, no cânone ou na cena puxa para cima ou para baixo",
+    "exceptional_fraction": 5,
+    "exceptional_note": "SIM excepcional: d100 ≤ chance/5; NÃO excepcional: d100 > 100 − (100 − chance)/5",
+    "margin_band": 5,
+    "margin_meaning": {
+      "SIM (excepcional)": "sim, e mais do que se perguntou: escreva na resolution qual é o mais, no escopo da pergunta, sem alargar (gm/oracle.md, item 4)",
+      "NÃO (excepcional)": "não, e pior do que se temia: escreva na resolution qual é o pior, no escopo da pergunta, sem alargar (gm/oracle.md, item 4)",
+      "SIM, mas": "sim, com um custo, um limite ou uma complicação que já cabe no estado",
+      "NÃO, mas": "não, mas aparece algo menor ou outro caminho que já cabe no estado"
+    },
+    "ability_rule": "Quem age? Pergunta sobre alguém CONSEGUIR algo (perceber, achar, descobrir, convencer, vencer) é teste com a ficha de quem age (check, com a regra de escala), não oráculo. Reescreva sobre o fato do mundo ('há vestígio?', 'existe testemunha?') e role a descoberta à parte",
+    "ability_words": [
+      "consegue", "conseguem", "conseguiu", "conseguiram", "consiga", "consigam", "conseguir",
+      "percebe", "percebem", "percebeu", "perceberam", "perceba", "percebam", "perceber", "perceberia", "perceberiam",
+      "notou", "notaram", "notam",
+      "acha", "acham", "achou", "acharam", "ache", "achem", "achar",
+      "encontra", "encontram", "encontrou", "encontraram", "encontre", "encontrem", "encontrar",
+      "descobre", "descobrem", "descobriu", "descobriram", "descubra", "descubram", "descobrir",
+      "localiza", "localizam", "localizou", "localizaram", "localizar",
+      "rastreia", "rastreiam", "rastreou", "rastrear",
+      "identifica", "identificam", "identificou", "identificaram", "identificar",
+      "reconhece", "reconhecem", "reconheceu", "reconheceram", "reconheça", "reconhecer",
+      "convence", "convencem", "convenceu", "convenceram", "convença", "convencer",
+      "persuade", "persuadiu", "persuadir", "engana", "enganou", "enganar",
+      "vence", "vencem", "venceu", "venceram", "vença", "vencer",
+      "acerta", "acertou", "acertar", "derrotou", "derrotar",
+      "escapa", "escapou", "escapar", "resiste", "resistiu", "resistir",
+      "decifra", "decifrou", "decifrar",
+      "vê", "veem", "ouve", "ouvem", "sente", "sentem",
+      "capta", "captam", "captou", "captar", "repara", "reparam", "reparou", "reparar",
+      "ganha", "ganham", "ganhou", "ganhar",
+      "funciona", "funcionam", "funcionou", "funcionar",
+      "sucesso", "chance", "resultado",
+      "detecta", "detectam", "detectou", "detectar", "visível", "visíveis", "perceptível", "perceptíveis", "detectável",
+      "aceita", "aceitam", "aceitou", "aceitaram", "recusa", "recusam", "recusou", "recusaram",
+      "concorda", "concordam", "concordou"
+    ],
+    "ability_words_if_verb": ["nota"],
+    "price_words": ["cobre", "cobres", "prata", "pratas", "ouro", "ouros"],
+    "price_note": "número + moeda na pergunta = ORACLE_IS_PRICE (recado nº 9, dante_silbern T000031: 'recompensa de 10000 cobres?' a 70% cravou o piso da faixa A). Medido nos 108 oráculos das duas mesas: 2 disparos, os 2 certos; 'saída de ouro' sem número passa",
+    "reflexive_not_ability": {
+      "note": "achado klein_caelwyn T000050: na forma reflexiva, 'encontrar-se' é reunir-se ou estar localizado e 'achar-se' é estar localizado — fato do mundo, não tentativa ('onde adultos de dinheiro se encontram', 'a chave acha-se no arsenal'). Vale com o pronome colado antes ou depois",
+      "pronouns": ["se", "nos"],
+      "words": ["encontra", "encontram", "encontrou", "encontraram", "encontre", "encontrem", "encontrar",
+                "acha", "acham", "achou", "acharam", "ache", "achem", "achar"]
+    },
+    "articles": ["a", "uma", "da", "na", "pela", "sua", "minha", "essa", "esta", "aquela", "cada", "outra"],
+    "ability_words_note": "verbos de tentativa (presente, passado, subjuntivo), palavras de desfecho (sucesso, chance, resultado, funciona), percepção disfarçada de propriedade (visível, perceptível) e decisão de NPC (aceita, recusa, concorda — é papel NPC, não oráculo). As de desfecho e de propriedade pegam reformulações que burlavam a regra no estresse de 2026-10-05, ao preço de recusar às vezes um fato ('o círculo ainda funciona?' → 'ainda está ativo?'). 'nota' só conta como verbo: depois de artigo ('a nota de Mirabel') é bilhete. Ficam de fora os que também descrevem fato passado do mundo ('viu', 'ouviu', 'fugiu', 'sobreviveu', 'sabe'): 'existe alguém que viu?' é pergunta de fato",
+    "choice_verbs": ["vai", "vão", "irá", "irão", "deixa", "deixam", "sai", "saem", "volta", "voltam", "vem", "vêm", "manda", "mandam", "decide", "decidem", "quer", "querem", "acompanha", "acompanham", "aparece", "aparecem", "chama", "chamam", "ajuda", "ajudam", "ataca", "atacam", "foge", "fogem", "trai", "traem"],
+    "choice_name_skip": ["dos", "das", "del", "von", "van", "sir"],
+    "recorded_facts": {"source": "rpg_adaptation (AGENTS.md §8: oráculo só para o que o estado não responde; achado klein_caelwyn T000112: o oráculo contradisse o F0062, que o DM não viu)",
+      "rule": "antes de rolar, o oráculo procura nos fatos gravados (e nas respostas de oráculo dos turnos) os que dividem com a pergunta ao menos min_shared palavras de min_word_len letras ou mais, fora das comuns; achando, recusa sem dado e mostra os fatos: se um responde, o fato vence e não se pergunta; se contradiz o que se quer, é /retcon (facts retract); se não responde, repita com --seen",
+      "min_word_len": 5, "min_shared": 4, "max_shown": 3,
+      "measured": "na klein_caelwyn, 7 das 42 perguntas teriam parado (T031, T064, T072, T083, T104, T112, T113), entre elas a do 'homem que voltou' com o F0062",
+      "common_words": ["quando", "depois", "antes", "ainda", "algum", "alguma", "alguém", "alguem", "nenhum", "nenhuma", "outro", "outra", "outros", "outras", "sobre", "entre", "porque", "desde", "agora", "mesmo", "mesma", "muito", "muita", "pouco", "pouca", "aquilo", "aquela", "aquele", "estes", "estas", "esses", "essas", "deles", "delas", "nosso", "nossa", "estão", "estava", "estavam", "foram", "seria", "será", "tinha", "houve", "havia", "fazer", "feito", "ficar", "ficou", "todos", "todas", "qualquer", "também", "apenas", "porém", "então", "assim", "lugar", "coisa", "vezes", "desta", "deste", "dessa", "desse", "naquele", "naquela", "daquele", "daquela"]},
+    "choice_note": "revisão do autor (2026-10-07; achado klein_caelwyn T000063/T000090): nome de personagem registrado (NPC ou o PC) + verbo de escolha = escolha de quem age, não fato: papel NPC (rpg-npc-act) ou o jogador (ORACLE_IS_CHOICE). Onde ele está, a rotina fora de cena e o que sabe ou viu continuam fato ('Aurel está em casa?'). Sem 'conta' (pegava 'por conta própria'). Escapa: grupo sem nome ('os homens do Urso deixam o posto?') e verbo fora da lista ('Aurel comparece?'); a regra é a linha do protocolo (gm/oracle.md, 'NPC: fato ou escolha?')",
+    "known_gaps": "o estresse de 2026-10-05 ainda passa: 'Klein abre a fechadura?', 'Mirabel cai no golpe?', 'Thomas pergunta e alguém responde?', 'Dá para Klein seguir o rastro?', 'Klein chega antes do anoitecer?' (tempo de viagem é regra, não oráculo); e, pela exceção reflexiva, 'Thomas se acha capaz?' (opinião de NPC: papel NPC). A guarda do engine é rede; a regra é a pergunta 'quem age?' do protocolo"
   }
 }

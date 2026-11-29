@@ -1,0 +1,20 @@
+{
+  "de": "Konoha",
+  "fonte": "world/lore-geografia.md l.40-45",
+  "km": {
+    "fronteira do Fogo": 100,
+    "País das Ondas": 100,
+    "Suna": 600,
+    "Kiri": 700,
+    "Kumo": [
+      800,
+      1000
+    ],
+    "Iwa": [
+      800,
+      1000
+    ],
+    "Tanzaku-gai": null,
+    "Capital do Daimyō": null
+  }
+}

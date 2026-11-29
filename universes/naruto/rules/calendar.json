@@ -1,0 +1,97 @@
+{
+  "id": "calendario_shinobi",
+  "name": "Calendário shinobi (anos contados da Parte I)",
+  "source": "rpg_adaptation — o cânone conta por era (world/lore-cronologia.md); ano 0 = a Parte I começa (DB1: a geração com 12)",
+  "year_zero": "ano 0: a Parte I começando (DB1)",
+  "notation": "ano N",
+  "seasons": [
+    "primavera",
+    "verao",
+    "outono",
+    "inverno"
+  ],
+  "season_labels": {
+    "primavera": "Primavera",
+    "verao": "Verão",
+    "outono": "Outono",
+    "inverno": "Inverno"
+  },
+  "days_per_season": 90,
+  "days_per_year": 360,
+  "minutes_per_day": 1440,
+  "day_periods": {
+    "madrugada": [
+      0,
+      5
+    ],
+    "amanhecer": [
+      5,
+      7
+    ],
+    "alvorada": [
+      5,
+      7
+    ],
+    "manhã": [
+      6,
+      12
+    ],
+    "meio-dia": [
+      11,
+      13
+    ],
+    "tarde": [
+      12,
+      18
+    ],
+    "entardecer": [
+      17,
+      19
+    ],
+    "pôr do sol": [
+      17,
+      19
+    ],
+    "noite": [
+      18,
+      24
+    ],
+    "meia-noite": [
+      23,
+      25
+    ],
+    "anoitecer": [
+      18,
+      20
+    ],
+    "tarde da noite": [
+      22,
+      26
+    ]
+  },
+  "day_periods_source": "rpg_adaptation (as horas do engine)",
+  "absolute_day_formula": "year*360 + season_index*90 + (day-1)",
+  "suggested_campaign_start": "a era da sessão zero (canon/history/entry_points.json)",
+  "world_pace": {
+    "source": "rpg_adaptation (o ritmo do engine; a régua da renda semanal veio deste Naruto RPG)",
+    "default": "realista",
+    "levels": {
+      "realista": {
+        "divide": 1,
+        "close_days": 90,
+        "close_name": "estação"
+      },
+      "rapido": {
+        "divide": 3,
+        "close_days": 30,
+        "close_name": "mês"
+      },
+      "instantaneo": {
+        "divide": 12,
+        "close_days": 7,
+        "close_name": "semana"
+      }
+    },
+    "rule": "config.world_pace: os prazos do mundo ÷ divide; o domínio fecha a cada close_days"
+  }
+}

@@ -1,0 +1,6275 @@
+{
+  "category": "characters",
+  "description": "Pessoas do cânone pela fotografia do databook, uma era por databook (DB1 ano 0, DB2 ano 1–2, DB3 Shippuden ano 3, DB4 fim da série, ano 4+). canon get <id> --year <ano> devolve a da era (T-109). Os números 1–5 ×4 são o PISO do canônico em INT, FOR e VEL; a idade da era decide o que a política de conteúdo permite.",
+  "defaults": {
+    "confidence": "obra"
+  },
+  "entries": [
+    {
+      "id": "char_a_fourth_raikage",
+      "type": "character",
+      "name": "A (Fourth Raikage)",
+      "summary": "A (Fourth Raikage): vila Kumogakure, posto Raikage",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "47",
+          "vila": "Kumogakure",
+          "posto": "Raikage",
+          "altura": "198.2 cm",
+          "peso": "101.1 kg",
+          "personalidade": "Spoilt, impetuous/unruly"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 47, posto Raikage, personalidade Spoilt, impetuous/unruly"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_a_third_raikage",
+      "type": "character",
+      "name": "A (Third Raikage)",
+      "summary": "A (Third Raikage): vila Kumogakure, posto Raikage",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Kumogakure",
+          "posto": "Raikage",
+          "altura": "205 cm",
+          "peso": "105.1 kg",
+          "personalidade": "Warmhearted, tough"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Raikage, personalidade Warmhearted, tough"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_abumi_zaku",
+      "type": "character",
+      "name": "Abumi Zaku",
+      "summary": "Abumi Zaku: vila Otogakure, especialidade Decapitating Airwaves",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "157.3 cm",
+          "peso": "49 kg",
+          "missoes": "D23 C12 B0 A0 S0",
+          "especialidade": "Decapitating Airwaves",
+          "personalidade": "Want to attract attention, loyal",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 2.0,
+            "gen": 2.0,
+            "int": 1.0,
+            "for": 1.0,
+            "vel": 2.5,
+            "sta": 1.0,
+            "selos": 1.0
+          },
+          "piso_atributos": {
+            "INT": 4,
+            "FOR": 4,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 14, personalidade Want to attract attention, loyal"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_aburame_muta",
+      "type": "character",
+      "name": "Aburame Muta",
+      "summary": "Aburame Muta: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "24",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 24, posto Special Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_aburame_shibi",
+      "type": "character",
+      "name": "Aburame Shibi",
+      "summary": "Aburame Shibi: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "39",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "181.3 cm",
+          "peso": "68.9 kg",
+          "personalidade": "Silent",
+          "palavra": "Even the soul of an insect has 5 parts."
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 39, posto Jounin, personalidade Silent"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_aburame_shino",
+      "type": "character",
+      "name": "Aburame Shino",
+      "summary": "Aburame Shino: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "missoes": "D7 C5 B0 A0 S0",
+          "personalidade": "Strict, secretive, poker faced",
+          "palavra": "Trump card",
+          "interesses": "Insect watching (ecology research)",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 1.5,
+            "gen": 2.0,
+            "int": 3.5,
+            "for": 1.5,
+            "vel": 2.0,
+            "sta": 2.5,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 6,
+            "VEL": 8
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "175.1 cm",
+          "peso": "56.6 kg",
+          "missoes": "D17 C17 B9 A1 S0",
+          "personalidade": "Rígido, misterioso, cara de pôquer",
+          "palavra": "Triunfo",
+          "interesses": "Observar insetos (estudar seus hábitos)",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 1.5,
+            "gen": 2.0,
+            "int": 4.0,
+            "for": 1.5,
+            "vel": 3.0,
+            "sta": 3.0,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 6,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Strict, secretive, poker faced"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Rígido, misterioso, cara de pôquer"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_aburame_tatsuma",
+      "type": "character",
+      "name": "Aburame Tatsuma",
+      "summary": "Aburame Tatsuma: vila Konohagakure, posto Anbu",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "21",
+          "vila": "Konohagakure",
+          "posto": "Anbu"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 21, posto Anbu"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_agara",
+      "type": "character",
+      "name": "Agara",
+      "summary": "Agara: posto Chuunin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "22",
+          "posto": "Chuunin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 22, posto Chuunin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_akamaru",
+      "type": "character",
+      "name": "Akamaru",
+      "summary": "Akamaru: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "4",
+          "altura": "29.1 cm",
+          "peso": "5.3 kg",
+          "personalidade": "[Missing]"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "7",
+          "vila": "Konohagakure",
+          "altura": "127.2 cm",
+          "peso": "80.5 kg",
+          "personalidade": "Ativo, abnegado",
+          "interesses": "Passear com o Kiba"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 4, personalidade [Missing]"
+        },
+        {
+          "claim": "DB3: idade 7, personalidade Ativo, abnegado"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_akimichi_chouji",
+      "type": "character",
+      "name": "Akimichi Chouji",
+      "summary": "Akimichi Chouji: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "150.6 cm",
+          "peso": "62 kg",
+          "missoes": "D6 C2 B0 A0 S0",
+          "personalidade": "Glutton, easygoing",
+          "palavra": "Meat",
+          "interesses": "Buying (and immediately consuming) sweets",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 2.0,
+            "gen": 0.5,
+            "int": 0.5,
+            "for": 3.0,
+            "vel": 1.0,
+            "sta": 2.0,
+            "selos": 1.0
+          },
+          "piso_atributos": {
+            "INT": 2,
+            "FOR": 12,
+            "VEL": 4
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "156.3 cm",
+          "peso": "69.3 kg",
+          "missoes": "D8 C3 B0 A1 S0",
+          "personalidade": "Gourmet, optimist",
+          "interesses": "Buying treats",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 2.0,
+            "gen": 0.5,
+            "int": 1.0,
+            "for": 3.5,
+            "vel": 1.0,
+            "sta": 2.5,
+            "selos": 1.5
+          },
+          "piso_atributos": {
+            "INT": 4,
+            "FOR": 14,
+            "VEL": 4
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "172.3 cm",
+          "peso": "87.5 kg",
+          "missoes": "D17 C13 B6 A3 S0",
+          "personalidade": "Glutão, despreocupado",
+          "palavra": "Carne",
+          "interesses": "Comprar petiscos e comê-los na hora",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 3.0,
+            "gen": 1.0,
+            "int": 2.0,
+            "for": 4.5,
+            "vel": 2.0,
+            "sta": 3.5,
+            "selos": 1.0
+          },
+          "piso_atributos": {
+            "INT": 8,
+            "FOR": 18,
+            "VEL": 8
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 12, posto Genin, personalidade Glutton, easygoing"
+        },
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Gourmet, optimist"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Glutão, despreocupado"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_akimichi_chouza",
+      "type": "character",
+      "name": "Akimichi Chouza",
+      "summary": "Akimichi Chouza: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "38",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "183 cm",
+          "peso": "120.1 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 38, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_akimichi_doutou",
+      "type": "character",
+      "name": "Akimichi Doutou",
+      "summary": "Akimichi Doutou: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "29†",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 29†, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_akimichi_torifu",
+      "type": "character",
+      "name": "Akimichi Torifu",
+      "summary": "Akimichi Torifu: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "30",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 30, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_asura",
+      "type": "character",
+      "name": "Asura",
+      "summary": "Asura: ",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "personalidade": "Hardworking, cooperative"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?, personalidade Hardworking, cooperative"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_baki",
+      "type": "character",
+      "name": "Baki",
+      "summary": "Baki: vila Sunagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "30",
+          "vila": "Sunagakure",
+          "posto": "Jounin",
+          "altura": "188.2 cm",
+          "peso": "80 kg",
+          "missoes": "D116 C210 B251 A106 S11",
+          "especialidade": "Wind Blade",
+          "personalidade": "Loyal and concerned",
+          "palavra": "Stay firm, strong and correct",
+          "interesses": "Hot spring sand bath",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.5,
+            "gen": 3.5,
+            "int": 3.5,
+            "for": 4.0,
+            "vel": 4.5,
+            "sta": 2.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 16,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "34",
+          "vila": "Sunagakure",
+          "posto": "Jounin",
+          "altura": "188.2 cm",
+          "peso": "80.0 kg",
+          "personalidade": "Leal, apreensivo"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 30, posto Jounin, personalidade Loyal and concerned"
+        },
+        {
+          "claim": "DB3: idade 34, posto Jounin, personalidade Leal, apreensivo"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_biwa_juuzou",
+      "type": "character",
+      "name": "Biwa Juuzou",
+      "summary": "Biwa Juuzou: vila Kirigakure, posto Seven Shinobi Swordsmen",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "31†",
+          "vila": "Kirigakure",
+          "posto": "Seven Shinobi Swordsmen"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 31†, posto Seven Shinobi Swordsmen"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_chefe_ninja_de_kumo_incidente_hyuga",
+      "type": "character",
+      "name": "Chefe-ninja de Kumo (incidente Hyūga)",
+      "summary": "Chefe-ninja de Kumo (incidente Hyūga): vila Kumogakure, posto Head Ninja",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "42",
+          "vila": "Kumogakure",
+          "posto": "Head Ninja",
+          "altura": "177 cm",
+          "peso": "70 kg",
+          "personalidade": "Confident, authoritarian"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 42, posto Head Ninja, personalidade Confident, authoritarian"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_chiriku",
+      "type": "character",
+      "name": "Chiriku",
+      "summary": "Chiriku: vila Templo do Fogo",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "31",
+          "vila": "Templo do Fogo",
+          "altura": "179.0 cm",
+          "peso": "59.1 kg",
+          "personalidade": "Austero"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 31, personalidade Austero"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_chiyo",
+      "type": "character",
+      "name": "Chiyo",
+      "summary": "Chiyo: vila Sunagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "73",
+          "vila": "Sunagakure",
+          "altura": "149.1 cm",
+          "peso": "39.1 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Apressada, divertida",
+          "palavra": "Cão velho",
+          "interesses": "Fingir-se de morta, fazer-se de boba, pescar",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 3.5,
+            "int": 5.0,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 2.0,
+            "selos": 4.5
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 14,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 73, personalidade Apressada, divertida"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_chuukichi",
+      "type": "character",
+      "name": "Chuukichi",
+      "summary": "Chuukichi: vila Kirigakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Kirigakure",
+          "posto": "Jounin",
+          "altura": "186.0 cm",
+          "peso": "86.5 kg",
+          "personalidade": "Hasty/rash/impatient, extremely cautious nature"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Jounin, personalidade Hasty/rash/impatient, extremely cautious nature"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_deidara",
+      "type": "character",
+      "name": "Deidara",
+      "summary": "Deidara: vila Iwagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "19",
+          "vila": "Iwagakure",
+          "altura": "166.0 cm",
+          "peso": "50.8 kg",
+          "missoes": "D4 C27 B35 A13 S3",
+          "personalidade": "Orgulhoso, belicoso",
+          "palavra": "A arte é uma explosão",
+          "interesses": "Fabricar explosivos",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 3.5,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 3.5,
+            "vel": 4.5,
+            "sta": 4.0,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 14,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 19, personalidade Orgulhoso, belicoso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_demon_brothers",
+      "type": "character",
+      "name": "Demon Brothers",
+      "summary": "Demon Brothers: vila Kirigakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "25",
+          "vila": "Kirigakure",
+          "altura": "178 cm",
+          "peso": "73.6 kg",
+          "missoes": "D71 C196 B45 A1 S0",
+          "personalidade": "Impatient, violent"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 25, personalidade Impatient, violent"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_dodai",
+      "type": "character",
+      "name": "Dodai",
+      "summary": "Dodai: vila Kumogakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "54",
+          "vila": "Kumogakure",
+          "posto": "Jounin",
+          "altura": "176.5 cm",
+          "peso": "78.9 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 54, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_ebisu",
+      "type": "character",
+      "name": "Ebisu",
+      "summary": "Ebisu: vila Konohagakure, posto POSTO?",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "181.4 cm",
+          "peso": "67.5 kg",
+          "missoes": "D98 C284 B115 A1 S0",
+          "personalidade": "Arrogant and secret pervert",
+          "palavra": "Elite",
+          "interesses": "Raising elite ninjas",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.5,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 1.0,
+            "vel": 2.0,
+            "sta": 2.0,
+            "selos": 4.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 4,
+            "VEL": 8
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "32",
+          "vila": "Konohagakure",
+          "posto": "POSTO?",
+          "altura": "181.4 cm",
+          "peso": "67.5 kg",
+          "personalidade": "Seguro de si, pervertido",
+          "interesses": "Educar a futura elite"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 28, posto Special Jounin, personalidade Arrogant and secret pervert"
+        },
+        {
+          "claim": "DB3: idade 32, posto POSTO?, personalidade Seguro de si, pervertido"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_ebizou",
+      "type": "character",
+      "name": "Ebizou",
+      "summary": "Ebizou: vila Sunagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "72",
+          "vila": "Sunagakure",
+          "altura": "158.0 cm",
+          "peso": "45.0 kg",
+          "personalidade": "Otimista, apático",
+          "interesses": "Pescar (em lago)"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 72, personalidade Otimista, apático"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_fusou",
+      "type": "character",
+      "name": "Fusou",
+      "summary": "Fusou: vila Amegakure, posto Full-time housewife",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "28†",
+          "vila": "Amegakure",
+          "posto": "Full-time housewife"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 28†, posto Full-time housewife"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_fuu",
+      "type": "character",
+      "name": "Fuu",
+      "summary": "Fuu: vila Takigakure",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Takigakure",
+          "altura": "160.0 cm",
+          "peso": "47.4 kg",
+          "personalidade": "Cheerful, frivolous"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, personalidade Cheerful, frivolous"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_gaara",
+      "type": "character",
+      "name": "Gaara",
+      "summary": "Gaara: vila Sunagakure, posto Kazekage",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Sunagakure",
+          "posto": "Genin",
+          "altura": "148.1 cm",
+          "peso": "40.2 kg",
+          "missoes": "D? C9 B1 A1 S1",
+          "personalidade": "Cold, egotistic",
+          "palavra": "Self love",
+          "interesses": "Combat",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 2.0,
+            "gen": 2.5,
+            "int": 3.5,
+            "for": 2.0,
+            "vel": 3.0,
+            "sta": 5.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 8,
+            "VEL": 12
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Sunagakure",
+          "posto": "Kazekage",
+          "altura": "166.1 cm",
+          "peso": "50.9 kg",
+          "missoes": "D0 C9 B8 A14 S3",
+          "personalidade": "Sereno, intrépido",
+          "palavra": "Caridade, futuro",
+          "interesses": "Cultivar cactos",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 2.0,
+            "gen": 3.5,
+            "int": 4.0,
+            "for": 2.5,
+            "vel": 3.0,
+            "sta": 5.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 10,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Cold, egotistic"
+        },
+        {
+          "claim": "DB3: idade 16, posto Kazekage, personalidade Sereno, intrépido"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_gari",
+      "type": "character",
+      "name": "Gari",
+      "summary": "Gari: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "173.6 cm",
+          "peso": "55.5 kg",
+          "personalidade": "Difficult/bad-tempered/crusty"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Jounin, personalidade Difficult/bad-tempered/crusty"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_gekkou_hayate",
+      "type": "character",
+      "name": "Gekkou Hayate",
+      "summary": "Gekkou Hayate: vila Konohagakure, posto Special Jounin, especialidade Dance of the Crescent Moon",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "23",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "175 cm",
+          "peso": "58 kg",
+          "missoes": "D66 C83 B407 A96 S0",
+          "especialidade": "Dance of the Crescent Moon",
+          "personalidade": "Individualist, gentle",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.0,
+            "gen": 3.5,
+            "int": 3.5,
+            "for": 2.0,
+            "vel": 3.0,
+            "sta": 2.0,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 8,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 23, posto Special Jounin, personalidade Individualist, gentle"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_genji",
+      "type": "character",
+      "name": "Genji",
+      "summary": "Genji: vila Kirigakure, posto Chief Elder",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "90",
+          "vila": "Kirigakure",
+          "posto": "Chief Elder"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 90, posto Chief Elder"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_go_ikenban_conselho",
+      "type": "character",
+      "name": "Go-Ikenban (conselho)",
+      "summary": "Go-Ikenban (conselho): vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "68",
+          "vila": "Konohagakure",
+          "altura": "153 cm",
+          "peso": "46.3 kg",
+          "personalidade": "Collectivist, modest"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 68, personalidade Collectivist, modest"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_gonbee",
+      "type": "character",
+      "name": "Gonbee",
+      "summary": "Gonbee: vila Kirigakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "42",
+          "vila": "Kirigakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 42, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hagane_kotetsu",
+      "type": "character",
+      "name": "Hagane Kotetsu",
+      "summary": "Hagane Kotetsu: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "167.5 cm",
+          "peso": "52.3 kg",
+          "personalidade": "Muito curioso"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 28, posto Chuunin, personalidade Muito curioso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_haku",
+      "type": "character",
+      "name": "Haku",
+      "summary": "Haku: vila Kirigakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "15",
+          "vila": "Kirigakure",
+          "altura": "155.9 cm",
+          "peso": "43.2 kg",
+          "personalidade": "Kind, sincere and dedicated",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 1.0,
+            "gen": 1.0,
+            "int": 4.0,
+            "for": 1.5,
+            "vel": 4.0,
+            "sta": 2.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 6,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 15, personalidade Kind, sincere and dedicated"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hanzou",
+      "type": "character",
+      "name": "Hanzou",
+      "summary": "Hanzou: vila Amegakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Amegakure",
+          "altura": "177.0 cm",
+          "peso": "58.6 kg",
+          "personalidade": "Seguro de si, cauteloso",
+          "palavra": "Homem precavido vale por dois"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?†, personalidade Seguro de si, cauteloso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_haruno_sakura",
+      "type": "character",
+      "name": "Haruno Sakura",
+      "summary": "Haruno Sakura: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "148.5 cm",
+          "peso": "35.4 kg",
+          "missoes": "D7 C1 B0 A0 S0",
+          "especialidade": "No specialty",
+          "personalidade": "Stubborn, well-educated",
+          "palavra": "A lifetime full of love!",
+          "interesses": "Riddles, memorization",
+          "databook_numbers": {
+            "nin": 1.5,
+            "tai": 1.0,
+            "gen": 3.0,
+            "int": 3.5,
+            "for": 1.0,
+            "vel": 1.0,
+            "sta": 1.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 4,
+            "VEL": 4
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "150.1 cm",
+          "peso": "35.9 kg",
+          "missoes": "D7 C1 B0 A1 S0",
+          "personalidade": "Perfect student, bratty (does things her own way)",
+          "palavra": "Courage",
+          "interesses": "Quizzes, writing diary",
+          "databook_numbers": {
+            "nin": 2.0,
+            "tai": 1.0,
+            "gen": 3.5,
+            "int": 4.0,
+            "for": 1.0,
+            "vel": 1.0,
+            "sta": 1.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 4,
+            "VEL": 4
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "161.0 cm",
+          "peso": "45.4 kg",
+          "missoes": "D12 C9 B6 A7 S0",
+          "personalidade": "Estudiosa, voluntariosa",
+          "palavra": "Coragem",
+          "interesses": "Charadas, jogos de memória",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 3.0,
+            "gen": 3.5,
+            "int": 4.0,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 2.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 12,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 12, posto Genin, personalidade Stubborn, well-educated"
+        },
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Perfect student, bratty (does things her own way)"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Estudiosa, voluntariosa"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hatake_kakashi",
+      "type": "character",
+      "name": "Hatake Kakashi",
+      "summary": "Hatake Kakashi: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "181cm",
+          "peso": "67.5kg",
+          "missoes": "D197 C189 B414 A277 S39",
+          "personalidade": "Easygoing, laidback and calm",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 4.0,
+            "int": 5.0,
+            "for": 3.5,
+            "vel": 4.5,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 14,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "30",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "181.0 cm",
+          "peso": "67.5 kg",
+          "missoes": "D197 C190 B414 A298 S42",
+          "personalidade": "Despreocupado, sereno",
+          "palavra": "Trabalho em equipe",
+          "interesses": "Leitura (a coleção Icha Icha)",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 4.0,
+            "int": 5.0,
+            "for": 3.5,
+            "vel": 4.5,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 14,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27, posto Jounin, personalidade Easygoing, laidback and calm"
+        },
+        {
+          "claim": "DB3: idade 30, posto Jounin, personalidade Despreocupado, sereno"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_heki",
+      "type": "character",
+      "name": "Heki",
+      "summary": "Heki: vila Kirigakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "37",
+          "vila": "Kirigakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 37, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hidan",
+      "type": "character",
+      "name": "Hidan",
+      "summary": "Hidan: vila Yugakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "22",
+          "vila": "Yugakure",
+          "altura": "177.1 cm",
+          "peso": "56.8 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Seguro de si, egoísta",
+          "palavra": "Massacre",
+          "interesses": "Pregar o jashinismo",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 3.0,
+            "gen": 3.5,
+            "int": 4.0,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 2.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 12,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 22, personalidade Seguro de si, egoísta"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hoozuki_mangetsu",
+      "type": "character",
+      "name": "Hoozuki Mangetsu",
+      "summary": "Hoozuki Mangetsu: vila Kirigakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Kirigakure",
+          "posto": "Jounin",
+          "altura": "172.0 cm",
+          "peso": "54.7 kg",
+          "personalidade": "Genius"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Jounin, personalidade Genius"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hoozuki_suigetsu",
+      "type": "character",
+      "name": "Hoozuki Suigetsu",
+      "summary": "Hoozuki Suigetsu: vila Kirigakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Kirigakure",
+          "altura": "177.4 cm",
+          "peso": "57.0 kg",
+          "missoes": "D2 C33 B40 A13 S4",
+          "personalidade": "Belicoso",
+          "palavra": "O aluno supera o mestre",
+          "interesses": "Cuidar das espadas favoritas"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 16, personalidade Belicoso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hoshigaki_kisame",
+      "type": "character",
+      "name": "Hoshigaki Kisame",
+      "summary": "Hoshigaki Kisame: vila Kirigakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "29",
+          "vila": "Kirigakure",
+          "altura": "195 cm",
+          "peso": "83.1 kg",
+          "missoes": "D3 C68 B154 A78 S29",
+          "personalidade": "Brutal, battle-loving",
+          "palavra": "Survival of the Fittest"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "32",
+          "vila": "Kirigakure",
+          "altura": "195.0 cm",
+          "peso": "83.1 kg",
+          "missoes": "D3 C68 B154 A78 S29",
+          "personalidade": "Sanguinário, belicoso",
+          "palavra": "Os fortes comem os fracos",
+          "interesses": "Cuidar da Samehada",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 4.5,
+            "gen": 2.5,
+            "int": 3.5,
+            "for": 5.0,
+            "vel": 4.0,
+            "sta": 5.0,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 20,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 29, personalidade Brutal, battle-loving"
+        },
+        {
+          "claim": "DB3: idade 32, personalidade Sanguinário, belicoso"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_hanabi",
+      "type": "character",
+      "name": "Hyuuga Hanabi",
+      "summary": "Hyuuga Hanabi: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "7",
+          "vila": "Konohagakure",
+          "altura": "132.4 cm",
+          "peso": "28.9 kg",
+          "interesses": "Training with her father"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 7"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_hiashi",
+      "type": "character",
+      "name": "Hyuuga Hiashi",
+      "summary": "Hyuuga Hiashi: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "41",
+          "vila": "Konohagakure",
+          "altura": "176.5 cm",
+          "peso": "66.4 kg",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 4.5,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 4.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 14,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "42",
+          "vila": "Konohagakure",
+          "altura": "176.5cm",
+          "peso": "66.4 kg",
+          "personalidade": "Strict, loyal, honest",
+          "palavra": "Unshakeable and Indomitable",
+          "interesses": "Go, Calligraphy",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 5.0,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 4.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 14,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 41"
+        },
+        {
+          "claim": "DB2: idade 42, personalidade Strict, loyal, honest"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_hinata",
+      "type": "character",
+      "name": "Hyuuga Hinata",
+      "summary": "Hyuuga Hinata: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "147.cm",
+          "peso": "37.9 kg",
+          "missoes": "D5 C3 B0 A0 S0",
+          "personalidade": "Shy, withdrawn",
+          "interesses": "Pressed flowers",
+          "databook_numbers": {
+            "nin": 1.5,
+            "tai": 2.5,
+            "gen": 1.0,
+            "int": 2.5,
+            "for": 1.0,
+            "vel": 2.0,
+            "sta": 1.5,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 10,
+            "FOR": 4,
+            "VEL": 8
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "148.3 cm",
+          "peso": "38.2 kg",
+          "missoes": "D5 C3 B0 A0 S0",
+          "personalidade": "Shy, withdrawn",
+          "palavra": "Self-confidence",
+          "interesses": "Pressed flowers",
+          "databook_numbers": {
+            "nin": 1.5,
+            "tai": 3.0,
+            "gen": 1.0,
+            "int": 3.0,
+            "for": 1.0,
+            "vel": 2.0,
+            "sta": 1.5,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 4,
+            "VEL": 8
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "160.0 cm",
+          "peso": "45.0 kg",
+          "missoes": "D10 C14 B8 A1 S0",
+          "personalidade": "Tímida, envergonhada",
+          "palavra": "Autoconfiança",
+          "interesses": "Flores secas",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 3.5,
+            "gen": 2.5,
+            "int": 3.5,
+            "for": 1.5,
+            "vel": 2.5,
+            "sta": 2.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 6,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 12, posto Genin, personalidade Shy, withdrawn"
+        },
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Shy, withdrawn"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Tímida, envergonhada"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_hizashi",
+      "type": "character",
+      "name": "Hyuuga Hizashi",
+      "summary": "Hyuuga Hizashi: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "32†",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "176.5 cm",
+          "peso": "66.3 kg",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 4.5,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 4.0,
+            "vel": 4.0,
+            "sta": 4.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 16,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 32†, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_hoheto",
+      "type": "character",
+      "name": "Hyuuga Hoheto",
+      "summary": "Hyuuga Hoheto: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "29",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 29, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_iroha",
+      "type": "character",
+      "name": "Hyuuga Iroha",
+      "summary": "Hyuuga Iroha: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "27",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 27, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_kou",
+      "type": "character",
+      "name": "Hyuuga Kou",
+      "summary": "Hyuuga Kou: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "20",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 20, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_neji",
+      "type": "character",
+      "name": "Hyuuga Neji",
+      "summary": "Hyuuga Neji: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "160.1 cm",
+          "peso": "46.8 kg",
+          "missoes": "D22 C12 B0 A1 S0",
+          "personalidade": "Cook, realistic",
+          "palavra": "Progress (take flight)",
+          "interesses": "Meditation",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 4.5,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 2.5,
+            "vel": 4.0,
+            "sta": 2.5,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 10,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "172.1 cm",
+          "peso": "54.8 kg",
+          "missoes": "D22 C12 B0 A1 S0",
+          "personalidade": "Frio, realista",
+          "palavra": "Progresso",
+          "interesses": "Meditação",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 4.5,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 2.5,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 10,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14, posto Genin, personalidade Cook, realistic"
+        },
+        {
+          "claim": "DB3: idade 17, posto Jounin, personalidade Frio, realista"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_hyuuga_tokuma",
+      "type": "character",
+      "name": "Hyuuga Tokuma",
+      "summary": "Hyuuga Tokuma: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "25",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 25, posto Special Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_indra",
+      "type": "character",
+      "name": "Indra",
+      "summary": "Indra: ",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "personalidade": "Individualism"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?, personalidade Individualism"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_inuzuka_gaku",
+      "type": "character",
+      "name": "Inuzuka Gaku",
+      "summary": "Inuzuka Gaku: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "31",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 31, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_inuzuka_hana",
+      "type": "character",
+      "name": "Inuzuka Hana",
+      "summary": "Inuzuka Hana: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "18",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "170.3 cm",
+          "peso": "52.5 kg",
+          "personalidade": "Researches greatly, loves her brother and dogs"
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "21",
+          "vila": "Konohagakure",
+          "posto": "Chuunin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 18, posto Chuunin, personalidade Researches greatly, loves her brother and dogs"
+        },
+        {
+          "claim": "DB4: idade 21, posto Chuunin"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_inuzuka_kiba",
+      "type": "character",
+      "name": "Inuzuka Kiba",
+      "summary": "Inuzuka Kiba: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "151.2 cm",
+          "peso": "43.4 kg",
+          "missoes": "D5 C3 B0 A0 S0",
+          "personalidade": "Enterprising, impatient, wild",
+          "palavra": "Akamaru",
+          "interesses": "Going for a walk with Akamaru",
+          "databook_numbers": {
+            "nin": 1.5,
+            "tai": 2.5,
+            "gen": 0.5,
+            "int": 1.0,
+            "for": 2.5,
+            "vel": 3.5,
+            "sta": 1.5,
+            "selos": 1.5
+          },
+          "piso_atributos": {
+            "INT": 4,
+            "FOR": 10,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "personalidade": "Active, quick-tempered, wild",
+          "palavra": "Akamaru",
+          "interesses": "Strolling with Akamaru",
+          "databook_numbers": {
+            "nin": 2.5,
+            "tai": 2.5,
+            "gen": 0.5,
+            "int": 1.5,
+            "for": 3.0,
+            "vel": 4.0,
+            "sta": 2.0,
+            "selos": 1.5
+          },
+          "piso_atributos": {
+            "INT": 6,
+            "FOR": 12,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "169.1 cm",
+          "peso": "52.5 kg",
+          "missoes": "D21 C19 B8 A2 S0",
+          "personalidade": "Ativo, impaciente, selvagem",
+          "palavra": "Akamaru",
+          "interesses": "Passear com o Akamaru",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 3.0,
+            "gen": 2.0,
+            "int": 2.0,
+            "for": 3.0,
+            "vel": 4.5,
+            "sta": 2.5,
+            "selos": 1.5
+          },
+          "piso_atributos": {
+            "INT": 8,
+            "FOR": 12,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 12, posto Genin, personalidade Enterprising, impatient, wild"
+        },
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Active, quick-tempered, wild"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Ativo, impaciente, selvagem"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_inuzuka_tsume",
+      "type": "character",
+      "name": "Inuzuka Tsume",
+      "summary": "Inuzuka Tsume: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "36",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "163 cm",
+          "peso": "51.5 kg",
+          "personalidade": "Wild, impatient"
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "39",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 36, posto Special Jounin, personalidade Wild, impatient"
+        },
+        {
+          "claim": "DB4: idade 39, posto Special Jounin"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_ise",
+      "type": "character",
+      "name": "Ise",
+      "summary": "Ise: vila Amegakure, posto doctor",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "34†",
+          "vila": "Amegakure",
+          "posto": "doctor"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 34†, posto doctor"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_jiraiya",
+      "type": "character",
+      "name": "Jiraiya",
+      "summary": "Jiraiya: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "51",
+          "vila": "Konohagakure",
+          "altura": "191.2 cm",
+          "peso": "87.5 kg",
+          "missoes": "D58 C345 B684 A614 S138",
+          "personalidade": "Perverted, free",
+          "palavra": "Free",
+          "interesses": "Gathering information",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 3.0,
+            "int": 4.5,
+            "for": 4.5,
+            "vel": 4.5,
+            "sta": 5.0,
+            "selos": 4.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 18,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "54",
+          "vila": "Konohagakure",
+          "altura": "191.2 cm",
+          "peso": "87.5 kg",
+          "missoes": "D58 C345 B684 A614 S138",
+          "personalidade": "Pervertido, boêmio",
+          "palavra": "Liberdade",
+          "interesses": "Pesquisar (voyeurismo)",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 3.0,
+            "int": 4.5,
+            "for": 4.5,
+            "vel": 4.5,
+            "sta": 5.0,
+            "selos": 4.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 18,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 51, personalidade Perverted, free"
+        },
+        {
+          "claim": "DB3: idade 54, personalidade Pervertido, boêmio"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_jiroubou",
+      "type": "character",
+      "name": "Jiroubou",
+      "summary": "Jiroubou: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "181.3 cm",
+          "peso": "97.3 kg",
+          "missoes": "D20 C15 B8 A2 S1",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 4.0,
+            "gen": 1.0,
+            "int": 2.5,
+            "for": 5.0,
+            "vel": 2.0,
+            "sta": 4.0,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 10,
+            "FOR": 20,
+            "VEL": 8
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_juugo",
+      "type": "character",
+      "name": "Juugo",
+      "summary": "Juugo: ",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "18",
+          "altura": "202.1 cm",
+          "peso": "75.8 kg",
+          "missoes": "D0 C0 B0 A0 S0",
+          "personalidade": "Calmo, pusilânime, bruto",
+          "palavra": "Viver com simplicidade",
+          "interesses": "Brincar com pássaros, passear pela floresta"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 18, personalidade Calmo, pusilânime, bruto"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kakkou",
+      "type": "character",
+      "name": "Kakkou",
+      "summary": "Kakkou: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27†",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "180.3 cm",
+          "peso": "68.3 kg",
+          "personalidade": "Loves fighting."
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27†, posto Jounin, personalidade Loves fighting."
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kakuzu",
+      "type": "character",
+      "name": "Kakuzu",
+      "summary": "Kakuzu: vila Takigakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "91",
+          "vila": "Takigakure",
+          "altura": "185.0 cm",
+          "peso": "63.2 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Impaciente, escrupuloso",
+          "palavra": "Mais vale prevenir que remediar",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.0,
+            "gen": 3.0,
+            "int": 4.5,
+            "for": 4.0,
+            "vel": 4.0,
+            "sta": 4.5,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 16,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "91†",
+          "vila": "Takigakure",
+          "altura": "185.0 cm",
+          "peso": "63.2 kg",
+          "personalidade": "Short tempered, methodical"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 91, personalidade Impaciente, escrupuloso"
+        },
+        {
+          "claim": "DB4: idade 91†, personalidade Short tempered, methodical"
+        }
+      ],
+      "source": [
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kamizuki_izumo",
+      "type": "character",
+      "name": "Kamizuki Izumo",
+      "summary": "Kamizuki Izumo: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "169.0 cm",
+          "peso": "58.0 kg",
+          "personalidade": "Asseado"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 28, posto Chuunin, personalidade Asseado"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kankurou",
+      "type": "character",
+      "name": "Kankurou",
+      "summary": "Kankurou: vila Sunagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "15",
+          "vila": "Sunagakure",
+          "posto": "Genin",
+          "altura": "167.0 cm",
+          "peso": "61.2 kg",
+          "personalidade": "Strategist",
+          "palavra": "Good Opportunity, Shouldn’t Miss A Chance",
+          "interesses": "Collecting Trick Puppets",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 2.5,
+            "gen": 2.0,
+            "int": 3.5,
+            "for": 3.0,
+            "vel": 2.0,
+            "sta": 3.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 12,
+            "VEL": 8
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "18",
+          "vila": "Sunagakure",
+          "posto": "Jounin",
+          "altura": "175.0 cm",
+          "peso": "61.2 kg",
+          "missoes": "D0 C9 B10 A23 S1",
+          "personalidade": "Estrategista",
+          "palavra": "Nunca deixe escapar uma boa oportunidade",
+          "interesses": "Colecionar marionetes karakuri",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.0,
+            "gen": 2.0,
+            "int": 3.5,
+            "for": 3.5,
+            "vel": 2.5,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 14,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 15, posto Genin, personalidade Strategist"
+        },
+        {
+          "claim": "DB3: idade 18, posto Jounin, personalidade Estrategista"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_karin",
+      "type": "character",
+      "name": "Karin",
+      "summary": "Karin: ",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "altura": "162.6 cm",
+          "peso": "45.8 kg",
+          "missoes": "D25 C16 B7 A2 S0",
+          "personalidade": "Teimosa, obstinada",
+          "palavra": "A determinação de uma mulher atravessa rochas",
+          "interesses": "Colecionar perfumes"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 16, personalidade Teimosa, obstinada"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_katou_dan",
+      "type": "character",
+      "name": "Katou Dan",
+      "summary": "Katou Dan: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27†",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "180.2 cm",
+          "peso": "87.1 kg",
+          "missoes": "D72 C84 B223 A168 S22",
+          "personalidade": "Thoughtful, righteous",
+          "palavra": "Peace",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 3.5,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 14,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27†, posto Jounin, personalidade Thoughtful, righteous"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kidoumaru",
+      "type": "character",
+      "name": "Kidoumaru",
+      "summary": "Kidoumaru: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "159.2 cm",
+          "peso": "56.2 kg",
+          "missoes": "D20 C15 B8 A2 S1",
+          "personalidade": "Calculating",
+          "palavra": "Game Over",
+          "interesses": "Games",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 2.5,
+            "gen": 1.5,
+            "int": 4.0,
+            "for": 2.0,
+            "vel": 3.0,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 8,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14, personalidade Calculating"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kie",
+      "type": "character",
+      "name": "Kie",
+      "summary": "Kie: vila Amegakure, posto Akatsuki",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "18†",
+          "vila": "Amegakure",
+          "posto": "Akatsuki"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 18†, posto Akatsuki"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kimimaro",
+      "type": "character",
+      "name": "Kimimaro",
+      "summary": "Kimimaro: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "15",
+          "vila": "Otogakure",
+          "altura": "166.1 cm",
+          "peso": "49.8 kg",
+          "personalidade": "Composed, earnest",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 5.0,
+            "gen": 3.0,
+            "int": 3.5,
+            "for": 3.0,
+            "vel": 4.5,
+            "sta": 4.5,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 12,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "15†",
+          "vila": "Otogakure",
+          "altura": "166.1 cm",
+          "peso": "49.8 kg",
+          "personalidade": "Composed, earnest"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 15, personalidade Composed, earnest"
+        },
+        {
+          "claim": "DB4: idade 15†, personalidade Composed, earnest"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kin_tsuchi",
+      "type": "character",
+      "name": "Kin Tsuchi",
+      "summary": "Kin Tsuchi: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "150 cm",
+          "peso": "39 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 14"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kinkaku_ginkaku",
+      "type": "character",
+      "name": "Kinkaku / Ginkaku",
+      "summary": "Kinkaku / Ginkaku: vila Kumogakure",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "44†",
+          "vila": "Kumogakure",
+          "altura": "177.9 cm",
+          "peso": "78.5 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 44†"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kitsuchi",
+      "type": "character",
+      "name": "Kitsuchi",
+      "summary": "Kitsuchi: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "44",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "217 cm",
+          "peso": "120.5 kg",
+          "personalidade": "Careful, brave"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 44, posto Jounin, personalidade Careful, brave"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_konan",
+      "type": "character",
+      "name": "Konan",
+      "summary": "Konan: vila Amegakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "vila": "Amegakure",
+          "altura": "169.4 cm",
+          "peso": "45.3 kg",
+          "missoes": "D0 C65 B161 A85 S30",
+          "personalidade": "Serena, indulgente",
+          "palavra": "Ordem",
+          "interesses": "Origami, colecionar flores secas"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Serena, indulgente"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kosuke",
+      "type": "character",
+      "name": "Kosuke",
+      "summary": "Kosuke: vila Kirigakure, posto Anbu",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "27†",
+          "vila": "Kirigakure",
+          "posto": "Anbu"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 27†, posto Anbu"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kuriarare_kushimaru",
+      "type": "character",
+      "name": "Kuriarare Kushimaru",
+      "summary": "Kuriarare Kushimaru: vila Kirigakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "24†",
+          "vila": "Kirigakure",
+          "posto": "Jounin",
+          "altura": "213.0 cm",
+          "peso": "79.9 kg",
+          "personalidade": "Cruel"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 24†, posto Jounin, personalidade Cruel"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kurotsuchi",
+      "type": "character",
+      "name": "Kurotsuchi",
+      "summary": "Kurotsuchi: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "18",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "163.6 cm",
+          "peso": "47.5 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 18, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_kurozuka",
+      "type": "character",
+      "name": "Kurozuka",
+      "summary": "Kurozuka: posto Anbu",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "25†",
+          "posto": "Anbu"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 25†, posto Anbu"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_mahiru",
+      "type": "character",
+      "name": "Mahiru",
+      "summary": "Mahiru: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "24†",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "175.6 cm",
+          "peso": "59.2 kg",
+          "personalidade": "Full of hatred"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 24†, posto Jounin, personalidade Full of hatred"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_maito_gai",
+      "type": "character",
+      "name": "Maito Gai",
+      "summary": "Maito Gai: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "184 cm",
+          "peso": "76 kg",
+          "missoes": "D86 C269 B210 A177 S20",
+          "personalidade": "Hot-blooded, romantic",
+          "palavra": "The flower of our youth",
+          "interesses": "Repeat running, hitting the mitt(?!)",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 5.0,
+            "gen": 3.0,
+            "int": 3.0,
+            "for": 5.0,
+            "vel": 5.0,
+            "sta": 5.0,
+            "selos": 2.5
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 20,
+            "VEL": 20
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "30",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "184.0 cm",
+          "peso": "76.0 kg",
+          "missoes": "D86 C270 B210 A199 S23",
+          "personalidade": "Apaixonado, chora fácil",
+          "palavra": "Ao ataque, juventude!",
+          "interesses": "Repetições de saltos laterais, socos em manopla",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 5.0,
+            "gen": 3.0,
+            "int": 3.0,
+            "for": 5.0,
+            "vel": 5.0,
+            "sta": 5.0,
+            "selos": 2.5
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 20,
+            "VEL": 20
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27, posto Jounin, personalidade Hot-blooded, romantic"
+        },
+        {
+          "claim": "DB3: idade 30, posto Jounin, personalidade Apaixonado, chora fácil"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_matsu",
+      "type": "character",
+      "name": "Matsu",
+      "summary": "Matsu: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "altura": "170.0 cm",
+          "peso": "70.0 kg",
+          "personalidade": "Atrapalhado",
+          "palavra": "Dubidubidubá"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 28, personalidade Atrapalhado"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_miru",
+      "type": "character",
+      "name": "Miru",
+      "summary": "Miru: vila Kirigakure, posto Cypher Division",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "19†",
+          "vila": "Kirigakure",
+          "posto": "Cypher Division"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 19†, posto Cypher Division"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_mitarashi_anko",
+      "type": "character",
+      "name": "Mitarashi Anko",
+      "summary": "Mitarashi Anko: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "24",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "167 cm",
+          "peso": "45.8 kg",
+          "missoes": "D72 C86 B398 A89 S2",
+          "personalidade": "Playful, chill and daring",
+          "palavra": "Visit",
+          "interesses": "Tea",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 2.5,
+            "gen": 4.0,
+            "int": 2.0,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 4.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 8,
+            "FOR": 12,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 24, posto Special Jounin, personalidade Playful, chill and daring"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_mitokado_homura",
+      "type": "character",
+      "name": "Mitokado Homura",
+      "summary": "Mitokado Homura: vila Konohagakure, posto Conselheiro",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "72",
+          "vila": "Konohagakure",
+          "posto": "Conselheiro",
+          "altura": "166.0 cm",
+          "peso": "55.2 kg",
+          "personalidade": "Autoritário, sereno"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 72, posto Conselheiro, personalidade Autoritário, sereno"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_mizuki",
+      "type": "character",
+      "name": "Mizuki",
+      "summary": "Mizuki: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "27",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "179.4 cm",
+          "peso": "69.4 kg",
+          "personalidade": "Greedy, devious"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 27, posto Chuunin, personalidade Greedy, devious"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_morino_ibiki",
+      "type": "character",
+      "name": "Morino Ibiki",
+      "summary": "Morino Ibiki: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "31",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "193.5 cm",
+          "peso": "88.0 kg",
+          "personalidade": "Paciente, sádico",
+          "palavra": "Verdade"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 31, posto Special Jounin, personalidade Paciente, sádico"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nagato",
+      "type": "character",
+      "name": "Nagato",
+      "summary": "Nagato: vila Amegakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "vila": "Amegakure",
+          "altura": "?",
+          "peso": "?",
+          "personalidade": "Inocente, tímido",
+          "palavra": "Progresso",
+          "interesses": "Aprender técnicas ninja"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Inocente, tímido"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_namiashi_raidou",
+      "type": "character",
+      "name": "Namiashi Raidou",
+      "summary": "Namiashi Raidou: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "35",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "183.0 cm",
+          "peso": "75.0 kg",
+          "personalidade": "Rigoroso, escrupuloso"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 35, posto Special Jounin, personalidade Rigoroso, escrupuloso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_namikaze_minato",
+      "type": "character",
+      "name": "Namikaze Minato",
+      "summary": "Namikaze Minato: vila Konohagakure, posto Hokage",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "179.2 cm",
+          "peso": "66.1 kg",
+          "missoes": "D122 C147 B216 A323 S39",
+          "personalidade": "Generoso, afável",
+          "palavra": "A sombra do fogo ilumina a vila",
+          "interesses": "Leitura (sobretudo os romances do Jiraiya)"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?†, posto Hokage, personalidade Generoso, afável"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nara_shikaku",
+      "type": "character",
+      "name": "Nara Shikaku",
+      "summary": "Nara Shikaku: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "38",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "175.2 cm",
+          "peso": "59.8 kg",
+          "personalidade": "Intelligent, afraid of his wife",
+          "interesses": "Looking after deers"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "41",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "175.2 cm",
+          "peso": "59.8 kg",
+          "personalidade": "Inteligente, dominado pela esposa"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 38, posto Jounin, personalidade Intelligent, afraid of his wife"
+        },
+        {
+          "claim": "DB3: idade 41, posto Jounin, personalidade Inteligente, dominado pela esposa"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nara_shikamaru",
+      "type": "character",
+      "name": "Nara Shikamaru",
+      "summary": "Nara Shikamaru: vila Konohagakure, posto Chuunin, especialidade Hiden",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "152.1 cm",
+          "peso": "42.9 kg",
+          "missoes": "D8 C3 B0 A2 S0",
+          "personalidade": "Cool and calm, hates irritations",
+          "palavra": "Live each day peacefully",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 1.5,
+            "gen": 3.0,
+            "int": 5.0,
+            "for": 2.0,
+            "vel": 2.5,
+            "sta": 2.0,
+            "selos": 2.5
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 8,
+            "VEL": 10
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "170.0 cm",
+          "peso": "53.4 kg",
+          "missoes": "D8 C3 B9 A19 S0",
+          "personalidade": "Sereno, preguiçoso",
+          "palavra": "Viver um dia de cada vez, com calma",
+          "interesses": "Cochilar, shōgi",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 2.0,
+            "gen": 3.0,
+            "int": 5.0,
+            "for": 2.0,
+            "vel": 2.5,
+            "sta": 3.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 8,
+            "VEL": 10
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "170.0 cm",
+          "peso": "53.4 kg",
+          "especialidade": "Hiden",
+          "personalidade": "Composed, finds everything troublesome"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Cool and calm, hates irritations"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Sereno, preguiçoso"
+        },
+        {
+          "claim": "DB4: idade 17, posto Chuunin, personalidade Composed, finds everything troublesome"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nara_yoshino",
+      "type": "character",
+      "name": "Nara Yoshino",
+      "summary": "Nara Yoshino: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "36",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "161cm",
+          "peso": "46.2 kg",
+          "personalidade": "Careful, into details"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 36, posto Chuunin, personalidade Careful, into details"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nii_yugito",
+      "type": "character",
+      "name": "Nii Yugito",
+      "summary": "Nii Yugito: vila Kumogakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "29",
+          "vila": "Kumogakure",
+          "posto": "Jounin",
+          "altura": "170.2 cm",
+          "peso": "50.8 kg",
+          "missoes": "D190 C185 B356 A260 S34",
+          "personalidade": "Intrépida, orgulhosa, cuida dos amigos",
+          "palavra": "Um gato tem sete vidas",
+          "interesses": "Tocar shamisen"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 29, posto Jounin, personalidade Intrépida, orgulhosa, cuida dos amigos"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nishi",
+      "type": "character",
+      "name": "Nishi",
+      "summary": "Nishi: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "altura": "180.0 cm",
+          "peso": "65.0 kg",
+          "personalidade": "Direto",
+          "palavra": "Corte militar"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 28, personalidade Direto"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_nohara_rin",
+      "type": "character",
+      "name": "Nohara Rin",
+      "summary": "Nohara Rin: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "?",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "? cm",
+          "peso": "? kg",
+          "personalidade": "Gentle, intellectual, devoted",
+          "palavra": "Friendship",
+          "interesses": "Collecting shells",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 1.5,
+            "gen": 2.5,
+            "int": 4.0,
+            "for": 1.0,
+            "vel": 2.0,
+            "sta": 2.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 4,
+            "VEL": 8
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade ?, posto Chuunin, personalidade Gentle, intellectual, devoted"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_ootsutsuki_hamura",
+      "type": "character",
+      "name": "Ootsutsuki Hamura",
+      "summary": "Ootsutsuki Hamura: ",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "personalidade": "Strict/Austere"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?, personalidade Strict/Austere"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_orochimaru",
+      "type": "character",
+      "name": "Orochimaru",
+      "summary": "Orochimaru: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "50",
+          "altura": "179.4 cm",
+          "peso": "63.9 kg",
+          "missoes": "D16 C132 B521 A491 S108",
+          "especialidade": "Kinjutsu",
+          "personalidade": "Ambitious, cruel and egocentric",
+          "interesses": "Making more techniques"
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "51",
+          "vila": "Otogakure",
+          "altura": "172 cm",
+          "peso": "57.3 kg",
+          "missoes": "D16 C332 B521 A491 S108",
+          "personalidade": "Ambitious, cruel, egotistic",
+          "interesses": "Developing new jutsus"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "54",
+          "vila": "Otogakure",
+          "altura": "172.0 cm",
+          "peso": "57.3 kg",
+          "missoes": "D16 C332 B521 A491 S108",
+          "personalidade": "Ambicioso, cruel, egocêntrico",
+          "palavra": "Aniquilação, caos",
+          "interesses": "Desenvolver técnicas novas",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 3.5,
+            "gen": 5.0,
+            "int": 5.0,
+            "for": 3.5,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 14,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 50, personalidade Ambitious, cruel and egocentric"
+        },
+        {
+          "claim": "DB2: idade 51, personalidade Ambitious, cruel, egotistic"
+        },
+        {
+          "claim": "DB3: idade 54, personalidade Ambicioso, cruel, egocêntrico"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_pain_tendou",
+      "type": "character",
+      "name": "Pain (Tendou)",
+      "summary": "Pain (Tendou): vila Amegakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "vila": "Amegakure",
+          "altura": "176.5 cm",
+          "peso": "57.2 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Insensível",
+          "palavra": "Noite chuvosa e estrelada",
+          "interesses": "Desconhecido"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Insensível"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_rasa_quarto_kazekage",
+      "type": "character",
+      "name": "Rasa (Quarto Kazekage)",
+      "summary": "Rasa (Quarto Kazekage): vila Sunagakure, posto Kazekage",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "40†",
+          "vila": "Sunagakure",
+          "posto": "Kazekage",
+          "altura": "176.5cm",
+          "peso": "64.1 kg",
+          "personalidade": "Unknown"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 40†, posto Kazekage, personalidade Unknown"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_rock_lee",
+      "type": "character",
+      "name": "Rock Lee",
+      "summary": "Rock Lee: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "162.1 cm",
+          "peso": "47.5 kg",
+          "missoes": "D22 C12 B0 A0 S0",
+          "personalidade": "Passionate, training fanatic",
+          "interesses": "Striving",
+          "databook_numbers": {
+            "nin": 0.5,
+            "tai": 4.0,
+            "gen": 0.5,
+            "int": 1.5,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 3.0,
+            "selos": 1.0
+          },
+          "piso_atributos": {
+            "INT": 6,
+            "FOR": 14,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "172.0 cm",
+          "peso": "54.7 kg",
+          "missoes": "D25 C21 B4 A10 S1",
+          "personalidade": "Fervoroso, aplicado",
+          "palavra": "Esforço, garra, amor",
+          "interesses": "Esforçar-se",
+          "databook_numbers": {
+            "nin": 0.5,
+            "tai": 4.5,
+            "gen": 1.0,
+            "int": 2.0,
+            "for": 4.5,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 1.0
+          },
+          "piso_atributos": {
+            "INT": 8,
+            "FOR": 18,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14, posto Genin, personalidade Passionate, training fanatic"
+        },
+        {
+          "claim": "DB3: idade 17, posto Chuunin, personalidade Fervoroso, aplicado"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_roushi",
+      "type": "character",
+      "name": "Roushi",
+      "summary": "Roushi: vila Iwagakure",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Iwagakure",
+          "altura": "149.0 cm",
+          "peso": "55.5 kg",
+          "personalidade": "Stubborn, free and wild"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, personalidade Stubborn, free and wild"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sai",
+      "type": "character",
+      "name": "Sai",
+      "summary": "Sai: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "altura": "172.1 cm",
+          "peso": "53.3 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Honrado, submisso",
+          "palavra": "Companheiro",
+          "interesses": "Desenho, caligrafia",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.5,
+            "gen": 3.0,
+            "int": 3.5,
+            "for": 3.0,
+            "vel": 3.5,
+            "sta": 3.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 12,
+            "VEL": 14
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 17, personalidade Honrado, submisso"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sakon_ukon",
+      "type": "character",
+      "name": "Sakon/Ukon",
+      "summary": "Sakon/Ukon: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "155.1 cm",
+          "peso": "45.0 kg",
+          "missoes": "D20 C15 B8 A2 S1",
+          "personalidade": "Confident, short tempered",
+          "palavra": "Older brother above the younger brother",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 3.0,
+            "gen": 1.0,
+            "int": 3.5,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 2.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 12,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14, personalidade Confident, short tempered"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_samui",
+      "type": "character",
+      "name": "Samui",
+      "summary": "Samui: vila Kumogakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "29",
+          "vila": "Kumogakure",
+          "posto": "Jounin",
+          "altura": "168.0 cm",
+          "peso": "52.1 kg",
+          "personalidade": "Quiet, wise"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 29, posto Jounin, personalidade Quiet, wise"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sarutobi_asuma",
+      "type": "character",
+      "name": "Sarutobi Asuma",
+      "summary": "Sarutobi Asuma: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "190.8 cm",
+          "peso": "81.6 kg",
+          "personalidade": "Easygoing, blunt",
+          "interesses": "Shougi",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 4.5,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 4.0,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 16,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "31",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "190.8 cm",
+          "peso": "81.6 kg",
+          "missoes": "D111 C193 B217 A178 S20",
+          "personalidade": "Otimista, brusco",
+          "palavra": "Eu não disse nada!",
+          "interesses": "Shōgi",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 4.5,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 4.0,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 16,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 28, posto Jounin, personalidade Easygoing, blunt"
+        },
+        {
+          "claim": "DB3: idade 31, posto Jounin, personalidade Otimista, brusco"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sarutobi_biwako",
+      "type": "character",
+      "name": "Sarutobi Biwako",
+      "summary": "Sarutobi Biwako: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "55†",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 55†, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sarutobi_hiruzen",
+      "type": "character",
+      "name": "Sarutobi Hiruzen",
+      "summary": "Sarutobi Hiruzen: vila Konohagakure, posto Hokage",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "68",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "163.1 cm",
+          "peso": "50.6 kg",
+          "personalidade": "Kind, tolerant and caring",
+          "palavra": "the true meaning",
+          "interesses": "Talking to young girls",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 5.0,
+            "gen": 5.0,
+            "int": 5.0,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 12,
+            "VEL": 12
+          }
+        },
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "69†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "163.1 cm",
+          "peso": "50.6 kg",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 5.0,
+            "gen": 5.0,
+            "int": 5.0,
+            "for": 3.0,
+            "vel": 3.0,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 12,
+            "VEL": 12
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "69†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "163.1 cm",
+          "peso": "50.6 kg",
+          "personalidade": "Afável, tolerante, afetuoso"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 68, posto Hokage, personalidade Kind, tolerant and caring"
+        },
+        {
+          "claim": "DB2: idade 69†, posto Hokage"
+        },
+        {
+          "claim": "DB3: idade 69†, posto Hokage, personalidade Afável, tolerante, afetuoso"
+        }
+      ],
+      "source": [
+        "DB1",
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sarutobi_konohamaru",
+      "type": "character",
+      "name": "Sarutobi Konohamaru",
+      "summary": "Sarutobi Konohamaru: vila Konohagakure, posto Genin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "12",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "141.1 cm",
+          "peso": "36.9 kg",
+          "personalidade": "Impaciente, competitivo",
+          "palavra": "Não há atalho para um futuro Hokage!"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 12, posto Genin, personalidade Impaciente, competitivo"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_sasori",
+      "type": "character",
+      "name": "Sasori",
+      "summary": "Sasori: vila Sunagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "35",
+          "vila": "Sunagakure",
+          "altura": "164.1 cm",
+          "peso": "47.3 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Cauteloso, individualista, apressado",
+          "palavra": "Beleza eterna",
+          "interesses": "Reformar sua coleção de marionetes",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.0,
+            "gen": 4.0,
+            "int": 5.0,
+            "for": 3.0,
+            "vel": 4.5,
+            "sta": 5.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 12,
+            "VEL": 18
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 35, personalidade Cauteloso, individualista, apressado"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_senju_butsuma",
+      "type": "character",
+      "name": "Senju Butsuma",
+      "summary": "Senju Butsuma: ",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "altura": "180 cm",
+          "peso": "71.3 kg",
+          "personalidade": "Strict, strategist, stubborn"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?, personalidade Strict, strategist, stubborn"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_senju_hashirama",
+      "type": "character",
+      "name": "Senju Hashirama",
+      "summary": "Senju Hashirama: vila Konohagakure, posto Hokage, especialidade Kekkei Genkai, Summoning, Senjutsu",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "?",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "185.1cm",
+          "peso": "74 kg",
+          "personalidade": "Gentle, prudent"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "185.1 cm",
+          "peso": "74.0 kg",
+          "personalidade": "Afável, atencioso",
+          "palavra": "Terra fértil, pureza de coração",
+          "interesses": "Cultivar bonsais"
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "185.1 cm",
+          "peso": "74 kg",
+          "especialidade": "Kekkei Genkai, Summoning, Senjutsu",
+          "personalidade": "Warm, considerate, carefree and easy-going"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade ?, posto Hokage, personalidade Gentle, prudent"
+        },
+        {
+          "claim": "DB3: idade ?†, posto Hokage, personalidade Afável, atencioso"
+        },
+        {
+          "claim": "DB4: idade ?†, posto Hokage, personalidade Warm, considerate, carefree and easy-going"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_senju_itama",
+      "type": "character",
+      "name": "Senju Itama",
+      "summary": "Senju Itama: posto Senju Clan Shinobi",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "posto": "Senju Clan Shinobi"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Senju Clan Shinobi"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_senju_kawarama",
+      "type": "character",
+      "name": "Senju Kawarama",
+      "summary": "Senju Kawarama: posto Senju Clan Shinobi",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "7†",
+          "posto": "Senju Clan Shinobi"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 7†, posto Senju Clan Shinobi"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_senju_tobirama",
+      "type": "character",
+      "name": "Senju Tobirama",
+      "summary": "Senju Tobirama: vila Konohagakure, posto Hokage",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "?",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "182.3cm",
+          "peso": "70.5kg",
+          "personalidade": "Sturdy, zealous"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "182.3 cm",
+          "peso": "70.5 kg",
+          "personalidade": "Audaz, apaixonado",
+          "palavra": "Força espiritual, física e técnica"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade ?, posto Hokage, personalidade Sturdy, zealous"
+        },
+        {
+          "claim": "DB3: idade ?†, posto Hokage, personalidade Audaz, apaixonado"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_shimura_danzou",
+      "type": "character",
+      "name": "Shimura Danzou",
+      "summary": "Shimura Danzou: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "72",
+          "vila": "Konohagakure",
+          "altura": "170.0 cm",
+          "peso": "52.7 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Ambicioso, misterioso, pertinaz",
+          "palavra": "Inquebrantável",
+          "interesses": "Ver pinturas, escrever o diário"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 72, personalidade Ambicioso, misterioso, pertinaz"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_shin",
+      "type": "character",
+      "name": "Shin",
+      "summary": "Shin: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Konohagakure",
+          "altura": "174.0 cm",
+          "peso": "55.4 kg",
+          "personalidade": "Perseverante, atrapalhado",
+          "interesses": "Ver os desenhos do Sai"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?†, personalidade Perseverante, atrapalhado"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_shiranui_genma",
+      "type": "character",
+      "name": "Shiranui Genma",
+      "summary": "Shiranui Genma: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "30",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "181 cm",
+          "peso": "71 kg",
+          "missoes": "D185 C220 B454 A74 S2",
+          "palavra": "Actions speak louder than words",
+          "interesses": "Travelling",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 3.0,
+            "gen": 3.0,
+            "int": 3.0,
+            "for": 3.0,
+            "vel": 3.5,
+            "sta": 3.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 12,
+            "VEL": 14
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 30, posto Special Jounin"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_shizune",
+      "type": "character",
+      "name": "Shizune",
+      "summary": "Shizune: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "28",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "168 cm",
+          "peso": "49.2 kg",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 2.0,
+            "gen": 4.0,
+            "int": 4.5,
+            "for": 2.5,
+            "vel": 4.0,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 10,
+            "VEL": 16
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "31",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "168.0 cm",
+          "peso": "49.2 kg",
+          "personalidade": "Preocupada",
+          "interesses": "Visitar patrimônios culturais"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 28, posto Jounin"
+        },
+        {
+          "claim": "DB3: idade 31, posto Jounin, personalidade Preocupada"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_taiseki",
+      "type": "character",
+      "name": "Taiseki",
+      "summary": "Taiseki: vila Iwagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27†",
+          "vila": "Iwagakure",
+          "posto": "Jounin",
+          "altura": "189.2 cm",
+          "peso": "87.1kg",
+          "personalidade": "Nosy"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27†, posto Jounin, personalidade Nosy"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_tayuya",
+      "type": "character",
+      "name": "Tayuya",
+      "summary": "Tayuya: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Otogakure",
+          "altura": "148.2 cm",
+          "peso": "38.2 kg",
+          "missoes": "D20 C15 B8 A2 S1",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 2.0,
+            "gen": 5.0,
+            "int": 3.5,
+            "for": 1.0,
+            "vel": 3.0,
+            "sta": 3.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 4,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_temari",
+      "type": "character",
+      "name": "Temari",
+      "summary": "Temari: vila Sunagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "16",
+          "vila": "Sunagakure",
+          "posto": "Genin",
+          "altura": "159.3 cm",
+          "peso": "44.9 kg",
+          "missoes": "D? C9 B1 A1 S1",
+          "personalidade": "Bold, deep thinking",
+          "palavra": "A wide open landscape",
+          "interesses": "Plant watching",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 2.5,
+            "gen": 1.5,
+            "int": 3.5,
+            "for": 3.5,
+            "vel": 2.5,
+            "sta": 2.5,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 14,
+            "VEL": 10
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "19",
+          "vila": "Sunagakure",
+          "posto": "Jounin",
+          "altura": "165.0 cm",
+          "peso": "47.9 kg",
+          "missoes": "D0 C9 B12 A20 S1",
+          "personalidade": "Ousada, reflexiva",
+          "palavra": "Panorama amplo",
+          "interesses": "Observar plantas",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 2.5,
+            "gen": 1.5,
+            "int": 4.0,
+            "for": 3.5,
+            "vel": 3.0,
+            "sta": 3.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 14,
+            "VEL": 12
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 16, posto Genin, personalidade Bold, deep thinking"
+        },
+        {
+          "claim": "DB3: idade 19, posto Jounin, personalidade Ousada, reflexiva"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_tenten",
+      "type": "character",
+      "name": "Tenten",
+      "summary": "Tenten: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "14",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "155.6 cm",
+          "peso": "43.1 kg",
+          "missoes": "D24 C13 A0",
+          "personalidade": "Research Enthusiast, Busybody",
+          "interesses": "Fortune telling",
+          "databook_numbers": {
+            "nin": 2.5,
+            "tai": 3.5,
+            "gen": 1.5,
+            "int": 2.5,
+            "for": 1.0,
+            "vel": 3.5,
+            "sta": 1.5,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 10,
+            "FOR": 4,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "164.0 cm",
+          "peso": "47.3 kg",
+          "missoes": "D28 C23 B3 A7 S1",
+          "personalidade": "Estudiosa, intrometida",
+          "palavra": "Acertar no alvo",
+          "interesses": "Adivinhação",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 3.5,
+            "gen": 1.5,
+            "int": 3.5,
+            "for": 1.5,
+            "vel": 3.5,
+            "sta": 2.0,
+            "selos": 2.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 6,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "18",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "164 cm",
+          "peso": "47.3 kg",
+          "personalidade": "Likes to research, likes to take care of others"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 14, posto Genin, personalidade Research Enthusiast, Busybody"
+        },
+        {
+          "claim": "DB3: idade 17, posto Chuunin, personalidade Estudiosa, intrometida"
+        },
+        {
+          "claim": "DB4: idade 18, posto Chuunin, personalidade Likes to research, likes to take care of others"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_teuchi",
+      "type": "character",
+      "name": "Teuchi",
+      "summary": "Teuchi: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "47",
+          "vila": "Konohagakure",
+          "altura": "170.0 cm",
+          "peso": "64.0 kg",
+          "personalidade": "Obstinado, trabalhador",
+          "palavra": "Artesão"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 47, personalidade Obstinado, trabalhador"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_tobi",
+      "type": "character",
+      "name": "Tobi",
+      "summary": "Tobi: ",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "altura": "175.0 cm",
+          "peso": "55.9 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Alegre (?)",
+          "palavra": "Segredo (?)",
+          "interesses": "Escoltar o Deidara (?)"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Alegre (?)"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_toroi",
+      "type": "character",
+      "name": "Toroi",
+      "summary": "Toroi: vila Kumogakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?†",
+          "vila": "Kumogakure",
+          "posto": "Jounin",
+          "altura": "183.4 cm",
+          "peso": "74.0 kg",
+          "personalidade": "Careful/cautious/discreet, at one's own pace"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade ?†, posto Jounin, personalidade Careful/cautious/discreet, at one's own pace"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_tsunade",
+      "type": "character",
+      "name": "Tsunade",
+      "summary": "Tsunade: vila Konohagakure, posto Hokage",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "51",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "163.1 cm",
+          "peso": "48.9 kg",
+          "missoes": "D40 C236 B467 A418 S95",
+          "personalidade": "Brash, gambling addict",
+          "palavra": "Get rich quick!",
+          "interesses": "Gambling",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 5.0,
+            "gen": 3.5,
+            "int": 5.0,
+            "for": 5.0,
+            "vel": 3.5,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 20,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "54",
+          "vila": "Konohagakure",
+          "posto": "Hokage",
+          "altura": "163.1 cm",
+          "peso": "48.9 kg",
+          "missoes": "D40 C236 B467 A418 S95",
+          "personalidade": "Impaciente, jogadora",
+          "palavra": "Dinheiro fácil",
+          "interesses": "Apostas",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 5.0,
+            "gen": 3.5,
+            "int": 5.0,
+            "for": 5.0,
+            "vel": 3.5,
+            "sta": 4.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 20,
+            "VEL": 14
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 51, posto Hokage, personalidade Brash, gambling addict"
+        },
+        {
+          "claim": "DB3: idade 54, posto Hokage, personalidade Impaciente, jogadora"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_fugaku",
+      "type": "character",
+      "name": "Uchiha Fugaku",
+      "summary": "Uchiha Fugaku: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "40†",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "175.3 cm",
+          "peso": "63.1 kg",
+          "personalidade": "Strong sense of responsibility"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 40†, posto Jounin, personalidade Strong sense of responsibility"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_itachi",
+      "type": "character",
+      "name": "Uchiha Itachi",
+      "summary": "Uchiha Itachi: vila Konohagakure, especialidade Kekkei Genkai, Summoning",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "18",
+          "vila": "Konohagakure",
+          "altura": "175.2 cm",
+          "peso": "57.1 kg",
+          "missoes": "D53 C152 B134 A0 S1",
+          "personalidade": "Smart and cold"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "21",
+          "vila": "Konohagakure",
+          "altura": "178.0 cm",
+          "peso": "58.0 kg",
+          "missoes": "D53 C152 B134 A0 S1",
+          "personalidade": "Preocupa-se com o irmão, abnegado",
+          "palavra": "Paz",
+          "interesses": "Visitar lojas de doces",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 4.5,
+            "gen": 5.0,
+            "int": 5.0,
+            "for": 3.5,
+            "vel": 5.0,
+            "sta": 2.5,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 14,
+            "VEL": 20
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "21†",
+          "vila": "Konohagakure",
+          "altura": "178 cm",
+          "peso": "58 kg",
+          "especialidade": "Kekkei Genkai, Summoning",
+          "personalidade": "Feelings/thoughts of younger brother, self-sacrifice."
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 18, personalidade Smart and cold"
+        },
+        {
+          "claim": "DB3: idade 21, personalidade Preocupa-se com o irmão, abnegado"
+        },
+        {
+          "claim": "DB4: idade 21†, personalidade Feelings/thoughts of younger brother, self-sacrifice."
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_izuna",
+      "type": "character",
+      "name": "Uchiha Izuna",
+      "summary": "Uchiha Izuna: ",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "altura": "174.8 cm",
+          "peso": "55.9 kg",
+          "personalidade": "Abnegado, amante da paz",
+          "interesses": "Treinar com o irmão"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?†, personalidade Abnegado, amante da paz"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_kagami",
+      "type": "character",
+      "name": "Uchiha Kagami",
+      "summary": "Uchiha Kagami: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "45†",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 45†, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_madara",
+      "type": "character",
+      "name": "Uchiha Madara",
+      "summary": "Uchiha Madara: vila Konohagakure, especialidade Kekkei Genkai, Summoning",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "altura": "?",
+          "peso": "?",
+          "personalidade": "Belicoso, ambicioso",
+          "palavra": "Vencer é moleza",
+          "interesses": "Falcoaria"
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "vila": "Konohagakure",
+          "altura": "179.0 cm",
+          "peso": "71.3 kg",
+          "especialidade": "Kekkei Genkai, Summoning",
+          "personalidade": "Belligerent, ambitious"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Belicoso, ambicioso"
+        },
+        {
+          "claim": "DB4: idade ?, personalidade Belligerent, ambitious"
+        }
+      ],
+      "source": [
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_mikoto",
+      "type": "character",
+      "name": "Uchiha Mikoto",
+      "summary": "Uchiha Mikoto: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "35†",
+          "vila": "Konohagakure",
+          "posto": "Jounin"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 35†, posto Jounin"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_obito",
+      "type": "character",
+      "name": "Uchiha Obito",
+      "summary": "Uchiha Obito: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "154.2 cm",
+          "peso": "44.5 kg",
+          "personalidade": "Thinking of his companions, likes to go at his own pace",
+          "palavra": "Teamwork, Companions"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Chuunin, personalidade Thinking of his companions, likes to go at his own pace"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uchiha_sasuke",
+      "type": "character",
+      "name": "Uchiha Sasuke",
+      "summary": "Uchiha Sasuke: vila Konohagakure, especialidade Kekkei Genkai, Summoning",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "153.2 cm",
+          "peso": "43.5 kg",
+          "missoes": "D7 C1 B0 A1 S0",
+          "personalidade": "Cool, full of himself",
+          "palavra": "Power",
+          "interesses": "Lessons, walking",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 2.5,
+            "gen": 1.5,
+            "int": 2.5,
+            "for": 3.0,
+            "vel": 3.5,
+            "sta": 3.0,
+            "selos": 3.0
+          },
+          "piso_atributos": {
+            "INT": 10,
+            "FOR": 12,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "altura": "168.0 cm",
+          "peso": "52.2 kg",
+          "missoes": "D7 C1 B2 A6 S0",
+          "personalidade": "Sereno, valente",
+          "palavra": "Poder",
+          "interesses": "Estudar, passear",
+          "databook_numbers": {
+            "nin": 5.0,
+            "tai": 3.5,
+            "gen": 4.0,
+            "int": 3.5,
+            "for": 3.5,
+            "vel": 4.5,
+            "sta": 3.5,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 14,
+            "FOR": 14,
+            "VEL": 18
+          }
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "17",
+          "vila": "Konohagakure",
+          "altura": "168 cm",
+          "peso": "52.2 kg",
+          "especialidade": "Kekkei Genkai, Summoning",
+          "personalidade": "Cool, showing-off courage."
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Cool, full of himself"
+        },
+        {
+          "claim": "DB3: idade 16, personalidade Sereno, valente"
+        },
+        {
+          "claim": "DB4: idade 17, personalidade Cool, showing-off courage."
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_umino_iruka",
+      "type": "character",
+      "name": "Umino Iruka",
+      "summary": "Umino Iruka: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "23",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "178 cm",
+          "peso": "66.2 kg",
+          "missoes": "D285 C178 B74 A12 S0",
+          "personalidade": "Warm, kind, positive",
+          "palavra": "Trust",
+          "interesses": "Hot spring bathing",
+          "databook_numbers_raw": "3.5/?/2.5/4.5/2.5/2.5/3/4"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "26",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "178.0 cm",
+          "peso": "66.2 kg",
+          "missoes": "D288 C183 B90",
+          "personalidade": "Generoso, bonachão, positivo",
+          "palavra": "Confiança",
+          "interesses": "Banhos termais",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 3.5,
+            "gen": 2.5,
+            "int": 4.5,
+            "for": 2.5,
+            "vel": 2.5,
+            "sta": 3.0,
+            "selos": 4.0
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 10,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 23, posto Chuunin, personalidade Warm, kind, positive"
+        },
+        {
+          "claim": "DB3: idade 26, posto Chuunin, personalidade Generoso, bonachão, positivo"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_utatane_koharu",
+      "type": "character",
+      "name": "Utatane Koharu",
+      "summary": "Utatane Koharu: vila Konohagakure, posto Conselheira",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "72",
+          "vila": "Konohagakure",
+          "posto": "Conselheira",
+          "altura": "153.0 cm",
+          "peso": "46.3 kg",
+          "personalidade": "Coletivista, humilde"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 72, posto Conselheira, personalidade Coletivista, humilde"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uzumaki_ashina",
+      "type": "character",
+      "name": "Uzumaki Ashina",
+      "summary": "Uzumaki Ashina: posto Head of the Uzumaki Clan",
+      "eras": [
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "67†",
+          "posto": "Head of the Uzumaki Clan"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB4: idade 67†, posto Head of the Uzumaki Clan"
+        }
+      ],
+      "source": [
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uzumaki_kushina",
+      "type": "character",
+      "name": "Uzumaki Kushina",
+      "summary": "Uzumaki Kushina: vila Konohagakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "vila": "Konohagakure",
+          "altura": "165.0 cm",
+          "peso": "47.0 kg",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Rebelde, competitiva",
+          "palavra": "Nunca desistir",
+          "interesses": "Conversar, pregar peças pesadas"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Rebelde, competitiva"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_uzumaki_naruto",
+      "type": "character",
+      "name": "Uzumaki Naruto",
+      "summary": "Uzumaki Naruto: vila Konohagakure, posto Genin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "147.5 cm",
+          "peso": "40.6 kg",
+          "missoes": "D7 C1 B1 A2",
+          "personalidade": "Hates losing, tries to draw attention to himself.",
+          "interesses": "Pranks, watering his plants.",
+          "databook_numbers_raw": "3/2/1/1.5/?/3/4/1"
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "166.0 cm",
+          "peso": "50.9 kg",
+          "missoes": "D7 C1 B2 A6 S0",
+          "personalidade": "Competitivo, espalhafatoso",
+          "palavra": "Porção dupla de missô e de carne",
+          "interesses": "Aprontar, regar as plantas",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 3.5,
+            "gen": 2.0,
+            "int": 3.0,
+            "for": 3.5,
+            "vel": 3.5,
+            "sta": 5.0,
+            "selos": 1.5
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 14,
+            "VEL": 14
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Hates losing, tries to draw attention to himself."
+        },
+        {
+          "claim": "DB3: idade 16, posto Genin, personalidade Competitivo, espalhafatoso"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_waraji",
+      "type": "character",
+      "name": "Waraji",
+      "summary": "Waraji: ",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "33",
+          "altura": "181.4 cm",
+          "peso": "71.1 kg"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 33"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yahiko",
+      "type": "character",
+      "name": "Yahiko",
+      "summary": "Yahiko: vila Amegakure",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?†",
+          "vila": "Amegakure",
+          "altura": "?",
+          "peso": "?",
+          "personalidade": "Cuida dos amigos, positivo",
+          "interesses": "Pesca"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?†, personalidade Cuida dos amigos, positivo"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yakushi_kabuto",
+      "type": "character",
+      "name": "Yakushi Kabuto",
+      "summary": "Yakushi Kabuto: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "20",
+          "vila": "Otogakure",
+          "altura": "176.2 cm",
+          "peso": "65 kg",
+          "missoes": "D163 C28 B0 A0 S0",
+          "personalidade": "Calculating, cold",
+          "palavra": "Endless changes",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 3.5,
+            "gen": 4.5,
+            "int": 5.0,
+            "for": 3.0,
+            "vel": 3.5,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 12,
+            "VEL": 14
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "23",
+          "vila": "Otogakure",
+          "altura": "177.0 cm",
+          "peso": "65.0 kg",
+          "missoes": "D163 C28 B0 A0 S0",
+          "personalidade": "Calculista, desalmado",
+          "palavra": "Caleidoscópico",
+          "interesses": "Cuidar dos bisturis",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 3.5,
+            "gen": 4.5,
+            "int": 5.0,
+            "for": 3.0,
+            "vel": 3.5,
+            "sta": 3.0,
+            "selos": 5.0
+          },
+          "piso_atributos": {
+            "INT": 20,
+            "FOR": 12,
+            "VEL": 14
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 20, personalidade Calculating, cold"
+        },
+        {
+          "claim": "DB3: idade 23, personalidade Calculista, desalmado"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yamanaka_ino",
+      "type": "character",
+      "name": "Yamanaka Ino",
+      "summary": "Yamanaka Ino: vila Konohagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "13",
+          "vila": "Konohagakure",
+          "posto": "Genin",
+          "altura": "151.2 cm",
+          "peso": "38.5 kg",
+          "missoes": "D8 C3 B0 A0 S0",
+          "personalidade": "Bratty, outgoing",
+          "palavra": "language pertaining to flowers (flowery language)",
+          "interesses": "Shopping",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 1.5,
+            "gen": 1.5,
+            "int": 2.5,
+            "for": 1.5,
+            "vel": 2.5,
+            "sta": 2.0,
+            "selos": 2.5
+          },
+          "piso_atributos": {
+            "INT": 10,
+            "FOR": 6,
+            "VEL": 10
+          }
+        },
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "16",
+          "vila": "Konohagakure",
+          "posto": "Chuunin",
+          "altura": "162.2 cm",
+          "peso": "46.0 kg",
+          "missoes": "D23 C9 B6 A2 S0",
+          "personalidade": "Egoísta, alegre",
+          "palavra": "A linguagem das flores",
+          "interesses": "Fazer compras",
+          "databook_numbers": {
+            "nin": 3.5,
+            "tai": 1.5,
+            "gen": 3.0,
+            "int": 3.0,
+            "for": 2.5,
+            "vel": 2.5,
+            "sta": 2.5,
+            "selos": 2.5
+          },
+          "piso_atributos": {
+            "INT": 12,
+            "FOR": 10,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 13, posto Genin, personalidade Bratty, outgoing"
+        },
+        {
+          "claim": "DB3: idade 16, posto Chuunin, personalidade Egoísta, alegre"
+        }
+      ],
+      "source": [
+        "DB2",
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yamanaka_inoichi",
+      "type": "character",
+      "name": "Yamanaka Inoichi",
+      "summary": "Yamanaka Inoichi: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "38",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "180.4 cm",
+          "peso": "69.1 kg",
+          "personalidade": "A doting father, gentlemanly",
+          "interesses": "Growing flowers"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 38, posto Jounin, personalidade A doting father, gentlemanly"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yamashiro_aoba",
+      "type": "character",
+      "name": "Yamashiro Aoba",
+      "summary": "Yamashiro Aoba: vila Konohagakure, posto Special Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "34",
+          "vila": "Konohagakure",
+          "posto": "Special Jounin",
+          "altura": "178.0 cm",
+          "peso": "66.0 kg",
+          "personalidade": "CDF, arrogante em casa e tímido em público",
+          "palavra": "Tudo corre conforme o planejado"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 34, posto Special Jounin, personalidade CDF, arrogante em casa e tímido em público"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yamato",
+      "type": "character",
+      "name": "Yamato",
+      "summary": "Yamato: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "26",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "178.0 cm",
+          "peso": "58.4 kg",
+          "missoes": "D80 C176 B400 A305 S35",
+          "personalidade": "Cauteloso, previdente",
+          "palavra": "Precaução nunca é demais",
+          "interesses": "Ler livros de construção",
+          "databook_numbers": {
+            "nin": 4.5,
+            "tai": 4.0,
+            "gen": 3.5,
+            "int": 4.5,
+            "for": 3.5,
+            "vel": 4.0,
+            "sta": 3.5,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 18,
+            "FOR": 14,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 26, posto Jounin, personalidade Cauteloso, previdente"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yashamaru",
+      "type": "character",
+      "name": "Yashamaru",
+      "summary": "Yashamaru: vila Sunagakure, posto Chuunin",
+      "eras": [
+        {
+          "from_year": 1,
+          "to_year": 2,
+          "databook": "DB2",
+          "idade": "27†",
+          "vila": "Sunagakure",
+          "posto": "Chuunin",
+          "altura": "170.1 cm",
+          "peso": "60.1 kg",
+          "missoes": "D384 C240 B96 A14 S0",
+          "personalidade": "Devoted",
+          "palavra": "Love",
+          "databook_numbers": {
+            "nin": 3.0,
+            "tai": 1.5,
+            "gen": 2.5,
+            "int": 4.0,
+            "for": 3.0,
+            "vel": 2.5,
+            "sta": 2.5,
+            "selos": 3.5
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 12,
+            "VEL": 10
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB2: idade 27†, posto Chuunin, personalidade Devoted"
+        }
+      ],
+      "source": [
+        "DB2"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yoroi_akado",
+      "type": "character",
+      "name": "Yoroi Akado",
+      "summary": "Yoroi Akado: vila Otogakure",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "23",
+          "vila": "Otogakure",
+          "altura": "180 cm",
+          "peso": "70 kg",
+          "personalidade": "Highly confident, keeps to himself"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 23, personalidade Highly confident, keeps to himself"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yuuhi_kurenai",
+      "type": "character",
+      "name": "Yuuhi Kurenai",
+      "summary": "Yuuhi Kurenai: vila Konohagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "31",
+          "vila": "Konohagakure",
+          "posto": "Jounin",
+          "altura": "169.1 cm",
+          "peso": "54.4 kg",
+          "missoes": "D152 C158 B235 A138 S14",
+          "personalidade": "Varonil, escrupulosa",
+          "palavra": "Um mundo cheio de esplendor",
+          "interesses": "Beber (álcool) no jantar",
+          "databook_numbers": {
+            "nin": 4.0,
+            "tai": 4.0,
+            "gen": 5.0,
+            "int": 4.0,
+            "for": 2.0,
+            "vel": 4.0,
+            "sta": 2.0,
+            "selos": 4.5
+          },
+          "piso_atributos": {
+            "INT": 16,
+            "FOR": 8,
+            "VEL": 16
+          }
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 31, posto Jounin, personalidade Varonil, escrupulosa"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_yuura",
+      "type": "character",
+      "name": "Yuura",
+      "summary": "Yuura: vila Sunagakure, posto Jounin",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "28",
+          "vila": "Sunagakure",
+          "posto": "Jounin",
+          "altura": "173.0 cm",
+          "peso": "53.4 kg",
+          "personalidade": "Diligente, leal"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade 28, posto Jounin, personalidade Diligente, leal"
+        }
+      ],
+      "source": [
+        "DB3"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_zetsu",
+      "type": "character",
+      "name": "Zetsu",
+      "summary": "Zetsu: ",
+      "eras": [
+        {
+          "from_year": 3,
+          "to_year": 3,
+          "databook": "DB3",
+          "idade": "?",
+          "altura": "177.0 cm",
+          "peso": "?",
+          "missoes": "D? C? B? A? S?",
+          "personalidade": "Frívolo (uma metade), calculista (a outra)",
+          "palavra": "Só se pode confiar em si mesmo",
+          "interesses": "Observar ninjas especiais"
+        },
+        {
+          "from_year": 4,
+          "to_year": 99,
+          "databook": "DB4",
+          "idade": "?",
+          "altura": "177.0 cm",
+          "personalidade": "One half frivolous, the other half analytical"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB3: idade ?, personalidade Frívolo (uma metade), calculista (a outra)"
+        },
+        {
+          "claim": "DB4: idade ?, personalidade One half frivolous, the other half analytical"
+        }
+      ],
+      "source": [
+        "DB3",
+        "DB4"
+      ],
+      "confidence": "obra"
+    },
+    {
+      "id": "char_zori",
+      "type": "character",
+      "name": "Zori",
+      "summary": "Zori: ",
+      "eras": [
+        {
+          "from_year": 0,
+          "to_year": 0,
+          "databook": "DB1",
+          "idade": "28",
+          "altura": "172 cm",
+          "peso": "63 kg",
+          "personalidade": "Loyal, addicted to gambling"
+        }
+      ],
+      "facts": [
+        {
+          "claim": "DB1: idade 28, personalidade Loyal, addicted to gambling"
+        }
+      ],
+      "source": [
+        "DB1"
+      ],
+      "confidence": "obra"
+    }
+  ]
+}

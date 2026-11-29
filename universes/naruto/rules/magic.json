@@ -1,0 +1,457 @@
+{
+  "source": "NSM §5 a 8, 12 a 16, 23 a 26 (source/rules/CHAKRA.md, NINJUTSU.md, DISCIPLINAS.md)",
+  "disciplines": {
+    "naturezas": [
+      "katon",
+      "futon",
+      "raiton",
+      "doton",
+      "suiton"
+    ],
+    "formas": [
+      "ninjutsu"
+    ],
+    "genjutsu": [
+      "genjutsu"
+    ],
+    "cura": [
+      "iryo"
+    ],
+    "outras": [
+      "fuuinjutsu",
+      "kuchiyose",
+      "senjutsu",
+      "sensoriamento"
+    ],
+    "kekkei_genkai": [
+      "mokuton",
+      "hyoton",
+      "yoton",
+      "ranton",
+      "shakuton",
+      "futton",
+      "bakuton",
+      "jiton",
+      "enton",
+      "jinton"
+    ]
+  },
+  "rarity": "chakra todo ser vivo tem; moldar é treino (NSM §5)",
+  "mana_categories": {
+    "source": "NSM §6 (source/rules/CHAKRA.md) — a RESERVA, tabela v2.7",
+    "civil": 10,
+    "baixa": 60,
+    "media": 120,
+    "alta": 300,
+    "vasta": 900,
+    "descomunal": 2500,
+    "biju": 7000
+  },
+  "maturation_source": "a reserva sobe com idade, treino físico e linhagem (NSM §6): sem trava de maturação (o engine não aplica o MANA_LOCKED aqui)",
+  "control": {
+    "source": "NSM §6 (source/rules/CHAKRA.md) — o eixo duplo (T-041)",
+    "multipliers": {
+      "ruim": 3,
+      "medio": 2,
+      "bom": 1.5,
+      "otimo": 1,
+      "perfeito": 0.75
+    },
+    "rule": "CONTROLE sobe só com exercício de precisão; reserva alta e controle baixo é o Naruto genin; o custo da tabela é o ideal, e o controle o multiplica",
+    "ladder": [
+      "grudar folha na testa",
+      "escalar árvore sem as mãos",
+      "andar sobre a água",
+      "cascata",
+      "Palma Mística sobre peixe vivo",
+      "concentração de força (Byakugō)"
+    ]
+  },
+  "depletion_bands": {
+    "source": "NSM §8 (source/rules/CHAKRA.md) (T-044)",
+    "bands": [
+      {
+        "below": 0.5,
+        "name": "ofegante",
+        "penalty": -1,
+        "body": "respiração pesada, selos mais lentos"
+      },
+      {
+        "below": 0.25,
+        "name": "trêmulo",
+        "penalty": -3,
+        "body": "visão embaça, mãos tremem; jutsu A pede Vontade CD 13 para não falhar"
+      },
+      {
+        "below": 0.1,
+        "name": "de joelhos",
+        "penalty": -6,
+        "body": "de joelhos, chakra visível se esgarçando; só jutsu D ou abaixo"
+      }
+    ],
+    "zero": {
+      "penalty": 0,
+      "body": "inconsciência; abaixo de zero é morte (CAN-02): chakra é energia vital"
+    },
+    "rule": "nunca mostrado como barra: sempre narrado no corpo"
+  },
+  "recovery": {
+    "source": "NSM §8-2 (source/rules/CHAKRA.md) (T-045, revista: só neste universo)",
+    "full_sleep": 0.9,
+    "light_rest": 0.15,
+    "light_rest_minutes": 60,
+    "in_combat": 0,
+    "rule": "duas operações DECLARADAS pelo jogador: curto (~1 h, 15 % da reserva máxima) e longo (uma noite, 90 %); em combate, 0; sem descanso declarado não há recuperação",
+    "multipliers": {
+      "controle_perfeito": 1.25,
+      "reserva_descomunal_ou_mais": 1.25,
+      "uzumaki": 1.5,
+      "ferido_grave": 0.5,
+      "fome_frio_sem_dormir": 0.5,
+      "reencarnado_ou_adaptado": 1.25,
+      "patrono_ativo": 1.25,
+      "patrono_presente": 1.5
+    },
+    "ceiling": 1.75,
+    "lock": "nenhum descanso curto vale mais que um longo",
+    "soldier_pill": "pílula de soldado: +50 % na hora, 3 dias de colapso depois; vicia"
+  },
+  "source_refill": {
+    "source": "NSM §8-5 (source/rules/CHAKRA.md) (T-046, já aqui)",
+    "per_exchange": {
+      "nenhuma": 0,
+      "regenerativa": 0.02,
+      "biju_senjutsu": 0.05,
+      "seis_caminhos": 0.1,
+      "dadiva_de_patrono": 0.15
+    },
+    "rule": "fonte é quanto da reserva máxima volta por troca em combate; o teto é a reserva; fora de combate não muda nada; dádiva de patrono é escopo de personagem, nunca lei do mundo"
+  },
+  "stock": {
+    "source": "NSM §8-3 (source/rules/CHAKRA.md) (T-047)",
+    "discipline": "fuuinjutsu",
+    "daily_fraction": 0.05,
+    "cap_by_rank": {
+      "C": 0.5,
+      "B": 1,
+      "A": 2,
+      "S": 4
+    },
+    "rule": "selo de acúmulo: fora da reserva, não decai; encher é lento e é cena (5 %/dia, e no dia não se recupera); sacar é instantâneo; o selo é visível e quebrável; nenhum ponto nasce (o Byakugō da Tsunade)"
+  },
+  "transfer": {
+    "source": "NSM §8-4 (source/rules/CHAKRA.md) (T-048)",
+    "max_fraction_per_scene": 0.25,
+    "fit": {
+      "casa": 1.0,
+      "nao_casa": 0.5,
+      "moldado": 1.0
+    },
+    "misfit_note": "encaixe que não casa: o excesso queima tenketsu (−2 em Controle até tratamento médico, CAN-01)",
+    "rule": "Chakra Transfer no Jutsu (C, exige contato); quem molda o chakra doado (Minato, Naruto) entrega 100 %; a via Uzumaki (Karin) é mordida; dar a própria vida é kinjutsu (CAN-35)",
+    "absorb": "absorver de inimigo NÃO é regra geral: só com via na ficha (traço com mechanics.absorb_energy: Preta do Rinnegan, técnica de absorção, artefato, bênção); se virasse padrão, a economia do chakra morria"
+  },
+  "overcharge": {
+    "source": "NSM §8 (source/rules/CHAKRA.md)",
+    "steps": {
+      "2": "+75 % de efeito",
+      "3": "+150 %",
+      "5": "um rank acima",
+      "10": "feito lendário (entra no Livro Bingo)"
+    }
+  },
+  "overcharge_price": {
+    "source": "NSM §8 (source/rules/CHAKRA.md) (T-049)",
+    "rule": "sobrecarga acima de ×3 queima tenketsu: −2 em Controle até tratamento médico; ×10 pode matar por si só; empilha com os Oito Portões e o Modo Sábio"
+  },
+  "seals": {
+    "source": "NSM §7 (source/rules/CHAKRA.md) (T-050)",
+    "twelve": [
+      "Rato",
+      "Boi",
+      "Tigre",
+      "Lebre",
+      "Dragão",
+      "Serpente",
+      "Cavalo",
+      "Carneiro",
+      "Macaco",
+      "Galo",
+      "Cão",
+      "Javali"
+    ],
+    "speed": {
+      "completa": "o normal; interrompível (acertar durante os selos cancela e queima o chakra)",
+      "reduzida": "maestria real; destrave: marco médio",
+      "uma_mao": "elite absoluta; jutsu segurando arma ou pessoa; destrave: marco maior",
+      "sem_selo": "treinado à exaustão, dōjutsu ou técnica pessoal de Kage; marco maior + treino declarado"
+    },
+    "rule": "os selos são cena: a sequência se narra (mãos, som, o ar mudando), nunca 'ele conjura'"
+  },
+  "speaking": {
+    "source": "NSM §7 e 7-4 (source/rules/CHAKRA.md) (T-051)",
+    "name_bonus": 0.1,
+    "rule": "declarar o nome anuncia a técnica (quem a reconhece ganha reação) e dá +10 % de efeito; a técnica nomeada é gritada no nome original; sob FURTIVIDADE DECLARADA o anúncio é dispensado, sem custo, e a dispensa aparece no menu",
+    "stealth_waiver": true
+  },
+  "false_seal": {
+    "source": "NSM §7 (source/rules/CHAKRA.md) (T-053)",
+    "rule": "selo inverso ou falso: começar sequência conhecida e trocar no último selo; INT contra a Percepção do alvo (INT + sensoriamento); sucesso engana a reação dele"
+  },
+  "nature_wheel": {
+    "source": "NSM §12 (source/rules/NINJUTSU.md) (T-054, T-055); CAN-03",
+    "beats": {
+      "katon": "futon",
+      "futon": "raiton",
+      "raiton": "doton",
+      "doton": "suiton",
+      "suiton": "katon"
+    },
+    "advantage": "a natureza vantajosa anula a fraca de rank igual ou menor",
+    "higher_rank": "o rank maior atravessa a desvantagem",
+    "neutral": "sem vantagem de natureza: a escala decide (rules/ranks.json#scale_resolution)",
+    "same_nature": {
+      "source": "DB3, Cem Folhas p. 236 (aprovado pelo jogador, 23/09/2026)",
+      "equal": "chakra igual: as duas técnicas se anulam",
+      "more": "quem pôs mais atravessa e o outro leva o dano dobrado"
+    }
+  },
+  "affinity": {
+    "source": "NSM §12 (source/rules/NINJUTSU.md) (T-056); CAN-04",
+    "paper": {
+      "queima": "katon",
+      "corta": "futon",
+      "amassa": "raiton",
+      "esfarela": "doton",
+      "umedece": "suiton"
+    },
+    "inside": {
+      "cost": 0.75,
+      "ceiling": "A"
+    },
+    "outside": {
+      "cost": 1.25,
+      "ceiling": "B",
+      "learn": "anos por natureza"
+    },
+    "rule": "uma natureza de nascença, revelada pelo papel de chakra; duas até jōnin é comum, três é notável, cinco é Kakashi (Sharingan) ou Kage"
+  },
+  "environment": {
+    "source": "NSM §12-3 (source/rules/NINJUTSU.md) (T-057, revista: só neste universo)",
+    "rule": "o chakra cria o elemento: nenhuma natureza exige fonte no ambiente; o ambiente amplifica (custo −25 %, efeito um degrau acima na descrição, CD de Controle −2) ou atrapalha (custo +25 %, nunca impede); os elementos interagem com o cenário e o terreno fica mudado",
+    "favorable": 0.75,
+    "hostile": 1.25
+  },
+  "form_change": {
+    "source": "NSM §13 (source/rules/NINJUTSU.md)",
+    "rule": "mudar a forma de um jutsu conhecido sem aprender outro: Controle CD 12–16 pela ousadia; o DM recompensa"
+  },
+  "collaborative": {
+    "source": "NSM §13 (source/rules/NINJUTSU.md) (T-059, revista: só neste universo)",
+    "rule": "dois shinobi combinam naturezas no mesmo alvo (Fūton + Katon = inferno de sucção); ação coordenada e teste dos dois; sucesso = efeito de um rank acima do maior dos dois"
+  },
+  "bloodline": {
+    "source": "NSM §14 (source/rules/NINJUTSU.md) (T-060); CAN-09",
+    "kekkei_genkai": {
+      "mokuton": [
+        "doton",
+        "suiton"
+      ],
+      "hyoton": [
+        "suiton",
+        "futon"
+      ],
+      "yoton": [
+        "katon",
+        "doton"
+      ],
+      "ranton": [
+        "raiton",
+        "suiton"
+      ],
+      "shakuton": [
+        "katon",
+        "futon"
+      ],
+      "futton": [
+        "katon",
+        "suiton"
+      ],
+      "bakuton": [
+        "doton",
+        "raiton"
+      ],
+      "jiton": [
+        "futon",
+        "doton"
+      ],
+      "enton": [
+        "mangekyo"
+      ]
+    },
+    "kekkei_tota": {
+      "jinton": [
+        "doton",
+        "futon",
+        "raiton"
+      ]
+    },
+    "yin_yang": {
+      "inton": "Yin: forma a partir do nada (genjutsu)",
+      "yoton_yang": "Yang: vida e vigor (cura)",
+      "onmyoton": "os dois: cria existência; rank SS, só com justificativa de campanha"
+    },
+    "rule": "técnica de linhagem não tem rank D–S: a força é de quem usa; a CD sai do eixo de quem usa e o custo da escala do uso (a derivação do custo é do Diretor e ele pode vetar); onde o databook deu rank, vale o dele"
+  },
+  "above_rank": {
+    "source": "NSM §9 e 9-3 (source/rules/TESTES.md) (T-090, revista: só neste universo)",
+    "dc": {
+      "D": 13,
+      "C": 16,
+      "B": 20,
+      "A": 25,
+      "S": 30,
+      "SS": 35
+    },
+    "rule": "tentar UM rank acima do domínio: CD pelo rank alvo; a falha aborta e custa o dobro; DOIS acima é kinjutsu de fato (CD +5) e o DM avisa ANTES"
+  },
+  "fuinjutsu": {
+    "source": "NSM §23 (source/rules/DISCIPLINAS.md) (T-073); CAN-34",
+    "uses": [
+      "armazenamento",
+      "contenção (Besta com Cauda)",
+      "barreira (kekkai)",
+      "supressão (Gogyō Fūin)",
+      "explosivo (fuda)",
+      "amaldiçoado (juinjutsu: a língua selada da Raiz)",
+      "Hiraishin (espaço-tempo)"
+    ],
+    "improvised_dc": 18,
+    "prepared": "automático com horas de preparo",
+    "rule": "exige INTELIGÊNCIA e tempo, não reserva; o rank do selo é o rank do que ele contém"
+  },
+  "healing_table": {
+    "source": "NSM §24 (source/rules/DISCIPLINAS.md) (T-075); CAN-25, DB2",
+    "applies_to": [
+      "iryo"
+    ],
+    "E": "estancar sangramento, corte, veneno leve, diagnóstico",
+    "D": "Shōsen Jutsu (Palma Mística): tecido superficial, sutura, dor",
+    "C": "fratura, hemorragia interna, veneno grave, cirurgia de campo",
+    "B": "órgão danificado, reanimação de parada recente, Chakra no Mesu",
+    "A": "corpo destroçado, transplante, antídoto único (Tsunade-tier)",
+    "S": "Byakugō no In e Sōzō Saisei: refaz órgão e parte do corpo, encurta a própria vida",
+    "SS": "narrativo",
+    "never": [
+      "devolver membro amputado",
+      "devolver olho",
+      "ressuscitar",
+      "curar destruição celular (Rasenshuriken)",
+      "veneno de Sasori sem antídoto"
+    ],
+    "requires": "Controle ótimo ou perfeito + INT (anatomia); reserva é irrelevante",
+    "konoha_rules": [
+      "médico-nin não luta na linha de frente",
+      "não morre antes do último do esquadrão",
+      "Sōzō Saisei proibido antes dos 50 anos"
+    ]
+  },
+  "senjutsu": {
+    "source": "NSM §25 (source/rules/DISCIPLINAS.md) (T-076); CAN-18 a CAN-20",
+    "schools": [
+      "Myōboku (sapos)",
+      "Ryūchidō (serpentes)",
+      "Shikkotsu (lesmas)"
+    ],
+    "absorption": {
+      "roll": "VONT + domínio senjutsu",
+      "dc_rank": "S",
+      "dc": 30,
+      "two_below_dc": 35,
+      "failure": "petrificação parcial; falha crítica, permanente",
+      "clone": "o clone que absorve passa a energia ao desfazer"
+    },
+    "mode": "Modo Sábio: +4 nos físicos, +6 em Percepção, +1 rank efetivo nos jutsu; dura o que se acumulou",
+    "rule": "absorver energia natural exige imobilidade perfeita; aprender pede fonte (uma das três escolas ou o sangue); nenhum outro clã ensina Modo Sábio; imobilidade não é senjutsu"
+  },
+  "summon_contract": {
+    "source": "NSM §26 (source/rules/DISCIPLINAS.md) (T-077, T-078); CAN-21 a CAN-23",
+    "disciplines": [
+      "kuchiyose"
+    ],
+    "rule": "o invocado é NPC pleno: ficha de vínculo na primeira aparição relevante, chefe que negocia e pode recusar, ferida grave volta ao território e lembra, golpe letal mata (o clã fica sabendo)",
+    "clan_anchors": [
+      "território jogável",
+      "chefe rank S",
+      "elenco de 4+ com função",
+      "dom do clã",
+      "política interna"
+    ],
+    "roles": [
+      "chefe",
+      "peso",
+      "faro",
+      "correio",
+      "ofício",
+      "o velho"
+    ],
+    "cost": {
+      "C": "correio ou filhote",
+      "B": "especialista de função",
+      "A": "parceiro de combate pleno",
+      "S": "o chefe (negocia)"
+    },
+    "doors": [
+      "herança",
+      "pergaminho",
+      "ser levado (gyaku kuchiyose)",
+      "ser escolhido (recompensa de mundo)"
+    ],
+    "clans_seen": [
+      "sapos",
+      "serpentes",
+      "lesmas",
+      "ninken",
+      "macacos",
+      "corvos",
+      "falcões",
+      "gatos",
+      "doninha",
+      "tartaruga",
+      "coruja",
+      "salamandra",
+      "tubarão",
+      "aranhas",
+      "insetos",
+      "as invocações de Pain"
+    ]
+  },
+  "kinjutsu": {
+    "source": "NSM §28 (source/rules/DISCIPLINAS.md) (T-081); CAN-35",
+    "list": {
+      "Kage Bunshin": "divide o chakra; pode matar por esgotamento",
+      "Edo Tensei": "amarra a alma num corpo sacrificado",
+      "Shiki Fūjin": "a alma do conjurador vai junto",
+      "Izanagi / Izanami": "custa o olho",
+      "Sōzō Saisei / Byakugō": "encurta a vida",
+      "Ura Renge e portões acima do 3º": "o corpo",
+      "Kishō Tensei (Chiyo)": "a sua vida pela dele",
+      "Selo Amaldiçoado": "1 em 10 sobrevive",
+      "Jashin": "imortalidade por dor compartilhada"
+    },
+    "rule": "proibido por CUSTO; a consequência política só com testemunha E decisão de facção com motivo e custo; o que o cânone faz sem processo, o PC faz sem processo"
+  },
+  "transplant": {
+    "source": "NSM §28 e 30 (source/rules/DISCIPLINAS.md, LINHAGEM.md) (T-082); CAN-10",
+    "rule": "implante, transplante e enxerto são permitidos e funcionam com atrito: rejeição, exaustão, custo dobrado, a vontade do doador; não faz de ninguém membro do clã"
+  },
+  "sensing": {
+    "source": "NSM §9-4 (source/rules/PROGRESSAO.md) (T-096)",
+    "rule": "percepção = INT + domínio em sensoriamento (derivada, não atributo); sensoriamento é disciplina sem teto de rank; esconder o próprio chakra rola NINJUTSU contra a Percepção de quem procura"
+  },
+  "casting": {
+    "source": "NSM §7 (source/rules/CHAKRA.md)",
+    "announced_label": "selos (anuncia; interrompível: acertar durante os selos cancela e queima o chakra)",
+    "rule": "o jutsu sai pelos selos; nome dito anuncia; sob furtividade declarada, sem anúncio"
+  }
+}
