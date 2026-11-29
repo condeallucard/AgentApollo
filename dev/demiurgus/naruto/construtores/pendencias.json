@@ -1,0 +1,25 @@
+{
+  "_pendencias": [
+    {"id": "P-01", "tema": "o papel VIT do engine (o PV) no Naruto", "pecas": ["T-091", "T-092"],
+     "hoje": "universe.json#attribute_aliases VIT → FOR, provisório: o PV sai da Força",
+     "opcoes": ["(a) RES, a Resistência (stamina) do databook, como sétimo atributo, com o piso ×4 da ficha de era", "(b) ficar FOR", "(c) CHAKRA (energia física + espiritual)"],
+     "recomendacao": "(a): o Naruto RPG cortou a resistência porque não tinha PV; com o PV do engine (T-092), o golpe que aguenta e o golpe que bate viram coisas diferentes de novo, e o databook já dá o número (sta) de 150 pessoas",
+     "porque": "decisão de física do mundo: o engine vence (PV), mas qual atributo o sustenta é do autor"},
+    {"id": "P-03", "tema": "a escala crua do Naruto (d20 + atributo 1–20 + domínio) contra os números que o engine mediu na escala do modificador", "pecas": ["T-089", "T-091"],
+     "hoje": "provisional: ranks.json#spell_damage, attributes.json#derived (PV e CA), checks.json#threat_dc.hp, combat.json#monster_by_rank, progression.json#training_clock.dc 20",
+     "recomendacao": "medir antes de fixar (memória medir-antes-e-decidir-sempre): o método do bench_escala do MT numa mesa Naruto curta (o genin, o jōnin, o Kage contra a escada de oponente da 56), e o autor escolhe; até lá, os provisórios marcados não travam a mesa",
+     "porque": "número sem fonte no cânone (GOAL trava 4); as CDs do Naruto vieram dele, o dano e o PV não existiam lá"},
+    {"id": "P-05", "tema": "a fama do Naruto é cópia do motor de fama do MT com os nomes trocados", "pecas": ["T-036", "T-016"],
+     "hoje": "rules/social.json#fame do Naruto copiada do bloco do MT; as duas podem divergir",
+     "recomendacao": "leva própria do Demiurgus: subir à base a parte genérica de social.json#fame (métricas, ganho, prazo, procura) e deixar no MT só o que é dele (Sete Potências, a reação de Milis), com a prova do inerte; a fusão por chave já permite",
+     "porque": "não muda regra nem número: é dívida de estrutura; fica para quando o autor pedir a leva"},
+    {"id": "P-06", "tema": "patrono e herança de outra obra desligados no Naruto", "pecas": ["T-101", "T-102"],
+     "hoje": "o engine não exige mais origins.patron.gift nem origins.heritage (a sandbox achou); o Naruto tem native_allowed e native_ceiling, mas sem os diais e a dádiva o patrono não roda; a herança (Dial 5 de lá) não existe no Naruto",
+     "recomendacao": "a mesma leva da P-05: separar nesses dois blocos o genérico do Sistema Mestre (diais, contrapartida, estágios de liberação, assinatura) do dado do MT (mana, a dádiva viva da don, o Deus Dragão), subir o genérico à base com a prova, e então o Naruto liga a Opção A (Deus Exterior) e a B (camada Ōtsutsuki)",
+     "porque": "subir os blocos como estão vazaria a física do MT (mana, feitiço) para o Naruto"},
+    {"id": "P-07", "tema": "T-002, T-014 e T-116 (as peças que o goal manda ao autor)", "pecas": ["T-002", "T-014", "T-116"],
+     "recomendacao": "a recomendação de cada uma está na peça (triagem.json#pecas)",
+     "porque": "GOAL trava 4"}
+  ],
+  "_orcamento": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca"
+}

@@ -33,7 +33,7 @@
         "teste": "campanha nova no Naruto agenda os eventos da fila depois da data de início; no MT, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D (2026-11-28): canon/history/fila.json (16 eventos com ano e ordem: a cronologia não dá o dia, só a guerra tem data, DB4) e engine/world.py#canon_queue_due: no regime sincronizado o tick lembra o World do próximo evento do ano que ainda não está na agenda (scheduled.canon_queue); quem agenda dá o dia e o porquê; chega como notícia, nunca como menu ou chamado; o resto (acontecer sem o PC) é a agenda de sempre; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D (2026-11-28): canon/history/fila.json (16 eventos com ano e ordem: a cronologia não dá o dia, só a guerra tem data, DB4) e engine/world.py#canon_queue_due: no regime sincronizado o tick lembra o World do próximo evento do ano que ainda não está na agenda (scheduled.canon_queue); quem agenda dá o dia e o porquê; chega como notícia, nunca como menu ou chamado; o resto (acontecer sem o PC) é a agenda de sempre; no MT, nada; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-002",
@@ -286,7 +286,7 @@
         "teste": "domínio com suserano declarado: a verba aprovada entra e a pasta que pede aprovação espera; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D: rules/domain.json#suzerain no Naruto e a verba do suserano (domínio suserano.verba_estacao_copper) somada à renda no domain --season (engine/domain.py#season_plan); o resto do governo da vila (pastas, conselho, sentimento, instituições) já era do domain.py e não se duplicou; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D: rules/domain.json#suzerain no Naruto e a verba do suserano (domínio suserano.verba_estacao_copper) somada à renda no domain --season (engine/domain.py#season_plan); o resto do governo da vila (pastas, conselho, sentimento, instituições) já era do domain.py e não se duplicou; no MT, nada; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-012",
@@ -319,7 +319,7 @@
         "teste": "concessão sem cargo no encargo é recusada; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D: rules/domain.json#tenure no Naruto; a ficha de domínio com territorio em três camadas e a concessão recusada sem encargo.cargo (TENURE_NO_OFFICE); o encargo é pasta, nunca anzol no PC; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D: rules/domain.json#tenure no Naruto; a ficha de domínio com territorio em três camadas e a concessão recusada sem encargo.cargo (TENURE_NO_OFFICE); o encargo é pasta, nunca anzol no PC; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-013",
@@ -352,7 +352,7 @@
         "teste": "campanha nova no Naruto com regime aberto nasce com os relógios dos geradores; no MT, nenhum",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D: canon/history/generators.json (os oito geradores de XIII-4) e, com config.canon_regime aberto, o tick lembra o World dos geradores sem relógio de facção (clocks.generator); nunca menu; no MT, nada; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D: canon/history/generators.json (os oito geradores de XIII-4) e, com config.canon_regime aberto, o tick lembra o World dos geradores sem relógio de facção (clocks.generator); nunca menu; no MT, nada; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-014",
@@ -419,7 +419,7 @@
         "teste": "pedido de missão lê a tabela do universo; o registro de ameaça só liga com a chave",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D: as missões D–S em ryō já vieram na leva C (rules/guild.json, rules/economy.json#quest_rewards, FB1); o registro de ameaça (Livro Bingo) em rules/social.json#threat_registry e a ficha bingo {rank, recompensa_copper, fonte} validada (THREAT_REGISTRY); o ensino segue a regra daqui (horas de prática); no MT, desligado; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D: as missões D–S em ryō já vieram na leva C (rules/guild.json, rules/economy.json#quest_rewards, FB1); o registro de ameaça (Livro Bingo) em rules/social.json#threat_registry e a ficha bingo {rank, recompensa_copper, fonte} validada (THREAT_REGISTRY); o ensino segue a regra daqui (horas de prática); no MT, desligado; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-016",
@@ -817,7 +817,7 @@
         "teste": "organização com insumos sai com as cinco notas; sem a chave, nada",
         "inerte": "o MT não tem a chave: a prova da trava 2 (regras do MT e validate das mesas iguais) cobre"
       },
-      "feito": "leva D: engine org <c> <facção> e engine/domain.py#org_qualities: as cinco qualidades saem dos insumos da facção pela régua do universo (rules/domain.json#organization_qualities, transposta de world/dados/regua-organizacao.json); as âncoras de lá conferem (tests/test_naruto.py); no MT, sem a régua, o comando recusa; AgentApollo: o commit da leva D; AgentApollo-Dev 162f9af"
+      "feito": "leva D: engine org <c> <facção> e engine/domain.py#org_qualities: as cinco qualidades saem dos insumos da facção pela régua do universo (rules/domain.json#organization_qualities, transposta de world/dados/regua-organizacao.json); as âncoras de lá conferem (tests/test_naruto.py); no MT, sem a régua, o comando recusa; AgentApollo 3eb69077; AgentApollo-Dev 162f9af"
     },
     {
       "id": "T-034",
@@ -3423,5 +3423,70 @@
       }
     ],
     "fica_la_reabre": "as peças de conduta revistas (T-007, T-008, T-009, T-019, T-025 a T-029, T-037, T-038, T-080, T-083, T-085, T-094, T-095, T-099, T-108, T-120, T-123 a T-125) voltam só com achado do autor ou erro medido aqui"
-  }
+  },
+  "pendencias_do_goal": [
+    {
+      "id": "P-01",
+      "tema": "o papel VIT do engine (o PV) no Naruto",
+      "pecas": [
+        "T-091",
+        "T-092"
+      ],
+      "hoje": "universe.json#attribute_aliases VIT → FOR, provisório: o PV sai da Força",
+      "opcoes": [
+        "(a) RES, a Resistência (stamina) do databook, como sétimo atributo, com o piso ×4 da ficha de era",
+        "(b) ficar FOR",
+        "(c) CHAKRA (energia física + espiritual)"
+      ],
+      "recomendacao": "(a): o Naruto RPG cortou a resistência porque não tinha PV; com o PV do engine (T-092), o golpe que aguenta e o golpe que bate viram coisas diferentes de novo, e o databook já dá o número (sta) de 150 pessoas",
+      "porque": "decisão de física do mundo: o engine vence (PV), mas qual atributo o sustenta é do autor"
+    },
+    {
+      "id": "P-03",
+      "tema": "a escala crua do Naruto (d20 + atributo 1–20 + domínio) contra os números que o engine mediu na escala do modificador",
+      "pecas": [
+        "T-089",
+        "T-091"
+      ],
+      "hoje": "provisional: ranks.json#spell_damage, attributes.json#derived (PV e CA), checks.json#threat_dc.hp, combat.json#monster_by_rank, progression.json#training_clock.dc 20",
+      "recomendacao": "medir antes de fixar (memória medir-antes-e-decidir-sempre): o método do bench_escala do MT numa mesa Naruto curta (o genin, o jōnin, o Kage contra a escada de oponente da 56), e o autor escolhe; até lá, os provisórios marcados não travam a mesa",
+      "porque": "número sem fonte no cânone (GOAL trava 4); as CDs do Naruto vieram dele, o dano e o PV não existiam lá"
+    },
+    {
+      "id": "P-05",
+      "tema": "a fama do Naruto é cópia do motor de fama do MT com os nomes trocados",
+      "pecas": [
+        "T-036",
+        "T-016"
+      ],
+      "hoje": "rules/social.json#fame do Naruto copiada do bloco do MT; as duas podem divergir",
+      "recomendacao": "leva própria do Demiurgus: subir à base a parte genérica de social.json#fame (métricas, ganho, prazo, procura) e deixar no MT só o que é dele (Sete Potências, a reação de Milis), com a prova do inerte; a fusão por chave já permite",
+      "porque": "não muda regra nem número: é dívida de estrutura; fica para quando o autor pedir a leva"
+    },
+    {
+      "id": "P-06",
+      "tema": "patrono e herança de outra obra desligados no Naruto",
+      "pecas": [
+        "T-101",
+        "T-102"
+      ],
+      "hoje": "o engine não exige mais origins.patron.gift nem origins.heritage (a sandbox achou); o Naruto tem native_allowed e native_ceiling, mas sem os diais e a dádiva o patrono não roda; a herança (Dial 5 de lá) não existe no Naruto",
+      "recomendacao": "a mesma leva da P-05: separar nesses dois blocos o genérico do Sistema Mestre (diais, contrapartida, estágios de liberação, assinatura) do dado do MT (mana, a dádiva viva da don, o Deus Dragão), subir o genérico à base com a prova, e então o Naruto liga a Opção A (Deus Exterior) e a B (camada Ōtsutsuki)",
+      "porque": "subir os blocos como estão vazaria a física do MT (mana, feitiço) para o Naruto"
+    },
+    {
+      "id": "P-07",
+      "tema": "T-002, T-014 e T-116 (as peças que o goal manda ao autor)",
+      "pecas": [
+        "T-002",
+        "T-014",
+        "T-116"
+      ],
+      "recomendacao": "a recomendação de cada uma está na peça (triagem.json#pecas)",
+      "porque": "GOAL trava 4"
+    }
+  ],
+  "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",
+  "sandbox": "a mesa-sandbox do Naruto (criação, check, jutsu, canon get da era, C2; validate sem erro) na tag arquivo/sandbox-naruto (55ca8f6a)",
+  "construtores": "os construtores do universo (naruto_build.py, naruto_canon.py, naruto_rules*.py, split_base2.py, marcar.py) saíram da árvore no fim do goal: git show 973d16f6:dev/demiurgus/naruto/construtores/<arquivo>"
 }

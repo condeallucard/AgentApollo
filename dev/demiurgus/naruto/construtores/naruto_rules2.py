@@ -152,7 +152,10 @@ rules["races"] = {
     "source": "o mundo shinobi é humano (CAN-08: clã é sangue, não raça); bijū e invocações são criaturas com ficha, não raça de PC",
     "races": {"race_humano": {"name": "Humano", "aliases": ["humano", "humana", "humanos", "humanas"], "bonuses": {},
                               "lifespan_years": 80, "childlike_appearance": False, "source": "obra", "pc_availability": "comum"}},
-    "demography": {"source": "rpg_adaptation", "rule": "o mundo shinobi é humano: NPC novo nasce humano", "weights": {}},
+    "demography": {"source": "rpg_adaptation", "rule": "o mundo shinobi é humano: NPC novo nasce humano, e a prosa não precisa dizer",
+                   "filters": [], "weights": {lid: {"race_humano": 100} for lid in (
+                       "loc_continente_shinobi", "loc_pais_do_fogo", "loc_pais_do_vento", "loc_pais_da_agua", "loc_pais_do_raio",
+                       "loc_pais_da_terra")}},
     "stature": {"source": "rpg_adaptation (a régua do engine)", "height_cm": {"default": {"f": [150, 172], "m": [160, 186]}}},
     "content_minors": {"source": "AGENTS.md §13 e races.json#content_rule (base): inviolável",
                        "rule": "a geração do cânone tem 12 anos no ano 0 (DB1) e 16–17 em Shippuden (DB3): personagem com menos de 18 "
