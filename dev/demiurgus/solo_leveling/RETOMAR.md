@@ -5,8 +5,8 @@
 
 - **Modo:** DESENVOLVIMENTO
 - **Campanha:** —
-- **Próximo passo:** Esperando o rascunho do autor (a camada 1 do mundo: época, papel do PC e do Sistema, Jinwoo NPC ou fora, escopo Coreia/mundo, Monarcas e Governantes, nível/XP ou ranks E–S, fontes manhwa/novel/anime/Ragnarok, Sistema como patrono ou não). Depois: deep research só sobre essas perguntas, com source em cada registro, escrita nesta pasta. Mapear para o engine só depois da sandbox do Naruto provar a separação dos mundos (fim do goal).
-- **Escrito em:** 2026-11-28 19:39 UTC
+- **Próximo passo:** Rascunho da camada 1 em dev/demiurgus/solo_leveling/rascunho.md: D1–D8, P1–P11 decididas, sistemas S1–S19 (S19 régua de poder: escala do MT, até 30 humanos, 31–40 Monarcas/Governantes, 41–500 só o Jogador do Sistema; 5 pontos por nível). Levas 214 (ordem delegada) e 216 (Carisma) entregues nos dois repos. Próximo: os portais (frequência, ranks, direitos e leilão, dungeon break e bônus da Associação, Portal Vermelho e Duplo), depois economia em won, facções e elenco do anime até Jeju, Monarcas fora de cena, sessão zero do SL, pesquisa pendente (patentes das sombras, Sistema em tela). Ler: dev/demiurgus/README.md e o rascunho inteiro. Nada de universes/solo_leveling sem o autor pedir.
+- **Escrito em:** 2026-11-29 08:48 UTC
 
 Modo JOGO → skill `rpg-resume` (`python3 -m engine recap <id>`).
 Modo DESENVOLVIMENTO → `docs/architecture.md` e `dev/achados.md`.
