@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "sandbox_naruto",
+  "title": "sandbox_naruto",
+  "universe": "naruto",
+  "preset": null,
+  "status": "active",
+  "revision": 3,
+  "player_character": "pc_shin",
+  "config": {},
+  "session": {
+    "current": "S0001",
+    "open": true
+  },
+  "current": {
+    "turn": "T000003"
+  },
+  "counters": {
+    "turn": 4,
+    "event": 2,
+    "knowledge": 3,
+    "fact": 1,
+    "rumor": 1,
+    "memory": 2
+  },
+  "last_checkpoint": null,
+  "sealed_from": "T000001"
+}

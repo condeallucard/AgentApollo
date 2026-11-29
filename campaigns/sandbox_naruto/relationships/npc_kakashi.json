@@ -1,0 +1,15 @@
+{
+  "from": "npc_kakashi",
+  "edges": [
+    {
+      "to": "pc_shin",
+      "bond": 1,
+      "attitude": "friendly",
+      "romance": false,
+      "wants": "",
+      "wound": "",
+      "last_scene": null,
+      "history": []
+    }
+  ]
+}

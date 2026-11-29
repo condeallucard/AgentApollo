@@ -1,0 +1,34 @@
+{
+  "threads": [
+    {
+      "id": "th_akatsuki",
+      "title": "A Akatsuki caça as Bestas",
+      "nature": "politico",
+      "status": "active",
+      "hook": "relatórios de jinchūriki sumidos",
+      "clock": {
+        "segments": 8,
+        "filled": 2,
+        "cadence_days": 20,
+        "next_tick_day": 162020
+      },
+      "on_complete": "a coleta avança",
+      "related": []
+    },
+    {
+      "id": "th_treino",
+      "title": "Shin quer o Chidori de volta ao controle",
+      "nature": "pessoal",
+      "status": "active",
+      "hook": "o braço ainda formiga",
+      "clock": {
+        "segments": 4,
+        "filled": 0,
+        "cadence_days": null,
+        "next_tick_day": null
+      },
+      "on_complete": "",
+      "related": []
+    }
+  ]
+}

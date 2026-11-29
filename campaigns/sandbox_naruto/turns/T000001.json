@@ -1,0 +1,473 @@
+{
+  "turn": "T000001",
+  "session": "S0001",
+  "base_revision": 0,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "sessão zero (sandbox do Demiurgus)",
+  "intent": {
+    "type": "creation.setup",
+    "actor": null,
+    "targets": [],
+    "summary": "Shin, chūnin de Konoha, ano 3"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_pais_do_fogo.json",
+      "value": {
+        "id": "loc_pais_do_fogo",
+        "name": "País do Fogo",
+        "kind": "pais",
+        "parent": null,
+        "fauna_band": null,
+        "description": "o maior das cinco grandes nações"
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "world/locations/loc_konoha.json",
+      "value": {
+        "id": "loc_konoha",
+        "name": "Konohagakure",
+        "kind": "vila",
+        "parent": "loc_pais_do_fogo",
+        "fauna_band": null,
+        "description": "a Vila Oculta da Folha"
+      }
+    },
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "entities/characters/pc_shin.json",
+      "value": {
+        "id": "pc_shin",
+        "kind": "pc",
+        "canon_ref": null,
+        "status": "alive",
+        "profile": {
+          "name": "Shin",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": -17,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "cabelo preto curto e espetado como palha queimada, rosto anguloso, olhos castanhos estreitos",
+          "build": "1,76 m, magro e de ombros largos, braços de quem escala árvore todo dia",
+          "personality": "contido, observador",
+          "voice": "baixa e seca",
+          "background": "shinobi de Konoha",
+          "marks": [
+            "cicatriz fina no queixo de uma kunai",
+            "a bandana de Konoha no braço esquerdo"
+          ],
+          "outfit": "colete tático verde de chūnin gasto nos ombros, calça escura amarrada nos tornozelos",
+          "stance": {
+            "nao_suporta": "quem abandona o time"
+          },
+          "guard_line": "a guarda é a do ofício",
+          "desire_line": "",
+          "fetish": "",
+          "earth_background": null,
+          "wants": "cumprir a missão sem perder ninguém",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "CHAKRA": 14,
+            "INT": 12,
+            "FOR": 11,
+            "VEL": 13,
+            "VONT": 12,
+            "CAR": 10
+          },
+          "hp": {
+            "current": 32,
+            "max": 32
+          },
+          "mana": {
+            "current": 120,
+            "max": 120,
+            "category": "media",
+            "control": "bom"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "katon": "C",
+            "ninjutsu": "C"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": "goken",
+            "rank": "D"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_comum"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "money": {
+          "copper": 60000
+        },
+        "location": "loc_konoha",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "C",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_konoha"
+        ]
+      }
+    },
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "entities/characters/npc_kakashi.json",
+      "value": {
+        "id": "npc_kakashi",
+        "kind": "npc",
+        "canon_ref": "char_hatake_kakashi",
+        "status": "alive",
+        "profile": {
+          "name": "Hatake Kakashi",
+          "race": "race_humano",
+          "sex": "m",
+          "birth": {
+            "year": -24,
+            "season": "primavera",
+            "day": 1
+          },
+          "physically_adult": true,
+          "origin": "native",
+          "appearance": "cabelo prateado arrepiado para um lado, máscara escura até o nariz, um olho à mostra",
+          "build": "1,81 m, esguio e de postura relaxada, mãos nos bolsos",
+          "personality": "contido, observador",
+          "voice": "baixa e seca",
+          "background": "shinobi de Konoha",
+          "marks": [
+            "a bandana caída sobre o olho esquerdo",
+            "o livro laranja no bolso"
+          ],
+          "outfit": "colete de jōnin verde sobre a farda azul-escura",
+          "stance": {
+            "nao_suporta": "quem abandona o time"
+          },
+          "guard_line": "a guarda é a do ofício",
+          "desire_line": "",
+          "fetish": "",
+          "earth_background": null,
+          "wants": "cumprir a missão sem perder ninguém",
+          "wound": ""
+        },
+        "stats": {
+          "attributes": {
+            "CHAKRA": 16,
+            "INT": 20,
+            "FOR": 13,
+            "VEL": 17,
+            "VONT": 18,
+            "CAR": 12
+          },
+          "hp": {
+            "current": 160,
+            "max": 160
+          },
+          "mana": {
+            "current": 300,
+            "max": 300,
+            "category": "alta",
+            "control": "otimo"
+          },
+          "ac": 10,
+          "physical_milestones": 0
+        },
+        "abilities": {
+          "disciplines": {
+            "raiton": "A",
+            "ninjutsu": "A",
+            "genjutsu": "C"
+          },
+          "silent_casting": [],
+          "sword": {
+            "school": "interceptacao",
+            "rank": "A"
+          },
+          "touki": null,
+          "techniques": [],
+          "traits": [],
+          "languages": [
+            "lingua_comum"
+          ]
+        },
+        "training": {},
+        "inventory": {
+          "carried": [],
+          "equipped": {}
+        },
+        "location": "loc_konoha",
+        "conditions": [],
+        "injuries": [],
+        "titles": [],
+        "guild": {
+          "rank": "S",
+          "completed": {},
+          "consecutive": 0
+        },
+        "faction_ids": [
+          "fac_konoha"
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "entities/factions/fac_konoha.json",
+      "value": {
+        "id": "fac_konoha",
+        "canon_ref": null,
+        "name": "Konohagakure",
+        "kind": "vila_oculta",
+        "base": "loc_konoha",
+        "sovereignty": {
+          "kind": "subordinada",
+          "of": "loc_pais_do_fogo"
+        },
+        "agenda": "reerguer a vila e caçar a Akatsuki",
+        "members": [
+          "pc_shin",
+          "npc_kakashi"
+        ],
+        "clocks": []
+      }
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "world/political_map.json",
+      "path": "powers",
+      "value": [
+        {
+          "id": "fac_konoha",
+          "name": "Konohagakure",
+          "scale": "regiao",
+          "seat": "loc_konoha",
+          "relation_to_pc": "ally",
+          "agenda": "reerguer a vila e caçar a Akatsuki",
+          "face": "Tsunade",
+          "next_move_day": 162030
+        }
+      ]
+    },
+    {
+      "by": "world",
+      "op": "set",
+      "file": "threads.json",
+      "path": "threads",
+      "value": [
+        {
+          "id": "th_akatsuki",
+          "title": "A Akatsuki caça as Bestas",
+          "nature": "politico",
+          "status": "active",
+          "hook": "relatórios de jinchūriki sumidos",
+          "clock": {
+            "segments": 8,
+            "filled": 2,
+            "cadence_days": 20,
+            "next_tick_day": 162020
+          },
+          "on_complete": "a coleta avança",
+          "related": []
+        },
+        {
+          "id": "th_treino",
+          "title": "Shin quer o Chidori de volta ao controle",
+          "nature": "pessoal",
+          "status": "active",
+          "hook": "o braço ainda formiga",
+          "clock": {
+            "segments": 4,
+            "filled": 0,
+            "cadence_days": null,
+            "next_tick_day": null
+          },
+          "on_complete": "",
+          "related": []
+        }
+      ]
+    },
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "relationships/pc_shin.json",
+      "value": {
+        "from": "pc_shin",
+        "edges": [
+          {
+            "to": "npc_kakashi",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "rules",
+      "op": "create",
+      "file": "relationships/npc_kakashi.json",
+      "value": {
+        "from": "npc_kakashi",
+        "edges": [
+          {
+            "to": "pc_shin",
+            "bond": 1,
+            "attitude": "friendly",
+            "romance": false,
+            "wants": "",
+            "wound": "",
+            "last_scene": null,
+            "history": []
+          }
+        ]
+      }
+    },
+    {
+      "by": "world",
+      "op": "create",
+      "file": "agent_state/npc_kakashi.json",
+      "value": {
+        "npc": "npc_kakashi",
+        "goals": [
+          {
+            "id": "G1",
+            "text": "proteger o time",
+            "priority": 3,
+            "status": "active"
+          }
+        ],
+        "plan": null,
+        "intentions": [],
+        "mood": "calmo",
+        "next_initiative": {
+          "day": 162004
+        },
+        "last_decision": null,
+        "reflections": []
+      }
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [
+    {
+      "type": "creation",
+      "summary": "Shin volta à vila depois de uma missão C",
+      "actors": [
+        "pc_shin"
+      ],
+      "location": "loc_konoha",
+      "witnesses": [
+        "npc_kakashi"
+      ],
+      "importance": 2
+    }
+  ],
+  "memory": {
+    "episodic": "Shin volta à vila",
+    "persistent": [
+      {
+        "kind": "goal",
+        "text": "Shin quer dominar o Katon",
+        "importance": 5
+      }
+    ],
+    "resolve_persistent": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {
+    "location": "loc_konoha",
+    "time_label": "manhã",
+    "present": [
+      "pc_shin",
+      "npc_kakashi"
+    ],
+    "situation": "campo de treino 3",
+    "last_image": "os três troncos do campo de treino"
+  },
+  "menu": {
+    "options": [
+      "treinar o Katon com o Kakashi",
+      "pedir uma missão na torre",
+      "ler o relatório da Akatsuki"
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_shin",
+    "npc_kakashi",
+    "loc_konoha"
+  ],
+  "content_flags": [],
+  "narrative": "O campo de treino 3 cheira a resina e terra batida. Kakashi, uns 27 anos e 1,81 m, lê encostado no tronco do meio.\n\n1. treinar o Katon com o Kakashi\n2. pedir uma missão na torre\n3. ler o relatório da Akatsuki\n4. Outra ação (descreva)",
+  "revision_after": 1,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [
+      "E000001"
+    ],
+    "knowledge": [
+      "K0001",
+      "K0002"
+    ],
+    "facts": [],
+    "rumors": [],
+    "memory": [
+      "M0001"
+    ]
+  },
+  "applied_at": "2026-11-29T02:45:18+00:00",
+  "seal": "eacce533e3795e48b10278fe71ddc526e3623cae7072de1e865674db1bf16b4a"
+}

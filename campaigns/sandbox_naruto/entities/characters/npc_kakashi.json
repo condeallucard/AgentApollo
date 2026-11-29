@@ -1,0 +1,94 @@
+{
+  "id": "npc_kakashi",
+  "kind": "npc",
+  "canon_ref": "char_hatake_kakashi",
+  "status": "alive",
+  "profile": {
+    "name": "Hatake Kakashi",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": -24,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "cabelo prateado arrepiado para um lado, máscara escura até o nariz, um olho à mostra",
+    "build": "1,81 m, esguio e de postura relaxada, mãos nos bolsos",
+    "personality": "contido, observador",
+    "voice": "baixa e seca",
+    "background": "shinobi de Konoha",
+    "marks": [
+      "a bandana caída sobre o olho esquerdo",
+      "o livro laranja no bolso"
+    ],
+    "outfit": "colete de jōnin verde sobre a farda azul-escura",
+    "stance": {
+      "nao_suporta": "quem abandona o time"
+    },
+    "guard_line": "a guarda é a do ofício",
+    "desire_line": "",
+    "fetish": "",
+    "earth_background": null,
+    "wants": "cumprir a missão sem perder ninguém",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "CHAKRA": 16,
+      "INT": 20,
+      "FOR": 13,
+      "VEL": 17,
+      "VONT": 18,
+      "CAR": 12
+    },
+    "hp": {
+      "current": 160,
+      "max": 160
+    },
+    "mana": {
+      "current": 300,
+      "max": 300,
+      "category": "alta",
+      "control": "otimo"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "raiton": "A",
+      "ninjutsu": "A",
+      "genjutsu": "C"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": "interceptacao",
+      "rank": "A"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_comum"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "location": "loc_konoha",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "S",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_konoha"
+  ]
+}

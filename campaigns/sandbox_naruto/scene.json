@@ -1,0 +1,26 @@
+{
+  "location": "loc_konoha",
+  "time_label": "manhã",
+  "present": [
+    "pc_shin",
+    "npc_kakashi"
+  ],
+  "situation": "campo de treino 3",
+  "recent": [
+    "Shin volta à vila",
+    "Shin treina o Katon no campo, mirando o tronco do meio",
+    "Shin solta o Gōkakyū no tronco, gritando o nome"
+  ],
+  "last_image": "Kakashi fecha o livro devagar. — Melhor.",
+  "pending_menu": {
+    "options": [
+      "descansar uma hora",
+      "pedir uma missão na torre",
+      "perguntar ao Kakashi sobre o Chidori"
+    ],
+    "free": "4. Outra ação (descreva)",
+    "served_turn": "T000003"
+  },
+  "pending_question": null,
+  "updated_turn": "T000003"
+}

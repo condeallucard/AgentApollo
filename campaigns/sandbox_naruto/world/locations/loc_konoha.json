@@ -1,0 +1,8 @@
+{
+  "id": "loc_konoha",
+  "name": "Konohagakure",
+  "kind": "vila",
+  "parent": "loc_pais_do_fogo",
+  "fauna_band": null,
+  "description": "a Vila Oculta da Folha"
+}

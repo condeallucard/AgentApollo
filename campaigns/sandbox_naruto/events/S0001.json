@@ -1,0 +1,27 @@
+{
+  "session": "S0001",
+  "events": [
+    {
+      "type": "creation",
+      "summary": "Shin volta à vila depois de uma missão C",
+      "actors": [
+        "pc_shin"
+      ],
+      "location": "loc_konoha",
+      "witnesses": [
+        "npc_kakashi"
+      ],
+      "importance": 2,
+      "id": "E000001",
+      "turn": "T000001",
+      "day": 162000,
+      "minute": 480,
+      "offscreen": false,
+      "faction": null,
+      "hostile_to": null,
+      "cause": null,
+      "creature_rank": null,
+      "domain": null
+    }
+  ]
+}

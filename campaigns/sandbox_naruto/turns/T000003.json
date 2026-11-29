@@ -1,0 +1,103 @@
+{
+  "turn": "T000003",
+  "session": "S0001",
+  "base_revision": 2,
+  "status": "applied",
+  "applied": "tool",
+  "clock_before": {
+    "absolute_day": 162000,
+    "minute": 480
+  },
+  "player_input": "Shin solta o Gōkakyū no tronco, gritando o nome",
+  "intent": {
+    "type": "explore.search",
+    "actor": "pc_shin",
+    "targets": [],
+    "summary": "Shin solta o Gōkakyū no tronco, gritando o nome"
+  },
+  "relevant": true,
+  "consulted": [],
+  "rolls": [],
+  "oracle": [],
+  "resolution": "Shin lança o Gōkakyū no Jutsu, rank C, no tronco",
+  "npc_decisions": [],
+  "state_changes": [
+    {
+      "by": "rules",
+      "op": "inc",
+      "file": "entities/characters/pc_shin.json",
+      "path": "stats.mana.current",
+      "value": -18,
+      "reason": "cast:c1"
+    }
+  ],
+  "knowledge_changes": [],
+  "facts": [],
+  "rumors": [],
+  "events": [],
+  "memory": {
+    "episodic": "",
+    "persistent": [],
+    "resolve_persistent": [],
+    "amend": [],
+    "chronicle": null
+  },
+  "time": {
+    "advance_minutes": 0
+  },
+  "scene": {},
+  "menu": {
+    "options": [
+      "descansar uma hora",
+      "pedir uma missão na torre",
+      "perguntar ao Kakashi sobre o Chidori"
+    ],
+    "free": "4. Outra ação (descreva)"
+  },
+  "mentions": [
+    "pc_shin",
+    "npc_kakashi"
+  ],
+  "content_flags": [],
+  "narrative": "Tigre, Serpente, Carneiro, Macaco, Javali, Cavalo, Tigre. Shin enche o peito.\n\n✨ Gōkakyū no Jutsu · katon C · selos (anuncia; interrompível: acertar durante os selos cancela e queima o chakra) → custo 18 chakra (120→102) · rank efetivo C · dano 4d8\n\n— Katon: Gōkakyū no Jutsu! — e a bola de fogo do tamanho de uma casa engole o tronco do meio; a resina estala.\n\n💧 chakra 120 → 102\n\nKakashi fecha o livro devagar. — Melhor.\n\n1. descansar uma hora\n2. pedir uma missão na torre\n3. perguntar ao Kakashi sobre o Chidori\n4. Outra ação (descreva)",
+  "casts": [
+    {
+      "caster": "pc_shin",
+      "discipline": "katon",
+      "spell_rank": "C",
+      "caster_rank": "C",
+      "overcharge": 1,
+      "chant": null,
+      "silent": false,
+      "amplifies": false,
+      "cost": 18,
+      "mana_before": 120,
+      "mana_after": 102,
+      "effective_rank": "C",
+      "potency_multiplier": 1.0,
+      "damage": "4d8",
+      "narrative_event": false,
+      "mode": "selos (anuncia; interrompível: acertar durante os selos cancela e queima o chakra)",
+      "forma": "Gōkakyū no Jutsu",
+      "velocidade": null,
+      "verso": null,
+      "nome": "Katon: Gōkakyū no Jutsu!",
+      "id": "c1"
+    }
+  ],
+  "revision_after": 3,
+  "clock_after": {
+    "absolute_day": 162000,
+    "minute": 480,
+    "label": "K450 Primavera 1, 08:00"
+  },
+  "assigned": {
+    "events": [],
+    "knowledge": [],
+    "facts": [],
+    "rumors": [],
+    "memory": []
+  },
+  "applied_at": "2026-11-29T02:45:19+00:00",
+  "seal": "b33dc24f96dd75c0efa04b59bc70ac2f550a54e71ce714ad4461f22061a6fb44"
+}

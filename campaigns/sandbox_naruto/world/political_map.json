@@ -1,0 +1,14 @@
+{
+  "powers": [
+    {
+      "id": "fac_konoha",
+      "name": "Konohagakure",
+      "scale": "regiao",
+      "seat": "loc_konoha",
+      "relation_to_pc": "ally",
+      "agenda": "reerguer a vila e caçar a Akatsuki",
+      "face": "Tsunade",
+      "next_move_day": 162030
+    }
+  ]
+}

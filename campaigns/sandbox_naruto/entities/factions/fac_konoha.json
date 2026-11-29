@@ -1,0 +1,17 @@
+{
+  "id": "fac_konoha",
+  "canon_ref": null,
+  "name": "Konohagakure",
+  "kind": "vila_oculta",
+  "base": "loc_konoha",
+  "sovereignty": {
+    "kind": "subordinada",
+    "of": "loc_pais_do_fogo"
+  },
+  "agenda": "reerguer a vila e caçar a Akatsuki",
+  "members": [
+    "pc_shin",
+    "npc_kakashi"
+  ],
+  "clocks": []
+}

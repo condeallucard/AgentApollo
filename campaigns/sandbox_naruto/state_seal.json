@@ -1,0 +1,18 @@
+{
+  "agent_state/npc_kakashi.json": "9b542f4c2bfd7597f05f38122069985c11f816f473450a5aecaff32d4c5c4369",
+  "agent_state/world.json": "e011f7e1d6d1d3ff6e817f3631d16c02c06f7da5092d89e082b13ffa5478113a",
+  "entities/characters/npc_kakashi.json": "2f4a21eeeaa743aff4b6ebf8cb4bf119d4e27f19340e5f513719280b897c64be",
+  "entities/characters/pc_shin.json": "affdbcf6239e99e748f241cd00c6cefae12a7c7ae3bc01f764a58d4933887d8c",
+  "entities/factions/fac_konoha.json": "554cf82716073b31b09b3982227ce4e8fa52fe6eb215c4ac1ec5d357a554d7d7",
+  "events/S0001.json": "bce4fab523eb45322d74c675fbc76765f3aead902167f6bb028196e275a7a8d6",
+  "knowledge/npc_kakashi.json": "a36486aa56d3af32eb58af4297e9b72f8ce4c5e4e1a4aec7b2e4ac6ad90065d9",
+  "knowledge/pc_shin.json": "389a6506fbebee3bedb2b2eb6b963fdca0bcb6c7c5f17fd41db1874e7139f7b6",
+  "memory/persistent.json": "d4c5439c6e62686f49f565970dd82646f0aa01c1325442f7056c61fd22bcbef9",
+  "relationships/npc_kakashi.json": "2237829f49f2ed42eddb09de8da00d1e48487e08edecd2fa15d1c391c752b751",
+  "relationships/pc_shin.json": "647b2bfac722e30e0f3e82ed6c4408c3da99f8bb88463db47c03791f271f55e1",
+  "scene.json": "f66cc66332aefc8064e7621e3bfb6d9210e9bb9aa1b05ec8b0a09d283a25b9e6",
+  "threads.json": "3872233fd3cb8d2406f7d1e15c82fea1a2597914593d69e39f7e0f52837ebc32",
+  "world/locations/loc_konoha.json": "2f154910e62df54f558c56d35348dbd3a36383b608d81bc143a1f0fd92f3774e",
+  "world/locations/loc_pais_do_fogo.json": "aebe4682033525e5ffe1d5074f9611a335192c66d7cbd4f7abe4a011de402e2d",
+  "world/political_map.json": "ae09e6679924a2c3a0bfa33d6379cf95568044201ffce5c4a3411471684d66d4"
+}

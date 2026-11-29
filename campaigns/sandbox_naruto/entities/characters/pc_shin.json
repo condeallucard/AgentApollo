@@ -1,0 +1,96 @@
+{
+  "id": "pc_shin",
+  "kind": "pc",
+  "canon_ref": null,
+  "status": "alive",
+  "profile": {
+    "name": "Shin",
+    "race": "race_humano",
+    "sex": "m",
+    "birth": {
+      "year": -17,
+      "season": "primavera",
+      "day": 1
+    },
+    "physically_adult": true,
+    "origin": "native",
+    "appearance": "cabelo preto curto e espetado como palha queimada, rosto anguloso, olhos castanhos estreitos",
+    "build": "1,76 m, magro e de ombros largos, braços de quem escala árvore todo dia",
+    "personality": "contido, observador",
+    "voice": "baixa e seca",
+    "background": "shinobi de Konoha",
+    "marks": [
+      "cicatriz fina no queixo de uma kunai",
+      "a bandana de Konoha no braço esquerdo"
+    ],
+    "outfit": "colete tático verde de chūnin gasto nos ombros, calça escura amarrada nos tornozelos",
+    "stance": {
+      "nao_suporta": "quem abandona o time"
+    },
+    "guard_line": "a guarda é a do ofício",
+    "desire_line": "",
+    "fetish": "",
+    "earth_background": null,
+    "wants": "cumprir a missão sem perder ninguém",
+    "wound": ""
+  },
+  "stats": {
+    "attributes": {
+      "CHAKRA": 14,
+      "INT": 12,
+      "FOR": 11,
+      "VEL": 13,
+      "VONT": 12,
+      "CAR": 10
+    },
+    "hp": {
+      "current": 32,
+      "max": 32
+    },
+    "mana": {
+      "current": 102,
+      "max": 120,
+      "category": "media",
+      "control": "bom"
+    },
+    "ac": 10,
+    "physical_milestones": 0
+  },
+  "abilities": {
+    "disciplines": {
+      "katon": "C",
+      "ninjutsu": "C"
+    },
+    "silent_casting": [],
+    "sword": {
+      "school": "goken",
+      "rank": "D"
+    },
+    "touki": null,
+    "techniques": [],
+    "traits": [],
+    "languages": [
+      "lingua_comum"
+    ]
+  },
+  "training": {},
+  "inventory": {
+    "carried": [],
+    "equipped": {}
+  },
+  "money": {
+    "copper": 60000
+  },
+  "location": "loc_konoha",
+  "conditions": [],
+  "injuries": [],
+  "titles": [],
+  "guild": {
+    "rank": "C",
+    "completed": {},
+    "consecutive": 0
+  },
+  "faction_ids": [
+    "fac_konoha"
+  ]
+}

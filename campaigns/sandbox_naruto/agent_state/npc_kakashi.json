@@ -1,0 +1,20 @@
+{
+  "npc": "npc_kakashi",
+  "goals": [
+    {
+      "id": "G1",
+      "text": "proteger o time",
+      "priority": 3,
+      "status": "active"
+    }
+  ],
+  "plan": null,
+  "intentions": [],
+  "mood": "calmo",
+  "next_initiative": {
+    "day": 162004
+  },
+  "last_decision": null,
+  "reflections": [],
+  "last_appearance_turn": "T000003"
+}
