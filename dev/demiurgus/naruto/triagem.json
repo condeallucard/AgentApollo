@@ -75,9 +75,9 @@
       "risco": "inflação; o jogo virar planilha",
       "contra": "o SM §30 fecha por estação de propósito; o MT já tem metade: investment.inovacao lê o PIB das praças, delegation.verba executa sozinha (mas só relata na estação)",
       "condicao": "medir na don e na dante; o orçamento de governo segue por estação; a régua anti-inflação daqui vale; três partes: (a) rendimento em ciclo curto; (b) a fama abre o mercado: relógio por praça, comprador vem como agenda e a negociação é cena; (c) pasta delegada com escopo e quando sobe ao PC, resolvida pelo titular fora de cena",
-      "estado": "proposta",
-      "decisao": null,
-      "medicao": "queixa do autor, 26/11: na dante, ir a Ars rodando oráculo para saber se havia fumo ou café, e muita coisa delegada; no Naruto, dizer e resolver em 2–3 turnos. Existência de um bem é pergunta de cânone (pesquisa), não oráculo por praça",
+      "estado": "medir",
+      "decisao": "2026-11-29, autor: o pro rata no dia aprovado e depois CANCELADO na mesma sessão: a medida do Demiurgus estava errada; o fechamento curto já existe (rules/calendar.json#world_pace, decisão de 13/11: 'instantaneo' fecha por semana) e o tick já lembra o período novo; don e dante estão no 'instantaneo' desde 12/11 (dante T000272), e a dante parou ali, então os 24 dias medidos correram todos no 'realista'; medir de novo depois de uma semana de jogo da dante no 'instantaneo'; (b) a fama que abre mercado fica no Naruto (sem erro visto); (c) a pasta delegada espera a medida da ordem delegada (leva 214)",
+      "medicao": "queixa do autor, 26/11: na dante, ir a Ars rodando oráculo para saber se havia fumo ou café, e muita coisa delegada; no Naruto, dizer e resolver em 2–3 turnos. Existência de um bem é pergunta de cânone (pesquisa), não oráculo por praça · leva E (29/11): 0 estação fechada em 569 turnos (don 297/15 dias, dante 272/24; a estação tem 90 dias): o rendimento e o relatório da pasta nunca chegaram ao jogo; a baronia da dante tem saldo +156.250/estação e o tesouro em 0 (devia ~41.700); 0 investimento gravado, 3 pastas com verba 0; 3 oráculos de existência de bem (dante T000265–266: tabaco, café, arroz); recados e delegações no input: don 22, dante 17",
       "testes": {
         "dois_mundos": "sim: domínio por estação existe nos dois",
         "pc_parado": "sim",
@@ -1011,9 +1011,9 @@
       "risco": "trocar a mana do MT por gosto; mexer em mesa ao vivo",
       "contra": "o MT pode ter outro cânone de volume (Rudeus, Roxy, Orsted) que a tabela já serve",
       "condicao": "ferramenta de bench no engine (critérios e âncoras lidos do universo); roda primeiro no MT com âncoras do cânone do MT; trocar número só com a medida e o OK do autor",
-      "medicao": "rodar o bench com âncoras do MT (quantos feitiços de cada rank um Rei, um Santo e um Imperial lançam antes do desmaio, contra o cânone)",
-      "estado": "depois",
-      "decisao": null,
+      "medicao": "leva E (29/11): âncoras do projeto (SM §5-A: nativo prodígio raramente passa de Grande 200; §18: Rei custa 250) e da obra (Roxy, Rei de água nativa: 1 feitiço Rei por dia e quase cai; Rudeus criança lança o Santo pelo Fator Laplace; fontes de fã, a conferir no LN); a tabela do MT reprova 2 de 5: o Rei nativo Grande não lança o próprio rank (0), o Santo nativo só tem 2 num duelo de 3–5; Média 120 e Grande 300 passam as 5 (Roxy fica a 17%, o Santo nativo 3, Bola de Fogo de todos, ×10 do Santo só Descomunal+); nas mesas: don media 2, dante media 3 e grande 2, giraud grande 1, nenhum PC",
+      "estado": "decidida",
+      "decisao": "2026-11-29, autor: subir Média 80→120 e Grande 200→300 (universes/mushoku_tensei/rules/magic.json#mana_categories); o resto da tabela e os custos ficam; as 8 fichas das mesas pelo fix na leva",
       "revisao": {
         "quando": "2026-11-28, revisão crítica pedida pelo autor ('reveja antes mesmo com o meu sim'; regra para erro que não acontece ensina o Mestre a errar)",
         "evidencia": "medir não é regra para o Mestre; trocar a mana do MT sem erro visto pode quebrar o jogo: só mede, e só com o OK do autor muda número"
@@ -3537,7 +3537,9 @@
       "recomendacao": "ver decisao",
       "porque": "o autor quer consertar; medir onde os turnos de um dia vão (cena social, viagem, descanso) antes de propor",
       "decisao": "2026-11-29, autor: acelerador só pelo JOGADOR, na base (MT e Naruto): (1) toda cena resolvida tem no menu uma opção limpa que move o calendário ≥ 1 dia (NSM 49-5), o engine avisa quando falta; (2) trava TIME_SWALLOWED: turno que anda mais que a duração própria da ação sem as palavras do jogador pedindo o pulo (como o BEAT_SKIPPED) é recusado; (3) fica de fora o que acelera pelo Mestre (NSM 49-2, 49-3 'subir sem anunciar'): é a falha que o autor viu (responder alguém e passar 2h)",
-      "medida": "menus com opção ≥ 1 dia: don 116/225 (52%), dante 60/187 (32%); turnos 'time' (pulos do jogador): don 10,2 de 21 dias, dante 13 de 23; social com 2h+: 28, 25 pedidos pelo jogador, 3 sem palavra de pulo (dante T000218 é a falha real; T000259 e T000266 são turnos compostos); efeito na velocidade só se mede nas próximas sessões"
+      "medida": "menus com opção ≥ 1 dia: don 116/225 (52%), dante 60/187 (32%); turnos 'time' (pulos do jogador): don 10,2 de 21 dias, dante 13 de 23; social com 2h+: 28, 25 pedidos pelo jogador, 3 sem palavra de pulo (dante T000218 é a falha real; T000259 e T000266 são turnos compostos); efeito na velocidade só se mede nas próximas sessões",
+      "medida_antes_de_implementar": "29/11 (leva E): (1) menus com opção de virar o dia: don 57/212 (27%), dante 40/176 (23%), giraud 20/44 (45%): o aviso em todo menu sem ela dispararia em 55–77%; (2) dos 31 turnos sociais de 2h+ nas 3 mesas, 1 é a falha (dante T000218: o recado da Frida 'vá logo e volte' seguido até o fim, 240 min); a skip_request.pattern recusaria 25 legítimos e um léxico largo de duração deixa passar o T000218; turnos por dia: don mediana 13 (máx. 32), dante 5 (34), giraud 9,5 (18)",
+      "decisao_revista": "2026-11-29, autor (pop-up, depois da medida): (1) lembrete, não aviso: a partir do 10º turno de jogo no mesmo dia, se o menu anterior não tinha opção de virar o dia, o turn new mostra uma linha 🕰️ pedindo uma (NSM 49-5), na base; medido: 67 turnos na don, 54 na dante, 4 na giraud; (2) a trava TIME_SWALLOWED sai: o recado de NPC vai ao [Design] (dev/achados.md, dante T000218)"
     }
   ],
   "orcamento_do_mestre": "o goal não precisou subir o orçamento do que o Mestre lê: o Naruto não tem policies/*.md; a regra dele mora em JSON lido por ponteiro e pelo 📇 (70 KB de regras, o MT tem ~450 KB), e o cânone só pela busca",

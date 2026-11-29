@@ -58,6 +58,13 @@ class TablesTest(SandboxCase):
         self.assertEqual(self.u.maturation_age(), 12)
         self.assertEqual(self.u.content_adult_age(), 18)
 
+    def test_native_prodigy_tank_casts_its_own_rank_once(self):
+        """T-042 (2026-11-29): o nativo prodígio raramente passa de Grande (SM §5-A); com 200, o mago Rei nativo não lançava um
+        feitiço Rei (250). A maga Rei nativa da obra lança um por dia e quase cai; a sobrecarga ×10 do Avançado segue fora da Grande."""
+        grande = self.u.rules("magic")["mana_categories"]["grande"]
+        self.assertTrue(R.mana_cost(self.u, "rei") <= grande < 2 * R.mana_cost(self.u, "rei"))
+        self.assertLess(grande, R.mana_cost(self.u, "avancado", overcharge=10))
+
     def test_threat_and_social_dc(self):
         self.assertEqual(R.threat_dc(self.u, "C"), 15)
         self.assertEqual(R.threat_dc(self.u, "D", boss=True), 15)

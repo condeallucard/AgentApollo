@@ -60,3 +60,7 @@ o GM; só então decidir se é padronização de condução ou lacuna do engine.
 testar adiantamento, gasto parcial, devolução, fracasso do contratado e mudança autorizada de teto.
 Arquivos: `universes/mushoku_tensei/rules/economy.json#npc_money`, `docs/state_format.md` (dinheiro,
 objetivos e planos), operações de transferência e rotinas de execução de NPC.
+
+### DEM-20261129-01 · [Design] O recado de NPC que engole a cena (dante T000218)
+
+2026-11-29 · dante_silbern T000218 · O PC responde por bilhete e manda a Frida ao palácio («vá logo e volte»); a ação do PC dura minutos, e a narração seguiu a ida e a volta dela até o fim da tarde (240 min), a falha que o autor viu ("responder alguém e passar 2h"). Esperado: a cena para depois da ação do PC; o resultado do recado chega como agendado (ou pela ordem delegada da leva 214, quando é compra), e o menu volta ao jogador. Medido (P-09, triagem.json): é 1 dos 31 turnos sociais de 2h+ nas 3 mesas; por palavra não se separa do turno legítimo, então a trava do engine (TIME_SWALLOWED) saiu por decisão do autor e o caso vai à condução. Suspeito: `.agents/skills/rpg-turn`, `policies/narration.md` (o recado e o pulo).

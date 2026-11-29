@@ -27,8 +27,8 @@
     "check": "arquivo/playtest:dev/playtest/magia_bench.py M3: com canto ritual, Física Aplicada e ×5, o Klein chegava a efeito Deus por 100 de mana"
   },
   "mana_categories": {
-    "source": "SM §18",
-    "pequena": 30, "media": 80, "grande": 200, "enorme": 500, "descomunal": 1500, "calamidade": 4000
+    "source": "SM §18; a Grande 300 (o SM dizia 200) é rpg_adaptation, decisão do autor de 2026-11-29 (Demiurgus T-042): o nativo prodígio raramente passa de Grande (SM §5-A) e o feitiço Rei custa 250 (§18), então com 200 o mago Rei nativo nunca lançava o próprio rank; na obra, a maga Rei de água nativa lança um por dia e quase cai (com 300 fica a 17%); a sobrecarga ×10 do Avançado (400) segue fora da Grande",
+    "pequena": 30, "media": 80, "grande": 300, "enorme": 500, "descomunal": 1500, "calamidade": 4000
   },
   "maturation_age": 12,
   "maturation_source": "rpg_interpretation (SM §18: a capacidade trava na maturação, ~10–12 anos)",
